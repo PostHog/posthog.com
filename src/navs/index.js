@@ -2878,10 +2878,6 @@ export const docsMenu = {
                                     url: '/docs/libraries/js/config',
                                 },
                                 {
-                                    name: 'Snippet versioning',
-                                    url: '/docs/libraries/js/snippet-versioning',
-                                },
-                                {
                                     name: 'Security',
                                     url: '/docs/libraries/js/security',
                                 },
@@ -2890,12 +2886,8 @@ export const docsMenu = {
                                     url: '/docs/libraries/js/persistence',
                                 },
                                 {
-                                    name: 'Types',
-                                    url: '/docs/libraries/js/types',
-                                },
-                                {
-                                    name: 'Reference',
-                                    url: '/docs/references/posthog-js',
+                                    name: 'Version 1.x.x',
+                                    url: '/docs/libraries/js/1.x.x',
                                 },
                             ],
                         },
@@ -6462,7 +6454,7 @@ export const docsMenu = {
                     children: [
                         {
                             name: 'JavaScript web SDK',
-                            url: '/docs/references/posthog-js?filter=error-tracking',
+                            url: '/docs/libraries/js/1.x.x#error-tracking',
                         },
                         {
                             name: 'Node.js SDK',

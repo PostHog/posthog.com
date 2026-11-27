@@ -134,9 +134,11 @@ export function pageSourceFile(page: string, root: string = repoRoot): string | 
 // for the SDKs in PUBLISHED_SDK_REFERENCES.
 function isGeneratedSdkReferencePage(page: string): boolean {
     return LIBRARY_REFERENCE_SDK_IDS.some((id) => {
-        const base = getSdkReferenceUrl(id).slice(1)
-        if (page === base) return true
-        return page.startsWith(`${base}/`) && /^(migration|\d+\.x\.x)$/.test(page.slice(base.length + 1))
+        const slug = id.replace(/^posthog-/, '')
+        const libBase = `docs/libraries/${slug}`
+        const refPage = getSdkReferenceUrl(id).slice(1)
+        if (page === refPage) return true
+        return page.startsWith(`${libBase}/`) && /^(migration|\d+\.x\.x)$/.test(page.slice(libBase.length + 1))
     })
 }
 
