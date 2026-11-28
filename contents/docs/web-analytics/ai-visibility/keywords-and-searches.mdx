@@ -1,0 +1,90 @@
+---
+title: Keywords and engine searches
+sidebar: Docs
+showTitle: true
+---
+
+<!-- DRAFT for launch. Written against PostHog/posthog master. -->
+
+With web search on, an engine searches the web before it answers, and the pages it finds decide what it cites.
+Keywords and engine searches show which words carry your brand into answers.
+
+## Keywords
+
+Keywords are the words and phrases you want to be known for, such as a product category or a feature: `file sharing`, `end-to-end encryption`, `client portal`.
+
+They belong to the project, not to a prompt, and they don't add checks. PostHog counts them in the checks it already has, in three places:
+
+- the **prompts** that contain the keyword
+- the **web searches** the engines ran
+- the **answers**
+
+Matching ignores case and matches the keyword as a phrase.
+
+### Add keywords
+
+On the **Keywords** tab, choose **Manage keywords**:
+
+- **Add them yourself.** Separate keywords with commas or new lines.
+- **Suggest keywords.** PostHog suggests keywords from your site, your prompts and the web searches the engines ran while answering them. Pick the ones you want.
+
+A project can track up to 200 keywords. Setup adds 20.
+
+### The keyword report
+
+**How your keywords perform** has one row per keyword:
+
+| Column | Meaning |
+| --- | --- |
+| **Visibility** | Of the answers whose text contains the keyword, the share that name your brand or link to your site |
+| **Searched** | The share of all answers whose web searches contain the keyword |
+| **Cited when searched** | Of the answers whose searches contain the keyword, the share that link to your site |
+
+Expand a row for more:
+
+| Column | Meaning |
+| --- | --- |
+| **In prompts** | Prompts that contain the keyword and ran in the date range |
+| **Prompt visibility** | Of the answers to those prompts, the share that name your brand |
+| **Prompt citations** | Of the answers to those prompts, the share that link to your site |
+| **Uses per answer** | How many times an answer that contains the keyword repeats it, on average |
+| **Citation position** | Where your site ranks among the cited sources, on average, in answers that contain the keyword and cite you |
+| **First mention** | How far into the answer your brand is first named, as a share of its length. 0% is the first sentence. |
+
+A share needs at least 5 answers. Below that, the count shows instead.
+
+### Google search columns
+
+If the project has a [Google Search Console source](/docs/data-pipelines/sources/google-search-console), the report adds the same keywords' Google numbers: **Impressions**, **Clicks**, **Searches** and **Search position**, over the same date range.
+This puts how often you're found on Google next to how often AI answers find you.
+
+## What the engines add to your searches
+
+Engines rarely search for the prompt as written. They add words such as a year, "pricing", "vs" or "docs".
+**What the engines add to your searches** lists the words and two-word phrases the engines added beyond the prompt, grouped by kind:
+
+| Group | Examples |
+| --- | --- |
+| Comparisons | "vs", "alternatives" |
+| Pricing | "pricing", "free" |
+| Freshness | a year, "latest" |
+| Docs and guides | "docs", "tutorial" |
+| Competitors | names from your brand catalog |
+| Site searches | searches limited to one site |
+| Other words | words that fit no other group |
+
+For each word it shows the share of answers whose searches used it, how often those answers cite you against all answers, the engines that used it, and example searches.
+A word whose answers cite you much less than usual is a sign of a page you're missing. For example, if searches with "pricing" rarely lead to `hedgebox.net`, a clearer pricing page may help.
+
+Filter the list to one keyword to see what the engines add when they search for it.
+
+## What the engines searched for
+
+The Overview's **What the engines searched for** lists the searches themselves, with how many prompts ran each one and how often those answers linked to your site.
+Expand a search to see:
+
+- **Cited sites**: the sites that the answers that ran this search cited. Answers usually run several searches, so a site can come from another search in the same answer.
+- **Related searches**: other searches the same answers ran.
+- **Prompts**: the prompts whose answers ran it.
+
+Only some engines report the searches they run. Claude, ChatGPT and Perplexity report their searches. Exa reports none, and no-search engines don't search.

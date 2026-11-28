@@ -1,0 +1,36 @@
+---
+title: Sentiment
+sidebar: Docs
+showTitle: true
+---
+
+<!-- DRAFT for launch. Written against PostHog/posthog master. -->
+
+Sentiment says how the answers speak about a brand: positively, neutrally or negatively.
+
+## How an answer is scored
+
+1. PostHog finds the sentences in the answer that name the brand, up to 20 of them.
+2. A sentiment model scores each sentence as positive, neutral or negative.
+3. The scores are averaged over those sentences, and the answer gets one label.
+
+Only sentences that name the brand are scored, so praise of another product in the same answer doesn't count as praise of yours.
+Averaging means one strongly negative sentence pulls an otherwise neutral answer toward negative, while a near tie stays neutral.
+
+An answer that doesn't name the brand isn't scored.
+
+Each brand in an answer is scored on its own sentences, so you and your competitors each get your own label for the same answer.
+
+## Where you see it
+
+- **Rankings** show **Positive sentiment** for you and each competitor: the share of scored answers naming the brand that are positive.
+- **The prompt page** has a **Sentiment** tab with the positive, neutral and negative shares per engine, and the sentences that were scored.
+
+Most answers that name a product describe it neutrally, so a high neutral share is normal.
+
+## When scores appear
+
+Answers are scored after each run. Any that weren't scored are picked up every 10 minutes, going back 30 days.
+Until an answer is scored, it doesn't count toward positive sentiment, and a brand with no scored answers shows a blank rather than 0%.
+
+When you edit your own brand, the affected answers are scored again for the brand as it is now.

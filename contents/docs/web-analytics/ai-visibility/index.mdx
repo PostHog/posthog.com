@@ -1,0 +1,66 @@
+---
+title: AI visibility
+sidebar: Docs
+showTitle: true
+---
+
+import OSButton from 'components/OSButton'
+
+<!-- DRAFT for launch. Written against PostHog/posthog master. Not for publishing until the open questions in docs-watch.md are settled. -->
+
+<CalloutBox icon="IconFlask" title="Early access" type="action">
+
+AI visibility is in early access. You can turn it on from the [feature previews settings page](https://app.posthog.com/settings/user-feature-previews). Scheduled checks also need PostHog to enable them for your organization, so [contact us](https://app.posthog.com/home#supportModal) if your prompts don't run.
+
+</CalloutBox>
+
+AI visibility measures whether AI assistants name your brand and link to your site when people ask them questions about your category.
+
+PostHog sends a set of questions, called prompts, to AI engines such as Claude and ChatGPT on a schedule.
+For each answer it records whether the answer names you, whether it cites a page on your site, which other sites and brands it mentions, what the engine searched for before answering, and how the answer speaks about you.
+
+Because the results live next to the rest of your PostHog data, you can follow a citation through to the AI crawlers that read the page and the visitors who arrived from AI assistants.
+
+<OSButton variant="primary" asLink to="/docs/web-analytics/ai-visibility/start-here">Set up AI visibility</OSButton>
+
+## Where to find it
+
+Open [Web analytics](https://app.posthog.com/web) and choose **AI visibility**.
+The page has five tabs:
+
+| Tab | What it shows |
+| --- | --- |
+| **Overview** | Your visibility, citation rate and average position over a date range, how they changed, the prompts and pages that moved most, and the results per engine and per topic. See [Read the Overview and Rankings](/docs/web-analytics/ai-visibility/overview-and-rankings). |
+| **Rankings** | Your brand against your competitors, and the sites and pages the engines cite most. |
+| **Prompts** | The questions PostHog tracks, with the latest result per engine. Open a prompt to see its answers, sources, sentiment, searches and history. See [Prompts and topics](/docs/web-analytics/ai-visibility/prompts). |
+| **Keywords** | How the words and phrases you want to be known for show up in prompts, engine searches and answers. See [Keywords and engine searches](/docs/web-analytics/ai-visibility/keywords-and-searches). |
+| **Settings** | Your brands and competitors, topics, and which engines run and how often. |
+
+The first time you open the page, a short setup replaces the tabs until the first results are in.
+
+## How it works
+
+1. **You say who you are.** Your site is saved as your own brand, so PostHog knows which answers count as yours.
+2. **You choose the questions.** Setup writes prompts for you from your site, and you can add, edit or import your own.
+3. **Engines answer on a schedule.** Each engine that's on answers every active prompt daily, every 72 hours or weekly, with web search on. See [How checks run](/docs/web-analytics/ai-visibility/how-checks-work).
+4. **PostHog scores each answer.** Each answer is one check. PostHog records whether it names you, whether it cites you and where, and the brands and sites it mentions. See the [metrics reference](/docs/web-analytics/ai-visibility/metrics).
+5. **You read the trend.** One answer says little, because engines answer the same question differently from day to day. The reports count shares of answers over a date range and compare them with the range before.
+
+## Where you can use it
+
+- **The PostHog app**, on the AI visibility page in Web analytics.
+- **The [PostHog MCP server](/docs/web-analytics/ai-visibility/surfaces/mcp)**, so an agent can set up tracking, manage prompts and read the reports from your editor.
+- **[SQL](/docs/web-analytics/ai-visibility/sql-and-traffic)**, through the read-only `system.aeo_citation_checks` and `system.aeo_brands` tables, so you can build your own insights and join checks to your traffic.
+
+## What AI visibility doesn't measure
+
+- **The consumer apps.** PostHog asks each engine through its provider's API, not through the chat app a person uses. Answers in the ChatGPT or Claude apps can differ, for example because of the user's history, location or the app's default model. See [How checks run](/docs/web-analytics/ai-visibility/how-checks-work#how-each-engine-is-collected).
+- **Every question people ask.** The results cover the prompts you track. Choose prompts that match what your buyers ask, and read the results per topic.
+- **Share of voice.** Rankings show each brand's share of answers, not its share of all brand mentions.
+
+## Next steps
+
+- [Set up AI visibility](/docs/web-analytics/ai-visibility/start-here)
+- [How checks run](/docs/web-analytics/ai-visibility/how-checks-work)
+- [Metrics reference](/docs/web-analytics/ai-visibility/metrics)
+- [Troubleshooting and FAQ](/docs/web-analytics/ai-visibility/troubleshooting)
