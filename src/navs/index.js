@@ -5017,6 +5017,9 @@ export const docsMenu = {
                     ],
                 },
                 {
+                    name: 'AI assistants',
+                },
+                {
                     name: 'AI visibility',
                     url: '/docs/web-analytics/ai-visibility',
                     icon: 'IconSparkles',
