@@ -29,13 +29,13 @@ Each project chooses its engines in **Settings**, under **Engines**.
 | Engine | What answers | Web search | On by default |
 | --- | --- | --- | --- |
 | **Claude** | Anthropic's API with its web search tool, up to 3 searches per answer | Yes | Yes |
-| **ChatGPT** | OpenAI's Responses API with its web search tool | Yes | Yes |
+| **ChatGPT** | OpenAI's Responses API with its web search tool, asked to stop at 3 searches per answer | Yes | Yes |
 | **Perplexity** | Perplexity Sonar through its API, with web search | Yes | Yes, once available |
 | **Exa** | Exa's answer API, which cites from Exa's own search index | Yes | Yes, where available |
 | **Claude (no search)** | The same Claude model with no tools | No | No |
 | **ChatGPT (no search)** | The same OpenAI model with no tools | No | No |
 
-<!-- Models today: claude-sonnet-5 (AEO_ANTHROPIC_MODEL) and gpt-5 (AEO_OPENAI_MODEL). Perplexity is off until AEO_PERPLEXITY_ENABLED. Exa runs only where EXA_API_KEY is set. Decide whether the docs name models. -->
+<!-- Models today: claude-sonnet-5 (AEO_ANTHROPIC_MODEL) and gpt-6-luna (AEO_OPENAI_MODEL). Perplexity is off until AEO_PERPLEXITY_ENABLED. Exa runs only where EXA_API_KEY is set. Decide whether the docs name models. -->
 
 An engine that isn't available on your PostHog instance shows "This engine isn't set up for this project yet" and doesn't run, whatever its setting says.
 
