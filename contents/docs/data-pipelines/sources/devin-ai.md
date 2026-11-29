@@ -17,7 +17,7 @@ The Devin AI connector syncs sessions, playbooks, knowledge notes, and more into
 
 ## Prerequisites
 
-Credentials that can read the data you want to sync. PostHog only reads data, so read access is enough.
+A Devin service user with the organization permissions for the tables that you want to sync. Some of the permissions in the list below have `Manage` or `Use` names, but PostHog uses them only to read data.
 
 ## Adding a data source
 
@@ -27,7 +27,7 @@ Enter your Devin service user API key and organization ID to sync your Devin dat
 
 Create a service user API key (prefixed `cog_`) in your [Devin organization settings](https://app.devin.ai/settings). Give the service user the organization-level permission for each table that you want to sync:
 - `ViewOrgSessions` - Sessions, session insights, and session messages
-- `ViewOrgConsumption` - Daily ACU consumption, per organization and per user
+- `ViewOrgConsumption` - Daily consumption of agent compute units (ACUs), per organization and per user
 - `ManageAccountKnowledge` - Playbooks and knowledge notes
 - `UseDevinSessions` - Knowledge folders
 - `Read` - Repositories
@@ -61,6 +61,6 @@ All Devin AI tables are full refresh. Each sync replaces the contents of the tab
 ## Troubleshooting
 
 - If the connection fails with an authorization error, the API key is wrong, expired, or has been revoked. Create a new one, then reconnect the source.
-- If a table syncs no rows, the credential may not have access to that data. Check its permissions, then reconnect the source.
+- If a table sync fails with a missing-permission error, the service user does not have the permission for that table. Give the permission in your Devin organization settings, then reconnect the source.
 
 <TroubleshootingLink />
