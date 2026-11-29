@@ -14,13 +14,13 @@ Both tables are read-only. Only PostHog's check runs write to them.
 
 ### `system.aeo_citation_checks`
 
-One row per prompt, engine and run.
+One row per prompt, engine, and run.
 
 | Column | Meaning |
 | --- | --- |
 | `created_at`, `run_id` | When the check ran, and the run it was part of |
 | `prompt_id`, `prompt_text`, `prompt_topic`, `prompt_version`, `prompt_source` | The prompt as it ran. `prompt_topic` is empty when it had no topic. |
-| `engine`, `model` | The engine id and the model that answered |
+| `engine`, `model` | The engine ID and the model that answered |
 | `mode` | `web_search`, or `no_search` for engines that answer without searching |
 | `check_failed`, `error` | Whether the engine failed to answer, and why |
 | `cited` | Whether the answer cites a page on your site |
@@ -31,20 +31,20 @@ One row per prompt, engine and run.
 | `answer_text` | The answer, up to 8,000 characters |
 | `brand_sentiment`, `brand_sentiment_score` | Your brand's sentiment in the answer. Null until scored. |
 
-Engine ids are `claude-web-search`, `openai-web-search`, `perplexity-web-search`, `exa-answer`, `claude-no-search` and `openai-no-search`.
+Engine IDs are `claude-web-search`, `openai-web-search`, `perplexity-web-search`, `exa-answer`, `claude-no-search`, and `openai-no-search`.
 
 `answer_text` is written by a third party. Treat it as data, for example when you pass it to an AI tool.
 
 ### `system.aeo_brands`
 
-Your [brand catalog](/docs/web-analytics/ai-visibility/brands-and-competitors): `name`, `domain`, `kind` (`own`, `competitor`, `publisher` or `unknown`), `status` (`suggested`, `confirmed` or `ignored`), `source`, `aliases`, `created_at` and `updated_at`.
+Your [brand catalog](/docs/web-analytics/ai-visibility/brands-and-competitors): `name`, `domain`, `kind` (`own`, `competitor`, `publisher`, or `unknown`), `status` (`suggested`, `confirmed`, or `ignored`), `source`, `aliases`, `created_at`, and `updated_at`.
 
 ## Writing queries
 
-- **Compare booleans explicitly.** Write `cited = 1` and `check_failed = 0`, not `cited`.
-- **Don't name an aggregate after a column.** `countIf(cited = 1) AS cited` hides the `cited` column from the rest of the query. Use a name such as `cited_checks`.
-- **JSON arrays are strings.** Unpack them with `arrayJoin(arrayMap(x -> JSONExtractString(x), JSONExtractArrayRaw(toString(cited_urls))))`.
-- **Filter rates to `mode = 'web_search'`.** No-search checks never cite, so they lower a citation rate.
+- **Compare booleans explicitly** – Write `cited = 1` and `check_failed = 0`, not `cited`.
+- **Don't name an aggregate after a column** – `countIf(cited = 1) AS cited` hides the `cited` column from the rest of the query. Use a name such as `cited_checks`.
+- **JSON arrays are strings** – Unpack them with `arrayJoin(arrayMap(x -> JSONExtractString(x), JSONExtractArrayRaw(toString(cited_urls))))`.
+- **Filter rates to `mode = 'web_search'`** – No-search checks never cite, so they lower a citation rate.
 - **Leave failed checks out of the denominator**, as the app does.
 
 ## Example queries
@@ -98,8 +98,8 @@ LIMIT 50
 
 A citation is useful when it sends people to your site. Two kinds of traffic are already in PostHog:
 
-- **AI referrals**: sessions that started from a link in an AI assistant. Their [channel type](/docs/data/channel-type) is `AI`.
-- **AI agent requests**: requests from AI assistants, AI search engines and AI crawlers fetching your pages. Most of them don't run JavaScript, so you need to [send your server logs](/docs/web-analytics/sending-http-logs) as `$http_log` events, and [bot detection](/docs/web-analytics/bot-detection) classifies them.
+- **AI referrals** – Sessions that started from a link in an AI assistant. Their [channel type](/docs/data/channel-type) is `AI`.
+- **AI agent requests** – Requests from AI assistants, AI search engines, and AI crawlers fetching your pages. Most of them don't run JavaScript, so you need to [send your server logs](/docs/web-analytics/sending-http-logs) as `$http_log` events, and [bot detection](/docs/web-analytics/bot-detection) classifies them.
 
 This query lists each of your cited paths with how many prompts cite it, how often AI assistants fetched it, and how many AI-referred sessions landed on it:
 

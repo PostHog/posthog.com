@@ -19,19 +19,19 @@ For each answer, PostHog stores:
 - whether the answer cites a page on your site, and the position of your first cited page
 - whether the answer names your brand, and which other brands it names
 - how the answer speaks about your brand (see [Sentiment](/docs/web-analytics/ai-visibility/sentiment))
-- the prompt's text, version and topic as it ran
+- the prompt's text, version, and topic as it ran
 - whether the check failed, and why
 
 ## Engines
 
 Each project chooses its engines in **Settings**, under **Engines**.
 
-| Engine | What answers | Web search | On by default |
+| Engine | What answers | Web search | On after setup |
 | --- | --- | --- | --- |
 | **Claude** | Anthropic's API with its web search tool, up to 3 searches per answer | Yes | Yes |
 | **ChatGPT** | OpenAI's Responses API with its web search tool, asked to stop at 3 searches per answer | Yes | Yes |
-| **Perplexity** | Perplexity Sonar through its API, with web search | Yes | Yes, once available |
-| **Exa** | Exa's answer API, which cites from Exa's own search index | Yes | Yes, where available |
+| **Perplexity** | Perplexity Sonar through its API, with web search | Yes | No |
+| **Exa** | Exa's answer API, which cites from Exa's own search index | Yes | No |
 | **Claude (no search)** | The same Claude model with no tools | No | No |
 | **ChatGPT (no search)** | The same OpenAI model with no tools | No | No |
 
@@ -39,7 +39,7 @@ Each project chooses its engines in **Settings**, under **Engines**.
 
 An engine that isn't available on your PostHog instance shows "This engine isn't set up for this project yet" and doesn't run, whatever its setting says.
 
-Setup turns on Claude and ChatGPT and turns the others off. Turn more on in Settings.
+Setup turns on Claude and ChatGPT and turns the others off. Turn more on in Settings. Perplexity and Exa run only where PostHog has set them up for your instance.
 
 ### How each engine is collected
 
@@ -47,19 +47,19 @@ Every engine is called through its provider's API, with a new request for each c
 This is a different thing from a person typing into the ChatGPT or Claude app:
 
 - The apps can use a different default model than the API.
-- The apps personalize answers with memory, history and location. The API calls have none of these.
+- The apps personalize answers with memory, history, and location. The API calls have none of these.
 - The apps decide for themselves whether to search the web. The web-search engines here always have search available.
 
 So treat **ChatGPT** in AI visibility as "OpenAI's model with web search, asked through the API", and compare trends rather than single answers with what you see in the app.
 
-**Exa** is a search engine with an answer API, not an assistant. Its citations show whether your pages are easy to find in a search index built for AI, and it's useful as a baseline next to the assistants.
+**Exa** is a search engine with an answer API, not an assistant. Its citations show whether a search index built for AI finds your pages, and it's useful as a baseline next to the assistants.
 
 ## What models know vs what they search
 
 An answer can come from two places:
 
-- **What the model already knows.** A model learns from data collected up to its training cutoff. A page you published after that date isn't part of what it knows.
-- **What it finds when it searches.** With web search on, the model searches, reads the pages it finds, and cites some of them. This is how a new page reaches answers.
+- **What the model already knows** – A model learns from data collected up to its training cutoff. A page you published after that date isn't part of what it knows.
+- **What it finds when it searches** – With web search on, the model searches, reads the pages it finds, and cites some of them. This is how a new page reaches answers.
 
 New models usually ship some months after their training cutoff, and recent ones have shipped about five months after it, sooner than the nine months people often assume.
 
@@ -70,15 +70,15 @@ The two kinds of engine measure each of these:
 - **Web-search engines** (Claude, ChatGPT, Perplexity, Exa) measure what a model finds and cites live. Improving and publishing pages moves these numbers.
 - **No-search engines** (Claude (no search), ChatGPT (no search)) answer from the model's training data alone. They never cite a page, so read their mention rate and sentiment only. They move when a new model ships, not when you publish.
 
-No-search checks are left out of the Overview, Rankings and the prompt page totals, so they never lower your citation rate. They have their own column in the prompt list, a prompt's per-engine stats and its check history.
+No-search checks are left out of the Overview, Rankings, and the prompt page totals, so they never lower your citation rate. They have their own column in the prompt list, a prompt's per-engine stats, and its check history.
 
 ## How often checks run
 
 Each engine runs on its own schedule. Choose one per engine in **Settings**, under **Engines**:
 
-- **Daily**: every active prompt is checked every day.
-- **Every 72 hours**: about a third of your prompts are checked each day, so every prompt gets one check every 3 days.
-- **Weekly**: about a seventh of your prompts are checked each day, so every prompt gets one check a week.
+- **Daily** – Every active prompt is checked every day.
+- **Every 72 hours** – About a third of your prompts are checked each day, so every prompt gets one check every 3 days.
+- **Weekly** – About a seventh of your prompts are checked each day, so every prompt gets one check a week.
 
 With the 72-hour and weekly schedules, each prompt keeps the same day in the cycle, so the results stay evenly spread.
 
@@ -94,13 +94,13 @@ Setup's first check runs straight away.
 
 ### When results update
 
-- **Overview and Rankings** refresh every 10 minutes, and as soon as you change prompts, brands or settings.
+- **Overview and Rankings** refresh every 10 minutes, and as soon as you change prompts, brands, or settings.
 - **Sentiment** is scored after each run, and checks that weren't scored are picked up every 10 minutes.
 - **Editing your own brand** recalculates your history about a minute later. See [Brands and competitors](/docs/web-analytics/ai-visibility/brands-and-competitors#editing-your-own-brand).
 
 ## Failed checks
 
-A check fails when the engine returns an error, an empty answer or a malformed response.
+A check fails when the engine returns an error, an empty answer, or a malformed response.
 Failed checks are kept, with the error, but left out of every rate, so an outage doesn't look like a drop in visibility.
 The Overview says how many checks failed in the date range.
 
