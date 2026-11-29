@@ -42,7 +42,11 @@ You'll be asked for:
 
 The `Events` table supports incremental sync on `id`. Each sync gets only the events that are newer than the last synced event. All other Clever tables use full refresh. Each sync replaces the contents of the table.
 
-Clever keeps events for 30 days only. If more than 30 days pass between two syncs, the `Events` table does not get the events from that gap.
+Clever keeps events for 30 days only. This has these effects on the `Events` table:
+
+- The first sync gets only the events from the last 30 days.
+- If more than 30 days pass between two syncs, the table does not get the events from that gap.
+- A full refresh or a resync replaces the table with only the events from the last 30 days. The older events that PostHog stored are deleted. To keep them, keep `Events` on incremental sync.
 
 ## Configuration
 
