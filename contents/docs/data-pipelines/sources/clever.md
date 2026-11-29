@@ -29,6 +29,8 @@ app dashboard, under that district's **Data Sources** tab in the **API Token** s
 
 Each token is scoped to a single district - connect a separate source per district you want to sync.
 Rostering data beyond districts requires the district's Clever Secure Sync (Clever Complete) subscription.
+The resource tables (`Resources`, `ResourceUsers`, and `CourseResources`) also need extra scopes on your
+Clever app. Ask Clever support to add them.
 
 You'll be asked for:
 
@@ -38,7 +40,9 @@ You'll be asked for:
 
 <SyncModes />
 
-All Clever tables are full refresh. Each sync replaces the contents of the table.
+The `Events` table supports incremental sync on `id`. Each sync gets only the events that are newer than the last synced event. All other Clever tables use full refresh. Each sync replaces the contents of the table.
+
+Clever keeps events for 30 days only. If more than 30 days pass between two syncs, the `Events` table does not get the events from that gap.
 
 ## Configuration
 
@@ -51,6 +55,7 @@ All Clever tables are full refresh. Each sync replaces the contents of the table
 ## Troubleshooting
 
 - If the connection fails with an authorization error, the district bearer token is wrong, expired, or has been revoked. Create a new one, then reconnect the source.
+- If a resource table (`Resources`, `ResourceUsers`, or `CourseResources`) fails with a forbidden error, your Clever app does not have the resource scopes. Ask Clever support to add them, then sync again.
 - If a table syncs no rows, the credential may not have access to that data. Check its permissions, then reconnect the source.
 
 <TroubleshootingLink />
