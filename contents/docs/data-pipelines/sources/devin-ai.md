@@ -25,11 +25,17 @@ Credentials that can read the data you want to sync. PostHog only reads data, so
 
 Enter your Devin service user API key and organization ID to sync your Devin data.
 
-Create a service user API key (prefixed `cog_`) in your [Devin organization settings](https://app.devin.ai/settings). The service user needs the following organization-level permissions:
-- `ViewOrgSessions` - Sessions
-- `ManageAccountKnowledge` - Playbooks and Knowledge notes
-- `ViewOrgMembership` - Members
+Create a service user API key (prefixed `cog_`) in your [Devin organization settings](https://app.devin.ai/settings). Give the service user the organization-level permission for each table that you want to sync:
+- `ViewOrgSessions` - Sessions, session insights, and session messages
+- `ViewOrgConsumption` - Daily ACU consumption, per organization and per user
+- `ManageAccountKnowledge` - Playbooks and knowledge notes
+- `UseDevinSessions` - Knowledge folders
+- `Read` - Repositories
+- `ViewOrgAutomations` - Automations
+- `ViewOrgMembership` - Members, and the per-user consumption that PostHog gets for each member
 - `ManageOrgSecrets` - Secrets (metadata only; values are never synced)
+
+The per-user consumption table needs both `ViewOrgConsumption` and `ViewOrgMembership`. If the service user does not have the permission for a table, the sync for that table fails with a missing-permission error. The other tables continue to sync.
 
 Your organization ID is the `org-...` identifier shown in your Devin organization settings.
 
