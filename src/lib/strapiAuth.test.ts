@@ -1,6 +1,25 @@
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
+import { registerHooks } from 'node:module'
 import test from 'node:test'
-import {
+import { isSafeInternalPath } from './internalPath.ts'
+
+// Production files in src/ use extensionless imports per tsconfig.json; resolve
+// relative TS modules when Node runs strapiAuth.test.ts directly.
+registerHooks({
+    resolve(specifier, context, nextResolve) {
+        if ((specifier.startsWith('./') || specifier.startsWith('../')) && !/\.[a-z]+$/i.test(specifier)) {
+            const candidate = new URL(`${specifier}.ts`, context.parentURL)
+            if (existsSync(candidate)) {
+                return { url: candidate.href, shortCircuit: true }
+            }
+        }
+        return nextResolve(specifier, context)
+    },
+})
+
+const strapiAuth = await import('./strapiAuth.ts')
+const {
     STRAPI_LINK_UNAVAILABLE_MESSAGE,
     STRAPI_UNAVAILABLE_MESSAGE,
     checkStrapiAvailability,
@@ -8,14 +27,14 @@ import {
     executePostHogOAuthStart,
     fetchAndParseStrapiJson,
     fetchWithTimeout,
-    isSafeInternalPath,
+    isSafeReturnPath,
     isTransientMeFailure,
     normalizeOAuthCallbackError,
     normalizeStrapiAuthError,
     parseStrapiJsonResponse,
     peekReturnPathFromStorage,
     saveReturnPathToStorage,
-} from './strapiAuth.ts'
+} = strapiAuth
 
 function memoryStorage(initial: Record<string, string> = {}) {
     const store = new Map<string, string>(Object.entries(initial))
@@ -30,12 +49,20 @@ function memoryStorage(initial: Record<string, string> = {}) {
     }
 }
 
-test('isSafeInternalPath accepts internal paths and rejects open redirects', () => {
+test('isSafeReturnPath reuses shared internalPath guard and excludes OAuth redirect loop targets', () => {
+    assert.equal('isSafeInternalPath' in strapiAuth, false)
     assert.equal(isSafeInternalPath('/docs/feature-flags?tab=cloud#faq'), true)
-    assert.equal(isSafeInternalPath('//example.com'), false)
-    assert.equal(isSafeInternalPath('/\\example.com'), false)
-    assert.equal(isSafeInternalPath('https://better-animal-d658c56969.strapiapp.com'), false)
-    assert.equal(isSafeInternalPath('javascript:alert(1)'), false)
+    assert.equal(isSafeReturnPath('/'), true)
+    assert.equal(isSafeReturnPath('/docs/feature-flags?tab=cloud#faq'), true)
+    assert.equal(isSafeReturnPath('/connect/posthog/redirect-help'), true)
+    assert.equal(isSafeReturnPath('//example.com'), false)
+    assert.equal(isSafeReturnPath('/\\example.com'), false)
+    assert.equal(isSafeReturnPath('https://better-animal-d658c56969.strapiapp.com'), false)
+    assert.equal(isSafeReturnPath('javascript:alert(1)'), false)
+    assert.equal(isSafeReturnPath('/connect/posthog/redirect'), false)
+    assert.equal(isSafeReturnPath('/connect/posthog/redirect/'), false)
+    assert.equal(isSafeReturnPath('/connect/posthog/redirect?error=server_error'), false)
+    assert.equal(isSafeReturnPath('/docs/../connect/posthog/redirect'), false)
 })
 
 test('checkStrapiAvailability probes /_health and distinguishes healthy, 5xx, timeout, and network failures', async () => {
@@ -128,14 +155,29 @@ test('fetchAndParseStrapiJson keeps deadline active while reading stalled respon
     )
 })
 
-test('isTransientMeFailure preserves JWT on outages while clearing on 401/403', () => {
+test('isTransientMeFailure preserves JWT on outages while clearing on 401/403', async () => {
     assert.equal(isTransientMeFailure({ status: 401, isJson: true }), false)
     assert.equal(isTransientMeFailure({ status: 403, isJson: true }), false)
+    assert.equal(isTransientMeFailure({ status: 401, isJson: false }), false)
+    assert.equal(isTransientMeFailure({ status: 403, isJson: false }), false)
+    assert.equal(isTransientMeFailure({ status: 401 }), false)
+    assert.equal(isTransientMeFailure({ status: 403 }), false)
+    assert.equal(isTransientMeFailure({ status: 400, isJson: true }), false)
+    assert.equal(isTransientMeFailure({}), false)
+    assert.equal(isTransientMeFailure({ status: 404, isJson: false }), true)
+    assert.equal(isTransientMeFailure({ status: 408, isJson: true }), true)
+    assert.equal(isTransientMeFailure({ status: 429, isJson: true }), true)
     assert.equal(isTransientMeFailure({ status: 502, isJson: false }), true)
     assert.equal(isTransientMeFailure({ status: 503, isJson: true }), true)
     assert.equal(isTransientMeFailure({ status: 200, isJson: false }), true)
     assert.equal(isTransientMeFailure({ timedOut: true }), true)
     assert.equal(isTransientMeFailure({ networkError: true }), true)
+
+    const empty401 = await parseStrapiJsonResponse(new Response('', { status: 401 }))
+    assert.equal(isTransientMeFailure({ status: empty401.status, isJson: empty401.isJson }), false)
+
+    const html403 = await parseStrapiJsonResponse(new Response('<html>403 Forbidden</html>', { status: 403 }))
+    assert.equal(isTransientMeFailure({ status: html403.status, isJson: html403.isJson }), false)
 })
 
 test('parseStrapiJsonResponse handles HTML 502 pages and empty bodies without throwing SyntaxError', async () => {

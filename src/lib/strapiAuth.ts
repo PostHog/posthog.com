@@ -1,3 +1,5 @@
+import { isSafeInternalPath } from './internalPath'
+
 export const STRAPI_UNAVAILABLE_MESSAGE = "We couldn't sign you in right now. Please try again in a few minutes."
 export const STRAPI_LINK_UNAVAILABLE_MESSAGE =
     "We couldn't connect your PostHog account right now. Please try again in a few minutes."
@@ -33,19 +35,11 @@ export interface ParsedStrapiResponse<T = any> {
     error?: string
 }
 
-export const isSafeInternalPath = (path: unknown): path is string => {
-    if (typeof path !== 'string' || !path.startsWith('/') || /^\/[/\\]/.test(path)) {
-        return false
-    }
-    try {
-        return new URL(path, 'https://posthog.com').origin === 'https://posthog.com'
-    } catch {
-        return false
-    }
+export const isSafeReturnPath = (path: unknown): path is string => {
+    if (!isSafeInternalPath(path)) return false
+    const pathname = new URL(path, 'https://posthog.com').pathname.replace(/\/+$/, '') || '/'
+    return pathname !== POSTHOG_OAUTH_REDIRECT_PATH && !pathname.startsWith(`${POSTHOG_OAUTH_REDIRECT_PATH}/`)
 }
-
-export const isSafeReturnPath = (path: unknown): path is string =>
-    isSafeInternalPath(path) && !path.startsWith(POSTHOG_OAUTH_REDIRECT_PATH)
 
 export function saveReturnPathToStorage(storage: StorageLike | null | undefined, path: unknown): void {
     if (!storage || !isSafeReturnPath(path)) return
@@ -245,7 +239,13 @@ export function isTransientMeFailure({
     timedOut?: boolean
     networkError?: boolean
 }): boolean {
-    if (timedOut || networkError || isJson === false) {
+    if (timedOut || networkError) {
+        return true
+    }
+    if (status === 401 || status === 403) {
+        return false
+    }
+    if (isJson === false) {
         return true
     }
     if (typeof status === 'number') {
