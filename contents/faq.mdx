@@ -54,7 +54,7 @@ You can work with all of it through four apps: the [web app](/ai), the [Slack ap
 TL;DR: it's your product's context layer, with everything you and your agents need to act on it.
 
 </FaqQuestion>
-<FaqQuestion question="What is a self-driving product?">
+<FaqQuestion question="What does PostHog mean by a self-driving product?">
 
 A self-driving product can prompt itself. Instead of an engineer spotting a problem on a dashboard, filing a ticket, and writing a fix days later, the product's own data kicks off the work.
 
@@ -86,145 +86,10 @@ For more detail, see [who we build for](/handbook/who-we-build-for) in our handb
 </FaqQuestion>
 </FaqGroup>
 
-## Pricing and billing
-
-<FaqGroup>
-<FaqQuestion question="How much does PostHog cost?">
-
-PostHog is free to start, with no credit card required. Every product has a free monthly allowance, and you only pay for usage above it:
-
-- **Product analytics and web analytics**: 1 million events/month
-- **Session replay**: 5,000 recordings/month
-- **Feature flags and experiments**: 1 million requests/month
-- **Surveys**: 1,500 responses/month
-- **Error tracking**: 100,000 exceptions/month
-- **AI observability**: 100,000 events/month
-- **Logs**: 10 GB/month
-- **Data warehouse**: 1 million synced rows/month
-- **Data pipelines**: 10,000 events to realtime destinations and 1 million batch export rows/month
-- **Workflows**: 10,000 emails/month
-- **PostHog AI**: 500 credits/month
-- **Replay vision**: 2,500 credits/month
-- **Self-driving**: no recurring free tier. Your first month includes 1,000 AI credits (worth $10), for up to 5 reports. After that, you pay for the work agents do, in [AI credits](/docs/self-driving/pricing)
-
-Beyond the free tier, pricing is usage-based and gets cheaper per unit as volume increases. There are no seat-based charges.
-
-See [our pricing page](/pricing) for every price, or the [Markdown version](/pricing.md) if you're an agent.
-
-</FaqQuestion>
-<FaqQuestion question="Is PostHog free?">
-
-Yes, for most teams. Every product has a free allowance that resets every month, and you can use PostHog for free for as long as you want – there's no trial that runs out.
-
-On the free plan, usage stops at the free tier limits, so you can't be charged by surprise. The free plan includes one project. To get more projects or go past the free limits, add a card to move to the paid plan.
-
-</FaqQuestion>
-<FaqQuestion question="What happens when I go over the free tier?">
-
-On the free plan, PostHog stops ingesting data for that product until your allowance resets in the next billing period. You're never charged.
-
-On the paid plan, you pay per unit for usage above the free allowance. You can set a billing limit for each product, so you only ever pay what you planned for.
-
-</FaqQuestion>
-<FaqQuestion question="Can I set a billing limit?">
-
-Yes. You can set a dollar limit for most products in your [billing settings](https://app.posthog.com/organization/billing). When you hit it, PostHog stops ingesting data for that product, and you're not charged over the limit.
-
-The owner of your organization gets an email at 80% and 100% of each limit. The one exception is [Logs custom retention](/docs/logs/pricing#retention), which can't have a billing limit. See [billing limits and alerts](/docs/billing/limits-alerts) for details.
-
-</FaqQuestion>
-<FaqQuestion question="Does PostHog charge per seat?">
-
-No. There are no per-seat charges, so your whole team can use PostHog. You only pay for usage.
-
-Usage from every project in your organization is combined into one bill with one free allowance.
-
-</FaqQuestion>
-<FaqQuestion question="Is there a startup program?">
-
-Yes. Startups less than two years old that have raised less than $5 million can get $50,000 in credits for 12 months, plus merch and exclusive events. Y Combinator companies get $50,000 in credits per year while they're eligible.
-
-[Apply on the startup program page](/startups). Non-profits can [contact our sales team](/talk-to-a-human) about discounts.
-
-</FaqQuestion>
-<FaqQuestion question="Is there an enterprise offering?">
-
-Yes. On top of usage-based pricing, you can add a [platform package](/platform-packages):
-
-- **Boost** ($250/month): unlimited projects, white labeling, a HIPAA BAA, SSO enforcement, and collaboration features
-- **Scale** ($750/month): everything in Boost, plus priority support and SAML
-- **Enterprise** ($2,000/month): everything in Scale, plus role-based access control (RBAC), dedicated support, and training
-
-Find out more on [the pricing page](/pricing) or [get in touch](/talk-to-a-human).
-
-</FaqQuestion>
-</FaqGroup>
-
-## PostHog vs other tools
-
-<FaqGroup>
-<FaqQuestion question="How is PostHog different from other tools?">
-
-PostHog stands apart in several ways:
-
-- **Your product's context layer** – Instead of stitching together separate tools for analytics, session replay, feature flags, and experimentation, PostHog keeps all of that data in one place, next to your business data. This means shared context, no integration headaches, and lower total cost – for you and your agents.
-- **Self-driving** – Other tools stop at showing you a dashboard. PostHog closes the loop: it uses your product data to find problems, ship fixes as pull requests, and measure whether they worked. No other platform runs this loop end to end because no other platform holds all the context agents need like PostHog does.
-- **Built for AI engineers** – PostHog is designed with developers in mind. It offers SDKs in every major language, a powerful API, SQL access to raw data, and transparent documentation. Engineers can self-serve without waiting on analytics teams – and so can their agents, via the MCP.
-- **Open source** – PostHog's core is open source with thousands of GitHub stars. This means transparency into how the product works, the ability to contribute, and community-driven development.
-- **Privacy-conscious** – PostHog offers EU-based hosting for organizations with data residency requirements. It supports a fully cookieless tracking mode, so you can capture analytics without a cookie consent banner. Even in standard mode, PostHog doesn't rely on third-party cookies.
-- **Transparent pricing** – No hidden fees, no sales calls required, no per-seat charges. Pricing is public and usage-based.
-
-See our [comparisons](/compare) for the details, tool by tool.
-
-</FaqQuestion>
-<FaqQuestion question="How does PostHog compare to Mixpanel, Amplitude, or Google Analytics?">
-
-All three are analytics tools. PostHog is analytics plus session replay, feature flags, experiments, error tracking, a data warehouse, and more, on one bill.
-
-- **[PostHog vs Mixpanel](/compare/posthog-vs-mixpanel)** – Both do event-based product analytics well. PostHog adds the rest of the stack, so you don't need a separate tool for replays or flags.
-- **[PostHog vs Amplitude](/compare/posthog-vs-amplitude)** – Amplitude is aimed at product and growth teams. PostHog is built for engineers, with SQL access, an API, and SDKs in every major language.
-- **[PostHog vs Google Analytics](/compare/posthog-vs-ga4)** – GA4 is built for marketing analytics. PostHog has [web analytics](/web-analytics) that covers the same basics, plus product analytics, session replay, and feature flags for the product itself.
-
-</FaqQuestion>
-<FaqQuestion question="How does PostHog compare to Hotjar, FullStory, or LogRocket?">
-
-All of them record sessions. PostHog puts [session replay](/session-replay) and [heatmaps](/heatmaps) next to your analytics, feature flags, and error tracking, so you can jump from a funnel drop-off or an error straight to the recording behind it.
-
-You also don't have to watch every recording yourself. [Replay Vision](/docs/replay-vision) uses AI to watch your recordings for what you describe, like users who get stuck or payments that fail, and turns what it sees into data you can query, chart, and set alerts on.
-
-See [PostHog vs Hotjar](/compare/posthog-vs-hotjar), [PostHog vs FullStory](/compare/posthog-vs-fullstory), and [PostHog vs LogRocket](/compare/posthog-vs-logrocket).
-
-</FaqQuestion>
-<FaqQuestion question="How does PostHog compare to LaunchDarkly, Statsig, or GrowthBook?">
-
-All of them do feature flags and experiments. PostHog's [feature flags](/feature-flags) and [experiments](/experiments) use the same data as your product analytics, so you can target any user property and measure any metric without a separate pipeline.
-
-See [PostHog vs LaunchDarkly](/compare/posthog-vs-launchdarkly), [PostHog vs Statsig](/compare/posthog-vs-statsig), and [PostHog vs GrowthBook](/compare/posthog-vs-growthbook).
-
-</FaqQuestion>
-<FaqQuestion question="How does PostHog compare to Sentry or Datadog?">
-
-PostHog's [error tracking](/error-tracking) and [logs](/logs) sit next to your product data, so every error comes with the session replay and the user behind it.
-
-See [PostHog vs Sentry](/compare/posthog-vs-sentry) and [PostHog vs Datadog](/compare/posthog-vs-datadog).
-
-</FaqQuestion>
-<FaqQuestion question="How does PostHog compare to Langfuse?">
-
-Both trace and monitor LLM calls. PostHog's [AI observability](/ai-observability) connects those traces to your product analytics, so you can see how AI features affect real users and revenue. See [PostHog vs Langfuse](/compare/posthog-vs-langfuse).
-
-</FaqQuestion>
-<FaqQuestion question="Where can I find all PostHog comparisons?">
-
-On our [comparisons page](/compare). It has a side-by-side page for each tool we're often compared to, plus roundups of the best alternatives to popular tools.
-
-</FaqQuestion>
-</FaqGroup>
-
 ## Getting started
 
 <FaqGroup>
-<FaqQuestion question="Is this hard to set up?">
+<FaqQuestion question="Is PostHog hard to set up?">
 
 No. You can [sign up](/signup), install the snippet, and capture your first event in less than five minutes.
 
@@ -276,6 +141,80 @@ Some ad blockers block requests to PostHog's domains, so you can miss events. To
 </FaqQuestion>
 </FaqGroup>
 
+## Pricing and billing
+
+<FaqGroup>
+<FaqQuestion question="How much does PostHog cost?">
+
+PostHog is free to start, with no credit card required. Every product has a free monthly allowance, and you only pay for usage above it:
+
+- **Product analytics and web analytics**: 1 million events/month
+- **Session replay**: 5,000 recordings/month
+- **Feature flags and experiments**: 1 million requests/month
+- **Surveys**: 1,500 responses/month
+- **Error tracking**: 100,000 exceptions/month
+- **AI observability**: 100,000 events/month
+- **Logs**: 10 GB/month
+- **Data warehouse**: 1 million synced rows/month
+- **Data pipelines**: 10,000 events to realtime destinations and 1 million batch export rows/month
+- **Workflows**: 10,000 emails/month
+- **PostHog AI**: 500 credits/month
+- **Replay vision**: 2,500 credits/month
+- **Self-driving**: no recurring free tier. Your first month includes 1,000 AI credits (worth $10), for up to 5 reports. After that, you pay for the work agents do, in [AI credits](/docs/self-driving/pricing)
+
+Beyond the free tier, pricing is usage-based and gets cheaper per unit as volume increases. There are no seat-based charges.
+
+See [our pricing page](/pricing) for every price, or the [Markdown version](/pricing.md) if you're an agent.
+
+</FaqQuestion>
+<FaqQuestion question="Is PostHog free?">
+
+Yes, for most teams. Every product has a free allowance that resets every month, and you can use PostHog for free for as long as you want – there's no trial that runs out.
+
+On the free plan, usage stops at the free tier limits, so you can't be charged by surprise. The free plan includes one project. To get more projects or go past the free limits, add a card to move to the paid plan.
+
+</FaqQuestion>
+<FaqQuestion question="What happens when I go over PostHog's free tier?">
+
+On the free plan, PostHog stops ingesting data for that product until your allowance resets in the next billing period. You're never charged.
+
+On the paid plan, you pay per unit for usage above the free allowance. You can set a billing limit for each product, so you only ever pay what you planned for.
+
+</FaqQuestion>
+<FaqQuestion question="Can I set a billing limit in PostHog?">
+
+Yes. You can set a dollar limit for most products in your [billing settings](https://app.posthog.com/organization/billing). When you hit it, PostHog stops ingesting data for that product, and you're not charged over the limit.
+
+The owner of your organization gets an email at 80% and 100% of each limit. The one exception is [Logs custom retention](/docs/logs/pricing#retention), which can't have a billing limit. See [billing limits and alerts](/docs/billing/limits-alerts) for details.
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog charge per seat?">
+
+No. There are no per-seat charges, so your whole team can use PostHog. You only pay for usage.
+
+Usage from every project in your organization is combined into one bill with one free allowance.
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog have a startup program?">
+
+Yes. Startups less than two years old that have raised less than $5 million can get $50,000 in credits for 12 months, plus merch and exclusive events. Y Combinator companies get $50,000 in credits per year while they're eligible.
+
+[Apply on the startup program page](/startups). Non-profits can [contact our sales team](/talk-to-a-human) about discounts.
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog have an enterprise offering?">
+
+Yes. On top of usage-based pricing, you can add a [platform package](/platform-packages):
+
+- **Boost** ($250/month): unlimited projects, white labeling, a HIPAA BAA, SSO enforcement, and collaboration features
+- **Scale** ($750/month): everything in Boost, plus priority support and SAML
+- **Enterprise** ($2,000/month): everything in Scale, plus role-based access control (RBAC), dedicated support, and training
+
+Find out more on [the pricing page](/pricing) or [get in touch](/talk-to-a-human).
+
+</FaqQuestion>
+</FaqGroup>
+
 ## Privacy and security
 
 <FaqGroup>
@@ -286,7 +225,7 @@ Yes, PostHog can be used in a GDPR-compliant way. For the strongest setup, use P
 How you collect and use data is still up to you. See our [GDPR guide](/docs/privacy/gdpr-compliance).
 
 </FaqQuestion>
-<FaqQuestion question="Where is my data stored?">
+<FaqQuestion question="Where does PostHog store my data?">
 
 You choose when you sign up: PostHog Cloud US or PostHog Cloud EU, which is hosted in Frankfurt. Your data is stored in the region you pick. See [controlling data storage](/docs/privacy/data-storage) for retention, deletion, and access controls.
 
@@ -354,7 +293,7 @@ As proof, we have dozens of [customer stories](/customers), hundreds of reviews 
 Everywhere. PostHog is an all-remote company, with about 200 people in many countries. See [our handbook](/handbook) for how we work.
 
 </FaqQuestion>
-<FaqQuestion question="Are you hiring?">
+<FaqQuestion question="Is PostHog hiring?">
 
 Yes, come help us make PostHog even better. We'd love to have you [join us](/careers).
 
@@ -373,7 +312,7 @@ While there's always room for improvement, the software works well and we use it
 If you have any issues or feature requests, you can [raise a ticket in-app](https://us.posthog.com/home#supportModal).
 
 </FaqQuestion>
-<FaqQuestion question="Will this make me better at my job?">
+<FaqQuestion question="Will PostHog make me better at my job?">
 
 If your job requires you to understand users and ship a product they want, then yes.
 
@@ -390,19 +329,19 @@ If you're a firefighter, probably not.
 Check our [status page](https://status.posthog.com/). It shows the live status of PostHog's services and any incidents in progress.
 
 </FaqQuestion>
-<FaqQuestion question="How do I get support?">
+<FaqQuestion question="How do I get support from PostHog?">
 
 Everyone can [ask the community](/questions) or [raise a ticket in-app](https://us.posthog.com/home#supportModal). The [Scale and Enterprise packages](/platform-packages) add priority and dedicated support. See [support options](/docs/support-options) for what's included with each plan.
 
 </FaqQuestion>
-<FaqQuestion question="What's the community like?">
+<FaqQuestion question="What's the PostHog community like?">
 
 Active and growing. The community is active on our [community forum](/questions), [GitHub](https://github.com/PostHog), and [socials](https://x.com/posthog).
 
 If you're active and helpful, we might toss you some free merch.
 
 </FaqQuestion>
-<FaqQuestion question="How can I contribute?">
+<FaqQuestion question="How can I contribute to PostHog?">
 
 We love contributions big or small. You can help by:
 
@@ -414,9 +353,79 @@ We love contributions big or small. You can help by:
 [See our contributing guide](/docs/contribute) for more.
 
 </FaqQuestion>
-<FaqQuestion question="What are the docs like?">
+<FaqQuestion question="What are PostHog's docs like?">
 
 Our docs are a top priority, and we update them **daily**. [Check them out](/docs) for yourself.
+
+</FaqQuestion>
+</FaqGroup>
+
+## PostHog vs other tools
+
+<FaqGroup>
+<FaqQuestion question="How is PostHog different from other tools?">
+
+PostHog stands apart in several ways:
+
+- **Your product's context layer** – Instead of stitching together separate tools for analytics, session replay, feature flags, and experimentation, PostHog keeps all of that data in one place, next to your business data. This means shared context, no integration headaches, and lower total cost – for you and your agents.
+- **Self-driving** – Other tools stop at showing you a dashboard. PostHog closes the loop: it uses your product data to find problems, ship fixes as pull requests, and measure whether they worked. No other platform runs this loop end to end because no other platform holds all the context agents need like PostHog does.
+- **Built for AI engineers** – PostHog is designed with developers in mind. It offers SDKs in every major language, a powerful API, SQL access to raw data, and transparent documentation. Engineers can self-serve without waiting on analytics teams – and so can their agents, via the MCP.
+- **Open source** – PostHog's core is open source with thousands of GitHub stars. This means transparency into how the product works, the ability to contribute, and community-driven development.
+- **Privacy-conscious** – PostHog offers EU-based hosting for organizations with data residency requirements. It supports a fully cookieless tracking mode, so you can capture analytics without a cookie consent banner. Even in standard mode, PostHog doesn't rely on third-party cookies.
+- **Transparent pricing** – No hidden fees, no sales calls required, no per-seat charges. Pricing is public and usage-based.
+
+See our [comparisons](/compare) for the details, tool by tool.
+
+</FaqQuestion>
+<FaqQuestion question="How does PostHog compare to Mixpanel, Amplitude, or Google Analytics?">
+
+All three are analytics tools. PostHog is analytics plus session replay, feature flags, experiments, error tracking, logs, a data warehouse, and more, on the same users and one bill.
+
+- **Mixpanel** is built for product managers and growth teams who want a polished, self-serve interface. Both include 1 million free events a month, session replay, experiments, feature flags, and an MCP server. PostHog adds error tracking, logs, surveys, and a built-in data warehouse, and anonymous events cost up to 80% less, with no yearly commitment. See [PostHog vs Mixpanel](/compare/posthog-vs-mixpanel) and the [best Mixpanel alternatives](/compare/best-mixpanel-alternatives).
+- **Amplitude** has grown into a marketing and growth suite for product, growth, and marketing teams, but it has no error tracking, logs, or data warehouse of its own. PostHog is built for engineers, with SQL access, an API, SDKs in every major language, and the same access for their agents. See [PostHog vs Amplitude](/compare/posthog-vs-amplitude) and the [best Amplitude alternatives](/compare/best-amplitude-alternatives).
+- **Google Analytics (GA4)** is free and built for marketers, with tight links to Google Ads. PostHog's [web analytics](/web-analytics) covers the same core reports, adds web vitals and a cookieless mode, and ties each visit to the same user's replays, funnels, and errors. You can query the raw events with SQL without an export to BigQuery. Many teams run both: GA4 for ad reporting, PostHog for the product. See [PostHog vs Google Analytics](/compare/posthog-vs-ga4) and the [best GA4 alternatives](/compare/best-ga4-alternatives).
+
+</FaqQuestion>
+<FaqQuestion question="How does PostHog compare to Hotjar, FullStory, or LogRocket?">
+
+All of them record sessions. PostHog puts [session replay](/session-replay) and [heatmaps](/heatmaps) next to your analytics, feature flags, and error tracking, so you can jump from a funnel drop-off or an error straight to the recording behind it.
+
+You also don't have to watch every recording yourself. [Replay Vision](/docs/replay-vision) uses AI to watch your recordings for what you describe, like users who get stuck or payments that fail, and turns what it sees into data you can query, chart, and set alerts on.
+
+- **Hotjar** is now part of Contentsquare and focuses on user research for UX teams. PostHog has replays, heatmaps, and surveys too, and adds product analytics, feature flags, experiments, and error tracking. See [PostHog vs Hotjar](/compare/posthog-vs-hotjar) and the [best Hotjar alternatives](/compare/best-hotjar-alternatives).
+- **FullStory** focuses on session replay, analytics, and frustration signals, but it doesn't include feature flags, A/B testing, or error tracking. See [PostHog vs FullStory](/compare/posthog-vs-fullstory) and the [best FullStory alternatives](/compare/best-fullstory-alternatives).
+- **LogRocket** is a frontend monitoring tool for debugging. PostHog has session replay, error tracking, and console logs too, plus product analytics, feature flags, experiments, and surveys. See [PostHog vs LogRocket](/compare/posthog-vs-logrocket) and the [best LogRocket alternatives](/compare/best-logrocket-alternatives).
+
+</FaqQuestion>
+<FaqQuestion question="How does PostHog compare to LaunchDarkly, Statsig, or GrowthBook?">
+
+All of them do feature flags and experiments. PostHog's [feature flags](/feature-flags) and [experiments](/experiments) use the same data as your product analytics, so you can target any user property and measure any metric without a separate pipeline. Flags are priced per request, with 1 million free every month.
+
+- **LaunchDarkly** is a feature management platform built for enterprise release governance. It bills by service connections and client-side monthly active users, which can be hard to predict. PostHog is self-serve, with public pricing and no sales call needed. See [PostHog vs LaunchDarkly](/compare/posthog-vs-launchdarkly) and the [best LaunchDarkly alternatives](/compare/best-launchdarkly-alternatives).
+- **Statsig** is a testing platform with advanced statistical methods, aimed at data scientists and growth teams at large companies. PostHog is open source and puts replays, surveys, and error tracking next to your experiments. See [PostHog vs Statsig](/compare/posthog-vs-statsig) and the [best Statsig alternatives](/compare/best-statsig-alternatives).
+- **GrowthBook** is open source and warehouse-native, so you connect your own data warehouse and define metrics in SQL. PostHog needs no SQL or external connections, because flags, experiments, and analytics share one SDK. Both are free to self-host, but GrowthBook Cloud charges per seat and PostHog doesn't. See [PostHog vs GrowthBook](/compare/posthog-vs-growthbook) and the [best GrowthBook alternatives](/compare/best-growthbook-alternatives).
+
+</FaqQuestion>
+<FaqQuestion question="How does PostHog compare to Sentry or Datadog?">
+
+PostHog's [error tracking](/error-tracking) and [logs](/logs) sit next to your product data, so every error comes with the session replay and the user behind it.
+
+- **Sentry** is application monitoring for engineers and DevOps teams. PostHog's free tier includes 100 times more session replays and 20 times more errors than Sentry's free Developer plan, and adds product analytics like funnels, retention, and user paths. See [PostHog vs Sentry](/compare/posthog-vs-sentry) and the [best Sentry alternatives](/compare/best-sentry-alternatives).
+- **Datadog** is built for infrastructure and application monitoring. Its free tier only covers infrastructure monitoring for up to 5 hosts, while every PostHog product has a free tier that resets every month, and all pricing is public. PostHog's self-driving mode can also tell when an exception, a rage-click cluster, and a support ticket are the same issue. See [PostHog vs Datadog](/compare/posthog-vs-datadog) and the [best Datadog alternatives](/compare/best-datadog-alternatives).
+
+</FaqQuestion>
+<FaqQuestion question="How does PostHog compare to Langfuse?">
+
+Both trace and monitor LLM calls, and both are open source and can be self-hosted.
+
+Langfuse is a dedicated AI observability platform, with deeper workflows for testing before you deploy, like annotation queues and datasets. ClickHouse acquired it in January 2026. PostHog's [AI observability](/ai-observability) links every trace to the user behind it, with their usage, business context, and session replay, so you can see how AI features affect real users and revenue. You can also run prompt experiments through feature flags. PostHog has no seat limits, and Langfuse's free plan allows 2 users.
+
+See [PostHog vs Langfuse](/compare/posthog-vs-langfuse) and the [best Langfuse alternatives](/compare/best-langfuse-alternatives).
+
+</FaqQuestion>
+<FaqQuestion question="Where can I find all PostHog comparisons?">
+
+On our [comparisons page](/compare). It has a side-by-side page for each tool we're often compared to, plus roundups of the best alternatives to popular tools.
 
 </FaqQuestion>
 </FaqGroup>
