@@ -35,7 +35,7 @@ export const fathom = {
                 script_size: '<2 kB',
                 search_tools: false,
                 session_and_duration_tracking: true,
-                sessions: true,
+                sessions: false,
                 snippet_install: true,
                 traffic_breakdown: true,
                 utm_tracking: true,

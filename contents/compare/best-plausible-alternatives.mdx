@@ -62,7 +62,7 @@ If you've outgrown Plausible or need more from your analytics stack, this guide 
 
 A [data warehouse](/warehouse) and [data pipelines](/data-pipelines) connect it all to the business data you keep elsewhere, like Stripe or HubSpot. You can query everything with [SQL](/docs/sql), or hand it to an agent from [Slack](/slack), the [CLI](/docs/cli), or your editor via [the MCP](/mcp).
 
-### Key features
+#### Key features
 
 - **Web analytics:** Monitor your [web traffic](/docs/web-analytics) by automatically capturing and calculating metrics like [visitors, pageviews, session duration, and bounce rate](/docs/web-analytics/dashboard). See the sources, entry and exit paths, [channels](/docs/data/channel-type), and more.
 
@@ -136,7 +136,7 @@ Read our [PostHog vs Plausible comparison](/compare/posthog-vs-plausible) for an
 | **Paid plans** | No base fee; usage-based per product | From $9/month for 10k pageviews |
 | **MCP server** | [Free and hosted](/docs/web-analytics/surfaces/mcp), with tools for querying web analytics | Yes, official and hosted, read-only, on all plans |
 | **Self-hosting** | Free (MIT, open core), but unsupported | Free Community Edition (AGPLv3) |
-| **EU data storage** | Yes (Frankfurt) | Yes (Germany) |
+| **EU data storage** | Yes (Frankfurt) | Yes (Finland) |
 
 > #### Bottom line
 >
@@ -151,9 +151,10 @@ Read our [PostHog vs Plausible comparison](/compare/posthog-vs-plausible) for an
 ## 2. Fathom
 
 - **Founded:** 2018
-- **Similar to:** Plausible, Google Analytics
-- **Typical users:** Founders and content teams
-- **Typical customers:** Privacy-conscious, content-focused websites
+- **Who it's for:** Founders and content teams who want simple, cookieless analytics across many sites.
+- **Who it isn't for:** Teams that need funnels, self-hosting, or EU-only storage.
+- **Cookieless tracking:** Yes, by default.
+- **Open source:** No.
 
 ![Fathom](https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2024_10_02_at_16_12_06_c41b89ea2f.png)
 
@@ -232,7 +233,7 @@ Feature-wise, Plausible and Fathom are nearly identical. Looking closer, however
 | **Paid plans** | From $15/month for 100k pageviews, with 50 sites included | From $9/month for 10k pageviews on one site; $19/month for 100k |
 | **MCP server** | None documented | Yes, official and hosted, read-only, on all plans |
 | **Self-hosting** | None | Free Community Edition (AGPLv3) |
-| **EU data storage** | No (EU processing, US storage) | Yes (Germany) |
+| **EU data storage** | No (EU processing, US storage) | Yes |
 
 > #### Bottom line
 >
@@ -266,7 +267,7 @@ Feature-wise, Plausible and Fathom are nearly identical. Looking closer, however
 
 ### How does Matomo compare to Plausible?
 
-Matomo is more of a like-for-like alternative to Google Analytics, meaning it has many more features than Plausible. Both are also privacy-focused and open source, but their cloud products only have trials, not free tiers.
+Matomo is more of a like-for-like alternative to Google Analytics, meaning it has many more features than Plausible. Both are privacy-focused and open source, and neither offers a free cloud plan – only trials.
 
 <p>
 <ProductComparisonTable
@@ -322,7 +323,7 @@ Matomo is more of a like-for-like alternative to Google Analytics, meaning it ha
 | **Paid plans** | Cloud priced by monthly hits, starting at 50,000; self-hosted premium plugins sold individually or in bundles (the Team bundle is €275/month and excludes cohorts and A/B testing) | From $9/month for 10k pageviews |
 | **MCP server** | Yes, on Cloud and as a free plugin for self-hosted | Yes, official and hosted, read-only, on all plans |
 | **Self-hosting** | Free (GPLv3) | Free Community Edition (AGPLv3) |
-| **EU data storage** | Yes (Frankfurt, on Cloud) | Yes (Germany) |
+| **EU data storage** | Yes (Frankfurt, on Cloud) | Yes |
 
 > #### Bottom line
 >
@@ -333,7 +334,7 @@ Matomo is more of a like-for-like alternative to Google Analytics, meaning it ha
 - **Founded:** 2013
 - **Who it's for:** Product and marketing teams who want autocaptured product analytics, with session replay and heatmaps as add-ons.
 - **Who it isn't for:** Teams that want simple, cookieless web analytics, open source code, or public pricing.
-- **Cookieless tracking:** No (first-party cookies or local storage)
+- **Cookieless tracking:** No (first-party cookies)
 - **Open source:** No
 
 
@@ -359,7 +360,7 @@ Matomo is more of a like-for-like alternative to Google Analytics, meaning it ha
 
 ### How does Heap compare to Plausible?
 
-Heap has much more of a product focus than Plausible. This means it lacks the easy-to-use web analytics features, but makes up for it with product analytics, session replay, and more. It also isn't open source or cookieless.
+Heap has much more of a product focus than Plausible. It has no Plausible-style single-page traffic dashboard – it's built around events, funnels, and user journeys instead – but makes up for it with product analytics, session replay, and more. It also isn't open source or cookieless.
 
 <p>
 <ProductComparisonTable
@@ -410,9 +411,9 @@ Heap has much more of a product focus than Plausible. This means it lacks the ea
 |---|---|---|
 | **Free plan** | 10k sessions a month, with 6 months of data history | None (30-day trial) |
 | **Paid plans** | Growth, Pro, and Premier, with no public prices | From $9/month for 10k pageviews |
-| **MCP server** | Yes, read-only, launched in October 2026 | Yes, official and hosted, read-only, on all plans |
+| **MCP server** | Yes, read-only, in early access (beta) | Yes, official and hosted, read-only, on all plans |
 | **Self-hosting** | None | Free Community Edition (AGPLv3) |
-| **EU data storage** | Yes (EU data center, on Premier) | Yes (Germany) |
+| **EU data storage** | Yes (EU data center, on Premier) | Yes |
 
 > #### Bottom line
 >
@@ -448,7 +449,7 @@ Piwik PRO launched in 2013, offering enterprise support and premium features on 
 
 ### How does Piwik PRO compare to Plausible?
 
-Piwik PRO takes a more heavyweight approach to compliance with its consent and tag management features.
+Piwik PRO takes a more heavyweight approach to compliance with its consent and tag management features. You trade Plausible's single dashboard for a GA-style reporting suite with tag and consent management.
 
 <p>
 <ProductComparisonTable
@@ -502,11 +503,11 @@ Piwik PRO takes a more heavyweight approach to compliance with its consent and t
 | **Paid plans** | In the EU, Business from €36/month and Enterprise from €366/month billed annually; elsewhere, Enterprise only, from $25,000/year | From $9/month for 10k pageviews |
 | **MCP server** | Yes, in beta, run locally | Yes, official and hosted, read-only, on all plans |
 | **Self-hosting** | None (private cloud on Enterprise) | Free Community Edition (AGPLv3) |
-| **EU data storage** | Yes (Sweden on Business) | Yes (Germany) |
+| **EU data storage** | Yes (Sweden on Business) | Yes |
 
 > #### Bottom line
 >
-> For users looking for the compliance features Piwik PRO offers, it's a good alternative to Plausible, especially because of Piwik PRO's strong privacy focus.
+> Pick Piwik PRO over Plausible if you need consent and tag management in the same tool as your analytics.
 
 ## 6. Umami
 
@@ -538,7 +539,7 @@ Umami is an open source, easy-to-use [Google Analytics alternative](/compare/bes
 
 ### How does Umami compare to Plausible?
 
-Umami is one of the most similar tools to Plausible on this list. It is open source, privacy focused, and even has a similar metrics dashboard. While it does lack some of the features of Plausible, Umami does have a free cloud hosted option.
+Umami is one of the most similar tools to Plausible on this list. It is open source, privacy focused, and even has a similar metrics dashboard. It goes further than Plausible in some areas (session replay, heatmaps, error tracking, retention), misses a few Plausible features like self-serve Google Analytics import, and has a free cloud hosted option.
 
 <p>
 <ProductComparisonTable
@@ -593,7 +594,7 @@ Umami is one of the most similar tools to Plausible on this list. It is open sou
 | **Paid plans** | Pro $20/month for 1M events; Business $200/month for 10M events | From $9/month for 10k pageviews |
 | **MCP server** | Yes, official, on Pro and above on Umami Cloud and free when self-hosted | Yes, official and hosted, read-only, on all plans |
 | **Self-hosting** | Free (MIT) | Free Community Edition (AGPLv3) |
-| **EU data storage** | Yes (choice of US or EU region) | Yes (Germany) |
+| **EU data storage** | Yes (choice of US or EU region) | Yes |
 
 > #### Bottom line
 >
@@ -685,7 +686,7 @@ Plausible positions itself as a privacy-focused alternative to Google Analytics.
 | **Paid plans** | Analytics 360, priced through sales | From $9/month for 10k pageviews |
 | **MCP server** | Yes, run locally or self-deployed, read-only by default | Yes, official and hosted, read-only, on all plans |
 | **Self-hosting** | None | Free Community Edition (AGPLv3) |
-| **EU data storage** | No EU-only option | Yes (Germany) |
+| **EU data storage** | No EU-only option | Yes |
 
 > #### Bottom line
 >
