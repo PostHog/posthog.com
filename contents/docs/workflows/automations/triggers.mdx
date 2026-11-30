@@ -22,7 +22,6 @@ The trigger decides who enters an automation, and when. Click the trigger step, 
 | **Event** | Someone does something in your product, such as `signed_up`. |
 | **Batch** | You click **Trigger**, or on a schedule. It runs once for each person in an audience you define. |
 | **Survey response** | Someone answers a [survey](/docs/surveys). |
-| **Cohort membership** | Someone joins or leaves a [cohort](/docs/data/cohorts). Rolling out. |
 
 **Systems and schedules**
 
@@ -84,7 +83,7 @@ Each key applies to one automation. The same key on two automations starts a run
 
 ## How often one person can enter
 
-Event and cohort membership triggers have a **Frequency** setting:
+Event triggers have a **Frequency** setting:
 
 | Option | What it does |
 | --- | --- |
@@ -104,14 +103,13 @@ Event triggers have a **Conversion goal**. A person converts when they meet all 
 
 - **Property changes:** a person property, such as `plan` is `growth`.
 - **Events:** an event, such as `subscription_started`.
-- **Cohort membership:** they join or leave a cohort. Rolling out.
 
 A person counts as converted only within the **Conversion window**, which starts when they enter. The default is 90 days. Each conversion is recorded as a `$workflows_conversion` event, which you can use in insights and cohorts. This event counts toward your event usage.
 
-Event and cohort membership triggers also have an **Exit condition**:
+Event triggers also have an **Exit condition**:
 
 - **Exit only once workflow reaches the end**. This is the default.
-- **Exit when trigger filters no longer match**. On a cohort membership trigger, this is when the person leaves or rejoins the cohort.
+- **Exit when trigger filters no longer match**.
 - **Exit when conversion goal is met**.
 - **Exit when trigger filters no longer match, or when conversion goal is met**.
 
