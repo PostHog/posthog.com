@@ -7922,26 +7922,6 @@
             "source": "/docs/ai-observability/playground:ext(\\.md)?",
             "destination": "/docs/experiments/playground:ext?",
             "statusCode": 301
-        },
-        {
-            "source": "/docs/api/workload-identity:ext(\\.md)?",
-            "destination": "/docs/api/oidc:ext?",
-            "statusCode": 301
-        },
-        {
-            "source": "/docs/api/workload-identity/github-actions:ext(\\.md)?",
-            "destination": "/docs/api/oidc/github-actions:ext?",
-            "statusCode": 301
-        },
-        {
-            "source": "/docs/api/workload-identity/gitlab:ext(\\.md)?",
-            "destination": "/docs/api/oidc/gitlab:ext?",
-            "statusCode": 301
-        },
-        {
-            "source": "/docs/api/workload-identity/depot:ext(\\.md)?",
-            "destination": "/docs/api/oidc/depot:ext?",
-            "statusCode": 301
         }
     ]
 }
