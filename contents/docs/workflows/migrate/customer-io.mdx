@@ -31,7 +31,7 @@ Most segments, transactional messages, newsletters, forms, collections, and deli
 Do this first. It creates the categories that imported automations use.
 
 1. In Customer.io, create an **App API key** under **Settings** > **Account Settings** > **API Credentials**.
-2. In [Workflows](https://app.posthog.com/workflows/opt-outs), go to **Messaging** > **Opt-outs** and click **Import from another tool**, or **Import from Customer.io** if it's the only provider listed. Pick **Customer.io**, paste the key, and click **Start import**. This imports subscription topics, suppressed addresses, and global unsubscribes. PostHog keeps the key, so you can import again later.
+2. In [Workflows](https://app.posthog.com/workflows/opt-outs), go to **Messaging** > **Opt-outs** and click **Import from another tool**. Pick **Customer.io**, paste the key, and click **Start import**. This imports subscription topics, suppressed addresses, and global unsubscribes. PostHog keeps the key, so you can import again later.
 3. Customer.io's API doesn't share per-topic preferences, so export them as a CSV. On Customer.io's **People** page, filter on `cio_subscription_preferences` **exists**, and export `cio_subscription_preferences` and `email`. Upload the CSV in step 2 of the same window.
 
 <ProductScreenshot
