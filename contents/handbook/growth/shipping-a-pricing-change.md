@@ -97,6 +97,8 @@ If the price is going up, the email should say so plainly. Don't talk around it.
 
 Build it in [Workflows](/docs/workflows): an email step, a static cohort of the grandfathered orgs' owners and admins, and a batch trigger filtered on that cohort. Exclude managed accounts. Those customers are getting a conversation instead.
 
+To design the email in our house style, follow [building emails in Workflows](/handbook/marketing/email-comms#building-emails-in-workflows).
+
 You can schedule the send or send it manually on the day, once you know the migration went fine.
 
 The email should come from you or the PMM, not a generic address.
