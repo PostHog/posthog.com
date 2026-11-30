@@ -11,9 +11,9 @@ tags:
 date: 2026-11-27
 ---
 
-When you’re investigating an insight, it’s important to make sure you’re looking at the best possible data and that your findings aren’t skewed. That means checking you understand the definition of events or actions you’re using and, if needed, filtering out internal users, beta testers, contractors, and agencies.
+When you investigate an insight, you want to make sure you look at the best possible data and that your findings aren’t skewed. That means understanding the definition of events or actions you’re using and, if needed, filtering out internal users, beta testers, contractors, and agencies.
 
-Filtering out these sorts of users can be especially important for large organizations where there may be hundreds, or thousands of internal team members using your product. It can also be important for early-stage organizations, where such users may make up a larger proportion of the total due to the small sample size.
+Filtering out these sorts of users is especially important for large organizations where there may be hundreds, or thousands of internal team members using your product. Same for early-stage startups, where such users may make up a larger proportion of the total due to the small sample size.
 
 To make it easier to get accurate insights, PostHog includes tools to filter internal users out – and here’s how to use them.
 
@@ -29,11 +29,9 @@ New projects start with one filter already in place. It excludes the **Internal 
 
 ## Step 2: Add an internal user filter
 
-> **Tip:** Inline person property filters (e.g. "email does not end with @your-domain.com") work everywhere, including real-time [CDP](/docs/data-pipelines) destinations. Alternatively, you can [create a cohort](/docs/data/cohorts#method-2-create-a-new-cohort-from-the-cohorts-page) and add it with a "not in" operator – this works well for analytics queries (insights, dashboards) and also works in CDP destinations if the cohort contains **exclusively person property filters**. Cohorts with behavioral filters or no properties defined will cause CDP destinations to error.
-
 In project settings, scroll down to the **Filter out internal and test users** section and click **+ Filter** (or **Add filter** if the list is empty) to begin.
 
-Before you add one, know that these filters work the opposite way to how many people expect. You aren't writing a list that describes your team. Each filter describes the users you want to **keep**, and when the toggle is on, PostHog only shows events that match every filter. So write each one with a negative operator, such as **doesn't end with**, **doesn't equal**, or **user not in**.
+Before you add one, know that these filters work the opposite way to how many people expect. You aren't writing a list that describes your team. Each filter describes the users you want to **keep**, and when the toggle is on, PostHog only shows events that match every filter. Write each one with a negative operator, such as **doesn't end with**, **doesn't equal**, or **user not in**.
 
 Adding a filter here works exactly as it does in any insight, with a list of available event properties, person properties, and cohorts to choose from. You can add several filters at once, to create a list of ways to identify groups of internal users or beta testers.
 
@@ -46,6 +44,10 @@ This only catches people you've [identified](/docs/product-analytics/identify), 
 ![Filter Internal Users Step 2](https://res.cloudinary.com/dmukukwp6/image/upload/s2_filters_light_de0483e235.png)
 
 If the toggle seems to do the reverse, such as an insight or your session recordings showing only your team when it's on, check for a positive operator. A filter like email **ends with** @posthog.com, or a cohort filter with **user in**, keeps only those users instead of removing them.
+
+> **Tip:** Inline person property filters (e.g. "email does not end with @your-domain.com") work everywhere including real-time [CDP](/docs/data-pipelines) destinations. 
+>
+> Alternatively, you can [create a cohort](/docs/data/cohorts#method-2-create-a-new-cohort-from-the-cohorts-page) and add it with a "not in" operator – this works well for analytics queries (insights, dashboards) and also works in CDP destinations if the cohort contains **exclusively person property filters**. Cohorts with behavioral filters or no properties defined will cause CDP destinations to error.
 
 ## Step 3: Add more filters
 
