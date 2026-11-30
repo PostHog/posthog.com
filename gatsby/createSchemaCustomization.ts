@@ -201,11 +201,9 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
       # that template in the app instead of encoding this guide's SKILL.md into the link.
       appTemplate: String
       seo: FrontmatterSEO
-      # Opt-ins for the Plain template (src/templates/Plain.js): a right-hand table of contents,
-      # and FAQPage structured data built from the page's ### questions. Declared so the
-      # template's query works in builds where no page sets them.
+      # Opt-in for the Plain template (src/templates/Plain.js): a right-hand table of contents.
+      # Declared so the template's query works in builds where no page sets it.
       showToc: Boolean
-      faqSchema: Boolean
       hogpedia: FrontmatterHogpedia
       # A scout template's SKILL.md sibling carries the canonical monorepo frontmatter, so these
       # are declared here rather than left to inference – see components/SelfDrivingInbox.

@@ -21,7 +21,6 @@ import { OverflowXSection } from '../components/OverflowXSection'
 import { Tweet } from 'components/Tweet'
 import ReaderView from 'components/ReaderView'
 import Slugger from 'github-slugger'
-import { buildFaqStructuredData } from '../lib/faqStructuredData'
 
 const A = (props) => <Link {...props} />
 
@@ -35,7 +34,7 @@ const formatToc = (headings = []) => {
 
 export default function Plain({ data }) {
     const { pageData } = data
-    const { body, excerpt, headings, rawBody } = pageData
+    const { body, excerpt, headings } = pageData
     const {
         title,
         featuredImage,
@@ -46,11 +45,9 @@ export default function Plain({ data }) {
         isInFrame,
         seo,
         showToc,
-        faqSchema,
     } = pageData?.frontmatter
-    // Both are opt-in through frontmatter, so other plain pages render exactly as before.
+    // Opt-in through frontmatter, so other plain pages render exactly as before.
     const tableOfContents = showToc ? formatToc(headings) : undefined
-    const structuredData = faqSchema ? buildFaqStructuredData(rawBody || '') : undefined
     const components = {
         pre: MdxCodeBlock,
         Hero,
@@ -77,7 +74,6 @@ export default function Plain({ data }) {
                 article
                 image={featuredImage?.publicURL}
                 noindex={isInFrame || noindex}
-                structuredData={structuredData}
             />
             <section className="py-12">
                 {showTitle && <h1 className="text-center">{title}</h1>}
@@ -93,7 +89,6 @@ export const query = graphql`
     query PlainLayout($id: String!) {
         pageData: mdx(id: { eq: $id }) {
             body
-            rawBody
             headings {
                 depth
                 value
@@ -118,7 +113,6 @@ export const query = graphql`
                 noindex
                 isInFrame
                 showToc
-                faqSchema
                 seo {
                     ...SEOFragment
                 }
