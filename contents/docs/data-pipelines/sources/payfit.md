@@ -25,7 +25,19 @@ Credentials that can read the data you want to sync. PostHog only reads data, so
 
 Enter your PayFit API key to pull your HR and payroll data.
 
-You can create an API key from the **API access** tab on the [integrations page](https://app.payfit.com/integrations/hub/api) of your PayFit admin account. Grant it the `collaborators:read`, `contracts:read`, `time:read`, `contracts:payslips:read`, `accounting:read`, `collaborators:meal-vouchers:read`, and `health-insurance:read` scopes so every table can sync. The `accounting_entries` table needs `accounting:read`. The `meal_vouchers` table needs `collaborators:meal-vouchers:read`. The `health_insurance_contracts` and `provident_fund_contracts` tables need `health-insurance:read`.
+You can create an API key from the **API access** tab on the [integrations page](https://app.payfit.com/integrations/hub/api) of your PayFit admin account. Grant it all the scopes below so every table can sync:
+
+| Scope | Tables |
+| --- | --- |
+| `collaborators:read` | `collaborators` |
+| `contracts:read` | `contracts` |
+| `time:read` | `absences`, `contracts_worked_time` |
+| `contracts:payslips:read` | `payslips` |
+| `accounting:read` | `accounting_entries` |
+| `collaborators:meal-vouchers:read` | `meal_vouchers` |
+| `health-insurance:read` | `health_insurance_contracts`, `provident_fund_contracts` |
+
+The `company` and `payroll_status` tables do not need a scope.
 
 The `accounting_entries`, `contracts_worked_time`, `meal_vouchers`, `health_insurance_contracts`, and `provident_fund_contracts` tables are only available for companies in France.
 
@@ -51,5 +63,6 @@ The `payroll_status`, `contracts_worked_time`, and `meal_vouchers` tables suppor
 
 - If the connection fails with an authorization error, the API key is wrong, expired, or has been revoked. Create a new one, then reconnect the source.
 - If a table syncs no rows, the credential may not have access to that data. Check its permissions, then reconnect the source.
+- If your company is not in France, the `accounting_entries`, `contracts_worked_time`, `meal_vouchers`, `health_insurance_contracts`, and `provident_fund_contracts` tables have no data. Do not sync these tables. A new API key does not change this.
 
 <TroubleshootingLink />
