@@ -35,7 +35,9 @@ const referenceSdk = (sdk: string, title: string, features: LibraryFeatures): Li
     fields: { slug: `/docs/libraries/${sdk}` },
     frontmatter: { title, features },
 })
-const REFERENCE_SDKS: LibraryNode[] = PUBLISHED_SDK_LIST.map((sdk) => referenceSdk(sdk.slug, sdk.label, sdk.features))
+const REFERENCE_SDKS: LibraryNode[] = PUBLISHED_SDK_LIST.map((sdk) =>
+    referenceSdk(sdk.slug, sdk.label, sdk.features)
+)
 
 export const LibraryComparison = () => {
     const {
