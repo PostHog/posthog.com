@@ -35,21 +35,25 @@ James and Tim.
     ])
 })
 
-test('reads FaqQuestion tags as questions', () => {
+test('reads the summary of each details block as a question', () => {
     const mdx = `## Pricing
 
-<FaqGroup>
-<FaqQuestion question="Does PostHog charge per seat?">
+<details id="does-posthog-charge-per-seat">
+  <summary>Does PostHog charge per seat?</summary>
 
 No. Your **whole team** can use [PostHog](/pricing).
 
-</FaqQuestion>
-<FaqQuestion question="Is there a startup program?">
+</details>
+
+<details id="is-there-a-startup-program">
+  <summary>Is there a startup program?</summary>
 
 Yes.
 
-</FaqQuestion>
-<FaqQuestion question="How do I install it?">
+</details>
+
+<details id="how-do-i-install-it">
+  <summary>How do I install it?</summary>
 
 Run this:
 
@@ -57,8 +61,7 @@ Run this:
 npx -y @posthog/wizard@latest
 \`\`\`
 
-</FaqQuestion>
-</FaqGroup>
+</details>
 
 ## Company
 `
@@ -75,7 +78,7 @@ test('returns no structured data when there are no questions', () => {
 
 test('every question on /faq has an answer in the structured data', () => {
     const mdx = fs.readFileSync(new URL('../../contents/faq.mdx', import.meta.url), 'utf8')
-    const questions = mdx.split('\n').filter((line) => /^<FaqQuestion question="/.test(line) || line.startsWith('### '))
+    const questions = mdx.split('\n').filter((line) => /^\s*<summary>/.test(line) || line.startsWith('### '))
     const data = buildFaqStructuredData(mdx) as {
         mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>
     }
