@@ -33,8 +33,8 @@ Write the **Instructions**. Insert values from the trigger with braces, such as 
 | **Reply in the Slack thread** | On a **Slack message posted** trigger, the agent replies in the thread that started the run, and replies in that thread go to the agent. On by default. |
 
 <ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_ai_task_light_30a1e9f14e.png"
-  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_ai_task_dark_960b5727c9.png"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_ai_task_light_bdf398c9ca.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_ai_task_dark_48bc579938.png"
   alt="An AI task step, with its instructions and the fields under Agent returns"
   classes="rounded"
 />
@@ -50,8 +50,8 @@ Ask the agent for specific fields, so later steps can use them:
 PostHog gives the agent each field's name, type, and description, and saves the answer as a variable. Each field is an output variable with the result path `output.<name>`. Later steps use it as `{variables.verdict}`, or `{{ variables.verdict }}` in an email. For example, a **Conditional branch** can post bugs to Slack and answer questions by email. To also save the agent's last message or its pull requests, click **Final message** or **PR links**.
 
 <ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_ai_task_branch_light_21fbedf143.png"
-  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_ai_task_branch_dark_46b08fb1d4.png"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_ai_task_branch_light_ed15c1ae5c.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_ai_task_branch_dark_a41764dac6.png"
   alt="A branch on the output of an AI task"
   classes="rounded"
 />
@@ -91,8 +91,8 @@ The **Replay Vision** step has [Replay Vision](/docs/replay-vision) watch the se
 Each answer also has `reasoning` (except a summary) and `confidence`. The question is fixed text, so it can't include `{event...}` or `{person...}` values. See [scanner prompts](/docs/replay-vision/scanner-prompts) for how to write one.
 
 <ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_replay_vision_light_d53ca60af5.png"
-  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_replay_vision_dark_08c1fc2fa6.png"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_replay_vision_light_d2e049e8cd.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_replay_vision_dark_a77636801d.png"
   alt="A Replay Vision step in an automation"
   classes="rounded"
 />

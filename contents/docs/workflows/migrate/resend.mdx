@@ -30,7 +30,12 @@ API keys, webhooks, private topics, send history, and stats stay in Resend.
 2. In [Workflows](https://app.posthog.com/workflows/opt-outs), go to **Messaging** > **Opt-outs** and click **Import from another tool**.
 3. Pick **Resend**, paste the key, pick what to import, and click **Start import**.
 
-<!-- shot: resend-import: the Resend import, with the key field and the list of steps -->
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/resend_import_light_0cef6ddab4.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/resend_import_dark_45d6ee16ef.png"
+  alt="The Resend import, with the key field and the list of steps"
+  classes="rounded"
+/>
 
 Resend shares topic preferences and contact properties one contact at a time, so PostHog reads about 25,000 contacts an hour. If the import stops partway, start it again with the key, and it picks up where it left off.
 

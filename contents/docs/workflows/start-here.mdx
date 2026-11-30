@@ -37,12 +37,12 @@ Run the wizard from your server project. It sets up the email, your secret API k
   icon="IconGlobe"
 >
 
-Verify your domain to email your users. You don't change your code: sends move to your domain once it is verified. See [set up your domain](/docs/workflows/domain).
+Verify your domain to email your users. On Cloudflare or Vercel, PostHog adds the DNS records for you, or an agent can add them. You don't change your code: sends move to your domain once it is verified. See [set up your domain](/docs/workflows/domain).
 
 <ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/verify_domain_dns_light_71b3304c20.png"
-  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/verify_domain_dns_dark_c94b366c92.png"
-  alt="DNS records for a new email sender in PostHog"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/domain_wizard_settings_light_8aee5982ac.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/domain_wizard_settings_dark_b685b9b58a.png"
+  alt="The email domain wizard's Add 8 settings at Cloudflare step, with the three ways to add the DNS records"
   classes="rounded"
 />
 
@@ -59,8 +59,8 @@ Verify your domain to email your users. You don't change your code: sends move t
 Email many people at once, such as a product update. Pick one of PostHog's suggested audiences, and PostHog AI drafts the email. See [broadcasts](/docs/workflows/broadcasts).
 
 <ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/broadcast_audience_suggestions_light_6f107e725f.png"
-  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/broadcast_audience_suggestions_dark_9f93dbd97f.png"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/broadcast_audience_suggestions_light_bd467c23ab.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/broadcast_audience_suggestions_dark_af57dfa99f.png"
   alt="Suggested audiences for a new broadcast"
   classes="rounded"
 />
@@ -97,13 +97,33 @@ Send emails that react to what people do, such as a welcome email at sign-up and
 Every send, open, and click is an event on the person who got it, so you can see what they did next and how each email performs. See [metrics](/docs/workflows/metrics).
 
 <ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_overview_light_252909e556.png"
-  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_overview_dark_bc23dd407a.png"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_overview_light_f91ff34229.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_overview_dark_2bc943c933.png"
   alt="The metrics for an automation in PostHog"
   classes="rounded"
 />
 
 <OSButton variant="secondary" asLink to="/docs/workflows/email/engagement-events">See the email events</OSButton>
+
+</QuestLogItem>
+
+<QuestLogItem
+  title="Use for free"
+  subtitle="Free 10k emails/mo"
+  icon="IconPiggyBank"
+>
+
+Workflows has a free tier and usage-based pricing. We don't charge per seat.
+
+- No credit card required to start
+- Your first 10,000 emails each month are free
+- See [pricing](/pricing) for what you pay after that
+
+---
+
+That's it! You're ready to send.
+
+<OSButton variant="primary" asLink to="/docs/workflows/installation">Install Workflows</OSButton>
 
 </QuestLogItem>
 

@@ -25,7 +25,12 @@ Send with a [project secret API key](/docs/api/project-secret-api-keys) that has
 2. Set **Transactional email** to **Write**.
 3. Copy the key. It starts with `phs_`, and you only see it once.
 
-<!-- shot: create-project-secret-key: the Create project secret API key form, with Transactional email set to Write -->
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/create_project_secret_key_light_5829ffc608.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/create_project_secret_key_dark_6e1e30e4fb.png"
+  alt="The Create project secret API key form, with Transactional email set to Write"
+  classes="rounded"
+/>
 
 The key can send emails and read their status, and nothing else. Keep it on your server, and never ship it to the browser. For a service that only reads statuses, set the scope to **Read**.
 
