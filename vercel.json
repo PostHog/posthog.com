@@ -1348,6 +1348,11 @@
             "statusCode": 301
         },
         {
+            "source": "/docs/workflows/installation:ext(\\.md)?",
+            "destination": "/docs/workflows/installation/quick-start:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/docs/workflows/customerio-import:ext(\\.md)?",
             "destination": "/docs/workflows/migrate/customer-io:ext?",
             "statusCode": 301

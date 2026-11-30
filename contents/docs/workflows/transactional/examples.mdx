@@ -6,7 +6,7 @@ showTitle: true
 
 These examples cover the transactional emails that most products send. Each one gives the settings to use, how to build its idempotency key, and whether to pass a distinct ID. Then it shows the send.
 
-Each example assumes that you already set up the client from your [SDK page](/docs/workflows/installation), and [created the email](/docs/workflows/transactional/templates) with the variables that the example sends.
+Each example assumes that you already set up the client from your [SDK page](/docs/workflows/installation/quick-start), and [created the email](/docs/workflows/transactional/templates) with the variables that the example sends.
 
 ## Sign-in code
 
@@ -269,7 +269,7 @@ curl -X POST "https://us.posthog.com/api/messaging/send/email/" \
 
 </MultiLanguage>
 
-Send it from a background job after you save the user, so a slow send never holds up the sign-up. Your [SDK page](/docs/workflows/installation) shows a job that retries only the errors that a later attempt can fix.
+Send it from a background job after you save the user, so a slow send never holds up the sign-up. Your [SDK page](/docs/workflows/installation/quick-start) shows a job that retries only the errors that a later attempt can fix.
 
 ## Team invite
 

@@ -6,11 +6,11 @@ showTitle: true
 
 Your server sends a transactional email with one call: the recipient, the subject, and the HTML. PostHog checks it, sends it, and records what happens next on the person, next to everything else they do in your product.
 
-This page covers how that works. For your language's calls and fields, see its [SDK page](/docs/workflows/installation).
+This page covers how that works. For your language's calls and fields, see its [SDK page](/docs/workflows/installation/quick-start).
 
 ## How a send works
 
-1. **Your server calls PostHog** with a project secret API key, through an [SDK](/docs/workflows/installation) or the [API](/docs/workflows/installation/api).
+1. **Your server calls PostHog** with a project secret API key, through an [SDK](/docs/workflows/installation/quick-start) or the [API](/docs/workflows/installation/api).
 2. **PostHog checks the send:** the key, the email, and the recipient. It refuses a suppressed or unreachable address, or a paused email, at once with an error code.
 3. **PostHog queues it** and returns `202` with a message ID. That means queued, not delivered.
 4. **The email goes out** ahead of marketing emails. It never waits for your [sending allowance](/docs/workflows/broadcasts/large-audiences#your-sending-allowance), but it counts toward it.

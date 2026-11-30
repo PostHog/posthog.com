@@ -8452,7 +8452,7 @@ export const docsMenu = {
                 },
                 {
                     name: 'Installation',
-                    url: '/docs/workflows/installation',
+                    url: '/docs/workflows/installation/quick-start',
                     icon: 'IconTerminal',
                     color: 'blue',
                     // Keep this order in the sidebar instead of A to Z
@@ -8460,7 +8460,7 @@ export const docsMenu = {
                     children: [
                         {
                             name: 'Quick start',
-                            url: '/docs/workflows/installation',
+                            url: '/docs/workflows/installation/quick-start',
                         },
                         {
                             name: 'API',
