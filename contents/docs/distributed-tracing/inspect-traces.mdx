@@ -61,7 +61,7 @@ The inspector renders up to six tabs depending on what the span carries:
 - **Query.** Appears whenever a span carries a `db.query.text` or `db.statement` attribute. Highlights and wraps the SQL with a copy button without reformatting it.
 - **Logs.** Shows correlated logs from [PostHog Logs](/docs/logs). Switch between **Whole trace** and **This span**, or click through to open the full Logs view with filters pre-applied.
 - **Errors.** Lists correlated issues from [Error Tracking](/docs/error-tracking) when you have Error Tracking viewer access. Switch between **This span**, **This trace**, and **This session**.
-- **Operations.** Shows the top 5 operations inside this trace (with a "Showing 5 of N operations." note when there are more) across **Operation**, **Spans**, **Self time**, and **Share**, sorted by self time descending. Click a row to highlight all matching spans in the waterfall or focus them in the flame graph.
+- **Operations.** Shows the top 5 operations (with a "Showing 5 of N operations." note when there are more) across **Operation**, **Spans**, **Self time**, and **Share**, sorted by self time descending. Switch between **Whole trace** and **This span**, and click a row to highlight all matching spans in the waterfall or focus them in the flame graph.
 - **Raw.** Displays the full span payload as an interactive JSON tree.
 
 > **Tabs stay out of the way when empty.** If you view **Query** on a span with a query attribute and click another span without one, the inspector falls back to **Attributes**. It restores **Query** when you select another span that carries `db.query.text` or `db.statement`.

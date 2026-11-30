@@ -54,9 +54,10 @@ In the web viewer, available operators depend on the field:
 
 - `trace_id`, `span_id`, `kind`, and `status_code` offer `exact` and `is_not`.
 - `duration` offers `exact`, `is_not`, `gt`, `gte`, `lt`, and `lte`.
-- `name` and span or resource attributes add `icontains`, `not_icontains`, prefix/suffix matches, `regex`, `not_regex`, `is_set`, and `is_not_set`.
+- `name` offers `exact`, `is_not`, `icontains`, `not_icontains`, prefix/suffix matches, `regex`, and `not_regex`.
+- Span attributes and span resource attributes offer the same string operators as `name`, plus `is_set` and `is_not_set`.
 
-In the [Tracing API](/docs/distributed-tracing/surfaces/api), string fields and attributes accept the full string operator set, numeric fields accept `exact`, `gt`, and `lt`, and attributes accept `is_set` and `is_not_set`.
+In the [Tracing API](/docs/distributed-tracing/surfaces/api), string fields and attributes accept the full string operator set, numeric fields accept `exact`, `gt`, `gte`, `lt`, and `lte`, and attributes accept `is_set` and `is_not_set`.
 
 In the [Tracing API](/docs/distributed-tracing/surfaces/api) and [PostHog MCP](/docs/distributed-tracing/surfaces/mcp), `type: "span"` filters accept `is_root_span` (`Boolean`), which requires the root span itself to match. By contrast, **Traces** mode in the web viewer sends `rootSpans: false`, so a filter match on any child span still selects the trace and displays its root row.
 
@@ -64,7 +65,7 @@ In the [Tracing API](/docs/distributed-tracing/surfaces/api) and [PostHog MCP](/
 
 ## Filter with the facet rail
 
-On US Cloud, the Tracing viewer displays a facet rail on the left by default so you can toggle common filter values without typing them into the search bar. Click **Hide filters** or **Show filters** to the left of the display toggle to collapse or reopen the rail. PostHog remembers your collapsed state per user.
+On US Cloud, the Tracing viewer displays a facet rail on the left by default so you can toggle common filter values without typing them into the search bar. It includes **Service** and **Status** (folding `Unset` into `OK`), shows curated resource-attribute facets (**Environment**, **Version**, **Namespace**, **Deployment**, and **Host**) whenever your spans emit those keys, and lets you add custom facets for any span or resource attribute. Clicking a value cycles through unchecked, included, and excluded (**Service** is include-only). Click **Hide filters** or **Show filters** to the left of the display toggle to collapse or reopen the rail. PostHog remembers your collapsed state per user.
 
 ## Brush charts to zoom
 
