@@ -9,8 +9,16 @@ import {
     IconTerminal,
     IconVideoCamera,
 } from '@posthog/icons'
+import { Check } from 'lucide-react'
 import { TreeMenu } from 'components/TreeMenu'
-import { learnChapterPath, learnChapterSlug, sectionPages, useBookPages } from 'components/Learn/PocketGuides/bookModel'
+import {
+    learnChapterPath,
+    learnChapterSlug,
+    normalizeUrl,
+    sectionPages,
+    useBookPages,
+} from 'components/Learn/PocketGuides/bookModel'
+import { useMarkChapterReadOnMove, useReadChapterSlugs } from 'components/Learn/PocketGuides/chapterProgress'
 import {
     hasLearnTab,
     isSelfDrivingPage,
@@ -18,6 +26,7 @@ import {
     pocketGuideUrl,
     volumeById,
 } from '../../../constants/pocketGuides'
+import type { LearnHubPage } from '../../../constants/pocketGuides'
 import usePlatformList from 'hooks/docs/usePlatformList'
 import usePostHog from 'hooks/usePostHog'
 import type { MenuTab } from 'components/ReaderView'
@@ -117,6 +126,8 @@ const LearnNav = ({
 }) => {
     const pages = sectionPages(useBookPages(volumeId ?? ''), section)
     const posthog = usePostHog()
+    const markChapterReadOnMove = useMarkChapterReadOnMove()
+    const readChapterSlugs = useReadChapterSlugs(volumeId ?? '')
     const volume = volumeId ? volumeById(volumeId) : undefined
     const guideBasePath = volume ? pocketGuideUrl(volume) : basePath
     // Chapters are numbered as in the guide ("1. Events and properties"); the introduction is not.
@@ -129,6 +140,15 @@ const LearnNav = ({
         url: learnChapterPath(guideBasePath, page),
         // Full titles are questions, often longer than the sidebar is wide.
         wrap: fullTitles,
+        marker:
+            page.page && !page.isFrontMatter ? (
+                readChapterSlugs.has(learnChapterSlug(page)) ? (
+                    <>
+                        <Check className="size-full text-green" strokeWidth={2.5} aria-hidden="true" />
+                        <span className="sr-only">Read: </span>
+                    </>
+                ) : null
+            ) : undefined,
     }))
     const hub = volume?.learnHub
     const isSelfDriving = (index: number) => Boolean(volumeId) && isSelfDrivingPage(volumeId as string, pages[index])
@@ -176,7 +196,11 @@ const LearnNav = ({
             page.isFrontMatter ? 'introduction' : learnChapterSlug(page),
         ])
     )
+    const currentSlug = currentPath ? chapterByUrl.get(normalizeUrl(currentPath)) : undefined
     const trackClick = ({ url }: { url?: string }) => {
+        if (url && currentSlug && volumeId) {
+            markChapterReadOnMove({ volumeId, pages, basePath: guideBasePath, currentSlug, targetHref: url })
+        }
         const chapter = url && chapterByUrl.get(url)
         if (chapter) {
             posthog?.capture('learn_chapter_selected', { volume: trackingVolume, chapter, placement: 'sidebar' })

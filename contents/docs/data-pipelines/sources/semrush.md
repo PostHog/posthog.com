@@ -13,7 +13,7 @@ import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import SyncModes from "../\_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The Semrush connector syncs Site Audit and organic search data from your Semrush projects into the PostHog data warehouse, so you can analyze SEO health and keyword performance alongside your product data.
+The Semrush connector syncs Site Audit, organic search, and paid search data from your Semrush projects into the PostHog data warehouse, so you can analyze SEO health and keyword performance alongside your product data.
 
 ## Prerequisites
 
@@ -33,9 +33,9 @@ When linking Semrush, you'll need:
 - **API key (v3)** – find it under [API keys](https://www.semrush.com/accounts/api-keys/active) in your Semrush profile.
 - **Project ID** – the numeric project ID from your Semrush project URL. For example, if your project URL is `https://www.semrush.com/projects/123456/site-audit/`, the project ID is `123456`.
 
-Two optional settings let you customize organic search reports:
+Two optional settings let you customize domain search reports:
 
-- **Domain** (optional) – the domain for organic search reports. Defaults to your Semrush project URL if not set.
+- **Domain** (optional) – the domain for domain search reports. Defaults to your Semrush project URL if not set.
 - **Regional database** (optional) – the Semrush regional database code (e.g. `us`, `uk`, `de`). Defaults to `us`.
 
 ## API units
@@ -46,7 +46,7 @@ Semrush syncs consume your account's API units:
 - **10,000 units** per audit snapshot for the `site_audit_history` table (incremental syncs skip already-loaded snapshots)
 - **100 units** for connection validation
 - Retries (up to 3 attempts) can consume additional units
-- Domain organic reports cost API units per returned row, and each sync reads up to 10,000 rows
+- Domain search reports cost API units per returned row (10 units for organic keywords and pages, 20 units for paid keywords, 40 units for organic competitors), and each sync reads up to 10,000 rows
 
 ## Sync modes
 
@@ -55,6 +55,8 @@ Semrush syncs consume your account's API units:
 The `site_audit_history` table supports incremental syncing based on the audit completion date. Each sync fetches only snapshots completed since the previous sync, which saves API units on projects with many historical audits.
 
 All other Semrush tables use full refresh syncing. The Semrush API doesn't expose pagination or server-side time filters for these tables, so each sync re-downloads all data.
+
+The `domain_paid_keywords` and `domain_organic_pages` tables are disabled by default for new sources because Semrush bills per returned row. Enable them in the source settings after reviewing the API unit cost.
 
 ## Configuration
 
