@@ -35,19 +35,9 @@ const formatToc = (headings = []) => {
 export default function Plain({ data }) {
     const { pageData } = data
     const { body, excerpt, headings } = pageData
-    const {
-        title,
-        featuredImage,
-        showTitle,
-        width = 'sm',
-        noindex,
-        images,
-        isInFrame,
-        seo,
-        showToc,
-    } = pageData?.frontmatter
+    const { title, featuredImage, showTitle, width = 'sm', noindex, images, isInFrame, seo } = pageData?.frontmatter
     // Opt-in through frontmatter, so other plain pages render exactly as before.
-    const tableOfContents = showToc ? formatToc(headings) : undefined
+    const tableOfContents = pageData?.frontmatter?.showToc ? formatToc(headings) : undefined
     const components = {
         pre: MdxCodeBlock,
         Hero,

@@ -16,7 +16,7 @@ import {
     generateMcpMd,
     generateScaleMd,
 } from './rawMarkdownUtils'
-import { MARKDOWN_CONTENT_PATHS, MARKDOWN_SINGLE_PAGES } from '../src/constants'
+import { MARKDOWN_CONTENT_PATHS } from '../src/constants'
 import { pocketGuideDestination } from '../src/constants/pocketGuides'
 import { SdkReferenceData } from '../src/templates/sdk/SdkReference.js'
 import { syncStandardSiteDocuments } from './standardSite'
@@ -121,10 +121,7 @@ const generateMarkdownArtifacts = async (graphql: any) => {
     // Generate markdown files for llms.txt file and LLM ingestion (after pages are built)
     // Convert HTML files to markdown using turndown
     // Build regex from MARKDOWN_CONTENT_PATHS constant (e.g., "/^/(docs|handbook)/")
-    // Single pages such as /faq are matched exactly, since they have no segment after the name.
-    const markdownPathsRegex = `/^/(${MARKDOWN_CONTENT_PATHS.map((p) => p.replace('/', '')).join(
-        '|'
-    )})/|^(${MARKDOWN_SINGLE_PAGES.join('|')})$/`
+    const markdownPathsRegex = `/^/(${MARKDOWN_CONTENT_PATHS.map((p) => p.replace('/', '')).join('|')})/`
     const docsQuery = (await graphql(`
         query {
             allMdx(filter: { fields: { slug: { regex: "${markdownPathsRegex}" } } }) {

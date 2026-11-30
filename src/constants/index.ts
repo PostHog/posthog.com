@@ -20,10 +20,9 @@ export const MARKDOWN_CONTENT_PATHS = [
 // `/changelog` and `/pricing` are the exceptions: generateChangelogMd and generatePricingMd
 // write those two by hand.
 //
-// Some entries are a single page, not a section. onPostBuild adds these to the scrape, so they
-// get a `.md` the same way pages inside a section do.
-export const MARKDOWN_SINGLE_PAGES: readonly string[] = ['/faq']
-const SECTION_ROOTS_WITH_MARKDOWN: readonly string[] = ['/changelog', '/pricing', ...MARKDOWN_SINGLE_PAGES]
+// `/faq` is a single MDX page, not a section. Gatsby reads the last `/` of the scrape regex as its
+// delimiter, so the regex matches the `/faq` slug itself and the page gets a scraped `.md`.
+const SECTION_ROOTS_WITH_MARKDOWN: readonly string[] = ['/changelog', '/pricing', '/faq']
 
 export const isMarkdownContentPath = (path: string): boolean => {
     const normalized = path.replace(/\/$/, '')
