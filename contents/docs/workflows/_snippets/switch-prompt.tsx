@@ -11,19 +11,17 @@ export function CopyPrompt({ prompt, skill }: { prompt: string; skill?: string }
     const [copied, setCopied] = useState(false)
     return (
         <div className="not-prose my-3 rounded border border-primary">
-            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-t border-b border-primary bg-accent px-3 py-1.5 text-sm">
-                <IconSparkles className="size-4 text-secondary" />
+            <div className="flex items-center gap-1.5 whitespace-nowrap rounded-t border-b border-primary bg-accent px-3 py-1.5 text-sm">
+                <IconSparkles className="size-4 shrink-0 text-secondary" />
                 <span className="font-semibold">Ask your agent</span>
-                <span className="text-secondary">
+                <span className="hidden text-secondary @md:inline">
                     with the <Link to="/docs/workflows/mcp">PostHog MCP</Link>
                 </span>
                 {skill && (
-                    <span className="text-secondary @md:ml-auto">
-                        Uses the{' '}
-                        <Link to="/docs/workflows/skills" className="font-code">
+                    <span className="ml-auto min-w-0 truncate font-code text-xs text-secondary">
+                        <Link to="/docs/workflows/skills" title={`Uses the ${skill} skill`}>
                             {skill}
-                        </Link>{' '}
-                        skill
+                        </Link>
                     </span>
                 )}
             </div>

@@ -129,8 +129,8 @@ The import doesn't bring over SendGrid automations. Rebuild each one with the im
 
 - **Global unsubscribes:** SendGrid stops transactional email to these people. PostHog doesn't, so receipts and password resets still reach them.
 
-- **Images:** the import keeps each image's address. An image that SendGrid hosts stops loading once you close your SendGrid account, so copy it into PostHog first. Ask your agent:
+- **Images:** the import keeps each image's address. An image that SendGrid hosts stops loading once you close your SendGrid account, so copy it into PostHog first.
 
-  <CopyPrompt prompt="Copy the images that SendGrid hosts in our imported templates into PostHog, and point the templates at the copies." skill="migrating-from-email-providers" />
+<CopyPrompt prompt="Copy the images that SendGrid hosts in our imported templates into PostHog, and point the templates at the copies." skill="migrating-from-email-providers" />
 
 See [switch over safely](/docs/workflows/migrate#switch-over-safely) for the full checklist.
