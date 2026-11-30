@@ -49,6 +49,15 @@ No. Your **whole team** can use [PostHog](/pricing).
 Yes.
 
 </FaqQuestion>
+<FaqQuestion question="How do I install it?">
+
+Run this:
+
+\`\`\`bash
+npx -y @posthog/wizard@latest
+\`\`\`
+
+</FaqQuestion>
 </FaqGroup>
 
 ## Company
@@ -56,6 +65,7 @@ Yes.
     assert.deepEqual(parseFaqEntries(mdx), [
         { question: 'Does PostHog charge per seat?', answer: 'No. Your whole team can use PostHog.' },
         { question: 'Is there a startup program?', answer: 'Yes.' },
+        { question: 'How do I install it?', answer: 'Run this: npx -y @posthog/wizard@latest' },
     ])
 })
 

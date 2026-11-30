@@ -96,6 +96,48 @@ No. You can [sign up](/signup), install the snippet, and capture your first even
 Or let the [AI wizard](/docs/ai-engineering/ai-wizard) do it for you. One command authenticates your account, installs the right SDKs, scans your codebase, and configures everything.
 
 </FaqQuestion>
+<FaqQuestion question="How do I sign up for PostHog?">
+
+[Sign up](/signup) with your email. It's free, and you don't need a credit card. When you sign up, you choose where your data is stored: PostHog Cloud US or [PostHog Cloud EU](/blog/posthog-cloud-eu).
+
+You can also start from your terminal. The [AI wizard](/docs/ai-engineering/ai-wizard) opens your browser to log in, or to create an account if you don't have one yet.
+
+</FaqQuestion>
+<FaqQuestion question="How do I install PostHog?">
+
+The fastest way is the [AI wizard](/docs/ai-engineering/ai-wizard). Run this in your project folder:
+
+```bash
+npx -y @posthog/wizard@latest
+```
+
+The wizard:
+
+1. Logs you in to PostHog, or helps you create an account
+2. Installs the right [SDKs](/docs/libraries) for your framework
+3. Scans your codebase and adds custom events for your real product flows
+4. Adds your project credentials to your `.env` file
+5. Sets up PostHog on the client side and the server side
+6. Creates your first insights and dashboards
+7. Optionally adds the [PostHog MCP server](/mcp) to your AI agent
+
+The wizard also has commands for individual products, like `npx @posthog/wizard error-tracking` or `npx @posthog/wizard feature-flags`. See the [full list of wizard commands](/docs/ai-engineering/ai-wizard#commands).
+
+If you'd rather do it yourself, follow the [install guide](/docs/getting-started/install) for your platform. For a website, paste the [HTML snippet](/docs/libraries/js) inside your `<head>` tags. Then see [what to do next](/docs/getting-started/next-steps).
+
+</FaqQuestion>
+<FaqQuestion question="How do I install PostHog with an AI agent?">
+
+There are a few ways to set up PostHog with Claude Code, Cursor, Codex, or another coding agent:
+
+- **Ask your agent to run the wizard.** Tell it to run `npx -y @posthog/wizard@latest` in your project.
+- **Use the MCP.** If your agent is connected to the [PostHog MCP server](/docs/model-context-protocol), ask it to install PostHog in your GitHub repository. The wizard runs in the cloud and opens a pull request for you to review, so you don't need a terminal. To connect the MCP, run `npx @posthog/wizard mcp add`.
+- **Give your agent the CLI.** Run `npx -y @posthog/wizard@latest cli add`. This installs the [PostHog CLI](/docs/cli) and adds instructions for it to `AGENTS.md`, `CLAUDE.md`, or whichever file your agent reads. Your agent can then use PostHog from the terminal and find [skills](/docs/skills) for common PostHog tasks.
+- **Point your agent at the docs.** Every docs page has a Markdown version at the same URL with `.md` on the end, and [llms.txt](/llms.txt) lists them all. See [Markdown and llms.txt](/docs/ai-engineering/markdown-llms-txt).
+
+Once PostHog is capturing events, run `npx @posthog/wizard self-driving` to turn on [self-driving](/docs/self-driving/setup).
+
+</FaqQuestion>
 <FaqQuestion question="Does PostHog work with my stack?">
 
 Yes. PostHog works across web, backend, and mobile, in a wide range of languages and frameworks. You can use it through:

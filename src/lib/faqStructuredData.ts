@@ -11,6 +11,8 @@ export type FaqEntry = { question: string; answer: string }
 
 const toPlainText = (markdown: string): string =>
     markdown
+        // Code fences keep their code, without the fence or its language name.
+        .replace(/```[a-z]*\n?/g, '')
         // Inline code keeps its text. Angle brackets go, so `<head>` is not read as a tag below.
         .replace(/`([^`]*)`/g, (_, code: string) => code.replace(/[<>]/g, ''))
         // JSX/HTML tags, keeping any text between them.
