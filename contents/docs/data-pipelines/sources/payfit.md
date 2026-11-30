@@ -25,7 +25,7 @@ Credentials that can read the data you want to sync. PostHog only reads data, so
 
 Enter your PayFit API key to pull your HR and payroll data.
 
-You can create an API key from the **API access** tab on the [integrations page](https://app.payfit.com/integrations/hub/api) of your PayFit admin account. Grant it the `collaborators:read`, `contracts:read`, `time:read`, `contracts:payslips:read`, `accounting:read`, `collaborators:meal-vouchers:read`, and `health-insurance:read` scopes so every table can sync. The `meal_vouchers` table needs `collaborators:meal-vouchers:read`. The `health_insurance_contracts` and `provident_fund_contracts` tables need `health-insurance:read`.
+You can create an API key from the **API access** tab on the [integrations page](https://app.payfit.com/integrations/hub/api) of your PayFit admin account. Grant it the `collaborators:read`, `contracts:read`, `time:read`, `contracts:payslips:read`, `accounting:read`, `collaborators:meal-vouchers:read`, and `health-insurance:read` scopes so every table can sync. The `accounting_entries` table needs `accounting:read`. The `meal_vouchers` table needs `collaborators:meal-vouchers:read`. The `health_insurance_contracts` and `provident_fund_contracts` tables need `health-insurance:read`.
 
 The `accounting_entries`, `contracts_worked_time`, `meal_vouchers`, `health_insurance_contracts`, and `provident_fund_contracts` tables are only available for companies in France.
 
