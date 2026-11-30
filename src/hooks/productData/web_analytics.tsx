@@ -339,7 +339,7 @@ export const webAnalytics = {
             {
                 name: 'GA4',
                 key: 'ga4',
-                link: '/blog/posthog-vs-ga4',
+                link: '/compare/posthog-vs-ga4',
             },
             {
                 name: 'Matomo',
