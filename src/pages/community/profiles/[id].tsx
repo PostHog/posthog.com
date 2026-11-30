@@ -53,6 +53,9 @@ import { IconDiscord, IconNoEntry, IconStrapi } from 'components/OSIcons'
 import Points from 'components/Points'
 import ConnectedAccounts from 'components/Squeak/components/ConnectedAccounts'
 import { useWindow } from '../../../context/Window'
+import StoryThread from 'components/PostHogStories/StoryThread'
+import usePostHogStories from 'components/PostHogStories/usePostHogStories'
+import { STORIES_PATH } from '../../../data/posthogStories'
 
 dayjs.extend(relativeTime)
 
@@ -1129,6 +1132,7 @@ const ProfileTabs = ({ profile, firstName, id, isEditing, values, errors, setFie
             setHasPosts(true)
         }
     }, [posts])
+    const stories = usePostHogStories({ squeakId: id })
 
     const tabs = [
         {
@@ -1207,6 +1211,30 @@ const ProfileTabs = ({ profile, firstName, id, isEditing, values, errors, setFie
                               </div>
                               <PostsTable {...posts} />
                           </>
+                      ),
+                  },
+              ]
+            : []),
+        ...(stories.length > 0
+            ? [
+                  {
+                      value: 'stories',
+                      label: 'Stories',
+                      content: (
+                          <div className="flex flex-col gap-4">
+                              {stories.map((story) => (
+                                  <StoryThread key={story.slug} story={story} defaultOpen />
+                              ))}
+                              <p className="m-0 text-sm">
+                                  <Link
+                                      className="font-semibold underline"
+                                      to={STORIES_PATH}
+                                      state={{ newWindow: true }}
+                                  >
+                                      Read how other PostHog people work with AI agents
+                                  </Link>
+                              </p>
+                          </div>
                       ),
                   },
               ]
