@@ -255,6 +255,11 @@ We'll email you before your organization moves. PostHog won't stop writing flag 
 
 After the move, queries on flag calls return at most the last 90 days.
 
+Two results change because of the 90-day limit:
+
+- **First-occurrence math.** "First-ever occurrence" and "First occurrence matching filters" on `$feature_flag_called` find a user's first flag call in the last 90 days, not their first ever. A user whose first call is older than that counts as new again. This applies to trends, funnel steps, retention, and the cohort criterion "Completed an event for the first time".
+- **Compare to previous period.** When the current and previous periods together cover more than 90 days, the previous period has no flag calls from before the limit. It reads lower than it was.
+
 ### What stops showing new flag calls after the move
 
 - [Batch exports](/docs/data-pipelines/batch-exports) of the `events` table
