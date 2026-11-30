@@ -18,48 +18,62 @@ Quick answers to the questions people ask most about PostHog. Can't find yours? 
 <FaqGroup>
 <FaqQuestion question="What is PostHog?">
 
-PostHog is your product's context layer. It ingests and stores your analytics, errors, replays, logs, and business data, so you and your agents can query it and make changes.
+PostHog is your product's context layer. With a full suite of developer tools – [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [surveys](/surveys), and more – PostHog ingests and stores all the data agents need to diagnose problems, uncover opportunities, and ship fixes.
 
-It comes with a full suite of products – [product analytics](/product-analytics), [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [surveys](/surveys), [AI observability](/ai-observability), and more. A [data warehouse](/warehouse) and [CDP](/data-pipelines) tie it all together into one context warehouse that agents can read across.
+A [data warehouse](/warehouse) and [data pipelines](/data-pipelines) tie it all together, unifying that context into one source agents can read across. You can steer it all from [Slack](/slack), [the web app](/ai), the [CLI](/docs/cli), or your own editor via [the MCP](/mcp).
 
-You can use it from [the web app](/ai), [Slack](/slack), your own editor or agent via [the MCP](/mcp), or your terminal with the [CLI](/docs/cli). PostHog is free to start with a [generous free tier](/pricing), and engineers can capture their first event in under five minutes.
+PostHog is free to start with a [generous free tier](/pricing) and fully self-serve. Engineers can sign up and capture their first event in under five minutes.
 
 </FaqQuestion>
 <FaqQuestion question="What does PostHog do?">
 
-PostHog helps you do four things, and each one builds on the last:
+PostHog ingests and stores your analytics, errors, replays, and business data, so you and your agents can query it and act on it. That helps developers understand how people use their product, figure out ways to improve it, and ship fixes and features faster – increasingly without being asked. It does this through tools like:
 
-1. **Get data in.** PostHog ingests and stores your data, from its own products or from third-party sources like Stripe, Postgres, and HubSpot.
-2. **Query the data with your agent.** Ask [PostHog AI](/docs/posthog-ai), or use the [PostHog MCP](/mcp) to run queries from your own agent.
-3. **Give the data to your agent to act on.** Through the MCP, your agents can find issues and propose or take action.
-4. **Let PostHog self-drive.** Use PostHog to ship changes, measure their effect, and repeat.
+- Anonymous and identified [event capture](/docs/data/events), with both [autocapture](/docs/product-analytics/autocapture) and custom events
+- [Frontend, backend, and mobile SDKs](/docs/libraries)
+- An API for capture, flags, creating and managing metadata, and querying your data
+- [Product analytics](/docs/product-analytics) with trends, funnels, retention, [SQL](/docs/data-warehouse/sql), and more
+- A simplified [web analytics](/docs/web-analytics) dashboard with session duration, bounce rates, web vitals, and channel analysis
+- [Session replays](/docs/session-replay) with an event timeline, console and performance capture, and mobile recording
+- [Heatmaps](/docs/toolbar/heatmaps), clickmaps, and scrollmaps
+- [Feature flags](/docs/feature-flags) with multivariant options, percentage and targeted rollouts, and local evaluation
+- [Experiments](/docs/experiments) with multivariate testing
+- [Surveys](/docs/surveys) with both no-code and API options
+- [Error tracking](/docs/error-tracking) to capture and debug exceptions with full stack traces and session context
+- [Logs](/docs/logs) to ingest, search, and analyze log data alongside your product data
+- [Workflows](/docs/workflows) to automate actions based on events, like sending messages to your users
+- [AI observability](/docs/ai-observability) to monitor, debug, and optimize AI features with trace inspection and cost tracking
+- [Self-driving mode](/docs/self-driving) to turn signals in your product data (errors, rage clicks, failed queries, and more) into researched reports and pull requests you review and merge
+- A [data warehouse](/docs/data-warehouse) that puts your business data from Stripe, Postgres, HubSpot, and more next to your product data, so you can query both in one SQL query
+- [Data pipelines](/docs/data-pipelines) to bring data in from other tools, transform it as it arrives, and send it out in realtime or as [batch exports](/docs/data-pipelines/batch-exports)
+- A [semantic layer](/docs/semantic-layer) of approved metric definitions, so every person and agent gets the same number
+- Actions, cohorts, and groups to combine events and users for analysis
 
-Start wherever fits. Each part works on its own, so you can use PostHog only for analytics, or pass its reports to your own agents.
+You can work with all of it through four apps: the [web app](/ai), the [Slack app](/slack) (mention @PostHog in any channel), [the MCP](/mcp), which brings PostHog into Claude Code, Cursor, or whatever agent you already use, and the [CLI](/docs/cli) for your terminal, scripts, and CI.
 
-The products behind this include [product analytics](/docs/product-analytics), [web analytics](/docs/web-analytics), [session replay](/docs/session-replay), [heatmaps](/docs/toolbar/heatmaps), [feature flags](/docs/feature-flags), [experiments](/docs/experiments), [surveys](/docs/surveys), [error tracking](/docs/error-tracking), [logs](/docs/logs), [AI observability](/docs/ai-observability), [workflows](/docs/workflows), a [data warehouse](/docs/data-warehouse), and [batch exports](/docs/data-pipelines/batch-exports).
-
-</FaqQuestion>
-<FaqQuestion question="What does context layer mean?">
-
-Your product's context is everything that explains what's happening in it: events, session recordings, errors, logs, and business data like revenue and CRM records.
-
-PostHog's context layer collects all of it in one [context warehouse](/blog/what-is-a-context-warehouse) – a data warehouse wired directly into the products and agents that act on it. Your agents don't have to stitch data together from five tools to understand a problem. They read it in one place, with the same IDs and the same history.
+TL;DR: it's your product's context layer, with everything you and your agents need to act on it.
 
 </FaqQuestion>
 <FaqQuestion question="What is a self-driving product?">
 
 A self-driving product can prompt itself. Instead of an engineer spotting a problem on a dashboard, filing a ticket, and writing a fix days later, the product's own data kicks off the work.
 
-It runs on a loop: [signals](/docs/self-driving/signals) from your product data get grouped into reports, a background agent researches the problem and writes the code, and a pull request lands in your inbox. You review and merge – nothing ships on autopilot. Once a change ships, PostHog measures whether the metric moved, and the result feeds back in as a new signal.
+It runs on a loop: signals from your product data get grouped into reports, a background agent researches the problem and writes the code, and a pull request lands in your inbox. You review and merge – nothing ships on autopilot.
 
-Self-driving handles the maintenance work (bug fixes, broken flows, paper cuts, conversion tweaks) so you can spend your time on the creative work only you can do. It works because the signals live in your product data – a general-purpose coding agent has your code, but not your context.
+Once a change ships, PostHog measures whether the metric actually moved, and the result feeds back in as a new signal. That feedback is what makes it a loop rather than a one-shot – each pass works from better data than the last.
+
+The "self" in self-driving isn't autonomy from the engineer. It's autonomy from user instruction as the starting point. Self-driving handles the maintenance work (bug fixes, broken flows, paper cuts, conversion tweaks) so you can spend your time on the creative work only you can do.
+
+This works because the signals that drive the loop live in your product data, and that's exactly what PostHog has. A general-purpose coding agent has your code, but not your context.
+
+You don't have to run the whole loop. You can use PostHog as the context layer for your product and hand its reports to your own agents.
 
 See the [self-driving docs](/docs/self-driving) for how it works under the hood.
 
 </FaqQuestion>
 <FaqQuestion question="Who is PostHog for?">
 
-PostHog is built for the people who build products – especially engineers and founders on software teams that work AI-first. That covers one-person startups and companies with thousands of employees.
+PostHog is built for the people who build products – especially engineers and founders on ambitious software teams, from day one to thousands of employees. If you want to understand your users and ship what they need, without stitching together a dozen tools, it's for you.
 
 It's especially popular with startups. It's one of the most-used products among Y Combinator companies, and early-stage startups can get $50,000 in credits through our [startup program](/startups).
 
@@ -80,8 +94,8 @@ PostHog is free to start, with no credit card required. Every product has a free
 - **Error tracking**: 100,000 exceptions/month
 - **AI observability**: 100,000 events/month
 - **Logs**: 10 GB/month
-- **Data warehouse sources**: 1 million synced rows/month
-- **Destinations**: 10,000 trigger events/month
+- **Data warehouse**: 1 million synced rows/month
+- **Data pipelines**: 10,000 events to realtime destinations and 1 million batch export rows/month
 - **Workflows**: 10,000 emails/month
 - **PostHog AI**: 500 credits/month
 - **Replay vision**: 2,500 credits/month
@@ -145,12 +159,16 @@ Find out more on [the pricing page](/pricing) or [get in touch](/talk-to-a-human
 <FaqGroup>
 <FaqQuestion question="How is PostHog different from other tools?">
 
-- **One context layer** – Analytics, replays, errors, logs, and business data live in one place, with the same users and the same history. You and your agents work from the full picture, instead of stitching together a separate tool for each job.
-- **Built for engineers and their agents** – SDKs in every major language, an API, SQL access to raw data, the [MCP](/mcp), and the [CLI](/docs/cli). Engineers can self-serve without waiting on an analytics team – and so can their agents.
-- **Self-driving** – Other tools stop at a dashboard. PostHog can close the loop: it finds problems in your product data, ships fixes as pull requests, and measures whether they worked.
-- **Open source** – PostHog's core is open source, so you can see how it works and contribute.
-- **Privacy-conscious** – EU hosting for data residency, and a fully cookieless tracking mode.
+PostHog stands apart in several ways:
+
+- **Your product's context layer** – Instead of stitching together separate tools for analytics, session replay, feature flags, and experimentation, PostHog keeps all of that data in one place, next to your business data. This means shared context, no integration headaches, and lower total cost – for you and your agents.
+- **Self-driving** – Other tools stop at showing you a dashboard. PostHog closes the loop: it uses your product data to find problems, ship fixes as pull requests, and measure whether they worked. No other platform runs this loop end to end because no other platform holds all the context agents need like PostHog does.
+- **Built for AI engineers** – PostHog is designed with developers in mind. It offers SDKs in every major language, a powerful API, SQL access to raw data, and transparent documentation. Engineers can self-serve without waiting on analytics teams – and so can their agents, via the MCP.
+- **Open source** – PostHog's core is open source with thousands of GitHub stars. This means transparency into how the product works, the ability to contribute, and community-driven development.
+- **Privacy-conscious** – PostHog offers EU-based hosting for organizations with data residency requirements. It supports a fully cookieless tracking mode, so you can capture analytics without a cookie consent banner. Even in standard mode, PostHog doesn't rely on third-party cookies.
 - **Transparent pricing** – No hidden fees, no sales calls required, no per-seat charges. Pricing is public and usage-based.
+
+See our [comparisons](/compare) for the details, tool by tool.
 
 </FaqQuestion>
 <FaqQuestion question="How does PostHog compare to Mixpanel, Amplitude, or Google Analytics?">
@@ -262,7 +280,7 @@ How you collect and use data is still up to you. See our [GDPR guide](/docs/priv
 </FaqQuestion>
 <FaqQuestion question="Where is my data stored?">
 
-You choose when you sign up: PostHog Cloud US or PostHog Cloud EU, which is hosted in Frankfurt. Your data stays in the region you pick. See [controlling data storage](/docs/privacy/data-storage) for retention, deletion, and access controls.
+You choose when you sign up: PostHog Cloud US or PostHog Cloud EU, which is hosted in Frankfurt. Your data is stored in the region you pick. See [controlling data storage](/docs/privacy/data-storage) for retention, deletion, and access controls.
 
 </FaqQuestion>
 <FaqQuestion question="Is PostHog HIPAA compliant?">

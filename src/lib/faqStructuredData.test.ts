@@ -66,7 +66,9 @@ test('returns no structured data when there are no questions', () => {
 test('every question on /faq has an answer in the structured data', () => {
     const mdx = fs.readFileSync(new URL('../../contents/faq.mdx', import.meta.url), 'utf8')
     const questions = mdx.split('\n').filter((line) => /^<FaqQuestion question="/.test(line) || line.startsWith('### '))
-    const data = buildFaqStructuredData(mdx) as { mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }> }
+    const data = buildFaqStructuredData(mdx) as {
+        mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>
+    }
 
     assert.equal(data.mainEntity.length, questions.length)
     for (const entity of data.mainEntity) {

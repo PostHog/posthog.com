@@ -37,8 +37,18 @@ const formatToc = (headings = []) => {
 export default function Plain({ data }) {
     const { pageData } = data
     const { body, excerpt, headings, rawBody } = pageData
-    const { title, featuredImage, showTitle, width = 'sm', noindex, images, isInFrame, seo, showToc, faqSchema } =
-        pageData?.frontmatter
+    const {
+        title,
+        featuredImage,
+        showTitle,
+        width = 'sm',
+        noindex,
+        images,
+        isInFrame,
+        seo,
+        showToc,
+        faqSchema,
+    } = pageData?.frontmatter
     // Both are opt-in through frontmatter, so other plain pages render exactly as before.
     const tableOfContents = showToc ? formatToc(headings) : undefined
     const structuredData = faqSchema ? buildFaqStructuredData(rawBody || '') : undefined
