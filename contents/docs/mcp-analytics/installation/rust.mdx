@@ -6,14 +6,6 @@ showStepsToc: true
 
 import { Steps, Step } from 'components/Docs/Steps'
 
-<CalloutBox icon="IconFlask" title="The Rust SDK is experimental and unsupported" type="caution">
-
-`posthog::mcp` is **experimental and not officially supported**. Its API, its options, and the `$mcp_*` events it captures may change in any `posthog` release.
-
-Try it, and report bugs or send patches to [posthog-rs](https://github.com/PostHog/posthog-rs/issues). Don't build production reporting on it yet.
-
-</CalloutBox>
-
 `posthog::mcp` ships inside the [`posthog`](/docs/libraries/rust) crate, behind the `mcp` feature. It instruments servers built on [`rmcp`](https://github.com/modelcontextprotocol/rust-sdk), the official Rust MCP SDK, over stdio and Streamable HTTP. It serves both the `2025-11-25` and `2026-07-28` protocol revisions.
 
 You need Rust 1.88+, `rmcp` 3.7 or later, `posthog` 1.0 or later, and a PostHog [project token](/docs/feature-flags/installation#where-to-find-your-project-api-key). Dispatching MCP requests without an `rmcp` server? See [Custom dispatchers](#custom-dispatchers).
@@ -280,5 +272,6 @@ The manual API never answers `get_more_tools`. Only `instrument` does.
 The Rust SDK doesn't yet have:
 
 - Resource and prompt events
+- Argument names (`$mcp_input_keys`)
 - Task handling
 - `$identify` or a custom-event handle. Call `capture` on your `posthog` client instead
