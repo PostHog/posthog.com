@@ -12,6 +12,7 @@ import { POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
 import PlaygroundPreview from './PlaygroundPreview'
 import PromptLibrary from './PromptLibrary'
 import VideoLibrary from '../LearnTV/VideoLibrary'
+import learnTv from '../LearnTV/art/learn-tv-crt.svg'
 
 export type LearnHomeSection = 'pocket-guides' | 'videos' | 'prompts' | 'playground'
 
@@ -23,7 +24,7 @@ const SECTIONS: Record<LearnHomeSection, { title: string; description: string }>
     },
     videos: {
         title: 'Videos – Learn – PostHog',
-        description: 'Short lessons about PostHog products. For your viewing pleasure.',
+        description: 'Short videos, one concept each. Grab a tape and press play. Be kind, rewind.',
     },
     prompts: {
         title: 'Prompts for your agent – Learn – PostHog',
@@ -76,7 +77,7 @@ function LearnLogo(): JSX.Element {
     )
 }
 
-function Hero(): JSX.Element {
+function Hero({ tv = false }: { tv?: boolean }): JSX.Element {
     return (
         <section className="@container mb-8 flex gap-8 rounded-md border border-primary bg-white p-6 dark:bg-dark @xl:p-8">
             <div className="min-w-0 max-w-xl flex-1">
@@ -105,6 +106,8 @@ function Hero(): JSX.Element {
                     </div>
                 </div>
             </div>
+            {/* The Learn TV from the Hoglitos art in Figma. Only the Videos section shows it. */}
+            {tv && <img src={learnTv} alt="" className="ml-auto hidden w-56 shrink-0 self-end @xl:block @3xl:w-64" />}
         </section>
     )
 }
@@ -164,7 +167,7 @@ export default function LearnHome({ section }: { section: LearnHomeSection }): J
                 leftSidebar={<TreeMenu items={NAV_ITEMS} appearance="sidebar" />}
             >
                 <div className="@container not-prose">
-                    <Hero />
+                    <Hero tv={section === 'videos'} />
                     {section === 'pocket-guides' && <PocketGuideCollection />}
                     {section === 'videos' && <VideoLibrary />}
                     {section === 'prompts' && <PromptLibrary />}
