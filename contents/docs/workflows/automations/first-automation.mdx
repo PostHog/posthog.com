@@ -4,7 +4,11 @@ sidebar: Docs
 showTitle: true
 ---
 
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
 You build an onboarding automation that welcomes new signups, waits for their first upload, and nudges the people who don't upload.
+
+<CopyPrompt prompt="Build an onboarding automation that welcomes new signups, waits 2 days for them to use our product, and nudges anyone who doesn't." skill="building-workflows" />
 
 ## Before you start
 
@@ -13,9 +17,14 @@ You build an onboarding automation that welcomes new signups, waits for their fi
 
 ## 1. Create the automation
 
-Open [Workflows](https://app.posthog.com/workflows), and click **New workflow**. Click **Blank workflow**.
+Go to [**Workflows**](https://app.posthog.com/workflows), and click **New workflow**. Click **Blank workflow**. It starts with a trigger and an exit.
 
-<!-- shot: first-automation-new: The "Create a workflow" window with Blank workflow and the templates -->
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_new_light_c8ce048323.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_new_dark_0a90b63d7c.png"
+  alt="The Create a workflow window with Blank workflow and the templates"
+  classes="rounded"
+/>
 
 ## 2. Pick the trigger
 
@@ -23,7 +32,12 @@ Click the **Trigger** step. Click **Add trigger event**, then change the event t
 
 Under **Frequency**, pick **One time per period**, then change the period to **ever**. Each person goes through the automation only once.
 
-<!-- shot: first-automation-trigger: The trigger step with the signed_up event and a frequency of one time ever -->
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_trigger_light_47a61c3e1b.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_trigger_dark_d6c362f4e1.png"
+  alt="The trigger step with the signed_up event and a frequency of one time ever"
+  classes="rounded"
+/>
 
 ## 3. Set the goal
 
@@ -31,13 +45,23 @@ Scroll down to **Conversion goal**. Under **Detect conversion from events**, cli
 
 Under **Exit condition**, pick **Exit when conversion goal is met**. People leave the automation when they upload a file.
 
-<!-- shot: first-automation-goal: The conversion goal with uploaded_file, and the exit condition set to exit when the goal is met -->
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_goal_light_9efa65cea0.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_goal_dark_177d5b6fdc.png"
+  alt="The conversion goal with uploaded_file, and the exit condition set to exit when the goal is met"
+  classes="rounded"
+/>
 
 ## 4. Add the welcome email
 
 Click **+** below the trigger. In the step list, click **Email**.
 
-<!-- shot: first-automation-add-step: The step list open below the trigger, with Email at the top -->
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_add_step_light_ad41505254.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_add_step_dark_963e283847.png"
+  alt="The step list open below the trigger, with Email at the top"
+  classes="rounded"
+/>
 
 ## 5. Write the welcome email
 
@@ -45,7 +69,12 @@ In the email step, pick a sender in **From**, and type a **Subject**. Click **St
 
 Write the email. Type `/` to add a block, such as a **Button**. Click **Done**.
 
-<!-- shot: first-automation-email: The email editor with a welcome email and a button -->
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_email_light_6b84dcd733.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_email_dark_1548ea7f9c.png"
+  alt="The email editor with a welcome email and a button"
+  classes="rounded"
+/>
 
 ## 6. Wait for the first upload
 
@@ -53,11 +82,16 @@ Click **+** below the welcome email, and click **Wait until**. Under **Events to
 
 The step now has two paths: **Event received** for people who upload, and **No match within 2d** for people who don't.
 
-<!-- shot: first-automation-wait-until: The Wait until step with uploaded_file and a max time of 2 days, and its two paths on the canvas -->
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_wait_until_light_46cabf3728.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_wait_until_dark_b9820e6078.png"
+  alt="The Wait until step with uploaded_file and a max time of 2 days, and its two paths on the canvas"
+  classes="rounded"
+/>
 
 ## 7. Save the automation
 
-Click **Create as draft**. PostHog saves the automation, but it doesn't send anything yet.
+Click **Create as draft**. PostHog saves the automation, but it doesn't send anything yet. From now on, it saves your changes as you go.
 
 ## 8. Nudge the people who didn't upload
 
@@ -65,19 +99,34 @@ Click **+** on the **No match within 2d** path, and click **Email**. Type a subj
 
 Leave the **Event received** path empty, so it goes to the exit.
 
-<!-- shot: first-automation-nudge: The nudge email on the No match within 2d path, with its preview in the panel -->
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_nudge_light_a39ccb7811.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_nudge_dark_d1e90858ae.png"
+  alt="The nudge email on the No match within 2d path, with its preview in the panel"
+  classes="rounded"
+/>
 
 ## 9. Test it
 
 Click the welcome email step, and open the **Test** tab. Pick a person, and leave **Make real HTTP requests** off. Click **Run test**. PostHog shows what the step does, and sends nothing.
 
-<!-- shot: first-automation-test: The Test tab with a successful test of the welcome email -->
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_test_light_9f021581ff.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_test_dark_f7f60200f3.png"
+  alt="The Test tab with a successful test of the welcome email"
+  classes="rounded"
+/>
 
 ## 10. Turn it on
 
 Click **Enable**. The automation is now live, and everyone who signs up goes through it.
 
-<!-- shot: first-automation-enable: The live automation on the canvas, from the trigger to the exit -->
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_enable_light_dc9d8deb36.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_enable_dark_ffb9e66909.png"
+  alt="The live automation on the canvas, from the trigger to the exit"
+  classes="rounded"
+/>
 
 ## Next
 
