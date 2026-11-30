@@ -24,9 +24,9 @@ You need a Shipmail account and an API key. Grant the key the read scopes for th
 - `domains:read` for domains
 - `suppressions:read` for suppressions
 - `threads:read` and `mailboxes:read` for threads
+- `messages:read` and `mailboxes:read` for inbox threads
 - `newsletters:read` for newsletters
 - `audiences:read` for audiences and audience subscribers
-- `messages:read` and `mailboxes:read` for inbox threads
 - `members:read` for organization members
 
 ## Adding a data source
@@ -43,6 +43,8 @@ The `messages` table supports incremental syncs using `updated_at`. Incremental 
 
 The `mailboxes`, `domains`, `suppressions`, `threads`, `inbox_threads`, `newsletters`, `audiences`, `audience_subscribers`, and `members` tables use full refresh because their API endpoints don't support filtering by update time.
 
+The `inbox_threads` table is partitioned by `first_message_at`. A thread that gets a new message during a sync can move to a later page of results. PostHog keeps the first copy of that thread. The fields on that row can be out of date until the next sync. These include the attention state, `message_count`, `last_message_at`, and `latest_from_address`. If a sync stops and then resumes, the table can contain a duplicate row for that thread until the next sync.
+
 ## Configuration
 
 <SourceParameters />
@@ -53,11 +55,9 @@ The `messages` table contains an analytics-safe projection. It excludes message 
 
 The `threads` table requires both `threads:read` and `mailboxes:read` scopes because thread data is scoped to the mailboxes your API key can access.
 
+The `inbox_threads` table contains the inbox conversations of each mailbox, with their attention state, assignment, follow-up date, and reply target. PostHog reads the inbox of each mailbox and adds a `mailbox_id` column. It syncs threads in all attention states: `needs_reply`, `waiting_on_them`, `done`, `follow_up_due`, `delivery_failed`, and `no_action`. The table requires both `messages:read` and `mailboxes:read` scopes. Unlike the `messages` table, it includes the thread `subject` and the `latest_from_address` sender email address.
+
 The `audience_subscribers` table contains subscriber email addresses and display names. The `members` table contains organization member email addresses.
-
-The `audiences` table contains newsletter audiences with their subscriber counts, consent source, and list cleanup settings. It requires the `audiences:read` scope.
-
-The `inbox_threads` table contains inbox conversations for each mailbox with their attention state (such as `needs_reply`, `waiting_on_them`, `done`, `follow_up_due`, `delivery_failed`, or `no_action`), assignment, follow-up date, and reply target. It requires both `messages:read` and `mailboxes:read` scopes because inbox data is scoped to the mailboxes your API key can access.
 
 <SourceTables />
 
