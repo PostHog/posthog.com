@@ -4,6 +4,8 @@ sidebar: Docs
 showTitle: true
 ---
 
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
 Your server sends a transactional email with one call: the recipient, the subject, and the HTML. PostHog checks it, sends it, and records what happens next on the person, next to everything else they do in your product.
 
 This page covers how that works, and the fields every send takes. For your language's setup, see its [SDK page](/docs/workflows/installation/quick-start#install-an-sdk).
@@ -172,6 +174,10 @@ Each key shows up on the **Transactional emails** tab after its first send, with
   alt="A code email's page in PostHog, with its linked source file and the Copy prompt for your agent button"
   classes="rounded"
 />
+
+Or ask your agent. With the [PostHog MCP](/docs/workflows/mcp) connected, it reads the same sends, metrics, and impact:
+
+<CopyPrompt prompt="How did our password-reset email do last week, and how many people finished resetting their password?" />
 
 ## React Email
 
