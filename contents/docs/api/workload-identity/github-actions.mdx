@@ -145,7 +145,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # ...build your app into ./dist
-      - run: npx -y hog@1 error-tracking process ./dist
+      - run: npx -y hog error-tracking process ./dist
 ```
 
 GitHub-hosted runners have Node.js, so `npx` runs hog without an install step. On a runner without Node.js, install hog with `curl -fsSL https://releases.posthog.com/hog/install.sh | sh` and run `~/.local/bin/hog`.

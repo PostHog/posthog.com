@@ -148,7 +148,7 @@ upload-sourcemaps:
       aud: https://us.posthog.com
   script:
     # ...build your app into ./dist
-    - npx -y hog@1 error-tracking process ./dist
+    - npx -y hog error-tracking process ./dist
 ```
 
 With an image that doesn't have Node.js, install hog with `curl -fsSL https://releases.posthog.com/hog/install.sh | sh` and run `~/.local/bin/hog`. On Alpine and other musl images, run `apk add libstdc++ libgcc` first.
