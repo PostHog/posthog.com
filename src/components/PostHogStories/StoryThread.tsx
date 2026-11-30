@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react'
 import dayjs from 'dayjs'
 import Link from 'components/Link'
 import { TeamMemberLink } from 'components/TeamMember'
-import { Avatar } from 'components/UI/Avatar'
 import { ButtonLink } from 'components/UI/Button'
 import { Card } from 'components/UI/Card'
 import { Collapsible } from 'components/UI/Collapsible'
@@ -11,6 +10,7 @@ import { Note } from 'components/UI/Note'
 import { RelativeTime, useNow } from 'components/UI/RelativeTime'
 import usePostHog from 'hooks/usePostHog'
 import { STALE_AFTER_MONTHS, STORIES_PATH } from '../../data/posthogStories'
+import StoryAvatar, { getStoryName } from './StoryAvatar'
 import type { StoryWithProfile } from './usePostHogStories'
 
 const stealTitles = { prompt: 'Steal this prompt', setup: 'Steal this setup' }
@@ -52,7 +52,7 @@ export default function StoryThread({
     const [open, setOpen] = useState(defaultOpen)
     const { slug, date, name, profile, posts, steal } = story
     const [hook, ...replies] = posts
-    const displayName = profile ? [profile.firstName, profile.lastName].filter(Boolean).join(' ') : name
+    const displayName = getStoryName(story)
     const isStale = now !== null && dayjs(now).diff(dayjs(date), 'month') >= STALE_AFTER_MONTHS
     const url = `https://posthog.com${STORIES_PATH}#${slug}`
     const tweet = `"${hook}" – ${displayName} on how they work with AI agents, via @posthog`
@@ -73,16 +73,7 @@ export default function StoryThread({
                     aria-hidden
                     tabIndex={-1}
                 >
-                    <Avatar.Root size="lg">
-                        {profile?.avatar && <Avatar.Image src={profile.avatar.formats.thumbnail.url} alt="" />}
-                        <Avatar.Fallback>
-                            {displayName
-                                .split(' ')
-                                .map((part) => part[0])
-                                .join('')
-                                .slice(0, 2)}
-                        </Avatar.Fallback>
-                    </Avatar.Root>
+                    <StoryAvatar story={story} size="lg" />
                 </Link>
                 <div className="min-w-0 flex-1">
                     <div className="text-15 leading-tight">

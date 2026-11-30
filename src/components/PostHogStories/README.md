@@ -15,12 +15,15 @@ The stories are in `src/data/posthogStories.ts`. See `src/data/posthogStories.RE
 | `index.tsx` | The page body: heading, tag filter, and feed. |
 | `StoryThread.tsx` | One thread card. Also used on the "Stories" tab of a profile. |
 | `usePostHogStories.ts` | Joins each story with the person's profile, and sorts the stories by date, newest first. |
+| `StoryTeasers.tsx` | A compact list of stories for other pages. Each item links to the story on the feed. |
+| `StoryAvatar.tsx` | The photo of the person, with initials as the fallback. |
 
 ## usePostHogStories
 
 ```tsx
 const stories = usePostHogStories() // all stories
 const stories = usePostHogStories({ squeakId: 12345 }) // the stories of one person
+const stories = usePostHogStories({ team: 'growth', limit: 3 }) // the 3 newest stories from one team
 ```
 
 Each item is a `PostHogStory` plus an optional `profile` (name, role, photo). The profile comes from `allSqueakProfile`, matched on `squeakId`. If there is no match, the thread shows the `name` from the data file, without a link.
@@ -38,6 +41,22 @@ Behavior:
 -   The name and the photo link to `/community/profiles/<squeakId>` in a new window.
 -   A story that is `STALE_AFTER_MONTHS` months old or more shows a `Note` that tells the reader. The note is calculated in the browser, so a static build does not go out of date.
 -   The footer copies the link to the story (`/customers/posthog/stories#<slug>`) or shares it on X.
+
+## StoryTeasers
+
+```tsx
+const stories = usePostHogStories({ limit: 3 })
+
+{stories.length > 0 && (
+    <Fieldset legend="How we work with AI agents">
+        <StoryTeasers stories={stories} />
+    </Fieldset>
+)}
+```
+
+`StoryTeasers` shows only the list. The page that uses it supplies the heading, and hides the heading when there are no stories. `team` is a team slug. The team comes from the profile, not from the data file.
+
+It is on the team pages (`src/pages/teams/[slug].tsx`), the careers page, and the community page.
 
 ## Links to a story
 

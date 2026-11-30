@@ -10,11 +10,16 @@ export type StoryProfile = {
     country?: string
     color?: string
     avatar?: { formats: { thumbnail: { url: string } } }
+    teams?: { data: { attributes: { slug: string } }[] }
 }
 
 export type StoryWithProfile = PostHogStory & { profile?: StoryProfile }
 
-export default function usePostHogStories({ squeakId }: { squeakId?: number } = {}): StoryWithProfile[] {
+export default function usePostHogStories({
+    squeakId,
+    team,
+    limit,
+}: { squeakId?: number; team?: string; limit?: number } = {}): StoryWithProfile[] {
     const {
         profiles: { nodes },
     } = useStaticQuery(graphql`
@@ -35,6 +40,13 @@ export default function usePostHogStories({ squeakId }: { squeakId?: number } = 
                     location
                     country
                     color
+                    teams {
+                        data {
+                            attributes {
+                                slug
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -47,4 +59,9 @@ export default function usePostHogStories({ squeakId }: { squeakId?: number } = 
             ...story,
             profile: nodes.find((profile: StoryProfile) => profile.squeakId === story.squeakId),
         }))
+        .filter(
+            (story: StoryWithProfile) =>
+                !team || story.profile?.teams?.data?.some(({ attributes }) => attributes.slug === team)
+        )
+        .slice(0, limit)
 }

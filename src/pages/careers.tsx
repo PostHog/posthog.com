@@ -21,10 +21,13 @@ import OSButton from 'components/OSButton'
 import { IconList } from '@posthog/icons'
 import { Popover } from 'components/RadixUI/Popover'
 import Tooltip from 'components/RadixUI/Tooltip'
+import StoryTeasers from 'components/PostHogStories/StoryTeasers'
+import usePostHogStories from 'components/PostHogStories/usePostHogStories'
 
 const careersTableOfContents = [
     { url: '#hero', value: 'Open roles', depth: 0 },
     { url: '#small-teams', value: 'Small teams', depth: 0 },
+    { url: '#stories', value: 'How we work with AI agents', depth: 0 },
     { url: '#pizza', value: 'Does pineapple belong on pizza?', depth: 0 },
     { url: '#compensation', value: 'Compensation', depth: 0 },
     { url: '#interview-process', value: 'Interview process', depth: 0 },
@@ -42,6 +45,7 @@ const careersTableOfContents = [
 const IndexPage = () => {
     const ref = useRef<HTMLDivElement>(null)
     const [showTableOfContents, setShowTableOfContents] = useState(false)
+    const stories = usePostHogStories({ limit: 3 })
 
     return (
         <>
@@ -118,6 +122,18 @@ const IndexPage = () => {
                         <div id="small-teams">
                             <SmallTeams />
                         </div>
+                        {stories.length > 0 && (
+                            <section id="stories" className="mt-12">
+                                <h2 className="text-3xl font-bold mt-0 mb-4">
+                                    How we work with <em className="text-red dark:text-yellow">AI agents</em>
+                                </h2>
+                                <p className="mt-0">
+                                    Short stories from the people who build PostHog. Each one ends with something you
+                                    can steal.
+                                </p>
+                                <StoryTeasers stories={stories} />
+                            </section>
+                        )}
                         <div id="pizza">
                             <Pizza />
                         </div>

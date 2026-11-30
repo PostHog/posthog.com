@@ -5,7 +5,9 @@ import { communityMenu } from '../navs'
 import { useLayoutData } from 'components/Layout/hooks'
 import { CallToAction } from 'components/CallToAction'
 import Link from 'components/Link'
-import { IconCake, IconCoffee, IconConfetti, IconGlobe, IconHandwave } from '@posthog/icons'
+import StoryTeasers from 'components/PostHogStories/StoryTeasers'
+import usePostHogStories from 'components/PostHogStories/usePostHogStories'
+import { IconCake, IconCoffee, IconConfetti, IconGlobe, IconHandwave, IconSparkles } from '@posthog/icons'
 import { Twitter } from 'components/Icons/Icons'
 import Questions from 'components/InsidePostHog/Questions'
 import Markdown from 'components/Squeak/components/Markdown'
@@ -231,6 +233,7 @@ const Header = () => {
 
 const Main = () => {
     const { fullWidthContent } = useLayoutData()
+    const stories = usePostHogStories({ limit: 3 })
 
     return (
         <section
@@ -317,6 +320,20 @@ const Main = () => {
 
                                 <Anniversaries />
                             </div>
+
+                            {stories.length > 0 && (
+                                <div>
+                                    <div className="flex gap-1 items-center mb-2">
+                                        <div>
+                                            <IconSparkles className="w-8 h-8 text-muted" />
+                                        </div>
+                                        <h4 className="font-semibold opacity-75 text-sm mb-0">
+                                            How we work with AI agents
+                                        </h4>
+                                    </div>
+                                    <StoryTeasers stories={stories} />
+                                </div>
+                            )}
                         </div>
                     </div>
                 </aside>

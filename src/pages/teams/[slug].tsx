@@ -28,6 +28,8 @@ import Tooltip from 'components/RadixUI/Tooltip'
 import { Fieldset } from 'components/OSFieldset'
 import ZoomHover from 'components/ZoomHover'
 import Link from 'components/Link'
+import StoryTeasers from 'components/PostHogStories/StoryTeasers'
+import usePostHogStories from 'components/PostHogStories/usePostHogStories'
 import Header from 'components/Team/Header'
 import Profile, { ProfileData } from 'components/Team/Profile'
 import Roadmap from 'components/Team/Roadmap'
@@ -150,6 +152,7 @@ type TeamPageProps = {
 
 export default function TeamPage(props: TeamPageProps) {
     const slug = props?.params?.slug || (props?.params as any)?.['*'] || props?.pageContext?.slug
+    const stories = usePostHogStories({ team: slug, limit: 3 })
     const [editing, setEditing] = useState(false)
     const [saving, setSaving] = useState(false)
     const [activeProfile, setActiveProfile] = useState<boolean | ProfileData>(false)
@@ -912,6 +915,12 @@ export default function TeamPage(props: TeamPageProps) {
                         {editing && <AddTeamMember handleChange={(user) => addTeamMember(user.profile)} />}
                     </div>
                 </Fieldset>
+
+                {stories.length > 0 && !editing && (
+                    <Fieldset legend="How we work with AI agents">
+                        <StoryTeasers stories={stories} />
+                    </Fieldset>
+                )}
 
                 {(hasInProgress || hasUnderConsideration || recentlyShipped) && (
                     <>
