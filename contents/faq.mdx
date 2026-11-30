@@ -60,6 +60,8 @@ A self-driving product can prompt itself. Instead of an engineer spotting a prob
 
 It runs on a loop: signals from your product data get grouped into reports, a background agent researches the problem and writes the code, and a pull request lands in your inbox. You review and merge – nothing ships on autopilot.
 
+Much of that noticing is done by [scouts](/docs/self-driving/scouts). A scout is an agent that runs on a schedule, explores your PostHog data, and files a signal or a report when it finds something worth knowing, like a funnel regression, an error spike, or a broken Stripe sync. PostHog ships with [built-in scouts](/docs/self-driving/scout-examples) for common patterns, and you can write your own for what matters to your product.
+
 Once a change ships, PostHog measures whether the metric actually moved, and the result feeds back in as a new signal. That feedback is what makes it a loop rather than a one-shot – each pass works from better data than the last.
 
 The "self" in self-driving isn't autonomy from the engineer. It's autonomy from user instruction as the starting point. Self-driving handles the maintenance work (bug fixes, broken flows, paper cuts, conversion tweaks) so you can spend your time on the creative work only you can do.
