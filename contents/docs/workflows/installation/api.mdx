@@ -134,8 +134,8 @@ $result = PostHog::emails()->send([
 
 Each SDK page shows how to set up the client and handle errors.
 
-- **Host** - The examples send to `https://us.posthog.com/api/messaging/send/email/`. Use `https://us.posthog.com` or `https://eu.posthog.com`, the host where you log in to PostHog. Don't use an ingestion host like `us.i.posthog.com`. If you self-host PostHog, use the URL of your instance.
-- **Project** - The path has no project ID. PostHog sends from the project that the key belongs to.
+- **Host** – The examples send to `https://us.posthog.com/api/messaging/send/email/`. Use `https://us.posthog.com` or `https://eu.posthog.com`, the host where you log in to PostHog. Don't use an ingestion host like `us.i.posthog.com`. If you self-host PostHog, use the URL of your instance.
+- **Project** – The path has no project ID. PostHog sends from the project that the key belongs to.
 
 ### Request
 
@@ -190,9 +190,9 @@ A `503` with the code `delivery_unavailable` means that PostHog couldn't confirm
 
 Mark the email as sensitive when it carries login links, reset tokens, or codes. For a sensitive email, PostHog:
 
-- **Keeps links unchanged** - PostHog doesn't rewrite links to count clicks, so a token never goes through a tracking redirect. [`tracking`](#open-and-click-tracking) can still turn clicks on.
-- **Leaves the subject off engagement events** - The email's [engagement events](/docs/workflows/email/engagement-events) don't carry its subject.
-- **Keeps no copy of the content** - PostHog doesn't keep the email's subject or body.
+- **Keeps links unchanged** – PostHog doesn't rewrite links to count clicks, so a token never goes through a tracking redirect. [`tracking`](#open-and-click-tracking) can still turn clicks on.
+- **Leaves the subject off engagement events** – The email's [engagement events](/docs/workflows/email/engagement-events) don't carry its subject.
+- **Keeps no copy of the content** – PostHog doesn't keep the email's subject or body.
 
 `sensitive` takes `true` or `false`. If you leave it out, the email takes the [**Protect sensitive data**](/docs/workflows/transactional/sensitive-data) setting of the template in your project with the same key. When no template has the key, the email is sensitive.
 
@@ -219,9 +219,9 @@ Send `"sensitive": false` for an email that carries no secrets, such as an order
 | `false` | Off | Off | Off |
 | An object | `opens`, on by default | `clicks`, default as when left out | `engagement`, on by default |
 
-- **Opens** - PostHog adds an open pixel to the email, so it can count opens.
-- **Clicks** - PostHog rewrites the email's links to go through a tracking redirect, so it can count clicks.
-- **Engagement events** - PostHog captures the email's [engagement events](/docs/workflows/email/engagement-events), such as sent, opened, and clicked, on the recipient's person. If the project's **Capture email engagement events** setting is off, PostHog captures nothing, whatever you send.
+- **Opens** – PostHog adds an open pixel to the email, so it can count opens.
+- **Clicks** – PostHog rewrites the email's links to go through a tracking redirect, so it can count clicks.
+- **Engagement events** – PostHog captures the email's [engagement events](/docs/workflows/email/engagement-events), such as sent, opened, and clicked, on the recipient's person. If the project's **Capture email engagement events** setting is off, PostHog captures nothing, whatever you send.
 
 A key that you leave out of the object keeps its default, so `{}` is the same as leaving out `tracking`.
 
@@ -229,9 +229,9 @@ A key that you leave out of the object keeps its default, so `{}` is the same as
 
 A tracked link goes through a redirect, so a login link or a reset token in it goes through the redirect too. When you leave out `clicks`, PostHog follows the click tracking setting of the template with the same key, if it has one. Otherwise, it tracks clicks only for an email that isn't [sensitive](#sensitive-emails).
 
-- **An email without secrets** - Send `"sensitive": false`, and PostHog tracks its clicks.
-- **A sensitive email with safe links** - Send `"tracking": {"clicks": true}` or `"tracking": true`. PostHog tracks its clicks and keeps the email's other protections.
-- **Links that must stay unchanged** - Send `"tracking": {"clicks": false}`.
+- **An email without secrets** – Send `"sensitive": false`, and PostHog tracks its clicks.
+- **A sensitive email with safe links** – Send `"tracking": {"clicks": true}` or `"tracking": true`. PostHog tracks its clicks and keeps the email's other protections.
+- **Links that must stay unchanged** – Send `"tracking": {"clicks": false}`.
 
 A `clicks` value that you send wins over `sensitive`. To keep one link unchanged, add `data-ph-no-track` or `clicktracking="off"` to its `<a>` tag, as for [workflow emails](/docs/workflows/transactional/sensitive-data#tracking).
 
@@ -255,10 +255,10 @@ In a form-encoded request, `tracking` and `sensitive` take `true` or `false`. Se
 
 PostHog returns a `400` and sends nothing when:
 
-- **An unknown key** - The object has a key other than `opens`, `clicks`, and `engagement`.
-- **Clicks without opens** - `opens` is `false` and `clicks` is `true`. Click tracking needs open tracking. With `opens` set to `false` and `clicks` left out, PostHog tracks no clicks.
-- **Both fields** - The request has `tracking` and `capture_engagement`. Move the value of `capture_engagement` to `tracking.engagement`.
-- **A [template send](#send-a-template-from-posthog)** - The request has `template_id` and `tracking` or `sensitive`. A template uses its own settings.
+- **An unknown key** – The object has a key other than `opens`, `clicks`, and `engagement`.
+- **Clicks without opens** – `opens` is `false` and `clicks` is `true`. Click tracking needs open tracking. With `opens` set to `false` and `clicks` left out, PostHog tracks no clicks.
+- **Both fields** – The request has `tracking` and `capture_engagement`. Move the value of `capture_engagement` to `tracking.engagement`.
+- **A [template send](#send-a-template-from-posthog)** – The request has `template_id` and `tracking` or `sensitive`. A template uses its own settings.
 
 ### Copies and attachments
 
@@ -270,9 +270,9 @@ A send also takes these fields. A [template send](#send-a-template-from-posthog)
 | `bcc` | No | One address or a list of up to 10 that get a hidden copy, without a display name. The other recipients don't see them. |
 | `attachments` | No | A list of up to 10 files that you [uploaded first](#send-files). Each file is an object with `sha256`, `filename`, and optionally `content_type`, such as `application/pdf`, and `content_id`. |
 
-- **Size** - An email can have 10 files and 40 MB after Base64 encoding, about 29 MB of files. Base64 makes each file about a third larger, and the HTML and text count too. One file can use all of the limit.
-- **Inline images** - Set `content_id` on a file, and use it in the HTML as `<img src="cid:logo">`.
-- **Content type parameters** - `content_type` can have parameters after the type. For a calendar invite, add `method=REQUEST`, so that mail apps can show the file as an invitation, not as a plain file:
+- **Size** – An email can have 10 files and 40 MB after Base64 encoding, about 29 MB of files. Base64 makes each file about a third larger, and the HTML and text count too. One file can use all of the limit.
+- **Inline images** – Set `content_id` on a file, and use it in the HTML as `<img src="cid:logo">`.
+- **Content type parameters** – `content_type` can have parameters after the type. For a calendar invite, add `method=REQUEST`, so that mail apps can show the file as an invitation, not as a plain file:
 
   ```json
   {
@@ -283,10 +283,10 @@ A send also takes these fields. A [template send](#send-a-template-from-posthog)
   ```
 
   PostHog refuses a `name` or `filename` parameter, because the file name comes from `filename`.
-- **Blocked files** - PostHog refuses file types that mailbox providers block, such as `.exe`, and a filename with a path.
-- **Viruses** - PostHog's email provider scans each file. If it finds a virus, the email gets the status `failed` with the reason `provider_rejected`.
-- **SDKs** - The SDKs hash, upload, and attach the files for you. Give each file's bytes to the SDK.
-- **Older self-hosted PostHog** - A version that doesn't take these fields refuses the send with a `400` that names the field. It never sends the email without the field.
+- **Blocked files** – PostHog refuses file types that mailbox providers block, such as `.exe`, and a filename with a path.
+- **Viruses** – PostHog's email provider scans each file. If it finds a virus, the email gets the status `failed` with the reason `provider_rejected`.
+- **SDKs** – The SDKs hash, upload, and attach the files for you. Give each file's bytes to the SDK.
+- **Older self-hosted PostHog** – A version that doesn't take these fields refuses the send with a `400` that names the field. It never sends the email without the field.
 
 ### Send files
 
@@ -349,8 +349,8 @@ A successful request returns `200`, with one answer for each file, in the order 
 }
 ```
 
-- **`present`** - Your project uploaded this file before. Upload nothing. `expires_at` is when PostHog deletes the file if no send uses it before then.
-- **`upload`** - Send the file's bytes to `url`, with `method` and the `headers` exactly as given, before `url_expires_at`. The URL is valid for 15 minutes. The file counts toward your project's daily upload limit when PostHog gives you the URL, even if you don't upload it, so upload each file soon after you ask.
+- **`present`** – Your project uploaded this file before. Upload nothing. `expires_at` is when PostHog deletes the file if no send uses it before then.
+- **`upload`** – Send the file's bytes to `url`, with `method` and the `headers` exactly as given, before `url_expires_at`. The URL is valid for 15 minutes. The file counts toward your project's daily upload limit when PostHog gives you the URL, even if you don't upload it, so upload each file soon after you ask.
 
 #### Upload a file
 
@@ -430,8 +430,8 @@ These checks apply to content from your code, in addition to the [errors](/docs/
 
 Pass the distinct ID that you pass to `identify()` as `distinct_id`. This is usually your user's ID. PostHog then records the email's [engagement events](/docs/workflows/email/engagement-events), such as sent, opened, and clicked, on that user's person, in the same timeline as their product events.
 
-- **No distinct ID** - PostHog records the email on a person whose distinct ID is the email address. That's a different person from your user, unless your app identifies users by their email address.
-- **Not a user yet** - For an invite, or an email address check before the account exists, leave `distinct_id` out.
+- **No distinct ID** – PostHog records the email on a person whose distinct ID is the email address. That's a different person from your user, unless your app identifies users by their email address.
+- **Not a user yet** – For an invite, or an email address check before the account exists, leave `distinct_id` out.
 
 ## Send a template from PostHog
 
