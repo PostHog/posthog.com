@@ -25,10 +25,11 @@ One row per prompt, engine, and run.
 | `check_failed`, `error` | Whether the engine failed to answer, and why |
 | `cited` | Whether the answer cites a page on your site |
 | `names_brand` | Whether the answer names your brand |
+| `prompt_branded` | Whether the prompt names your brand. Null on older checks that aren't filled in yet. |
 | `num_citations`, `target_best_position` | How many URLs the answer cites, and the position of your first one |
 | `cited_urls`, `target_urls`, `top_cited_domains` | JSON arrays: every cited URL, the ones on your site, and the distinct hosts |
 | `retrieved_urls`, `search_queries` | JSON arrays: the pages the engine retrieved and the searches it ran, where the engine reports them |
-| `answer_text` | The answer, up to 8,000 characters |
+| `answer_text` | The answer, up to 60,000 characters. Older answers are cut at 8,000. |
 | `brand_sentiment`, `brand_sentiment_score` | Your brand's sentiment in the answer. Null until scored. |
 
 Engine IDs are `claude-web-search`, `openai-web-search`, `perplexity-web-search`, `exa-answer`, `claude-no-search`, and `openai-no-search`.
