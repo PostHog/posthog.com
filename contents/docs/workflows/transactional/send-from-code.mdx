@@ -17,7 +17,7 @@ This page covers how that works, and the fields every send takes. For your langu
 3. **PostHog queues it** and returns `202` with a message ID. That means queued, not delivered.
 4. **The email goes out** ahead of marketing emails. It never waits for your [sending allowance](/docs/workflows/broadcasts/large-audiences#your-sending-allowance), but it counts toward it.
 5. **The status moves on:** sent, then delivered, bounced, or complained. You can [check it](/docs/workflows/transactional/status) for 30 days.
-6. **Events land on the person:** sent, delivered, opened, clicked, and so on, if [engagement events](#events-a-send-records) are on.
+6. **Events land on the person:** sent, delivered, opened, clicked, and so on, if [engagement events](#email-engagement-events) are on.
 
 ## Create an API key
 
@@ -216,7 +216,7 @@ Send the distinct ID you pass to `identify()`, usually your user's ID. The send 
 - **No distinct ID:** PostHog records the email on a person whose distinct ID is the email address. That's a different person from your user, unless you identify users by email.
 - **Not a user yet:** for an invite, or an address check before sign-up, leave it out.
 
-## Events a send records
+## Email engagement events
 
 Turn on [engagement events](/docs/workflows/email/engagement-events), and each send records `$workflows_email_sent`, `$workflows_email_delivered`, `$workflows_email_opened`, `$workflows_email_link_clicked`, `$workflows_email_bounced`, `$workflows_email_blocked` (marked as spam), and `$workflows_email_failed` on the person.
 
