@@ -1,14 +1,14 @@
 ---
 title: Send PostHog event data to Slack webhooks
 templateId:
-    - template-slack
+  - template-slack
 ---
 
-import FeedbackQuestions from "../_snippets/feedback-questions.mdx"
-import PostHogMaintained from "../_snippets/posthog-maintained.mdx"
-import { IconSparkles } from '@posthog/icons'
+import FeedbackQuestions from "../_snippets/feedback-questions.mdx";
+import PostHogMaintained from "../_snippets/posthog-maintained.mdx";
+import { IconSparkles } from "@posthog/icons";
 
-Use this destination to send custom messages into Slack based on PostHog events or actions. 
+Use this destination to send custom messages into Slack based on PostHog events or actions.
 
 > If you want to receive regular insight or dashboard subscriptions to Slack, checkout our [subscriptions docs](/docs/product-analytics/subscriptions).
 
@@ -40,20 +40,18 @@ Select a source that will trigger messages to be sent to Slack. To do this:
 
 ### 3. Add the PostHog Slack app to your workspace
 
-Next, connect your Slack workspace to PostHog by clicking **Choose Slack connection**. If you already have a Slack connection, you can select it from the dropdown, and continue to the next step. 
+Next, connect your Slack workspace to PostHog by clicking **Choose Slack connection**. If you already have a Slack connection, you can select it from the dropdown, and continue to the next step.
 
 If you don't have a Slack connection, you can click **Connect to Slack** to create a new one. You will be redirected to Slack to install the PostHog app.
 
 <ProductScreenshot
-    imageLight = "https://res.cloudinary.com/dmukukwp6/image/upload/allow_slack_bb68272218.png" 
-    imageDark = "https://res.cloudinary.com/dmukukwp6/image/upload/allow_slack_bb68272218.png"
-    classes="rounded"
-    alt="Allow PostHog Slack app permissions"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/allow_slack_bb68272218.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/allow_slack_bb68272218.png"
+  classes="rounded"
+  alt="Allow PostHog Slack app permissions"
 />
 
-<Caption>
-Allow PostHog Slack app permissions
-</Caption>
+<Caption>Allow PostHog Slack app permissions</Caption>
 
 The PostHog Slack app will require some basic permissions which you can grant by clicking the **Allow** button.
 
@@ -76,10 +74,10 @@ Finally, you can template your message using Slack's [block kit](https://docs.sl
 
 ```json file=Blocks
 [
-    {
-        "text": "Hello, \{person.name\}! You have a new message from \{event.event\}.",
-        "type": "mrkdwn"
-    }
+  {
+    "text": "Hello, \{person.name\}! You have a new message from \{event.event\}.",
+    "type": "mrkdwn"
+  }
 ]
 ```
 
@@ -92,6 +90,40 @@ Hello, \{person.name\}! You have a new message from \{event.event\}.
 Once done, press **Create & Enable** and watch your messages appear in Slack.
 
 You can see a full example of this in our tutorial on [how to send survey responses to Slack](/tutorials/slack-surveys)
+
+## Reply in a thread or edit a message
+
+By default, each run posts a new message. You can also reply under an existing message or edit a message PostHog posted earlier.
+
+### Reply in a thread
+
+Set **Reply in thread** to the timestamp of the message you want to reply under. Leave it empty to post a new message.
+
+- In a workflow triggered by a Slack message, use `\{event.properties.thread_ts ?? event.properties.ts\}` to reply under the message that started the run.
+- To reply under a message that an earlier Slack step posted, use `\{variables.slack_ts\}`. See [chain Slack steps](#chain-slack-steps) below.
+
+### Edit a message
+
+Set **Update message** to the timestamp of a message to edit it instead of posting a new one. The message gets the blocks, text, and attachments of this step. Leave it empty to post a new message.
+
+When you edit a message:
+
+- The PostHog app can only edit messages it posted.
+- **Channel to post to** must be the ID of the channel the message is in (e.g. `C0123ABC`), not `#channel-name`.
+- The message keeps the bot name and icon it was posted with. Slack doesn't let you change them, so **Bot name** and **Emoji icon** are ignored.
+- **Reply in thread** is ignored, and the message stays where it is.
+- If you leave **Attachments** empty, the edit removes any attachments the original message had.
+
+Editing uses the same `chat:write` scope as posting, so existing Slack connections work without reinstalling the app.
+
+To edit a message that an earlier Slack step posted, use `\{variables.slack_ts\}` in **Update message**. For example, post an alert in one step, then mark it resolved in a later step.
+
+### Chain Slack steps
+
+The Slack step returns the `channel` and `ts` (timestamp) of the message it posted or edited. To reply to or edit that message in a later step of a [workflow](/docs/workflows/workflow-builder):
+
+1. On the first Slack step, add an [output variable](/docs/workflows/workflow-builder#output-variables) named `slack_ts` with result path `ts`.
+2. In the later Slack step, use `\{variables.slack_ts\}` in **Reply in thread** or **Update message**.
 
 <HideOnCDPIndex>
 
