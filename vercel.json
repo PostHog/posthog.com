@@ -2666,6 +2666,10 @@
             "destination": "/handbook/engineering/production-access"
         },
         {
+            "source": "/handbook/engineering/databases/async-migrations",
+            "destination": "/handbook/engineering/databases/schema-changes"
+        },
+        {
             "source": "/handbook/engineering/databases/event-ingestion",
             "destination": "/docs/how-posthog-works/ingestion-pipeline"
         },
