@@ -59,6 +59,8 @@ The `inbox_threads` table contains the inbox conversations of each mailbox, with
 
 The `audience_subscribers` table contains subscriber email addresses and display names. The `members` table contains organization member email addresses.
 
+The `audiences` table contains newsletter audiences with their subscriber counts, consent source, and list cleanup settings. It requires the `audiences:read` scope.
+
 <SourceTables />
 
 ## Troubleshooting
