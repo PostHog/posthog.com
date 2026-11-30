@@ -55,7 +55,7 @@ const SourcePickerDemo = () => {
 
     return (
         <DemoFrame title="New source">
-            <div className="flex items-center gap-2 border border-primary rounded px-2 py-1.5 mb-3 text-sm text-secondary">
+            <div className="flex cursor-not-allowed select-none items-center gap-2 border border-primary rounded px-2 py-1.5 mb-3 text-sm text-secondary opacity-70">
                 <IconSearch className="size-4 shrink-0" />
                 Search 1,400+ sources
             </div>
