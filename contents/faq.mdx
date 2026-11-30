@@ -31,23 +31,23 @@ PostHog ingests and stores your analytics, errors, replays, and business data, s
 
 - Anonymous and identified [event capture](/docs/data/events), with both [autocapture](/docs/product-analytics/autocapture) and custom events
 - [Frontend, backend, and mobile SDKs](/docs/libraries)
-- An API for capture, flags, creating and managing metadata, and querying your data
-- [Product analytics](/docs/product-analytics) with trends, funnels, retention, [SQL](/docs/data-warehouse/sql), and more
-- A simplified [web analytics](/docs/web-analytics) dashboard with session duration, bounce rates, web vitals, and channel analysis
+- An [API](/docs/api) for capture, flags, creating and managing metadata, and querying your data
+- [Product analytics](/docs/product-analytics) with trends, [funnels](/funnels), [retention](/retention), [SQL](/docs/data-warehouse/sql), and more
+- A simplified [web analytics](/docs/web-analytics) dashboard with session duration, bounce rates, [web vitals](/docs/web-analytics/web-vitals), and channel analysis
 - [Session replays](/docs/session-replay) with an event timeline, console and performance capture, and mobile recording
 - [Heatmaps](/docs/toolbar/heatmaps), clickmaps, and scrollmaps
-- [Feature flags](/docs/feature-flags) with multivariant options, percentage and targeted rollouts, and local evaluation
+- [Feature flags](/docs/feature-flags) with multivariant options, percentage and targeted rollouts, and [local evaluation](/docs/feature-flags/local-evaluation)
 - [Experiments](/docs/experiments) with multivariate testing
 - [Surveys](/docs/surveys) with both no-code and API options
 - [Error tracking](/docs/error-tracking) to capture and debug exceptions with full stack traces and session context
 - [Logs](/docs/logs) to ingest, search, and analyze log data alongside your product data
 - [Workflows](/docs/workflows) to automate actions based on events, like sending messages to your users
 - [AI observability](/docs/ai-observability) to monitor, debug, and optimize AI features with trace inspection and cost tracking
-- [Self-driving mode](/docs/self-driving) to turn signals in your product data (errors, rage clicks, failed queries, and more) into researched reports and pull requests you review and merge
-- A [data warehouse](/docs/data-warehouse) that puts your business data from Stripe, Postgres, HubSpot, and more next to your product data, so you can query both in one SQL query
+- [Self-driving mode](/docs/self-driving) to turn [signals](/docs/self-driving/signals) in your product data (errors, rage clicks, failed queries, and more) into researched [reports](/docs/self-driving/reports) and pull requests you review and merge
+- A [data warehouse](/docs/data-warehouse) that puts your business data from [Stripe](/docs/data-pipelines/sources/stripe), [Postgres](/docs/data-pipelines/sources/postgres), [HubSpot](/docs/data-pipelines/sources/hubspot), and more next to your product data, so you can query both in one SQL query
 - [Data pipelines](/docs/data-pipelines) to bring data in from other tools, transform it as it arrives, and send it out in realtime or as [batch exports](/docs/data-pipelines/batch-exports)
 - A [semantic layer](/docs/semantic-layer) of approved metric definitions, so every person and agent gets the same number
-- Actions, cohorts, and groups to combine events and users for analysis
+- [Actions](/docs/data/actions), [cohorts](/docs/data/cohorts), and [groups](/docs/product-analytics/group-analytics) to combine events and users for analysis
 
 You can work with all of it through four apps: the [web app](/ai), the [Slack app](/slack) (mention @PostHog in any channel), [the MCP](/mcp), which brings PostHog into Claude Code, Cursor, or whatever agent you already use, and the [CLI](/docs/cli) for your terminal, scripts, and CI.
 
@@ -56,13 +56,13 @@ TL;DR: it's your product's context layer, with everything you and your agents ne
 </FaqQuestion>
 <FaqQuestion question="What does PostHog mean by a self-driving product?">
 
-A self-driving product can prompt itself. Instead of an engineer spotting a problem on a dashboard, filing a ticket, and writing a fix days later, the product's own data kicks off the work.
+A [self-driving product](/self-driving) can prompt itself. Instead of an engineer spotting a problem on a dashboard, filing a ticket, and writing a fix days later, the product's own data kicks off the work.
 
-It runs on a loop: signals from your product data get grouped into reports, a background agent researches the problem and writes the code, and a pull request lands in your inbox. You review and merge – nothing ships on autopilot.
+It runs on a loop: [signals](/docs/self-driving/signals) from your product data get grouped into [reports](/docs/self-driving/reports), a background agent researches the problem and writes the code, and a pull request lands in your [inbox](/docs/self-driving/inbox). You review and merge – nothing ships on autopilot.
 
 Much of that noticing is done by [scouts](/docs/self-driving/scouts). A scout is an agent that runs on a schedule, explores your PostHog data, and files a signal or a report when it finds something worth knowing, like a funnel regression, an error spike, or a broken Stripe sync. PostHog ships with [built-in scouts](/docs/self-driving/scout-examples) for common patterns, and you can write your own for what matters to your product.
 
-Once a change ships, PostHog measures whether the metric actually moved, and the result feeds back in as a new signal. That feedback is what makes it a loop rather than a one-shot – each pass works from better data than the last.
+Once a change ships, PostHog measures whether the metric actually moved, and the result feeds back in as a new signal. That feedback is what makes it a [loop](/docs/self-driving/self-improving-loop) rather than a one-shot – each pass works from better data than the last.
 
 The "self" in self-driving isn't autonomy from the engineer. It's autonomy from user instruction as the starting point. Self-driving handles the maintenance work (bug fixes, broken flows, paper cuts, conversion tweaks) so you can spend your time on the creative work only you can do.
 
@@ -77,7 +77,7 @@ See the [self-driving docs](/docs/self-driving) for how it works under the hood.
 
 PostHog is built for the people who build products on ambitious, AI-first software teams. That covers teams just getting started and teams that already have product-market fit and are scaling fast, from one employee to thousands. What these teams have in common is that they want to grow a lot, and they already build with AI tools.
 
-Engineers and technical founders usually adopt PostHog first, so we build for them first: SDKs in every major language, an API, SQL, [the MCP](/mcp), and the [CLI](/docs/cli). With AI tools, people in product, support, and marketing now build too, and PostHog works for them as well. About half of the people who use [PostHog AI](/docs/posthog-ai) aren't engineers or founders.
+Engineers and technical founders usually adopt PostHog first, so we build for them first: [SDKs](/docs/libraries) in every major language, an [API](/docs/api), [SQL](/docs/sql), [the MCP](/mcp), and the [CLI](/docs/cli). With AI tools, people in product, support, and marketing now build too, and PostHog works for them as well. About half of the people who use [PostHog AI](/docs/posthog-ai) aren't engineers or founders.
 
 It's especially popular with startups. It's one of the most-used products among Y Combinator companies, and early-stage startups can get $50,000 in credits through our [startup program](/startups).
 
@@ -109,7 +109,7 @@ Yes. PostHog works across web, backend, and mobile, in a wide range of languages
 </FaqQuestion>
 <FaqQuestion question="Does PostHog support mobile apps?">
 
-Yes. PostHog has SDKs for iOS, Android, React Native, Flutter, and more. All of them support event capture, feature flags, and experiments. Some also support autocapture and session replay.
+Yes. PostHog has SDKs for [iOS](/docs/libraries/ios), [Android](/docs/libraries/android), [React Native](/docs/libraries/react-native), [Flutter](/docs/libraries/flutter), and more. All of them support event capture, feature flags, and experiments. Some also support [autocapture](/docs/product-analytics/autocapture) and [session replay](/docs/session-replay/mobile).
 
 </FaqQuestion>
 <FaqQuestion question="Does PostHog work with ad blockers?">
@@ -164,7 +164,7 @@ On the free plan, usage stops at the free tier limits, so you can't be charged b
 
 On the free plan, PostHog stops ingesting data for that product until your allowance resets in the next billing period. You're never charged.
 
-On the paid plan, you pay per unit for usage above the free allowance. You can set a billing limit for each product, so you only ever pay what you planned for.
+On the paid plan, you pay per unit for usage above the free allowance. You can set a [billing limit](/docs/billing/limits-alerts) for each product, so you only ever pay what you planned for.
 
 </FaqQuestion>
 <FaqQuestion question="Can I set a billing limit in PostHog?">
@@ -192,9 +192,9 @@ Yes. Startups less than two years old that have raised less than $5 million can 
 
 Yes. On top of usage-based pricing, you can add a [platform package](/platform-packages):
 
-- **Boost** ($250/month): unlimited projects, white labeling, a HIPAA BAA, SSO enforcement, and collaboration features
-- **Scale** ($750/month): everything in Boost, plus priority support and SAML
-- **Enterprise** ($2,000/month): everything in Scale, plus role-based access control (RBAC), dedicated support, and training
+- **Boost** ($250/month): unlimited projects, white labeling, a [HIPAA BAA](/docs/privacy/hipaa-compliance), [SSO enforcement](/docs/settings/authentication/sso), and collaboration features
+- **Scale** ($750/month): everything in Boost, plus priority support and [SAML](/docs/settings/authentication/saml)
+- **Enterprise** ($2,000/month): everything in Scale, plus [role-based access control (RBAC)](/docs/settings/access-control), dedicated support, and training
 
 Find out more on [the pricing page](/pricing) or [get in touch](/talk-to-a-human).
 
@@ -206,14 +206,14 @@ Find out more on [the pricing page](/pricing) or [get in touch](/talk-to-a-human
 <FaqGroup>
 <FaqQuestion question="Is PostHog GDPR compliant?">
 
-Yes, PostHog can be used in a GDPR-compliant way. For the strongest setup, use PostHog Cloud EU, which stores your data on servers in Frankfurt. PostHog also has tools to mask, filter, and delete personal data.
+Yes, PostHog can be used in a GDPR-compliant way. For the strongest setup, use [PostHog Cloud EU](/blog/posthog-cloud-eu), which stores your data on servers in Frankfurt. PostHog also has tools to [mask, filter, and delete personal data](/docs/privacy/data-collection).
 
 How you collect and use data is still up to you. See our [GDPR guide](/docs/privacy/gdpr-compliance).
 
 </FaqQuestion>
 <FaqQuestion question="Where does PostHog store my data?">
 
-You choose when you sign up: PostHog Cloud US or PostHog Cloud EU, which is hosted in Frankfurt. Your data is stored in the region you pick. See [controlling data storage](/docs/privacy/data-storage) for retention, deletion, and access controls.
+You choose when you sign up: PostHog Cloud US or [PostHog Cloud EU](/blog/posthog-cloud-eu), which is hosted in Frankfurt. Your data is stored in the region you pick. See [controlling data storage](/docs/privacy/data-storage) for retention, deletion, and access controls.
 
 </FaqQuestion>
 <FaqQuestion question="Is PostHog HIPAA compliant?">
@@ -238,7 +238,7 @@ Yes. PostHog can store its data in memory instead of cookies, so you can track w
 <FaqGroup>
 <FaqQuestion question="Is PostHog open source?">
 
-Yes. PostHog's core is open source under the MIT license, and the code is on [GitHub](https://github.com/PostHog/posthog). You can read it, contribute to it, and self-host it.
+Yes. PostHog's core is open source under the MIT license, and the code is on [GitHub](https://github.com/PostHog/posthog). You can read it, [contribute to it](/docs/contribute), and [self-host it](/docs/self-host).
 
 </FaqQuestion>
 <FaqQuestion question="Can I self-host PostHog?">
@@ -262,7 +262,7 @@ If you still want to, see our [self-hosting docs](/docs/self-host) to deploy the
 </FaqQuestion>
 <FaqQuestion question="How is PostHog funded?">
 
-PostHog has raised about $194 million since 2020. The latest round was a $75 million Series E in October 2025, led by Peak XV, at a valuation of about $1.4 billion. Earlier rounds were led by Stripe, Y Combinator, and GV.
+PostHog has raised about $194 million since 2020. The latest round was a [$75 million Series E](/blog/series-e) in October 2025, led by Peak XV, at a valuation of about $1.4 billion. Earlier rounds were led by Stripe, Y Combinator, and GV.
 
 We ended 2024 cashflow positive. See [our story](/handbook/story) for every round.
 
@@ -324,14 +324,14 @@ Everyone can [ask the community](/questions) or [raise a ticket in-app](https://
 
 Active and growing. The community is active on our [community forum](/questions), [GitHub](https://github.com/PostHog), and [socials](https://x.com/posthog).
 
-If you're active and helpful, we might toss you some free merch.
+If you're active and helpful, we might toss you some free [merch](/merch).
 
 </FaqQuestion>
 <FaqQuestion question="How can I contribute to PostHog?">
 
 We love contributions big or small. You can help by:
 
-1. Reporting bugs or issues.
+1. Reporting [bugs or issues](https://github.com/PostHog/posthog/issues).
 2. Voting on [our roadmap](/roadmap).
 3. Opening a PR (see our instructions on [developing PostHog locally](/handbook/engineering/developing-locally)).
 4. Submitting a feature request on [our roadmap](/roadmap).
@@ -353,8 +353,8 @@ Our docs are a top priority, and we update them **daily**. [Check them out](/doc
 
 Yes. [Product analytics](/product-analytics) shows how people use your product, with:
 
-- Trends, funnels, retention, user paths, stickiness, and lifecycle charts
-- Autocapture and custom events
+- Trends, [funnels](/funnels), [retention](/retention), [user paths](/user-paths), [stickiness](/stickiness), and [lifecycle](/lifecycle) charts
+- [Autocapture](/docs/product-analytics/autocapture) and [custom events](/docs/product-analytics/capture-events)
 - [Group analytics](/docs/product-analytics/group-analytics) for B2B products, so you can analyze companies as well as users
 - A [SQL editor](/docs/data-warehouse/sql) for anything the charts don't cover
 
@@ -376,20 +376,20 @@ Web analytics and product analytics share the same events, so the first 1 millio
 </FaqQuestion>
 <FaqQuestion question="Does PostHog have session replay?">
 
-Yes. [Session replay](/session-replay) records what users do in your web or mobile app, so you can watch problems happen. Each recording includes:
+Yes. [Session replay](/session-replay) records what users do in your web or [mobile](/docs/session-replay/mobile) app, so you can watch problems happen. Each recording includes:
 
 - An event timeline, with the user's properties and the events they sent
-- Console logs, network requests, and exceptions
+- [Console logs](/docs/session-replay/console-log-recording), [network requests](/docs/session-replay/network-recording), and exceptions
 - Frustration signals, like rage clicks and dead clicks
-- Privacy masking for inputs and sensitive content
-- Recording rules, sampling, and triggers, so you only record the sessions you want
+- [Privacy masking](/docs/session-replay/privacy) for inputs and sensitive content
+- [Recording rules, sampling, and triggers](/docs/session-replay/how-to-control-which-sessions-you-record), so you only record the sessions you want
 
 The first 5,000 recordings every month are free. See the [session replay docs](/docs/session-replay).
 
 </FaqQuestion>
 <FaqQuestion question="What is PostHog Replay Vision?">
 
-[Replay Vision](/replay-vision) uses AI to watch your session recordings for you. You write **scanners** that describe what to look for, like users who get stuck or payments that fail. PostHog applies them to your recordings and saves each result as an observation that you can query, chart, and set alerts on.
+[Replay Vision](/replay-vision) uses AI to watch your session recordings for you. You write [scanners](/docs/replay-vision/creating-scanners) that describe what to look for, like users who get stuck or payments that fail. PostHog applies them to your recordings and saves each result as an [observation](/docs/replay-vision/observations) that you can query, chart, and set [alerts](/docs/replay-vision/alerts) on.
 
 The first 2,500 credits every month are free. See the [Replay Vision docs](/docs/replay-vision).
 
@@ -405,10 +405,10 @@ See the [heatmaps docs](/docs/toolbar/heatmaps).
 
 Yes. [Feature flags](/feature-flags) let you ship code safely and turn features on or off without a deploy. They include:
 
-- Boolean and multivariate flags, with JSON payloads
-- Release conditions by user property, cohort, group, or percentage
+- [Boolean and multivariate flags](/docs/feature-flags/creating-feature-flags), with JSON payloads
+- Release conditions by user property, [cohort](/docs/data/cohorts), group, or percentage
 - [Local evaluation](/docs/feature-flags/local-evaluation) and [bootstrapping](/docs/feature-flags/bootstrapping) for fast flags with no flicker
-- Early access features, so users can opt in to betas
+- [Early access features](/docs/feature-flags/early-access-feature-management), so users can opt in to betas
 
 The first 1 million flag requests every month are free. See the [feature flags docs](/docs/feature-flags).
 
@@ -417,9 +417,9 @@ The first 1 million flag requests every month are free. See the [feature flags d
 
 Yes. [Experiments](/experiments) let you test changes on your product or website and see which version wins. They include:
 
-- A/B/n and multivariate tests
+- [A/B/n](/tutorials/abn-testing) and [multivariate tests](/product-engineers/what-is-multivariate-testing-examples)
 - Any event, funnel, or ratio as a metric
-- Bayesian and frequentist statistics
+- [Bayesian](/docs/experiments/statistics-bayesian) and [frequentist](/docs/experiments/statistics-frequentist) statistics
 - Targeting by user property, cohort, or group
 
 Experiments run on feature flags, so they share the flags free tier of 1 million requests every month. See the [experiments docs](/docs/experiments).
@@ -430,9 +430,9 @@ Experiments run on feature flags, so they share the flags free tier of 1 million
 Yes. [Surveys](/surveys) let you ask users questions inside your product, on web and mobile. They include:
 
 - Rating, NPS, single choice, multiple choice, and open-text questions
-- Templates, multi-step surveys, and branching logic
+- Templates, multi-step surveys, and [branching logic](/docs/surveys/conditional-questions)
 - Display conditions, so the right users see the survey at the right time
-- A no-code editor, or full control through the API
+- A no-code editor, or full control through the [API](/docs/surveys/implementing-custom-surveys)
 
 The first 1,500 responses every month are free. See the [surveys docs](/docs/surveys).
 
@@ -443,7 +443,7 @@ Yes. [Error tracking](/error-tracking) catches exceptions in your frontend and b
 
 - Full stack traces, with [source map](/docs/error-tracking/upload-source-maps) support
 - The session replay of each error, so you can see what the user did
-- Alerts, assignment, and triage
+- [Alerts](/docs/error-tracking/alerts), [assignment](/docs/error-tracking/assigning-issues), and triage
 - Feature flags to target the affected users with a fix
 
 The first 100,000 exceptions every month are free. See the [error tracking docs](/docs/error-tracking).
@@ -451,7 +451,7 @@ The first 100,000 exceptions every month are free. See the [error tracking docs]
 </FaqQuestion>
 <FaqQuestion question="Does PostHog have logs?">
 
-Yes. [Logs](/logs) is a log store built on OpenTelemetry. Point any OTLP client at PostHog, then search your logs by service, severity, and attribute. Each log line is one click from the session replay, person, and error it belongs to.
+Yes. [Logs](/logs) is a log store built on OpenTelemetry. Point any [OTLP client](/docs/logs/installation) at PostHog, then search your logs by service, severity, and attribute. Each log line is one click from the session replay, person, and error it belongs to.
 
 The first 10 GB every month is free. See the [logs docs](/docs/logs).
 
@@ -460,24 +460,24 @@ The first 10 GB every month is free. See the [logs docs](/docs/logs).
 
 Yes. [AI observability](/ai-observability) monitors the LLM features in your product. It includes:
 
-- Traces and generations, with each step of your agent's work
-- Cost, latency, and error analysis by model, user, or feature
+- [Traces](/docs/ai-observability/traces) and [generations](/docs/ai-observability/generations), with each step of your agent's work
+- [Cost](/docs/ai-observability/calculating-costs), latency, and error analysis by model, user, or feature
 - [Evaluations](/docs/ai-evals) with LLM-as-a-judge or your own code
-- A prompt playground and prompt experiments
+- A prompt playground and [prompt experiments](/docs/prompt-management/prompt-experiments)
 
 Every trace links to the user behind it, so you can see how AI features affect real usage. The first 100,000 events every month are free. See the [AI observability docs](/docs/ai-observability).
 
 </FaqQuestion>
 <FaqQuestion question="Can PostHog send emails and automate workflows?">
 
-Yes. [Workflows](/workflows) is a no-code builder for automations and messages to your users. Workflows start from the events and person properties you already send to PostHog, like a user who signs up but doesn't finish onboarding. They can send emails, wait, split your audience, and send data to other tools.
+Yes. [Workflows](/workflows) is a [no-code builder](/docs/workflows/workflow-builder) for automations and messages to your users. Workflows start from the events and person properties you already send to PostHog, like a user who signs up but doesn't finish onboarding. They can send emails, wait, split your audience, and [send data to other tools](/docs/data-pipelines/destinations).
 
 The first 10,000 emails every month are free. See the [workflows docs](/docs/workflows).
 
 </FaqQuestion>
 <FaqQuestion question="Does PostHog have a data warehouse?">
 
-Yes. The [data warehouse](/warehouse) syncs your business data from Stripe, Postgres, HubSpot, Salesforce, and dozens of other [sources](/docs/data-pipelines/sources). You can then query it with your events, persons, and sessions in one SQL query, with no ETL pipeline to build. You can also make views and materialized views, and chart the results in insights.
+Yes. The [data warehouse](/warehouse) syncs your business data from [Stripe](/docs/data-pipelines/sources/stripe), [Postgres](/docs/data-pipelines/sources/postgres), [HubSpot](/docs/data-pipelines/sources/hubspot), [Salesforce](/docs/data-pipelines/sources/salesforce), and dozens of other [sources](/docs/data-pipelines/sources). You can then query it with your events, persons, and sessions in one [SQL query](/docs/data-warehouse/sql), with no ETL pipeline to build. You can also make [views](/docs/data-warehouse/views) and [materialized views](/docs/data-warehouse/views/materialize), and chart the results in [insights](/docs/data-warehouse/insights).
 
 The first 1 million synced rows every month are free. See the [data warehouse docs](/docs/data-warehouse).
 
@@ -486,21 +486,21 @@ The first 1 million synced rows every month are free. See the [data warehouse do
 
 Yes. [Data pipelines](/data-pipelines) move data in and out of PostHog, in three parts:
 
-- **Sources** bring in data from other tools and databases
-- **Transformations** add, edit, or drop event properties as events arrive
-- **Destinations** send data out in realtime, to tools like Slack or HubSpot, or as [batch exports](/docs/data-pipelines/batch-exports) to your warehouse
+- **[Sources](/docs/data-pipelines/sources)** bring in data from other tools and databases
+- **[Transformations](/docs/data-pipelines/transformations)** add, edit, or drop event properties as events arrive
+- **[Destinations](/docs/data-pipelines/destinations)** send data out in realtime, to tools like [Slack](/docs/data-pipelines/destinations/slack) or [HubSpot](/docs/data-pipelines/destinations/hubspot), or as [batch exports](/docs/data-pipelines/batch-exports) to your warehouse
 
 Every month, the first 10,000 events to realtime destinations and 1 million batch export rows are free. See the [data pipelines docs](/docs/data-pipelines).
 
 </FaqQuestion>
 <FaqQuestion question="Does PostHog have a semantic layer?">
 
-Yes. The [semantic layer](/docs/semantic-layer) is a catalog of approved metric definitions, trusted tables, and joins for your project. Define a metric like MRR once, and every person and agent that asks for it gets the same number. Agents can propose definitions, but only a human can approve them.
+Yes. The [semantic layer](/docs/semantic-layer) is a catalog of approved [metric definitions](/docs/semantic-layer/metrics), [trusted tables, and joins](/docs/semantic-layer/certifications-and-relationships) for your project. Define a metric like MRR once, and every person and agent that asks for it gets the same number. Agents can propose definitions, but only a human can approve them.
 
 </FaqQuestion>
 <FaqQuestion question="What is PostHog AI?">
 
-PostHog AI is an AI product analyst that lives inside PostHog. Ask it a question in plain English and it queries your data, builds the insight, writes the SQL, or finds the session replay – then explains what it found.
+[PostHog AI](/ai) is an AI product analyst that lives inside PostHog. Ask it a question in plain English and it queries your data, builds the insight, writes the SQL, or finds the session replay – then explains what it found.
 
 It can also do the work: create dashboards, surveys, alerts, and feature flags. Every account gets 500 free credits a month. See the [PostHog AI docs](/docs/posthog-ai).
 
@@ -512,14 +512,14 @@ Yes. The [PostHog MCP server](/mcp) is free and hosted. It brings PostHog into C
 - Tools for every PostHog product, from analytics queries and SQL to feature flags, experiments, error tracking, logs, surveys, and data pipelines
 - Read and write access, so your agent can build dashboards, create flags, and debug errors without you leaving your editor
 - Metrics from your [semantic layer](/docs/semantic-layer), so every session gets the same numbers
-- Controls to limit a session to read-only tools, specific tools, or specific projects
+- Controls to limit a session to [read-only tools](/docs/model-context-protocol/faq#restricting-to-read-only-mcp-tools), [specific tools](/docs/model-context-protocol/faq#filtering-available-mcp-tools), or [specific projects](/docs/model-context-protocol/faq#limiting-an-agent-to-specific-projects)
 
-To set it up, run `npx @posthog/wizard mcp add`. Some tools use AI and count as PostHog AI usage. See the [MCP docs](/docs/model-context-protocol) and the [full list of tools](/docs/model-context-protocol/tools).
+To set it up, run `npx @posthog/wizard mcp add`. Some tools use AI and count as [PostHog AI usage](/docs/posthog-ai/pricing). See the [MCP docs](/docs/model-context-protocol) and the [full list of tools](/docs/model-context-protocol/tools).
 
 </FaqQuestion>
 <FaqQuestion question="Does PostHog have a CLI?">
 
-Yes. The [PostHog CLI](/docs/cli) lets you and your coding agents use PostHog from the terminal, scripts, and CI/CD. You can call the API and the MCP tools, run SQL queries, upload source maps for error tracking, and manage tasks. The CLI is open source.
+Yes. The [PostHog CLI](/docs/cli) lets you and your coding agents use PostHog from the terminal, scripts, and CI/CD. You can call the API and the MCP tools, run SQL queries, [upload source maps](/docs/error-tracking/upload-source-maps/cli) for error tracking, and manage tasks. The CLI is [open source](https://github.com/PostHog/posthog/tree/master/cli).
 
 </FaqQuestion>
 <FaqQuestion question="Does PostHog have a Slack app?">
@@ -538,10 +538,10 @@ PostHog stands apart in several ways:
 
 - **Your product's context layer** – Instead of stitching together separate tools for analytics, session replay, feature flags, and experimentation, PostHog keeps all of that data in one place, next to your business data. This means shared context, no integration headaches, and lower total cost – for you and your agents.
 - **Self-driving** – Other tools stop at showing you a dashboard. PostHog closes the loop: it uses your product data to find problems, ship fixes as pull requests, and measure whether they worked. No other platform runs this loop end to end because no other platform holds all the context agents need like PostHog does.
-- **Built for AI engineers** – PostHog is designed with developers in mind. It offers SDKs in every major language, a powerful API, SQL access to raw data, and transparent documentation. Engineers can self-serve without waiting on analytics teams – and so can their agents, via the MCP.
-- **Open source** – PostHog's core is open source with thousands of GitHub stars. This means transparency into how the product works, the ability to contribute, and community-driven development.
-- **Privacy-conscious** – PostHog offers EU-based hosting for organizations with data residency requirements. It supports a fully cookieless tracking mode, so you can capture analytics without a cookie consent banner. Even in standard mode, PostHog doesn't rely on third-party cookies.
-- **Transparent pricing** – No hidden fees, no sales calls required, no per-seat charges. Pricing is public and usage-based.
+- **Built for AI engineers** – PostHog is designed with developers in mind. It offers [SDKs](/docs/libraries) in every major language, a powerful [API](/docs/api), [SQL access](/docs/sql) to raw data, and transparent [documentation](/docs). Engineers can self-serve without waiting on analytics teams – and so can their agents, via [the MCP](/mcp).
+- **Open source** – PostHog's core is open source with thousands of [GitHub stars](https://github.com/PostHog/posthog). This means transparency into how the product works, the ability to contribute, and community-driven development.
+- **Privacy-conscious** – PostHog offers [EU-based hosting](/blog/posthog-cloud-eu) for organizations with data residency requirements. It supports a fully [cookieless tracking mode](/tutorials/cookieless-tracking), so you can capture analytics without a cookie consent banner. Even in standard mode, PostHog doesn't rely on third-party cookies.
+- **Transparent pricing** – No hidden fees, no sales calls required, no per-seat charges. [Pricing](/pricing) is public and usage-based.
 
 See our [comparisons](/compare) for the details, tool by tool.
 
@@ -550,9 +550,9 @@ See our [comparisons](/compare) for the details, tool by tool.
 
 All three are analytics tools. PostHog is analytics plus session replay, feature flags, experiments, error tracking, logs, a data warehouse, and more, on the same users and one bill.
 
-- **Mixpanel** is built for product managers and growth teams who want a polished, self-serve interface. Both include 1 million free events a month, session replay, experiments, feature flags, and an MCP server. PostHog adds error tracking, logs, surveys, and a built-in data warehouse, and anonymous events cost up to 80% less, with no yearly commitment. See [PostHog vs Mixpanel](/compare/posthog-vs-mixpanel) and the [best Mixpanel alternatives](/compare/best-mixpanel-alternatives).
-- **Amplitude** has grown into a marketing and growth suite for product, growth, and marketing teams, but it has no error tracking, logs, or data warehouse of its own. PostHog is built for engineers, with SQL access, an API, SDKs in every major language, and the same access for their agents. See [PostHog vs Amplitude](/compare/posthog-vs-amplitude) and the [best Amplitude alternatives](/compare/best-amplitude-alternatives).
-- **Google Analytics (GA4)** is free and built for marketers, with tight links to Google Ads. PostHog's [web analytics](/web-analytics) covers the same core reports, adds web vitals and a cookieless mode, and ties each visit to the same user's replays, funnels, and errors. You can query the raw events with SQL without an export to BigQuery. Many teams run both: GA4 for ad reporting, PostHog for the product. See [PostHog vs Google Analytics](/compare/posthog-vs-ga4) and the [best GA4 alternatives](/compare/best-ga4-alternatives).
+- **Mixpanel** is built for product managers and growth teams who want a polished, self-serve interface. Both include 1 million free events a month, session replay, experiments, feature flags, and an MCP server. PostHog adds error tracking, logs, surveys, and a built-in data warehouse, and [anonymous events](/docs/data/anonymous-vs-identified-events) cost up to 80% less, with no yearly commitment. See [PostHog vs Mixpanel](/compare/posthog-vs-mixpanel) and the [best Mixpanel alternatives](/compare/best-mixpanel-alternatives).
+- **Amplitude** has grown into a marketing and growth suite for product, growth, and marketing teams, but it has no error tracking, logs, or data warehouse of its own. PostHog is built for engineers, with [SQL access](/docs/sql), an [API](/docs/api), [SDKs](/docs/libraries) in every major language, and the same access for their agents. See [PostHog vs Amplitude](/compare/posthog-vs-amplitude) and the [best Amplitude alternatives](/compare/best-amplitude-alternatives).
+- **Google Analytics (GA4)** is free and built for marketers, with tight links to Google Ads. PostHog's [web analytics](/web-analytics) covers the same core reports, adds [web vitals](/docs/web-analytics/web-vitals) and a [cookieless mode](/tutorials/cookieless-tracking), and ties each visit to the same user's replays, funnels, and errors. You can query the raw events with SQL without an export to BigQuery. Many teams run both: GA4 for ad reporting, PostHog for the product. See [PostHog vs Google Analytics](/compare/posthog-vs-ga4) and the [best GA4 alternatives](/compare/best-ga4-alternatives).
 
 </FaqQuestion>
 <FaqQuestion question="How does PostHog compare to Hotjar, FullStory, or LogRocket?">
@@ -561,9 +561,9 @@ All of them record sessions. PostHog puts [session replay](/session-replay) and 
 
 You also don't have to watch every recording yourself. [Replay Vision](/replay-vision) uses AI to watch your recordings for what you describe, like users who get stuck or payments that fail, and turns what it sees into data you can query, chart, and set alerts on.
 
-- **Hotjar** is now part of Contentsquare and focuses on user research for UX teams. PostHog has replays, heatmaps, and surveys too, and adds product analytics, feature flags, experiments, and error tracking. See [PostHog vs Hotjar](/compare/posthog-vs-hotjar) and the [best Hotjar alternatives](/compare/best-hotjar-alternatives).
+- **Hotjar** is now part of [Contentsquare](/compare/best-contentsquare-alternatives) and focuses on user research for UX teams. PostHog has replays, heatmaps, and surveys too, and adds product analytics, feature flags, experiments, and error tracking. See [PostHog vs Hotjar](/compare/posthog-vs-hotjar) and the [best Hotjar alternatives](/compare/best-hotjar-alternatives).
 - **FullStory** focuses on session replay, analytics, and frustration signals, but it doesn't include feature flags, A/B testing, or error tracking. See [PostHog vs FullStory](/compare/posthog-vs-fullstory) and the [best FullStory alternatives](/compare/best-fullstory-alternatives).
-- **LogRocket** is a frontend monitoring tool for debugging. PostHog has session replay, error tracking, and console logs too, plus product analytics, feature flags, experiments, and surveys. See [PostHog vs LogRocket](/compare/posthog-vs-logrocket) and the [best LogRocket alternatives](/compare/best-logrocket-alternatives).
+- **LogRocket** is a frontend monitoring tool for debugging. PostHog has session replay, error tracking, and [console logs](/docs/session-replay/console-log-recording) too, plus product analytics, feature flags, experiments, and surveys. See [PostHog vs LogRocket](/compare/posthog-vs-logrocket) and the [best LogRocket alternatives](/compare/best-logrocket-alternatives).
 
 </FaqQuestion>
 <FaqQuestion question="How does PostHog compare to LaunchDarkly, Statsig, or GrowthBook?">
@@ -572,7 +572,7 @@ All of them do feature flags and experiments. PostHog's [feature flags](/feature
 
 - **LaunchDarkly** is a feature management platform built for enterprise release governance. It bills by service connections and client-side monthly active users, which can be hard to predict. PostHog is self-serve, with public pricing and no sales call needed. See [PostHog vs LaunchDarkly](/compare/posthog-vs-launchdarkly) and the [best LaunchDarkly alternatives](/compare/best-launchdarkly-alternatives).
 - **Statsig** is a testing platform with advanced statistical methods, aimed at data scientists and growth teams at large companies. PostHog is open source and puts replays, surveys, and error tracking next to your experiments. See [PostHog vs Statsig](/compare/posthog-vs-statsig) and the [best Statsig alternatives](/compare/best-statsig-alternatives).
-- **GrowthBook** is open source and warehouse-native, so you connect your own data warehouse and define metrics in SQL. PostHog needs no SQL or external connections, because flags, experiments, and analytics share one SDK. Both are free to self-host, but GrowthBook Cloud charges per seat and PostHog doesn't. See [PostHog vs GrowthBook](/compare/posthog-vs-growthbook) and the [best GrowthBook alternatives](/compare/best-growthbook-alternatives).
+- **GrowthBook** is open source and warehouse-native, so you connect your own data warehouse and define metrics in SQL. PostHog needs no SQL or external connections, because flags, experiments, and analytics share one SDK. Both are free to [self-host](/docs/self-host), but GrowthBook Cloud charges per seat and PostHog doesn't. See [PostHog vs GrowthBook](/compare/posthog-vs-growthbook) and the [best GrowthBook alternatives](/compare/best-growthbook-alternatives).
 
 </FaqQuestion>
 <FaqQuestion question="How does PostHog compare to Sentry or Datadog?">
@@ -580,14 +580,14 @@ All of them do feature flags and experiments. PostHog's [feature flags](/feature
 PostHog's [error tracking](/error-tracking) and [logs](/logs) sit next to your product data, so every error comes with the session replay and the user behind it.
 
 - **Sentry** is application monitoring for engineers and DevOps teams. PostHog's free tier includes 100 times more session replays and 20 times more errors than Sentry's free Developer plan, and adds product analytics like funnels, retention, and user paths. See [PostHog vs Sentry](/compare/posthog-vs-sentry) and the [best Sentry alternatives](/compare/best-sentry-alternatives).
-- **Datadog** is built for infrastructure and application monitoring. Its free tier only covers infrastructure monitoring for up to 5 hosts, while every PostHog product has a free tier that resets every month, and all pricing is public. PostHog's self-driving mode can also tell when an exception, a rage-click cluster, and a support ticket are the same issue. See [PostHog vs Datadog](/compare/posthog-vs-datadog) and the [best Datadog alternatives](/compare/best-datadog-alternatives).
+- **Datadog** is built for infrastructure and application monitoring. Its free tier only covers infrastructure monitoring for up to 5 hosts, while every PostHog product has a free tier that resets every month, and all pricing is public. PostHog's [self-driving mode](/self-driving) can also tell when an exception, a rage-click cluster, and a support ticket are the same issue. See [PostHog vs Datadog](/compare/posthog-vs-datadog) and the [best Datadog alternatives](/compare/best-datadog-alternatives).
 
 </FaqQuestion>
 <FaqQuestion question="How does PostHog compare to Langfuse?">
 
 Both trace and monitor LLM calls, and both are open source and can be self-hosted.
 
-Langfuse is a dedicated AI observability platform, with deeper workflows for testing before you deploy, like annotation queues and datasets. ClickHouse acquired it in January 2026. PostHog's [AI observability](/ai-observability) links every trace to the user behind it, with their usage, business context, and session replay, so you can see how AI features affect real users and revenue. You can also run prompt experiments through feature flags. PostHog has no seat limits, and Langfuse's free plan allows 2 users.
+Langfuse is a dedicated AI observability platform, with deeper workflows for testing before you deploy, like annotation queues and datasets. ClickHouse acquired it in January 2026. PostHog's [AI observability](/ai-observability) links every trace to the user behind it, with their usage, business context, and session replay, so you can see how AI features affect real users and revenue. You can also run [prompt experiments](/docs/prompt-management/prompt-experiments) through feature flags. PostHog has no seat limits, and Langfuse's free plan allows 2 users.
 
 See [PostHog vs Langfuse](/compare/posthog-vs-langfuse) and the [best Langfuse alternatives](/compare/best-langfuse-alternatives).
 
