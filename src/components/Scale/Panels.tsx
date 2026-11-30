@@ -291,12 +291,10 @@ function McpPanel(): JSX.Element {
 }
 
 const commitColors: Record<string, ColorName> = {
-    feat: 'green',
-    fix: 'coral',
-    perf: 'purple',
+    feat: 'blue',
+    fix: 'tangerine',
+    perf: 'yellow',
     refactor: 'teal',
-    docs: 'blue',
-    test: 'yellow',
 }
 
 const SHADE_BORDER = '\u2591'.repeat(40)
