@@ -124,73 +124,6 @@ The client retries for you. It retries network errors, rate limits, an in-flight
 
 To change this, set the `email_request_timeout_ms` and `email_request_max_retries` options on the client, or `max_retries` on one send.
 
-## Send from a background job
-
-Send from a job queue when the email shouldn't slow down the request, such as an email address check after a signup. Let the queue own the retries:
-
-- Set `max_retries` to `0`, so that the client doesn't retry inside the job.
-- Keep the idempotency key the same on every attempt.
-- Finish the retries within 7 days. PostHog remembers an idempotency key for 7 days after it queues the email, so a later retry can send the email twice.
-- Retry only the errors that a later attempt can fix. Every other code fails the same way again.
-
-This example uses a [Laravel queued job](https://laravel.com/docs/queues). Laravel retries a job that throws, up to `$tries` attempts, and waits the `$backoff` seconds between them. `$this->fail()` marks the job as failed, so Laravel doesn't retry it. Set up the PostHog client in a service provider, so that the queue worker has it too.
-
-```php
-namespace App\Jobs;
-
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Foundation\Queue\Queueable;
-use PostHog\EmailError;
-use PostHog\PostHog;
-
-class SendPasswordResetEmail implements ShouldQueue
-{
-    use Queueable;
-
-    // A later attempt can fix these. Any other code fails the same way again.
-    private const RETRYABLE_CODES = ['network_error', 'idempotency_key_in_flight', 'throttled', 'delivery_unavailable'];
-
-    public $tries = 5;
-
-    public $backoff = [10, 60, 300];
-
-    public function __construct(
-        public string $userId,
-        public string $email,
-        public string $resetLink,
-        public string $resetRequestId,
-    ) {}
-
-    public function handle(): void
-    {
-        try {
-            PostHog::emails()->send([
-                'to' => $this->email,
-                'template_key' => 'password-reset',
-                'subject' => 'Reset your password',
-                'html' => "<p>Reset your password <a href=\"{$this->resetLink}\">here</a>.</p>",
-                'distinct_id' => $this->userId,
-                // The same key on every attempt, so a retried job never sends the email twice
-                'idempotency_key' => "password-reset-{$this->resetRequestId}",
-                // Laravel retries the job, so the client doesn't retry on its own
-                'max_retries' => 0,
-            ]);
-        } catch (EmailError $error) {
-            if (in_array($error->getErrorCode(), self::RETRYABLE_CODES, true)) {
-                throw $error;
-            }
-            $this->fail($error);
-        }
-    }
-}
-```
-
-Dispatch the job with the values that the send needs:
-
-```php
-SendPasswordResetEmail::dispatch((string) $user->id, $user->email, $resetLink, $resetRequestId);
-```
-
 ## Link emails to your users
 
 Pass the distinct ID that you pass to `identify()` as `distinct_id`, and leave it out for someone who isn't a user yet. See [link emails to your users](/docs/workflows/transactional/send-from-code#link-emails-to-your-users) for how PostHog records each case.
@@ -282,6 +215,73 @@ See [status and troubleshooting](/docs/workflows/transactional/status) for what 
 ## Test without sending email
 
 `PostHog\Emails` is a final class with no HTTP hook, so you can't fake it. Put the send in a small class of your own, and fake that class in your tests. To test delivery, send a real email to your own address and open the send in the [**Log**](/docs/workflows/transactional#see-each-send) tab.
+
+## Send from a background job
+
+Send from a job queue when the email shouldn't slow down the request, such as an email address check after a signup. Let the queue own the retries:
+
+- Set `max_retries` to `0`, so that the client doesn't retry inside the job.
+- Keep the idempotency key the same on every attempt.
+- Finish the retries within 7 days. PostHog remembers an idempotency key for 7 days after it queues the email, so a later retry can send the email twice.
+- Retry only the errors that a later attempt can fix. Every other code fails the same way again.
+
+This example uses a [Laravel queued job](https://laravel.com/docs/queues). Laravel retries a job that throws, up to `$tries` attempts, and waits the `$backoff` seconds between them. `$this->fail()` marks the job as failed, so Laravel doesn't retry it. Set up the PostHog client in a service provider, so that the queue worker has it too.
+
+```php
+namespace App\Jobs;
+
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Queue\Queueable;
+use PostHog\EmailError;
+use PostHog\PostHog;
+
+class SendPasswordResetEmail implements ShouldQueue
+{
+    use Queueable;
+
+    // A later attempt can fix these. Any other code fails the same way again.
+    private const RETRYABLE_CODES = ['network_error', 'idempotency_key_in_flight', 'throttled', 'delivery_unavailable'];
+
+    public $tries = 5;
+
+    public $backoff = [10, 60, 300];
+
+    public function __construct(
+        public string $userId,
+        public string $email,
+        public string $resetLink,
+        public string $resetRequestId,
+    ) {}
+
+    public function handle(): void
+    {
+        try {
+            PostHog::emails()->send([
+                'to' => $this->email,
+                'template_key' => 'password-reset',
+                'subject' => 'Reset your password',
+                'html' => "<p>Reset your password <a href=\"{$this->resetLink}\">here</a>.</p>",
+                'distinct_id' => $this->userId,
+                // The same key on every attempt, so a retried job never sends the email twice
+                'idempotency_key' => "password-reset-{$this->resetRequestId}",
+                // Laravel retries the job, so the client doesn't retry on its own
+                'max_retries' => 0,
+            ]);
+        } catch (EmailError $error) {
+            if (in_array($error->getErrorCode(), self::RETRYABLE_CODES, true)) {
+                throw $error;
+            }
+            $this->fail($error);
+        }
+    }
+}
+```
+
+Dispatch the job with the values that the send needs:
+
+```php
+SendPasswordResetEmail::dispatch((string) $user->id, $user->email, $resetLink, $resetRequestId);
+```
 
 ## Use a proxy or self-hosted PostHog
 

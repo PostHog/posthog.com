@@ -145,65 +145,6 @@ The client retries for you. It retries network errors, rate limits, an in-flight
 
 To change this, set `EmailRequestTimeout` and `EmailRequestMaxRetries` in `PostHogOptions`, or `MaxRetries` on one send.
 
-## Send from a background job
-
-Send from a job queue when the email shouldn't slow down the request, such as an email address check after a signup. Let the queue own the retries:
-
-- Set `MaxRetries = 0`, so that the client doesn't retry inside the job.
-- Keep the idempotency key the same on every attempt.
-- Finish the retries within 7 days. PostHog remembers an idempotency key for 7 days after it queues the email, so a later retry can send the email twice.
-- Retry only the errors that a later attempt can fix. Every other code fails the same way again.
-
-This example uses [Hangfire](https://www.hangfire.io). `AutomaticRetry` retries the job when it throws, except on the exception types in `ExceptOn`. A job that throws one of those goes straight to the failed state.
-
-```csharp
-using Hangfire;
-using PostHog.Emails;
-
-public class PasswordResetEmailJob(IPostHogEmails emails)
-{
-    // A later attempt can fix these. Any other code fails the same way again.
-    static readonly HashSet<string> RetryableCodes =
-        ["network_error", "idempotency_key_in_flight", "throttled", "delivery_unavailable"];
-
-    [AutomaticRetry(
-        Attempts = 5,
-        DelaysInSeconds = new[] { 10, 60, 300 },
-        ExceptOn = new[] { typeof(PermanentEmailFailure), typeof(ArgumentException) })]
-    public async Task SendAsync(string userId, string email, string resetLink, string resetRequestId)
-    {
-        try
-        {
-            await emails.SendAsync(new SendCodeEmailOptions
-            {
-                To = email,
-                TemplateKey = "password-reset",
-                Subject = "Reset your password",
-                Html = $"<p>Reset your password <a href=\"{resetLink}\">here</a>.</p>",
-                DistinctId = userId,
-                // The same key on every attempt, so a retried job never sends the email twice
-                IdempotencyKey = $"password-reset-{resetRequestId}",
-                // Hangfire retries the job, so the client doesn't retry on its own
-                MaxRetries = 0,
-            });
-        }
-        catch (EmailException error) when (!RetryableCodes.Contains(error.Code))
-        {
-            throw new PermanentEmailFailure(error);
-        }
-    }
-}
-
-public class PermanentEmailFailure(EmailException error) : Exception($"{error.Code}: {error.Message}", error);
-```
-
-Queue the job with the same values that the send needs:
-
-```csharp
-BackgroundJob.Enqueue<PasswordResetEmailJob>(job =>
-    job.SendAsync(user.Id, user.Email, resetLink, resetRequestId));
-```
-
 ## Link emails to your users
 
 Pass the distinct ID that you pass to `IdentifyAsync` as `DistinctId`, and leave it out for someone who isn't a user yet. See [link emails to your users](/docs/workflows/transactional/send-from-code#link-emails-to-your-users) for how PostHog records each case.
@@ -357,6 +298,65 @@ sealed class FakeHttpClientFactory(HttpClient client) : IHttpClientFactory
 {
     public HttpClient CreateClient(string name) => client;
 }
+```
+
+## Send from a background job
+
+Send from a job queue when the email shouldn't slow down the request, such as an email address check after a signup. Let the queue own the retries:
+
+- Set `MaxRetries = 0`, so that the client doesn't retry inside the job.
+- Keep the idempotency key the same on every attempt.
+- Finish the retries within 7 days. PostHog remembers an idempotency key for 7 days after it queues the email, so a later retry can send the email twice.
+- Retry only the errors that a later attempt can fix. Every other code fails the same way again.
+
+This example uses [Hangfire](https://www.hangfire.io). `AutomaticRetry` retries the job when it throws, except on the exception types in `ExceptOn`. A job that throws one of those goes straight to the failed state.
+
+```csharp
+using Hangfire;
+using PostHog.Emails;
+
+public class PasswordResetEmailJob(IPostHogEmails emails)
+{
+    // A later attempt can fix these. Any other code fails the same way again.
+    static readonly HashSet<string> RetryableCodes =
+        ["network_error", "idempotency_key_in_flight", "throttled", "delivery_unavailable"];
+
+    [AutomaticRetry(
+        Attempts = 5,
+        DelaysInSeconds = new[] { 10, 60, 300 },
+        ExceptOn = new[] { typeof(PermanentEmailFailure), typeof(ArgumentException) })]
+    public async Task SendAsync(string userId, string email, string resetLink, string resetRequestId)
+    {
+        try
+        {
+            await emails.SendAsync(new SendCodeEmailOptions
+            {
+                To = email,
+                TemplateKey = "password-reset",
+                Subject = "Reset your password",
+                Html = $"<p>Reset your password <a href=\"{resetLink}\">here</a>.</p>",
+                DistinctId = userId,
+                // The same key on every attempt, so a retried job never sends the email twice
+                IdempotencyKey = $"password-reset-{resetRequestId}",
+                // Hangfire retries the job, so the client doesn't retry on its own
+                MaxRetries = 0,
+            });
+        }
+        catch (EmailException error) when (!RetryableCodes.Contains(error.Code))
+        {
+            throw new PermanentEmailFailure(error);
+        }
+    }
+}
+
+public class PermanentEmailFailure(EmailException error) : Exception($"{error.Code}: {error.Message}", error);
+```
+
+Queue the job with the same values that the send needs:
+
+```csharp
+BackgroundJob.Enqueue<PasswordResetEmailJob>(job =>
+    job.SendAsync(user.Id, user.Email, resetLink, resetRequestId));
 ```
 
 ## Use a proxy or self-hosted PostHog

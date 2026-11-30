@@ -126,71 +126,6 @@ The client retries for you. It retries network errors, rate limits, an in-flight
 
 To change this, set `EmailRequestTimeout` and `EmailRequestMaxRetries` in `posthog.Config`, or `MaxRetries` on one send. The retry settings take a pointer, so pass `posthog.Ptr(0)` to turn retries off.
 
-## Send from a background job
-
-Send from a job queue when the email shouldn't slow down the request, such as an email address check after a signup. Let the queue own the retries:
-
-- Set `MaxRetries: posthog.Ptr(0)`, so that the client doesn't retry inside the job.
-- Keep the idempotency key the same on every attempt.
-- Finish the retries within 7 days. PostHog remembers an idempotency key for 7 days after it queues the email, so a later retry can send the email twice.
-- Retry only the errors that a later attempt can fix. Every other code fails the same way again.
-
-This example uses [River](https://riverqueue.com/docs), which keeps its jobs in Postgres. River retries a job when `Work` returns an error. `river.JobCancel` stops the job for good, even when it has attempts left.
-
-```go
-import (
-    "context"
-    "errors"
-    "slices"
-
-    "github.com/posthog/posthog-go/v2"
-    "github.com/riverqueue/river"
-)
-
-// A later attempt can fix these. Any other code fails the same way again.
-var retryableCodes = []string{"network_error", "idempotency_key_in_flight", "throttled", "delivery_unavailable"}
-
-type PasswordResetArgs struct {
-    UserID         string `json:"user_id"`
-    Email          string `json:"email"`
-    ResetLink      string `json:"reset_link"`
-    ResetRequestID string `json:"reset_request_id"`
-}
-
-func (PasswordResetArgs) Kind() string { return "password_reset_email" }
-
-// Five attempts finish within minutes, well inside the 7 days that PostHog keeps an idempotency key
-func (PasswordResetArgs) InsertOpts() river.InsertOpts { return river.InsertOpts{MaxAttempts: 5} }
-
-type PasswordResetWorker struct {
-    river.WorkerDefaults[PasswordResetArgs]
-    PostHog posthog.Client
-}
-
-func (w *PasswordResetWorker) Work(ctx context.Context, job *river.Job[PasswordResetArgs]) error {
-    args := job.Args
-    _, err := w.PostHog.Emails().Send(ctx, posthog.CodeEmail{
-        To:          args.Email,
-        TemplateKey: "password-reset",
-        Subject:     "Reset your password",
-        HTML:        `<p>Reset your password <a href="` + args.ResetLink + `">here</a>.</p>`,
-        DistinctID:  args.UserID,
-        // The same key on every attempt, so a retried job never sends the email twice
-        IdempotencyKey: "password-reset-" + args.ResetRequestID,
-        // River retries the job, so the client doesn't retry on its own
-        MaxRetries: posthog.Ptr(0),
-    })
-    var emailErr *posthog.EmailError
-    if errors.As(err, &emailErr) && !slices.Contains(retryableCodes, emailErr.Code) {
-        // River doesn't run a cancelled job again
-        return river.JobCancel(err)
-    }
-    return err
-}
-```
-
-Register the worker with `river.AddWorker(workers, &PasswordResetWorker{PostHog: client})`.
-
 ## Link emails to your users
 
 Pass the distinct ID that you pass to `identify()` as `DistinctID`, and leave it out for someone who isn't a user yet. See [link emails to your users](/docs/workflows/transactional/send-from-code#link-emails-to-your-users) for how PostHog records each case.
@@ -335,6 +270,71 @@ func TestSendPasswordReset(t *testing.T) {
     }
 }
 ```
+
+## Send from a background job
+
+Send from a job queue when the email shouldn't slow down the request, such as an email address check after a signup. Let the queue own the retries:
+
+- Set `MaxRetries: posthog.Ptr(0)`, so that the client doesn't retry inside the job.
+- Keep the idempotency key the same on every attempt.
+- Finish the retries within 7 days. PostHog remembers an idempotency key for 7 days after it queues the email, so a later retry can send the email twice.
+- Retry only the errors that a later attempt can fix. Every other code fails the same way again.
+
+This example uses [River](https://riverqueue.com/docs), which keeps its jobs in Postgres. River retries a job when `Work` returns an error. `river.JobCancel` stops the job for good, even when it has attempts left.
+
+```go
+import (
+    "context"
+    "errors"
+    "slices"
+
+    "github.com/posthog/posthog-go/v2"
+    "github.com/riverqueue/river"
+)
+
+// A later attempt can fix these. Any other code fails the same way again.
+var retryableCodes = []string{"network_error", "idempotency_key_in_flight", "throttled", "delivery_unavailable"}
+
+type PasswordResetArgs struct {
+    UserID         string `json:"user_id"`
+    Email          string `json:"email"`
+    ResetLink      string `json:"reset_link"`
+    ResetRequestID string `json:"reset_request_id"`
+}
+
+func (PasswordResetArgs) Kind() string { return "password_reset_email" }
+
+// Five attempts finish within minutes, well inside the 7 days that PostHog keeps an idempotency key
+func (PasswordResetArgs) InsertOpts() river.InsertOpts { return river.InsertOpts{MaxAttempts: 5} }
+
+type PasswordResetWorker struct {
+    river.WorkerDefaults[PasswordResetArgs]
+    PostHog posthog.Client
+}
+
+func (w *PasswordResetWorker) Work(ctx context.Context, job *river.Job[PasswordResetArgs]) error {
+    args := job.Args
+    _, err := w.PostHog.Emails().Send(ctx, posthog.CodeEmail{
+        To:          args.Email,
+        TemplateKey: "password-reset",
+        Subject:     "Reset your password",
+        HTML:        `<p>Reset your password <a href="` + args.ResetLink + `">here</a>.</p>`,
+        DistinctID:  args.UserID,
+        // The same key on every attempt, so a retried job never sends the email twice
+        IdempotencyKey: "password-reset-" + args.ResetRequestID,
+        // River retries the job, so the client doesn't retry on its own
+        MaxRetries: posthog.Ptr(0),
+    })
+    var emailErr *posthog.EmailError
+    if errors.As(err, &emailErr) && !slices.Contains(retryableCodes, emailErr.Code) {
+        // River doesn't run a cancelled job again
+        return river.JobCancel(err)
+    }
+    return err
+}
+```
+
+Register the worker with `river.AddWorker(workers, &PasswordResetWorker{PostHog: client})`.
 
 ## Use a proxy or self-hosted PostHog
 

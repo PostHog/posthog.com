@@ -133,47 +133,6 @@ The client retries for you. It retries network errors, rate limits, an in-flight
 
 To change this, set `email_request_timeout_seconds` and `email_request_max_retries` on the client, or `max_retries` on one send.
 
-## Send from a background job
-
-Send from a job queue when the email shouldn't slow down the request, such as an email address check after a signup. Let the queue own the retries:
-
-- Pass `max_retries: 0` to `send`, so that the client doesn't retry inside the job.
-- Keep the idempotency key the same on every attempt.
-- Finish the retries within 7 days. PostHog remembers an idempotency key for 7 days after it queues the email, so a later retry can send the email twice.
-- Retry only the errors that a later attempt can fix. Every other code fails the same way again.
-
-This example uses [Sidekiq](https://github.com/sidekiq/sidekiq) 6.5.2 or later. `sidekiq_retry_in` returns `nil` to retry with Sidekiq's usual backoff, or `:kill` to move the job to the Dead set with no more retries.
-
-```ruby
-class PasswordResetEmailJob
-  include Sidekiq::Job
-  # Five retries with Sidekiq's backoff finish within minutes, well inside the 7 days
-  sidekiq_options retry: 5
-
-  # A later attempt can fix these. Any other code fails the same way again.
-  RETRYABLE_CODES = %w[network_error idempotency_key_in_flight throttled delivery_unavailable].freeze
-
-  sidekiq_retry_in do |_count, error|
-    retryable = error.is_a?(PostHog::EmailError) && RETRYABLE_CODES.include?(error.code)
-    retryable ? nil : :kill
-  end
-
-  def perform(user_id, email, reset_link, reset_request_id)
-    $posthog.emails.send(
-      to: email,
-      template_key: 'password-reset',
-      subject: 'Reset your password',
-      html: %(<p>Reset your password <a href="#{reset_link}">here</a>.</p>),
-      distinct_id: user_id,
-      # The same key on every attempt, so a retried job never sends the email twice
-      idempotency_key: "password-reset-#{reset_request_id}",
-      # Sidekiq retries the job, so the client doesn't retry on its own
-      max_retries: 0
-    )
-  end
-end
-```
-
 ## Link emails to your users
 
 Pass the distinct ID that you pass to `identify()` as `distinct_id`, and leave it out for someone who isn't a user yet. See [link emails to your users](/docs/workflows/transactional/send-from-code#link-emails-to-your-users) for how PostHog records each case.
@@ -290,6 +249,47 @@ RSpec.describe 'password reset email' do
     expect(result.id).to eq('msg_1')
     expect(a_request(:post, send_url).with(headers: { 'Idempotency-Key' => 'password-reset-1' }))
       .to have_been_made.once
+  end
+end
+```
+
+## Send from a background job
+
+Send from a job queue when the email shouldn't slow down the request, such as an email address check after a signup. Let the queue own the retries:
+
+- Pass `max_retries: 0` to `send`, so that the client doesn't retry inside the job.
+- Keep the idempotency key the same on every attempt.
+- Finish the retries within 7 days. PostHog remembers an idempotency key for 7 days after it queues the email, so a later retry can send the email twice.
+- Retry only the errors that a later attempt can fix. Every other code fails the same way again.
+
+This example uses [Sidekiq](https://github.com/sidekiq/sidekiq) 6.5.2 or later. `sidekiq_retry_in` returns `nil` to retry with Sidekiq's usual backoff, or `:kill` to move the job to the Dead set with no more retries.
+
+```ruby
+class PasswordResetEmailJob
+  include Sidekiq::Job
+  # Five retries with Sidekiq's backoff finish within minutes, well inside the 7 days
+  sidekiq_options retry: 5
+
+  # A later attempt can fix these. Any other code fails the same way again.
+  RETRYABLE_CODES = %w[network_error idempotency_key_in_flight throttled delivery_unavailable].freeze
+
+  sidekiq_retry_in do |_count, error|
+    retryable = error.is_a?(PostHog::EmailError) && RETRYABLE_CODES.include?(error.code)
+    retryable ? nil : :kill
+  end
+
+  def perform(user_id, email, reset_link, reset_request_id)
+    $posthog.emails.send(
+      to: email,
+      template_key: 'password-reset',
+      subject: 'Reset your password',
+      html: %(<p>Reset your password <a href="#{reset_link}">here</a>.</p>),
+      distinct_id: user_id,
+      # The same key on every attempt, so a retried job never sends the email twice
+      idempotency_key: "password-reset-#{reset_request_id}",
+      # Sidekiq retries the job, so the client doesn't retry on its own
+      max_retries: 0
+    )
   end
 end
 ```

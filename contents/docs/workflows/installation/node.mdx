@@ -118,61 +118,6 @@ The client retries for you. It retries network errors, rate limits, an in-flight
 
 To change this, set `emailRequestTimeoutMs` and `emailRequestMaxRetries` on the client, or `maxRetries` on one send.
 
-## Send from a background job
-
-Send from a job queue when the email shouldn't slow down the request, such as an email address check after a signup. Let the queue own the retries:
-
-- Set `maxRetries: 0`, so that the client doesn't retry inside the job.
-- Keep the idempotency key the same on every attempt.
-- Finish the retries within 7 days. PostHog remembers an idempotency key for 7 days after it queues the email, so a later retry can send the email twice.
-- Retry only the errors that a later attempt can fix. Every other code fails the same way again.
-
-This example uses [BullMQ](https://docs.bullmq.io). Add the job with `attempts` and a `backoff`, so that BullMQ retries it. Five attempts with this backoff finish in under three minutes.
-
-```js
-import { Queue } from "bullmq"
-
-const emails = new Queue("emails", { connection: { host: "localhost", port: 6379 } })
-
-await emails.add(
-    "password-reset",
-    { userId, email, resetLink, resetRequestId },
-    { attempts: 5, backoff: { type: "exponential", delay: 10_000 } }
-)
-```
-
-The worker sends the email:
-
-```js
-import { UnrecoverableError, Worker } from "bullmq"
-
-// A later attempt can fix these. Any other code fails the same way again.
-const RETRYABLE_CODES = new Set(["network_error", "idempotency_key_in_flight", "throttled", "delivery_unavailable"])
-
-new Worker(
-    "emails",
-    async (job) => {
-        const { userId, email, resetLink, resetRequestId } = job.data
-        const { data, error } = await posthog.emails.send({
-            to: email,
-            templateKey: "password-reset",
-            subject: "Reset your password",
-            html: `<p>Reset your password <a href="${resetLink}">here</a>.</p>`,
-            distinctId: userId,
-            // The same key on every attempt, so a retried job never sends the email twice
-            idempotencyKey: `password-reset-${resetRequestId}`,
-            // BullMQ retries the job, so the client doesn't retry on its own
-            maxRetries: 0,
-        })
-        if (error) {
-            throw RETRYABLE_CODES.has(error.code) ? error : new UnrecoverableError(`${error.code}: ${error.message}`)
-        }
-        return data.id
-    },
-    { connection: { host: "localhost", port: 6379 } }
-)
-```
-
 ## Link emails to your users
 
 Pass the distinct ID that you pass to `identify()` as `distinctId`, and leave it out for someone who isn't a user yet. See [link emails to your users](/docs/workflows/transactional/send-from-code#link-emails-to-your-users) for how PostHog records each case.
@@ -306,6 +251,61 @@ const { data } = await posthog.emails.send({
 
 assert.equal(data.id, "msg_1")
 assert.equal(requests[0].options.headers["Idempotency-Key"], "password-reset-1")
+```
+
+## Send from a background job
+
+Send from a job queue when the email shouldn't slow down the request, such as an email address check after a signup. Let the queue own the retries:
+
+- Set `maxRetries: 0`, so that the client doesn't retry inside the job.
+- Keep the idempotency key the same on every attempt.
+- Finish the retries within 7 days. PostHog remembers an idempotency key for 7 days after it queues the email, so a later retry can send the email twice.
+- Retry only the errors that a later attempt can fix. Every other code fails the same way again.
+
+This example uses [BullMQ](https://docs.bullmq.io). Add the job with `attempts` and a `backoff`, so that BullMQ retries it. Five attempts with this backoff finish in under three minutes.
+
+```js
+import { Queue } from "bullmq"
+
+const emails = new Queue("emails", { connection: { host: "localhost", port: 6379 } })
+
+await emails.add(
+    "password-reset",
+    { userId, email, resetLink, resetRequestId },
+    { attempts: 5, backoff: { type: "exponential", delay: 10_000 } }
+)
+```
+
+The worker sends the email:
+
+```js
+import { UnrecoverableError, Worker } from "bullmq"
+
+// A later attempt can fix these. Any other code fails the same way again.
+const RETRYABLE_CODES = new Set(["network_error", "idempotency_key_in_flight", "throttled", "delivery_unavailable"])
+
+new Worker(
+    "emails",
+    async (job) => {
+        const { userId, email, resetLink, resetRequestId } = job.data
+        const { data, error } = await posthog.emails.send({
+            to: email,
+            templateKey: "password-reset",
+            subject: "Reset your password",
+            html: `<p>Reset your password <a href="${resetLink}">here</a>.</p>`,
+            distinctId: userId,
+            // The same key on every attempt, so a retried job never sends the email twice
+            idempotencyKey: `password-reset-${resetRequestId}`,
+            // BullMQ retries the job, so the client doesn't retry on its own
+            maxRetries: 0,
+        })
+        if (error) {
+            throw RETRYABLE_CODES.has(error.code) ? error : new UnrecoverableError(`${error.code}: ${error.message}`)
+        }
+        return data.id
+    },
+    { connection: { host: "localhost", port: 6379 } }
+)
 ```
 
 ## Use a proxy or self-hosted PostHog

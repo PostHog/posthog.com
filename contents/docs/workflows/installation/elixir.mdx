@@ -128,71 +128,6 @@ The SDK retries for you. It retries network errors, rate limits, an in-flight id
 
 To change this, set `email_request_timeout_ms` and `email_request_max_retries` in the config, or `max_retries` on one send.
 
-## Send from a background job
-
-Send from a job queue when the email shouldn't slow down the request, such as an email address check after a signup. Let the queue own the retries:
-
-- Set `max_retries: 0`, so that the SDK doesn't retry inside the job.
-- Keep the idempotency key the same on every attempt.
-- Finish the retries within 7 days. PostHog remembers an idempotency key for 7 days after it queues the email, so a later retry can send the email twice.
-- Retry only the errors that a later attempt can fix. Every other code fails the same way again.
-
-This example uses [Oban](https://hexdocs.pm/oban). `{:error, reason}` tells Oban to retry the job, up to `max_attempts`. `{:cancel, reason}` stops it for good.
-
-```elixir
-defmodule MyApp.Workers.PasswordResetEmail do
-  use Oban.Worker, queue: :emails, max_attempts: 10
-
-  # A later attempt can fix these. Any other code fails the same way again.
-  @retryable_codes ["network_error", "idempotency_key_in_flight", "throttled", "delivery_unavailable"]
-
-  @impl Oban.Worker
-  def perform(%Oban.Job{args: args}) do
-    # Oban stores args as JSON, so the keys are strings
-    %{
-      "user_id" => user_id,
-      "email" => email,
-      "reset_link" => reset_link,
-      "reset_request_id" => reset_request_id
-    } = args
-
-    case PostHog.Emails.send(
-           to: email,
-           template_key: "password-reset",
-           subject: "Reset your password",
-           html: ~s(<p>Reset your password <a href="#{reset_link}">here</a>.</p>),
-           distinct_id: to_string(user_id),
-           # The same key on every attempt, so a retried job never sends the email twice
-           idempotency_key: "password-reset-#{reset_request_id}",
-           # Oban retries the job, so the SDK doesn't retry on its own
-           max_retries: 0
-         ) do
-      {:ok, _result} ->
-        :ok
-
-      {:error, %PostHog.Emails.Error{code: code} = error} when code in @retryable_codes ->
-        {:error, error}
-
-      {:error, error} ->
-        {:cancel, error}
-    end
-  end
-end
-```
-
-Add the job where your app creates the reset request:
-
-```elixir
-%{
-  user_id: user.id,
-  email: user.email,
-  reset_link: reset_link,
-  reset_request_id: reset_request.id
-}
-|> MyApp.Workers.PasswordResetEmail.new()
-|> Oban.insert()
-```
-
 ## Link emails to your users
 
 Pass the distinct ID that you pass to `identify()` as `distinct_id`, as a string, and leave it out for someone who isn't a user yet. The SDK doesn't take it from `PostHog.set_context/2`. See [link emails to your users](/docs/workflows/transactional/send-from-code#link-emails-to-your-users) for how PostHog records each case.
@@ -338,6 +273,71 @@ defmodule MyApp.PasswordResetEmailTest do
     assert %{"to" => "jane@example.com"} = Jason.decode!(body)
   end
 end
+```
+
+## Send from a background job
+
+Send from a job queue when the email shouldn't slow down the request, such as an email address check after a signup. Let the queue own the retries:
+
+- Set `max_retries: 0`, so that the SDK doesn't retry inside the job.
+- Keep the idempotency key the same on every attempt.
+- Finish the retries within 7 days. PostHog remembers an idempotency key for 7 days after it queues the email, so a later retry can send the email twice.
+- Retry only the errors that a later attempt can fix. Every other code fails the same way again.
+
+This example uses [Oban](https://hexdocs.pm/oban). `{:error, reason}` tells Oban to retry the job, up to `max_attempts`. `{:cancel, reason}` stops it for good.
+
+```elixir
+defmodule MyApp.Workers.PasswordResetEmail do
+  use Oban.Worker, queue: :emails, max_attempts: 10
+
+  # A later attempt can fix these. Any other code fails the same way again.
+  @retryable_codes ["network_error", "idempotency_key_in_flight", "throttled", "delivery_unavailable"]
+
+  @impl Oban.Worker
+  def perform(%Oban.Job{args: args}) do
+    # Oban stores args as JSON, so the keys are strings
+    %{
+      "user_id" => user_id,
+      "email" => email,
+      "reset_link" => reset_link,
+      "reset_request_id" => reset_request_id
+    } = args
+
+    case PostHog.Emails.send(
+           to: email,
+           template_key: "password-reset",
+           subject: "Reset your password",
+           html: ~s(<p>Reset your password <a href="#{reset_link}">here</a>.</p>),
+           distinct_id: to_string(user_id),
+           # The same key on every attempt, so a retried job never sends the email twice
+           idempotency_key: "password-reset-#{reset_request_id}",
+           # Oban retries the job, so the SDK doesn't retry on its own
+           max_retries: 0
+         ) do
+      {:ok, _result} ->
+        :ok
+
+      {:error, %PostHog.Emails.Error{code: code} = error} when code in @retryable_codes ->
+        {:error, error}
+
+      {:error, error} ->
+        {:cancel, error}
+    end
+  end
+end
+```
+
+Add the job where your app creates the reset request:
+
+```elixir
+%{
+  user_id: user.id,
+  email: user.email,
+  reset_link: reset_link,
+  reset_request_id: reset_request.id
+}
+|> MyApp.Workers.PasswordResetEmail.new()
+|> Oban.insert()
 ```
 
 ## Use a proxy or self-hosted PostHog
