@@ -8459,7 +8459,7 @@ export const docsMenu = {
                     platformOrder: 'nav',
                     children: [
                         {
-                            name: 'Overview',
+                            name: 'Quick start',
                             url: '/docs/workflows/installation',
                         },
                         {
