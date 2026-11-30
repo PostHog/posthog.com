@@ -15,8 +15,6 @@ import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
 The Genesys Cloud connector syncs your contact center data – conversations, calls, participants, users, user status history, queues, queue members, quality evaluations, evaluation forms, presence definitions, flows, outbound campaigns, wrap-up codes, skills, divisions, teams, groups, external contacts, and external organizations – into PostHog, so you can analyze support and contact center activity alongside your product data.
 
-> **Beta:** This source is in beta. If you have feedback, share it in the [PostHog community](/community).
-
 ## Prerequisites
 
 You need a Genesys Cloud account with admin access to create an OAuth client. The OAuth client must use the **Client Credentials** grant type and be assigned a role with the permissions listed below.
