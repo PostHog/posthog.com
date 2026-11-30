@@ -271,7 +271,13 @@ Type `/` to add a block and `{{` to add a person property, then preview the emai
 
 ## Build automations
 
-An automation starts when someone does something, then waits, branches, and sends email or push notifications. It can also send a Slack message to your team. See [automations](/docs/workflows/automations).
+An automation starts when someone does something, then waits, branches, and acts. Its steps can:
+
+- **Send** an email, a push notification, an SMS, a Slack message, or a webhook, or send to one of PostHog's [destinations](/docs/data-pipelines/destinations), such as a CRM.
+- **Act in PostHog:** capture an event, update person and group properties, or add the person to a cohort.
+- **Use AI:** watch the person's session recording with [Replay Vision](/docs/workflows/automations/ai-steps#replay-vision), classify text, or start an [AI task](/docs/workflows/automations/ai-steps#ai-tasks) that works in your repositories.
+
+See [automations](/docs/workflows/automations) and [every step](/docs/workflows/automations/steps).
 
 With [self-driving](/docs/workflows/self-driving) turned on, PostHog watches how each step performs and suggests changes. Nothing changes until you approve it.
 
