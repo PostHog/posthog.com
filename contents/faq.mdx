@@ -6,7 +6,7 @@ showToc: true
 faqSchema: true
 seo:
     metaTitle: PostHog FAQ – pricing, privacy, self-hosting, and more
-    metaDescription: Quick answers to common questions about PostHog – what it is, how much it costs, how it compares to other tools, GDPR and HIPAA, self-hosting, and the company behind it.
+    metaDescription: Quick answers to common questions about PostHog – what it is, how to install it, how much it costs, its products and MCP server, GDPR and HIPAA, self-hosting, and how it compares to other tools.
 ---
 
 Quick answers to the questions people ask most about PostHog. Can't find yours? [Ask the community](/questions) or [talk to a human](/talk-to-a-human).
@@ -138,6 +138,26 @@ There are a few ways to set up PostHog with Claude Code, Cursor, Codex, or anoth
 Once PostHog is capturing events, run `npx @posthog/wizard self-driving` to turn on [self-driving](/docs/self-driving/setup).
 
 </FaqQuestion>
+<FaqQuestion question="Can I use PostHog with Claude Code or Cursor?">
+
+Yes. The [PostHog MCP server](/mcp) brings your product data into Claude Code, Cursor, Codex, and any other MCP-compatible agent. Your agent can query analytics, debug errors, create feature flags, build dashboards, and measure the impact of changes, without you leaving your editor.
+
+To set it up, run `npx @posthog/wizard mcp add`. To give your agent the [PostHog CLI](/docs/cli) too, run `npx -y @posthog/wizard@latest cli add`. See [what's in the MCP server](#does-posthog-have-an-mcp-server).
+
+</FaqQuestion>
+<FaqQuestion question="Can I migrate to PostHog from another tool?">
+
+Yes. Run `npx @posthog/wizard migrate` and the [AI wizard](/docs/ai-engineering/ai-wizard) moves your code from another analytics or feature flag tool to PostHog.
+
+To bring your past data with you:
+
+- [Managed migrations](/docs/migrate/managed-migrations) import your history from [Mixpanel](/docs/migrate/mixpanel), [Amplitude](/docs/migrate/migrate-from-amplitude), or an S3 bucket for you
+- We have migration guides for [Google Analytics](/docs/migrate/google-analytics), [Heap](/docs/migrate/heap), [LaunchDarkly](/docs/migrate/launchdarkly), [Statsig](/docs/migrate/statsig), [Pendo](/docs/migrate/pendo), [Matomo](/docs/migrate/matomo), and [Plausible](/docs/migrate/plausible)
+- You can also import any past events through the API, and you aren't charged standard ingestion fees for them
+
+See the [migration docs](/docs/migrate) for how to format your data. If you want help, a PostHog [forward-deployed engineer](/services) can do the migration with you.
+
+</FaqQuestion>
 <FaqQuestion question="Does PostHog work with my stack?">
 
 Yes. PostHog works across web, backend, and mobile, in a wide range of languages and frameworks. You can use it through:
@@ -195,6 +215,17 @@ Beyond the free tier, pricing is usage-based and gets cheaper per unit as volume
 See [our pricing page](/pricing) for every price, or the [Markdown version](/pricing.md) if you're an agent.
 
 </FaqQuestion>
+<FaqQuestion question="What counts as an event in PostHog?">
+
+An event is one thing that happens in your product, like a pageview, a click, a signup, or a payment. Product analytics and web analytics bill per event. The price covers collecting the event, storing it, and every query you run on it in PostHog.
+
+- **Anonymous events** cost less than **identified events**, because identified events also update a person profile. See [anonymous vs identified events](/docs/data/anonymous-vs-identified-events).
+- You aren't billed for events that a [transformation drops](/docs/data-pipelines/transformations/drop-events), or for events that arrive after you hit a billing limit.
+- Some events are billed by another product, or not at all. For example, `$exception` events count as error tracking, and heatmap data is free.
+
+See [what each product bills for](/docs/billing/common-questions#what-does-each-product-bill-for) and [what you get when you pay for an event](/docs/billing/what-you-pay-for-per-event).
+
+</FaqQuestion>
 <FaqQuestion question="Is PostHog free?">
 
 Yes, for most teams. Every product has a free allowance that resets every month, and you can use PostHog for free for as long as you want – there's no trial that runs out.
@@ -214,6 +245,13 @@ On the paid plan, you pay per unit for usage above the free allowance. You can s
 Yes. You can set a dollar limit for most products in your [billing settings](https://app.posthog.com/organization/billing). When you hit it, PostHog stops ingesting data for that product, and you're not charged over the limit.
 
 The owner of your organization gets an email at 80% and 100% of each limit. The one exception is [Logs custom retention](/docs/logs/pricing#retention), which can't have a billing limit. See [billing limits and alerts](/docs/billing/limits-alerts) for details.
+
+</FaqQuestion>
+<FaqQuestion question="Can I cancel or downgrade my PostHog plan?">
+
+Yes. The pay-as-you-go plan has no contract and no minimum spend, so you can stop paying at any time. Go to your [billing settings](https://app.posthog.com/organization/billing) to unsubscribe, or set a [billing limit](/docs/billing/limits-alerts) if you only want to cap your spend.
+
+When you move back to the free plan, the free tier limits apply again, and your events retention goes back to 1 year. If you're on a [pre-paid plan](/docs/billing/pre-paid-plans), [talk to us](/talk-to-a-human).
 
 </FaqQuestion>
 <FaqQuestion question="Does PostHog charge per seat?">
@@ -256,6 +294,16 @@ How you collect and use data is still up to you. See our [GDPR guide](/docs/priv
 <FaqQuestion question="Where does PostHog store my data?">
 
 You choose when you sign up: PostHog Cloud US or [PostHog Cloud EU](/blog/posthog-cloud-eu), which is hosted in Frankfurt. Your data is stored in the region you pick. See [controlling data storage](/docs/privacy/data-storage) for retention, deletion, and access controls.
+
+</FaqQuestion>
+<FaqQuestion question="How long does PostHog keep my data?">
+
+It depends on your plan and the type of data:
+
+- **Events**: 1 year on the free plan and 2 years on pay-as-you-go. With a [platform package](/platform-packages), you can keep them for up to 3 years (Boost), 5 years (Scale), or 7 years (Enterprise). See [events data retention](/docs/data/events-retention).
+- **Session recordings**: up to 30 days on the free plan, 90 days on pay-as-you-go, 1 year with Boost or Scale, and 5 years with Enterprise. See [recording retention](/docs/session-replay/recording-retention).
+- **Data warehouse tables** keep all of their rows, and **person profiles** stay until you [delete them](/docs/privacy/data-storage#data-deletion).
+- **Logs** and **AI events** have their own retention. See [logs retention](/docs/logs/pricing#retention) and [AI observability data retention](/docs/ai-observability/data-retention).
 
 </FaqQuestion>
 <FaqQuestion question="Is PostHog HIPAA compliant?">
@@ -540,6 +588,16 @@ Every month, the first 10,000 events to realtime destinations and 1 million batc
 Yes. The [semantic layer](/docs/semantic-layer) is a catalog of approved [metric definitions](/docs/semantic-layer/metrics), [trusted tables, and joins](/docs/semantic-layer/certifications-and-relationships) for your project. Define a metric like MRR once, and every person and agent that asks for it gets the same number. Agents can propose definitions, but only a human can approve them.
 
 </FaqQuestion>
+<FaqQuestion question="Does PostHog have revenue analytics?">
+
+Yes. [Revenue analytics](/docs/revenue-analytics/start-here) connects to [Stripe](/docs/revenue-analytics/payment-platforms/stripe), or reads the revenue events you send, and calculates your [MRR, ARR, and how they change](/docs/revenue-analytics/revenue-metrics), from new customers to expansion and churn. You can break revenue down by product, plan, customer, or country, and [connect it to your persons and groups](/docs/revenue-analytics/connect-to-customers) to see revenue next to product usage.
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog have an API for my own app?">
+
+Yes. Besides the [PostHog API](/docs/api), [Endpoints](/docs/endpoints) turn a saved insight or SQL query into a named API route. Your app calls the route to get the results, which is useful for customer-facing analytics, internal tools, and scheduled jobs. Endpoints come with versioning, execution logs, and optional [materialization](/docs/endpoints/materialization) to keep heavy queries fast.
+
+</FaqQuestion>
 <FaqQuestion question="What is PostHog AI?">
 
 [PostHog AI](/ai) is an AI product analyst that lives inside PostHog. Ask it a question in plain English and it queries your data, builds the insight, writes the SQL, or finds the session replay – then explains what it found.
@@ -562,6 +620,11 @@ To set it up, run `npx @posthog/wizard mcp add`. Some tools use AI and count as 
 <FaqQuestion question="Does PostHog have a CLI?">
 
 Yes. The [PostHog CLI](/docs/cli) lets you and your coding agents use PostHog from the terminal, scripts, and CI/CD. You can call the API and the MCP tools, run SQL queries, [upload source maps](/docs/error-tracking/upload-source-maps/cli) for error tracking, and manage tasks. The CLI is [open source](https://github.com/PostHog/posthog/tree/master/cli).
+
+</FaqQuestion>
+<FaqQuestion question="Can I share agent skills with my team in PostHog?">
+
+Yes. [Skills](/docs/skills) are reusable instructions for AI agents, stored in PostHog. Update a skill once and every agent on your team gets the latest version through the MCP, in Claude Code, Cursor, Codex, or any other MCP-connected agent. Every edit is versioned. You can also install skills from the [community skills store](/docs/skills/community). Every [scout](/docs/self-driving/scouts) is a skill too, so you can read and edit them.
 
 </FaqQuestion>
 <FaqQuestion question="Does PostHog have a Slack app?">
@@ -632,6 +695,13 @@ Both trace and monitor LLM calls, and both are open source and can be self-hoste
 Langfuse is a dedicated AI observability platform, with deeper workflows for testing before you deploy, like annotation queues and datasets. ClickHouse acquired it in January 2026. PostHog's [AI observability](/ai-observability) links every trace to the user behind it, with their usage, business context, and session replay, so you can see how AI features affect real users and revenue. You can also run [prompt experiments](/docs/prompt-management/prompt-experiments) through feature flags. PostHog has no seat limits, and Langfuse's free plan allows 2 users.
 
 See [PostHog vs Langfuse](/compare/posthog-vs-langfuse) and the [best Langfuse alternatives](/compare/best-langfuse-alternatives).
+
+</FaqQuestion>
+<FaqQuestion question="What are the best PostHog alternatives?">
+
+It depends on which part of PostHog you need. For product analytics, the main alternatives are [Amplitude](/compare/posthog-vs-amplitude), [Mixpanel](/compare/posthog-vs-mixpanel), and [Heap](/compare/posthog-vs-heap). For session replay, they're [FullStory](/compare/posthog-vs-fullstory) and [LogRocket](/compare/posthog-vs-logrocket). For error tracking, it's [Sentry](/compare/posthog-vs-sentry), and for AI observability, it's [Langfuse](/compare/posthog-vs-langfuse).
+
+Each of these does one or two jobs. PostHog puts all of them in one place, with the same users and data. See our roundup of the [best PostHog alternatives](/compare/best-posthog-alternatives) for an honest look at each one, and when it's a better fit than PostHog.
 
 </FaqQuestion>
 <FaqQuestion question="Where can I find all PostHog comparisons?">
