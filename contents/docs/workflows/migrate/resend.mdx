@@ -4,11 +4,18 @@ sidebar: Docs
 showTitle: true
 ---
 
+import MCPInstallCTA from "components/MCPInstallCTA"
 import { CopyPrompt } from '../_snippets/switch-prompt'
 
 PostHog imports your Resend suppression list, unsubscribes, topics, contacts, templates, and automations in one background import.
 
-Or let your agent do it. Connect the [PostHog MCP](/docs/workflows/mcp), and ask:
+Or let your agent do it. Connect the [PostHog MCP](/docs/workflows/mcp):
+
+<div className="not-prose my-4">
+  <MCPInstallCTA showDesktopLink={false} className="w-full" />
+</div>
+
+Then ask:
 
 <CopyPrompt prompt="Move our email from Resend to PostHog." />
 

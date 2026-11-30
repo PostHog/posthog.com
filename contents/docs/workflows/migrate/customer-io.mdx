@@ -4,11 +4,18 @@ sidebar: Docs
 showTitle: true
 ---
 
+import MCPInstallCTA from "components/MCPInstallCTA"
 import { CopyPrompt } from '../_snippets/switch-prompt'
 
 If you capture events with PostHog, your people are already here. You move what's around them: opt-outs, suppressions, transactional messages, automations, and push devices. Automations import as drafts, and never send until you turn them on.
 
-Or let your agent do it. Connect the [PostHog MCP](/docs/workflows/mcp), and ask:
+Or let your agent do it. Connect the [PostHog MCP](/docs/workflows/mcp):
+
+<div className="not-prose my-4">
+  <MCPInstallCTA showDesktopLink={false} className="w-full" />
+</div>
+
+Then ask:
 
 <CopyPrompt prompt="Move our email from Customer.io to PostHog." />
 
