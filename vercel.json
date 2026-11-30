@@ -1904,7 +1904,7 @@
         },
         {
             "source": "/docs/api/messaging-suppressions:ext(\\.md)?",
-            "destination": "/docs/api/email-subscriptions:ext?",
+            "destination": "/docs/api/email-subscriptions-2:ext?",
             "statusCode": 301
         },
         {
