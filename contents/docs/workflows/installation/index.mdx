@@ -15,9 +15,32 @@ Install PostHog in up to three places:
 
 ## Send email from your server
 
-> Sending from code is rolling out. If your project doesn't have it yet, the wizard tells you, and the API returns `404`.
+### Quick start
 
-Run the wizard from your server project. It installs the SDK, adds your secret API key, and adds the first send.
+Send yourself an email in about a minute. You don't need to set up your domain first. Until you do, PostHog sends from the [test sender](/docs/workflows/email/test-sender), which only emails people in your PostHog organization.
+
+1. Go to [**Project secret API keys**](https://app.posthog.com/settings/project-secret-api-keys) and click **Create project secret API key**. Set **Transactional email** to **Write**, and copy the key. It starts with `phs_`.
+2. Run this, with your key and the email address of your PostHog account. On EU Cloud, use `https://eu.posthog.com`.
+
+```bash
+export POSTHOG_PROJECT_SECRET_API_KEY="phs_..."
+
+curl -X POST "https://us.posthog.com/api/messaging/send/email/" \
+  -H "Authorization: Bearer $POSTHOG_PROJECT_SECRET_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "template_key": "hello-world",
+    "to": "you@example.com",
+    "subject": "Hello from PostHog",
+    "html": "<p>It works.</p>"
+  }'
+```
+
+3. Check your inbox. To see the send in PostHog, open the [**Log** tab](/docs/workflows/transactional#see-each-send).
+
+### Use the wizard
+
+Run the wizard from your server project. It creates a project secret API key, installs the SDK, and adds the first send to your code.
 
 <div className="not-prose my-4">
   <PlatformInstall
@@ -28,7 +51,9 @@ Run the wizard from your server project. It installs the SDK, adds your secret A
   />
 </div>
 
-Or install it by hand:
+### Install an SDK
+
+Or install the SDK yourself:
 
 | SDK | From version | Guide |
 | --- | --- | --- |

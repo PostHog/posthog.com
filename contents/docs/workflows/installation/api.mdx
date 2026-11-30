@@ -8,7 +8,9 @@ showTitle: true
 
 Use the API to send transactional emails from any language. The SDKs for [Node.js](/docs/workflows/installation/node), [Python](/docs/workflows/installation/python), [Go](/docs/workflows/installation/go), [.NET](/docs/workflows/installation/dotnet), [Rust](/docs/workflows/installation/rust), [Ruby](/docs/workflows/installation/ruby), [Elixir](/docs/workflows/installation/elixir), and [PHP](/docs/workflows/installation/php) call this API and retry with idempotency keys for you. If your language has an SDK, start there. The examples on this page show each SDK next to cURL.
 
-Your code sends the subject and HTML, so the email lives in your codebase. Before you start, you need a [verified sending domain](/docs/workflows/domain) and a [project secret API key](/docs/workflows/transactional/send-from-code#create-an-api-key). The [quick start](/docs/workflows/installation) sets up the key and sends a test email in a few minutes. New to sending from code? Read [send emails from code](/docs/workflows/transactional/send-from-code) first.
+Your code sends the subject and HTML, so the email lives in your codebase.
+
+You need a [project secret API key](/docs/workflows/transactional/send-from-code#create-an-api-key). Until you [verify your domain](/docs/workflows/domain), emails go only to your team, from the [test sender](/docs/workflows/email/test-sender). To see an email in your inbox first, follow the [quick start](/docs/workflows/installation#quick-start). New to sending from code? Read [send emails from code](/docs/workflows/transactional/send-from-code).
 
 ## Send an email
 
@@ -178,7 +180,7 @@ A `202` means that PostHog queued the email, not that it was delivered. To see w
 
 `replayed` is `true` when an earlier request with the same `Idempotency-Key` already queued this email. PostHog then sends no new email, and `message_id` is the ID of the first send. A retry with the same `Idempotency-Key` counts as the [same request](/docs/workflows/transactional/retries-and-errors#idempotency-keys) when every field has the same value as in the first request.
 
-When a send fails, the response carries a `code`. See [errors](/docs/workflows/transactional/retries-and-errors#what-to-retry), the [checks for content from your code](#checks-for-content-from-your-code), and the [checks for files](#checks-for-files). A `404` with the code `not_found` on every send means that the send API isn't on for your project yet.
+When a send fails, the response carries a `code`. See [errors](/docs/workflows/transactional/retries-and-errors#what-to-retry), the [checks for content from your code](#checks-for-content-from-your-code), and the [checks for files](#checks-for-files).
 
 ### `delivery_unavailable`
 
@@ -398,7 +400,7 @@ These checks apply to the upload route and to sends with `attachments`, in addit
 | Status | Code | Route | Cause | What to do |
 | --- | --- | --- | --- | --- |
 | `400` | `field_not_accepted` | Both | PostHog can't send files for your project yet. | Send the email without files. |
-| `404` | `not_found` | Upload | Content from your code is off for your project, or your PostHog version has no upload route. | Send the email without files. |
+| `404` | `not_found` | Upload | Your self-hosted PostHog version has no upload route. | Send the email without files. |
 | `400` | `too_many_attachments` | Both | The email has more than 10 files. | Send 10 files at most. Link to other files from the email body. |
 | `400` | `message_too_large` | Both | The email is over 40 MB after Base64 encoding. On the upload route, `attr` names the largest file, such as `files__1__size`. | Send fewer or smaller files, or link to large files from the email body. |
 | `400` | `attachment_not_uploaded` | Send | Your project has no uploaded file with this SHA-256. The upload didn't finish, the file expired, or a different project uploaded it. `attr` names the file, such as `attachments__0__sha256`. | Ask where to upload again, upload the file, and send the email again. |

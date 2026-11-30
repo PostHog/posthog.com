@@ -8459,6 +8459,10 @@ export const docsMenu = {
                     platformOrder: 'nav',
                     children: [
                         {
+                            name: 'Overview',
+                            url: '/docs/workflows/installation',
+                        },
+                        {
                             name: 'API',
                             url: '/docs/workflows/installation/api',
                         },
