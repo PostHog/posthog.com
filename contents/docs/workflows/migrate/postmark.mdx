@@ -40,6 +40,81 @@ Or ask your agent:
 
 ## Switch your sending
 
+### 1. Set up your domain
+
+[Set up your domain](/docs/workflows/domain) in PostHog, and publish its DNS records. PostHog needs its own records, even for a domain that already sends through Postmark. Keep Postmark's records until nothing sends through it.
+
+### 2. Move your transactional email
+
+Change your code one email at a time, starting with a low-risk one. You need a [project secret API key](/docs/workflows/transactional/send-from-code#create-an-api-key). These examples use Node.js. Each [SDK page](/docs/workflows/installation/quick-start#install-an-sdk) has the same send in its language.
+
+If your code writes the HTML, send it as it is. Name the email with a `templateKey`, so PostHog groups its metrics and logs.
+
+Before, with Postmark:
+
+```js
+import { ServerClient } from "postmark"
+
+const client = new ServerClient(process.env.POSTMARK_SERVER_TOKEN)
+
+await client.sendEmail({
+    From: "Hedgebox <security@hedgebox.net>",
+    To: "jane@example.com",
+    Subject: "Reset your password",
+    HtmlBody: html,
+    MessageStream: "outbound",
+})
+```
+
+After, with PostHog:
+
+```js
+import { PostHog } from "posthog-node"
+
+const posthog = new PostHog("<ph_project_token>", {
+    host: "<ph_client_api_host>",
+    secretKey: process.env.POSTHOG_PROJECT_SECRET_API_KEY,
+    enableLocalEvaluation: false,
+})
+
+const { error } = await posthog.emails.send({
+    from: "Hedgebox <security@hedgebox.net>",
+    to: "jane@example.com",
+    templateKey: "password-reset",
+    subject: "Reset your password",
+    html,
+    distinctId: userId,
+})
+```
+
+If you send a Postmark template, the import copied it into PostHog. Open it in the [email library](/docs/workflows/email/library), [make it transactional](/docs/workflows/transactional/templates#use-an-existing-template), and copy its template ID from its **API** tab. The template keeps its Postmark alias as its name, and the values that you sent in `TemplateModel` become its variables.
+
+Before, with Postmark:
+
+```js
+await client.sendEmailWithTemplate({
+    From: "Hedgebox <hello@hedgebox.net>",
+    To: "jane@example.com",
+    TemplateAlias: "welcome",
+    TemplateModel: { name: "Jane", plan: "Pro" },
+})
+```
+
+After, with PostHog:
+
+```js
+const { error } = await posthog.emails.send({
+    to: "jane@example.com",
+    templateId: "<template_id>",
+    templateData: { name: "Jane", plan: "Pro" },
+    distinctId: userId,
+})
+```
+
+A send to an address on the [suppression list](/docs/workflows/email/suppression) fails with `recipient_suppressed`. Don't retry it.
+
+### Watch for
+
 - **Transactional stream:** its mail becomes [transactional email](/docs/workflows/transactional) in PostHog, which only a hard bounce blocks. Postmark also blocks spam complaints and manual entries on this stream, so those addresses now get transactional email.
 - **SMTP:** PostHog has no SMTP service. Change an app that sends over SMTP to the [server SDK](/docs/workflows/installation/quick-start) or the [API](/docs/workflows/installation/api).
 - **Inbound:** PostHog can't receive email, so inbound stays in Postmark.

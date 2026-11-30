@@ -41,8 +41,83 @@ Or ask your agent:
 
 ## Switch your sending
 
+### 1. Set up your domain
+
+[Set up your domain](/docs/workflows/domain) in PostHog, and publish its DNS records. PostHog needs its own records, even for a domain that already sends through Mailgun. Keep Mailgun's records until nothing sends through it.
+
+### 2. Move your transactional email
+
+Change your code one email at a time, starting with a low-risk one. You need a [project secret API key](/docs/workflows/transactional/send-from-code#create-an-api-key). These examples use Node.js. Each [SDK page](/docs/workflows/installation/quick-start#install-an-sdk) has the same send in its language.
+
+If your code writes the HTML, send it as it is. Name the email with a `templateKey`, so PostHog groups its metrics and logs.
+
+Before, with Mailgun:
+
+```js
+import formData from "form-data"
+import Mailgun from "mailgun.js"
+
+const mg = new Mailgun(formData).client({ username: "api", key: process.env.MAILGUN_API_KEY })
+
+await mg.messages.create("mg.hedgebox.net", {
+    from: "Hedgebox <security@hedgebox.net>",
+    to: ["jane@example.com"],
+    subject: "Reset your password",
+    html,
+})
+```
+
+After, with PostHog:
+
+```js
+import { PostHog } from "posthog-node"
+
+const posthog = new PostHog("<ph_project_token>", {
+    host: "<ph_client_api_host>",
+    secretKey: process.env.POSTHOG_PROJECT_SECRET_API_KEY,
+    enableLocalEvaluation: false,
+})
+
+const { error } = await posthog.emails.send({
+    from: "Hedgebox <security@hedgebox.net>",
+    to: "jane@example.com",
+    templateKey: "password-reset",
+    subject: "Reset your password",
+    html,
+    distinctId: userId,
+})
+```
+
+If you send a Mailgun template, the import copied it into PostHog. Open it in the [email library](/docs/workflows/email/library), [make it transactional](/docs/workflows/transactional/templates#use-an-existing-template), and copy its template ID from its **API** tab. The values that you sent in `t:variables` or `recipient-variables` become its variables.
+
+Before, with Mailgun:
+
+```js
+await mg.messages.create("mg.hedgebox.net", {
+    from: "Hedgebox <hello@hedgebox.net>",
+    to: ["jane@example.com"],
+    subject: "Welcome to Hedgebox",
+    template: "welcome",
+    "t:variables": JSON.stringify({ name: "Jane", plan: "Pro" }),
+})
+```
+
+After, with PostHog:
+
+```js
+const { error } = await posthog.emails.send({
+    to: "jane@example.com",
+    templateId: "<template_id>",
+    templateData: { name: "Jane", plan: "Pro" },
+    distinctId: userId,
+})
+```
+
+A send to an address on the [suppression list](/docs/workflows/email/suppression) fails with `recipient_suppressed`. Don't retry it.
+
+### Watch for
+
 - **Unsubscribe footer:** Mailgun adds one on some domains. PostHog doesn't, so add an [unsubscribe link](/docs/workflows/email/unsubscribes) to your marketing emails. The imported domain list says which domains this applies to.
-- **Variables:** pass the values you sent in `t:variables` or `recipient-variables` as the template data of each send.
 - **Preferences page:** people see your imported list and tag names, so rename any that read badly.
 
 See [switch over safely](/docs/workflows/migrate#switch-over-safely) for the full checklist.

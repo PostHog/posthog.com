@@ -44,6 +44,7 @@ Or ask your agent:
 
 ## Switch your sending
 
+- **Domain:** [set up your domain](/docs/workflows/domain) in PostHog first, and publish its DNS records. Keep Mailchimp's records until nothing sends through it.
 - **Merge tags:** `*|FNAME|*` and `*|LNAME|*` read the `first_name` and `last_name` person properties, and other tags read the property with the same name. The **Contacts** step fills these in. Send them to PostHog for people who sign up later.
 - **Images:** Mailchimp keeps hosting the images in your emails. Upload them to PostHog before you close your account.
 - **Preferences page:** people see your imported audience and group names, so rename any that read badly.

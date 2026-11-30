@@ -45,9 +45,83 @@ Or ask your agent:
 
 ## Switch your sending
 
-- **Domains:** add each domain in PostHog and publish its new records. If Resend uses the `feedback` subdomain, pick another MAIL FROM subdomain in PostHog. The import says when this applies.
-- **Templates:** Resend fills `FIRST_NAME` and other contact fields itself. PostHog doesn't, so your code passes them.
-- **Code:** send each template by its key: the Resend alias, or `resend-<id>` when it has none. A send to a hard-bounced address fails with `recipient_suppressed`. Don't retry it.
-- **Automations:** each draft lists the events your app must send to PostHog. Turn it on as you turn off the Resend one.
+### 1. Set up your domain
+
+[Set up your domain](/docs/workflows/domain) in PostHog, and publish its DNS records. PostHog needs its own records, even for a domain that already sends through Resend. Keep Resend's records until nothing sends through it. If Resend uses the `feedback` subdomain, pick another MAIL FROM subdomain in PostHog. The import says when this applies.
+
+### 2. Move your transactional email
+
+Change your code one email at a time, starting with a low-risk one. You need a [project secret API key](/docs/workflows/transactional/send-from-code#create-an-api-key). These examples use Node.js. Each [SDK page](/docs/workflows/installation/quick-start#install-an-sdk) has the same send in its language.
+
+If your code writes the HTML, send it as it is. Name the email with a `templateKey`, so PostHog groups its metrics and logs.
+
+Before, with Resend:
+
+```js
+import { Resend } from "resend"
+
+const resend = new Resend(process.env.RESEND_API_KEY)
+
+const { error } = await resend.emails.send({
+    from: "Hedgebox <security@hedgebox.net>",
+    to: "jane@example.com",
+    subject: "Reset your password",
+    html,
+})
+```
+
+After, with PostHog:
+
+```js
+import { PostHog } from "posthog-node"
+
+const posthog = new PostHog("<ph_project_token>", {
+    host: "<ph_client_api_host>",
+    secretKey: process.env.POSTHOG_PROJECT_SECRET_API_KEY,
+    enableLocalEvaluation: false,
+})
+
+const { error } = await posthog.emails.send({
+    from: "Hedgebox <security@hedgebox.net>",
+    to: "jane@example.com",
+    templateKey: "password-reset",
+    subject: "Reset your password",
+    html,
+    distinctId: userId,
+})
+```
+
+If you send a Resend template, the import copied it into PostHog. Open it in the [email library](/docs/workflows/email/library), [make it transactional](/docs/workflows/transactional/templates#use-an-existing-template), and copy its template ID from its **API** tab. Pass the same variables. Resend fills `FIRST_NAME`, `LAST_NAME`, and `EMAIL` from the contact. PostHog doesn't, so pass them too.
+
+Before, with Resend:
+
+```js
+const { error } = await resend.emails.send({
+    from: "Hedgebox <hello@hedgebox.net>",
+    to: "jane@example.com",
+    template: { id: "welcome", variables: { PLAN: "Pro" } },
+})
+```
+
+After, with PostHog:
+
+```js
+const { error } = await posthog.emails.send({
+    to: "jane@example.com",
+    templateId: "<template_id>",
+    templateData: { FIRST_NAME: "Jane", PLAN: "Pro" },
+    distinctId: userId,
+})
+```
+
+A send to an address on the [suppression list](/docs/workflows/email/suppression) fails with `recipient_suppressed`. Don't retry it.
+
+### 3. Turn on your automations
+
+Each imported automation is a draft, and lists the events your app must send to PostHog. Turn each one on as you turn off the Resend one, so nobody gets the same email twice.
+
+### Watch for
+
+- **Suppressions:** spam complaints and addresses your team added still get transactional email in PostHog. Resend blocks all email to them.
 
 See [switch over safely](/docs/workflows/migrate#switch-over-safely) for the full checklist.
