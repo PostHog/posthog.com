@@ -364,7 +364,14 @@ Yes. PostHog is SOC 2 Type 2 certified, following an external audit. Reports, po
 <details id="can-i-use-posthog-without-cookies">
   <summary>Can I use PostHog without cookies?</summary>
 
-Yes. PostHog can store its data in memory instead of cookies, so you can track without a cookie consent banner. See [how to set up cookieless tracking](/tutorials/cookieless-tracking) and our [privacy controls](/docs/product-analytics/privacy).
+Yes. With [cookieless tracking](/docs/privacy/data-collection#cookieless-tracking), PostHog stores nothing in the browser: no cookies, local storage, or session storage. It counts unique users with a privacy-preserving hash on its servers. So you don't need a cookie banner for PostHog, unless something else on your site uses cookies.
+
+To turn it on, go to **Settings** > **Project** > **Web analytics** and turn on **Enable cookieless tracking**. Then set `cookieless_mode` in your PostHog config:
+
+- `"always"` never stores anything in the browser. Avoid identifying users in this mode, because a persistent ID counts as personal data under GDPR.
+- `"on_reject"` works with a cookie banner. It uses cookies only after a user consents, and it still counts users who decline, with the same hash.
+
+See [how to set up cookieless tracking](/tutorials/cookieless-tracking).
 
 </details>
 
