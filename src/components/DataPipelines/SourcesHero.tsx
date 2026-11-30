@@ -11,12 +11,18 @@ export default function SourcesHero(): JSX.Element {
             <div className="grid items-center gap-6 @2xl:grid-cols-[1.7fr_1fr] @2xl:gap-8">
                 <div className="min-w-0">
                     <h1 className="m-0 text-balance !text-4xl font-bold !leading-tight text-primary @2xl:text-4xl">
-                        <span className="rounded-md bg-blue/10 px-1 text-blue dark:bg-blue/20">Sources</span>, the ELT
-                        tool from PostHog
+                        <span className="rounded-md bg-yellow/10 px-1 text-gold-dark dark:bg-yellow/20 dark:text-yellow">
+                            Sources
+                        </span>
+                        , the ELT tool from PostHog
                     </h1>
                     <p className="mb-0 mt-3 max-w-prose text-lg text-primary/70">
                         Sync 1,400+ tools and databases into PostHog, right next to your product data. Or send them to
-                        any warehouse. 1M rows free every month.
+                        any warehouse.{' '}
+                        <span className="rounded-md bg-blue/10 px-1 text-blue dark:bg-blue/20">
+                            1M rows free every month
+                        </span>
+                        .
                     </p>
                     <p className="mb-2 mt-6 text-sm font-bold text-primary">
                         See how many sources you can connect right now
