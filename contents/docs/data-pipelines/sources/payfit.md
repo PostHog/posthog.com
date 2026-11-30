@@ -37,7 +37,7 @@ You can create an API key from the **API access** tab on the [integrations page]
 | `collaborators:meal-vouchers:read` | `meal_vouchers` |
 | `health-insurance:read` | `health_insurance_contracts`, `provident_fund_contracts` |
 
-The `company` and `payroll_status` tables do not need a scope.
+The `company` and `payroll_status` tables don't need a scope.
 
 The `accounting_entries`, `contracts_worked_time`, `meal_vouchers`, `health_insurance_contracts`, and `provident_fund_contracts` tables are only available for companies in France.
 
@@ -63,6 +63,6 @@ The `payroll_status`, `contracts_worked_time`, and `meal_vouchers` tables suppor
 
 - If the connection fails with an authorization error, the API key is wrong, expired, or has been revoked. Create a new one, then reconnect the source.
 - If a table syncs no rows, the credential may not have access to that data. Check its permissions, then reconnect the source.
-- If your company is not in France, the `accounting_entries`, `contracts_worked_time`, `meal_vouchers`, `health_insurance_contracts`, and `provident_fund_contracts` tables have no data. Do not sync these tables. A new API key does not change this.
+- If your company isn't in France, the `accounting_entries`, `contracts_worked_time`, `meal_vouchers`, `health_insurance_contracts`, and `provident_fund_contracts` tables can sync no rows or fail. The error can say that the API key is missing a scope, even when it has all the scopes. Turn off sync for these tables. A new API key doesn't fix this.
 
 <TroubleshootingLink />
