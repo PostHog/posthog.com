@@ -831,10 +831,6 @@ export const handbookSidebar = [
                         url: '/handbook/engineering/databases/query-performance-optimization',
                     },
                     {
-                        name: 'How to write an async migration',
-                        url: '/handbook/engineering/databases/async-migrations',
-                    },
-                    {
                         name: 'How to run migrations on PostHog Cloud',
                         url: '/handbook/engineering/databases/clickhouse-event-table-migrations',
                     },
