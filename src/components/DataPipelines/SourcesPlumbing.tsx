@@ -7,33 +7,39 @@ const POINTS = [
         title: 'Schema changes, handled',
         description: 'Someone adds a column upstream, and the sync keeps going.',
         icon: IconColumns,
+        color: 'text-blue',
     },
     {
         title: 'Retries and rate limits',
         description: "We deal with flaky APIs and rate limits, so you don't have to write backoff logic.",
         icon: IconRefresh,
+        color: 'text-orange',
     },
     {
         title: 'Incremental syncs that scale',
         description: 'Incremental syncs only move rows that changed since the last run.',
         icon: IconClockRewind,
+        color: 'text-pink',
     },
     {
         title: 'Reliable volume syncs',
         description: "Memory scales with the batch, so a 500M-row table doesn't need a huge machine.",
         icon: IconMemory,
+        color: 'text-purple',
     },
     {
         title: 'Security you can tick off',
         description:
             'We encrypt credentials at rest, and you can connect with a read-only user. SOC 2 certified, EU data residency, and a HIPAA BAA if you need one.',
         icon: IconShield,
+        color: 'text-teal',
     },
     {
         title: 'Switch without risk',
         description:
             'Give the migration wizard a read-only API key from Fivetran or Airbyte. It pulls your full setup and checks every pipeline against Sources before anything changes.',
         icon: IconCheckCircle,
+        color: 'text-green',
     },
 ]
 
@@ -52,7 +58,7 @@ export default function SourcesPlumbing(): JSX.Element {
                     return (
                         <li key={point.title}>
                             <Card.Root className="h-full">
-                                <Card.TitleBar icon={<Icon className="text-muted" />}>{point.title}</Card.TitleBar>
+                                <Card.TitleBar icon={<Icon className={point.color} />}>{point.title}</Card.TitleBar>
                                 <Card.Description>{point.description}</Card.Description>
                             </Card.Root>
                         </li>
