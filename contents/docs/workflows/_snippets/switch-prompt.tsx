@@ -10,9 +10,9 @@ const providers = ['Resend', 'Postmark', 'SendGrid', 'Mailgun', 'Mailchimp', 'Cu
 export function CopyPrompt({ prompt, skill }: { prompt: string; skill?: string }): JSX.Element {
     const [copied, setCopied] = useState(false)
     return (
-        <div className="not-prose my-3 rounded-md border border-purple bg-purple/5">
-            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-t-md border-b border-purple/30 bg-purple/10 px-3 py-1.5 text-sm">
-                <IconSparkles className="size-4 text-purple" />
+        <div className="not-prose my-3 rounded border border-primary">
+            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-t border-b border-primary bg-accent px-3 py-1.5 text-sm">
+                <IconSparkles className="size-4 text-secondary" />
                 <span className="font-semibold">Ask your agent</span>
                 <span className="text-secondary">
                     with the <Link to="/docs/workflows/mcp">PostHog MCP</Link>
@@ -27,7 +27,7 @@ export function CopyPrompt({ prompt, skill }: { prompt: string; skill?: string }
                     </span>
                 )}
             </div>
-            <div className="flex items-center gap-2 px-3 py-2">
+            <div className="flex items-center gap-2 rounded-b bg-primary px-3 py-2">
                 <span className="flex-1 font-code text-sm">“{prompt}”</span>
                 <OSButton
                     size="sm"
