@@ -43,11 +43,11 @@ Each area has its own reference page, with every endpoint and field.
 
 | Reference | What it covers |
 | --- | --- |
-| [Transactional email](/docs/api/messaging) | Send email, upload attachments, and read a send's status. |
-| [Email templates](/docs/api/messaging-templates) | Manage the email templates in the library, and make one transactional. |
-| [Automations and broadcasts](/docs/api/hog-flows) | Create, update, and publish automations and broadcasts, and cancel their runs. `POST /api/projects/:project_id/hog_flows/user_blast_radius/` counts how many people a set of filters reaches, so you can check an audience before you send. |
-| [Opt-outs and suppressions](/docs/api/messaging-preferences) | Keep opt-outs in sync with your own systems. Also see [message categories](/docs/api/messaging-categories) and the [suppression list](/docs/api/messaging-suppressions). |
-| [Email logs](/docs/api/transactional-email-log) | List your transactional sends from the last 30 days, with each one's timeline. For the emails that broadcasts and automations sent, see the [workflow email log](/docs/api/workflow-email-log). |
+| [Transactional email](/docs/api/transactional-email) | Send email, upload attachments, and read a send's status. |
+| [Email templates](/docs/api/email-templates) | Manage the email templates in the library, and make one transactional. |
+| [Automations](/docs/api/workflows) and [broadcasts](/docs/api/broadcasts) | Create, update, and publish automations and broadcasts, and cancel their runs. The broadcasts reference also covers schedules and batch jobs. `POST /api/projects/:project_id/hog_flows/user_blast_radius/` counts how many people a set of filters reaches, so you can check an audience before you send. |
+| [Opt-outs and suppressions](/docs/api/email-subscriptions) | Keep opt-outs and message categories in sync with your own systems. The [suppression list](/docs/api/email-subscriptions-2) has its own page. |
+| [Email logs](/docs/api/email-logs) | List your transactional sends from the last 30 days, with each one's timeline, and the emails that broadcasts and automations sent. |
 
 ## Authentication
 
