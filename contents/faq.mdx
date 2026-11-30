@@ -112,20 +112,6 @@ Yes. PostHog works across web, backend, and mobile, in a wide range of languages
 Yes. PostHog has SDKs for iOS, Android, React Native, Flutter, and more. All of them support event capture, feature flags, and experiments. Some also support autocapture and session replay.
 
 </FaqQuestion>
-<FaqQuestion question="Can I use PostHog with Claude Code or Cursor?">
-
-Yes. The [PostHog MCP server](/mcp) brings your product data and products into Claude Code, Cursor, and any other MCP-compatible agent. Your agent can query analytics, debug errors, build dashboards, and measure the impact of changes, all without you leaving your editor.
-
-To set it up, run `npx @posthog/wizard mcp add`, or see the [MCP docs](/docs/model-context-protocol).
-
-</FaqQuestion>
-<FaqQuestion question="What is PostHog AI?">
-
-PostHog AI is an AI product analyst that lives inside PostHog. Ask it a question in plain English and it queries your data, builds the insight, writes the SQL, or finds the session replay – then explains what it found.
-
-It can also do the work: create dashboards, surveys, alerts, and feature flags. Every account gets 500 free credits a month. See the [PostHog AI docs](/docs/posthog-ai).
-
-</FaqQuestion>
 <FaqQuestion question="Does PostHog work with ad blockers?">
 
 Some ad blockers block requests to PostHog's domains, so you can miss events. To fix this, send events through your own domain with a [reverse proxy](/docs/advanced/proxy). You can set one up yourself, or use our [managed reverse proxy](/docs/advanced/proxy/managed-reverse-proxy).
@@ -137,6 +123,189 @@ Some ad blockers block requests to PostHog's domains, so you can miss events. To
 2. Check the troubleshooting page of the product you're using, such as [product analytics](/docs/product-analytics/troubleshooting) or [feature flags](/docs/feature-flags/troubleshooting).
 3. Check our [status page](https://status.posthog.com/) to see if there are any issues.
 4. [Ask a question](/questions) in our community.
+
+</FaqQuestion>
+</FaqGroup>
+
+## Products and features
+
+<FaqGroup>
+<FaqQuestion question="Does PostHog have product analytics?">
+
+Yes. [Product analytics](/product-analytics) shows how people use your product, with:
+
+- Trends, funnels, retention, user paths, stickiness, and lifecycle charts
+- Autocapture and custom events
+- [Group analytics](/docs/product-analytics/group-analytics) for B2B products, so you can analyze companies as well as users
+- A [SQL editor](/docs/data-warehouse/sql) for anything the charts don't cover
+
+The first 1 million events every month are free. See the [product analytics docs](/docs/product-analytics).
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog have web analytics?">
+
+Yes. [Web analytics](/web-analytics) is a simple dashboard for your website, like Google Analytics but privacy-friendly. It includes:
+
+- Visitors, pageviews, sessions, session duration, and bounce rate
+- Traffic sources, referrers, UTMs, and custom channels
+- [Core Web Vitals](/docs/web-analytics/web-vitals)
+- Devices, browsers, and locations
+- A [cookieless mode](/docs/privacy/data-collection#cookieless-tracking), so you don't need a cookie banner for analytics
+
+Web analytics and product analytics share the same events, so the first 1 million events every month are free across both. See the [web analytics docs](/docs/web-analytics).
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog have session replay?">
+
+Yes. [Session replay](/session-replay) records what users do in your web or mobile app, so you can watch problems happen. Each recording includes:
+
+- An event timeline, with the user's properties and the events they sent
+- Console logs, network requests, and exceptions
+- Frustration signals, like rage clicks and dead clicks
+- Privacy masking for inputs and sensitive content
+- Recording rules, sampling, and triggers, so you only record the sessions you want
+
+The first 5,000 recordings every month are free. See the [session replay docs](/docs/session-replay).
+
+</FaqQuestion>
+<FaqQuestion question="What is PostHog Replay Vision?">
+
+[Replay Vision](/replay-vision) uses AI to watch your session recordings for you. You write **scanners** that describe what to look for, like users who get stuck or payments that fail. PostHog applies them to your recordings and saves each result as an observation that you can query, chart, and set alerts on.
+
+The first 2,500 credits every month are free. See the [Replay Vision docs](/docs/replay-vision).
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog have heatmaps?">
+
+Yes. [Heatmaps](/heatmaps) show where people click, how far they scroll, and where they move their mouse on each page. PostHog has heatmaps, clickmaps, and scrollmaps. You can see them in the web app or on your live site with the [toolbar](/docs/toolbar).
+
+See the [heatmaps docs](/docs/toolbar/heatmaps).
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog have feature flags?">
+
+Yes. [Feature flags](/feature-flags) let you ship code safely and turn features on or off without a deploy. They include:
+
+- Boolean and multivariate flags, with JSON payloads
+- Release conditions by user property, cohort, group, or percentage
+- [Local evaluation](/docs/feature-flags/local-evaluation) and [bootstrapping](/docs/feature-flags/bootstrapping) for fast flags with no flicker
+- Early access features, so users can opt in to betas
+
+The first 1 million flag requests every month are free. See the [feature flags docs](/docs/feature-flags).
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog have A/B testing?">
+
+Yes. [Experiments](/experiments) let you test changes on your product or website and see which version wins. They include:
+
+- A/B/n and multivariate tests
+- Any event, funnel, or ratio as a metric
+- Bayesian and frequentist statistics
+- Targeting by user property, cohort, or group
+
+Experiments run on feature flags, so they share the flags free tier of 1 million requests every month. See the [experiments docs](/docs/experiments).
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog have surveys?">
+
+Yes. [Surveys](/surveys) let you ask users questions inside your product, on web and mobile. They include:
+
+- Rating, NPS, single choice, multiple choice, and open-text questions
+- Templates, multi-step surveys, and branching logic
+- Display conditions, so the right users see the survey at the right time
+- A no-code editor, or full control through the API
+
+The first 1,500 responses every month are free. See the [surveys docs](/docs/surveys).
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog have error tracking?">
+
+Yes. [Error tracking](/error-tracking) catches exceptions in your frontend and backend and groups them into issues. It includes:
+
+- Full stack traces, with [source map](/docs/error-tracking/upload-source-maps) support
+- The session replay of each error, so you can see what the user did
+- Alerts, assignment, and triage
+- Feature flags to target the affected users with a fix
+
+The first 100,000 exceptions every month are free. See the [error tracking docs](/docs/error-tracking).
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog have logs?">
+
+Yes. [Logs](/logs) is a log store built on OpenTelemetry. Point any OTLP client at PostHog, then search your logs by service, severity, and attribute. Each log line is one click from the session replay, person, and error it belongs to.
+
+The first 10 GB every month is free. See the [logs docs](/docs/logs).
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog have AI observability?">
+
+Yes. [AI observability](/ai-observability) monitors the LLM features in your product. It includes:
+
+- Traces and generations, with each step of your agent's work
+- Cost, latency, and error analysis by model, user, or feature
+- [Evaluations](/docs/ai-evals) with LLM-as-a-judge or your own code
+- A prompt playground and prompt experiments
+
+Every trace links to the user behind it, so you can see how AI features affect real usage. The first 100,000 events every month are free. See the [AI observability docs](/docs/ai-observability).
+
+</FaqQuestion>
+<FaqQuestion question="Can PostHog send emails and automate workflows?">
+
+Yes. [Workflows](/workflows) is a no-code builder for automations and messages to your users. Workflows start from the events and person properties you already send to PostHog, like a user who signs up but doesn't finish onboarding. They can send emails, wait, split your audience, and send data to other tools.
+
+The first 10,000 emails every month are free. See the [workflows docs](/docs/workflows).
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog have a data warehouse?">
+
+Yes. The [data warehouse](/warehouse) syncs your business data from Stripe, Postgres, HubSpot, Salesforce, and dozens of other [sources](/docs/data-pipelines/sources). You can then query it with your events, persons, and sessions in one SQL query, with no ETL pipeline to build. You can also make views and materialized views, and chart the results in insights.
+
+The first 1 million synced rows every month are free. See the [data warehouse docs](/docs/data-warehouse).
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog have a CDP or data pipelines?">
+
+Yes. [Data pipelines](/data-pipelines) move data in and out of PostHog, in three parts:
+
+- **Sources** bring in data from other tools and databases
+- **Transformations** add, edit, or drop event properties as events arrive
+- **Destinations** send data out in realtime, to tools like Slack or HubSpot, or as [batch exports](/docs/data-pipelines/batch-exports) to your warehouse
+
+Every month, the first 10,000 events to realtime destinations and 1 million batch export rows are free. See the [data pipelines docs](/docs/data-pipelines).
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog have a semantic layer?">
+
+Yes. The [semantic layer](/docs/semantic-layer) is a catalog of approved metric definitions, trusted tables, and joins for your project. Define a metric like MRR once, and every person and agent that asks for it gets the same number. Agents can propose definitions, but only a human can approve them.
+
+</FaqQuestion>
+<FaqQuestion question="What is PostHog AI?">
+
+PostHog AI is an AI product analyst that lives inside PostHog. Ask it a question in plain English and it queries your data, builds the insight, writes the SQL, or finds the session replay – then explains what it found.
+
+It can also do the work: create dashboards, surveys, alerts, and feature flags. Every account gets 500 free credits a month. See the [PostHog AI docs](/docs/posthog-ai).
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog have an MCP server?">
+
+Yes. The [PostHog MCP server](/mcp) is free and hosted. It brings PostHog into Claude Code, Cursor, Codex, VS Code, Windsurf, Zed, and any other MCP-compatible agent. It includes:
+
+- Tools for every PostHog product, from analytics queries and SQL to feature flags, experiments, error tracking, logs, surveys, and data pipelines
+- Read and write access, so your agent can build dashboards, create flags, and debug errors without you leaving your editor
+- Metrics from your [semantic layer](/docs/semantic-layer), so every session gets the same numbers
+- Controls to limit a session to read-only tools, specific tools, or specific projects
+
+To set it up, run `npx @posthog/wizard mcp add`. Some tools use AI and count as PostHog AI usage. See the [MCP docs](/docs/model-context-protocol) and the [full list of tools](/docs/model-context-protocol/tools).
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog have a CLI?">
+
+Yes. The [PostHog CLI](/docs/cli) lets you and your coding agents use PostHog from the terminal, scripts, and CI/CD. You can call the API and the MCP tools, run SQL queries, upload source maps for error tracking, and manage tasks. The CLI is open source.
+
+</FaqQuestion>
+<FaqQuestion question="Does PostHog have a Slack app?">
+
+Yes. Mention [@PostHog](/slack) in any Slack channel, thread, or DM to ask a question about your product data, and it answers in the thread. Ask it for a fix or a feature, and it can open a draft pull request that links back to the thread. The Slack app is in beta. See the [Slack docs](/docs/slack).
 
 </FaqQuestion>
 </FaqGroup>
@@ -390,7 +559,7 @@ All three are analytics tools. PostHog is analytics plus session replay, feature
 
 All of them record sessions. PostHog puts [session replay](/session-replay) and [heatmaps](/heatmaps) next to your analytics, feature flags, and error tracking, so you can jump from a funnel drop-off or an error straight to the recording behind it.
 
-You also don't have to watch every recording yourself. [Replay Vision](/docs/replay-vision) uses AI to watch your recordings for what you describe, like users who get stuck or payments that fail, and turns what it sees into data you can query, chart, and set alerts on.
+You also don't have to watch every recording yourself. [Replay Vision](/replay-vision) uses AI to watch your recordings for what you describe, like users who get stuck or payments that fail, and turns what it sees into data you can query, chart, and set alerts on.
 
 - **Hotjar** is now part of Contentsquare and focuses on user research for UX teams. PostHog has replays, heatmaps, and surveys too, and adds product analytics, feature flags, experiments, and error tracking. See [PostHog vs Hotjar](/compare/posthog-vs-hotjar) and the [best Hotjar alternatives](/compare/best-hotjar-alternatives).
 - **FullStory** focuses on session replay, analytics, and frustration signals, but it doesn't include feature flags, A/B testing, or error tracking. See [PostHog vs FullStory](/compare/posthog-vs-fullstory) and the [best FullStory alternatives](/compare/best-fullstory-alternatives).
