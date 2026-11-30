@@ -70,6 +70,19 @@
             ]
         },
         {
+            "source": "/auth.md",
+            "headers": [
+                {
+                    "key": "Content-Type",
+                    "value": "text/markdown; charset=utf-8"
+                },
+                {
+                    "key": "Access-Control-Allow-Origin",
+                    "value": "*"
+                }
+            ]
+        },
+        {
             "source": "/.well-known/oauth/:app/client-metadata.json",
             "headers": [
                 {
@@ -302,6 +315,31 @@
         {
             "source": "/docs/references/posthog-rust-:version/:path*:ext(\\.md)?",
             "destination": "/docs/libraries/rust:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/js/reference:ext(\\.md)?",
+            "destination": "/docs/references/posthog-js:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/react-native/reference:ext(\\.md)?",
+            "destination": "/docs/references/posthog-react-native:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/ios/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/ios:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/android/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/android:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/flutter/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/flutter:ext?",
             "statusCode": 301
         },
         {
@@ -1695,6 +1733,11 @@
         {
             "source": "/handbook/growth/sales/inbound-sales:ext(\\.md)?",
             "destination": "/handbook/growth/sales/new-sales:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/marketing/social-media:ext(\\.md)?",
+            "destination": "/handbook/content/social-media:ext?",
             "statusCode": 301
         },
         {

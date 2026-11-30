@@ -551,6 +551,7 @@ export const handbookSidebar = [
         url: '',
         children: [
             { name: 'Compensation', url: '/handbook/people/compensation' },
+            { name: 'Payroll', url: '/handbook/people/payroll' },
             { name: 'Share options', url: '/handbook/people/share-options' },
             { name: 'Benefits', url: '/handbook/people/benefits' },
             { name: 'Time off', url: '/handbook/people/time-off' },
@@ -1142,10 +1143,6 @@ export const handbookSidebar = [
                     {
                         name: 'Slack messaging',
                         url: '/handbook/marketing/slack-messaging',
-                    },
-                    {
-                        name: 'Social media',
-                        url: '/handbook/marketing/social-media',
                     },
                     {
                         name: 'Partnerships',
@@ -3598,8 +3595,8 @@ export const docsMenu = {
                             url: '/docs/api/scopes',
                         },
                         {
-                            name: 'Deprecation of @current',
-                            url: '/docs/api/current-alias-deprecation',
+                            name: 'Removing state-dependent requests',
+                            url: '/docs/api/state-dependent-requests',
                         },
                         {
                             name: 'Terraform provider',
@@ -6133,6 +6130,10 @@ export const docsMenu = {
                         {
                             name: 'React',
                             url: '/docs/error-tracking/installation/react',
+                        },
+                        {
+                            name: 'React Router',
+                            url: '/docs/error-tracking/installation/react-router',
                         },
                         {
                             name: 'Angular',
@@ -8796,6 +8797,10 @@ export const docsMenu = {
                     url: '/docs/logs/surfaces/api',
                     icon: 'IconBrackets',
                     color: 'seagreen',
+                    children: [
+                        { name: 'Overview', url: '/docs/logs/surfaces/api' },
+                        { name: 'Query logs with LogQL', url: '/docs/logs/surfaces/logql-api' },
+                    ],
                 },
                 {
                     name: 'Services and attributes',
