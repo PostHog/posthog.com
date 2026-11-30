@@ -52,7 +52,7 @@ Use `code` in your error handling. The `detail` text can change.
 | `422` | `sandbox_recipient_not_member` | No | Your project has no verified domain, so the [test sender](/docs/workflows/email/test-sender) only sends to members of your organization. [Verify a domain](/docs/workflows/domain). |
 | `429` | `quota_limited` | No | Your project is over its email quota. Check [billing limits](/docs/billing/limits-alerts). |
 
-The SDKs also check some fields before they call PostHog, and return an `invalid_*` code, such as `invalid_recipient`, when one is wrong. [HTML from your code](/docs/workflows/transactional/from-code#checks) and [attachments](/docs/workflows/transactional/attachments#errors) have their own checks.
+The SDKs also check some fields before they call PostHog, and return an `invalid_*` code, such as `invalid_recipient`, when one is wrong. [Send emails from code](/docs/workflows/transactional/send-from-code#checks) and [attachments](/docs/workflows/transactional/attachments#errors) have their own checks.
 
 ## Rate limits
 

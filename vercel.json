@@ -1464,7 +1464,7 @@
         },
         {
             "source": "/docs/workflows/transactional-emails/react-email:ext(\\.md)?",
-            "destination": "/docs/workflows/transactional/from-code:ext?",
+            "destination": "/docs/workflows/transactional/send-from-code:ext?",
             "statusCode": 301
         },
         {

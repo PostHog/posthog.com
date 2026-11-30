@@ -8580,12 +8580,6 @@ export const docsMenu = {
                     color: 'orange',
                 },
                 {
-                    name: 'HTML from your code',
-                    url: '/docs/workflows/transactional/from-code',
-                    icon: 'IconCode',
-                    color: 'purple',
-                },
-                {
                     name: 'Templates in PostHog',
                     url: '/docs/workflows/transactional/templates',
                     icon: 'IconLetter',

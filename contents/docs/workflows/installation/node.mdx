@@ -85,7 +85,7 @@ export async function sendPasswordReset({ userId, email, resetLink, resetRequest
 
 A `network_error` or a `503` doesn't mean that the email failed, because PostHog can still have queued it. Retry with the same idempotency key. If you resend the email through another email provider, the recipient can get it twice.
 
-See [HTML from your code](/docs/workflows/transactional/from-code) for what each field does and the checks PostHog runs.
+See [send emails from code](/docs/workflows/transactional/send-from-code#send-the-html) for what each field does and the checks PostHog runs.
 
 ### Fields
 
@@ -140,7 +140,7 @@ const { data, error } = await posthog.emails.send({
 })
 ```
 
-See [React Email](/docs/workflows/transactional/from-code#react-email) for the errors that a React send can return.
+See [React Email](/docs/workflows/transactional/send-from-code#react-email) for the errors that a React send can return.
 
 ## Copies, attachments, and tracking
 
