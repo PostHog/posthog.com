@@ -2,13 +2,32 @@
 title: FAQ
 sidebar: Docs
 showTitle: true
+showToc: true
+faqSchema: true
+seo:
+    metaTitle: PostHog FAQ – pricing, privacy, self-hosting, and more
+    metaDescription: Quick answers to common questions about PostHog – what it is, how much it costs, GDPR and HIPAA, self-hosting, open source, and the company behind it.
 ---
+
+Quick answers to the questions people ask most about PostHog. Can't find yours? [Ask the community](/questions) or [talk to a human](/talk-to-a-human).
+
+<div data-md-export="skip" className="not-prose flex flex-wrap gap-2 my-6">
+    <a href="#about-posthog" className="inline-flex items-center py-1 px-3 rounded-full border border-primary hover:bg-accent text-sm text-primary transition-colors">About PostHog</a>
+    <a href="#pricing-and-billing" className="inline-flex items-center py-1 px-3 rounded-full border border-primary hover:bg-accent text-sm text-primary transition-colors">Pricing and billing</a>
+    <a href="#getting-started" className="inline-flex items-center py-1 px-3 rounded-full border border-primary hover:bg-accent text-sm text-primary transition-colors">Getting started</a>
+    <a href="#privacy-and-security" className="inline-flex items-center py-1 px-3 rounded-full border border-primary hover:bg-accent text-sm text-primary transition-colors">Privacy and security</a>
+    <a href="#open-source-and-self-hosting" className="inline-flex items-center py-1 px-3 rounded-full border border-primary hover:bg-accent text-sm text-primary transition-colors">Open source and self-hosting</a>
+    <a href="#the-company" className="inline-flex items-center py-1 px-3 rounded-full border border-primary hover:bg-accent text-sm text-primary transition-colors">The company</a>
+    <a href="#help-and-community" className="inline-flex items-center py-1 px-3 rounded-full border border-primary hover:bg-accent text-sm text-primary transition-colors">Help and community</a>
+</div>
+
+<p data-md-export="skip" className="text-sm text-secondary">Are you an agent? Read this page as <a href="/faq.md">Markdown</a>.</p>
 
 ## About PostHog
 
 ### What is PostHog?
 
-PostHog is the leading platform for building self-driving products. With a full suite of developer tools – [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [surveys](/surveys), and more – PostHog captures all the context agents need to diagnose problems, uncover opportunities, and ship fixes. 
+PostHog is the leading platform for building self-driving products. With a full suite of developer tools – [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [surveys](/surveys), and more – PostHog captures all the context agents need to diagnose problems, uncover opportunities, and ship fixes.
 
 A [data warehouse](/warehouse) and [CDP](/data-pipelines) tie it all together, unifying that context into one source agents can read across. You can steer it all from [Slack](/slack), [the web app](/ai), [PostHog Desktop](/desktop), or your own editor via [the MCP](/mcp).
 
@@ -16,15 +35,15 @@ PostHog is free to start with a [generous free tier](/pricing) and fully self-se
 
 ### What does PostHog do?
 
-PostHog helps developers understand how users use their product, figure out ways to improve it, and ship fixes and features faster – increasingly without being asked. It does this through tools like:
+PostHog helps developers understand how people use their product, figure out ways to improve it, and ship fixes and features faster – increasingly without being asked. It does this through tools like:
 
-- Anonymous and identified [event capture](/docs/data/events), supports both [autocapture](/docs/product-analytics/autocapture) and custom events
+- Anonymous and identified [event capture](/docs/data/events), with both [autocapture](/docs/product-analytics/autocapture) and custom events
 - [Frontend, backend, and mobile SDKs](/docs/libraries)
-- API for capture, flags, creating and managing metadata, and querying your data
+- An API for capture, flags, creating and managing metadata, and querying your data
 - [Product analytics](/docs/product-analytics) with trends, funnels, retention, [SQL](/docs/data-warehouse/sql), and more
 - A simplified [web analytics](/docs/web-analytics) dashboard with session duration, bounce rates, web vitals, and channel analysis
-- [Session replays](/docs/session-replay) with event timeline, console and performance capture, and mobile recording
-- [Heatmaps](/docs/toolbar/heatmaps), clickmaps, scrollmaps
+- [Session replays](/docs/session-replay) with an event timeline, console and performance capture, and mobile recording
+- [Heatmaps](/docs/toolbar/heatmaps), clickmaps, and scrollmaps
 - [Feature flags](/docs/feature-flags) with multivariant options, percentage and targeted rollouts, and local evaluation
 - [Experiments](/docs/experiments) with multivariate testing
 - [Surveys](/docs/surveys) with both no-code and API options
@@ -35,95 +54,231 @@ PostHog helps developers understand how users use their product, figure out ways
 - [Self-driving mode](/docs/self-driving) to turn signals in your product data (errors, rage clicks, failed queries, and more) into researched reports and pull requests you review and merge
 - A [data warehouse](/docs/data-warehouse) to import and query data from external sources alongside PostHog
 - [Batch exports](/docs/data-pipelines/batch-exports) to popular warehouse destinations
-- Combine events into actions, anonymous and identified users, cohorts, and groups for analysis
+- Actions, cohorts, and groups to combine events and users for analysis
 
 You can work with all of it through four products: the [Slack app](/slack) (mention @PostHog in any channel), the [web app](/ai), [PostHog Desktop](/desktop) (a desktop app for driving parallel agents on top of your product data), and [the MCP](/mcp), which brings PostHog into Claude Code, Cursor, or whatever agent you already use.
 
-TLDR; It provides everything you need to build a self-driving product.
+TL;DR: it gives you everything you need to build a self-driving product.
 
 ### What is a self-driving product?
 
 A self-driving product can prompt itself. Instead of an engineer spotting a problem on a dashboard, filing a ticket, and writing a fix days later, the product's own data kicks off the work.
 
-It runs on a loop: signals from your product data get grouped into reports, a background agent researches the problem and writes the code, and a pull request lands in your inbox. You review and merge – nothing ships on autopilot. 
+It runs on a loop: signals from your product data get grouped into reports, a background agent researches the problem and writes the code, and a pull request lands in your inbox. You review and merge – nothing ships on autopilot.
 
 Once a change ships, PostHog measures whether the metric actually moved, and the result feeds back in as a new signal. That feedback is what makes it a loop rather than a one-shot – each pass works from better data than the last.
 
 The "self" in self-driving isn't autonomy from the engineer. It's autonomy from user instruction as the starting point. Self-driving handles the maintenance work (bug fixes, broken flows, paper cuts, conversion tweaks) so you can spend your time on the creative work only you can do.
 
-This works because the signals that drive the loop live in your product data, and that's exactly what PostHog has. A general-purpose coding agent has your code, but not your context. 
+This works because the signals that drive the loop live in your product data, and that's exactly what PostHog has. A general-purpose coding agent has your code, but not your context.
 
 See the [self-driving docs](/docs/self-driving) for how it works under the hood.
 
-### How much does PostHog cost?
+### Who is PostHog for?
 
-PostHog offers a generous free tier with no credit card required:
+PostHog is built for the people who build products – especially engineers and founders on ambitious software teams, from day one to thousands of employees. If you want to understand your users and ship what they need, without stitching together a dozen tools, it's for you.
 
-- **Self-driving**: no recurring free tier. Your first month includes 1,000 AI credits (worth $10), with up to 5 reports. After that, you pay for the work agents do, in AI credits based on effort
-- **Product Analytics and Web Analytics**: 1 million events/month
-- **Session Replay**: 5,000 recordings/month
-- **Feature Flags**: 1 million requests/month
-- **Surveys**: 1,500 responses/month
-- **Sources**: 1 million synced rows/month + free historical syncs for the first 7 days for each new source
-- **Error tracking**: 100 thousand exceptions/month
-- **AI observability**: 100 thousand events/month
-- **Logs**: 10GB ingested/month
-- **Workflows**: 10,000 messages per channel/month
-- **PostHog AI**: 500 credits/month
-
-Beyond the free tier, pricing is usage-based and scales down as volume increases. There are no seat-based charges – unlimited team members can access the platform.
-
-See [our pricing page](/pricing) for more details.
-
-### Does PostHog work with my stack?
-
-Yes. PostHog can be used in a range of languages and frameworks across web, backend, and mobile. You can use it through:
-
-- [The MCP](/mcp), which works with Claude Code, Cursor, and any MCP-compatible agent
-- An [HTML snippet](/docs/libraries/js) that goes inside your `<head>` tags.
-- One of our [15+ libraries](/docs/libraries) covering the main programming languages and frameworks
-- Our [API](/docs/api)
-
-This means that it doesn't matter what your stack is – you can use PostHog with it.
-
-### Does PostHog support mobile apps? 
-
-Yes. PostHog has SDKs for iOS, Android, React Native, Flutter, and more. All of them support event capture, feature flags, and experiments. Some also support autocapture and session replay.
-
-### Is there an enterprise offering?
-
-Yes, it includes:
-
-- SAML SSO enforcement
-- Custom MSA
-- Priority training, support
-- Advanced permissions
-- Audit logs
-
-Find out more on [the pricing page](/pricing) or [get in touch](/talk-to-a-human) to learn more.
+It's especially popular with startups. It's one of the most-used products among Y Combinator companies, and early-stage startups can get $50,000 in credits through our [startup program](/startups).
 
 ### How is PostHog different from other tools?
 
-PostHog stands apart in several key ways:
+PostHog stands apart in several ways:
 
 - **Self-driving** – Other tools stop at showing you a dashboard. PostHog closes the loop: it uses your product data to find problems, ship fixes as pull requests, and measure whether they worked. No other platform runs this loop end to end because no other platform holds all the context agents need like PostHog does.
 - **All-in-one platform** – Instead of stitching together separate tools for analytics, session replay, feature flags, and experimentation, PostHog provides everything in one place. This means shared data, no integration headaches, and lower total cost – for you and your agents.
 - **Built for AI engineers** – PostHog is designed with developers in mind. It offers SDKs in every major language, a powerful API, SQL access to raw data, and transparent documentation. Engineers can self-serve without waiting on analytics teams – and so can their agents, via the MCP.
-- **Open source** – PostHog's core is open source with thousands of GitHub stars. This meanstransparency into how the product works, the ability to contribute, and community-driven development.
-- **Privacy-conscious** – PostHog offers EU-based hosting for organizations with data residency requirements, ensuring data never leaves European servers. The platform supports a fully cookieless tracking mode, eliminating the need for cookie consent banners while still capturing accurate analytics. Even in standard mode, PostHog doesn't rely on third-party cookies and offers more complete data compared to tools like Google Analytics.
+- **Open source** – PostHog's core is open source with thousands of GitHub stars. This means transparency into how the product works, the ability to contribute, and community-driven development.
+- **Privacy-conscious** – PostHog offers EU-based hosting for organizations with data residency requirements. It supports a fully cookieless tracking mode, so you can capture analytics without a cookie consent banner. Even in standard mode, PostHog doesn't rely on third-party cookies.
 - **Transparent pricing** – No hidden fees, no sales calls required, no per-seat charges. Pricing is public and usage-based.
 
-There are many specific differences. Check out our blog for [comparisons](/posts). 
+See our [comparisons](/compare) for the details, tool by tool.
+
+### How does PostHog compare to Mixpanel, Amplitude, or Google Analytics?
+
+All three are analytics tools. PostHog is analytics plus session replay, feature flags, experiments, error tracking, a data warehouse, and more, on one bill.
+
+- **[PostHog vs Mixpanel](/compare/posthog-vs-mixpanel)** – Both do event-based product analytics well. PostHog adds the rest of the toolkit, so you don't need a separate tool for replays or flags.
+- **[PostHog vs Amplitude](/compare/posthog-vs-amplitude)** – Amplitude is aimed at product and growth teams. PostHog is built for engineers, with SQL access, an API, and SDKs in every major language.
+- **[PostHog vs Google Analytics](/compare/posthog-vs-ga4)** – GA4 is built for marketing analytics. PostHog has [web analytics](/web-analytics) that covers the same basics, plus product analytics, session replay, and feature flags for the product itself.
+
+Comparing something else? Browse [all our comparisons](/compare).
+
+## Pricing and billing
+
+### How much does PostHog cost?
+
+PostHog is free to start, with no credit card required. Every product has a free monthly allowance, and you only pay for usage above it:
+
+- **Product analytics and web analytics**: 1 million events/month
+- **Session replay**: 5,000 recordings/month
+- **Feature flags and experiments**: 1 million requests/month
+- **Surveys**: 1,500 responses/month
+- **Error tracking**: 100,000 exceptions/month
+- **AI observability**: 100,000 events/month
+- **Logs**: 10 GB/month
+- **Data warehouse sources**: 1 million synced rows/month
+- **Destinations**: 10,000 trigger events/month
+- **Workflows**: 10,000 emails/month
+- **PostHog AI**: 500 credits/month
+- **Replay vision**: 2,500 credits/month
+- **PostHog Desktop**: 2,000 credits/month
+- **Self-driving**: no recurring free tier. Your first month includes 1,000 AI credits (worth $10), for up to 5 reports. After that, you pay for the work agents do, in [AI credits](/docs/self-driving/pricing)
+
+Beyond the free tier, pricing is usage-based and gets cheaper per unit as volume increases. There are no seat-based charges.
+
+See [our pricing page](/pricing) for every price, or the [Markdown version](/pricing.md) if you're an agent.
+
+### Is PostHog free?
+
+Yes, for most teams. Every product has a free allowance that resets every month, and you can use PostHog for free for as long as you want – there's no trial that runs out.
+
+On the free plan, usage stops at the free tier limits, so you can't be charged by surprise. The free plan includes one project. To get more projects or go past the free limits, add a card to move to the paid plan.
+
+### What happens when I go over the free tier?
+
+On the free plan, PostHog stops ingesting data for that product until your allowance resets in the next billing period. You're never charged.
+
+On the paid plan, you pay per unit for usage above the free allowance. You can set a [billing limit](#can-i-set-a-billing-limit) for each product, so you only ever pay what you planned for.
+
+### Can I set a billing limit?
+
+Yes. You can set a dollar limit for most products in your [billing settings](https://app.posthog.com/organization/billing). When you hit it, PostHog stops ingesting data for that product, and you're not charged over the limit.
+
+The owner of your organization gets an email at 80% and 100% of each limit. The one exception is [Logs custom retention](/docs/logs/pricing#retention), which can't have a billing limit. See [billing limits and alerts](/docs/billing/limits-alerts) for details.
+
+### Does PostHog charge per seat?
+
+No. There are no per-seat charges, so your whole team can use PostHog. You only pay for usage.
+
+Usage from every project in your organization is combined into one bill with one free allowance.
+
+### Is there a startup program?
+
+Yes. Startups less than two years old that have raised less than $5 million can get $50,000 in credits for 12 months, plus merch and exclusive events. Y Combinator companies get $50,000 in credits per year while they're eligible.
+
+[Apply on the startup program page](/startups). Non-profits can [contact our sales team](/talk-to-a-human) about discounts.
+
+### Is there an enterprise offering?
+
+Yes. On top of usage-based pricing, you can add a [platform package](/platform-packages):
+
+- **Boost** ($250/month): unlimited projects, white labeling, a HIPAA BAA, SSO enforcement, and collaboration features
+- **Scale** ($750/month): everything in Boost, plus priority support and SAML
+- **Enterprise** ($2,000/month): everything in Scale, plus role-based access control (RBAC), dedicated support, and training
+
+Find out more on [the pricing page](/pricing) or [get in touch](/talk-to-a-human).
+
+## Getting started
+
+### Is this hard to set up?
+
+No. You can [sign up](/signup), install the snippet, and capture your first event in less than five minutes.
+
+Or let the [AI wizard](/docs/ai-engineering/ai-wizard) do it for you. One command authenticates your account, installs the right SDKs, scans your codebase, and configures everything.
+
+### Does PostHog work with my stack?
+
+Yes. PostHog works across web, backend, and mobile, in a wide range of languages and frameworks. You can use it through:
+
+- [The MCP](/mcp), which works with Claude Code, Cursor, and any MCP-compatible agent
+- An [HTML snippet](/docs/libraries/js) that goes inside your `<head>` tags
+- One of our [SDKs](/docs/libraries) for the main programming languages and frameworks
+- Our [API](/docs/api)
+
+It doesn't matter what your stack is – you can use PostHog with it.
+
+### Does PostHog support mobile apps?
+
+Yes. PostHog has SDKs for iOS, Android, React Native, Flutter, and more. All of them support event capture, feature flags, and experiments. Some also support autocapture and session replay.
 
 ### Can I use PostHog with Claude Code or Cursor?
 
-Yes. The [PostHog MCP](/mcp) brings your product data and tools into Claude Code, Cursor, and any other MCP-compatible agent. Your agent can query analytics, debug errors, build dashboards, measure the impact of changes without you leaving your editor, and a lot more.
+Yes. The [PostHog MCP server](/mcp) brings your product data and tools into Claude Code, Cursor, and any other MCP-compatible agent. Your agent can query analytics, debug errors, build dashboards, and measure the impact of changes, all without you leaving your editor.
+
+To set it up, run `npx @posthog/wizard mcp add`, or see the [MCP docs](/docs/model-context-protocol).
+
+### What is PostHog AI?
+
+PostHog AI is an AI product analyst that lives inside PostHog. Ask it a question in plain English and it queries your data, builds the insight, writes the SQL, or finds the session replay – then explains what it found.
+
+It can also do the work: create dashboards, surveys, alerts, and feature flags. Every account gets 500 free credits a month. See the [PostHog AI docs](/docs/posthog-ai).
+
+### Does PostHog work with ad blockers?
+
+Some ad blockers block requests to PostHog's domains, so you can miss events. To fix this, send events through your own domain with a [reverse proxy](/docs/advanced/proxy). You can set one up yourself, or use our [managed reverse proxy](/docs/advanced/proxy/managed-reverse-proxy).
+
+### I'm having trouble setting up PostHog. What should I do?
+
+1. Check that you installed PostHog correctly, and try again for whatever isn't working.
+2. Check the troubleshooting page of the product you're using, such as [product analytics](/docs/product-analytics/troubleshooting) or [feature flags](/docs/feature-flags/troubleshooting).
+3. Check our [status page](https://status.posthog.com/) to see if there are any issues.
+4. [Ask a question](/questions) in our community.
+
+## Privacy and security
+
+### Is PostHog GDPR compliant?
+
+Yes, PostHog can be used in a GDPR-compliant way. For the strongest setup, use PostHog Cloud EU, which stores your data on servers in Frankfurt. PostHog also has tools to mask, filter, and delete personal data.
+
+How you collect and use data is still up to you. See our [GDPR guide](/docs/privacy/gdpr-compliance).
+
+### Where is my data stored?
+
+You choose when you sign up: PostHog Cloud US or PostHog Cloud EU, which is hosted in Frankfurt. Your data stays in the region you pick. See [controlling data storage](/docs/privacy/data-storage) for retention, deletion, and access controls.
+
+### Is PostHog HIPAA compliant?
+
+PostHog signs Business Associate Agreements (BAAs) for PostHog Cloud with teams on the [Boost, Scale, or Enterprise package](/platform-packages). You can create one with our [BAA generator](/baa). See our [HIPAA guide](/docs/privacy/hipaa-compliance).
+
+### Is PostHog SOC 2 compliant?
+
+Yes. PostHog is SOC 2 Type 2 certified, following an external audit. Reports, policies, and certifications are in our [Trust Center](https://trust.posthog.com). See [PostHog and SOC 2](/docs/privacy/soc2).
+
+### Can I use PostHog without cookies?
+
+Yes. PostHog can store its data in memory instead of cookies, so you can track without a cookie consent banner. See [how to set up cookieless tracking](/tutorials/cookieless-tracking) and our [privacy controls](/docs/product-analytics/privacy).
+
+## Open source and self-hosting
+
+### Is PostHog open source?
+
+Yes. PostHog's core is open source under the MIT license, and the code is on [GitHub](https://github.com/PostHog/posthog). You can read it, contribute to it, and self-host it.
+
+### Can I self-host PostHog?
+
+You can, but we don't recommend it. Self-hosting requires significant infrastructure expertise, ongoing maintenance, and manual updates, which makes it hard to scale and keep secure. Self-hosted deployments are also [officially unsupported](/docs/self-host/open-source/disclaimer).
+
+**PostHog Cloud is the recommended option** for all teams. It offers instant setup, automatic updates, managed infrastructure, and a choice of US or EU data hosting.
+
+If you still want to, see our [self-hosting docs](/docs/self-host) to deploy the open source version with Docker Compose.
+
+## The company
+
+### Who founded PostHog?
+
+[James Hawkins](/james) and [Tim Glaser](/tim) founded PostHog on January 23, 2020. A few weeks later, PostHog joined Y Combinator's W20 batch and launched on Hacker News. Read [our story](/handbook/story) for the rest.
+
+### How is PostHog funded?
+
+PostHog has raised about $194 million since 2020. The latest round was a $75 million Series E in October 2025, led by Peak XV, at a valuation of about $1.4 billion. Earlier rounds were led by Stripe, Y Combinator, and GV.
+
+We ended 2024 cashflow positive. See [our story](/handbook/story) for every round.
+
+### How many companies use PostHog? Anyone famous?
+
+More than [500,000 teams](/about) use PostHog, from indie hackers to early-stage startups to high-growth scale-ups to massive enterprises.
+
+As proof, we have dozens of [customer stories](/customers), hundreds of reviews on [G2](https://www.g2.com/products/posthog/reviews), and an overwhelming amount of praise (and criticism) on social.
+
+<p>We also have thousands of stars on GitHub (<span className="relative top-2"><StarRepoButton /></span> to be precise).</p>
+
+### Where is PostHog based?
+
+Everywhere. PostHog is an all-remote company, with about 200 people in many countries. See [our handbook](/handbook) for how we work.
 
 ### Are you hiring?
 
-Yes, come help us make PostHog even better. We would love to have you [join us](/careers).
-
-## About the software
+Yes, come help us make PostHog even better. We'd love to have you [join us](/careers).
 
 ### Is PostHog updated regularly?
 
@@ -131,40 +286,11 @@ Yes. We release continually and have a world-class team working daily on making 
 
 Check out our [changelog](/changelog) to see what's new.
 
-### How many companies use PostHog? Anyone famous?
-
-We have tens of thousands of users from indie hackers to early-stage startups to high-growth scale ups to massive enterprises.
-
-As proof, we have dozens of [customer stories](/customers), hundreds of reviews on [G2](https://www.g2.com/products/posthog/reviews), and an overwhelming amount of praise (and criticism) on social.
-
-<p>We also have thousands of stars on GitHub (<span className="relative top-2"><StarRepoButton /></span> to be precise).</p>
-
 ### Is PostHog buggy?
 
 While there's always room for improvement, the software works well and we use it ourselves every day.
 
 If you have any issues or feature requests, you can [raise a ticket in-app](https://us.posthog.com/home#supportModal).
-
-### Is this hard to set up?
-
-No. You can [sign up](/signup), install the snippet, and capture your first event in less than five minutes.
-
-Alternatively, the [AI wizard](/docs/ai-engineering/ai-wizard) can handle the entire installation process for you with a single command. It automatically authenticates your account, installs the relevant SDKs, scans your codebase, and configures everything.
-
-### I'm having trouble setting up PostHog. What should I do?
-
-1. Start by ensuring you have installed PostHog correctly. Try redoing whatever isn't working.
-2. Check the troubleshooting page of the product you are using, such as [product analytics](/docs/product-analytics/troubleshooting) or [feature flags](/docs/feature-flags/common-questions).
-3. Check our [status page](https://status.posthog.com/) to see if there are any issues.
-4. [Ask a question](/questions) in our community.
-
-### Can I self-host PostHog?
-
-PostHog's open-source version can be self-hosted, but this is not recommended. Self-hosting requires significant infrastructure expertise, ongoing maintenance, and manual updates, making it difficult to scale and keep secure. Self-hosted deployments also miss out on new features and improvements that ship continuously to PostHog Cloud.
-
-**PostHog Cloud is the recommended option** for all teams. It offers instant setup, automatic updates, managed infrastructure, and a choice of US or EU data hosting for compliance requirements.
-
-See our [self-hosting docs](/docs/self-host) for more information about how to deploy PostHog's open source version.
 
 ### Will this make me better at my job?
 
@@ -172,27 +298,35 @@ If your job requires you to understand users and ship a product they want, then 
 
 If you're a firefighter, probably not.
 
-## Community
+## Help and community
+
+### Is PostHog down?
+
+Check our [status page](https://status.posthog.com/). It shows the live status of PostHog's services and any incidents in progress.
+
+### How do I get support?
+
+Everyone can [ask the community](/questions) or [raise a ticket in-app](https://us.posthog.com/home#supportModal). The [Scale and Enterprise packages](/platform-packages) add priority and dedicated support. See [support options](/docs/support-options) for what's included with each plan.
 
 ### What's the community like?
 
-Active and growing. 
+Active and growing.
 
-This community is active on our [community forum](/questions), [GitHub](https://github.com/PostHog), and [socials](https://x.com/posthog). 
+The community is active on our [community forum](/questions), [GitHub](https://github.com/PostHog), and [socials](https://x.com/posthog).
 
-If you are active and helpful, we might toss you some free merch. 
+If you're active and helpful, we might toss you some free merch.
 
 ### How can I contribute?
 
-We love contributions big or small. You can be helpful by:
+We love contributions big or small. You can help by:
 
-1. Reporting bugs or issues. 
+1. Reporting bugs or issues.
 2. Voting on [our roadmap](/roadmap).
-3. Open a PR (see our instructions on [developing PostHog locally](/handbook/engineering/developing-locally)).
-4. Submit a feature request on [our roadmap](/roadmap).
+3. Opening a PR (see our instructions on [developing PostHog locally](/handbook/engineering/developing-locally)).
+4. Submitting a feature request on [our roadmap](/roadmap).
 
 [See our contributing guide](/docs/contribute) for more.
 
 ### What are the docs like?
 
-Our docs are a top priority to us and are updated **daily**. [Check them out](/docs) for yourself.
+Our docs are a top priority, and we update them **daily**. [Check them out](/docs) for yourself.

@@ -95,6 +95,9 @@ jobs:
             - name: Check shared window paths
               run: pnpm test:internal-path
 
+            - name: Check FAQ structured data
+              run: pnpm test:faq
+
             - name: Check middleware
               run: pnpm test:middleware
 

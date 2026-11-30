@@ -11,6 +11,7 @@ export const MARKDOWN_CONTENT_PATHS = [
     '/learn',
     '/pricing',
     '/compare',
+    '/faq',
 ] as const
 
 // Section index pages have no scraped `.md`. generateRawMarkdownPages only sees nodes
@@ -18,7 +19,11 @@ export const MARKDOWN_CONTENT_PATHS = [
 // requires a segment after the section name — so `/docs` and friends are never processed.
 // `/changelog` and `/pricing` are the exceptions: generateChangelogMd and generatePricingMd
 // write those two by hand.
-const SECTION_ROOTS_WITH_MARKDOWN: readonly string[] = ['/changelog', '/pricing']
+//
+// Some entries are a single page, not a section. onPostBuild adds these to the scrape, so they
+// get a `.md` the same way pages inside a section do.
+export const MARKDOWN_SINGLE_PAGES: readonly string[] = ['/faq']
+const SECTION_ROOTS_WITH_MARKDOWN: readonly string[] = ['/changelog', '/pricing', ...MARKDOWN_SINGLE_PAGES]
 
 export const isMarkdownContentPath = (path: string): boolean => {
     const normalized = path.replace(/\/$/, '')
