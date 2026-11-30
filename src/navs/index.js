@@ -507,7 +507,7 @@ export const handbookSidebar = [
             { name: 'Lore', url: '/handbook/company/lore' },
             { name: 'A grown-up company', url: '/handbook/company/grown-ups' },
             { name: 'Small teams', url: '/handbook/company/small-teams' },
-            { name: 'Fuzzy ownership', url: '/handbook/company/fuzzy-ownership' },
+            { name: 'Ownership', url: '/handbook/company/ownership' },
             { name: 'Goal setting', url: '/handbook/company/goal-setting' },
             { name: 'Sprints', url: '/handbook/company/sprints' },
             { name: 'Management', url: '/handbook/company/management' },
@@ -551,6 +551,7 @@ export const handbookSidebar = [
         url: '',
         children: [
             { name: 'Compensation', url: '/handbook/people/compensation' },
+            { name: 'Payroll', url: '/handbook/people/payroll' },
             { name: 'Share options', url: '/handbook/people/share-options' },
             { name: 'Benefits', url: '/handbook/people/benefits' },
             { name: 'Time off', url: '/handbook/people/time-off' },
@@ -828,10 +829,6 @@ export const handbookSidebar = [
                     {
                         name: 'How to optimize queries',
                         url: '/handbook/engineering/databases/query-performance-optimization',
-                    },
-                    {
-                        name: 'How to write an async migration',
-                        url: '/handbook/engineering/databases/async-migrations',
                     },
                     {
                         name: 'How to run migrations on PostHog Cloud',
@@ -1142,10 +1139,6 @@ export const handbookSidebar = [
                     {
                         name: 'Slack messaging',
                         url: '/handbook/marketing/slack-messaging',
-                    },
-                    {
-                        name: 'Social media',
-                        url: '/handbook/marketing/social-media',
                     },
                     {
                         name: 'Partnerships',
@@ -1984,6 +1977,20 @@ export const handbookSidebar = [
                             },
                         ],
                     },
+                    {
+                        name: 'Observability enablement',
+                        url: '',
+                        children: [
+                            {
+                                name: 'Observability foundations',
+                                url: '/handbook/growth/sales/observability-foundations',
+                            },
+                            {
+                                name: 'Observability positioning',
+                                url: '/handbook/growth/sales/observability-positioning',
+                            },
+                        ],
+                    },
                 ],
             },
             {
@@ -2626,6 +2633,10 @@ const posthogMcpNav = [
         url: '/docs/integrations/replit',
     },
     {
+        name: 'Superhuman',
+        url: '/docs/integrations/superhuman',
+    },
+    {
         name: 'v0',
         url: '/docs/integrations/v0',
     },
@@ -2945,6 +2956,20 @@ export const docsMenu = {
                                 title: 'Popular',
                                 className: '!bg-blue/10 !text-blue !dark:text-white !dark:bg-blue/50',
                             },
+                            children: [
+                                {
+                                    name: '4.x.x',
+                                    url: '/docs/libraries/android/4.x.x',
+                                },
+                                {
+                                    name: '3.x.x',
+                                    url: '/docs/libraries/android/3.x.x',
+                                },
+                                {
+                                    name: 'Migration guide',
+                                    url: '/docs/libraries/android/migration',
+                                },
+                            ],
                         },
                         {
                             name: 'C/C++',
@@ -2976,6 +3001,20 @@ export const docsMenu = {
                         {
                             name: 'Flutter',
                             url: '/docs/libraries/flutter',
+                            children: [
+                                {
+                                    name: '6.x.x',
+                                    url: '/docs/libraries/flutter/6.x.x',
+                                },
+                                {
+                                    name: '5.x.x',
+                                    url: '/docs/libraries/flutter/5.x.x',
+                                },
+                                {
+                                    name: 'Migration guide',
+                                    url: '/docs/libraries/flutter/migration',
+                                },
+                            ],
                         },
                         {
                             name: 'Go',
@@ -3012,16 +3051,16 @@ export const docsMenu = {
                             },
                             children: [
                                 {
-                                    name: 'Installation',
-                                    url: '/docs/libraries/ios',
+                                    name: '4.x.x',
+                                    url: '/docs/libraries/ios/4.x.x',
                                 },
                                 {
-                                    name: 'Usage',
-                                    url: '/docs/libraries/ios/usage',
+                                    name: '3.x.x',
+                                    url: '/docs/libraries/ios/3.x.x',
                                 },
                                 {
-                                    name: 'Configuration',
-                                    url: '/docs/libraries/ios/configuration',
+                                    name: 'Migration guide',
+                                    url: '/docs/libraries/ios/migration',
                                 },
                             ],
                         },
@@ -3032,10 +3071,6 @@ export const docsMenu = {
                         {
                             name: 'Kotlin Multiplatform',
                             url: '/docs/libraries/kmp',
-                            badge: {
-                                title: 'Beta',
-                                className: '!bg-orange/10 !text-orange !dark:text-white !dark:bg-orange/50',
-                            },
                         },
                         {
                             name: 'Node.js',
@@ -3441,7 +3476,7 @@ export const docsMenu = {
                             url: '/docs/data/cohorts',
                         },
                         {
-                            name: 'Realtime cohorts',
+                            name: 'Real-time cohorts',
                             url: '/docs/data/realtime-cohorts',
                             badge: {
                                 title: 'Beta',
@@ -3554,6 +3589,10 @@ export const docsMenu = {
                         {
                             name: 'API scopes',
                             url: '/docs/api/scopes',
+                        },
+                        {
+                            name: 'Removing state-dependent requests',
+                            url: '/docs/api/state-dependent-requests',
                         },
                         {
                             name: 'Terraform provider',
@@ -3980,6 +4019,10 @@ export const docsMenu = {
                             url: '/docs/billing/what-you-pay-for-per-event',
                         },
                         {
+                            name: 'What you actually get when you pay for a session recording',
+                            url: '/docs/billing/what-you-pay-for-per-recording',
+                        },
+                        {
                             name: 'Pre-paid plans',
                             url: '/docs/billing/pre-paid-plans',
                         },
@@ -4163,10 +4206,6 @@ export const docsMenu = {
                         {
                             name: 'AI wizard',
                             url: '/docs/ai-engineering/ai-wizard',
-                        },
-                        {
-                            name: 'Sign up with the wizard',
-                            url: '/docs/ai-engineering/wizard-signup',
                         },
                         {
                             name: 'Model Context Protocol (MCP)',
@@ -6089,6 +6128,10 @@ export const docsMenu = {
                             url: '/docs/error-tracking/installation/react',
                         },
                         {
+                            name: 'React Router',
+                            url: '/docs/error-tracking/installation/react-router',
+                        },
+                        {
                             name: 'Angular',
                             url: '/docs/error-tracking/installation/angular',
                         },
@@ -7950,6 +7993,12 @@ export const docsMenu = {
                     featured: true,
                 },
                 {
+                    name: 'ChatGPT & Claude directories',
+                    url: '/docs/mcp-analytics/directory-review',
+                    icon: 'IconCheckCircle',
+                    color: 'green',
+                },
+                {
                     name: 'Resources',
                 },
                 {
@@ -8744,6 +8793,10 @@ export const docsMenu = {
                     url: '/docs/logs/surfaces/api',
                     icon: 'IconBrackets',
                     color: 'seagreen',
+                    children: [
+                        { name: 'Overview', url: '/docs/logs/surfaces/api' },
+                        { name: 'Query logs with LogQL', url: '/docs/logs/surfaces/logql-api' },
+                    ],
                 },
                 {
                     name: 'Services and attributes',

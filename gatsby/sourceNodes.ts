@@ -13,7 +13,6 @@ import { tools } from '../src/data/tools'
 import dayjs from 'dayjs'
 import { fetchMCPToolDefinitions } from './utils/fetchMCPTools'
 import { fetchScaleData } from './utils/scaleData'
-import { runEndpoint } from './utils/runEndpoint'
 import { QUESTIONS_TOPIC_SLUG } from '../src/components/Forum/questionTags'
 
 const DEFAULT_CHANGELOG_PLAYLIST_ID = 'PLnOY1RYHjDfxcuWI_L1xwuhoXAsxR59VL'
@@ -290,16 +289,74 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
         }
     }
 
-    // MCP usage shares for /mcp/leaderboard. The endpoints return percentages only, never raw counts,
-    // because everything sourced here ships in public page data.
+    const fetchLeaderboardRows = async (name: string, limit?: number): Promise<Record<string, unknown>[]> => {
+        const endpointUrl = `https://us.posthog.com/api/environments/2/endpoints/${name}`
+        const res = await fetch(`${endpointUrl}/run`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${process.env.POSTHOG_APP_API_KEY}`,
+            },
+            body: JSON.stringify({ limit }),
+        })
+        if (res.status !== 200) throw new Error(`${name} returned ${res.status}`)
+        const body: { hasMore?: boolean; columns?: string[]; results?: unknown[][] } = await res.json()
+        if (body.hasMore) throw new Error(`${name} returned an incomplete result`)
+        const columns: string[] = body.columns || []
+        return (body.results || []).map((row: unknown[]) =>
+            Object.fromEntries(columns.map((column, i) => [column, row[i]]))
+        )
+    }
+
+    const sourceAIAdoption = async () => {
+        if (!process.env.POSTHOG_APP_API_KEY) return
+        try {
+            // The saved query sets its own LIMIT. An Endpoint limit override fails to parse this query.
+            const rows = await fetchLeaderboardRows('ai_adoption_public_leaderboard_monthly')
+            const series = rows.map(({ facet, label, points }) => {
+                if (
+                    !['model', 'lab', 'framework', 'provider_diversity', 'coverage'].includes(String(facet)) ||
+                    typeof label !== 'string' ||
+                    !label.trim() ||
+                    !Array.isArray(points)
+                ) {
+                    throw new Error('Invalid monthly leaderboard series')
+                }
+                return {
+                    facet,
+                    label,
+                    points: points.map((point) => {
+                        if (!Array.isArray(point) || point.length !== 2)
+                            throw new Error('Invalid monthly leaderboard point')
+                        const [month, share] = point
+                        if (
+                            typeof month !== 'string' ||
+                            !/^\d{4}-(0[1-9]|1[0-2])-01$/.test(month) ||
+                            !(
+                                share === null ||
+                                (typeof share === 'number' && Number.isFinite(share) && share >= 0 && share <= 100)
+                            )
+                        ) {
+                            throw new Error('Invalid monthly leaderboard value')
+                        }
+                        return { month, share }
+                    }),
+                }
+            })
+            createNode({
+                id: createNodeId('ai-adoption-leaderboard'),
+                parent: null,
+                children: [],
+                series,
+                internal: { type: 'AIAdoptionReport', contentDigest: createContentDigest(series) },
+            })
+        } catch (err) {
+            console.warn('Could not load the AI adoption leaderboard:', err)
+        }
+    }
+
     const sourceMCPLeaderboard = async () => {
         if (!process.env.POSTHOG_APP_API_KEY) return
-
-        const fetchEndpoint = async (name: string) => {
-            // OFFSET is not allowed with a personal API key, so fetch every row in one request.
-            const rows = await runEndpoint(name, process.env.POSTHOG_APP_API_KEY as string, 50000)
-            return rows.filter((row) => row.week && row.facet && row.label)
-        }
 
         // The page charts these weekly facets over time, and every daily facet. It shows every other weekly
         // facet for the latest week only, so older weeks of those facets would only add weight to the page data.
@@ -309,9 +366,11 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
 
         try {
             const results = await Promise.all(
-                ['mcp_public_leaderboard_weekly', 'mcp_public_leaderboard_daily'].map(fetchEndpoint)
+                ['mcp_public_leaderboard_weekly', 'mcp_public_leaderboard_daily'].map((name) =>
+                    fetchLeaderboardRows(name, 50000)
+                )
             )
-            const rows = results.flat()
+            const rows = results.flat().filter((row) => row.week && row.facet && row.label)
             const weeks = Array.from(
                 new Set(rows.filter((row: any) => row.facet === 'total').map((row: any) => row.week as string))
             ).sort()
@@ -1623,6 +1682,7 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
         sourceCommunityStats(),
         sourceMCPLeaderboard(),
         sourceScaleData(),
+        sourceAIAdoption(),
         sourceShopifyNodes(),
         sourceSlackEmojis(),
         sourceG2Reviews(),
