@@ -133,6 +133,7 @@ let server = McpAnalytics::new(posthog.clone(), options).instrument(NotesServer)
 | `identify(callback)` | – | `Fn(&RequestInfo) -> Option<Identity>`. Maps a request to a person and groups. See [Identify the caller](#identify-the-caller). |
 | `event_options(callback)` | – | `Fn(&RequestInfo) -> Option<serde_json::Map<String, Value>>`. Sets [event options](#event-options) on each request's events. |
 | `missing_capability_tool(name)` | off | Adds the [`get_more_tools` virtual tool](/docs/mcp-analytics/missing-capability) under this name. A blank name uses `get_more_tools`. |
+| `server_build(text)` | – | Sends the exact build your server runs as `$mcp_server_build` on every event. Needs `posthog` 1.3.0 or later. |
 | `exception_autocapture(bool)` | `true` | Sends a `$exception` event for each failed tool call. |
 | `capture_parameters(bool)` | `true` | Captures the tool arguments as `$mcp_parameters`. |
 | `capture_responses(bool)` | `true` | Captures the tool result as `$mcp_response`. A failed call's error text is captured either way. |
