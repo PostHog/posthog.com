@@ -130,7 +130,8 @@ Sessions with no identity are sent with person processing off, so anonymous sess
 
 **Ruby**
 
-- Sends a separate `$identify` event when the identity changes, instead of putting it on every event.
+- Sends `$mcp_unknown_tool` instead of `$mcp_tool_call` for unknown tools. It carries `$mcp_tool_name`.
+- `$set` is on every event, including `$exception`.
 - The only SDK that sends `$mcp_prompts_list` and `$mcp_prompt_get`.
 - Doesn't send `$mcp_interface`.
 
