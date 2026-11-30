@@ -4,9 +4,9 @@ sidebar: Docs
 showTitle: true
 ---
 
-An automation starts when someone does something, then waits, branches, and sends email or push notifications. It can also send a Slack message or call a webhook. Use it for onboarding, win-backs, trial reminders, and alerts to your team.
+import { CopyPrompt } from "./_snippets/switch-prompt"
 
-> **Quicker with an agent:** connect the [PostHog MCP](/docs/workflows/mcp), and your coding agent can build and fix automations for you.
+An automation starts when someone does something, then waits, branches, and sends email or push notifications. It can also send a Slack message or call a webhook. Use it for onboarding, win-backs, trial reminders, and alerts to your team.
 
 Go to [**Workflows**](https://app.posthog.com/workflows) and click **New workflow**. Start from a template or a blank canvas, and add one step at a time. For a step-by-step example, see [build your first automation](/docs/workflows/automations/first-automation).
 
@@ -76,6 +76,8 @@ Turn on [self-driving](/docs/workflows/self-driving), and PostHog suggests chang
 
 ## Build it with your agent
 
-Ask your coding agent over [MCP](/docs/workflows/mcp): "Email new signups who haven't created a dashboard after 2 days." It builds the automation as a draft for you to check.
+Your agent builds the automation as a draft for you to check.
+
+<CopyPrompt prompt="Build an automation that emails new signups who haven't come back after 2 days." skill="building-workflows" />
 
 To create and manage automations from your own code, see the [automations API reference](/docs/api/workflows).

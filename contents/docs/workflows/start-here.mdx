@@ -4,6 +4,8 @@ hideRightSidebar: true
 contentMaxWidthClass: max-w-5xl
 ---
 
+import { CopyPrompt } from "./_snippets/switch-prompt"
+
 import { QuestLog, QuestLogItem } from "components/Docs/QuestLog"
 import OSButton from "components/OSButton"
 import PlatformInstall, { wizardInstallSchema } from "components/PlatformInstall"
@@ -45,6 +47,8 @@ Verify your domain to email your users. On Cloudflare or Vercel, PostHog adds th
   alt="The email domain wizard's Add 8 settings at Cloudflare step, with the three ways to add the DNS records"
   classes="rounded"
 />
+
+<CopyPrompt prompt="Set up our domain to send email from PostHog." skill="setting-up-an-email-domain" />
 
 <OSButton variant="primary" asLink to="https://app.posthog.com/workflows/channels" external>Add your domain</OSButton>
 

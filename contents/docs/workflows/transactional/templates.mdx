@@ -4,6 +4,8 @@ sidebar: Docs
 showTitle: true
 ---
 
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
 Write a transactional email in PostHog, and your code sends it by its template ID with the values it needs. Anyone on your team can change the copy without a deploy.
 
 To keep the content in your code instead, see [send emails from code](/docs/workflows/transactional/send-from-code#send-the-html).
@@ -32,6 +34,8 @@ Transactional emails skip marketing opt-outs and the frequency cap, so use them 
 Open the template on the **Templates** tab, go to its **API** tab, and click **Make transactional**. The template needs a subject, a body, a verified sender, and no marketing category. You can't undo this, so if you still use the template elsewhere, **Duplicate** it first and make the copy transactional.
 
 With the API, call `POST /api/projects/:project_id/messaging_templates/:template_id/make_transactional/` with a [personal API key](/docs/api/personal-api-keys) that has the `transactional_email:write` scope.
+
+<CopyPrompt prompt="Make one of our email templates transactional, and show me how to send it from our code." skill="sending-transactional-emails" />
 
 ## Variables
 

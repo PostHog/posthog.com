@@ -5,6 +5,8 @@ showTitle: true
 showStepsToc: true
 ---
 
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
 If you use [Supabase Auth](https://supabase.com/docs/guides/auth), you can send its emails through PostHog instead of Supabase's built-in mailer. Supabase's [Send Email Hook](https://supabase.com/docs/guides/auth/auth-hooks/send-email-hook) calls PostHog each time it needs to send an auth email, and PostHog sends it with a transactional email template from your [library](/docs/workflows/email/library).
 
 Supabase's built-in mailer is for testing. It sends [2 emails an hour](https://supabase.com/docs/guides/auth/rate-limits) for your whole project, and only to [members of your Supabase team](https://supabase.com/docs/guides/auth/auth-smtp). With PostHog, your auth emails reach every user, use your own templates and sending domain, and get the same stats as your other emails, with no SMTP server to set up.
@@ -22,11 +24,9 @@ It also covers Supabase's security notifications: password changed, email addres
 
 PostHog records each email against the Supabase user's ID.
 
-<CalloutBox icon="IconLightBulb" title="Tip: Set it up with the MCP server" type="fyi">
+Your agent can set this up for you. It does the PostHog side in a safe order, tells you what to click in Supabase, and asks whether you want to paste the Supabase hook secret into the chat or into the PostHog setup window.
 
-If you use an AI coding agent with the [PostHog MCP server](/docs/model-context-protocol), ask it to set up Supabase auth emails. It does the PostHog side in a safe order and tells you what to click in Supabase. It asks whether you want to paste the Supabase hook secret into the chat or into the PostHog setup window.
-
-</CalloutBox>
+<CopyPrompt prompt="Send our Supabase auth emails through PostHog." skill="setting-up-supabase-auth-emails" />
 
 <Steps>
 

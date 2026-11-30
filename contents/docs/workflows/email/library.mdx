@@ -4,6 +4,8 @@ sidebar: Docs
 showTitle: true
 ---
 
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
 The template library keeps the emails your team reuses, such as your welcome email, your monthly update, or a branded layout. You can start a transactional email, a broadcast, or an automation's email step from any template in it.
 
 Find it under [**Templates** > **Email templates**](https://app.posthog.com/workflows/library).
@@ -34,7 +36,6 @@ To reuse a whole automation, with its trigger and steps, save it as a workflow t
 
 ## From your coding agent
 
-Your coding agent can list, write, and update email templates over [MCP](/docs/workflows/mcp), in the same format as the editor, so you can keep editing them by hand. For example:
+Your coding agent can list, write, and update email templates over [MCP](/docs/workflows/mcp), in the same format as the editor, so you can keep editing them by hand.
 
-- "Write a welcome email for new signups, with our logo and a big Get started button."
-- "Change the button on our welcome email to say Get started."
+<CopyPrompt prompt="Update the footer in all our email templates with our current company address." skill="designing-email-templates" />

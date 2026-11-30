@@ -4,6 +4,8 @@ sidebar: Docs
 showTitle: true
 ---
 
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
 Start with the logs. Every run records each step it took, and why a step failed or was skipped.
 
 ## An email didn't arrive
@@ -23,6 +25,8 @@ Start with the logs. Every run records each step it took, and why a step failed 
 | `email sending is suspended for this project` | See [deliverability](/docs/workflows/email/deliverability#when-something-goes-wrong). |
 
 To find every bounce or spam report, click **Bounced** or **Marked as spam** on an automation's **Metrics** tab. It opens **Invocations**, filtered to those runs.
+
+<CopyPrompt prompt="Find out why our recent emails bounced or didn't arrive." skill="measuring-email-performance" />
 
 ## Emails go to spam
 

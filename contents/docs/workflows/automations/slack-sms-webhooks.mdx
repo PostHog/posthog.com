@@ -4,6 +4,8 @@ sidebar: Docs
 showTitle: true
 ---
 
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
 Automations can do more than send email. They can post to your team's Slack, text your users, or call any system. Connect Slack and Twilio once on the [**Channels** tab](https://app.posthog.com/workflows/channels). Only project admins can add a channel.
 
 ## Slack
@@ -15,6 +17,8 @@ Post a message to a Slack channel from an automation, such as when a big custome
 3. Add PostHog to each channel that it posts in. In the channel, click the channel name, open **Integrations**, click **Add an app**, and pick **PostHog**. You can also mention `@PostHog` in the channel.
 
 Then add a **Slack** step to an automation, and pick the channel.
+
+<CopyPrompt prompt="Post in our sales Slack channel when a customer upgrades to a paid plan." skill="building-workflows" />
 
 ## SMS
 

@@ -2,6 +2,8 @@
 title: Quick start
 ---
 
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
 import PlatformInstall, { wizardInstallSchema } from "components/PlatformInstall"
 import WizardCommand from "components/WizardCommand"
 import MCPInstallCTA from "components/MCPInstallCTA"
@@ -27,6 +29,8 @@ Run the wizard from your server project. It creates a project secret API key, in
     className="!mb-0 !shadow-none"
   />
 </div>
+
+<CopyPrompt prompt="Add a password-reset email to our app that sends through PostHog." skill="sending-transactional-emails" />
 
 ### Do it yourself
 

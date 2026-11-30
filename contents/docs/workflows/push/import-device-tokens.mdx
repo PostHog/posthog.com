@@ -5,6 +5,8 @@ title: Import existing device tokens
 sidebarTitle: Import device tokens
 ---
 
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
 If you're moving to PostHog [push notifications](/docs/workflows/push) from another provider, import the APNs device tokens and FCM registration tokens that you already have. Imported devices can get pushes right away, so users on older versions of your app don't have to update or open it first.
 
 The mobile SDKs register new devices on their own. Import once, for the devices that registered with your old provider before you added PostHog.
@@ -53,9 +55,9 @@ Files can be up to 20 MB and 400,000 lines. For a larger list, split it into sev
 
 If your AI agent is connected to the [PostHog MCP server](/docs/model-context-protocol), it can export devices from your old provider and import them into PostHog. It checks every row with a dry run before it imports anything.
 
-For example, ask it:
+For example:
 
-> Import our push devices from OneSignal into our PostHog APNs and FCM channels. Our OneSignal external user ID is the ID we pass to PostHog identify.
+<CopyPrompt prompt="Import our push devices from our old push provider into our PostHog push channels." skill="importing-push-tokens" />
 
 The agent uses the `integrations-push-tokens-create` tool and the `importing-push-tokens` skill, which covers exports from OneSignal, Braze, Customer.io, Airship, and your own Firebase backend. Tell the agent which ID your app passes to `identify`, because that's what pairs each device with the right person. If the dry run says many rows have no person, the ID mapping is wrong. Fix the mapping instead of creating new persons.
 

@@ -4,9 +4,9 @@ sidebar: Docs
 showTitle: true
 ---
 
-Every email you send shows how it did: sent, delivered, bounced, marked as spam, opened, and clicked. Workflows uses the same events as the rest of PostHog, so you also see what people did next.
+import { CopyPrompt } from "./_snippets/switch-prompt"
 
-> **Quicker with an agent:** connect the [PostHog MCP](/docs/workflows/mcp), and your coding agent can tell you how your emails did.
+Every email you send shows how it did: sent, delivered, bounced, marked as spam, opened, and clicked. Workflows uses the same events as the rest of PostHog, so you also see what people did next.
 
 PostHog counts opens and clicks only for emails sent with [tracking](/docs/workflows/email/link-tracking) on.
 
@@ -97,4 +97,6 @@ Turn on [engagement events](/docs/workflows/email/engagement-events), and each s
 
 ## Ask your agent
 
-Over [MCP](/docs/workflows/mcp), ask "Which of our automations had the most unsubscribes last month, and why?" Your agent reads the same numbers.
+Your agent reads the same numbers.
+
+<CopyPrompt prompt="Which of our automations had the most unsubscribes last month, and why?" skill="measuring-email-performance" />

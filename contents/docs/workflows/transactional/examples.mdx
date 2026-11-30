@@ -4,6 +4,8 @@ sidebar: Docs
 showTitle: true
 ---
 
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
 These examples cover the transactional emails that most products send. Each one gives the settings to use, how to build its idempotency key, and whether to pass a distinct ID. Then it shows the send.
 
 Each example assumes that you already set up the client from your [SDK page](/docs/workflows/installation/quick-start), and [created the email](/docs/workflows/transactional/templates) with the variables that the example sends.
@@ -274,6 +276,8 @@ Send it from a background job after you save the user, so a slow send never hold
 ## Team invite
 
 Send an invite to someone who doesn't have an account yet.
+
+<CopyPrompt prompt="Add a team invite email to our app that sends through PostHog." skill="sending-transactional-emails" />
 
 | Setting | Value |
 | --- | --- |

@@ -164,6 +164,8 @@ A request has `template_id` or `template_key`, not both. A project can have up t
 
 To let your team change an email without a deploy, keep it as a [template in PostHog](/docs/workflows/transactional/templates) instead, and send its template ID. Both get the same checks, statuses, events, and metrics.
 
+<CopyPrompt prompt="Move our transactional emails to send through PostHog, keeping the HTML in our code." skill="sending-transactional-emails" />
+
 ## See it in PostHog
 
 Each key shows up on the **Transactional emails** tab after its first send, with its sends and metrics. Click **Link source file** to link the email to the file in your repo that sends it. Then **Copy prompt for your agent** tells your coding agent which email to change, and where.

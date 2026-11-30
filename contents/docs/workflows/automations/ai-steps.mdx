@@ -4,6 +4,8 @@ sidebar: Docs
 showTitle: true
 ---
 
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
 AI steps let an automation look at something and decide, such as what a support message is about, or whether a new signup struggled. The automation waits for the answer, then continues with it. Add them from the **AI** section of the step list.
 
 | Step | What it does |
@@ -78,6 +80,8 @@ Each automation can create 100 tasks in a rolling 24 hours, and each project 500
 ## Replay Vision
 
 The **Replay Vision** step has [Replay Vision](/docs/replay-vision) watch the session recording behind the trigger event. Under **What should Replay Vision do?**, pick what you want back:
+
+<CopyPrompt prompt="Add a Replay Vision step to our onboarding automation that asks why a new signup didn't finish setting up." skill="building-workflows" />
 
 | Option | What you get back |
 | --- | --- |

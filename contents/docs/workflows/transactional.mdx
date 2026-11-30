@@ -4,15 +4,17 @@ sidebar: Docs
 showTitle: true
 ---
 
-A transactional email goes to one person when your code sends it, such as a password reset, a sign-in code, or a receipt. Your code sends them, and the [**Transactional**](https://app.posthog.com/transactional) app in PostHog shows every send and what each person did next.
+import { CopyPrompt } from "./_snippets/switch-prompt"
 
-> **Quicker with an agent:** connect the [PostHog MCP](/docs/workflows/mcp), and your coding agent can set up and send your transactional emails for you.
+A transactional email goes to one person when your code sends it, such as a password reset, a sign-in code, or a receipt. Your code sends them, and the [**Transactional**](https://app.posthog.com/transactional) app in PostHog shows every send and what each person did next.
 
 New here? [Send your first one from code](/docs/workflows/installation/quick-start).
 
 ## Send from your code
 
 Your server sends the subject and HTML with one call from the [PostHog SDK](/docs/workflows/installation/quick-start), named by a key such as `password-reset`. The email lives in your codebase, as HTML that your code builds. Each key shows in the list after its first send, with its sends and metrics. Link each one to the file in your repo that sends it, and **Copy prompt for your agent** gives your coding agent that file, so it knows what to edit. See [send emails from code](/docs/workflows/transactional/send-from-code#send-the-html).
+
+<CopyPrompt prompt="Add a sign-in code email to our app that sends through PostHog." skill="sending-transactional-emails" />
 
 ## Or build it in PostHog
 
