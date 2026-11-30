@@ -10,7 +10,7 @@ New here? [Send your first one from code](/docs/workflows/installation/quick-sta
 
 ## Send from your code
 
-Your server sends the subject and HTML with one call from the [PostHog SDK](/docs/workflows/installation/quick-start), named by a key such as `password-reset`. The email lives in your codebase, and you can render it with [React Email](/docs/workflows/transactional/from-code#react-email). Each key shows in the list, with its sends and metrics. Link it to the file that sends it, and **Copy prompt for your agent** tells your coding agent which email to change and where. See [emails your code writes](/docs/workflows/transactional/from-code).
+Your server sends the subject and HTML with one call from the [PostHog SDK](/docs/workflows/installation/quick-start), named by a key such as `password-reset`. The email lives in your codebase, as HTML that your code builds. Each key shows in the list after its first send, with its sends and metrics. Link each one to the file in your repo that sends it, and **Copy prompt for your agent** gives your coding agent that file, so it knows what to edit. See [HTML from your code](/docs/workflows/transactional/from-code).
 
 ## Or build it in PostHog
 
@@ -49,11 +49,5 @@ Your code can also read a send's status. See [check an email's status](/docs/wor
 The **Metrics** tab counts sends, deliveries, bounces, spam complaints, opens, and clicks, for each email or each sending domain. **What happened after** shows how many people did an event, such as `paid_bill`, after an email. Each email's **Impact** tab shows the funnel from send to click to that event.
 
 See [transactional email metrics](/docs/workflows/metrics#transactional-emails). PostHog counts opens and clicks only for emails sent with [tracking](/docs/workflows/email/link-tracking) on.
-
-## Webhooks
-
-Delivery webhooks are rolling out, so your project might not have the **Webhooks** tab yet.
-
-On the **Webhooks** tab, add an endpoint URL and pick the events: sent, delivered, bounced, marked as spam, failed, opened, and link clicked. PostHog posts them with types such as `email.delivered` and `email.clicked`, so a webhook handler that you wrote for another provider needs few changes. See [delivery webhooks](/docs/workflows/transactional/webhooks).
 
 For every sending endpoint and field, see the [transactional email API reference](/docs/api/transactional-email).

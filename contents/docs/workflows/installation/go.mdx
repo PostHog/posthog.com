@@ -92,7 +92,7 @@ func sendPasswordReset(ctx context.Context, client posthog.Client, userID, email
 
 A `network_error` or a `503` doesn't mean that the email failed, because PostHog can still have queued it. Retry with the same idempotency key. If you resend the email through another email provider, the recipient can get it twice.
 
-For a longer email, render the HTML first with your template engine, such as `html/template`, and pass the result as `HTML`. See [emails your code writes](/docs/workflows/transactional/from-code) for what each field does and the checks PostHog runs.
+For a longer email, render the HTML first with your template engine, such as `html/template`, and pass the result as `HTML`. See [HTML from your code](/docs/workflows/transactional/from-code) for what each field does and the checks PostHog runs.
 
 ### Fields
 

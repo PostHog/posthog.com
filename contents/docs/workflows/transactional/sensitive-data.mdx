@@ -12,17 +12,17 @@ For a sensitive email, PostHog:
 
 - **Keeps links direct.** Click tracking is off by default, so a token never goes through a redirect. If you turn click tracking on, PostHog records only the site address of a clicked link, not the full link.
 - **Keeps no copy.** It doesn't store the subject or body. The Log says so instead of showing the email.
-- **Leaves the subject off events.** Engagement events and delivery webhooks don't carry it.
+- **Leaves the subject off events.** Engagement events don't carry it.
 
 PostHog still tracks deliveries, opens, bounces, and the status.
 
 **Templates:** turn on **Protect sensitive data** when you create the email, or later on its **API** tab. Under it, **Track link clicks** turns click tracking on for links that carry no secrets.
 
-**Emails your code writes:** send `sensitive`. If you leave it out, the email takes the setting of the template with the same key, or is sensitive when there isn't one. Send `"sensitive": false` for an email with no secrets, such as an order confirmation, so its clicks are tracked. A send can't set `false` when the template with the same key is sensitive.
+**HTML from your code:** send `sensitive`. If you leave it out, the email takes the setting of the template with the same key, or is sensitive when there isn't one. Send `"sensitive": false` for an email with no secrets, such as an order confirmation, so its clicks are tracked. A send can't set `false` when the template with the same key is sensitive.
 
 ## Tracking
 
-[Emails your code writes](/docs/workflows/transactional/from-code) take `tracking`:
+[HTML from your code](/docs/workflows/transactional/from-code) take `tracking`:
 
 | `tracking` | Opens | Clicks | Engagement events |
 | --- | --- | --- | --- |
