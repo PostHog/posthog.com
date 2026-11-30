@@ -163,7 +163,7 @@ export const fathom = {
         },
         pricing: {
             free_tier: false,
-            self_serve: 'Trial only',
+            self_serve: true,
             // You can see up to 25,000,000 pageviews
             transparent_pricing: true,
             usage_based_pricing: true,

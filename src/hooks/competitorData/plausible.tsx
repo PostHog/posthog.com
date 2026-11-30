@@ -46,7 +46,7 @@ export const plausible = {
             },
         },
         product_analytics: {
-            available: false,
+            available: 'Limited',
             features: {
                 advertising_analytics: false,
                 autocapture: 'Pageviews',
