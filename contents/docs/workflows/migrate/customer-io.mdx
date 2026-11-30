@@ -43,7 +43,7 @@ Most segments, newsletters, forms, collections, and delivery history stay in Cus
 Do this first. It creates the categories that imported automations use.
 
 1. In Customer.io, create an **App API key** under **Settings** > **Account Settings** > **API Credentials**.
-2. In [Workflows](https://app.posthog.com/workflows/opt-outs), go to **Messaging** > **Opt-outs** and click **Import from another tool**. Pick **Customer.io**, paste the key, and click **Start import**. This imports subscription topics, suppressed addresses, and global unsubscribes. PostHog keeps the key, so you can import again later.
+2. Go to [**Messaging** > **Opt-outs**](https://app.posthog.com/workflows/opt-outs) and click **Import from another tool**. Pick **Customer.io**, paste the key, and click **Start import**. This imports subscription topics, suppressed addresses, and global unsubscribes. PostHog keeps the key, so you can import again later.
 3. Customer.io's API doesn't share per-topic preferences, so export them as a CSV. On Customer.io's **People** page, filter on `cio_subscription_preferences` **exists**, and export `cio_subscription_preferences` and `email`. Upload the CSV in step 2 of the same window.
 
 <ProductScreenshot
@@ -105,7 +105,7 @@ For a message with translations, pick the template for the person's language in 
 
 ## 4. Import automations
 
-On the [Workflows](https://app.posthog.com/workflows) tab, click **Import from another tool**, then **Automations, as draft workflows**. Ask your agent with the Customer.io and PostHog MCPs connected, or upload JSON files exported with the Customer.io CLI.
+Go to [**Workflows**](https://app.posthog.com/workflows), and click **Import from another tool**, then **Automations, as draft workflows**. Ask your agent with the Customer.io and PostHog MCPs connected, or upload JSON files exported with the Customer.io CLI.
 
 <ProductScreenshot
   imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/customerio_automation_import_light_6d570ca936.png"

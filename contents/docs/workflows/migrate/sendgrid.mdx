@@ -36,7 +36,7 @@ SendGrid's API only shares stats for automations, so rebuild them as [automation
 ## Run the import
 
 1. Create a **restricted** API key in [SendGrid](https://app.sendgrid.com/settings/api_keys) with read access to what you import: suppressions, unsubscribe groups, templates, the Design Library, marketing, and sender authentication. Each step in PostHog lists the scopes it needs. PostHog checks the key before it starts, and names any scope a selected step is missing. It deletes the key when the import ends.
-2. In [Workflows](https://app.posthog.com/workflows/opt-outs), go to **Messaging** > **Opt-outs** and click **Import from another tool**.
+2. Go to [**Messaging** > **Opt-outs**](https://app.posthog.com/workflows/opt-outs) and click **Import from another tool**.
 3. Pick **SendGrid**, paste the key, pick what to import, and click **Start import**.
 
 <ProductScreenshot

@@ -35,7 +35,7 @@ Mailgun has no automations. Routes, webhooks, tracking settings, send history, a
 ## Run the import
 
 1. Create an account API key in [Mailgun](https://app.mailgun.com/settings/api_security), with the **Support** role if you have it. A domain sending key can't read your data, and an Analyst key can't read suppressions. PostHog deletes the key when the import ends.
-2. In [Workflows](https://app.posthog.com/workflows/opt-outs), go to **Messaging** > **Opt-outs** and click **Import from another tool**.
+2. Go to [**Messaging** > **Opt-outs**](https://app.posthog.com/workflows/opt-outs) and click **Import from another tool**.
 3. Pick **Mailgun** and paste the key. Pick your **Mailgun region**: US, EU, or both. PostHog only sends your key to the region you pick.
 4. Pick **Template versions**: **Active version only**, or **Every version, each as its own template**. Import every version if your app names a version when it sends. Then pick what to import, and click **Start import**.
 
