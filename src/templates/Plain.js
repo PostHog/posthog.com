@@ -22,6 +22,7 @@ import { Tweet } from 'components/Tweet'
 import ReaderView from 'components/ReaderView'
 import Slugger from 'github-slugger'
 import { buildFaqStructuredData } from '../lib/faqStructuredData'
+import { FaqGroup, FaqQuestion } from 'components/FaqAccordion'
 
 const A = (props) => <Link {...props} />
 
@@ -56,6 +57,8 @@ export default function Plain({ data }) {
         TutorialsSlider,
         TutorialsList,
         ImageSlider,
+        FaqGroup,
+        FaqQuestion,
         ...shortcodes,
     }
 

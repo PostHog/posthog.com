@@ -35,13 +35,37 @@ James and Tim.
     ])
 })
 
+test('reads FaqQuestion tags as questions', () => {
+    const mdx = `## Pricing
+
+<FaqGroup>
+<FaqQuestion question="Does PostHog charge per seat?">
+
+No. Your **whole team** can use [PostHog](/pricing).
+
+</FaqQuestion>
+<FaqQuestion question="Is there a startup program?">
+
+Yes.
+
+</FaqQuestion>
+</FaqGroup>
+
+## Company
+`
+    assert.deepEqual(parseFaqEntries(mdx), [
+        { question: 'Does PostHog charge per seat?', answer: 'No. Your whole team can use PostHog.' },
+        { question: 'Is there a startup program?', answer: 'Yes.' },
+    ])
+})
+
 test('returns no structured data when there are no questions', () => {
     assert.equal(buildFaqStructuredData('Just a paragraph.'), undefined)
 })
 
 test('every question on /faq has an answer in the structured data', () => {
     const mdx = fs.readFileSync(new URL('../../contents/faq.mdx', import.meta.url), 'utf8')
-    const questions = mdx.split('\n').filter((line) => line.startsWith('### '))
+    const questions = mdx.split('\n').filter((line) => /^<FaqQuestion question="/.test(line) || line.startsWith('### '))
     const data = buildFaqStructuredData(mdx) as { mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }> }
 
     assert.equal(data.mainEntity.length, questions.length)

@@ -1,10 +1,11 @@
 /**
  * Builds schema.org FAQPage JSON-LD from the raw MDX of an FAQ page.
  *
- * Every `### ` heading is a question. Its answer is the text up to the next `## ` or `### `
- * heading, flattened to plain text: links keep their label, Markdown emphasis and list markers
- * are dropped, and JSX/HTML tags are removed. The page stays the single source of truth, so the
- * structured data cannot drift from what people read.
+ * A question is either a `<FaqQuestion question="...">` tag (see components/FaqAccordion) or a
+ * `### ` heading. Its answer is the text up to the closing tag or the next heading, flattened
+ * to plain text: links keep their label, Markdown emphasis and list markers are dropped, and
+ * JSX/HTML tags are removed. The page stays the single source of truth, so the structured data
+ * cannot drift from what people read.
  */
 export type FaqEntry = { question: string; answer: string }
 
@@ -38,10 +39,16 @@ export const parseFaqEntries = (rawBody: string): FaqEntry[] => {
     }
 
     for (const line of body.split('\n')) {
-        if (/^#{1,3}\s/.test(line)) {
+        const tag = line.match(/^\s*<FaqQuestion\s+question="([^"]+)"\s*>\s*$/)
+        if (tag) {
             flush()
-            const match = line.match(/^###\s+(.+?)\s*$/)
-            if (match) question = toPlainText(match[1])
+            question = toPlainText(tag[1])
+        } else if (/^\s*<\/FaqQuestion>/.test(line)) {
+            flush()
+        } else if (/^#{1,3}\s/.test(line)) {
+            flush()
+            const heading = line.match(/^###\s+(.+?)\s*$/)
+            if (heading) question = toPlainText(heading[1])
         } else if (question) {
             answerLines.push(line)
         }
