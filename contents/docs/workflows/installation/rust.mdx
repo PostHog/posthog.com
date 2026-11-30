@@ -221,7 +221,7 @@ The client doesn't retry a `not_found`, which you can get right after a send. Tr
 
 See [status and troubleshooting](/docs/workflows/transactional/status) for what each status and reason means.
 
-## Test without sending email
+## Write automated tests
 
 Start a local stub server with [httpmock](https://docs.rs/httpmock) and set its URL as `app_host`, to see exactly what your code sends with no request to PostHog. This tests your integration, not delivery. To test delivery, send a real email to your own address and check the [**Log**](/docs/workflows/transactional#see-each-send) on the **Transactional** tab.
 

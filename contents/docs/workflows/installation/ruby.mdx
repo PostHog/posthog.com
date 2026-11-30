@@ -216,7 +216,7 @@ The client doesn't retry a `not_found`, which you can get right after a send. Tr
 
 See [status and troubleshooting](/docs/workflows/transactional/status) for what each status and reason means.
 
-## Test without sending email
+## Write automated tests
 
 The client sends email with Ruby's `Net::HTTP`, so [WebMock](https://github.com/bblimke/webmock) can stub the request and show exactly what your code sends, with no network call. This tests your integration, not delivery. To test delivery, send a real email to your own address and check the [**Log**](/docs/workflows/transactional#see-each-send) on the **Transactional** tab.
 

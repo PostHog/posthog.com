@@ -212,7 +212,7 @@ The client doesn't retry a `not_found`, which you can get right after a send. Tr
 
 See [status and troubleshooting](/docs/workflows/transactional/status) for what each status and reason means.
 
-## Test without sending email
+## Write automated tests
 
 `PostHog\Emails` is a final class with no HTTP hook, so you can't fake it. Put the send in a small class of your own, and fake that class in your tests. To test delivery, send a real email to your own address and open the send in the [**Log**](/docs/workflows/transactional#see-each-send) tab.
 

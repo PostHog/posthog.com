@@ -213,7 +213,7 @@ The SDK doesn't retry a `not_found`, which you can get right after a send. Try a
 
 See [status and troubleshooting](/docs/workflows/transactional/status) for what each status and reason means.
 
-## Test without sending email
+## Write automated tests
 
 Every request goes through the config's `api_client_module`. Wrap the default client with a [`Req.Test`](https://hexdocs.pm/req/Req.Test.html) plug to see exactly what your code sends, with no network call. `Req.Test` needs the `plug` package, which a Phoenix app already has. This tests your integration, not delivery. To test delivery, send a real email to your own address and open the send in the [**Log**](/docs/workflows/transactional#see-each-send) tab.
 
