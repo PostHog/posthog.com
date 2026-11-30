@@ -8,6 +8,10 @@ import { CopyPrompt } from '../_snippets/switch-prompt'
 
 PostHog imports your SendGrid suppressions, unsubscribe groups, templates, and Single Sends in one background import.
 
+Or let your agent do it. Connect the [PostHog MCP](/docs/workflows/mcp), and ask:
+
+<CopyPrompt prompt="Move our email from SendGrid to PostHog." />
+
 ## What moves
 
 | From SendGrid | In PostHog |
@@ -36,10 +40,6 @@ SendGrid's API only shares stats for automations, so rebuild them as [automation
 />
 
 A key belongs to one account, so import each subuser with its own key.
-
-Or ask your agent:
-
-<CopyPrompt prompt="Move our email from SendGrid to PostHog." />
 
 ## Switch your sending
 

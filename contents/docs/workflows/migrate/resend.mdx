@@ -8,6 +8,10 @@ import { CopyPrompt } from '../_snippets/switch-prompt'
 
 PostHog imports your Resend suppression list, unsubscribes, topics, contacts, templates, and automations in one background import.
 
+Or let your agent do it. Connect the [PostHog MCP](/docs/workflows/mcp), and ask:
+
+<CopyPrompt prompt="Move our email from Resend to PostHog." />
+
 ## What moves
 
 | From Resend | In PostHog |
@@ -38,10 +42,6 @@ API keys, webhooks, private topics, send history, and stats stay in Resend.
 Resend shares topic preferences and contact properties one contact at a time, so PostHog reads about 25,000 contacts an hour. If the import stops partway, start it again with the key, and it picks up where it left off.
 
 The **Contacts** step needs **Suppression list**, **Unsubscribed contacts**, and **Topic preferences** in the same import, so nobody who left in Resend gets marketing email. Each person it creates or updates counts as an event on your bill.
-
-Or ask your agent:
-
-<CopyPrompt prompt="Move our email from Resend to PostHog." />
 
 ## Switch your sending
 

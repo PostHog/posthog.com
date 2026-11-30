@@ -8,6 +8,10 @@ import { CopyPrompt } from '../_snippets/switch-prompt'
 
 PostHog imports your Mailchimp audiences, groups, cleaned contacts, abuse reports, contacts, templates, and campaigns in one background import.
 
+Or let your agent do it. Connect the [PostHog MCP](/docs/workflows/mcp), and ask:
+
+<CopyPrompt prompt="Move our email from Mailchimp to PostHog." />
+
 ## What moves
 
 | From Mailchimp | In PostHog |
@@ -37,10 +41,6 @@ Customer journeys, classic automations, signup forms, reports, and Mailchimp Tra
 />
 
 The **Contacts** step needs **Audiences**, **Groups**, **Cleaned contacts**, and **Abuse reports** in the same import, so nobody who left in Mailchimp gets marketing email. Each person it creates or updates counts as an event on your bill. Tags and segments don't update on their own, so import again to refresh their cohorts.
-
-Or ask your agent:
-
-<CopyPrompt prompt="Move our email from Mailchimp to PostHog." />
 
 ## Switch your sending
 

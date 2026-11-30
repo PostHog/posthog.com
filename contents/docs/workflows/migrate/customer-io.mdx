@@ -6,7 +6,11 @@ showTitle: true
 
 import { CopyPrompt } from '../_snippets/switch-prompt'
 
-If you capture events with PostHog, your people are already here. You move what's around them: opt-outs, suppressions, automations, and push devices. Automations import as drafts, and never send until you turn them on.
+If you capture events with PostHog, your people are already here. You move what's around them: opt-outs, suppressions, transactional messages, automations, and push devices. Automations import as drafts, and never send until you turn them on.
+
+Or let your agent do it. Connect the [PostHog MCP](/docs/workflows/mcp), and ask:
+
+<CopyPrompt prompt="Move our email from Customer.io to PostHog." />
 
 ## What moves
 
@@ -16,11 +20,13 @@ If you capture events with PostHog, your people are already here. You move what'
 | Global unsubscribes and topic preferences | Opt-outs |
 | Bounced and invalid addresses | [Suppression list](/docs/workflows/email/suppression). Blocks all email. |
 | Spam reports | Suppression list. Blocks marketing email. |
+| Transactional messages | [Transactional emails](/docs/workflows/transactional/templates), one for each message and each translation |
+| Contacts | People, matched by email, or new people when nobody matches |
 | Campaigns | Draft [automations](/docs/workflows/automations), with their emails, snippets, layouts, and images |
 | Dynamic segments that a campaign uses | Realtime cohorts, when every rule has an exact match |
 | Push device tokens | Devices on a PostHog push channel |
 
-Most segments, transactional messages, newsletters, forms, collections, and delivery history stay in Customer.io.
+Most segments, newsletters, forms, collections, and delivery history stay in Customer.io.
 
 ## 1. Set up sending
 
@@ -46,7 +52,53 @@ While you run both tools, keep opt-outs in sync both ways. Steps 3 and 4 of the 
 - **Customer.io to PostHog:** in Customer.io, go to **Integrations** > **Add integration** > **Reporting webhook**, and paste the URL that PostHog gives you. Then paste the webhook's signing secret in PostHog.
 - **PostHog to Customer.io:** enter your Customer.io **Region**, **Site ID**, and **Track API key**. Only categories imported from Customer.io sync back.
 
-## 3. Import automations
+## 3. Move your transactional email
+
+1. In the same import window, pick **Transactional messages**, and run the import. PostHog copies each message into a transactional email, and each translation into its own. It needs a verified sender, so do step 1 first.
+2. Open each imported email on the [**Transactional**](https://app.posthog.com/transactional) tab, check its notes, and copy its template ID from its **API** tab.
+3. Change each send in your code from Customer.io to PostHog, one email at a time. You need a [project secret API key](/docs/workflows/transactional/send-from-code#create-an-api-key).
+
+The recipient and the message data stay the same. Customer.io reads `message_data` as `{{ trigger.* }}`, and the import rewrites each email to read `{{ variables.* }}`, so you send the same keys. An email can't read the person's profile, so pass the attributes it used, such as `customer.first_name`, in the data too. The email's notes name them. These examples use Node.js. Each [SDK page](/docs/workflows/installation/quick-start#install-an-sdk) has the same send in its language.
+
+Before, with Customer.io:
+
+```js
+import { APIClient, SendEmailRequest, RegionUS } from "customerio-node"
+
+const api = new APIClient(process.env.CUSTOMERIO_APP_API_KEY, { region: RegionUS })
+
+await api.sendEmail(
+    new SendEmailRequest({
+        transactional_message_id: "3",
+        to: "jane@example.com",
+        identifiers: { id: "user_123" },
+        message_data: { reset_link: resetLink },
+    })
+)
+```
+
+After, with PostHog:
+
+```js
+import { PostHog } from "posthog-node"
+
+const posthog = new PostHog("<ph_project_token>", {
+    host: "<ph_client_api_host>",
+    secretKey: process.env.POSTHOG_PROJECT_SECRET_API_KEY,
+    enableLocalEvaluation: false,
+})
+
+const { error } = await posthog.emails.send({
+    to: "jane@example.com",
+    templateId: "<template_id>",
+    templateData: { reset_link: resetLink, customer: { first_name: "Jane" } },
+    distinctId: "user_123",
+})
+```
+
+For a message with translations, pick the template for the person's language in your code. Customer.io did this for you.
+
+## 4. Import automations
 
 On the [Workflows](https://app.posthog.com/workflows) tab, click **Import from another tool**, then **Automations, as draft workflows**. Ask your agent with the Customer.io and PostHog MCPs connected, or upload JSON files exported with the Customer.io CLI.
 
@@ -67,11 +119,11 @@ The import shows a preview first and saves nothing. Each draft gets notes:
 
 Importing a campaign again replaces its draft, and discards any edits you made to that draft. An automation you already turned on never changes.
 
-## 4. Move push devices
+## 5. Move push devices
 
 Devices reach PostHog when your app registers them with the PostHog SDK, or when you [import your device tokens](/docs/workflows/push/import-device-tokens). Ask your agent to "import our Customer.io push tokens" to do it in batches.
 
-## 5. Test and turn on
+## 6. Test and turn on
 
 Open each draft, handle its notes, and send a test. Turn on the PostHog automation as you turn off the Customer.io campaign, so nobody gets the same email twice.
 
