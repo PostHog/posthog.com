@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Logo } from '@posthog/brand/logo'
 import { IconCheckCircle, IconDatabase, IconSearch } from '@posthog/icons'
 import { CallToAction } from 'components/CallToAction'
@@ -51,6 +51,7 @@ const SourcePickerDemo = () => {
     const sources = POPULAR_SOURCES.map((slug) =>
         allSources.find((source: { url: string }) => source.url === `/docs/data-pipelines/sources/${slug}`)
     ).filter(Boolean)
+    const [selected, setSelected] = useState(0)
 
     return (
         <DemoFrame title="New source">
@@ -59,50 +60,76 @@ const SourcePickerDemo = () => {
                 Search 1,400+ sources
             </div>
             <ul className="grid grid-cols-2 @md:grid-cols-3 gap-2 list-none p-0 m-0">
-                {sources.map(({ label, image }: { label: string; image: string }, index: number) => (
-                    <li
-                        key={label}
-                        className={`flex items-center gap-2 rounded px-2 py-1.5 text-sm font-semibold border ${
-                            index === 0 ? 'border-blue bg-blue/10' : 'border-primary bg-accent'
-                        }`}
-                    >
-                        <img src={image} alt="" className="size-4 object-contain shrink-0" />
-                        <span className="truncate">{label}</span>
-                        {index === 0 && <IconCheckCircle className="ml-auto size-4 shrink-0 text-blue" />}
-                    </li>
-                ))}
+                {sources.map(({ label, image }: { label: string; image: string }, index: number) => {
+                    const isSelected = index === selected
+                    return (
+                        <li key={label}>
+                            <button
+                                type="button"
+                                aria-pressed={isSelected}
+                                onClick={() => setSelected(index)}
+                                className={`flex w-full cursor-pointer items-center gap-2 rounded border px-2 py-1.5 text-left text-sm font-semibold ${
+                                    isSelected ? 'border-blue bg-blue/10' : 'border-primary bg-accent'
+                                }`}
+                            >
+                                <img src={image} alt="" className="size-4 object-contain shrink-0" />
+                                <span className="truncate">{label}</span>
+                                {isSelected && <IconCheckCircle className="ml-auto size-4 shrink-0 text-blue" />}
+                            </button>
+                        </li>
+                    )
+                })}
             </ul>
         </DemoFrame>
     )
 }
 
-const DestinationPickerDemo = () => (
-    <DemoFrame title="Choose a destination">
-        <ul className="grid grid-cols-2 gap-2 list-none p-0 m-0">
-            {DESTINATIONS.map(({ label, image }, index) => (
-                <li
-                    key={label}
-                    className={`flex items-center gap-2 rounded px-2 py-1.5 text-sm font-semibold border ${
-                        index === 0 ? 'border-teal bg-teal/10' : 'border-primary bg-accent'
-                    }`}
-                >
-                    {image ? (
-                        <img src={image} alt="" className="size-4 object-contain shrink-0" />
-                    ) : label === 'PostHog' ? (
-                        <Logo layout="logomark" variant="gradient" className="w-4 shrink-0" />
-                    ) : (
-                        <IconDatabase className="size-4 shrink-0 text-secondary" />
-                    )}
-                    <span className="truncate">{label}</span>
-                    {index === 0 && <IconCheckCircle className="ml-auto size-4 shrink-0 text-teal hidden @md:block" />}
-                    {label === 'PostHog' && (
-                        <span className="ml-auto text-xs text-secondary font-normal hidden @md:inline">Default</span>
-                    )}
-                </li>
-            ))}
-        </ul>
-    </DemoFrame>
-)
+const DestinationPickerDemo = () => {
+    const [selected, setSelected] = useState(0)
+
+    return (
+        <DemoFrame title="Choose a destination">
+            <ul className="grid grid-cols-2 gap-2 list-none p-0 m-0">
+                {DESTINATIONS.map(({ label, image }, index) => {
+                    const isSelected = index === selected
+                    return (
+                        <li key={label}>
+                            <button
+                                type="button"
+                                aria-pressed={isSelected}
+                                onClick={() => setSelected(index)}
+                                className={`flex w-full cursor-pointer items-center gap-2 rounded border px-2 py-1.5 text-left text-sm font-semibold ${
+                                    isSelected ? 'border-teal bg-teal/10' : 'border-primary bg-accent'
+                                }`}
+                            >
+                                {image ? (
+                                    <img src={image} alt="" className="size-4 object-contain shrink-0" />
+                                ) : label === 'PostHog' ? (
+                                    <Logo layout="logomark" variant="gradient" className="w-4 shrink-0" />
+                                ) : (
+                                    <IconDatabase className="size-4 shrink-0 text-secondary" />
+                                )}
+                                <span className="truncate">{label}</span>
+                                {(isSelected || label === 'PostHog') && (
+                                    <span className="ml-auto flex items-center gap-1.5">
+                                        {label === 'PostHog' && (
+                                            <span className="hidden text-xs font-normal text-secondary @md:inline">
+                                                Default
+                                            </span>
+                                        )}
+                                        {isSelected && (
+                                            <IconCheckCircle className="hidden size-4 shrink-0 text-teal @md:block" />
+                                        )}
+                                    </span>
+                                )}
+                            </button>
+                        </li>
+                    )
+                })}
+            </ul>
+        </DemoFrame>
+    )
+}
 
 const SyncManagerDemo = () => (
     <DemoFrame title="Stripe · Schemas">
