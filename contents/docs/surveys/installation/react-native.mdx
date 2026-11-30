@@ -22,6 +22,14 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 
 Not all survey features are available on every SDK. See the [SDK feature support matrix](/docs/surveys/sdk-feature-support) for a full comparison.
 
+## Font family
+
+From version 4.88.0, surveys use the font family set in the survey's appearance settings. The font must be bundled with your app. Names the app doesn't have fall back to the system font.
+
+- `inherit` (the default) uses `defaultSurveyAppearance.fontFamily` from `PostHogSurveyProvider`, then the system font.
+- `system-ui` uses the system font.
+- On Android, the editor's web fonts (such as Georgia or Courier New) use the matching system font.
+
 ## Troubleshooting
 
 - Update your SDK.

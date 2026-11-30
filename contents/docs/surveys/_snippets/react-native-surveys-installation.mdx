@@ -50,7 +50,6 @@ You can also pass your `client` instance to the `PostHogSurveyProvider`.
 | Conditional questions             | ✅  >= v4.5.0                      |
 | **Customization / Appearance**    |                                    |
 | Set colors in PostHog dashboard   | ✅ Or override with your app theme |
-| Font family                       | ✅ 4.88.0+                         |
 | Shuffle questions                 | ✅ 4.68.0+                         |
 | PostHog branding                  | ❌                                 |
 | Delay popup after screen view     | ✅ 4.85.0+                         |
@@ -65,14 +64,6 @@ You can also pass your `client` instance to the `PostHogSurveyProvider`.
 | Event triggers                    | ✅                                 |
 | Action triggers                   | ❌                                 |
 | Partial responses                 | ✅ 4.75.0+                         |
-
-### Font family
-
-Surveys use the font family set in the survey's appearance settings. The font must be bundled with your app. Names the app doesn't have fall back to the system font.
-
-- `inherit` (the default) uses `defaultSurveyAppearance.fontFamily` from `PostHogSurveyProvider`, then the system font.
-- `system-ui` uses the system font.
-- On Android, the editor's web fonts (such as Georgia or Courier New) use the matching system font.
 
 ## Troubleshooting
 
