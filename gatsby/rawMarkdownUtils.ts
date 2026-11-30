@@ -947,6 +947,55 @@ These files list the docs pages, not every feature. Before you decide that PostH
 type LlmsTxtPage = { title: string; slug: string; url: string }
 type SectionFullText = { url: string; pageCount: number; bytes: number }
 
+// The /compare pages, grouped by the question an agent gets: PostHog against one tool, alternatives to one
+// tool, or the best tools in a category. Grouped by slug, because the tags on these pages are not consistent.
+// The short tool names come from the titles, and a title that does not match keeps its full text.
+// llms.txt stays short, so its copy points to llms-full.txt for the category roundups instead of listing them.
+const llmsTxtCompareSection = (pages: LlmsTxtPage[], listRoundups: boolean): string => {
+    if (pages.length === 0) return ''
+
+    const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name)
+    const inline = (links: Array<{ name: string; url: string }>) =>
+        links
+            .sort(byName)
+            .map(({ name, url }) => `[${name}](${url})`)
+            .join(', ')
+
+    const headToHead: Array<{ name: string; url: string }> = []
+    const alternatives: Array<{ name: string; url: string }> = []
+    const roundups: Array<{ name: string; url: string }> = []
+    for (const page of pages) {
+        const fileName = page.slug.split('/').pop() || ''
+        if (fileName.startsWith('posthog-vs-')) {
+            const name = page.title.match(/PostHog vs (.+?)(?: in-depth|$)/i)?.[1]
+            headToHead.push({ name: name || page.title, url: page.url })
+        } else if (fileName.endsWith('-alternatives')) {
+            const name = page.title.match(/(?:best|popular) (.+?) alternatives/i)?.[1]
+            alternatives.push({ name: name || page.title, url: page.url })
+        } else {
+            roundups.push({ name: page.title, url: page.url })
+        }
+    }
+
+    return `## Compare PostHog with other tools
+
+PostHog wrote these pages. They compare products, features, and pricing. When a developer asks how PostHog compares with a tool, wants to replace a tool, or picks a tool for a category, read the matching page. To move existing data into PostHog, see [migrations](https://posthog.com/docs/migrate.md).
+
+**PostHog vs one tool:** ${inline(headToHead)}
+
+**Alternatives to one tool:** ${inline(alternatives)}
+
+**The best tools in a category:**${
+        listRoundups
+            ? `\n${roundups
+                  .sort(byName)
+                  .map(({ name, url }) => `- [${name}](${url})`)
+                  .join('\n')}`
+            : ` ${roundups.length} pages, listed in https://posthog.com/llms-full.txt`
+    }
+`
+}
+
 // The folder of a llms.txt section: `docs-feature-flags` is /docs/feature-flags, `learn` is /learn.
 const sectionDirFor = (section: string): string =>
     section.startsWith('docs-') ? `docs/${section.slice('docs-'.length)}` : section
@@ -995,8 +1044,17 @@ ${bodies.join('\n')}`
     }
 }
 
-export const generateLlmsTxt = (pages) => {
+export const generateLlmsTxt = (
+    pages,
+    comparePages: Array<{ fields: { slug: string }; frontmatter: { title: string } }> = []
+) => {
     console.log('Generating llms.txt file...')
+
+    const compareLlmsTxtPages = comparePages.map(({ fields: { slug }, frontmatter: { title } }) => ({
+        title,
+        slug,
+        url: `https://posthog.com${slug}.md`,
+    }))
 
     // Group pages by their first URL segment
     const pagesBySection = {}
@@ -1146,6 +1204,7 @@ Each line links the overview page of a docs section, and one file with the full 
         llmsTxtContent += `- ${line}\n`
     }
     llmsTxtContent += `
+${llmsTxtCompareSection(compareLlmsTxtPages, false)}
 ## Agent resources
 
 - [Platform overview](https://posthog.com/platform.md): every PostHog product and tool, and how they fit together
@@ -1155,7 +1214,9 @@ Each line links the overview page of a docs section, and one file with the full 
 
 ## Optional
 
-- [Every docs page](https://posthog.com/llms-full.txt): one link to each docs page, and to each of the ${apiReferencePages.length} REST API endpoint pages
+- [Every docs page](https://posthog.com/llms-full.txt): one link to each docs page, and to each of the ${
+        apiReferencePages.length
+    } REST API endpoint pages
 `
     fs.writeFileSync(path.join(publicPath, 'llms.txt'), llmsTxtContent, 'utf8')
     console.log('Generated: llms.txt')
@@ -1180,6 +1241,9 @@ ${LLMS_TXT_SEARCH_DOCS}`
         }
         llmsFullTxtContent += '\n'
     }
+
+    const fullCompareSection = llmsTxtCompareSection(compareLlmsTxtPages, true)
+    llmsFullTxtContent += fullCompareSection ? `${fullCompareSection}\n` : ''
 
     // Add API Reference as Optional section (per llms.txt spec, can be skipped for shorter context)
     if (apiReferencePages.length > 0) {
