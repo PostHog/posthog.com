@@ -4,44 +4,24 @@ sidebar: Docs
 showTitle: true
 ---
 
-{/* Scope: documents GA SpansViewSet endpoints registered under /api/projects/:project_id/tracing/spans/. Excludes feature-flagged /tracing/views/ (tracing-saved-views), /tracing/retention_rules/ (tracing-settings-retention-rules), and /trace/:id/ai_events/ (tracing-ai-events). */}
+{/* Scope: workflow examples and auth for the Tracing REST API. Full endpoint list, request parameters, and response schemas live in the OpenAPI-generated /docs/api/tracing reference. */}
 
 import DurationUnits from '../_snippets/duration-units.mdx'
 
 Use the Tracing API when you want scripts, CI checks, or custom dashboards to read span data unattended.
 
-Authenticate project-scoped requests with a [personal API key](/docs/api/personal-api-keys) carrying the `tracing:read` scope. Export spans over OTLP to `/i/v1/traces` with an [OpenTelemetry client or PostHog SDK](/docs/distributed-tracing/installation), rather than calling this read-only API.
+Authenticate project-scoped requests against `<ph_app_host>` with a [personal API key](/docs/api/personal-api-keys) carrying the `tracing:read` scope. Export spans over OTLP to `/i/v1/traces` with an [OpenTelemetry client or PostHog SDK](/docs/distributed-tracing/installation), rather than calling this read-only API.
+
+For the complete list of endpoints, parameters, defaults, and response schemas, see the generated [Tracing API reference](/docs/api/tracing).
 
 ## Gather what you need
 
 1. **Send spans to PostHog.** Follow [Install tracing](/docs/distributed-tracing/installation).
 2. **Create a personal API key.** Grant the `tracing:read` scope in [Personal API keys](/docs/api/personal-api-keys).
 
-## The endpoints
+## Query slow errored spans
 
-All endpoints sit under `/api/projects/:project_id/tracing/spans/`.
-
-| Method and path | Purpose | Key defaults and limits |
-| --- | --- | --- |
-| `POST /query/` | Query traces or flat spans with filters | `limit` 1 to 1,000 (default 100), cursor pagination via `after` (timestamp sort) or `offset` (duration sort) |
-| `POST /trace/:trace_id/` | Fetch one trace's spans or summary by hex `trace_id` | Reads root JSON body: `summary` (default `false`), `offset` (up to 2,000 spans per page), `excludeAttributes`, and `dateRange` |
-| `POST /count/` | Return matching span `count` and `traceCount` | Accepts `dateRange`, `serviceNames`, `statusCodes`, and `filterGroup` |
-| `POST /aggregate/` | Aggregate spans by service and operation | Default 100 rows, max 5,000 rows per period, supports `compareFilter` |
-| `POST /tree/` | Aggregate span call tree for an operation | Requires `spanName` and `serviceName`. Also accepts `dateRange`, `compareFilter`, `serviceNames`, and `filterGroup` |
-| `POST /attribute-breakdown/` | Group spans by one span or resource attribute | Requires `breakdownKey` and `breakdownType` (`span`, `span_attribute`, or `span_resource_attribute`). Ordered by `count` or `error_count` DESC, max 5,000 rows |
-| `POST /sparkline/` | Span counts over time | Accepts `dateRange`, `serviceNames`, `statusCodes`, and `filterGroup` |
-| `POST /duration-histogram/` | Span duration histogram buckets | Accepts `dateRange`, `serviceNames`, `statusCodes`, and `filterGroup` |
-| `POST /latency-heatmap/` | Latency distribution over time | Accepts `dateRange`, `serviceNames`, `statusCodes`, and `filterGroup` |
-| `POST /latency_percentiles/` | Latency percentiles over time | Accepts `dateRange`, `serviceNames`, `statusCodes`, and `filterGroup` |
-| `POST /service_health/` | Score services against a baseline period | Scans up to 1,000 busiest services (`SERVICE_SCAN_LIMIT`). Accepts `baselineDateRange` at root beside `query` |
-| `GET /service-names/` | List distinct `service_name` values | Optional `search`, `dateRange` (JSON), `date_from`, and `date_to` query params |
-| `GET /attributes/` | List span or resource attribute keys | Optional `attribute_type` (`span_attribute` or `span_resource_attribute`), `search`, `date_from`, `date_to`, and `search_values=true` (4+ characters) |
-| `GET /values/` | List observed values for an attribute `key` | Required `key` query param. Optional `attribute_type` (`span`, `span_attribute`, or `span_resource_attribute`), `value`, `date_from`, and `date_to` |
-| `GET /has_spans/` | Check whether the project has ingested any spans | Returns `{ "hasSpans": boolean }` |
-
-## Run a span query
-
-Pass query parameters inside a `query` object on `POST /api/projects/:project_id/tracing/spans/query/`:
+Pass filter fields inside a top-level `"query"` object on `POST /api/projects/<project_id>/tracing/spans/query/`:
 
 ```bash
 curl -X POST "<ph_app_host>/api/projects/<project_id>/tracing/spans/query/" \
@@ -52,6 +32,7 @@ curl -X POST "<ph_app_host>/api/projects/<project_id>/tracing/spans/query/" \
       "dateRange": { "date_from": "-1h" },
       "serviceNames": ["checkout-api"],
       "flatSpans": true,
+      "excludeAttributes": true,
       "filterGroup": [
         { "key": "status_code", "type": "span", "operator": "exact", "value": "Error" },
         { "key": "duration", "type": "span", "operator": "gt", "value": "1000" }
@@ -61,12 +42,37 @@ curl -X POST "<ph_app_host>/api/projects/<project_id>/tracing/spans/query/" \
   }'
 ```
 
-Key options on `/query/`:
+Set `flatSpans: true` to return individual matching spans rather than collapsing to traces, and set `excludeAttributes: true` when you only need timing and structure (skipping multi-KB fields like `db.query.text` or the older `db.statement`).
 
-- **`rootSpans`.** Defaults to `true` (matches traces by their root span, one row per trace). Set `false` to match traces where any child span fits your filters.
-- **`flatSpans`.** Defaults to `false`. Set `true` to return matching spans directly (root and child) without collapsing to traces.
-- **`excludeAttributes`.** Set `true` to return empty attribute maps when you only need timing and structure. This skips multi-KB fields like `db.query.text` (or the older `db.statement`).
-- **`orderBy` and `orderDirection`.** Sort by `timestamp` (default, `DESC`) or `duration` (`DESC` or `ASC`).
+## Fetch a trace summary
+
+Call `POST /api/projects/<project_id>/tracing/spans/trace/<trace_id>/` with `"summary": true` for a compact digest of one trace (root span, critical path, repeated spans, and errors) instead of every raw span. Unlike `/query/`, this endpoint reads options at the root JSON body:
+
+```bash
+curl -X POST "<ph_app_host>/api/projects/<project_id>/tracing/spans/trace/<trace_id>/" \
+  -H "Authorization: Bearer <ph_personal_api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "summary": true
+  }'
+```
+
+## Compare operation latency
+
+Use `POST /api/projects/<project_id>/tracing/spans/aggregate/` with `compareFilter` to diff p50, p95, p99, and error rates against the previous window:
+
+```bash
+curl -X POST "<ph_app_host>/api/projects/<project_id>/tracing/spans/aggregate/" \
+  -H "Authorization: Bearer <ph_personal_api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": {
+      "dateRange": { "date_from": "-1h" },
+      "serviceNames": ["checkout-api"],
+      "compareFilter": { "compare": true }
+    }
+  }'
+```
 
 <DurationUnits />
 
@@ -79,12 +85,11 @@ Both surfaces read the same span endpoints with the `tracing:read` scope, so pic
 
 ## Check it worked
 
-A valid request to `GET /api/projects/:project_id/tracing/spans/has_spans/` returns HTTP `200` with `{"hasSpans": true}` once spans are in your project.
+A valid request to `GET <ph_app_host>/api/projects/<project_id>/tracing/spans/has_spans/` returns HTTP `200` with `{"hasSpans": true}` once spans are in your project.
 
 ## Fix what goes wrong
 
 - **`401` or `403` authentication error.** Check that you're using a personal API key (`phx_...`) with the `tracing:read` scope rather than a project token (`phc_...`).
-- **Parameters ignored on `POST` endpoints.** Most `POST` endpoints wrap filter fields inside a top-level `"query"` object. `POST /trace/:trace_id/` reads `summary`, `offset`, `excludeAttributes`, and `dateRange` at the root JSON body instead. `POST /service_health/` reads `baselineDateRange` at the root beside `"query"`.
-- **`attributes` value search returns nothing.** When `search_values=true`, `search` must be at least 4 characters long.
+- **Parameters ignored on `POST` endpoints.** Most `POST` endpoints wrap filter fields inside a top-level `"query"` object, while `POST /trace/:trace_id/` reads `summary`, `offset`, `excludeAttributes`, and `dateRange` at the root JSON body. See the [Tracing API reference](/docs/api/tracing) for each endpoint's exact schema.
 
-See also: [Use distributed tracing in PostHog Web](/docs/distributed-tracing/surfaces/web-app) · [Use distributed tracing over PostHog MCP](/docs/distributed-tracing/surfaces/mcp) · [Query traces with SQL](/docs/distributed-tracing/sql) · [PostHog API reference](/docs/api)
+See also: [Tracing API reference](/docs/api/tracing) · [Use distributed tracing in PostHog Web](/docs/distributed-tracing/surfaces/web-app) · [Use distributed tracing over PostHog MCP](/docs/distributed-tracing/surfaces/mcp) · [Query traces with SQL](/docs/distributed-tracing/sql)

@@ -3785,6 +3785,10 @@ export const docsMenu = {
                             url: '/docs/api/surveys',
                         },
                         {
+                            name: 'Tracing',
+                            url: '/docs/api/tracing',
+                        },
+                        {
                             name: 'Users',
                             url: '/docs/api/users',
                         },
