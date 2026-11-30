@@ -74,7 +74,6 @@ import { PostHog } from "posthog-node"
 const posthog = new PostHog("<ph_project_token>", {
     host: "<ph_client_api_host>",
     secretKey: process.env.POSTHOG_PROJECT_SECRET_API_KEY,
-    enableLocalEvaluation: false,
 })
 
 const { error } = await posthog.emails.send({
@@ -87,7 +86,7 @@ const { error } = await posthog.emails.send({
 })
 ```
 
-If you send a Postmark template, the import copied it into PostHog. Open it in the [email library](/docs/workflows/email/library), [make it transactional](/docs/workflows/transactional/templates#use-an-existing-template), and copy its template ID from its **API** tab. The template keeps its Postmark alias as its name, and the values that you sent in `TemplateModel` become its variables.
+If you send a Postmark template, the import copied it into PostHog. The import doesn't make it transactional, because it can't tell which templates your app sends, and a transactional email skips opt-outs and the frequency cap. Open it in the [email library](/docs/workflows/email/library), [make it transactional](/docs/workflows/transactional/templates#use-an-existing-template), and copy its template ID from its **API** tab. The template keeps its Postmark alias as its name, and the values that you sent in `TemplateModel` become its variables.
 
 Before, with Postmark:
 
