@@ -335,7 +335,6 @@ function HelperAchievements({ heldAchievementIds }: { heldAchievementIds: number
                     Achievements
                 </Link>
             }
-            description="The tiers you hold, and the next one to earn."
         >
             <ul className="m-0 list-none p-0">
                 {shownTiers.map((tier) => {
