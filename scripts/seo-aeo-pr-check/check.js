@@ -414,6 +414,12 @@ function analyzeFiles(files, headRedirects, ctx = {}) {
     const missingLinks = []
     const redirectedLinks = []
     const imagesWithoutAlt = []
+    // GitHub reports a heavily edited move (for example .md to .mdx) as a removal plus an addition.
+    const servedUrls = new Set(
+        files
+            .filter((f) => f.status !== 'removed' && isPagePath(f.filename))
+            .map((f) => contentPathToUrl(f.filename, pocketGuides))
+    )
 
     for (const file of files) {
         const { filename, status, previous_filename: previousFilename, patch } = file
@@ -423,9 +429,7 @@ function analyzeFiles(files, headRedirects, ctx = {}) {
         // vercel.json rewrites every /teams/ URL to the team page, so a deleted team file never returns 404.
         if (lostPath && isPagePath(lostPath) && !lostPath.startsWith('contents/teams/')) {
             const oldUrl = contentPathToUrl(lostPath, pocketGuides)
-            const stillServed =
-                status === 'renamed' && isPagePath(filename) && contentPathToUrl(filename, pocketGuides) === oldUrl
-            if (!stillServed && !redirectFor(headRedirects, oldUrl)) {
+            if (!servedUrls.has(oldUrl) && !redirectFor(headRedirects, oldUrl)) {
                 findings.push({
                     severity: 'blocker',
                     title: status === 'removed' ? 'Page deleted without a redirect' : 'Page moved without a redirect',

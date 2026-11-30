@@ -175,10 +175,7 @@ export default function ProductAnalyticsLanding(): JSX.Element {
                             <p>
                                 Call <code>posthog.capture()</code> for custom events, or define events retroactively
                                 using{' '}
-                                <Link
-                                    to="/docs/product-analytics/autocapture#combining-events-into-actions"
-                                    state={{ newWindow: true }}
-                                >
+                                <Link to="/docs/data/actions" state={{ newWindow: true }}>
                                     actions
                                 </Link>{' '}
                                 — no re-deploy needed.

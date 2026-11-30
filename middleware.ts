@@ -33,6 +33,7 @@ export const config = {
         '/changelog',
         '/mcp',
         '/mcp.md',
+        '/scale',
     ],
 }
 
