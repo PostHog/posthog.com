@@ -125,4 +125,8 @@ A send to an address on the [suppression list](/docs/workflows/email/suppression
 - **SMTP:** PostHog has no SMTP service. Change an app that sends over SMTP to the [server SDK](/docs/workflows/installation/quick-start) or the [API](/docs/workflows/installation/api).
 - **Inbound:** PostHog can't receive email, so inbound stays in Postmark.
 
+- **Images:** the import keeps each image's address. An image that Postmark hosts stops loading once you close your Postmark account, so copy it into PostHog first. Ask your agent:
+
+  <CopyPrompt prompt="Copy the images that Postmark hosts in our imported templates into PostHog, and point the templates at the copies." />
+
 See [switch over safely](/docs/workflows/migrate#switch-over-safely) for the full checklist.

@@ -126,4 +126,8 @@ A send to an address on the [suppression list](/docs/workflows/email/suppression
 - **Unsubscribe footer:** Mailgun adds one on some domains. PostHog doesn't, so add an [unsubscribe link](/docs/workflows/email/unsubscribes) to your marketing emails. The imported domain list says which domains this applies to.
 - **Preferences page:** people see your imported list and tag names, so rename any that read badly.
 
+- **Images:** the import keeps each image's address. An image that Mailgun hosts stops loading once you close your Mailgun account, so copy it into PostHog first. Ask your agent:
+
+  <CopyPrompt prompt="Copy the images that Mailgun hosts in our imported templates into PostHog, and point the templates at the copies." />
+
 See [switch over safely](/docs/workflows/migrate#switch-over-safely) for the full checklist.
