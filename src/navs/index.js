@@ -1145,10 +1145,6 @@ export const handbookSidebar = [
                         url: '/handbook/marketing/slack-messaging',
                     },
                     {
-                        name: 'Social media',
-                        url: '/handbook/marketing/social-media',
-                    },
-                    {
                         name: 'Partnerships',
                         url: '/handbook/marketing/partners',
                     },
@@ -8805,6 +8801,10 @@ export const docsMenu = {
                     url: '/docs/logs/surfaces/api',
                     icon: 'IconBrackets',
                     color: 'seagreen',
+                    children: [
+                        { name: 'Overview', url: '/docs/logs/surfaces/api' },
+                        { name: 'Query logs with LogQL', url: '/docs/logs/surfaces/logql-api' },
+                    ],
                 },
                 {
                     name: 'Services and attributes',
