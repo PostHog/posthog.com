@@ -11,6 +11,7 @@ import {
 } from '../src/components/SdkReferences/utils'
 import { getChangelogDocsPath, stripPostHogOrigin } from '../src/components/Changelog/docsLinks'
 import { buildMcpBrief, BriefToolCategory } from '../src/components/MCPPage/agentBrief'
+import { buildScaleBrief } from '../src/components/Scale/brief'
 import { calculatePrice, withCompanionAddons } from '../src/components/Pricing/PricingCalculator/calculatorLogic'
 
 // Prepended to every generated .md file so LLM crawlers landing on a single page
@@ -687,6 +688,16 @@ export const generateMcpMd = () => {
     console.log('Generated: mcp.md')
 }
 
+export const generateScaleMd = () => {
+    const publicPath = path.resolve(__dirname, '../public')
+    const pageDataPath = path.join(publicPath, 'page-data/scale/page-data.json')
+    const scaleData = fs.existsSync(pageDataPath)
+        ? JSON.parse(fs.readFileSync(pageDataPath, 'utf8')).result.data.scaleData
+        : null
+    fs.writeFileSync(path.join(publicPath, 'scale.md'), buildScaleBrief(scaleData), 'utf8')
+    console.log('Generated: scale.md')
+}
+
 type ChangelogRoadmapNode = {
     strapiID?: number | string
     title: string
@@ -1210,6 +1221,7 @@ ${llmsTxtCompareSection(compareLlmsTxtPages, false)}
 - [Platform overview](https://posthog.com/platform.md): every PostHog product and tool, and how they fit together
 - [Pricing](https://posthog.com/pricing.md): plans, free tiers, and usage-based prices for every product
 - [MCP brief](https://posthog.com/mcp.md): what the PostHog MCP server does, its limits, safety controls, and tools
+- [Scale brief](https://posthog.com/scale.md): how much data PostHog Cloud handled in one recent day, and where to find live uptime
 - [OpenAPI spec](https://posthog.com/openapi.json): the PostHog REST API as one OpenAPI document
 
 ## Optional
