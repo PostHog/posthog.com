@@ -331,7 +331,7 @@ Set `advanced_disable_flags` to `true` to skip remote config and `/flags`. Remot
 > **Warning:** These features don't work when `advanced_disable_flags` is `true`.
 
 -   **Feature Flags and Experiments**. Flags aren't fetched. Only [bootstrapped](/docs/feature-flags/bootstrapping) values and values cached from an earlier session are available.
--   **Session Replay**. Recording needs your project's remote config, so it doesn't start unless an earlier session stored that config.
+-   **Session Replay**. Recording needs your project's remote config, so it doesn't start unless an earlier session stored that config in the last hour.
 -   **Surveys**. Surveys don't load unless you set `advanced_enable_surveys: true`.
 
 Features that you turn on in your [project settings](#init-config-and-project-settings), such as heatmaps, web vitals, and exception autocapture, don't get new values for those settings. Values that an earlier session stored still apply. If a feature has an `init` option, set it to turn the feature on.
