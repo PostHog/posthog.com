@@ -8,7 +8,7 @@ Send push notifications to your iOS and Android apps from [automations](/docs/wo
 
 1. [Connect a push channel](#connect-a-push-channel) with your Firebase or Apple credentials.
 2. [Register devices](#register-devices) with the PostHog mobile SDK.
-3. [Send a push](#send-a-push) from an automation or a broadcast.
+3. [Send a push](#send-a-push) from a broadcast or an automation.
 
 Your app still owns its platform push setup. You turn on push with Firebase or Apple, and you ask the user for notification permission. The PostHog SDK reads the device token that your app gets, stores it on the person in PostHog, and captures an event when someone opens a notification.
 
