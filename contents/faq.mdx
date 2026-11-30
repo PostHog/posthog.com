@@ -10,7 +10,7 @@ seo:
 
 Quick answers to the questions people ask most about PostHog. Can't find yours? [Ask the community](/questions) or [talk to a human](/talk-to-a-human).
 
-<p data-md-export="skip" className="text-sm text-secondary">Are you an agent? Read this page as <a href="/faq.md">Markdown</a>.</p>
+<p data-md-export="skip" className="text-sm text-secondary">Are you an agent? Read this page as Markdown at <code>/faq.md</code>.</p>
 
 ## About PostHog
 
@@ -143,7 +143,7 @@ There are a few ways to set up PostHog with Claude Code, Cursor, Codex, or anoth
 - **Ask your agent to run the wizard.** Tell it to run `npx -y @posthog/wizard@latest` in your project.
 - **Use the MCP.** If your agent is connected to the [PostHog MCP server](/docs/model-context-protocol), ask it to install PostHog in your GitHub repository. The wizard runs in the cloud and opens a pull request for you to review, so you don't need a terminal. To connect the MCP, run `npx @posthog/wizard mcp add`.
 - **Give your agent the CLI.** Run `npx -y @posthog/wizard@latest cli add`. This installs the [PostHog CLI](/docs/cli) and adds instructions for it to `AGENTS.md`, `CLAUDE.md`, or whichever file your agent reads. Your agent can then use PostHog from the terminal and find [skills](/docs/skills) for common PostHog tasks.
-- **Point your agent at the docs.** Every docs page has a Markdown version at the same URL with `.md` on the end, and [llms.txt](/llms.txt) lists them all. See [Markdown and llms.txt](/docs/ai-engineering/markdown-llms-txt).
+- **Point your agent at the docs.** Every docs page has a Markdown version at the same URL with `.md` on the end, and `llms.txt` lists them all. See [Markdown and llms.txt](/docs/ai-engineering/markdown-llms-txt).
 
 Once PostHog is capturing events, run `npx @posthog/wizard self-driving` to turn on [self-driving](/docs/self-driving/setup).
 
