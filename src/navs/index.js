@@ -8519,6 +8519,12 @@ export const docsMenu = {
                     name: 'Where to use',
                 },
                 {
+                    name: 'PostHog MCP',
+                    url: '/docs/workflows/mcp',
+                    icon: 'IconLlmPromptEvaluation',
+                    color: 'green',
+                },
+                {
                     name: 'PostHog Web',
                     url: '/docs/workflows/web-app',
                     icon: 'IconLaptop',
@@ -8557,12 +8563,6 @@ export const docsMenu = {
                             url: '/docs/workflows/sending-rules',
                         },
                     ],
-                },
-                {
-                    name: 'PostHog MCP',
-                    url: '/docs/workflows/mcp',
-                    icon: 'IconLlmPromptEvaluation',
-                    color: 'green',
                 },
                 {
                     name: 'API',
