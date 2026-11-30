@@ -21,7 +21,7 @@ After the trigger, add steps to send, wait, branch, and act. Click **+** between
 | **SMS** | Sends a text message through Twilio. See [SMS](/docs/workflows/automations/slack-sms-webhooks#sms). |
 | **Slack** | Posts a message to a Slack channel. See [Slack](/docs/workflows/automations/slack-sms-webhooks#slack). |
 | **Webhook** | Sends a request to a URL, such as your own API. |
-| **Push** | Sends a [push notification](/docs/workflows/push) to the person's devices. Rolling out. |
+| **Push** | Sends a [push notification](/docs/workflows/push) to the person's devices. |
 | **More** | Sends to one of PostHog's other [destinations](/docs/data-pipelines/destinations), such as a CRM. |
 
 The **Email** step has these settings:
@@ -70,14 +70,14 @@ A **Wait until** step resumes only for events from the person in that run. Its f
 | **Capture event** | Records an event, to start another automation or to measure this one in insights. |
 | **Update person property** | Sets a person property, such as `onboarding_stage`. |
 | **Set group property** | Sets a property on a group. |
-| **Add to static cohort** | Adds the person to a static cohort. Rolling out. |
-| **Opt out of messages** | Opts the person out of a message category, or of all marketing messages. Rolling out. |
+| **Add to static cohort** | Adds the person to a static cohort. |
+| **Opt out of messages** | Opts the person out of a message category, or of all marketing messages. |
 
 The **Support** section has **Get ticket**, **Update ticket**, and **Send message** steps for [support](/docs/support/workflows) tickets.
 
 ## AI
 
-Classify text, start an AI task, run a scout, or have Replay Vision watch the person's session. Then branch on the answer. See [AI steps](/docs/workflows/automations/ai-steps).
+Start an AI task, run a scout, or have Replay Vision watch the person's session. Then branch on the answer. See [AI steps](/docs/workflows/automations/ai-steps).
 
 ## Settings on every step
 
