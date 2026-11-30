@@ -44,7 +44,7 @@ All endpoints sit under `/api/projects/:project_id/tracing/spans/`.
 Pass query parameters inside a `query` object on `POST /api/projects/:project_id/tracing/spans/query/`:
 
 ```bash
-curl -X POST "<ph_client_api_host>/api/projects/<project_id>/tracing/spans/query/" \
+curl -X POST "<ph_app_host>/api/projects/<project_id>/tracing/spans/query/" \
   -H "Authorization: Bearer <ph_personal_api_key>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -65,7 +65,7 @@ Key options on `/query/`:
 
 - **`rootSpans`.** Defaults to `true` (matches traces by their root span, one row per trace). Set `false` to match traces where any child span fits your filters.
 - **`flatSpans`.** Defaults to `false`. Set `true` to return matching spans directly (root and child) without collapsing to traces.
-- **`excludeAttributes`.** Set `true` to return empty attribute maps when you only need timing and structure. This skips multi-KB fields like `db.statement`.
+- **`excludeAttributes`.** Set `true` to return empty attribute maps when you only need timing and structure. This skips multi-KB fields like `db.query.text` (or the older `db.statement`).
 - **`orderBy` and `orderDirection`.** Sort by `timestamp` (default, `DESC`) or `duration` (`DESC` or `ASC`).
 
 <DurationUnits />

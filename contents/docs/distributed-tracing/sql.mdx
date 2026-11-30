@@ -4,17 +4,17 @@ sidebar: Docs
 showTitle: true
 ---
 
-{/* Scope: covers querying posthog.trace_spans in the PostHog SQL editor (https://app.posthog.com/sql). Excludes the feature-flagged embedded SQL tab inside /tracing (tracing-scene-tabs). */}
+{/* Scope: covers querying posthog.trace_spans in the PostHog SQL editor (https://app.posthog.com/sql) and the embedded SQL tab inside /tracing (rolled out on US Cloud via tracing-scene-tabs). */}
 
 Query your spans directly in PostHog SQL when you need custom percentiles, attribute aggregations, or reports beyond the viewer controls.
 
-- **When you need it.** You want custom groupings, quantiles, or exports over raw span records in the [SQL editor](https://app.posthog.com/sql).
+- **When you need it.** You want custom groupings, quantiles, or exports over raw span records in the [SQL editor](https://app.posthog.com/sql) or the **SQL** tab inside [Tracing](https://app.posthog.com/tracing).
 - **What you get.** You get direct HogQL access to `posthog.trace_spans`, including span attributes, resource attributes, events, and links.
 - **How you know it worked.** The first starter query returns recent span rows with `trace_id_hex` and `duration_ms`.
 
 ## Gather what you need
 
-Send spans to your PostHog project and open the [SQL editor](https://app.posthog.com/sql). Always qualify the table name as `posthog.trace_spans`, since spans are only registered under the `posthog.` namespace.
+Send spans to your PostHog project, then open either the [SQL editor](https://app.posthog.com/sql) or the **SQL** tab inside [Tracing](https://app.posthog.com/tracing) (rolled out on US Cloud). Always qualify the table name as `posthog.trace_spans`, since spans are only registered under the `posthog.` namespace.
 
 ## Read the table schema
 
@@ -28,8 +28,6 @@ Each row in `posthog.trace_spans` represents one OpenTelemetry span.
 | `span_id` | Base64-encoded 8-byte ID | Decode to hex with `lower(hex(tryBase64Decode(span_id)))` |
 | `parent_span_id` | Base64-encoded 8-byte ID | Empty or `AAAAAAAAAAA=` (8 zero bytes) on root spans. Filter root spans with `is_root_span` |
 | `is_root_span` | Boolean | `true` when the span has no parent |
-| `trace_state` | String | W3C `tracestate` header value |
-| `flags` | Integer | W3C trace flags bitmask |
 | `name` | String | Operation name |
 | `kind` | Integer (`0` to `5`) | `0` Unspecified, `1` Internal, `2` Server, `3` Client, `4` Producer, `5` Consumer |
 | `service_name` | String | OpenTelemetry `service.name` |
@@ -37,7 +35,7 @@ Each row in `posthog.trace_spans` represents one OpenTelemetry span.
 | `timestamp` | DateTime | Span start time |
 | `end_time` | DateTime | Span end time |
 | `observed_timestamp` | DateTime | Collector ingestion timestamp |
-| `time_bucket` | DateTime | Coarse 4-hour partition bucket |
+| `time_bucket` | DateTime | Start of the 4-hour UTC interval that holds the span. Part of the sort key |
 | `duration_nano` | Integer (nanoseconds) | Divide by `1000000` for milliseconds |
 | `attributes` | Map (`String -> String`) | Span-level OpenTelemetry attributes |
 | `resource_attributes` | Map (`String -> String`) | Resource-level attributes such as `deployment.environment.name` |

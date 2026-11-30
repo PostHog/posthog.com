@@ -4,13 +4,13 @@ sidebar: Docs
 showTitle: true
 ---
 
-{/* Scope: covers GA Operations tab, /tracing/operation detail scene, CompareMenuButton, ComparisonBar, TraceCompareTable, and TraceCompareFlame. Excludes feature-flagged Endpoints view (tracing-endpoints-view), alert creation presets (platform-alerts-source-traces), user impact columns (tracing-impact-strip), and service page links (application-observability). */}
+{/* Scope: covers GA Operations tab, /tracing/operation detail scene, CompareMenuButton, ComparisonBar, TraceCompareTable, and TraceCompareFlame. Excludes feature-flagged Endpoints view (tracing-endpoints-view), alert creation presets (platform-alerts + platform-alerts-source-traces), user impact columns (tracing-impact-strip), and service page links (unified-apm-product). */}
 
 Individual traces explain one slow request. Group spans by operation and compare time windows to spot which endpoint regressed across all traffic after a deploy.
 
 - **When you need it.** Latency spiked or a deploy just landed, and you need to rank slow operations or diff performance against a baseline window.
 - **What you get.** You get per-operation throughput, error rate, and p50/p95/p99/p99.9 latency, plus a change-ranked diff table and call-tree flame graph.
-- **How you know it worked.** The **Operations** table ranks your busiest or slowest spans, and enabling **Compare** labels regressions over 20%.
+- **How you know it worked.** The **Operations** table ranks your busiest or slowest spans, and enabling **Compare** highlights regressions over 20% with red p95 deltas and the **Regressed** filter count.
 
 ## Gather what you need
 
@@ -53,7 +53,7 @@ Pick one of four baselines from the **Compare** menu:
 - **vs previous period.** Shifts the baseline back by the exact length of your selected range.
 - **vs yesterday.** Compares against the same window 24 hours earlier.
 - **vs same time last week.** Compares against the same window 7 days earlier.
-- **Custom time windows.** Places two draggable windows on the sparkline, so you can compare any two time ranges inside the visible window.
+- **Custom time windows.** Places two draggable, equal-length windows on the sparkline inside the visible range. Resizing one window resizes the other to match, and custom windows can overlap.
 
 > **Overlapping presets disable automatically.** If your range is longer than a preset shift, like a 48-hour range **vs yesterday**, PostHog disables that preset. Otherwise, overlapping windows wash out the delta.
 
@@ -71,7 +71,7 @@ PostHog classifies each row using a `±20%` p95 latency threshold and a minimum 
 | **Gone** | Operation appeared in the baseline with zero spans in the current window |
 | **Unchanged** | Within ±20%, or fewer than 10 spans in either window |
 
-Use the segmented filter bar above the table (**All**, **Regressed**, **Improved**, **New**, **Gone**) to focus on one bucket. Increases in latency and errors render in red, decreases render in green, and count deltas stay neutral.
+Use the segmented filter bar above the table (**All**, **Regressed**, **Improved**, **New**, **Gone**) to focus on one bucket. Only **New** and **Gone** rows show a tag. **Regressed** and **Improved** rows carry no tag and stand out through their colored p95 deltas (red for increases in latency and errors, green for decreases, neutral for count deltas) and filter counts.
 
 ## Diff call trees
 
@@ -86,8 +86,8 @@ Click **Exit comparison** in the **Compare** menu or close the comparison bar to
 Check for these signals:
 
 - **Operations table.** Rows rank service and span names with request rates, error rates, p50/p95/p99/p99.9 durations, and total time.
-- **Comparison bar.** Both UTC time windows appear above the table with non-overlapping dates.
-- **Comparison rows.** Operations with at least 10 spans in both windows show percentage deltas and bucket tags rather than staying **Unchanged**.
+- **Comparison bar.** Both UTC time windows appear above the table (presets stay non-overlapping, while custom windows can overlap).
+- **Comparison rows.** Operations with at least 10 spans in both windows show colored percentage deltas and move into the **Regressed** or **Improved** filter counts, while **New** and **Gone** rows display status tags.
 - **Diff flame graph.** Clicking a regressed row opens a flame graph showing which child span slowed down.
 
 ## Fix what goes wrong

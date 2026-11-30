@@ -33,7 +33,7 @@ Distributed tracing exposes read-only MCP tools under the `tracing:read` scope, 
 - **Critical path.** Traces the chain of spans the end time waits on, collapsing N+1 loops and omitting spans under 1% of root duration.
 - **Repeated spans and errors.** Flags repeated span names (potential N+1 queries) and error spans with their exception messages.
 
-Set `summary: false` only when your agent needs every raw span field. Pair it with `excludeAttributes: true` unless you need multi-KB attributes like `db.statement`. Paginate with `offset` (up to `2,000` spans per page).
+Set `summary: false` only when your agent needs every raw span field. Pair it with `excludeAttributes: true` unless you need multi-KB attributes like `db.query.text` (or the older `db.statement`). Paginate with `offset` (up to `2,000` spans per page).
 
 <DurationUnits />
 

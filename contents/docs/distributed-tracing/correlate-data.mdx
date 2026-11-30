@@ -71,7 +71,7 @@ To join distributed traces with LLM generations (`$ai_generation`), pass the spa
 
 ## Fix what goes wrong
 
-- **Person or session chip is missing from the header.** Check the span's **Attributes** tab for a non-empty configured or built-in key. If spans have it but the header doesn't, check whether two spans in that trace carry different user or session IDs.
+- **Person or session chip is missing from the header.** First check that the trace has finished loading all pages. Chips stay hidden while a trace is loading or still has unloaded span pages (each page holds `2,000` spans matching the active filters, loaded by scrolling the waterfall or clicking **Load more spans**), so larger traces show no chips until the final page loads. Next, check the span's **Attributes** tab for a non-empty configured or built-in key. If spans have it and all pages are loaded, check whether two spans in that trace carry different user or session IDs.
 - **Span or trace errors don't appear.** Check that your `$exception` events set dollar-prefixed `$trace_id` (and `$span_id` alongside `$trace_id` for span-level matching), rather than unprefixed `trace_id` or `span_id`.
 - **Session errors don't appear.** **This session** requires a resolved session ID on the trace. It only matches `$exception` events with `$session_id` within 6 hours before or after the trace timestamp.
 

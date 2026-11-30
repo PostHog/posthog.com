@@ -47,24 +47,24 @@ Use keyboard shortcuts in **Waterfall** mode to move through large traces faster
 
 The trace API returns up to `2,000` spans per page. To load the next page, scroll to the bottom of the waterfall or click the load-more footer in the flame graph.
 
-Click the link icon in the drawer header to copy a direct URL to the trace. The URL includes the trace timestamp as a lookup hint, so teammates open it even past the default one-hour window.
+Click the link icon in the drawer header to copy a direct URL to the trace. The URL includes the trace timestamp as a lookup hint, which keeps the lookup narrow (falling back to all retained spans if nothing matches within one hour of the timestamp).
 
 ## Use the span inspector
 
-The summary header shows the operation name, status badge (`OK` or `Error`), service dot, duration, and timestamp range. Copy `Span ID`, `Trace ID`, or a child span's `Parent span ID` from the header.
+The summary header shows the operation name, status badge (the HTTP status code such as `200` or `500` when `http.response.status_code` or `http.status_code` is present, otherwise `OK` for OK and Unset or `Error`), service dot, duration, and timestamp range. Copy `Span ID`, `Trace ID`, or a child span's `Parent span ID` from the header.
 
 If every span with an identity resolves to one person or session, the drawer header also shows person and session chips.
 
 The inspector renders up to six tabs depending on what the span carries:
 
 - **Attributes.** Lists span attributes, resource attributes, and OpenTelemetry span events. Use the inline buttons beside any attribute to include it in viewer filters, exclude it, or add it as a column in the span list.
-- **Query.** Appears on database spans with query text and formats the SQL for copying.
+- **Query.** Appears whenever a span carries a `db.query.text` or `db.statement` attribute. Highlights and wraps the SQL with a copy button without reformatting it.
 - **Logs.** Shows correlated logs from [PostHog Logs](/docs/logs). Switch between **Whole trace** and **This span**, or click through to open the full Logs view with filters pre-applied.
 - **Errors.** Lists correlated issues from [Error Tracking](/docs/error-tracking) when you have Error Tracking viewer access. Switch between **This span**, **This trace**, and **This session**.
-- **Operations.** Summarizes every operation inside this trace by call count and duration. Click a row to highlight all matching spans in the waterfall or focus them in the flame graph.
+- **Operations.** Shows the top 5 operations inside this trace (with a "Showing 5 of N operations." note when there are more) across **Operation**, **Spans**, **Self time**, and **Share**, sorted by self time descending. Click a row to highlight all matching spans in the waterfall or focus them in the flame graph.
 - **Raw.** Displays the full span payload as an interactive JSON tree.
 
-> **Tabs stay out of the way when empty.** If you view **Query** on a database span and click an HTTP span, the inspector falls back to **Attributes**. It restores **Query** when you select another database span.
+> **Tabs stay out of the way when empty.** If you view **Query** on a span with a query attribute and click another span without one, the inspector falls back to **Attributes**. It restores **Query** when you select another span that carries `db.query.text` or `db.statement`.
 
 ## Check it worked
 

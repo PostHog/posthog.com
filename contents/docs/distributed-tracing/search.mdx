@@ -4,7 +4,7 @@ sidebar: Docs
 showTitle: true
 ---
 
-{/* Scope: covers GA viewer controls on /tracing. Excludes feature-flagged facet rail (tracing-facet-rail), saved views (tracing-saved-views), endpoints tab (tracing-endpoints-view), impact strip (tracing-impact-strip), and scene tabs (tracing-scene-tabs). */}
+{/* Scope: covers GA viewer controls on /tracing, including the facet rail (rolled out on US Cloud via tracing-facet-rail). Excludes feature-flagged saved views (tracing-saved-views), endpoints tab (tracing-endpoints-view), and impact strip (tracing-impact-strip). */}
 
 import DurationUnits from './_snippets/duration-units.mdx'
 
@@ -50,11 +50,21 @@ Built-in fields under **Spans** cover the core OpenTelemetry envelope:
 | `status_code` | `OK` or `Error` | `OK` matches both OpenTelemetry `Unset` (`0`) and `OK` (`1`). `Error` matches `2` |
 | `kind` | `Unspecified`, `Internal`, `Server`, `Client`, `Producer`, `Consumer` | Maps to OpenTelemetry span kinds `0` through `5` |
 
-String fields and attributes support `exact`, `is_not`, `icontains`, `not_icontains`, prefix/suffix matches, `regex`, and `not_regex`. Numeric fields support `exact`, `gt`, and `lt`, and every attribute supports `is_set` and `is_not_set`.
+In the web viewer, available operators depend on the field:
 
-In the [Tracing API](/docs/distributed-tracing/surfaces/api) and [PostHog MCP](/docs/distributed-tracing/surfaces/mcp), `type: "span"` filters accept `is_root_span` (`Boolean`). In the web viewer, switch to **Traces** mode instead.
+- `trace_id`, `span_id`, `kind`, and `status_code` offer `exact` and `is_not`.
+- `duration` offers `exact`, `is_not`, `gt`, `gte`, `lt`, and `lte`.
+- `name` and span or resource attributes add `icontains`, `not_icontains`, prefix/suffix matches, `regex`, `not_regex`, `is_set`, and `is_not_set`.
+
+In the [Tracing API](/docs/distributed-tracing/surfaces/api), string fields and attributes accept the full string operator set, numeric fields accept `exact`, `gt`, and `lt`, and attributes accept `is_set` and `is_not_set`.
+
+In the [Tracing API](/docs/distributed-tracing/surfaces/api) and [PostHog MCP](/docs/distributed-tracing/surfaces/mcp), `type: "span"` filters accept `is_root_span` (`Boolean`), which requires the root span itself to match. By contrast, **Traces** mode in the web viewer sends `rootSpans: false`, so a filter match on any child span still selects the trace and displays its root row.
 
 <DurationUnits />
+
+## Filter with the facet rail
+
+On US Cloud, the Tracing viewer displays a facet rail on the left by default so you can toggle common filter values without typing them into the search bar. Click **Hide filters** or **Show filters** to the left of the display toggle to collapse or reopen the rail. PostHog remembers your collapsed state per user.
 
 ## Brush charts to zoom
 
