@@ -41,7 +41,7 @@ When linking Plausible, you'll need:
 
 <SourceTables />
 
-Some tables are off by default. The `operating_system_versions` table is not synced unless you enable it, since the `operating_systems` table already covers most use cases.
+Some tables are off by default. The `operating_system_versions` and `browser_versions` tables are not synced unless you enable them, since the `operating_systems` and `browsers` tables already cover most use cases.
 
 Event-scoped tables – such as `hostnames`, `pages`, and custom property tables – don't include `bounce_rate` or `visit_duration` metrics. Plausible's API rejects these session-level metrics for event-scoped breakdowns.
 
