@@ -118,7 +118,7 @@ export const Content = () => {
                         type="Surfaces"
                         title="Tracing API"
                         description="Query spans, aggregates, and service health programmatically over REST"
-                        url="/docs/distributed-tracing/surfaces/api"
+                        url="/docs/api/tracing"
                     />
                 </ul>
             </section>

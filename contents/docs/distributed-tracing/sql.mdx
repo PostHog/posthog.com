@@ -119,4 +119,4 @@ Your query returns span rows with readable hex `trace_id_hex` values and millise
 - **Hex `trace_id` filter returns zero rows.** Remove dashes and wrap the 32-character hex ID in `base64Encode(unhex('...'))`.
 - **Query times out on wide ranges.** Add a tighter `WHERE timestamp > now() - INTERVAL ...` bound and filter on `service_name` before scanning `attributes`.
 
-See also: [Link traces to AI Observability](/docs/distributed-tracing/link-ai-observability) · [Use the Tracing API](/docs/distributed-tracing/surfaces/api) · [Search and filter traces](/docs/distributed-tracing/search)
+See also: [Link traces to AI Observability](/docs/distributed-tracing/link-ai-observability) · [Tracing API reference](/docs/api/tracing) · [Search and filter traces](/docs/distributed-tracing/search)

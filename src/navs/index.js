@@ -9043,7 +9043,7 @@ export const docsMenu = {
                 },
                 {
                     name: 'API',
-                    url: '/docs/distributed-tracing/surfaces/api',
+                    url: '/docs/api/tracing',
                     icon: 'IconBrackets',
                     color: 'seagreen',
                 },

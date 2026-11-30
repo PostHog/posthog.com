@@ -57,9 +57,9 @@ In the web viewer, available operators depend on the field:
 - `name` offers `exact`, `is_not`, `icontains`, `not_icontains`, prefix/suffix matches, `regex`, and `not_regex`.
 - Span attributes and span resource attributes offer the same string operators as `name`, plus `is_set` and `is_not_set`.
 
-In the [Tracing API](/docs/distributed-tracing/surfaces/api), string fields and attributes accept the full string operator set, numeric fields accept `exact`, `gt`, `gte`, `lt`, and `lte`, and attributes accept `is_set` and `is_not_set`.
+In the [Tracing API](/docs/api/tracing), string fields and attributes accept the full string operator set, numeric fields accept `exact`, `gt`, `gte`, `lt`, and `lte`, and attributes accept `is_set` and `is_not_set`.
 
-In the [Tracing API](/docs/distributed-tracing/surfaces/api) and [PostHog MCP](/docs/distributed-tracing/surfaces/mcp), `type: "span"` filters accept `is_root_span` (`Boolean`), which requires the root span itself to match. By contrast, **Traces** mode in the web viewer sends `rootSpans: false`, so a filter match on any child span still selects the trace and displays its root row.
+In the [Tracing API](/docs/api/tracing) and [PostHog MCP](/docs/distributed-tracing/surfaces/mcp), `type: "span"` filters accept `is_root_span` (`Boolean`), which requires the root span itself to match. By contrast, **Traces** mode in the web viewer sends `rootSpans: false`, so a filter match on any child span still selects the trace and displays its root row.
 
 <DurationUnits />
 
