@@ -48,13 +48,13 @@ Turn on **Add UTM tags to links**, and PostHog adds these to each link in the em
 | `utm_campaign` | The automation or broadcast name |
 | `utm_content` | The email step name |
 
-Change any value, or use Liquid in it. Click **Save as team default**, and new emails start with the same values. You can also set the defaults in [**Settings** > **Workflows** > **UTM tags on email links**](https://app.posthog.com/settings/environment-workflows#workflows-utm-defaults).
+Change any value, or use Liquid in it. Click **Save as team default**, and new emails start with the same values. You can also set the defaults in [**Messaging** > **Settings** > **UTM tags on email links**](https://app.posthog.com/workflows/settings) in Workflows.
 
 PostHog tags only `http` and `https` links. It keeps any `utm_` value a link already has, and skips PostHog's own links, such as the unsubscribe link. To leave one link untagged, add `data-ph-no-utm` to its `<a>` tag.
 
 ## Tracking consent
 
-Some countries need a person's consent before you track their opens and clicks. In [**Settings** > **Workflows** > **Email tracking consent**](https://app.posthog.com/settings/environment-workflows#workflows-email-tracking-consent), pick:
+Some countries need a person's consent before you track their opens and clicks. In [Workflows](https://app.posthog.com/workflows/settings), go to **Messaging** > **Settings** > **Email tracking consent**, and pick:
 
 | Mode | What it does |
 | --- | --- |

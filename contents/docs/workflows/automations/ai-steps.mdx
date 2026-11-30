@@ -73,7 +73,7 @@ If the task fails, is canceled, or runs out of time, the step fails. The step's 
 
 ### Limits
 
-Each automation can create 100 tasks in a rolling 24 hours, and each project 500. Change the limits in **Settings** > **Workflows** > **AI task limits**, up to 500 per automation and 2,500 per project. Set a limit to zero to pause new tasks. When a limit blocks a task, the step fails with the reason.
+Each automation can create 100 tasks in a rolling 24 hours, and each project 500. Change the limits in [**Messaging** > **Settings** > **AI task limits**](https://app.posthog.com/workflows/settings) in Workflows, up to 500 per automation and 2,500 per project. Set a limit to zero to pause new tasks. When a limit blocks a task, the step fails with the reason.
 
 ## Replay Vision
 
@@ -131,7 +131,7 @@ When there's no answer, the run still continues to the next step. `state` says w
 - The automation is in the project's main environment.
 - The automation's owner can view session recordings. The step scans as the owner.
 
-Each scan uses [Replay Vision credits](/docs/replay-vision/quota-and-limits). Each automation can request 100 scans in a rolling 24 hours, and each project 500. Change the limits in **Settings** > **Workflows** > **Replay Vision scan limits**, up to 500 per automation and 2,500 per project.
+Each scan uses [Replay Vision credits](/docs/replay-vision/quota-and-limits). Each automation can request 100 scans in a rolling 24 hours, and each project 500. Change the limits in [**Messaging** > **Settings** > **Replay Vision scan limits**](https://app.posthog.com/workflows/settings) in Workflows, up to 500 per automation and 2,500 per project.
 
 Three templates start with a Replay Vision step: **Onboarding friction alerts**, **Support tickets with session context**, and **Negative survey feedback with session context**. See [templates](/docs/workflows/automations/templates).
 
