@@ -171,7 +171,7 @@ function LogsPanel(): JSX.Element {
                     </li>
                 ))}
             </ol>
-            <p className="m-0 text-xs text-secondary">Lines per organization in one day, from PostHog usage reports.</p>
+            <p className="m-0 text-xs text-secondary">Lines per organization in one day, from real usage.</p>
         </div>
     )
 }
