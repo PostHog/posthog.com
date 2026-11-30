@@ -3588,23 +3588,23 @@ export const docsMenu = {
                         },
                         {
                             name: 'CI authentication with OIDC',
-                            url: '/docs/api/workload-identity',
+                            url: '/docs/api/oidc',
                             children: [
                                 {
                                     name: 'Overview',
-                                    url: '/docs/api/workload-identity',
+                                    url: '/docs/api/oidc',
                                 },
                                 {
                                     name: 'GitHub Actions',
-                                    url: '/docs/api/workload-identity/github-actions',
+                                    url: '/docs/api/oidc/github-actions',
                                 },
                                 {
                                     name: 'GitLab.com',
-                                    url: '/docs/api/workload-identity/gitlab',
+                                    url: '/docs/api/oidc/gitlab',
                                 },
                                 {
                                     name: 'Depot CI',
-                                    url: '/docs/api/workload-identity/depot',
+                                    url: '/docs/api/oidc/depot',
                                 },
                             ],
                         },

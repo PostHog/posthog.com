@@ -4,7 +4,7 @@ sidebar: Docs
 showTitle: true
 ---
 
-A Depot CI job can trade the OIDC token Depot issues for each job for a short-lived PostHog token. You don't store a personal API key as a secret, and the token only works on one project. The [overview](/docs/api/workload-identity) covers trust policies, requests, and the token exchange for every provider.
+A Depot CI job can trade the OIDC token Depot issues for each job for a short-lived PostHog token. You don't store a personal API key as a secret, and the token only works on one project. The [overview](/docs/api/oidc) covers trust policies, requests, and the token exchange for every provider.
 
 ## What the job needs
 
@@ -17,7 +17,7 @@ PostHog trusts Depot's issuer, `https://identity.depot.dev`.
 
 ## How the job gets a token
 
-hog knows it runs in Depot CI when the job has a `DEPOT_JOB_URL` variable. Depot runners for GitHub Actions don't set it, so their jobs use GitHub's tokens, as described on the [GitHub Actions page](/docs/api/workload-identity/github-actions).
+hog knows it runs in Depot CI when the job has a `DEPOT_JOB_URL` variable. Depot runners for GitHub Actions don't set it, so their jobs use GitHub's tokens, as described on the [GitHub Actions page](/docs/api/oidc/github-actions).
 
 Depot sets the same token request variables in the job that GitHub Actions does, `ACTIONS_ID_TOKEN_REQUEST_URL` and `ACTIONS_ID_TOKEN_REQUEST_TOKEN`. hog uses them to ask for a token whose audience is your PostHog host, then exchanges it at `/oauth/token/`.
 
@@ -77,7 +77,7 @@ To use another claim from the table above, pick it under **One claim of the toke
 
 ## Set up a trusted workload
 
-Only organization admins and owners can add a trusted workload. Anyone else in the project can [ask an admin](/docs/api/workload-identity#asking-an-admin-for-a-trusted-workload) for one.
+Only organization admins and owners can add a trusted workload. Anyone else in the project can [ask an admin](/docs/api/oidc#asking-an-admin-for-a-trusted-workload) for one.
 
 ### In PostHog settings
 
@@ -112,7 +112,7 @@ hog always adds the required preset. Without a value for it, or without a preset
 - List the scopes the job needs in `--scope`, separated by commas, such as `--scope error_tracking:write,query:read`.
 - hog names the policy `<repository> on Depot CI`.
 
-hog then creates a policy request. If you're an admin at a terminal, it opens the approval page and waits. Otherwise it prints the link to send to an admin. `hog ci setup --wait` waits for up to 10 minutes and keeps the request, so you can run it again later. The [overview](/docs/api/workload-identity#ask-with-hog-ci-setup) lists every flag. Before you approve a request, check its Depot organization ID.
+hog then creates a policy request. If you're an admin at a terminal, it opens the approval page and waits. Otherwise it prints the link to send to an admin. `hog ci setup --wait` waits for up to 10 minutes and keeps the request, so you can run it again later. The [overview](/docs/api/oidc#ask-with-hog-ci-setup) lists every flag. Before you approve a request, check its Depot organization ID.
 
 ## Configure the job
 
@@ -171,13 +171,13 @@ Remove `HOG_PERSONAL_API_KEY` from the job. hog uses a personal API key ahead of
 | Problem | Likely cause | What to do |
 | --- | --- | --- |
 | hog can't get an OIDC token | The job doesn't have `id-token: write` | Add the permission to the job. |
-| [`workload_audience_mismatch`](/docs/api/workload-identity#workload_audience_mismatch) | The token's `aud` isn't the PostHog site URL hog sends it to | Set the host in `posthog.json`, or `HOG_HOST`, to the address you open PostHog at. |
-| [`workload_token_invalid`](/docs/api/workload-identity#workload_token_invalid) | The token expired, its signature doesn't verify, or it lacks a claim PostHog needs | Run the job again. hog asks the provider for a fresh token on each exchange. |
-| [`workload_no_matching_policy`](/docs/api/workload-identity#workload_no_matching_policy) | The run doesn't match the policy, for example a pull request, a run started with `depot ci run`, or another branch. A different Depot organization or forge, a renamed repository, or the wrong project ID, also cause it. | The error lists the claims the job sent. Compare them with the policy, or run `hog ci setup` to ask for a policy that matches. |
-| [`workload_policy_request_pending`](/docs/api/workload-identity#workload_policy_request_pending) | An admin hasn't approved the request yet | Send the approval link from the error to an admin. |
-| [`workload_no_usable_scopes`](/docs/api/workload-identity#workload_no_usable_scopes) | The policy only grants scopes a workload can't use | Ask an admin to add scopes the job can use. |
-| [`workload_rate_limited`](/docs/api/workload-identity#workload_rate_limited) | The policy used up its exchanges, or too many exchange attempts came from the runner's IP address | hog retries while the total wait stays within 60 seconds. Otherwise, run the job again later. |
+| [`workload_audience_mismatch`](/docs/api/oidc#workload_audience_mismatch) | The token's `aud` isn't the PostHog site URL hog sends it to | Set the host in `posthog.json`, or `HOG_HOST`, to the address you open PostHog at. |
+| [`workload_token_invalid`](/docs/api/oidc#workload_token_invalid) | The token expired, its signature doesn't verify, or it lacks a claim PostHog needs | Run the job again. hog asks the provider for a fresh token on each exchange. |
+| [`workload_no_matching_policy`](/docs/api/oidc#workload_no_matching_policy) | The run doesn't match the policy, for example a pull request, a run started with `depot ci run`, or another branch. A different Depot organization or forge, a renamed repository, or the wrong project ID, also cause it. | The error lists the claims the job sent. Compare them with the policy, or run `hog ci setup` to ask for a policy that matches. |
+| [`workload_policy_request_pending`](/docs/api/oidc#workload_policy_request_pending) | An admin hasn't approved the request yet | Send the approval link from the error to an admin. |
+| [`workload_no_usable_scopes`](/docs/api/oidc#workload_no_usable_scopes) | The policy only grants scopes a workload can't use | Ask an admin to add scopes the job can use. |
+| [`workload_rate_limited`](/docs/api/oidc#workload_rate_limited) | The policy used up its exchanges, or too many exchange attempts came from the runner's IP address | hog retries while the total wait stays within 60 seconds. Otherwise, run the job again later. |
 | `workload_host_not_allowed` from hog | `posthog.json` names a host that isn't PostHog Cloud, and the job doesn't set `HOG_HOST` | Set `HOG_HOST` in the job to the host the error names. |
 | A call fails with `403` | The policy doesn't grant the scope the call needs | The `WWW-Authenticate` header names the scope. Ask an admin to add it. |
 
-See [errors](/docs/api/workload-identity#errors) in the overview for every error code.
+See [errors](/docs/api/oidc#errors) in the overview for every error code.
