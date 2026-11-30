@@ -3,7 +3,7 @@ title: Building a tracking cookies consent banner in React
 sidebar: Docs
 showTitle: true
 featuredTutorial: false
-date: 2026-11-27
+date: 2026-11-30
 author:
   - ian-vanagas
   - robbie-coomber
