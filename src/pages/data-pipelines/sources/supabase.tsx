@@ -96,8 +96,8 @@ const productUses: SourceProductUse[] = [
         Icon: IconToggle,
         iconColor: 'text-green',
         description:
-            "Roll out a feature to accounts on a specific plan in your database. You don't need to copy the plan into person properties.",
-        prompt: 'Build a cohort of PostHog persons whose account in my Supabase [accounts] table has [plan = pro], matched by [email / user ID]. Then create a feature flag called [flag-key] that rolls out to [100]% of that cohort.',
+            'Roll out a feature to accounts on a specific plan. Map the plan column to a person property, and each sync keeps it current.',
+        prompt: 'Map the [plan] column in my Supabase [accounts] table to a person property with warehouse properties, using [user ID] as the distinct ID column. Then create a feature flag called [flag-key] that rolls out to [100]% of persons where [plan] is [pro].',
     },
     {
         product: 'Surveys',

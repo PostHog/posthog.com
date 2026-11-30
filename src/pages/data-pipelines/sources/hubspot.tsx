@@ -57,8 +57,8 @@ const questionGroups: SourceQuestionGroup[] = [
             {
                 Icon: IconCursorClick,
                 iconColor: 'text-purple',
-                question: 'Which pages do leads visit before they book a demo?',
-                answer: 'Join HubSpot meetings to PostHog pageviews for the same contacts. See which pages prospects read in the days before they booked.',
+                question: 'Which pages do leads visit before a deal opens?',
+                answer: 'Join HubSpot contacts to their deals and to PostHog pageviews. See which pages prospects read in the days before each deal opened.',
             },
         ],
     },
@@ -120,8 +120,8 @@ const productUses: SourceProductUse[] = [
         Icon: IconBell,
         iconColor: 'text-blue',
         description:
-            'Get an alert when a company in an open deal stops using your product. Set another for when a lead nobody has contacted becomes very active.',
-        prompt: 'Build a trends insight of weekly active users at companies with an open HubSpot deal, matched by [email domain], over the last [8] weeks. Then set an alert that notifies [me / #channel] when that number drops below [threshold, e.g. 20% under its 8-week average].',
+            'Get an alert when a company in an open deal stops using your product. PostHog checks each company on its own.',
+        prompt: 'Write a SQL insight with one row per company that has an open HubSpot deal, matched by [email domain]. Show the company name and its active users this week divided by its weekly average over the last [8] weeks. Then set an alert on the ratio column in "any row" mode that notifies [me / #channel] when any company drops below [0.5].',
     },
 ]
 
