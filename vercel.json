@@ -7,6 +7,15 @@
     },
     "headers": [
         {
+            "source": "/docs/libraries/:sdk/:page(\\d+\\.x\\.x):ext(\\.md)?",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex"
+                }
+            ]
+        },
+        {
             "source": "/docs/:path*",
             "headers": [
                 {
@@ -61,6 +70,19 @@
             ]
         },
         {
+            "source": "/auth.md",
+            "headers": [
+                {
+                    "key": "Content-Type",
+                    "value": "text/markdown; charset=utf-8"
+                },
+                {
+                    "key": "Access-Control-Allow-Origin",
+                    "value": "*"
+                }
+            ]
+        },
+        {
             "source": "/.well-known/oauth/:app/client-metadata.json",
             "headers": [
                 {
@@ -70,6 +92,15 @@
                 {
                     "key": "Cache-Control",
                     "value": "public, max-age=3600"
+                }
+            ]
+        },
+        {
+            "source": "/.well-known/mcp-registry-auth",
+            "headers": [
+                {
+                    "key": "Content-Type",
+                    "value": "text/plain; charset=utf-8"
                 }
             ]
         },
@@ -151,6 +182,446 @@
         }
     ],
     "redirects": [
+        {
+            "source": "/vibe-check",
+            "destination": "/sales",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/capture-v1:ext(\\.md)?",
+            "destination": "/docs/libraries:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/node/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/node:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/python/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/python:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/go/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/go:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/rust/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/rust:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/ios/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/ios:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/ios/usage:ext(\\.md)?",
+            "destination": "/docs/libraries/ios:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/ios/configuration:ext(\\.md)?",
+            "destination": "/docs/libraries/ios:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/android/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/android:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/flutter/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/flutter:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-node:ext(\\.md)?",
+            "destination": "/docs/libraries/node:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-node/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/node:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-node-:version([^/]+?):ext(\\.md)?",
+            "destination": "/docs/libraries/node:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-node-:version/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/node:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-python:ext(\\.md)?",
+            "destination": "/docs/libraries/python:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-python/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/python:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-python-:version([^/]+?):ext(\\.md)?",
+            "destination": "/docs/libraries/python:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-python-:version/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/python:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-go:ext(\\.md)?",
+            "destination": "/docs/libraries/go:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-go/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/go:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-go-:version([^/]+?):ext(\\.md)?",
+            "destination": "/docs/libraries/go:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-go-:version/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/go:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-rust:ext(\\.md)?",
+            "destination": "/docs/libraries/rust:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-rust/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/rust:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-rust-:version([^/]+?):ext(\\.md)?",
+            "destination": "/docs/libraries/rust:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-rust-:version/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/rust:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/js/reference:ext(\\.md)?",
+            "destination": "/docs/references/posthog-js:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/react-native/reference:ext(\\.md)?",
+            "destination": "/docs/references/posthog-react-native:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/ios/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/ios:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/android/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/android:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/flutter/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/flutter:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-ios:ext(\\.md)?",
+            "destination": "/docs/libraries/ios:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-ios/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/ios:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-ios-:version([^/]+?):ext(\\.md)?",
+            "destination": "/docs/libraries/ios:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-ios-:version/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/ios:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-android:ext(\\.md)?",
+            "destination": "/docs/libraries/android:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-android/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/android:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-android-:version([^/]+?):ext(\\.md)?",
+            "destination": "/docs/libraries/android:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-android-:version/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/android:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-flutter:ext(\\.md)?",
+            "destination": "/docs/libraries/flutter:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-flutter/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/flutter:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-flutter-:version([^/]+?):ext(\\.md)?",
+            "destination": "/docs/libraries/flutter:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-flutter-:version/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/flutter:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/:sdk(node|python|go|rust|ios|android|flutter)/:major(\\d+):ext(\\.md)?",
+            "destination": "/docs/libraries/:sdk/:major.x.x:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/learn/ai-observability/pocket-guide/prompts-and-offline-evaluations",
+            "destination": "/learn/ai-observability/pocket-guide/offline-evaluations",
+            "permanent": true
+        },
+        {
+            "source": "/learn/ai-observability/pocket-guide/prompts-and-offline-evaluations.md",
+            "destination": "/learn/ai-observability/pocket-guide/offline-evaluations.md",
+            "permanent": true
+        },
+        {
+            "source": "/learn/ai-observability/live-playground",
+            "destination": "/learn/ai-observability/live-playground/twig",
+            "statusCode": 301
+        },
+        {
+            "source": "/pocket-guides/ai-observability/prompts-and-offline-evaluations",
+            "destination": "/learn/ai-observability/pocket-guide/offline-evaluations",
+            "permanent": true
+        },
+        {
+            "source": "/pocket-guides/ai-observability/prompts-and-offline-evaluations.md",
+            "destination": "/learn/ai-observability/pocket-guide/offline-evaluations.md",
+            "permanent": true
+        },
+        {
+            "source": "/docs/ai-observability/learn/prompts-and-offline-evaluations",
+            "destination": "/learn/ai-observability/pocket-guide/offline-evaluations",
+            "permanent": true
+        },
+        {
+            "source": "/docs/ai-observability/learn/prompts-and-offline-evaluations.md",
+            "destination": "/learn/ai-observability/pocket-guide/offline-evaluations.md",
+            "permanent": true
+        },
+        {
+            "source": "/learn/ai-observability/pocket-guide/101",
+            "destination": "/learn/ai-observability/pocket-guide/traces-and-conversations",
+            "permanent": true
+        },
+        {
+            "source": "/learn/ai-observability/pocket-guide/101.md",
+            "destination": "/learn/ai-observability/pocket-guide/traces-and-conversations.md",
+            "permanent": true
+        },
+        {
+            "source": "/pocket-guides/ai-observability/101",
+            "destination": "/learn/ai-observability/pocket-guide/traces-and-conversations",
+            "permanent": true
+        },
+        {
+            "source": "/pocket-guides/ai-observability/101.md",
+            "destination": "/learn/ai-observability/pocket-guide/traces-and-conversations.md",
+            "permanent": true
+        },
+        {
+            "source": "/docs/ai-observability/learn/101",
+            "destination": "/learn/ai-observability/pocket-guide/traces-and-conversations",
+            "permanent": true
+        },
+        {
+            "source": "/docs/ai-observability/learn/101.md",
+            "destination": "/learn/ai-observability/pocket-guide/traces-and-conversations.md",
+            "permanent": true
+        },
+        {
+            "source": "/learn/ai-observability/pocket-guide/unexplained-answers",
+            "destination": "/learn/ai-observability/pocket-guide/traces-and-conversations",
+            "permanent": true
+        },
+        {
+            "source": "/learn/ai-observability/pocket-guide/unexplained-answers.md",
+            "destination": "/learn/ai-observability/pocket-guide/traces-and-conversations.md",
+            "permanent": true
+        },
+        {
+            "source": "/pocket-guides/ai-observability/unexplained-answers",
+            "destination": "/learn/ai-observability/pocket-guide/traces-and-conversations",
+            "permanent": true
+        },
+        {
+            "source": "/pocket-guides/ai-observability/unexplained-answers.md",
+            "destination": "/learn/ai-observability/pocket-guide/traces-and-conversations.md",
+            "permanent": true
+        },
+        {
+            "source": "/docs/ai-observability/learn/unexplained-answers",
+            "destination": "/learn/ai-observability/pocket-guide/traces-and-conversations",
+            "permanent": true
+        },
+        {
+            "source": "/docs/ai-observability/learn/unexplained-answers.md",
+            "destination": "/learn/ai-observability/pocket-guide/traces-and-conversations.md",
+            "permanent": true
+        },
+        {
+            "source": "/learn/ai-observability/pocket-guide/quality-output",
+            "destination": "/learn/ai-observability/pocket-guide/online-evaluations",
+            "permanent": true
+        },
+        {
+            "source": "/learn/ai-observability/pocket-guide/quality-output.md",
+            "destination": "/learn/ai-observability/pocket-guide/online-evaluations.md",
+            "permanent": true
+        },
+        {
+            "source": "/pocket-guides/ai-observability/quality-output",
+            "destination": "/learn/ai-observability/pocket-guide/online-evaluations",
+            "permanent": true
+        },
+        {
+            "source": "/pocket-guides/ai-observability/quality-output.md",
+            "destination": "/learn/ai-observability/pocket-guide/online-evaluations.md",
+            "permanent": true
+        },
+        {
+            "source": "/docs/ai-observability/learn/quality-output",
+            "destination": "/learn/ai-observability/pocket-guide/online-evaluations",
+            "permanent": true
+        },
+        {
+            "source": "/docs/ai-observability/learn/quality-output.md",
+            "destination": "/learn/ai-observability/pocket-guide/online-evaluations.md",
+            "permanent": true
+        },
+        {
+            "source": "/learn/ai-observability/pocket-guide/invented-functions",
+            "destination": "/learn/ai-observability/pocket-guide/online-evaluations",
+            "permanent": true
+        },
+        {
+            "source": "/learn/ai-observability/pocket-guide/invented-functions.md",
+            "destination": "/learn/ai-observability/pocket-guide/online-evaluations.md",
+            "permanent": true
+        },
+        {
+            "source": "/pocket-guides/ai-observability/invented-functions",
+            "destination": "/learn/ai-observability/pocket-guide/online-evaluations",
+            "permanent": true
+        },
+        {
+            "source": "/pocket-guides/ai-observability/invented-functions.md",
+            "destination": "/learn/ai-observability/pocket-guide/online-evaluations.md",
+            "permanent": true
+        },
+        {
+            "source": "/docs/ai-observability/learn/invented-functions",
+            "destination": "/learn/ai-observability/pocket-guide/online-evaluations",
+            "permanent": true
+        },
+        {
+            "source": "/docs/ai-observability/learn/invented-functions.md",
+            "destination": "/learn/ai-observability/pocket-guide/online-evaluations.md",
+            "permanent": true
+        },
+        {
+            "source": "/learn/ai-observability/pocket-guide/throw-away-answers",
+            "destination": "/learn/ai-observability/pocket-guide/product-outcomes",
+            "permanent": true
+        },
+        {
+            "source": "/learn/ai-observability/pocket-guide/throw-away-answers.md",
+            "destination": "/learn/ai-observability/pocket-guide/product-outcomes.md",
+            "permanent": true
+        },
+        {
+            "source": "/pocket-guides/ai-observability/throw-away-answers",
+            "destination": "/learn/ai-observability/pocket-guide/product-outcomes",
+            "permanent": true
+        },
+        {
+            "source": "/pocket-guides/ai-observability/throw-away-answers.md",
+            "destination": "/learn/ai-observability/pocket-guide/product-outcomes.md",
+            "permanent": true
+        },
+        {
+            "source": "/docs/ai-observability/learn/throw-away-answers",
+            "destination": "/learn/ai-observability/pocket-guide/product-outcomes",
+            "permanent": true
+        },
+        {
+            "source": "/docs/ai-observability/learn/throw-away-answers.md",
+            "destination": "/learn/ai-observability/pocket-guide/product-outcomes.md",
+            "permanent": true
+        },
+        {
+            "source": "/learn/ai-observability/pocket-guide/ai-cost",
+            "destination": "/learn/ai-observability/pocket-guide/cost-and-performance",
+            "permanent": true
+        },
+        {
+            "source": "/learn/ai-observability/pocket-guide/ai-cost.md",
+            "destination": "/learn/ai-observability/pocket-guide/cost-and-performance.md",
+            "permanent": true
+        },
+        {
+            "source": "/pocket-guides/ai-observability/ai-cost",
+            "destination": "/learn/ai-observability/pocket-guide/cost-and-performance",
+            "permanent": true
+        },
+        {
+            "source": "/pocket-guides/ai-observability/ai-cost.md",
+            "destination": "/learn/ai-observability/pocket-guide/cost-and-performance.md",
+            "permanent": true
+        },
+        {
+            "source": "/docs/ai-observability/learn/ai-cost",
+            "destination": "/learn/ai-observability/pocket-guide/cost-and-performance",
+            "permanent": true
+        },
+        {
+            "source": "/docs/ai-observability/learn/ai-cost.md",
+            "destination": "/learn/ai-observability/pocket-guide/cost-and-performance.md",
+            "permanent": true
+        },
         {
             "source": "/field-guide/foreword",
             "destination": "/field-guide#about",
@@ -372,12 +843,20 @@
             "destination": "/compare/posthog-vs-fullstory"
         },
         {
+            "source": "/blog/posthog-vs-ga4",
+            "destination": "/compare/posthog-vs-ga4"
+        },
+        {
             "source": "/blog/posthog-vs-sentry",
             "destination": "/compare/posthog-vs-sentry"
         },
         {
             "source": "/blog/best-sentry-alternatives",
             "destination": "/compare/best-sentry-alternatives"
+        },
+        {
+            "source": "/blog/posthog-alternatives",
+            "destination": "/compare/best-posthog-alternatives"
         },
         {
             "source": "/blog/posthog-vs-growthbook",
@@ -436,6 +915,14 @@
             "destination": "/compare/best-amplitude-alternatives"
         },
         {
+            "source": "/blog/posthog-vs-amplitude",
+            "destination": "/compare/posthog-vs-amplitude"
+        },
+        {
+            "source": "/blog/posthog-vs-mixpanel",
+            "destination": "/compare/posthog-vs-mixpanel"
+        },
+        {
             "source": "/blog/best-braintrust-alternatives",
             "destination": "/compare/best-braintrust-alternatives"
         },
@@ -454,6 +941,10 @@
         {
             "source": "/blog/best-fathom-alternatives",
             "destination": "/compare/best-fathom-alternatives"
+        },
+        {
+            "source": "/blog/best-feature-flag-software-for-developers",
+            "destination": "/compare/best-feature-flag-tools-for-developers"
         },
         {
             "source": "/blog/best-flagsmith-alternatives",
@@ -512,6 +1003,10 @@
             "destination": "/compare/best-mouseflow-alternatives"
         },
         {
+            "source": "/blog/best-open-source-llm-observability-tools",
+            "destination": "/compare/best-open-source-llm-observability-tools"
+        },
+        {
             "source": "/blog/best-optimizely-alternatives",
             "destination": "/compare/best-optimizely-alternatives"
         },
@@ -561,7 +1056,11 @@
         },
         {
             "source": "/blog/ga4-alternatives",
-            "destination": "/compare/ga4-alternatives"
+            "destination": "/compare/best-ga4-alternatives"
+        },
+        {
+            "source": "/compare/ga4-alternatives",
+            "destination": "/compare/best-ga4-alternatives"
         },
         {
             "source": "/blog/hotjar-for-mobile-ios-android-react-native-flutter",
@@ -612,8 +1111,20 @@
             "destination": "/compare/best-mcp-servers-for-startups"
         },
         {
+            "source": "/blog/best-mobile-app-analytics-tools",
+            "destination": "/compare/best-mobile-app-analytics-tools"
+        },
+        {
             "source": "/blog/best-mobile-app-ab-testing-tools",
             "destination": "/compare/best-mobile-app-ab-testing-tools"
+        },
+        {
+            "source": "/blog/best-open-source-session-replay-tools",
+            "destination": "/compare/best-open-source-session-replay-tools"
+        },
+        {
+            "source": "/blog/best-open-source-ab-testing-tools",
+            "destination": "/compare/best-open-source-ab-testing-tools"
         },
         {
             "source": "/blog/best-mobile-app-session-replay-tools",
@@ -679,6 +1190,11 @@
         {
             "source": "/docs/posthog-desktop/ai-generated-content:ext(\\.md)?",
             "destination": "/docs/self-driving:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/session-replay/session-summaries:ext(\\.md)?",
+            "destination": "/docs/replay-vision:ext?",
             "statusCode": 301
         },
         {
@@ -864,6 +1380,11 @@
         {
             "source": "/docs/ai-observability/manual-capture:ext(\\.md)?",
             "destination": "/docs/ai-observability/installation/manual-capture:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/ai-engineering/wizard-signup:ext(\\.md)?",
+            "destination": "/docs/ai-engineering/ai-wizard",
             "statusCode": 301
         },
         {
@@ -1066,11 +1587,6 @@
             "statusCode": 301
         },
         {
-            "source": "/mcp-analytics",
-            "destination": "/docs/mcp-analytics",
-            "statusCode": 301
-        },
-        {
             "source": "/docs/data-warehouse/run-sql-mcp:ext(\\.md)?",
             "destination": "/docs/data-warehouse/surfaces/mcp:ext?",
             "statusCode": 301
@@ -1087,6 +1603,26 @@
         {
             "source": "/code",
             "destination": "/desktop"
+        },
+        {
+            "source": "/inbox",
+            "destination": "/self-driving"
+        },
+        {
+            "source": "/teams/product-analytics",
+            "destination": "/teams/analytics"
+        },
+        {
+            "source": "/teams/product-analytics/:path*",
+            "destination": "/teams/analytics/:path*"
+        },
+        {
+            "source": "/teams/web-analytics",
+            "destination": "/teams/analytics"
+        },
+        {
+            "source": "/teams/web-analytics/:path*",
+            "destination": "/teams/analytics/:path*"
         },
         {
             "source": "/teams/logs",
@@ -1190,8 +1726,33 @@
             "statusCode": 301
         },
         {
+            "source": "/handbook/marketing/how-we-position-and-sell/workflows:ext(\\.md)?",
+            "destination": "/handbook/growth/sales/workflows-positioning:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/growth/sales/inbound-sales:ext(\\.md)?",
+            "destination": "/handbook/growth/sales/new-sales:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/marketing/social-media:ext(\\.md)?",
+            "destination": "/handbook/content/social-media:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/handbook/marketing/how-we-position-and-sell",
             "destination": "/handbook/marketing/positioning",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/marketing/how-we-position-and-sell/error-tracking",
+            "destination": "/handbook/growth/sales/observability-positioning",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/marketing/how-we-position-and-sell/logs",
+            "destination": "/handbook/growth/sales/observability-positioning",
             "statusCode": 301
         },
         {
@@ -1521,6 +2082,41 @@
             "destination": "/manual/:path*"
         },
         {
+            "source": "/docs/integrate/:side(client|server)/node:ext(\\.md)?",
+            "destination": "/docs/libraries/node:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/integrate/:side(client|server)/python:ext(\\.md)?",
+            "destination": "/docs/libraries/python:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/integrate/:side(client|server)/go:ext(\\.md)?",
+            "destination": "/docs/libraries/go:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/integrate/:side(client|server)/rust:ext(\\.md)?",
+            "destination": "/docs/libraries/rust:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/integrate/:side(client|server)/ios:ext(\\.md)?",
+            "destination": "/docs/libraries/ios:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/integrate/:side(client|server)/android:ext(\\.md)?",
+            "destination": "/docs/libraries/android:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/integrate/:side(client|server)/flutter:ext(\\.md)?",
+            "destination": "/docs/libraries/flutter:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/docs/integrate/(client|server)/:path*",
             "destination": "/docs/integrate/:path*"
         },
@@ -1719,6 +2315,11 @@
         {
             "source": "/handbook/company/structure",
             "destination": "/handbook/people/team-structure/why-small-teams"
+        },
+        {
+            "source": "/handbook/company/fuzzy-ownership:ext(\\.md)?",
+            "destination": "/handbook/company/ownership:ext?",
+            "permanent": true
         },
         {
             "source": "/handbook/people/team",
@@ -2065,6 +2666,10 @@
             "destination": "/handbook/engineering/production-access"
         },
         {
+            "source": "/handbook/engineering/databases/async-migrations",
+            "destination": "/handbook/engineering/databases/schema-changes"
+        },
+        {
             "source": "/handbook/engineering/databases/event-ingestion",
             "destination": "/docs/how-posthog-works/ingestion-pipeline"
         },
@@ -2379,7 +2984,7 @@
         },
         {
             "source": "/tutorials/free-hotjar-alternative",
-            "destination": "/blog/best-open-source-session-replay-tools"
+            "destination": "/compare/best-open-source-session-replay-tools"
         },
         {
             "source": "/docs/plugins/build/reference:ext(\\.md)?",
@@ -2735,7 +3340,7 @@
         },
         {
             "source": "/docs/self-host/configure/async-migrations:ext(\\.md)?",
-            "destination": "/docs/runbook/async-migrations:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/tutorials/spa",
@@ -2743,19 +3348,19 @@
         },
         {
             "source": "/docs/self-host/configure/async-migrations/0001-events-sample-by:ext(\\.md)?",
-            "destination": "/docs/runbook/async-migrations/0001-events-sample-by:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/self-host/configure/async-migrations/0002-events-sample-by:ext(\\.md)?",
-            "destination": "/docs/runbook/async-migrations/0002-events-sample-by:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/self-host/configure/async-migrations/0003-fill-person-distinct-id2:ext(\\.md)?",
-            "destination": "/docs/runbook/async-migrations/0003-fill-person-distinct-id2:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/self-host/configure/async-migrations/overview:ext(\\.md)?",
-            "destination": "/docs/runbook/async-migrations:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/self-host/disaster-recovery:ext(\\.md)?",
@@ -3212,6 +3817,11 @@
         {
             "source": "/docs/integrate/user-properties:ext(\\.md)?",
             "destination": "/docs/product-analytics/user-properties:ext?"
+        },
+        {
+            "source": "/docs/data/properties:ext(\\.md)?",
+            "destination": "/docs/data/events:ext?",
+            "statusCode": 301
         },
         {
             "source": "/docs/data/user-properties:ext(\\.md)?",
@@ -4473,6 +5083,14 @@
             "destination": "/templates/in-app-feedback-survey"
         },
         {
+            "source": "/apps/notification-bar",
+            "destination": "/docs/js-snippets/notification-bar"
+        },
+        {
+            "source": "/apps/pineapple-mode",
+            "destination": "/docs/js-snippets/pineapple-mode"
+        },
+        {
             "source": "/apps/user-interviewer",
             "destination": "/templates/user-interview"
         },
@@ -4559,6 +5177,10 @@
         {
             "source": "/docs/billing/annual-plans:ext(\\.md)?",
             "destination": "/docs/billing/pre-paid-plans:ext?"
+        },
+        {
+            "source": "/docs/billing/limits:ext(\\.md)?",
+            "destination": "/docs/billing/limits-alerts:ext?"
         },
         {
             "source": "/legal",
@@ -5250,19 +5872,19 @@
         },
         {
             "source": "/docs/runbook/async-migrations:ext(\\.md)?",
-            "destination": "/docs/self-host:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/runbook/async-migrations/0001-events-sample-by:ext(\\.md)?",
-            "destination": "/docs/self-host:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/runbook/async-migrations/0002-events-sample-by:ext(\\.md)?",
-            "destination": "/docs/self-host:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/runbook/async-migrations/0003-fill-person-distinct-id2:ext(\\.md)?",
-            "destination": "/docs/self-host:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/runbook/services/clickhouse:ext(\\.md)?",
@@ -5574,7 +6196,7 @@
         },
         {
             "source": "/handbook/small-teams/product-analytics",
-            "destination": "/teams/product-analytics"
+            "destination": "/teams/analytics"
         },
         {
             "source": "/handbook/small-teams/replay",
@@ -5614,7 +6236,7 @@
         },
         {
             "source": "/teams/data-warehouse",
-            "destination": "/teams/managed-warehouse"
+            "destination": "/teams/warehouse"
         },
         {
             "source": "/handbook/small-teams/infrastructure",
@@ -5626,7 +6248,7 @@
         },
         {
             "source": "/handbook/small-teams/web-analytics",
-            "destination": "/teams/web-analytics"
+            "destination": "/teams/analytics"
         },
         {
             "source": "/handbook/small-teams/people-ops",
@@ -5952,7 +6574,7 @@
         },
         {
             "source": "/teams/customer-analytics",
-            "destination": "/teams/web-analytics"
+            "destination": "/teams/analytics"
         },
         {
             "source": "/apps",
@@ -6349,7 +6971,15 @@
         },
         {
             "source": "/manual/correlation",
-            "destination": "/docs/product-analytics/correlation"
+            "destination": "/docs/product-analytics/funnels"
+        },
+        {
+            "source": "/docs/product-analytics/correlation:ext(\\.md)?",
+            "destination": "/docs/product-analytics/funnels:ext?"
+        },
+        {
+            "source": "/correlation-analysis",
+            "destination": "/product-analytics"
         },
         {
             "source": "/manual/experimentation",
@@ -6425,19 +7055,39 @@
         },
         {
             "source": "/docs/ai-engineering/langfuse-posthog:ext(\\.md)?",
-            "destination": "/docs/ai-observability/integrations/langfuse-posthog:ext?"
+            "destination": "/compare/posthog-vs-langfuse"
         },
         {
             "source": "/docs/ai-engineering/helicone-posthog:ext(\\.md)?",
-            "destination": "/docs/ai-observability/integrations/helicone-posthog:ext?"
+            "destination": "/docs/ai-observability/installation/helicone:ext?"
         },
         {
             "source": "/docs/ai-engineering/keywords-ai-posthog:ext(\\.md)?",
-            "destination": "/docs/ai-observability/integrations/keywords-ai-posthog:ext?"
+            "destination": "/docs/ai-observability/start-here:ext?"
         },
         {
             "source": "/docs/ai-engineering/traceloop-posthog:ext(\\.md)?",
-            "destination": "/docs/ai-observability/integrations/traceloop-posthog:ext?"
+            "destination": "/docs/ai-observability/installation/opentelemetry:ext?"
+        },
+        {
+            "source": "/docs/ai-observability/integrations:ext(\\.md)?",
+            "destination": "/docs/ai-observability/start-here:ext?"
+        },
+        {
+            "source": "/docs/ai-observability/integrations/langfuse-posthog:ext(\\.md)?",
+            "destination": "/compare/posthog-vs-langfuse"
+        },
+        {
+            "source": "/docs/ai-observability/integrations/helicone-posthog:ext(\\.md)?",
+            "destination": "/docs/ai-observability/installation/helicone:ext?"
+        },
+        {
+            "source": "/docs/ai-observability/integrations/keywords-ai-posthog:ext(\\.md)?",
+            "destination": "/docs/ai-observability/start-here:ext?"
+        },
+        {
+            "source": "/docs/ai-observability/integrations/traceloop-posthog:ext(\\.md)?",
+            "destination": "/docs/ai-observability/installation/opentelemetry:ext?"
         },
         {
             "source": "/docs/llm-analytics/manual-capture:ext(\\.md)?",
@@ -6552,12 +7202,12 @@
             "destination": "/docs/libraries/js/usage:ext?"
         },
         {
-            "source": "/handbook/engineering/on-call-rotation",
-            "destination": "/handbook/engineering/operations/on-call-rotation"
+            "source": "/handbook/engineering/on-call-rotation:ext(\\.md)?",
+            "destination": "/handbook/engineering/operations/on-call-rotation:ext?"
         },
         {
-            "source": "/handbook/engineering/incidents",
-            "destination": "/handbook/engineering/operations/incidents"
+            "source": "/handbook/engineering/incidents:ext(\\.md)?",
+            "destination": "/handbook/engineering/operations/incidents:ext?"
         },
         {
             "source": "/handbook/engineering/support-hero",
@@ -6602,6 +7252,46 @@
         {
             "source": "/handbook/cs-and-onboarding/:path*",
             "destination": "/handbook/customer-success/:path*",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/onboarding/onboarding-team:ext(\\.md)?",
+            "destination": "/handbook/scaled-customer-success/scaled-customer-success-team:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/onboarding/onboarding-tracking:ext(\\.md)?",
+            "destination": "/handbook/scaled-customer-success/operations-and-processes:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/onboarding/onboarding-data:ext(\\.md)?",
+            "destination": "/handbook/scaled-customer-success/data:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/onboarding/onboarding-conversations-playbook:ext(\\.md)?",
+            "destination": "/handbook/scaled-customer-success/conversations-playbook:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/onboarding/onboarding-skills:ext(\\.md)?",
+            "destination": "/handbook/scaled-customer-success/skills:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/onboarding/onboarding-program:ext(\\.md)?",
+            "destination": "/handbook/scaled-customer-success/onboarding-program:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/onboarding/sales-handover:ext(\\.md)?",
+            "destination": "/handbook/scaled-customer-success/sales-handover:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/onboarding/new-hire-onboarding:ext(\\.md)?",
+            "destination": "/handbook/scaled-customer-success/new-hire-onboarding:ext?",
             "statusCode": 301
         },
         {
@@ -6667,10 +7357,6 @@
         {
             "source": "/professional-services",
             "destination": "/services"
-        },
-        {
-            "source": "/posthug",
-            "destination": "/"
         },
         {
             "source": "/docs/session-replay/start-here:ext(\\.md)?",
@@ -7039,6 +7725,11 @@
             "statusCode": 301
         },
         {
+            "source": "/product-analytics-explorer/:path*",
+            "destination": "/product-analytics",
+            "statusCode": 301
+        },
+        {
             "source": "/about-us",
             "destination": "/about",
             "statusCode": 301
@@ -7066,11 +7757,27 @@
         },
         {
             "source": "/teams/data-stack",
-            "destination": "/teams/managed-warehouse"
+            "destination": "/teams/warehouse"
         },
         {
             "source": "/teams/data-stack/:path*",
-            "destination": "/teams/managed-warehouse/:path*"
+            "destination": "/teams/warehouse/:path*"
+        },
+        {
+            "source": "/teams/onboarding",
+            "destination": "/teams/scaled-customer-success"
+        },
+        {
+            "source": "/teams/onboarding/:path*",
+            "destination": "/teams/scaled-customer-success/:path*"
+        },
+        {
+            "source": "/teams/managed-warehouse",
+            "destination": "/teams/warehouse"
+        },
+        {
+            "source": "/teams/managed-warehouse/:path*",
+            "destination": "/teams/warehouse/:path*"
         },
         {
             "source": "/teams/signals/:path*",
@@ -7174,6 +7881,46 @@
         {
             "source": "/docs/business-knowledge/start:ext(\\.md)?",
             "destination": "/docs/business-knowledge/start-here:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/ai-evals/taggers",
+            "destination": "/docs/ai-evals#categories",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/ai-evals/taggers.md",
+            "destination": "/docs/ai-evals.md#categories",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/taggers:ext(\\.md)?",
+            "destination": "/docs/api/evaluations:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/ai-observability/user-feedback/use-thumb-survey",
+            "destination": "/docs/ai-observability/collect-user-feedback#react-use-the-usethumbsurvey-hook",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/ai-observability/user-feedback/use-thumb-survey.md",
+            "destination": "/docs/ai-observability/collect-user-feedback.md",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/ai-observability/user-feedback/manual-event-capture",
+            "destination": "/docs/ai-observability/collect-user-feedback#capture-feedback-events-manually",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/ai-observability/user-feedback/manual-event-capture.md",
+            "destination": "/docs/ai-observability/collect-user-feedback.md",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/ai-observability/playground:ext(\\.md)?",
+            "destination": "/docs/experiments/playground:ext?",
             "statusCode": 301
         }
     ]

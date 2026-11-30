@@ -7,10 +7,19 @@ import {
     IconPiggyBank,
     IconPresent,
     IconTerminal,
+    IconVideoCamera,
 } from '@posthog/icons'
+import { Check } from 'lucide-react'
 import { TreeMenu } from 'components/TreeMenu'
-import { learnChapterPath, learnChapterSlug, sectionPages, useBookPages } from 'components/Learn/PocketGuides/bookModel'
-import { pocketGuideUrl, volumeById } from '../../../constants/pocketGuides'
+import {
+    learnChapterPath,
+    learnChapterSlug,
+    normalizeUrl,
+    sectionPages,
+    useBookPages,
+} from 'components/Learn/PocketGuides/bookModel'
+import { useMarkChapterReadOnMove, useReadChapterSlugs } from 'components/Learn/PocketGuides/chapterProgress'
+import { isSelfDrivingPage, pocketGuideUrl, volumeById } from '../../../constants/pocketGuides'
 import type { LearnHubPage } from '../../../constants/pocketGuides'
 import usePlatformList from 'hooks/docs/usePlatformList'
 import usePostHog from 'hooks/usePostHog'
@@ -20,6 +29,7 @@ import ProductNav from './ProductNav'
 import type { ProductNavItem } from './types'
 
 const HUB_PAGES: Record<LearnHubPage, { name: string; icon: React.ReactNode }> = {
+    videos: { name: 'Videos', icon: <IconVideoCamera className="size-4" /> },
     'agent-prompts-and-mcp': { name: 'Agent prompts and MCP', icon: <IconTerminal className="size-4" /> },
     'live-playground': { name: 'Live playground', icon: <IconCursorClick className="size-4" /> },
 }
@@ -107,6 +117,8 @@ const LearnNav = ({
 }) => {
     const pages = sectionPages(useBookPages(volumeId), section)
     const posthog = usePostHog()
+    const markChapterReadOnMove = useMarkChapterReadOnMove()
+    const readChapterSlugs = useReadChapterSlugs(volumeId)
     const volume = volumeById(volumeId)
     const guideBasePath = volume ? pocketGuideUrl(volume) : basePath
     // Chapters are numbered as in the guide ("1. Events and properties"); the introduction is not.
@@ -119,8 +131,20 @@ const LearnNav = ({
         url: learnChapterPath(guideBasePath, page),
         // Full titles are questions, often longer than the sidebar is wide.
         wrap: fullTitles,
+        marker:
+            page.page && !page.isFrontMatter ? (
+                readChapterSlugs.has(learnChapterSlug(page)) ? (
+                    <>
+                        <Check className="size-full text-green" strokeWidth={2.5} aria-hidden="true" />
+                        <span className="sr-only">Read: </span>
+                    </>
+                ) : null
+            ) : undefined,
     }))
     const hub = volume?.learnHub
+    const isSelfDriving = (index: number) => isSelfDrivingPage(volumeId, pages[index])
+    // Only the Self-driving introduction is numbered, so the scout pages come through unnumbered.
+    const scoutChapters = chapters.filter((_, index) => isSelfDriving(index))
     const items = hub
         ? [
               { name: 'Overview', url: basePath, icon: <IconEye className="size-4" /> },
@@ -128,7 +152,12 @@ const LearnNav = ({
                   name: 'Pocket guide',
                   url: guideBasePath,
                   icon: <IconBook className="size-4" />,
-                  children: chapters.filter((_, index) => !pages[index].isFrontMatter),
+                  children: [
+                      ...chapters.filter((_, index) => !pages[index].isFrontMatter && !isSelfDriving(index)),
+                      // The story ends in Self-driving, the guide's last numbered chapter. Its first
+                      // page is the introduction, so the label opens it and the chevron lists the scouts.
+                      ...(scoutChapters.length ? [{ ...scoutChapters[0], children: scoutChapters.slice(1) }] : []),
+                  ],
               },
               // Only the hub pages this volume has, so a smaller hub has no dead links.
               ...(hub.pages ?? []).map((page) => {
@@ -149,7 +178,11 @@ const LearnNav = ({
             page.isFrontMatter ? 'introduction' : learnChapterSlug(page),
         ])
     )
+    const currentSlug = currentPath ? chapterByUrl.get(normalizeUrl(currentPath)) : undefined
     const trackClick = ({ url }: { url?: string }) => {
+        if (url && currentSlug) {
+            markChapterReadOnMove({ volumeId, pages, basePath: guideBasePath, currentSlug, targetHref: url })
+        }
         const chapter = url && chapterByUrl.get(url)
         if (chapter) {
             posthog?.capture('learn_chapter_selected', { volume: volumeId, chapter, placement: 'sidebar' })
