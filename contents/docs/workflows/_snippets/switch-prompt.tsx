@@ -1,22 +1,42 @@
 import React, { useState } from 'react'
-import { IconCopy } from '@posthog/icons'
+import { IconCopy, IconSparkles } from '@posthog/icons'
 import OSButton from 'components/OSButton'
+import Link from 'components/Link'
 
 // The providers that the MCP's provider-import tools can move a team from
 const providers = ['Resend', 'Postmark', 'SendGrid', 'Mailgun', 'Mailchimp', 'Customer.io']
 
-export function CopyPrompt({ prompt }: { prompt: string }): JSX.Element {
+// The one box the Workflows docs use for "your agent can do this", so readers spot it on every page
+export function CopyPrompt({ prompt, skill }: { prompt: string; skill?: string }): JSX.Element {
     const [copied, setCopied] = useState(false)
     return (
-        <div className="not-prose my-2 flex items-center gap-2 rounded-md border border-primary bg-accent px-3 py-2">
-            <span className="flex-1 font-code text-sm">“{prompt}”</span>
-            <OSButton
-                size="sm"
-                icon={<IconCopy />}
-                onClick={() => navigator.clipboard?.writeText(prompt).then(() => setCopied(true))}
-            >
-                {copied ? 'Copied' : 'Copy'}
-            </OSButton>
+        <div className="not-prose my-3 rounded-md border border-primary bg-accent">
+            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 border-b border-primary px-3 py-1.5 text-sm">
+                <IconSparkles className="size-4 text-secondary" />
+                <span className="font-semibold">Ask your agent</span>
+                <span className="text-secondary">
+                    with the <Link to="/docs/workflows/mcp">PostHog MCP</Link>
+                </span>
+                {skill && (
+                    <span className="text-secondary @md:ml-auto">
+                        Uses the{' '}
+                        <Link to="/docs/workflows/skills" className="font-code">
+                            {skill}
+                        </Link>{' '}
+                        skill
+                    </span>
+                )}
+            </div>
+            <div className="flex items-center gap-2 px-3 py-2">
+                <span className="flex-1 font-code text-sm">“{prompt}”</span>
+                <OSButton
+                    size="sm"
+                    icon={<IconCopy />}
+                    onClick={() => navigator.clipboard?.writeText(prompt).then(() => setCopied(true))}
+                >
+                    {copied ? 'Copied' : 'Copy'}
+                </OSButton>
+            </div>
         </div>
     )
 }
@@ -40,7 +60,11 @@ export default function SwitchPrompt(): JSX.Element {
                     </button>
                 ))}
             </div>
-            <CopyPrompt key={provider} prompt={`Move our email from ${provider} to PostHog.`} />
+            <CopyPrompt
+                key={provider}
+                prompt={`Move our email from ${provider} to PostHog.`}
+                skill={provider === 'Customer.io' ? 'migrating-from-customer-io' : 'migrating-from-email-providers'}
+            />
         </div>
     )
 }

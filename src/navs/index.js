@@ -8523,6 +8523,16 @@ export const docsMenu = {
                     url: '/docs/workflows/mcp',
                     icon: 'IconLlmPromptEvaluation',
                     color: 'green',
+                    children: [
+                        {
+                            name: 'Overview',
+                            url: '/docs/workflows/mcp',
+                        },
+                        {
+                            name: 'Agent skills',
+                            url: '/docs/workflows/skills',
+                        },
+                    ],
                 },
                 {
                     name: 'PostHog Web',

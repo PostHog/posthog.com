@@ -17,7 +17,7 @@ Or let your agent do it. Connect the [PostHog MCP](/docs/workflows/mcp):
 
 Then ask:
 
-<CopyPrompt prompt="Move our email from SendGrid to PostHog." />
+<CopyPrompt prompt="Move our email from SendGrid to PostHog." skill="migrating-from-email-providers" />
 
 ## What moves
 
@@ -131,6 +131,6 @@ The import doesn't bring over SendGrid automations. Rebuild each one with the im
 
 - **Images:** the import keeps each image's address. An image that SendGrid hosts stops loading once you close your SendGrid account, so copy it into PostHog first. Ask your agent:
 
-  <CopyPrompt prompt="Copy the images that SendGrid hosts in our imported templates into PostHog, and point the templates at the copies." />
+  <CopyPrompt prompt="Copy the images that SendGrid hosts in our imported templates into PostHog, and point the templates at the copies." skill="migrating-from-email-providers" />
 
 See [switch over safely](/docs/workflows/migrate#switch-over-safely) for the full checklist.

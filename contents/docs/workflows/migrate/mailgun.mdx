@@ -17,7 +17,7 @@ Or let your agent do it. Connect the [PostHog MCP](/docs/workflows/mcp):
 
 Then ask:
 
-<CopyPrompt prompt="Move our email from Mailgun to PostHog." />
+<CopyPrompt prompt="Move our email from Mailgun to PostHog." skill="migrating-from-email-providers" />
 
 ## What moves
 
@@ -128,6 +128,6 @@ A send to an address on the [suppression list](/docs/workflows/email/suppression
 
 - **Images:** the import keeps each image's address. An image that Mailgun hosts stops loading once you close your Mailgun account, so copy it into PostHog first. Ask your agent:
 
-  <CopyPrompt prompt="Copy the images that Mailgun hosts in our imported templates into PostHog, and point the templates at the copies." />
+  <CopyPrompt prompt="Copy the images that Mailgun hosts in our imported templates into PostHog, and point the templates at the copies." skill="migrating-from-email-providers" />
 
 See [switch over safely](/docs/workflows/migrate#switch-over-safely) for the full checklist.

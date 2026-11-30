@@ -17,7 +17,7 @@ Or let your agent do it. Connect the [PostHog MCP](/docs/workflows/mcp):
 
 Then ask:
 
-<CopyPrompt prompt="Move our email from Mailchimp to PostHog." />
+<CopyPrompt prompt="Move our email from Mailchimp to PostHog." skill="migrating-from-email-providers" />
 
 ## What moves
 
@@ -55,7 +55,7 @@ The **Contacts** step needs **Audiences**, **Groups**, **Cleaned contacts**, and
 - **Merge tags:** `*|FNAME|*` and `*|LNAME|*` read the `first_name` and `last_name` person properties, and other tags read the property with the same name. The **Contacts** step fills these in. Send them to PostHog for people who sign up later.
 - **Images:** Mailchimp keeps hosting the images in your emails, and each imported email that uses them has a note. Copy them into PostHog before you close your account. Ask your agent:
 
-  <CopyPrompt prompt="Copy the images that Mailchimp hosts in our imported templates into PostHog, and point the templates at the copies." />
+  <CopyPrompt prompt="Copy the images that Mailchimp hosts in our imported templates into PostHog, and point the templates at the copies." skill="migrating-from-email-providers" />
 - **Preferences page:** people see your imported audience and group names, so rename any that read badly.
 - **Before you delete an audience:** import once more. After that, PostHog can't see who unsubscribed.
 
