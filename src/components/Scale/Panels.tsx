@@ -568,7 +568,7 @@ export default function Panels({
                                 <NoteText text={lineByKey[key].note(data)} />
                             </p>
                         </header>
-                        <Card.Root appearance="solid" className="min-h-72 @3xl:pl-[12.5rem]">
+                        <Card.Root appearance="solid" className="min-h-[28rem] @3xl:pl-[12.5rem]">
                             <div className={`grid flex-1 grid-cols-[minmax(0,1fr)] ${swap}`}>
                                 <Panel />
                             </div>

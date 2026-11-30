@@ -57,7 +57,7 @@ function ScaleContent(): JSX.Element {
                         )
                     })}
                 </h1>
-                <p className="m-0 max-w-prose text-lg text-secondary">Here are the receipts</p>
+                <p className="m-0 max-w-prose text-lg text-secondary">Here are the receipts.</p>
             </header>
             <Receipt
                 selected={selected}
