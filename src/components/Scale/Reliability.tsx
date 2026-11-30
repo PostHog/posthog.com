@@ -233,10 +233,10 @@ export default function Reliability(): JSX.Element {
     return (
         <section className="mx-auto mt-24 flex max-w-6xl flex-col gap-6 @container">
             <header className="flex flex-col gap-3">
-                <h2 className="m-0 text-3xl font-bold @3xl:text-5xl">All while keeping the lights on.</h2>
+                <h2 className="m-0 text-3xl font-bold @3xl:text-5xl">All while keeping the lights on</h2>
                 <div className="flex flex-wrap items-center gap-3">
                     <StatusBadge status={status} failed={failed} />
-                    <p className="m-0 text-lg text-secondary">Here’s the uptime for the last 90 days.</p>
+                    <p className="m-0 text-lg text-secondary">Uptime for the last 90 days</p>
                 </div>
             </header>
             {failed && !status ? (

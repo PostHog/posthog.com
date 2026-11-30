@@ -11,7 +11,7 @@ import { SignupCTA } from 'components/SignupCTA'
 import { RoughAnnotation } from 'components/UI/RoughAnnotation'
 import OSButton from 'components/OSButton'
 import Link from 'components/Link'
-import { ScaleDataContext, dottedUnderline, formatCount, inSentence, lines, useScaleData } from 'components/Scale/data'
+import { ScaleDataContext, dottedUnderline, formatCount, lines, useScaleData } from 'components/Scale/data'
 import { useSwap } from 'components/Scale/useSwap'
 import type { LineKey, ScaleData } from 'components/Scale/data'
 
@@ -57,10 +57,7 @@ function ScaleContent(): JSX.Element {
                         )
                     })}
                 </h1>
-                <p className="m-0 max-w-prose text-lg text-secondary">
-                    Here’s the receipts of everything that happened {inSentence(relativeDay)} to put that into
-                    perspective.
-                </p>
+                <p className="m-0 max-w-prose text-lg text-secondary">Here are the receipts</p>
             </header>
             <Receipt
                 selected={selected}
@@ -123,7 +120,7 @@ export default function ScalePage({ data }: { data: { scaleData: ScaleData | nul
                             </RoughAnnotation>{' '}
                             sure we’re still online?
                         </h2>
-                        <p className="m-0 text-secondary">Click one of these buttons to find out.</p>
+                        <p className="m-0 text-secondary">Click one of these buttons to find out</p>
                         <div className="mt-4 flex flex-wrap items-center gap-3">
                             <SignupCTA size="lg" />
                             <OSButton asLink external variant="secondary" size="lg" to={LOGIN_URL}>
