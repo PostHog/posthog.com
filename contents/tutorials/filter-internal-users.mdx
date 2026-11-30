@@ -33,6 +33,8 @@ New projects start with one filter already in place. It excludes the **Internal 
 
 In project settings, scroll down to the **Filter out internal and test users** section and click **+ Filter** (or **Add filter** if the list is empty) to begin.
 
+Before you add one, know that these filters work the opposite way to how many people expect. You aren't writing a list that describes your team. Each filter describes the users you want to **keep**, and when the toggle is on, PostHog only shows events that match every filter. So write each one with a negative operator, such as **doesn't end with**, **doesn't equal**, or **user not in**.
+
 Adding a filter here works exactly as it does in any insight, with a list of available event properties, person properties, and cohorts to choose from. You can add several filters at once, to create a list of ways to identify groups of internal users or beta testers.
 
 One of the easiest filters to create is by email addresses. We do this at PostHog, using the following filter to create insights based only on users who do not have a PostHog email address:
@@ -43,9 +45,7 @@ This only catches people you've [identified](/docs/product-analytics/identify), 
 
 ![Filter Internal Users Step 2](https://res.cloudinary.com/dmukukwp6/image/upload/s2_filters_light_de0483e235.png)
 
-Each filter describes the traffic you want to keep, so use a negative operator such as **doesn't end with**, **doesn't equal**, or **user not in**. When the toggle is switched on, PostHog only shows events that match every filter. A positive operator does the opposite: a cohort filter with **user in**, for example, shows only that cohort.
-
-<MaxCTA question="Show me user analytics with internal users filtered out" />
+If the toggle seems to do the reverse, such as an insight or your session recordings showing only your team when it's on, check for a positive operator. A filter like email **ends with** @posthog.com, or a cohort filter with **user in**, keeps only those users instead of removing them.
 
 ## Step 3: Add more filters
 
