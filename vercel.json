@@ -3340,7 +3340,7 @@
         },
         {
             "source": "/docs/self-host/configure/async-migrations:ext(\\.md)?",
-            "destination": "/docs/runbook/async-migrations:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/tutorials/spa",
@@ -3348,19 +3348,19 @@
         },
         {
             "source": "/docs/self-host/configure/async-migrations/0001-events-sample-by:ext(\\.md)?",
-            "destination": "/docs/runbook/async-migrations/0001-events-sample-by:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/self-host/configure/async-migrations/0002-events-sample-by:ext(\\.md)?",
-            "destination": "/docs/runbook/async-migrations/0002-events-sample-by:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/self-host/configure/async-migrations/0003-fill-person-distinct-id2:ext(\\.md)?",
-            "destination": "/docs/runbook/async-migrations/0003-fill-person-distinct-id2:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/self-host/configure/async-migrations/overview:ext(\\.md)?",
-            "destination": "/docs/runbook/async-migrations:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/self-host/disaster-recovery:ext(\\.md)?",
@@ -5872,19 +5872,19 @@
         },
         {
             "source": "/docs/runbook/async-migrations:ext(\\.md)?",
-            "destination": "/docs/self-host:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/runbook/async-migrations/0001-events-sample-by:ext(\\.md)?",
-            "destination": "/docs/self-host:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/runbook/async-migrations/0002-events-sample-by:ext(\\.md)?",
-            "destination": "/docs/self-host:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/runbook/async-migrations/0003-fill-person-distinct-id2:ext(\\.md)?",
-            "destination": "/docs/self-host:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/runbook/services/clickhouse:ext(\\.md)?",
