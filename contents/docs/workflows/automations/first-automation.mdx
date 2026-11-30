@@ -4,79 +4,84 @@ sidebar: Docs
 showTitle: true
 ---
 
-In about 10 minutes, you build an onboarding automation. It welcomes new signups, waits up to 2 days for them to upload their first file, and nudges the people who don't.
+You build an onboarding automation that welcomes new signups, waits for their first upload, and nudges the people who don't upload.
 
 ## Before you start
 
 - **Set up your domain**, or use the [test sender](/docs/workflows/email/test-sender) for now. See [set up your domain](/docs/workflows/domain).
 - **Capture events** for what people do, such as `signed_up` and `uploaded_file`, and identify people with their email. See [installation](/docs/workflows/installation/quick-start#capture-events-from-your-app).
 
-<ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_canvas_light_5f2fc34385.png"
-  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_canvas_dark_357fefc41a.png"
-  alt="An automation on the canvas, from its trigger to its last step"
-  classes="rounded"
-/>
+## 1. Create the automation
 
-## 1. Pick the trigger
+Open [Workflows](https://app.posthog.com/workflows), and click **New workflow**. Click **Blank workflow**.
 
-Open [Workflows](https://app.posthog.com/workflows), click **New workflow**, and pick **Blank workflow**. Click the trigger step, set **Trigger type** to **Event**, and add the `signed_up` event.
+<!-- shot: first-automation-new: The "Create a workflow" window with Blank workflow and the templates -->
 
-Under **Frequency**, pick **One time per period**, then change the period to **ever**. Each person gets the welcome series only once.
+## 2. Pick the trigger
 
-<ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_trigger_event_light_c8b82cf4af.png"
-  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_trigger_event_dark_6bd3cca34e.png"
-  alt="An event trigger with its filters"
-  classes="rounded"
-/>
+Click the **Trigger** step. Click **Add trigger event**, then change the event to `signed_up`.
 
-## 2. Set the goal
+Under **Frequency**, pick **One time per period**, then change the period to **ever**. Each person goes through the automation only once.
 
-On the same trigger step, go to **Conversion goal**. Under **Detect conversion from events**, add `uploaded_file`. PostHog now counts how many people convert.
+<!-- shot: first-automation-trigger: The trigger step with the signed_up event and a frequency of one time ever -->
 
-To take people out of the automation when they convert, set **Exit condition** to **Exit when conversion goal is met**.
+## 3. Set the goal
 
-## 3. Send the welcome email
+Scroll down to **Conversion goal**. Under **Detect conversion from events**, click **Add event**, and change the event to `uploaded_file`.
 
-Click **+** below the trigger, and pick **Email**. Pick a sender, write the subject, and write the email in the [email editor](/docs/workflows/email-editor). To greet people by name, use `{{ person.properties.first_name | default: 'there' }}`.
+Under **Exit condition**, pick **Exit when conversion goal is met**. People leave the automation when they upload a file.
 
-## 4. Wait for the first upload
+<!-- shot: first-automation-goal: The conversion goal with uploaded_file, and the exit condition set to exit when the goal is met -->
 
-Add a **Wait until** step after the email. Under **Events to wait for**, add `uploaded_file`. Set **Max time to wait** to 2 days.
+## 4. Add the welcome email
 
-The step has two paths: one for people who upload, and one for people who reach the time limit.
+Click **+** below the trigger. In the step list, click **Email**.
 
-<ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_wait_until_light_7c1eaafdd8.png"
-  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_wait_until_dark_5dc6ed4fd0.png"
-  alt="A Wait until step with its condition and time limit"
-  classes="rounded"
-/>
+<!-- shot: first-automation-add-step: The step list open below the trigger, with Email at the top -->
 
-## 5. Nudge the people who didn't upload
+## 5. Write the welcome email
 
-On the time-limit path, add a second **Email** with a short tip about how to upload a file. Leave the other path empty, so it goes to the exit.
+In the email step, pick a sender in **From**, and type a **Subject**. Click **Start blank** to open the [email editor](/docs/workflows/email-editor).
 
-## 6. Test it
+Write the email. Type `/` to add a block, such as a **Button**. Click **Done**.
 
-Open the **Test** tab, and click **Start testing**. Pick a sample person, click **Run test**, then **Go to next step** to move through the automation. By default, nothing sends: PostHog logs what each step would do.
+<!-- shot: first-automation-email: The email editor with a welcome email and a button -->
 
-To see an email in a real inbox, select the email step, turn on **Make real HTTP requests**, and enter your own address. PostHog asks you to confirm before it sends.
+## 6. Wait for the first upload
 
-<ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_test_light_1eaf240070.png"
-  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_test_dark_b2bb3a6889.png"
-  alt="The Test tab running one step of an automation"
-  classes="rounded"
-/>
+Click **+** below the welcome email, and click **Wait until**. Under **Events to wait for**, click **Add event**, and change the event to `uploaded_file`. Set **Max time to wait** to 2 **Day(s)**.
 
-## 7. Turn it on
+The step now has two paths: **Event received** for people who upload, and **No match within 2d** for people who don't.
 
-Save the automation, then click **Enable**. Nothing sends until you enable it. After that, everyone who signs up goes through it.
+<!-- shot: first-automation-wait-until: The Wait until step with uploaded_file and a max time of 2 days, and its two paths on the canvas -->
 
-## What's next
+## 7. Save the automation
 
-- See how it performs on the **Overview** and **Metrics** tabs. See [metrics](/docs/workflows/metrics#automations).
-- Let PostHog suggest improvements with [self-driving](/docs/workflows/self-driving).
-- Learn every option for [triggers](/docs/workflows/automations/triggers) and [steps](/docs/workflows/automations/steps).
+Click **Create as draft**. PostHog saves the automation, but it doesn't send anything yet.
+
+## 8. Nudge the people who didn't upload
+
+Click **+** on the **No match within 2d** path, and click **Email**. Type a subject, click **Start blank**, write a short tip about how to upload a file, and click **Done**.
+
+Leave the **Event received** path empty, so it goes to the exit.
+
+<!-- shot: first-automation-nudge: The nudge email on the No match within 2d path, with its preview in the panel -->
+
+## 9. Test it
+
+Click the welcome email step, and open the **Test** tab. Pick a person, and leave **Make real HTTP requests** off. Click **Run test**. PostHog shows what the step does, and sends nothing.
+
+<!-- shot: first-automation-test: The Test tab with a successful test of the welcome email -->
+
+## 10. Turn it on
+
+Click **Enable**. The automation is now live, and everyone who signs up goes through it.
+
+<!-- shot: first-automation-enable: The live automation on the canvas, from the trigger to the exit -->
+
+## Next
+
+- [Triggers](/docs/workflows/automations/triggers)
+- [Steps](/docs/workflows/automations/steps)
+- [Test and debug an automation](/docs/workflows/automations/debug)
+- [Edit a live automation](/docs/workflows/automations/editing-live)

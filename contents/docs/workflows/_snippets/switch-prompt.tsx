@@ -12,8 +12,8 @@ export function CopyPrompt({ prompt, skill }: { prompt: string; skill?: string }
     return (
         <div className="not-prose my-3 rounded border border-primary">
             <div className="flex items-center gap-1.5 whitespace-nowrap rounded-t border-b border-primary bg-accent px-3 py-1.5 text-sm">
-                <IconSparkles className="size-4 shrink-0 text-secondary" />
-                <span className="font-semibold">Ask your agent</span>
+                <IconSparkles className="size-4 shrink-0 text-purple" />
+                <span className="font-semibold text-purple">Ask your agent</span>
                 <span className="hidden text-secondary @md:inline">
                     with the <Link to="/docs/workflows/mcp">PostHog MCP</Link>
                 </span>
@@ -25,8 +25,8 @@ export function CopyPrompt({ prompt, skill }: { prompt: string; skill?: string }
                     </span>
                 )}
             </div>
-            <div className="flex items-center gap-2 rounded-b bg-primary px-3 py-2">
-                <span className="flex-1 font-code text-sm">“{prompt}”</span>
+            <div className="flex items-start gap-2 rounded-b bg-primary px-3 py-2">
+                <span className="flex-1 pt-0.5 font-code text-sm">“{prompt}”</span>
                 <OSButton
                     size="sm"
                     icon={<IconCopy />}

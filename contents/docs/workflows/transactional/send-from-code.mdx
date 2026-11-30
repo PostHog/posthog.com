@@ -179,36 +179,6 @@ Each key shows up on the **Transactional emails** tab after its first send, with
 
 <CopyPrompt prompt="How did our password-reset email do last week, and how many people finished resetting their password?" skill="measuring-email-performance" />
 
-## React Email
-
-The Node.js SDK renders React Email components for you, from version 5.69.0:
-
-```bash
-npm install posthog-node @react-email/render react react-dom
-```
-
-Pass the component as `react`, and the SDK renders the HTML and plain text:
-
-```jsx
-await posthog.emails.send({
-    to: "ada@example.com",
-    templateKey: "order-shipped",
-    subject: "Your order shipped",
-    react: <OrderShippedEmail firstName="Ada" trackingUrl={trackingUrl} />,
-    distinctId: "user_123",
-    idempotencyKey: `order-shipped-${orderId}`,
-})
-```
-
-- **Next.js:** send from a route on the Node.js runtime. React Email doesn't render on the edge runtime.
-- **Render it yourself:** to keep a copy of the HTML, call `render` and `toPlainText` from `@react-email/render`, and pass `html` and `text` instead.
-
-| Error | Cause |
-| --- | --- |
-| `invalid_form` | The send has `react` and `html`, or `react` and `templateId`. Pass one. |
-| `missing_react_renderer` | Install `@react-email/render` next to `posthog-node`. |
-| `react_render_failed` | The component threw, or took longer than the request timeout, 15 seconds by default. `error.cause` has the component's error. |
-
 ## Link emails to your users
 
 Send the distinct ID you pass to `identify()`, usually your user's ID. The send and its events then land on that user's person, in the same timeline as their product events, and the [Log](/docs/workflows/transactional#see-each-send) shows what they did around it.
@@ -244,6 +214,36 @@ PostHog sends nothing when one of these checks fails. Each returns `400`.
 | A field code, such as `required` | Another field is missing or breaks a rule above. `attr` names it. |
 
 See [retries and errors](/docs/workflows/transactional/retries-and-errors) for the errors every send can get.
+
+## React Email
+
+The Node.js SDK renders React Email components for you, from version 5.69.0:
+
+```bash
+npm install posthog-node @react-email/render react react-dom
+```
+
+Pass the component as `react`, and the SDK renders the HTML and plain text:
+
+```jsx
+await posthog.emails.send({
+    to: "ada@example.com",
+    templateKey: "order-shipped",
+    subject: "Your order shipped",
+    react: <OrderShippedEmail firstName="Ada" trackingUrl={trackingUrl} />,
+    distinctId: "user_123",
+    idempotencyKey: `order-shipped-${orderId}`,
+})
+```
+
+- **Next.js:** send from a route on the Node.js runtime. React Email doesn't render on the edge runtime.
+- **Render it yourself:** to keep a copy of the HTML, call `render` and `toPlainText` from `@react-email/render`, and pass `html` and `text` instead.
+
+| Error | Cause |
+| --- | --- |
+| `invalid_form` | The send has `react` and `html`, or `react` and `templateId`. Pass one. |
+| `missing_react_renderer` | Install `@react-email/render` next to `posthog-node`. |
+| `react_render_failed` | The component threw, or took longer than the request timeout, 15 seconds by default. `error.cause` has the component's error. |
 
 ## Test it
 
