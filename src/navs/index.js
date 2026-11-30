@@ -3587,7 +3587,7 @@ export const docsMenu = {
                             url: '/docs/api/oauth',
                         },
                         {
-                            name: 'Workload identity federation',
+                            name: 'CI authentication with OIDC',
                             url: '/docs/api/workload-identity',
                             children: [
                                 {

@@ -1,14 +1,8 @@
 ---
-title: Workload identity for GitHub Actions
+title: Authenticate GitHub Actions with OIDC
 sidebar: Docs
 showTitle: true
 ---
-
-<CalloutBox icon="IconInfo" title="hog isn't released yet" type="fyi">
-
-This page is forward-looking. It describes how you'll use workload identity with `hog`, PostHog's new CLI, which isn't released yet. Every `hog` command is a beta preview, and the details can change.
-
-</CalloutBox>
 
 A GitHub Actions job can trade the OIDC token GitHub issues for each run for a short-lived PostHog token. You don't store a personal API key as a repository secret, and the token only works on one project. The [overview](/docs/api/workload-identity) covers trust policies, requests, and the token exchange for every provider.
 
@@ -22,7 +16,7 @@ PostHog trusts GitHub's issuer, `https://token.actions.githubusercontent.com`. G
 
 ## How the job gets a token
 
-When a job has `id-token: write`, GitHub sets `ACTIONS_ID_TOKEN_REQUEST_URL` and `ACTIONS_ID_TOKEN_REQUEST_TOKEN` in its environment. Once hog is released, it uses them to ask GitHub for an OIDC token whose audience is your PostHog host, then exchanges that token at `/oauth/token/`.
+When a job has `id-token: write`, GitHub sets `ACTIONS_ID_TOKEN_REQUEST_URL` and `ACTIONS_ID_TOKEN_REQUEST_TOKEN` in its environment. hog uses them to ask GitHub for an OIDC token whose audience is your PostHog host, then exchanges that token at `/oauth/token/`.
 
 GitHub's OIDC tokens live about 5 minutes, and the PostHog token never outlives the token it came from. hog keeps the PostHog token in memory and exchanges a new GitHub token when it's close to expiring, or after a `401`, so a long job keeps working.
 
@@ -85,12 +79,12 @@ Only organization admins and owners can add a trusted workload. Anyone else in t
 
 PostHog looks the repository up through your project's GitHub integration first, so private repositories work when the integration can see them. Without the integration, PostHog only finds public repositories. If neither finds the repository, enter the **Repository ID** yourself. You can get it with the GitHub CLI: `gh api repos/<owner>/<repo> --jq .id`.
 
-### With `hog ci setup` (beta)
+### With `hog ci setup`
 
-Once hog is released, run this in your repository:
+Logged in with `hog auth login`, run this in your repository:
 
 ```bash
-hog ci setup --preset branch_push=main --scope annotation:write
+hog ci setup --preset branch_push=main --scope error_tracking:write
 ```
 
 hog reads `owner/repo` from your `origin` remote, asks PostHog to look up the repository ID, and applies the **Pushes to a branch** preset for `main`. GitHub Actions offers two presets, and neither is required:
@@ -98,15 +92,15 @@ hog reads `owner/repo` from your `origin` remote, asks PostHog to look up the re
 - `--preset branch_push=<branch>` - **Pushes to a branch**
 - `--preset environment=<environment>` - **A deployment environment**
 
-To pass both, repeat the flag: `--preset branch_push=main --preset environment=production`. Without `--preset`, hog asks which runs may get a token. List the scopes the job needs in `--scope`, separated by commas, such as `--scope annotation:write,query:read`. hog names the policy `<repository> on GitHub Actions`.
+To pass both, repeat the flag: `--preset branch_push=main --preset environment=production`. Without `--preset`, hog asks which runs may get a token. List the scopes the job needs in `--scope`, separated by commas, such as `--scope error_tracking:write,query:read`. hog names the policy `<repository> on GitHub Actions`.
 
 If PostHog can't look up the repository, pass its ID with `--subject-id` and its exact name with `--repository`:
 
 ```bash
-hog ci setup --preset branch_push=main --scope annotation:write --subject-id 123456789 --repository acme/web
+hog ci setup --preset branch_push=main --scope error_tracking:write --subject-id 123456789 --repository acme/web
 ```
 
-hog then creates a policy request. If you're an admin, it opens the approval page and waits. Otherwise it prints the link to send to an admin. `hog ci setup --wait` waits for up to 10 minutes and keeps the request, so you can run it again later. The [overview](/docs/api/workload-identity#ask-with-hog-ci-setup-beta) lists every flag.
+hog then creates a policy request. If you're an admin at a terminal, it opens the approval page and waits. Otherwise it prints the link to send to an admin. `hog ci setup --wait` waits for up to 10 minutes and keeps the request, so you can run it again later. The [overview](/docs/api/workload-identity#ask-with-hog-ci-setup) lists every flag.
 
 ## Configure the job
 
@@ -136,6 +130,25 @@ permissions:
 ```
 
 Add these keys to the job that runs hog. `id-token: write` lets the job ask GitHub for an OIDC token. Setting `permissions` turns off every permission you don't list, so `contents: read` keeps `actions/checkout` working.
+
+### 3. Run hog in the job
+
+Run hog commands in the job as usual. hog finds GitHub's token request variables and exchanges the OIDC token for you. This example uploads source maps for error tracking, so the trusted workload needs the `error_tracking:write` scope:
+
+```yaml
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # lets hog get an OIDC token for PostHog
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      # ...build your app into ./dist
+      - run: npx -y hog@1 error-tracking process ./dist
+```
+
+GitHub-hosted runners have Node.js, so `npx` runs hog without an install step. On a runner without Node.js, install hog with `curl -fsSL https://releases.posthog.com/hog/install.sh | sh` and run `~/.local/bin/hog`.
 
 ### Or set environment variables
 

@@ -1,14 +1,8 @@
 ---
-title: Workload identity for GitLab.com
+title: Authenticate GitLab.com CI/CD with OIDC
 sidebar: Docs
 showTitle: true
 ---
-
-<CalloutBox icon="IconInfo" title="hog isn't released yet" type="fyi">
-
-This page is forward-looking. It describes how you'll use workload identity with `hog`, PostHog's new CLI, which isn't released yet. Every `hog` command is a beta preview, and the details can change.
-
-</CalloutBox>
 
 A GitLab CI/CD job on GitLab.com can trade the ID token GitLab issues for the job for a short-lived PostHog token. You don't store a personal API key as a CI/CD variable, and the token only works on one project. The [overview](/docs/api/workload-identity) covers trust policies, requests, and the token exchange for every provider.
 
@@ -22,7 +16,7 @@ PostHog trusts the GitLab.com issuer, `https://gitlab.com`. Tokens from a self-m
 
 ## How the job gets a token
 
-GitLab creates the ID tokens a job lists under `id_tokens` when the job starts, and puts each one in a variable with the entry's name. Once hog is released, it reads the token from `HOG_ID_TOKEN` and exchanges it at `/oauth/token/`. The `aud` you set must match the PostHog host hog sends the token to.
+GitLab creates the ID tokens a job lists under `id_tokens` when the job starts, and puts each one in a variable with the entry's name. hog reads the token from `HOG_ID_TOKEN` and exchanges it at `/oauth/token/`. The `aud` you set must match the PostHog host hog sends the token to.
 
 The ID token lives as long as the job's timeout, or 5 minutes by default. The PostHog token never outlives the ID token it came from. hog keeps the PostHog token in memory and exchanges again when it's close to expiring, or after a `401`.
 
@@ -91,14 +85,14 @@ Only organization admins and owners can add a trusted workload. Anyone else in t
 5. Give the trusted workload a **Name**, and pick the **Scopes** the job needs.
 6. Click **Add trusted workload**, then copy the `posthog.json` keys and the job snippet PostHog shows.
 
-PostHog looks the project up through your project's GitLab integration first, if it connects to GitLab.com, so private projects work when the integration can read them. Without the integration, PostHog only finds public projects. If neither finds the project, enter the **Project ID** yourself. GitLab shows it under **Settings** > **General** in the project.
+PostHog looks the project up through your project's GitLab integration first, if it connects to GitLab.com, so a private project works when it's the project the integration connects to. PostHog doesn't look up other private projects. Without the integration, PostHog only finds public projects. If neither finds the project, enter the **Project ID** yourself. GitLab shows it under **Settings** > **General** in the project.
 
-### With `hog ci setup` (beta)
+### With `hog ci setup`
 
-Once hog is released, run this in your repository:
+Logged in with `hog auth login`, run this in your repository:
 
 ```bash
-hog ci setup --preset branch=main --scope annotation:write
+hog ci setup --preset branch=main --scope error_tracking:write
 ```
 
 hog finds `.gitlab-ci.yml`, reads the project path from your `origin` remote, asks PostHog to look up the project ID, and applies **A protected branch** for `main`. GitLab offers two presets, and neither is required:
@@ -106,11 +100,11 @@ hog finds `.gitlab-ci.yml`, reads the project path from your `origin` remote, as
 - `--preset branch=<branch>` - **A protected branch**
 - `--preset environment=<environment>` - **A protected environment**
 
-To pass both, repeat the flag: `--preset branch=main --preset environment=production`. Without `--preset`, hog asks which runs may get a token. List the scopes the job needs in `--scope`, separated by commas, such as `--scope annotation:write,query:read`. hog names the policy `<project path> on GitLab`.
+To pass both, repeat the flag: `--preset branch=main --preset environment=production`. Without `--preset`, hog asks which runs may get a token. List the scopes the job needs in `--scope`, separated by commas, such as `--scope error_tracking:write,query:read`. hog names the policy `<project path> on GitLab`.
 
 If PostHog can't look up the project, pass `--subject-id` with the project ID and `--repository` with the exact project path.
 
-hog then creates a policy request. If you're an admin, it opens the approval page and waits. Otherwise it prints the link to send to an admin. `hog ci setup --wait` waits for up to 10 minutes and keeps the request, so you can run it again later. The [overview](/docs/api/workload-identity#ask-with-hog-ci-setup-beta) lists every flag.
+hog then creates a policy request. If you're an admin at a terminal, it opens the approval page and waits. Otherwise it prints the link to send to an admin. `hog ci setup --wait` waits for up to 10 minutes and keeps the request, so you can run it again later. The [overview](/docs/api/workload-identity#ask-with-hog-ci-setup) lists every flag.
 
 ## Configure the job
 
@@ -142,6 +136,23 @@ your-job:
 
 Add these keys to the job in `.gitlab-ci.yml` that runs hog, and rename `your-job` to your job's name. `id_tokens` asks GitLab for an ID token, and hog reads it from `HOG_ID_TOKEN`. Its `aud` must equal your PostHog host.
 
+### 3. Run hog in the job
+
+Run hog commands in the job's `script` as usual. hog reads the ID token from `HOG_ID_TOKEN` and exchanges it for you. This example uploads source maps for error tracking, so the trusted workload needs the `error_tracking:write` scope:
+
+```yaml
+upload-sourcemaps:
+  image: node:22
+  id_tokens:
+    HOG_ID_TOKEN: # lets hog get a PostHog token
+      aud: https://us.posthog.com
+  script:
+    # ...build your app into ./dist
+    - npx -y hog@1 error-tracking process ./dist
+```
+
+With an image that doesn't have Node.js, install hog with `curl -fsSL https://releases.posthog.com/hog/install.sh | sh` and run `~/.local/bin/hog`. On Alpine and other musl images, run `apk add libstdc++ libgcc` first.
+
 ### Or set environment variables
 
 Instead of `posthog.json`, set `HOG_HOST` and `HOG_PROJECT_ID` in the job's `variables`. They win when both are set.
@@ -157,8 +168,8 @@ Remove `HOG_PERSONAL_API_KEY` from the job. hog uses a personal API key ahead of
 | hog can't find an ID token | The job has no `id_tokens` entry named `HOG_ID_TOKEN` | Add the `id_tokens` block from the snippet to the job. |
 | Self-managed GitLab, or [`workload_issuer_not_allowed`](/docs/api/workload-identity#workload_issuer_not_allowed) | PostHog only trusts tokens from GitLab.com | Use `HOG_PERSONAL_API_KEY` and `HOG_PROJECT_ID` in this job instead. |
 | [`workload_audience_mismatch`](/docs/api/workload-identity#workload_audience_mismatch) | The token's `aud` isn't the PostHog site URL hog sends it to | Set `aud`, and the host in `posthog.json` or `HOG_HOST`, to the address you open PostHog at. |
-| [`workload_token_invalid`](/docs/api/workload-identity#workload_token_invalid) | The token expired, its signature doesn't verify, or it lacks a claim PostHog needs | Run the job again. GitLab issues a new ID token for each job. |
-| [`workload_no_matching_policy`](/docs/api/workload-identity#workload_no_matching_policy) | The pipeline doesn't match the policy, for example a tag, another branch, or a branch that isn't protected. A fork, a pipeline that runs in another project, a renamed or recreated project, or the wrong project ID, also cause it. | The error lists the claims the job sent. Compare them with the policy, or run `hog ci setup` to ask for a policy that matches. |
+| [`workload_token_invalid`](/docs/api/workload-identity#workload_token_invalid) | The token expired, its signature doesn't verify, or it lacks a claim PostHog needs. A job that runs in another project than its source, such as a fork's merge request pipeline that runs in your project, also causes it. | Run the job again. GitLab issues a new ID token for each job. PostHog never trusts a job that runs in another project. |
+| [`workload_no_matching_policy`](/docs/api/workload-identity#workload_no_matching_policy) | The pipeline doesn't match the policy, for example a tag, another branch, or a branch that isn't protected. A fork, a renamed or recreated project, or the wrong project ID, also cause it. | The error lists the claims the job sent. Compare them with the policy, or run `hog ci setup` to ask for a policy that matches. |
 | [`workload_policy_request_pending`](/docs/api/workload-identity#workload_policy_request_pending) | An admin hasn't approved the request yet | Send the approval link from the error to an admin. |
 | [`workload_no_usable_scopes`](/docs/api/workload-identity#workload_no_usable_scopes) | The policy only grants scopes a workload can't use | Ask an admin to add scopes the job can use. |
 | [`workload_rate_limited`](/docs/api/workload-identity#workload_rate_limited) | The policy used up its exchanges, or too many exchange attempts came from the runner's IP address | hog retries while the total wait stays within 60 seconds. Otherwise, run the job again later. |

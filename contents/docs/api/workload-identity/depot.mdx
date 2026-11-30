@@ -1,14 +1,8 @@
 ---
-title: Workload identity for Depot CI
+title: Authenticate Depot CI with OIDC
 sidebar: Docs
 showTitle: true
 ---
-
-<CalloutBox icon="IconInfo" title="hog isn't released yet" type="fyi">
-
-This page is forward-looking. It describes how you'll use workload identity with `hog`, PostHog's new CLI, which isn't released yet. Every `hog` command is a beta preview, and the details can change.
-
-</CalloutBox>
 
 A Depot CI job can trade the OIDC token Depot issues for each job for a short-lived PostHog token. You don't store a personal API key as a secret, and the token only works on one project. The [overview](/docs/api/workload-identity) covers trust policies, requests, and the token exchange for every provider.
 
@@ -23,7 +17,7 @@ PostHog trusts Depot's issuer, `https://identity.depot.dev`.
 
 ## How the job gets a token
 
-Once hog is released, it knows it runs in Depot CI when the job has a `DEPOT_JOB_URL` variable. Depot runners for GitHub Actions don't set it, so their jobs use GitHub's tokens, as described on the [GitHub Actions page](/docs/api/workload-identity/github-actions).
+hog knows it runs in Depot CI when the job has a `DEPOT_JOB_URL` variable. Depot runners for GitHub Actions don't set it, so their jobs use GitHub's tokens, as described on the [GitHub Actions page](/docs/api/workload-identity/github-actions).
 
 Depot sets the same token request variables in the job that GitHub Actions does, `ACTIONS_ID_TOKEN_REQUEST_URL` and `ACTIONS_ID_TOKEN_REQUEST_TOKEN`. hog uses them to ask for a token whose audience is your PostHog host, then exchanges it at `/oauth/token/`.
 
@@ -43,7 +37,7 @@ Every Depot policy must also set two conditions:
 - **`org_id`** - your Depot organization ID, so no other Depot organization's job matches
 - **`forge`** - the forge that hosts the repository, `github` by default. Two forges can give the same ID to different repositories.
 
-These two pin your account, not the runs, so they don't count as the condition every policy needs. A policy also sets at least one of the other conditions in the table.
+These two pin your account, not the runs, so they don't count as the condition every policy needs. `repository_owner_id` also pins your account, so it doesn't count either. A policy also sets at least one of `ref`, `event_name`, or `workflow_ref`.
 
 | Claim | What it holds | Example value |
 | --- | --- | --- |
@@ -97,12 +91,12 @@ Only organization admins and owners can add a trusted workload. Anyone else in t
 
 **Look up** works only when the forge is `github`. PostHog looks the repository up on GitHub, through your project's GitHub integration first and then for public repositories, like it does for GitHub Actions. For a repository on another forge, or one PostHog can't find, enter the **Repository ID** yourself. For a GitHub repository, you can get it with the GitHub CLI: `gh api repos/<owner>/<repo> --jq .id`.
 
-### With `hog ci setup` (beta)
+### With `hog ci setup`
 
-Once hog is released, run this in your repository:
+Logged in with `hog auth login`, run this in your repository:
 
 ```bash
-hog ci setup --preset organization=<your Depot organization ID> --preset branch_push=main --scope annotation:write
+hog ci setup --preset organization=<your Depot organization ID> --preset branch_push=main --scope error_tracking:write
 ```
 
 hog finds `.depot/workflows`, reads `owner/repo` from your `origin` remote, asks PostHog to look up the repository ID, and applies both presets. Depot CI offers two presets:
@@ -115,10 +109,10 @@ hog always adds the required preset. Without a value for it, or without a preset
 - If PostHog can't look up the repository, pass `--subject-id` with its ID and `--repository` with its exact name.
 - `hog ci setup` sets up GitHub repositories only. For a repository on another forge, add the trusted workload in PostHog settings.
 - When the repository also has `.github/workflows`, hog can't tell which provider you mean, so pass `--provider depot_ci`.
-- List the scopes the job needs in `--scope`, separated by commas, such as `--scope annotation:write,query:read`.
+- List the scopes the job needs in `--scope`, separated by commas, such as `--scope error_tracking:write,query:read`.
 - hog names the policy `<repository> on Depot CI`.
 
-hog then creates a policy request. If you're an admin, it opens the approval page and waits. Otherwise it prints the link to send to an admin. `hog ci setup --wait` waits for up to 10 minutes and keeps the request, so you can run it again later. The [overview](/docs/api/workload-identity#ask-with-hog-ci-setup-beta) lists every flag. Before you approve a request, check its Depot organization ID.
+hog then creates a policy request. If you're an admin at a terminal, it opens the approval page and waits. Otherwise it prints the link to send to an admin. `hog ci setup --wait` waits for up to 10 minutes and keeps the request, so you can run it again later. The [overview](/docs/api/workload-identity#ask-with-hog-ci-setup) lists every flag. Before you approve a request, check its Depot organization ID.
 
 ## Configure the job
 
@@ -148,6 +142,21 @@ permissions:
 ```
 
 Add these keys to the job in your Depot CI workflow that runs hog. `id-token: write` lets the job ask Depot for an OIDC token. Setting `permissions` turns off every permission you don't list, so `contents: read` keeps checkout working.
+
+### 3. Run hog in the job
+
+Run hog commands in the job as usual. hog sees that it runs in Depot CI and exchanges the OIDC token for you. This example uploads source maps for error tracking, so the trusted workload needs the `error_tracking:write` scope:
+
+```yaml
+steps:
+  - uses: actions/checkout@v4
+  # ...build your app into ./dist
+  - run: |
+      curl -fsSL https://releases.posthog.com/hog/install.sh | sh
+      ~/.local/bin/hog error-tracking process ./dist
+```
+
+If the job has Node.js, `npx -y hog@1 error-tracking process ./dist` works too.
 
 ### Or set environment variables
 
