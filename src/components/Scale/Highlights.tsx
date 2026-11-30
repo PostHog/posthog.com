@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { graphql, useStaticQuery } from 'gatsby'
-import { Helmet } from 'react-helmet'
 import { Emphasis } from 'components/UI/Emphasis'
 import Link from 'components/Link'
 import Panels from './Panels'
@@ -145,14 +144,6 @@ export default function Highlights({
 }): JSX.Element {
     return (
         <div className={`not-prose @container ${className}`}>
-            <Helmet>
-                <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-                <link
-                    rel="stylesheet"
-                    href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&display=swap&text=Thank%20you%20for%20your%20data"
-                />
-            </Helmet>
             <ScaleDataContext.Provider value={data}>
                 <HighlightsContent Heading={headingLevel} />
             </ScaleDataContext.Provider>
