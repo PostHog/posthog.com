@@ -33,7 +33,7 @@ When linking Virtuous:
 
 Most Virtuous tables support incremental sync using the `modifiedDateTimeUtc` field. Incremental syncs include a one-day lookback window because Virtuous compares the "Last Modified Date" filter in the organization's time zone, and day-level precision means a short overlap is needed to avoid missing records near the boundary.
 
-The following tables only support full refresh because they lack a reliable modified timestamp:
+The following tables only support full refresh:
 
 - `gift_designations`
 - `communications`
