@@ -9,7 +9,7 @@ availability:
 sourceId: Zernio
 ---
 
-The Zernio connector syncs your social publishing data, inbox conversations, contacts, and ads into the PostHog data warehouse. Zernio (formerly Late) is a social publishing, inbox, and ads API. This source is currently in **beta**.
+The Zernio connector syncs your social publishing data, inbox conversations, contacts, and ads into the PostHog data warehouse. Zernio (formerly Late) is a social publishing, inbox, and ads API.
 
 ## Adding a data source
 
