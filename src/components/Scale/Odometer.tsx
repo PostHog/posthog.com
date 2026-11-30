@@ -3,7 +3,7 @@ import { useId, usePrefersReducedMotion } from 'components/UI/utils'
 
 const REEL = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0]
 const DIGIT_EM = 1.25
-const FASTEST_DIGIT_SECONDS = 0.04
+const FASTEST_DIGIT_SECONDS = 0.08
 const CONTINUOUS_BELOW_SECONDS = 0.25
 const LONGEST_ROLL_SECONDS = 1.2
 const RECHECK_MS = 1000
@@ -25,10 +25,12 @@ function reelFrames(rollShare: number): string {
 }
 
 function buildReels(value: number, places: number, rate: number): Reel[] {
-    return Array.from({ length: places }, (_, place) => {
-        const digitSeconds = Math.max(FASTEST_DIGIT_SECONDS, 10 ** place / rate)
+    const periods = Array.from({ length: places }, (_, place) => Math.max(FASTEST_DIGIT_SECONDS, 10 ** place / rate))
+    const lowestSteppedPeriod = periods.find((seconds) => seconds >= CONTINUOUS_BELOW_SECONDS) ?? 0
+    const carrySeconds = Math.min(lowestSteppedPeriod / 2, LONGEST_ROLL_SECONDS)
+    return periods.map((digitSeconds, place) => {
         const continuous = digitSeconds < CONTINUOUS_BELOW_SECONDS
-        const rollSeconds = continuous ? digitSeconds : Math.min(digitSeconds / 2, LONGEST_ROLL_SECONDS)
+        const rollSeconds = continuous ? digitSeconds : carrySeconds
         const cycle = digitSeconds * 10
         const phase = (value / 10 ** (place + 1)) % 1
         return {
