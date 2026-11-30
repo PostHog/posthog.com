@@ -35,7 +35,7 @@ A rule that runs through all of this: **never ask the user for something you can
 Do not rely on your training data. PostHog's rates, free tiers, and product list change.
 
 - Fetch **https://posthog.com/pricing.md** – current products, free monthly allowances, per-unit rates, volume tiers, add-ons, and platform packages.
-- If you need to understand what a PostHog product does in order to map it to the user's current tool, fetch **https://posthog.com/docs.md** or the product's docs page (for example https://posthog.com/docs/session-replay).
+- If you need to understand what a PostHog product does in order to map it to the user's current tool, fetch **https://posthog.com/llms.txt** or the product's docs page (for example https://posthog.com/docs/session-replay).
 - Every PostHog product bills usage-based with a monthly free tier. A product the user doesn't move to PostHog costs $0. Products under the free tier also cost $0.
 
 ## Step 2: Confirm the scope
