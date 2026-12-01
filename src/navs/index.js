@@ -3591,6 +3591,28 @@ export const docsMenu = {
                             url: '/docs/api/oauth',
                         },
                         {
+                            name: 'CI authentication with OIDC',
+                            url: '/docs/api/oidc',
+                            children: [
+                                {
+                                    name: 'Overview',
+                                    url: '/docs/api/oidc',
+                                },
+                                {
+                                    name: 'GitHub Actions',
+                                    url: '/docs/api/oidc/github-actions',
+                                },
+                                {
+                                    name: 'GitLab.com',
+                                    url: '/docs/api/oidc/gitlab',
+                                },
+                                {
+                                    name: 'Depot CI',
+                                    url: '/docs/api/oidc/depot',
+                                },
+                            ],
+                        },
+                        {
                             name: 'API scopes',
                             url: '/docs/api/scopes',
                         },
