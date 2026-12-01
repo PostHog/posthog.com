@@ -3,10 +3,10 @@ import React from 'react'
 type SlotProps = { children: React.ReactNode }
 
 // People read the rendered page. Agents read its Markdown export, `<page>.md`, which `gatsby/turndownService.ts`
-// builds from the page HTML. It drops `data-md-export="skip"` elements and keeps hidden ones.
+// builds from the page HTML. It drops `data-audience="humans"` elements and keeps hidden ones.
 // `contents` keeps the wrapper out of layout, so a control inside a flex row stays one of its items.
 const Humans = ({ children }: SlotProps): JSX.Element => (
-    <div className="contents" data-md-export="skip">
+    <div className="contents" data-audience="humans">
         {children}
     </div>
 )

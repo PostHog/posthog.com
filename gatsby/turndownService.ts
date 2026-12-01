@@ -10,7 +10,7 @@ export const preprocessHtmlForTabs = (html: string, transformDocument?: (documen
     const doc = sharedDom.window.document
     doc.documentElement.innerHTML = html
     // `Audience.Humans` in `src/components/Docs/Audience.tsx` marks what only the page shows.
-    doc.querySelectorAll('[data-md-export="skip"]').forEach((control) => control.remove())
+    doc.querySelectorAll('[data-audience="humans"]').forEach((control) => control.remove())
     transformDocument?.(doc)
 
     const tabContainers = Array.from(doc.querySelectorAll('div.my-4')) as HTMLElement[]
