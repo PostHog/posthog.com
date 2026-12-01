@@ -42,7 +42,7 @@ Check the tab the day after a big send. Complaints arrive hours after the email.
 ### If a rate goes over the line
 
 - **Your tier drops.** Your project drops one tier, and its daily allowance goes down. It climbs back as it sends clean email. See [sending tiers](/docs/workflows/reference/limits#sending-tiers).
-- **One workflow pauses.** Sends from that workflow return `sending_paused`. Find the cause in its audience or content before you turn it back on.
+- **One workflow pauses.** Sends from that workflow return `sending_paused`. Find the cause in its audience or content, then click **Resume sending** on the workflow's page. If it pauses again within 7 days of a resume, or PostHog staff paused it, only support can resume it.
 - **Sending is suspended.** Sends return `sending_suspended`, and a banner asks you to contact support. When sending starts again, the project starts again at tier 0.
 
 ## Keep your rates low
@@ -66,7 +66,7 @@ Before a big send, send a test to your own address and to a personal Gmail or Ou
 
 ## Request a higher allowance
 
-Your [sending allowance](/docs/workflows/reference/limits#sending-tiers) starts small and grows as you send clean email. If you move from another provider and need more volume sooner:
+Your [sending allowance](/docs/workflows/reference/limits#sending-tiers) starts at tier 0, or at tier 3 in an organization with a paid subscription and good billing standing, and grows as you send clean email. If you move from another provider and need more volume sooner:
 
 1. Go to the **Reputation** tab.
 2. On the **Sending allowance** card, click **Request a higher allowance**. The link shows only when it is enabled for your organization and your organization can open a support ticket.

@@ -46,7 +46,7 @@ Then use our standard [CLI approach](/docs/error-tracking/upload-source-maps/cli
 
 <CalloutBox icon="IconInfo" title="Expo 50 or later" type="fyi">
 
-Automatic source map injection works only in React Native apps using Expo 50 or later, as it relies on Expo’s built-in [debug ID](https://docs.expo.dev/versions/latest/config/metro/#source-map-debug-id) injection.
+Automatic source map injection works only in React Native apps using Expo 50 or later, as it relies on Expo's built-in [debug ID](https://docs.expo.dev/versions/latest/config/metro/#source-map-debug-id) injection.
 
 </CalloutBox>
 
@@ -253,7 +253,7 @@ Symbolicated native crashes need all three of these working together:
 
 JavaScript source maps upload with hog from `posthog-react-native` 4.89.0, but native symbol uploads use the native SDKs' tooling, which picks its own CLI:
 
-- **iOS dSYMs:** `@posthog/react-native-plugin` installs posthog-ios 3.x, whose `upload-symbols.sh` runs only posthog-cli.
+- **iOS dSYMs:** the posthog-ios that `@posthog/react-native-plugin` installs (3.x with plugin 2.x, 4.x with plugin 3.0) has an `upload-symbols.sh` that runs only posthog-cli.
 - **Android, bare React Native:** the Gradle plugin uploads with hog from 1.9.0. Earlier versions run posthog-cli.
 - **Android, Expo:** the config plugin adds Gradle plugin 1.8.0, which runs only posthog-cli.
 
@@ -304,7 +304,7 @@ If you aren't using the Expo config plugin, wire up the uploads manually.
 
 #### iOS
 
-In Xcode, add a **Run Script** build phase to your main app target and place it **last** so it runs after the dSYM bundle is produced. The `upload-symbols.sh` script ships with the transitive `posthog-ios` dependency. Use the script path that matches your [iOS dependency path](/docs/libraries/react-native#choose-an-ios-dependency-path-for-the-native-plugin).
+In Xcode, add a **Run Script** build phase to your main app target and place it **last** so it runs after the dSYM bundle is produced. The `upload-symbols.sh` script ships with the transitive `posthog-ios` dependency. Use the script path that matches your [iOS dependency path](/docs/libraries/react-native#choose-an-ios-dependency-path-for-the-native-plugin). With `@posthog/react-native-plugin` 3.0 and later, use the **SwiftPM** path on every iOS dependency path, including CocoaPods. The **CocoaPods** path applies only to plugin 2.x on CocoaPods.
 
 <MultiLanguage>
 
@@ -312,7 +312,7 @@ In Xcode, add a **Run Script** build phase to your main app target and place it 
 "${PODS_ROOT}/PostHog/build-tools/upload-symbols.sh"
 ```
 
-```bash file=Swift Package Manager
+```bash file=SwiftPM
 "${BUILD_DIR%/Build/*}/SourcePackages/checkouts/posthog-ios/build-tools/upload-symbols.sh"
 ```
 
@@ -331,7 +331,7 @@ To also upload native source files for source-code context (iOS only), prefix th
 POSTHOG_INCLUDE_SOURCE=1 "${PODS_ROOT}/PostHog/build-tools/upload-symbols.sh"
 ```
 
-```bash file=Swift Package Manager
+```bash file=SwiftPM
 POSTHOG_INCLUDE_SOURCE=1 "${BUILD_DIR%/Build/*}/SourcePackages/checkouts/posthog-ios/build-tools/upload-symbols.sh"
 ```
 

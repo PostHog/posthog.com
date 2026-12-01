@@ -30,7 +30,7 @@ Write the **Instructions**. Insert values from the trigger with braces, such as 
 | **Connectors** | MCP servers that the agent can call. Only servers shared with everyone in the project show. |
 | **Skills** | Skills from your project's skills store. |
 | **PostHog access** | **Read only** is the default. **Full access** lets the agent change things, such as person properties. |
-| **Maximum parallel tasks** | New runs skip the step while this many tasks from this automation are still running. The default is 5. |
+| **Maximum parallel tasks** | While this many tasks from this automation are still running, the step fails for new runs, and they follow its **Error handling** setting. The default is 5. |
 | **Reply in the Slack thread** | On a **Slack message posted** trigger, the agent replies in the thread that started the run, and replies in that thread go to the agent. On by default. |
 
 <ProductScreenshot

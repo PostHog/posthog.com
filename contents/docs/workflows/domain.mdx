@@ -38,6 +38,14 @@ PostHog checks your records while you wait. When all records are in place, the s
 
 Confirming the records can take up to 72 hours. If the email provider gives up waiting, you see **Verification stopped**. Check the records, then click **Restart verification**.
 
+PostHog refuses these senders:
+
+- An address on a free or disposable mailbox domain, such as `gmail.com`.
+- A domain that another organization already verified.
+- A new domain when your organization already has 3 domains waiting for verification.
+
+After you add a sender, you can change its name, its reply-to address, and its custom MAIL FROM subdomain. Its email address stays the same.
+
 ## The DNS records
 
 Copy each value from PostHog, not from this page. The tokens are unique to your domain.

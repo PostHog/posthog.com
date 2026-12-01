@@ -28,7 +28,7 @@ npx @posthog/wizard mcp add
 - **Debug a send:** "Why did the welcome email bounce for ada@example.com?"
 - **Move from another provider:** "Move our email from Customer.io to PostHog."
 
-Your agent creates broadcasts and automations as drafts. A broadcast sends only after you launch it in PostHog. An automation runs only after it's enabled, and your agent asks you before it enables one. The send tools send an email right away.
+Your agent creates broadcasts and automations as drafts. A broadcast sends only after you launch it in PostHog. An automation runs only after it's enabled, and your agent asks you before it enables one. The send tools, and the tool that lets your code send a template, each take two calls: a prepare call that checks the request, and an execute call that runs only after you reply `confirm`.
 
 Some tools are still rolling out, so your project might not have all of them yet.
 
@@ -36,9 +36,9 @@ Some tools are still rolling out, so your project might not have all of them yet
 
 | Tool | Description |
 | --- | --- |
-| `workflows-send-email-template` | Send an email template to one person, such as a password reset. |
-| `workflows-send-email` | Send one email with content that you pass, such as a receipt. |
-| `workflows-make-email-template-transactional` | Make a template sendable from your code. |
+| `workflows-send-email-template-prepare`, `workflows-send-email-template-execute` | Send an email template to one person, such as a password reset. |
+| `workflows-send-email-prepare`, `workflows-send-email-execute` | Send one email with content that you pass, such as a receipt. |
+| `workflows-make-email-template-transactional-prepare`, `workflows-make-email-template-transactional-execute` | Make a template sendable from your code. |
 | `workflows-create-email-template` | Save an email template to the library. |
 | `workflows-list-email-templates` | List the email templates in the library. |
 | `workflows-get-email-template` | Get an email template, with its content. |
