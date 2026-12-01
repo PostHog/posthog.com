@@ -228,13 +228,13 @@ import PostHogBillableUsageTemplate from "../_snippets/posthog-billable-usage-te
 When your app evaluates a feature flag, the SDK sends a `$feature_flag_called` event. This section calls these events flag calls. Today, PostHog stores flag calls in the `events` table. We're moving them to a table built for them, `flag_evaluations`, which keeps the last 90 days of flag calls. The move has two steps:
 
 1. **Reads move.** PostHog starts to read flag calls from `flag_evaluations`. PostHog still writes them to the `events` table, so nothing you built stops working. This step starts after we email you.
-2. **Writes move.** PostHog stops writing flag calls to the `events` table. This step starts on November 30.
+2. **Writes move.** PostHog stops writing flag calls to the `events` table. This step starts on December 2.
 
 Flag calls [aren't billed](/docs/feature-flags/cutting-costs#understanding-your-bill), so the move doesn't change your bill.
 
 <CalloutBox icon="IconInfo" title="You don't need to do anything yet" type="info">
 
-We'll email you before your organization moves. PostHog won't stop writing flag calls to the `events` table (step 2) until November 30.
+We'll email you before your organization moves. PostHog won't stop writing flag calls to the `events` table (step 2) until December 2.
 
 </CalloutBox>
 
