@@ -80,6 +80,7 @@ export function TutorialTabsCore({
     const seqRef = useRef(0)
     const isActiveRef = useRef(isActiveWindow)
     const windowPathRef = useRef(windowPath)
+    const wasActiveRef = useRef(isActiveWindow)
     const lastWindowLocationKeyRef = useRef<string | null>(null)
     const tabKey = tabs.join('\0')
 
@@ -132,6 +133,7 @@ export function TutorialTabsCore({
             url.searchParams.set('tab', tabs[index])
             url.hash = ''
             window.history.pushState({}, '', url)
+            lastWindowLocationKeyRef.current = `${url.search}|`
         }
         setSelectedIndex(index)
     }
@@ -140,16 +142,18 @@ export function TutorialTabsCore({
         if (typeof window === 'undefined') {
             return
         }
-        lastWindowLocationKeyRef.current = `${locationSearch ?? ''}|${locationHash ?? ''}`
-
         if (ownsCurrentLocation()) {
-            applyLocation(locationSearch || window.location.search, locationHash || window.location.hash, false)
+            lastWindowLocationKeyRef.current = `${window.location.search}|${window.location.hash}`
+            applyLocation(window.location.search, window.location.hash, false)
+        } else {
+            lastWindowLocationKeyRef.current = `${locationSearch ?? ''}|${locationHash ?? ''}`
         }
 
         const onHashChange = (): void => {
             if (!ownsCurrentLocation()) {
                 return
             }
+            lastWindowLocationKeyRef.current = `${window.location.search}|${window.location.hash}`
             applyLocation(window.location.search, window.location.hash, true)
         }
 
@@ -157,6 +161,7 @@ export function TutorialTabsCore({
             if (!ownsCurrentLocation()) {
                 return
             }
+            lastWindowLocationKeyRef.current = `${window.location.search}|${window.location.hash}`
             applyLocation(window.location.search, window.location.hash, false)
         }
 
@@ -169,19 +174,22 @@ export function TutorialTabsCore({
     }, [tabKey])
 
     useEffect(() => {
-        const key = `${locationSearch ?? ''}|${locationHash ?? ''}`
+        const becameActive = isActiveWindow && !wasActiveRef.current
+        wasActiveRef.current = isActiveWindow
+
+        if (typeof window === 'undefined' || !ownsCurrentLocation()) {
+            return
+        }
+        const key = `${window.location.search}|${window.location.hash}`
         if (lastWindowLocationKeyRef.current === null) {
             lastWindowLocationKeyRef.current = key
             return
         }
-        if (key === lastWindowLocationKeyRef.current) {
+        if (key === lastWindowLocationKeyRef.current && !becameActive) {
             return
         }
         lastWindowLocationKeyRef.current = key
-        if (!ownsCurrentLocation()) {
-            return
-        }
-        applyLocation(locationSearch || window.location.search, locationHash || window.location.hash, true)
+        applyLocation(window.location.search, window.location.hash, true)
     }, [locationSearch, locationHash, isActiveWindow, windowPath, tabKey])
 
     useEffect(() => {

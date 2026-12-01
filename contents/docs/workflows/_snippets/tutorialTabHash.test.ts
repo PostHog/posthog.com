@@ -313,3 +313,112 @@ test('multi-window isolation keeps background tutorials intact and scrolls only 
         await h.cleanup()
     }
 })
+
+test('reactivating an existing tutorial via its original fragment link reopens the target tab and scrolls', async () => {
+    const h = setupDom('https://posthog.com/docs/workflows/automations/first-automation#9-test-it')
+    try {
+        // 1. Open automation tutorial at #9-test-it
+        await act(async () => {
+            h.root.render(
+                renderTutorialFixture(
+                    'automation',
+                    {
+                        isActiveWindow: true,
+                        windowPath: '/docs/workflows/automations/first-automation',
+                        locationHash: '#9-test-it',
+                    },
+                    { agentId: 'connect-your-agent', byHandId: '9-test-it' }
+                )
+            )
+        })
+        await h.flushFrames()
+        assert.equal(visibleTabLabel(h.container), 'By hand')
+        assert.equal(h.scrollCalls.length, 1)
+
+        // 2. Switch manually to "With your agent"
+        const agentBtn = Array.from(h.container.querySelectorAll('[role="tab"]')).find(
+            (el) => el.textContent?.trim() === 'With your agent'
+        ) as HTMLElement | undefined
+        assert.ok(agentBtn)
+        await act(async () => {
+            agentBtn.click()
+        })
+        assert.equal(visibleTabLabel(h.container), 'With your agent')
+
+        // 3. Deactivate window while another window is active
+        h.dom.reconfigure({ url: 'https://posthog.com/docs/workflows/tutorials/first-broadcast' })
+        await act(async () => {
+            h.root.render(
+                renderTutorialFixture(
+                    'automation',
+                    {
+                        isActiveWindow: false,
+                        windowPath: '/docs/workflows/automations/first-automation',
+                        locationHash: '#9-test-it',
+                    },
+                    { agentId: 'connect-your-agent', byHandId: '9-test-it' }
+                )
+            )
+        })
+        await h.flushFrames()
+        assert.equal(visibleTabLabel(h.container), 'With your agent')
+
+        // 4. Plain refocus without a fragment keeps the user's chosen "With your agent" tab
+        h.dom.reconfigure({ url: 'https://posthog.com/docs/workflows/automations/first-automation' })
+        await act(async () => {
+            h.root.render(
+                renderTutorialFixture(
+                    'automation',
+                    {
+                        isActiveWindow: true,
+                        windowPath: '/docs/workflows/automations/first-automation',
+                        locationHash: '#9-test-it',
+                    },
+                    { agentId: 'connect-your-agent', byHandId: '9-test-it' }
+                )
+            )
+        })
+        await h.flushFrames()
+        assert.equal(visibleTabLabel(h.container), 'With your agent')
+        assert.equal(h.scrollCalls.length, 1)
+
+        // 5. Deactivate again, then follow the original #9-test-it fragment link from another window
+        h.dom.reconfigure({ url: 'https://posthog.com/docs/workflows/tutorials/first-broadcast' })
+        await act(async () => {
+            h.root.render(
+                renderTutorialFixture(
+                    'automation',
+                    {
+                        isActiveWindow: false,
+                        windowPath: '/docs/workflows/automations/first-automation',
+                        locationHash: '#9-test-it',
+                    },
+                    { agentId: 'connect-your-agent', byHandId: '9-test-it' }
+                )
+            )
+        })
+
+        h.dom.reconfigure({ url: 'https://posthog.com/docs/workflows/automations/first-automation#9-test-it' })
+        await act(async () => {
+            h.root.render(
+                renderTutorialFixture(
+                    'automation',
+                    {
+                        isActiveWindow: true,
+                        windowPath: '/docs/workflows/automations/first-automation',
+                        locationHash: '#9-test-it',
+                    },
+                    { agentId: 'connect-your-agent', byHandId: '9-test-it' }
+                )
+            )
+        })
+        await h.flushFrames()
+
+        assert.equal(visibleTabLabel(h.container), 'By hand')
+        assert.equal(h.scrollCalls.length, 2)
+        assert.equal(h.scrollCalls[1].id, '9-test-it')
+        assert.equal(h.scrollCalls[1].panelHiddenAtScroll, false)
+    } finally {
+        await h.cleanup()
+    }
+})
