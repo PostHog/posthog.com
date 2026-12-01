@@ -36,7 +36,7 @@ Send with a [project secret API key](/docs/api/project-secret-api-keys) that has
   classes="rounded"
 />
 
-The key can send emails and read their status, and nothing else. Keep it on your server, and never ship it to the browser. For a service that only reads statuses, set the scope to **Read**.
+The key can send emails, upload attachments, and read the status of a send. Keep it on your server, and never ship it to the browser. For a service that only reads statuses, set the scope to **Read**.
 
 ## Send the HTML
 
@@ -159,7 +159,7 @@ curl -X POST "https://us.posthog.com/api/messaging/send/email/" \
 | `attachments` | No | Files to attach. See [attachments](/docs/workflows/transactional/attachments). |
 | `sensitive` | No | See [sensitive data and tracking](/docs/workflows/transactional/sensitive-data). |
 | `tracking` | No | Turn opens, clicks, and engagement events on or off. |
-| `idempotency_key` | No | Send one so a retry never sends the email twice. See [retries and errors](/docs/workflows/transactional/retries-and-errors). |
+| `Idempotency-Key` header | No | Send one so a retry never sends the email twice. Send it as a header, not in the body. See [retries and errors](/docs/workflows/transactional/retries-and-errors). |
 
 A request has `template_id` or `template_key`, not both. A project can have up to 1,000 keys, so use one key for each kind of email, never one for each recipient.
 
@@ -209,11 +209,15 @@ PostHog sends nothing when one of these checks fails. Each returns `400`.
 
 | Code | Cause |
 | --- | --- |
-| `sender_not_verified` | No verified sender can send from `from`, or there's no `from` and no verified default sender. |
+| `sender_not_verified` | The project has no verified sender, no verified sender can send from `from`, or the default sender isn't verified. |
+| `sender_required` | There's no `from` and no default sender, and the project has more than one verified sender. Send `from`, or set a default sender. |
+| `sandbox_fields_unsupported` | The project has no verified domain, so the [test sender](/docs/workflows/email/test-sender) sends the email, and the send has `cc`, `bcc`, `attachments`, reply headers, or a marketing `category`. |
 | `sensitive_template` | The send has `"sensitive": false`, but a sensitive template has the same key. |
 | `too_many_keys` | The project has 1,000 keys, and this `template_key` is new. |
 | `invalid_request` | `cc`, `bcc`, or `attachments` breaks a rule above. `attr` names the field. |
 | A field code, such as `required` | Another field is missing or breaks a rule above. `attr` names it. |
+
+When the test sender sends an email, PostHog ignores `from` and `reply_to`. The `202` response then has a `warnings` list with a `sandbox_sender` warning and a `setup_url` to [verify your domain](/docs/workflows/domain).
 
 See [retries and errors](/docs/workflows/transactional/retries-and-errors) for the errors every send can get.
 

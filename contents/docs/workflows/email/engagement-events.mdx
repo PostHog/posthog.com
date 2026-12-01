@@ -29,6 +29,8 @@ The events count toward your event usage. If you turn them off, you still get [m
 
 Test sends don't create events.
 
+Each event goes to the distinct ID of the send. An email your [code sends](/docs/workflows/transactional/send-from-code#link-emails-to-your-users) uses the `distinct_id` you pass, or the recipient's email address when you pass none. The events join the person with that distinct ID, or start a new person. A send with no distinct ID creates no events.
+
 ## Properties
 
 | Property | What it holds |
@@ -44,7 +46,7 @@ Test sends don't create events.
 | `$link_url` | The link, on clicks. Only the site address for sensitive emails. |
 | `$bounce_type` | `hard`, `soft`, or `unknown`, on bounces |
 
-Unsubscribe and consent events belong to the email address, not to one send. Their distinct ID is the email address, and they have `$email` and `source`. An unsubscribe also has `category`: the category's ID, or `$all` for all marketing email. When the person used the link in a workflow email, it also has that email's `$workflow_id`. A consent event has `status`: `OPTED_IN` or `OPTED_OUT`.
+Unsubscribe and consent events belong to the email address, not to one send. Their distinct ID is the email address, and they have `$email` and `source`. An unsubscribe also has `category`: the category's ID, or `$all` for all marketing email. When the person used the link in a workflow email, it also has that email's `$workflow_id`, `$workflow_action_id`, `$workflow_invocation_id`, and `$workflow_version`. A consent event has `status`: `OPTED_IN` or `OPTED_OUT`.
 
 ## Ideas
 

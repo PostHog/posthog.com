@@ -39,6 +39,15 @@ The **Email** step has these settings:
 | **Time window** | Waits for the next allowed time, such as weekdays from 9 to 5, in a time zone you pick or the person's own. |
 | **Wait until** | Waits until the person does an event or matches a property condition, up to a **Max time to wait**. It has one path for a match, and one for the time limit. |
 
+A **Delay** for a set time can last up to 365 days. **Max time to wait** on a **Wait until** step can be up to 30 days. Smaller units stop at 24 hours, 60 minutes, and 60 seconds, so 90 minutes counts as 60 minutes.
+
+A **Delay** until a date works like this:
+
+- A date in the past continues right away.
+- A date that's missing or can't be read ends the run, whatever the step's **Error handling** says.
+- If the date moves later while the run waits, the wait follows it. If it moves earlier, the wait still ends on the original date.
+- By default, the run waits at most 30 days past the step, then continues. Set `max_delay_duration` on the step through the API to change this limit.
+
 A **Wait until** step resumes only for events from the person in that run. Its filters use fixed values. It can't match an event to a property of the trigger event, such as the same `order_id`.
 
 <ProductScreenshot
@@ -85,7 +94,7 @@ Below its main settings, each step has:
 
 - **Conditions:** the step runs only for people who match. Everyone else skips to the next step. Branch steps and **Wait until** don't have this.
 - **Output variables:** saves the step's result for later steps. See below.
-- **Error handling:** what happens when the step fails, such as when a message can't be sent. **Continue to next step** is the default. **Exit the workflow** ends the run.
+- **Error handling:** what happens when the step fails, such as when a message can't be sent. **Continue to next step** is the default for most steps. **Opt out of messages** defaults to **Exit the workflow**, so a failed opt-out never reaches a message step. **Exit the workflow** ends the run.
 
 <ProductScreenshot
   imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_800,c_limit,q_auto,f_auto/error_handling_28a45d2ecf.png"
