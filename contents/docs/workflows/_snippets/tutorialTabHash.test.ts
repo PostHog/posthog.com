@@ -422,3 +422,71 @@ test('reactivating an existing tutorial via its original fragment link reopens t
         await h.cleanup()
     }
 })
+
+test('plain refocus preserves the manually chosen tab even when the OS restores a stale tab query', async () => {
+    const h = setupDom('https://posthog.com/docs/workflows/automations/first-automation?tab=By+hand')
+    try {
+        await act(async () => {
+            h.root.render(
+                renderTutorialFixture(
+                    'automation',
+                    {
+                        isActiveWindow: true,
+                        windowPath: '/docs/workflows/automations/first-automation',
+                        locationSearch: '?tab=By+hand',
+                    },
+                    { agentId: 'connect-your-agent', byHandId: '9-test-it' }
+                )
+            )
+        })
+        await h.flushFrames()
+        assert.equal(visibleTabLabel(h.container), 'By hand')
+
+        // User switches manually to "With your agent"
+        const agentBtn = Array.from(h.container.querySelectorAll('[role="tab"]')).find(
+            (el) => el.textContent?.trim() === 'With your agent'
+        ) as HTMLElement | undefined
+        assert.ok(agentBtn)
+        await act(async () => {
+            agentBtn.click()
+        })
+        assert.equal(visibleTabLabel(h.container), 'With your agent')
+
+        // User focuses another window
+        h.dom.reconfigure({ url: 'https://posthog.com/docs/workflows/tutorials/first-broadcast' })
+        await act(async () => {
+            h.root.render(
+                renderTutorialFixture(
+                    'automation',
+                    {
+                        isActiveWindow: false,
+                        windowPath: '/docs/workflows/automations/first-automation',
+                        locationSearch: '?tab=By+hand',
+                    },
+                    { agentId: 'connect-your-agent', byHandId: '9-test-it' }
+                )
+            )
+        })
+
+        // User clicks back onto the automation window; OS restores the initial ?tab=By+hand query
+        h.dom.reconfigure({ url: 'https://posthog.com/docs/workflows/automations/first-automation?tab=By+hand' })
+        await act(async () => {
+            h.root.render(
+                renderTutorialFixture(
+                    'automation',
+                    {
+                        isActiveWindow: true,
+                        windowPath: '/docs/workflows/automations/first-automation',
+                        locationSearch: '?tab=By+hand',
+                    },
+                    { agentId: 'connect-your-agent', byHandId: '9-test-it' }
+                )
+            )
+        })
+        await h.flushFrames()
+
+        assert.equal(visibleTabLabel(h.container), 'With your agent')
+    } finally {
+        await h.cleanup()
+    }
+})

@@ -81,6 +81,7 @@ export function TutorialTabsCore({
     const isActiveRef = useRef(isActiveWindow)
     const windowPathRef = useRef(windowPath)
     const wasActiveRef = useRef(isActiveWindow)
+    const lastPropSearchRef = useRef(locationSearch ?? '')
     const lastWindowLocationKeyRef = useRef<string | null>(null)
     const tabKey = tabs.join('\0')
 
@@ -176,6 +177,9 @@ export function TutorialTabsCore({
     useEffect(() => {
         const becameActive = isActiveWindow && !wasActiveRef.current
         wasActiveRef.current = isActiveWindow
+        const nextPropSearch = locationSearch ?? ''
+        const propSearchChanged = nextPropSearch !== lastPropSearchRef.current
+        lastPropSearchRef.current = nextPropSearch
 
         if (typeof window === 'undefined' || !ownsCurrentLocation()) {
             return
@@ -189,7 +193,8 @@ export function TutorialTabsCore({
             return
         }
         lastWindowLocationKeyRef.current = key
-        applyLocation(window.location.search, window.location.hash, true)
+        const searchToApply = becameActive && !propSearchChanged ? '' : window.location.search
+        applyLocation(searchToApply, window.location.hash, true)
     }, [locationSearch, locationHash, isActiveWindow, windowPath, tabKey])
 
     useEffect(() => {
