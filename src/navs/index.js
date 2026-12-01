@@ -8693,7 +8693,7 @@ export const docsMenu = {
                     color: 'orange',
                 },
                 {
-                    name: 'Large audiences and sending rate',
+                    name: 'Send to a large audience',
                     url: '/docs/workflows/broadcasts/large-audiences',
                     icon: 'IconThrottle',
                     color: 'purple',

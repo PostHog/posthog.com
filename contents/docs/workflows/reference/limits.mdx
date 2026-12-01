@@ -72,6 +72,7 @@ See [send to a large audience](/docs/workflows/broadcasts/large-audiences#limit-
 | Transactional send rate | 600 requests a minute and 20,000 an hour per key | All the keys of one project share these limits. See [rate limits](/docs/workflows/transactional/retries-and-errors#rate-limits). |
 | Status lookups | 600 a minute and 20,000 an hour per key | Lookups have their own limits, so they don't use up the limits for sends. See [check a status](/docs/workflows/transactional/status). |
 | Batch send | 100 recipients a request | Each recipient gets their own copy. See the [Workflows API](/docs/workflows/api). |
+| Template keys (`template_key`) | 1,000 per project | Unique keys used for code sends in one project. See [send emails from code](/docs/workflows/transactional/send-from-code). |
 | Idempotency key | 1 to 255 visible ASCII characters | PostHog keeps a key for 7 days for each project. See [idempotency keys](/docs/workflows/transactional/retries-and-errors#idempotency-keys). |
 | Send history and statuses | 30 days | Applies to the [email logs API](/docs/api/email-logs), the status API, and the **Log** tab. |
 | Attachments per email | 10 files | See [attachments](/docs/workflows/transactional/attachments). |
