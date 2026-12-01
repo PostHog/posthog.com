@@ -176,20 +176,23 @@ See the [migration docs](/docs/migrate) for how to format your data. If you want
 <details id="does-posthog-work-with-my-stack">
   <summary>Does PostHog work with my stack?</summary>
 
-Yes. PostHog works across web, backend, and mobile, in a wide range of languages and frameworks. You can use it through:
+Yes. PostHog works across web, backend, and mobile, in a wide range of languages and frameworks:
 
-- [The MCP](/mcp), which works with Claude Code, Cursor, and any MCP-compatible agent
-- The [CLI](/docs/cli), for your terminal, scripts, and CI/CD
-- An [HTML snippet](/docs/libraries/js) that goes inside your `<head>` tags
-- One of our [SDKs](/docs/libraries) for the main programming languages and frameworks
-- Our [API](/docs/api)
+- **Web**: an [HTML snippet](/docs/libraries/js) that goes inside your `<head>` tags, or an SDK for [React](/docs/libraries/react), [Next.js](/docs/libraries/next-js), [Vue](/docs/libraries/vue-js), [Angular](/docs/libraries/angular), and more
+- **Backend**: SDKs for [Node.js](/docs/libraries/node), [Python](/docs/libraries/python), [Go](/docs/libraries/go), [Ruby](/docs/libraries/ruby), [PHP](/docs/libraries/php), [Java](/docs/libraries/java), [.NET](/docs/libraries/dotnet), and more
+- **Mobile**: SDKs for [iOS](/docs/libraries/ios), [Android](/docs/libraries/android), [React Native](/docs/libraries/react-native), and [Flutter](/docs/libraries/flutter)
+- **Anything else**: the [API](/docs/api) lets you capture events, evaluate flags, and query your data from any language
+
+See the [full list of SDKs](/docs/libraries).
 
 </details>
 
 <details id="does-posthog-support-mobile-apps">
   <summary>Does PostHog support mobile apps?</summary>
 
-Yes. PostHog has SDKs for [iOS](/docs/libraries/ios), [Android](/docs/libraries/android), [React Native](/docs/libraries/react-native), [Flutter](/docs/libraries/flutter), and more. All of them support event capture, feature flags, and experiments. Some also support [autocapture](/docs/product-analytics/autocapture) and [session replay](/docs/session-replay/mobile).
+Yes. PostHog has SDKs for [iOS](/docs/libraries/ios), [Android](/docs/libraries/android), [React Native](/docs/libraries/react-native), [Flutter](/docs/libraries/flutter), and more. All of them support event capture, feature flags, and experiments, and some also support [autocapture](/docs/product-analytics/autocapture).
+
+[Mobile session replay](/docs/session-replay/mobile) is generally available on [iOS](/docs/session-replay/installation/ios), [Android](/docs/session-replay/installation/android), [React Native](/docs/session-replay/installation/react-native), and [Flutter](/docs/session-replay/installation/flutter). It records the screens, touches, network requests, and logs of each session, and masks text inputs and images by default.
 
 </details>
 
@@ -223,7 +226,7 @@ PostHog is free to start, with no credit card required. Every product has a free
 - **Surveys**: 1,500 responses/month
 - **Error tracking**: 100,000 exceptions/month
 - **AI observability**: 100,000 events/month
-- **Logs**: 10 GB/month
+- **Logs and tracing**: 10 GB/month, shared
 - **Data warehouse**: 1 million synced rows/month
 - **Data pipelines**: 10,000 events to realtime destinations and 1 million batch export rows/month
 - **Workflows**: 10,000 emails/month
@@ -311,7 +314,7 @@ Yes. On top of usage-based pricing, you can add a [platform package](/platform-p
 
 - **Boost** ($250/month): unlimited projects, white labeling, a [HIPAA BAA](/docs/privacy/hipaa-compliance), [SSO enforcement](/docs/settings/authentication/sso), and collaboration features
 - **Scale** ($750/month): everything in Boost, plus priority support and [SAML](/docs/settings/authentication/saml)
-- **Enterprise** ($2,000/month): everything in Scale, plus [role-based access control (RBAC)](/docs/settings/access-control), dedicated support, and training
+- **Enterprise** (custom pricing): everything in Scale, plus [role-based access control (RBAC)](/docs/settings/access-control), dedicated support, and training
 
 Find out more on [the pricing page](/pricing) or [get in touch](/talk-to-a-human).
 
@@ -343,7 +346,8 @@ Retention varies by plan and data type:
 - **Events**: 1 year on the free plan and 2 years on pay-as-you-go. With a [platform package](/platform-packages), you can keep them for up to 3 years (Boost), 5 years (Scale), or 7 years (Enterprise). See [events data retention](/docs/data/events-retention).
 - **Session recordings**: up to 30 days on the free plan, 90 days on pay-as-you-go, 1 year with Boost or Scale, and 5 years with Enterprise. See [recording retention](/docs/session-replay/recording-retention).
 - **Data warehouse tables** keep all of their rows, and **person profiles** stay until you [delete them](/docs/privacy/data-storage#data-deletion).
-- **Logs** and **AI events** have their own retention. See [logs retention](/docs/logs/pricing#retention) and [AI observability data retention](/docs/ai-observability/data-retention).
+- **Logs**: 14 days by default. You can keep them for longer with [custom retention](/docs/logs/pricing#retention).
+- **AI events**: the large properties, like prompts and completions, are kept for 30 days. The rest of each event is kept like any other event. See [AI observability data retention](/docs/ai-observability/data-retention).
 
 </details>
 
@@ -494,9 +498,8 @@ If you're active and helpful, we might toss you some free [merch](/merch).
 We love contributions big or small. You can help by:
 
 1. Reporting [bugs or issues](https://github.com/PostHog/posthog/issues).
-2. Voting on [our roadmap](/roadmap).
+2. Voting or submitting feature requests to [our roadmap](/roadmap).
 3. Opening a PR (see our instructions on [developing PostHog locally](/handbook/engineering/developing-locally)).
-4. Submitting a feature request on [our roadmap](/roadmap).
 
 [See our contributing guide](/docs/contribute) for more.
 
@@ -510,6 +513,20 @@ Our docs are a top priority, and we update them **daily**. [Check them out](/doc
 </details>
 
 ## Products and features
+
+<details id="does-posthog-have-an-mcp-server">
+  <summary>Does PostHog have an MCP server?</summary>
+
+Yes. The [PostHog MCP server](/mcp) is free and hosted. It brings PostHog into Claude Code, Cursor, Codex, VS Code, Windsurf, Zed, and any other MCP-compatible agent. It includes:
+
+- Tools for every PostHog product, from analytics queries and SQL to feature flags, experiments, error tracking, logs, surveys, and data pipelines
+- Read and write access, so your agent can build dashboards, create flags, and debug errors without you leaving your editor
+- Metrics from your [semantic layer](/docs/semantic-layer), so every session gets the same numbers
+- Controls to limit a session to [read-only tools](/docs/model-context-protocol/faq#restricting-to-read-only-mcp-tools), [specific tools](/docs/model-context-protocol/faq#filtering-available-mcp-tools), or [specific projects](/docs/model-context-protocol/faq#limiting-an-agent-to-specific-projects)
+
+To set it up, run `npx @posthog/wizard mcp add`. Some tools use AI and count as [PostHog AI usage](/docs/posthog-ai/pricing). See the [MCP docs](/docs/model-context-protocol) and the [full list of tools](/docs/model-context-protocol/tools).
+
+</details>
 
 <details id="does-posthog-have-product-analytics">
   <summary>Does PostHog have product analytics?</summary>
@@ -634,7 +651,16 @@ The first 100,000 exceptions every month are free. See the [error tracking docs]
 
 Yes. [Logs](/logs) is a log store built on OpenTelemetry. Point any [OTLP client](/docs/logs/installation) at PostHog, then search your logs by service, severity, and attribute. Each log line is one click from the session replay, person, and error it belongs to.
 
-The first 10 GB every month is free. See the [logs docs](/docs/logs).
+The first 10 GB every month is free, shared with tracing. See the [logs docs](/docs/logs).
+
+</details>
+
+<details id="does-posthog-have-distributed-tracing">
+  <summary>Does PostHog have distributed tracing?</summary>
+
+Yes. [Tracing](/tracing) follows a request across your services, databases, and APIs, so you can see what called what, in what order, and how long each step took. It works with any OpenTelemetry client, and the [Node.js](/docs/distributed-tracing/installation/nodejs) and [Python](/docs/distributed-tracing/installation/python) SDKs can create spans for you. Each span shows its related logs, and traces live in the same project as your session replays and errors.
+
+Tracing and logs share one ingestion meter, and the first 10 GB every month is free. See the [tracing docs](/docs/distributed-tracing/start-here).
 
 </details>
 
@@ -652,12 +678,25 @@ Every trace links to the user behind it, so you can see how AI features affect r
 
 </details>
 
-<details id="can-posthog-send-emails-and-automate-workflows">
-  <summary>Can PostHog send emails and automate workflows?</summary>
+<details id="can-posthog-automate-workflows">
+  <summary>Can PostHog automate workflows?</summary>
 
-Yes. [Workflows](/workflows) is a [no-code builder](/docs/workflows/workflow-builder) for automations and messages to your users. Workflows start from the events and person properties you already send to PostHog, like a user who signs up but doesn't finish onboarding. They can send emails, wait, split your audience, and [send data to other tools](/docs/data-pipelines/destinations).
+Yes. [Workflows](/workflows) is a [no-code builder](/docs/workflows/workflow-builder) for automations and messages to your users. Workflows start from the events and person properties you already send to PostHog, like a user who signs up but doesn't finish onboarding. They can send messages, wait, split your audience, and [send data to other tools](/docs/data-pipelines/destinations).
 
-The first 10,000 emails every month are free. See the [workflows docs](/docs/workflows).
+See the [workflows docs](/docs/workflows).
+
+</details>
+
+<details id="can-posthog-send-emails">
+  <summary>Can PostHog send emails?</summary>
+
+Yes. PostHog sends three kinds of email:
+
+- **Automated emails**, as steps in a [workflow](/docs/workflows/workflow-builder), like an onboarding drip that starts when a user signs up
+- **[Broadcasts](/docs/workflows/broadcasts)** to a group of people, once or on a schedule, like announcements and newsletters
+- **[Transactional emails](/docs/workflows/transactional-emails)** (beta) from your backend with one API call, like password resets, sign-in codes, and receipts
+
+PostHog records each send on the recipient's person profile, next to their product events. The first 10,000 emails every month are free.
 
 </details>
 
@@ -690,10 +729,21 @@ Yes. The [semantic layer](/docs/semantic-layer) is a catalog of approved [metric
 
 </details>
 
-<details id="does-posthog-have-revenue-analytics">
-  <summary>Does PostHog have revenue analytics?</summary>
+<details id="does-posthog-have-customer-analytics">
+  <summary>Does PostHog have customer analytics?</summary>
 
-Yes. [Revenue analytics](/docs/revenue-analytics/start-here) connects to [Stripe](/docs/revenue-analytics/payment-platforms/stripe), or reads the revenue events you send, and calculates your [MRR, ARR, and how they change](/docs/revenue-analytics/revenue-metrics), from new customers to expansion and churn. You can break revenue down by product, plan, customer, or country, and [connect it to your persons and groups](/docs/revenue-analytics/connect-to-customers) to see revenue next to product usage.
+Yes. [Customer analytics](/docs/customer-analytics) gives you a ready-made dashboard of active users, signups, conversions, and engagement, so you don't have to build one from scratch. It includes [customer profiles](/docs/customer-analytics/customer-profiles), [customer journeys](/docs/customer-analytics/customer-journeys), [usage metrics](/docs/customer-analytics/usage-metrics), and a [B2B mode](/docs/customer-analytics/b2b-mode) to see the same metrics by company.
+
+Customer analytics is in beta and free to use.
+
+</details>
+
+<details id="does-posthog-have-marketing-analytics">
+  <summary>Does PostHog have marketing analytics?</summary>
+
+Yes. [Marketing analytics](/docs/web-analytics/marketing-analytics) puts your ad spend next to your product data. Connect Google Ads, Meta Ads, LinkedIn Ads, TikTok Ads, Reddit Ads, and more, and see the cost, clicks, and conversions of each campaign in one dashboard. Campaigns match to your UTM parameters, so you can follow an ad click all the way to a signup and see what it cost.
+
+Marketing analytics is in beta.
 
 </details>
 
@@ -710,20 +760,6 @@ Yes. Besides the [PostHog API](/docs/api), [Endpoints](/docs/endpoints) turn a s
 [PostHog AI](/ai) is an AI product analyst that lives inside PostHog. Ask it a question in plain English and it queries your data, builds the insight, writes the SQL, or finds the session replay – then explains what it found.
 
 It can also do the work: create dashboards, surveys, alerts, and feature flags. Every account gets 500 free credits a month. See the [PostHog AI docs](/docs/posthog-ai).
-
-</details>
-
-<details id="does-posthog-have-an-mcp-server">
-  <summary>Does PostHog have an MCP server?</summary>
-
-Yes. The [PostHog MCP server](/mcp) is free and hosted. It brings PostHog into Claude Code, Cursor, Codex, VS Code, Windsurf, Zed, and any other MCP-compatible agent. It includes:
-
-- Tools for every PostHog product, from analytics queries and SQL to feature flags, experiments, error tracking, logs, surveys, and data pipelines
-- Read and write access, so your agent can build dashboards, create flags, and debug errors without you leaving your editor
-- Metrics from your [semantic layer](/docs/semantic-layer), so every session gets the same numbers
-- Controls to limit a session to [read-only tools](/docs/model-context-protocol/faq#restricting-to-read-only-mcp-tools), [specific tools](/docs/model-context-protocol/faq#filtering-available-mcp-tools), or [specific projects](/docs/model-context-protocol/faq#limiting-an-agent-to-specific-projects)
-
-To set it up, run `npx @posthog/wizard mcp add`. Some tools use AI and count as [PostHog AI usage](/docs/posthog-ai/pricing). See the [MCP docs](/docs/model-context-protocol) and the [full list of tools](/docs/model-context-protocol/tools).
 
 </details>
 
@@ -745,6 +781,15 @@ Yes. [Skills](/docs/skills) are reusable instructions for AI agents, stored in P
   <summary>Does PostHog have a Slack app?</summary>
 
 Yes. Mention [@PostHog](/slack) in any Slack channel, thread, or DM to ask a question about your product data, and it answers in the thread. Ask it for a fix or a feature, and it can open a draft pull request that links back to the thread. The Slack app is in beta. See the [Slack docs](/docs/slack).
+
+</details>
+
+<details id="does-posthog-have-a-customer-support-tool">
+  <summary>Does PostHog have a customer support tool?</summary>
+
+Yes. [Support](/support) is one inbox for every customer conversation. Tickets arrive from an in-app [widget](/docs/support/widget), [email](/docs/support/email), [Slack](/docs/support/slack), [Microsoft Teams](/docs/support/teams), and [GitHub](/docs/support/github). Each widget ticket comes with the sender's session replay, events, and identity, so you see what went wrong without asking the customer to reproduce it. An [AI agent](/docs/support/ai-agent) (beta) can draft replies for your team to review.
+
+The core of Support is free, with no ticket cap and no per-seat charge. See the [Support docs](/docs/support).
 
 </details>
 
@@ -771,7 +816,7 @@ See our [comparisons](/compare) for the details, tool by tool.
 
 All three are analytics tools. PostHog is analytics plus session replay, feature flags, experiments, error tracking, logs, a data warehouse, and more, on the same users and one bill.
 
-- **Mixpanel** is built for product managers and growth teams who want a polished, self-serve interface. Both include 1 million free events a month, session replay, experiments, feature flags, and an MCP server. PostHog adds error tracking, logs, surveys, and a built-in data warehouse, and [anonymous events](/docs/data/anonymous-vs-identified-events) cost up to 80% less, with no yearly commitment. See [PostHog vs Mixpanel](/compare/posthog-vs-mixpanel) and the [best Mixpanel alternatives](/compare/best-mixpanel-alternatives).
+- **Mixpanel** is built for product managers and growth teams who want a polished, self-serve interface. Both include 1 million free events a month, session replay, experiments, feature flags, and an MCP server. PostHog adds error tracking, logs, surveys, and a built-in data warehouse, and [anonymous events](/docs/data/anonymous-vs-identified-events) cost up to 80% less. See [PostHog vs Mixpanel](/compare/posthog-vs-mixpanel) and the [best Mixpanel alternatives](/compare/best-mixpanel-alternatives).
 - **Amplitude** has grown into a marketing and growth suite for product, growth, and marketing teams, but it has no error tracking, logs, or data warehouse of its own. PostHog is built for engineers, with [SQL access](/docs/sql), an [API](/docs/api), [SDKs](/docs/libraries) in every major language, and the same access for their agents. See [PostHog vs Amplitude](/compare/posthog-vs-amplitude) and the [best Amplitude alternatives](/compare/best-amplitude-alternatives).
 - **Google Analytics (GA4)** is free and built for marketers, with tight links to Google Ads. PostHog's [web analytics](/web-analytics) covers the same core reports, adds [web vitals](/docs/web-analytics/web-vitals) and a [cookieless mode](/tutorials/cookieless-tracking), and ties each visit to the same user's replays, funnels, and errors. You can query the raw events with SQL without an export to BigQuery. Many teams run both: GA4 for ad reporting, PostHog for the product. See [PostHog vs Google Analytics](/compare/posthog-vs-ga4) and the [best GA4 alternatives](/compare/best-ga4-alternatives).
 
@@ -795,7 +840,7 @@ You also don't have to watch every recording yourself. [Replay Vision](/replay-v
 
 All of them do feature flags and experiments. PostHog's [feature flags](/feature-flags) and [experiments](/experiments) use the same data as your product analytics, so you can target any user property and measure any metric without a separate pipeline. Flags are priced per request, with 1 million free every month.
 
-- **LaunchDarkly** is a feature management platform built for enterprise release governance. It bills by service connections and client-side monthly active users, which can be hard to predict. PostHog is self-serve, with public pricing and no sales call needed. See [PostHog vs LaunchDarkly](/compare/posthog-vs-launchdarkly) and the [best LaunchDarkly alternatives](/compare/best-launchdarkly-alternatives).
+- **LaunchDarkly** is a feature management platform built for enterprise release governance, with approval workflows and guarded rollouts on its sales-led plans. It bills by service connections and client-side monthly active users, and experiment users are billed separately. PostHog bills flags and experiments by request, and puts them next to product analytics, session replay, and error tracking, so you can see what each release did to real users. See [PostHog vs LaunchDarkly](/compare/posthog-vs-launchdarkly) and the [best LaunchDarkly alternatives](/compare/best-launchdarkly-alternatives).
 - **Statsig**, now part of Amplitude, is a testing platform with advanced statistical methods, aimed at data scientists and growth teams at large companies. PostHog is open source and puts surveys and error tracking next to your experiments. See [PostHog vs Statsig](/compare/posthog-vs-statsig) and the [best Statsig alternatives](/compare/best-statsig-alternatives).
 - **GrowthBook** is open source and warehouse-native, so you connect your own data warehouse and define metrics in SQL. PostHog needs no SQL or external connections, because flags, experiments, and analytics share one SDK. Both are free to [self-host](/docs/self-host), but GrowthBook Cloud charges per seat and PostHog doesn't. See [PostHog vs GrowthBook](/compare/posthog-vs-growthbook) and the [best GrowthBook alternatives](/compare/best-growthbook-alternatives).
 
