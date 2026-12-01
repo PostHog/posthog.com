@@ -4,20 +4,23 @@ sidebar: Docs
 showTitle: true
 ---
 
+Each Workflows tutorial gives you two paths to the same result:
+
+- **With your agent** – a guided prompt for your coding agent. The agent explains each concept before it acts, and stops at safe checkpoints, such as a test send or a saved draft, so you check what happened.
+- **By hand** – step-by-step instructions in PostHog or in your code, with the same checkpoints.
+
 Got a question that isn't answered here? Ask in [the community forum](/questions).
 
-## Get started
+## Core tutorials
 
-- [Build your first automation](/docs/workflows/automations/first-automation): a welcome email, then a nudge for people who don't take the next step.
-- [Send your first email from code](/docs/workflows/installation/quick-start)
-- [Move from another provider](/docs/workflows/migrate)
+1. [Send your first transactional email](/docs/workflows/tutorials/first-transactional-email) – send from the wizard or the SDK with the test sender, an idempotency key, and a distinct ID.
+2. [Build your first automation](/docs/workflows/automations/first-automation) – an onboarding email triggered by an event, with a **Wait until** step and an exit on the conversion goal.
+3. [Create and test your first broadcast](/docs/workflows/tutorials/first-broadcast) – audience filters, message categories, calendar spacing, and a test send.
 
-## Transactional email
+## More guides
 
-- [Sign-in codes, invites, and receipts with a PDF](/docs/workflows/transactional/examples)
+- [Transactional email recipes: sign-in codes, invites, and receipts with a PDF](/docs/workflows/transactional/examples)
 - [Send Supabase auth emails with PostHog](/docs/workflows/transactional/supabase)
-
-## Automations
-
-- [How B42 uses Workflows](/tutorials/complete-workflows-guide): templates, emails in more than one language, push notifications, and webhooks.
-- [Run A/B tests inside your workflows](/tutorials/workflows-ab-testing): split people at random with a cohort branch, and compare the groups in a funnel.
+- [Move from another email provider](/docs/workflows/migrate)
+- [How B42 uses Workflows](/tutorials/complete-workflows-guide) – templates, emails in more than one language, push notifications, and webhooks.
+- [Run A/B tests in Workflows](/tutorials/workflows-ab-testing) – split people at random with a cohort branch, and compare the groups in a funnel.
