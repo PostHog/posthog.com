@@ -6,7 +6,6 @@ showTitle: true
 
 import Tab from "components/Tab"
 import { CopyPrompt } from "../_snippets/switch-prompt"
-import { TutorialTabs } from "../_snippets/tutorial-tabs"
 
 In this tutorial, you create a broadcast for people on a specific plan (using a person property filter), send a test to yourself, and leave it as a checked draft before anyone else gets it. You learn how audiences, message categories, unsubscribe links, and calendar spacing keep a broadcast safe.
 
@@ -20,7 +19,7 @@ In this tutorial, you create a broadcast for people on a specific plan (using a 
 
 Pick how you want to learn. Both paths end at a tested draft, with nothing sent to real users.
 
-<TutorialTabs tabs={['With your agent', 'By hand']}>
+<Tab.Group tabs={['With your agent', 'By hand']}>
 <Tab.List>
 <Tab>With your agent</Tab>
 <Tab>By hand</Tab>
@@ -107,7 +106,7 @@ On the **Review** step, click **Send test email**, and enter your own address. R
 
 </Tab.Panel>
 </Tab.Panels>
-</TutorialTabs>
+</Tab.Group>
 
 ## What you learned
 

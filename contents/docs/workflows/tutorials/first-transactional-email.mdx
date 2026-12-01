@@ -7,7 +7,6 @@ showTitle: true
 import Tab from "components/Tab"
 import PlatformInstall, { wizardInstallSchema } from "components/PlatformInstall"
 import { CopyPrompt } from "../_snippets/switch-prompt"
-import { TutorialTabs } from "../_snippets/tutorial-tabs"
 
 In this tutorial, you send one transactional email from your code, read it in your inbox, and find it on your own person in PostHog. You learn what the secret API key, the test sender, the idempotency key, and the distinct ID each do.
 
@@ -21,7 +20,7 @@ In this tutorial, you send one transactional email from your code, read it in yo
 
 Pick how you want to learn. Both paths reach the same checkpoints.
 
-<TutorialTabs tabs={['With your agent', 'By hand']}>
+<Tab.Group tabs={['With your agent', 'By hand']}>
 <Tab.List>
 <Tab>With your agent</Tab>
 <Tab>By hand</Tab>
@@ -199,7 +198,7 @@ The test sender only emails members of your PostHog organization. To email your 
 
 </Tab.Panel>
 </Tab.Panels>
-</TutorialTabs>
+</Tab.Group>
 
 ## What you learned
 

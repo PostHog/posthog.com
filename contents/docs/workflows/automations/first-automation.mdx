@@ -6,7 +6,6 @@ showTitle: true
 
 import Tab from "components/Tab"
 import { CopyPrompt } from "../_snippets/switch-prompt"
-import { TutorialTabs } from "../_snippets/tutorial-tabs"
 
 In this tutorial, you build an onboarding automation that welcomes new signups, waits for their first upload, and nudges the people who don't upload. You learn how triggers, conversion goals, and **Wait until** steps work together, and how to test an automation without emailing anyone.
 
@@ -19,7 +18,7 @@ In this tutorial, you build an onboarding automation that welcomes new signups, 
 
 Pick how you want to learn. Both paths build the same automation.
 
-<TutorialTabs tabs={['With your agent', 'By hand']}>
+<Tab.Group tabs={['With your agent', 'By hand']}>
 <Tab.List>
 <Tab>With your agent</Tab>
 <Tab>By hand</Tab>
@@ -185,7 +184,7 @@ Click **Enable**. The automation is now live, and everyone who signs up goes thr
 
 </Tab.Panel>
 </Tab.Panels>
-</TutorialTabs>
+</Tab.Group>
 
 ## What you learned
 
