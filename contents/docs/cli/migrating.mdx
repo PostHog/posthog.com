@@ -137,17 +137,20 @@ Every install puts `hog-worker`, the program hog runs for `hog error-tracking`, 
 ### In GitHub Actions
 
 A workflow that installed posthog-cli with curl or a download step, outside a Node project, uses [`PostHog/setup-hog`](https://github.com/PostHog/setup-hog) instead.
-It downloads hog and `hog-worker`, checks them against the checksums of the hog release, caches them, and puts hog on `PATH` for the later steps:
+It downloads the newest hog 1.x and `hog-worker`, checks them against the checksums of the hog release, caches them, and puts hog on `PATH` for the later steps:
+
+```yaml
+- uses: PostHog/setup-hog@v1
+```
+
+To control when hog changes, pin the version, and the checksum of each archive your runners use, from the `SHA256SUMS` of the hog release:
 
 ```yaml
 - uses: PostHog/setup-hog@v1
   with:
     version: 1.0.0
-    sha256: <checksum of hog-linux-x64.tar.gz> # from the SHA256SUMS of the hog release
+    sha256: <checksum of hog-linux-x64.tar.gz>
 ```
-
-Pin the version and the checksum of each archive your runners use, so a new hog release never changes a build on its own.
-Without `version`, the action installs the newest hog 1.x.
 A workflow that installs hog with the project's package manager doesn't need setup-hog.
 
 </Step>
@@ -199,7 +202,7 @@ v1 runs posthog-cli with a personal API key. v2 runs hog with the job's OIDC tok
 To upgrade from v1 to v2:
 
 1. Change `PostHog/resolve-release@v1` to `PostHog/resolve-release@v2`.
-2. Set `hog-version` to the hog version to install, such as `1.0.0`. Pin the archive with `hog-sha256` too, as in [setup-hog](#in-github-actions).
+2. Set `hog-version` to `1` for the newest hog 1.x, or to an exact version such as `1.0.0` with its checksum in `hog-sha256`, as in [setup-hog](#in-github-actions).
 3. Add `permissions: id-token: write` to the job, and run `hog ci setup --scope error_tracking:write` once, as above.
 4. Remove the `api-key` input. Delete its secret once a run passes.
 5. Keep `project-id`, or move it and the host into `posthog.json`.
@@ -216,7 +219,7 @@ To upgrade from v1 to v2:
 +        uses: PostHog/resolve-release@v2
          with:
 -          api-key: ${{ secrets.POSTHOG_API_KEY }}
-+          hog-version: 1.0.0
++          hog-version: 1
            project-id: ${{ vars.POSTHOG_PROJECT_ID }}
 ```
 
