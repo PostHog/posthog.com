@@ -517,7 +517,7 @@ const filterOptions = (values: string[]) => [
 const columns = [
     { name: 'Company name', width: 'minmax(120px,180px)', align: 'left' as const },
     { name: 'Product(s) used', width: 'minmax(auto,250px)', align: 'left' },
-    { name: 'Case study', width: 'minmax(200px,1fr)', align: 'left' as const },
+    { name: 'Story', width: 'minmax(200px,1fr)', align: 'left' as const },
     { name: 'Notes', width: 'minmax(160px,1fr)', align: 'left' as const },
 ]
 
