@@ -17,6 +17,9 @@ Use the API to send email from any language, see what you sent, and manage templ
 
 To send your first email with `curl`, follow [send transactional emails with the API](/docs/workflows/installation/api).
 
+<span id="before-you-start" />
+<span id="send-email" />
+
 ## Endpoints
 
 There are two kinds of endpoint:
@@ -58,6 +61,8 @@ Send the key as a bearer token.
 | [Personal API key](/docs/api/personal-api-keys) | Project endpoints | `hog_flow:read` to read and `hog_flow:write` to make changes. The send history and the suppression list also need `person:read`, because they show recipients. Counts of what people did after an email also need `query:read`. |
 
 Keep a project secret API key on your server. Keep a `hog_flow:write` key as safe as a password: it can turn on automations that email real people.
+
+<span id="other-ways-to-use-workflows" />
 
 ## Other surfaces
 

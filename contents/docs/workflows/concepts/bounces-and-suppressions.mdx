@@ -31,7 +31,7 @@ flowchart TD
 3. **The result comes back.** A refusal returns as a bounce message to your bounce subdomain, `feedback` by default. SES also reports deliveries, bounces, and complaints to PostHog.
 4. **PostHog records the outcome.** It updates the delivery status, records engagement events such as `$workflows_email_delivered` or `$workflows_email_bounced`, updates your suppression list, and counts the outcome in your sending health.
 
-A complaint can arrive hours or days after the delivery, because it waits on a person who opens the email and clicks "Report spam". That is why the rates for a send are only complete a day later.
+A complaint can arrive hours or days after the delivery, because it waits on a person who opens the email and clicks "Report spam". Check the rates a day after a big send, and keep watching over the next few days as late complaints arrive.
 
 ## Hard bounces and soft bounces
 

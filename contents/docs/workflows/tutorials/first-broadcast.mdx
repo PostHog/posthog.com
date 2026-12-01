@@ -6,6 +6,7 @@ showTitle: true
 
 import Tab from "components/Tab"
 import { CopyPrompt } from "../_snippets/switch-prompt"
+import { TutorialTabs } from "../_snippets/tutorial-tabs"
 
 In this tutorial, you create a broadcast for people on a specific plan (using a person property filter), send a test to yourself, and leave it as a checked draft before anyone else gets it. You learn how audiences, message categories, unsubscribe links, and calendar spacing keep a broadcast safe.
 
@@ -19,7 +20,7 @@ In this tutorial, you create a broadcast for people on a specific plan (using a 
 
 Pick how you want to learn. Both paths end at a tested draft, with nothing sent to real users.
 
-<Tab.Group tabs={['With your agent', 'By hand']}>
+<TutorialTabs tabs={['With your agent', 'By hand']}>
 <Tab.List>
 <Tab>With your agent</Tab>
 <Tab>By hand</Tab>
@@ -27,7 +28,7 @@ Pick how you want to learn. Both paths end at a tested draft, with nothing sent 
 <Tab.Panels>
 <Tab.Panel>
 
-<h3>Connect your agent</h3>
+<h3 id="connect-your-agent">Connect your agent</h3>
 
 Run `npx @posthog/wizard mcp add` to connect the [PostHog MCP](/docs/workflows/mcp) to Claude Code, Cursor, Codex, or another agent. Then copy this prompt into your agent:
 
@@ -35,25 +36,25 @@ Run `npx @posthog/wizard mcp add` to connect the [PostHog MCP](/docs/workflows/m
 
 The agent explains each part before it builds it, and saves its work as a draft. Check what you see at each checkpoint before you tell it to continue.
 
-<h3>Checkpoint 1: The audience</h3>
+<h3 id="checkpoint-1-the-audience">Checkpoint 1: The audience</h3>
 
 **What the agent explains:** the audience filter decides who gets the email, so it decides how many people one mistake reaches. Broadcasts filter on person properties, property-based cohorts, or static cohorts. One email broadcast can reach up to one day of your [sending allowance](/docs/workflows/reference/limits#sending-tiers) (or more if you set a sending rate limit).
 
 **What you should see:** the person-property filter (or static cohort) you picked, and about how many people it reaches. The agent tells you if the audience is bigger than your daily allowance.
 
-<h3>Checkpoint 2: The message category and the unsubscribe link</h3>
+<h3 id="checkpoint-2-the-message-category-and-the-unsubscribe-link">Checkpoint 2: The message category and the unsubscribe link</h3>
 
 **What the agent explains:** a broadcast is marketing email. With a marketing [message category](/docs/workflows/email/opt-outs), PostHog skips everyone who opted out of that category, and the broadcast follows your [frequency cap](/docs/workflows/email/frequency-cap). Every marketing email needs an [unsubscribe link](/docs/workflows/email/unsubscribes).
 
 **What you should see:** the message category that the agent picked, and an **Unsubscribe link** block in the email footer.
 
-<h3>Checkpoint 3: The draft and the calendar</h3>
+<h3 id="checkpoint-3-the-draft-and-the-calendar">Checkpoint 3: The draft and the calendar</h3>
 
 **What the agent explains:** the email content, and how the calendar spaces marketing sends. A day that would give some people in this audience too many marketing emails shows as **Too close to other sends**.
 
 **What you should see:** a preview of the email, with its subject and sender, and a send day that isn't too close to your other marketing sends. The broadcast is a saved draft, and the agent stops here.
 
-<h3>Checkpoint 4: Send a test to yourself</h3>
+<h3 id="checkpoint-4-send-a-test-to-yourself">Checkpoint 4: Send a test to yourself</h3>
 
 Open the draft in [**Broadcasts**](https://app.posthog.com/broadcasts). On the **Review** step, click **Send test email**, and enter your own address.
 
@@ -68,7 +69,7 @@ Open the draft in [**Broadcasts**](https://app.posthog.com/broadcasts). On the *
 
 Go to [**Broadcasts**](https://app.posthog.com/broadcasts), and click **New broadcast**. PostHog saves the broadcast as a draft as you go.
 
-<h3>1. Pick the audience and the message category</h3>
+<h3 id="1-pick-the-audience-and-the-message-category">1. Pick the audience and the message category</h3>
 
 On the **Recipients** step, pick **Email**. Add a person-property filter, such as `plan` equals `free`, or pick a static cohort. (Ordinary behavioral cohorts are not supported in broadcast audiences; snapshot one as a static cohort first if you want to target by past events.)
 
@@ -76,13 +77,13 @@ Pick a marketing **Message category**, so people can [opt out](/docs/workflows/e
 
 **What you should see:** about how many people the broadcast reaches. If the audience is bigger than one day of your [sending allowance](/docs/workflows/reference/limits#sending-tiers), PostHog tells you.
 
-<h3>2. Set a goal</h3>
+<h3 id="2-set-a-goal">2. Set a goal</h3>
 
 This step is optional. Click **Set a conversion goal**, and pick the event that counts as a conversion, such as `subscription_started`.
 
 **What you should see:** the goal event on the step. After the send, PostHog counts the recipients who do it.
 
-<h3>3. Write the email</h3>
+<h3 id="3-write-the-email">3. Write the email</h3>
 
 On the **Content** step, pick a sender, and write a subject. In the [email editor](/docs/workflows/email-editor):
 
@@ -92,13 +93,13 @@ On the **Content** step, pick a sender, and write a subject. In the [email edito
 
 **What you should see:** the email in the preview, with the unsubscribe link. The editor warns you if a marketing email has no unsubscribe link.
 
-<h3>4. Check the calendar</h3>
+<h3 id="4-check-the-calendar">4. Check the calendar</h3>
 
 On the **Schedule** step, pick **Send later**. The month view shows your other marketing sends. Days that would give some people too many marketing emails show as **Too close to other sends**. Click **Use this day** to pick the day that PostHog suggests.
 
 **What you should see:** a send day that isn't marked **Too close to other sends**, with the broadcast still saved as a draft.
 
-<h3>5. Send a test, and review your draft</h3>
+<h3 id="5-send-a-test-and-review-your-draft">5. Send a test, and review your draft</h3>
 
 On the **Review** step, click **Send test email**, and enter your own address. Read it in your inbox, on desktop and on your phone, and click each link.
 
@@ -106,7 +107,7 @@ On the **Review** step, click **Send test email**, and enter your own address. R
 
 </Tab.Panel>
 </Tab.Panels>
-</Tab.Group>
+</TutorialTabs>
 
 ## What you learned
 

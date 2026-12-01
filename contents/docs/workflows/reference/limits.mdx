@@ -34,7 +34,7 @@ Once a day, PostHog moves a project up one tier when all of these are true:
 
 - **Time at the tier:** the project held its current tier for 3 to 7 days. Higher tiers wait longer.
 - **Use of the allowance:** the project sent at least 50% of its daily allowance on 2 separate days.
-- **Sending health:** over the last 30 days, the hard bounce rate is under 2%, the spam complaint rate is under 0.1%, and Amazon SES has not flagged a reputation impact for the project. PostHog checks a rate only once the project sent enough email for the rate to be meaningful.
+- **Sending health:** over the last 30 days, the hard bounce rate is under 2% and the spam complaint rate is under 0.1%. Amazon SES must also have no active reputation impact flagged for the project. PostHog checks a rate only once the project sent enough email for the rate to be meaningful.
 
 A full climb from tier 0 to tier 7 takes about five weeks.
 
@@ -50,7 +50,7 @@ A full climb from tier 0 to tier 7 takes about five weeks.
 - **Transactional email:** counts toward the allowance, so it uses capacity that marketing email can't use. It never waits for the allowance, and it goes out ahead of marketing email.
 - **Push, SMS, and webhooks:** sending tiers apply to email only.
 
-The **Reputation** tab shows your tier, your allowance, the largest audience you can send to, and how close you are to the next tier. To ask for more, click **Request a higher allowance** on the **Reputation** tab.
+The **Reputation** tab shows your tier, your allowance, the largest audience you can send to, and how close you are to the next tier. Organizations eligible to open a support ticket can click **Request a higher allowance** on the **Reputation** tab.
 
 ## Rate-limited broadcasts
 

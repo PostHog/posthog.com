@@ -36,7 +36,7 @@ It also hurts your deliverability. A person who can't unsubscribe clicks "Report
 | --- | --- | --- |
 | **[Opt-outs and preferences page](/docs/workflows/email/opt-outs)** | Respected. People who opted out are skipped. | Ignored, because people need these emails. |
 | **`List-Unsubscribe` and `List-Unsubscribe-Post` headers** | Added, so mailbox providers show their own **Unsubscribe** button. | Left out. |
-| **[Suppression list](/docs/workflows/email/suppression)** | Any entry blocks it. | Only a hard bounce blocks it. |
+| **[Suppression list](/docs/workflows/email/suppression)** | Any entry blocks it. | Only a hard bounce (or an API suppression with reason `bounce`) blocks it. |
 | **[Frequency cap](/docs/workflows/email/frequency-cap)** | Counts toward the cap, and is capped (except code sends with a marketing category, which skip the cap). | Never counts, and is never capped. |
 | **Daily sending allowance** | Uses allowance. Waits in the queue when the allowance is empty. | Uses allowance, but never waits for it. |
 | **Queue priority** | Bulk lane. | Fast lane, ahead of all queued marketing email. |

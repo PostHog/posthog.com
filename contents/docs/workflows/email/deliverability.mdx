@@ -6,6 +6,8 @@ showTitle: true
 
 import { CopyPrompt } from "../_snippets/switch-prompt"
 
+<span id="what-posthog-handles" />
+
 This guide shows how to keep your email out of the spam folder: watch your sending health, keep your bounce and complaint rates low, and separate marketing from transactional email. PostHog runs the sending infrastructure. You bring the domain and the list.
 
 To understand the model behind these steps, read:
@@ -35,6 +37,8 @@ Rates apply once sending volume is large enough to be meaningful.
 
 Check the tab the day after a big send. Complaints arrive hours after the email.
 
+<span id="when-something-goes-wrong" />
+
 ### If a rate goes over the line
 
 - **Your tier drops.** Your project drops one tier, and its daily allowance goes down. It climbs back as it sends clean email. See [sending tiers](/docs/workflows/reference/limits#sending-tiers).
@@ -52,6 +56,8 @@ Check the tab the day after a big send. Complaints arrive hours after the email.
 - **Drop people who never engage.** Send to a [cohort](/docs/data/cohorts) of active people, not everyone.
 
 Before a big send, send a test to your own address and to a personal Gmail or Outlook account. If it lands in spam for you, it will for them. Gmail does not report spam complaints to senders, so this test also catches problems that your complaint rate can't show.
+
+<span id="keep-marketing-away-from-transactional" />
 
 ## Separate marketing from transactional
 

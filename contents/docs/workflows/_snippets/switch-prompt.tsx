@@ -2,73 +2,38 @@ import React, { useEffect, useRef, useState } from 'react'
 import { IconCopy, IconSparkles } from '@posthog/icons'
 import OSButton from 'components/OSButton'
 import Link from 'components/Link'
+import { createCopyController, formatPromptForClipboard, type CopyController, type CopyStatus } from './copyPromptState'
 
 // The providers that the MCP's provider-import tools can move a team from
 const providers = ['Resend', 'Postmark', 'SendGrid', 'Mailgun', 'Mailchimp', 'Customer.io']
 
-// How long the button says "Copied" before it can copy again
-const COPIED_RESET_MS = 2000
-
 type CopyPromptProps = {
     prompt: string
     skill?: string
-    // The header text, such as "Guided tutorial prompt" on a tutorial
     label?: string
 }
 
 // The one box the Workflows docs use for "your agent can do this", so readers spot it on every page
 export function CopyPrompt({ prompt, skill, label = 'Ask your agent' }: CopyPromptProps): JSX.Element {
-    const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
-    const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-    const copyAttemptRef = useRef(0)
+    const [status, setStatus] = useState<CopyStatus>('idle')
+    const controllerRef = useRef<CopyController | null>(null)
 
     useEffect(() => {
+        const controller = createCopyController({
+            writeText: (text) =>
+                typeof navigator !== 'undefined' && navigator.clipboard?.writeText
+                    ? navigator.clipboard.writeText(text)
+                    : Promise.reject(new Error('Clipboard API unavailable')),
+            onStatusChange: setStatus,
+        })
+        controllerRef.current = controller
         return () => {
-            copyAttemptRef.current += 1
-            if (resetTimerRef.current !== null) {
-                clearTimeout(resetTimerRef.current)
-            }
+            controller.dispose()
+            controllerRef.current = null
         }
     }, [])
 
-    // The skill only shows in the header, so name it in the copied text for the agent to load it
-    const textToCopy = skill ? `Using the PostHog ${skill} skill: ${prompt}` : prompt
-
-    const scheduleReset = (): void => {
-        if (resetTimerRef.current !== null) {
-            clearTimeout(resetTimerRef.current)
-        }
-        resetTimerRef.current = setTimeout(() => {
-            setStatus('idle')
-            resetTimerRef.current = null
-        }, COPIED_RESET_MS)
-    }
-
-    const handleCopy = (): void => {
-        const attempt = ++copyAttemptRef.current
-        if (!navigator.clipboard?.writeText) {
-            setStatus('failed')
-            scheduleReset()
-            return
-        }
-        navigator.clipboard
-            .writeText(textToCopy)
-            .then(() => {
-                if (attempt !== copyAttemptRef.current) {
-                    return
-                }
-                setStatus('copied')
-                scheduleReset()
-            })
-            .catch(() => {
-                if (attempt !== copyAttemptRef.current) {
-                    return
-                }
-                setStatus('failed')
-                scheduleReset()
-            })
-    }
-
+    const textToCopy = formatPromptForClipboard(prompt, skill)
     const buttonLabel = status === 'copied' ? 'Copied' : status === 'failed' ? 'Copy failed' : 'Copy'
 
     return (
@@ -89,7 +54,7 @@ export function CopyPrompt({ prompt, skill, label = 'Ask your agent' }: CopyProm
             </div>
             <div className="flex items-start gap-2 rounded-b bg-primary px-3 py-2">
                 <span className="flex-1 pt-0.5 font-code text-sm">“{prompt}”</span>
-                <OSButton size="sm" icon={<IconCopy />} onClick={handleCopy}>
+                <OSButton size="sm" icon={<IconCopy />} onClick={() => controllerRef.current?.copy(textToCopy)}>
                     {buttonLabel}
                 </OSButton>
             </div>

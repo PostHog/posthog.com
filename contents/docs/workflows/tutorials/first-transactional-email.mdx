@@ -7,6 +7,7 @@ showTitle: true
 import Tab from "components/Tab"
 import PlatformInstall, { wizardInstallSchema } from "components/PlatformInstall"
 import { CopyPrompt } from "../_snippets/switch-prompt"
+import { TutorialTabs } from "../_snippets/tutorial-tabs"
 
 In this tutorial, you send one transactional email from your code, read it in your inbox, and find it on your own person in PostHog. You learn what the secret API key, the test sender, the idempotency key, and the distinct ID each do.
 
@@ -20,7 +21,7 @@ In this tutorial, you send one transactional email from your code, read it in yo
 
 Pick how you want to learn. Both paths reach the same checkpoints.
 
-<Tab.Group tabs={['With your agent', 'By hand']}>
+<TutorialTabs tabs={['With your agent', 'By hand']}>
 <Tab.List>
 <Tab>With your agent</Tab>
 <Tab>By hand</Tab>
@@ -28,7 +29,7 @@ Pick how you want to learn. Both paths reach the same checkpoints.
 <Tab.Panels>
 <Tab.Panel>
 
-<h3>Start the agent</h3>
+<h3 id="start-the-agent">Start the agent</h3>
 
 Pick one way to start:
 
@@ -49,7 +50,7 @@ Pick one way to start:
 
 The agent stops at each checkpoint below. Check what you see before you tell it to continue.
 
-<h3>Checkpoint 1: The secret key and the SDK</h3>
+<h3 id="checkpoint-1-the-secret-key-and-the-sdk">Checkpoint 1: The secret key and the SDK</h3>
 
 **What the agent explains:** a project secret API key starts with `phs_`. With the `transactional_email:write` scope, it can send email and read its status, and nothing else. It stays on your server, in an environment variable such as `POSTHOG_PROJECT_SECRET_API_KEY`.
 
@@ -59,7 +60,7 @@ The agent stops at each checkpoint below. Check what you see before you tell it 
 - The key in your environment, not in your code or in a commit.
 - The PostHog SDK in your dependencies, such as `posthog-node` or `posthog`.
 
-<h3>Checkpoint 2: The first send</h3>
+<h3 id="checkpoint-2-the-first-send">Checkpoint 2: The first send</h3>
 
 **What the agent explains:**
 
@@ -69,7 +70,7 @@ The agent stops at each checkpoint below. Check what you see before you tell it 
 
 **What you should see:** the agent runs the send to your PostHog account email, and PostHog returns `202` with a message ID. `202` means queued, not delivered yet.
 
-<h3>Checkpoint 3: Verify the delivery</h3>
+<h3 id="checkpoint-3-verify-the-delivery">Checkpoint 3: Verify the delivery</h3>
 
 **What the agent explains:** the test sender only emails members of your PostHog organization, and adds a footer that says so.
 
@@ -79,7 +80,7 @@ The agent stops at each checkpoint below. Check what you see before you tell it 
 - In PostHog, go to [**Transactional**](https://app.posthog.com/transactional) and open the **Log** tab. Your send shows with its timeline: sent, then delivered.
 - Open the send. It links to your person, with what you did before and after it.
 
-<h3>Checkpoint 4: Get ready for real users</h3>
+<h3 id="checkpoint-4-get-ready-for-real-users">Checkpoint 4: Get ready for real users</h3>
 
 **What the agent explains:** to email real users, [verify your sending domain](/docs/workflows/domain). Your code doesn't change: once the domain is verified, sends move from the test sender to your domain.
 
@@ -88,7 +89,7 @@ The agent stops at each checkpoint below. Check what you see before you tell it 
 </Tab.Panel>
 <Tab.Panel>
 
-<h3>1. Create a secret API key</h3>
+<h3 id="1-create-a-secret-api-key">1. Create a secret API key</h3>
 
 1. Go to [**Project secret API keys**](https://app.posthog.com/settings/project-secret-api-keys), and click **Create project secret API key**.
 2. Set **Transactional email** to **Write**. This is the `transactional_email:write` scope.
@@ -97,7 +98,7 @@ The agent stops at each checkpoint below. Check what you see before you tell it 
 
 **What you should see:** the new key in the list, with the **Transactional email** scope.
 
-<h3>2. Install the SDK</h3>
+<h3 id="2-install-the-sdk">2. Install the SDK</h3>
 
 For Node.js:
 
@@ -113,7 +114,7 @@ pip install "posthog>=8,<9"
 
 With cURL, you don't install anything.
 
-<h3>3. Send to yourself</h3>
+<h3 id="3-send-to-yourself">3. Send to yourself</h3>
 
 Replace `you@example.com` with the email you use to log in to PostHog, and `user_123` with your own distinct ID. Until you verify a domain, the email goes out from the test sender.
 
@@ -182,7 +183,7 @@ With cURL, use `https://eu.posthog.com` if you log in to PostHog in the EU.
 
 **What you should see:** a `202` response with a message ID. Send it again with the same idempotency key, and PostHog doesn't send a second email.
 
-<h3>4. Verify the delivery</h3>
+<h3 id="4-verify-the-delivery">4. Verify the delivery</h3>
 
 1. Open your inbox. The email comes from "your organization name via PostHog", with a test sender footer.
 2. In PostHog, go to [**Transactional**](https://app.posthog.com/transactional) and open the **Log** tab.
@@ -190,7 +191,7 @@ With cURL, use `https://eu.posthog.com` if you log in to PostHog in the EU.
 
 **What you should see:** the timeline of the send, from sent to delivered, and a link to your person, with what you did before and after the email.
 
-<h3>5. Verify your domain</h3>
+<h3 id="5-verify-your-domain">5. Verify your domain</h3>
 
 The test sender only emails members of your PostHog organization. To email your users, [set up your domain](/docs/workflows/domain).
 
@@ -198,7 +199,7 @@ The test sender only emails members of your PostHog organization. To email your 
 
 </Tab.Panel>
 </Tab.Panels>
-</Tab.Group>
+</TutorialTabs>
 
 ## What you learned
 

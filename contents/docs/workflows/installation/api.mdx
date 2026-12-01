@@ -16,6 +16,8 @@ Use the REST API to send transactional email from any language. If your language
 
 The path has no project ID. PostHog sends from the project that the key belongs to.
 
+<span id="send-an-email" />
+
 ## Send your first email
 
 Send the subject and the HTML from your code. `template_key` names the email, such as `password-reset`, so PostHog can group its sends and metrics. Use the same key every time you send this email.
@@ -51,6 +53,8 @@ A successful request returns `202 Accepted`:
 
 A `202` means that PostHog queued the email, not that it was delivered. Keep the `message_id` to [check the status](#check-the-status). `replayed` is `true` when an earlier request with the same `Idempotency-Key` already queued the email. PostHog then sends nothing new.
 
+<span id="send-a-template-from-posthog" />
+
 ## Send a PostHog template
 
 To let your team edit the copy without a deploy, keep the email in PostHog as a [transactional template](/docs/workflows/transactional/templates). Send `template_id` and `message_data` in place of `template_key`, `subject`, and the body:
@@ -69,6 +73,8 @@ curl -X POST "https://us.posthog.com/api/messaging/send/email/" \
 ```
 
 `message_data` fills the template's `{{ variables.* }}` placeholders, such as `{{ variables.reset_link }}`. The template can't read person properties, so pass all the data that the email needs.
+
+<span id="check-an-emails-status" />
 
 ## Check the status
 
@@ -105,8 +111,8 @@ A new send can take a few seconds to get its first status, so a `404` right afte
 | To do this | Read |
 | --- | --- |
 | See every field, response, and operational error code | [Transactional email API](/docs/api/transactional-email), [email logs API](/docs/api/email-logs), and [retries and errors](/docs/workflows/transactional/retries-and-errors#what-to-retry) |
-| Build a production integration | [Send emails from code](/docs/workflows/transactional/send-from-code) |
-| Attach files and inline images | [Attachments](/docs/workflows/transactional/attachments) |
-| Protect login links and turn off tracking | [Sensitive data](/docs/workflows/transactional/sensitive-data) |
-| Handle errors, retries, and idempotency keys | [Retries and errors](/docs/workflows/transactional/retries-and-errors) |
+| <span id="link-emails-to-your-users" /><span id="checks-for-content-from-your-code" />Build a production integration | [Send emails from code](/docs/workflows/transactional/send-from-code) |
+| <span id="copies-and-attachments" /><span id="send-files" /><span id="checks-for-files" /><span id="ask-where-to-upload" /><span id="allow-the-upload-host" /><span id="upload-a-file" /><span id="send-the-email-with-its-files" />Attach files and inline images | [Attachments](/docs/workflows/transactional/attachments) |
+| <span id="sensitive-emails" /><span id="open-and-click-tracking" /><span id="turn-tracking-off" /><span id="clicks-and-sensitive-emails" />Protect login links and turn off tracking | [Sensitive data](/docs/workflows/transactional/sensitive-data) |
+| <span id="delivery_unavailable" /><span id="requests-that-posthog-refuses" /><span id="request" /><span id="response" />Handle errors, retries, and idempotency keys | [Retries and errors](/docs/workflows/transactional/retries-and-errors) |
 | Check rate limits and quotas | [Limits, quotas, and sending tiers](/docs/workflows/reference/limits#api-and-sdk-limits) |
