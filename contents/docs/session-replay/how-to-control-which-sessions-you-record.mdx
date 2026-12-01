@@ -56,9 +56,11 @@ Trigger groups are configured on the [replay ingestion settings page](https://ap
 | [Web](/docs/libraries/js) | posthog-js 1.369.0+ |
 | [iOS](/docs/libraries/ios) | 4.1.0+ |
 | [Android](/docs/libraries/android) | 4.1.0+ |
-| [React Native](/docs/libraries/react-native) | posthog-react-native 4.89.0+, with `@posthog/react-native-plugin` 3.0+ for a group minimum duration |
+| [React Native](/docs/libraries/react-native) | posthog-react-native 4.89.0+ with `@posthog/react-native-plugin` (3.0+ for a group minimum duration) |
 | [Flutter](/docs/libraries/flutter) | 6.1.0+ |
 | [Kotlin Multiplatform](/docs/libraries/kmp) | 1.1.0+ |
+
+On React Native, trigger groups need `@posthog/react-native-plugin`. The deprecated `posthog-react-native-session-replay` package can't apply trigger groups, so replace it before you use them.
 
 Earlier versions, and projects with no trigger groups configured, fall back to the [legacy controls](#legacy-controls) below. You should aim to upgrade your SDKs to use trigger groups as soon as possible.
 
@@ -129,6 +131,8 @@ This means:
 - The same session will always get the same recording decision, even across page refreshes
 - At 20% sampling, roughly 20% of your unique sessions will be recorded, distributed evenly across your traffic
 
+On iOS, Android, React Native, and Flutter, a `sampleRate` set in the SDK's session replay config still applies after the trigger groups. A session is recorded only when a group records it and the local rate also samples it in. Both must pass.
+
 <CalloutBox icon="IconInfo" title="You can't choose which sessions are sampled" type="fyi">
 
 Sampling reduces the number of sessions you record, but you cannot control which specific sessions are selected — the selection is determined by the session ID hash.
@@ -142,7 +146,14 @@ On the web, the client keeps a buffer in-memory (see [how the buffer works](#how
 
 URL trigger patterns are regular expressions and are automatically anchored: PostHog wraps your pattern in `^` and `$`, so it must match the full URL including the path. A bare domain like `https://example.com` won't match `https://example.com/` or any subpage.
 
-On mobile, URL triggers match the screen name, for example `CheckoutScreen`. The same full-match rule applies: PostHog wraps your pattern in `^` and `$`, so `Checkout` does not match `CheckoutScreen`. Use `Checkout.*`. Mobile recording starts when the screen matches, with no footage from before the match.
+On mobile, URL triggers match the screen name: the `$screen_name` property of your `$screen` events. The name depends on the SDK and on how you capture screens:
+
+- iOS automatic screen capture uses the view controller's class name without "ViewController", so `CheckoutViewController` becomes `Checkout`.
+- Android automatic screen capture uses the Activity's label, or its class name if the Activity has no label of its own.
+- Flutter uses the route name, for example `/checkout`.
+- A screen you capture manually uses the name you pass.
+
+To see the exact names, open a `$screen` event in [Activity](https://app.posthog.com/activity/explore). The same full-match rule applies: PostHog wraps your pattern in `^` and `$`, so `Checkout` does not match `CheckoutScreen`. Use `Checkout.*`. Mobile recording starts when the screen matches, with no footage from before the match.
 
 To record on a domain, all of its subdomains, and every path:
 
@@ -157,9 +168,9 @@ Use the URL tester in the settings panel to check your pattern against real URLs
 You can opt to only start recordings once your user emits a particular event. After the event is captured, the recording continues for the rest of the session.
 On the web, the client keeps a buffer in-memory (see [how the buffer works](#how-the-trigger-buffer-works) below), so you'll still be able to see activity leading up to that event.
 
-<CalloutBox icon="IconInfo" title="Event triggers match on the event name only" type="fyi">
+<CalloutBox icon="IconInfo" title="Event triggers can filter on event properties" type="fyi">
 
-Property filters are not applied, so an event trigger can't be scoped to a specific domain or page. Use a URL trigger for that.
+You can add property filters to an event condition, so it matches only events with those property values. An event condition with no filters matches on the event name alone.
 
 </CalloutBox>
 
@@ -324,6 +335,8 @@ Once your SDK supports [trigger groups](#trigger-groups), all of these controls 
 
 If you are using the controls below, upgrade to a current SDK and migrate your configuration to trigger groups.
 
+Legacy event triggers match on the event name only. They don't apply property filters.
+
 ### Migrating to trigger groups
 
 If you have existing legacy trigger settings (URL triggers, event triggers, feature flags, sampling, and match type configured outside of trigger groups), you can automatically convert them to trigger groups.
@@ -348,14 +361,19 @@ On the web, this preserves the original behavior where recording starts if **any
 
 <CalloutBox icon="IconWarning" title="Migration can change what mobile records" type="caution">
 
-Mobile SDKs always combined legacy controls with all matching, even when your project selected "ANY". Trigger groups honor "ANY", so after migration mobile can record more sessions than before. For example, with an event trigger and 20% sampling, mobile used to record only sampled sessions that sent the event. The migrated groups record every session that sends the event, plus 20% of all other sessions. Review the generated groups before you click **Create**.
+Legacy mobile SDKs ignored URL triggers and the match type. They recorded a session only when the event trigger, the sample rate, and the linked flag all passed. Trigger groups apply URL triggers and the match type on mobile too, so after migration mobile can record more or fewer sessions than before:
+
+- **More:** with "ANY", an event trigger, and 20% sampling, mobile used to record only sampled sessions that sent the event. The migrated groups record every session that sends the event, plus 20% of all other sessions.
+- **Fewer:** the migration copies your URL triggers as they are. On mobile, a URL trigger matches the screen name, so a web URL pattern never matches. With "ALL", a group that has a web URL pattern records no mobile sessions.
+
+Review the generated groups before you click **Create**. If a group has a web URL pattern, replace it with your screen names, or remove the URL condition.
 
 </CalloutBox>
 
 
 ### Project-wide match type and sampling
 
-**Applies to posthog-js 1.238.0 through 1.368.x, and to 1.369.0 or later when no trigger groups are configured.** Match type arrived in 1.238.0. Before that, you could not choose how triggers combined. Mobile SDKs always use all matching in this configuration.
+**Applies to posthog-js 1.238.0 through 1.368.x, and to 1.369.0 or later when no trigger groups are configured.** Match type arrived in 1.238.0. Before that, you could not choose how triggers combined. Mobile SDKs ignore URL triggers and the match type in this configuration. They record a session only when the event trigger, sample rate, and linked flag all pass.
 
 In this configuration, match type and sampling apply to the project as a whole rather than per group. You choose whether recording starts when all triggers match, or when any trigger matches.
 
