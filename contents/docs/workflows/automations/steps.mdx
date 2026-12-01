@@ -103,4 +103,4 @@ Save part of a step's result as a variable, such as the ID that a webhook return
 
 Later steps read the variable as `{variables.ticket_id}`, such as in a webhook or a Slack message. In an email, use Liquid: `{{ variables.ticket_id }}`. A branch can also split on it.
 
-All of a run's variables together must fit in 5 KB, so save only the fields you need.
+All of a run's variables together must fit in 5 KB, so save only the fields you need. See [email and automation limits](/docs/workflows/reference/limits#email-and-automation-limits) for the other limits on a run.

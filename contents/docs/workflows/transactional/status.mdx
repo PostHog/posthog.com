@@ -4,7 +4,13 @@ sidebar: Docs
 showTitle: true
 ---
 
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
 Each send returns a message ID. Use it to check what happened to the email for 30 days. A key with the **Transactional email** scope set to **Read** or **Write** can read statuses.
+
+Debugging a send? Your agent can read the timeline of each send and explain what went wrong. It reads only, and sends nothing:
+
+<CopyPrompt prompt="Check the delivery timeline for our latest transactional emails to ada@example.com and explain why any failed." skill="measuring-email-performance" />
 
 ## Check a status
 

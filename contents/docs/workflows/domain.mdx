@@ -2,6 +2,8 @@
 title: Set up your domain
 ---
 
+import { CopyPrompt } from "./_snippets/switch-prompt"
+
 PostHog sends email to your users only from a domain you verified. Transactional email, broadcasts, and automations all use the same senders, so you set up your domain once per project.
 
 Not ready to touch DNS? The [test sender](/docs/workflows/email/test-sender) lets you send to your own team first.
@@ -62,4 +64,10 @@ Add PostHog's records next to your old provider's. Both can send from the same d
 | No address in the **From** menu | Add a sender on the **Channels** tab first. |
 | Emails go to spam | Check that DKIM, SPF, and DMARC pass, then see [deliverability](/docs/workflows/email/deliverability). |
 
-Your domain is ready. Next, read [deliverability](/docs/workflows/email/deliverability) to learn how your sending allowance grows, and how to keep email out of spam.
+## Verify with your agent
+
+After you add the DNS records, your agent can check the setup for you. It reads the status only and changes nothing:
+
+<CopyPrompt prompt="Check our PostHog Workflows setup status and tell me if our sending domain is verified." skill="building-workflows" />
+
+Your domain is ready. Next, read [deliverability](/docs/workflows/email/deliverability) to learn how your sending allowance grows, and how to keep email out of spam. To learn why these records protect your inbox placement, see [email reputation and deliverability](/docs/workflows/concepts/deliverability-and-reputation).

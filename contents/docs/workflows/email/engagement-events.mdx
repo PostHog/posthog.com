@@ -4,17 +4,13 @@ sidebar: Docs
 showTitle: true
 ---
 
-import { CopyPrompt } from "../_snippets/switch-prompt"
-
-With engagement events on, every send, open, click, bounce, and unsubscribe becomes a PostHog event on the person. You can use them like any other event: in funnels, cohorts, insights, and automation triggers.
+With engagement events on, every send, delivery, open, click, and bounce becomes a PostHog event on the person (while unsubscribe and consent events are recorded with the email address as their distinct ID). You can use them like any other event: in funnels, cohorts, insights, and automation triggers. To see how each send did without building your own insights, use [metrics](/docs/workflows/metrics). To learn how these events connect your email to the rest of your product data, see [how product data powers messaging](/docs/workflows/concepts/product-data-and-messaging).
 
 ## Turn them on
 
 New projects start with engagement events on. To check, go to [**Messaging** > **Settings** > **Engagement events**](https://app.posthog.com/workflows/settings), and turn on **Capture email engagement events**. It takes a couple of minutes, and doesn't fill in past sends.
 
 The events count toward your event usage. If you turn them off, you still get [metrics](/docs/workflows/metrics).
-
-<CopyPrompt prompt="Turn on email engagement events in PostHog." skill="building-workflows" />
 
 ## Events
 
