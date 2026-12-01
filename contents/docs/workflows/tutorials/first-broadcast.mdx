@@ -12,7 +12,7 @@ In this tutorial, you create a broadcast for people on a specific plan (using a 
 ## Before you start
 
 - **Identified people with properties** – PostHog captures people from your product, and each person you want to email has an `email` property and a person property to filter on (such as `plan`). See [installation](/docs/workflows/installation/quick-start#capture-events-from-your-app).
-- **A verified sending domain** – broadcasts are marketing email, and the [test sender](/docs/workflows/email/test-sender) refuses marketing categories. See [set up your domain](/docs/workflows/domain).
+- **A verified sending domain** – a broadcast can't launch until its sender's domain is verified, and broadcasts can't use the [test sender](/docs/workflows/email/test-sender). See [set up your domain](/docs/workflows/domain).
 - **Your own inbox** – you send the first test to yourself. Nobody in the audience gets a test.
 
 ## Create the broadcast
