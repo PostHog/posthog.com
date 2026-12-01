@@ -28,7 +28,7 @@ test('exports one title without page and code actions', () => {
 test('keeps the agents slot of Audience and drops its humans slot', () => {
     // The markup `components/Docs/Audience.tsx` renders for each slot.
     const markdown = convert(`<h1>MCP Analytics</h1>
-        <div data-md-export="skip"><p>Paste this prompt into your agent.</p></div>
+        <div class="contents" data-md-export="skip"><p>Paste this prompt into your agent.</p></div>
         <div class="hidden" data-audience="agents"><p>Follow these steps from top to bottom.</p></div>`)
 
     assert.equal(markdown, '# MCP Analytics\n\nFollow these steps from top to bottom.')
