@@ -11,8 +11,6 @@ sourceId: RevolutBusiness
 
 The Revolut Business connector syncs your Revolut Business banking data into PostHog, including accounts, transactions, expenses, counterparties, cards, team members, and accounting settings. Use it to analyze spending and cash flow alongside your product data.
 
-> **Note:** The Revolut Business source is in beta.
-
 ## Prerequisites
 
 You need a Revolut Business account with access to the [API Console](https://developer.revolut.com/docs/guides/api-console/introduction) in the Revolut Business app, where you create an API key.
