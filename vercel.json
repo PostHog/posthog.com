@@ -34,7 +34,7 @@
             ]
         },
         {
-            "source": "/community/profiles/:path*",
+            "source": "/community/:path*",
             "headers": [
                 {
                     "key": "X-Robots-Tag",
