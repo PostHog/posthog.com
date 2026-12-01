@@ -20,49 +20,59 @@ seo:
   metaDescription: "How PostHog's forward deployed engineers made their work compound: a markdown repo of customer questions, decisions, and playbooks that agents can query."
 ---
 
-When I joined PostHog's [Forward Deployed Engineering](/blog/forward-deployed-engineer) team three months ago, a well-meaning friend told me: "FDEs are glorified consultants. The FDE model doesn't scale."
+When I joined PostHog's [Forward Deployed Engineering](/blog/forward-deployed-engineer) team three months ago, a well-meaning friend told me: "The FDE model doesn't scale."
 
-It's an age-old adage. A services model delivers value through projects, so more value needs more projects. And more projects need more FDEs (see scientifically proven graph below). But we don't accept the status quo easily at PostHog. So we set out to see if we could solve this dilemma.
+It's an age-old adage. A traditional services model delivers value through projects, so more value needs more projects. And more projects need more FDEs (see scientifically proven graph below).
 
 ![Customer value versus FDE headcount](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/customer_value_graph_8ece181b27.png)
 
-## The problem
+All of this based on the assumption that more headcount is a requirement to complete more projects.
 
-We believe headcount only becomes the bottleneck because of operational inefficiency. That's a solvable problem. The inefficiencies come from three common causes:
+But at PostHog, we believe that's  just because of operational inefficiency, and it's a solvable problem – especially in an AI-native world. The inefficiencies come from these common causes:
 
-1. **Every engagement is scoped from scratch:** When a new project comes in, the team scopes it from zero. Give the same project to 10 teams and you'll get 10 different scopes and methods.
-2. **The same questions, solved from scratch:** When a customer asks a question, nobody records the answer. So when the same question comes up again, someone researches it from zero. Lessons from one engagement never reach the next.
-3. **Tribal knowledge and scattered context:** Nobody records why a decision was made. That context gets lost, or scattered across Google Drive, Notion, buried Slack threads, and emails. Worst of all, it sits on someone's local machine.
+1. **Every engagement and question starts from scratch.** When a new project comes in, the team scopes it from zero. Give the same project to 10 teams and you'll get 10 different scopes and methods. And when a customer asks a question, nobody records the answer. So when the same question comes up again, someone researches it from zero. Lessons from one engagement never reach the next.
+2. **Tribal knowledge and scattered context.** Nobody records why a decision was made. That context gets lost, or scattered across Google Drive, Notion, buried Slack threads, and emails. Worst of all, it sits on someone's local machine (or in their brains).
+
+Here's how we set out to solve it.
 
 ## The solution
 
-Our founding FDE [Joshua](/community/profiles/32997) came up with the idea of an FDE brain. It builds on Andrej Karpathy's [LLM Wiki design](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). That approach turns raw documents into a markdown knowledge base an LLM can query.
+Our founding FDE [Joshua](/community/profiles/32997) came up with the idea of an FDE brain to address those inefficiences. It builds on Andrej Karpathy's [LLM Wiki design](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), which turns raw documents into a Markdown knowledgebase that LLMs can query.
 
-Similarly our FDE brain is a GitHub repository full of markdown files. Its job is to capture the work that [compounds across customers](/handbook/forward-deployed-engineering/how-we-work#compounding-work).
+Our FDE brain is a GitHub repository full of Markdown files. Its job is to capture the work that [compounds across customers](/handbook/forward-deployed-engineering/how-we-work#compounding-work).
 
-Every engagement teaches us something we can reuse as a starting point for the next one. We call this compounding work, because it benefits future customers too. Examples include:
+We call this compounding work because it benefits future customers too. Every engagement teaches us something we can reuse as a starting point for the next one. Examples include:
 - a recurring question
 - a design pattern that worked
 - where a process failed and what lesson was learned
 
-We follow a rule of thumb we call the "compounding ladder". Knowledge usually starts as a customer question. Once answered, we generalize it into a reference answer for similar questions. Over time, we spot lessons as that answer gets used in the wild. Eventually it becomes a written standard and playbook for the team, backed by reusable skills.
+We follow a rule of thumb that we call the "compounding ladder." Knowledge usually starts as a customer question, such as "Why does a logged-in user on our iOS app see the wrong feature flag until they restart?"
+
+The first FDE that encounters that question has to dig through the customer's app code, the SDK's flag loading, and the identify flow. In this case, the app read the flag once at startup before the SDK had loaded flags for the logged-in user, and kept the stale value.
+
+Once answered, we generalize it into a reference answer that can be used for similar questions in the future. For example, a variation of this question could be "Why does a user see a different variant right after they sign up?"
+
+Over time, we spot lessons as that answer gets used in the wild, such as "never read a flag before the SDK has loaded it for the identified user." Eventually it becomes a written standard and playbook for the team, like our method for evaluating flags on the server at login, so the app has the right values before it draws the first screen.
 
 ![The compounding ladder](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/compounding_ladder_42349d4523.png)
 
 
-The brain's job is to capture this knowledge in a strict, schema-governed repository. That way the team's knowledge gains weight with every project. And it stays accessible to the FDE team and other PostHog teams.
+The brain's job is to capture this knowledge in a strict, schema-governed repository. That way the team's knowledge gains weight with every project and stays accessible to the FDE team and other PostHog teams.
 
-The long-term goal is a self-improving loop. Future engagements start further ahead. We also feed product intelligence back into PostHog. Sometimes that's a bug fix. Sometimes it's input for a product team building a new feature or closing a gap.
+The long-term goal is a self-improving loop. Future engagements start further ahead. For example, if the last engagement started at (point A example), the next one can skip straight to (point B example) since the previous steps have already been recorded/automated.
 
-## How it works
+We also feed product intelligence back into PostHog. Sometimes that's a bug fix. Sometimes it's input for a product team building a new feature or closing a gap. Here are some examples of product contributions our FDE team has made off the back of customer-facing work:
 
-![The hourglass model](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/hourglass_model_4da204d81c.png)
+- **[Feature flag creation intents](https://github.com/PostHog/posthog/pull/49586):** users declare how they plan to evaluate a flag (e.g. local evaluation, preventing flicker), and the form warns them about settings that would silently break that.
+- **[iOS SDK flag reload race fix](https://github.com/PostHog/posthog-ios/pull/501):** fixed a bug where calling identify() right after init could leave users with flags for the anonymous user instead of the identified one.
 
-Our FDE brain follows an hourglass design, also known as a narrow waist design.
+## How the FDE brain works
 
-The brain's repository (on the right) holds the team's playbooks, project lessons, decision records, and customer folders. It also holds our internal skills and tooling. Almost 90% of it is plain markdown. The only magic we've added is a machine-enforced schema for each record type.
+![The hourglass model](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/fde_brain_design_1addd0df3b.png)
 
-Here's the schema for our `deliverable` record type. A deliverable records an artifact we shipped to a customer during an engagement:
+The brain's repository (on the right) holds the entire FDE team's playbooks, project lessons, decision records, and customer folders. It also holds our internal skills and tooling. Almost 90% of it is plain Markdown.
+
+The only AI magic we've added is a machine-enforced schema for each record type. Here's an example schema for our `deliverable` record type. A deliverable records an artifact we shipped to a customer during an engagement such as a dashboard, report, prompt, or PR:
 
 ```
 # Deliverable schema.
@@ -128,20 +138,21 @@ reference_fields:
 customer_required: true
 ```
 
-This gives every record a predefined shape. Query it with an LLM (or anything else) and you get the same answer every time.
+This gives every record a predefined shape. Query it with an LLM (or anything else) and you get the same deterministic answer every time.
 
-Day to day, each FDE works wherever they prefer, and in-progress work can live in different systems. The end goal is to promote that work into the team brain. Then the knowledge is visible and transparent internally. Ideally, the brain is where all FDE work ends up, as a centralized source of truth.
+Day to day, each FDE works wherever they prefer, and in-progress work can live in different systems. The end goal is to promote that work into the team brain as a final target to make the knowledge visible and transparent internally. Ideally, the brain is where all FDE work ends up, as a centralized source of truth.
 
 For example, I work in Zed, inside a personal vault that mirrors our team brain. Engagement context might get discussed in Slack. Customer meetings get transcribed in Granola. Or you might be working on actual code.
 
-That's why we call it an hourglass. The work happens in lots of places. But it all passes through one narrow entry point, our capture pipeline. It turns that work into a strictly defined, shared record in the brain.
+That's why we call it an hourglass design, or narrow-waist design. The work happens in lots of places, but it all passes through one narrow entry point, our capture pipeline. It turns that work into a strictly defined, queryable, shared record in the brain.
+
+## How we add new knowledge
 
 Here's how we promote work from local environments into the brain:
 
 1. A local Claude Skill turns my work into the right record type, then opens a PR for it.
 2. A GitHub workflow polls Granola daily for our standup meetings. It creates `meeting` and team `decision` records from the transcripts.
 3. I use the Slack MCP to pull customer comms from Slack into the brain as `reference` records.
-
 
 But wait, doesn't requiring a pull request for every addition slow us down? Well, yes and no.
 
@@ -155,13 +166,29 @@ The gates we currently have:
 - `pr-checks`: Blocks a PR whose title isn't a conventional commit or whose description is missing template sections
 - `changeset`: Blocks a PR that changes a core system file without a changeset
 
-On top of these gates, an automated PR triage system checks which files a PR changes. Then it picks a path:
+On top of these gates, an automated PR triage system checks which files a PR changes. Then it picks a path depending on the changed files:
 
 - auto-merge
-- a quick review from the contributor
+- a quick self-review from the contributor
 - a full peer review from another FDE
 
 ![PR triage flow](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/pr_triage_bd1548f7a1.png)
+
+## How we use stored knowledge
+
+In October, a customer asked us to audit their PostHog data, which we did from scratch. It took about a day of work and also included a wrong assumption due to using an incorrect calculation method for measuring event payload sizes. We fixed this before delivering the review.
+
+This method was then turned into a skill in the brain. It included which numbers to trust and carried the verification checks that caught our mistakes.
+
+A month later, a second customer asked for a similar audit. I ran the skill against their 12 projects and got a full plan back in one run. Without the brain, I'd have repeated that day of rework, mistakes included. A teammate wouldn't even have known the first audit existed.
+
+The second run also found five minor edge cases in the skill. Each one went back in as an improvement to our FDE toolkit.
+
+One of our lessons from this is that the brain works best when knowledge becomes questions asked at the right time. For example, the skill now asks which SDK versions a customer runs before it plans any fix. This helps ground the agent in a series of checks at predefined intervals. If a skill consistently skips a check, it should probably be split into separate skills, and anything code can check should move into deterministic linters.
+
+The brain also helps with everyday work. When one of our FDEs went on PTO, another FDE used the brain to cover their customers:
+
+> "When my colleague Joshua went on PTO, I was able to take care of his clients. I knew exactly what was discussed prior and could ask any open questions on who made what decision previously."
 
 ## Our biggest lesson
 
