@@ -2694,6 +2694,16 @@ export const docsMenu = {
                 {
                     name: 'CLI',
                     url: '/docs/cli',
+                    children: [
+                        {
+                            name: 'Overview',
+                            url: '/docs/cli',
+                        },
+                        {
+                            name: 'Migrate from posthog-cli',
+                            url: '/docs/cli/migrating',
+                        },
+                    ],
                 },
                 {
                     name: 'Concepts',
