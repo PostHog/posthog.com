@@ -8498,7 +8498,7 @@ export const docsMenu = {
                     color: 'seagreen',
                 },
                 {
-                    name: 'Setup',
+                    name: 'Get started',
                 },
                 {
                     name: 'Start here',
@@ -8557,6 +8557,24 @@ export const docsMenu = {
                     ],
                 },
                 {
+                    name: 'Tutorials',
+                    url: '/docs/workflows/resources/tutorials',
+                    icon: 'IconGraduationCap',
+                    color: 'blue',
+                    children: [
+                        { name: 'Overview', url: '/docs/workflows/resources/tutorials' },
+                        {
+                            name: 'Send your first transactional email',
+                            url: '/docs/workflows/tutorials/first-transactional-email',
+                        },
+                        { name: 'Build your first automation', url: '/docs/workflows/automations/first-automation' },
+                        {
+                            name: 'Create and test your first broadcast',
+                            url: '/docs/workflows/tutorials/first-broadcast',
+                        },
+                    ],
+                },
+                {
                     name: 'Move from another provider',
                     url: '/docs/workflows/migrate',
                     icon: 'IconShuffle',
@@ -8572,7 +8590,7 @@ export const docsMenu = {
                     ],
                 },
                 {
-                    name: 'Where to use',
+                    name: 'Surfaces',
                 },
                 {
                     name: 'PostHog MCP',
@@ -8595,40 +8613,6 @@ export const docsMenu = {
                     url: '/docs/workflows/web-app',
                     icon: 'IconLaptop',
                     color: 'blue',
-                    children: [
-                        {
-                            name: 'Overview',
-                            url: '/docs/workflows/web-app',
-                        },
-                        {
-                            name: 'Transactional emails',
-                            url: '/docs/workflows/transactional',
-                        },
-                        {
-                            name: 'Broadcasts',
-                            url: '/docs/workflows/broadcasts',
-                        },
-                        {
-                            name: 'Automations',
-                            url: '/docs/workflows/automations',
-                        },
-                        {
-                            name: 'Self-driving',
-                            url: '/docs/workflows/self-driving',
-                        },
-                        {
-                            name: 'Email editor',
-                            url: '/docs/workflows/email-editor',
-                        },
-                        {
-                            name: 'Metrics',
-                            url: '/docs/workflows/metrics',
-                        },
-                        {
-                            name: 'Sending rules',
-                            url: '/docs/workflows/sending-rules',
-                        },
-                    ],
                 },
                 {
                     name: 'API',
@@ -8638,6 +8622,12 @@ export const docsMenu = {
                 },
                 {
                     name: 'Transactional emails',
+                },
+                {
+                    name: 'Overview',
+                    url: '/docs/workflows/transactional',
+                    icon: 'IconHome',
+                    color: 'orange',
                 },
                 {
                     name: 'Send emails from code',
@@ -8656,12 +8646,6 @@ export const docsMenu = {
                     url: '/docs/workflows/transactional/attachments',
                     icon: 'IconDocument',
                     color: 'orange',
-                },
-                {
-                    name: 'Retries and errors',
-                    url: '/docs/workflows/transactional/retries-and-errors',
-                    icon: 'IconWarning',
-                    color: 'red',
                 },
                 {
                     name: 'Status and troubleshooting',
@@ -8689,6 +8673,12 @@ export const docsMenu = {
                 },
                 {
                     name: 'Broadcasts',
+                },
+                {
+                    name: 'Overview',
+                    url: '/docs/workflows/broadcasts',
+                    icon: 'IconHome',
+                    color: 'red',
                 },
                 {
                     name: 'Audiences',
@@ -8724,21 +8714,9 @@ export const docsMenu = {
                     name: 'Automations',
                 },
                 {
-                    name: 'Build your first automation',
-                    url: '/docs/workflows/automations/first-automation',
-                    icon: 'IconRocket',
-                    color: 'orange',
-                },
-                {
-                    name: 'Triggers',
-                    url: '/docs/workflows/automations/triggers',
-                    icon: 'IconBolt',
-                    color: 'yellow',
-                },
-                {
-                    name: 'Steps',
-                    url: '/docs/workflows/automations/steps',
-                    icon: 'IconDecisionTree',
+                    name: 'Overview',
+                    url: '/docs/workflows/automations',
+                    icon: 'IconHome',
                     color: 'blue',
                 },
                 {
@@ -8766,13 +8744,19 @@ export const docsMenu = {
                     color: 'seagreen',
                 },
                 {
+                    name: 'Self-driving',
+                    url: '/docs/workflows/self-driving',
+                    icon: 'IconRocket',
+                    color: 'orange',
+                },
+                {
                     name: 'Slack, SMS, and webhooks',
                     url: '/docs/workflows/automations/slack-sms-webhooks',
                     icon: 'IconMessage',
                     color: 'orange',
                 },
                 {
-                    name: 'Email',
+                    name: 'Email and push',
                 },
                 {
                     name: 'Email setup',
@@ -8781,28 +8765,27 @@ export const docsMenu = {
                     color: 'green',
                     children: [
                         { name: 'Set up your domain', url: '/docs/workflows/domain' },
-                        { name: 'Test sender', url: '/docs/workflows/email/test-sender' },
-                        { name: 'Deliverability', url: '/docs/workflows/email/deliverability' },
+                        { name: 'Keep deliverability healthy', url: '/docs/workflows/email/deliverability' },
                     ],
                 },
                 {
                     name: 'Writing emails',
-                    url: '/docs/workflows/email/liquid',
+                    url: '/docs/workflows/email-editor',
                     icon: 'IconPencil',
                     color: 'blue',
                     children: [
-                        { name: 'Liquid and variables', url: '/docs/workflows/email/liquid' },
+                        { name: 'Email editor', url: '/docs/workflows/email-editor' },
                         { name: 'Template library', url: '/docs/workflows/email/library' },
                         { name: 'Link tracking and UTM tags', url: '/docs/workflows/email/link-tracking' },
-                        { name: 'Engagement events', url: '/docs/workflows/email/engagement-events' },
                     ],
                 },
                 {
                     name: 'Sending rules',
-                    url: '/docs/workflows/email/opt-outs',
+                    url: '/docs/workflows/sending-rules',
                     icon: 'IconShield',
                     color: 'orange',
                     children: [
+                        { name: 'Overview', url: '/docs/workflows/sending-rules' },
                         { name: 'Opt-outs and categories', url: '/docs/workflows/email/opt-outs' },
                         { name: 'Unsubscribes', url: '/docs/workflows/email/unsubscribes' },
                         { name: 'Suppression list', url: '/docs/workflows/email/suppression' },
@@ -8810,42 +8793,107 @@ export const docsMenu = {
                     ],
                 },
                 {
-                    name: 'Push notifications',
-                },
-                {
-                    name: 'Set up push',
-                    url: '/docs/workflows/push',
-                    icon: 'IconPhone',
-                    color: 'blue',
-                },
-                {
-                    name: 'iOS',
-                    url: '/docs/workflows/push/ios',
-                    icon: 'IconPhone',
-                    color: 'salmon',
-                },
-                {
-                    name: 'Android',
-                    url: '/docs/workflows/push/android',
-                    icon: 'IconPhone',
+                    name: 'Measure results',
+                    url: '/docs/workflows/metrics',
+                    icon: 'IconTrends',
                     color: 'green',
                 },
                 {
-                    name: 'React Native',
-                    url: '/docs/workflows/push/react-native',
+                    name: 'Push notifications',
+                    url: '/docs/workflows/push',
                     icon: 'IconPhone',
+                    color: 'blue',
+                    children: [
+                        { name: 'Set up push', url: '/docs/workflows/push' },
+                        { name: 'iOS', url: '/docs/workflows/push/ios' },
+                        { name: 'Android', url: '/docs/workflows/push/android' },
+                        { name: 'React Native', url: '/docs/workflows/push/react-native' },
+                        { name: 'Flutter', url: '/docs/workflows/push/flutter' },
+                        { name: 'Import device tokens', url: '/docs/workflows/push/import-device-tokens' },
+                    ],
+                },
+                {
+                    name: 'How Workflows works',
+                },
+                {
+                    name: 'Email reputation and deliverability',
+                    url: '/docs/workflows/concepts/deliverability-and-reputation',
+                    icon: 'IconShield',
                     color: 'purple',
                 },
                 {
-                    name: 'Flutter',
-                    url: '/docs/workflows/push/flutter',
-                    icon: 'IconPhone',
-                    color: 'seagreen',
+                    name: 'Bounces, complaints, and suppressions',
+                    url: '/docs/workflows/concepts/bounces-and-suppressions',
+                    icon: 'IconWarning',
+                    color: 'purple',
                 },
                 {
-                    name: 'Import device tokens',
-                    url: '/docs/workflows/push/import-device-tokens',
-                    icon: 'IconUpload',
+                    name: 'How PostHog delivers messages reliably',
+                    url: '/docs/workflows/concepts/reliable-delivery',
+                    icon: 'IconCheckCircle',
+                    color: 'purple',
+                },
+                {
+                    name: 'Marketing vs. transactional email',
+                    url: '/docs/workflows/concepts/marketing-vs-transactional',
+                    icon: 'IconLetter',
+                    color: 'purple',
+                },
+                {
+                    name: 'How product data powers messaging',
+                    url: '/docs/workflows/concepts/product-data-and-messaging',
+                    icon: 'IconGraph',
+                    color: 'purple',
+                },
+                {
+                    name: 'Reference',
+                },
+                {
+                    name: 'Reference overview',
+                    url: '/docs/workflows/reference',
+                    icon: 'IconBook',
+                    color: 'yellow',
+                },
+                {
+                    name: 'Limits, quotas, and sending tiers',
+                    url: '/docs/workflows/reference/limits',
+                    icon: 'IconThrottle',
+                    color: 'yellow',
+                },
+                {
+                    name: 'Triggers',
+                    url: '/docs/workflows/automations/triggers',
+                    icon: 'IconBolt',
+                    color: 'yellow',
+                },
+                {
+                    name: 'Steps',
+                    url: '/docs/workflows/automations/steps',
+                    icon: 'IconDecisionTree',
+                    color: 'blue',
+                },
+                {
+                    name: 'Liquid and variables',
+                    url: '/docs/workflows/email/liquid',
+                    icon: 'IconCode',
+                    color: 'blue',
+                },
+                {
+                    name: 'Engagement events',
+                    url: '/docs/workflows/email/engagement-events',
+                    icon: 'IconGraph',
+                    color: 'green',
+                },
+                {
+                    name: 'Retries and errors',
+                    url: '/docs/workflows/transactional/retries-and-errors',
+                    icon: 'IconWarning',
+                    color: 'red',
+                },
+                {
+                    name: 'Test sender',
+                    url: '/docs/workflows/email/test-sender',
+                    icon: 'IconSend',
                     color: 'orange',
                 },
                 {
@@ -8862,12 +8910,6 @@ export const docsMenu = {
                     url: '/docs/workflows/resources/best-practices',
                     icon: 'IconStar',
                     color: 'yellow',
-                },
-                {
-                    name: 'Tutorials and guides',
-                    url: '/docs/workflows/resources/tutorials',
-                    icon: 'IconGraduationCap',
-                    color: 'blue',
                 },
                 {
                     name: 'Troubleshooting',

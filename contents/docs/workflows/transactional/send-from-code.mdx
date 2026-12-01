@@ -19,6 +19,8 @@ This page covers how that works, and the fields every send takes. For your langu
 5. **The status moves on:** sent, then delivered, bounced, or complained. You can [check it](/docs/workflows/transactional/status) for 30 days.
 6. **Events land on the person:** sent, delivered, opened, clicked, and so on, if [engagement events](#email-engagement-events) are on.
 
+To learn why `202` means queued, and how PostHog retries a send without sending it twice, see [how PostHog delivers messages reliably](/docs/workflows/concepts/reliable-delivery).
+
 ## Create an API key
 
 Send with a [project secret API key](/docs/api/project-secret-api-keys) that has the **Transactional email** scope.
@@ -196,9 +198,9 @@ Without engagement events, you still get statuses, the Log, and [metrics](/docs/
 
 ## Rules transactional emails follow
 
-- **No opt-outs or frequency cap.** Only the [suppression list](/docs/workflows/email/suppression) blocks them, after a hard bounce or a spam complaint. Use them only for emails a person needs, never for marketing.
+- **No opt-outs or frequency cap.** Only the [suppression list](/docs/workflows/email/suppression) blocks them, after a hard bounce or a spam complaint. Use them only for emails a person needs, never for marketing. See [marketing vs. transactional email](/docs/workflows/concepts/marketing-vs-transactional).
 - **They can pause.** If an email gets too many bounces or complaints, PostHog pauses it, and sends return `sending_paused`.
-- **Rate limits.** 600 requests a minute and 20,000 an hour per project. See [rate limits](/docs/workflows/transactional/retries-and-errors#rate-limits).
+- **Rate limits.** Each project has a limit on requests per minute and per hour. See [API and SDK limits](/docs/workflows/reference/limits#api-and-sdk-limits), and how to [handle a rate limit](/docs/workflows/transactional/retries-and-errors#rate-limits).
 - **Billing.** Billed like other emails. See [pricing](/pricing).
 
 ## Checks

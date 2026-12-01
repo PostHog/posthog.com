@@ -4,6 +4,8 @@ sidebar: Docs
 showTitle: true
 ---
 
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
 A broadcast goes to people in your PostHog project, so you can target anything you track about them: their plan, their signup date, what they did, or a cohort they're in.
 
 ## Filter people
@@ -70,3 +72,9 @@ After the send, the broadcast counts each group, so you can see why someone didn
 ## When the audience is too big
 
 Each project has a [sending allowance](/docs/workflows/broadcasts/large-audiences) that limits how many people one email broadcast can reach. When the audience is bigger, the **Recipients** step tells you. Add filters to narrow it, or limit the sending rate.
+
+## Draft it with your agent
+
+Your agent can build the audience and save the broadcast as a draft over the [PostHog MCP](/docs/workflows/mcp). Nothing sends until you review the draft and launch it in PostHog:
+
+<CopyPrompt prompt="Draft a broadcast for users who signed up in the last 30 days and haven't created a dashboard yet. Leave it as a draft." skill="building-workflows" />

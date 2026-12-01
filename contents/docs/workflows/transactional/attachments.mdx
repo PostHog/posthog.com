@@ -4,7 +4,11 @@ sidebar: Docs
 showTitle: true
 ---
 
-[send emails from code](/docs/workflows/transactional/send-from-code#send-the-html) can carry files, such as a PDF receipt or a calendar invite. A template send can't.
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
+Emails that you [send from code](/docs/workflows/transactional/send-from-code#send-the-html) can carry files, such as a PDF receipt or a calendar invite. A template send can't.
+
+<CopyPrompt prompt="Update our receipt email send to attach the generated PDF invoice using the PostHog SDK." skill="sending-transactional-emails" />
 
 ## Attach files
 
@@ -121,7 +125,7 @@ curl -X POST "https://us.posthog.com/api/messaging/send/email/" \
 
 </MultiLanguage>
 
-- **Limits:** 10 files, and 40 MB per email after Base64 encoding, which is about 29 MB of files.
+- **Limits:** 10 files, and 40 MB per email after Base64 encoding, which is about 29 MB of files. See [API and SDK limits](/docs/workflows/reference/limits#api-and-sdk-limits) for every limit on a send.
 - **Inline images:** give the file a content ID, such as `logo`, and use it in the HTML as `<img src="cid:logo">`.
 - **Calendar invites:** send `text/calendar; method=REQUEST` as the content type, so mail apps show the file as an invite.
 - **Blocked files:** PostHog refuses types that mailbox providers block, such as `.exe`.

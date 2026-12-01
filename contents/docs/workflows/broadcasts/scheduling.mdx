@@ -4,6 +4,8 @@ sidebar: Docs
 showTitle: true
 ---
 
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
 Send a broadcast now, at a time you pick, or on a repeating schedule. The **Calendar** tab shows it next to your other planned sends.
 
 ## Pick when it sends
@@ -60,5 +62,11 @@ The **Calendar** tab on **Broadcasts** shows scheduled broadcasts and scheduled 
 Open the broadcast, click **Actions**, then **Stop and edit**. It goes back to a draft, and nothing sends until you launch it again. This works for a one-time broadcast that hasn't sent, and for a recurring broadcast that has sends to come. Sends that already went out stay as they are.
 
 You can't stop a broadcast while it's sending.
+
+## Change a draft schedule with your agent
+
+Your agent can change the schedule of a draft over the [PostHog MCP](/docs/workflows/mcp). It doesn't launch the broadcast, so you still review it and launch it in PostHog:
+
+<CopyPrompt prompt="Update our draft weekly digest broadcast schedule to send Tuesdays at 10:00 UTC without launching it." skill="building-workflows" />
 
 Next, [test and send it](/docs/workflows/broadcasts/test-and-send).

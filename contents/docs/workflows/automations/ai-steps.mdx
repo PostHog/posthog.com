@@ -75,13 +75,11 @@ If the task fails, is canceled, or runs out of time, the step fails. The step's 
 
 ### Limits
 
-Each automation can create 100 tasks in a rolling 24 hours, and each project 500. Change the limits in [**Messaging** > **Settings** > **AI task limits**](https://app.posthog.com/workflows/settings), up to 500 per automation and 2,500 per project. Set a limit to zero to pause new tasks. When a limit blocks a task, the step fails with the reason.
+Each automation can create 100 tasks in a rolling 24 hours, and each project 500. Change the limits in [**Messaging** > **Settings** > **AI task limits**](https://app.posthog.com/workflows/settings), up to 500 per automation and 2,500 per project. Set a limit to zero to pause new tasks. When a limit blocks a task, the step fails with the reason. See [email and automation limits](/docs/workflows/reference/limits#email-and-automation-limits) for every automation limit.
 
 ## Replay Vision
 
 The **Replay Vision** step has [Replay Vision](/docs/replay-vision) watch the session recording behind the trigger event. Under **What should Replay Vision do?**, pick what you want back:
-
-<CopyPrompt prompt="Add a Replay Vision step to our onboarding automation that asks why a new signup didn't finish setting up." skill="building-workflows" />
 
 | Option | What you get back |
 | --- | --- |
@@ -92,6 +90,10 @@ The **Replay Vision** step has [Replay Vision](/docs/replay-vision) watch the se
 | **Use a saved scanner** | The answer of a [scanner](/docs/replay-vision/creating-scanners) that you already have |
 
 Each answer also has `reasoning` (except a summary) and `confidence`. The question is fixed text, so it can't include `{event...}` or `{person...}` values. See [scanner prompts](/docs/replay-vision/scanner-prompts) for how to write one.
+
+Your agent can add the step for you. It saves the change as a draft, which you review before you publish it:
+
+<CopyPrompt prompt="Add a Replay Vision step to our onboarding automation that asks why a new signup didn't finish setting up." skill="building-workflows" />
 
 <ProductScreenshot
   imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/automation_replay_vision_light_d2e049e8cd.png"
@@ -134,7 +136,7 @@ When there's no answer, the run still continues to the next step. `state` says w
 - Your organization allows [AI data processing](/docs/posthog-ai/allow-access).
 - The automation's owner can view session recordings. The step scans as the owner.
 
-Each scan uses [Replay Vision credits](/docs/replay-vision/quota-and-limits). Each automation can request 100 scans in a rolling 24 hours, and each project 500. Change the limits in [**Messaging** > **Settings** > **Replay Vision scan limits**](https://app.posthog.com/workflows/settings), up to 500 per automation and 2,500 per project.
+Each scan uses [Replay Vision credits](/docs/replay-vision/quota-and-limits). Each automation can request 100 scans in a rolling 24 hours, and each project 500. Change the limits in [**Messaging** > **Settings** > **Replay Vision scan limits**](https://app.posthog.com/workflows/settings), up to 500 per automation and 2,500 per project. See [email and automation limits](/docs/workflows/reference/limits#email-and-automation-limits) for every automation limit.
 
 Three templates start with a Replay Vision step: **Onboarding friction alerts**, **Support tickets with session context**, and **Negative survey feedback with session context**. See [templates](/docs/workflows/automations/templates).
 

@@ -4,7 +4,7 @@ sidebar: Docs
 showTitle: true
 ---
 
-Networks fail. Send an idempotency key with every email, and a retry never sends it twice.
+Networks fail. Send an idempotency key with every email, and a retry never sends it twice. To learn how PostHog queues, retries, and delivers each send, see [how PostHog delivers messages reliably](/docs/workflows/concepts/reliable-delivery).
 
 ## Idempotency keys
 
@@ -56,4 +56,4 @@ The SDKs also check some fields before they call PostHog, and return an `invalid
 
 ## Rate limits
 
-Each key can send 600 requests a minute and 20,000 an hour. All the keys in a project share the same limits in total. [Status lookups](/docs/workflows/transactional/status) have their own limits, so they don't use up the limits for sends.
+Each key can send 600 requests a minute and 20,000 an hour. All the keys in a project share the same limits in total. [Status lookups](/docs/workflows/transactional/status) have their own limits, so they don't use up the limits for sends. See [API and SDK limits](/docs/workflows/reference/limits#api-and-sdk-limits) for every limit on a send.
