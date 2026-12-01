@@ -338,7 +338,7 @@ You choose when you sign up: PostHog Cloud US or [PostHog Cloud EU](/blog/postho
 <details id="how-long-does-posthog-keep-my-data">
   <summary>How long does PostHog keep my data?</summary>
 
-It depends on your plan and the type of data:
+Retention varies by plan and data type:
 
 - **Events**: 1 year on the free plan and 2 years on pay-as-you-go. With a [platform package](/platform-packages), you can keep them for up to 3 years (Boost), 5 years (Scale), or 7 years (Enterprise). See [events data retention](/docs/data/events-retention).
 - **Session recordings**: up to 30 days on the free plan, 90 days on pay-as-you-go, 1 year with Boost or Scale, and 5 years with Enterprise. See [recording retention](/docs/session-replay/recording-retention).
@@ -418,7 +418,7 @@ We ended 2024 cashflow positive. See [our story](/handbook/story) for every roun
 
 More than [500,000 teams](/about) use PostHog, from indie hackers to early-stage startups to high-growth scale-ups to massive enterprises.
 
-As proof, we have dozens of [customer stories](/customers), hundreds of reviews on [G2](https://www.g2.com/products/posthog/reviews), and an overwhelming amount of praise (and criticism) on social. We also have thousands of stars on [GitHub](https://github.com/PostHog/posthog).
+As proof, we have dozens of [customer stories](/customers), hundreds of reviews on G2, and an overwhelming amount of praise (and criticism) on social. We also have tens of thousands of stars on [GitHub](https://github.com/PostHog/posthog).
 
 </details>
 
@@ -756,9 +756,9 @@ Yes. Mention [@PostHog](/slack) in any Slack channel, thread, or DM to ask a que
 PostHog stands apart in several ways:
 
 - **Your product's context layer** – Instead of stitching together separate tools for analytics, session replay, feature flags, and experimentation, PostHog keeps all of that data in one place, next to your business data. This means shared context, no integration headaches, and lower total cost – for you and your agents.
-- **Self-driving** – Other tools stop at showing you a dashboard. PostHog closes the loop: it uses your product data to find problems, ship fixes as pull requests, and measure whether they worked. No other platform runs this loop end to end because no other platform holds all the context agents need like PostHog does.
+- **Self-driving** – Other tools stop at showing you a dashboard. PostHog closes the loop: it uses your product data to find problems, ship fixes as pull requests, and measure whether they worked. Only PostHog can run this loop end to end because it holds all the context agents need.
 - **Built for AI engineers** – PostHog is designed with developers in mind. It offers [SDKs](/docs/libraries) in every major language, a powerful [API](/docs/api), [SQL access](/docs/sql) to raw data, and transparent [documentation](/docs). Engineers can self-serve without waiting on analytics teams – and so can their agents, via [the MCP](/mcp).
-- **Open source** – PostHog's core is open source with thousands of [GitHub stars](https://github.com/PostHog/posthog). This means transparency into how the product works, the ability to contribute, and community-driven development.
+- **Open source** – PostHog's core is open source with tens of thousands of [GitHub stars](https://github.com/PostHog/posthog). This means transparency into how the product works, the ability to contribute, and community-driven development.
 - **Privacy-conscious** – PostHog offers [EU-based hosting](/blog/posthog-cloud-eu) for organizations with data residency requirements. It supports a fully [cookieless tracking mode](/tutorials/cookieless-tracking), so you can capture analytics without a cookie consent banner. Even in standard mode, PostHog doesn't rely on third-party cookies.
 - **Transparent pricing** – No hidden fees, no sales calls required, no per-seat charges. [Pricing](/pricing) is public and usage-based.
 
@@ -778,14 +778,14 @@ All three are analytics tools. PostHog is analytics plus session replay, feature
 </details>
 
 <details id="how-does-posthog-compare-to-hotjar-fullstory-or-logrocket">
-  <summary>How does PostHog compare to Hotjar, FullStory, or LogRocket?</summary>
+  <summary>How does PostHog compare to Hotjar, Fullstory, or LogRocket?</summary>
 
 All of them record sessions. PostHog puts [session replay](/session-replay) and [heatmaps](/heatmaps) next to your analytics, feature flags, and error tracking, so you can jump from a funnel drop-off or an error straight to the recording behind it.
 
 You also don't have to watch every recording yourself. [Replay Vision](/replay-vision) uses AI to watch your recordings for what you describe, like users who get stuck or payments that fail, and turns what it sees into data you can query, chart, and set alerts on.
 
 - **Hotjar** is now part of [Contentsquare](/compare/best-contentsquare-alternatives) and focuses on user research for UX teams. PostHog has replays, heatmaps, and surveys too, and adds product analytics, feature flags, experiments, and error tracking. See [PostHog vs Hotjar](/compare/posthog-vs-hotjar) and the [best Hotjar alternatives](/compare/best-hotjar-alternatives).
-- **FullStory** focuses on session replay, analytics, and frustration signals, but it doesn't include feature flags, A/B testing, or error tracking. See [PostHog vs FullStory](/compare/posthog-vs-fullstory) and the [best FullStory alternatives](/compare/best-fullstory-alternatives).
+- **Fullstory** focuses on session replay, analytics, and frustration signals, but it doesn't include feature flags, A/B testing, or error tracking. See [PostHog vs Fullstory](/compare/posthog-vs-fullstory) and the [best Fullstory alternatives](/compare/best-fullstory-alternatives).
 - **LogRocket** is a frontend monitoring tool for debugging. PostHog has session replay, error tracking, and [console logs](/docs/session-replay/console-log-recording) too, plus product analytics, feature flags, experiments, and surveys. See [PostHog vs LogRocket](/compare/posthog-vs-logrocket) and the [best LogRocket alternatives](/compare/best-logrocket-alternatives).
 
 </details>
@@ -796,7 +796,7 @@ You also don't have to watch every recording yourself. [Replay Vision](/replay-v
 All of them do feature flags and experiments. PostHog's [feature flags](/feature-flags) and [experiments](/experiments) use the same data as your product analytics, so you can target any user property and measure any metric without a separate pipeline. Flags are priced per request, with 1 million free every month.
 
 - **LaunchDarkly** is a feature management platform built for enterprise release governance. It bills by service connections and client-side monthly active users, which can be hard to predict. PostHog is self-serve, with public pricing and no sales call needed. See [PostHog vs LaunchDarkly](/compare/posthog-vs-launchdarkly) and the [best LaunchDarkly alternatives](/compare/best-launchdarkly-alternatives).
-- **Statsig** is a testing platform with advanced statistical methods, aimed at data scientists and growth teams at large companies. PostHog is open source and puts replays, surveys, and error tracking next to your experiments. See [PostHog vs Statsig](/compare/posthog-vs-statsig) and the [best Statsig alternatives](/compare/best-statsig-alternatives).
+- **Statsig**, now part of Amplitude, is a testing platform with advanced statistical methods, aimed at data scientists and growth teams at large companies. PostHog is open source and puts surveys and error tracking next to your experiments. See [PostHog vs Statsig](/compare/posthog-vs-statsig) and the [best Statsig alternatives](/compare/best-statsig-alternatives).
 - **GrowthBook** is open source and warehouse-native, so you connect your own data warehouse and define metrics in SQL. PostHog needs no SQL or external connections, because flags, experiments, and analytics share one SDK. Both are free to [self-host](/docs/self-host), but GrowthBook Cloud charges per seat and PostHog doesn't. See [PostHog vs GrowthBook](/compare/posthog-vs-growthbook) and the [best GrowthBook alternatives](/compare/best-growthbook-alternatives).
 
 </details>
@@ -807,7 +807,7 @@ All of them do feature flags and experiments. PostHog's [feature flags](/feature
 PostHog's [error tracking](/error-tracking) and [logs](/logs) sit next to your product data, so every error comes with the session replay and the user behind it.
 
 - **Sentry** is application monitoring for engineers and DevOps teams. PostHog's free tier includes 100 times more session replays and 20 times more errors than Sentry's free Developer plan, and adds product analytics like funnels, retention, and user paths. See [PostHog vs Sentry](/compare/posthog-vs-sentry) and the [best Sentry alternatives](/compare/best-sentry-alternatives).
-- **Datadog** is built for infrastructure and application monitoring. Its free tier only covers infrastructure monitoring for up to 5 hosts, while every PostHog product has a free tier that resets every month, and all pricing is public. PostHog's [self-driving mode](/self-driving) can also tell when an exception, a rage-click cluster, and a support ticket are the same issue. See [PostHog vs Datadog](/compare/posthog-vs-datadog) and the [best Datadog alternatives](/compare/best-datadog-alternatives).
+- **Datadog** is built for infrastructure and application monitoring. Its free tier covers infrastructure monitoring for up to 5 hosts, while every PostHog product has a free tier that resets every month, and all pricing is public. PostHog's [self-driving mode](/self-driving) can also tell when an exception, a rage-click cluster, and a support ticket are the same issue. See [PostHog vs Datadog](/compare/posthog-vs-datadog) and the [best Datadog alternatives](/compare/best-datadog-alternatives).
 
 </details>
 
@@ -825,7 +825,7 @@ See [PostHog vs Langfuse](/compare/posthog-vs-langfuse) and the [best Langfuse a
 <details id="what-are-the-best-posthog-alternatives">
   <summary>What are the best PostHog alternatives?</summary>
 
-It depends on which part of PostHog you need. For product analytics, the main alternatives are [Amplitude](/compare/posthog-vs-amplitude), [Mixpanel](/compare/posthog-vs-mixpanel), and [Heap](/compare/posthog-vs-heap). For session replay, they're [FullStory](/compare/posthog-vs-fullstory) and [LogRocket](/compare/posthog-vs-logrocket). For error tracking, it's [Sentry](/compare/posthog-vs-sentry), and for AI observability, it's [Langfuse](/compare/posthog-vs-langfuse).
+For product analytics, the main alternatives are [Amplitude](/compare/posthog-vs-amplitude), [Mixpanel](/compare/posthog-vs-mixpanel), and [Heap](/compare/posthog-vs-heap). For session replay, they're [Fullstory](/compare/posthog-vs-fullstory) and [LogRocket](/compare/posthog-vs-logrocket). For error tracking, it's [Sentry](/compare/posthog-vs-sentry), and for AI observability, it's [Langfuse](/compare/posthog-vs-langfuse).
 
 Each of these does one or two jobs. PostHog puts all of them in one place, with the same users and data. See our roundup of the [best PostHog alternatives](/compare/best-posthog-alternatives) for an honest look at each one, and when it's a better fit than PostHog.
 
