@@ -1417,7 +1417,7 @@ export const handbookSidebar = [
         ],
     },
     {
-        name: 'Sales, CS & Onboarding',
+        name: 'Sales & Customer Success',
         url: '',
         children: [
             {
