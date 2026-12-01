@@ -11,7 +11,7 @@ This page explains that feedback loop: what happens after an email leaves PostHo
 ## What happens after an email leaves PostHog
 
 ```mermaid
-flowchart LR
+flowchart TD
     PostHog["PostHog"] --> SES["Amazon SES"]
     SES --> Server["Recipient mail server"]
     Server --> Delivered["Delivered"]

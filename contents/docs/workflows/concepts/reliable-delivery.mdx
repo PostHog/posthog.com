@@ -11,7 +11,7 @@ This page explains how the pipeline works, and which parts of reliability stay i
 ## The delivery pipeline at a glance
 
 ```mermaid
-flowchart LR
+flowchart TD
     Trigger["API call or workflow step"] --> Checks["Checks and idempotency"]
     Checks --> Queue["Durable Postgres queue with priority lanes"]
     Queue --> Worker["Worker claims the job"]

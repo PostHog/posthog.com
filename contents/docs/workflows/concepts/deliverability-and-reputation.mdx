@@ -33,7 +33,7 @@ Anyone can type any address into the "From" line of an email. Authentication let
 | **DMARC** | The domain in the "From" line aligns with a domain that passed DKIM or SPF, and tells providers what to do when it doesn't. | You publish the policy. PostHog checks that a DMARC record exists. |
 
 ```mermaid
-flowchart LR
+flowchart TD
     Email["Email from you@example.com"] --> DKIM["DKIM signature for example.com"]
     Email --> MailFrom["Return path at feedback.example.com"]
     MailFrom --> SPF["SPF allows Amazon SES"]
@@ -117,7 +117,7 @@ DNS lets two providers send for the same domain at the same time:
 - **The bounce subdomain is separate.** PostHog's `feedback` subdomain does not affect the return path of your old provider.
 
 ```mermaid
-flowchart LR
+flowchart TD
     Domain["example.com"] --> OldDKIM["Old provider DKIM selector"]
     Domain --> NewDKIM["PostHog DKIM selectors"]
     Domain --> SPFRecord["One SPF record with both includes"]

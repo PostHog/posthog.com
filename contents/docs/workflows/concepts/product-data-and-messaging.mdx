@@ -9,7 +9,7 @@ Most email tools live outside your product. They hold their own copy of your use
 PostHog Workflows runs inside the same system that captures your product data. A message and the product behavior around it share one person, one event stream, and one place to analyze them. This page explains what that changes.
 
 ```mermaid
-flowchart LR
+flowchart TD
     Product["Your product"] --> Events["Events and person profiles"]
     Events --> Workflows["Automations and broadcasts"]
     Workflows --> Email["Email sends"]
