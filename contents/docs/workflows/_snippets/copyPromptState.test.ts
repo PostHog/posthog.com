@@ -26,9 +26,6 @@ function createFakeTimers() {
                 }
             }
         },
-        pendingCount(): number {
-            return pending.size
-        },
     }
 }
 
@@ -146,23 +143,38 @@ test('overlapping writes ignore a stale failure after a newer success and respec
     assert.equal(statuses.at(-1), 'idle')
 })
 
-test('dispose clears any pending timer and ignores in-flight clipboard resolutions', async () => {
+test('dispose cancels an active reset timer and ignores in-flight clipboard resolutions', async () => {
     const timers = createFakeTimers()
-    const statuses: CopyStatus[] = []
-    const inFlight = deferred<void>()
-
-    const controller = createCopyController({
-        writeText: () => inFlight.promise,
-        onStatusChange: (s) => statuses.push(s),
+    const activeStatuses: CopyStatus[] = []
+    const settled = createCopyController({
+        writeText: async () => undefined,
+        onStatusChange: (s) => activeStatuses.push(s),
         setTimer: timers.setTimer,
         clearTimer: timers.clearTimer,
     })
 
-    controller.copy('one')
-    controller.dispose()
+    settled.copy('one')
+    await flushMicrotasks()
+    assert.deepEqual(activeStatuses, ['copied'])
+
+    settled.dispose()
+    timers.advance(COPIED_RESET_MS * 2)
+    assert.deepEqual(activeStatuses, ['copied'])
+
+    const inFlightStatuses: CopyStatus[] = []
+    const inFlight = deferred<void>()
+    const pending = createCopyController({
+        writeText: () => inFlight.promise,
+        onStatusChange: (s) => inFlightStatuses.push(s),
+        setTimer: timers.setTimer,
+        clearTimer: timers.clearTimer,
+    })
+
+    pending.copy('two')
+    pending.dispose()
     inFlight.resolve()
     await flushMicrotasks()
+    timers.advance(COPIED_RESET_MS * 2)
 
-    assert.deepEqual(statuses, [])
-    assert.equal(timers.pendingCount(), 0)
+    assert.deepEqual(inFlightStatuses, [])
 })
