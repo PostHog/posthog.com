@@ -164,56 +164,42 @@ test('overlapping writes ignore a stale failure after a newer success and respec
     await flushMicrotasks()
     assert.equal(labelFor(status), 'Copied')
 
+    timers.advance(1500)
     first.reject(new Error('stale failure'))
     await flushMicrotasks()
     assert.equal(labelFor(status), 'Copied')
 
-    timers.advance(1999)
+    timers.advance(499)
     assert.equal(labelFor(status), 'Copied')
 
     timers.advance(1)
     assert.equal(labelFor(status), 'Copy')
 })
 
-test('remounting while an earlier write or timer is active keeps the new button label unaffected', async () => {
+test('dispose stops a pending write and a pending reset from changing the label', async () => {
     const timers = createFakeTimers()
-    let visibleStatus: CopyStatus = 'idle'
-    const pendingFirst = deferred<void>()
+    let status: CopyStatus = 'idle'
+    const pending = deferred<void>()
+    let calls = 0
 
-    const firstMount = createCopyController({
-        writeText: () => pendingFirst.promise,
+    const controller = createCopyController({
+        writeText: () => (++calls === 1 ? Promise.resolve() : pending.promise),
         onStatusChange: (s) => {
-            visibleStatus = s
+            status = s
         },
         setTimer: timers.setTimer,
         clearTimer: timers.clearTimer,
     })
 
-    firstMount.copy('first')
-    // Unmount first instance and mount fresh instance while first clipboard write is still pending
-    firstMount.dispose()
-    visibleStatus = 'idle'
-
-    const secondMount = createCopyController({
-        writeText: async () => undefined,
-        onStatusChange: (s) => {
-            visibleStatus = s
-        },
-        setTimer: timers.setTimer,
-        clearTimer: timers.clearTimer,
-    })
-
-    pendingFirst.reject(new Error('stale failure from unmounted button'))
+    controller.copy('first')
     await flushMicrotasks()
-    assert.equal(labelFor(visibleStatus), 'Copy')
+    assert.equal(labelFor(status), 'Copied')
 
-    // Complete a copy on the new instance, unmount it, and confirm its pending reset timer does not fire after remount
-    secondMount.copy('second')
+    controller.copy('second')
+    controller.dispose()
+
+    pending.reject(new Error('settles after dispose'))
     await flushMicrotasks()
-    assert.equal(labelFor(visibleStatus), 'Copied')
-    secondMount.dispose()
-
-    visibleStatus = 'copied'
     timers.advance(4000)
-    assert.equal(labelFor(visibleStatus), 'Copied')
+    assert.equal(labelFor(status), 'Copied')
 })
