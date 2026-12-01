@@ -13,7 +13,6 @@ import ProductComparisonTable from './components/ProductComparisonTable'
 import Snippet from '../contents/docs/integrate/snippet.mdx'
 import { CompensationCalculator } from './components/CompensationCalculator'
 import { CalloutBox } from './components/Docs/CalloutBox'
-import { Audience } from './components/Docs/Audience'
 import { DecisionTree } from './components/Docs/DecisionTree'
 import { Step, Steps } from './components/Docs/Steps'
 import { ProductChangelog } from './components/Docs/ProductChangelog'
@@ -51,7 +50,6 @@ export const shortcodes = {
     BrandLogos,
     CallToAction,
     CalloutBox,
-    Audience,
     Caption,
     ComparisonTable,
     DecisionTree,
