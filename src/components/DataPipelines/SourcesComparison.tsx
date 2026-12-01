@@ -1,14 +1,10 @@
 import React from 'react'
 import { Logo } from '@posthog/brand/logo'
-import { Table } from 'components/UI/Table'
 import { WINDOW_BG } from 'constants/frostedSurfaces'
 
 const VENDORS = ['PostHog Sources', 'Fivetran', 'Airbyte Cloud']
 
-const posthogBg = `${WINDOW_BG} !border-x !border-primary !border-b-0`
-const innerPad = '!px-5 !align-top'
-const fivetranPad = '!pl-5 !pr-0 !align-top'
-const airbytePad = '!px-0 !align-top'
+const rule = 'border-b border-[rgb(var(--text-primary)/0.14)]'
 
 const ROWS: { label: string; values: React.ReactNode[] }[] = [
     {
@@ -46,68 +42,93 @@ export default function SourcesComparison(): JSX.Element {
             <p className="mb-0 mt-3 max-w-prose text-lg text-secondary">
                 We put 100M rows a month into each vendor's public pricing calculator. Here's what came out.
             </p>
-            <Table.Root
-                appearance="plain"
-                className="mt-6 min-w-[63rem] table-fixed"
-                containerProps={{ className: 'min-w-0' }}
-                aria-label="Pricing at 100 million rows a month"
-            >
-                <colgroup>
-                    <col />
-                    <col className="w-72" />
-                    <col className="w-[275px]" />
-                    <col className="w-[275px]" />
-                </colgroup>
-                <Table.Header>
-                    <Table.Row>
-                        <Table.Head className="!align-bottom">
-                            <span className="sr-only">Comparison</span>
-                        </Table.Head>
-                        <Table.Head
-                            className={`!text-sm !text-primary rounded-t-lg !border-t !pt-4 ${innerPad} ${posthogBg} !align-bottom`}
-                        >
-                            <span className="inline-flex items-center gap-2">
-                                <Logo layout="logomark" variant="gradient" className="h-4 w-auto shrink-0" />
-                                PostHog Sources
-                            </span>
-                        </Table.Head>
-                        <Table.Head className={`${fivetranPad} !align-bottom`}>Fivetran</Table.Head>
-                        <Table.Head className={`${airbytePad} !align-bottom`}>Airbyte Cloud</Table.Head>
-                    </Table.Row>
-                </Table.Header>
-                <Table.Body>
-                    {ROWS.map((row, rowIndex) => (
-                        <Table.Row key={row.label}>
-                            <Table.Head
-                                scope="row"
-                                className={`!whitespace-nowrap !font-normal !text-secondary${
-                                    rowIndex === ROWS.length - 1 ? ' !align-top' : ''
-                                }`}
-                            >
-                                {row.label}
-                            </Table.Head>
-                            {row.values.map((value, index) => (
-                                <Table.Cell
-                                    key={VENDORS[index]}
-                                    className={
-                                        index === 0
-                                            ? `${posthogBg} ${innerPad}${
-                                                  rowIndex === ROWS.length - 1 ? ' rounded-b-lg !border-b !pb-4' : ''
-                                              } ${
-                                                  row.label === '100M rows/month'
-                                                      ? '!text-xl !font-semibold'
-                                                      : '!font-semibold'
-                                              }`
-                                            : `!text-secondary !font-semibold ${index === 1 ? fivetranPad : airbytePad}`
-                                    }
+            <div className="mt-6 min-w-0 overflow-x-auto py-4">
+                <div
+                    className="grid min-w-[63rem] grid-cols-[minmax(10rem,1fr)_19rem_275px_275px] text-sm"
+                    role="table"
+                    aria-label="Pricing at 100 million rows a month"
+                >
+                    <div
+                        aria-hidden
+                        className={`pointer-events-none z-0 ${rule}`}
+                        style={{ gridColumn: '1 / -1', gridRow: 1 }}
+                    />
+                    <div
+                        aria-hidden
+                        className={`pointer-events-none z-10 col-start-2 rounded-lg border border-primary shadow-lg ${WINDOW_BG}`}
+                        style={{ gridRow: `1 / span ${ROWS.length + 1}` }}
+                    />
+                    <div role="columnheader" className="sr-only" style={{ gridColumn: 1, gridRow: 1 }}>
+                        Comparison
+                    </div>
+                    <div
+                        role="columnheader"
+                        className="z-20 flex items-end px-5 pb-2.5 pt-4 text-sm font-semibold text-primary"
+                        style={{ gridColumn: 2, gridRow: 1 }}
+                    >
+                        <span className="inline-flex items-center gap-2">
+                            <Logo layout="logomark" variant="gradient" className="h-4 w-auto shrink-0" />
+                            PostHog Sources
+                        </span>
+                    </div>
+                    <div
+                        role="columnheader"
+                        className="z-20 flex items-end py-2.5 pl-5 pr-0 text-13 font-semibold text-secondary"
+                        style={{ gridColumn: 3, gridRow: 1 }}
+                    >
+                        Fivetran
+                    </div>
+                    <div
+                        role="columnheader"
+                        className="z-20 flex items-end px-0 py-2.5 text-13 font-semibold text-secondary"
+                        style={{ gridColumn: 4, gridRow: 1 }}
+                    >
+                        Airbyte Cloud
+                    </div>
+                    {ROWS.map((row, rowIndex) => {
+                        const last = rowIndex === ROWS.length - 1
+                        const gridRow = rowIndex + 2
+                        return (
+                            <React.Fragment key={row.label}>
+                                {!last && (
+                                    <div
+                                        aria-hidden
+                                        className={`pointer-events-none z-0 ${rule}`}
+                                        style={{ gridColumn: '1 / -1', gridRow }}
+                                    />
+                                )}
+                                <div
+                                    role="rowheader"
+                                    className={`z-20 flex whitespace-nowrap px-3 py-2.5 font-normal text-secondary ${
+                                        last ? 'items-start' : 'items-center'
+                                    }`}
+                                    style={{ gridColumn: 1, gridRow }}
                                 >
-                                    {value}
-                                </Table.Cell>
-                            ))}
-                        </Table.Row>
-                    ))}
-                </Table.Body>
-            </Table.Root>
+                                    {row.label}
+                                </div>
+                                {row.values.map((value, index) => (
+                                    <div
+                                        key={VENDORS[index]}
+                                        role="cell"
+                                        className={
+                                            index === 0
+                                                ? `z-20 flex px-5 py-2.5 font-semibold ${
+                                                      last ? 'items-start pb-4' : 'items-center'
+                                                  } ${row.label === '100M rows/month' ? 'text-xl' : ''}`
+                                                : `z-20 flex py-2.5 font-semibold text-secondary ${
+                                                      last ? 'items-start' : 'items-center'
+                                                  } ${index === 1 ? 'pl-5 pr-0' : 'px-0'}`
+                                        }
+                                        style={{ gridColumn: index + 2, gridRow }}
+                                    >
+                                        {value}
+                                    </div>
+                                ))}
+                            </React.Fragment>
+                        )
+                    })}
+                </div>
+            </div>
         </section>
     )
 }
