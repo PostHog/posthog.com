@@ -34,6 +34,14 @@ export const mcpAnalytics = {
     colorSecondary: 'sky-blue',
     wizardSupport: true,
     wizardCommand: 'mcp-analytics',
+    // Billed as product analytics events. Listed in the pricing table and calculator as "Billed with
+    // Analytics", the same way Experiments points at Feature Flags.
+    billingType: 'product_analytics',
+    // Keeps it sorted next to Analytics in the pricing calculator.
+    sharesFreeTier: 'product_analytics',
+    freeAllocationText: 'Shared with Analytics',
+    billedWith: 'Analytics',
+    billedWithSlug: 'product-analytics',
     seo: {
         title: 'MCP Analytics – See everything agents do on your MCP server',
         description:
