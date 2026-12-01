@@ -448,6 +448,14 @@ function flattenBlockLinks(document: Document) {
     })
 }
 
+// `Steps` renders a numbered list whose items each hold a whole section with its own heading. As a Markdown list, every
+// heading lands indented inside a list item, so the export keeps the sections and drops the list around them.
+function flattenSteps(document: Document) {
+    document.querySelectorAll('ol[data-md-steps]').forEach((steps) => {
+        steps.replaceWith(...Array.from(steps.children).flatMap((step) => Array.from(step.childNodes)))
+    })
+}
+
 function removeClientOnlyToggles(document: Document) {
     document.querySelectorAll('[role="group"], [role="radiogroup"]').forEach((group) => {
         if (!group.querySelector('[role="radio"]')) return
@@ -563,6 +571,7 @@ export const convertHtmlToAgentMarkdown = (html: string, title: string, docsPath
         inlineRecommendedBadges(document)
         removeTabCountBadges(document)
         convertCollapsiblesToSections(document)
+        flattenSteps(document)
         flattenBlockLinks(document)
         removeClientOnlyToggles(document)
         sectionAnchors = collectSectionAnchors(document)

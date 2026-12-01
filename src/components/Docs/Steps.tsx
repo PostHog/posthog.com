@@ -31,7 +31,8 @@ export const Steps: React.FC<{ children: React.ReactNode }> = ({ children }) => 
 
     return (
         <section className="scroll-pt-[108px]">
-            <ol className="ml-0 pl-0">
+            {/* The Markdown export (`gatsby/turndownService.ts`) turns this list back into plain sections. */}
+            <ol className="ml-0 pl-0" data-md-steps="">
                 {React.Children.map(children, (child) => {
                     if (!React.isValidElement(child)) return null
 
@@ -69,10 +70,13 @@ export const Step: React.FC<StepProps & { number?: number }> = ({
             onMouseLeave={() => setHovered(false)}
         >
             {/* Vertical line positioned absolutely relative to li - only show on lg+ */}
-            <div className="hidden lg:block absolute left-[1.4rem] w-[1px] border-l border-primary h-full opacity-70 h-[calc(100%-40px)] bottom-0"></div>
+            <div
+                className="hidden lg:block absolute left-[1.4rem] w-[1px] border-l border-primary h-full opacity-70 h-[calc(100%-40px)] bottom-0"
+                data-md-export="skip"
+            ></div>
 
             {/* Number/flag column - only show on lg+ */}
-            <div className="hidden lg:flex items-start mr-2 relative z-10">
+            <div className="hidden lg:flex items-start mr-2 relative z-10" data-md-export="skip">
                 <div className="flex flex-col items-center relative">
                     <CopyAnchor id={anchorId} hovered={hovered} />
                     <div className="pt-2 pb-3">
