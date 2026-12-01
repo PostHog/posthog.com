@@ -42,7 +42,9 @@ PostHog ingests and stores your analytics, errors, replays, and business data, s
 - [Surveys](/docs/surveys) with both no-code and API options
 - [Error tracking](/docs/error-tracking) to capture and debug exceptions with full stack traces and session context
 - [Logs](/docs/logs) to ingest, search, and analyze log data alongside your product data
+- [Distributed tracing](/docs/distributed-tracing) to follow a request across your services, databases, and APIs
 - [Workflows](/docs/workflows) to automate actions based on events, like sending messages to your users
+- [Support](/docs/support) to answer customer conversations from one inbox, with the sender's session replay and events attached
 - [AI observability](/docs/ai-observability) to monitor, debug, and optimize AI features with trace inspection and cost tracking
 - [Self-driving mode](/docs/self-driving) to turn [signals](/docs/self-driving/signals) in your product data (errors, rage clicks, failed queries, and more) into researched [reports](/docs/self-driving/reports) and pull requests you review and merge
 - A [data warehouse](/docs/data-warehouse) that puts your business data from [Stripe](/docs/data-pipelines/sources/stripe), [Postgres](/docs/data-pipelines/sources/postgres), [HubSpot](/docs/data-pipelines/sources/hubspot), and more next to your product data, so you can query both in one SQL query
@@ -660,7 +662,7 @@ The first 10 GB every month is free, shared with tracing. See the [logs docs](/d
 
 Yes. [Tracing](/tracing) follows a request across your services, databases, and APIs, so you can see what called what, in what order, and how long each step took. It works with any OpenTelemetry client, and the [Node.js](/docs/distributed-tracing/installation/nodejs) and [Python](/docs/distributed-tracing/installation/python) SDKs can create spans for you. Each span shows its related logs, and traces live in the same project as your session replays and errors.
 
-Tracing and logs share one ingestion meter, and the first 10 GB every month is free. See the [tracing docs](/docs/distributed-tracing/start-here).
+Tracing and logs share one ingestion meter, and the first 10 GB every month is free. See the [tracing docs](/docs/distributed-tracing).
 
 </details>
 
