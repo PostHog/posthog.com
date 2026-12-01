@@ -61,7 +61,7 @@ Half of ${formatCount(queryDurations.queries)} successful database queries finis
         queryDurations.medianMs
     } ms. ${percent(
         queryDurations.shareUnderOneSecond
-    )} finished in under one second. Source: ClickHouse query logs, US and EU.
+    )} finished in under one second. Source: warehouse query logs, US and EU.
 
 ## Logs
 
