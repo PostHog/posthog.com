@@ -4,10 +4,10 @@ platformIconName: IconCode
 showStepsToc: true
 ---
 
-import { Steps, Step } from 'components/Docs/Steps'
-import MetricsNextSteps from './_snippets/metrics-next-steps.mdx'
+import { Steps, Step } from "components/Docs/Steps";
+import MetricsNextSteps from "./_snippets/metrics-next-steps.mdx";
 
-> **Note:** Metrics is in open alpha. Any team can turn it on — open [Metrics](https://app.posthog.com/metrics) and select **Enable metrics** in the onboarding view. Setup details, including the ingestion endpoint, may change before general availability.
+> **Note:** Metrics is in open alpha and available to every project with no opt-in – open [Metrics](https://app.posthog.com/metrics) to get started. Setup details, including the ingestion endpoint, may change before general availability.
 
 PostHog's application metrics work with any OpenTelemetry-compatible client. If your app or infrastructure already exports OTLP metrics, point the exporter at PostHog. No PostHog packages required.
 
@@ -16,6 +16,7 @@ PostHog's application metrics work with any OpenTelemetry-compatible client. If 
 <Step title="Install OpenTelemetry packages" badge="required">
 
 The key requirements are:
+
 - Use OTLP (OpenTelemetry Protocol) for metrics export over HTTP
 - Send metrics to your Metrics endpoint (see configuration step below)
 - Include your project token in the Authorization header or as a `?token=` query parameter
@@ -77,7 +78,7 @@ Or as a query parameter on the endpoint:
 If nothing shows up, check that the endpoint ends in `/i/v1/metrics`, that the token starts with `phc_`, and see the [troubleshooting section](/docs/metrics#troubleshooting).
 
 <CallToAction type="primary" to="https://app.posthog.com/metrics">
-View your metrics in PostHog
+  View your metrics in PostHog
 </CallToAction>
 
 </Step>
