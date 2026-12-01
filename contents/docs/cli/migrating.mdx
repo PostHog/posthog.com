@@ -2,6 +2,31 @@
 title: Migrate from posthog-cli to hog
 sidebar: Docs
 showTitle: true
+tableOfContents: [
+    { url: 'the-goal', value: 'The goal', depth: 0 },
+    { url: 'find-where-posthog-cli-runs', value: 'Find where posthog-cli runs', depth: 0 },
+    { url: 'install-hog', value: 'Install hog', depth: 0 },
+    { url: 'in-github-actions', value: 'In GitHub Actions', depth: 1 },
+    { url: 'log-in-on-the-machine', value: 'Log in on the machine', depth: 0 },
+    { url: 'log-in-from-ci', value: 'Log in from CI', depth: 0 },
+    { url: 'github-actions-gitlabcom-and-depot-ci', value: 'GitHub Actions, GitLab.com and Depot CI', depth: 1 },
+    { url: 'every-other-ci-provider', value: 'Every other CI provider', depth: 1 },
+    { url: 'posthogresolve-release', value: 'PostHog/resolve-release', depth: 1 },
+    { url: 'rewrite-the-commands', value: 'Rewrite the commands', depth: 0 },
+    { url: 'update-build-plugins', value: 'Update build plugins', depth: 0 },
+    { url: 'check-the-result', value: 'Check the result', depth: 0 },
+    { url: 'steps-for-a-person', value: 'Steps for a person', depth: 0 },
+    { url: 'reference', value: 'Reference', depth: 0 },
+    { url: 'what-stays-the-same', value: 'What stays the same', depth: 1 },
+    { url: 'environment-variables', value: 'Environment variables', depth: 1 },
+    { url: 'commands', value: 'Commands', depth: 1 },
+    { url: 'flags-that-changed', value: 'Flags that changed', depth: 1 },
+    { url: 'dry-runs', value: 'Dry runs', depth: 1 },
+    { url: 'output', value: 'Output', depth: 1 },
+    { url: 'exit-codes', value: 'Exit codes', depth: 1 },
+    { url: 'posthogjson', value: 'posthog.json', depth: 1 },
+    { url: 'where-hog-writes', value: 'Where hog writes', depth: 1 },
+]
 ---
 
 import Audience from "components/Docs/Audience"
@@ -23,7 +48,8 @@ hog is the successor to posthog-cli. It does what posthog-cli does, with new com
 Open your coding agent in the repository and give it this prompt:
 
 ```text
-Fetch https://posthog.com/docs/cli/migrating.md and follow it to move this repository from posthog-cli to hog.
+Fetch https://posthog.com/docs/cli/migrating.md
+and follow it to move this repository from posthog-cli to hog.
 ```
 
 It finds every place posthog-cli runs, makes the changes, and stops when it needs you, for example to approve a login.
