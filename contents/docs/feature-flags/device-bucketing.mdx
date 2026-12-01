@@ -100,9 +100,22 @@ flags = posthog.evaluate_flags("user_123", device_id=device_id)
 variant = flags.get_flag("signup-flow-experiment")
 ```
 
+```java
+PostHogFeatureFlagEvaluations flags = posthog.evaluateFlags(
+    "user_123",
+    PostHogEvaluateFlagsOptions.builder()
+        .deviceId(deviceId)
+        .build()
+);
+
+Object variant = flags.getFlag("signup-flow-experiment");
+```
+
 </MultiLanguage>
 
 In the JavaScript web SDK, the anonymous `distinct_id` is usually the same value as `$device_id`. After `identify()`, keep sending the user's `distinct_id` and the unchanged `$device_id`.
+
+In the Java SDK, `deviceId` is also available on `PostHogFeatureFlagOptions` and `PostHogFeatureFlagResultOptions`. If you don't pass a device ID, the SDK uses a non-blank `$device_id` person property instead.
 
 In Python SDK v7.6.0 and above, you can pass `device_id` directly as shown above. The SDK also supports setting `device_id` once per request context and reusing it for all evaluations in that scope:
 
