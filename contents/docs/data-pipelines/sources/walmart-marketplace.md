@@ -15,7 +15,7 @@ import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
 The Walmart Marketplace connector syncs orders, returns, and the payment reconciliation report (sales, refunds, commissions, fees, and adjustments) from a US Walmart Marketplace seller account into the PostHog data warehouse. Use it to analyze your marketplace sales and payouts alongside your product data.
 
-The Walmart Marketplace source is in beta. Disputes and chargebacks aren't included because Walmart has no public API for them.
+Disputes and chargebacks aren't included because Walmart has no public API for them.
 
 ## Prerequisites
 
