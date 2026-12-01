@@ -152,14 +152,20 @@ with posthog.new_context():
     variant = flags.get_flag("signup-flow-experiment")
 ```
 
-The Java SDK (`posthog-server` v2.29.0 and above), the .NET SDK (`PostHog` v2.29.0 and above), the PHP SDK (v4.29.0 and above), and the Rust SDK (v1.10.0 and above) also accept a device ID. With [local evaluation](/docs/feature-flags/local-evaluation), these SDKs hash the device ID instead of the `distinct_id` for the person conditions and the holdout of a device-bucketed flag. Group conditions still hash the group key.
+The Java, .NET, PHP, and Rust SDKs also accept a device ID:
 
-If you don't pass a device ID, these SDKs use the `$device_id` person property when it is a non-empty string. Without either, they can't evaluate a person condition whose properties match, whatever its rollout percentage. The same applies to a holdout above 0%. The SDK then evaluates the flag through `/flags`, or the flag stays unresolved with the `missing_context` reason when you only evaluate locally. When you pass a device ID, the SDK sends it with each `/flags` request.
+| SDK | First version | Pass the device ID with |
+| --- | --- | --- |
+| [Java](/docs/libraries/java) | `posthog-server` 2.29.0 | `deviceId` on `PostHogEvaluateFlagsOptions`, `PostHogFeatureFlagOptions`, or `PostHogFeatureFlagResultOptions` |
+| [.NET](/docs/libraries/dotnet) | `PostHog` 2.29.0, `PostHog.AspNetCore` 2.11.0 | `DeviceId` on `AllFeatureFlagsOptions` or `FeatureFlagOptions`, or on `PostHogFeatureFlagContext` for the `PostHog.AspNetCore` feature manager |
+| [PHP](/docs/libraries/php) | 4.29.0, `posthog-laravel` 0.7.0 | The `deviceId` argument on each flag evaluation method |
+| [Rust](/docs/libraries/rust) | 1.10.0 | `device_id` on `EvaluateFlagsOptions` |
 
-- **Java:** `deviceId` is also on `PostHogFeatureFlagOptions` and `PostHogFeatureFlagResultOptions`. A blank device ID or `$device_id` property counts as missing.
-- **.NET:** Set `DeviceId` in `AllFeatureFlagsOptions` or `FeatureFlagOptions`. A call with a device ID skips `IFeatureFlagCache` when it requests `/flags`. In `PostHog.AspNetCore` v2.11.0 and above, the feature manager passes the `DeviceId` from `PostHogFeatureFlagContext`.
-- **PHP:** `evaluateFlags()`, `isFeatureEnabled()`, `getFeatureFlag()`, `getFeatureFlagResult()`, `getFeatureFlagPayload()`, and `getAllFlags()` accept `deviceId`. The Laravel facade accepts it in `posthog-laravel` v0.7.0 and above.
-- **Rust:** Set `device_id` on `EvaluateFlagsOptions`.
+With [local evaluation](/docs/feature-flags/local-evaluation):
+
+- These SDKs hash the device ID instead of the `distinct_id` for the person conditions and the holdout of a device-bucketed flag. Group conditions still hash the group key.
+- If you don't pass a device ID, the SDK uses the `$device_id` person property when it is a non-empty string.
+- Without either, the SDK can't evaluate a person condition whose properties match, whatever its rollout percentage. It evaluates the flag through `/flags`, or the flag stays unresolved with the `missing_context` reason when you only evaluate locally.
 
 ## Shared devices and `reset()`
 
