@@ -28,7 +28,7 @@ Then ask:
 | Bounced and invalid addresses | [Suppression list](/docs/workflows/email/suppression). Blocks all email. |
 | Spam reports | Suppression list. Blocks marketing email. |
 | Transactional messages | [Transactional emails](/docs/workflows/transactional/templates), one for each message and each translation |
-| Contacts | People, matched by email, or new people when nobody matches |
+| Contacts | People who already exist, matched by email. Pick **New people from contacts** too to create a person for each email that matches nobody. |
 | Campaigns | Draft [automations](/docs/workflows/automations), with their emails, snippets, layouts, and images |
 | Push device tokens | Devices on a PostHog push channel |
 
@@ -43,7 +43,7 @@ Most segments, newsletters, forms, collections, and delivery history stay in Cus
 Do this first. It creates the categories that imported automations use.
 
 1. In Customer.io, create an **App API key** under **Settings** > **Account Settings** > **API Credentials**.
-2. Go to [**Messaging** > **Opt-outs**](https://app.posthog.com/workflows/opt-outs) and click **Import from another tool**. Pick **Customer.io**, paste the key, and click **Start import**. This imports subscription topics, suppressed addresses, and global unsubscribes. PostHog keeps the key, so you can import again later.
+2. Go to [**Messaging** > **Opt-outs**](https://app.posthog.com/workflows/opt-outs) and click **Import from another tool**. Pick **Customer.io**, paste the key, and click **Start import**. This imports subscription topics, suppressed addresses, and global unsubscribes. To bring contacts over too, also pick **Contacts**, and **New people from contacts** for emails that match nobody in PostHog. PostHog keeps the key, so you can import again later.
 3. Customer.io's API doesn't share per-topic preferences, so export them as a CSV. On Customer.io's **People** page, filter on `cio_subscription_preferences` **exists**, and export `cio_subscription_preferences` and `email`. Upload the CSV in step 2 of the same window.
 
 <ProductScreenshot

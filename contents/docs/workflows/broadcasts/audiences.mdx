@@ -31,10 +31,12 @@ A person must match every condition. With no conditions, the broadcast goes to e
 
 Click **Upload a list**, drop in a CSV, give the list a name, and click **Add to audience**. PostHog saves the list as a static cohort, so you can reuse it in other broadcasts.
 
-- The file needs an `email` column. To match people by the ID your app uses, add a `distinct_id` column.
-- Every other column is saved as a person property, with the column name as the property name. Use it in the email, such as `{{ person.properties.plan }}` for a `plan` column.
+- The file needs an `email` column. To match people by the ID your app uses, add a `distinct_id` column. Without one, an `id` column counts as the distinct ID.
+- Every other column is saved as a person property, with the column name, exactly as written, as the property name. Use it in the email, such as `{{ person.properties.plan }}` for a `plan` column.
 - People who aren't in PostHog yet are created. A blank cell leaves the existing value as it is.
-- Each row is sent as one event, so it counts toward your event usage.
+- Each row is sent as one event, so it counts toward your event usage and triggers any destinations that run on all events.
+- A file can have up to 50,000 rows, saved as UTF-8. PostHog drops rows with a missing or invalid email, a repeated email or distinct ID, or more than 4 KB of data.
+- You need edit access to persons to upload a list.
 
 If you also have filters, a person must be on the list and match the filters.
 
