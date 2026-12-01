@@ -13,11 +13,11 @@ const convert = (html: string) =>
 
 test('exports one title without page and code actions', () => {
     // Each control sits in the markup `Audience.Humans` renders.
-    const markdown = convert(`<div class="contents" data-md-export="skip"><button>Copy page</button></div>
+    const markdown = convert(`<div class="contents" data-audience="humans"><button>Copy page</button></div>
         <h1>MCP Analytics</h1><p>Call <code>instrument()</code>.</p>
         <div class="not-prose"><button><code>npx @posthog/wizard</code></button>
-        <div class="contents" data-md-export="skip"><a href="/wizard">Learn more</a></div></div>
-        <div class="code-block"><div class="contents" data-md-export="skip"><button>PostHog AI</button></div>
+        <div class="contents" data-audience="humans"><a href="/wizard">Learn more</a></div></div>
+        <div class="code-block"><div class="contents" data-audience="humans"><button>PostHog AI</button></div>
         <pre><code class="language-python">instrument(server, posthog)</code></pre></div>`)
     assert.equal(
         markdown,
@@ -29,7 +29,7 @@ test('exports one title without page and code actions', () => {
 test('keeps the agents slot of Audience and drops its humans slot', () => {
     // The markup `components/Docs/Audience.tsx` renders for each slot.
     const markdown = convert(`<h1>MCP Analytics</h1>
-        <div class="contents" data-md-export="skip"><p>Paste this prompt into your agent.</p></div>
+        <div class="contents" data-audience="humans"><p>Paste this prompt into your agent.</p></div>
         <div class="hidden" data-audience="agents"><p>Follow these steps from top to bottom.</p></div>`)
 
     assert.equal(markdown, '# MCP Analytics\n\nFollow these steps from top to bottom.')
@@ -86,7 +86,7 @@ test('preserves blank lines and indentation in highlighted code', () => {
 test('exports agent sections, code labels, and region metadata without page controls', () => {
     const html = `<main><h1>Agent docs</h1>
         <h2 id="install">Install <span>Recommended</span></h2>
-        <div class="code-block"><div class="bg-accent"><div class="contents" data-md-export="skip"><div><span>Terminal</span></div></div></div>
+        <div class="code-block"><div class="bg-accent"><div class="contents" data-audience="humans"><div><span>Terminal</span></div></div></div>
         <pre><code class="language-bash">npm install posthog-js</code></pre></div>
         <div class="code-block"><div class="bg-accent"><div><span>vite.config.ts</span></div></div>
         <pre><code class="language-typescript">const client = posthog</code></pre></div>
