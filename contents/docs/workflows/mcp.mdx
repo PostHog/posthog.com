@@ -28,7 +28,7 @@ npx @posthog/wizard mcp add
 - **Debug a send:** "Why did the welcome email bounce for ada@example.com?"
 - **Move from another provider:** "Move our email from Customer.io to PostHog."
 
-Your agent creates broadcasts and automations as drafts. A broadcast sends only after you launch it in PostHog. An automation runs only after it's enabled, and your agent asks you before it enables one. The send tools, and the tool that makes a template sendable from your code, each take two calls: a prepare call that checks the request, and an execute call that runs only after you reply `confirm`.
+Your agent creates broadcasts and automations as drafts. A broadcast sends only after you launch it in PostHog. An automation runs only after it's enabled, and your agent asks you before it enables one. The send tools, and the tool that lets your code send a template, each take two calls: a prepare call that checks the request, and an execute call that runs only after you reply `confirm`.
 
 Some tools are still rolling out, so your project might not have all of them yet.
 

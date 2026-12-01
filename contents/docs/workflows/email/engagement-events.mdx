@@ -29,7 +29,7 @@ The events count toward your event usage. If you turn them off, you still get [m
 
 Test sends don't create events.
 
-Each event goes to the send's distinct ID. An email your [code sends](/docs/workflows/transactional/send-from-code#link-emails-to-your-users) uses the `distinct_id` you pass, or the recipient's email address when you pass none. The events join the person with that distinct ID, or start a new person. A send with no distinct ID creates no events.
+Each event goes to the distinct ID of the send. An email your [code sends](/docs/workflows/transactional/send-from-code#link-emails-to-your-users) uses the `distinct_id` you pass, or the recipient's email address when you pass none. The events join the person with that distinct ID, or start a new person. A send with no distinct ID creates no events.
 
 ## Properties
 
