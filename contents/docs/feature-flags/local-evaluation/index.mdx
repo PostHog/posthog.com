@@ -362,7 +362,25 @@ posthog.reloadFeatureFlags()
 Local evaluation is not possible for flags that:
 
 1. Have experience continuity enabled, which is set when you check ['persist flag across authentication steps'](/docs/feature-flags/creating-feature-flags#persisting-feature-flags-across-authentication-steps-optional) on your feature flag.
-2. Are linked to an [early access feature](/docs/feature-flags/early-access-feature-management). This restriction does not apply to v6.1.0 and above of our [Node](/docs/libraries/node) SDK, v3.39.0 and above of our [Ruby](/docs/libraries/ruby) SDK, v2.3.0 and above of our [Go](/docs/libraries/go) SDK, v7.83.2 and above of our [Python](/docs/libraries/python) SDK, v2.30.0 and above of our [C#/.NET](/docs/libraries/dotnet) SDK (`PostHog`, or v2.12.0 and above of `PostHog.AspNetCore`), v4.29.0 and above of our [PHP](/docs/libraries/php) SDK, v2.27.0 and above of our [Java](/docs/libraries/java) SDK (`posthog-server`), v1.5.0 and above of our [Rust](/docs/libraries/rust) SDK, and v0.1.2 and above of our [C/C++](/docs/libraries/c-cpp) SDK, when you pass the `$feature_enrollment/<flag key>` person property. These SDKs use that property to decide the flag before they check its release conditions: `true` or `"true"` enables the flag, and any other value disables it. If you don't pass the property, the SDK evaluates the flag through the `/flags` endpoint, or leaves it unresolved when you only evaluate locally. Older versions of these SDKs, and our [Elixir](/docs/libraries/elixir) SDK, ignore the property: they evaluate the flag's release conditions locally and don't fall back to `/flags`, so people who opted in get the rollout result, which is usually `false`.
+2. Are linked to an [early access feature](/docs/feature-flags/early-access-feature-management), unless you pass the `$feature_enrollment/<flag key>` person property to one of these SDK versions:
+
+   | SDK | Minimum version |
+   | --- | --- |
+   | [Node](/docs/libraries/node) | 6.1.0 |
+   | [Python](/docs/libraries/python) | 7.83.2 |
+   | [Go](/docs/libraries/go) | 2.3.0 |
+   | [Ruby](/docs/libraries/ruby) | 3.39.0 |
+   | [Java](/docs/libraries/java) (`posthog-server`) | 2.27.0 |
+   | [C#/.NET](/docs/libraries/dotnet) | `PostHog` 2.30.0, `PostHog.AspNetCore` 2.12.0 |
+   | [PHP](/docs/libraries/php) | 4.29.0 |
+   | [Rust](/docs/libraries/rust) | 1.5.0 |
+   | [C/C++](/docs/libraries/c-cpp) | 0.1.2 |
+
+   These SDKs decide the flag from the property before they check its release conditions:
+
+   - `true` or `"true"` enables the flag. Any other value disables it.
+   - Without the property, the SDK evaluates the flag through the `/flags` endpoint, or leaves it unresolved when you only evaluate locally.
+   - Older versions of these SDKs, and our [Elixir](/docs/libraries/elixir) SDK, ignore the property. They evaluate the flag's release conditions locally and don't fall back to `/flags`, so people who opted in get the rollout result, which is usually `false`.
 3. Depend on [static cohorts](/docs/data/cohorts#static-cohorts)
 4. Use the `is_not_set` property operator, since local evaluation can only check properties you provide — it can't determine whether a property is absent on a person.
 5. Have ["Stop evaluation at first matching condition set"](/docs/feature-flags/creating-feature-flags#stop-evaluation-at-first-matching-condition-set) (early exit) enabled. This restriction does not apply to v2.15.0 and above of our [Elixir](/docs/libraries/elixir) SDK, which honors early exit during local evaluation. Other SDKs currently evaluate all condition groups locally, even when this setting is enabled. This is a temporary limitation while support is rolled out across SDKs. For those SDKs, the setting only takes effect when flags are evaluated through the `/flags` endpoint.
