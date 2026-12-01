@@ -100,7 +100,19 @@ flags = posthog.evaluate_flags("user_123", device_id=device_id)
 variant = flags.get_flag("signup-flow-experiment")
 ```
 
+```rust
+use posthog::EvaluateFlagsOptions;
+
+let mut options = EvaluateFlagsOptions::default();
+options.device_id = Some(device_id);
+
+let flags = client.evaluate_flags("user_123", options).await.unwrap();
+let variant = flags.get_flag("signup-flow-experiment");
+```
+
 </MultiLanguage>
+
+In the Rust SDK, if you don't set `device_id`, local evaluation uses a non-empty `$device_id` person property. A device-bucketed flag's person conditions hash the device ID for rollout and variant selection. Group conditions keep hashing the group key. Without a device ID, a matching person condition is inconclusive, so the flag falls back to `/flags` unless a group condition decides it.
 
 In the JavaScript web SDK, the anonymous `distinct_id` is usually the same value as `$device_id`. After `identify()`, keep sending the user's `distinct_id` and the unchanged `$device_id`.
 
