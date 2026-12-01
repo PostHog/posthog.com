@@ -27,18 +27,21 @@ Enter your Alpha Vantage API key and the stock symbols you want to track. Stock 
 
 You can claim a free API key on the [Alpha Vantage support page](https://www.alphavantage.co/support/#api-key).
 
-Note: the free tier is limited to roughly 25 requests per day. Stock and company tables cost one request per symbol on every sync. Macroeconomic tables cost one request each, except `treasury_yield` which uses six (one per maturity). Most tables are disabled by default to help manage quota. Some datasets require a paid plan.
+Note: the free tier is limited to roughly 25 requests per day. Stock and company tables cost one request per symbol on every sync. Macroeconomic tables cost one request each, except `treasury_yield` which uses six (one per maturity). Most tables are disabled by default to help manage quota. Some datasets require a paid plan. For example, `previous_session_options` requires a paid plan.
 
 You'll be asked for:
 
 - **API key**
 - **Symbols (comma-separated)**: for example `IBM, AAPL, MSFT`.
+- **Earnings call quarter** (optional): the fiscal quarter to sync for the `earnings_call_transcript` table, in `YYYYQn` format (for example `2024Q1`). Use `2010Q1` or later. This field is required while `earnings_call_transcript` is enabled. If you change the quarter, the next sync replaces the previous quarter's rows.
 
 ## Sync modes
 
 <SyncModes />
 
 All Alpha Vantage tables are full refresh. Each sync replaces the contents of the table.
+
+The `previous_session_options` table only contains options chains from the most recent previous trading session, and `ipo_calendar` covers IPOs expected in the next three months.
 
 ## Configuration
 
