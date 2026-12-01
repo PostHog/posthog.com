@@ -35,6 +35,7 @@ import SEO from 'components/seo'
 import { useUser } from 'hooks/useUser'
 import { useToast } from '../../context/Toast'
 import { useWindow } from '../../context/Window'
+import { useAppActions } from '../../context/App'
 import { ForumTopic, useForumPost } from './hooks'
 import ForumMenu, { ForumMenuItem } from './ForumMenu'
 import VoteBox from './VoteBox'
@@ -229,6 +230,7 @@ const TagsDialog = ({
 export default function Thread({ permalink, topics }: { permalink: string; topics: ForumTopic[] }) {
     const { user, isModerator, isForumModerator, notifications, setNotifications } = useUser()
     const { appWindow } = useWindow()
+    const { setWindowTitle } = useAppActions()
     const { addToast } = useToast()
     const { updatePost } = useForumPost()
     const [expanded, setExpanded] = useState(true)
@@ -251,6 +253,11 @@ export default function Thread({ permalink, topics }: { permalink: string; topic
     const post = question?.attributes
     const topic = post?.forumTopic?.data
     const fullTopic = topics.find((t) => t.id === topic?.id)
+
+    // SEO gets a suffixed title (below), so the window keeps the plain subject.
+    useEffect(() => {
+        if (post?.subject && appWindow) setWindowTitle(appWindow, post.subject)
+    }, [post?.subject])
 
     // A new post asks Max once, and only in topics with AI replies on; the server refuses the rest.
     useEffect(() => {
@@ -351,7 +358,8 @@ export default function Thread({ permalink, topics }: { permalink: string; topic
                 mutate,
             }}
         >
-            <SEO title={post.subject} />
+            {/* The suffix tells search results and link previews that the community wrote this, not PostHog. */}
+            <SEO title={`${post.subject} - PostHog Community Forum`} updateWindowTitle={false} />
             <div className="@container">
                 <div className="px-4 @xl:px-5 py-2 border-b border-primary text-sm text-secondary flex items-center">
                     <Link
