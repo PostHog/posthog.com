@@ -1220,6 +1220,7 @@ ${llmsTxtCompareSection(compareLlmsTxtPages, false)}
 
 - [Platform overview](https://posthog.com/platform.md): every PostHog product and tool, and how they fit together
 - [Pricing](https://posthog.com/pricing.md): plans, free tiers, and usage-based prices for every product
+- [FAQ](https://posthog.com/faq.md): short answers about PostHog, pricing and billing, privacy and compliance, self-hosting, and the company
 - [MCP brief](https://posthog.com/mcp.md): what the PostHog MCP server does, its limits, safety controls, and tools
 - [Scale brief](https://posthog.com/scale.md): how much data PostHog Cloud handled in one recent day, and where to find live uptime
 - [OpenAPI spec](https://posthog.com/openapi.json): the PostHog REST API as one OpenAPI document
@@ -1528,7 +1529,10 @@ export const generatePricingMd = (products: any[]) => {
             for (const addon of platformAddons) {
                 const plan = addon.plans?.[addon.plans.length - 1]
                 let price = ''
-                if (plan?.flat_rate && plan?.unit_amount_usd) {
+                // Enterprise is quote-only, like on the platform packages page
+                if (addon.type === 'enterprise') {
+                    price = 'Custom pricing'
+                } else if (plan?.flat_rate && plan?.unit_amount_usd) {
                     price = `$${plan.unit_amount_usd.replace('.00', '')}/mo`
                 }
                 platformSection += `| ${addon.name} | ${price} | ${addon.description} |\n`
