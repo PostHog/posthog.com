@@ -12,11 +12,12 @@ const convert = (html: string) =>
     postProcessMarkdown(createTurndownService('MCP Analytics').turndown(preprocessHtmlForTabs(html)), 'MCP Analytics')
 
 test('exports one title without page and code actions', () => {
-    const markdown = convert(`<button aria-label="Copy this page as Markdown">Copy page</button>
+    // Each control sits in the markup `Audience.Humans` renders.
+    const markdown = convert(`<div class="contents" data-audience="humans"><button>Copy page</button></div>
         <h1>MCP Analytics</h1><p>Call <code>instrument()</code>.</p>
         <div class="not-prose"><button><code>npx @posthog/wizard</code></button>
-        <a href="/wizard" data-md-export="skip">Learn more</a></div>
-        <div class="code-block"><button class="ask-posthog-ai-code-snippet">PostHog AI</button>
+        <div class="contents" data-audience="humans"><a href="/wizard">Learn more</a></div></div>
+        <div class="code-block"><div class="contents" data-audience="humans"><button>PostHog AI</button></div>
         <pre><code class="language-python">instrument(server, posthog)</code></pre></div>`)
     assert.equal(
         markdown,
@@ -85,7 +86,7 @@ test('preserves blank lines and indentation in highlighted code', () => {
 test('exports agent sections, code labels, and region metadata without page controls', () => {
     const html = `<main><h1>Agent docs</h1>
         <h2 id="install">Install <span>Recommended</span></h2>
-        <div class="code-block"><div class="bg-accent"><div data-md-export="skip"><span>Terminal</span></div></div>
+        <div class="code-block"><div class="bg-accent"><div class="contents" data-audience="humans"><div><span>Terminal</span></div></div></div>
         <pre><code class="language-bash">npm install posthog-js</code></pre></div>
         <div class="code-block"><div class="bg-accent"><div><span>vite.config.ts</span></div></div>
         <pre><code class="language-typescript">const client = posthog</code></pre></div>
