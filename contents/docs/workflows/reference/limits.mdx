@@ -81,6 +81,7 @@ See [send to a large audience](/docs/workflows/broadcasts/large-audiences#limit-
 | Daily upload quota | Resets at midnight UTC | A file counts when PostHog gives you its upload URL. Files that PostHog already has don't count. |
 | Bulk opt-outs | 1,000 addresses a request | See the [email subscriptions API](/docs/api/email-subscriptions). |
 | Bulk suppressions | 1,000 addresses a bulk add, 100 a bulk remove | See the [suppressions API](/docs/api/email-subscriptions-2). |
+| Push devices a send reaches | 20 for each person and app | PostHog skips the other devices of that person for that app. |
 | Push device token import (CSV) | 20 MB and 400,000 lines a file | See [import device tokens](/docs/workflows/push/import-device-tokens). |
 | Push device token import (API) | 1,000 devices a request | See [use the API](/docs/workflows/push/import-device-tokens#use-the-api). |
 
