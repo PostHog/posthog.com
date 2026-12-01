@@ -8110,6 +8110,11 @@
             "statusCode": 301
         },
         {
+            "source": "/questions/topic/pricing",
+            "destination": "/pricing",
+            "statusCode": 301
+        },
+        {
             "source": "/questions/topic/:path*",
             "destination": "/forum",
             "statusCode": 301
