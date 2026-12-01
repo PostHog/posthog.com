@@ -53,6 +53,8 @@ When creating or editing a feature flag, select **Device** under **Release condi
 
 This is configured in PostHog, not in SDK code. Once the release condition matches by device, the SDK just needs access to the correct `$device_id`.
 
+Device bucketing applies only to the person conditions of a flag. Group conditions still bucket by the group key.
+
 ### JavaScript web (automatic)
 
 The browser SDK handles device bucketing automatically. On first load, it generates a device ID, stores it as `$device_id`, and includes it in flag evaluation requests.
@@ -73,7 +75,7 @@ If your backend also evaluates feature flags, send `deviceId` with the request s
 
 ### Server-side SDKs
 
-Server-side SDKs are stateless. They don't generate or persist device IDs for you. If you evaluate a device-bucketed flag on the server, pass the browser's device ID with the request and include it in the evaluation call.
+Server-side SDKs are stateless. They don't generate or persist device IDs for you. If you evaluate a device-bucketed flag on the server, pass the browser's device ID with the request and include it in the evaluation call, as a device ID argument or as the `$device_id` person property.
 
 In a full-stack app, the usual pattern is:
 
@@ -100,6 +102,11 @@ flags = posthog.evaluate_flags("user_123", device_id=device_id)
 variant = flags.get_flag("signup-flow-experiment")
 ```
 
+```php
+$flags = PostHog::evaluateFlags('user_123', deviceId: $deviceId);
+$variant = $flags->getFlag('signup-flow-experiment');
+```
+
 </MultiLanguage>
 
 In the JavaScript web SDK, the anonymous `distinct_id` is usually the same value as `$device_id`. After `identify()`, keep sending the user's `distinct_id` and the unchanged `$device_id`.
@@ -114,6 +121,8 @@ with posthog.new_context():
     flags = posthog.evaluate_flags("user_123")
     variant = flags.get_flag("signup-flow-experiment")
 ```
+
+In the PHP SDK, you can pass `deviceId` to `evaluateFlags()` and to the other flag methods. If you don't pass `deviceId`, the SDK uses the `$device_id` person property when it is a non-empty string. With [local evaluation](/docs/feature-flags/local-evaluation), the SDK can't evaluate a device-bucketed flag without a device ID. It then sends a request to `/flags`, unless `onlyEvaluateLocally` is `true`. The SDK sends a non-empty `deviceId` with each `/flags` request.
 
 ## Shared devices and `reset()`
 

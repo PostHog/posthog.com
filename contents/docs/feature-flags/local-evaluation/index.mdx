@@ -366,6 +366,7 @@ Local evaluation is not possible for flags that:
 3. Depend on [static cohorts](/docs/data/cohorts#static-cohorts)
 4. Use the `is_not_set` property operator, since local evaluation can only check properties you provide — it can't determine whether a property is absent on a person.
 5. Have ["Stop evaluation at first matching condition set"](/docs/feature-flags/creating-feature-flags#stop-evaluation-at-first-matching-condition-set) (early exit) enabled. This restriction does not apply to v2.15.0 and above of our [Elixir](/docs/libraries/elixir) SDK, which honors early exit during local evaluation. Other SDKs currently evaluate all condition groups locally, even when this setting is enabled. This is a temporary limitation while support is rolled out across SDKs. For those SDKs, the setting only takes effect when flags are evaluated through the `/flags` endpoint.
+6. Use [device bucketing](/docs/feature-flags/device-bucketing) when the PHP SDK has no device ID. To evaluate these flags locally, pass `deviceId` or a `$device_id` person property.
 
 ### Dynamic cohort restrictions
 
