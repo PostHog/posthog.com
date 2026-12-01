@@ -86,6 +86,7 @@ async function buildReaderRecord(apiHost, profileId) {
         role: { type: 'authenticated' },
         hasPosthogLogin: true,
         distinctId: 'fake-sign-in',
+        learnProgress: null,
         profile: {
             id: profileId,
             firstName: profile.firstName,
