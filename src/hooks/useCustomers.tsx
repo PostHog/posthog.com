@@ -635,7 +635,7 @@ const CUSTOMER_DATA: Record<string, BaseCustomer> = {
     fastr: {
         name: 'Fastr',
         toolsUsed: ['product_analytics', 'web_analytics', 'session_replay', 'feature_flags', 'endpoints'],
-        industries: ['E-commerce, MarTech'],
+        industries: ['E-commerce', 'MarTech'],
         users: ['Product', 'Marketing'],
         notes: 'A conversion rate optimization platform',
         featured: false,
