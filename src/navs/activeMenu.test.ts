@@ -103,6 +103,7 @@ describe('the real docs nav', () => {
         assert.equal(sectionFor('/docs/model-context-protocol'), 'Self-driving')
         assert.equal(sectionFor('/docs/model-context-protocol/tools'), 'Self-driving')
         assert.equal(sectionFor('/docs/cli'), 'Self-driving')
+        assert.equal(sectionFor('/docs/cli/migrating'), 'Self-driving')
         assert.equal(sectionFor('/docs/self-driving/web'), 'Self-driving')
     })
 
