@@ -18,4 +18,43 @@ export GATSBY_CPU_COUNT="${GATSBY_CPU_COUNT:-2}"
 # Ensure .cache directory exists (Gatsby expects it before onPreBootstrap runs)
 mkdir -p .cache
 
+start_fake_sign_in_proxy() {
+    local dev_server_port="${PORT:-8001}"
+    local proxy_port=$((dev_server_port + 1))
+    if ! [[ "$1" =~ ^[1-9][0-9]{0,14}$ ]]; then
+        echo "usage: pnpm start --signed-in-as <community profile id>" >&2
+        exit 1
+    fi
+    if (exec 3<>"/dev/tcp/127.0.0.1/$dev_server_port") 2>/dev/null; then
+        echo "Port $dev_server_port is already in use, so the signed-in proxy would show another server. Stop it or set PORT to a free port." >&2
+        exit 1
+    fi
+    fake_sign_in_log=$(mktemp)
+    PORT="$dev_server_port" node scripts/fake-sign-in.mjs --profile "$1" --port "$proxy_port" >"$fake_sign_in_log" &
+    fake_sign_in_pid=$!
+    trap 'kill "$fake_sign_in_pid" 2>/dev/null; rm -f "$fake_sign_in_log"' EXIT
+    until grep -q '^fake sign-in on' "$fake_sign_in_log"; do
+        if ! kill -0 "$fake_sign_in_pid" 2>/dev/null; then
+            exit 1
+        fi
+        sleep 0.2
+    done
+    echo "Signed in as profile $1: http://localhost:$proxy_port | Signed out: http://localhost:$dev_server_port"
+}
+
+is_fake_sign_in_requested=false
+fake_sign_in_profile_id=""
+while [ $# -gt 0 ]; do
+    if [ "$1" = "--signed-in-as" ]; then
+        is_fake_sign_in_requested=true
+        fake_sign_in_profile_id="${2:-}"
+        shift
+    fi
+    shift
+done
+
+if [ "$is_fake_sign_in_requested" = true ]; then
+    start_fake_sign_in_proxy "$fake_sign_in_profile_id"
+fi
+
 gatsby develop -H 0.0.0.0 -p "${PORT:-8001}"

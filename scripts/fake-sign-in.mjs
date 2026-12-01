@@ -4,11 +4,24 @@ import { fileURLToPath } from 'node:url'
 import dotenv from 'dotenv'
 
 const usage = `usage: pnpm fake-sign-in --profile <id> [--port 8002]
-Serves http://localhost:<--port>, a proxy to the dev server at http://localhost:$PORT (default 8001), signed in as community profile <id>.`
+Serves http://localhost:<--port>, a proxy to the dev server at http://localhost:$PORT (default 8001), signed in as community profile <id>.
+Writes the site makes with fetch to the community API are not sent.`
 
 const fakeJwt = 'fake-sign-in-jwt'
-const defaultListenPort = 8002
-const defaultDevServerPort = 8001
+const defaultListenPort = '8002'
+const defaultDevServerPort = '8001'
+const hopByHopHeaders = [
+    'connection',
+    'keep-alive',
+    'proxy-authenticate',
+    'proxy-authorization',
+    'proxy-connection',
+    'te',
+    'trailer',
+    'transfer-encoding',
+    'upgrade',
+]
+const doctypeSearchLimit = 1024
 
 function readFlag(argv, flagName) {
     const flagIndex = argv.indexOf(flagName)
@@ -16,15 +29,22 @@ function readFlag(argv, flagName) {
     return argv[flagIndex + 1]
 }
 
+function parsePort(text) {
+    if (!/^\d{1,5}$/.test(text ?? '')) return undefined
+    const port = Number(text)
+    if (port < 1 || port > 65535) return undefined
+    return port
+}
+
 function readOptions(argv, env) {
-    const profileId = Number(readFlag(argv, '--profile'))
-    const listenPort = Number(readFlag(argv, '--port') ?? defaultListenPort)
-    if (!Number.isInteger(profileId) || profileId <= 0 || !Number.isInteger(listenPort)) {
+    const profileIdText = readFlag(argv, '--profile') ?? ''
+    const listenPort = parsePort(readFlag(argv, '--port') ?? defaultListenPort)
+    const devServerPort = parsePort(env.PORT || defaultDevServerPort)
+    if (!/^[1-9]\d{0,14}$/.test(profileIdText) || !listenPort || !devServerPort) {
         console.error(usage)
         process.exit(1)
     }
-    const upstreamUrl = new URL(`http://localhost:${env.PORT || defaultDevServerPort}`)
-    return { profileId, listenPort, upstreamUrl }
+    return { profileId: Number(profileIdText), listenPort, upstreamUrl: new URL(`http://localhost:${devServerPort}`) }
 }
 
 function readCommunityApiHosts() {
@@ -37,6 +57,11 @@ function readCommunityApiHosts() {
 
 function withoutHeaders(headers, headerNames) {
     return Object.fromEntries(Object.entries(headers).filter(([headerName]) => !headerNames.includes(headerName)))
+}
+
+function withoutHopByHopHeaders(headers) {
+    const namedInConnection = (headers.connection ?? '').split(',').map((name) => name.trim().toLowerCase())
+    return withoutHeaders(headers, [...hopByHopHeaders, ...namedInConnection])
 }
 
 async function buildReaderRecord(apiHost, profileId) {
@@ -83,16 +108,15 @@ function signInInBrowser(apiOrigins, jwt, reader) {
     localStorage.setItem('jwt', jwt)
     const sendFetch = window.fetch.bind(window)
     const jsonResponse = (body, status) =>
-        Promise.resolve(new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } }))
-    const urlOf = (input) => {
-        if (typeof input === 'string') return input
-        if (input instanceof URL) return input.href
-        return input.url
+        new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
+    const originOf = (requestUrl) => {
+        requestUrl.hostname = requestUrl.hostname.replace(/\.$/, '')
+        return requestUrl.origin
     }
-    window.fetch = function fakeSignInFetch(input, init) {
-        const requestUrl = new URL(urlOf(input), window.location.href)
-        if (!apiOrigins.includes(requestUrl.origin)) return sendFetch(input, init)
+    window.fetch = async function fakeSignInFetch(input, init) {
         const request = new Request(input, init)
+        const requestUrl = new URL(request.url)
+        if (!apiOrigins.includes(originOf(requestUrl))) return sendFetch(request)
         const path = requestUrl.pathname
         const isRead = request.method === 'GET' || request.method === 'HEAD'
         if (!isRead) {
@@ -121,26 +145,49 @@ function buildPageScript(reader, apiHosts) {
     return `<script data-fake-sign-in>(${signInInBrowser})(${scriptArguments.join(', ')});</script>`
 }
 
-function injectPageScript(html, pageScript) {
-    const headOpenTag = /<head(\s[^>]*)?>/i.exec(html)
-    if (!headOpenTag) return pageScript + html
-    const insertAt = headOpenTag.index + headOpenTag[0].length
-    return html.slice(0, insertAt) + pageScript + html.slice(insertAt)
+function findPageScriptOffset(documentStart, isComplete) {
+    const text = documentStart.toString('latin1')
+    const doctype = /^\s*<!doctype[^>]*>/i.exec(text)
+    if (doctype) return doctype[0].length
+    const mayStillBeDoctype = '<!doctype'.startsWith(text.trimStart().slice(0, 9).toLowerCase())
+    const isUndecided = mayStillBeDoctype && !isComplete && text.length < doctypeSearchLimit
+    if (isUndecided) return undefined
+    return 0
 }
 
 function sendHtmlWithPageScript(upstreamResponse, response, pageScript) {
-    const bodyChunks = []
-    upstreamResponse.on('data', (chunk) => bodyChunks.push(chunk))
-    upstreamResponse.on('end', () => {
-        const html = Buffer.from(injectPageScript(Buffer.concat(bodyChunks).toString('utf8'), pageScript), 'utf8')
-        const headers = withoutHeaders(upstreamResponse.headers, ['etag', 'last-modified', 'transfer-encoding'])
-        response.writeHead(upstreamResponse.statusCode, {
-            ...headers,
-            'content-length': String(html.length),
-            'cache-control': 'no-store',
-        })
-        response.end(html)
-    })
+    const pageScriptBytes = Buffer.from(pageScript, 'utf8')
+    const headers = withoutHeaders(withoutHopByHopHeaders(upstreamResponse.headers), [
+        'etag',
+        'last-modified',
+        'content-length',
+    ])
+    const upstreamLength = upstreamResponse.headers['content-length']
+    if (/^\d+$/.test(upstreamLength ?? ''))
+        headers['content-length'] = String(Number(upstreamLength) + pageScriptBytes.length)
+    response.writeHead(upstreamResponse.statusCode, { ...headers, 'cache-control': 'no-store' })
+    let documentStart = Buffer.alloc(0)
+    const writeDocumentStart = (isComplete) => {
+        const insertAt = findPageScriptOffset(documentStart, isComplete)
+        if (insertAt === undefined) return false
+        response.write(
+            Buffer.concat([documentStart.subarray(0, insertAt), pageScriptBytes, documentStart.subarray(insertAt)])
+        )
+        return true
+    }
+    const collectDocumentStart = (chunk) => {
+        documentStart = Buffer.concat([documentStart, chunk])
+        if (!writeDocumentStart(false)) return
+        upstreamResponse.off('data', collectDocumentStart)
+        upstreamResponse.off('end', endShortDocument)
+        upstreamResponse.pipe(response)
+    }
+    const endShortDocument = () => {
+        writeDocumentStart(true)
+        response.end()
+    }
+    upstreamResponse.on('data', collectDocumentStart)
+    upstreamResponse.on('end', endShortDocument)
 }
 
 function forwardUpgrade(request, clientSocket, firstBytes, upstreamUrl) {
@@ -158,9 +205,15 @@ function forwardUpgrade(request, clientSocket, firstBytes, upstreamUrl) {
     clientSocket.on('error', () => upstreamSocket.destroy())
 }
 
+function answerBadGateway(response, reason) {
+    if (response.headersSent || response.destroyed) return response.destroy()
+    response.writeHead(502, { 'content-type': 'text/plain' })
+    response.end(`fake sign-in: ${reason}`)
+}
+
 function startProxy({ listenPort, upstreamUrl }, pageScript) {
     const server = http.createServer((request, response) => {
-        const headers = withoutHeaders(request.headers, ['if-none-match', 'if-modified-since'])
+        const headers = withoutHeaders(withoutHopByHopHeaders(request.headers), ['if-none-match', 'if-modified-since'])
         const upstreamRequest = http.request(
             {
                 host: upstreamUrl.hostname,
@@ -173,24 +226,30 @@ function startProxy({ listenPort, upstreamUrl }, pageScript) {
                 upstreamResponse.on('close', () => {
                     if (!upstreamResponse.complete) response.destroy()
                 })
+                const { statusCode } = upstreamResponse
+                if (statusCode < 100 || statusCode > 999) {
+                    upstreamResponse.resume()
+                    return answerBadGateway(response, `dev server sent status ${statusCode}`)
+                }
                 const isHtml = (upstreamResponse.headers['content-type'] ?? '').includes('text/html')
-                const hasBody = request.method !== 'HEAD' && ![204, 304].includes(upstreamResponse.statusCode)
+                const hasBody = request.method !== 'HEAD' && ![204, 304].includes(statusCode)
                 if (isHtml && hasBody) return sendHtmlWithPageScript(upstreamResponse, response, pageScript)
-                response.writeHead(upstreamResponse.statusCode, upstreamResponse.rawHeaders)
+                response.writeHead(statusCode, withoutHopByHopHeaders(upstreamResponse.headers))
                 upstreamResponse.pipe(response)
             }
         )
-        upstreamRequest.on('error', (error) => {
-            if (response.headersSent) return response.destroy(error)
-            response.writeHead(502, { 'content-type': 'text/plain' })
-            response.end(`fake sign-in: dev server ${upstreamUrl.origin} unreachable (${error.code ?? error.message})`)
+        upstreamRequest.on('error', (error) =>
+            answerBadGateway(response, `dev server ${upstreamUrl.origin} unreachable (${error.code ?? error.message})`)
+        )
+        response.on('close', () => {
+            if (!response.writableFinished) upstreamRequest.destroy()
         })
         request.pipe(upstreamRequest)
     })
     server.on('upgrade', (request, clientSocket, firstBytes) =>
         forwardUpgrade(request, clientSocket, firstBytes, upstreamUrl)
     )
-    return server.listen(listenPort)
+    return server.listen(listenPort, '127.0.0.1')
 }
 
 const options = readOptions(process.argv.slice(2), process.env)
@@ -205,8 +264,8 @@ const reader = await buildReaderRecord(process.env.GATSBY_SQUEAK_API_HOST, optio
 })
 const proxy = startProxy(options, buildPageScript(reader, communityApiHosts))
 proxy.on('listening', () => {
-    const { firstName, lastName } = reader.profile
+    const readerName = JSON.stringify(`${reader.profile.firstName} ${reader.profile.lastName}`)
     console.log(
-        `fake sign-in on http://localhost:${options.listenPort} -> ${options.upstreamUrl.origin} as ${firstName} ${lastName} (profile ${options.profileId})`
+        `fake sign-in on http://localhost:${options.listenPort} -> ${options.upstreamUrl.origin} as ${readerName} (profile ${options.profileId})`
     )
 })
