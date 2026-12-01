@@ -76,4 +76,4 @@ Set these environment variables in the job:
 
 </Tab.Group>
 
-The `POSTHOG_CLI_*` variables posthog-cli reads still work for now, with a warning for each one. Rename them to their `HOG_*` names, as listed in the [migration guide](/docs/cli/migrating#environment-variables).
+hog reads only the `HOG_*` names. The PostHog build plugins and upload scripts still pass the old `POSTHOG_CLI_*` names to hog for now, with a warning for each one. A `hog` command you run yourself needs the `HOG_*` names. The [migration guide](/docs/cli/migrating#environment-variables) lists each rename.
