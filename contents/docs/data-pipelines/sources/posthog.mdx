@@ -440,7 +440,9 @@ WHERE last_seen_at < now() - INTERVAL 30 DAY
 ORDER BY last_seen_at
 ```
 
-The columns from `description` to `updated_by_id` contain the metadata that your team sets on the [events management page](https://app.posthog.com/data-management/events): the description, the owner, and the **Verified** or **Hidden** status. `SELECT *` doesn't return these columns, so name them in your query. For example, to list the events that have a description:
+`tags.names` comes from a join, so `SELECT *` leaves it out. Name it in your query when you need it, as in the example above.
+
+The columns from `description` to `updated_by_id` contain the metadata that your team sets on the [events management page](https://app.posthog.com/data-management/events): the description, the owner, and the **Verified** or **Hidden** status. For example, to list the events that have a description:
 
 ```sql
 SELECT name, description, verified, hidden
@@ -574,7 +576,7 @@ The `system.property_definitions` table contains the property definitions in you
 | `updated_at`       | When someone last edited the property's metadata (null if nobody edited it)                               |
 | `updated_by_id`    | User ID of the person who last edited the property's metadata                                             |
 
-The metadata columns, from `description` to `updated_by_id`, work the same way as in `system.event_definitions` above. `SELECT *` doesn't return them, so name them in your query. To filter on `description`, check for `IS NOT NULL` as well as `!= ''`.
+The metadata columns, from `description` to `updated_by_id`, and `tags.names` work the same way as in `system.event_definitions` above. To filter on `description`, check for `IS NOT NULL` as well as `!= ''`.
 
 > **Note:** Properties that [property access control](/docs/settings/property-access-control) hides from you are not included, the same as in the properties list in data management. Their metadata isn't included either. Like `system.event_definitions`, this table is scoped by `team_id`, so in a project with multiple environments it can return fewer properties than the REST API.
 
