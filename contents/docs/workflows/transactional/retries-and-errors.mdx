@@ -27,7 +27,7 @@ Send it as the `Idempotency-Key` header, or `idempotencyKey` in the SDKs. A key 
 
 ## What to retry
 
-Use `code` in your error handling. The `detail` text can change.
+The SDKs retry the codes marked **Yes** for you, up to two times, with the same idempotency key. Use `code` in your own error handling. The `detail` text can change.
 
 | Status | `code` | Retry? | What to do |
 | --- | --- | --- | --- |

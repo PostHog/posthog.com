@@ -56,16 +56,16 @@ curl -X POST "https://us.posthog.com/api/messaging/send/email/" \
 
 Or install the SDK yourself:
 
-| SDK | From version | Guide |
-| --- | --- | --- |
-| Node.js | 5.62.0 | [Node.js](/docs/workflows/installation/node) |
-| Python | 7.84.0 | [Python](/docs/workflows/installation/python) |
-| Go | Any v2 release, or 1.40.0 on v1 | [Go](/docs/workflows/installation/go) |
-| .NET | 2.20.0 | [.NET](/docs/workflows/installation/dotnet) |
-| Rust | `posthog` 1.0.0, or `posthog-rs` 0.31.0 | [Rust](/docs/workflows/installation/rust) |
-| Ruby | 3.30.0 | [Ruby](/docs/workflows/installation/ruby) |
-| Elixir | 2.20.0 | [Elixir](/docs/workflows/installation/elixir) |
-| PHP | 4.22.0 | [PHP](/docs/workflows/installation/php) |
+| SDK | Send | `sensitive` and `tracking` | `cc`, `bcc`, and `attachments` |
+| --- | --- | --- | --- |
+| [Node.js](/docs/workflows/installation/node) | 5.62.0 | 5.71.0 | 5.72.0 |
+| [Python](/docs/workflows/installation/python) | 7.84.0 | 7.89.0 | 7.91.0 |
+| [Go](/docs/workflows/installation/go) | Any v2, or 1.40.0 on v1 | Any v2, or 1.43.0 | Any v2, or 1.44.0 |
+| [.NET](/docs/workflows/installation/dotnet) | 2.20.0 | 2.24.0 | 2.25.0 |
+| [Rust](/docs/workflows/installation/rust) | Any `posthog`, or `posthog-rs` 0.31.0 | Any `posthog`, or 0.32.0 | Any `posthog`, or 0.33.0 |
+| [Ruby](/docs/workflows/installation/ruby) | 3.30.0 | 3.33.0 | 3.34.0 |
+| [Elixir](/docs/workflows/installation/elixir) | 2.20.0 | 2.21.0 | 2.22.0 |
+| [PHP](/docs/workflows/installation/php) | 4.22.0 | 4.24.0 | 4.25.0 |
 
 For another language, use the [API](/docs/workflows/installation/api). A send needs your secret API key, so send only from your server. The browser and mobile SDKs can't send email.
 
