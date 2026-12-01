@@ -34,7 +34,7 @@ When linking Spot by Flexera, you'll need:
 
 <SyncModes />
 
-The Spot by Flexera API doesn't expose a reliable server-side timestamp filter on most endpoints, so most tables sync with a full refresh on each run. The `elastigroup_costs` table pulls a fixed rolling 30-day window of per-instance cost data.
+The Spot by Flexera API doesn't expose a reliable server-side timestamp filter on most endpoints, so most tables sync with a full refresh on each run. The `elastigroup_costs` and `stateful_node_costs` tables pull a fixed rolling 30-day window of cost data, per instance and per stateful node.
 
 The `elastigroup_events` table supports incremental sync on `createdAt`. A full refresh, and the first incremental sync, pull the last 90 days of events. Later syncs start from the date of the last synced event. Incremental sync for this table uses merge, not append, because each run reads that last day again.
 
