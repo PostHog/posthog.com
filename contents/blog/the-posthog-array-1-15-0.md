@@ -252,7 +252,7 @@ Or perhaps you're not either but think you'd still be a good fit for PostHog?
 [We want you!](https://posthog.com/careers) 
 
 
-## Bonus: our new warehouse in a nutshell
+## Bonus: Our new warehouse in a nutshell
 
 If you're still a little confused about our new warehouse, this might help:
 
