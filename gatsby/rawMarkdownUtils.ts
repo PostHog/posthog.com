@@ -1529,7 +1529,10 @@ export const generatePricingMd = (products: any[]) => {
             for (const addon of platformAddons) {
                 const plan = addon.plans?.[addon.plans.length - 1]
                 let price = ''
-                if (plan?.flat_rate && plan?.unit_amount_usd) {
+                // Enterprise is quote-only, like on the platform packages page
+                if (addon.type === 'enterprise') {
+                    price = 'Custom pricing'
+                } else if (plan?.flat_rate && plan?.unit_amount_usd) {
                     price = `$${plan.unit_amount_usd.replace('.00', '')}/mo`
                 }
                 platformSection += `| ${addon.name} | ${price} | ${addon.description} |\n`
