@@ -59,7 +59,7 @@ To let your team edit the copy without a deploy, keep the email in PostHog as a 
 curl -X POST "https://us.posthog.com/api/messaging/send/email/" \
   -H "Authorization: Bearer $POSTHOG_PROJECT_SECRET_API_KEY" \
   -H "Content-Type: application/json" \
-  -H "Idempotency-Key: password-reset-8f14e45f" \
+  -H "Idempotency-Key: welcome-email-9a41c20b" \
   -d '{
     "template_id": "<template_id>",
     "to": "jane@example.com",
@@ -72,7 +72,7 @@ curl -X POST "https://us.posthog.com/api/messaging/send/email/" \
 
 ## Check the status
 
-Read the status with the `message_id` from the send. The key needs the `transactional_email:read` or `transactional_email:write` scope.
+Read the status with the `message_id` from the send. The key needs the `transactional_email:read` or `transactional_email:write` scope (existing keys with `hog_flow:read` also work; use `transactional_email:read` for new read-only keys).
 
 ```bash
 curl "https://us.posthog.com/api/messaging/emails/<message_id>/" \
@@ -104,7 +104,7 @@ A new send can take a few seconds to get its first status, so a `404` right afte
 
 | To do this | Read |
 | --- | --- |
-| See every field, response, and error code | [Transactional email API](/docs/api/transactional-email) and [email logs API](/docs/api/email-logs) |
+| See every field, response, and operational error code | [Transactional email API](/docs/api/transactional-email), [email logs API](/docs/api/email-logs), and [retries and errors](/docs/workflows/transactional/retries-and-errors#what-to-retry) |
 | Build a production integration | [Send emails from code](/docs/workflows/transactional/send-from-code) |
 | Attach files and inline images | [Attachments](/docs/workflows/transactional/attachments) |
 | Protect login links and turn off tracking | [Sensitive data](/docs/workflows/transactional/sensitive-data) |

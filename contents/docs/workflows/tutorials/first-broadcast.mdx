@@ -7,17 +7,17 @@ showTitle: true
 import Tab from "components/Tab"
 import { CopyPrompt } from "../_snippets/switch-prompt"
 
-In this tutorial, you create a broadcast for people who were active in the last 30 days, send a test to yourself, and check it before anyone else gets it. You learn how audiences, message categories, unsubscribe links, and calendar spacing keep a broadcast safe.
+In this tutorial, you create a broadcast for people on a specific plan (using a person property filter), send a test to yourself, and leave it as a checked draft before anyone else gets it. You learn how audiences, message categories, unsubscribe links, and calendar spacing keep a broadcast safe.
 
 ## Before you start
 
-- **Events and identified people** – PostHog captures events from your product, and each person you want to email has an `email` property. See [installation](/docs/workflows/installation/quick-start#capture-events-from-your-app).
+- **Identified people with properties** – PostHog captures people from your product, and each person you want to email has an `email` property and a person property to filter on (such as `plan`). See [installation](/docs/workflows/installation/quick-start#capture-events-from-your-app).
 - **A verified sending domain** – broadcasts are marketing email, and the [test sender](/docs/workflows/email/test-sender) refuses marketing categories. See [set up your domain](/docs/workflows/domain).
 - **Your own inbox** – you send the first test to yourself. Nobody in the audience gets a test.
 
 ## Create the broadcast
 
-Pick how you want to learn. Both paths reach the same checkpoints.
+Pick how you want to learn. Both paths end at a tested draft, with nothing sent to real users.
 
 <Tab.Group tabs={['With your agent', 'By hand']}>
 <Tab.List>
@@ -27,33 +27,33 @@ Pick how you want to learn. Both paths reach the same checkpoints.
 <Tab.Panels>
 <Tab.Panel>
 
-### Connect your agent
+<h3>Connect your agent</h3>
 
 Run `npx @posthog/wizard mcp add` to connect the [PostHog MCP](/docs/workflows/mcp) to Claude Code, Cursor, Codex, or another agent. Then copy this prompt into your agent:
 
-<CopyPrompt label="Guided tutorial prompt" skill="building-workflows" prompt="Walk me step by step through creating my first PostHog broadcast as a draft for users who were active in the last 30 days. Before each step, explain audience filtering, marketing message categories, unsubscribe links, and calendar frequency spacing. Draft the email with designing-email-templates and stop at a saved draft, and do not launch or send it to real users." />
+<CopyPrompt label="Guided tutorial prompt" skill="building-workflows" prompt="Walk me step by step through creating my first PostHog broadcast as a draft for users filtered by a person property (such as plan equals free) or a static cohort I pick. Before each step, explain audience filtering, marketing message categories, unsubscribe links, and calendar frequency spacing. Draft the email with designing-email-templates and stop at a saved draft, and do not launch or send it to real users." />
 
 The agent explains each part before it builds it, and saves its work as a draft. Check what you see at each checkpoint before you tell it to continue.
 
-### Checkpoint 1: The audience
+<h3>Checkpoint 1: The audience</h3>
 
-**What the agent explains:** the audience filter decides who gets the email, so it decides how many people one mistake reaches. One email broadcast can reach up to one day of your [sending allowance](/docs/workflows/reference/limits#sending-tiers).
+**What the agent explains:** the audience filter decides who gets the email, so it decides how many people one mistake reaches. Broadcasts filter on person properties, property-based cohorts, or static cohorts. One email broadcast can reach up to one day of your [sending allowance](/docs/workflows/reference/limits#sending-tiers).
 
-**What you should see:** the filter for people active in the last 30 days, and about how many people it reaches. The agent tells you if the audience is bigger than your daily allowance.
+**What you should see:** the person-property filter (or static cohort) you picked, and about how many people it reaches. The agent tells you if the audience is bigger than your daily allowance.
 
-### Checkpoint 2: The message category and the unsubscribe link
+<h3>Checkpoint 2: The message category and the unsubscribe link</h3>
 
 **What the agent explains:** a broadcast is marketing email. With a marketing [message category](/docs/workflows/email/opt-outs), PostHog skips everyone who opted out of that category, and the broadcast follows your [frequency cap](/docs/workflows/email/frequency-cap). Every marketing email needs an [unsubscribe link](/docs/workflows/email/unsubscribes).
 
 **What you should see:** the message category that the agent picked, and an **Unsubscribe link** block in the email footer.
 
-### Checkpoint 3: The draft and the calendar
+<h3>Checkpoint 3: The draft and the calendar</h3>
 
 **What the agent explains:** the email content, and how the calendar spaces marketing sends. A day that would give some people in this audience too many marketing emails shows as **Too close to other sends**.
 
 **What you should see:** a preview of the email, with its subject and sender, and a send day that isn't too close to your other marketing sends. The broadcast is a saved draft, and the agent stops here.
 
-### Checkpoint 4: Send a test to yourself
+<h3>Checkpoint 4: Send a test to yourself</h3>
 
 Open the draft in [**Broadcasts**](https://app.posthog.com/broadcasts). On the **Review** step, click **Send test email**, and enter your own address.
 
@@ -61,28 +61,28 @@ Open the draft in [**Broadcasts**](https://app.posthog.com/broadcasts). On the *
 
 - The test in your inbox, with variables filled in from the person in the preview.
 - The email reads well on desktop and on your phone, and each link works.
-- The broadcast is still a draft. You launch it yourself when it is ready. Your agent never sends it.
+- The broadcast is still a draft. Launch it yourself only when you are ready. Your agent never sends it.
 
 </Tab.Panel>
 <Tab.Panel>
 
 Go to [**Broadcasts**](https://app.posthog.com/broadcasts), and click **New broadcast**. PostHog saves the broadcast as a draft as you go.
 
-### 1. Pick the audience and the message category
+<h3>1. Pick the audience and the message category</h3>
 
-On the **Recipients** step, pick **Email**. Add a filter for people who were active in the last 30 days.
+On the **Recipients** step, pick **Email**. Add a person-property filter, such as `plan` equals `free`, or pick a static cohort. (Ordinary behavioral cohorts are not supported in broadcast audiences; snapshot one as a static cohort first if you want to target by past events.)
 
 Pick a marketing **Message category**, so people can [opt out](/docs/workflows/email/opt-outs) of this kind of email.
 
 **What you should see:** about how many people the broadcast reaches. If the audience is bigger than one day of your [sending allowance](/docs/workflows/reference/limits#sending-tiers), PostHog tells you.
 
-### 2. Set a goal
+<h3>2. Set a goal</h3>
 
 This step is optional. Click **Set a conversion goal**, and pick the event that counts as a conversion, such as `subscription_started`.
 
 **What you should see:** the goal event on the step. After the send, PostHog counts the recipients who do it.
 
-### 3. Write the email
+<h3>3. Write the email</h3>
 
 On the **Content** step, pick a sender, and write a subject. In the [email editor](/docs/workflows/email-editor):
 
@@ -92,17 +92,17 @@ On the **Content** step, pick a sender, and write a subject. In the [email edito
 
 **What you should see:** the email in the preview, with the unsubscribe link. The editor warns you if a marketing email has no unsubscribe link.
 
-### 4. Check the calendar and schedule it
+<h3>4. Check the calendar</h3>
 
-On the **Schedule** step, pick **Send later**. The month view shows your other marketing sends. Days that would give some people too many marketing emails show as **Too close to other sends**. Click **Use this day** to take the day that PostHog suggests.
+On the **Schedule** step, pick **Send later**. The month view shows your other marketing sends. Days that would give some people too many marketing emails show as **Too close to other sends**. Click **Use this day** to pick the day that PostHog suggests.
 
-**What you should see:** a send day that isn't marked **Too close to other sends**.
+**What you should see:** a send day that isn't marked **Too close to other sends**, with the broadcast still saved as a draft.
 
-### 5. Send a test, and review
+<h3>5. Send a test, and review your draft</h3>
 
 On the **Review** step, click **Send test email**, and enter your own address. Read it in your inbox, on desktop and on your phone, and click each link.
 
-**What you should see:** the test in your inbox, and each step marked ready on the **Review** step. When everything looks right, click **Schedule broadcast**. You can't take an email back after it goes out.
+**What you should see:** the test in your inbox, and each step marked ready on the **Review** step, with the broadcast still saved as a draft. Stop here for this tutorial. When you are ready to launch a real send, follow [test, send, and follow up](/docs/workflows/broadcasts/test-and-send).
 
 </Tab.Panel>
 </Tab.Panels>

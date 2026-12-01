@@ -47,10 +47,10 @@ The count of 5 separates a mailbox that is full this week from a mailbox that no
 
 Some bounces are predictable. Before PostHog sends an email, it checks that:
 
-- The address has a valid format.
-- The domain of the address has mail servers (MX records) that can receive email.
+- The address has a valid format (a malformed `to` address fails request validation with `400`).
+- The domain of the address can receive email: it has mail servers (`MX` records), or an `A`/`AAAA` record fallback when no `MX` record is published.
 
-An address that fails these checks would hard-bounce, so PostHog does not send to it. A transactional API call returns `422 recipient_unreachable`, which usually means a typo. The check stops the bounce before it counts against your bounce rate. When a DNS lookup fails for a temporary reason, PostHog sends the email anyway, so a DNS problem does not block good addresses.
+An address whose domain fails the mail-server check would hard-bounce, so PostHog does not send to it. A transactional API call returns `422 recipient_unreachable`, which usually means a typo. The check stops the bounce before it counts against your bounce rate. When a DNS lookup fails for a temporary reason, PostHog sends the email anyway, so a DNS problem does not block good addresses.
 
 ## Your suppression list and shared hard-bounce records
 

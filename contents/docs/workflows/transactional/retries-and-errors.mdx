@@ -33,7 +33,7 @@ Use `code` in your error handling. The `detail` text can change.
 | --- | --- | --- | --- |
 | `409` | `idempotency_key_in_flight` | Yes | Retry with the same key after a few seconds. |
 | `429` | `throttled` | Yes | Wait for the time in the `Retry-After` header. |
-| `503` | `delivery_unavailable` | Yes | Retry with backoff and the same key. PostHog might have queued the email. |
+| `503` | `delivery_unavailable` | Yes | Retry with backoff and the same key. PostHog might have queued the email. Don't resend through another email provider, or the recipient can get two copies. |
 | | `network_error` (SDKs) | Yes | Same as a `503`. |
 | `400` | A field code, such as `required` or `invalid` | No | Fix the field that `attr` names. |
 | `400` | `invalid_idempotency_key` | No | Send 1 to 255 visible ASCII characters. |
@@ -45,7 +45,7 @@ Use `code` in your error handling. The `detail` text can change.
 | `403` | `permission_denied` | No | Use a key from this project with the `transactional_email:write` scope. |
 | `404` | `not_found` | No | Check the template ID and project. |
 | `422` | `idempotency_key_reused` | No | Use a new key. |
-| `422` | `recipient_suppressed` | No | The address hard bounced or complained. See the [suppression list](/docs/workflows/email/suppression). |
+| `422` | `recipient_suppressed` | No | The address hard bounced, or was suppressed through the API with reason `bounce`. See the [suppression list](/docs/workflows/email/suppression). |
 | `422` | `recipient_unreachable` | No | The address or its domain can't receive email. Check for a typo. |
 | `422` | `sending_paused` | No | Too many bounces or complaints on this email. Check the **Reputation** tab. |
 | `422` | `sending_suspended` | No | Sending is suspended for your project. Check the **Reputation** tab. |

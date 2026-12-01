@@ -4,7 +4,7 @@ sidebar: Docs
 showTitle: true
 ---
 
-A message can fail in many places between your app and the recipient: a network timeout, a crashed worker, a throttled email provider, or a burst of sends that is larger than your allowance. PostHog's delivery pipeline makes each of those failures a delay or a clear error, so it does not become a silent loss or a duplicate send.
+A message can fail in many places between your app and the recipient: a network timeout, a crashed worker, a throttled email provider, or a burst of sends that is larger than your allowance. PostHog's delivery pipeline turns temporary failures into delays and permanent failures into clear errors instead of silent loss.
 
 This page explains how the pipeline works, and which parts of reliability stay in your app. For the steps to handle errors, see [retries and errors](/docs/workflows/transactional/retries-and-errors).
 
@@ -49,8 +49,8 @@ Recovery has a cost. If a worker crashes in the short time after SES accepts an 
 
 The email queue has two lanes:
 
-- **Fast lane:** transactional email. Password resets, sign-in codes, and receipts.
-- **Bulk lane:** everything else. Broadcasts, automation emails, and email with no category.
+- **Fast lane:** transactional email, including transactional API sends without a marketing category and any workflow or broadcast email with a transactional category.
+- **Bulk lane:** marketing email and email with no category.
 
 Workers always take fast-lane jobs first. Without lanes, a broadcast to 100,000 people would put a password reset behind 100,000 marketing emails from the same project. With lanes, the password reset goes first, even while the broadcast is still in the queue.
 
@@ -98,8 +98,8 @@ The per-person [frequency cap](/docs/workflows/email/frequency-cap) is a separat
 PostHog makes a message durable once it is in the queue. Your app owns the part before that: getting the request to PostHog.
 
 - **Send an idempotency key with every transactional call.** Build it from your own record ID, so every retry uses the same key.
-- **Retry the temporary errors.** Retry `409`, `429`, `503`, and network timeouts, with backoff and the same key. For a `429`, wait for the time in the `Retry-After` header.
-- **Don't retry the permanent errors.** A `400` or `422`, such as `recipient_suppressed` or `sending_suspended`, gives the same result every time.
+- **Retry the temporary errors by error `code`.** Retry `409 idempotency_key_in_flight`, `429 throttled`, `503 delivery_unavailable`, and network timeouts, with backoff and the same key. For `429 throttled`, wait for the time in the `Retry-After` header.
+- **Don't retry permanent or quota errors.** A `400`, a `422` (such as `recipient_suppressed` or `sending_suspended`), or a `429 quota_limited` will not succeed on retry. For `429 quota_limited`, check your [billing limits](/docs/billing/limits-alerts).
 - **Check the status.** A `202` means PostHog queued the email, not that it arrived. See the status on the **Log** tab, through the [API for sent emails](/docs/api/email-logs), or with a [status lookup](/docs/workflows/transactional/status).
 
 ## Related

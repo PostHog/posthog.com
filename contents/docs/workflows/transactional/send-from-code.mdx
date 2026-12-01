@@ -198,7 +198,7 @@ Without engagement events, you still get statuses, the Log, and [metrics](/docs/
 
 ## Rules transactional emails follow
 
-- **No opt-outs or frequency cap.** Only the [suppression list](/docs/workflows/email/suppression) blocks them, after a hard bounce or a spam complaint. Use them only for emails a person needs, never for marketing. See [marketing vs. transactional email](/docs/workflows/concepts/marketing-vs-transactional).
+- **No opt-outs or frequency cap.** Only the [suppression list](/docs/workflows/email/suppression) blocks them, after a hard bounce or an API suppression with reason `bounce`. Use them only for emails a person needs, never for marketing. See [marketing vs. transactional email](/docs/workflows/concepts/marketing-vs-transactional).
 - **They can pause.** If an email gets too many bounces or complaints, PostHog pauses it, and sends return `sending_paused`.
 - **Rate limits.** Each project has a limit on requests per minute and per hour. See [API and SDK limits](/docs/workflows/reference/limits#api-and-sdk-limits), and how to [handle a rate limit](/docs/workflows/transactional/retries-and-errors#rate-limits).
 - **Billing.** Billed like other emails. See [pricing](/pricing).

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { IconCopy, IconSparkles } from '@posthog/icons'
 import OSButton from 'components/OSButton'
 import Link from 'components/Link'
@@ -18,18 +18,49 @@ type CopyPromptProps = {
 
 // The one box the Workflows docs use for "your agent can do this", so readers spot it on every page
 export function CopyPrompt({ prompt, skill, label = 'Ask your agent' }: CopyPromptProps): JSX.Element {
-    const [copied, setCopied] = useState(false)
+    const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
+    const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
     useEffect(() => {
-        if (!copied) {
-            return
+        return () => {
+            if (resetTimerRef.current !== null) {
+                clearTimeout(resetTimerRef.current)
+            }
         }
-        const timeout = setTimeout(() => setCopied(false), COPIED_RESET_MS)
-        return () => clearTimeout(timeout)
-    }, [copied])
+    }, [])
 
     // The skill only shows in the header, so name it in the copied text for the agent to load it
     const textToCopy = skill ? `Using the PostHog ${skill} skill: ${prompt}` : prompt
+
+    const scheduleReset = (): void => {
+        if (resetTimerRef.current !== null) {
+            clearTimeout(resetTimerRef.current)
+        }
+        resetTimerRef.current = setTimeout(() => {
+            setStatus('idle')
+            resetTimerRef.current = null
+        }, COPIED_RESET_MS)
+    }
+
+    const handleCopy = (): void => {
+        if (!navigator.clipboard?.writeText) {
+            setStatus('failed')
+            scheduleReset()
+            return
+        }
+        navigator.clipboard
+            .writeText(textToCopy)
+            .then(() => {
+                setStatus('copied')
+                scheduleReset()
+            })
+            .catch(() => {
+                setStatus('failed')
+                scheduleReset()
+            })
+    }
+
+    const buttonLabel = status === 'copied' ? 'Copied' : status === 'failed' ? 'Copy failed' : 'Copy'
 
     return (
         <div className="not-prose my-3 rounded border border-primary">
@@ -49,12 +80,8 @@ export function CopyPrompt({ prompt, skill, label = 'Ask your agent' }: CopyProm
             </div>
             <div className="flex items-start gap-2 rounded-b bg-primary px-3 py-2">
                 <span className="flex-1 pt-0.5 font-code text-sm">“{prompt}”</span>
-                <OSButton
-                    size="sm"
-                    icon={<IconCopy />}
-                    onClick={() => navigator.clipboard?.writeText(textToCopy).then(() => setCopied(true))}
-                >
-                    {copied ? 'Copied' : 'Copy'}
+                <OSButton size="sm" icon={<IconCopy />} onClick={handleCopy}>
+                    {buttonLabel}
                 </OSButton>
             </div>
         </div>

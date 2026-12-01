@@ -21,29 +21,29 @@ flowchart TD
 
 ## Shared person profiles and live events
 
-The events that your PostHog SDKs capture, such as `signed_up`, `uploaded_file`, or `subscription_cancelled`, are the same events that [trigger automations](/docs/workflows/automations/triggers). The [cohorts](/docs/data/cohorts) that you build for analysis are the same cohorts that define broadcast audiences. Person properties, such as `plan` or `company_size`, are available to filters and to the [Liquid templates](/docs/workflows/email/liquid) in broadcast and automation emails.
+The events that your PostHog SDKs capture, such as `signed_up`, `uploaded_file`, or `subscription_cancelled`, are the same events that [trigger automations](/docs/workflows/automations/triggers). Person properties, such as `plan` or `company_size`, property-based cohorts, static cohorts, and realtime cohorts (where available) define [broadcast audiences](/docs/workflows/broadcasts/audiences), and person properties are available to [Liquid templates](/docs/workflows/email/liquid) in broadcast and automation emails.
 
 There is no copy to keep in sync. Some consequences:
 
 - **Triggers react to behavior when it happens.** An automation on `uploaded_file` starts when the event arrives, not after the next nightly import.
-- **Audiences stay current.** A cohort of "active in the last 30 days" means the last 30 days at the moment of the send.
+- **Property-based audiences stay current.** A broadcast filtered by person properties or a property-based cohort checks who matches at the moment of the send. To target an ordinary behavioral cohort in a broadcast, save it as a static cohort first.
 - **Personalization uses real usage.** A broadcast or automation email can mention the plan a person is on, or any other person property, because those properties are already on the person. A transactional email gets its content from your code instead.
 
 ## Closed-loop attribution
 
-Every email that PostHog sends can become events on the person who got it. With [engagement events](/docs/workflows/email/engagement-events) on, PostHog records:
+Every email that PostHog sends can become events in PostHog. With [engagement events](/docs/workflows/email/engagement-events) on, PostHog records:
 
 - `$workflows_email_sent` and `$workflows_email_delivered`
 - `$workflows_email_opened` and `$workflows_email_link_clicked`
 - `$workflows_email_bounced` and `$workflows_email_blocked`, for bounces and spam complaints
-- `$workflows_email_unsubscribed`
+- `$workflows_email_unsubscribed` (address-scoped: recorded with the email address as its distinct ID)
 
-Broadcasts and automations already send to a person, so their events land on that person. For a transactional email sent from code, pass a `distinctId`. Without one, PostHog records the email on a person whose distinct ID is the email address, so the email events and the product events end up on two different people.
+Broadcasts and automations already send to a person, so their send-scoped events (sent, delivered, opened, clicked, bounced, blocked, failed) land on that person. For a transactional email sent from code, pass a `distinctId`. Without one, PostHog records the email on a person whose distinct ID is the email address, so the email events and the product events end up on two different people. Unsubscribe and tracking-consent events always belong to the email address and use the email address as their distinct ID, so join or count them by `$email` (or use step counters) when users are identified by an account ID. See [engagement event properties](/docs/workflows/email/engagement-events#properties).
 
 When both sides share a person, the email events sit on the person's timeline next to their product events. You can use them like any other event:
 
 - A [funnel](/docs/product-analytics/funnels) from `$workflows_email_delivered` to `password_reset_completed` shows whether people who got the email finished the task.
-- A cohort of people with no `$workflows_email_opened` in 90 days shows who to leave out of the next broadcast.
+- A behavioral cohort of people with no `$workflows_email_opened` in 90 days (saved as a static cohort) shows who to leave out of the next broadcast.
 - An automation triggered by `$workflows_email_link_clicked` on your pricing link follows up on interest.
 
 ## From an email to what the person did
