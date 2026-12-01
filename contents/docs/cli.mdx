@@ -7,6 +7,12 @@ showTitle: true
 import PlatformInstall, { cliInstallSchema } from "components/PlatformInstall"
 import CLIDownload from "./error-tracking/_snippets/cli/download.mdx"
 
+<CalloutBox icon="IconWarning" title="posthog-cli is deprecated" type="caution">
+
+posthog-cli is deprecated and has been replaced by hog. You can upgrade by following [Migrate from posthog-cli to hog](/docs/cli/migrating). We're rewriting these docs for hog.
+
+</CalloutBox>
+
 The PostHog CLI lets you use PostHog from your terminal, your coding agents, local scripts, and CI/CD pipelines.
 
 - **API**: Use `posthog-cli api` to access PostHog's API and MCP tool catalog from shell-friendly commands, including running SQL queries against your data

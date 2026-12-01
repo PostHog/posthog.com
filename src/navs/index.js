@@ -1664,6 +1664,10 @@ export const handbookSidebar = [
                         url: '/handbook/forward-deployed-engineering/how-to-get-fde-involved',
                     },
                     {
+                        name: 'Enterprise motion',
+                        url: '/handbook/forward-deployed-engineering/enterprise-motion',
+                    },
+                    {
                         name: 'How we work with AI',
                         url: '/handbook/forward-deployed-engineering/working-with-ai',
                     },
@@ -2694,6 +2698,16 @@ export const docsMenu = {
                 {
                     name: 'CLI',
                     url: '/docs/cli',
+                    children: [
+                        {
+                            name: 'Overview',
+                            url: '/docs/cli',
+                        },
+                        {
+                            name: 'Migrate from posthog-cli',
+                            url: '/docs/cli/migrating',
+                        },
+                    ],
                 },
                 {
                     name: 'Concepts',
@@ -3585,6 +3599,28 @@ export const docsMenu = {
                         {
                             name: 'OAuth integration',
                             url: '/docs/api/oauth',
+                        },
+                        {
+                            name: 'CI authentication with OIDC',
+                            url: '/docs/api/oidc',
+                            children: [
+                                {
+                                    name: 'Overview',
+                                    url: '/docs/api/oidc',
+                                },
+                                {
+                                    name: 'GitHub Actions',
+                                    url: '/docs/api/oidc/github-actions',
+                                },
+                                {
+                                    name: 'GitLab.com',
+                                    url: '/docs/api/oidc/gitlab',
+                                },
+                                {
+                                    name: 'Depot CI',
+                                    url: '/docs/api/oidc/depot',
+                                },
+                            ],
                         },
                         {
                             name: 'API scopes',
@@ -7871,10 +7907,6 @@ export const docsMenu = {
             colorDark: '[#C170E8]',
             icon: 'IconPlug',
             description: 'Analytics for the MCP servers you ship to AI agents',
-            badge: {
-                title: 'Beta',
-                className: 'uppercase !bg-yellow/10 !text-yellow !dark:text-white !dark:bg-yellow/50',
-            },
             children: [
                 {
                     name: 'MCP Analytics',
