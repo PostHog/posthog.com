@@ -144,11 +144,12 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+      - uses: PostHog/setup-hog@v1
       # ...build your app into ./dist
-      - run: npx -y hog error-tracking process ./dist
+      - run: hog error-tracking process ./dist
 ```
 
-GitHub-hosted runners have Node.js, so `npx` runs hog without an install step. On a runner without Node.js, install hog with `curl -fsSL https://releases.posthog.com/hog/install.sh | sh` and run `~/.local/bin/hog`.
+[`PostHog/setup-hog`](https://github.com/PostHog/setup-hog) installs the newest hog 1.x and puts it on `PATH`. It works on Linux, macOS, and Windows runners. To keep a new hog release from changing your build, pin `version` and `sha256`, as its README shows.
 
 ### Or set environment variables
 

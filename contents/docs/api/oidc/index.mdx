@@ -20,7 +20,13 @@ brew install posthog/tap/hog                                  # Homebrew
 npm install -g hog                                            # npm, or pnpm add -g, bun add -g
 ```
 
-In a job that has Node.js, `npx -y hog <command>` runs hog without a separate install step. Without hog, your job can do the exchange itself, as [How the token exchange works](#how-the-token-exchange-works) describes.
+In GitHub Actions and Depot CI, add the [`PostHog/setup-hog`](https://github.com/PostHog/setup-hog) action to the job. It installs hog, checks the download against the release checksums, and puts hog on `PATH`:
+
+```yaml
+- uses: PostHog/setup-hog@v1
+```
+
+In other CI providers, use the install script. A Node.js project that has hog in its `package.json` already has hog in the job. Without hog, your job can do the exchange itself, as [How the token exchange works](#how-the-token-exchange-works) describes.
 
 ## Supported CI providers
 

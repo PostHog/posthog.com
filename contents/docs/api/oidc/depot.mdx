@@ -150,13 +150,12 @@ Run hog commands in the job as usual. hog sees that it runs in Depot CI and exch
 ```yaml
 steps:
   - uses: actions/checkout@v4
+  - uses: PostHog/setup-hog@v1
   # ...build your app into ./dist
-  - run: |
-      curl -fsSL https://releases.posthog.com/hog/install.sh | sh
-      ~/.local/bin/hog error-tracking process ./dist
+  - run: hog error-tracking process ./dist
 ```
 
-If the job has Node.js, `npx -y hog error-tracking process ./dist` works too.
+[`PostHog/setup-hog`](https://github.com/PostHog/setup-hog) installs the newest hog 1.x and puts it on `PATH`. To keep a new hog release from changing your build, pin `version` and `sha256`, as its README shows.
 
 ### Or set environment variables
 
