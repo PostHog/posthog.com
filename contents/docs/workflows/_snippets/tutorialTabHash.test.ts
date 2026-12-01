@@ -462,7 +462,9 @@ test('refocusing keeps the chosen tab when the window restores its opening tab q
         // Focus another window, then refocus this one
         h.dom.reconfigure({ url: 'https://posthog.com/docs/workflows/tutorials/first-broadcast' })
         await render(false)
-        h.dom.reconfigure({ url: `https://posthog.com/docs/workflows/automations/first-automation${storedWindowSearch}` })
+        h.dom.reconfigure({
+            url: `https://posthog.com/docs/workflows/automations/first-automation${storedWindowSearch}`,
+        })
         await render(true)
         await h.flushFrames()
 
