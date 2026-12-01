@@ -25,10 +25,9 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 
 </ReactNativeCocoaPodsNotice>
 
-The native plugin supports these iOS dependency paths:
+From `@posthog/react-native-plugin` 3.0, `posthog-ios` always comes from Swift Package Manager. The plugin itself installs one of two ways:
 
-- CocoaPods for the plugin. This remains the default path. From `@posthog/react-native-plugin` 3.0, Swift Package Manager resolves `posthog-ios`. In earlier versions, CocoaPods resolves it.
-- In `@posthog/react-native-plugin` 2.x only, CocoaPods for the plugin with `posthog-ios` resolved through Swift Package Manager, using the `posthog.useSpm` property.
+- As a CocoaPods pod, the default for React Native and Expo apps. `pod install` installs the plugin, and its podspec adds `posthog-ios` through Swift Package Manager. (Plugin 2.x resolves `posthog-ios` from CocoaPods instead, or through Swift Package Manager with the `posthog.useSpm` property.)
 - React Native's experimental full Swift Package Manager integration, with no CocoaPods. PostHog verifies an iOS-only React Native 0.87.1 app with React Native Community CLI 20.2.0. This path requires `@posthog/react-native-plugin` 2.4.0 or later, Xcode 16 or later, and an iOS 15.1 or later app deployment target.
 
 `@posthog/react-native-plugin` 3.0 and later requires React Native 0.75 or later and, on every path, Xcode 26 or later and an iOS 15 or later deployment target.

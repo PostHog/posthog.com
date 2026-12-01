@@ -43,7 +43,7 @@ The optional `@posthog/react-native-plugin` package adds native features such as
 
 `@posthog/react-native-plugin` 3.0 and later requires React Native 0.75 or later and, on every iOS dependency path, Xcode 26 or later and an iOS 15 or later deployment target (macOS 12 or later for React Native macOS apps). See [Upgrading to `@posthog/react-native-plugin` 3.0](#upgrading-to-posthogreact-native-plugin-30).
 
-Then choose one iOS dependency path:
+Then choose one iOS dependency path. From 3.0, `posthog-ios` always comes from Swift Package Manager; the path only decides how the plugin itself is installed:
 
 | Path | Requirements | What it resolves |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ Then choose one iOS dependency path:
 | CocoaPods with `posthog-ios` through Swift Package Manager | `@posthog/react-native-plugin` 2.x only. React Native 0.75 or later and a CocoaPods project with dynamic frameworks | CocoaPods resolves the plugin. Swift Package Manager resolves `posthog-ios`. From 3.0, the CocoaPods path always does this. |
 | Full Swift Package Manager | Verified with an iOS-only React Native 0.87.1 app and React Native Community CLI 20.2.0.<br/><br/>Requires `@posthog/react-native-plugin` 2.4.0 or later, Xcode 16 or later (Xcode 26 or later for plugin 3.0 and later), and an iOS 15.1 or later app deployment target. | React Native's experimental Swift Package Manager integration resolves the plugin and `posthog-ios`. This path does not use CocoaPods. |
 
-This verification does not cover Expo or other React Native versions. Use CocoaPods (or, on `@posthog/react-native-plugin` 2.x, the hybrid path) unless you validate the full Swift Package Manager path for your configuration.
+This verification does not cover Expo or other React Native versions. Use the CocoaPods path unless you validate the full Swift Package Manager path for your configuration. On plugin 3.0, both paths get `posthog-ios` from Swift Package Manager.
 
 #### CocoaPods
 
