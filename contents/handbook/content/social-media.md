@@ -62,7 +62,7 @@ For "everything else", we follow the guidance above to optimize for mobile. Info
 
 We "like" all posts which are complimentary of PostHog to reinforce that behavior from users. We rarely retweet or quote tweet: only doing so for examples of helpful use cases that users share.
 
-#### Replying to people who complain about a high bill and/or switching to PostHog or ClickHouse self hosted because of it
+#### How we manage negative posts
 
 - We have early detection on these posts in <PrivateLink url="https://posthog.slack.com/archives/C0C9FQY4ZM5">#reply-guys</PrivateLink>. If you're picking one up, react with a check mark and say "I'm the driver" in the thread.
 - Ask PostHog AI what happened. Try "Here's the post: [link]. Can you find their PostHog account? What drove the bill? Was it more traffic, a change in what they're capturing, or credits running out? Did they have billing limits set? Has anyone emailed them already? Who owns the account, and what could we do to help them spend less? Link me to what you found and tell me if you're guessing." Keep the account details in Slack.
