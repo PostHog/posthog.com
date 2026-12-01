@@ -56,6 +56,8 @@ If you wanna run this programmatically, you can turn CI mode on and run it with 
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/posthog/posthog/HEAD/bin/upgrade-hobby)"
 ```
 
+If your instance runs version 1.49.x or older, read [async migrations](#async-migrations) before you upgrade.
+
 ## Should I use self-hosted PostHog or PostHog Cloud?
 
 Good question! We've found that PostHog Cloud is far and away the best experience for the vast majority of our users. However, some people still want to self-host, and we're here for that! Here's a quick flow chart to help you understand if self-hosting PostHog is for you:
@@ -197,6 +199,8 @@ The best place to start looking is in the `web` container, which runs all the da
 
 To upgrade, you can run the `upgrade-hobby` script from the PostHog repo.
 
+Upgrade before you move an SDK to a [capture v1](/docs/libraries#sdk-versions-and-capture-v1) version. Instances serve the capture v1 endpoints from PostHog commit `1d6f4d0` (October 21, 2026) onward. Server SDKs on capture v1 drop events that still get a `404` after their retries.
+
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/posthog/posthog/HEAD/bin/upgrade-hobby)"
 ```
@@ -204,6 +208,16 @@ To upgrade, you can run the `upgrade-hobby` script from the PostHog repo.
 > **Warning:** Before upgrading, make sure you have created back-ups of all your data!
 
 Our recommendation is to keep your PostHog deployment up-to-date. While we avoid breaking changes wherever possible we may sometimes deprecate or add features that require you to update to the latest version. You can track our latest updates in [the changelog](/changelog).
+
+### Async migrations
+
+Async migrations were removed from PostHog. If your instance runs a versioned release (1.49.x or older), complete all pending async migrations on your current version before you upgrade. To do this, go to `/instance/async_migrations` on your instance.
+
+The `upgrade-hobby` script stops if it finds a versioned release. When all async migrations are complete, run the script again with `SKIP_ASYNC_MIGRATIONS_GUARD=1`:
+
+```bash
+SKIP_ASYNC_MIGRATIONS_GUARD=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/posthog/posthog/HEAD/bin/upgrade-hobby)"
+```
 
 ## Migrating
 

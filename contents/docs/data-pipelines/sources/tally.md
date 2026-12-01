@@ -37,7 +37,13 @@ You'll be asked for:
 
 <SyncModes />
 
-All Tally tables are full refresh. Each sync replaces the contents of the table.
+The `submissions` table supports incremental sync on `submittedAt` when you sync completed submissions only. This is the default. Each sync then fetches only the submissions since the previous sync.
+
+If you include partial submissions, the `submissions` table uses full refresh. A partial submission is still being filled in, so its `submittedAt` value is not a reliable cursor.
+
+All other Tally tables use full refresh. Each sync replaces the contents of the table.
+
+To change which submissions you include on an existing source, use **Delete table and resync** on the `submissions` table. **Sync now** alone does not backfill the submissions that you add.
 
 ## Configuration
 

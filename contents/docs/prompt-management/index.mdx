@@ -260,7 +260,7 @@ Config is versioned together with the prompt content. Publishing a config change
 
 Don't store secrets in the config. It's returned to anyone who can read the prompt.
 
-The [playground](/docs/ai-observability/playground#saving-and-loading) uses the config too. Saving a playground setup to a prompt stores the model, parameters, tools, and messages under keys like `model`, `temperature`, and `messages`, and loading the prompt restores them. A playground save replaces only those keys and keeps any others you wrote through the API. If your app reads the config, expect these keys on prompts saved from the playground.
+The [playground](/docs/experiments/playground#saving-and-loading) uses the config too. Saving a playground setup to a prompt stores the model, parameters, tools, and messages under keys like `model`, `temperature`, and `messages`, and loading the prompt restores them. A playground save replaces only those keys and keeps any others you wrote through the API. If your app reads the config, expect these keys on prompts saved from the playground.
 
 ### In the app
 
@@ -530,13 +530,27 @@ const allPrompts = await prompts.getAll()
 const latest = await prompts.get('support-system-prompt')
 ```
 
+```csharp
+// One request loads every prompt the 'production' label points to
+var prodPrompts = await posthog.Prompts.GetAllAsync(label: "production");
+
+// Served from cache, no extra request
+var result = await posthog.Prompts.GetAsync("support-system-prompt", new GetPromptOptions { Label = "production" });
+
+// Without a label, one request loads the latest version of every prompt
+var allPrompts = await posthog.Prompts.GetAllAsync();
+
+// Served from cache, no extra request
+var latest = await posthog.Prompts.GetAsync("support-system-prompt");
+```
+
 </MultiLanguage>
 
 With a label, the result maps each prompt name to the version the label points to, and prompts that don't carry the label are not included. On a self-hosted PostHog instance that predates label support on the list endpoint, a labeled call fails with an error instead of returning latest versions.
 
 Without a label, every prompt is included at its latest version, the same version a plain `get(name)` returns. This includes prompts whose latest version has never been released through a label.
 
-The .NET SDK fetches one prompt per request and has no bulk fetch yet.
+In .NET, `GetAllAsync` returns a dictionary from prompt name to `PromptResult`. It needs the `PostHog` NuGet package version 2.27.0 or later.
 
 ## Caching
 
@@ -548,7 +562,7 @@ Prompts are cached on the SDK side to minimize latency and API calls:
 - **Refetch cooldown**: After a failed refetch, the stale value is served for 60 seconds before the SDK tries the network again. When the server sends a `Retry-After` header, the SDK waits that long instead, up to 1 hour
 - **Fallback support**: Provide a fallback value that's used when both fetch and cache fail
 - **Separate entries per fetch type**: Latest, pinned-version, and labeled fetches of the same prompt are cached independently. Label moves reach your app when the labeled entry's TTL expires
-- **Bulk warm-up**: `get_all` (Python) and `getAll` (JavaScript) load every prompt in one request, at a label or at the latest version, and fill the cache for later fetches. Not available in .NET yet
+- **Bulk warm-up**: `get_all` (Python), `getAll` (JavaScript), and `GetAllAsync` (.NET) load every prompt in one request, at a label or at the latest version, and fill the cache for later fetches
 - **Clearing the cache**: `clear_cache` (Python), `clearCache` (JS), and `ClearCache` (.NET) remove every cached prompt, one prompt by name, or one version of a prompt. Use it after you publish a new version so the next fetch gets it
 
 ## Linking prompts to traces
@@ -602,7 +616,7 @@ Once linked, you can:
 
 ## Prompt usage
 
-Every Python and JavaScript SDK fetch of a prompt by name captures a `$llm_prompt_fetched` event. The .NET SDK does not capture it yet, so fetches from .NET do not appear here. The **Usage** tab on a prompt shows these events in two views:
+Every SDK fetch of a prompt by name, including from .NET, captures a `$llm_prompt_fetched` event. The **Usage** tab on a prompt shows these events in two views:
 
 - **Trend**: a graph of prompt fetches over time
 - **Log**: the individual fetch events, including the version each fetch resolved to
