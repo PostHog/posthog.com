@@ -440,7 +440,9 @@ WHERE last_seen_at < now() - INTERVAL 30 DAY
 ORDER BY last_seen_at
 ```
 
-The columns from `description` to `updated_by_id` contain the metadata that your team sets on the [events management page](https://app.posthog.com/data-management/events): the description, the owner, and the **Verified** or **Hidden** status. `SELECT *` returns these columns too. It doesn't return `tags.names`, so name that column in your query when you need it. For example, to list the events that have a description:
+`tags.names` comes from a join, so `SELECT *` leaves it out. Name it in your query when you need it, as in the example above.
+
+The columns from `description` to `updated_by_id` contain the metadata that your team sets on the [events management page](https://app.posthog.com/data-management/events): the description, the owner, and the **Verified** or **Hidden** status. For example, to list the events that have a description:
 
 ```sql
 SELECT name, description, verified, hidden
