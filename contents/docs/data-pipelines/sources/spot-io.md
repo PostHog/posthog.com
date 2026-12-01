@@ -38,15 +38,19 @@ The Spot by Flexera API doesn't expose a reliable server-side timestamp filter o
 
 The `elastigroup_events` table supports incremental sync on `createdAt`. A full refresh, and the first incremental sync, pull the last 90 days of events. Later syncs start from the date of the last synced event. Incremental sync for this table uses merge, not append, because each run reads that last day again.
 
-| Table                 | Sync method  |
-| --------------------- | ------------ |
-| `elastigroups`        | Full refresh |
-| `ocean_clusters`      | Full refresh |
-| `stateful_nodes`      | Full refresh |
-| `elastigroup_costs`   | Full refresh |
-| `elastigroup_events`  | Incremental  |
-| `accounts`            | Full refresh |
-| `ocean_cluster_nodes` | Full refresh |
+| Table                       | Sync method  |
+| --------------------------- | ------------ |
+| `elastigroups`              | Full refresh |
+| `ocean_clusters`            | Full refresh |
+| `stateful_nodes`            | Full refresh |
+| `elastigroup_costs`         | Full refresh |
+| `elastigroup_events`        | Incremental  |
+| `accounts`                  | Full refresh |
+| `ocean_cluster_nodes`       | Full refresh |
+| `ocean_virtual_node_groups` | Full refresh |
+| `ocean_insights_clusters`   | Full refresh |
+| `stateful_node_costs`       | Full refresh |
+| `elastigroup_deployments`   | Full refresh |
 
 ## Configuration
 
