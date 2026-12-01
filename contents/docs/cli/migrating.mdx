@@ -12,7 +12,9 @@ posthog-cli is deprecated and has been replaced by hog. We're rewriting the [CLI
 
 hog is the successor to posthog-cli. It does what posthog-cli does, with new command names, `HOG_` environment variables, and output that agents can read.
 
-<div data-md-export="skip">
+<Audience>
+
+<Audience.Humans>
 
 <CalloutBox icon="IconSparkles" title="Let your coding agent move the repository" type="fyi">
 
@@ -26,18 +28,20 @@ It finds every place posthog-cli runs, makes the changes, and stops when it need
 
 </CalloutBox>
 
-</div>
+</Audience.Humans>
 
-The steps move one repository: its scripts, its CI and the machine you work on.
-The sections after the steps are the reference: every variable, command and flag that changed.
-
-<div className="hidden">
+<Audience.Agents>
 
 This guide is written for a coding agent to follow from top to bottom.
 Some steps need a person. When you reach one, stop, say what they need to do and why, and continue once they confirm.
 [Steps for a person](#steps-for-a-person) lists them.
 
-</div>
+</Audience.Agents>
+
+</Audience>
+
+The steps move one repository: its scripts, its CI and the machine you work on.
+The sections after the steps are the reference: every variable, command and flag that changed.
 
 ## The goal
 

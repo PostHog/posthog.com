@@ -72,6 +72,7 @@ import TeamMember from './components/TeamMember'
 import { TracksCTA } from './components/TracksCTA'
 import { Tweet } from './components/Tweet'
 import { CalloutBox } from './components/Docs/CalloutBox'
+import { Audience } from './components/Docs/Audience'
 import HoggieCallout from './components/HoggieCallout'
 import SolvedQuestions from './components/Docs/SolvedQuestions'
 import WistiaEmbed from './components/WistiaEmbed'
@@ -86,6 +87,7 @@ export const shortcodes = {
     BrandLogos,
     CallToAction,
     CalloutBox,
+    Audience,
     HoggieCallout,
     Caption,
     HearAboutUsCarousel,
