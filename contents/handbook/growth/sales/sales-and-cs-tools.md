@@ -57,7 +57,7 @@ The fastest way to dig into an account is an AI agent wired into our tools. Not 
   - <PrivateLink url="https://us.posthog.com/project/2">PostHog App + Website</PrivateLink> reference within PostHog US instance
 - <PrivateLink url="https://quote.posthog.net/">QuoteHog</PrivateLink>
 - <PrivateLink url="https://posthog.lightning.force.com/">Salesforce</PrivateLink>
-- <PrivateLink url="https://us.posthog.com/project/2/customer_analytics">PostHog Customer Analytics</PrivateLink> (make sure to [connect your Google Account](#connect-your-google-account-to-customer-analytics))
+- <PrivateLink url="https://us.posthog.com/project/2/customer_analytics">PostHog Customer Analytics</PrivateLink> - make sure to <a href="#connect-your-google-account-to-customer-analytics">connect your Google account</a>
 - <PrivateLink url="https://us.posthog.com/project/2/support/tickets">PostHog Support</PrivateLink>
 - [Zoom](https://zoom.com/)
 - *Note: Add yourself to group emails sent to sales@posthog.com or cs@posthog.com by joining the corresponding Google Group ([sales@](https://groups.google.com/a/posthog.com/g/sales/about) or [cs@](https://groups.google.com/a/posthog.com/g/cs/about)). It's important you don't mark these emails as spam as Google will unsubscribe you from these group emails.*
