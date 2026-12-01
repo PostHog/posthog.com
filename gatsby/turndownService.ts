@@ -9,9 +9,8 @@ export const preprocessHtmlForTabs = (html: string, transformDocument?: (documen
     sharedDom ??= new JSDOM('<!DOCTYPE html><html><head></head><body></body></html>')
     const doc = sharedDom.window.document
     doc.documentElement.innerHTML = html
-    doc.querySelectorAll(
-        'button[aria-label="Copy this page as Markdown"], button[aria-label="More Markdown actions"], .ask-posthog-ai-code-snippet, [data-md-export="skip"]'
-    ).forEach((control) => control.remove())
+    // `Audience.Humans` in `src/components/Docs/Audience.tsx` marks what only the page shows.
+    doc.querySelectorAll('[data-audience="humans"]').forEach((control) => control.remove())
     transformDocument?.(doc)
 
     const tabContainers = Array.from(doc.querySelectorAll('div.my-4')) as HTMLElement[]
