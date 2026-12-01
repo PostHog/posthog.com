@@ -46,7 +46,7 @@ A **Delay** until a date works like this:
 - A date in the past continues right away.
 - A date that's missing or can't be read ends the run, whatever the step's **Error handling** says.
 - If the date moves later while the run waits, the wait follows it. If it moves earlier, the wait still ends on the original date.
-- The run waits at most 30 days past the step, then continues.
+- By default, the run waits at most 30 days past the step, then continues. Set `max_delay_duration` on the step through the API to change this limit.
 
 A **Wait until** step resumes only for events from the person in that run. Its filters use fixed values. It can't match an event to a property of the trigger event, such as the same `order_id`.
 
