@@ -631,7 +631,7 @@ This is the default assumption with open source, and for the lightweight tools i
 
 The heavier tools are a different story. PostHog, Matomo, and Superset want more hardware to start with, and require more resources as you scaled: PostHog recommends its cloud above roughly 300k events a month, Matomo wants separate app and database servers past 1 million pageviews, and Superset expects Kubernetes in production. Past those thresholds, self-hosting requires regular maintenance to run reliably.
 
-Also consider what database your prefer. PostHog, Plausible, OpenPanel, and Rybbit store events in ClickHouse, which handles large volumes but is another service to run. Umami and Metabase use PostgreSQL, Matomo uses MySQL, or MariaDB. If your team already operates one of these, favor the tools built on it.
+Also consider what database your prefer. PostHog stores events in its own columnar warehouse, and Plausible, OpenPanel, and Rybbit use ClickHouse. These handle large volumes but are another service to run. Umami and Metabase use PostgreSQL, Matomo uses MySQL, or MariaDB. If your team already operates one of these, favor the tools built on it.
 
 ### Building your own
 
