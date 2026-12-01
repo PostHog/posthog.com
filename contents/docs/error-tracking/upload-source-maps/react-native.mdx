@@ -255,7 +255,7 @@ JavaScript source maps upload with hog from `posthog-react-native` 4.89.0, but n
 
 - **iOS dSYMs:** the posthog-ios that `@posthog/react-native-plugin` installs (3.x with plugin 2.x, 4.x with plugin 3.0) has an `upload-symbols.sh` that runs only posthog-cli.
 - **Android, bare React Native:** the Gradle plugin uploads with hog from 1.9.0. Earlier versions run posthog-cli.
-- **Android, Expo:** the config plugin adds Gradle plugin 1.8.0, which runs only posthog-cli.
+- **Android, Expo:** from `posthog-react-native` 4.89.0, the config plugin adds Gradle plugin 1.9.0, which uploads with hog. Earlier versions add 1.8.0, which runs only posthog-cli.
 
 Where a native upload runs posthog-cli, keep posthog-cli installed and logged in next to hog: `npm install -g @posthog/cli`, then `posthog-cli login`. The Android `.so` debug symbol upload needs `posthog-cli` 0.7.32 or later.
 
