@@ -13,6 +13,7 @@ import Link from 'components/Link'
 import ProductList from 'components/ProductList'
 import { getLogo, getDarkClassForLogo } from '../../constants/logos'
 import WizardCommand from 'components/WizardCommand'
+import hedgehogWizard1Png from 'hoggies/wizard-1.png'
 
 function WizardHeader(): JSX.Element {
     return (
@@ -42,11 +43,7 @@ function WizardHeader(): JSX.Element {
                     <WizardCommand slim />
                 </div>
                 <div className="shrink-0">
-                    <img
-                        src="https://res.cloudinary.com/dmukukwp6/image/upload/wizard_3f8bb7a240.png"
-                        alt="PostHog Wizard hedgehog"
-                        className="w-40 @lg:w-56"
-                    />
+                    <img src={hedgehogWizard1Png} alt="PostHog Wizard hedgehog" className="w-40 @lg:w-56" />
                 </div>
             </div>
         </header>
@@ -202,7 +199,6 @@ function GetStarted(): JSX.Element {
 function SelfDriving(): JSX.Element {
     return (
         <div className="not-prose border border-border rounded-md p-5 bg-accent/40 my-6">
-            <p className="text-sm font-semibold mb-2 opacity-70">Open beta</p>
             <p className="mb-3">
                 Once PostHog is installed and capturing events, the wizard can turn on{' '}
                 <Link to="/docs/self-driving" state={{ newWindow: true }} className="font-bold hover:opacity-75">

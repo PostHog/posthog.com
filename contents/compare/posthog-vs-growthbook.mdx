@@ -33,7 +33,7 @@ In this post, we'll cover these differences in more detail, and answer frequentl
 
 PostHog brings together [all the tools engineers need](/products) for testing, releasing, and measuring the success of new features. [Feature flags](/feature-flags) and [experiments](/experiments) are only part of a suite of tools PostHog offers.
 
-PostHog combines usage, performance, and [behavioral data](/product-engineers/behavioral-analytics) with flags and experiments. PostHog's [data warehouse](/data-warehouse) also enables you to pull in data from external sources.
+PostHog combines usage, performance, and [behavioral data](/product-engineers/behavioral-analytics) with flags and experiments. PostHog's [data warehouse](/warehouse) also enables you to pull in data from external sources.
 
 Having all these dev tools together enables you to do better analysis of shipped features and make better decisions about what you are building next.
 
@@ -97,7 +97,7 @@ Both PostHog and GrowthBook offer all the functionality you expect from [feature
 
 -   **Targeting:** GrowthBook's custom targeting using attributes must be set every session and defined in-app before use. PostHog automatically sets its equivalent ([properties](/docs/getting-started/person-properties)) on users. You don't need to pre-define them and unlimited custom values are free.
 
--   **[Bootstrapping](/docs/feature-flags/bootstrapping):** PostHog's JavaScript web SDK enables you to pass flags directly from the backend before the app loads. This ensures they're available immediately and prevents flickering. GrowthBook instead recommends moving the A/B test or flag logic earlier in the page load (server-side) to prevent this.
+-   **[Bootstrapping](/docs/feature-flags/bootstrapping):** Both SDKs accept initial flag data, so flags are available immediately and do not flicker. PostHog's JavaScript web SDK enables you to pass flags directly from the backend before the app loads. GrowthBook's JavaScript SDK accepts a full features payload, and can initialize synchronously with `initSync` when the payload is not encrypted.
 
 <p>
 <ProductComparisonTable
@@ -184,7 +184,7 @@ PostHog provides [all the visualizations and product tools](/product-analytics) 
 
 PostHog's [feature flag pricing](/pricing) is pay-per-request (and A/B tests use feature flags). There is a generous free tier of 1M requests per month with all features, add-ons, and integrations available.
 
-Like PostHog, GrowthBook is free to self-host. GrowthBook Cloud uses a seat-based model. The Starter plan is free for up to 3 users with basic features. The Pro plan is $40/user/month for up to 50 users and unlocks advanced statistics, the visual editor, CUPED, sequential testing, and more. 
+Like PostHog, GrowthBook is free to self-host. GrowthBook Cloud uses a seat-based model. The Starter plan is free for up to 3 users with basic features. The Pro plan is $40/user/month for up to 30 users and unlocks advanced statistics, the visual editor, CUPED, sequential testing, and more. 
 
 GrowthBook uses usage-based pricing for CDN requests – capped at 1M/month on Starter and 2M/month on Pro, with overage fees beyond that.
 
@@ -325,7 +325,7 @@ Both PostHog and GrowthBook enable companies to remain secure and compliant with
 
 It means PostHog digs through your product data, finds what's worth fixing, and has agents do the work.
 
-It starts with context. A full suite of developer tools – [AI Observability](/ai-observability), [Product Analytics](/product-analytics), [Session Replay](/session-replay), [Feature Flags](/feature-flags), [Experiments](/experiments), [Error Tracking](/error-tracking), [Logs](/logs), and more – captures everything happening in your product, and a [Context Warehouse](/blog/what-is-a-context-warehouse) unifies it into one source agents can read across.
+It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
 
 From there, [Scouts](/blog/what-is-a-scout) read across all of it and sort what's worth knowing from what's just noise. What clears the bar becomes a report in your inbox: an agent picks it up, roots out the cause, and opens a PR. You review and merge.
 
@@ -363,7 +363,7 @@ Other products, like product analytics and session replay, have separate but sim
 <details>
 <summary>How much does GrowthBook cost?</summary>
 
-GrowthBook Cloud's Starter plan is free for up to 3 users with basic features. The Pro plan is $40/seat/month (up to 50 seats) and unlocks advanced statistics, the visual editor, CUPED, sequential testing, and more. Enterprise pricing requires contacting sales.
+GrowthBook Cloud's Starter plan is free for up to 3 users with basic features. The Pro plan is $40/seat/month (up to 30 seats) and unlocks advanced statistics, the visual editor, CUPED, sequential testing, and more. Enterprise pricing requires contacting sales.
 
 </details>
 
@@ -431,7 +431,7 @@ Read our guide to the [best product analytics tools for startups](/compare/best-
 <details>
 <summary>What are the best feature flag and A/B testing tools in 2026?</summary>
 
-The [top feature flag](/blog/best-feature-flag-software-for-developers) and experimentation tools in 2026 include:
+The [top feature flag](/compare/best-feature-flag-tools-for-developers) and experimentation tools in 2026 include:
 
 - **[PostHog](/feature-flags)** – Best all-in-one platform with feature flags, A/B testing, analytics, and more
 - **[GrowthBook](/compare/posthog-vs-growthbook)** – Best open source warehouse-native experimentation platform

@@ -49,6 +49,17 @@ const PricingPhilosophy = (): JSX.Element => {
                     (Note: This doesn't include your buddy's two-person startup.)
                 </li>
                 <li>
+                    We don't charge extra to store your events or to query them.{' '}
+                    <Link href="/docs/billing/what-you-pay-for-per-event" state={{ newWindow: true }}>
+                        Here's what you actually get when you pay for an event
+                    </Link>{' '}
+                    or{' '}
+                    <Link href="/docs/billing/what-you-pay-for-per-recording" state={{ newWindow: true }}>
+                        a session recording
+                    </Link>
+                    .
+                </li>
+                <li>
                     We have significant revenue and are{' '}
                     <Link
                         href="/newsletter/the-companies-that-shaped-posthog#our-takeaways-2"
@@ -61,7 +72,7 @@ const PricingPhilosophy = (): JSX.Element => {
                 </li>
                 <li>
                     We have an open source product too. It is MIT licensed if you want to use it in a big organization
-                    that isn’t ready to move to PostHog Web yet.
+                    that isn’t ready to move to PostHog Cloud yet.
                 </li>
             </ul>
             <p className="mb-4">If this makes you happy, just start here:</p>

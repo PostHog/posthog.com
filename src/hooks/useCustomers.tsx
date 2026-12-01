@@ -59,6 +59,8 @@ import SpeakeasyLogo from '../components/CustomerLogos/SpeakeasyLogo'
 import SquadSVenturesLogo from '../components/CustomerLogos/SquadSVenturesLogo'
 import StartEngineLogo from '../components/CustomerLogos/StartEngineLogo'
 import SupabaseLogo from '../components/CustomerLogos/SupabaseLogo'
+import SynthflowLogo from '../images/customers/synthflow-light.png'
+import SynthflowLogoDark from '../images/customers/synthflow-dark.png'
 import TrustWalletLogo from '../components/CustomerLogos/TrustWalletLogo'
 import UKGovtLogo from '../components/CustomerLogos/UKGovtLogo'
 import VendastaLogo from '../components/CustomerLogos/VendastaLogo'
@@ -633,7 +635,7 @@ const CUSTOMER_DATA: Record<string, BaseCustomer> = {
     fastr: {
         name: 'Fastr',
         toolsUsed: ['product_analytics', 'web_analytics', 'session_replay', 'feature_flags', 'endpoints'],
-        industries: ['E-commerce, MarTech'],
+        industries: ['E-commerce', 'MarTech'],
         users: ['Product', 'Marketing'],
         notes: 'A conversion rate optimization platform',
         featured: false,
@@ -1312,6 +1314,9 @@ const CUSTOMER_DATA: Record<string, BaseCustomer> = {
                 quotes: [
                     'One thing I have to say is that PostHog’s support is awesome. There’s no outsourced first line or call centers — you get real answers fast, straight from the actual engineers. If you find a bug, they show you the GitHub issue and you can literally watch it get fixed. I love that.',
                 ],
+                products: {
+                    mcp: "Hell yes, I'd recommend PostHog. […] Especially the MCP.",
+                },
             },
         },
     },
@@ -1450,6 +1455,41 @@ const CUSTOMER_DATA: Record<string, BaseCustomer> = {
             },
         },
     },
+    synthflow: {
+        name: 'Synthflow',
+        toolsUsed: [
+            'mcp_analytics',
+            'ai_observability',
+            'product_analytics',
+            'inbox',
+            'feature_flags',
+            'error_tracking',
+            'cdp',
+            'posthog_slack',
+        ],
+        industries: ['AI'],
+        users: ['Engineering', 'Product'],
+        notes: 'AI voice agents that answer and make phone calls.',
+        featured: false,
+        logo: {
+            light: SynthflowLogo,
+            dark: SynthflowLogoDark,
+        },
+        height: 8,
+        quotes: {
+            fionn_delahunty: {
+                // This is the author handle used in OSQuote
+                name: 'Fionn Delahunty',
+                role: 'Head of Product',
+                image: {
+                    thumb: 'https://res.cloudinary.com/dmukukwp6/image/upload/Fionn_Delahaunty_customer_story_8e75e57847.jpeg',
+                },
+                quotes: [
+                    "There's some things you roll out that you have prior experience of rolling out. So you have a hypothesis about how customers will use them. I was curious from a product perspective how our users would use our MCP.",
+                ],
+            },
+        },
+    },
     rebtel: {
         name: 'Rebtel',
         toolsUsed: ['product_analytics', 'web_analytics', 'feature_flags', 'experiments', 'cdp', 'data_warehouse'],
@@ -1563,6 +1603,9 @@ const CUSTOMER_DATA: Record<string, BaseCustomer> = {
                     "We're a small team and we can't find everything that's going on across different browsers, operating systems, and device types. PostHog just finds it for us now.",
                     "PostHog was always a good analytics tool, but it needed a human to understand, analyze, and combine everything to get something valuable from it. Now it's just on autopilot.",
                 ],
+                products: {
+                    mcp: "It's really easy to miss an action, or track it wrong, when you do it manually with code. After I discovered the MCP, I can even fix what's wrong in PostHog from my editor. It's the only way I develop new features with PostHog now.",
+                },
             },
         },
     },

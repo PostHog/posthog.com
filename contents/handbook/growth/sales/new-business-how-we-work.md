@@ -9,7 +9,7 @@ showTitle: true
 ## Roles
 
 We have three types of roles:
-- Technical Account Executives - closing new business from [inbound](/handbook/growth/sales/inbound-sales) and [outbound](/handbook/growth/sales/outbound-sales) leads and expanding their usage of PostHog in the next 12 months
+- Technical Account Executives - closing new business from [inbound](/handbook/growth/sales/new-sales) and [outbound](/handbook/growth/sales/outbound-sales) leads and expanding their usage of PostHog in the next 12 months
 - Technical Account Managers - [expansion](/handbook/growth/sales/expansion-and-retention) from existing customers, closing new business from [product-led leads](/handbook/growth/sales/product-led-sales)
 - Business Development Reps, aka BDRs - generating leads for new business, including via [cold outbound](/handbook/growth/sales/outbound-sales)
 
@@ -58,7 +58,7 @@ In addition to the weekly sprint planning meeting on a Monday, we do a weekly te
 - Quota is based on $ amount sold, not credits/product usage, so you can't in theory sell a $500k deal with an 80% discount and claim the full $500k to your quota, for example. Ways to hit quota:
   - The invoice payment amount for any pre-purchased credit deals in the first 12 months after they become a paying customer.
     - If the purchase is a renewal of an earlier credit purchase (i.e. at the end of the first year) then you'll get recognised on the difference between the initial purchase and renewal purchase.
-    - If the purchase is a [top-up of the current term](/handbook/growth/sales/contract-rules#starting-a-new-term-early) (i.e. a new order form for more credits that expire with the existing term, signed in the first 6 months of the term), then you'll get recognised on the full invoice payment amount of the top-up. A purchase after the first 6 months that starts a new term is an early renewal, and you'll get recognised on the difference as above.
+    - If the purchase is a [top-up of the current term](/handbook/growth/sales/contract-rules#starting-a-new-term-early) (i.e. a new order form for more credits that expire with the existing term, signed in the first half of the full term, e.g. the first 6 months of an annual term or the first 18 months of a 3-year term), then you'll get recognised on the full invoice payment amount of the top-up. A purchase after the first half of the term that starts a new term is an early renewal, and you'll get recognised on the difference as above.
  - ARR from monthly customers for the first _12 months_ after you sign them up as a monthly customer as long as you are the primary account owner.
  - Only accounts that you [own in Customer Analytics](/handbook/growth/sales/account-allocation#account-ownership-in-customer-analytics) count toward quota. Your assignment comes from Salesforce automatically, but the `AE Managed` tag does not. Add the `AE Managed` tag in Customer Analytics once you've aligned with team leadership.
   - For multiyear contracts, we will true the quota ARR up to the year 1 equivalent amount as you'll have given a deeper discount but there is more committed revenue for PostHog which is a good thing.
@@ -76,7 +76,12 @@ In addition to the weekly sprint planning meeting on a Monday, we do a weekly te
   - Invoices that are issued in the final period of the current quarter, but are due at a date beyond the 14th of the calendar month following the quarter (January, April, July, and October), will be paid on the good faith assumption that the customer will pay on time and you will assist in securing timely payment. If the invoice becomes overdue in a future quarter, it will be subject to a clawback in that quarter. 
   - If we have to give a customer a big refund, we’ll deal with your commission on a case by case basis or via clawback.
   - Commission payments are made at the end of January, April, July, and October. Fraser will send you an email that breaks down your commission and explains how you did.
-- In your first 3 months, you'll be paid 100% OTE fixed. You can find more info on how quotas work in your ramp period [in the new hire FAQ](/handbook/growth/sales/new-hire-onboarding#new-hire-frequently-asked-questions)
+
+**During ramp**
+
+For your first three months you carry a full quota, not a reduced ramp quota. You are guaranteed 100% of your OTE as a floor, so a slow start won't cost you. In each ramp period you are paid the higher of that floor or the commission you earn on net new business you personally close. You do not get the floor and commission on top of it.
+
+See the [new hire FAQ](/handbook/growth/sales/new-hire-onboarding#new-hire-frequently-asked-questions) for how the floor is prorated by start date.
 
 ### Performance expectations for Technical Account Executives
 
@@ -159,3 +164,7 @@ We share channels via [Slack Connect](https://slack.com/resources/using-slack/ge
 See [Shared Slack channels with customers](/handbook/growth/sales/slack-channels) for the full setup steps, including channel naming, who to invite, and how to support customers who use MS Teams instead.
 
 > It's your job to ensure your customer issues are resolved, make sure you follow up with Support and Engineering if you feel like the issue isn't getting the right level of attention.
+
+## Customer calls on Zoom
+
+We run all customer calls on Zoom. See [sales & CS tools](/handbook/growth/sales/sales-and-cs-tools#connecting-them-together) for how to set up Zoom, Gong, and Granola. You can also [add a PostHog video to your Zoom waiting room](/handbook/growth/sales/sales-and-cs-tools#customize-your-zoom-waiting-room) for customers who join early.

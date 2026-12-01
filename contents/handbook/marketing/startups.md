@@ -10,7 +10,7 @@ We run two special programs for early-stage teams, plus external partnerships wi
 
 | Feature                     | Startups                                              | Y Combinator                                          |
 | --------------------------- | ----------------------------------------------------- | ----------------------------------------------------- |
-| Eligibility                 | <2 years old, <$5M raised, not acquired, company email domain | Must be in YC (proven with a [YC verification link](https://www.ycombinator.com/verify)), <$25m raised, company email domain |
+| Eligibility                 | <2 years old, <$5M raised, not acquired or owned by an ineligible company, company email domain | Must be in YC (proven with a [YC verification link](https://www.ycombinator.com/verify)), <$25m raised, company email domain |
 | Credit                      | $50,000 for 12 months                                 | $50k per year, whilst eligible                        |
 | Limit                       | Once per founder or org, whichever comes first | Once per founder or org, whichever comes first (annual renewals for the same org, and joining after PostHog for Startups credits end, don't count) |
 | Can use credit for add-ons? | ⚠️ Yes, but cannot use credit for BAA in Boost package | ✅ Yes, and can use credit for BAA in Boost package    |
@@ -25,7 +25,7 @@ Any company that is <2 years old and has raised less than $5M in funding is elig
 
 -   $50,000 in PostHog credits (valid for 12 months)
 -   One unique welcome pack for founders
--   Partner benefits with Speakeasy and Incident.io
+-   Partner benefits with Speakeasy, Incident.io, and Depot
 -   A monthly newsletter for founders
 
 > ❗Credits **cannot** be used toward a BAA under the Boost plan.
@@ -37,6 +37,8 @@ Any company that is <2 years old and has raised less than $5M in funding is elig
 All applications are **automatically approved**, then **manually reviewed** for eligibility. Credits are always issued at PostHog's discretion.
 
 > ❗Credits are issued only **once per founder and once per organization**, whichever comes first. A founder who already got credits for one startup can't claim them again for a new company or a new PostHog organization. This rule covers both programs: a founder who got YC credits can't then claim PostHog for Startups credits. A team whose PostHog for Startups credits have ended can still join the YC program if it's eligible. Annual YC renewals for the same organization don't count as a new claim.
+
+> ❗Eligibility is based on the **company**, not the product. A new product, brand, or subsidiary that an ineligible company owns isn't eligible, even if the new entity is less than 2 years old and has no outside funding. This applies to a project in the parent's existing organization and to a new organization. If a group splits into several organizations to claim credits, that's a breach of our terms, and we remove the credits when we spot it. It's also a worse experience for the group: with separate subscriptions, each organization is billed on its own and can't pool usage to reach higher volume discounts, so we discourage it.
 
 Applications from free or disposable email domains (gmail.com, outlook.com, and similar) are rejected automatically at submission. This applies to both programs. Founders who don't have a company domain yet can still use the monthly free allowance on every product and apply once they have one.
 
@@ -50,7 +52,7 @@ This program is similar to our startup program but has some key differences for 
    -   If they previously registered for the old deal and it expired, they need to re-register
 -   Up to 4 unique founder merch packs (different from the startup program)
 -   Access to HogPatch for the duration of their time in the batch
--   Partner benefits with Speakeasy and Incident.io
+-   Partner benefits with Speakeasy, Incident.io, and Depot
 
 You can find the copy for the latest deal on Bookface in this <PrivateLink url="https://docs.google.com/document/d/1dmsMxrfWSVhKZY4bQp5QIRiXS2iCvLGJah5EKWOvoeI/edit?tab=t.0#heading=h.o7fhsqrlnheo">doc</PrivateLink>. To post updates, you need to ask James or Tim to do it.
 
@@ -113,7 +115,7 @@ Subscribers to [Every](https://every.to/) get:
 Applications are automatically enriched with Clearbit and Clay, then approved. We then manually review all emails to ensure eligibility. If there's a mismatch (e.g. on founding date or funding raised), we’ll email the founder.
 If we don’t hear back in a week or confirm ineligibility, we remove the credits.
 
-We also check that the founder and the organization have not received startup or YC credits before. If either has, we reject the application or remove the credits. The exception is a YC application from a team whose PostHog for Startups credits have ended. People sometimes claim to be part of several startups to get credits again. Because credits are always issued at our discretion, we don't need to prove this before we decline. Don't tell applicants how we detect duplicate claims.
+We also check that the founder and the organization have not received startup or YC credits before. If either has, we reject the application or remove the credits. The exception is a YC application from a team whose PostHog for Startups credits have ended. We also decline applications from new products, brands, or subsidiaries of an established company. People sometimes claim to be part of several startups to get credits again. Because credits are always issued at our discretion, we don't need to prove this before we decline. Don't tell applicants how we detect duplicate claims.
 
 ## Merch
 
@@ -150,6 +152,7 @@ We currently partner with:
 
 -   **Incident.io** – $1,500 off a teams plan
 -   **Speakeasy** – 50% off for 6 months
+-   **Depot** – $5,000 of credit
 
 Discount codes are sent in the welcome email after signup.
 

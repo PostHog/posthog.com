@@ -76,9 +76,9 @@ export const handle: Handle = async ({ event, resolve }) => {
     headers.set('host', hostname)
     // Remove cookies before forwarding to PostHog
     headers.delete('cookie')
-    // Forward the SDK's project token (Bearer phc_...), which capture v1 needs. Strip any other credentials.
-    // If your project token doesn't start with phc_, match exactly 'Bearer <your project token>' instead.
-    if (!headers.get('authorization')?.startsWith('Bearer phc_')) {
+    // Forward PostHog keys (Bearer phc_, phs_ or phx_), which the SDKs need. Strip any other credentials.
+    // To allow an older key without one of these prefixes, also match its exact 'Bearer <key>' value.
+    if (!/^Bearer ph[csx]_/.test(headers.get('authorization') ?? '')) {
       headers.delete('authorization')
     }
     headers.set('accept-encoding', '')
@@ -126,9 +126,9 @@ export const handle: Handle = async ({ event, resolve }) => {
     headers.set('host', hostname)
     // Remove cookies before forwarding to PostHog
     headers.delete('cookie')
-    // Forward the SDK's project token (Bearer phc_...), which capture v1 needs. Strip any other credentials.
-    // If your project token doesn't start with phc_, match exactly 'Bearer <your project token>' instead.
-    if (!headers.get('authorization')?.startsWith('Bearer phc_')) {
+    // Forward PostHog keys (Bearer phc_, phs_ or phx_), which the SDKs need. Strip any other credentials.
+    // To allow an older key without one of these prefixes, also match its exact 'Bearer <key>' value.
+    if (!/^Bearer ph[csx]_/.test(headers.get('authorization') ?? '')) {
       headers.delete('authorization')
     }
     headers.set('accept-encoding', '')
@@ -283,7 +283,7 @@ The code above handles this by checking both `x-forwarded-for` from the incoming
 
 This proxy works with these SvelteKit adapters:
 
-- **adapter-node:** Works out of the box
+- **adapter-node:** Rejects request bodies over 512 KB by default, and session recordings are often larger. Raise the limit with the `BODY_SIZE_LIMIT` environment variable, for example `BODY_SIZE_LIMIT=64M`.
 - **adapter-vercel:** Works with SSR enabled
 - **adapter-netlify:** Works with SSR enabled
 - **adapter-cloudflare:** Works with SSR enabled

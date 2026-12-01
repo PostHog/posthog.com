@@ -213,6 +213,9 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
       platformIconName: String
       platformSourceType: String
       featuredImageCaption: String
+      # "generated" draws the post title onto the featured image for the social card.
+      # Absent: the featured image is the social card.
+      ogImage: String
       sourceId: String
     }
     type TeamData {
@@ -518,6 +521,18 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
       required: Boolean
       description: String
     }
+    type SdkMarkdownReference implements Node @dontInfer {
+      slug: String!
+      title: String
+      contentMaxWidthClass: String
+      tableOfContents: [SdkMarkdownReferenceHeading]
+      body: String
+    }
+    type SdkMarkdownReferenceHeading {
+      value: String
+      url: String
+      depth: Int
+    }
     type AgentSkill implements Node @dontInfer {
       product: String
       name: String
@@ -531,6 +546,28 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
       summary: String
       category: String
       feature: String
+    }
+    type PostHogScopeObject implements Node @dontInfer {
+      scopeObject: String
+      name: String
+      plural: String
+      description: String
+      group: String
+      groupOrder: Int
+      docsUrl: String
+      organizationWide: Boolean
+      actions: [PostHogScopeAction]
+      writeRequires: PostHogScopeRequirement
+    }
+    type PostHogScopeAction {
+      action: String
+      scope: String
+      oauth: Boolean
+      warning: String
+    }
+    type PostHogScopeRequirement {
+      scope: String
+      reason: String
     }
     type PostHogSource implements Node @dontInfer {
       mdx: Mdx @link(by: "frontmatter.sourceId", from: "sourceId")
@@ -771,6 +808,62 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
     type McpLeaderboard implements Node @dontInfer {
         rows: [McpLeaderboardRow!]!
         fetchedAt: Date @dateformat
+    }
+    type ScaleTotals {
+        rowsRead: Float!
+        events: Float!
+        logs: Float!
+        flags: Float!
+        mcp: Float!
+        reports: Float!
+        salesCalls: Float!
+    }
+    type ScaleQueryDurations {
+        queries: Float!
+        medianMs: Float!
+        shareUnderOneSecond: Float!
+        counts: [Float!]!
+    }
+    type ScaleLogOrgSizes {
+        orgs: Float!
+        shares: [Float!]!
+    }
+    type ScaleMcpClient {
+        label: String!
+        share: Float!
+    }
+    type ScaleLatency {
+        hours: [String!]!
+        median: [Float!]!
+        p99: [Float!]!
+    }
+    type ScaleStatus {
+        polledAt: String!
+        eventLag: ScaleLatency!
+        flagResponse: ScaleLatency!
+    }
+    type ScaleData implements Node @dontInfer {
+        dayLabel: String!
+        relativeDay: String!
+        totals: ScaleTotals!
+        logBytes: Float!
+        rowsReadSeries: [Float!]!
+        queryDurations: ScaleQueryDurations!
+        logOrgSizes: ScaleLogOrgSizes!
+        mcpClients: [ScaleMcpClient!]!
+        status: ScaleStatus
+    }
+    type AIAdoptionPoint {
+        month: String!
+        share: Float
+    }
+    type AIAdoptionSeries {
+        facet: String!
+        label: String!
+        points: [AIAdoptionPoint!]!
+    }
+    type AIAdoptionReport implements Node @dontInfer {
+        series: [AIAdoptionSeries!]!
     }
     # searchContentId is how Algolia indexing (gatsby/algoliaConfig.js) joins a page to the MDX it
     # renders. Content templates must pass \`id\` in createPage context, or the page is invisible to search.

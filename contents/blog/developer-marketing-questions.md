@@ -10,6 +10,7 @@ hideAnchor: true
 featuredImage: >-
   https://res.cloudinary.com/dmukukwp6/image/upload/vibes_based_marketing_aff77241ee.png
 featuredImageType: full
+ogImage: generated
 category: Inside PostHog
 tags:
   - Marketing
@@ -43,7 +44,7 @@ The long and still unhelpful answer is "It depends what you're good at."
 
 Non-marketers expect channel advice to be tiered somehow: start with small stuff like social posts, then graduate to medium stuff like events, then big stuff like billboards, then prestige stuff like TV. In reality you can use any channel whenever you want, they all take a lot of work to do well, and you should move between them based on what you can do best and what you can do authentically.
 
-"What you can do best" just means leaning into your strengths. At PostHog, we didn't decide to build [a newsletter](/newsletter) because we thought it was the only channel that mattered, we were just writers who knew how to do that well. A big reason we lean so hard on writing is that [James](/james) simply wrote a lot early on, it worked, and we went from there — other startups aren't so lucky. If we were a group of former TV executives, we'd have done something different.
+"What you can do best" just means leaning into your strengths. At PostHog, we didn't decide to build [a newsletter](/newsletter) because we thought it was the only channel that mattered, we were just writers who knew how to do that well. A big reason we lean so hard on writing is that [James](/community/profiles/27732) simply wrote a lot early on, it worked, and we went from there — other startups aren't so lucky. If we were a group of former TV executives, we'd have done something different.
 
 "What you can do authentically" is harder to define, but is something you should know intuitively. If a channel doesn't _feel_ like an authentic extension of your brand or your internal culture, listen to that. At PostHog we don't avoid webinars and gated whitepapers because those channels are ineffective — it's just that we think they're kind of lame and don't feel very PostHoggy.
 

@@ -7,7 +7,7 @@ import { IconApple } from 'components/OSIcons'
 import Editor from 'components/Editor'
 import WizardCommand from 'components/WizardCommand'
 import Link from 'components/Link'
-import CloudinaryImage from 'components/CloudinaryImage'
+import HoggieImage from 'components/HoggieImage'
 import { CTAs, GetStarted } from 'components/Home/Test'
 import HeroCarousel from 'components/Home/HeroCarousel'
 import { productUsageTabs } from 'components/Home/HeroCarousel/tabs'
@@ -15,10 +15,19 @@ import Tooltip from 'components/RadixUI/Tooltip'
 import WistiaVideo, { WistiaVideoRef } from 'components/WistiaVideo'
 import { Accordion } from 'components/RadixUI/Accordion'
 import OSButton from 'components/OSButton'
+import hedgehogDrivingHogzillaPng from 'hoggies/driving-hogzilla.png'
 const statusDotColor: Record<string, string> = {
     beta: 'bg-yellow',
     alpha: 'bg-orange',
     WIP: 'bg-red',
+}
+
+const statusTooltipLabel: Record<string, string> = {
+    beta: 'Beta',
+    alpha: 'Alpha',
+    WIP: 'On the roadmap',
+    coming_soon: 'On the roadmap',
+    stable: 'Stable',
 }
 
 const sections = [
@@ -82,7 +91,7 @@ const sections = [
                 colSpan: 2,
                 columns: [
                     ['feature_flags', 'experiments', 'no_code_ab_testing', 'early_access', 'endpoints', 'webhooks'],
-                    ['workflows_emails', 'surveys', 'support', 'user_interviews'],
+                    ['workflows_emails', 'surveys', 'support'],
                 ],
             },
         ],
@@ -298,7 +307,18 @@ const ProductRow = ({ product }: { product: any }) => {
                 {product.name}
             </span>
             {product.status && (
-                <span className={`size-1.5 shrink-0 rounded-full ${statusDotColor[product.status] || 'bg-muted'}`} />
+                <Tooltip
+                    delay={0}
+                    trigger={
+                        <span
+                            className={`inline-block size-1.5 shrink-0 rounded-full ${
+                                statusDotColor[product.status] || 'bg-muted'
+                            }`}
+                        />
+                    }
+                >
+                    <span>{statusTooltipLabel[product.status] || product.status}</span>
+                </Tooltip>
             )}
         </button>
     )
@@ -327,8 +347,8 @@ export default function ProductsTest(): JSX.Element {
                     {/* Hero */}
                     <header className="grid gap-4 py-8 text-center @xl:text-left @3xl:grid-cols-[minmax(0,1.25fr)_minmax(15rem,1fr)] @3xl:items-center @3xl:gap-8">
                         <div className="order-1 flex justify-center @3xl:order-2">
-                            <CloudinaryImage
-                                src="https://res.cloudinary.com/dmukukwp6/image/upload/hogzilla_self_driving_486ef58706.png"
+                            <HoggieImage
+                                src={hedgehogDrivingHogzillaPng}
                                 imgClassName="w-72 max-w-full @xl:w-56 @3xl:w-80"
                             />
                         </div>

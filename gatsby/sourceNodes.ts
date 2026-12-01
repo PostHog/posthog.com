@@ -8,9 +8,11 @@ import type {
     MetaobjectsResponseData,
 } from '../src/templates/merch/types'
 import { SUPPORTED_SDK_IDS } from '../src/components/SdkReferences/utils'
+import { getLegacyHogRefSdkIds } from './sdkMarkdownReferences'
 import { tools } from '../src/data/tools'
 import dayjs from 'dayjs'
 import { fetchMCPToolDefinitions } from './utils/fetchMCPTools'
+import { fetchScaleData } from './utils/scaleData'
 import { QUESTIONS_TOPIC_SLUG } from '../src/components/Forum/questionTags'
 
 const DEFAULT_CHANGELOG_PLAYLIST_ID = 'PLnOY1RYHjDfxcuWI_L1xwuhoXAsxR59VL'
@@ -287,32 +289,74 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
         }
     }
 
-    // MCP usage shares for /mcp/leaderboard. The endpoints return percentages only, never raw counts,
-    // because everything sourced here ships in public page data.
+    const fetchLeaderboardRows = async (name: string, limit?: number): Promise<Record<string, unknown>[]> => {
+        const endpointUrl = `https://us.posthog.com/api/environments/2/endpoints/${name}`
+        const res = await fetch(`${endpointUrl}/run`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${process.env.POSTHOG_APP_API_KEY}`,
+            },
+            body: JSON.stringify({ limit }),
+        })
+        if (res.status !== 200) throw new Error(`${name} returned ${res.status}`)
+        const body: { hasMore?: boolean; columns?: string[]; results?: unknown[][] } = await res.json()
+        if (body.hasMore) throw new Error(`${name} returned an incomplete result`)
+        const columns: string[] = body.columns || []
+        return (body.results || []).map((row: unknown[]) =>
+            Object.fromEntries(columns.map((column, i) => [column, row[i]]))
+        )
+    }
+
+    const sourceAIAdoption = async () => {
+        if (!process.env.POSTHOG_APP_API_KEY) return
+        try {
+            // The saved query sets its own LIMIT. An Endpoint limit override fails to parse this query.
+            const rows = await fetchLeaderboardRows('ai_adoption_public_leaderboard_monthly')
+            const series = rows.map(({ facet, label, points }) => {
+                if (
+                    !['model', 'lab', 'framework', 'provider_diversity', 'coverage'].includes(String(facet)) ||
+                    typeof label !== 'string' ||
+                    !label.trim() ||
+                    !Array.isArray(points)
+                ) {
+                    throw new Error('Invalid monthly leaderboard series')
+                }
+                return {
+                    facet,
+                    label,
+                    points: points.map((point) => {
+                        if (!Array.isArray(point) || point.length !== 2)
+                            throw new Error('Invalid monthly leaderboard point')
+                        const [month, share] = point
+                        if (
+                            typeof month !== 'string' ||
+                            !/^\d{4}-(0[1-9]|1[0-2])-01$/.test(month) ||
+                            !(
+                                share === null ||
+                                (typeof share === 'number' && Number.isFinite(share) && share >= 0 && share <= 100)
+                            )
+                        ) {
+                            throw new Error('Invalid monthly leaderboard value')
+                        }
+                        return { month, share }
+                    }),
+                }
+            })
+            createNode({
+                id: createNodeId('ai-adoption-leaderboard'),
+                parent: null,
+                children: [],
+                series,
+                internal: { type: 'AIAdoptionReport', contentDigest: createContentDigest(series) },
+            })
+        } catch (err) {
+            console.warn('Could not load the AI adoption leaderboard:', err)
+        }
+    }
+
     const sourceMCPLeaderboard = async () => {
         if (!process.env.POSTHOG_APP_API_KEY) return
-
-        const headers = {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${process.env.POSTHOG_APP_API_KEY}`,
-        }
-        const fetchEndpoint = async (name: string) => {
-            const endpointUrl = `https://us.posthog.com/api/environments/2/endpoints/${name}`
-            // OFFSET is not allowed with a personal API key, so fetch every row in one request.
-            const res = await fetch(`${endpointUrl}/run`, {
-                method: 'POST',
-                headers,
-                body: JSON.stringify({ limit: 50000 }),
-            })
-            if (res.status !== 200) throw new Error(`${name} returned ${res.status}`)
-            const body: any = await res.json()
-            if (body.hasMore) throw new Error(`${name} returned more than 50000 rows`)
-            const columns: string[] = body.columns || []
-            const rows = (body.results || [])
-                .map((row: unknown[]) => Object.fromEntries(columns.map((column, i) => [column, row[i]])))
-                .filter((row: Record<string, unknown>) => row.week && row.facet && row.label)
-            return rows
-        }
 
         // The page charts these weekly facets over time, and every daily facet. It shows every other weekly
         // facet for the latest week only, so older weeks of those facets would only add weight to the page data.
@@ -322,9 +366,11 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
 
         try {
             const results = await Promise.all(
-                ['mcp_public_leaderboard_weekly', 'mcp_public_leaderboard_daily'].map(fetchEndpoint)
+                ['mcp_public_leaderboard_weekly', 'mcp_public_leaderboard_daily'].map((name) =>
+                    fetchLeaderboardRows(name, 50000)
+                )
             )
-            const rows = results.flat()
+            const rows = results.flat().filter((row) => row.week && row.facet && row.label)
             const weeks = Array.from(
                 new Set(rows.filter((row: any) => row.facet === 'total').map((row: any) => row.week as string))
             ).sort()
@@ -351,6 +397,25 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
             })
         } catch (err) {
             console.error('Error fetching the MCP leaderboard endpoints:', err)
+        }
+    }
+
+    const sourceScaleData = async () => {
+        if (!process.env.POSTHOG_APP_API_KEY) return
+        try {
+            const data = await fetchScaleData(process.env.POSTHOG_APP_API_KEY)
+            createNode({
+                id: createNodeId('scale-data'),
+                parent: null,
+                children: [],
+                internal: {
+                    type: 'ScaleData',
+                    contentDigest: createContentDigest(data),
+                },
+                ...data,
+            })
+        } catch (err) {
+            console.error('Error fetching the /scale data:', err)
         }
     }
 
@@ -1168,7 +1233,8 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
         const fetchRows = async (filters: Record<string, unknown>, pageSize: number) => {
             const referenceQuery = qs.stringify(
                 {
-                    filters,
+                    // Markdown references share these referenceIds with no `data`; skip them so they don't take HogRef slots.
+                    filters: { ...filters, data: { $notNull: true } },
                     pagination: { page: 1, pageSize },
                     sort: ['createdAt:desc'],
                 },
@@ -1192,8 +1258,10 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
             } as unknown as Parameters<typeof createNode>[0])
         }
 
+        const legacyHogRefSdkIds = getLegacyHogRefSdkIds(SUPPORTED_SDK_IDS)
+
         await Promise.all(
-            SUPPORTED_SDK_IDS.flatMap((referenceId) => [
+            legacyHogRefSdkIds.flatMap((referenceId) => [
                 fetchRows({ referenceId: { $eq: referenceId }, version: { $containsi: 'latest' } }, 1),
                 fetchRows(
                     { referenceId: { $eq: referenceId }, version: { $notContainsi: 'latest' } },
@@ -1355,6 +1423,53 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
             }
         } catch (error) {
             console.warn('Failed to fetch data warehouse sources:', error)
+        }
+    }
+
+    // The API scopes a person can grant to a personal API key or OAuth app, with what each one
+    // covers, for /docs/api/scopes. PostHog builds the list from the scope declarations in its repo
+    // (posthog/scope_docs.py) and oauth.posthog.com caches it. Fails soft: without it the page shows
+    // its empty state and the build still passes.
+    const fetchScopeReference = async () => {
+        try {
+            // The signal also aborts reading the body, so a stalled response can't hold up the build.
+            const response = await fetch('https://oauth.posthog.com/oauth/scopes', {
+                signal: AbortSignal.timeout(15000),
+            })
+            if (!response.ok) {
+                console.warn('Failed to fetch API scopes:', response.status)
+                return
+            }
+            const data = await response.json()
+            const groups: string[] = Array.isArray(data?.groups) ? data.groups : []
+            const objects = Array.isArray(data?.objects) ? data.objects : []
+
+            for (const scopeObject of objects) {
+                createNode({
+                    id: createNodeId(`posthog-scope-object-${scopeObject.object}`),
+                    internal: {
+                        type: 'PostHogScopeObject',
+                        contentDigest: createContentDigest(scopeObject),
+                    },
+                    scopeObject: scopeObject.object,
+                    name: scopeObject.name,
+                    plural: scopeObject.plural,
+                    description: scopeObject.description,
+                    group: scopeObject.group,
+                    groupOrder: groups.indexOf(scopeObject.group),
+                    docsUrl: scopeObject.docs_url || null,
+                    organizationWide: Boolean(scopeObject.organization_wide),
+                    actions: (scopeObject.actions || []).map((action) => ({
+                        action: action.action,
+                        scope: action.scope,
+                        oauth: Boolean(action.oauth),
+                        warning: action.warning || null,
+                    })),
+                    writeRequires: scopeObject.write_requires || null,
+                })
+            }
+        } catch (error) {
+            console.warn('Failed to fetch API scopes:', error)
         }
     }
 
@@ -1566,6 +1681,8 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
         sourcePostCategories(),
         sourceCommunityStats(),
         sourceMCPLeaderboard(),
+        sourceScaleData(),
+        sourceAIAdoption(),
         sourceShopifyNodes(),
         sourceSlackEmojis(),
         sourceG2Reviews(),
@@ -1580,5 +1697,6 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
         fetchAchievementGroups(),
         fetchRewards(),
         fetchDataWarehouseSources(),
+        fetchScopeReference(),
     ])
 }

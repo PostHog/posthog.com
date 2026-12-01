@@ -5,13 +5,13 @@ import { Logo } from '@posthog/brand/logo'
 import React, { useState } from 'react'
 const companies = {
     Amplitude: {
-        comparisonURL: '/blog/posthog-vs-amplitude',
+        comparisonURL: '/compare/posthog-vs-amplitude',
     },
     AmplitudeExperiment: {
         comparisonURL: '',
     },
     Mixpanel: {
-        comparisonURL: '/blog/posthog-vs-mixpanel',
+        comparisonURL: '/compare/posthog-vs-mixpanel',
     },
     Heap: {
         comparisonURL: '/compare/posthog-vs-heap',
@@ -20,7 +20,7 @@ const companies = {
         comparisonURL: '/compare/posthog-vs-fullstory',
     },
     GA4: {
-        comparisonURL: '/blog/posthog-vs-ga4',
+        comparisonURL: '/compare/posthog-vs-ga4',
     },
     Hotjar: {
         comparisonURL: '/compare/posthog-vs-hotjar',

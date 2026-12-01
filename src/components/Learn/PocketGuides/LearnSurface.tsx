@@ -1,7 +1,7 @@
 import React from 'react'
 import { MDXProvider } from '@mdx-js/react'
 import { graphql, useStaticQuery } from 'gatsby'
-import { BookOpen } from 'lucide-react'
+import { BookOpen, Check } from 'lucide-react'
 import { MDXRenderer } from 'gatsby-plugin-mdx'
 import Link from 'components/Link'
 import OSButton from 'components/OSButton'
@@ -10,12 +10,12 @@ import { useWindow } from '../../../context/Window'
 
 import { pocketGuideDestination, volumeById, type PocketGuideVolume } from '../../../constants/pocketGuides'
 import usePocketGuideCounts from '../../../hooks/usePocketGuideCounts'
-import BookClubCallout from './BookClubCallout'
 import Cover from './Cover'
 import { openPocketGuide } from './bookOpening'
 import { EntryProvider, bookMdxComponents } from './bookComponents'
 import { useEntry } from './bookContext'
 import { learnChapterPath, learnChapterSlug, normalizeUrl, sectionPages, useBookPages } from './bookModel'
+import { useMarkChapterReadOnMove, useReadChapterSlugs } from './chapterProgress'
 import { isReaderWindowActive } from '../learnTracking'
 
 interface LearnBodyNode {
@@ -61,13 +61,17 @@ const IntroContext = React.createContext<IntroContextValue | null>(null)
 // Defined once, outside the render. New component functions on every render would remount the
 // intro and reset the chapter list's scroll position.
 
-/** `align="center"` lines the button up under a centered cover. */
-function StartReading({ align }: { align?: 'center' }): JSX.Element | null {
+/**
+ * `align="center"` lines the button up under a centered cover. `to` opens a given page instead of the
+ * guide's first chapter, for a section's introduction page that has no cover.
+ */
+function StartReading({ align, to }: { align?: 'center'; to?: string }): JSX.Element | null {
     const intro = React.useContext(IntroContext)
-    if (!intro?.coverVolume || !intro.firstChapterPath) return null
+    const destination = to ?? (intro?.coverVolume ? intro.firstChapterPath : undefined)
+    if (!destination) return null
     return (
         <div className={`not-prose my-6 ${align === 'center' ? 'flex justify-center' : ''}`}>
-            <OSButton asLink to={intro.firstChapterPath} variant="primary" size="md">
+            <OSButton asLink to={destination} variant="primary" size="md">
                 Start reading <span aria-hidden="true">→</span>
             </OSButton>
         </div>
@@ -213,6 +217,8 @@ export default function LearnSurface({ volumeId, chapter, basePath, section }: L
     const bookPages = useBookPages(volumeId)
     const bodies = useBookBodies()
     const counts = usePocketGuideCounts()
+    const readChapterSlugs = useReadChapterSlugs(volumeId)
+    const markChapterReadOnMove = useMarkChapterReadOnMove()
     const coverRef = React.useRef<HTMLDivElement>(null)
 
     const entry = React.useMemo(() => {
@@ -237,14 +243,17 @@ export default function LearnSurface({ volumeId, chapter, basePath, section }: L
     }
 
     const coverVolume = entry.isFrontMatter ? volumeById(volumeId) : undefined
-    const chapters = pages.filter((page) => !page.isFrontMatter)
+    // Numbered pages only, so the Self-driving introduction is listed and its scout pages aren't.
+    const chapters = pages.filter((page) => page.page)
     const firstChapter = chapters[0]
     const firstChapterPath = firstChapter ? learnChapterPath(basePath, firstChapter) : undefined
     const chapterPaths = new Set(chapters.map((page) => learnChapterPath(basePath, page)))
-    // Any chapter link opens the book, then lands on that chapter.
-    const openBook = (event: React.MouseEvent<HTMLDivElement>) => {
+    const handleLinkClick = (event: React.MouseEvent<HTMLDivElement>) => {
         const href = (event.target as Element).closest('a')?.getAttribute('href')?.replace(/\/$/, '')
-        if (!href || !chapterPaths.has(href)) return
+        if (!href) return
+        markChapterReadOnMove({ volumeId, pages, basePath, currentSlug: learnChapterSlug(entry), targetHref: href })
+        // Any chapter link on the front matter opens the book, then lands on that chapter.
+        if (!entry.isFrontMatter || !chapterPaths.has(href)) return
         const cover = coverRef.current?.querySelector<HTMLElement>('[data-pocket-guide-cover]') ?? null
         void openPocketGuide(event, cover, href)
     }
@@ -265,6 +274,18 @@ export default function LearnSurface({ volumeId, chapter, basePath, section }: L
                                     to={learnChapterPath(basePath, page)}
                                     className="group flex items-baseline gap-2 py-1.5 text-base font-normal text-secondary no-underline transition-colors hover:text-primary"
                                 >
+                                    <span className="w-4 shrink-0 self-center">
+                                        {readChapterSlugs.has(learnChapterSlug(page)) ? (
+                                            <>
+                                                <Check
+                                                    className="size-4 text-green"
+                                                    strokeWidth={2.5}
+                                                    aria-hidden="true"
+                                                />
+                                                <span className="sr-only">Read: </span>
+                                            </>
+                                        ) : null}
+                                    </span>
                                     <span className="min-w-0 underline-offset-4 group-hover:underline">
                                         {page.shortTitle}
                                     </span>
@@ -298,11 +319,9 @@ export default function LearnSurface({ volumeId, chapter, basePath, section }: L
         // Introductions end on the setup wizard; the padding keeps it off the window's bottom edge.
         <div
             className={`@container [&>div]:!p-0 ${entry.isFrontMatter ? 'pb-12' : ''}`}
-            onClickCapture={entry.isFrontMatter ? openBook : undefined}
+            onClickCapture={handleLinkClick}
         >
             <EntryProvider value={{ entry, pages, basePath }}>
-                {/* TODO: Remove after the Product Book Club on Nov 4, 2026. */}
-                {volumeId === 'product-analytics' && <BookClubCallout />}
                 <IntroContext.Provider value={intro}>
                     <MDXProvider components={components}>
                         <MDXRenderer>{body}</MDXRenderer>

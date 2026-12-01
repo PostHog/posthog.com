@@ -6,6 +6,7 @@ author:
 featuredImage: >-
   https://res.cloudinary.com/dmukukwp6/image/upload/posthog.com/contents/images/blog/posthog-ceo-diary-blog.png
 featuredImageType: full
+ogImage: generated
 tags:
   - Founders
   - Being CEO
@@ -35,7 +36,7 @@ It is _a lot_ of fun getting things right, and this motivated me early in the co
 
 * Dealing with customers totally transparently. For example, when we launched, none of our competitors had pricing on their pricing page. It's a lot of fun having a community weigh in on what we build.
 
-Neither [Tim](/tim) (my cofounder) nor I can imagine working anywhere else.
+Neither [Tim](/community/profiles/27730) (my cofounder) nor I can imagine working anywhere else.
 
 ## When we launched – being grateful that anyone cares
 

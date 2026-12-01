@@ -9,13 +9,14 @@ import { darkTheme, lightTheme } from './theme'
 import languageMap from './languages'
 import { useValues } from 'kea'
 import { layoutLogic } from 'logic/layoutLogic'
-import Mermaid from 'components/Mermaid'
+const Mermaid = React.lazy(() => import('components/Mermaid'))
 import Tooltip from 'components/Tooltip'
 import usePostHog from 'hooks/usePostHog'
 import { useAppSettings, useAppActions } from '../../context/App'
 import { useWindow } from '../../context/Window'
 import { IconArrowUpRight, IconSparkles } from '@posthog/icons'
 import { useLocation } from '@reach/router'
+import Audience from 'components/Docs/Audience'
 
 type LanguageOption = {
     label?: string
@@ -92,7 +93,11 @@ type MdxCodeBlockChildren = {
 
 export const MdxCodeBlock = ({ children, ...props }: MdxCodeBlock): JSX.Element | null => {
     if (children?.props?.className?.includes('language-mermaid')) {
-        return <Mermaid>{children.props.children}</Mermaid>
+        return (
+            <React.Suspense fallback={null}>
+                <Mermaid>{children.props.children}</Mermaid>
+            </React.Suspense>
+        )
     }
     const childArray = Array.isArray(children) ? children : [children]
 
@@ -305,6 +310,8 @@ export const CodeBlock = ({
         return `https://${region}.posthog.com/sql?open_query=${query}`
     }
 
+    const LabelAudience = currentLanguage.file || label ? React.Fragment : Audience.Humans
+
     return (
         <div className="code-block relative mt-2 mb-4 border border-primary rounded">
             {showLabel && (
@@ -338,33 +345,33 @@ export const CodeBlock = ({
                             </Tab.List>
                         </Tab.Group>
                     ) : showLabel ? (
-                        <div
-                            className="min-w-0 mr-8 px-3 py-2 font-bold opacity-50"
-                            data-md-export={currentLanguage.file || label ? undefined : 'skip'}
-                        >
-                            {currentLanguage.file ? (
-                                <div className="flex items-center space-x-1.5">
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        width="24"
-                                        height="24"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        className="w-4 h-4"
-                                    >
-                                        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
-                                        <polyline points="13 2 13 9 20 9" />
-                                    </svg>
-                                    <span className="font-semibold">{currentLanguage.file}</span>
-                                </div>
-                            ) : (
-                                displayName
-                            )}
-                        </div>
+                        // A bare language name means nothing in the export, where the fence names the language.
+                        <LabelAudience>
+                            <div className="min-w-0 mr-8 px-3 py-2 font-bold opacity-50">
+                                {currentLanguage.file ? (
+                                    <div className="flex items-center space-x-1.5">
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            className="w-4 h-4"
+                                        >
+                                            <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+                                            <polyline points="13 2 13 9 20 9" />
+                                        </svg>
+                                        <span className="font-semibold">{currentLanguage.file}</span>
+                                    </div>
+                                ) : (
+                                    displayName
+                                )}
+                            </div>
+                        </LabelAudience>
                     ) : null}
 
                     <div className="shrink-0 ml-auto flex items-center divide-x divide-border dark:divide-border-dark">
@@ -408,36 +415,37 @@ export const CodeBlock = ({
                             return (
                                 <>
                                     {activeLanguage.runInPostHog !== 'false' && activeLanguage.language === 'sql' && (
-                                        <div
-                                            className="relative flex items-center justify-center px-1"
-                                            data-md-export="skip"
-                                        >
-                                            <a
-                                                href={`${generateSQLEditorLink(activeLanguage.code)}`}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-1 whitespace-nowrap text-muted hover:text-secondary px-1 py-1 bg-transparent hover:bg-border border border-transparent hover:border rounded relative hover:scale-[1.02] active:top-[.5px] active:scale-[.99]"
-                                            >
-                                                Run in PostHog
-                                                <IconArrowUpRight className="w-4 h-4" />
-                                            </a>
-                                        </div>
+                                        <Audience.Humans>
+                                            <div className="relative flex items-center justify-center px-1">
+                                                <a
+                                                    href={`${generateSQLEditorLink(activeLanguage.code)}`}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="inline-flex items-center gap-1 whitespace-nowrap text-muted hover:text-secondary px-1 py-1 bg-transparent hover:bg-border border border-transparent hover:border rounded relative hover:scale-[1.02] active:top-[.5px] active:scale-[.99]"
+                                                >
+                                                    Run in PostHog
+                                                    <IconArrowUpRight className="w-4 h-4" />
+                                                </a>
+                                            </div>
+                                        </Audience.Humans>
                                     )}
 
                                     {showAskAI && (
-                                        <div className="relative flex items-center justify-center px-1 group/askai">
-                                            <button
-                                                onClick={() =>
-                                                    handleAskAboutCode(activeLanguage.code, activeLanguage.language)
-                                                }
-                                                className="ask-posthog-ai-code-snippet inline-flex items-center gap-1 text-muted hover:text-secondary px-1 py-1 bg-transparent hover:bg-border border border-transparent hover:border rounded relative hover:scale-[1.02] active:top-[.5px] active:scale-[.99]"
-                                            >
-                                                <span className="hidden group-hover/askai:inline whitespace-nowrap text-sm">
-                                                    PostHog AI
-                                                </span>
-                                                <IconSparkles className="w-4 h-4" />
-                                            </button>
-                                        </div>
+                                        <Audience.Humans>
+                                            <div className="relative flex items-center justify-center px-1 group/askai">
+                                                <button
+                                                    onClick={() =>
+                                                        handleAskAboutCode(activeLanguage.code, activeLanguage.language)
+                                                    }
+                                                    className="inline-flex items-center gap-1 text-muted hover:text-secondary px-1 py-1 bg-transparent hover:bg-border border border-transparent hover:border rounded relative hover:scale-[1.02] active:top-[.5px] active:scale-[.99]"
+                                                >
+                                                    <span className="hidden group-hover/askai:inline whitespace-nowrap text-sm">
+                                                        PostHog AI
+                                                    </span>
+                                                    <IconSparkles className="w-4 h-4" />
+                                                </button>
+                                            </div>
+                                        </Audience.Humans>
                                     )}
 
                                     {showCopy && (

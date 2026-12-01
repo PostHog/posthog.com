@@ -42,6 +42,8 @@ For a new frontmatter field used in GraphQL, check the declarations in `gatsby/c
 
 Place `<CoverWithChapters />` in every guide introduction, after the opening paragraphs, on the left page. Put setup instructions on the right page. The marker renders the shared `Cover` and a centered Start reading button beside the Chapters list; they stack in narrow containers. `<PocketGuideCover />` and `<StartReading>` also work alone (add `align="center"` to center the button). An introduction without `<CoverWithChapters />` shows the Chapters list after its body.
 
+`Cover` scales its typography, spine, spacing, and artwork together using its own inline-size container. Keep dimensions proportional to the cover rather than inheriting the surrounding page’s typography or reflowing at thumbnail sizes.
+
 The cover, Start reading, and every chapter link open chapter 1 or the linked chapter with the book-opening transition. Do not add another reading CTA to an introduction. Keep introduction copy in one section beneath the topic heading, without a separate "Where to start" section. Include a setup wizard only when readers need an installed integration to follow along; keep demos and extra illustrations in chapters.
 
 ## MDX and figure placement
@@ -150,7 +152,7 @@ For changes:
 
 ## Discovery surfaces
 
-- `Cover.tsx` renders a face-out cover; `Book.tsx` renders a compact spine and exports `BookShelf`. Covers show no volume number. The shelf lists volumes in `POCKET_GUIDE_VOLUMES` order.
+- `Cover.tsx` renders a face-out cover; `Book.tsx` renders a compact card (cover hoggie, series tint, chapter count, volume number) and exports `BookShelf`. Covers show no volume number. The shelf lists volumes in `POCKET_GUIDE_VOLUMES` order.
 - Both use `pocketGuideUrl(volume)` for their default destination. `Cover` also accepts a destination override; the shelf, introductions, and the Product Analytics overview pass chapter 1. `Cover` opens its destination with the book-opening transition in the current window; `Book` opens a new window. Keep routing decisions in the shared helpers.
 - `VolumeCard.tsx` combines a cover, description, and CTA. `GuidesForProduct.tsx` selects a volume by `docsProduct` and returns nothing when none matches.
 - `usePocketGuideCounts.ts` controls displayed counts. By default it counts chapter paths with numeric order greater than 0 and excludes `isPrimer` pages. `countOrientationPages` instead includes numeric orders starting at 0. This display logic does not prescribe a chapter outline.
@@ -168,3 +170,5 @@ The transition animates an inert copy of the cover in a temporary layer clipped 
 - A navigation that stalls for 5 seconds restores the source page.
 
 Run `pnpm exec node --test src/components/Learn/PocketGuides/bookOpening.test.ts` after changes.
+
+Term popup definitions in `terms.tsx` support Markdown backticks for inline code. These render through the shared `InlineCode` component, using the website’s existing light and dark styling.

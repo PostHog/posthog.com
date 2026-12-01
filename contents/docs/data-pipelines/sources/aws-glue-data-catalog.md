@@ -54,9 +54,19 @@ When linking AWS Glue Data Catalog, you'll need:
         "glue:GetJobRuns",
         "glue:GetCrawlers",
         "glue:ListCrawls",
+        "glue:GetCrawlerMetrics",
+        "glue:GetClassifiers",
         "glue:ListWorkflows",
         "glue:GetWorkflowRuns",
-        "glue:ListDataQualityResults"
+        "glue:BatchGetWorkflows",
+        "glue:ListDataQualityResults",
+        "glue:ListDataQualityRulesets",
+        "glue:ListDataQualityRulesetEvaluationRuns",
+        "glue:GetTriggers",
+        "glue:GetConnections",
+        "glue:ListRegistries",
+        "glue:ListSchemas",
+        "glue:ListSchemaVersions"
       ],
       "Resource": "*"
     }
@@ -71,8 +81,18 @@ You can scope this down to only the permissions you need:
 | `databases`, `tables`, `partitions`, `table_versions` | `glue:GetDatabases`, `glue:GetTables`, `glue:GetPartitions`, `glue:GetTableVersions` |
 | `jobs`, `job_runs`                                    | `glue:GetJobs`, `glue:GetJobRuns`                                                    |
 | `crawlers`, `crawls`                                  | `glue:GetCrawlers`, `glue:ListCrawls`                                                |
+| `crawler_metrics`                                     | `glue:GetCrawlerMetrics`                                                             |
+| `classifiers`                                         | `glue:GetClassifiers`                                                                |
 | `workflow_runs`                                       | `glue:ListWorkflows`, `glue:GetWorkflowRuns`                                         |
+| `workflows`                                           | `glue:ListWorkflows`, `glue:BatchGetWorkflows`                                       |
 | `data_quality_results`                                | `glue:ListDataQualityResults`                                                        |
+| `data_quality_rulesets`                               | `glue:ListDataQualityRulesets`                                                       |
+| `data_quality_ruleset_evaluation_runs`                | `glue:ListDataQualityRulesetEvaluationRuns`                                          |
+| `triggers`                                            | `glue:GetTriggers`                                                                   |
+| `connections`                                         | `glue:GetConnections`                                                                |
+| `schema_registries`                                   | `glue:ListRegistries`                                                                |
+| `schemas`                                             | `glue:ListSchemas`                                                                   |
+| `schema_versions`                                     | `glue:ListSchemaVersions`                                                            |
 
 3. Create an access key for the user under **Security credentials** > **Access keys**.
 4. Copy the **Access key ID** and **Secret access key** – you'll need both when linking the source in PostHog.

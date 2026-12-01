@@ -3,6 +3,7 @@ import { graphql } from 'gatsby'
 import ReaderView from 'components/ReaderView'
 import SEO from 'components/seo'
 import CloudinaryImage from 'components/CloudinaryImage'
+import HoggieImage, { HoggieCrop } from 'components/HoggieImage'
 import { CallToAction } from 'components/CallToAction'
 import TabbedCarousel from 'components/TabbedCarousel'
 import type { TabbedCarouselTab } from 'components/TabbedCarousel'
@@ -37,6 +38,10 @@ import {
     IconTerminal,
     IconWarning,
 } from '@posthog/icons'
+import hedgehog996Png from 'hoggies/9-9-6.png'
+import hedgehogFingerGunsPng from 'hoggies/finger-guns.png'
+import hedgehogHotPopcornPng from 'hoggies/popcorn.png'
+import hedgehogTransformerPng from 'hoggies/transformer.png'
 
 type IconComponent = React.ComponentType<{ className?: string }>
 type CloudinarySrc = `https://res.cloudinary.com/${string}`
@@ -165,7 +170,7 @@ const signalSources: { Icon: IconComponent; color: string; name: string; descrip
         color: 'text-purple',
         name: 'External tools',
         description: 'Zendesk, Linear, GitHub issues',
-        href: '/docs/self-driving/signals',
+        href: '/docs/self-driving/inbox/sources',
     },
 ]
 
@@ -196,7 +201,7 @@ const scoutGroups: IconGroup[] = [
 const loopTabs: TabbedCarouselTab[] = [
     {
         value: 'signals',
-        label: 'Signals',
+        label: 'Sources',
         color: 'bg-blue',
         activeText: 'text-white',
         progressBar: 'bg-white shadow-[0_0_6px_2px_rgba(0,0,0,0.2)]',
@@ -206,7 +211,10 @@ const loopTabs: TabbedCarouselTab[] = [
                 highlightedTitle="happening in your product"
                 image="https://res.cloudinary.com/dmukukwp6/image/upload/report_177cacd2dd.png"
             >
-                <p className="m-0">A signal is a single observation about your product.</p>
+                <p className="m-0">
+                    Sources stream your product data into PostHog, and every notable finding becomes evidence for a
+                    report.
+                </p>
                 <div className="not-prose mt-4 grid grid-cols-1 gap-x-4 gap-y-3 @sm:grid-cols-2">
                     {signalSources.map(({ Icon, color, name, description, href }) => (
                         <div key={name} className="flex items-start gap-2">
@@ -687,7 +695,12 @@ const ContextWarehouseSection = (): JSX.Element => (
 type HumanRole = {
     heading: string
     copy: string
-    image: CloudinarySrc
+    /** A bundled hoggie PNG. */
+    image: string
+    /** Flips the hoggie to face the other way. */
+    mirror?: boolean
+    /** Shows only this box of the hoggie. */
+    crop?: HoggieCrop
     alt: string
 }
 
@@ -695,19 +708,23 @@ const humanRoles: HumanRole[] = [
     {
         heading: "You're (still) the driver",
         copy: "Like a Waymo, a self-driving product doesn't decide where you're going (it just makes getting there easier). You choose where the product goes next.",
-        image: 'https://res.cloudinary.com/dmukukwp6/image/upload/w_500,c_limit,q_auto,f_auto/hog_head_point_b6a2ffb400.png',
+        image: hedgehogFingerGunsPng,
+        crop: [0, 38, 940, 631],
         alt: 'A hedgehog pointing to the side',
     },
     {
         heading: 'Skip to the good part',
         copy: "Somebody's gotta clean up around here. Turns out it doesn't have to be you. Bug fixes and maintenance work land in your inbox. Hit merge and move on with your day.",
-        image: 'https://res.cloudinary.com/dmukukwp6/image/upload/hog_head_popcorn_82aa11ea69.png',
+        image: hedgehogHotPopcornPng,
+        crop: [35, 50, 926, 621],
         alt: 'A hedgehog eating popcorn',
     },
     {
         heading: 'Outship everyone',
         copy: "Product capability used to scale with headcount. Now it's handled (without adding any). A small team with self-driving can outship companies 10x the size.",
-        image: 'https://res.cloudinary.com/dmukukwp6/image/upload/hog_head_laptop_2afc8d8955.png',
+        image: hedgehog996Png,
+        mirror: true,
+        crop: [38, 33, 924, 620],
         alt: 'A hedgehog working at a laptop',
     },
 ]
@@ -809,8 +826,8 @@ export default function SelfDrivingPage({
     return (
         <>
             <SEO
-                title="PostHog self-driving"
-                description="PostHog is the context warehouse and product toolkit that helps humans and AI agents understand, improve, and ship better products."
+                title="Self-driving – Proactive fixes from product data | PostHog"
+                description="PostHog proactively analyzes your events, errors, and session replays, spots what is hurting your product, and suggests targeted fixes before you ask."
                 image="/images/og/default.png"
             />
             <ReaderView
@@ -833,14 +850,13 @@ export default function SelfDrivingPage({
                                     </span>
                                 </h1>
                                 <p className="mt-5 mb-0 max-w-3xl text-lg leading-relaxed text-secondary">
-                                    <strong className="text-primary">
-                                        You have a new pull request ready for review.
-                                    </strong>{' '}
-                                    <em>(Yep, really.)</em>
+                                    <strong className="text-primary">You have a new report in your inbox.</strong>{' '}
+                                    <em>(It already has a pull request.)</em>
                                 </p>
                                 <p className="mb-0 mt-6 max-w-3xl text-[15px] text-secondary @xl/reader-content:text-[17px]">
-                                    While you slept, PostHog dug through your product data, found what was worth fixing,
-                                    and had agents do the work. <Highlight>All you need to do is hit merge.</Highlight>
+                                    While you slept, PostHog dug through your product data, cut through the noise, and
+                                    turned what matters into prioritized reports. When the fix is clear, an agent does
+                                    the work. <Highlight>You decide what ships.</Highlight>
                                 </p>
                                 <p className="mb-0 mt-4 max-w-3xl text-[15px] text-secondary @xl/reader-content:text-[17px]">
                                     PostHog instruments your codebase, then combines that context with product data like
@@ -884,11 +900,11 @@ export default function SelfDrivingPage({
                         </div>
 
                         {/* PostHog agents run on their own, but don't run wild */}
-                        <CloudinaryImage
-                            src="https://res.cloudinary.com/dmukukwp6/image/upload/transformer_hedgehog_2a379334d7.png"
+                        <HoggieImage
+                            src={hedgehogTransformerPng}
+                            crop={[170, 20, 670, 930]}
                             alt="A hedgehog transforming into a self-driving machine"
-                            className="@lg/reader-content:float-right @lg/reader-content:max-w-[220px] @lg/reader-content:ml-6 mb-4 mt-2"
-                            imgClassName="w-full"
+                            className="w-full @lg/reader-content:float-right @lg/reader-content:max-w-[220px] @lg/reader-content:ml-6 mb-4 mt-2"
                         />
                         <h3 className={sectionHeadingClassName}>PostHog agents run on their own, but don't run wild</h3>
                         <p>
@@ -924,9 +940,9 @@ export default function SelfDrivingPage({
                                     color: 'text-blue',
                                     text: (
                                         <>
-                                            <strong className="text-primary">PRs {'>'} Issues.</strong> Raw signals are
-                                            deduped and clustered into reports. Actionable ones become PRs. You only pay
-                                            for real work completed.
+                                            <strong className="text-primary">PRs {'>'} Issues.</strong> Findings from
+                                            all your sources are deduped and clustered into reports. Actionable ones
+                                            become PRs. You only pay for real work completed.
                                         </>
                                     ),
                                 },
@@ -1017,7 +1033,7 @@ export default function SelfDrivingPage({
                             <em>Then what?</em>
                         </p>
                         <div className="not-prose grid grid-cols-1 @md/reader-content:grid-cols-3 gap-3 my-6">
-                            {humanRoles.map(({ heading, copy, image, alt }) => (
+                            {humanRoles.map(({ heading, copy, image, mirror, crop, alt }) => (
                                 <div
                                     key={heading}
                                     className={`flex flex-col overflow-hidden rounded-md border border-primary ${humanRoleCardBackground}`}
@@ -1027,11 +1043,12 @@ export default function SelfDrivingPage({
                                         <p className="m-0 mt-1 text-base text-secondary">{copy}</p>
                                     </div>
                                     <div className="mt-auto px-6 @md/reader-content:px-8">
-                                        <CloudinaryImage
+                                        <HoggieImage
                                             src={image}
+                                            mirror={mirror}
+                                            crop={crop}
                                             alt={alt}
                                             className="w-full !block"
-                                            imgClassName="w-full !block"
                                         />
                                     </div>
                                 </div>

@@ -9,6 +9,7 @@ import { flattenMenu, replacePath } from './utils'
 import { HOGPEDIA_RESERVED } from '../src/components/Hogpedia/categories'
 import { isLatestVersion, typeHasPage } from '../src/components/SdkReferences/utils'
 import { POCKET_GUIDE_SOURCE, pocketGuidePageContext } from '../src/constants/pocketGuides'
+import { catalog, docUrl, libraryRootUrl } from '../src/components/UILibraryDocs/catalog'
 const Slugger = require('github-slugger')
 const markdownLinkExtractor = require('markdown-link-extractor')
 
@@ -141,6 +142,13 @@ export const createPages: GatsbyNode['createPages'] = async ({ actions: { create
         })
     }
 
+    for (const pagePath of [libraryRootUrl, ...catalog.map((entry) => docUrl(entry.slug))]) {
+        createPage({ path: pagePath, component: path.resolve('src/templates/UILibraryDocs.tsx'), context: {} })
+    }
+
+    // Minimal builds, such as the preview deploys, need these pages too.
+    await createSdkMarkdownReferencePages({ createPage, graphql })
+
     if (isMinimalBuild) {
         return createMinimalPages({ createPage, graphql })
     }
@@ -151,8 +159,6 @@ export const createPages: GatsbyNode['createPages'] = async ({ actions: { create
     const BlogTagTemplate = path.resolve(`src/templates/BlogTag.tsx`)
     const BlogTemplate = path.resolve(`src/templates/Blog.tsx`)
     const CustomerTemplate = path.resolve(`src/templates/Customer.js`)
-    const AppTemplate = path.resolve(`src/templates/App.js`)
-    const PipelineTemplate = path.resolve(`src/templates/Pipeline.js`)
     const DashboardTemplate = path.resolve(`src/templates/Template.tsx`)
     const WorkflowTemplate = path.resolve(`src/templates/WorkflowTemplate.tsx`)
     const Job = path.resolve(`src/templates/Job.tsx`)
@@ -307,28 +313,6 @@ export const createPages: GatsbyNode['createPages'] = async ({ actions: { create
                 }
                 contributors: group(field: frontmatter___authorData___name) {
                     fieldValue
-                }
-            }
-            apps: allMdx(filter: { fields: { slug: { regex: "/^/apps/" } } }) {
-                nodes {
-                    id
-                    fields {
-                        slug
-                    }
-                    frontmatter {
-                        documentation
-                    }
-                }
-            }
-            cdp: allMdx(filter: { fields: { slug: { regex: "/^/cdp/" } } }) {
-                nodes {
-                    id
-                    fields {
-                        slug
-                    }
-                    frontmatter {
-                        documentation
-                    }
                 }
             }
             ${POCKET_GUIDE_QUERY_FIELDS}
@@ -1006,32 +990,6 @@ export const createPages: GatsbyNode['createPages'] = async ({ actions: { create
         })
     })
 
-    result.data.apps.nodes.forEach((node) => {
-        const { slug } = node.fields
-        const { documentation } = node.frontmatter
-        createPage({
-            path: slug,
-            component: AppTemplate,
-            context: {
-                id: node.id,
-                documentation: documentation || '',
-            },
-        })
-    })
-
-    result.data.cdp.nodes.forEach((node) => {
-        const { slug } = node.fields
-        const { documentation } = node.frontmatter
-        createPage({
-            path: slug,
-            component: PipelineTemplate,
-            context: {
-                id: node.id,
-                documentation: documentation || '',
-            },
-        })
-    })
-
     result.data.templates.nodes.forEach((node) => {
         const { slug } = node.fields
         // Template starter directories and sibling skills aren't public pages.
@@ -1212,6 +1170,31 @@ function createSdkReferencePages({
                 })
             }
         })
+    })
+}
+
+/** SDK references from Strapi render as plain Markdown, never as MDX (gatsby/sdkMarkdownReferences.js). */
+async function createSdkMarkdownReferencePages({
+    createPage,
+    graphql,
+}: {
+    createPage: Parameters<GatsbyNode['createPages']>[0]['actions']['createPage']
+    graphql: Parameters<GatsbyNode['createPages']>[0]['graphql']
+}) {
+    const result = (await graphql(`
+        {
+            allSdkMarkdownReference {
+                nodes {
+                    id
+                    slug
+                }
+            }
+        }
+    `)) as any
+    if (result.errors) throw result.errors
+    const component = path.resolve(`src/templates/sdk/SdkMarkdownReference.tsx`)
+    result.data.allSdkMarkdownReference.nodes.forEach(({ id, slug }) => {
+        createPage({ path: slug, component, context: { id } })
     })
 }
 
