@@ -651,7 +651,7 @@ export default function Customers(): JSX.Element {
 
                     <SectionLayout className="!mb-4">
                         <SectionHeader>
-                            <h2 className="mb-0 text-xl">Every case study, in a table</h2>
+                            <h2 className="mb-0 text-xl">The customer story so far</h2>
                             <p className="mb-0 mt-1 text-base text-secondary">
                                 Filter by product, industry, or team to find a company like yours.
                             </p>
