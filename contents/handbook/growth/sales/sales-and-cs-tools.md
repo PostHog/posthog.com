@@ -23,7 +23,8 @@ The three tools layer on top of each other: Zoom hosts the call, Gong records it
 
 1. **Zoom** – Run every customer and sales call on Zoom. You'll also need a Zoom Pro account for Gong recording to work – request one via the `1Password SaaS Manager` Slack app if you don't have it. If you happen to use [Calendly](https://calendly.com/) for scheduling, you can set Zoom as its default location so booked calls land on Zoom automatically, but that's optional.
 2. **Gong** – Request access via the `1Password SaaS Manager` Slack app, then connect it to your calls:
-   - Download the [Gong Meeting Manager](https://workspace.google.com/marketplace/app/gong_meeting_manager/779001639133) extension, which triggers a user consent page when you join calls.
+   - Install the [Gong Meeting Manager](https://workspace.google.com/marketplace/app/gong_meeting_manager/779001639133) add-on, which triggers a user consent page when you join calls. Install it from the add-ons panel in Google Calendar (the side panel on the right), not from the Marketplace link – the Marketplace can show it as blocked by an admin even when you have access.
+   - If Google Calendar also says the add-on is blocked, ask the ops team to add you to the GTM App access group in Google Workspace and check your Gong permissions.
    - Connect your Calendly link (if you use one) with the Gong consent page <PrivateLink url="https://posthog.slack.com/archives/C01MGUHFH6G/p1770157267662229?thread_ts=1770157176.458439&amp;cid=C01MGUHFH6G">using this guide on Slack</PrivateLink>.
    - Once connected, Gong automatically joins and records your Zoom calls into the shared library.
 3. **Granola** – Install the [Granola](https://www.granola.ai/) app and connect it to your calendar. It runs on your laptop and transcribes whatever call you're in (including your Zoom calls), so you get notes and a transcript without adding another bot to the meeting.
@@ -36,15 +37,6 @@ You can show a video in your Zoom waiting room, so customers who join early can 
 2. Compress the video to less than 30 MB. Zoom does not accept larger files. An AI agent or a tool such as [HandBrake](https://handbrake.fr/) can do this for you.
 3. Open the [Zoom web settings](https://zoom.us/profile/setting) and go to the **Settings** tab. This is not the Zoom desktop app.
 4. Find **Customize Waiting Room** and upload your video.
-
-### Connect your Google account to Customer analytics
-
-Connect your Google account in <PrivateLink url="https://us.posthog.com/project/2/customer_analytics/configuration?tab=customer-analytics-calendar-sync#selectedSetting=customer-analytics-calendar-sync">Customer analytics settings</PrivateLink>. This syncs your Gmail and Google Calendar to the accounts in your book:
-
-- **Email** – Your email threads with a customer show on the **Emails** tab of their account. Customer analytics drops internal-only messages.
-- **Meetings** – Your customer meetings show on the **Meetings** tab of the account. Customer analytics skips private and internal-only meetings.
-
-The [automated relationship score](/handbook/customer-success/health-tracking#automated-relationship-score) uses this data for its email and meetings signals.
 
 ### AI investigation tools
 
@@ -65,10 +57,19 @@ The fastest way to dig into an account is an AI agent wired into our tools. Not 
   - <PrivateLink url="https://us.posthog.com/project/2">PostHog App + Website</PrivateLink> reference within PostHog US instance
 - <PrivateLink url="https://quote.posthog.net/">QuoteHog</PrivateLink>
 - <PrivateLink url="https://posthog.lightning.force.com/">Salesforce</PrivateLink>
-- <PrivateLink url="https://posthog.vitally-eu.io/">Vitally</PrivateLink> - once you've logged in once with Google ask your Team Lead to upgrade your role to Team Member
+- <PrivateLink url="https://us.posthog.com/project/2/customer_analytics">PostHog Customer Analytics</PrivateLink> (make sure to [connect your Google Account](#connect-your-google-account-to-customer-analytics))
 - <PrivateLink url="https://us.posthog.com/project/2/support/tickets">PostHog Support</PrivateLink>
 - [Zoom](https://zoom.com/)
 - *Note: Add yourself to group emails sent to sales@posthog.com or cs@posthog.com by joining the corresponding Google Group ([sales@](https://groups.google.com/a/posthog.com/g/sales/about) or [cs@](https://groups.google.com/a/posthog.com/g/cs/about)). It's important you don't mark these emails as spam as Google will unsubscribe you from these group emails.*
+
+### Connect your Google account to Customer analytics
+
+Connect your Google account in <PrivateLink url="https://us.posthog.com/project/2/customer_analytics/configuration?tab=customer-analytics-calendar-sync#selectedSetting=customer-analytics-calendar-sync">Customer analytics settings</PrivateLink>. This syncs your Gmail and Google Calendar to the accounts in your book:
+
+- **Email** – Your email threads with a customer show on the **Emails** tab of their account. Customer analytics drops internal-only messages.
+- **Meetings** – Your customer meetings show on the **Meetings** tab of the account. Customer analytics skips private and internal-only meetings.
+
+The [automated relationship score](/handbook/customer-success/health-tracking#automated-relationship-score) uses this data for its email and meetings signals.
 
 ### Tools requiring approval
 You can self-serve access requests to the following tools using the `1Password SaaS Manager` Slack app
@@ -122,16 +123,11 @@ Why should engineers have all the fun? We routinely build our own internal tooli
 - <PrivateLink url='https://hogflix.dev/'>HogFlix</PrivateLink> - demo app.
 - <PrivateLink url='https://github.com/PostHog/hedgeground'>Hedgeground</PrivateLink> - LLM-focused demo app.
 - <PrivateLink url='https://reinvented-won.vercel.app/'>Wheel of Names</PrivateLink> - randomly pick a person.
-- <PrivateLink url='https://posthog-academy.vercel.app/'>Academy</PrivateLink> - training platform.
 - <PrivateLink url='https://quote.posthog.com'>QuoteHog</PrivateLink> - create quotes for customers. Automatically create quotes 90 days out from renewal by connecting QuoteHog to Salesforce, then switching on <strong>QuoteHog Bot Integration</strong> in the <strong>Salesforce Integration</strong> card on your profile page
-- <PrivateLink url='https://github.com/PostHog/hogspy'>HogSpy</PrivateLink> - Chrome extension for extra debugging info about PostHog usage.
+- <PrivateLink url='https://github.com/PostHog/hogspy'>PostHog staff Chrome extension</PrivateLink> - Chrome extension for extra debugging info about PostHog usage.
 - <PrivateLink url='https://github.com/PostHog/learn'>Learn</PrivateLink> - prompts for PostHog Code on how to use PostHog effectively.
-- <PrivateLink url='https://github.com/PostHog/yahe'>Yet Another Hog Spy</PrivateLink> - Chrome extension to identify SDKs used on a website.
-- <PrivateLink url='https://gotwatchtower.com/'>WatchTower</PrivateLink> - alerts for your accounts.
-- <PrivateLink url='https://github.com/PostHog/blake-bot'>Blake Bot</PrivateLink> - Slack bot to retrieve customer data.
-- <PrivateLink url='https://github.com/PostHog/vitally-mcp-server'>Vitally MCP Server</PrivateLink> - expose Vitally data over MCP (public version also available).
+- <PrivateLink url='https://github.com/PostHog/yahe'>Yet Another Hog Extension</PrivateLink> - Chrome extension to identify SDKs used on a website.
 - <PrivateLink url='https://github.com/PostHog/skills'>Claude Skills</PrivateLink> - miscellaneous skills for retrieving data.
-- <PrivateLink url='https://stakeholdermap.vercel.app'>Stakeholder Mapping</PrivateLink> - visualise accounts from Vitally data.
 - <PrivateLink url='https://github.com/PostHog/forage'>Forage</PrivateLink> - outbound sales tooling.
-- <PrivateLink url='https://sdkscanner.posthog.dev/'>SDK Scanner</PrivateLink> - spy on tools used by customers.
+- <PrivateLink url='https://sdk-scanner.posthog.dev/'>SDK Scanner</PrivateLink> - detect other SDKs installed by customers.
 - <PrivateLink url='https://github.com/PostHog/md-crm'>MD CRM</PrivateLink> - markdown CRM.
