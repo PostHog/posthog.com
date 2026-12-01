@@ -105,6 +105,15 @@
             ]
         },
         {
+            "source": "/connect/posthog/redirect/:rest*",
+            "headers": [
+                {
+                    "key": "Referrer-Policy",
+                    "value": "no-referrer"
+                }
+            ]
+        },
+        {
             "source": "/.well-known/oauth/:app/logo.png",
             "headers": [
                 {
