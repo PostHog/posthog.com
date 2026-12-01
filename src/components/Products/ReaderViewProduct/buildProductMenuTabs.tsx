@@ -9,6 +9,7 @@ import {
     IconTerminal,
     IconVideoCamera,
 } from '@posthog/icons'
+import { Check } from 'lucide-react'
 import { TreeMenu } from 'components/TreeMenu'
 import {
     learnChapterPath,
@@ -17,7 +18,7 @@ import {
     sectionPages,
     useBookPages,
 } from 'components/Learn/PocketGuides/bookModel'
-import { markChapterReadOnMove } from 'components/Learn/PocketGuides/chapterProgress'
+import { useMarkChapterReadOnMove, useReadChapterSlugs } from 'components/Learn/PocketGuides/chapterProgress'
 import { isSelfDrivingPage, pocketGuideUrl, volumeById } from '../../../constants/pocketGuides'
 import type { LearnHubPage } from '../../../constants/pocketGuides'
 import usePlatformList from 'hooks/docs/usePlatformList'
@@ -71,7 +72,10 @@ const DocsTreeMenu = ({
 }) => {
     const installItem = useMemo(() => items.find((i) => i.url && /\/installation$/.test(i.url)), [items])
     const installBase = installItem?.url ? installItem.url.replace(/^\//, '') : 'docs/__no-install__/installation'
-    const platforms = usePlatformList(installBase, `${productName.toLowerCase()} installation`, { sortAlpha: true })
+    const platforms = usePlatformList(installBase, `${productName.toLowerCase()} installation`, {
+        // A nav entry with `platformOrder: 'nav'` keeps its own order instead of A to Z
+        sortAlpha: (installItem as any)?.platformOrder !== 'nav',
+    })
 
     const itemsWithInstall = useMemo(() => {
         if (!installItem || platforms.length === 0) return items
@@ -116,6 +120,8 @@ const LearnNav = ({
 }) => {
     const pages = sectionPages(useBookPages(volumeId), section)
     const posthog = usePostHog()
+    const markChapterReadOnMove = useMarkChapterReadOnMove()
+    const readChapterSlugs = useReadChapterSlugs(volumeId)
     const volume = volumeById(volumeId)
     const guideBasePath = volume ? pocketGuideUrl(volume) : basePath
     // Chapters are numbered as in the guide ("1. Events and properties"); the introduction is not.
@@ -128,6 +134,15 @@ const LearnNav = ({
         url: learnChapterPath(guideBasePath, page),
         // Full titles are questions, often longer than the sidebar is wide.
         wrap: fullTitles,
+        marker:
+            page.page && !page.isFrontMatter ? (
+                readChapterSlugs.has(learnChapterSlug(page)) ? (
+                    <>
+                        <Check className="size-full text-green" strokeWidth={2.5} aria-hidden="true" />
+                        <span className="sr-only">Read: </span>
+                    </>
+                ) : null
+            ) : undefined,
     }))
     const hub = volume?.learnHub
     const isSelfDriving = (index: number) => isSelfDrivingPage(volumeId, pages[index])

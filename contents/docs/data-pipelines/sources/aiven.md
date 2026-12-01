@@ -9,7 +9,7 @@ availability:
 sourceId: Aiven
 ---
 
-The Aiven connector syncs your projects, services, billing data, service integrations, and plan details from [Aiven](https://aiven.io) into the PostHog data warehouse.
+The Aiven connector syncs your projects, services, service backups, alerts, billing data, service integrations, and plan details from [Aiven](https://aiven.io) into the PostHog data warehouse.
 
 ## Adding a data source
 
@@ -25,10 +25,12 @@ Once the syncs are complete, you can start using Aiven data in PostHog.
 
 | Table                   | Description                                                                                                          | Sync method  |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------ |
-| `projects`              | Aiven projects — the container that groups services and their billing                                                | Full refresh |
-| `organizations`         | Aiven organizations — the top-level tenant that owns projects and billing                                            | Full refresh |
+| `projects`              | Aiven projects – the container that groups services and their billing                                                | Full refresh |
+| `organizations`         | Aiven organizations – the top-level tenant that owns projects and billing                                            | Full refresh |
 | `services`              | Running Aiven managed services (Kafka, PostgreSQL, ClickHouse, OpenSearch, etc.)                                     | Full refresh |
 | `service_integrations`  | Integrations between Aiven services and endpoints, such as metrics or log shipping                                   | Full refresh |
+| `service_backups`       | Stored backups of each Aiven service, with their time, size, and storage location                                    | Full refresh |
+| `project_alerts`        | Active alerts for the services and nodes of each Aiven project                                                       | Full refresh |
 | `service_plans`         | Service plans available to an Aiven project, with size, backup configuration, and per-region prices (off by default) | Full refresh |
 | `billing_groups`        | Billing groups that aggregate charges for one or more projects                                                       | Full refresh |
 | `billing_group_credits` | Credits applied to a billing group that offset the group's invoices                                                  | Full refresh |
