@@ -178,7 +178,7 @@ export default function HubSpotSource(): JSX.Element {
                 description:
                     'Connect HubSpot to PostHog to link who your leads and customers are to how they use your product, so you can see which leads to call and which deals are going cold.',
                 ctaLabel: 'Connect HubSpot to get started',
-                ctaTo: '/docs/data-pipelines/sources',
+                ctaTo: '/docs/data-pipelines/sources/hubspot',
                 Hedgehog: HedgehogPhoneCall,
             }}
             whatSyncs={{
@@ -218,7 +218,7 @@ export default function HubSpotSource(): JSX.Element {
                 title: 'Your best leads are already smoldering',
                 description: 'Some of your leads used your product all week. Connect HubSpot and call them first.',
                 ctaLabel: 'Turn up the heat',
-                ctaTo: '/docs/data-pipelines/sources',
+                ctaTo: '/docs/data-pipelines/sources/hubspot',
                 Hedgehog: HedgehogDynamite,
             }}
         />

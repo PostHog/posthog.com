@@ -183,7 +183,7 @@ export default function StripeSource(): JSX.Element {
                 description:
                     'Connect Stripe to PostHog to put your revenue and product data in one place, so you can see which features drive revenue and what customers do before they cancel.',
                 ctaLabel: 'Connect Stripe to get started',
-                ctaTo: '/docs/data-pipelines/sources',
+                ctaTo: '/docs/data-pipelines/sources/stripe',
                 Hedgehog: HedgehogMoney,
             }}
             whatSyncs={{
@@ -223,7 +223,7 @@ export default function StripeSource(): JSX.Element {
                 title: "You've exported from Stripe for the last time",
                 description: 'Connect Stripe and never open a spreadsheet to answer one question again.',
                 ctaLabel: 'Show me the money (data)',
-                ctaTo: '/docs/data-pipelines/sources',
+                ctaTo: '/docs/data-pipelines/sources/stripe',
                 Hedgehog: HedgehogHahaBizzniss,
             }}
         />

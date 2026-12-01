@@ -187,7 +187,7 @@ export default function SupabaseSource(): JSX.Element {
                 description:
                     'Connect Supabase to PostHog to link who your users are to how they use your product, so you can see which signups activate and which accounts go quiet.',
                 ctaLabel: 'Connect Supabase to get started',
-                ctaTo: '/docs/data-pipelines/sources',
+                ctaTo: '/docs/data-pipelines/sources/supabase',
                 Hedgehog: HedgehogRocket,
             }}
             whatSyncs={{
@@ -229,7 +229,7 @@ export default function SupabaseSource(): JSX.Element {
                 description:
                     'auth.users knows when they signed up and when they last signed in. PostHog knows why they left.',
                 ctaLabel: 'Stop getting ghosted',
-                ctaTo: '/docs/data-pipelines/sources',
+                ctaTo: '/docs/data-pipelines/sources/supabase',
                 Hedgehog: HedgehogShocked,
             }}
         />

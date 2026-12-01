@@ -79,7 +79,7 @@ export default function SourcesCatalog(): JSX.Element {
                     {guides.map((source) => (
                         <li key={source.slug}>
                             <Link
-                                to={getSourceDocsPath(source)}
+                                to={`/data-pipelines/sources/${source.slug}`}
                                 state={{ newWindow: true }}
                                 wrapperClassName="block leading-none"
                                 className="group flex items-center gap-2.5 text-inherit no-underline"

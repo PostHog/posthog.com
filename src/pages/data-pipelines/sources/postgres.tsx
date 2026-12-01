@@ -197,7 +197,7 @@ export default function PostgresSource(): JSX.Element {
                 description:
                     'Connect Postgres to PostHog to connect who your customers are to how they use your product, so you can see which accounts activate and which are ready to upgrade.',
                 ctaLabel: 'Connect Postgres to get started',
-                ctaTo: '/docs/data-pipelines/sources',
+                ctaTo: '/docs/data-pipelines/sources/postgres',
                 Hedgehog: HedgehogDollHouse,
             }}
             whatSyncs={{
@@ -238,7 +238,7 @@ export default function PostgresSource(): JSX.Element {
                 title: 'Your database has been holding out on you',
                 description: 'It knows every account, plan, and signup. Connect Postgres and make it talk.',
                 ctaLabel: 'Spill the tables',
-                ctaTo: '/docs/data-pipelines/sources',
+                ctaTo: '/docs/data-pipelines/sources/postgres',
                 Hedgehog: HedgehogDataThief,
             }}
         />

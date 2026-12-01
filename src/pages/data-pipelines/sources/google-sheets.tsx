@@ -178,7 +178,7 @@ export default function GoogleSheetsSource(): JSX.Element {
                 description:
                     'Connect Google Sheets to PostHog to link your spreadsheets to how customers use your product.',
                 ctaLabel: 'Connect Google Sheets to get started',
-                ctaTo: '/docs/data-pipelines/sources',
+                ctaTo: '/docs/data-pipelines/sources/google-sheets',
                 Hedgehog: HedgehogOrganized,
             }}
             whatSyncs={{
@@ -220,7 +220,7 @@ export default function GoogleSheetsSource(): JSX.Element {
                 description:
                     'Event leads, targets, and feature requests sit in a spreadsheet. Connect Google Sheets and put your data to work.',
                 ctaLabel: 'Break it out',
-                ctaTo: '/docs/data-pipelines/sources',
+                ctaTo: '/docs/data-pipelines/sources/google-sheets',
                 Hedgehog: HedgehogArtThief,
             }}
         />
