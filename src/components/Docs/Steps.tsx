@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { CopyAnchor } from 'components/Heading'
+import Audience from 'components/Docs/Audience'
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import Slugger from 'github-slugger'
@@ -69,23 +70,23 @@ export const Step: React.FC<StepProps & { number?: number }> = ({
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
         >
-            {/* Vertical line positioned absolutely relative to li - only show on lg+ */}
-            <div
-                className="hidden lg:block absolute left-[1.4rem] w-[1px] border-l border-primary h-full opacity-70 h-[calc(100%-40px)] bottom-0"
-                data-md-export="skip"
-            ></div>
+            {/* The export gives each step as a section, so the line and numbers are page-only. */}
+            <Audience.Humans>
+                {/* Vertical line positioned absolutely relative to li - only show on lg+ */}
+                <div className="hidden lg:block absolute left-[1.4rem] w-[1px] border-l border-primary h-full opacity-70 h-[calc(100%-40px)] bottom-0"></div>
 
-            {/* Number/flag column - only show on lg+ */}
-            <div className="hidden lg:flex items-start mr-2 relative z-10" data-md-export="skip">
-                <div className="flex flex-col items-center relative">
-                    <CopyAnchor id={anchorId} hovered={hovered} />
-                    <div className="pt-2 pb-3">
-                        <span className="flex items-center justify-center w-8 h-8 rounded-md font-bold text-base border border-primary border-b-4">
-                            {isCheckpoint ? <Icons.IconFlag className="w-4 h-4" /> : number}
-                        </span>
+                {/* Number/flag column - only show on lg+ */}
+                <div className="hidden lg:flex items-start mr-2 relative z-10">
+                    <div className="flex flex-col items-center relative">
+                        <CopyAnchor id={anchorId} hovered={hovered} />
+                        <div className="pt-2 pb-3">
+                            <span className="flex items-center justify-center w-8 h-8 rounded-md font-bold text-base border border-primary border-b-4">
+                                {isCheckpoint ? <Icons.IconFlag className="w-4 h-4" /> : number}
+                            </span>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </Audience.Humans>
             <div className="min-w-0 flex-1">
                 <div className="relative pl-2">
                     <div className="flex items-center gap-2 font-semibold text-base text-primary dark:text-primary-dark pt-2">
