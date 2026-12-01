@@ -47,7 +47,7 @@ Then choose one iOS dependency path. From 3.0, `posthog-ios` always comes from S
 
 | Path | Requirements | What it resolves |
 | --- | --- | --- |
-| CocoaPods | A React Native project that uses CocoaPods | CocoaPods resolves the plugin. From `@posthog/react-native-plugin` 3.0, Swift Package Manager resolves `posthog-ios`. In earlier versions, CocoaPods resolves it. This remains the default path. |
+| CocoaPods | A React Native project that uses CocoaPods, including Expo | CocoaPods builds the plugin from `node_modules`. From `@posthog/react-native-plugin` 3.0, the plugin's podspec adds `posthog-ios` as a Swift package, so CocoaPods never installs `posthog-ios`. In 2.x, CocoaPods installs `posthog-ios` 3.x. This remains the default path. |
 | CocoaPods with `posthog-ios` through Swift Package Manager | `@posthog/react-native-plugin` 2.x only. React Native 0.75 or later and a CocoaPods project with dynamic frameworks | CocoaPods resolves the plugin. Swift Package Manager resolves `posthog-ios`. From 3.0, the CocoaPods path always does this. |
 | Full Swift Package Manager | Verified with an iOS-only React Native 0.87.1 app and React Native Community CLI 20.2.0.<br/><br/>Requires `@posthog/react-native-plugin` 2.4.0 or later, Xcode 16 or later (Xcode 26 or later for plugin 3.0 and later), and an iOS 15.1 or later app deployment target. | React Native's experimental Swift Package Manager integration resolves the plugin and `posthog-ios`. This path does not use CocoaPods. |
 
@@ -62,7 +62,16 @@ cd ios
 pod install
 ```
 
-The plugin podspec adds `posthog-ios` for you. You do not need to add `posthog-ios` separately. From `@posthog/react-native-plugin` 3.0, the podspec adds it through Swift Package Manager with React Native's `spm_dependency` helper. Static libraries, static frameworks and dynamic frameworks all work. Earlier versions add it as a CocoaPods dependency.
+The plugin podspec adds `posthog-ios` for you. You do not need to add `posthog-ios` separately.
+
+From `@posthog/react-native-plugin` 3.0, CocoaPods builds only the plugin's own code, and `posthog-ios` comes from Swift Package Manager:
+
+1. React Native's autolinking (`use_native_modules!`) finds the plugin in `node_modules` and reads its podspec from there. Nothing is downloaded from CocoaPods trunk, so its read-only date doesn't affect the plugin.
+2. The podspec declares `posthog-ios` with React Native's `spm_dependency` helper instead of as a pod.
+3. During `pod install`, React Native adds the `posthog-ios` Swift package (`https://github.com/PostHog/posthog-ios.git`, 4.2.x) to `Pods.xcodeproj` and links it to the plugin's pod target.
+4. Xcode fetches and builds `posthog-ios` as a Swift package when you build, and records the version in your workspace's `Package.resolved`.
+
+Static libraries, static frameworks and dynamic frameworks all work. Plugin 2.x adds `posthog-ios` 3.x as a CocoaPods dependency instead, unless you set `posthog.useSpm` (below).
 
 #### CocoaPods with `posthog-ios` through Swift Package Manager
 
