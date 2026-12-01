@@ -4,7 +4,7 @@ sidebar: Docs
 showTitle: true
 showToc: true
 seo:
-    metaTitle: "PostHog FAQ: what is PostHog, pricing, setup, and MCP"
+    metaTitle: "PostHog FAQ: What is PostHog, pricing, setup, and MCP"
     metaDescription: PostHog is your product's context layer. Quick answers on pricing and the free tier, setup with the AI wizard or MCP, privacy, self-hosting, and alternatives.
 ---
 
@@ -80,7 +80,7 @@ See the [self-driving docs](/docs/self-driving) for how it works under the hood.
 <details id="who-is-posthog-for">
   <summary>Who is PostHog for?</summary>
 
-PostHog is built for the people who build products on ambitious, AI-first software teams. That covers teams just getting started and teams that already have product-market fit and are scaling fast, from one employee to thousands. What these teams have in common is that they want to grow a lot, and they already build with AI tools.
+PostHog is built for the people who build products on ambitious, AI-first software teams. That covers teams just getting started and teams that already have product-market fit and are scaling fast, from one employee to thousands. They all want to grow fast, and they already build with AI tools.
 
 Engineers and technical founders usually adopt PostHog first, so we build for them first: [SDKs](/docs/libraries) in every major language, an [API](/docs/api), [SQL](/docs/sql), [the MCP](/mcp), and the [CLI](/docs/cli). With AI tools, people in product, support, and marketing now build too, and PostHog works for them as well. About half of the people who use [PostHog AI](/docs/posthog-ai) aren't engineers or founders.
 
@@ -150,9 +150,9 @@ Once PostHog is capturing events, run `npx @posthog/wizard self-driving` to turn
 </details>
 
 <details id="can-i-use-posthog-with-claude-code-or-cursor">
-  <summary>Can I use PostHog with Claude Code or Cursor?</summary>
+  <summary>Can I use PostHog with Claude Code or Codex?</summary>
 
-Yes. The [PostHog MCP server](/mcp) brings your product data into Claude Code, Cursor, Codex, and any other MCP-compatible agent. Your agent can query analytics, debug errors, create feature flags, build dashboards, and measure the impact of changes, without you leaving your editor.
+Yes. The [PostHog MCP server](/mcp) brings your product data into Claude Code, Grok Build, Codex, and any other MCP-compatible agent. Your agent can query analytics, debug errors, create feature flags, build dashboards, and measure the impact of changes, without you leaving your editor.
 
 To set it up, run `npx @posthog/wizard mcp add`. To give your agent the [PostHog CLI](/docs/cli) too, run `npx -y @posthog/wizard@latest cli add`. See [what's in the MCP server](#does-posthog-have-an-mcp-server).
 
@@ -228,7 +228,7 @@ PostHog is free to start, with no credit card required. Every product has a free
 - **Data pipelines**: 10,000 events to realtime destinations and 1 million batch export rows/month
 - **Workflows**: 10,000 emails/month
 - **PostHog AI**: 500 credits/month
-- **Replay vision**: 2,500 credits/month
+- **Replay Vision**: 2,500 credits/month
 - **Self-driving**: no recurring free tier. Your first month includes 1,000 AI credits (worth $10), for up to 5 reports. After that, you pay for the work agents do, in [AI credits](/docs/self-driving/pricing)
 
 Beyond the free tier, pricing is usage-based and gets cheaper per unit as volume increases. There are no seat-based charges.
