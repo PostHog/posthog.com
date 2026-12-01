@@ -1,0 +1,119 @@
+---
+title: Limits, quotas, and sending tiers
+sidebar: Docs
+showTitle: true
+---
+
+This page lists every limit that applies to Workflows. The pages for each feature link here for the numbers. For the reasons behind the sending limits, see [deliverability and reputation](/docs/workflows/concepts/deliverability-and-reputation).
+
+## Sending tiers
+
+Each project has a sending tier. The tier sets how many emails the project can send in a day. One email broadcast can reach up to one day's allowance.
+
+| Tier | Emails a day | Largest single broadcast |
+| --- | --- | --- |
+| 0 | 100 | 100 |
+| 1 | 1,000 | 1,000 |
+| 2 | 3,000 | 3,000 |
+| 3 | 10,000 | 10,000 |
+| 4 | 30,000 | 30,000 |
+| 5 | 100,000 | 100,000 |
+| 6 | 300,000 | 300,000 |
+| 7 | 1,000,000 | 1,000,000 |
+
+A broadcast with a sending rate limit can reach more people than one day's allowance. See [rate-limited broadcasts](#rate-limited-broadcasts).
+
+### Starting tier
+
+- **New project:** starts at tier 0.
+- **Organization with a paid subscription:** a project in an organization with an active paid subscription in good standing starts at tier 3. While its sending stays clean, tier 3 is also its floor. A project that drops a tier for high rates, or has its sending suspended, loses this floor.
+
+### Promotion
+
+Once a day, PostHog moves a project up one tier when all of these are true:
+
+- **Time at the tier:** the project held its current tier for 3 to 7 days. Higher tiers wait longer.
+- **Use of the allowance:** the project sent at least 50% of its daily allowance on 2 separate days.
+- **Sending health:** over the last 30 days, the hard bounce rate is under 2% and the spam complaint rate is under 0.1%. PostHog checks a rate only once the project sent enough email for the rate to be meaningful.
+
+A full climb from tier 0 to tier 7 takes about five weeks.
+
+### Demotion and decay
+
+- **High rates:** when the bounce or complaint rate over the last 7 days goes over the limit, the project drops one tier, at most once a week.
+- **No sending:** the project drops one tier for every 30 days that it sends no email. A project that keeps the tier 3 floor stops at tier 3.
+- **Suspension:** when PostHog or Amazon suspends sending for a project, the project starts again at tier 0.
+
+### What counts toward the allowance
+
+- **Marketing email:** counts toward the allowance. Email over the allowance waits in the queue and sends as the allowance refills during the day.
+- **Transactional email:** counts toward the allowance, so it uses capacity that marketing email can't use. It never waits for the allowance, and it goes out ahead of marketing email.
+- **Push, SMS, and webhooks:** sending tiers apply to email only.
+
+The **Reputation** tab shows your tier, your allowance, the largest audience you can send to, and how close you are to the next tier. To ask for more, click **Request a higher allowance** on the **Reputation** tab.
+
+## Rate-limited broadcasts
+
+On the **Schedule** step of a broadcast, **Limit sending rate** sets the most emails a minute or an hour. A rate-limited broadcast can reach as many people as that rate sends in 7 days.
+
+| Rule | Limit |
+| --- | --- |
+| Highest rate | 50% of your daily allowance a day |
+| Largest audience | 7 days at that rate, about 3.5 times your daily allowance |
+| Example at tier 3 | 200 emails an hour for 7 days reaches 33,600 people |
+| Changes while sending | You can't change the rate while a broadcast that is over your allowance is sending. |
+
+See [send to a large audience](/docs/workflows/broadcasts/large-audiences#limit-the-sending-rate).
+
+## API and SDK limits
+
+| Limit | Value | Details |
+| --- | --- | --- |
+| Transactional send rate | 600 requests a minute and 20,000 an hour per key | All the keys of one project share these limits. See [rate limits](/docs/workflows/transactional/retries-and-errors#rate-limits). |
+| Status lookups | 600 a minute and 20,000 an hour per key | Lookups have their own limits, so they don't use up the limits for sends. See [check a status](/docs/workflows/transactional/status). |
+| Batch send | 100 recipients a request | Each recipient gets their own copy. See the [Workflows API](/docs/workflows/api). |
+| Idempotency key | 1 to 255 visible ASCII characters | PostHog keeps a key for 7 days for each project. See [idempotency keys](/docs/workflows/transactional/retries-and-errors#idempotency-keys). |
+| Send history and statuses | 30 days | Applies to the [email logs API](/docs/api/email-logs), the status API, and the **Log** tab. |
+| Attachments per email | 10 files | See [attachments](/docs/workflows/transactional/attachments). |
+| Message size with attachments | 40 MB after Base64 encoding | About 29 MB of files. The HTML and text count too. |
+| Attachment upload URL | Expires after 15 minutes | Ask for a new URL when one expires. |
+| Daily upload quota | Resets at midnight UTC | A file counts when PostHog gives you its upload URL. Files that PostHog already has don't count. |
+| Bulk opt-outs | 1,000 addresses a request | See the [email subscriptions API](/docs/api/email-subscriptions). |
+| Bulk suppressions | 1,000 addresses a bulk add, 100 a bulk remove | See the [suppressions API](/docs/api/email-subscriptions-2). |
+| Push device token import (CSV) | 20 MB and 400,000 lines a file | See [import device tokens](/docs/workflows/push/import-device-tokens). |
+| Push device token import (API) | 1,000 devices a request | See [use the API](/docs/workflows/push/import-device-tokens#use-the-api). |
+
+## Email and automation limits
+
+| Limit | Value | Details |
+| --- | --- | --- |
+| Frequency cap: messages per person | 1 to 1,000 | See [frequency cap](/docs/workflows/email/frequency-cap). |
+| Frequency cap: window | 1 to 30 days | |
+| Frequency cap: hold time | 1 to 168 hours, optional | How long a message over the cap waits for a free slot. |
+| Automation run variables | 5 KB a run | All of a run's variables together. See [steps](/docs/workflows/automations/steps). |
+| **View email** preview | 4 MB of rendered HTML | A larger email still sends. The preview shows a placeholder. |
+| Webhook trigger idempotency | 4 days | A request with the same key within 4 days starts no new run. See [triggers](/docs/workflows/automations/triggers). |
+| Trigger frequency period | 5 minutes to 365 days, or ever | See [triggers](/docs/workflows/automations/triggers). |
+| AI tasks | 100 in a rolling 24 hours per automation, 500 per project | Change the limits up to 500 per automation and 2,500 per project. See [AI steps](/docs/workflows/automations/ai-steps#limits). |
+| AI task output fields | 20 fields, 1,500 characters each | The fields and the last message share about 4 KB. |
+| Replay Vision scans | 100 in a rolling 24 hours per automation, 500 per project | Change the limits up to 500 per automation and 2,500 per project. |
+| Replay Vision session wait | 35 minutes | By default, the step waits until the session is quiet for 35 minutes. |
+| Soft bounce suppression | 5 soft bounces in a row | With no delivery between them. See [suppression list](/docs/workflows/email/suppression). |
+| Free emails | 10,000 a month | See [pricing](/pricing). |
+
+## Test sender limits
+
+The [PostHog test sender](/docs/workflows/email/test-sender) lets you send before you verify a domain.
+
+| Limit | Value |
+| --- | --- |
+| Emails for each project | 1,000 a day |
+| Emails to each address | 1,000 a day across your organization |
+| Recipients | Active members of your organization with a verified email address |
+| Not supported | CC, BCC, attachments, a custom `from` or `reply_to`, UTM tags, and marketing categories |
+
+The limits refill through the day. When one is reached, PostHog skips the email with the reason `daily_cap_reached`.
+
+## Amazon SES quotas
+
+PostHog sends email through Amazon SES. Your project's [sending tier](#sending-tiers) is a PostHog limit for each project. It is not the same as the [Amazon SES account quotas](https://docs.aws.amazon.com/ses/latest/dg/manage-sending-quotas.html), which PostHog manages for its SES accounts in each region. You don't need an AWS account, and you can't change SES quotas for your project.
