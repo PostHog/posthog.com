@@ -17,7 +17,7 @@ Each person gets the notification on every device that they registered with the 
 
 1. **[Connect a push channel](/docs/workflows/push#connect-a-push-channel).** Connect FCM for Android, and for iOS apps that send through Firebase. Connect APNs for iOS apps that send to Apple directly.
 2. **Register devices.** Follow the guide for your SDK: [iOS](/docs/workflows/push/ios), [Android](/docs/workflows/push/android), [React Native](/docs/workflows/push/react-native), or [Flutter](/docs/workflows/push/flutter). The SDK registers the device under the current distinct ID, so the device moves to the user when you call `identify()`.
-3. **[Verify device identity](/docs/workflows/push#verify-device-identity).** Your backend signs a short-lived token, so only the signed-in user can register a device for their distinct ID.
+3. **[Verify device identity](/docs/workflows/push#verify-device-identity).** Your backend signs a short-lived token for the signed-in user. When you set the channel's identity verification to **Required**, PostHog rejects a device registration without a valid token.
 4. **[Send a push](/docs/workflows/push#send-a-push)** from a broadcast or an automation.
 
 Moving from another provider? [Import your device tokens](/docs/workflows/push/import-device-tokens) to reach devices before people open the new version of your app.
