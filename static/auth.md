@@ -16,11 +16,14 @@ The metadata documents are the source of truth for endpoints and supported flows
 ## Creating an account
 
 - Wizard: `npx @posthog/wizard@latest` sets PostHog up in a project. The setup agent opens PostHog's login page in the browser, where a new user can create an account. See https://posthog.com/docs/ai-engineering/ai-wizard
+- hog CLI: `npx hog setup` sets PostHog up in a project for a coding agent. It starts a browser login where a new user can sign up, and returns a link and a code for the agent to send the user. The agent runs it again to wait for the approval. Then setup gives the agent the steps to install PostHog and checks that events arrive. To install hog instead, run `npm install -g hog`, `brew install posthog/tap/hog`, or `curl -fsSL https://releases.posthog.com/hog/install.sh | sh`. See https://github.com/PostHog/posthog/blob/master/hog/README.md
+- Stripe Projects: with the user signed in to the Stripe CLI, the agent runs `stripe plugin install projects`, `stripe projects init`, and `stripe projects add posthog/analytics`. The last command writes the PostHog credentials to `.env`. If the user's email has no PostHog account, PostHog creates the account and a project with no browser step, and sends a welcome email with a link to set a password. If the email already has an account, the user must log in and approve the connection in a browser. See https://docs.stripe.com/projects
 - Provisioning API: partners and platforms can create accounts for their users and deep-link them in. See https://posthog.com/docs/integrate/provisioning
 
 ## Authenticating an existing user
 
 - OAuth 2.0: standard authorization-code flow for an app acting on behalf of a user. See https://posthog.com/docs/api/oauth
+- Device authorization grant (`urn:ietf:params:oauth:grant-type:device_code`): only apps that PostHog has verified can use it. A headless agent can run `hog auth login`, which uses this grant and returns a link and a code for the user to approve. See https://github.com/PostHog/posthog/blob/master/hog/README.md
 - Personal API keys: long-lived keys for scripts and server-to-server use. See https://posthog.com/docs/api/personal-api-keys
 
 ## Agent registration with ID-JAG
