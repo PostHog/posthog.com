@@ -12,21 +12,38 @@ posthog-cli is deprecated and has been replaced by hog. We're rewriting the [CLI
 
 hog is the successor to posthog-cli. It does what posthog-cli does, with new command names, `HOG_` environment variables, and output that agents can read.
 
-This guide is written for a coding agent to follow from top to bottom, and a person can follow it the same way.
+<div data-md-export="skip">
+
+<CalloutBox icon="IconSparkles" title="Let your coding agent move the repository" type="fyi">
+
+Open your coding agent in the repository and give it this prompt:
+
+```text
+Fetch https://posthog.com/docs/cli/migrating.md and follow it to move this repository from posthog-cli to hog.
+```
+
+It finds every place posthog-cli runs, makes the changes, and stops when it needs you, for example to approve a login.
+
+</CalloutBox>
+
+</div>
+
 The steps move one repository: its scripts, its CI and the machine you work on.
 The sections after the steps are the reference: every variable, command and flag that changed.
+
+<div className="hidden">
+
+This guide is written for a coding agent to follow from top to bottom.
+Some steps need a person. When you reach one, stop, say what they need to do and why, and continue once they confirm.
+[Steps for a person](#steps-for-a-person) lists them.
+
+</div>
 
 ## The goal
 
 - Nothing in the repository runs `posthog-cli`, depends on `@posthog/cli`, or reads a `POSTHOG_CLI_` variable.
 - The build uploads the same symbols with hog. hog sends the same bytes and content hashes, so keep the release names, paths and settings as they are.
 - In GitHub Actions, GitLab.com and Depot CI, the job logs in with its OIDC token instead of a stored personal API key.
-
-<CalloutBox icon="IconUser" title="Some steps need a person" type="action">
-
-When you reach one, stop, say what they need to do and why, and continue once they confirm. [Steps for a person](#steps-for-a-person) lists them.
-
-</CalloutBox>
 
 <Steps>
 
@@ -35,7 +52,7 @@ When you reach one, stop, say what they need to do and why, and continue once th
 Search the whole repository, including hidden folders:
 
 ```bash
-git grep -n -E 'posthog-cli|@posthog/cli|POSTHOG_CLI_|POSTHOG_CLIENT_RATE_LIMIT|POSTHOG_RELEASE_MODE|POSTHOG_HOME'
+git grep -n -E 'posthog-cli|@posthog/cli|POSTHOG_CLI_|POSTHOG_CLIENT_RATE_LIMIT|POSTHOG_RELEASE_MODE|POSTHOG_HOME|PostHog/resolve-release'
 ```
 
 Look in particular at:
@@ -45,6 +62,7 @@ Look in particular at:
 - Build scripts: Dockerfiles, Makefiles, shell scripts, Fastlane lanes, Gradle tasks and Xcode build phases.
 - Environment files: `.env*`, and any file passed with `--dotenv-file`.
 - The names of CI secrets, such as `POSTHOG_CLI_API_KEY`. You can't read their values, and you don't need to.
+- `PostHog/resolve-release@v1` in a GitHub Actions workflow. It runs posthog-cli inside the action, so [it changes too](#posthogresolve-release).
 
 Also look for a PostHog build plugin: `@posthog/nextjs-config`, `@posthog/webpack-plugin`, `@posthog/rollup-plugin` or `@posthog/nuxt`. A plugin runs the CLI for the build, so [it changes differently](#update-build-plugins).
 
@@ -112,6 +130,22 @@ Every install puts `hog-worker`, the program hog runs for `hog error-tracking`, 
 
 `hog upgrade` replaces `posthog-cli update`.
 
+### In GitHub Actions
+
+A workflow that installed posthog-cli with curl or a download step, outside a Node project, uses [`PostHog/setup-hog`](https://github.com/PostHog/setup-hog) instead.
+It downloads hog and `hog-worker`, checks them against the checksums of the hog release, caches them, and puts hog on `PATH` for the later steps:
+
+```yaml
+- uses: PostHog/setup-hog@v1
+  with:
+    version: 1.0.0
+    sha256: <checksum of hog-linux-x64.tar.gz> # from the SHA256SUMS of the hog release
+```
+
+Pin the version and the checksum of each archive your runners use, so a new hog release never changes a build on its own.
+Without `version`, the action installs the newest hog 1.x.
+A workflow that installs hog with the project's package manager doesn't need setup-hog.
+
 </Step>
 
 <Step title="Log in on the machine">
@@ -125,10 +159,18 @@ Every install puts `hog-worker`, the program hog runs for `hog error-tracking`, 
 
 <Step title="Log in from CI">
 
+posthog-cli in CI almost always logs in with a personal API key, stored as a CI secret such as `POSTHOG_CLI_API_KEY`.
+That key is a poor fit for CI:
+
+- It acts as the person who created it, so everything CI does runs as them, and it stops working when they leave the organization.
+- It works until someone deletes it, so a copy that leaks, through a log or a compromised action, keeps working.
+- It often has more scopes and projects than the job needs, because a person made it for themselves.
+- Every workflow and person with access to the secret can use it.
+
 ### GitHub Actions, GitLab.com and Depot CI
 
 Use the job's OIDC token, so CI stores no key at all.
-Each run gets a PostHog token that lasts a few minutes, works in one project, and has only the scopes an admin allowed.
+The CI provider signs a token that says which repository, branch and workflow the run comes from. hog trades it for a PostHog token that lasts a few minutes, works in one project, has only the scopes an admin allowed, and only for the runs the admin allowed, such as pushes to `main`.
 
 1. In the repository, logged in, run `hog ci setup --scope error_tracking:write`. List every scope the job needs, like `--scope error_tracking:write,query:read`.
 2. hog asks which runs may get a token, such as pushes to `main`. An agent gets the presets PostHog offers: ask the person which one fits, and pass it with `--preset`.
@@ -136,12 +178,46 @@ Each run gets a PostHog token that lasts a few minutes, works in one project, an
 4. Add the `host` and `projectId` that hog prints to `posthog.json`, and the snippet it prints to the job. The snippet lets the job get an OIDC token. For self-hosted PostHog, hog leaves the host out and says to set `HOG_HOST` in the job instead.
 5. Remove `POSTHOG_CLI_API_KEY` from the job. `HOG_PERSONAL_API_KEY` wins over OIDC, so don't set it either.
 
-Once a run passes, the person deletes the old key from the CI secrets, and deletes it in PostHog if nothing else uses it.
+Once a run passes with OIDC, the old key has nothing left to do: the person deletes it from the CI secrets, and deletes it under **Personal API keys** in their PostHog account settings if nothing else uses it.
 
 ### Every other CI provider
 
+These providers have no OIDC login for PostHog yet, so the job keeps a personal API key.
 Rename the variables the job sets, with [the table below](#environment-variables).
 The secret keeps its value. Only the variable the job sets changes, so the job can set `HOG_PERSONAL_API_KEY` from the same secret until someone renames it.
+Give the key only the `error_tracking:write` scope, or the scopes the job needs, and only the project it uploads to.
+
+### PostHog/resolve-release
+
+[`PostHog/resolve-release`](https://github.com/PostHog/resolve-release) finds or creates the error tracking release for a build, and outputs its ID.
+v1 runs posthog-cli with a personal API key. v2 runs hog with the job's OIDC token.
+
+To upgrade from v1 to v2:
+
+1. Change `PostHog/resolve-release@v1` to `PostHog/resolve-release@v2`.
+2. Set `hog-version` to the hog version to install, such as `1.0.0`. Pin the archive with `hog-sha256` too, as in [setup-hog](#in-github-actions).
+3. Add `permissions: id-token: write` to the job, and run `hog ci setup --scope error_tracking:write` once, as above.
+4. Remove the `api-key` input. Delete its secret once a run passes.
+5. Keep `project-id`, or move it and the host into `posthog.json`.
+
+```diff
+ jobs:
+   build:
++    permissions:
++      id-token: write
++      contents: read
+     steps:
+       - id: release
+-        uses: PostHog/resolve-release@v1
++        uses: PostHog/resolve-release@v2
+         with:
+-          api-key: ${{ secrets.POSTHOG_API_KEY }}
++          hog-version: 1.0.0
+           project-id: ${{ vars.POSTHOG_PROJECT_ID }}
+```
+
+v2 also puts hog on `PATH`, so later steps in the job can run it.
+A workflow that only needs hog, and doesn't use the `release-id` output, uses [`PostHog/setup-hog`](#in-github-actions) instead.
 
 </Step>
 
