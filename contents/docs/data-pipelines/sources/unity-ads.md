@@ -15,8 +15,6 @@ import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
 The Unity Ads connector syncs your Unity Ads user acquisition statistics, SKAdNetwork (SKAN) installs, advertised apps, campaigns, and bids into the PostHog data warehouse. Use it to compare ad spend and installs with what those users do in your product.
 
-> **Note:** The Unity Ads source is in beta.
-
 ## Prerequisites
 
 You need a Unity service account with access to your Unity Ads organization:
