@@ -20,10 +20,8 @@ import { LeaderboardSection } from './mcp_analytics/sections'
 import { getTool } from '../../data/tools'
 import { PRODUCT_COLORS } from 'constants/productColors'
 
-// MCP Analytics is a beta product (@posthog/mcp on npm) with a dedicated scene in the app
-// gated behind the `mcp-analytics` early access feature. Copy comes from the reviewed copy draft,
-// checked against contents/docs/mcp-analytics/. See src/components/EarlyAccessOptIn/README.md for how
-// the opt-in links to the early access feature in the app (identity isn't shared with the website).
+// MCP Analytics (@posthog/mcp on npm) has a dedicated scene in the app. Copy comes from the reviewed copy draft,
+// checked against contents/docs/mcp-analytics/.
 
 export const mcpAnalytics = {
     ...getTool('mcp_analytics'),
@@ -34,6 +32,14 @@ export const mcpAnalytics = {
     colorSecondary: 'sky-blue',
     wizardSupport: true,
     wizardCommand: 'mcp-analytics',
+    // Billed as product analytics events. Listed in the pricing table and calculator as "Billed with
+    // Analytics", the same way Experiments points at Feature Flags.
+    billingType: 'product_analytics',
+    // Keeps it sorted next to Analytics in the pricing calculator.
+    sharesFreeTier: 'product_analytics',
+    freeAllocationText: 'Shared with Analytics',
+    billedWith: 'Analytics',
+    billedWithSlug: 'product-analytics',
     seo: {
         title: 'MCP Analytics – See everything agents do on your MCP server',
         description:
@@ -267,7 +273,7 @@ export const mcpAnalytics = {
     ],
     presenterNotes: {
         overview:
-            'MCP Analytics is beta (<code>@posthog/mcp</code> on npm). Lead with the one-line wrap and "it\'s all just PostHog events." No new tooling to learn.',
+            'MCP Analytics ships as <code>@posthog/mcp</code> on npm. Lead with the one-line wrap and "it\'s all just PostHog events." No new tooling to learn.',
     },
 }
 

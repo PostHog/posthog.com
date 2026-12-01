@@ -111,7 +111,7 @@ Langfuse had prompt management from day one. PostHog's [Prompt Management](/docs
 
 Both tools can score outputs with LLM-as-a-judge and custom code evaluators. Langfuse goes further into pre-deployment quality workflows: annotation queues for scoring specific parts of a trace, curated datasets, and experiment runs across them. 
 
-PostHog has whole-trace human reviews rather than span-level annotations, and dataset-based eval runs are on the roadmap. 
+PostHog has whole-trace human reviews rather than span-level annotations. It also supports curated [datasets](/docs/ai-evals/datasets) (in beta) and [offline evals](/docs/ai-evals/offline-evals): your CI scores each dataset item, and each run shows as an experiment you can compare. Langfuse is still more mature for annotation queues and dataset experimentation. 
 
 
 <p>
@@ -128,7 +128,7 @@ PostHog has whole-trace human reviews rather than span-level annotations, and da
 />
 </p>
 
-**Keep in mind:** "Experiments" means different things in Langfuse and PostHog. Langfuse experiment runs execute an eval pipeline across a curated dataset to score quality *before* you deploy. PostHog experiments are statistical A/B tests on live users, measuring retention, conversion, and revenue *after* you deploy.
+**Keep in mind:** "Experiments" can mean two different things. Langfuse experiment runs and PostHog offline eval runs execute an eval pipeline across a curated dataset to score quality *before* you deploy. PostHog [A/B experiments](/experiments) are statistical tests on live users, measuring retention, conversion, and revenue *after* you deploy.
 
 ### Cost tracking and analytics
 
@@ -340,7 +340,7 @@ They are close to parity. Both cover prompt versioning, labels (production/stagi
 
 It depends on where in the lifecycle you're testing.
 
-For pre-deployment quality checks, **Langfuse** is more mature. It has LLM-as-a-judge scoring, custom code evaluators, human annotation queues, curated datasets, and experiment runs across those datasets. **PostHog** also supports [evals](/docs/ai-evals) – including LLM-as-a-judge scoring on your production generations – but doesn't yet match Langfuse's dataset curation and experiment tooling.
+For pre-deployment quality checks, **Langfuse** is more mature. It has LLM-as-a-judge scoring, custom code evaluators, human annotation queues, curated datasets, and experiment runs across those datasets. **PostHog** also supports [evals](/docs/ai-evals) – including LLM-as-a-judge scoring on your production generations, curated [datasets](/docs/ai-evals/datasets), and [offline eval](/docs/ai-evals/offline-evals) runs across them – but its dataset tooling is newer (in beta) and less mature than Langfuse's.
 
 For post-deployment impact testing, **PostHog** is the better option. It runs statistical [A/B tests](/experiments) on live users to measure whether a change to your AI feature moved real product metrics like conversion or retention – something Langfuse doesn't do at all. The combination matters: evals tell you the output was good, experiments tell you it made the product better.
 

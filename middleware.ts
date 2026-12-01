@@ -1,7 +1,8 @@
 /// <reference lib="es2020" />
 /**
- * Serve raw markdown to clients that ask for it with `Accept: text/markdown`,
- * and to agents that fetch a page for a user unless they ask for HTML (#21381).
+ * Serve raw markdown to clients whose Accept ranks `text/markdown` at least as
+ * high as `text/html`, and to agents that fetch a page for a user unless they
+ * ask for HTML (#21381).
  * Crawlers such as Googlebot and ClaudeBot keep the HTML. Mintlify-hosted docs
  * use the same user-agent and Accept split.
  *
@@ -18,13 +19,40 @@
  *
  * Returning `undefined` continues to the normal static response, so anything
  * this function declines to handle behaves exactly as it does today.
+ *
+ * It also answers MCP clients that people point at a posthog.com page instead
+ * of the MCP server, so they show where the server is rather than a parse
+ * error. `/mcp.md` is in the matcher only for those clients.
  */
 export const config = {
-    matcher: ['/docs/:path*', '/handbook/:path*', '/blog/:path*', '/newsletter/:path*', '/changelog', '/mcp'],
+    matcher: [
+        '/docs/:path*',
+        '/handbook/:path*',
+        '/blog/:path*',
+        '/newsletter/:path*',
+        '/changelog',
+        '/faq',
+        '/mcp',
+        '/mcp.md',
+        '/scale',
+    ],
 }
 
 const USER_AGENT_FETCHERS = ['ChatGPT-User', 'Claude-User', 'Perplexity-User']
 const USER_AGENT_FETCHERS_REGEX = new RegExp(`\\b(?:${USER_AGENT_FETCHERS.join('|')})\\b`, 'i')
+
+// MCP clients list this in Accept on every request, as the MCP spec requires. Browsers and crawlers
+// loading a page never do.
+const MCP_CLIENT_ACCEPT = 'text/event-stream'
+// A copy of MCP_SERVER_URL in src/constants. The middleware cannot import it: Vercel keeps import paths as
+// written when it compiles the middleware, so the deployed file would import a `.ts` file that is not in
+// the bundle. middleware.test.ts fails if the copy differs.
+const MCP_SERVER_URL = 'https://mcp.posthog.com/mcp'
+const MCP_SERVER_HINT = `This is posthog.com, not PostHog's MCP server. Use ${MCP_SERVER_URL}.`
+// The middleware reads an MCP message only to echo its `id`. An `initialize` message is a few hundred
+// bytes, and 64 KB leaves room for clients that send large capabilities. A larger body is not read, so a
+// request cannot make the middleware buffer and parse megabytes of JSON.
+const MCP_MESSAGE_MAX_BYTES = 64 * 1024
 
 // Queries find the line by parsing each line of the entry body and matching `type` exactly, so this
 // value must stay distinct from the other `type` values in PostHog Logs.
@@ -41,6 +69,7 @@ const HEADER_ALLOWLIST = [
     'accept',
     'accept-encoding',
     'accept-language',
+    'accept-charset',
     'user-agent',
     'sec-ch-ua',
     'sec-ch-ua-mobile',
@@ -68,6 +97,37 @@ const HEADER_ALLOWLIST = [
     'x-vercel-ip-country',
     'x-vercel-ip-country-region',
     'x-vercel-ip-city',
+    'x-vercel-ip-continent',
+    'x-vercel-ip-timezone',
+    // Set by Vercel when the Host header names a different site than the TLS connection.
+    'x-vercel-internal-is-domain-fronting',
+    // TLS fingerprints and the network's AS number, set by Vercel, which tell agents apart.
+    'x-vercel-ja3-digest',
+    'x-vercel-ja4-digest',
+    'x-vercel-ip-as-number',
+    // Sent by MCP clients that point at a page instead of the MCP server.
+    'mcp-method',
+    'mcp-protocol-version',
+    'x-mcp-features',
+    // Set by Anthropic's and OpenAI's fetchers.
+    'x-anthropic-client',
+    'x-openai-host-hash',
+    // Revalidation and partial requests, which explain 304 and 206 responses.
+    'if-none-match',
+    'if-modified-since',
+    'range',
+    // The body of a POST, and the site behind a cross-origin request.
+    'content-type',
+    'content-length',
+    'origin',
+    // Set when a CDN or a Cloudflare Worker sits in front of the docs. `cf-worker` names that site.
+    // `cf-connecting-ip` and `cf-warp-tag-id` stay names only: an IP address and a device id.
+    'cdn-loop',
+    'cf-worker',
+    'cf-ew-via',
+    'cf-ray',
+    'cf-visitor',
+    'cf-ipcountry',
 ]
 const HEADER_ALLOWLIST_REGEX = new RegExp(`^(?:${HEADER_ALLOWLIST.join('|')})$`, 'i')
 const QUERY_PARAM_ALLOWLIST = [
@@ -92,7 +152,7 @@ const EMAIL_SEGMENT = /^[^/]*(?:@|%40)[^/]*\.[A-Za-z]{2,}$/i
 // @types/node. Without these two declarations every build prints type errors for it.
 declare const process: { env: { [name: string]: string | undefined } }
 
-type Negotiation = 'not_requested' | 'served' | 'no_sibling' | 'markdown_url'
+type Negotiation = 'not_requested' | 'served' | 'no_sibling' | 'markdown_url' | 'mcp_client'
 
 interface NegotiationResult {
     response: Response | undefined
@@ -109,9 +169,18 @@ export default async function middleware(request: Request): Promise<Response | u
 
 async function negotiate(request: Request): Promise<NegotiationResult> {
     const accept = request.headers.get('accept') || ''
-    const acceptsMarkdown = accept.includes('text/markdown')
+    if (accept.includes(MCP_CLIENT_ACCEPT)) return { response: await mcpServerHint(request), negotiation: 'mcp_client' }
+    const weights = acceptWeights(accept)
+    const markdownWeight = weights.get('text/markdown') ?? 0
+    const htmlWeight = weights.get('text/html') ?? weights.get('text/*') ?? weights.get('*/*') ?? 0
+    // Ties go to Markdown: Claude Code lists `text/markdown, text/html, */*` and means Markdown.
+    const acceptsMarkdown = markdownWeight > 0 && markdownWeight >= htmlWeight
+    // An agent's Accept can still rule Markdown out with a zero weight, as in `text/*;q=0`.
+    const refusesMarkdown = (weights.get('text/markdown') ?? weights.get('text/*') ?? weights.get('*/*')) === 0
     const isAgentFetch =
-        USER_AGENT_FETCHERS_REGEX.test(request.headers.get('user-agent') || '') && !accept.includes('text/html')
+        USER_AGENT_FETCHERS_REGEX.test(request.headers.get('user-agent') || '') &&
+        !weights.get('text/html') &&
+        !refusesMarkdown
 
     const url = new URL(request.url)
     const pathname = url.pathname.replace(/\/$/, '')
@@ -141,6 +210,20 @@ async function negotiate(request: Request): Promise<NegotiationResult> {
     return { response, negotiation: 'served', reason, markdownFetchMs }
 }
 
+// The q-value of each media range in an Accept header, 1 when it has none. A range listed twice keeps its
+// first weight.
+function acceptWeights(accept: string): Map<string, number> {
+    const weights = new Map<string, number>()
+    for (const part of accept.split(',')) {
+        const [range, ...params] = part.split(';').map((piece) => piece.trim().toLowerCase())
+        if (!range || weights.has(range)) continue
+        const q = params.find((param) => param.startsWith('q='))
+        const weight = q === undefined ? 1 : Number(q.slice(2))
+        weights.set(range, Number.isNaN(weight) ? 0 : weight)
+    }
+    return weights
+}
+
 function logRequest(request: Request, result: NegotiationResult): void {
     // Written out in full: the edge bundler substitutes only the literal expression, so a helper or
     // destructuring would read undefined.
@@ -155,7 +238,7 @@ function logRequest(request: Request, result: NegotiationResult): void {
             type: LOG_TYPE,
             method: request.method,
             url: scrubUrl(url),
-            served_format: result.response || result.negotiation === 'markdown_url' ? 'markdown' : 'html',
+            served_format: servedFormat(result),
             negotiation: result.negotiation,
             markdown_reason: result.reason,
             markdown_fetch_ms: result.markdownFetchMs,
@@ -163,6 +246,62 @@ function logRequest(request: Request, result: NegotiationResult): void {
             other_header_names: headers.otherNames,
         })
     )
+}
+
+function servedFormat(result: NegotiationResult): 'html' | 'markdown' | 'mcp_error' {
+    if (result.negotiation === 'mcp_client') return 'mcp_error'
+    return result.response || result.negotiation === 'markdown_url' ? 'markdown' : 'html'
+}
+
+// An MCP client opens with a JSON-RPC `initialize` POST. It shows the message of a JSON-RPC error sent
+// with a 200; with a 4xx it shows the raw response body instead. An SSE client opens with a GET and
+// reads only the status, so that gets a 405.
+async function mcpServerHint(request: Request): Promise<Response> {
+    if (request.method !== 'POST') {
+        return new Response(MCP_SERVER_HINT, {
+            status: 405,
+            headers: { allow: 'POST', 'content-type': 'text/plain; charset=utf-8' },
+        })
+    }
+    const id = await mcpMessageId(request)
+    return new Response(JSON.stringify({ jsonrpc: '2.0', id, error: { code: -32600, message: MCP_SERVER_HINT } }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+    })
+}
+
+// A body without a content-length, or over the limit, is not read. JSON-RPC allows only a string, a
+// number or null as an `id`, so any other value is not echoed back.
+async function mcpMessageId(request: Request): Promise<string | number | null> {
+    const length = Number(request.headers.get('content-length'))
+    if (!length || length > MCP_MESSAGE_MAX_BYTES) return null
+    const message = await readJsonUpTo(request, MCP_MESSAGE_MAX_BYTES)
+    const id = message && typeof message === 'object' && 'id' in message ? message.id : null
+    return typeof id === 'string' || typeof id === 'number' ? id : null
+}
+
+// The content-length header is the sender's claim, so the limit is also enforced on the bytes read.
+async function readJsonUpTo(request: Request, maxBytes: number): Promise<unknown> {
+    if (!request.body) return null
+    const reader = request.body.getReader()
+    const decoder = new TextDecoder()
+    let text = ''
+    let received = 0
+    try {
+        for (;;) {
+            const { done, value } = await reader.read()
+            if (done) break
+            received += value.byteLength
+            if (received > maxBytes) {
+                await reader.cancel()
+                return null
+            }
+            text += decoder.decode(value, { stream: true })
+        }
+        return JSON.parse(text + decoder.decode())
+    } catch {
+        return null
+    }
 }
 
 // The path and query, with the value of every query parameter outside the allowlist replaced by
