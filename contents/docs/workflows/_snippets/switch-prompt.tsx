@@ -20,9 +20,11 @@ type CopyPromptProps = {
 export function CopyPrompt({ prompt, skill, label = 'Ask your agent' }: CopyPromptProps): JSX.Element {
     const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
     const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+    const copyAttemptRef = useRef(0)
 
     useEffect(() => {
         return () => {
+            copyAttemptRef.current += 1
             if (resetTimerRef.current !== null) {
                 clearTimeout(resetTimerRef.current)
             }
@@ -43,6 +45,7 @@ export function CopyPrompt({ prompt, skill, label = 'Ask your agent' }: CopyProm
     }
 
     const handleCopy = (): void => {
+        const attempt = ++copyAttemptRef.current
         if (!navigator.clipboard?.writeText) {
             setStatus('failed')
             scheduleReset()
@@ -51,10 +54,16 @@ export function CopyPrompt({ prompt, skill, label = 'Ask your agent' }: CopyProm
         navigator.clipboard
             .writeText(textToCopy)
             .then(() => {
+                if (attempt !== copyAttemptRef.current) {
+                    return
+                }
                 setStatus('copied')
                 scheduleReset()
             })
             .catch(() => {
+                if (attempt !== copyAttemptRef.current) {
+                    return
+                }
                 setStatus('failed')
                 scheduleReset()
             })

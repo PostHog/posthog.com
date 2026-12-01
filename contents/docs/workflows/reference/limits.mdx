@@ -34,7 +34,7 @@ Once a day, PostHog moves a project up one tier when all of these are true:
 
 - **Time at the tier:** the project held its current tier for 3 to 7 days. Higher tiers wait longer.
 - **Use of the allowance:** the project sent at least 50% of its daily allowance on 2 separate days.
-- **Sending health:** over the last 30 days, the hard bounce rate is under 2%, the spam complaint rate is under 0.1%, and Amazon SES reports a clean reputation status for the project. PostHog checks a rate only once the project sent enough email for the rate to be meaningful.
+- **Sending health:** over the last 30 days, the hard bounce rate is under 2%, the spam complaint rate is under 0.1%, and Amazon SES has not flagged a reputation impact for the project. PostHog checks a rate only once the project sent enough email for the rate to be meaningful.
 
 A full climb from tier 0 to tier 7 takes about five weeks.
 

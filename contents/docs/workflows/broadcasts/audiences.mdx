@@ -13,7 +13,7 @@ A broadcast goes to people in your PostHog project, so you can target anything y
 On the **Recipients** step, click **Add condition** and filter by:
 
 - **[Person properties](/docs/data/persons):** such as `plan` equals `pro`.
-- **[Cohorts](/docs/data/cohorts):** static cohorts, property-based cohorts, or realtime cohorts (where available). Ordinary behavioral cohorts are not supported directly in broadcasts; save a behavioral cohort as a static cohort first if you want to broadcast to it.
+- **[Cohorts](/docs/data/cohorts):** static cohorts, property-based cohorts, or realtime cohorts (where available). A realtime behavioral cohort must be the sole inclusion condition (with the test-account filter off, and any extra criteria inside the cohort itself). Ordinary behavioral cohorts are not supported directly in broadcasts; save one as a static cohort first if you want to broadcast to it.
 - **`distinct_id`:** to target specific people by their ID.
 
 A person must match every condition. With no conditions, the broadcast goes to everyone in the project.
