@@ -101,8 +101,6 @@ export const tools = [
         description: 'See how agents actually use your MCP server',
         slug: 'mcp-analytics',
         category: 'analytics',
-        // The app feature is alpha, but "beta" keeps this tool clickable while rendering its badge.
-        status: 'beta',
     },
     {
         handle: 'posthog_ai',
@@ -241,13 +239,6 @@ export const tools = [
         name: 'User Paths',
         searchDescription: 'See how users navigate your product, website, or conversion funnel.',
         slug: 'user-paths',
-        category: 'dataviz',
-    },
-    {
-        handle: 'correlation_analysis',
-        name: 'Correlation Analysis',
-        searchDescription: 'Discover which events correlate with conversion or churn.',
-        slug: 'correlation-analysis',
         category: 'dataviz',
     },
     {

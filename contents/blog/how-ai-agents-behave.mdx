@@ -45,7 +45,7 @@ The agent poking at your product almost certainly isn't in a chat window; it's i
 
 ## Agents ignore 95% of what we built
 
-What do agents want? Turns out, not much (at least not in terms of variety). Sixty-three million calls, and it mostly comes down to two moves: **running a SQL query** (15.6 million calls – 25% of everything) and **reading the schema** to find out what's queryable in the first place (another 7%).
+What do agents want? Turns out, not much (at least not in terms of variety). Sixty-three million calls, and it mostly comes down to two moves: **[running a SQL query](/blog/how-ai-changes-posthog#agents-speak-sql)** (15.6 million calls – 25% of everything) and **reading the schema** to find out what's queryable in the first place (another 7%).
 
 Between them, those two are 32% of all traffic. 
 
@@ -133,7 +133,7 @@ If your newest power user is a robot, you should probably know what it's doing; 
 
 So we launched a new analytics tool to help monitor MCP traffic. [It was born from one of our internal hackathons](/newsletter/hackathons), and was built to answer the questions we were asking ourselves.
 
-It's called [MCP analytics](/docs/mcp-analytics) (currently in beta!) and it shows you who's calling, what they're calling, what's erroring and what isn't, how many calls each agent is making, what did they want that you don't have, and more. 
+It's called [MCP analytics](/docs/mcp-analytics) and it shows you who's calling, what they're calling, what's erroring and what isn't, how many calls each agent is making, what did they want that you don't have, and more. 
 
 You can also step through any agent session tool call by tool call – the agent equivalent of a session replay – if you want to watch a robot think.
 

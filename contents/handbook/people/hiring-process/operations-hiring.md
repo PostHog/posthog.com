@@ -31,11 +31,11 @@ This is our usual first round interview with a member of the People & Ops team.
 
 #### Technical Interview 
 
-The [technical interview](/handbook/people/hiring-process#interview-2) usually lasts between 45-60 minutes and you will probably meet a member of our <SmallTeam slug="people" /> as well as [Charles](/charles). For this round, you can expect questions about your background, together with scenario-based questions. 
+The [technical interview](/handbook/people/hiring-process#2-technical-interview-with-the-hiring-manager) usually lasts between 45-60 minutes and you will probably meet a member of our <SmallTeam slug="people" /> as well as [Charles](/charles). For this round, you can expect questions about your background, together with scenario-based questions. 
 
 #### Operations SuperDay
 
-The final stage of our interview process is what we call a PostHog [SuperDay](/handbook/people/hiring-process#posthog-superday). This is a paid full day of work, which we can flexibly arrange around your schedule. 
+The final stage of our interview process is what we call a PostHog [SuperDay](/handbook/people/hiring-process#4-posthog-superday). This is a paid full day of work, which we can flexibly arrange around your schedule. 
 
 We will share the task with you at the start of the day. The task is representative of the work someone in this role at PostHog is doing, and it is always the same for each candidate, so we can make clear comparisons. It will typically involve doing actual PostHog work, e.g. sourcing candidates or planning an offsite. 
 
@@ -50,3 +50,13 @@ An Operations SuperDay usually looks like this  (_there is a degree of flexibili
 Overall, you should spend at least 80% of your time and energy on the task and less than 20% on meeting people, as we will base our decision on your output of the day. However, we encourage everyone to use the Slack channel as much as needed for any questions or problems. 
 
 > In line with our [values](/handbook/values) and [culture](/handbook/company/culture), you might get short replies like "step on toes" or "bias for action".
+
+#### Finance SuperDay
+
+We expect you to use AI on your SuperDay the same way you would on the job. We score your judgment and not the AI's output. This means:
+
+- Your submission should show which assumptions, conclusions, and fixes are yours
+- You should be able to explain and defend every number and position you submit
+- Check the AI output
+
+Tell us briefly which tools you used and what you used them for, as part of your reflection.

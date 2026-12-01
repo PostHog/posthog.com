@@ -6,17 +6,9 @@ showStepsToc: true
 
 import { Steps, Step } from 'components/Docs/Steps'
 
-<CalloutBox icon="IconFlask" title="The Ruby SDK is experimental and unsupported" type="caution">
-
-`PostHog::MCP` is **experimental and not officially supported**. The MCP Analytics team doesn't maintain it. Its API, its options, and the `$mcp_*` events it captures may change in a minor `posthog-ruby` release, and the gem logs a warning when you require it.
-
-Try it, and report bugs or send patches to [posthog-ruby](https://github.com/PostHog/posthog-ruby/issues). Don't build production reporting on it yet.
-
-</CalloutBox>
-
 `PostHog::MCP` ships inside the [`posthog-ruby`](/docs/libraries/ruby) gem. It instruments an `MCP::Server` from the official [Ruby MCP SDK](https://github.com/modelcontextprotocol/ruby-sdk) (`mcp` gem `>= 1.4`), whether you register tools as `MCP::Tool` classes or with `define_tool`. It works over stdio and Streamable HTTP, and serves both the `2025-11-25` and `2026-07-28` protocol revisions.
 
-You need Ruby 3.0+ and a PostHog [project token](/docs/feature-flags/installation#where-to-find-your-project-api-key). Dispatching MCP requests without an `MCP::Server`? See [Custom dispatchers](#custom-dispatchers).
+You need Ruby 3.2+ and a PostHog [project token](/docs/feature-flags/installation#where-to-find-your-project-api-key). Dispatching MCP requests without an `MCP::Server`? See [Custom dispatchers](#custom-dispatchers).
 
 <WizardCommand command="mcp-analytics" />
 
@@ -56,7 +48,7 @@ If your app uses [`posthog-rails`](/docs/libraries/ruby) and calls `PostHog.init
 PostHog::MCP.instrument(server)
 ```
 
-`instrument` returns an analytics handle for [custom events](/docs/mcp-analytics/custom-events). On Ruby 3.2+, `analytics.capture` also works from a thread or fiber that the tool starts. On Ruby 3.0 and 3.1, such an event gets its own `$session_id` on HTTP servers.
+`instrument` returns an analytics handle for [custom events](/docs/mcp-analytics/custom-events). `analytics.capture` also works from a thread or fiber that the tool starts.
 
 </Step>
 
@@ -80,7 +72,7 @@ Connect an agent to your server and call a tool. Then open the [activity feed](h
 
 ## Log to stderr on stdio servers
 
-A stdio MCP server uses `$stdout` for the protocol. The SDK's own messages go only to the `logger:` you pass. The experimental notice and configuration warnings go to stderr. Point the core SDK's logger away from stdout too:
+A stdio MCP server uses `$stdout` for the protocol. The SDK's own messages go only to the `logger:` you pass. Point the core SDK's logger away from stdout too:
 
 ```ruby
 PostHog::Logging.logger = Logger.new($stderr)
@@ -90,7 +82,7 @@ PostHog::Logging.logger = Logger.new($stderr)
 
 A stateless server creates a new instance for each request, often on a different pod. Without correlation, each request gets its own `$session_id`, and events after `initialize` lose the client name and version.
 
-When `MCP::Server::Transports::StreamableHTTPTransport` runs with `stateless: true`, the SDK puts a token in the `Mcp-Session-Id` response header at `initialize`. The token carries the session ID and client metadata. Clients send it back, so any pod reads the same values. There's nothing to configure.
+When `MCP::Server::Transports::StreamableHTTPTransport` runs with `stateless: true`, the SDK carries the session and client name in a token on the `Mcp-Session-Id` header on `2025-11-25`, so any pod reads the same values. There's nothing to configure. On `2026-07-28`, use [conversation IDs](/docs/mcp-analytics/conversation-id) or [`identify`](/docs/mcp-analytics/identifying-users).
 
 When you build the Rack app yourself, add the middleware once:
 
@@ -98,9 +90,7 @@ When you build the Rack app yourself, add the middleware once:
 use PostHog::MCP::RackMiddleware
 ```
 
-The middleware reads no request or response body. The decoded token is available to your app as `env["posthog_mcp.session"]`.
-
-Stateful HTTP servers need nothing. The SDK hashes the transport's session ID, so a session survives restarts. On `2026-07-28` requests, the SDK never sends `Mcp-Session-Id`, so use [conversation IDs](/docs/mcp-analytics/conversation-id) or [`identify`](/docs/mcp-analytics/identifying-users) to group calls there.
+The middleware reads no request or response body. The decoded token is available to your app as `env["posthog_mcp.session"]`. Stateful HTTP servers need nothing.
 
 ## Configuration
 
@@ -138,11 +128,9 @@ identify = lambda do |_request, extra|
 end
 ```
 
-The SDK doesn't capture `extra["headers"]`. It only records `User-Agent` and `X-Anthropic-Client`, as `$mcp_client_user_agent` and `$mcp_vendor_client`. Don't return a raw token, cookie, or API key in `properties:` or from `event_properties`, because the SDK doesn't redact those, and person properties persist on the person profile. Resolve the header to an ID first.
+Don't return a raw token, cookie, or API key in `properties:` or from `event_properties`, because the SDK doesn't redact those, and person properties persist on the person profile. Resolve the header to an ID first.
 
-The SDK removes the arguments it adds before your tool's `call` runs, so `def self.call(query:, server_context:)` keeps working. A tool that declares `context` in its own `input_schema` keeps it. A tool whose `input_schema` uses `oneOf`, `allOf`, `anyOf`, or `$ref` gets no added arguments.
-
-Events are truncated to the 32 KB message limit of `posthog-ruby`, because the client drops larger messages. MCP events report `$lib: "posthog-ruby-mcp"`. The client you pass in keeps its own `$lib` for everything else it sends.
+A tool that declares `context` in its own `input_schema` keeps it. A tool whose `input_schema` uses `oneOf`, `allOf`, `anyOf`, or `$ref` gets no added arguments.
 
 ## Custom dispatchers
 
@@ -251,8 +239,17 @@ session = env["posthog_mcp.mint"]&.call(
 )
 ```
 
-The middleware sends the token in the `Mcp-Session-Id` header. On later requests, pass `session_id: env["posthog_mcp.session"]&.session_id`. The hook is `nil` when the client already sent a token back, and returns `nil` for a `2026-07-28` client. If you issue your own session header instead, pass `PostHog::MCP.derive_session_id_from_mcp_session(your_id)`, so one connection always maps to one `$session_id`.
+The middleware sends the token in the `Mcp-Session-Id` header. On later requests, pass `session_id: env["posthog_mcp.session"]&.session_id`. If you issue your own session header instead, pass `PostHog::MCP.derive_session_id_from_mcp_session(your_id)`, so one connection always maps to one `$session_id`.
 
 ### 5. Flush
 
 Call `posthog.flush` at the end of a short-lived request handler, or `posthog.shutdown` when the process stops.
+
+## Limits
+
+The Ruby SDK doesn't yet have:
+
+- `$mcp_input_required` events
+- The `send_feedback` tool (`$mcp_feedback`)
+- Argument names (`$mcp_input_keys`) and server build (`$mcp_server_build`)
+- Task handling

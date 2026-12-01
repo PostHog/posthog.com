@@ -3,27 +3,29 @@ title: Upload dSYMs for iOS
 showStepsToc: true
 ---
 
-import CLIDownload from "../_snippets/cli/download.mdx";
-import CLIAuthenticate from "../_snippets/cli/authenticate.mdx";
+import HogInstall from "../_snippets/cli/hog-install.mdx";
+import HogAuthenticate from "../_snippets/cli/hog-authenticate.mdx";
 import StepVerifySymbolSetsUpload from "../_snippets/StepVerifySymbolSetsUpload";
 
 <CalloutBox icon="IconInfo" title="CLI version requirement" type="action">
 
-A minimum CLI version of [0.7.7](https://github.com/PostHog/posthog/releases/tag/posthog-cli%2Fv0.7.7) is required, but we recommend [keeping up with the latest CLI version](/docs/error-tracking/upload-source-maps/cli) to ensure you have all of Error Tracking's features.
+The upload script in posthog-ios 4.3.0 and later uploads with [hog](/docs/cli/migrating), PostHog's CLI. When hog isn't installed, it uploads with posthog-cli and warns that posthog-cli is deprecated. Earlier versions of the script only run posthog-cli, version [0.7.7](https://github.com/PostHog/posthog/releases/tag/posthog-cli%2Fv0.7.7) or later.
 
 </CalloutBox>
 
 <Steps>
 
-<Step title="Download CLI" badge="required">
+<Step title="Install hog" badge="required">
 
-<CLIDownload />
+<HogInstall />
+
+The upload script looks for hog on `PATH`, in `~/.local/bin`, and in npm's global and project folders. To use a hog in another folder, set `HOG_INSTALL_DIR` to that folder.
 
 </Step>
 
 <Step title="Authenticate" badge="required">
 
-<CLIAuthenticate />
+<HogAuthenticate />
 
 </Step>
 
@@ -54,7 +56,7 @@ You must disable User Script Sandboxing for the upload script to work:
 **Why is this required?**
 
 When User Script Sandboxing is enabled, Xcode only allows run scripts to access files explicitly specified in the build phase's **Input Files**.
-The dSYM upload script needs to walk directories to locate and read dSYM bundles, and execute `posthog-cli` which are currently not allowed with User Script Sandboxing enabled.
+The dSYM upload script needs to walk directories to locate and read dSYM bundles, and run hog, which are currently not allowed with User Script Sandboxing enabled.
 
 </CalloutBox>
 
@@ -78,7 +80,7 @@ Add a **Run Script** build phase:
 ${BUILD_DIR%/Build/*}/SourcePackages/checkouts/posthog-ios/build-tools/upload-symbols.sh
 ```
 
-```bash file=CocoaPods
+```bash file=CocoaPods-3.x
 ${PODS_ROOT}/PostHog/build-tools/upload-symbols.sh
 ```
 
@@ -107,7 +109,7 @@ By default, only debug symbols are uploaded. To include source code snippets in 
 POSTHOG_INCLUDE_SOURCE=1 ${BUILD_DIR%/Build/*}/SourcePackages/checkouts/posthog-ios/build-tools/upload-symbols.sh
 ```
 
-```bash file=CocoaPods
+```bash file=CocoaPods-3.x
 POSTHOG_INCLUDE_SOURCE=1 ${PODS_ROOT}/PostHog/build-tools/upload-symbols.sh
 ```
 
@@ -127,13 +129,13 @@ If PostHog already has a dSYM with the same UUID but different content, the uplo
 POSTHOG_SKIP_ON_CONFLICT=1 ${BUILD_DIR%/Build/*}/SourcePackages/checkouts/posthog-ios/build-tools/upload-symbols.sh
 ```
 
-```bash file=CocoaPods
+```bash file=CocoaPods-3.x
 POSTHOG_SKIP_ON_CONFLICT=1 ${PODS_ROOT}/PostHog/build-tools/upload-symbols.sh
 ```
 
 </MultiLanguage>
 
-Requires posthog-ios 3.64.7 or later and posthog-cli 0.7.12 or later.
+Requires posthog-ios 3.64.7 or later. Uploads with posthog-cli need posthog-cli 0.7.12 or later.
 
 </Step>
 
@@ -199,17 +201,24 @@ Remove the crash trigger button before shipping to production.
 
 ## Troubleshooting
 
-### Script fails with "error: posthog-cli not found"
+### Script fails with "error: hog not found"
 
-Install the CLI using one of these methods:
+Neither hog nor posthog-cli was found. Install hog using one of these methods:
 
 ```bash
-# NPM global install
-npm install -g @posthog/cli
+# npm global install
+npm install -g hog
 
-# Or download binary
-curl --proto '=https' --tlsv1.2 -LsSf https://download.posthog.com/cli | sh
+# Or Homebrew
+brew install posthog/tap/hog
+
+# Or the install script, for macOS and Linux
+curl -fsSL https://releases.posthog.com/hog/install.sh | sh
 ```
+
+### Script fails with "error: hog needs you to act before it can upload"
+
+hog prints this when it has no login. Run `hog auth login` on the machine, or `hog auth migrate` if posthog-cli is logged in there. In CI, follow the **Authenticate** step.
 
 ### Script fails with permission errors
 

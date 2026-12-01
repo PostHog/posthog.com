@@ -32,7 +32,21 @@ When you use an agent to edit email copy, ask it to use the <PrivateLink url="ht
 
 ## Building emails in Workflows
 
-We usually send emails as HTML blocks. Use the <PrivateLink url="https://us.posthog.com/project/2/skills/posthog-html-email-maker?owner_id=3301">PostHog HTML Email Maker</PrivateLink> skill to style your HTML blocks so they match the rest of our emails. It works great if you just feed it the copy and image you want as raw text!
+We design all of our emails with the <PrivateLink url="https://us.posthog.com/project/2/skills/posthog-email-maker?owner_id=3301">PostHog Email Maker</PrivateLink> skill from the PostHog skills store. It is how we keep every email in the same style. It knows our layout, title size, colors, link styles, footer, and unsubscribe link, and it checks the email for common bugs.
+
+To create an email:
+
+1. **Write your copy first.** Write the subject, preview text, title, body, and button label yourself. Don't ask AI to write it for you.
+2. **Ask PostHog AI to build the email.** Give it your copy and the image you want, and ask it to use the `posthog-email-maker` skill from the PostHog skills store.
+3. **Choose a build mode.** The skill asks if you want HTML blocks (more control, more code) or drag-and-drop blocks (faster to edit, less code). Both are fine, and both look the same.
+
+The emails in our <PrivateLink url="https://us.posthog.com/project/2/workflows/01a1915c-bcb1-0000-d804-641ff1757a98/workflow">Onboarding 10 workflow</PrivateLink> are the reference for our house style. If you build an email by hand, start from one of these templates:
+
+- <PrivateLink url="https://us.posthog.com/project/2/workflows/library/templates/01a21808-afb6-0000-4cf7-3a906d486bba">Designed email: drag-and-drop</PrivateLink>
+- <PrivateLink url="https://us.posthog.com/project/2/workflows/library/templates/01a21808-b07d-0000-e8ac-1ee38513810b">Designed email: HTML</PrivateLink>
+- <PrivateLink url="https://us.posthog.com/project/2/workflows/library/templates/01a21808-b125-0000-95db-78b82ab1504f">Plain personal email</PrivateLink>
+
+The skill is the source of truth for our email rules. To change a rule, change the skill, not this page.
 
 All new broadcasts and automations should use these defaults:
 
@@ -43,7 +57,7 @@ All new broadcasts and automations should use these defaults:
 
 A good thing about using Workflows is that we can be very intentional about the goal we want that email to achieve. 
 
-Besides tracking open and click rates, having access to all of the PostHog data means we can track the thing that users do after they read your email. Workflows use [conversion goals](/docs/workflows/workflow-builder#conversion-goals) to measure it.
+Besides tracking open and click rates, having access to all of the PostHog data means we can track the thing that users do after they read your email. Workflows use [conversion goals](/docs/workflows/automations/triggers#conversion-goal-and-exit) to measure it.
 
 Don’t treat it like a mandatory rule, but when creating a new email, it's helpful to ask yourself:
 
@@ -79,7 +93,7 @@ If you're sending the email and are happy to receive replies, feel free to set y
 
 A couple of changes that impact who we send our emails to.
 
-Since we started moving to Workflows, Workflows has automatically paused some broadcasts for loud comms, such as SDK update notices. Those broadcasts targeted huge numbers of users, and many of the email addresses are no longer in use. If this keeps happening, it harms our [sending reputation](/docs/workflows/sending-reputation) and our emails end up in spam.
+Since we started moving to Workflows, Workflows has automatically paused some broadcasts for loud comms, such as SDK update notices. Those broadcasts targeted huge numbers of users, and many of the email addresses are no longer in use. If this keeps happening, it harms our [sending reputation](/docs/workflows/email/deliverability) and our emails end up in spam.
 
 The way users interact with PostHog is also changing. Previously, we relied on a `user has logged in` property to check if they were active. Now, users don't need to login at all to interact with their PostHog data, if they use our MCP, for example.
 
@@ -87,7 +101,7 @@ We solve both of these issues by using the <PrivateLink url="https://us.posthog.
 
 **Add this cohort to all broadcasts by default.**
 
-If you want to notify a specific group of users about a breaking change, incident, or other one-off scenario, you can create the cohort yourself and add it to the [Github issue](https://github.com/PostHog/marketing/issues/new?template=messaging-template.md). It really helps the Developer Marketing team and speeds up the process to get comms out. Give the cohort the same title prefix as the workflow that uses it. See [naming and tagging workflows](#naming-and-tagging-workflows).
+If you want to notify a specific group of users about a breaking change, incident, or other one-off scenario, you can create the cohort yourself and add it to the [GitHub issue](https://github.com/PostHog/marketing/issues/new?template=messaging-template.md). It really helps the Developer Marketing team and speeds up the process to get comms out. Give the cohort the same title prefix as the workflow that uses it. See [naming and tagging workflows](#naming-and-tagging-workflows).
 
 ## Before you send
 
@@ -96,12 +110,12 @@ If you want to notify a specific group of users about a breaking change, inciden
 - **Pick the right message category.** Every email needs the correct category so unsubscribes work. Never label a marketing email as transactional or `Service updates` to get around opt-outs.
 - **Add alt text to every image.** Some email clients block images, so never put important information only in an image.
 - **Do a test run of your workflow**: a test run pushes one made-up person through the workflow, one step at a time. This lets you know if it's working as you planned, and logs any errors you need to fix. Pro tip: ask PostHog AI to run it for you, and flag any edits needed. 
-- **Take care when you edit a live workflow.** Your changes also reach people who are already in the workflow. Read [editing a live workflow](/docs/workflows/editing-live-workflows) before you publish a change.
+- **Take care when you edit a live workflow.** Your changes also reach people who are already in the workflow. Read [editing a live workflow](/docs/workflows/automations/editing-live) before you publish a change.
 
 ## After you send
 
 - **Watch bounces and complaints.** Check them after every large send. If Workflows pauses a broadcast, find out why before you resume it. The cause is usually the audience.
-- **Measure the result.** Add an <PrivateLink url="https://us.posthog.com/project/2/data-management/annotations">annotation</PrivateLink> on the send date. About a week later, check the [engagement events](/docs/workflows/engagement-events) for opens, clicks, and unsubscribes, and use what you learn in the next email.
+- **Measure the result.** Add an <PrivateLink url="https://us.posthog.com/project/2/data-management/annotations">annotation</PrivateLink> on the send date. About a week later, check the [engagement events](/docs/workflows/email/engagement-events) for opens, clicks, and unsubscribes, and use what you learn in the next email.
 
 ## Linking to the PostHog app or PostHog AI
 

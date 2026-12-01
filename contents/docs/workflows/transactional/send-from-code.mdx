@@ -1,0 +1,259 @@
+---
+title: Send emails from code
+sidebar: Docs
+showTitle: true
+---
+
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
+Your server sends a transactional email with one call: the recipient, the subject, and the HTML. PostHog checks it, sends it, and records what happens next on the person, next to everything else they do in your product.
+
+This page covers how that works, and the fields every send takes. For your language's setup, see its [SDK page](/docs/workflows/installation/quick-start#install-an-sdk).
+
+## How a send works
+
+1. **Your server calls PostHog** with a project secret API key, through an [SDK](/docs/workflows/installation/quick-start) or the [API](/docs/workflows/installation/api).
+2. **PostHog checks the send:** the key, the email, and the recipient. It refuses a suppressed or unreachable address, or a paused email, at once with an error code.
+3. **PostHog queues it** and returns `202` with a message ID. That means queued, not delivered.
+4. **The email goes out** ahead of marketing emails. It never waits for your [sending allowance](/docs/workflows/broadcasts/large-audiences#your-sending-allowance), but it counts toward it.
+5. **The status moves on:** sent, then delivered, bounced, or complained. You can [check it](/docs/workflows/transactional/status) for 30 days.
+6. **Events land on the person:** sent, delivered, opened, clicked, and so on, if [engagement events](#email-engagement-events) are on.
+
+To learn why `202` means queued, and how PostHog retries a send without sending it twice, see [how PostHog delivers messages reliably](/docs/workflows/concepts/reliable-delivery).
+
+## Create an API key
+
+Send with a [project secret API key](/docs/api/project-secret-api-keys) that has the **Transactional email** scope.
+
+1. Go to [**Project secret API keys**](https://app.posthog.com/settings/project-secret-api-keys) and click **Create project secret API key**.
+2. Set **Transactional email** to **Write**.
+3. Copy the key. It starts with `phs_`, and you only see it once.
+
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/create_project_secret_key_light_5829ffc608.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/create_project_secret_key_dark_6e1e30e4fb.png"
+  alt="The Create project secret API key form, with Transactional email set to Write"
+  classes="rounded"
+/>
+
+The key can send emails and read their status, and nothing else. Keep it on your server, and never ship it to the browser. For a service that only reads statuses, set the scope to **Read**.
+
+## Send the HTML
+
+The email lives in your code. Name it with `template_key`, and send the subject and the HTML that your code builds:
+
+<MultiLanguage selector="tabs">
+
+```js file=Node.js
+const { data, error } = await posthog.emails.send({
+    to: "ada@example.com",
+    templateKey: "password-reset",
+    subject: "Reset your password",
+    html,
+    distinctId: "user_123",
+    idempotencyKey: "password-reset-8f14e45f",
+})
+```
+
+```python file=Python
+result = posthog.emails.send(
+    to="ada@example.com",
+    template_key="password-reset",
+    subject="Reset your password",
+    html=html,
+    distinct_id="user_123",
+    idempotency_key="password-reset-8f14e45f",
+)
+```
+
+```ruby file=Ruby
+result = $posthog.emails.send(
+  to: 'ada@example.com',
+  template_key: 'password-reset',
+  subject: 'Reset your password',
+  html: html,
+  distinct_id: 'user_123',
+  idempotency_key: 'password-reset-8f14e45f'
+)
+```
+
+```rust file=Rust
+let result = posthog
+    .emails()
+    .send(
+        CodeEmail::new("ada@example.com", "password-reset", "Reset your password")
+            .html(html)
+            .distinct_id("user_123")
+            .idempotency_key("password-reset-8f14e45f"),
+    )
+    .await?;
+```
+
+```php file=PHP
+$result = PostHog::emails()->send([
+    'to' => 'ada@example.com',
+    'template_key' => 'password-reset',
+    'subject' => 'Reset your password',
+    'html' => $html,
+    'distinct_id' => 'user_123',
+    'idempotency_key' => 'password-reset-8f14e45f',
+]);
+```
+
+```go file=Go
+result, err := client.Emails().Send(ctx, posthog.CodeEmail{
+    To:             "ada@example.com",
+    TemplateKey:    "password-reset",
+    Subject:        "Reset your password",
+    HTML:           html,
+    DistinctID:     "user_123",
+    IdempotencyKey: "password-reset-8f14e45f",
+})
+```
+
+```csharp file=.NET
+var result = await emails.SendAsync(new SendCodeEmailOptions
+{
+    To = "ada@example.com",
+    TemplateKey = "password-reset",
+    Subject = "Reset your password",
+    Html = html,
+    DistinctId = "user_123",
+    IdempotencyKey = "password-reset-8f14e45f",
+});
+```
+
+```elixir file=Elixir
+{:ok, result} =
+  PostHog.Emails.send(
+    to: "ada@example.com",
+    template_key: "password-reset",
+    subject: "Reset your password",
+    html: html,
+    distinct_id: "user_123",
+    idempotency_key: "password-reset-8f14e45f"
+  )
+```
+
+```bash file=REST
+curl -X POST "https://us.posthog.com/api/messaging/send/email/" \
+  -H "Authorization: Bearer $POSTHOG_PROJECT_SECRET_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: password-reset-8f14e45f" \
+  -d '{"template_key": "password-reset", "to": "ada@example.com", "distinct_id": "user_123", "subject": "Reset your password", "html": "<p>Reset it <a href=\"https://example.com/reset?token=abc\">here</a>.</p>"}'
+```
+
+</MultiLanguage>
+
+| Field | Required | What it does |
+| --- | --- | --- |
+| `template_key` | Yes | Names the email, such as `password-reset`. Use the same key every time, because PostHog groups its sends and metrics under it. Letters, digits, `-`, and `_`, up to 256 characters. |
+| `to` | Yes | The recipient. |
+| `subject` | Yes | The subject. |
+| `html` or `text` | One of them | The body, up to 5 MiB each. PostHog sends it as written. Leave out `text` and PostHog makes it from `html`. |
+| `distinct_id` | No | The user's distinct ID, so the send lands on their person. |
+| `from` | No | Such as `Hedgebox <security@example.com>`, on a verified domain. Defaults to the project's default sender, or its only verified sender. |
+| `reply_to` | No | Up to 10 addresses. |
+| `cc` | No | Up to 10 addresses that get a copy. Plain addresses only, with no names. |
+| `bcc` | No | Up to 10 addresses that get a hidden copy. Plain addresses only, with no names. |
+| `attachments` | No | Files to attach. See [attachments](/docs/workflows/transactional/attachments). |
+| `sensitive` | No | See [sensitive data and tracking](/docs/workflows/transactional/sensitive-data). |
+| `tracking` | No | Turn opens, clicks, and engagement events on or off. |
+| `idempotency_key` | No | Send one so a retry never sends the email twice. See [retries and errors](/docs/workflows/transactional/retries-and-errors). |
+
+A request has `template_id` or `template_key`, not both. A project can have up to 1,000 keys, so use one key for each kind of email, never one for each recipient.
+
+
+To let your team change an email without a deploy, keep it as a [template in PostHog](/docs/workflows/transactional/templates) instead, and send its template ID. Both get the same checks, statuses, events, and metrics.
+
+<CopyPrompt prompt="Move our transactional emails to send through PostHog, keeping the HTML in our code." skill="sending-transactional-emails" />
+
+## See it in PostHog
+
+Each key shows up on the **Transactional emails** tab after its first send, with its sends and metrics. Click **Link source file** to link the email to the file in your repo that sends it. Then **Copy prompt for your agent** tells your coding agent which email to change, and where.
+
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/code_email_page_light_1490fca88c.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/code_email_page_dark_6cfb78e676.png"
+  alt="A code email's page in PostHog, with its linked source file and the Copy prompt for your agent button"
+  classes="rounded"
+/>
+
+<CopyPrompt prompt="How did our password-reset email do last week, and how many people finished resetting their password?" skill="measuring-email-performance" />
+
+## Link emails to your users
+
+Send the distinct ID you pass to `identify()`, usually your user's ID. The send and its events then land on that user's person, in the same timeline as their product events, and the [Log](/docs/workflows/transactional#see-each-send) shows what they did around it.
+
+- **No distinct ID:** PostHog records the email on a person whose distinct ID is the email address. That's a different person from your user, unless you identify users by email.
+- **Not a user yet:** for an invite, or an address check before sign-up, leave it out.
+
+## Email engagement events
+
+Turn on [engagement events](/docs/workflows/email/engagement-events), and each send records `$workflows_email_sent`, `$workflows_email_delivered`, `$workflows_email_opened`, `$workflows_email_link_clicked`, `$workflows_email_bounced`, `$workflows_email_blocked` (marked as spam), and `$workflows_email_failed` on the person.
+
+Each event carries `$email_to`, `$email_subject`, and the `$email_template_id` or `$email_template_key` of the send. A [sensitive](/docs/workflows/transactional/sensitive-data) email's events leave out the subject. Use the events in [funnels](/docs/product-analytics/funnels) and [insights](/docs/product-analytics/insights), such as how many people finish a password reset after the email. They count toward your event usage.
+
+Without engagement events, you still get statuses, the Log, and [metrics](/docs/workflows/metrics).
+
+## Rules transactional emails follow
+
+- **No opt-outs or frequency cap.** Only the [suppression list](/docs/workflows/email/suppression) blocks them, after a hard bounce or an API suppression with reason `bounce`. Use them only for emails a person needs, never for marketing. See [marketing vs. transactional email](/docs/workflows/concepts/marketing-vs-transactional).
+- **They can pause.** If an email gets too many bounces or complaints, PostHog pauses it, and sends return `sending_paused`.
+- **Rate limits.** Each project has a limit on requests per minute and per hour. See [API and SDK limits](/docs/workflows/reference/limits#api-and-sdk-limits), and how to [handle a rate limit](/docs/workflows/transactional/retries-and-errors#rate-limits).
+- **Billing.** Billed like other emails. See [pricing](/pricing).
+
+## Checks
+
+PostHog sends nothing when one of these checks fails. Each returns `400`.
+
+| Code | Cause |
+| --- | --- |
+| `sender_not_verified` | No verified sender can send from `from`, or there's no `from` and no verified default sender. |
+| `sensitive_template` | The send has `"sensitive": false`, but a sensitive template has the same key. |
+| `too_many_keys` | The project has 1,000 keys, and this `template_key` is new. |
+| `invalid_request` | `cc`, `bcc`, or `attachments` breaks a rule above. `attr` names the field. |
+| A field code, such as `required` | Another field is missing or breaks a rule above. `attr` names it. |
+
+See [retries and errors](/docs/workflows/transactional/retries-and-errors) for the errors every send can get.
+
+## React Email
+
+The Node.js SDK renders React Email components for you, from version 5.69.0:
+
+```bash
+npm install posthog-node @react-email/render react react-dom
+```
+
+Pass the component as `react`, and the SDK renders the HTML and plain text:
+
+```jsx
+await posthog.emails.send({
+    to: "ada@example.com",
+    templateKey: "order-shipped",
+    subject: "Your order shipped",
+    react: <OrderShippedEmail firstName="Ada" trackingUrl={trackingUrl} />,
+    distinctId: "user_123",
+    idempotencyKey: `order-shipped-${orderId}`,
+})
+```
+
+- **Next.js:** send from a route on the Node.js runtime. React Email doesn't render on the edge runtime.
+- **Render it yourself:** to keep a copy of the HTML, call `render` and `toPlainText` from `@react-email/render`, and pass `html` and `text` instead.
+
+| Error | Cause |
+| --- | --- |
+| `invalid_form` | The send has `react` and `html`, or `react` and `templateId`. Pass one. |
+| `missing_react_renderer` | Install `@react-email/render` next to `posthog-node`. |
+| `react_render_failed` | The component threw, or took longer than the request timeout, 15 seconds by default. `error.cause` has the component's error. |
+
+## Test it
+
+- **In your tests:** each SDK page has a **Write automated tests** section, such as [Node.js](/docs/workflows/installation/node#write-automated-tests). It shows how to catch the request, so you can check what your code sends without sending anything.
+- **For real:** send to your own address, and open the send in the [Log](/docs/workflows/transactional#see-each-send).
+
+## Next
+
+- [Templates in PostHog](/docs/workflows/transactional/templates)
+- [Retries and errors](/docs/workflows/transactional/retries-and-errors)
+- [Examples](/docs/workflows/transactional/examples): sign-in codes, invites, and receipts with a PDF.
