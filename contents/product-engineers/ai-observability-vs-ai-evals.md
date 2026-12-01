@@ -12,7 +12,7 @@ tags:
   - AI observability
   - AI evals
 seo:
-    metaTitle: AI evals vs. observability; what's the difference?
+    metaTitle: "AI observability vs evals: what's the difference?"
     metaDescription: "AI observability shows what your AI did. Evals show whether it did it well. Here's how to use both, with real examples from PostHog's own AI agents."
 crosspost:
   - Blog
