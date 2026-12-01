@@ -25,13 +25,15 @@ A share with no answers to count reads as no data, not 0%.
 | --- | --- |
 | **Visibility** | Answers that name your brand or link to your site ÷ answered checks. A link to your site counts as a mention, so visibility is never lower than the citation rate. |
 | **Cited as a source** (citation rate) | Answers that link to a page on your site ÷ answered checks. |
-| **Average position** | Where your first link sits among an answer's sources, averaged over the answers that cite you. #1 is first, and lower is better. Answers that don't cite you are left out. |
+| **Citation position** | Where your first link sits among an answer's sources, averaged over the answers that cite you. #1 is first, and lower is better. Answers that don't cite you are left out. |
+| **Mention place** | 1 plus the number of your competitors an answer names before it first names your brand, averaged over the answers that name you. #1 is named first, and lower is better. Only competitors count, so other brands in the answer don't move it. |
 | **Positive sentiment** | Answers scored positive ÷ scored answers that name your brand. See [Sentiment](/docs/web-analytics/ai-visibility/sentiment). |
 
 An answer **names your brand** when its text contains your brand's name as a whole word, ignoring case. Your brand's name is the name of your own domain: `hedgebox.net` gives `hedgebox`. With more than one own domain, any of their names counts.
 It **links to your site** when one of its cited URLs is on your domain or one of its subdomains.
 
-Rankings count a brand a little more widely: the brand's name, any other names you add to it in Settings, or its domain name. See [Brands and competitors](/docs/web-analytics/ai-visibility/brands-and-competitors#other-names).
+Rankings and mention place count a brand a little more widely: the brand's name, any other names you add to it in Settings, or its domain name.
+A citation link that an engine writes into the answer, such as `[hedgebox.net](https://hedgebox.net/pricing)`, counts as a cited page, not as a mention. When two brand names overlap in the text, such as Google and Google Analytics, only the longer one counts. See [Brands and competitors](/docs/web-analytics/ai-visibility/brands-and-competitors#other-names).
 
 ### Example
 
@@ -40,7 +42,7 @@ Hedgebox tracks 10 prompts on Claude and ChatGPT, checked daily for 7 days: 140 
 - 136 answered checks.
 - 51 name Hedgebox or link to `hedgebox.net`: visibility is 51 ÷ 136 = 37.5%.
 - 34 link to a page on `hedgebox.net`: cited as a source is 34 ÷ 136 = 25%.
-- In those 34 answers, Hedgebox's first link was 1st, 2nd, or 3rd in the sources, averaging 2.1: average position is #2.1.
+- In those 34 answers, Hedgebox's first link was 1st, 2nd, or 3rd in the sources, averaging 2.1: citation position is #2.1.
 
 ## Competitors and sites
 

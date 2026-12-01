@@ -29,6 +29,7 @@ One row per prompt, engine, and run.
 | `num_citations`, `target_best_position` | How many URLs the answer cites, and the position of your first one |
 | `cited_urls`, `target_urls`, `top_cited_domains` | JSON arrays: every cited URL, the ones on your site, and the distinct hosts |
 | `retrieved_urls`, `search_queries` | JSON arrays: the pages the engine retrieved and the searches it ran, where the engine reports them |
+| `billed_searches` | The web searches OpenAI billed for the check. Null for other engines and for older checks. |
 | `answer_text` | The answer, up to 60,000 characters. Older answers are cut at 8,000. |
 | `brand_sentiment`, `brand_sentiment_score` | Your brand's sentiment in the answer. Null until scored. |
 
