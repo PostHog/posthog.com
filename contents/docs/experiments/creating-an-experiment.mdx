@@ -81,7 +81,7 @@ This step controls two things: who is included in the analysis, and what metrics
 
 ### Inclusion criteria
 
-By default, a user is considered exposed to the experiment when PostHog records an exposure event for the experiment's flag. Experiments that start on PostHog Cloud on or after September 1, 2026 count `$experiment_exposure`, which PostHog copies from the `$feature_flag_called` events that the SDKs send. Older experiments and self-hosted PostHog count `$feature_flag_called`. See [what is an exposure](/docs/experiments/exposures#what-is-an-exposure). You can switch to a **custom event** if you want to narrow exposure to users who actually reached the relevant part of your product.
+By default, a user is considered exposed to the experiment when PostHog records the [default exposure event](/docs/experiments/exposures#what-is-an-exposure) for the experiment's flag. You can switch to a **custom event** if you want to narrow exposure to users who actually reached the relevant part of your product.
 
 You can also configure **multiple variant handling** – what happens when a user is exposed to more than one variant. The default (and recommended) behavior is to exclude these users from the analysis. Alternatively, you can use the first variant they were exposed to.
 
