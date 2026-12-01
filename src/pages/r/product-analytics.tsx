@@ -92,9 +92,9 @@ export default function ProductAnalyticsLanding(): JSX.Element {
                     <div>
                         <h1 className="text-3xl md:text-5xl !mb-4">Meet your users without leaving your editor</h1>
                         <p className="text-lg md:text-xl mb-6 text-secondary">
-                            PostHog MCP plugs your product data directly into Claude Code, Cursor, Codex, and Windsurf.
-                            Ask why sign-ups dropped, build a funnel, or write a retention query. All from the same
-                            tools you ship with. No dashboard spelunking required.
+                            PostHog MCP plugs your product data directly into Claude Code, Grok Build, Codex, and
+                            Windsurf. Ask why sign-ups dropped, build a funnel, or write a retention query. All from the
+                            same tools you ship with. No dashboard spelunking required.
                         </p>
                         <div className="flex flex-wrap gap-2 mb-6">
                             <CallToAction type="primary" size="md" to="https://app.posthog.com/signup">
@@ -119,8 +119,8 @@ export default function ProductAnalyticsLanding(): JSX.Element {
                             <Link to="/docs/model-context-protocol" state={{ newWindow: true }}>
                                 PostHog MCP
                             </Link>{' '}
-                            to Cursor, Claude Code, Codex, or Windsurf and query your product data without leaving your
-                            editor. First 1M events/month are free. No credit card, no per-seat pricing.
+                            to Grok Build, Claude Code, Codex, or Windsurf and query your product data without leaving
+                            your editor. First 1M events/month are free. No credit card, no per-seat pricing.
                         </p>
                     </div>
                     <div className="flex justify-center">
@@ -220,7 +220,7 @@ export default function ProductAnalyticsLanding(): JSX.Element {
                         >
                             <p>
                                 <strong>MCP (Model Context Protocol)</strong> connects your AI coding agent directly to
-                                your PostHog data. Point Claude Code, Cursor, Zed, or Windsurf at the{' '}
+                                your PostHog data. Point Claude Code, Grok Build, Zed, or Windsurf at the{' '}
                                 <Link to="/docs/model-context-protocol" state={{ newWindow: true }}>
                                     PostHog MCP server
                                 </Link>{' '}

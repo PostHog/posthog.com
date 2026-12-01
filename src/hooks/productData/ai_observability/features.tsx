@@ -449,7 +449,7 @@ export const features = {
         title: 'MCP',
         headline: 'Query LLM traces from your editor',
         description:
-            'Check LLM costs, monitor errors, and analyze model performance from Cursor, Claude Code, VS Code, or any MCP-compatible agent.',
+            'Check LLM costs, monitor errors, and analyze model performance from Grok Build, Claude Code, VS Code, or any MCP-compatible agent.',
         icon: <IconPlug />,
         color: 'blue',
         features: [

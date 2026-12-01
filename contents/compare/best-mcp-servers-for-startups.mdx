@@ -129,7 +129,7 @@ _PostHog appears in all of these six workflows because it covers product analyti
 
 Once you've picked your stack, the install pattern is similar across servers:
 
-1. **Pick your client.** Claude Code, Cursor, Codex, and Claude Desktop all support MCP. Most servers work in all of them.
+1. **Pick your client.** Claude Code, Grok Build, Codex, and Claude Desktop all support MCP. Most servers work in all of them.
 2. **Use the AI wizard if available.** PostHog, Linear, and Notion all have one-click installers from their docs that handle config and OAuth. Save yourself the JSON wrangling.
 3. **For manual setup, edit your client's config file.** Claude Desktop uses `claude_desktop_config.json`, Cursor uses `~/.cursor/mcp.json`, and so on. Each server's docs show the exact JSON snippet.
 4. **Start with read-only mode.** Most servers support it. Ship-stop-ship-stop is the right pattern when you're learning what an agent will actually do with new tools.
@@ -243,7 +243,7 @@ If you're building one, PostHog's newsletter has a great breakdown of [the golde
 <details>
   <summary>Which MCP servers does PostHog have?</summary>
 
-PostHog maintains [one official MCP server](/docs/model-context-protocol) that exposes the entire PostHog platform – product analytics, web analytics, feature flags, experiments, error tracking, LLM observability, surveys, and SQL – to AI agents. It works in Claude Code, Claude Desktop, Cursor, Codex, VS Code, Zed, and Windsurf.
+PostHog maintains [one official MCP server](/docs/model-context-protocol) that exposes the entire PostHog platform – product analytics, web analytics, feature flags, experiments, error tracking, LLM observability, surveys, and SQL – to AI agents. It works in Claude Code, Claude Desktop, Grok Build, Codex, VS Code, Zed, and Windsurf.
 
 You can install it via the [PostHog Wizard](/wizard), as a Claude Code plugin, or manually via the [connector directory](/docs/model-context-protocol).
 

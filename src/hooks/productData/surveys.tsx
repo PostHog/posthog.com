@@ -197,7 +197,7 @@ export const surveys = {
         title: 'MCP',
         headline: 'Manage surveys from your editor',
         description:
-            'Create, update, and analyze surveys from Cursor, Claude Code, VS Code, or any MCP-compatible agent.',
+            'Create, update, and analyze surveys from Grok Build, Claude Code, VS Code, or any MCP-compatible agent.',
     },
     installation: {
         title: 'Install',

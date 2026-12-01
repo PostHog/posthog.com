@@ -102,7 +102,7 @@ const surfaces = [
         url: '/docs/model-context-protocol',
         icon: 'IconMagic',
         color: 'purple',
-        description: 'Bring PostHog into Claude Code, Cursor, and more.',
+        description: 'Bring PostHog into Claude Code, Grok Build, and more.',
     },
     {
         name: 'CLI',

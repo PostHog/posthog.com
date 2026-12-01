@@ -3549,7 +3549,7 @@ export const docsMenu = {
             icon: 'IconPlug',
             color: 'purple',
             url: '/docs/model-context-protocol',
-            description: 'Connect PostHog to Claude, Cursor, and other agents',
+            description: 'Connect PostHog to Claude, Grok Build, and other agents',
         },
         {
             name: 'PostHog CLI',

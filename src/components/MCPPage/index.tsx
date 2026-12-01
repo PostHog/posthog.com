@@ -420,7 +420,7 @@ function MCPResources(): JSX.Element {
 const faq: { question: string; answer: string; link?: { label: string; to: string } }[] = [
     {
         question: 'What is the PostHog MCP?',
-        answer: 'The PostHog MCP is a free, hosted Model Context Protocol (MCP) server that lets your AI agent use PostHog. From Claude, Cursor, Codex, VS Code, and other MCP clients, your agent can query analytics, debug errors, roll out feature flags, and run experiments in plain English.',
+        answer: 'The PostHog MCP is a free, hosted Model Context Protocol (MCP) server that lets your AI agent use PostHog. From Claude, Grok Build, Codex, VS Code, and other MCP clients, your agent can query analytics, debug errors, roll out feature flags, and run experiments in plain English.',
         link: { label: 'Setup guide', to: '/docs/model-context-protocol' },
     },
     {
@@ -453,7 +453,7 @@ const faq: { question: string; answer: string; link?: { label: string; to: strin
     },
     {
         question: 'How is the PostHog MCP different from PostHog AI?',
-        answer: 'PostHog AI is the AI agent inside the PostHog app. The PostHog MCP brings PostHog to the AI agent that you already use, such as Claude Code, Cursor, or Codex. Use PostHog AI when you work in PostHog. Use the MCP when you work in your editor, terminal, or chat client and want your agent to use your product data next to your code.',
+        answer: 'PostHog AI is the AI agent inside the PostHog app. The PostHog MCP brings PostHog to the AI agent that you already use, such as Claude Code, Grok Build, or Codex. Use PostHog AI when you work in PostHog. Use the MCP when you work in your editor, terminal, or chat client and want your agent to use your product data next to your code.',
         link: { label: 'About PostHog AI', to: '/docs/posthog-ai' },
     },
     {
@@ -715,7 +715,7 @@ function MCPCTA({
 
 const seoTitle = 'PostHog MCP server – Your product data in any AI agent'
 const seoDescription =
-    'PostHog’s free, hosted MCP server lets your AI agent query analytics, debug errors, roll out flags, and run experiments from Claude, Cursor, Codex, and more.'
+    'PostHog’s free, hosted MCP server lets your AI agent query analytics, debug errors, roll out flags, and run experiments from Claude, Grok Build, Codex, and more.'
 
 export default function MCPPage(): JSX.Element {
     const [reader, setReader] = useState<Reader>('human')

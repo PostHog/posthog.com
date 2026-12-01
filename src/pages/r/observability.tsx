@@ -236,7 +236,7 @@ export default function PostHogObservabilityLanding(): JSX.Element {
                         >
                             <p>
                                 <strong>
-                                    Already shipping with PostHog Code, Claude Code, Cursor, Codex, or Windsurf? Boy
+                                    Already shipping with PostHog Code, Claude Code, Grok Build, Codex, or Windsurf? Boy
                                     howdy, you're going to love this.
                                 </strong>{' '}
                                 Wire up the PostHog MCP server and your agent can investigate an exception, pull the

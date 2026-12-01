@@ -283,7 +283,7 @@ export const features = {
         title: 'MCP',
         headline: 'Analyze product usage from your editor',
         description:
-            'Query trends, funnels, retention, and usage metrics from Cursor, Claude Code, VS Code, or any MCP-compatible agent.',
+            'Query trends, funnels, retention, and usage metrics from Grok Build, Claude Code, VS Code, or any MCP-compatible agent.',
         icon: <IconPlug />,
         color: 'blue',
         features: [

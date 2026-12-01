@@ -26,9 +26,9 @@ export default function Start(): JSX.Element {
 
                 <h2>MCP</h2>
                 <p>
-                    Already using Claude Code, Cursor, or Codex? Add the <a href="/mcp">PostHog MCP</a> to use nearly
-                    all of PostHog's suite of analysis and data tools – instrument tracking, wrap features in flags,
-                    build dashboards, and ask questions about your data, all without leaving your editor.
+                    Already using Claude Code, Grok Build, or Codex? Add the <a href="/mcp">PostHog MCP</a> to use
+                    nearly all of PostHog's suite of analysis and data tools – instrument tracking, wrap features in
+                    flags, build dashboards, and ask questions about your data, all without leaving your editor.
                 </p>
 
                 <h2>PostHog Desktop</h2>
