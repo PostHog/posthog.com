@@ -35,6 +35,31 @@ test('keeps the agents slot of Audience and drops its humans slot', () => {
     assert.equal(markdown, '# MCP Analytics\n\nFollow these steps from top to bottom.')
 })
 
+test('exports Steps as plain sections without the step list and numbers', () => {
+    // The markup `components/Docs/Steps.tsx` renders for two steps.
+    const step = (number: number, title: string, body: string) => `<li class="flex w-full group relative">
+        <div class="contents" data-audience="humans"><div class="hidden lg:block absolute"></div>
+        <div class="hidden lg:flex items-start"><div><div class="pt-2 pb-3"><span>${number}</span></div></div></div></div>
+        <div class="min-w-0 flex-1"><div class="relative pl-2"><div class="flex items-center gap-2"><h2 id="${title
+            .toLowerCase()
+            .replace(/ /g, '-')}">${title}</h2></div></div>
+        <div class="mt-4 mb-4"><p>${body}</p></div></div></li>`
+
+    const markdown = convertHtmlToAgentMarkdown(
+        `<h1>Caddy</h1><section><ol class="ml-0 pl-0" data-md-steps="">
+        ${step(1, 'Create a Caddyfile', 'Create a file named Caddyfile.')}
+        ${step(2, 'Start Caddy', 'Run caddy run.')}
+        </ol></section>`,
+        'Caddy',
+        '/docs/advanced/proxy/caddy'
+    )
+
+    assert.ok(
+        markdown.includes('## Create a Caddyfile\n\nCreate a file named Caddyfile.\n\n## Start Caddy\n\nRun caddy run.')
+    )
+    assert.ok(!/^\s*\d+\.\s/m.test(markdown))
+})
+
 test('keeps empty table cells and inline formatting in their columns', () => {
     const markdown = convertHtmlToAgentMarkdown(
         `<table><thead><tr><th>Option</th><th></th><th>Default</th></tr></thead>
