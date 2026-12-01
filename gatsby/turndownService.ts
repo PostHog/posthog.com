@@ -10,7 +10,7 @@ export const preprocessHtmlForTabs = (html: string, transformDocument?: (documen
     const doc = sharedDom.window.document
     doc.documentElement.innerHTML = html
     doc.querySelectorAll(
-        'button[aria-label="Copy this page as Markdown"], button[aria-label="More Markdown actions"], .ask-posthog-ai-code-snippet, [data-md-export="skip"]'
+        'button[aria-label="Copy this page as Markdown"], button[aria-label="More Markdown actions"], .ask-posthog-ai-code-snippet, [data-md-export="skip"], [data-audience="humans"]'
     ).forEach((control) => control.remove())
     transformDocument?.(doc)
 
