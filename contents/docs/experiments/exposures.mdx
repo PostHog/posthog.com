@@ -135,7 +135,7 @@ PostHog provides two strategies for handling these cases:
 ### Exclude from analysis (recommended)
 Users exposed to multiple variants are completely removed from the experiment analysis. This ensures the cleanest results by eliminating any cross-contamination between variants.
 
-Exclusion can bias results when the variant split is uneven (for example 95/5). Users who see more than one variant aren't a random sample, and the smaller variant loses a larger share of its users. Use an even split if you can. If an experiment with an uneven split is already running, switch to first seen variant. PostHog shows a warning on an uneven-split experiment when enough users have seen more than one variant to bias it.
+Exclusion can bias results when the variant split is uneven (for example, 95/5). Users who see more than one variant aren't a random sample, and the smaller variant loses a larger share of its users. Use an even split if you can. If an experiment with an uneven split is already running, switch to **Use first seen variant**. PostHog shows a warning on an uneven-split experiment when enough users have seen more than one variant to bias it.
 
 ### Use first seen variant
 Users are analyzed based on the first variant they were exposed to, regardless of subsequent exposures. This maximizes sample size but may introduce some noise into your results.
@@ -146,11 +146,13 @@ PostHog counts one exposure per user per variant in experiment results. Even if 
 
 The SDKs also deduplicate on the sending side. In the browser, dedup persists across sessions via localStorage. In server-side SDKs, dedup is in-memory and resets on server restart, so a user may fire a new event after a deploy. As noted above, this doesn't affect experiment analysis.
 
-### Server-side exposure: the SDK or your code, not both
+### Send server-side exposure from one place
 
-By default, `posthog-node` sends `$feature_flag_called` when your code reads a flag, once per person, flag and value in each process. Don't also send your own exposure event for the same read.
+By default, the [Node.js SDK](/docs/libraries/node) (`posthog-node`) sends `$feature_flag_called` when your code reads a flag, once per person, flag, and value in each process. Don't also send your own exposure event for the same read.
 
-If your code wraps `getFeatureFlag()` in its own timeout and serves control when the timeout fires, the SDK request can still finish later and record the real variant. That person is counted in the test variant but saw control. In this case, set `sendFeatureFlagEvent: false` on the client (or `sendFeatureFlagEvents: false` on the read), and send the exposure event yourself only for a result that arrived in time and that you used. Send it as `$feature_flag_called` with `$feature_flag` and `$feature_flag_response`, or as a [custom exposure event](#custom-exposure-events) that carries `$feature/<flag-key>` and is set as the experiment's exposure criteria.
+If your code wraps `getFeatureFlag()` in its own timeout and serves control when the timeout fires, the SDK request can still finish later and record the real variant. That person is counted in the test variant but saw control.
+
+To avoid this, set `sendFeatureFlagEvent: false` on the client (or `sendFeatureFlagEvents: false` on the read), and send the exposure event yourself only for a result that arrived in time and that you used. Send it as `$feature_flag_called` with `$feature_flag` and `$feature_flag_response`, or as a [custom exposure event](#custom-exposure-events) that carries `$feature/<flag-key>` and is set as the experiment's exposure criteria.
 
 ## Sample ratio mismatch detection
 
