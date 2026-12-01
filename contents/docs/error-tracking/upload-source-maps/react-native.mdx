@@ -10,7 +10,7 @@ import Tab from 'components/Tab'
 
 <CalloutBox icon="IconInfo" title="CLI version requirement" type="action">
 
-The Xcode and Gradle upload scripts in `posthog-react-native` 4.90.0 and later upload with [hog](/docs/cli/migrating), PostHog's CLI. When hog isn't installed, they upload with posthog-cli and warn that posthog-cli is deprecated. Earlier versions of the scripts only run posthog-cli, version [0.7.8](https://github.com/PostHog/posthog/releases/tag/posthog-cli%2Fv0.7.8) or later. Native symbol uploads still need posthog-cli, as [native crash symbolication](#native-crash-symbolication) explains.
+The Xcode and Gradle upload scripts in `posthog-react-native` 4.90.0 and later upload with [hog](/docs/cli/migrating), PostHog's CLI. When hog isn't installed, they upload with posthog-cli and warn that posthog-cli is deprecated. Earlier versions of the scripts only run posthog-cli, version [0.7.8](https://github.com/PostHog/posthog/releases/tag/posthog-cli%2Fv0.7.8) or later. Native symbol uploads move to hog with the native SDKs' tooling, as [native crash symbolication](#native-crash-symbolication) explains.
 
 </CalloutBox>
 
@@ -253,7 +253,7 @@ Symbolicated native crashes need all three of these working together:
 
 JavaScript source maps upload with hog from `posthog-react-native` 4.90.0, but native symbol uploads use the native SDKs' tooling, which picks its own CLI:
 
-- **iOS dSYMs:** the posthog-ios that `@posthog/react-native-plugin` installs (3.x with plugin 2.x, 4.x with plugin 3.0) has an `upload-symbols.sh` that runs only posthog-cli.
+- **iOS dSYMs:** `@posthog/react-native-plugin` 3.0 installs posthog-ios 4.2.x, whose `upload-symbols.sh` uploads with hog from 4.2.4. Plugin 2.x installs posthog-ios 3.x, which runs only posthog-cli.
 - **Android, bare React Native:** the Gradle plugin uploads with hog from 1.9.0. Earlier versions run posthog-cli.
 - **Android, Expo:** from `posthog-react-native` 4.90.0, the config plugin adds Gradle plugin 1.9.0, which uploads with hog. Earlier versions add 1.8.0, which runs only posthog-cli.
 
