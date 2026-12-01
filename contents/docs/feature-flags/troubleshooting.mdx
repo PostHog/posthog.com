@@ -139,7 +139,7 @@ PostHog enforces per-team limits on feature flags to protect against memory issu
 
 To free up capacity, [delete unused feature flags](https://app.posthog.com/feature_flags) that are no longer needed.
 
-Surveys, web experiments, and product tours also count toward the flag limit because they create backing feature flags. If you're close to the limit, check for flags created by these features as well.
+Surveys and web experiments also count toward the flag limit because they create backing feature flags. If you're close to the limit, check for flags created by these features as well.
 
 Self-hosted users can adjust these limits using the `MAX_FEATURE_FLAGS_PER_TEAM` and `MAX_FEATURE_FLAG_FILTER_SIZE_BYTES` environment variables.
 
@@ -254,6 +254,11 @@ We'll email you before your organization moves. PostHog won't stop writing flag 
 - [Destinations](/docs/data-pipelines/destinations) and [Workflows](/docs/workflows) triggered by `$feature_flag_called`
 
 After the move, queries on flag calls return at most the last 90 days.
+
+Two results change because of the 90-day limit:
+
+- **First-occurrence math.** "First-ever occurrence" and "First occurrence matching filters" on `$feature_flag_called` find a user's first flag call in the last 90 days, not their first ever. A user whose first call is older than that counts as new again. This applies to trends, funnel steps, retention, and the cohort criterion "Completed an event for the first time".
+- **Compare to previous period.** When the current and previous periods together cover more than 90 days, the previous period has no flag calls from before the limit. It reads lower than it was.
 
 ### What stops showing new flag calls after the move
 

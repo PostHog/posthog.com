@@ -40,11 +40,11 @@ A suppressed address gets no email outside a transactional category. [Transactio
 
 Both lists are available over the [REST API](/docs/api), so your own product can honor an unsubscribe or a resubscribe without anyone opening PostHog. If you move from another provider, import its bounces and unsubscribes before your first send, as [move from another provider](/docs/workflows/sending-reputation#move-from-another-provider) explains.
 
-The [messaging preferences API](/docs/api/messaging-preferences) manages the opt-out list: list a category's opt-outs, add them one at a time or up to 1,000 in bulk, remove one when a recipient opts back in, and export a category's list as CSV. Leave out the category to work with the global opt-out that covers all marketing messages.
+The [messaging preferences API](/docs/api/email-subscriptions) manages the opt-out list: list a category's opt-outs, add them one at a time or up to 1,000 in bulk, remove one when a recipient opts back in, and export a category's list as CSV. Leave out the category to work with the global opt-out that covers all marketing messages.
 
 Sends check the message's category and the global opt-out together, so opting someone back in to one marketing category also lifts a global opt-out if they have one. Their other marketing categories stay opted out, which keeps the resubscribe scoped to the category you named.
 
-The [messaging suppressions API](/docs/api/messaging-suppressions) manages the suppression list: list entries, add them one at a time or in bulk, and remove them. A bulk add takes a `reason` for each address. `bounce` blocks every email, transactional included, and `complaint` and `manual` block all email outside a transactional category. Use `bounce` when you import hard bounces from another provider.
+The [messaging suppressions API](/docs/api/email-subscriptions-2) manages the suppression list: list entries, add them one at a time or in bulk, and remove them. A bulk add takes a `reason` for each address. `bounce` blocks every email, transactional included, and `complaint` and `manual` block all email outside a transactional category. Use `bounce` when you import hard bounces from another provider.
 
 Authenticate with a [personal API key](/docs/api/personal-api-keys) that has the `hog_flow:read` scope for reads or `hog_flow:write` for writes.
 
