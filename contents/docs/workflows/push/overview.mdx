@@ -1,0 +1,31 @@
+---
+title: Push notifications overview
+sidebar: Docs
+showTitle: true
+---
+
+Workflows sends push notifications to your iOS and Android apps. PostHog sends through your own Firebase Cloud Messaging (FCM) or Apple Push Notifications (APNs) credentials. Your app keeps its platform push setup and asks the user for permission. The PostHog mobile SDK stores each device token on the person.
+
+| Way to send | What it sends | Start here |
+| --- | --- | --- |
+| Push broadcasts | One notification to a group of people, once or on a schedule | [Push broadcasts](/docs/workflows/broadcasts/push) |
+| Automations | A **Push** step that sends when someone does something, alone or next to email steps | [Push step settings](/docs/workflows/push/push-step-options) |
+
+Each person gets the notification on every device that they registered with the channels that you pick. PostHog skips people who have no registered device.
+
+## Set up push
+
+1. **[Connect a push channel](/docs/workflows/push#connect-a-push-channel).** Connect FCM for Android, and for iOS apps that send through Firebase. Connect APNs for iOS apps that send to Apple directly.
+2. **Register devices.** Follow the guide for your SDK: [iOS](/docs/workflows/push/ios), [Android](/docs/workflows/push/android), [React Native](/docs/workflows/push/react-native), or [Flutter](/docs/workflows/push/flutter). The SDK registers the device under the current distinct ID, so the device moves to the user when you call `identify()`.
+3. **[Verify device identity](/docs/workflows/push#verify-device-identity).** Your backend signs a short-lived token, so only the signed-in user can register a device for their distinct ID.
+4. **[Send a push](/docs/workflows/push#send-a-push)** from a broadcast or an automation.
+
+Moving from another provider? [Import your device tokens](/docs/workflows/push/import-device-tokens) to reach devices before people open the new version of your app.
+
+## Measure results
+
+When someone taps a notification, the SDK captures a `$push_notification_opened` event. Use it in funnels and insights like any other event. See [track opens](/docs/workflows/push#track-opens).
+
+## Pricing
+
+A push step that reaches at least one device of a person counts as one dispatch, however many devices it reaches. A push that reaches no device is not billed. See [push pricing](/docs/workflows/push#pricing).

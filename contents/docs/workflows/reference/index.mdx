@@ -4,6 +4,8 @@ sidebar: Docs
 showTitle: true
 ---
 
+import AgentSkillsList from 'components/AgentSkillsList'
+
 Look up the limits, APIs, SDKs, and settings of Workflows here. Each entry links to the page with the full details.
 
 ## Limits, quotas, and sending tiers
@@ -53,10 +55,17 @@ Each SDK sends transactional email and retries with idempotency keys for you.
 | PHP | 4.22.0 | [PHP](/docs/workflows/installation/php) |
 | Any other language | – | [REST API](/docs/workflows/installation/api) |
 
-## MCP tools and agent skills
+## Agent skills
 
-- [MCP](/docs/workflows/mcp) – every Workflows tool that the PostHog MCP server gives your agent
-- [Agent skills](/docs/workflows/skills) – the built-in skills that teach your agent to send email, build automations, write emails, and migrate from another provider
+The [PostHog MCP](/docs/workflows/mcp) ships these skills, so there is nothing extra to install. Your agent loads a skill when a task calls for it. [Agent skills](/docs/workflows/skills) explains how your agent picks one.
+
+<AgentSkillsList product="workflows" />
+
+<AgentSkillsList product="messaging" />
+
+## MCP tools
+
+[PostHog MCP](/docs/workflows/mcp) lists every Workflows tool that the PostHog MCP server gives your agent.
 
 ## Settings and lookup tables
 

@@ -8597,16 +8597,6 @@ export const docsMenu = {
                     url: '/docs/workflows/mcp',
                     icon: 'IconLlmPromptEvaluation',
                     color: 'green',
-                    children: [
-                        {
-                            name: 'Overview',
-                            url: '/docs/workflows/mcp',
-                        },
-                        {
-                            name: 'Agent skills',
-                            url: '/docs/workflows/skills',
-                        },
-                    ],
                 },
                 {
                     name: 'PostHog Web',
@@ -8756,7 +8746,13 @@ export const docsMenu = {
                     color: 'orange',
                 },
                 {
-                    name: 'Email and push',
+                    name: 'Email',
+                },
+                {
+                    name: 'Email overview',
+                    url: '/docs/workflows/email',
+                    icon: 'IconBook',
+                    color: 'blue',
                 },
                 {
                     name: 'Email setup',
@@ -8800,11 +8796,20 @@ export const docsMenu = {
                 },
                 {
                     name: 'Push notifications',
+                },
+                {
+                    name: 'Push overview',
+                    url: '/docs/workflows/push/overview',
+                    icon: 'IconBook',
+                    color: 'blue',
+                },
+                {
+                    name: 'Set up push',
                     url: '/docs/workflows/push',
                     icon: 'IconPhone',
                     color: 'blue',
                     children: [
-                        { name: 'Set up push', url: '/docs/workflows/push' },
+                        { name: 'Connect and send', url: '/docs/workflows/push' },
                         { name: 'iOS', url: '/docs/workflows/push/ios' },
                         { name: 'Android', url: '/docs/workflows/push/android' },
                         { name: 'React Native', url: '/docs/workflows/push/react-native' },
@@ -8813,7 +8818,7 @@ export const docsMenu = {
                     ],
                 },
                 {
-                    name: 'How Workflows works',
+                    name: 'How it works',
                 },
                 {
                     name: 'Email reputation and deliverability',
@@ -8900,6 +8905,12 @@ export const docsMenu = {
                     name: 'Push step settings',
                     url: '/docs/workflows/push/push-step-options',
                     icon: 'IconGear',
+                    color: 'yellow',
+                },
+                {
+                    name: 'Agent skills',
+                    url: '/docs/workflows/skills',
+                    icon: 'IconLlmPromptEvaluation',
                     color: 'yellow',
                 },
                 {
