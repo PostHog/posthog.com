@@ -302,6 +302,32 @@ Our mdx parser does not play nice with certain whitespace. When using the compon
 
 </CalloutBox>
 
+### Content for people or agents
+
+Agents read a page's Markdown export, such as `https://posthog.com/docs/cli/migrating.md`, and people read the page.
+`Audience` says something to only one of them:
+
+```mdx
+<Audience>
+
+<Audience.Humans>
+
+Shows on the page, and stays out of the Markdown export.
+
+</Audience.Humans>
+
+<Audience.Agents>
+
+Stays hidden on the page, and is in the Markdown export.
+
+</Audience.Agents>
+
+</Audience>
+```
+
+Use it for a prompt a person copies into their agent, next to the instructions the agent follows.
+Keep the blank lines around each slot, or MDX won't render the Markdown inside it.
+
 ### Decision tree
 
 Use decision trees to help users choose between 2-6 options:
