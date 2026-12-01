@@ -11,12 +11,6 @@ sourceId: PayPal
 
 The PayPal connector syncs data from a PayPal business account into PostHog, including transactions (with fees, refunds, and denied payments), balances, disputes, invoices, subscription plans, and catalog products.
 
-<CalloutBox icon="IconInfo" title="PayPal is in beta" type="fyi">
-
-The PayPal source is in beta. Behavior and available tables may change.
-
-</CalloutBox>
-
 ## Prerequisites
 
 PostHog connects to PayPal with the client ID and secret of a PayPal REST app:
