@@ -56,4 +56,4 @@ The SDKs also check some fields before they call PostHog, and return an `invalid
 
 ## Rate limits
 
-Each key can send 600 requests a minute and 20,000 an hour. All the keys in a project share the same limits in total. [Status lookups](/docs/workflows/transactional/status) have their own limits, so they don't use up the limits for sends. See [API and SDK limits](/docs/workflows/reference/limits#api-and-sdk-limits) for every limit on a send.
+All the keys in a project share one send limit. A project can send a burst of up to 600 emails at once, and the limit refills at 20,000 emails an hour. Each recipient in a batch counts as one email. At higher [sending tiers](/docs/workflows/reference/limits#sending-tiers), both numbers are larger. [Status lookups](/docs/workflows/transactional/status) have their own limits, so they don't use up the limits for sends. See [API and SDK limits](/docs/workflows/reference/limits#api-and-sdk-limits) for every limit on a send.

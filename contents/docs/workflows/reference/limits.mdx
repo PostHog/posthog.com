@@ -69,7 +69,7 @@ See [send to a large audience](/docs/workflows/broadcasts/large-audiences#limit-
 
 | Limit | Value | Details |
 | --- | --- | --- |
-| Transactional send rate | 600 requests a minute and 20,000 an hour per key | All the keys of one project share these limits. See [rate limits](/docs/workflows/transactional/retries-and-errors#rate-limits). |
+| Transactional send rate | A burst of 600 emails, refilled at 20,000 an hour, for each project | All the keys of one project share this limit. Each recipient in a batch counts as one email. At higher sending tiers, the burst is 1% of the daily allowance and the refill is 10% of it each hour, if those are larger. See [rate limits](/docs/workflows/transactional/retries-and-errors#rate-limits). |
 | Status lookups | 600 a minute and 20,000 an hour per key | Lookups have their own limits, so they don't use up the limits for sends. See [check a status](/docs/workflows/transactional/status). |
 | Batch send | 100 recipients a request | Each recipient gets their own copy. See the [Workflows API](/docs/workflows/api). |
 | Template keys (`template_key`) | 1,000 per project | Unique keys used for code sends in one project. See [send emails from code](/docs/workflows/transactional/send-from-code). |
@@ -113,7 +113,7 @@ The [PostHog test sender](/docs/workflows/email/test-sender) lets you send befor
 | Emails for each project | 1,000 a day |
 | Emails to each address | 1,000 a day across your organization |
 | Recipients | Active members of your organization with a verified email address |
-| Not supported | CC, BCC, attachments, a custom `from` or `reply_to`, UTM tags, and marketing categories |
+| Not supported | CC, BCC, attachments, a custom `from` or `reply_to`, and UTM tags. Sends from code also refuse marketing categories. |
 
 The limits refill through the day. When one is reached, PostHog skips the email with the reason `daily_cap_reached`.
 
