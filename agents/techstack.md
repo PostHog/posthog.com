@@ -5,6 +5,7 @@
 ```bash
 pnpm install                    # Install dependencies (NOT npm)
 pnpm start                      # Dev server at localhost:8001
+pnpm fake-sign-in --profile <id> # Dev server signed in as a community profile, at localhost:8002 (writes are not sent)
 pnpm build                      # Production build
 pnpm clean                      # Clear Gatsby cache
 pnpm clean && mkdir .cache && pnpm i && pnpm start      # Full reset when things break

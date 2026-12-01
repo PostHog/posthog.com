@@ -23,6 +23,7 @@
         "prebuild:minimal": "pnpm generate-brand-assets",
         "build:minimal": "GATSBY_MINIMAL=true gatsby build",
         "start": "./bin/start",
+        "fake-sign-in": "node scripts/fake-sign-in.mjs",
         "serve": "gatsby serve",
         "format": "prettier --write \"**/*.{html,js,ts,tsx,json,yml,css,scss}\"",
         "clean": "gatsby clean",
