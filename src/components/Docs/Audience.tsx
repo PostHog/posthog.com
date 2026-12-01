@@ -4,12 +4,18 @@ type SlotProps = { children: React.ReactNode }
 
 // People read the rendered page. Agents read its Markdown export, `<page>.md`, which `gatsby/turndownService.ts`
 // builds from the page HTML. It drops `data-audience="humans"` elements and keeps hidden ones.
-// `contents` keeps the wrapper out of layout, so a control inside a flex row stays one of its items.
-const Humans = ({ children }: SlotProps): JSX.Element => (
-    <div className="contents" data-audience="humans">
-        {children}
-    </div>
-)
+const HUMANS = { 'data-audience': 'humans' }
+
+// A single HTML element carries the marker itself, so a control keeps its place among its siblings, including the
+// borders that `divide-x` draws between them. Anything else gets a wrapper that `contents` keeps out of layout.
+const Humans = ({ children }: SlotProps): JSX.Element =>
+    React.isValidElement(children) && typeof children.type === 'string' ? (
+        React.cloneElement(children, HUMANS)
+    ) : (
+        <div className="contents" {...HUMANS}>
+            {children}
+        </div>
+    )
 
 const Agents = ({ children }: SlotProps): JSX.Element => (
     <div className="hidden" data-audience="agents">
