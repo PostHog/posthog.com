@@ -39,12 +39,12 @@ You can show a video in your Zoom waiting room, so customers who join early can 
 
 ### Connect your Google account to Customer analytics
 
-In your first week, connect your Google account in <PrivateLink url="https://us.posthog.com/project/2/customer_analytics/configuration">Customer analytics settings</PrivateLink>. This syncs your Gmail and Google Calendar to the accounts in your book:
+Connect your Google account in <PrivateLink url="https://us.posthog.com/project/2/customer_analytics/configuration">Customer analytics settings</PrivateLink>. This syncs your Gmail and Google Calendar to the accounts in your book:
 
-- **Email** – Your email threads with a customer show on the **Emails** tab of their account. Customer analytics keeps only customer email. It drops internal-only messages.
-- **Meetings** – Your customer meetings show on the **Meetings** tab of the account. Meetings sync every hour, and the first sync loads the last 12 months. Customer analytics skips private and internal-only meetings.
+- **Email** – Your email threads with a customer show on the **Emails** tab of their account. Customer analytics drops internal-only messages.
+- **Meetings** – Your customer meetings show on the **Meetings** tab of the account. Customer analytics skips private and internal-only meetings.
 
-The [automated relationship score](/handbook/customer-success/health-tracking#automated-relationship-score) uses this data for its email and meetings signals. If you do not connect your account, the score does not see your emails and meetings with your customers.
+The [automated relationship score](/handbook/customer-success/health-tracking#automated-relationship-score) uses this data for its email and meetings signals. Without it, the score misses your customer emails and meetings.
 
 ### AI investigation tools
 
