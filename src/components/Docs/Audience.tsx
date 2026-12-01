@@ -16,7 +16,11 @@ const Agents = ({ children }: SlotProps): JSX.Element => (
  * Says one thing to people and another to agents, such as a prompt to copy for a person and the instructions it
  * points at for an agent.
  *
+ * Import it on the page: MDX resolves `Audience.Humans` only through an import, not through a global component.
+ *
  * ```mdx
+ * import Audience from "components/Docs/Audience"
+ *
  * <Audience>
  *     <Audience.Humans>Content for the page</Audience.Humans>
  *     <Audience.Agents>Content for the Markdown export</Audience.Agents>
