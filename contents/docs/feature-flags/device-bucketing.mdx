@@ -101,10 +101,12 @@ variant = flags.get_flag("signup-flow-experiment")
 ```
 
 ```go
-flags, err := client.EvaluateFlags(posthog.EvaluateFlagsPayload{
-    DistinctId: "user_123",
-    DeviceId:   posthog.Ptr(deviceID),
-})
+payload := posthog.EvaluateFlagsPayload{DistinctId: "user_123"}
+// Set the device ID only when the request has one
+if deviceID != "" {
+    payload.DeviceId = posthog.Ptr(deviceID)
+}
+flags, err := client.EvaluateFlags(payload)
 if err != nil {
     // Handle error (e.g. capture error and fallback to default behavior)
 }
