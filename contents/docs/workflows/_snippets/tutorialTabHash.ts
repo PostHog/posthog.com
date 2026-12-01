@@ -58,6 +58,7 @@ export type TutorialTabsCoreProps = {
     windowPath?: string
     locationSearch?: string
     locationHash?: string
+    onLocationChange?: (url: URL) => void
 }
 
 type PendingScroll = {
@@ -73,20 +74,17 @@ export function TutorialTabsCore({
     windowPath,
     locationSearch,
     locationHash,
+    onLocationChange,
 }: TutorialTabsCoreProps): React.ReactElement {
     const [selectedIndex, setSelectedIndex] = useState(0)
     const [pendingScroll, setPendingScroll] = useState<PendingScroll | null>(null)
-    const selectedIndexRef = useRef(selectedIndex)
     const rootRef = useRef<HTMLDivElement | null>(null)
     const seqRef = useRef(0)
     const isActiveRef = useRef(isActiveWindow)
     const windowPathRef = useRef(windowPath)
-    const wasActiveRef = useRef(isActiveWindow)
-    const lastPropSearchRef = useRef(locationSearch ?? '')
     const lastWindowLocationKeyRef = useRef<string | null>(null)
     const tabKey = tabs.join('\0')
 
-    selectedIndexRef.current = selectedIndex
     isActiveRef.current = isActiveWindow
     windowPathRef.current = windowPath
 
@@ -138,6 +136,7 @@ export function TutorialTabsCore({
             url.hash = ''
             window.history.pushState({}, '', url)
             lastWindowLocationKeyRef.current = `${url.search}|`
+            onLocationChange?.(url)
         }
         setSelectedIndex(index)
     }
@@ -178,12 +177,6 @@ export function TutorialTabsCore({
     }, [tabKey])
 
     useEffect(() => {
-        const becameActive = isActiveWindow && !wasActiveRef.current
-        wasActiveRef.current = isActiveWindow
-        const nextPropSearch = locationSearch ?? ''
-        const propSearchChanged = nextPropSearch !== lastPropSearchRef.current
-        lastPropSearchRef.current = nextPropSearch
-
         if (typeof window === 'undefined' || !ownsCurrentLocation()) {
             return
         }
@@ -192,21 +185,11 @@ export function TutorialTabsCore({
             lastWindowLocationKeyRef.current = key
             return
         }
-        if (key === lastWindowLocationKeyRef.current && !becameActive) {
+        if (key === lastWindowLocationKeyRef.current) {
             return
         }
         lastWindowLocationKeyRef.current = key
-        const searchToApply = becameActive && !propSearchChanged ? '' : window.location.search
-        const appliedHashOrTab = applyLocation(searchToApply, window.location.hash, true)
-        if (becameActive && !propSearchChanged && !appliedHashOrTab) {
-            const visibleTab = tabKey.split('\0')[selectedIndexRef.current]
-            const url = new URL(window.location.href)
-            if (visibleTab && url.searchParams.get('tab') && url.searchParams.get('tab') !== visibleTab) {
-                url.searchParams.set('tab', visibleTab)
-                window.history.replaceState({}, '', url)
-                lastWindowLocationKeyRef.current = `${url.search}|${url.hash}`
-            }
-        }
+        applyLocation(window.location.search, window.location.hash, true)
     }, [locationSearch, locationHash, isActiveWindow, windowPath, tabKey])
 
     useEffect(() => {

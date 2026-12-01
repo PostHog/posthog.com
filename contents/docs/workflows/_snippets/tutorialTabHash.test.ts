@@ -423,8 +423,14 @@ test('reactivating an existing tutorial via its original fragment link reopens t
     }
 })
 
-test('plain refocus preserves the manually chosen tab even when the OS restores a stale tab query', async () => {
+test('refocusing keeps the chosen tab while following the original tab query link switches back', async () => {
     const h = setupDom('https://posthog.com/docs/workflows/automations/first-automation?tab=By+hand')
+    let storedWindowSearch = '?tab=By+hand'
+    let storedWindowHash = ''
+    const syncWindow = (url: URL): void => {
+        storedWindowSearch = url.search
+        storedWindowHash = url.hash
+    }
     try {
         await act(async () => {
             h.root.render(
@@ -433,7 +439,9 @@ test('plain refocus preserves the manually chosen tab even when the OS restores 
                     {
                         isActiveWindow: true,
                         windowPath: '/docs/workflows/automations/first-automation',
-                        locationSearch: '?tab=By+hand',
+                        locationSearch: storedWindowSearch,
+                        locationHash: storedWindowHash,
+                        onLocationChange: syncWindow,
                     },
                     { agentId: 'connect-your-agent', byHandId: '9-test-it' }
                 )
@@ -442,7 +450,7 @@ test('plain refocus preserves the manually chosen tab even when the OS restores 
         await h.flushFrames()
         assert.equal(visibleTabLabel(h.container), 'By hand')
 
-        // User switches manually to "With your agent"
+        // User switches manually to "With your agent", updating the stored OS window location
         const agentBtn = Array.from(h.container.querySelectorAll('[role="tab"]')).find(
             (el) => el.textContent?.trim() === 'With your agent'
         ) as HTMLElement | undefined
@@ -451,6 +459,8 @@ test('plain refocus preserves the manually chosen tab even when the OS restores 
             agentBtn.click()
         })
         assert.equal(visibleTabLabel(h.container), 'With your agent')
+        assert.equal(storedWindowSearch, '?tab=With+your+agent')
+        assert.equal(storedWindowHash, '')
 
         // User focuses another window
         h.dom.reconfigure({ url: 'https://posthog.com/docs/workflows/tutorials/first-broadcast' })
@@ -461,14 +471,56 @@ test('plain refocus preserves the manually chosen tab even when the OS restores 
                     {
                         isActiveWindow: false,
                         windowPath: '/docs/workflows/automations/first-automation',
-                        locationSearch: '?tab=By+hand',
+                        locationSearch: storedWindowSearch,
+                        locationHash: storedWindowHash,
+                        onLocationChange: syncWindow,
                     },
                     { agentId: 'connect-your-agent', byHandId: '9-test-it' }
                 )
             )
         })
 
-        // User clicks back onto the automation window; OS restores the initial ?tab=By+hand query
+        // 1. Plain refocus restores storedWindowSearch (?tab=With+your+agent): visible tab and URL stay in sync
+        h.dom.reconfigure({
+            url: `https://posthog.com/docs/workflows/automations/first-automation${storedWindowSearch}`,
+        })
+        await act(async () => {
+            h.root.render(
+                renderTutorialFixture(
+                    'automation',
+                    {
+                        isActiveWindow: true,
+                        windowPath: '/docs/workflows/automations/first-automation',
+                        locationSearch: storedWindowSearch,
+                        locationHash: storedWindowHash,
+                        onLocationChange: syncWindow,
+                    },
+                    { agentId: 'connect-your-agent', byHandId: '9-test-it' }
+                )
+            )
+        })
+        await h.flushFrames()
+        assert.equal(visibleTabLabel(h.container), 'With your agent')
+        assert.equal(new URLSearchParams(h.dom.window.location.search).get('tab'), 'With your agent')
+
+        // 2. Focus another window, then follow an explicit ?tab=By+hand link back to the automation tutorial
+        h.dom.reconfigure({ url: 'https://posthog.com/docs/workflows/tutorials/first-broadcast' })
+        await act(async () => {
+            h.root.render(
+                renderTutorialFixture(
+                    'automation',
+                    {
+                        isActiveWindow: false,
+                        windowPath: '/docs/workflows/automations/first-automation',
+                        locationSearch: storedWindowSearch,
+                        locationHash: storedWindowHash,
+                        onLocationChange: syncWindow,
+                    },
+                    { agentId: 'connect-your-agent', byHandId: '9-test-it' }
+                )
+            )
+        })
+
         h.dom.reconfigure({ url: 'https://posthog.com/docs/workflows/automations/first-automation?tab=By+hand' })
         await act(async () => {
             h.root.render(
@@ -478,6 +530,8 @@ test('plain refocus preserves the manually chosen tab even when the OS restores 
                         isActiveWindow: true,
                         windowPath: '/docs/workflows/automations/first-automation',
                         locationSearch: '?tab=By+hand',
+                        locationHash: '',
+                        onLocationChange: syncWindow,
                     },
                     { agentId: 'connect-your-agent', byHandId: '9-test-it' }
                 )
@@ -485,8 +539,8 @@ test('plain refocus preserves the manually chosen tab even when the OS restores 
         })
         await h.flushFrames()
 
-        assert.equal(visibleTabLabel(h.container), 'With your agent')
-        assert.equal(new URLSearchParams(h.dom.window.location.search).get('tab'), 'With your agent')
+        assert.equal(visibleTabLabel(h.container), 'By hand')
+        assert.equal(new URLSearchParams(h.dom.window.location.search).get('tab'), 'By hand')
     } finally {
         await h.cleanup()
     }
