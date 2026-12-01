@@ -835,7 +835,7 @@ export const handbookSidebar = [
                         url: '/handbook/engineering/databases/clickhouse-event-table-migrations',
                     },
                     {
-                        name: 'Working with ClickHouse materialized columns',
+                        name: 'Working with materialized columns',
                         url: '/handbook/engineering/databases/materialized-columns',
                     },
                     {
@@ -843,7 +843,7 @@ export const handbookSidebar = [
                         url: '/handbook/engineering/databases/hogql-python',
                     },
                     {
-                        name: 'Writing ClickHouse queries for new products',
+                        name: 'Writing warehouse queries for new products',
                         url: '/handbook/engineering/databases/clickhouse-queries-new-products',
                     },
                 ],
@@ -919,70 +919,6 @@ export const handbookSidebar = [
                     {
                         name: 'How-to access PostHog Cloud infra',
                         url: '/handbook/engineering/how-to-access-posthog-cloud-infra',
-                    },
-                ],
-            },
-            {
-                name: 'ClickHouse manual',
-                url: '',
-                children: [
-                    {
-                        name: 'Overview',
-                        url: '/handbook/engineering/clickhouse',
-                    },
-                    {
-                        name: 'Our Cluster Topologies',
-                        url: '/handbook/engineering/clickhouse/clusters',
-                    },
-                    {
-                        name: 'Data storage or what is a MergeTree',
-                        url: '/handbook/engineering/clickhouse/data-storage',
-                    },
-                    {
-                        name: 'Data replication',
-                        url: '/handbook/engineering/clickhouse/replication',
-                    },
-                    {
-                        name: 'Data ingestion',
-                        url: '/handbook/engineering/clickhouse/data-ingestion',
-                    },
-                    {
-                        name: 'Working with JSON',
-                        url: '/handbook/engineering/clickhouse/working-with-json',
-                    },
-                    {
-                        name: 'Query attribution',
-                        url: '/handbook/engineering/clickhouse/query-attribution',
-                    },
-                    {
-                        name: 'Query performance',
-                        url: '/handbook/engineering/clickhouse/performance',
-                    },
-                    {
-                        name: 'Operations',
-                        url: '/handbook/engineering/clickhouse/operations',
-                    },
-                    {
-                        name: 'Schema case studies',
-                        url: '',
-                        children: [
-                            {
-                                name: 'Overview',
-                                url: '/handbook/engineering/clickhouse/schema',
-                            },
-                            {
-                                name: 'sharded_events',
-                                url: '/handbook/engineering/clickhouse/schema/sharded-events',
-                            },
-                            {
-                                name: 'app_metrics',
-                                url: '/handbook/engineering/clickhouse/schema/app-metrics',
-                            },
-                            {
-                                name: 'person_distinct_id',
-                                url: '/handbook/engineering/clickhouse/schema/person-distinct-id',
-                            },
-                        ],
                     },
                 ],
             },
