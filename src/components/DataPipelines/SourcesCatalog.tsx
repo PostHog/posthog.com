@@ -2,6 +2,7 @@ import React from 'react'
 import { graphql, useStaticQuery } from 'gatsby'
 import groupBy from 'lodash.groupby'
 import Link from 'components/Link'
+import { Tooltip } from 'components/UI/Tooltip'
 import { getSourceDocsPath } from 'lib/sourceDocs'
 
 const DOCS_URL = '/docs/data-pipelines/sources'
@@ -38,6 +39,7 @@ const previewLogos = (sources: SourceNode[]): SourceNode[] =>
 
 const headingClass = 'm-0 text-2xl font-bold text-primary @2xl/reader-content:text-3xl'
 const introClass = 'mb-0 mt-3 max-w-prose text-lg text-secondary'
+const previewZIndex = ['z-[1]', 'z-[2]', 'z-[3]']
 
 export default function SourcesCatalog(): JSX.Element {
     const { allPostHogSource } = useStaticQuery(graphql`
@@ -119,45 +121,63 @@ export default function SourcesCatalog(): JSX.Element {
                         </span>
                     </div>
                 </div>
-                <ul className="m-0 mt-6 grid list-none grid-cols-1 gap-x-10 p-0 @xl/reader-content:grid-cols-3">
-                    {groups.map(([category, categorySources]) => (
-                        <li
-                            key={category}
-                            className="border-b border-primary last:border-b-0 @xl/reader-content:[&:nth-last-child(-n+3)]:border-b-0"
-                        >
-                            <Link
-                                to={`${DOCS_URL}#managed-sources`}
-                                state={{ newWindow: true, category }}
-                                wrapperClassName="block leading-none"
-                                className="group flex items-center justify-between gap-4 py-3 text-inherit no-underline"
+                <Tooltip.Provider>
+                    <ul className="m-0 mt-6 grid list-none grid-cols-1 gap-x-10 p-0 @xl/reader-content:grid-cols-3">
+                        {groups.map(([category, categorySources]) => (
+                            <li
+                                key={category}
+                                className="border-b border-primary last:border-b-0 @xl/reader-content:[&:nth-last-child(-n+3)]:border-b-0"
                             >
-                                <div className="min-w-0">
-                                    <p className="m-0 truncate text-base font-bold leading-tight text-primary group-hover:underline">
-                                        {category}
-                                    </p>
-                                    <p className="m-0 mt-1.5 text-sm leading-none text-secondary">
-                                        {sourceCount(categorySources.length)}
-                                    </p>
+                                <div className="flex items-center justify-between gap-4 py-3">
+                                    <Link
+                                        to={`${DOCS_URL}#managed-sources`}
+                                        state={{ newWindow: true, category }}
+                                        wrapperClassName="block min-w-0 leading-none"
+                                        className="group min-w-0 text-inherit no-underline"
+                                    >
+                                        <p className="m-0 truncate text-base font-bold leading-tight text-primary group-hover:underline">
+                                            {category}
+                                        </p>
+                                        <p className="m-0 mt-1.5 text-sm leading-none text-secondary">
+                                            {sourceCount(categorySources.length)}
+                                        </p>
+                                    </Link>
+                                    <div className="flex shrink-0 items-center -space-x-2">
+                                        {previewLogos(categorySources).map((source, index) => (
+                                            <Tooltip.Root key={source.slug}>
+                                                <Tooltip.Trigger
+                                                    render={
+                                                        <span
+                                                            tabIndex={-1}
+                                                            className={`relative ${
+                                                                previewZIndex[index] ?? 'z-[1]'
+                                                            } flex size-8 shrink-0 items-center justify-center rounded-md border border-primary bg-white p-1.5 shadow-sm transition duration-200 ease-out hover:!z-10 hover:shadow-md motion-safe:hover:-translate-y-1`}
+                                                        />
+                                                    }
+                                                >
+                                                    <Link
+                                                        to={getSourceDocsPath(source)}
+                                                        state={{ newWindow: true }}
+                                                        aria-label={source.name}
+                                                        wrapperClassName="flex size-full"
+                                                        className="flex size-full items-center justify-center"
+                                                    >
+                                                        <img
+                                                            src={source.icon_url || undefined}
+                                                            alt=""
+                                                            className="size-full object-contain"
+                                                        />
+                                                    </Link>
+                                                </Tooltip.Trigger>
+                                                <Tooltip.Popup>{source.name}</Tooltip.Popup>
+                                            </Tooltip.Root>
+                                        ))}
+                                    </div>
                                 </div>
-                                <div className="flex shrink-0 items-center -space-x-2">
-                                    {previewLogos(categorySources).map((source, index) => (
-                                        <span
-                                            key={source.slug}
-                                            style={{ zIndex: index + 1 }}
-                                            className="relative flex size-8 shrink-0 items-center justify-center rounded-md border border-primary bg-white p-1.5 shadow-sm"
-                                        >
-                                            <img
-                                                src={source.icon_url || undefined}
-                                                alt=""
-                                                className="size-full object-contain"
-                                            />
-                                        </span>
-                                    ))}
-                                </div>
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
+                            </li>
+                        ))}
+                    </ul>
+                </Tooltip.Provider>
             </section>
         </>
     )
