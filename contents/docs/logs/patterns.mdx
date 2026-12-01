@@ -92,7 +92,7 @@ The pivot:
 
 ### Regex and literal matching
 
-Each pattern carries a validated regex (`match_regex`) compiled from its template. The regex is RE2-safe (no lookaround or backreferences) and runs in ClickHouse via the existing `matches regex` message filter.
+Each pattern carries a validated regex (`match_regex`) compiled from its template. The regex is RE2-safe (no lookaround or backreferences) and runs in our warehouse via the existing `matches regex` message filter.
 
 Before shipping, the regex is validated against every stored example for the pattern. If any example fails to match, the regex is withheld and the pivot falls back to a plain-text `contains` filter using the pattern's longest literal run (`match_literal`).
 

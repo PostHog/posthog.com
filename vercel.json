@@ -4030,6 +4030,16 @@
             "destination": "/docs/data-warehouse/sql/variables:ext?"
         },
         {
+            "source": "/docs/how-posthog-works/clickhouse:ext(\\.md)?",
+            "destination": "/docs/how-posthog-works/data-model:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/sql/clickhouse-functions:ext(\\.md)?",
+            "destination": "/docs/sql/functions:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/manual/toolbar",
             "destination": "/docs/toolbar"
         },

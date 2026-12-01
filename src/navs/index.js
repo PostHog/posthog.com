@@ -4138,10 +4138,6 @@ export const docsMenu = {
                             url: '/docs/how-posthog-works/ingestion-pipeline',
                         },
                         {
-                            name: 'ClickHouse',
-                            url: '/docs/how-posthog-works/clickhouse',
-                        },
-                        {
                             name: 'Querying data',
                             url: '/docs/how-posthog-works/queries',
                         },
@@ -4401,7 +4397,7 @@ export const docsMenu = {
                                 },
                                 {
                                     name: 'Supported functions',
-                                    url: '/docs/sql/clickhouse-functions',
+                                    url: '/docs/sql/functions',
                                 },
                                 {
                                     name: 'Supported aggregations',

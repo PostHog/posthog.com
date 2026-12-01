@@ -20,7 +20,7 @@ const plans = {
             },
             benefits: [
                 '<span class="p-plan-benefit-lg">Everything in Open Source, plus:</span>',
-                'ClickHouse database for Petabyte scale',
+                'Warehouse built for petabyte scale',
                 'Integrations with services like Zapier',
                 'Permissioning and multiple projects',
                 'Dedicated support',
