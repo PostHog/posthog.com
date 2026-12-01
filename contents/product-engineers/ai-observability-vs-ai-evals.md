@@ -4,7 +4,7 @@ date: 2026-12-01
 author:
   - sara-verdi
 featuredImage: >-
-  https://res.cloudinary.com/dmukukwp6/image/upload/stop_trusting_your_ai_dashboards_d0257a21c9.png
+  https://res.cloudinary.com/dmukukwp6/image/upload/ai_observability_vs_evals_what_s_the_difference_d39feb55a4.png
 featuredImageType: full
 ogImage: generated
 tags:
