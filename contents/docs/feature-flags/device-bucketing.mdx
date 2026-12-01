@@ -100,6 +100,17 @@ flags = posthog.evaluate_flags("user_123", device_id=device_id)
 variant = flags.get_flag("signup-flow-experiment")
 ```
 
+```csharp
+var flags = await posthog.EvaluateFlagsAsync(
+    "user_123",
+    options: new AllFeatureFlagsOptions
+    {
+        DeviceId = deviceId,
+    }
+);
+var variant = flags.GetFlag("signup-flow-experiment")?.VariantKey;
+```
+
 </MultiLanguage>
 
 In the JavaScript web SDK, the anonymous `distinct_id` is usually the same value as `$device_id`. After `identify()`, keep sending the user's `distinct_id` and the unchanged `$device_id`.
@@ -114,6 +125,8 @@ with posthog.new_context():
     flags = posthog.evaluate_flags("user_123")
     variant = flags.get_flag("signup-flow-experiment")
 ```
+
+In the .NET SDK, set `DeviceId` in `AllFeatureFlagsOptions` or `FeatureFlagOptions`. Local evaluation hashes the device ID instead of the distinct ID for the person conditions of a device-bucketed flag. If you don't set `DeviceId`, local evaluation reads a non-empty `$device_id` person property. When a device-bucketed flag needs a device ID and has none, the SDK can't evaluate it locally. It falls back to `/flags`, or the flag stays unresolved with the `missing_context` reason when `OnlyEvaluateLocally` is `true`. The ASP.NET Core feature manager passes the `DeviceId` from `PostHogFeatureFlagContext`.
 
 ## Shared devices and `reset()`
 
