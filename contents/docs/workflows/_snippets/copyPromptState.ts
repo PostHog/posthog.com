@@ -6,8 +6,20 @@ export function formatPromptForClipboard(prompt: string, skill?: string): string
     return skill ? `Using the PostHog ${skill} skill: ${prompt}` : prompt
 }
 
+export function writeClipboardText(
+    text: string,
+    nav: { clipboard?: { writeText?: (value: string) => Promise<void> } } | undefined = typeof navigator !== 'undefined'
+        ? navigator
+        : undefined
+): Promise<void> {
+    if (!nav?.clipboard?.writeText) {
+        return Promise.reject(new Error('Clipboard API unavailable'))
+    }
+    return nav.clipboard.writeText(text)
+}
+
 export type CopyControllerOptions = {
-    writeText?: (text: string) => Promise<void>
+    writeText: (text: string) => Promise<void>
     onStatusChange: (status: CopyStatus) => void
     setTimer?: (fn: () => void, ms: number) => ReturnType<typeof setTimeout>
     clearTimer?: (id: ReturnType<typeof setTimeout>) => void
@@ -42,11 +54,6 @@ export function createCopyController({
     return {
         copy(text: string): void {
             const currentAttempt = ++attempt
-            if (!writeText) {
-                onStatusChange('failed')
-                scheduleReset()
-                return
-            }
             writeText(text)
                 .then(() => {
                     if (currentAttempt !== attempt) {

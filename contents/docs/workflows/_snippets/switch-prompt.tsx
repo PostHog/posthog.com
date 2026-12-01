@@ -2,7 +2,13 @@ import React, { useEffect, useRef, useState } from 'react'
 import { IconCopy, IconSparkles } from '@posthog/icons'
 import OSButton from 'components/OSButton'
 import Link from 'components/Link'
-import { createCopyController, formatPromptForClipboard, type CopyController, type CopyStatus } from './copyPromptState'
+import {
+    createCopyController,
+    formatPromptForClipboard,
+    writeClipboardText,
+    type CopyController,
+    type CopyStatus,
+} from './copyPromptState'
 
 // The providers that the MCP's provider-import tools can move a team from
 const providers = ['Resend', 'Postmark', 'SendGrid', 'Mailgun', 'Mailchimp', 'Customer.io']
@@ -20,10 +26,7 @@ export function CopyPrompt({ prompt, skill, label = 'Ask your agent' }: CopyProm
 
     useEffect(() => {
         const controller = createCopyController({
-            writeText: (text) =>
-                typeof navigator !== 'undefined' && navigator.clipboard?.writeText
-                    ? navigator.clipboard.writeText(text)
-                    : Promise.reject(new Error('Clipboard API unavailable')),
+            writeText: (text) => writeClipboardText(text),
             onStatusChange: setStatus,
         })
         controllerRef.current = controller

@@ -76,6 +76,7 @@ export function TutorialTabsCore({
 }: TutorialTabsCoreProps): React.ReactElement {
     const [selectedIndex, setSelectedIndex] = useState(0)
     const [pendingScroll, setPendingScroll] = useState<PendingScroll | null>(null)
+    const selectedIndexRef = useRef(selectedIndex)
     const rootRef = useRef<HTMLDivElement | null>(null)
     const seqRef = useRef(0)
     const isActiveRef = useRef(isActiveWindow)
@@ -85,6 +86,7 @@ export function TutorialTabsCore({
     const lastWindowLocationKeyRef = useRef<string | null>(null)
     const tabKey = tabs.join('\0')
 
+    selectedIndexRef.current = selectedIndex
     isActiveRef.current = isActiveWindow
     windowPathRef.current = windowPath
 
@@ -98,7 +100,7 @@ export function TutorialTabsCore({
         return true
     }
 
-    const applyLocation = (search: string, hash: string, preserveIfUnmatched: boolean): void => {
+    const applyLocation = (search: string, hash: string, preserveIfUnmatched: boolean): boolean => {
         const tabLabels = tabKey.split('\0')
         const panels = getDirectPanels(rootRef.current)
         const targetId = decodeFragmentId(hash)
@@ -107,7 +109,7 @@ export function TutorialTabsCore({
             if (panelIndex >= 0 && panelIndex < tabLabels.length) {
                 setSelectedIndex(panelIndex)
                 setPendingScroll({ id: targetId, panelIndex, seq: ++seqRef.current })
-                return
+                return true
             }
         }
 
@@ -117,7 +119,7 @@ export function TutorialTabsCore({
             if (paramIndex >= 0) {
                 setSelectedIndex(paramIndex)
                 setPendingScroll(null)
-                return
+                return true
             }
         }
 
@@ -125,6 +127,7 @@ export function TutorialTabsCore({
             setSelectedIndex(0)
         }
         setPendingScroll(null)
+        return false
     }
 
     const handleChange = (index: number): void => {
@@ -163,7 +166,7 @@ export function TutorialTabsCore({
                 return
             }
             lastWindowLocationKeyRef.current = `${window.location.search}|${window.location.hash}`
-            applyLocation(window.location.search, window.location.hash, false)
+            applyLocation(window.location.search, window.location.hash, Boolean(window.location.hash))
         }
 
         window.addEventListener('hashchange', onHashChange)
@@ -194,7 +197,16 @@ export function TutorialTabsCore({
         }
         lastWindowLocationKeyRef.current = key
         const searchToApply = becameActive && !propSearchChanged ? '' : window.location.search
-        applyLocation(searchToApply, window.location.hash, true)
+        const appliedHashOrTab = applyLocation(searchToApply, window.location.hash, true)
+        if (becameActive && !propSearchChanged && !appliedHashOrTab) {
+            const visibleTab = tabKey.split('\0')[selectedIndexRef.current]
+            const url = new URL(window.location.href)
+            if (visibleTab && url.searchParams.get('tab') && url.searchParams.get('tab') !== visibleTab) {
+                url.searchParams.set('tab', visibleTab)
+                window.history.replaceState({}, '', url)
+                lastWindowLocationKeyRef.current = `${url.search}|${url.hash}`
+            }
+        }
     }, [locationSearch, locationHash, isActiveWindow, windowPath, tabKey])
 
     useEffect(() => {

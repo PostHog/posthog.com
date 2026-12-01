@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { COPIED_RESET_MS, createCopyController, formatPromptForClipboard, type CopyStatus } from './copyPromptState.ts'
+import {
+    createCopyController,
+    formatPromptForClipboard,
+    writeClipboardText,
+    type CopyStatus,
+} from './copyPromptState.ts'
 
 function createFakeTimers() {
     let nextId = 1
@@ -41,6 +46,9 @@ function deferred<T>() {
 
 const flushMicrotasks = () => new Promise((r) => setImmediate(r))
 
+const labelFor = (status: CopyStatus): string =>
+    status === 'copied' ? 'Copied' : status === 'failed' ? 'Copy failed' : 'Copy'
+
 test('formatPromptForClipboard prepends the skill name only when a skill is provided', () => {
     assert.equal(
         formatPromptForClipboard('Check our bounce rate.', 'measuring-email-performance'),
@@ -49,15 +57,22 @@ test('formatPromptForClipboard prepends the skill name only when a skill is prov
     assert.equal(formatPromptForClipboard('Check our bounce rate.'), 'Check our bounce rate.')
 })
 
-test('copy resets status to idle after COPIED_RESET_MS and restarts the timer on repeated clicks', async () => {
+test('copy shows Copied for two seconds and restarts the two-second timer on repeated clicks', async () => {
     const timers = createFakeTimers()
-    const statuses: CopyStatus[] = []
+    let status: CopyStatus = 'idle'
     const written: string[] = []
     const controller = createCopyController({
-        writeText: async (text) => {
-            written.push(text)
+        writeText: (text) =>
+            writeClipboardText(text, {
+                clipboard: {
+                    writeText: async (value) => {
+                        written.push(value)
+                    },
+                },
+            }),
+        onStatusChange: (s) => {
+            status = s
         },
-        onStatusChange: (s) => statuses.push(s),
         setTimer: timers.setTimer,
         clearTimer: timers.clearTimer,
     })
@@ -65,51 +80,66 @@ test('copy resets status to idle after COPIED_RESET_MS and restarts the timer on
     controller.copy('first')
     await flushMicrotasks()
     assert.deepEqual(written, ['first'])
-    assert.equal(statuses.at(-1), 'copied')
+    assert.equal(labelFor(status), 'Copied')
 
-    timers.advance(COPIED_RESET_MS - 500)
+    timers.advance(1500)
+    assert.equal(labelFor(status), 'Copied')
+
     controller.copy('second')
     await flushMicrotasks()
 
-    timers.advance(600)
-    assert.equal(statuses.at(-1), 'copied')
+    timers.advance(1999)
+    assert.equal(labelFor(status), 'Copied')
 
-    timers.advance(COPIED_RESET_MS)
-    assert.equal(statuses.at(-1), 'idle')
+    timers.advance(1)
+    assert.equal(labelFor(status), 'Copy')
 })
 
-test('copy reports failed when Clipboard API is unavailable or writeText rejects', async () => {
+test('copy shows Copy failed when navigator.clipboard is absent or writeText rejects, then resets after two seconds', async () => {
     const timers = createFakeTimers()
-    const statuses: CopyStatus[] = []
+    let missingStatus: CopyStatus = 'idle'
     const missingApi = createCopyController({
-        writeText: undefined,
-        onStatusChange: (s) => statuses.push(s),
+        writeText: (text) => writeClipboardText(text, {}),
+        onStatusChange: (s) => {
+            missingStatus = s
+        },
         setTimer: timers.setTimer,
         clearTimer: timers.clearTimer,
     })
 
     missingApi.copy('prompt')
-    assert.equal(statuses.at(-1), 'failed')
-    timers.advance(COPIED_RESET_MS)
-    assert.equal(statuses.at(-1), 'idle')
+    await flushMicrotasks()
+    assert.equal(labelFor(missingStatus), 'Copy failed')
+    timers.advance(1999)
+    assert.equal(labelFor(missingStatus), 'Copy failed')
+    timers.advance(1)
+    assert.equal(labelFor(missingStatus), 'Copy')
 
+    let rejectedStatus: CopyStatus = 'idle'
     const rejecting = createCopyController({
-        writeText: () => Promise.reject(new Error('denied')),
-        onStatusChange: (s) => statuses.push(s),
+        writeText: (text) =>
+            writeClipboardText(text, {
+                clipboard: {
+                    writeText: () => Promise.reject(new Error('denied')),
+                },
+            }),
+        onStatusChange: (s) => {
+            rejectedStatus = s
+        },
         setTimer: timers.setTimer,
         clearTimer: timers.clearTimer,
     })
 
     rejecting.copy('prompt')
     await flushMicrotasks()
-    assert.equal(statuses.at(-1), 'failed')
-    timers.advance(COPIED_RESET_MS)
-    assert.equal(statuses.at(-1), 'idle')
+    assert.equal(labelFor(rejectedStatus), 'Copy failed')
+    timers.advance(2000)
+    assert.equal(labelFor(rejectedStatus), 'Copy')
 })
 
-test('overlapping writes ignore a stale failure after a newer success and respect the newer timer', async () => {
+test('overlapping writes ignore a stale failure after a newer success and respect the newer two-second timer', async () => {
     const timers = createFakeTimers()
-    const statuses: CopyStatus[] = []
+    let status: CopyStatus = 'idle'
     const first = deferred<void>()
     const second = deferred<void>()
     const queue = [first.promise, second.promise]
@@ -120,7 +150,9 @@ test('overlapping writes ignore a stale failure after a newer success and respec
             assert.ok(next)
             return next
         },
-        onStatusChange: (s) => statuses.push(s),
+        onStatusChange: (s) => {
+            status = s
+        },
         setTimer: timers.setTimer,
         clearTimer: timers.clearTimer,
     })
@@ -130,51 +162,58 @@ test('overlapping writes ignore a stale failure after a newer success and respec
 
     second.resolve()
     await flushMicrotasks()
-    assert.equal(statuses.at(-1), 'copied')
+    assert.equal(labelFor(status), 'Copied')
 
     first.reject(new Error('stale failure'))
     await flushMicrotasks()
-    assert.equal(statuses.at(-1), 'copied')
+    assert.equal(labelFor(status), 'Copied')
 
-    timers.advance(COPIED_RESET_MS - 1)
-    assert.equal(statuses.at(-1), 'copied')
+    timers.advance(1999)
+    assert.equal(labelFor(status), 'Copied')
 
     timers.advance(1)
-    assert.equal(statuses.at(-1), 'idle')
+    assert.equal(labelFor(status), 'Copy')
 })
 
-test('dispose cancels an active reset timer and ignores in-flight clipboard resolutions', async () => {
+test('remounting while an earlier write or timer is active keeps the new button label unaffected', async () => {
     const timers = createFakeTimers()
-    const activeStatuses: CopyStatus[] = []
-    const settled = createCopyController({
+    let visibleStatus: CopyStatus = 'idle'
+    const pendingFirst = deferred<void>()
+
+    const firstMount = createCopyController({
+        writeText: () => pendingFirst.promise,
+        onStatusChange: (s) => {
+            visibleStatus = s
+        },
+        setTimer: timers.setTimer,
+        clearTimer: timers.clearTimer,
+    })
+
+    firstMount.copy('first')
+    // Unmount first instance and mount fresh instance while first clipboard write is still pending
+    firstMount.dispose()
+    visibleStatus = 'idle'
+
+    const secondMount = createCopyController({
         writeText: async () => undefined,
-        onStatusChange: (s) => activeStatuses.push(s),
+        onStatusChange: (s) => {
+            visibleStatus = s
+        },
         setTimer: timers.setTimer,
         clearTimer: timers.clearTimer,
     })
 
-    settled.copy('one')
+    pendingFirst.reject(new Error('stale failure from unmounted button'))
     await flushMicrotasks()
-    assert.deepEqual(activeStatuses, ['copied'])
+    assert.equal(labelFor(visibleStatus), 'Copy')
 
-    settled.dispose()
-    timers.advance(COPIED_RESET_MS * 2)
-    assert.deepEqual(activeStatuses, ['copied'])
-
-    const inFlightStatuses: CopyStatus[] = []
-    const inFlight = deferred<void>()
-    const pending = createCopyController({
-        writeText: () => inFlight.promise,
-        onStatusChange: (s) => inFlightStatuses.push(s),
-        setTimer: timers.setTimer,
-        clearTimer: timers.clearTimer,
-    })
-
-    pending.copy('two')
-    pending.dispose()
-    inFlight.resolve()
+    // Complete a copy on the new instance, unmount it, and confirm its pending reset timer does not fire after remount
+    secondMount.copy('second')
     await flushMicrotasks()
-    timers.advance(COPIED_RESET_MS * 2)
+    assert.equal(labelFor(visibleStatus), 'Copied')
+    secondMount.dispose()
 
-    assert.deepEqual(inFlightStatuses, [])
+    visibleStatus = 'copied'
+    timers.advance(4000)
+    assert.equal(labelFor(visibleStatus), 'Copied')
 })

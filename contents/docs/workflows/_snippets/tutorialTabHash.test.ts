@@ -486,6 +486,45 @@ test('plain refocus preserves the manually chosen tab even when the OS restores 
         await h.flushFrames()
 
         assert.equal(visibleTabLabel(h.container), 'With your agent')
+        assert.equal(new URLSearchParams(h.dom.window.location.search).get('tab'), 'With your agent')
+    } finally {
+        await h.cleanup()
+    }
+})
+
+test('browser forward to an external page heading preserves the active tutorial tab', async () => {
+    const h = setupDom('https://posthog.com/docs/workflows/automations/first-automation#9-test-it')
+    try {
+        await act(async () => {
+            h.root.render(
+                renderTutorialFixture(
+                    'automation',
+                    { windowPath: '/docs/workflows/automations/first-automation' },
+                    { agentId: 'connect-your-agent', byHandId: '9-test-it' }
+                )
+            )
+        })
+        await h.flushFrames()
+        assert.equal(visibleTabLabel(h.container), 'By hand')
+
+        // Reader clicks "What you learned" in Jump-to TOC (external heading, no ?tab=), then Back, then Forward
+        h.dom.reconfigure({ url: 'https://posthog.com/docs/workflows/automations/first-automation#what-you-learned' })
+        await act(async () => {
+            h.dom.window.dispatchEvent(new h.dom.window.HashChangeEvent('hashchange'))
+        })
+        assert.equal(visibleTabLabel(h.container), 'By hand')
+
+        h.dom.reconfigure({ url: 'https://posthog.com/docs/workflows/automations/first-automation#9-test-it' })
+        await act(async () => {
+            h.dom.window.dispatchEvent(new h.dom.window.PopStateEvent('popstate'))
+        })
+        assert.equal(visibleTabLabel(h.container), 'By hand')
+
+        h.dom.reconfigure({ url: 'https://posthog.com/docs/workflows/automations/first-automation#what-you-learned' })
+        await act(async () => {
+            h.dom.window.dispatchEvent(new h.dom.window.PopStateEvent('popstate'))
+        })
+        assert.equal(visibleTabLabel(h.container), 'By hand')
     } finally {
         await h.cleanup()
     }

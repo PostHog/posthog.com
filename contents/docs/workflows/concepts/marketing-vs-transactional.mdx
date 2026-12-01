@@ -55,7 +55,7 @@ Transactional email still shares your project's sending record. Its bounces and 
 You decide the stream in one place for each kind of email:
 
 - **Broadcasts and automation email steps** take a [message category](/docs/workflows/email/opt-outs#message-categories). Each category has a message type: **Marketing** or **Transactional**. A transactional category puts that broadcast or automation email in the fast lane and skips opt-outs and the frequency cap. An email with no category counts as marketing for queue priority and allowance.
-- **Transactional email templates** and **emails sent from code** through the [transactional email API](/docs/workflows/transactional) are transactional by default. Where enabled, a code send can pass a marketing category so it follows marketing opt-outs, suppression, queue lane, and allowance rules (while skipping the frequency cap).
+- **Transactional email templates** and **emails sent from code** through the [transactional email API](/docs/workflows/transactional) are transactional by default. Where enabled, an email whose content you send from code (`subject` with `html` or `text`) can pass a marketing `category` so it follows marketing opt-outs, suppression, queue lane, and allowance rules (while skipping the frequency cap). A send that uses `template_id` ignores any `category` on the request and uses the template's own category.
 
 The category is your declaration. PostHog trusts it, so the responsibility to use it correctly stays with you. Use transactional only for email that passes the test above.
 
