@@ -17,9 +17,7 @@ const check = (name: string, fn: () => void) => {
 }
 
 console.log('rkeyFromSlug')
-check('strips /blog/ prefix', () =>
-    assert.equal(rkeyFromSlug('/blog/clickhouse-vs-snowflake'), 'clickhouse-vs-snowflake')
-)
+check('strips /blog/ prefix', () => assert.equal(rkeyFromSlug('/blog/duckdb-vs-postgres'), 'duckdb-vs-postgres'))
 check('strips trailing slash', () => assert.equal(rkeyFromSlug('/blog/foo/'), 'foo'))
 check('preserves uppercase + digits', () =>
     assert.equal(
@@ -39,23 +37,23 @@ check('empty/undefined → empty string', () => {
 
 console.log('buildRecord')
 const full = buildRecord({
-    fields: { slug: '/blog/clickhouse-vs-snowflake' },
+    fields: { slug: '/blog/duckdb-vs-postgres' },
     excerpt: 'short excerpt',
     html: '<p>Body <em>text</em> here.</p>',
-    frontmatter: { title: 'ClickHouse vs Snowflake', date: '2023-02-15', tags: ['Guides', 'ClickHouse'], seo: null },
+    frontmatter: { title: 'DuckDB vs Postgres', date: '2023-02-15', tags: ['Explainers', 'DuckDB'], seo: null },
 })!
 check('returns a record', () => assert.ok(full))
-check('rkey matches filename', () => assert.equal(full.rkey, 'clickhouse-vs-snowflake'))
+check('rkey matches filename', () => assert.equal(full.rkey, 'duckdb-vs-postgres'))
 check('site = publication URI', () =>
     assert.equal(full.record.site, 'at://did:plc:go7eemqz4y5nhonj4kg5w2p6/site.standard.publication/blog')
 )
 check('$type is document', () => assert.equal(full.record.$type, 'site.standard.document'))
-check('path is /<rkey>', () => assert.equal(full.record.path, '/clickhouse-vs-snowflake'))
-check('title preserved', () => assert.equal(full.record.title, 'ClickHouse vs Snowflake'))
+check('path is /<rkey>', () => assert.equal(full.record.path, '/duckdb-vs-postgres'))
+check('title preserved', () => assert.equal(full.record.title, 'DuckDB vs Postgres'))
 check('publishedAt is UTC midnight (tz-stable)', () =>
     assert.equal(full.record.publishedAt, '2023-02-15T00:00:00.000Z')
 )
-check('tags carried through', () => assert.deepEqual(full.record.tags, ['Guides', 'ClickHouse']))
+check('tags carried through', () => assert.deepEqual(full.record.tags, ['Explainers', 'DuckDB']))
 check('description falls back to excerpt', () => assert.equal(full.record.description, 'short excerpt'))
 check('textContent derived from html', () => assert.equal(full.record.textContent, 'Body text here.'))
 

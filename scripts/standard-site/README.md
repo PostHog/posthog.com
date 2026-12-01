@@ -55,16 +55,16 @@ cat public/standard-site-documents.json | head
 Confirm a document record exists (no auth):
 
 ```bash
-curl "https://milkcap.us-west.host.bsky.network/xrpc/com.atproto.repo.getRecord?repo=did:plc:go7eemqz4y5nhonj4kg5w2p6&collection=site.standard.document&rkey=clickhouse-vs-snowflake"
+curl "https://milkcap.us-west.host.bsky.network/xrpc/com.atproto.repo.getRecord?repo=did:plc:go7eemqz4y5nhonj4kg5w2p6&collection=site.standard.document&rkey=duckdb-vs-postgres"
 ```
 
 Confirm the rendered tag matches (after deploy):
 
 ```bash
-curl -sL https://posthog.com/blog/clickhouse-vs-snowflake | grep site.standard.document
+curl -sL https://posthog.com/blog/duckdb-vs-postgres | grep site.standard.document
 ```
 
-The `<link>` href, the record's AT-URI, and `at://<DID>/site.standard.document/clickhouse-vs-snowflake` should all match. Browse records at https://pdsls.dev.
+The `<link>` href, the record's AT-URI, and `at://<DID>/site.standard.document/duckdb-vs-postgres` should all match. Browse records at https://pdsls.dev.
 
 ## Adding more publications later
 
