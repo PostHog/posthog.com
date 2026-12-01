@@ -299,16 +299,19 @@ test('multi-window isolation keeps background tutorials intact and scrolls only 
         assert.equal(h.scrollCalls[1].id, 'connect-your-agent')
         assert.equal(h.scrollCalls[1].panelHiddenAtScroll, false)
 
-        // 4. Manual click in the active window clears the hash and writes ?tab=
+        // 4. Manual click in the active window changes the panel only: no URL write, no history entry
         const byHandBtn = Array.from(automationWin.querySelectorAll('[role="tab"]')).find(
             (el) => el.textContent?.trim() === 'By hand'
         ) as HTMLElement | undefined
         assert.ok(byHandBtn)
+        const urlBefore = h.dom.window.location.href
+        const historyBefore = h.dom.window.history.length
         await act(async () => {
             byHandBtn.click()
         })
-        assert.equal(h.dom.window.location.hash, '')
-        assert.equal(new URLSearchParams(h.dom.window.location.search).get('tab'), 'By hand')
+        assert.equal(visibleTabLabel(automationWin), 'By hand')
+        assert.equal(h.dom.window.location.href, urlBefore)
+        assert.equal(h.dom.window.history.length, historyBefore)
     } finally {
         await h.cleanup()
     }
@@ -423,34 +426,30 @@ test('reactivating an existing tutorial via its original fragment link reopens t
     }
 })
 
-test('refocusing keeps the chosen tab while following the original tab query link switches back', async () => {
+test('refocusing keeps the chosen tab when the window restores its opening tab query', async () => {
     const h = setupDom('https://posthog.com/docs/workflows/automations/first-automation?tab=By+hand')
-    let storedWindowSearch = '?tab=By+hand'
-    let storedWindowHash = ''
-    const syncWindow = (url: URL): void => {
-        storedWindowSearch = url.search
-        storedWindowHash = url.hash
-    }
-    try {
-        await act(async () => {
+    // App.tsx refocus navigates to `${path}${location.search}`, and a manual tab switch never changes that search
+    const storedWindowSearch = '?tab=By+hand'
+    const render = (isActiveWindow: boolean) =>
+        act(async () => {
             h.root.render(
                 renderTutorialFixture(
                     'automation',
                     {
-                        isActiveWindow: true,
+                        isActiveWindow,
                         windowPath: '/docs/workflows/automations/first-automation',
                         locationSearch: storedWindowSearch,
-                        locationHash: storedWindowHash,
-                        onLocationChange: syncWindow,
+                        locationHash: '',
                     },
                     { agentId: 'connect-your-agent', byHandId: '9-test-it' }
                 )
             )
         })
+    try {
+        await render(true)
         await h.flushFrames()
         assert.equal(visibleTabLabel(h.container), 'By hand')
 
-        // User switches manually to "With your agent", updating the stored OS window location
         const agentBtn = Array.from(h.container.querySelectorAll('[role="tab"]')).find(
             (el) => el.textContent?.trim() === 'With your agent'
         ) as HTMLElement | undefined
@@ -459,88 +458,15 @@ test('refocusing keeps the chosen tab while following the original tab query lin
             agentBtn.click()
         })
         assert.equal(visibleTabLabel(h.container), 'With your agent')
-        assert.equal(storedWindowSearch, '?tab=With+your+agent')
-        assert.equal(storedWindowHash, '')
 
-        // User focuses another window
+        // Focus another window, then refocus this one
         h.dom.reconfigure({ url: 'https://posthog.com/docs/workflows/tutorials/first-broadcast' })
-        await act(async () => {
-            h.root.render(
-                renderTutorialFixture(
-                    'automation',
-                    {
-                        isActiveWindow: false,
-                        windowPath: '/docs/workflows/automations/first-automation',
-                        locationSearch: storedWindowSearch,
-                        locationHash: storedWindowHash,
-                        onLocationChange: syncWindow,
-                    },
-                    { agentId: 'connect-your-agent', byHandId: '9-test-it' }
-                )
-            )
-        })
-
-        // 1. Plain refocus restores storedWindowSearch (?tab=With+your+agent): visible tab and URL stay in sync
-        h.dom.reconfigure({
-            url: `https://posthog.com/docs/workflows/automations/first-automation${storedWindowSearch}`,
-        })
-        await act(async () => {
-            h.root.render(
-                renderTutorialFixture(
-                    'automation',
-                    {
-                        isActiveWindow: true,
-                        windowPath: '/docs/workflows/automations/first-automation',
-                        locationSearch: storedWindowSearch,
-                        locationHash: storedWindowHash,
-                        onLocationChange: syncWindow,
-                    },
-                    { agentId: 'connect-your-agent', byHandId: '9-test-it' }
-                )
-            )
-        })
+        await render(false)
+        h.dom.reconfigure({ url: `https://posthog.com/docs/workflows/automations/first-automation${storedWindowSearch}` })
+        await render(true)
         await h.flushFrames()
+
         assert.equal(visibleTabLabel(h.container), 'With your agent')
-        assert.equal(new URLSearchParams(h.dom.window.location.search).get('tab'), 'With your agent')
-
-        // 2. Focus another window, then follow an explicit ?tab=By+hand link back to the automation tutorial
-        h.dom.reconfigure({ url: 'https://posthog.com/docs/workflows/tutorials/first-broadcast' })
-        await act(async () => {
-            h.root.render(
-                renderTutorialFixture(
-                    'automation',
-                    {
-                        isActiveWindow: false,
-                        windowPath: '/docs/workflows/automations/first-automation',
-                        locationSearch: storedWindowSearch,
-                        locationHash: storedWindowHash,
-                        onLocationChange: syncWindow,
-                    },
-                    { agentId: 'connect-your-agent', byHandId: '9-test-it' }
-                )
-            )
-        })
-
-        h.dom.reconfigure({ url: 'https://posthog.com/docs/workflows/automations/first-automation?tab=By+hand' })
-        await act(async () => {
-            h.root.render(
-                renderTutorialFixture(
-                    'automation',
-                    {
-                        isActiveWindow: true,
-                        windowPath: '/docs/workflows/automations/first-automation',
-                        locationSearch: '?tab=By+hand',
-                        locationHash: '',
-                        onLocationChange: syncWindow,
-                    },
-                    { agentId: 'connect-your-agent', byHandId: '9-test-it' }
-                )
-            )
-        })
-        await h.flushFrames()
-
-        assert.equal(visibleTabLabel(h.container), 'By hand')
-        assert.equal(new URLSearchParams(h.dom.window.location.search).get('tab'), 'By hand')
     } finally {
         await h.cleanup()
     }

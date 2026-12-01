@@ -58,7 +58,6 @@ export type TutorialTabsCoreProps = {
     windowPath?: string
     locationSearch?: string
     locationHash?: string
-    onLocationChange?: (url: URL) => void
 }
 
 type PendingScroll = {
@@ -74,7 +73,6 @@ export function TutorialTabsCore({
     windowPath,
     locationSearch,
     locationHash,
-    onLocationChange,
 }: TutorialTabsCoreProps): React.ReactElement {
     const [selectedIndex, setSelectedIndex] = useState(0)
     const [pendingScroll, setPendingScroll] = useState<PendingScroll | null>(null)
@@ -130,14 +128,6 @@ export function TutorialTabsCore({
 
     const handleChange = (index: number): void => {
         setPendingScroll(null)
-        if (typeof window !== 'undefined' && tabs[index] && ownsCurrentLocation()) {
-            const url = new URL(window.location.href)
-            url.searchParams.set('tab', tabs[index])
-            url.hash = ''
-            window.history.pushState({}, '', url)
-            lastWindowLocationKeyRef.current = `${url.search}|`
-            onLocationChange?.(url)
-        }
         setSelectedIndex(index)
     }
 
@@ -165,7 +155,7 @@ export function TutorialTabsCore({
                 return
             }
             lastWindowLocationKeyRef.current = `${window.location.search}|${window.location.hash}`
-            applyLocation(window.location.search, window.location.hash, Boolean(window.location.hash))
+            applyLocation(window.location.search, window.location.hash, true)
         }
 
         window.addEventListener('hashchange', onHashChange)

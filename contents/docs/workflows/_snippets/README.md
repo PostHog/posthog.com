@@ -10,13 +10,13 @@ Wraps Headless UI `Tab.Group` for dual-path Workflows tutorials (`With your agen
 
 - **Keep inactive panels mounted.** Use `components/Tab` (`Tab.List`, `Tab`, `Tab.Panels`, `Tab.Panel`), which passes `static={true}` and toggles the `hidden` class on inactive panels. `TutorialTabs` scans direct `[role="tabpanel"]` children inside its own root element to find target heading IDs; if a caller unmounts inactive panels, deep links into inactive panels cannot be resolved.
 - **Add explicit `id` attributes on JSX step headings.** Use `<h3 id="9-test-it">9. Test it</h3>` instead of Markdown `###` headings inside `<Tab.Panel>` so Gatsby's `node.headings` omits hidden tab entries from the page TOC while keeping fragment targets addressable.
-- **Avoid nested `<Tab.Group>` URL conflicts.** `TutorialTabs` ignores nested `[role="tabpanel"]` elements when resolving fragment owners, and writes the `?tab=` query parameter for its own active window.
+- **Avoid nested `<Tab.Group>` URL conflicts.** `TutorialTabs` ignores nested `[role="tabpanel"]` elements when resolving fragment owners, and only the active window reacts to URL changes.
 
 ### Fragment and query-parameter behavior
 
 - **Window-scoped resolution:** `TutorialTabs` reads `useApp().focusedWindow` and `useWindow().appWindow`. Only the active window whose `appWindow.path` matches `window.location.pathname` responds to fragment or history changes, and element lookups stay strictly inside that component's own `rootRef` (never `document.getElementById`). Multiple open tutorial windows with shared IDs such as `#connect-your-agent` do not interfere with each other.
 - **Precedence:** On load or navigation, a URL `#fragment` matching an `id` inside one of this component's direct panels wins over `?tab=`. When a fragment matches a hidden panel, `TutorialTabs` switches to that panel and waits until the panel is no longer `hidden` before calling `scrollIntoView({ block: 'start' })`. If the fragment does not match a panel, `?tab=<Tab label>` selects the matching tab; otherwise it falls back to tab `0` on initial load and preserves the current tab on same-page `hashchange` events.
-- **Manual tab switches:** Selecting a tab updates `?tab=<Tab label>` and clears `window.location.hash` via `history.pushState` so refreshing the page keeps the chosen tab.
+- **Manual tab switches:** Selecting a tab changes only the visible panel. It does not write the URL or add a history entry, so refocusing the window or pressing Back never undoes the reader's choice. Link to a tab with `?tab=<Tab label>` or a step heading's `#id`.
 
 ### Example
 
