@@ -288,6 +288,17 @@ test('executePostHogOAuthStart aborts navigation and captures event when Strapi 
     assert.equal(captured[0].properties?.fallback, true)
     assert.equal(peekReturnPathFromStorage(sessionStore), '/community/profiles/42')
 
+    const failedLogin = await executePostHogOAuthStart({
+        host: 'https://strapi.example',
+        currentPath: '/docs',
+        sessionStorage: memoryStorage(),
+        localStorage: localStore,
+        checkAvailability: async () => ({ available: false, reason: 'timeout' }),
+        navigateTo: (url) => navigated.push(url),
+    })
+    assert.equal(failedLogin.ok, false)
+    assert.equal(failedLogin.error, STRAPI_UNAVAILABLE_MESSAGE)
+
     const succeeded = await executePostHogOAuthStart({
         host: 'https://strapi.example/',
         intent: 'link',
@@ -308,4 +319,81 @@ test('executePostHogOAuthStart aborts navigation and captures event when Strapi 
 
     saveReturnPathToStorage(sessionStore, 'https://evil.example')
     assert.equal(peekReturnPathFromStorage(sessionStore), null)
+})
+
+test('executePostHogOAuthStart aborts link OAuth when localStorage.setItem throws or storage is missing', async () => {
+    const sessionStore = memoryStorage()
+    const failingLocalStore = {
+        getItem: () => null,
+        setItem: () => {
+            throw new DOMException('QuotaExceededError', 'QuotaExceededError')
+        },
+        removeItem: () => {},
+    }
+
+    const navigated: string[] = []
+    const unavailableMessages: string[] = []
+    const captured: Array<{ event: string; properties?: Record<string, unknown> }> = []
+
+    const failedOnThrow = await executePostHogOAuthStart({
+        host: 'https://strapi.example',
+        intent: 'link',
+        currentPath: '/community/profile',
+        sessionStorage: sessionStore,
+        localStorage: failingLocalStore,
+        checkAvailability: async () => ({ available: true, status: 204, reason: 'ok' }),
+        navigateTo: (url) => navigated.push(url),
+        onUnavailable: (message) => unavailableMessages.push(message),
+        posthog: {
+            capture: (event, properties) => captured.push({ event, properties }),
+        },
+    })
+
+    assert.deepEqual(failedOnThrow, {
+        ok: false,
+        error: STRAPI_LINK_UNAVAILABLE_MESSAGE,
+        reason: 'storage_error',
+    })
+    assert.deepEqual(navigated, [])
+    assert.deepEqual(unavailableMessages, [STRAPI_LINK_UNAVAILABLE_MESSAGE])
+    assert.equal(captured.length, 1)
+    assert.equal(captured[0].event, 'squeak error')
+    assert.equal(captured[0].properties?.intent, 'link')
+    assert.equal(captured[0].properties?.strapi_unavailable, false)
+    assert.equal(captured[0].properties?.reason, 'storage_error')
+
+    const failedOnNullStorage = await executePostHogOAuthStart({
+        host: 'https://strapi.example',
+        intent: 'link',
+        currentPath: '/community/profile',
+        sessionStorage: sessionStore,
+        localStorage: null,
+        checkAvailability: async () => ({ available: true, status: 204, reason: 'ok' }),
+        navigateTo: (url) => navigated.push(url),
+        onUnavailable: (message) => unavailableMessages.push(message),
+        posthog: {
+            capture: (event, properties) => captured.push({ event, properties }),
+        },
+    })
+
+    assert.deepEqual(failedOnNullStorage, {
+        ok: false,
+        error: STRAPI_LINK_UNAVAILABLE_MESSAGE,
+        reason: 'storage_error',
+    })
+    assert.deepEqual(navigated, [])
+    assert.equal(unavailableMessages.length, 2)
+    assert.equal(captured.length, 2)
+
+    const loginWithoutStorage = await executePostHogOAuthStart({
+        host: 'https://strapi.example',
+        currentPath: '/docs',
+        sessionStorage: sessionStore,
+        localStorage: null,
+        checkAvailability: async () => ({ available: true, status: 204, reason: 'ok' }),
+        navigateTo: (url) => navigated.push(url),
+    })
+
+    assert.deepEqual(loginWithoutStorage, { ok: true })
+    assert.deepEqual(navigated, ['https://strapi.example/api/connect/posthog'])
 })

@@ -393,7 +393,15 @@ export async function executePostHogOAuthStart({
     posthog?: PostHogCaptureLike
     checkAvailability?: () => Promise<StrapiAvailabilityResult>
     timeoutMs?: number
-}): Promise<{ ok: true } | { ok: false; error: string; reason: StrapiAvailabilityResult['reason']; status?: number }> {
+}): Promise<
+    | { ok: true }
+    | {
+          ok: false
+          error: string
+          reason: StrapiAvailabilityResult['reason'] | 'storage_error'
+          status?: number
+      }
+> {
     saveReturnPathToStorage(sessionStorage, currentPath)
 
     const availability = checkAvailability
@@ -421,11 +429,32 @@ export async function executePostHogOAuthStart({
         }
     }
 
-    if (intent && localStorage) {
-        try {
-            localStorage.setItem(OAUTH_INTENT_KEY, intent)
-        } catch {
-            // Best effort only; link falls back to normal login when storage is blocked.
+    if (intent) {
+        let intentSaved = false
+        if (localStorage) {
+            try {
+                localStorage.setItem(OAUTH_INTENT_KEY, intent)
+                intentSaved = true
+            } catch {
+                intentSaved = false
+            }
+        }
+        if (!intentSaved) {
+            posthog?.capture('squeak error', {
+                source: 'posthogOAuth.start',
+                provider: 'posthog',
+                intent,
+                fallback: true,
+                strapi_unavailable: false,
+                reason: 'storage_error',
+                error: STRAPI_LINK_UNAVAILABLE_MESSAGE,
+            })
+            onUnavailable?.(STRAPI_LINK_UNAVAILABLE_MESSAGE)
+            return {
+                ok: false,
+                error: STRAPI_LINK_UNAVAILABLE_MESSAGE,
+                reason: 'storage_error',
+            }
         }
     }
 
