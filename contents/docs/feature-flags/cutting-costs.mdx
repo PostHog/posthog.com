@@ -87,7 +87,7 @@ A poll is charged in one of two ways:
 
 One instance at the default interval makes 2 polls per minute, which is `2 * 60 * 24 * 30 = 86,400` polls per month.
 
-Definitions that hold only Surveys and product tour flags are not charged.
+Definitions that hold only Surveys flags are not charged.
 
 To keep this cost down:
 
@@ -164,7 +164,7 @@ import com.posthog.android.PostHogAndroidConfig
 // Detect test/CI environment
 val isTestEnv = BuildConfig.DEBUG || System.getProperty("CI") != null
 
-val config = PostHogAndroidConfig(apiKey = "<ph_project_token>").apply {
+val config = PostHogAndroidConfig(projectToken = "<ph_project_token>").apply {
     if (isTestEnv) {
         // Disable automatic flag requests
         preloadFeatureFlags = false
@@ -213,7 +213,7 @@ final config = PostHogConfig('<ph_project_token>');
 
 if (isTestEnv) {
     config.preloadFeatureFlags = false;
-    config.sendFeatureFlagEvents = false;
+    config.sendFeatureFlagEvent = false;
     config.flushAt = 100;
     config.flushInterval = const Duration(seconds: 120);
 }

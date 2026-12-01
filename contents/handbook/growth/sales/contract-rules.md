@@ -70,6 +70,8 @@ Beyond optimization, we offer discounts based on three levers:
 **If timelines change:** We will handle these on a case by case basis, but the default is to withdraw the additional discount if the customer does not sign an order form by the time that was originally agreed. 
 
 > You shouldn't offer discounts above the levels outlined here. If you go outside of these rules without clearing it with <TeamMember name="Ben Bradley" showOnlyFirstName photo /> (TAEs or TAMs) or <TeamMember name="Simon Fisher" showOnlyFirstName photo /> (CSMs), you should assume by default that the deal will not count toward your quota.
+>
+> The numbers on this page are also kept as data in <PrivateLink url="https://github.com/PostHog/deal-desk/blob/main/contract-rules.json">contract-rules.json</PrivateLink> (PostHog team only). When you change a rule on this page, change it in that file at the same time.
 
 ### Contract term length
 
@@ -244,6 +246,16 @@ Confirm ahead of the customer signing the order form that they are happy and set
 Do not change the payment terms or the payment method on the order form to allow credit card.
 
 > We absolutely do not allow payment by check. This is made clear on order forms. 
+
+### Payment currency
+
+We invoice in USD and only accept bank transfer payments in USD. We do not accept non-USD bank transfers for credits bought via an order form. This is because:
+
+- PostHog Inc is a US entity, and our billing system is USD-only.
+- A non-USD bank transfer needs manual Stripe reconciliation, and no team owns that process today.
+- Any FX risk on a non-USD payment falls on PostHog.
+
+If a customer can't pay in USD by bank transfer, they can stay on (or move to) a monthly self-serve plan and pay by credit card in their local currency. 
 
 ## Contract buyouts
 

@@ -809,6 +809,62 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
         rows: [McpLeaderboardRow!]!
         fetchedAt: Date @dateformat
     }
+    type ScaleTotals {
+        rowsRead: Float!
+        events: Float!
+        logs: Float!
+        flags: Float!
+        mcp: Float!
+        reports: Float!
+        salesCalls: Float!
+    }
+    type ScaleQueryDurations {
+        queries: Float!
+        medianMs: Float!
+        shareUnderOneSecond: Float!
+        counts: [Float!]!
+    }
+    type ScaleLogOrgSizes {
+        orgs: Float!
+        shares: [Float!]!
+    }
+    type ScaleMcpClient {
+        label: String!
+        share: Float!
+    }
+    type ScaleLatency {
+        hours: [String!]!
+        median: [Float!]!
+        p99: [Float!]!
+    }
+    type ScaleStatus {
+        polledAt: String!
+        eventLag: ScaleLatency!
+        flagResponse: ScaleLatency!
+    }
+    type ScaleData implements Node @dontInfer {
+        dayLabel: String!
+        relativeDay: String!
+        totals: ScaleTotals!
+        logBytes: Float!
+        rowsReadSeries: [Float!]!
+        queryDurations: ScaleQueryDurations!
+        logOrgSizes: ScaleLogOrgSizes!
+        mcpClients: [ScaleMcpClient!]!
+        status: ScaleStatus
+    }
+    type AIAdoptionPoint {
+        month: String!
+        share: Float
+    }
+    type AIAdoptionSeries {
+        facet: String!
+        label: String!
+        points: [AIAdoptionPoint!]!
+    }
+    type AIAdoptionReport implements Node @dontInfer {
+        series: [AIAdoptionSeries!]!
+    }
     # searchContentId is how Algolia indexing (gatsby/algoliaConfig.js) joins a page to the MDX it
     # renders. Content templates must pass \`id\` in createPage context, or the page is invisible to search.
     type SitePage implements Node {

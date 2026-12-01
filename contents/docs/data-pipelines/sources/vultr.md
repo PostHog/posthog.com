@@ -13,7 +13,7 @@ import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import SyncModes from "../\_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The Vultr connector syncs your cloud infrastructure inventory and billing data into PostHog – instances, bare metal servers, Kubernetes clusters, block storage, snapshots, load balancers, managed databases, users, billing history, and invoices. Use it to join spend and resource usage with your product and revenue data, or to build cost dashboards across your compute, storage, and managed services.
+The Vultr connector syncs your cloud infrastructure inventory and billing data into PostHog – instances, bare metal servers, Kubernetes clusters, block storage, snapshots, load balancers, managed databases, users, account, billing history, invoices, invoice line items, instance bandwidth, bare metal bandwidth, regions, plans, bare metal plans, operating systems, and applications. Use it to join spend and resource usage with your product and revenue data, or to build cost dashboards across your compute, storage, and managed services.
 
 ## Prerequisites
 
@@ -38,18 +38,27 @@ Paste the token into the **API key** field when adding the source in PostHog.
 
 The Vultr API doesn't expose an updated-since filter or webhooks on any list endpoint, so every table syncs with a full refresh on each run. Vultr accounts typically hold a small number of resources per table, so a full refresh is inexpensive.
 
-| Table                 | Sync method  |
-| --------------------- | ------------ |
-| `instances`           | Full refresh |
-| `bare_metals`         | Full refresh |
-| `kubernetes_clusters` | Full refresh |
-| `block_storage`       | Full refresh |
-| `snapshots`           | Full refresh |
-| `load_balancers`      | Full refresh |
-| `managed_databases`   | Full refresh |
-| `users`               | Full refresh |
-| `billing_history`     | Full refresh |
-| `invoices`            | Full refresh |
+| Table                  | Sync method  |
+| ---------------------- | ------------ |
+| `instances`            | Full refresh |
+| `bare_metals`          | Full refresh |
+| `kubernetes_clusters`  | Full refresh |
+| `block_storage`        | Full refresh |
+| `snapshots`            | Full refresh |
+| `load_balancers`       | Full refresh |
+| `managed_databases`    | Full refresh |
+| `users`                | Full refresh |
+| `billing_history`      | Full refresh |
+| `invoices`             | Full refresh |
+| `invoice_items`        | Full refresh |
+| `instance_bandwidth`   | Full refresh |
+| `regions`              | Full refresh |
+| `plans`                | Full refresh |
+| `bare_metal_plans`     | Full refresh |
+| `bare_metal_bandwidth` | Full refresh |
+| `account`              | Full refresh |
+| `operating_systems`    | Full refresh |
+| `applications`         | Full refresh |
 
 ## Configuration
 

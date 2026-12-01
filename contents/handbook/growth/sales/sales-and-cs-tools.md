@@ -21,8 +21,8 @@ For customer and sales calls, we've standardized on three tools. Use these by de
 
 The three tools layer on top of each other: Zoom hosts the call, Gong records it to our shared library, and Granola gives you your own transcript and notes. Set them up in this order:
 
-1. **Zoom** – Run every customer and sales call on Zoom. You'll also need a Zoom Pro account for Gong recording to work – request one via `/zluri` if you don't have it. If you happen to use [Calendly](https://calendly.com/) for scheduling, you can set Zoom as its default location so booked calls land on Zoom automatically, but that's optional.
-2. **Gong** – Request access via `/zluri`, then connect it to your calls:
+1. **Zoom** – Run every customer and sales call on Zoom. You'll also need a Zoom Pro account for Gong recording to work – request one via the `1Password SaaS Manager` Slack app if you don't have it. If you happen to use [Calendly](https://calendly.com/) for scheduling, you can set Zoom as its default location so booked calls land on Zoom automatically, but that's optional.
+2. **Gong** – Request access via the `1Password SaaS Manager` Slack app, then connect it to your calls:
    - Download the [Gong Meeting Manager](https://workspace.google.com/marketplace/app/gong_meeting_manager/779001639133) extension, which triggers a user consent page when you join calls.
    - Connect your Calendly link (if you use one) with the Gong consent page <PrivateLink url="https://posthog.slack.com/archives/C01MGUHFH6G/p1770157267662229?thread_ts=1770157176.458439&amp;cid=C01MGUHFH6G">using this guide on Slack</PrivateLink>.
    - Once connected, Gong automatically joins and records your Zoom calls into the shared library.
@@ -62,7 +62,7 @@ The fastest way to dig into an account is an AI agent wired into our tools. Not 
 - *Note: Add yourself to group emails sent to sales@posthog.com or cs@posthog.com by joining the corresponding Google Group ([sales@](https://groups.google.com/a/posthog.com/g/sales/about) or [cs@](https://groups.google.com/a/posthog.com/g/cs/about)). It's important you don't mark these emails as spam as Google will unsubscribe you from these group emails.*
 
 ### Tools requiring approval
-You can self-serve access requests to the following tools using Zluri through Slack (type `/zluri` in any channel to start the request)
+You can self-serve access requests to the following tools using the `1Password SaaS Manager` Slack app
 - <PrivateLink url="https://us-26000.app.gong.io/home?workspace-id=8823646477612786274">Gong</PrivateLink> - our canonical meeting recorder. You'll need a Zoom Pro account too. See [connecting them together](#connecting-them-together) for setup.
 - <PrivateLink url="https://billing.posthog.com">PostHog Billing</PrivateLink>
 - [Stripe](https://dashboard.stripe.com/)
@@ -70,7 +70,7 @@ You can self-serve access requests to the following tools using Zluri through Sl
 - [Pitch](https://app.pitch.com/)
 
 ### Tools that you may find useful and not required
-Unless otherwise indicated, you can self-serve access requests to the following tools using Zluri through Slack (type `/zluri` in any channel to start the request)
+Unless otherwise indicated, you can self-serve access requests to the following tools using the `1Password SaaS Manager` Slack app
 - [BuildBetter](https://app.buildbetter.app) for storing historical demos and meetings – some teams still use it
 - [Calendly.com](https://calendly.com/) for shared meeting booking links
 - [Clay](https://www.clay.com/) for account and contact enrichment
