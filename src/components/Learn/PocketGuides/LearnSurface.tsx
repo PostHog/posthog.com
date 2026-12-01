@@ -15,7 +15,7 @@ import { openPocketGuide } from './bookOpening'
 import { EntryProvider, bookMdxComponents } from './bookComponents'
 import { useEntry } from './bookContext'
 import { learnChapterPath, learnChapterSlug, normalizeUrl, sectionPages, useBookPages } from './bookModel'
-import { useMarkChapterReadOnMove, useReadChapterSlugs } from './chapterProgress'
+import { useMarkChapterRead, useMarkChapterReadOnMove, useReadChapterSlugs } from './chapterProgress'
 import { isReaderWindowActive } from '../learnTracking'
 
 interface LearnBodyNode {
@@ -148,8 +148,19 @@ interface LearnSurfaceProps {
 }
 
 /** Count a chapter only after ten visible seconds and reaching its end. */
-function ChapterEngagement({ volume, chapter }: { volume: string; chapter: string }): JSX.Element {
+function ChapterEngagement({
+    volume,
+    chapter,
+    isFrontMatter,
+}: {
+    volume: string
+    chapter: string
+    isFrontMatter: boolean
+}): JSX.Element {
     const endRef = React.useRef<HTMLDivElement>(null)
+    const markChapterRead = useMarkChapterRead()
+    const markChapterReadRef = React.useRef(markChapterRead)
+    markChapterReadRef.current = markChapterRead
     const { windows } = useAppWindows()
     const { appWindow } = useWindow()
     const readerIsActive = isReaderWindowActive(windows, appWindow?.key)
@@ -164,18 +175,22 @@ function ChapterEngagement({ volume, chapter }: { volume: string; chapter: strin
 
         let visibleSeconds = 0
         let reachedEnd = false
+        let shouldMarkRead = !isFrontMatter
         let captured = false
-        const captureIfEngaged = () => {
-            const posthog = window.posthog
+        const recordIfEngaged = () => {
             if (
-                captured ||
-                !posthog ||
                 document.visibilityState !== 'visible' ||
                 !readerIsActiveRef.current ||
                 visibleSeconds < 10 ||
                 !reachedEnd
             )
                 return
+            if (shouldMarkRead) {
+                markChapterReadRef.current(volume, chapter)
+                shouldMarkRead = false
+            }
+            const posthog = window.posthog
+            if (captured || !posthog) return
             posthog.capture('learn_chapter_engaged', {
                 volume,
                 chapter,
@@ -190,7 +205,7 @@ function ChapterEngagement({ volume, chapter }: { volume: string; chapter: strin
             ([entry]) => {
                 if (entry.isIntersecting) {
                     reachedEnd = true
-                    captureIfEngaged()
+                    recordIfEngaged()
                 }
             },
             { root }
@@ -199,7 +214,7 @@ function ChapterEngagement({ volume, chapter }: { volume: string; chapter: strin
 
         const timer = window.setInterval(() => {
             if (document.visibilityState === 'visible' && readerIsActiveRef.current) visibleSeconds += 1
-            captureIfEngaged()
+            recordIfEngaged()
             if (captured) window.clearInterval(timer)
         }, 1000)
 
@@ -207,7 +222,7 @@ function ChapterEngagement({ volume, chapter }: { volume: string; chapter: strin
             observer.disconnect()
             window.clearInterval(timer)
         }
-    }, [volume, chapter])
+    }, [volume, chapter, isFrontMatter])
 
     return <div ref={endRef} className="h-px" aria-hidden="true" />
 }
@@ -333,6 +348,7 @@ export default function LearnSurface({ volumeId, chapter, basePath, section }: L
                 key={entry.url}
                 volume={volumeId}
                 chapter={entry.isFrontMatter ? 'introduction' : learnChapterSlug(entry)}
+                isFrontMatter={entry.isFrontMatter}
             />
         </div>
     )
