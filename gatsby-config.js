@@ -206,8 +206,8 @@ module.exports = {
                                 path.startsWith(`/docs/references/${id}-`)
                         )
 
-                    // Forum and community pages send X-Robots-Tag: noindex (see vercel.json).
-                    const NOINDEX_APP_PAGE = /^\/(forum|community)(\/|$)/
+                    // Forum, legacy questions and community pages send X-Robots-Tag: noindex (see vercel.json).
+                    const NOINDEX_APP_PAGE = /^\/(forum|questions|community)(\/|$)/
 
                     const transformedPages = allPages
                         .filter(
