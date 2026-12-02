@@ -4,7 +4,7 @@ sidebar: Handbook
 showTitle: true
 ---
 
-The onboarding team operates a high volume, high velocity sales pipeline with all pay-as-you-go (or YC) accounts that are forecasted to spend > $500 and are not otherwise engaged by Sales/CSM. As such, Onboarding is a linear flow moving from initial outreach to confirming the product is configured properly, ending with customers who are happy paying multiple bills. We aim to keep engagements to ~8 weeks, or 2 full billing periods, but in practice, there is some spillover depending on responsiveness.
+The <SmallTeam slug="scaled-customer-success">onboarding team</SmallTeam> operates a high volume, high velocity sales pipeline with all pay-as-you-go (or YC) accounts that are forecasted to spend > $500 and are not otherwise engaged by Sales/CSM. As such, Onboarding is a linear flow moving from initial outreach to confirming the product is configured properly, ending with customers who are happy paying multiple bills. We aim to keep engagements to ~8 weeks, or 2 full billing periods, but in practice, there is some spillover depending on responsiveness.
 
 ### Principles
 
@@ -166,7 +166,7 @@ To remove one person and keep emailing the rest of the account, [add their addre
 
 We may still see a failed payment on a customer we haven't engaged with yet. In this case, since we're unsure whether the customer is going to stay with us, we don't have to do a deep account analysis. It's enough to remind them to settle the invoice, offer help, and briefly point out obvious spikes and main drivers of the bill. 
 
-It's enough to reach out just once, as the finance team monitors the payments and handles the account deactivation.
+It's enough to reach out just once, as the <SmallTeam slug="finance">finance team</SmallTeam> monitors the payments and handles the account deactivation.
 
 Keep "payment" in the subject line. The onboarding numbers ignore any email whose subject mentions payment, overdue, unpaid or outstanding, so it won't count as onboarding outreach, and `Onboarding:: Set "Onboarding Initiated" when contacted by OS` skips a delinquent account.
 
