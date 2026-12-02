@@ -70,7 +70,7 @@ We will share the task with you at the start of the day. The task is representat
 A Sales and CS SuperDay usually looks like this (_there is a degree of flexibility due to time zone differences):_
 
 *   Kick-off session
-*   Meet with [Tim](/tim), who will be trying to answer "Would I buy from this person?"
+*   Meet with [Tim](/community/profiles/27730), who will be trying to answer "Would I buy from this person?"
 *   Meet with [Ben](/community/profiles/30205), who will be doing a culture and vibe check.
 *   Time to focus on the task, we can provide support via your personal Slack channel (use the channel, don't slide into people's DMs)
 *   PostHog demo role-play with the team lead

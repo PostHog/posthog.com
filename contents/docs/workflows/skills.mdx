@@ -1,0 +1,17 @@
+---
+title: Agent skills for Workflows
+sidebar: Docs
+showTitle: true
+---
+
+import AgentSkillsList from 'components/AgentSkillsList'
+
+PostHog ships agent skills that teach your coding agent how to send email, build automations, write emails, move you off another provider, and report how your emails did, through the [PostHog MCP](/docs/workflows/mcp). The skills ship with the MCP, so there's nothing extra to install. Your agent loads the one it needs when a task calls for it.
+
+Each skill's description tells your agent when to load it, so "move our email from Resend to PostHog" picks up `migrating-from-email-providers` without you naming it. Across the docs, a box headed **Ask your agent** gives a prompt you can copy, and names the skill it uses.
+
+## The skills
+
+<AgentSkillsList product="workflows" />
+
+<AgentSkillsList product="messaging" />

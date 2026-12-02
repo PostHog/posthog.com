@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test, type TestContext } from 'node:test'
 
-import middleware from './middleware.ts'
+import middleware, { config } from './middleware.ts'
 import { MCP_SERVER_URL } from './src/constants/index.ts'
 
 const page = 'https://posthog.com/docs/product-analytics'
@@ -114,6 +114,17 @@ test('serves the scale brief to agents that fetch /scale for a user', async (t) 
     )
     assert.equal(await response?.text(), '# PostHog at scale')
     assert.equal(String(fetch.mock.calls[0].arguments[0]), 'https://posthog.com/scale.md')
+})
+
+test('serves the FAQ as Markdown to agents that fetch /faq for a user', async (t) => {
+    const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('# FAQ'))
+
+    assert.ok(config.matcher.includes('/faq'))
+    const response = await middleware(
+        new Request('https://posthog.com/faq', { headers: { 'user-agent': 'ChatGPT-User/1.0' } })
+    )
+    assert.equal(await response?.text(), '# FAQ')
+    assert.equal(String(fetch.mock.calls[0].arguments[0]), 'https://posthog.com/faq.md')
 })
 
 const mcpClientHeaders = { accept: 'application/json, text/event-stream', 'content-type': 'application/json' }

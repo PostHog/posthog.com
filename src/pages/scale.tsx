@@ -21,6 +21,7 @@ export default function ScalePage({ data }: { data: { scaleData: ScaleData | nul
             <SEO
                 title="Scale and reliability - PostHog"
                 description="How much data PostHog Cloud handles in a day, and how reliably."
+                image="https://res.cloudinary.com/dmukukwp6/image/upload/scale_og_722e6dbcba.png"
                 noindex
             />
             <ReaderView hideLeftSidebar hideRightSidebar showQuestions={false} title="scale" hideTitle>

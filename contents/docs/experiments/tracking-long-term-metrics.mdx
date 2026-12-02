@@ -50,7 +50,7 @@ Decide when you want to stop counting new enrollments. This is typically "now", 
 ### Step 2: Edit exposure criteria
 
 1. Go to your experiment and click **Edit exposure criteria**.
-2. If you're using the default `$feature_flag_called` event, switch to **Custom event** and select `$feature_flag_called`.
+2. If you're using the default exposure event, switch to **Custom event** and select the same event that your exposure criteria show: `$experiment_exposure` or `$feature_flag_called`.
 3. Add a property filter with type **HogQL** and the expression:
 
 ```

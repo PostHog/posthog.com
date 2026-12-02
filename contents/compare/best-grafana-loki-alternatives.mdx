@@ -101,7 +101,7 @@ Logs also feed the [self-driving loop](/self-driving): PostHog watches them alon
 
 - Both ingest logs natively via OpenTelemetry without requiring proprietary agents or SDKs and support alerting on log data.
 
-- Both keep costs low by design – Loki through label-only indexing and cheap object storage, PostHog through its usage of ClickHouse, ingestion controls, and broad platform of tools.
+- Both keep costs low by design – Loki through label-only indexing and cheap object storage, PostHog through its columnar warehouse, ingestion controls, and broad platform of tools.
 
 - Both have hosted versions with generous free tiers. 
 
@@ -831,7 +831,7 @@ With Loki, you decide what to index before logs come in. Anything you didn't lab
 
 Full-text index tools like **Elastic Stack** and **OpenSearch** index every field at ingest. You can search anything, any time, without planning ahead – but full indexing is heavy. It costs more to store and run than Loki's label-only approach.
 
-A middle camp gets you searchable-anything without the full index: **PostHog**, **SigNoz**, and **Better Stack** store full log content in columnar databases (ClickHouse) where filtering by any attribute is just a fast query, and **VictoriaLogs** uses bloom filters to keep full-text search quick.
+A middle camp gets you searchable-anything without the full index: **PostHog**, **SigNoz**, and **Better Stack** store full log content in columnar databases where filtering by any attribute is just a fast query, and **VictoriaLogs** uses bloom filters to keep full-text search quick.
 
 </details>
 

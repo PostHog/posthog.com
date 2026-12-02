@@ -9,7 +9,7 @@ availability:
 sourceId: CheckoutCom
 ---
 
-The Checkout.com connector syncs your payments, payment actions, financial actions, customers, instruments, and disputes into the PostHog data warehouse. It also syncs your financial reporting data, where each report type your account generates becomes its own table.
+The Checkout.com connector syncs your payments, payment actions, financial actions, customers, instruments, disputes, dispute evidence, dispute scheme files, and card issuing transactions into the PostHog data warehouse. It also syncs your financial reporting data, where each report type your account generates becomes its own table.
 
 ## Adding a data source
 
@@ -33,7 +33,12 @@ Checkout.com grants scopes per endpoint, so a key that reads one table often can
 | `financial_actions`             | `payments` and `financial-actions` |
 | `customers` and `instruments`    | `vault`                            |
 | `disputes`                      | `disputes`                         |
+| `dispute_evidence`              | `disputes`                         |
+| `dispute_scheme_files`          | `disputes` and `disputes:scheme-files` |
+| `issuing_transactions`          | `issuing:transactions-read`        |
 | `reports` and each report table  | `reports`                          |
+
+The `dispute_evidence` and `dispute_scheme_files` tables read each dispute from the disputes list, so they also need the `disputes` scope. Checkout.com supplies scheme files for Visa disputes only, so `dispute_scheme_files` has no rows for disputes from other card schemes.
 
 ## Configuration
 

@@ -7,7 +7,7 @@ import ActScene from './Act/ActScene'
 import SelfDriveScene from './SelfDrive/SelfDriveScene'
 import Link from 'components/Link'
 import Highlights, { useStaticScaleData } from 'components/Scale/Highlights'
-import { SOURCES_DOCS_URL, useSourceCountLabel } from './sourceCount'
+import { SOURCES_URL, useSourceCountLabel } from './sourceCount'
 
 const StepLink = ({ to, children }: { to: string; children: React.ReactNode }): JSX.Element => (
     <Link to={to} state={{ newWindow: true }} className="underline underline-offset-2">
@@ -15,9 +15,7 @@ const StepLink = ({ to, children }: { to: string; children: React.ReactNode }): 
     </Link>
 )
 
-const SourceCountLink = (): JSX.Element => (
-    <StepLink to={SOURCES_DOCS_URL}>{useSourceCountLabel()} other tools</StepLink>
-)
+const SourceCountLink = (): JSX.Element => <StepLink to={SOURCES_URL}>{useSourceCountLabel()} other tools</StepLink>
 
 const STEPS = [
     {

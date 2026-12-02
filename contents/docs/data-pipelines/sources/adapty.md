@@ -13,7 +13,7 @@ import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import SyncModes from "../\_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The Adapty connector syncs your mobile subscription analytics and paywalls into the PostHog data warehouse, so you can analyze in-app purchase revenue, subscriptions, retention, and funnels alongside your product data.
+The Adapty connector syncs your mobile subscription analytics, paywalls, and placements into the PostHog data warehouse, so you can analyze in-app purchase revenue, subscriptions, retention, and funnels alongside your product data.
 
 ## Prerequisites
 
@@ -55,6 +55,7 @@ The Adapty connector syncs the following tables:
 | LTV         | Daily lifetime value reports for revenue, proceeds, and net revenue with nested renewal values.                                                                                                                                         |
 | Retention   | Daily subscription retention reports without the trial step.                                                                                                                                                                            |
 | Paywalls    | Paywalls configured in your app, including products, state, and deletion status.                                                                                                                                                        |
+| Placements  | Placement settings for paywalls, onboardings, and flows, including audiences, segments, and A/B tests.                                                                                                                                  |
 
 ## Troubleshooting
 
