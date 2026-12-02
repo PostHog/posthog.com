@@ -36,7 +36,7 @@ Both of these are completely solvable when you work at an AI-native company. Her
 
 ## The FDE brain: Our compounding knowledgebase
 
-Every FDE engagement results in something we can reuse as a starting point for the next one, like a recurring question, a proven design pattern, or a failed process.
+Every FDE engagement produces something the next one can start from, like a recurring question, a proven design pattern, or a failed process.
 
 Instead of losing those every time, our founding FDE [Joshua](/community/profiles/32997) came up with the idea of an FDE brain based on Andrej Karpathy's [LLM Wiki design](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). It turns raw documents into structured Markdown to capture work that [compounds across customers](/handbook/forward-deployed-engineering/how-we-work#compounding-work).
 
