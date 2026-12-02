@@ -14,6 +14,7 @@ import { buildMcpBrief, BriefToolCategory } from '../src/components/MCPPage/agen
 import { buildSlackBrief } from '../src/components/SlackApp/agentBrief'
 import { buildScaleBrief } from '../src/components/Scale/brief'
 import { calculatePrice, withCompanionAddons } from '../src/components/Pricing/PricingCalculator/calculatorLogic'
+import { tierRows } from '../src/components/Pricing/PricingCalculator/tierRows'
 
 // Prepended to every generated .md file so LLM crawlers landing on a single page
 // still see the pointer to the full index. Pairs with <link rel="llms.txt"> in seo.tsx.
@@ -1292,44 +1293,15 @@ export const generatePricingMd = (products: any[]) => {
 
     const formatVolume = (n: number): string => n.toLocaleString('en-US')
 
-    const formatPrice = (usd: string): string => {
-        const num = parseFloat(usd)
-        if (num === 0) return '**Free**'
-        // Show enough decimal places to be meaningful
-        if (num >= 1) return `$${num.toFixed(2)}`
-        if (num >= 0.01) return `$${num}`
-        // For very small numbers, trim trailing zeros but keep significant digits
-        return `$${num}`
-    }
-
     const tierTable = (tiers: any[], unit: string): string => {
         if (!tiers || tiers.length === 0) return ''
 
-        // A GB-month already includes the months, and one unbounded tier has no volume bands
-        const singleTier = tiers.length === 1 && tiers[0].up_to === null
-        const rows: string[] = []
-        rows.push(`| ${singleTier || unit.endsWith('-month') ? 'Volume' : 'Monthly volume'} | Price per ${unit} |`)
-        rows.push('|---|---|')
-
-        for (let i = 0; i < tiers.length; i++) {
-            const tier = tiers[i]
-            const price = formatPrice(tier.unit_amount_usd)
-            const prevUpTo = i > 0 ? tiers[i - 1].up_to : 0
-
-            if (singleTier) {
-                rows.push(`| Every ${unit} | ${price} |`)
-            } else if (tier.up_to === null) {
-                // Last tier (unlimited)
-                rows.push(`| Above ${formatVolume(prevUpTo)} | ${price} |`)
-            } else if (parseFloat(tier.unit_amount_usd) === 0) {
-                // Free tier
-                rows.push(`| First ${formatVolume(tier.up_to)} | ${price} |`)
-            } else {
-                rows.push(`| ${formatVolume(prevUpTo + 1)} – ${formatVolume(tier.up_to)} | ${price} |`)
-            }
-        }
-
-        return rows.join('\n')
+        const { volumeHeader, rows } = tierRows(tiers, unit)
+        return [
+            `| ${volumeHeader} | Price per ${unit} |`,
+            '|---|---|',
+            ...rows.map(({ volume, price }) => `| ${volume} | ${price === 'Free' ? '**Free**' : price} |`),
+        ].join('\n')
     }
 
     // Product descriptions and display order
