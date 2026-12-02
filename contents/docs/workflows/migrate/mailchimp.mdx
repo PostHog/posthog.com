@@ -1,0 +1,62 @@
+---
+title: Move from Mailchimp
+sidebar: Docs
+showTitle: true
+---
+
+import MCPInstallCTA from "components/MCPInstallCTA"
+import { CopyPrompt } from '../_snippets/switch-prompt'
+
+PostHog imports your Mailchimp audiences, groups, cleaned contacts, abuse reports, contacts, templates, and campaigns in one background import.
+
+Or let your agent do it. Connect the [PostHog MCP](/docs/workflows/mcp):
+
+<div className="not-prose my-4">
+  <MCPInstallCTA showDesktopLink={false} className="w-full" />
+</div>
+
+Then ask:
+
+<CopyPrompt prompt="Move our email from Mailchimp to PostHog." skill="migrating-from-email-providers" />
+
+## What moves
+
+| From Mailchimp | In PostHog |
+| --- | --- |
+| Audiences | Marketing [categories](/docs/workflows/email/opt-outs). People who unsubscribed, never subscribed, or were archived are opted out. |
+| Groups | Categories. Hidden groups stay behind. |
+| Cleaned contacts | [Suppression list](/docs/workflows/email/suppression). Blocks all email. |
+| Abuse reports | Suppression list. Blocks marketing email. |
+| Subscribed contacts | People who already exist, matched by email. Pick **New people from contacts** too to create a person for each email that matches nobody. Their merge fields come too. A cohort of all of them, and one for each audience, tag, and segment. |
+| Saved templates | Templates, with merge tags converted to Liquid |
+| Campaigns | Draft templates. None of them send. |
+
+Customer journeys, classic automations, signup forms, reports, and Mailchimp Transactional (Mandrill) stay in Mailchimp. Rebuild journeys as [automations](/docs/workflows/automations).
+
+## Run the import
+
+1. Create an API key in [Mailchimp](https://us1.admin.mailchimp.com/account/api/). It ends with your data center, such as `-us21`. Mailchimp keys can change everything in your account, so PostHog only reads, and deletes the key when the import ends.
+2. Go to [**Messaging** > **Opt-outs**](https://app.posthog.com/workflows/opt-outs) and click **Import from another tool**.
+3. Pick **Mailchimp** and paste the key. Under **Campaigns**, pick **Drafts, paused and scheduled campaigns**, add campaigns sent in the last 90 days, or pick **Every campaign**.
+4. Pick what to import, and click **Start import**.
+
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/mailchimp_import_light_08e0c9cc71.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/mailchimp_import_dark_f756c94c76.png"
+  alt="The Mailchimp import, with the Campaigns setting and the list of steps"
+  classes="rounded"
+/>
+
+The **Contacts** step needs **Audiences**, **Groups**, **Cleaned contacts**, and **Abuse reports** in the same import, so nobody who left in Mailchimp gets marketing email. Each person it creates or updates counts as an event on your bill. Tags and segments don't update on their own, so import again to refresh their cohorts.
+
+## Switch your sending
+
+- **Domain:** [set up your domain](/docs/workflows/domain) in PostHog first, and publish its DNS records. Keep Mailchimp's records until nothing sends through it.
+- **Merge tags:** `*|FNAME|*` and `*|LNAME|*` read the `first_name` and `last_name` person properties, and other tags read the property with the same name. The **Contacts** step fills these in. Send them to PostHog for people who sign up later.
+- **Images:** Mailchimp keeps hosting the images in your emails, and each imported email that uses them has a note. Copy them into PostHog before you close your account.
+- **Preferences page:** people see your imported audience and group names, so rename any that read badly.
+- **Before you delete an audience:** import once more. After that, PostHog can't see who unsubscribed.
+
+<CopyPrompt prompt="Copy the images that Mailchimp hosts in our imported templates into PostHog, and point the templates at the copies." skill="migrating-from-email-providers" />
+
+See [switch over safely](/docs/workflows/migrate#switch-over-safely) for the full checklist.
