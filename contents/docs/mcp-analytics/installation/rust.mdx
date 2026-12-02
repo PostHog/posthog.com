@@ -6,14 +6,6 @@ showStepsToc: true
 
 import { Steps, Step } from 'components/Docs/Steps'
 
-<CalloutBox icon="IconFlask" title="The Rust SDK is experimental and unsupported" type="caution">
-
-`posthog::mcp` is **experimental and not officially supported**. Its API, its options, and the `$mcp_*` events it captures may change in any `posthog` release.
-
-Try it, and report bugs or send patches to [posthog-rs](https://github.com/PostHog/posthog-rs/issues). Don't build production reporting on it yet.
-
-</CalloutBox>
-
 `posthog::mcp` ships inside the [`posthog`](/docs/libraries/rust) crate, behind the `mcp` feature. It instruments servers built on [`rmcp`](https://github.com/modelcontextprotocol/rust-sdk), the official Rust MCP SDK, over stdio and Streamable HTTP. It serves both the `2025-11-25` and `2026-07-28` protocol revisions.
 
 You need Rust 1.88+, `rmcp` 3.7 or later, `posthog` 1.0 or later, and a PostHog [project token](/docs/feature-flags/installation#where-to-find-your-project-api-key). Dispatching MCP requests without an `rmcp` server? See [Custom dispatchers](#custom-dispatchers).
@@ -141,6 +133,7 @@ let server = McpAnalytics::new(posthog.clone(), options).instrument(NotesServer)
 | `identify(callback)` | – | `Fn(&RequestInfo) -> Option<Identity>`. Maps a request to a person and groups. See [Identify the caller](#identify-the-caller). |
 | `event_options(callback)` | – | `Fn(&RequestInfo) -> Option<serde_json::Map<String, Value>>`. Sets [event options](#event-options) on each request's events. |
 | `missing_capability_tool(name)` | off | Adds the [`get_more_tools` virtual tool](/docs/mcp-analytics/missing-capability) under this name. A blank name uses `get_more_tools`. |
+| `server_build(text)` | – | Sends the exact build your server runs as `$mcp_server_build` on every event. Needs `posthog` 1.3.0 or later. |
 | `exception_autocapture(bool)` | `true` | Sends a `$exception` event for each failed tool call. |
 | `capture_parameters(bool)` | `true` | Captures the tool arguments as `$mcp_parameters`. |
 | `capture_responses(bool)` | `true` | Captures the tool result as `$mcp_response`. A failed call's error text is captured either way. |
@@ -280,5 +273,6 @@ The manual API never answers `get_more_tools`. Only `instrument` does.
 The Rust SDK doesn't yet have:
 
 - Resource and prompt events
+- Argument names (`$mcp_input_keys`)
 - Task handling
 - `$identify` or a custom-event handle. Call `capture` on your `posthog` client instead

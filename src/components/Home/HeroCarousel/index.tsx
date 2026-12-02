@@ -10,10 +10,12 @@ const SLIDE_DURATION = 5000
 export default function HeroCarousel({
     tabs = productUsageTabs,
     staticHeight = false,
+    fitContent = false,
     className,
 }: {
     tabs?: Tab[]
     staticHeight?: boolean
+    fitContent?: boolean
     className?: string
 }) {
     const [activeTab, setActiveTab] = useState(tabs[0].value)
@@ -98,9 +100,11 @@ export default function HeroCarousel({
                     </Tabs.List>
 
                     <div
-                        className={`min-h-[300px] @[820px]:min-h-[400px] p-2 @sm:rounded-b-md @sm:rounded-t-md ${
-                            isFirst ? '@sm:rounded-tl-none' : ''
-                        } ${isLast ? '@sm:rounded-tr-none' : ''} relative ${activeColor} flex @sm:transition-colors`}
+                        className={`${
+                            fitContent ? '' : 'min-h-[300px] @[820px]:min-h-[400px] '
+                        }p-2 @sm:rounded-b-md @sm:rounded-t-md ${isFirst ? '@sm:rounded-tl-none' : ''} ${
+                            isLast ? '@sm:rounded-tr-none' : ''
+                        } relative ${activeColor} flex @sm:transition-colors`}
                     >
                         <div
                             className={`${

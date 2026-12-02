@@ -29,16 +29,16 @@ Every server SDK sends the core events, `$mcp_tool_call` for each tool call and 
 | Tool calls and failures (`$mcp_tool_call`, `$exception`) | Yes | Yes | Yes | Yes | Yes |
 | Tool listings and handshakes | Yes | Yes | No | Yes | Yes |
 | Resource reads | Yes | Yes | No | Yes | No |
-| Unknown-tool calls (`$mcp_unknown_tool`) | No | No | Yes | No | Yes |
+| Unknown-tool calls (`$mcp_unknown_tool`) | Yes | Yes | Yes | Yes | Yes |
 | `input_required` rounds (`$mcp_input_required`) | No | No | Yes | No | Yes |
 | [Agent intent](/docs/mcp-analytics/intent) (`context` argument and fallback callback) | Yes | Yes | Yes | Yes | Yes |
 | [Model capture](/docs/mcp-analytics/events#model-capture) | Yes | Yes | Yes | Yes | Yes |
 | [Conversation IDs](/docs/mcp-analytics/conversation-id) | Yes | Yes | Yes | Yes | Yes |
 | [Identifying users](/docs/mcp-analytics/identifying-users) | Yes | Yes | Yes | Yes | Yes |
 | [Missing capabilities](/docs/mcp-analytics/missing-capability) (`get_more_tools`) | Yes | Yes | Yes | Yes | Yes |
-| Argument names (`$mcp_input_keys`) and server build (`$mcp_server_build`) | Yes | Yes | No | No | No |
+| Argument names (`$mcp_input_keys`) and server build (`$mcp_server_build`) | Yes | Yes | No | No | Server build only |
 | Stateless session token | Yes | Yes | No | Yes | No |
-| Support | Beta | Beta | Beta | Experimental | Experimental |
+| Support | Supported | Supported | Supported | Supported | Supported |
 
 All SDKs remove credentials and binary content from captured payloads. See [Privacy](/docs/mcp-analytics/privacy).
 

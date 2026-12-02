@@ -16,7 +16,7 @@ import {
 } from '@posthog/icons'
 import { HedgehogConstruction } from '@posthog/brand/hoggies'
 import { getTool } from '../../data/tools'
-import { applications, GetStarted, PricingIntro, topFeatures } from './data_pipelines/slides'
+import { applications, GetStarted, PricingIntro, keyFeatures } from './data_pipelines/slides'
 import { dataWarehouse } from './data_warehouse'
 import { realtimeDestinations } from './realtime_destinations'
 import { PRODUCT_COLORS } from 'constants/productColors'
@@ -97,11 +97,11 @@ export const dataPipelines = {
             props: { slides: applications },
         },
         {
-            slug: 'top-features',
-            name: 'Top features',
+            slug: 'key-features',
+            name: 'Key features',
             group: 'divided',
             icon: <IconSparkles className="size-4" />,
-            props: { slides: topFeatures },
+            props: { slides: keyFeatures },
         },
         { slug: 'ask-anything', name: 'AI prompts', group: 'divided', icon: <IconChat className="size-4" /> },
         { slug: 'pairs-with', name: 'Pairs with...', hideFromNav: true, icon: <IconConfetti className="size-4" /> },
