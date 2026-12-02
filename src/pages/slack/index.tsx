@@ -601,10 +601,9 @@ const RepliesSection = () => (
                 </div>
                 <div className="-mb-5 mt-auto pt-6 leading-[0] @xl:-mb-7">
                     <CloudinaryImage
-                        src="https://res.cloudinary.com/dmukukwp6/image/upload/slack_app_ship_a_fix_82a4003b3a.png"
+                        src="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/slack_app_ship_a_fix_82a4003b3a.png"
                         alt="Pull requests that the PostHog bot opened from Slack threads, shown as merged and draft on GitHub"
                         loading="lazy"
-                        width={1600}
                         imgClassName="w-full rounded-t"
                     />
                 </div>
