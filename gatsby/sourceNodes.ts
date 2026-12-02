@@ -12,6 +12,7 @@ import { getLegacyHogRefSdkIds } from './sdkMarkdownReferences'
 import { tools } from '../src/data/tools'
 import dayjs from 'dayjs'
 import { fetchMCPToolDefinitions } from './utils/fetchMCPTools'
+import { fetchScaleData } from './utils/scaleData'
 import { QUESTIONS_TOPIC_SLUG } from '../src/components/Forum/questionTags'
 
 const DEFAULT_CHANGELOG_PLAYLIST_ID = 'PLnOY1RYHjDfxcuWI_L1xwuhoXAsxR59VL'
@@ -396,6 +397,25 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
             })
         } catch (err) {
             console.error('Error fetching the MCP leaderboard endpoints:', err)
+        }
+    }
+
+    const sourceScaleData = async () => {
+        if (!process.env.POSTHOG_APP_API_KEY) return
+        try {
+            const data = await fetchScaleData(process.env.POSTHOG_APP_API_KEY)
+            createNode({
+                id: createNodeId('scale-data'),
+                parent: null,
+                children: [],
+                internal: {
+                    type: 'ScaleData',
+                    contentDigest: createContentDigest(data),
+                },
+                ...data,
+            })
+        } catch (err) {
+            console.error('Error fetching the /scale data:', err)
         }
     }
 
@@ -1661,6 +1681,7 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
         sourcePostCategories(),
         sourceCommunityStats(),
         sourceMCPLeaderboard(),
+        sourceScaleData(),
         sourceAIAdoption(),
         sourceShopifyNodes(),
         sourceSlackEmojis(),

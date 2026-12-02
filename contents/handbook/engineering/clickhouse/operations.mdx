@@ -173,13 +173,6 @@ Make sure to never re-use Zookeeper paths when re-creating replicated table!
 
 The difference often comes down to [how data is stored on disk](/handbook/engineering/clickhouse/data-storage) and its implications.
 
-### Async migrations
-
-At PostHog, we've developed Async Migrations for executing these long-running operations in the background without affecting availability.
-
-You can learn more about Async Migrations in our [blog](/blog/async-migrations), [handbook](/handbook/engineering/databases/async-migrations), and
-[runbook](/docs/runbook/async-migrations).
-
 ### Pausing ingestion
 
 This is frequently a prerequisite of any large-scale schema change as new data may get lost when you are copying data from

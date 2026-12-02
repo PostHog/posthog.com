@@ -9,15 +9,15 @@ availability:
 sourceId: ApifyDataset
 ---
 
-import SourceSetupIntro from "../_snippets/source-setup-intro.mdx"
-import SyncModes from "../_snippets/sync-modes.mdx"
-import TroubleshootingLink from "../_snippets/dw-troubleshooting-link.mdx"
+import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
+import SyncModes from "../\_snippets/sync-modes.mdx"
+import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The Apify Dataset connector syncs the rows of an Apify dataset into PostHog, so you can analyze the output of your Apify Actors and web scrapers alongside your product data.
+The Apify Dataset connector syncs the rows of an Apify dataset into PostHog, so you can analyze the output of your Apify Actors and web scrapers alongside your product data. It also syncs account-level data, including Actor runs, builds, tasks, schedules and their logs, datasets, request queues, key-value stores, and monthly usage.
 
 ## Prerequisites
 
-You need an Apify account with an API token that has read access to the dataset's storage, and the ID of the dataset you want to import.
+You need an Apify account with an API token that has read access to the dataset's storage, and the ID of the dataset you want to import. The same token reads the account-level tables, such as runs, schedules, and key-value stores.
 
 ## Adding a data source
 
@@ -25,14 +25,14 @@ You need an Apify account with an API token that has read access to the dataset'
 
 When linking Apify Dataset, you'll need:
 
-- **API token** – create one in your [Apify account settings](https://console.apify.com/settings/integrations). The token needs read access to the dataset's storage.
+- **API token** – create one in your [Apify account settings](https://console.apify.com/settings/integrations). The token needs read access to the dataset's storage. PostHog uses the same token to sync the account-level tables.
 - **Dataset ID** – find it in the [Apify Console](https://console.apify.com/storage/datasets), or use the `username~dataset-name` shorthand.
 
 ## Sync modes
 
 <SyncModes />
 
-Apify datasets are full refresh only. The whole dataset is re-imported on every sync.
+The `actor_runs` table can sync incrementally on the run start time. All other tables are full refresh only and are re-imported on every sync. The `dataset_items` and `schedule_logs` tables have no primary key, so PostHog replaces their contents on every sync instead of merging rows.
 
 ## Configuration
 
