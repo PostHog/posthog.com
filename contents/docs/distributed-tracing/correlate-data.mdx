@@ -18,8 +18,15 @@ PostHog resolves person and session identity from span and resource attributes. 
 When the default key isn't present, PostHog checks these built-in fallback keys, including dot-prefixed variants like `app.distinct_id`:
 
 ```text
-Person:  distinct.id, distinct_id, distinctId, distinctID, posthogDistinctID, posthog_distinct_id, posthog.distinct.id, posthog.distinct_id
-Session: session.id, session_id, sessionID, $session_id, posthogSessionId, posthogSessionID, posthog_session_id, posthog.session.id, posthog.session_id
+Person:
+  distinct.id, distinct_id, distinctId, distinctID,
+  posthogDistinctID, posthog_distinct_id,
+  posthog.distinct.id, posthog.distinct_id
+
+Session:
+  session.id, session_id, sessionID, $session_id,
+  posthogSessionId, posthogSessionID, posthog_session_id,
+  posthog.session.id, posthog.session_id
 ```
 
 If your browser app uses `posthog-js`, enable [`tracing_headers`](/docs/libraries/js/config#tracing-headers) for your backend hostname so browser requests forward `X-POSTHOG-DISTINCT-ID` and `X-POSTHOG-SESSION-ID` to your server middleware.
