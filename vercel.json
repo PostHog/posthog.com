@@ -7654,6 +7654,41 @@
             "destination": "/product-engineer/what-is-a-product-engineer"
         },
         {
+            "source": "/blog/how-we-turned-clickhouse-into-our-eventmansion:ext(\\.md)?",
+            "destination": "/docs/how-posthog-works:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/blog/clickhouse-announcement:ext(\\.md)?",
+            "destination": "/docs/how-posthog-works:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/blog/clickhouse-materialized-columns:ext(\\.md)?",
+            "destination": "/docs/sql/optimizing-queries:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/blog/secrets-of-posthog-query-performance:ext(\\.md)?",
+            "destination": "/docs/sql/optimizing-queries:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/blog/introducing-housewatch:ext(\\.md)?",
+            "destination": "/blog",
+            "statusCode": 301
+        },
+        {
+            "source": "/blog/posthog-altinity-announce:ext(\\.md)?",
+            "destination": "/blog",
+            "statusCode": 301
+        },
+        {
+            "source": "/blog/why-we-rebuilt-our-data-warehouse:ext(\\.md)?",
+            "destination": "/blog/moving-off-duckdb:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/product-engineer",
             "destination": "/product-engineer/what-is-a-product-engineer"
         },

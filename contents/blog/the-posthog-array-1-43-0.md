@@ -26,20 +26,19 @@ Want to know more about what we're up to? [Subscribe to our new newsletter](http
 
 Nobody likes waiting for results, so we've put a renewed focus into performance recently and shipped a huge number of improvements. Here are just some of the highlights: 
 
-- Added ClickHouse 22.8 support and optimized expensive queries to be up to 30% faster
+- Upgraded our warehouse and optimized expensive queries to be up to 30% faster
 - Updated trends queries to reduce cross-shard traffic significantly and speed up queries
 - Reworked dashboard cache refresh logic so dashboards are more up-to-date
 - Reduced dashboard API response size and deprecated the `items` field
 - Updated dashboard filters to use cached data instead of refreshing immediately
 - We no longer load dashboard data from redis twice and tiles are loaded in visual order
 - Improved query cancellation logic when navigating away from trends or dashboards
-- Improved Celery housekeeping tasks to require less ClickHouse resources 
+- Improved Celery housekeeping tasks to require less warehouse resources 
 - Prevented home dashboards from loading twice 
 - Sped up the property filters modal
 
 > To unlock the full benefits of Celery updates on a self-hosted instance of PostHog, please [run async migration 0008](/docs/runbook/async-migrations).
 
-Last but not least, we now also have a [ClickHouse manual](/handbook/engineering/clickhouse) where we gather information about the database powering PostHog.
 
 ### New: Feature flag variant overrides
 ![flag overrides](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/array/1-43-0-feature-override.gif)
