@@ -88,7 +88,7 @@ import ConfigureSecretAPIKey from "../../integrate/_snippets/configure-secret-ap
 
 ## Step 3: Evaluate your feature flag
 
-To evaluate the feature flag, call the flag evaluation method for your SDK. In server-side APIs, evaluate flags once and read values from the returned snapshot. The only difference is that you must provide any `person properties`, `groups`, or `group properties` used to evaluate the [release conditions](/docs/feature-flags/creating-feature-flags#release-conditions) of the flag. For a flag that uses [device bucketing](/docs/feature-flags/device-bucketing), you must also provide the device ID.
+To evaluate the feature flag, call the flag evaluation method for your SDK. In server-side APIs, evaluate flags once and read values from the returned snapshot. The only difference is that you must provide any `person properties`, `groups`, or `group properties` used to evaluate the [release conditions](/docs/feature-flags/creating-feature-flags#release-conditions) of the flag. For a flag that uses [device bucketing](/docs/feature-flags/device-bucketing), you must also provide the device ID. In the Ruby SDK, pass it as `device_id:` or set the `$device_id` person property. If you pass both, the SDK uses `device_id:`, the same as a server request.
 
 Then, by default, PostHog attempts to evaluate the flag locally using definitions it loads on initialization and at the `poll interval`. If this fails, PostHog then makes a server request to fetch the flag value.
 
