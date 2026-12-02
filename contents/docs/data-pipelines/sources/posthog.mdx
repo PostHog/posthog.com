@@ -197,6 +197,43 @@ Common scopes include `FeatureFlag`, `Insight`, `Dashboard`, `Experiment`, `Coho
 
 > **Note:** Only team-scoped activity logs are visible. Organization-level logs (like membership changes) are not included because they are not associated with a specific team.
 
+### `system.alert_checks`
+
+The `system.alert_checks` table contains the check history of [insight alerts](/docs/alerts). It has one row per check, or one row per breakdown group per check for an alert that checks each breakdown value separately. Use it to find alerts that changed state, for example ones that started firing, without reading each alert one at a time.
+
+| Column                 | Description                                                                                   |
+| ---------------------- | --------------------------------------------------------------------------------------------- |
+| `alert_id`             | ID of the alert the check belongs to. Joins to `system.alerts.id`                             |
+| `group_id`             | ID of the breakdown group the row is for. Null for a row about the whole alert                |
+| `checked_at`           | When the check ran                                                                            |
+| `previous_state`       | State before the check: `not_firing`, `firing`, `errored`, `snoozed`, or `broken`             |
+| `state`                | State after the check, with the same values as `previous_state`                               |
+| `episode_started_at`   | Start of the firing the check concerns. Null for a check that concerns no firing              |
+| `value`                | Value the check compared against the alert's condition                                        |
+| `error_message`        | Why the check failed. Empty for a successful check                                            |
+| `consecutive_failures` | Number of failed checks in a row, up to and including this one                                |
+| `muted_notification`   | Notification that a snooze or cooldown held back on this check. Empty when none was held back |
+| `query_duration_ms`    | How long the insight query took, in milliseconds                                              |
+
+Some things to know when you query this table:
+
+- Checks are kept for 90 days. Always filter `checked_at` with a fixed time range in the top-level `WHERE`, like `checked_at > now() - INTERVAL 1 DAY`. Without it, or if the filter is inside an `OR`, the query reads all checks from the last 90 days.
+- A check changed the alert's state when `previous_state != state`. These state values are lowercase and differ from the labels in `system.alerts.state`, for example `Firing`.
+- Some alerts don't have check history in this table yet. Only alerts that PostHog's newer alerts platform evaluates write rows here.
+- You only see checks for alerts whose insight you have access to.
+
+For example, to find alerts that started firing in the last day:
+
+```sql
+SELECT c.alert_id, a.name, c.checked_at, c.value
+FROM system.alert_checks AS c
+INNER JOIN system.alerts AS a ON a.id = c.alert_id
+WHERE c.checked_at > now() - INTERVAL 1 DAY
+  AND c.state = 'firing'
+  AND c.previous_state != 'firing'
+ORDER BY c.checked_at DESC
+```
+
 ### `system.annotations`
 
 The `system.annotations` table contains annotation data from your project. Annotations are timestamped notes used to mark product changes, incidents, or releases on charts.
