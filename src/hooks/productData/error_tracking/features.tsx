@@ -123,7 +123,7 @@ export const features = {
         title: 'MCP',
         headline: 'Debug errors from your editor',
         description:
-            'Triage issues, inspect stack traces, and generate fixes from Claude Code, Codex, Cursor, or any MCP-compatible agent.',
+            'Triage issues, inspect stack traces, and generate fixes from Claude Code, Codex, Grok Build, or any MCP-compatible agent.',
         icon: <IconPlug />,
         color: 'blue',
         features: [

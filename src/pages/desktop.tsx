@@ -2213,7 +2213,7 @@ const FAQ_ITEMS = [
         ),
     },
     {
-        trigger: 'Does it replace Claude Code, Codex, or Cursor?',
+        trigger: 'Does it replace Claude Code, Codex, or Grok Build?',
         content: (
             <div className="space-y-3">
                 <p>
@@ -2222,7 +2222,7 @@ const FAQ_ITEMS = [
                 </p>
                 <p>
                     If you'd rather keep your existing editor, you can still get the product-data layer: the PostHog MCP
-                    server works with Claude Code, Codex, and Cursor.
+                    server works with Claude Code, Codex, and Grok Build.
                 </p>
             </div>
         ),
@@ -2246,7 +2246,7 @@ const FAQ_ITEMS = [
                 </p>
                 <p>
                     If you'd rather keep your existing editor, the PostHog MCP server works with any MCP-compatible
-                    agent, including Claude Code, Codex, and Cursor.
+                    agent, including Claude Code, Codex, and Grok Build.
                 </p>
             </div>
         ),

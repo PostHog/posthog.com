@@ -277,7 +277,7 @@ function buildTools(deps: MutableRefObject<ToolDeps>): WebMCPTool[] {
         {
             name: 'get_mcp_connection_info',
             description:
-                'Explain how to connect an MCP (Model Context Protocol) client, such as Claude Code, Codex, or Cursor, to the hosted PostHog MCP server. Returns the server URL, the authentication method, and the setup command.',
+                'Explain how to connect an MCP (Model Context Protocol) client, such as Claude Code, Codex, or Grok Build, to the hosted PostHog MCP server. Returns the server URL, the authentication method, and the setup command.',
             inputSchema: NO_INPUT_SCHEMA,
             annotations: { readOnlyHint: true },
             execute: async () =>

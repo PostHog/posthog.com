@@ -284,7 +284,7 @@ export const features = {
         title: 'MCP',
         headline: 'Manage flags from your editor',
         description:
-            'Create flags, configure targeting rules, and check rollout status from Claude Code, Codex, Cursor, or any MCP-compatible agent.',
+            'Create flags, configure targeting rules, and check rollout status from Claude Code, Codex, Grok Build, or any MCP-compatible agent.',
         icon: <IconPlug />,
         color: 'blue',
         features: [

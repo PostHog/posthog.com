@@ -48,7 +48,7 @@ Logs show the actual runtime state, including the environment variables that are
 
 ### AI coding agents need logs to help you
 
-Tools like Claude Code, Codex, and Cursor can connect to your logs via [MCP (Model Context Protocol)](/docs/model-context-protocol). This changes the debugging workflow entirely.
+Tools like Claude Code, Codex, and Grok Build can connect to your logs via [MCP (Model Context Protocol)](/docs/model-context-protocol). This changes the debugging workflow entirely.
 
 Instead of manually searching a log dashboard, you describe the bug to your AI agent. The agent queries your logs, finds the relevant entries, correlates them with the error, and suggests a fix, all without you leaving your editor. But this only works if you have structured, centralized logs for the agent to query.
 
@@ -74,7 +74,7 @@ Our [best practices guide](/docs/logs/best-practices) covers this in depth, incl
 
 **Connected to your product data** - Your logs live alongside [Product Analytics](/docs/product-analytics), [Session Replay](/docs/session-replay), [Error Tracking](/docs/error-tracking), and [Feature Flags](/docs/feature-flags) in one tool. Go from a log line to the user's session replay to the flag variant they're on, without switching tabs.
 
-**AI-powered debugging via MCP** - PostHog's [MCP server](/docs/logs/debugging-with-mcp) connects your logs directly to AI coding agents in Claude Code, Codex, Cursor, and other MCP clients. Instead of context-switching to a dashboard, ask your agent "show me all error logs from the payments service in the last hour" and get results in seconds. The agent can search, filter, discover available log attributes, and correlate logs with traces, all through natural language.
+**AI-powered debugging via MCP** - PostHog's [MCP server](/docs/logs/debugging-with-mcp) connects your logs directly to AI coding agents in Claude Code, Codex, Grok Build, and other MCP clients. Instead of context-switching to a dashboard, ask your agent "show me all error logs from the payments service in the last hour" and get results in seconds. The agent can search, filter, discover available log attributes, and correlate logs with traces, all through natural language.
 
 **Cost-effective** - A generous free tier every month, simple per-GB pricing after that. No per-seat fees, no indexing charges, and custom retention billed per GB-month. See [pricing](/docs/logs/pricing) for details.
 

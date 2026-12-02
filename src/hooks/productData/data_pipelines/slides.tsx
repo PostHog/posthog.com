@@ -68,8 +68,8 @@ export const applications: CarouselSlide[] = [
         description: (
             <>
                 <p>
-                    Create, update, test-invoke, and debug pipeline functions from Claude Code, Codex, Cursor, or any
-                    MCP-compatible agent.
+                    Create, update, test-invoke, and debug pipeline functions from Claude Code, Codex, Grok Build, or
+                    any MCP-compatible agent.
                 </p>
                 <div className="@container">
                     <LabeledList

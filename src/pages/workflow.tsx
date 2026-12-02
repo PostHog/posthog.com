@@ -7,7 +7,7 @@ export default function Workflow(): JSX.Element {
         <>
             <SEO
                 title="Works with your agents"
-                description="PostHog fits into your AI workflow. Use the PostHog MCP from Claude Code, Codex, or Cursor to instrument tracking, wrap features in flags, build dashboards, and ask questions about your data – without leaving your editor."
+                description="PostHog fits into your AI workflow. Use the PostHog MCP from Claude Code, Codex, or Grok Build to instrument tracking, wrap features in flags, build dashboards, and ask questions about your data – without leaving your editor."
                 image="/images/og/default.png"
             />
             <WhyPostHogViewer>
@@ -31,9 +31,9 @@ export default function Workflow(): JSX.Element {
 
                 <h2>If you like your workflow, you can keep it</h2>
                 <p>
-                    Using Claude Code, Codex, or Cursor? Add the <a href="/mcp">PostHog MCP</a> to utilize nearly all of
-                    PostHog's suite of analysis and data tools. Our tools are designed to work together – but if you'd
-                    rather start with only one or two products, you can do that too.
+                    Using Claude Code, Codex, or Grok Build? Add the <a href="/mcp">PostHog MCP</a> to utilize nearly
+                    all of PostHog's suite of analysis and data tools. Our tools are designed to work together – but if
+                    you'd rather start with only one or two products, you can do that too.
                 </p>
                 <p>Try prompting your AI coding editor with…</p>
                 <ul>

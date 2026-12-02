@@ -257,7 +257,7 @@ export const features = {
         title: 'MCP',
         headline: 'Query traffic from your editor',
         description:
-            'Check traffic, investigate anomalies, and build traffic dashboards from Claude Code, Codex, Cursor, or any MCP-compatible agent.',
+            'Check traffic, investigate anomalies, and build traffic dashboards from Claude Code, Codex, Grok Build, or any MCP-compatible agent.',
         icon: <IconPlug />,
         color: 'green',
         features: [

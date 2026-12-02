@@ -54,7 +54,7 @@ PostHog ingests and stores your analytics, errors, replays, and business data, s
 - A [semantic layer](/docs/semantic-layer) of approved metric definitions, so every person and agent gets the same number
 - [Actions](/docs/data/actions), [cohorts](/docs/data/cohorts), and [groups](/docs/product-analytics/group-analytics) to combine events and users for analysis
 
-You can work with all of it through four apps: the [web app](/ai), the [Slack app](/slack) (mention @PostHog in any channel), [the MCP](/mcp), which brings PostHog into Claude Code, Codex, Cursor, or whatever agent you already use, and the [CLI](/docs/cli) for your terminal, scripts, and CI.
+You can work with all of it through four apps: the [web app](/ai), the [Slack app](/slack) (mention @PostHog in any channel), [the MCP](/mcp), which brings PostHog into Claude Code, Codex, Grok Build, or whatever agent you already use, and the [CLI](/docs/cli) for your terminal, scripts, and CI.
 
 TL;DR: it's your product's context layer, with everything you and your agents need to act on it.
 
@@ -142,7 +142,7 @@ If you'd rather do it yourself, follow the [install guide](/docs/getting-started
 <details id="how-do-i-install-posthog-with-an-ai-agent">
   <summary>How do I install PostHog with an AI agent?</summary>
 
-There are a few ways to set up PostHog with Claude Code, Codex, Cursor, or another coding agent:
+There are a few ways to set up PostHog with Claude Code, Codex, Grok Build, or another coding agent:
 
 - **Ask your agent to run the wizard.** Tell it to run `npx -y @posthog/wizard@latest` in your project.
 - **Use the MCP.** If your agent is connected to the [PostHog MCP server](/docs/model-context-protocol), ask it to install PostHog in your GitHub repository. The wizard runs in the cloud and opens a pull request for you to review, so you don't need a terminal. To connect the MCP, run `npx @posthog/wizard mcp add`.
@@ -786,7 +786,7 @@ Yes. The [PostHog CLI](/docs/cli) lets you and your coding agents use PostHog fr
 <details id="can-i-share-agent-skills-with-my-team-in-posthog">
   <summary>Can I share agent skills with my team in PostHog?</summary>
 
-Yes. [Skills](/docs/skills) are reusable instructions for AI agents, stored in PostHog. Update a skill once and every agent on your team gets the latest version through the MCP, in Claude Code, Codex, Cursor, or any other MCP-connected agent. Every edit is versioned. You can also install skills from the [community skills store](/docs/skills/community). Every [scout](/docs/self-driving/scouts) is a skill too, so you can read and edit them.
+Yes. [Skills](/docs/skills) are reusable instructions for AI agents, stored in PostHog. Update a skill once and every agent on your team gets the latest version through the MCP, in Claude Code, Codex, Grok Build, or any other MCP-connected agent. Every edit is versioned. You can also install skills from the [community skills store](/docs/skills/community). Every [scout](/docs/self-driving/scouts) is a skill too, so you can read and edit them.
 
 </details>
 
