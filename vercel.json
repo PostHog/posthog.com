@@ -7725,6 +7725,16 @@
             "destination": "/handbook/brand/foundations"
         },
         {
+            "source": "/handbook/engineering/clickhouse:ext(\\.md)?",
+            "destination": "/teams/clickhouse",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/engineering/clickhouse/:path*:ext(\\.md)?",
+            "destination": "/teams/clickhouse",
+            "statusCode": 301
+        },
+        {
             "source": "/login",
             "destination": "https://app.posthog.com/login"
         },
