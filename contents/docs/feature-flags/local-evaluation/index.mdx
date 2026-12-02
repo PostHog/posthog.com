@@ -373,8 +373,8 @@ Local evaluation is not possible for flags that:
 
 If you know a person or group doesn't have a property, pass its key as known absent. Local evaluation then treats the key as unset, even if you also pass a value for it:
 
-- `is_not_set`, `is_not`, `not_icontains`, `not_regex`, and the other negated operators match.
-- Every other operator doesn't match.
+- `is_not_set`, `is_not`, `not_icontains`, `not_starts_with`, `not_ends_with`, and `not_regex` match.
+- Every other operator doesn't match, including `semver_neq`.
 - Operators the SDK can't evaluate locally, and conditions without a value, still fall back to the server.
 
 Listed keys are also sent with any fallback server request. Each list can hold up to 1000 keys, per group type for groups.
