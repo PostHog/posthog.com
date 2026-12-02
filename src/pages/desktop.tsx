@@ -1868,7 +1868,7 @@ const CloudAgentsCallout = () => {
 
                 <OSButton
                     asLink
-                    to="/docs/posthog-desktop/environments"
+                    to="/docs/self-driving"
                     state={{ newWindow: true }}
                     variant="primary"
                     size="md"
@@ -2429,7 +2429,7 @@ const FAQ_ITEMS = [
                 <p>
                     Every organization gets a $20/month free tier to explore. Set a billing limit to control additional
                     use. Simple tasks use very few credits; larger, multi-file work uses more. See the{' '}
-                    <a href="/docs/posthog-desktop/pricing" className="underline">
+                    <a href="/docs/self-driving" className="underline">
                         pricing docs
                     </a>{' '}
                     for the full breakdown.
