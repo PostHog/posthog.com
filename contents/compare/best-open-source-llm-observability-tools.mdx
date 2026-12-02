@@ -73,7 +73,7 @@ Its LLM observability product, [AI observability](/ai-observability), captures d
 - **Product context:** LLM data sits alongside your product and business data, so you can query it with [SQL](/docs/data-warehouse/sql), watch [session replays](/docs/session-replay) of AI interactions, and [A/B test prompts](/tutorials/llm-ab-tests).
 - **[Prompt management](/docs/prompt-management):** Create and version prompts directly in PostHog. Prompts are fetched at runtime via the SDK with caching and fallback support, so you can update them without code deploys. Non-engineers can iterate on prompts from the UI, and every change creates an immutable version you can compare, restore, or link to traces to see which prompt versions drive which outputs.
 - **[Evaluations](/docs/ai-evals):** Score production generations with LLM-as-a-judge, code-based checks, or sentiment analysis, and queue traces for [human review](/docs/ai-observability/trace-reviews). This tracks quality over time – not just whether API calls succeed, but [whether they're actually good](/blog/stop-ai-slop).
-- **Agent access:** The [MCP server](/docs/ai-observability/surfaces/mcp) lets Claude Code, Cursor, or Codex check costs, errors, and traces from your editor, and you can ask the same questions from [Slack](/slack) or the [CLI](/docs/cli).
+- **Agent access:** The [MCP server](/docs/ai-observability/surfaces/mcp) lets Claude Code, Codex, or Grok Build check costs, errors, and traces from your editor, and you can ask the same questions from [Slack](/slack) or the [CLI](/docs/cli).
 
 #### How much does PostHog AI observability cost?
  
@@ -320,7 +320,7 @@ Most tools on this list are free to start, so there's no reason to wait.
 <details>
 <summary>Which open source LLM observability tools have an MCP server?</summary>
 
-PostHog, Langfuse, Opik, and Phoenix all have one, so a coding agent like Claude Code or Cursor can query your traces and costs directly:
+PostHog, Langfuse, Opik, and Phoenix all have one, so a coding agent like Claude Code, Codex, or Grok Build can query your traces and costs directly:
  
 - **PostHog** – The [MCP server](/docs/ai-observability/surfaces/mcp) covers AI observability along with the rest of the platform, so an agent can go from a trace to the session replay or error behind it.
 - **Langfuse** – A native MCP server with read and write tools for prompts, scores, and datasets, plus read access to observations.

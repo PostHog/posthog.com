@@ -33,7 +33,18 @@ You'll be asked for:
 
 <SyncModes />
 
-All Sequenzy tables are full refresh. Each sync replaces the contents of the table.
+These tables support incremental sync. Incremental syncs merge new rows into the table and update rows that changed:
+
+| Table             | Incremental field |
+| ----------------- | ----------------- |
+| `email_sends`     | `createdAt`       |
+| `campaign_events` | `eventTime`       |
+| `sequence_events` | `eventTime`       |
+| `account_events`  | `eventTime`       |
+
+The Sequenzy API keeps only recent data for these tables. It keeps 14 days of email sends, returns up to 90 days of campaign and sequence events, and keeps only the newest 500 events for each account. Use incremental sync to keep the older rows in PostHog after the API removes them. Each `email_sends` sync reads all 14 days again, because a send's status can change after the send is created.
+
+All other Sequenzy tables are full refresh. Each sync replaces the contents of the table.
 
 ## Configuration
 

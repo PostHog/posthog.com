@@ -302,6 +302,39 @@ Our mdx parser does not play nice with certain whitespace. When using the compon
 
 </CalloutBox>
 
+### Content for people or agents
+
+Agents read a page's Markdown export, such as `https://posthog.com/docs/getting-started/install.md`, and people read the page.
+`Audience` says something to only one of them.
+Import it on the page, like `Tab`, because MDX can't reach `Audience.Humans` and `Audience.Agents` through a global component:
+
+```mdx
+import Audience from "components/Docs/Audience"
+
+<Audience>
+
+<Audience.Humans>
+
+Shows on the page, and stays out of the Markdown export.
+
+</Audience.Humans>
+
+<Audience.Agents>
+
+Stays hidden on the page, and is in the Markdown export.
+
+</Audience.Agents>
+
+</Audience>
+```
+
+Use it for a prompt a person copies into their agent, next to the instructions the agent follows.
+Keep the blank lines around each slot, or MDX won't render the Markdown inside it.
+
+A slot also works on its own.
+Components wrap controls that only make sense on the page, such as copy buttons and "Run in PostHog" links, in `Audience.Humans`, so the export leaves them out.
+`Audience.Humans` doesn't change the layout, so a wrapped button stays where it was.
+
 ### Decision tree
 
 Use decision trees to help users choose between 2-6 options:

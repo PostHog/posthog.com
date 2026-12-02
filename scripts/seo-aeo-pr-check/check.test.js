@@ -46,6 +46,14 @@ test('does not flag a move that keeps the same URL', () => {
     assert.equal(analyzeFiles(files, []).length, 0)
 })
 
+test('does not flag a removed page when an added file keeps the same URL', () => {
+    const files = [
+        { filename: 'contents/blog/post.md', status: 'removed', patch: '' },
+        { filename: 'contents/blog/post.mdx', status: 'added', patch: '', headContent: '---\ntitle: Post\n---\n' },
+    ]
+    assert.ok(!analyzeFiles(files, []).some((f) => f.title === 'Page deleted without a redirect'))
+})
+
 test('ignores snippets and ordinary content edits', () => {
     const files = [
         { filename: 'contents/docs/_snippets/install.mdx', status: 'removed', patch: '' },

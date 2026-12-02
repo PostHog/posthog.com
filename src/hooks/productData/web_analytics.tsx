@@ -220,7 +220,7 @@ export const webAnalytics = {
         title: 'MCP',
         headline: 'Query traffic from your editor',
         description:
-            'Check traffic, investigate anomalies, and build traffic dashboards from Cursor, Claude Code, VS Code, or any MCP-compatible agent.',
+            'Check traffic, investigate anomalies, and build traffic dashboards from Claude Code, Codex, Grok Build, VS Code, or any MCP-compatible agent.',
     },
     installation: {
         title: 'Install',
@@ -339,7 +339,7 @@ export const webAnalytics = {
             {
                 name: 'GA4',
                 key: 'ga4',
-                link: '/blog/posthog-vs-ga4',
+                link: '/compare/posthog-vs-ga4',
             },
             {
                 name: 'Matomo',

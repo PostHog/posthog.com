@@ -43,7 +43,7 @@ Before talking to infra, sketch out what your product actually uses.
 
 **Storage:** Where does data live?
 - S3 buckets
-- ClickHouse tables
+- Warehouse tables
 - Redis/caches
 - Postgres
 
@@ -83,15 +83,15 @@ We use a FinOps tool for cost allocation. The infrastructure team sets up alloca
 - Shared infrastructure not proportionally allocated
 - Read-path resources missing (easy to focus only on write path)
 
-### ClickHouse costs (separate process)
+### Warehouse costs (separate process)
 
-If your product queries ClickHouse, you'll need to work with #team-clickhouse to get query cost attribution. This is separate from FinOps tagging.
+If your product queries our warehouse, you'll need to work with #team-clickhouse to get query cost attribution. This is separate from FinOps tagging.
 
-ClickHouse costs are attributed by analyzing `query_log` to see which queries belong to your product. The ClickHouse team can help set up a query or dashboard to track this. Note that query attribution may require code changes to tag queries with a product identifier — this isn't just a dashboard exercise.
+Warehouse costs are attributed by analyzing `query_log` to see which queries belong to your product. The ClickHouse team can help set up a query or dashboard to track this. Note that query attribution may require code changes to tag queries with a product identifier — this isn't just a dashboard exercise.
 
-For some products (like Session Replay), ClickHouse query costs are a small percentage of total – queries are lightweight (list/fetch metadata). For analytics-heavy products, ClickHouse costs will be a much larger share.
+For some products (like Session Replay), warehouse query costs are a small percentage of total – queries are lightweight (list/fetch metadata). For analytics-heavy products, warehouse costs will be a much larger share.
 
-We run ClickHouse in multiple regions (e.g., US and EU), make sure you account for costs in each.
+We run our warehouse in multiple regions (e.g., US and EU), make sure you account for costs in each.
 
 ### 4. Interpret the tags
 
@@ -213,7 +213,7 @@ See the <PrivateLink url="https://github.com/PostHog/requests-for-comments-inter
 ## Contacts
 
 - **Infrastructure / cost tooling:** #support-infrastructure
-- **ClickHouse cost attribution:** #team-clickhouse
+- **Warehouse cost attribution:** #team-clickhouse
 - **Billing data:** Billing team
 
 ## Links

@@ -31,8 +31,10 @@ export const config = {
         '/blog/:path*',
         '/newsletter/:path*',
         '/changelog',
+        '/faq',
         '/mcp',
         '/mcp.md',
+        '/scale',
     ],
 }
 
