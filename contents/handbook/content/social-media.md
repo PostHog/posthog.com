@@ -8,9 +8,9 @@ showTitle: true
 
 ## Where we post
 
-PostHog has a presence on [X](https://x.com/posthog), [LinkedIn](https://www.linkedin.com/company/posthog), [YouTube](https://www.youtube.com/@posthog), [Instagram](https://www.instagram.com/teamposthog), [Threads](https://www.threads.com/@teamposthog), and [Bluesky](https://bsky.app/profile/posthog.com). Day to day, this is managed by <TeamMember name="Liam Graham" photo />. If you need something posted from an official account, want a reply sent from one, or have a question about our presence on a platform, he's your point of contact.
+PostHog has a presence on [X](https://x.com/posthog), [LinkedIn](https://www.linkedin.com/company/posthog), [YouTube](https://www.youtube.com/@posthog), [Instagram](https://www.instagram.com/teamposthog), [TikTok](https://www.tiktok.com/@teamposthog), [Threads](https://www.threads.com/@teamposthog), and [Bluesky](https://bsky.app/profile/posthog.com). Day to day, this is managed by <TeamMember name="Liam Graham" photo />. If you need something posted from an official account, want a reply sent from one, or have a question about our presence on a platform, he's your point of contact.
 
-Our primary platforms are X, LinkedIn, and YouTube. We optimize for them. Content is posted on secondary platforms, but it's not worth the resources needed to tailor content for them.
+Our primary platforms are X, LinkedIn, and YouTube. We optimize for them. Content is posted on secondary platforms, but it's generally not worth the resources needed to tailor content for them.
 
 ## What we post
 
@@ -20,7 +20,7 @@ When creating, evaluating, and putting out each post, we have to always ask the 
 
 If the answer is "yes", we have to go back to the drawing board, either in terms of the content itself or the copy that accompanies it.
 
-The order of effectiveness for assets is video > graphics/photos > text only, and we prioritize what's posted accordingly.
+The order of effectiveness for individual assets is video > graphics/photos > text only, and we prioritize what's posted accordingly.
 
 Unless otherwise stated, we optimize for a mobile viewing experience, as that's where approximately 80% of our impressions on social media come from. That means photos in 4:5, and video in 9:16. It also means we include captions whenever possible, since approximately 80% of people also browse social media on mute.
 
@@ -40,7 +40,7 @@ Because of this, we take a more holistic view at social media performance: we pr
 
 ## How to run social media for PostHog
 
-There are two places to check a few times a day for opportunities to interact and repost: one is via each app's notifications. The other is the `#brand-mentions` Slack channel, where [Octolens](https://octolens.com) pulls in brand mentions from across several platforms. This channel is especially useful as it picks up mentions where we are not explicitly tagged.
+There are three places to check a few times a day for opportunities to interact and repost: one is via each app's notifications. The other two are Slack channels: `#give-it-a-like` and `#reply-guys`, where [Octolens](https://octolens.com) pulls in a curated list of positive and potentially negative brand mentions from across several platforms. These channels, and `#brand-mentions`, are especially useful as they pick up mentions where we are not explicitly tagged.
 
 On weekends at 11am PT, `#weekend-brand-mentions` has a summary of the 10 most relevant mentions we've received in the past 24 hours posted by a friendly bot.
 
@@ -48,7 +48,7 @@ To schedule posts in advance where we can, we use [Typefully](https://typefully.
 
 ### Posting on X
 
-We can think of content we put out on X in two silos: one is articles, and one is everything else.
+We can think of content we put out on X in three silos: one is articles, one is threads, and one is everything else.
 
 X articles have performed very well for us on the platform, unlike on LinkedIn, so any time a blog post or newsletter goes out, we are default yes on whether or not we should cross-post it to X. When sharing X articles:
 
@@ -58,15 +58,30 @@ X articles have performed very well for us on the platform, unlike on LinkedIn, 
 - For the banner image, create a 2000x800 frame in Figma, and adjust your artwork in it. Include an author icon inside the design.
 - Feel free to re-write headlines and any snippets of an article to be more appealing for the platform.
 
+We will often repurpose articles, breaking their main takeaways down into threads. Threads perform best when the opening post does not contain any media (text only) and is ended with a colon. We very clearly lay out what the reader can expect to get from opening the thread and avoid overtly clickbait-y lines and "🧵" emojis.
+
 For "everything else", we follow the guidance above to optimize for mobile. Informative posts with a design or graphic will almost always outperform posts that do not have one. Copy should always be slightly unhinged.
 
 We "like" all posts which are complimentary of PostHog to reinforce that behavior from users. We rarely retweet or quote tweet: only doing so for examples of helpful use cases that users share.
 
-#### Replying to people who complain about a high bill and/or switching to self-hosted PostHog or building their own because of it
+### How we manage negative posts
 
-- We have early detection on these posts in <PrivateLink url="https://posthog.slack.com/archives/C0C9FQY4ZM5">#reply-guys</PrivateLink>. If you're picking one up, react with a check mark and say "I'm the driver" in the thread.
+We have early detection on these posts in <PrivateLink url="https://posthog.slack.com/archives/C0C9FQY4ZM5">#reply-guys</PrivateLink>. If you're picking one up, react with a check mark.
+
+There is no level of clearance needed in order to reply to negative or critical posts. <TeamMember name="Fernando Gomes" photo />, <TeamMember name="Paul D'Ambra" photo />, <TeamMember name="Matt Pua" photo /> and <TeamMember name="Rafael Audibert" photo /> are examples of how to do it right. We ask genuine questions about the user's experience from a place of curiosity. This gives us insight into how people are using the product and shows them that we take feedback seriously.
+
+In cases where a critical post is going viral or coming from a high-profile individual, replying from <TeamMember name="Tim Glaser" photo />'s account is the default, and it can be accessed via [Typefully](https://typefully.com/). Avoid using the PostHog account in these cases.
+
+If a situation looks like it needs attention from the team, put it in `#reply-guys` and tag the [Editorial](/teams/editorial) Team: <TeamMember name="Andy Vandervell" photo />, <TeamMember name="Ian Vanagas" photo />, and <TeamMember name="Liam Graham" photo />. Get guidance from them before choosing to respond.
+
+#### If you see a negative post about pricing 
+
+##### If it looks like a surprise one-off
+Feel free to reply linking them to [side project insurance](/side-project-insurance)
+
+##### If it looks like larger pricing conversation
 - Ask PostHog AI what happened. Try "Here's the post: [link]. Can you find their PostHog account? What drove the bill? Was it more traffic, a change in what they're capturing, or credits running out? Did they have billing limits set? Has anyone emailed them already? Who owns the account, and what could we do to help them spend less? Link me to what you found and tell me if you're guessing." Keep the account details in Slack.
-- Reply with "here are some things we use to reduce spend." Pick the bits that are relevant to their bill.
+- Reply expressing that we are here to help, and offering solutions ot reduce their spend. Pick the bits that are relevant to their bill.
 
 > 97% of people don't pay anything for PostHog and we do an unreasonable number of things to keep it that way:
 >
@@ -79,8 +94,6 @@ We "like" all posts which are complimentary of PostHog to reinforce that behavio
 > - use the [PostHog Wizard](/docs/ai-engineering/ai-wizard) to check you're not wasting money - it can instrument PostHog up front for you, or audit your existing setup
 >
 > please help us help you spend less money on PostHog
-
-**Who does it?** <TeamMember name="Andy Vandervell" photo />, <TeamMember name="Ian Vanagas" photo />, or <TeamMember name="Liam Graham" photo />. [Editorial](/teams/editorial) owns social. If Liam's online alone and needs help with a technical question, ask <TeamMember name="Fernando Gomes" photo />, <TeamMember name="Paul D'Ambra" photo />, <TeamMember name="Matt Pua" photo /> or <TeamMember name="Rafael Audibert" photo />. Default to replying from <TeamMember name="Tim Glaser" photo />'s account, which can be accessed via [Typefully](https://typefully.com/). If it might get spicy, use your own. Avoid using the PostHog account if you can. Everyone else, leave Editorial to it.
 
 ### Posting on LinkedIn
 
