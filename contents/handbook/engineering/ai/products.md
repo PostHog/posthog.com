@@ -57,7 +57,7 @@ PostHog AI is paid platform, with a generous free tier (see [Pricing](/handbook/
 
 PostHog AI is currently in beta as we migrate to the new single-loop architecture. Early results show significant improvements in reliability and capability, but we're still ironing out edge cases before moving to general availability.
 
-The <SmallTeam slug="posthog-ai" /> owns the architecture, performance, and UX/UI. Product teams are responsible for adding their product-specific tools and capabilities, with the PostHog AI team providing reviews and guidance (see [Team Structure](/handbook/engineering/ai/team-structure) for details on collaboration).
+The <SmallTeam slug="self-driving" /> owns the architecture, performance, and UX/UI. Product teams are responsible for adding their product-specific tools and capabilities, with the PostHog AI team providing reviews and guidance (see [Team Structure](/handbook/engineering/ai/team-structure) for details on collaboration).
 
 ## Deep research [Under development]
 
@@ -337,7 +337,7 @@ When PostHog Desktop isn't the right fit (maybe you don't trust AI to ship code 
 
 ### Ownership
 
-The dedicated <SmallTeam slug="surfaces" /> owns the product. The <SmallTeam slug="posthog-ai" /> owns the background sandboxed agents. See [Team Structure](/handbook/engineering/ai/team-structure) for collaboration details.
+The dedicated <SmallTeam slug="surfaces" /> owns the product. The <SmallTeam slug="self-driving" /> owns the background sandboxed agents. See [Team Structure](/handbook/engineering/ai/team-structure) for collaboration details.
 
 ## Wizard: AI-powered onboarding [General availability]
 
