@@ -67,11 +67,13 @@ hog logs in with a device code, the same way you log in to a TV app. You approve
 3. Select your organization and project, and set what hog can do in each product area. The login only works in the project you select.
 4. Click **Approve**. hog sees the approval and finishes the login.
 
-<ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/hog_cli_authorization_1064bc1fdc.png"
-  alt="The page where you approve a hog login, with the code, the organization and project, and the permissions"
-  classes="rounded max-w-sm"
-/>
+<div className="flex justify-center">
+  <ProductScreenshot
+    imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/hog_cli_authorization_1064bc1fdc.png"
+    alt="The page where you approve a hog login, with the code, the organization and project, and the permissions"
+    classes="rounded max-w-sm"
+  />
+</div>
 
 hog stores a short-lived token for that project in your system keychain, and renews it automatically. It also writes the host and project to `posthog.json` in the current folder.
 
