@@ -260,7 +260,7 @@ const InsightCard = ({ block }: { block: Extract<SlackBlock, { type: 'insight' }
     const top = Math.ceil(Math.max(...block.series.flatMap(({ values }) => values)) / 20) * 20
     const y = (value: number) => 2 + (1 - value / top) * 96
     return (
-        <div className={`max-w-md rounded-lg border ${BORDER} ${SURFACE} p-1.5`}>
+        <div className={`max-w-md rounded-md border ${BORDER} ${SURFACE} p-1.5`}>
             <div className="rounded border border-[#DDDDDD] bg-white text-[#1D1C1D]">
                 <div className="border-b border-[#DDDDDD] px-3 py-2">
                     <p
@@ -357,7 +357,7 @@ const Block = ({ block, elapsed }: { block: SlackBlock; elapsed: number }) => {
         case 'plan': {
             const done = block.steps.filter(({ doneAt }) => elapsed >= doneAt).length
             return (
-                <motion.div {...LINE_ENTER} className={cn(CARD, SCENE_TEXT[12], 'px-3 py-2')}>
+                <motion.div {...LINE_ENTER} className={cn(CARD, 'px-3 py-2')}>
                     <p className="m-0 mb-1 font-bold">
                         Plan · {done} of {block.steps.length}
                     </p>
@@ -380,7 +380,7 @@ const Block = ({ block, elapsed }: { block: SlackBlock; elapsed: number }) => {
         }
         case 'insight':
             return (
-                <motion.div {...LINE_ENTER} className={cn('flex flex-col gap-2', SCENE_TEXT[12])}>
+                <motion.div {...LINE_ENTER} className="flex flex-col gap-2">
                     <InsightCard block={block} />
                     {block.subscription && (
                         <>
@@ -403,7 +403,7 @@ const Block = ({ block, elapsed }: { block: SlackBlock; elapsed: number }) => {
             return (
                 <motion.div
                     {...LINE_ENTER}
-                    className={cn(CARD, SCENE_TEXT[12], 'flex w-fit max-w-full items-center gap-2.5 px-3 py-2')}
+                    className={cn(CARD, 'flex w-fit max-w-full items-center gap-2.5 px-3 py-2')}
                 >
                     <span
                         className={cn(
@@ -437,7 +437,7 @@ const Block = ({ block, elapsed }: { block: SlackBlock; elapsed: number }) => {
             )
         case 'report':
             return (
-                <motion.div {...LINE_ENTER} className={cn('flex gap-2.5', SCENE_TEXT[12])}>
+                <motion.div {...LINE_ENTER} className="flex gap-2.5">
                     <span className={cn('w-1 shrink-0 rounded-full', REPORT_KINDS[block.kind].bar)} />
                     <div className="min-w-0 flex-1">
                         <p className={cn('m-0', MUTED)}>
@@ -546,7 +546,7 @@ const Message = ({ message, elapsed }: { message: SlackMessage; elapsed: number 
                     <Rich text={message.text} />
                 </p>
                 {message.attachment && (
-                    <span className={cn(CARD, SCENE_TEXT[12], 'flex w-fit items-center gap-2 px-3 py-2')}>
+                    <span className={cn(CARD, 'flex w-fit items-center gap-2 px-3 py-2')}>
                         <IconDocument className={cn(SCENE_SIZE[14], MUTED)} />
                         {message.attachment}
                     </span>
@@ -566,7 +566,7 @@ const Message = ({ message, elapsed }: { message: SlackMessage; elapsed: number 
                 <Block key={index} block={block} elapsed={elapsed} />
             ))}
             {message.replies && elapsed >= message.replies.at && (
-                <motion.div {...LINE_ENTER} className={SCENE_TEXT[12]}>
+                <motion.div {...LINE_ENTER}>
                     <Buttons labels={message.replies.labels} />
                 </motion.div>
             )}
@@ -774,7 +774,7 @@ const ChannelPane = ({ scene, elapsed, replies }: { scene: SlackScene; elapsed: 
             <div aria-hidden className={cn('shrink-0 border-b px-4 pt-2.5', BORDER)}>
                 <p className="m-0 flex items-baseline gap-2">
                     <strong className={cn(SCENE_TEXT[14], 'font-extrabold')}># {scene.channel}</strong>
-                    <span className={cn(SCENE_TEXT[11], 'ml-auto', MUTED)}>{scene.label ?? SAMPLE_LABEL}</span>
+                    <span className={cn(SCENE_TEXT[10], 'ml-auto', MUTED)}>{scene.label ?? SAMPLE_LABEL}</span>
                 </p>
                 <p className={cn('m-0 mt-2 flex gap-4', SCENE_TEXT[10.5])}>
                     <span className="border-b-2 border-[#1D1C1D] pb-2 font-bold dark:border-[#D1D2D3]">Messages</span>
@@ -813,7 +813,7 @@ const ThreadHeader = ({ scene, closable }: { scene: SlackScene; closable?: boole
     <p aria-hidden className={cn('m-0 flex shrink-0 items-baseline gap-2 border-b px-4 py-2.5', BORDER)}>
         <strong className={cn(SCENE_TEXT[14], 'font-extrabold')}>Thread</strong>
         <span className={cn(SCENE_TEXT[10.5], MUTED)}># {scene.channel}</span>
-        <span className={cn(SCENE_TEXT[11], 'ml-auto', closable && '@3xl:hidden', MUTED)}>
+        <span className={cn(SCENE_TEXT[10], 'ml-auto', closable && '@3xl:hidden', MUTED)}>
             {scene.label ?? SAMPLE_LABEL}
         </span>
         {closable && <IconX className={cn(SCENE_SIZE[14], 'hidden self-center @3xl:ml-auto @3xl:block', MUTED)} />}
@@ -867,7 +867,7 @@ export default function SlackWindow({
         <StreamContext.Provider value={msPerChar}>
             <div
                 ref={ref}
-                className={cn('@container not-prose', variant === 'thread' && 'h-full')}
+                className={cn('not-prose', variant === 'thread' ? 'h-full' : '@container')}
                 role="group"
                 aria-label="PostHog Slack app thread"
             >
@@ -875,7 +875,7 @@ export default function SlackWindow({
                 {variant === 'thread' ? (
                     <div
                         className={cn(
-                            SCENE_TEXT[12],
+                            SCENE_TEXT[11],
                             'flex h-96 flex-col overflow-hidden rounded-md border leading-[1.46] @2xl/reader-content:h-full',
                             BORDER,
                             PANE
