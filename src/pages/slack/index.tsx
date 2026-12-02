@@ -597,9 +597,7 @@ const repliesCardClassName =
 const RepliesSection = () => (
     <section id="replies" className="my-12">
         <header className="mb-6">
-            <h2 className={h2ClassName}>
-                If you can prompt, you can <Highlight>PostHog</Highlight>
-            </h2>
+            <h2 className={h2ClassName}>If you can prompt, you can use PostHog</h2>
         </header>
         <div className="grid gap-4 @3xl/reader-content:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <div className={repliesCardClassName}>
