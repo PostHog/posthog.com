@@ -7,7 +7,7 @@ showTitle: true
 
 ## Managing billing
 
-> This section explains how PostHog's billing system works. Most billing operations described below are handled exclusively by the <SmallTeam slug="billing" /> and are not self serve. Use Billing admin to [switch an existing platform package](#switch-an-existing-platform-package) at the standard price. Sales should coordinate with the billing team for other billing modifications, pricing changes, or technical billing tasks.
+> This section explains how PostHog's billing system works. Most billing operations described below are handled exclusively by the <SmallTeam slug="billing" /> and are not self serve. Use Billing admin to [switch an existing platform package](#switch-an-existing-platform-package) at the standard price. Sales should coordinate with the <SmallTeam slug="billing">billing team</SmallTeam> for other billing modifications, pricing changes, or technical billing tasks.
 >
 > Upfront invoices and prepurchase credits for signed order forms (new contracts, renewals, and early renewals) are different. The <SmallTeam slug="revops" /> handles them. Ask in <PrivateLink url="https://posthog.slack.com/archives/C0BSAUQENEA">#team-revops</PrivateLink>.
 
@@ -226,7 +226,7 @@ If a customer withholds tax, we treat it as a short payment. The unpaid balance 
 
 ### Stripe Products & Prices
 
-> ⚠️ Product and price modifications are restricted and handled exclusively by the <SmallTeam slug="billing" />. These changes are only made in rare cases and require billing team approval and implementation. Do not attempt to modify products or prices directly - contact the billing team for any pricing-related requests.
+> ⚠️ Product and price modifications are restricted and handled exclusively by the <SmallTeam slug="billing" />. These changes are only made in rare cases and require <SmallTeam slug="billing">billing team</SmallTeam> approval and implementation. Do not attempt to modify products or prices directly - contact the <SmallTeam slug="billing">billing team</SmallTeam> for any pricing-related requests.
 
 Each of our billable Products has an entry in Stripe with each Product having multiple Prices.
 We use a billing config file to determine what is shown in the UI and how billing should behave.
@@ -323,7 +323,7 @@ The flag only changes what a trial lends where the customer set no limit. If the
 
 ### Updating subscriptions
 
-The Billing team uses these Stripe steps for manual changes such as custom pricing. For standard-price package switches, use the [Billing admin steps](#switch-an-existing-platform-package).
+The <SmallTeam slug="billing">Billing team</SmallTeam> uses these Stripe steps for manual changes such as custom pricing. For standard-price package switches, use the [Billing admin steps](#switch-an-existing-platform-package).
 
 ![Stripe subscription update](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/handbook/growth/sales/stripe-update-subscription.png)
 

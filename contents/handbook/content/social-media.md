@@ -72,7 +72,7 @@ There is no level of clearance needed in order to reply to negative or critical 
 
 In cases where a critical post is going viral or coming from a high-profile individual, replying from <TeamMember name="Tim Glaser" photo />'s account is the default, and it can be accessed via [Typefully](https://typefully.com/). Avoid using the PostHog account in these cases.
 
-If a situation looks like it needs attention from the team, put it in `#reply-guys` and tag the [Editorial](/teams/editorial) Team: <TeamMember name="Andy Vandervell" photo />, <TeamMember name="Ian Vanagas" photo />, and <TeamMember name="Liam Graham" photo />. Get guidance from them before choosing to respond.
+If a situation looks like it needs attention from the team, put it in `#reply-guys` and tag the <SmallTeam slug="editorial">Editorial</SmallTeam> Team: <TeamMember name="Andy Vandervell" photo />, <TeamMember name="Ian Vanagas" photo />, and <TeamMember name="Liam Graham" photo />. Get guidance from them before choosing to respond.
 
 #### If you see a negative post about pricing 
 

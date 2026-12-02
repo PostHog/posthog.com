@@ -57,7 +57,7 @@ If the submission is clearly a support or billing request, you don’t need to r
 
 ### Leads from support tickets
 
-If the support team spots a sales opportunity in a support ticket, they post it in #group-cs-sales-support for sales/CS to pick up (see [handling sales leads](/handbook/support/customer-support#handling-sales-leads)). If you pick one up, add it to Salesforce as described in [manual entry](#manual-entry).
+If the <SmallTeam slug="support">support team</SmallTeam> spots a sales opportunity in a support ticket, they post it in #group-cs-sales-support for sales/CS to pick up (see [handling sales leads](/handbook/support/customer-support#handling-sales-leads)). If you pick one up, add it to Salesforce as described in [manual entry](#manual-entry).
 
 ### Forwarding sales opportunities
 
@@ -159,11 +159,11 @@ For support or billing questions submitted via the sales channel, disqualify wit
 
 Billing, finance, and RevOps questions look similar but go to different teams. Route by what the customer is actually asking for:
 
-- **Invoices → revops team** Questions about what an invoice says or what information goes on it — line items, amounts, dates, the entity we bill under, or adding a PO number to an invoice. The <SmallTeam slug="revops" /> owns the invoice itself.
+- **Invoices → <SmallTeam slug="revops">revops team</SmallTeam>** Questions about what an invoice says or what information goes on it — line items, amounts, dates, the entity we bill under, or adding a PO number to an invoice. The <SmallTeam slug="revops" /> owns the invoice itself.
 
-- **Collections → finance team** Anything about getting paid or where an invoice needs to go — requests to upload an invoice to a customer's payment portal (e.g. Zip, Coupa, Ariba), supplier-onboarding or vendor-setup forms, requests for extra documentation or information from us, chasing overdue payments, and failed payment recovery. Finance also decides if we accept a settlement or a partial payment on an overdue or uncollectible balance, when we write off a balance, and how we book a payment that we get after a write-off. Finance reconciles payments that come through platforms other than Stripe, for example AWS Marketplace or Vercel. See [failed/late payments](/handbook/growth/sales/billing#failedlate-payments).
+- **Collections → <SmallTeam slug="finance">finance team</SmallTeam>** Anything about getting paid or where an invoice needs to go — requests to upload an invoice to a customer's payment portal (e.g. Zip, Coupa, Ariba), supplier-onboarding or vendor-setup forms, requests for extra documentation or information from us, chasing overdue payments, and failed payment recovery. Finance also decides if we accept a settlement or a partial payment on an overdue or uncollectible balance, when we write off a balance, and how we book a payment that we get after a write-off. Finance reconciles payments that come through platforms other than Stripe, for example AWS Marketplace or Vercel. See [failed/late payments](/handbook/growth/sales/billing#failedlate-payments).
 
-- **Contracts and credits → RevOps team** Anything about how a prepaid contract turns into credits and invoices — which invoices a credit balance pays, when credits start and expire, how much [rolls over at renewal](/handbook/growth/sales/contract-rules#when-they-will-end-the-contract-term-with-credit-remaining), contract start and end dates, upfront invoices for signed order forms, credit notes, and refunds that need an invoice change. The <SmallTeam slug="revops" /> sets up the subscription after an order form closes, so ask in <PrivateLink url="https://posthog.slack.com/archives/C0BSAUQENEA">#team-revops</PrivateLink>.
+- **Contracts and credits → <SmallTeam slug="revops">RevOps team</SmallTeam>** Anything about how a prepaid contract turns into credits and invoices — which invoices a credit balance pays, when credits start and expire, how much [rolls over at renewal](/handbook/growth/sales/contract-rules#when-they-will-end-the-contract-term-with-credit-remaining), contract start and end dates, upfront invoices for signed order forms, credit notes, and refunds that need an invoice change. The <SmallTeam slug="revops" /> sets up the subscription after an order form closes, so ask in <PrivateLink url="https://posthog.slack.com/archives/C0BSAUQENEA">#team-revops</PrivateLink>.
 
 Tax is owned by finance, who handle tax determination and compliance via Anrok. RevOps only gets involved when a specific tax amount has to appear as an explicit line item on an invoice. For anything about tax rates, treatment, or whether tax applies, ask finance.
 
@@ -341,7 +341,7 @@ The renewal pipeline stages are:
 The "Opportunity Notes" section is to track key actions and next steps to manage an opportunity and avoid missed follow-ups. It has the following fields:
 
 -   Next Steps: Add actions or tasks required to move the opportunity forward. Be clear and concise to ensure anyone reviewing the opportunity understands what needs to happen next.
-  -   For the New Business Sales Team, the Next Step should have three specific elements:  1) a timestamp  -- when was this change made, 2) the owner at the customer for the next step -- who do we expect to take the action? 3) a binary outcome - (what will we/you get) related to the stage, with the next step date reflecting when the outcome is expected.
+  -   For the <SmallTeam slug="sales-cs" />, the Next Step should have three specific elements:  1) a timestamp  -- when was this change made, 2) the owner at the customer for the next step -- who do we expect to take the action? 3) a binary outcome - (what will we/you get) related to the stage, with the next step date reflecting when the outcome is expected.
 -   Next Step Date: Enter the date by which the next step should be completed. This helps in maintaining timelines and keeping follow-ups on track.
 
 > Make sure you accurately track known competitors in the relevant field, as we may trigger a TAE/TAM/CSM overlay to improve our chances of closing the deal.
