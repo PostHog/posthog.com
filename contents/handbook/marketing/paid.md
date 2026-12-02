@@ -39,9 +39,9 @@ We use a 50/50 conversion and awareness split to make sure that we're educating 
 
 We are not moving away from conversion campaigns. Search will remain the backbone of PostHog's ad strategy because we must always be ready to capture high-intent conversions. We're scaling awareness campaigns as they bring the right people to PostHog at an efficient cost without annoying potential users with an onslaught of repeated ads.
 
-<TeamMember name="Brian Young" /> and <a href="https://www.heydigital.co/">Hey Digital</a> build the next month's <PrivateLink url="https://docs.google.com/spreadsheets/d/1ArZG48QUZ81y1RMCJ0PrA50DnAqoIyvo2cWmc4l-cYU">media plan</PrivateLink> one week before that month starts, while Brian is preparing the Growth Review. <TeamMember name="Charles Cook" /> approves the monthly cap at the same time. The media plan is not set in stone, and we update it as reporting comes in.
+The <SmallTeam slug="demand-gen" /> and <a href="https://www.heydigital.co/">Hey Digital</a> build the next month's <PrivateLink url="https://docs.google.com/spreadsheets/d/1ArZG48QUZ81y1RMCJ0PrA50DnAqoIyvo2cWmc4l-cYU">media plan</PrivateLink> one week before that month starts, while <TeamMember name="Cory Slater" /> prepares the Growth Review. <TeamMember name="Charles Cook" /> approves the monthly cap at the same time. The media plan is not set in stone, and we update it as reporting comes in.
 
-We use Engaged Visits and platform delivery metrics for early decisions, then compare those signals with org signups, Healthy Orgs, and revenue as the results mature. Brian uses that data to reallocate budget within the monthly cap. When spend needs to exceed the cap, Brian and Charles work through the increase together, update the media plan, and record the decision in the Growth Review.
+We use Engaged Visits and platform delivery metrics for early decisions, then compare those signals with org signups, Healthy Orgs, and revenue as the results mature. The <SmallTeam slug="demand-gen" /> uses that data to reallocate budget within the monthly cap. When spend needs to exceed the cap, the team and Charles work through the increase together, update the media plan, and record the decision in the Growth Review.
 
 ## How we measure campaigns
 
@@ -121,18 +121,17 @@ We sometimes spin up landing pages for tests. Simplified versions of our docs ou
 
 ## Partners and roles
 
-We work with [Hey Digital](https://www.heydigital.co/) to set up campaigns, lightly modify existing content for ads, help with some web design, and provide a second pair of eyes on pacing and spend. We share a Slack channel for day-to-day communication, and <TeamMember name="Brian Young" /> has a monthly check-in with them.
+We work with [Hey Digital](https://www.heydigital.co/) to set up campaigns, lightly modify existing content for ads, help with some web design, and provide a second pair of eyes on pacing and spend. We share a Slack channel for day-to-day communication, and the <SmallTeam slug="demand-gen" /> has a monthly check-in with them.
 
 We also have monthly calls with partner teams at Google, Reddit, and LinkedIn. Their advice can help diagnose platform performance, but PostHog data decides whether a campaign is working for us.
 
-Within the demand gen team:
+The <SmallTeam slug="demand-gen" /> owns the relationship with Hey Digital, ad platform partner teams, budget, channel strategy, analytics, and reporting. Within the team:
 
-- <TeamMember name="Brian Young" /> owns the relationship with Hey Digital, ad platform partner teams, budget, channel strategy, analytics, and reporting
 - <TeamMember name="Jonah Svihus" /> writes copy and develops creative across platforms, including video scripts
 - <TeamMember name="Charles Cook" /> reviews copy, approves the monthly media plan cap, and joins the monthly Growth Review
 
 ## Growth review
 
-<TeamMember name="Brian Young" /> runs a monthly Growth Review with <TeamMember name="Cory Slater" />, and <TeamMember name="Charles Cook" />. It is shared in <PrivateLink url="https://posthog.slack.com/archives/C0ALU3889A6">#group-marketing-content-brand</PrivateLink> and <PrivateLink url="https://posthog.slack.com/archives/C06LMMS3YP4">#team-blitzscale</PrivateLink>. We use it to reflect on the previous month's performance and plan the next one using leading indicators, while also checking longer-term performance through lagging results. It covers our broader marketing funnel, including organic, paid ads, and influencer spend.
+<TeamMember name="Cory Slater" /> runs a monthly Growth Review with the <SmallTeam slug="demand-gen" /> and <TeamMember name="Charles Cook" />. It is shared in <PrivateLink url="https://posthog.slack.com/archives/C0ALU3889A6">#group-marketing-content-brand</PrivateLink> and <PrivateLink url="https://posthog.slack.com/archives/C06LMMS3YP4">#team-blitzscale</PrivateLink>. We use it to reflect on the previous month's performance and plan the next one using leading indicators, while also checking longer-term performance through lagging results. It covers our broader marketing funnel, including organic, paid ads, and influencer spend.
 
 See the <PrivateLink url="https://docs.google.com/spreadsheets/d/1ne0JMRKb_okluvrDiNV1H6h7EybRjMF2pg8JjrX6ZFU/edit?usp=sharing">Growth Review source sheet</PrivateLink> and <PrivateLink url="https://docs.google.com/document/d/1H20mB0gWrISKZMOBlJ12avlyNC5yGRD3e97BVuABtys/edit?tab=t.p28mbb7wkucv#heading=h.97gmbiax4fyn">monthly commentary</PrivateLink>.
