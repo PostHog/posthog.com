@@ -13,7 +13,7 @@ export HOG_PROJECT_ID=<project_id>
 export POSTHOG_RELEASE_ID=$(hog error-tracking release -o text)
 ```
 
-In GitLab.com and Depot CI, hog can log in with the job's [OIDC token](/docs/api/oidc) instead of a personal API key.
+In GitHub Actions, GitLab.com, and Depot CI, hog can log in with the job's [OIDC token](/docs/api/oidc) instead of a personal API key. Run `hog ci setup --scope error_tracking:write` once in your repository, and leave out `HOG_PERSONAL_API_KEY`. In GitHub Actions, the job also needs the `id-token: write` permission.
 
 The command prints only the release ID. It reads the repository name and commit from Git. To choose your own, add `--release-name` and `--release-version`.
 
