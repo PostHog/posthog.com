@@ -26,7 +26,7 @@ I could see where he was coming from. The traditional FDE model delivers value t
 
 But that's just not true anymore in 2026. FDE teams that still believe headcount is the bottleneck are making at least one of these mistakes:
 
-- **Mistake #1: Starting every FDE engagement from scratch.** When a new project comes in, most FDE teams scope it from zero. And if you give the same project to 10 teams, you'll get 10 different scopes and methods. That means lessons from each engagement never build on each other.
+- **Mistake #1: Starting every FDE engagement from scratch.** When a new project comes in, most FDE teams scope it from zero, so lessons from previous ones never build on each other.
 
 - **Mistake #2: Tribal knowledge and scattered context.** People don't record the details of what actually happened. All of the questions, answers, lessons, and decisions get lost across Google Drive, Notion, Slack, and email. Or worse, it all sits on someone's local machine (or in their head).
 
@@ -38,62 +38,62 @@ Both of these are completely solvable when you work at an AI-native company. Her
 
 Every FDE engagement produces something the next one can start from, like a recurring question, a proven design pattern, or a failed process.
 
-Instead of losing those every time, our founding FDE [Joshua](/community/profiles/32997) came up with the idea of an FDE brain based on Andrej Karpathy's [LLM Wiki design](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). It turns raw documents into structured Markdown to capture work that [compounds across customers](/handbook/forward-deployed-engineering/how-we-work#compounding-work).
+To stop losing them, our founding FDE [Joshua](/community/profiles/32997) came up with an FDE brain based on Andrej Karpathy's [LLM Wiki design](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). It turns raw documents into structured Markdown to capture work that [compounds across customers](/handbook/forward-deployed-engineering/how-we-work#compounding-work).
 
-The keyword here is "compounding." Each piece of information grows over time in five steps, like a ladder, which creates a snowball effect in the long run:
+The keyword here is "compounding." Each piece of information climbs a five-step ladder and snowballs over time:
 
 ![The compounding ladder](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/compounding_ladder_42349d4523.png)
 
 1. Knowledge usually starts as a customer **question**, such as "Why does a logged-in user on our iOS app see the wrong [feature flag](/feature-flags) until they restart?" The first FDE who encounters that question has to dig through the customer's app code, the SDK's flag loading, and the [identify flow](/docs/product-analytics/identify).
 
-2. Once we find the answer, we generalize it into a **reference** for similar questions. In this case, we learned that the customer's app was reading the flag once at startup before the SDK had loaded flags for the logged-in user, and kept the stale value.
+2. Once we find the answer, we generalize it into a **reference** for similar questions. Here, the customer's app read the flag once at startup before the SDK had loaded flags for the logged-in user, and kept the stale value.
 
-3. Over time, as that reference answer gets used in the wild, we spot learnings such as "Never read a flag before the SDK has loaded it for the identified user" and store them as **lessons**.
+3. As that reference gets reused, we spot learnings like "Never read a flag before the SDK has loaded it for the identified user" and store them as **lessons**.
 
-4. Eventually, lessons cluster into groups and become a written **standard or playbook** for the team. For example, we turned our method for evaluating flags on the server at login into a playbook.
+4. Eventually, related lessons become a written **standard or playbook** for the team. For example, we turned our method for evaluating flags on the server at login into a playbook.
 
-5. After running the same playbook enough times across multiple engagements, we have enough experience to turn it into an agent **skill**. We also sync curated FDE skills from the brain into the PostHog [skills store](/docs/skills) so that Customer Success and Technical Account Managers can use the same tooling with their own customers.
+5. Once we've run a playbook across enough engagements, we turn it into an agent **skill**. We also sync curated FDE skills from the brain into the PostHog [skills store](/docs/skills) so that Customer Success and Technical Account Managers can use the same tooling with their own customers.
 
 ![FDE audit skills in the PostHog skills store](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/skill_store_fde_audit_skills_c720f6984d.png)
 
 The idea is for each engagement to start further up the ladder than the last. For example, in October, a customer asked us to audit their PostHog data. We didn't have anything for this in the FDE brain yet, so we built it from scratch and turned it into an agent skill.
 
-A month later, a second customer asked for a similar audit. I ran the same skill against their 12 projects and got a full plan back in one run. The run also caught five minor edge cases the original skill missed, and we updated the skill in the FDE brain for future engagements.
+A month later, a second customer asked for a similar audit. I ran the same skill against their 12 projects and got a full plan back in one go. It also caught five minor edge cases the original skill missed, and we updated the skill in the FDE brain for future engagements.
 
 ## Turning project learnings into product value
 
-In the old view, an FDE team's value was typically tied to individual customer projects. Our vision for FDE is to bring customer learnings and feedback back into PostHog as product intelligence to benefit _every_ PostHog customer, and the FDE brain makes this connection tangible and traceable.
+In the old view, an FDE team's value was typically tied to individual customer projects. We want customer learnings to flow back into PostHog as product improvements that benefit _every_ customer. The FDE brain makes that traceable.
 
 Several FDE engagements have turned into product changes, including new features, bug fixes, docs, and feedback to other teams:
 
 - **[Feature flag creation intents](https://github.com/PostHog/posthog/pull/49586):** Users declare how they plan to evaluate a flag, such as [local evaluation](/docs/feature-flags/local-evaluation) or preventing flicker. The form then warns them about settings that would silently break it.
-- **[iOS SDK flag reload race fix](https://github.com/PostHog/posthog-ios/pull/501):** Calling `identify()` right after `init` could leave users with flags for the anonymous user instead of the identified one. We fixed it in the SDK.
+- **[iOS SDK flag reload race fix](https://github.com/PostHog/posthog-ios/pull/501):** Calling `identify()` right after `init` could leave users with flags for the anonymous user instead of the identified one.
 - **[Wizard audit subcommands](/docs/ai-engineering/ai-wizard#audit-subcommands):** Once a skill is hardened in production, we ship it in the PostHog Wizard. The audit subcommands let any customer run an automated health check on their PostHog setup.
 - **[Bot detection fix for server and mobile events](https://github.com/PostHog/posthog/pull/119634):** We stopped counting a missing user agent string as a bot on server and mobile SDK events. Our Papercuts Candidate [Scout](/blog/what-is-a-scout) found this one.
 
-Turning FDE brain knowledge into product changes also works great as a stress test. It's helped us expose real integration problems or product gaps – if we can't capture and solve the problem in a way that's reusable and extensible for others, then the job isn't done yet.
+Turning FDE brain knowledge into product changes is also a good stress test – if we can't solve a problem in a way others can reuse, the job isn't done.
 
 ## Lessons learned building our FDE brain
 
-The FDE brain itself is simple since it's just a Git repo of Markdown files. Instead of walking you through how it works, here are some lessons we'd share with any FDE team trying to build their own.
+The FDE brain itself is simple since it's just a Git repo of Markdown files. Instead of a walkthrough, here's what we'd tell any FDE team building their own.
 
 ### 1. Let people work anywhere
 
-Everyone works in different ways and on different surfaces. I prefer to work in a personal vault in Zed, but others like VS Code. All of our engagement context gets discussed in Slack, and customer meetings get transcribed in Granola.
+Everyone works differently. I use a personal vault in Zed, others use VS Code. Engagement discussions happen in Slack, and Granola transcribes customer meetings.
 
-Instead of forcing everyone onto the same tools, we let work happen anywhere, but it all passes through one narrow entry point on its way into the brain:
+So we let work happen anywhere, but it all passes through one narrow entry point on its way into the brain:
 
 ![The hourglass model](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/fde_brain_design_1addd0df3b.png)
 
-The same goes for reading from it. Early on, we learned to make the brain surface-agnostic on both ends. You can query it from a local Git copy, API routes, or a local or remote MCP server. Even the [PostHog Slack app](/docs/slack) can read from it.
+Reading works the same way: the brain is surface-agnostic on both ends. You can query it from a local Git copy, API routes, or a local or remote MCP server. Even the [PostHog Slack app](/docs/slack) can read from it.
 
 ![Every surface that can query the FDE brain](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/fde_brain_6d06ae5e06.png)
 
 ### 2. Make it easy to contribute
 
-The FDE brain is only useful if people actually contribute to it, so we made it as easy as possible for anyone to add more knowledge with a couple of skills and automations:
+The FDE brain is only useful if people contribute, so we use a few skills and automations to make adding to it easy:
 
-- When I finish a piece of work, I ask my agent to record it. A skill picks the right record type, fills in the details, and then opens a pull request. The record types have highly structured, predefined schema templates (example below).
+- When I finish a piece of work, I ask my agent to record it. A skill picks the right record type, fills in the details, and opens a pull request. Each record type has a predefined schema (example below).
 
 <details>
 <summary>See the full deliverable schema</summary>
@@ -172,24 +172,24 @@ Every change still goes through a pull request. Automated checks catch obvious p
 
 ### 3. Turn lessons into checks
 
-The brain works best when you turn learnings into checks for future engagements. Humans don't know what they don't know, so instead of expecting someone to remember to read a page or ask the right question, we have the agent run the check (or ask the human) at the right time.
+Humans don't know what they don't know, so instead of expecting someone to remember to read a page or ask the right question, we have the agent run the check (or ask the human) at the right time.
 
-For example, in a previous engagement, we wasted a lot of time before realizing that the customer was on a very old version of our [JavaScript SDK](/docs/libraries/js). Now, our audit skill always checks what SDK version the customer is on before planning any fixes. If certain information isn't readily available, the FDE brain can ask or nudge the FDE directly.
+In one engagement, we wasted a lot of time before realizing the customer was on a very old version of our [JavaScript SDK](/docs/libraries/js). Now our audit skill checks the customer's SDK version before planning any fixes. If information is missing, the brain asks the FDE directly.
 
 ### 4. Don't use AI if you don't have to
 
-A lot of the questions we ask the FDE brain are mundane, like "Where does this engagement stand?" or "What did we ship last month?"
+Many questions we ask the brain are mundane, like "Where does this engagement stand?" or "What did we ship last month?"
 
 For those, we save the question as a view: a fixed query plus a template that renders the same answer every time. An agent can still call a view, but it spends a few tokens on one tool call instead of thousands reading files.
 
-The other benefit is that two FDEs asking the same question get the same answer in the same format. For example, one of those views is a handover report that shows what we built and who approved it, what comes next, and the key people involved in the engagement from the customer company. When one of our FDEs went on PTO, another used that view to easily cover their customers:
+The other benefit is that two FDEs asking the same question get the same answer in the same format. One view is a handover report: what we built, who approved it, what comes next, and the key people on the customer side. It came in handy when Joshua went on PTO:
 
 > "When my colleague Joshua went on PTO, I was able to take care of his clients easily. I knew exactly what was discussed prior and could ask any open questions on who made what decision previously."
 
 ### 5. Track what's compounding
 
-Once we built out the FDE brain, we wanted a way to tell if it was actually paying off. Our first try was adding an `effort` field to every record and asking people to fill it in whenever they were writing to the brain. Out of 442 files, zero had filled it out. Which makes sense – when you're deep in a customer engagement, something like that is the last thing on your mind.
+Once the brain was up, we wanted to know if it was paying off. Our first try was adding an `effort` field to every record and asking people to fill it in. Out of 442 files, zero had filled it out. Which makes sense – when you're deep in a customer engagement, something like that is the last thing on your mind.
 
-Instead of asking people to log things, we made the FDE brain start logging itself. Every deliverable now has a required `improvements` field that lists any gaps we found in a skill, a standard, or the product itself, or it's left empty if there weren't any.
+So we made the brain log itself. Every deliverable now has a required `improvements` field that lists any gaps found in a skill, a standard, or the product (or stays empty if there were none).
 
-For example, one engagement found that our [semantic layer](/docs/semantic-layer) docs didn't match how the product actually behaved. This led to a [docs fix PR](https://github.com/PostHog/posthog.com/pull/21639), which was merged soon after. 
+For example, one engagement found that our [semantic layer](/docs/semantic-layer) docs didn't match how the product behaved. This led to a [docs fix PR](https://github.com/PostHog/posthog.com/pull/21639), which was merged soon after. 
