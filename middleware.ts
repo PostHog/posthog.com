@@ -36,11 +36,8 @@ export const config = {
         '/mcp.md',
         '/scale',
         '/slack',
-        // Pricing and product pages, and the agent files that state free tiers. See PRICING_PATHS.
+        // Pricing and product pages. See PRICING_PATHS.
         '/pricing',
-        '/pricing.md',
-        '/llms.txt',
-        '/llms-full.txt',
         '/ai',
         '/ai-observability',
         '/desktop',
@@ -86,14 +83,13 @@ const LOG_TYPE = 'docs_request'
 const SUBREQUEST_HEADER = 'x-posthog-middleware-subrequest'
 // The matcher covers more prefixes; only /docs requests and PRICING_PATHS are logged.
 const LOGGED_PATHS = /^\/docs(\/|$)/
-// Logged so that agent fetches of prices and free tiers can be counted. The product paths are the product pages that
-// `generateProductPagesMarkdown` in gatsby/rawMarkdownUtils.ts writes a `.md` sibling for. A page missing here gets
-// no Markdown for agents and no log line, so add new product pages to this list and to the matcher.
+// Pages that state prices and free tiers, logged so that the Markdown served to agents on them can be counted. Fetches
+// of `.md` files and llms.txt need no entry, because the $http_log events from the Vercel log drain record them. The
+// product paths are the product pages that `generateProductPagesMarkdown` in gatsby/rawMarkdownUtils.ts writes a `.md`
+// sibling for. A page missing here gets no Markdown for agents and no log line, so add new product pages to this list
+// and to the matcher.
 export const PRICING_PATHS = new Set([
     '/pricing',
-    '/pricing.md',
-    '/llms.txt',
-    '/llms-full.txt',
     '/ai',
     '/ai-observability',
     '/desktop',
@@ -235,9 +231,7 @@ async function negotiate(request: Request): Promise<NegotiationResult> {
 
     const url = new URL(request.url)
     const pathname = url.pathname.replace(/\/$/, '')
-    // llms.txt is Markdown already, so it has no sibling to fetch either.
-    if (pathname.endsWith('.md') || pathname.endsWith('.txt'))
-        return { response: undefined, negotiation: 'markdown_url' }
+    if (pathname.endsWith('.md')) return { response: undefined, negotiation: 'markdown_url' }
     if ((!acceptsMarkdown && !isAgentFetch) || !pathname) return { response: undefined, negotiation: 'not_requested' }
     const reason = acceptsMarkdown ? 'accept' : 'agent_fetcher'
 

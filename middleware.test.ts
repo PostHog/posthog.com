@@ -298,7 +298,6 @@ test('logs why no Markdown was served, and requests for a Markdown URL', async (
     await middleware(new Request(page, { headers: { 'user-agent': 'ChatGPT-User/1.0' } }))
     await middleware(new Request(page, { headers: { accept: 'text/markdown' } }))
     await middleware(new Request(`${page}.md`, { headers: { 'user-agent': 'curl/8.0' } }))
-    await middleware(new Request('https://posthog.com/llms.txt', { headers: { 'user-agent': 'ChatGPT-User/1.0' } }))
     await middleware(new Request(page, { method: 'POST', headers: mcpClientHeaders, body: '{}' }))
 
     assert.deepEqual(
@@ -307,7 +306,6 @@ test('logs why no Markdown was served, and requests for a Markdown URL', async (
             ['html', 'not_requested', undefined],
             ['html', 'no_sibling', 'agent_fetcher'],
             ['html', 'no_sibling', 'accept'],
-            ['markdown', 'markdown_url', undefined],
             ['markdown', 'markdown_url', undefined],
             ['mcp_error', 'mcp_client', undefined],
         ]
