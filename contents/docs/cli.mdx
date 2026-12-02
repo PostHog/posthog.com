@@ -97,7 +97,13 @@ For EU Cloud, pass `--region eu`. For self-hosted PostHog, pass `--host <url>`.
 
 ### In CI/CD
 
-In GitHub Actions, GitLab.com, and Depot CI, hog logs in with the job's [OIDC token](/docs/api/oidc), so you don't store a key in CI. Run `hog ci setup` once in the repository, and an organization admin approves it in PostHog.
+In GitHub Actions, GitLab.com, and Depot CI, hog logs in with the job's [OIDC token](/docs/api/oidc), so you don't store a key in CI. Run `hog ci setup` once in the repository, with the scopes that the job's commands need. An organization admin then approves it in PostHog.
+
+```bash
+hog ci setup --scope error_tracking:write
+```
+
+To give several scopes, separate them with commas, as in `--scope error_tracking:write,query:read`. `hog commands -o json` lists the scopes that each command needs.
 
 In other CI providers, and in headless environments, set environment variables instead:
 
