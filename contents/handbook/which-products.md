@@ -14,7 +14,9 @@ However, many of the things that we think of as "products" would be thought of a
 - Product: Does a job a customer would adopt PostHog for even with no other PostHog product turned on. It usually has its own users, its own usage-based meter, and competitors that sell only that thing.
 - Feature: Helps one specific product do its job better and has little or no use without that product. If it's priced separately, the price is an add-on to that product.
 
-If the thing you are thinking of is a feature, then it's likely cool to build. If you're considering a truly new product, then you'll have to make a strong argument, and should consider how you can add quality, scalability, and depth to our existing products.
+If the thing you are thinking of is a feature, then it's likely cool to build. If something is a requirement for most customers to consider using our tooling for a certain area then it's most likely a feature, and it probably makes sense to build in that area. 
+
+If you're considering a truly new product, then you'll have to make a strong argument, and should consider how you can add quality, scalability, and depth to our existing products.
 
 ## How we pick new products
 
