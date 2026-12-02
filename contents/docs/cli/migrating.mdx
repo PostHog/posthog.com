@@ -139,17 +139,21 @@ Yarn 2 and later have no global installs, and Yarn 1 has no `dlx`, so use npm fo
 When the project ran posthog-cli through `@posthog/cli` in `package.json`, remove `@posthog/cli` and add `hog` with that package manager, so the lockfile changes with it.
 When it installed posthog-cli globally in CI, install hog the same way, with the same package manager.
 
-A project without Node, or a machine without a project, can use Homebrew or the install script:
+A project without Node, or a machine without a project, can use the install script or Homebrew:
 
 <MultiLanguage>
 
-```bash file=Homebrew
-brew install posthog/tap/hog
+```bash file=macOS/Linux
+curl -fsSL https://posthog.com/install.sh | sh
 ```
 
-```bash file=cURL
-# macOS and Linux
-curl -fsSL https://releases.posthog.com/hog/install.sh | sh
+```bash file=Windows
+# PowerShell. In WSL, use the macOS/Linux command
+irm https://posthog.com/install.ps1 | iex
+```
+
+```bash file=Homebrew
+brew install posthog/tap/hog
 ```
 
 </MultiLanguage>
