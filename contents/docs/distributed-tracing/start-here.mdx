@@ -69,11 +69,11 @@ with tracer.start_as_current_span("checkout") as span:
 
 Once spans are flowing into PostHog, you can:
 
-- **[Search and filter spans](/docs/distributed-tracing/search)** by service, status, duration, and attributes
-- **[Follow a trace end to end](/docs/distributed-tracing/inspect-traces)** as a waterfall or flame graph to see where time goes
-- **[Spot slow and failing operations](/docs/distributed-tracing/operations-and-compare)** and compare latency against a baseline window
-- **[View correlated logs, errors, persons, and sessions](/docs/distributed-tracing/correlate-data)** in the span inspector and trace header
-- **[Check spans, retention, and SQL schema](/docs/distributed-tracing/sql)** or automate queries over [PostHog MCP](/docs/model-context-protocol) and the [Tracing API](/docs/api/tracing)
+- **[Search and filter traces](/docs/distributed-tracing/search)** by service, status, duration, and attributes
+- **[Inspect traces and spans](/docs/distributed-tracing/inspect-traces)** as a waterfall or flame graph to see where time goes
+- **[Operations and comparisons](/docs/distributed-tracing/operations-and-compare)** to rank slow operations and compare against a baseline window
+- **[Correlate across PostHog](/docs/distributed-tracing/correlate-across-posthog)** with Session Replay, [Logs](/docs/logs), Error Tracking, and SQL
+- Check **[Linking to other data](/docs/distributed-tracing/correlate-data)**, **[Data schema](/docs/distributed-tracing/sql)**, and **[Data retention](/docs/distributed-tracing/data-retention)**, or automate queries over [PostHog MCP](/docs/model-context-protocol) and the [Tracing API](/docs/api/tracing)
 
 </QuestLogItem>
 

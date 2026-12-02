@@ -160,7 +160,7 @@ describe('the real docs nav', () => {
         }
 
         const files = walkMdx(tracingRoot)
-        assert.ok(files.length >= 16, `expected Distributed tracing MDX pages, got ${files.length}`)
+        assert.ok(files.length >= 18, `expected Distributed tracing MDX pages, got ${files.length}`)
 
         for (const file of files) {
             const rel = path
@@ -168,7 +168,11 @@ describe('the real docs nav', () => {
                 .replace(/\\/g, '/')
                 .replace(/(\/index)?\.mdx$/, '')
             const url = `/${rel}`
-            assert.equal(sectionFor(url), 'Distributed tracing', `${url} is missing from the Distributed tracing sidebar`)
+            assert.equal(
+                sectionFor(url),
+                'Distributed tracing',
+                `${url} is missing from the Distributed tracing sidebar`
+            )
         }
 
         const urls = collectURLs(docsSections)
@@ -186,6 +190,18 @@ describe('the real docs nav', () => {
             assert.ok(
                 tracingSection.children.some((item) => item.name === sectionName && !item.url),
                 `expected Distributed tracing sidebar section "${sectionName}"`
+            )
+        }
+
+        for (const entryName of [
+            'Linking to other data',
+            'Data schema',
+            'Data retention',
+            'Correlate across PostHog',
+        ]) {
+            assert.ok(
+                tracingSection.children.some((item) => item.name === entryName && item.url),
+                `expected Distributed tracing sidebar entry "${entryName}"`
             )
         }
     })

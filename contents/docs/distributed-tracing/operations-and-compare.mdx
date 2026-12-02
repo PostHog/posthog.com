@@ -1,10 +1,10 @@
 ---
-title: Analyze operations and compare windows
+title: Operations and comparisons
 sidebar: Docs
 showTitle: true
 ---
 
-Aggregate spans by service and operation to rank your slowest or highest-error endpoints, or diff two windows to catch deploy regressions in the web app, PostHog MCP, the REST API, or SQL. Keep span names low-cardinality (`GET /orders/:id` rather than `GET /orders/123`) and put variable IDs in attributes so dynamic paths don't fragment rows.
+Aggregate spans by service and operation to rank your slowest or highest-error operations, or diff two windows to catch deploy regressions in the web app, PostHog MCP, the REST API, or SQL. Keep span names low-cardinality (`GET /orders/:id` rather than `GET /orders/123`) and put variable IDs in attributes so dynamic paths don't fragment rows.
 
 ## PostHog Web
 
@@ -66,24 +66,24 @@ Connect the [PostHog MCP server](/docs/model-context-protocol) with `tracing:rea
 | Tool | What it does |
 | --- | --- |
 | `apm-service-health` | Score service volume, error rate, and latency against a baseline window |
-| `apm-spans-aggregate` | Rank operations by request rate, error rate, and percentiles, with optional baseline comparison (`compare`) |
-| `apm-spans-tree` | Build or diff an aggregated call tree for a specific `serviceName` and `spanName` |
-| `apm-attribute-breakdown` | Break down span counts, errors, and latency by `breakdownKey` and `breakdownType` |
+| `apm-spans-aggregate` | Rank operations by request rate, error rate, and percentiles with optional comparison |
+| `apm-spans-tree` | Build or diff an aggregated call tree for a given service and operation |
+| `apm-attribute-breakdown` | Break down span counts, errors, and latency by span or resource attribute |
 
-Ask your agent questions like "Check service health over the last hour compared to yesterday", "Show the top 10 slowest operations by p95 latency in checkout-api over the last 6 hours", or "Break down errored spans in payments by `k8s.pod.name`".
+Ask your agent questions like "Check service health over the last hour compared to yesterday", "Show the top 10 slowest operations by p95 latency in checkout over the last 6 hours", or "Break down errored spans in payments by `k8s.pod.name`".
 
 ## Tracing API
 
-Run operation rollups and window comparisons over REST with a personal API key scoped to `tracing:read` (full request schemas live in the [Tracing API reference](/docs/api/tracing)):
+Run operation rollups and window comparisons over REST with a personal API key scoped to `tracing:read` under `/api/projects/:id/tracing/spans/` (full request schemas live in the [Tracing API reference](/docs/api/tracing)):
 
 | Endpoint | What it does |
 | --- | --- |
-| `POST /api/projects/:id/tracing/spans/service_health/` | Score service volume, error rate, and latency against a baseline |
-| `POST /api/projects/:id/tracing/spans/aggregate/` | Rank operations by latency percentiles, error rate, and baseline diff |
-| `POST /api/projects/:id/tracing/spans/tree/` | Build or diff an operation call tree |
-| `POST /api/projects/:id/tracing/spans/attribute-breakdown/` | Break down spans, errors, and latency by attribute key |
-| `POST /api/projects/:id/tracing/spans/latency_percentiles/` | Fetch operation latency percentiles across time windows |
-| `POST /api/projects/:id/tracing/spans/error-counts/` | Count errored spans by service or operation |
+| `POST service_health/` | Score service volume, error rate, and latency against a baseline |
+| `POST aggregate/` | Rank operations by latency percentiles, error rate, and baseline diff |
+| `POST tree/` | Build or diff an operation call tree |
+| `POST attribute-breakdown/` | Break down spans, errors, and latency by attribute key |
+| `POST latency_percentiles/` | Fetch operation latency percentiles across time windows |
+| `POST error-counts/` | Count errored spans by service or operation |
 
 ## SQL
 
@@ -91,14 +91,17 @@ Compute p50, p95, p99 latency, and error rate per operation over the last 6 hour
 
 ```sql
 SELECT
-    service_name,
-    name,
-    count() AS spans,
-    countIf(status_code = 2) AS errors,
-    round(100.0 * errors / spans, 2) AS error_rate_pct,
-    round(quantile(0.50)(duration_nano) / 1e6, 1) AS p50_ms,
-    round(quantile(0.95)(duration_nano) / 1e6, 1) AS p95_ms,
-    round(quantile(0.99)(duration_nano) / 1e6, 1) AS p99_ms
+  service_name,
+  name,
+  count() AS spans,
+  countIf(status_code = 2) AS errors,
+  round(100.0 * errors / spans, 2) AS err_pct,
+  round(quantile(0.5)(duration_nano) / 1e6, 1)
+    AS p50_ms,
+  round(quantile(0.95)(duration_nano) / 1e6, 1)
+    AS p95_ms,
+  round(quantile(0.99)(duration_nano) / 1e6, 1)
+    AS p99_ms
 FROM posthog.trace_spans
 WHERE timestamp > now() - INTERVAL 6 HOUR
 GROUP BY service_name, name
@@ -106,10 +109,10 @@ ORDER BY p95_ms DESC
 LIMIT 50
 ```
 
-See [Spans, retention, and SQL schema](/docs/distributed-tracing/sql) for the full `posthog.trace_spans` column table and cluster rules.
+See [Data schema](/docs/distributed-tracing/sql) and [Data retention](/docs/distributed-tracing/data-retention) for the full `posthog.trace_spans` column table and cluster rules.
 
 ## Related
 
 - [Search and filter traces](/docs/distributed-tracing/search)
 - [Inspect traces and spans](/docs/distributed-tracing/inspect-traces)
-- [Spans, retention, and SQL schema](/docs/distributed-tracing/sql)
+- [Data schema](/docs/distributed-tracing/sql)

@@ -18,11 +18,11 @@ Use the segmented toggle above the results table to choose what each row represe
 | --- | --- | --- |
 | **Spans** | Every matching span individually, including child spans | You're filtering on a child attribute like a database query or downstream HTTP call |
 | **Traces** | One row per trace, shown as its root span | You want one row per request without duplicate child rows |
-| **Operations** | Spans aggregated by service and span name | You want to rank endpoints by request rate, error rate, or p95 latency |
+| **Operations** | Spans aggregated by service and span name | You want to rank operations by request rate, error rate, or p95 latency |
 
 **Spans** is the default mode. In **Traces** mode, matching any child span still selects the trace and shows its root row.
 
-Switch to **Spans** mode to inspect matching child rows directly, or see [Analyze operations and compare windows](/docs/distributed-tracing/operations-and-compare) for **Operations** mode.
+Switch to **Spans** mode to inspect matching child rows directly, or see [Operations and comparisons](/docs/distributed-tracing/operations-and-compare) for **Operations** mode.
 
 ### Filter bar
 
@@ -33,7 +33,7 @@ The filter bar combines filters with AND logic and defaults to the last hour in 
 | `trace_id` | Equals, doesn't equal | 32-character hex or base64. Matches every span in that trace |
 | `span_id` | Equals, doesn't equal | 16-character hex or base64. Matches one span |
 | `name` | Equals, contains, prefix/suffix, regex (and negations) | Operation name, such as **POST /checkout** |
-| `duration` | Equals, doesn't equal, greater than, or less than | Milliseconds (enter 1000 for 1 second, not nanoseconds) |
+| `duration` | Equals, doesn't equal, greater than, or less than (including equal) | Milliseconds (enter 1000 for 1 second, not nanoseconds) |
 | `status_code` | Equals, doesn't equal | **OK** (includes OpenTelemetry Unset) or **Error** |
 | `kind` | Equals, doesn't equal | **Server**, **Client**, **Internal**, **Producer**, **Consumer**, or **Unspecified** |
 
@@ -69,16 +69,16 @@ Connect the [PostHog MCP server](/docs/model-context-protocol) with `tracing:rea
 
 | Tool | What it does |
 | --- | --- |
-| `apm-services-list` | List distinct `service.name` values before filtering |
+| `apm-services-list` | List distinct service names before filtering |
 | `apm-attributes-list` | List observed span and resource attribute keys |
 | `apm-attribute-values-list` | List observed values for a single attribute key |
-| `query-apm-spans` | Search traces or spans (`flatSpans: true` for child spans, `is_root_span` for root-only matches) |
+| `query-apm-spans` | Search root spans, traces by child filter, or flat child spans |
 | `apm-spans-count` | Count matching spans and distinct traces |
 | `apm-spans-sparkline` | Fetch span volume over time grouped by service |
 | `apm-spans-duration-histogram` | Fetch duration distribution buckets for matching spans |
 | `apm-spans-latency-heatmap` | Fetch time-by-duration latency heatmap cells |
 
-Ask your agent to list services and attribute keys before filtering so it doesn't guess schema names, for example "Find traces in the last day with a `clickhouse.query` span slower than 1000ms".
+By default, `query-apm-spans` returns one root row per trace when the root span matches. Set `rootSpans: false` to match traces by any child span, or `flatSpans: true` (with `is_root_span` when filtering roots) to return individual matching spans. Ask your agent to list services and attribute keys before filtering so it doesn't guess schema names, for example "Find traces in the last day with a `clickhouse.query` span slower than 1000ms".
 
 <CalloutBox icon="IconInfo" title="Millisecond filters vs nanosecond spans" type="fyi">
 
@@ -88,19 +88,19 @@ Pass `duration` filter values in milliseconds (1,000 for one second) across the 
 
 ## Tracing API
 
-Query spans programmatically using a personal API key with `tracing:read` (full request schemas live in the [Tracing API reference](/docs/api/tracing)):
+Query spans programmatically with a personal API key scoped to `tracing:read` under `/api/projects/:id/tracing/spans/` (full request schemas live in the [Tracing API reference](/docs/api/tracing)):
 
 | Endpoint | What it does |
 | --- | --- |
-| `GET /api/projects/:id/tracing/spans/service-names/` | List distinct service names sending spans |
-| `GET /api/projects/:id/tracing/spans/attributes/` | List observed span and resource attribute keys |
-| `GET /api/projects/:id/tracing/spans/values/` | List observed values for one attribute key |
-| `GET /api/projects/:id/tracing/spans/has_spans/` | Check whether the project has ingested spans |
-| `POST /api/projects/:id/tracing/spans/query/` | Filter traces or flat child spans (`flatSpans: true`, `is_root_span`, string, numeric, and set operators) |
-| `POST /api/projects/:id/tracing/spans/count/` | Count matching spans and distinct traces |
-| `POST /api/projects/:id/tracing/spans/sparkline/` | Fetch span volume series by service |
-| `POST /api/projects/:id/tracing/spans/duration-histogram/` | Fetch duration distribution buckets |
-| `POST /api/projects/:id/tracing/spans/latency-heatmap/` | Fetch latency heatmap cells over time |
+| `GET service-names/` | List distinct service names sending spans |
+| `GET attributes/` | List observed span and resource attribute keys |
+| `GET values/` | List observed values for one attribute key |
+| `GET has_spans/` | Check whether the project has ingested spans |
+| `POST query/` | Filter traces or flat child spans |
+| `POST count/` | Count matching spans and distinct traces |
+| `POST sparkline/` | Fetch span volume series by service |
+| `POST duration-histogram/` | Fetch duration distribution buckets |
+| `POST latency-heatmap/` | Fetch latency heatmap cells over time |
 
 ## SQL
 
@@ -108,23 +108,23 @@ Run custom filters on `posthog.trace_spans` in the [SQL editor](https://app.post
 
 ```sql
 SELECT
-    timestamp,
-    service_name,
-    name,
-    duration_nano / 1000000 AS duration_ms,
-    status_code,
-    lower(hex(tryBase64Decode(trace_id))) AS trace_id_hex,
-    lower(hex(tryBase64Decode(span_id))) AS span_id_hex
+  timestamp,
+  service_name,
+  name,
+  duration_nano / 1e6 AS duration_ms,
+  status_code,
+  lower(hex(tryBase64Decode(trace_id)))
+    AS hex_id
 FROM posthog.trace_spans
 WHERE timestamp > now() - INTERVAL 1 HOUR
 ORDER BY timestamp DESC
 LIMIT 100
 ```
 
-See [Spans, retention, and SQL schema](/docs/distributed-tracing/sql) for all columns, retention limits, and cross-cluster rules.
+See [Data schema](/docs/distributed-tracing/sql) and [Data retention](/docs/distributed-tracing/data-retention) for all columns, retention limits, and cluster rules.
 
 ## Related
 
 - [Inspect traces and spans](/docs/distributed-tracing/inspect-traces)
-- [Analyze operations and compare windows](/docs/distributed-tracing/operations-and-compare)
-- [Spans, retention, and SQL schema](/docs/distributed-tracing/sql)
+- [Operations and comparisons](/docs/distributed-tracing/operations-and-compare)
+- [Data schema](/docs/distributed-tracing/sql)

@@ -4,7 +4,7 @@ sidebar: Docs
 showTitle: true
 ---
 
-Inspect a single trace to see where wall-clock time went, spot N+1 loops, and read correlated queries, logs, and errors in the web app, PostHog MCP, the REST API, or SQL.
+Inspect a single trace to see where wall-clock time went, spot N+1 loops, and read correlated queries, [Logs](/docs/logs), and [Error Tracking](/docs/error-tracking) issues in the web app, PostHog MCP, the REST API, or SQL.
 
 ## PostHog Web
 
@@ -50,13 +50,13 @@ When all loaded spans with an identity resolve to one user or session, the drawe
 | Tab | What it shows |
 | --- | --- |
 | **Attributes** | Span attributes, resource attributes, and OpenTelemetry span events, with inline buttons to filter or add a column |
-| **Query** | Highlighted and wrapped SQL with a copy button when the span carries `db.query.text` or `db.statement` |
+| **Query** | Highlighted and wrapped SQL (without reformatting) with a copy button when the span carries `db.query.text` or `db.statement` |
 | **Logs** | Correlated records from [Logs](/docs/logs) scoped to **Whole trace** or **This span** |
 | **Errors** | Correlated [Error Tracking](/docs/error-tracking) issues across **This span**, **This trace**, and **This session** |
-| **Operations** | Top 5 operations ranked by self time across **Whole trace** or **This span**. Click a row to focus matching spans |
+| **Operations** | Top 5 operations ranked by descending self time (**Operation**, **Spans**, **Self time**, **Share**, with a "Showing 5 of N operations." note). Click a row to focus matching spans |
 | **Raw** | Full span payload as an interactive JSON tree |
 
-Empty tabs hide automatically. Selecting a span without a query attribute switches from **Query** to **Attributes**, then restores **Query** on the next database span. See [Link persons, sessions, logs, and errors](/docs/distributed-tracing/correlate-data) if correlated **Logs** or **Errors** stay empty.
+Empty tabs hide automatically. Selecting a span without a query attribute switches from **Query** to **Attributes**, then restores **Query** on the next span that has one. See [Linking to other data](/docs/distributed-tracing/correlate-data) if correlated **Logs** or **Errors** stay empty.
 
 ## PostHog MCP
 
@@ -75,16 +75,16 @@ When a trace exceeds 2,000 spans, `apm-trace-get` flags truncation in the summar
 | --- | --- |
 | `summary` | Defaults to true. Set to false when a trace is truncated or you need raw spans (2,000 per page) |
 | `offset` | Paginates raw span results in 2,000-span increments |
-| `excludeAttributes` | Skips large fields like `db.query.text` or `db.statement` when fetching raw spans |
+| `excludeAttributes` | Skips large attributes like `db.query.text` (or the older `db.statement`) when fetching raw spans |
 
 ## Tracing API
 
-Fetch a trace summary or paginated spans over REST with a personal API key scoped to `tracing:read` (full schemas live in the [Tracing API reference](/docs/api/tracing)):
+Fetch a trace summary or paginated spans over REST with a personal API key scoped to `tracing:read` under `/api/projects/:id/tracing/spans/` (full schemas live in the [Tracing API reference](/docs/api/tracing)):
 
 | Endpoint | What it does |
 | --- | --- |
-| `POST /api/projects/:id/tracing/spans/trace/:trace_id/` | Return a compact summary (`summary: true`) or paginated spans with `self_time_nano` (`summary: false`, `offset`) |
-| `GET /api/projects/:id/tracing/spans/stored_trace/` | Check whether a trace has arrived in storage |
+| `POST trace/:trace_id/` | Return a compact summary or paginated spans with `self_time_nano` |
+| `GET stored_trace/` | Check whether a trace has arrived in storage |
 
 ## SQL
 
@@ -92,14 +92,14 @@ Fetch every span in one trace from its 32-character hex `trace_id` on `posthog.t
 
 ```sql
 SELECT
-    timestamp,
-    service_name,
-    name,
-    duration_nano / 1e6 AS duration_ms,
-    status_code,
-    attributes['http.response.status_code'] AS http_status
+  timestamp,
+  service_name,
+  name,
+  duration_nano / 1e6 AS duration_ms,
+  status_code,
+  attributes['http.response.status_code'] AS code
 FROM posthog.trace_spans
-WHERE trace_id = base64Encode(unhex('<trace_id_hex>'))
+WHERE trace_id = base64Encode(unhex('<hex_id>'))
   AND timestamp > now() - INTERVAL 1 DAY
 ORDER BY timestamp ASC
 ```
@@ -113,5 +113,5 @@ Pass a lowercase 32-character hex string with no dashes to `base64Encode(unhex('
 ## Related
 
 - [Search and filter traces](/docs/distributed-tracing/search)
-- [Link persons, sessions, logs, and errors](/docs/distributed-tracing/correlate-data)
-- [Analyze operations and compare windows](/docs/distributed-tracing/operations-and-compare)
+- [Correlate across PostHog](/docs/distributed-tracing/correlate-across-posthog)
+- [Operations and comparisons](/docs/distributed-tracing/operations-and-compare)

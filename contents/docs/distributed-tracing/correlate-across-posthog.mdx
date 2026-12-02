@@ -1,0 +1,154 @@
+---
+title: Correlate across PostHog
+sidebar: Docs
+showTitle: true
+---
+
+Follow a slow or failing request from a user's session through backend spans, [Logs](/docs/logs), [Error Tracking](/docs/error-tracking), and [Product Analytics](/docs/product-analytics). Do it in the web app, PostHog MCP, the REST API, or SQL.
+
+See [Linking to other data](/docs/distributed-tracing/correlate-data) for attribute lookup rules and [Link traces to AI Observability](/docs/distributed-tracing/link-ai-observability) to join spans with LLM generations.
+
+## Propagate identity and trace context
+
+Enable [tracing headers](/docs/libraries/js/config#tracing-headers) in `posthog-js` so browser requests send `X-POSTHOG-DISTINCT-ID` and `X-POSTHOG-SESSION-ID` to your server. On the backend, emit log records and exceptions inside an active trace span:
+
+<MultiLanguage>
+
+```javascript file=JavaScript
+await posthog.withContext(
+  { distinctId: userId, sessionId },
+  async () => {
+    await posthog.withSpan(
+      'POST /checkout',
+      async (span) => {
+        try {
+          await chargeCard(cart)
+        } catch (err) {
+          posthog.logger.error('Charge failed')
+          posthog.captureException(err, {
+            distinctId: userId,
+            properties: {
+              $trace_id: span.traceId,
+              $span_id: span.spanId,
+            },
+          })
+          throw err
+        }
+      }
+    )
+  }
+)
+```
+
+```python file=Python
+with new_context():
+  identify_context(user_id)
+  set_context_session(session_id)
+  with posthog.start_span("POST /checkout") as s:
+    try:
+      charge_card(cart)
+    except Exception as err:
+      tp = (s.traceparent() or "").split("-")
+      props = {}
+      if len(tp) >= 3:
+        props = {
+          "$trace_id": tp[1],
+          "$span_id": tp[2],
+        }
+      posthog.capture_exception(
+        err, distinct_id=user_id, properties=props
+      )
+      raise
+```
+
+</MultiLanguage>
+
+OpenTelemetry log bridges and `posthog.logger` attach the active `trace_id` and `span_id` automatically. Exceptions need explicit `$trace_id` and `$span_id` properties (lowercase hex) to match **This span** and **This trace** scopes in Error Tracking.
+
+## PostHog Web
+
+Open any trace in [Tracing](https://app.posthog.com/tracing) to jump between connected signals without copying IDs.
+
+### Persons and Session Replay
+
+Click the person chip in the drawer header to open that person's profile. Click **View recording** to watch the [Session Replay](/docs/session-replay) at the trace timestamp. For custom user or session keys like `app.user_id`, configure **Link to person** and **Link to session** in [**Settings > Environment > Tracing**](https://app.posthog.com/settings/environment-tracing).
+
+### Correlated Logs
+
+Select any span and open the **Logs** tab in the inspector. Switch between **Whole trace** and **This span**, or click **Open in Logs** to open [Logs](/docs/logs) with those filters pinned.
+
+### Correlated Error Tracking
+
+Open the **Errors** tab in the span inspector. Switch across **This span** (within 1 hour), **This trace** (within 1 hour), and **This session** (within 6 hours). Click any issue row to open its stack trace in [Error Tracking](/docs/error-tracking).
+
+## PostHog MCP
+
+Connect the [PostHog MCP server](/docs/model-context-protocol) with `tracing:read`, `logs:read`, `error_tracking:read`, and `query:read` so an agent can investigate across products in one session:
+
+| Tool | What it does |
+| --- | --- |
+| `query-apm-spans` | Find slow or errored traces and extract their trace IDs |
+| `apm-trace-get` | Summarize a trace waterfall, self time, and errors |
+| `query-logs` | Pull log lines matching a trace or span ID |
+| `query-error-tracking-issue-events` | Read exception occurrences carrying `$trace_id` or `$session_id` |
+| `execute-sql` | Run two-step SQL queries across spans and events |
+
+Try prompts like these with your agent:
+
+- "Find the slowest errored checkout trace from the last hour, pull log lines for its trace ID, and check the exception stack trace"
+- "List the top distinct IDs hit by 500 traces in the last 6 hours and query their recent feature flag events"
+
+## Tracing API
+
+Manage correlation keys and fetch spans with identity attributes using a personal API key against `/api/projects/:id/`:
+
+| Endpoint | What it does |
+| --- | --- |
+| `GET tracing_config/` | Read person keys, session keys, and span retention |
+| `PATCH tracing_config/` | Update `tracing_distinct_id_attribute_keys` or `tracing_session_id_attribute_keys` |
+| `POST tracing/spans/trace/:trace_id/` | Return a trace summary or paginated spans with attributes |
+
+## SQL
+
+`posthog.trace_spans` sits on the Logs ClickHouse cluster, separate from `events` on the Analytics cluster. Correlate across products with two queries in the [SQL editor](https://app.posthog.com/sql) or the [Query API](/docs/api/queries).
+
+### Trace slow requests to user events
+
+First, pull slow root spans with their hex `trace_id` and `posthogDistinctId` attribute:
+
+```sql
+SELECT
+  lower(hex(tryBase64Decode(trace_id))) AS hex_id,
+  attributes['posthogDistinctId'] AS user_id,
+  attributes['sessionId'] AS session_id,
+  duration_nano / 1e6 AS duration_ms
+FROM posthog.trace_spans
+WHERE is_root_span
+  AND duration_nano > 2000000000
+  AND user_id != ''
+  AND timestamp > now() - INTERVAL 1 DAY
+ORDER BY duration_nano DESC
+LIMIT 20
+```
+
+Then query `events` on the Analytics cluster for those users' exceptions or product actions:
+
+```sql
+SELECT
+  timestamp,
+  event,
+  distinct_id,
+  properties.$trace_id AS trace_id,
+  properties.$current_url AS current_url
+FROM events
+WHERE distinct_id IN ('<id_1>', '<id_2>')
+  AND timestamp > now() - INTERVAL 1 DAY
+ORDER BY timestamp DESC
+LIMIT 50
+```
+
+## Related
+
+- [Linking to other data](/docs/distributed-tracing/correlate-data)
+- [Link traces to AI Observability](/docs/distributed-tracing/link-ai-observability)
+- [Inspect traces and spans](/docs/distributed-tracing/inspect-traces)

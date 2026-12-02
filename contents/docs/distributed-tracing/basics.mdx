@@ -76,7 +76,7 @@ Useful tracing is about instrumenting the right boundaries, not every line of co
 
 **No vendor lock-in.** PostHog ingests traces over [OpenTelemetry (OTLP)](/docs/distributed-tracing/start-here). Use standard OTel libraries in any language, with no proprietary SDK. If you already export traces, point them at PostHog and you're done.
 
-**Built on the same pipeline as Logs.** Tracing uses the same OpenTelemetry-based ingestion as [Logs](/docs/logs), so a single OTel setup covers both. When inspecting a span, the **Logs** tab shows correlated logs scoped to that span or the whole trace, and you can deep-link into the full Logs product with filters pre-applied.
+**Built on the same pipeline as Logs.** Tracing uses the same OpenTelemetry-based ingestion as [Logs](/docs/logs), so a single OTel setup covers both. When inspecting a span, the **Logs** tab shows correlated log records scoped to that span or the whole trace, and you can deep-link into the full Logs product with filters pre-applied.
 
 **One platform, not another vendor.** Your traces live in the same PostHog project as [Session Replay](/docs/session-replay), [Error Tracking](/docs/error-tracking), and [Product Analytics](/docs/product-analytics), so you have one less observability tool to run and pay for.
 

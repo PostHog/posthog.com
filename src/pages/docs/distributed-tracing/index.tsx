@@ -28,17 +28,17 @@ export const Content = () => {
                 <div>
                     <ul>
                         <li>
-                            <b>OpenTelemetry-compatible</b> - Use standard OpenTelemetry SDKs, no PostHog packages
+                            <b>OpenTelemetry-compatible.</b> Use standard OpenTelemetry SDKs, no PostHog packages
                             required. Works with any compatible client, or with the span API in{' '}
                             <code>posthog-node</code> and <code>posthog</code> for Python.
                         </li>
                         <li>
-                            <b>Part of the observability suite</b> - Traces use the same OpenTelemetry ingestion as{' '}
+                            <b>Part of the observability suite.</b> Traces use the same OpenTelemetry ingestion as{' '}
                             <Link to="/docs/logs">Logs</Link>, in the same PostHog project as session replays, errors,
                             and analytics.
                         </li>
                         <li>
-                            <b>No vendor lock-in</b> - Works with your existing OpenTelemetry setup.
+                            <b>No vendor lock-in.</b> Works with your existing OpenTelemetry setup.
                         </li>
                     </ul>
                 </div>
@@ -80,15 +80,21 @@ export const Content = () => {
                     />
                     <ResourceItem
                         type="Concepts"
-                        title="Link persons, sessions, logs, and errors"
-                        description="Configure identity attribute keys and correlate traces across PostHog"
+                        title="Linking to other data"
+                        description="How spans connect to persons, Session Replay, Logs, Error Tracking, and AI Observability"
                         url="/docs/distributed-tracing/correlate-data"
                     />
                     <ResourceItem
                         type="Concepts"
-                        title="Spans, retention, and SQL schema"
-                        description="Review posthog.trace_spans columns, 14-day retention rules, and cluster limits"
+                        title="Data schema"
+                        description="Columns, base64 hex conversions, duration units, and cluster limits for posthog.trace_spans"
                         url="/docs/distributed-tracing/sql"
+                    />
+                    <ResourceItem
+                        type="Concepts"
+                        title="Data retention"
+                        description="14-day default span retention, environment settings, and the 24-hour update cooldown"
+                        url="/docs/distributed-tracing/data-retention"
                     />
                     <ResourceItem
                         type="Use cases"
@@ -104,9 +110,15 @@ export const Content = () => {
                     />
                     <ResourceItem
                         type="Use cases"
-                        title="Analyze operations and compare windows"
+                        title="Operations and comparisons"
                         description="Rank operations by p95 latency and diff performance across deploy windows"
                         url="/docs/distributed-tracing/operations-and-compare"
+                    />
+                    <ResourceItem
+                        type="Use cases"
+                        title="Correlate across PostHog"
+                        description="Follow requests across Session Replay, Logs, Error Tracking, and SQL queries"
+                        url="/docs/distributed-tracing/correlate-across-posthog"
                     />
                     <ResourceItem
                         type="Use cases"

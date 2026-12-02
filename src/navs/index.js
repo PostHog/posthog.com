@@ -9185,16 +9185,22 @@ export const docsMenu = {
                     color: 'seagreen',
                 },
                 {
-                    name: 'Persons, sessions, logs, and errors',
+                    name: 'Linking to other data',
                     url: '/docs/distributed-tracing/correlate-data',
                     icon: 'IconPerson',
                     color: 'blue',
                 },
                 {
-                    name: 'Spans, retention, and SQL schema',
+                    name: 'Data schema',
                     url: '/docs/distributed-tracing/sql',
                     icon: 'IconDatabase',
                     color: 'purple',
+                },
+                {
+                    name: 'Data retention',
+                    url: '/docs/distributed-tracing/data-retention',
+                    icon: 'IconDatabase',
+                    color: 'blue',
                 },
                 {
                     name: 'Use cases',
@@ -9218,6 +9224,13 @@ export const docsMenu = {
                     url: '/docs/distributed-tracing/operations-and-compare',
                     icon: 'IconGraph',
                     color: 'orange',
+                    featured: true,
+                },
+                {
+                    name: 'Correlate across PostHog',
+                    url: '/docs/distributed-tracing/correlate-across-posthog',
+                    icon: 'IconRewindPlay',
+                    color: 'red',
                     featured: true,
                 },
                 {

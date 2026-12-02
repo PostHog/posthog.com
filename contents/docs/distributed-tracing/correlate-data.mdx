@@ -1,64 +1,75 @@
 ---
-title: Link persons, sessions, logs, and errors
+title: Linking to other data
 sidebar: Docs
 showTitle: true
 ---
 
-Attach PostHog identity and OpenTelemetry trace context to your telemetry so traces link to person profiles, [Session Replay](/docs/session-replay), [Logs](/docs/logs), and [Error Tracking](/docs/error-tracking). To join spans with LLM generations (`$ai_generation`) through `$ai_trace_id`, see [Link traces to AI Observability](/docs/distributed-tracing/link-ai-observability).
+OpenTelemetry spans connect to [Persons](/docs/data/persons), [Session Replay](/docs/session-replay), [Logs](/docs/logs), [Error Tracking](/docs/error-tracking), and [AI Observability](/docs/ai-observability) through shared identifiers.
 
-## Persons and Session Replay
+For SDK, Web, MCP, API, and SQL examples, see [Correlate across PostHog](/docs/distributed-tracing/correlate-across-posthog) and [Link traces to AI Observability](/docs/distributed-tracing/link-ai-observability).
 
-PostHog resolves person and session identity from span and resource attributes. The PostHog Node.js and Python SDKs (with request context) and the PostHog OpenTelemetry context processor emit `posthogDistinctId` and `sessionId` automatically.
+## How identifiers connect
 
-| Identity | Default attribute key |
-| --- | --- |
-| **Person** | `posthogDistinctId` |
-| **Session** | `sessionId` |
+Each product connects to a span using either OpenTelemetry context (`trace_id` and `span_id`) or PostHog identity attributes (`posthogDistinctId` and `sessionId`):
 
-When the default key isn't present, PostHog checks these built-in fallback keys, including dot-prefixed variants like `app.distinct_id`:
+| Product | Span key | Target match |
+| --- | --- | --- |
+| **Persons** | `posthogDistinctId` | Person `distinct_id` |
+| **Session Replay** | `sessionId` | Recording `session_id` |
+| **Logs** | Trace and span IDs | OTel log trace and span IDs |
+| **Error Tracking** | Trace, span, or session ID | Exception trace, span, or session ID |
+| **AI Observability** | `trace_id` | 32-char hex `$ai_trace_id` |
+
+## Person and session key resolution
+
+The PostHog Node.js and Python SDKs (inside a request context) and the PostHog OpenTelemetry context processor emit `posthogDistinctId` and `sessionId` automatically. If your browser app uses `posthog-js`, enable [tracing headers](/docs/libraries/js/config#tracing-headers) to forward `X-POSTHOG-DISTINCT-ID` and `X-POSTHOG-SESSION-ID` to your backend middleware.
+
+### Key lookup order and fallbacks
+
+Map custom attribute keys like `app.user_id` in [**Settings > Environment > Tracing**](https://app.posthog.com/settings/environment-tracing) under **Link to person** and **Link to session**. PostHog checks up to 10 configured keys in order, testing span attributes before resource attributes.
+
+When configured keys aren't present, PostHog checks these built-in fallback keys (plus dot-prefixed variants like `app.distinct_id`):
 
 ```text
 Person:
-  distinct.id, distinct_id, distinctId, distinctID,
+  distinct.id, distinct_id,
+  distinctId, distinctID,
   posthogDistinctID, posthog_distinct_id,
   posthog.distinct.id, posthog.distinct_id
 
 Session:
-  session.id, session_id, sessionID, $session_id,
-  posthogSessionId, posthogSessionID, posthog_session_id,
+  session.id, session_id, sessionID,
+  $session_id, posthogSessionId,
+  posthogSessionID, posthog_session_id,
   posthog.session.id, posthog.session_id
 ```
 
-If your browser app uses `posthog-js`, enable [`tracing_headers`](/docs/libraries/js/config#tracing-headers) for your backend hostname so browser requests forward `X-POSTHOG-DISTINCT-ID` and `X-POSTHOG-SESSION-ID` to your server middleware.
+### Batch and paginated traces
 
-### Custom attribute keys
+The trace drawer header shows person and session chips only after all span pages finish loading. Every span carrying an identity must also agree on one value. Scroll the waterfall or click **Load more spans** to fetch 2,000 spans per page.
 
-Map custom ID keys like `app.user_id` or `enduser.id` in [**Settings > Environment > Tracing**](https://app.posthog.com/settings/environment-tracing) under **Link to person** and **Link to session**. PostHog checks your configured keys in order, matching span attributes before resource attributes, and falls back to the built-in keys when none match.
+If a batch job mixes multiple users in one trace, the header hides the chip and each span keeps its individual ID in **Attributes**.
 
-### Header chips on large or batch traces
+## Logs and Error Tracking windows
 
-The drawer header shows person and session chips only after all pages load and every span with an identity agrees on one value. Scroll the waterfall or click **Load more spans** to fetch 2,000 spans per page.
+[Logs](/docs/logs) shares PostHog's OpenTelemetry pipeline with Distributed tracing, so log records emitted inside an active span link automatically when your logger injects `trace_id` and `span_id`.
 
-If a batch job mixes multiple users in one trace, the header hides the chip and each span keeps its ID in **Attributes**.
+[Error Tracking](/docs/error-tracking) queries `$exception` events across three scopes relative to the trace timestamp:
 
-## Logs
-
-Inject the active OpenTelemetry `trace_id` and `span_id` into [Logs](/docs/logs) so each log line links to its trace and span in the [span inspector](/docs/distributed-tracing/inspect-traces#span-inspector). OpenTelemetry log bridges and `posthog.logger` attach both IDs automatically inside an active span.
-
-## Error Tracking
-
-[Error Tracking](/docs/error-tracking) matches exception events to traces and spans through three properties on `$exception`:
-
-| Scope | Required properties | Lookup window |
+| Scope | Exception properties | Window |
 | --- | --- | --- |
-| **This span** | `$trace_id` (32-char hex) and `$span_id` (16-char hex) | Within 1 hour before or after the trace |
-| **This trace** | `$trace_id` (32-char hex) | Within 1 hour before or after the trace |
-| **This session** | `$session_id` matching the trace's resolved session ID | Within 6 hours before or after the trace |
+| **This span** | 32-char `$trace_id` and 16-char `$span_id` | Within 1 hour |
+| **This trace** | 32-char lowercase hex `$trace_id` | Within 1 hour |
+| **This session** | `$session_id` matching resolved `sessionId` | Within 6 hours |
 
-Set dollar-prefixed `$trace_id` and `$span_id` from your active span context on backend exceptions rather than plain trace ID fields. For browser exceptions, rely on `$session_id` when the trace resolves a session ID.
+Backend exceptions need explicit `$trace_id` and `$span_id` properties from the active span. Browser exceptions rely on `$session_id` when the trace resolves a session ID.
+
+## Storage and cluster boundary
+
+`posthog.trace_spans` stores `trace_id` and `span_id` as base64-encoded bytes on the Logs ClickHouse cluster, separate from `events` on the Analytics cluster. A single SQL query can't `JOIN` them, so run two queries with the hex conversions from [Data schema](/docs/distributed-tracing/sql).
 
 ## Related
 
-- [Inspect traces and spans](/docs/distributed-tracing/inspect-traces)
+- [Correlate across PostHog](/docs/distributed-tracing/correlate-across-posthog)
 - [Link traces to AI Observability](/docs/distributed-tracing/link-ai-observability)
-- [Link session replay to logs](/docs/logs/link-session-replay)
+- [Data schema](/docs/distributed-tracing/sql)
