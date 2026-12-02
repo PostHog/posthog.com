@@ -18,14 +18,12 @@ If the thing you are thinking of is a feature, then it's likely cool to build. I
 
 ## How we pick new products
 
-Until products are built and launched, it's hard to predict which ones will do well. Because of this, we want to be working on a mix of new products at any given time. Some we're very sure will do well, others might be more of a bet with a potentially big outcome.
+In the case that we do decide to take on a new product, it should fit these criteria before we build it:
 
-Products should fit these criteria before we build them:
-
-- They add more data (for example, more events) or different types of data (for example, errors or logs), or use the data we already have
-- They have an initial ICP of [someone on the product team](https://posthog.com/handbook/who-we-build-for#our-current-persona)
+- The product is data-focused
+- It has an initial ICP of [someone on the product team](https://posthog.com/handbook/who-we-build-for#our-current-persona)
   - Ideally, the ICP does not change quickly to someone far removed from the product team
-- They already have $1bn competitors on the market, or are in extremely fast-growing markets
+- It already has $1bn competitors on the market, or is in an extremely fast-growing market
   - For example, AI Observability did not have a $1bn competitor when we started it, but the market was growing very quickly
 - Someone is very excited about building this product internally
   - People pursuing their interests get more done, go much further, and execute to a better standard
