@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test, type TestContext } from 'node:test'
 
-import middleware, { config, PRICING_PATHS } from './middleware.ts'
+import middleware, { config } from './middleware.ts'
 import { MCP_SERVER_URL } from './src/constants/index.ts'
 
 const page = 'https://posthog.com/docs/product-analytics'
@@ -127,11 +127,10 @@ test('serves the Slack app brief when /slack is asked for as Markdown', async (t
     assert.equal(String(fetch.mock.calls[0].arguments[0]), 'https://posthog.com/slack.md')
 })
 
-test('serves the FAQ, pricing, and product pages as Markdown to agents that fetch them for a user', async (t) => {
+test('serves the FAQ and the pricing page as Markdown to agents that fetch them for a user', async (t) => {
     const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('# Page'))
 
-    for (const path of PRICING_PATHS) assert.ok(config.matcher.includes(path), path)
-    for (const path of ['/faq', '/pricing', '/feature-flags']) {
+    for (const path of ['/faq', '/pricing']) {
         assert.ok(config.matcher.includes(path), path)
         const response = await middleware(
             new Request(`https://posthog.com${path}`, { headers: { 'user-agent': 'ChatGPT-User/1.0' } })
@@ -313,7 +312,7 @@ test('logs why no Markdown was served, and requests for a Markdown URL', async (
     assert.equal(typeof lines[1].markdown_fetch_ms, 'number')
 })
 
-test("logs nothing when off, outside /docs and the pricing paths, or for the middleware's own Markdown fetch", async (t) => {
+test("logs nothing when off, outside /docs and /pricing, or for the middleware's own Markdown fetch", async (t) => {
     const lines = mockSiblingAndLog(t)
     await middleware(new Request(page, { headers: { 'user-agent': 'Claude-User' } }))
     assert.equal(lines.length, 0)
@@ -322,6 +321,9 @@ test("logs nothing when off, outside /docs and the pricing paths, or for the mid
     await middleware(new Request(`${page}.md`, { headers: { [SUBREQUEST_HEADER]: '1' } }))
     await middleware(new Request('https://posthog.com/blog/some-post', { headers: { 'user-agent': 'Claude-User' } }))
     await middleware(new Request('https://posthog.com/docsearch', { headers: { 'user-agent': 'Claude-User' } }))
+    await middleware(
+        new Request('https://posthog.com/pricing-calculator', { headers: { 'user-agent': 'Claude-User' } })
+    )
     assert.equal(lines.length, 0)
 
     await middleware(new Request('https://posthog.com/docs', { headers: { 'user-agent': 'Claude-User' } }))

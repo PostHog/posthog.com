@@ -36,26 +36,7 @@ export const config = {
         '/mcp.md',
         '/scale',
         '/slack',
-        // Pricing and product pages. See PRICING_PATHS.
         '/pricing',
-        '/ai',
-        '/ai-observability',
-        '/desktop',
-        '/endpoints',
-        '/error-tracking',
-        '/experiments',
-        '/feature-flags',
-        '/heatmaps',
-        '/logs',
-        '/product-analytics',
-        '/replay-vision',
-        '/self-driving',
-        '/session-replay',
-        '/support',
-        '/surveys',
-        '/tracing',
-        '/web-analytics',
-        '/workflows',
     ],
 }
 
@@ -81,34 +62,10 @@ const LOG_TYPE = 'docs_request'
 // Set by the middleware on its own fetch of a page's `.md` sibling, which passes through the
 // middleware again and would otherwise be logged as a second request.
 const SUBREQUEST_HEADER = 'x-posthog-middleware-subrequest'
-// The matcher covers more prefixes; only /docs requests and PRICING_PATHS are logged.
-const LOGGED_PATHS = /^\/docs(\/|$)/
-// Pages that state prices and free tiers, logged so that the Markdown served to agents on them can be counted. Fetches
-// of `.md` files and llms.txt need no entry, because the $http_log events from the Vercel log drain record them. The
-// product paths are the product pages that `generateProductPagesMarkdown` in gatsby/rawMarkdownUtils.ts writes a `.md`
-// sibling for. A page missing here gets no Markdown for agents and no log line, so add new product pages to this list
-// and to the matcher.
-export const PRICING_PATHS = new Set([
-    '/pricing',
-    '/ai',
-    '/ai-observability',
-    '/desktop',
-    '/endpoints',
-    '/error-tracking',
-    '/experiments',
-    '/feature-flags',
-    '/heatmaps',
-    '/logs',
-    '/product-analytics',
-    '/replay-vision',
-    '/self-driving',
-    '/session-replay',
-    '/support',
-    '/surveys',
-    '/tracing',
-    '/web-analytics',
-    '/workflows',
-])
+// The matcher covers more prefixes; only /docs and /pricing requests are logged. /pricing is logged so that the Markdown
+// served to agents on it can be counted. Fetches of `.md` files and llms.txt need no entry, because the $http_log events
+// from the Vercel log drain record them.
+const LOGGED_PATHS = /^\/(?:docs(?:\/|$)|pricing\/?$)/
 // Logs are widely readable, so values are logged only for headers and query parameters known to carry
 // no credentials, IP or personal data. Every other one is logged by name only. `from` stays out because
 // it carries an email address.
@@ -277,7 +234,7 @@ function logRequest(request: Request, result: NegotiationResult): void {
     if (process.env.MIDDLEWARE_LOG_ENABLED !== 'true') return
     if (request.headers.has(SUBREQUEST_HEADER)) return
     const url = new URL(request.url)
-    if (!LOGGED_PATHS.test(url.pathname) && !PRICING_PATHS.has(url.pathname.replace(/\/$/, ''))) return
+    if (!LOGGED_PATHS.test(url.pathname)) return
     const headers = splitHeaders(request.headers)
 
     console.log(
