@@ -523,6 +523,9 @@ const LEARN_TV_WINDOW: AppSetting = {
     },
 }
 
+// Max window width shared by the homepage and every page without its own size setting.
+const DEFAULT_MAX_WINDOW_WIDTH = 1200
+
 const appSettings: AppSettings = {
     '/': {
         size: {
@@ -531,7 +534,7 @@ const appSettings: AppSettings = {
                 height: 500,
             },
             max: {
-                width: 1200,
+                width: DEFAULT_MAX_WINDOW_WIDTH,
                 height: 1500,
             },
             fixed: false,
@@ -1944,7 +1947,7 @@ export const Provider = ({ children, element, location }: AppProviderProps) => {
                 height: isSSR ? 0 : window.innerHeight * 0.2,
             },
             max: {
-                width: isSSR ? 0 : window.innerWidth * 0.9,
+                width: isSSR ? 0 : Math.min(window.innerWidth * 0.9, DEFAULT_MAX_WINDOW_WIDTH),
                 height: isSSR ? 0 : window.innerHeight * 0.9,
             },
         }
@@ -2018,7 +2021,7 @@ export const Provider = ({ children, element, location }: AppProviderProps) => {
             (key?.startsWith('ask-max')
                 ? appSettings['ask-max']?.size?.max
                 : {
-                      width: isSSR ? 0 : window.innerWidth * 0.9,
+                      width: DEFAULT_MAX_WINDOW_WIDTH,
                       height: isSSR ? 0 : window.innerHeight * 0.9,
                   })
         return {
