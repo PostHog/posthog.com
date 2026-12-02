@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check } from 'lucide-react'
+import { AnimatePresence, motion, MotionConfig, type Variants } from 'framer-motion'
 import { feedFields, feedPopulate } from 'components/Forum/hooks'
 import PostRow from 'components/Forum/PostRow'
 import { questionsTagFilter, questionsTagForLabel } from 'components/Forum/questionTags'
@@ -14,7 +14,14 @@ import { useApp } from '../../../context/App'
 import { PUBLISHED_POCKET_GUIDE_VOLUMES, PocketGuideVolume, pocketGuideUrl } from '../../../constants/pocketGuides'
 import { type BookPageEntry, learnChapterPath, useBookPages } from '../PocketGuides/bookModel'
 import Cover from '../PocketGuides/Cover'
-import { unreadChapters, useReadChapterSlugs } from '../PocketGuides/chapterProgress'
+import OSButton from 'components/OSButton'
+import usePostHog from 'hooks/usePostHog'
+import {
+    unreadChapters,
+    useCompletedGuideIds,
+    useMarkGuideCompleted,
+    useReadChapterSlugs,
+} from '../PocketGuides/chapterProgress'
 
 const HELP_QUESTION_LIMIT = 3
 
@@ -76,9 +83,67 @@ function WithGuideProgress({
     )
 }
 
-function InProgressGuide({ guide, count }: { guide: GuideProgress; count: number }): JSX.Element {
+const removeAtOnce = { opacity: 0, transition: { duration: 0 } }
+
+// AnimatePresence hands an exiting cover the current `custom`: the guides marked by a click on this page, not by another device.
+function completionVariants(volumeId: string): { cover: Variants; stamp: Variants } {
+    return {
+        cover: {
+            shown: { opacity: 1, y: 0, scale: 1, rotate: 0 },
+            completed: (markedVolumeIds: string[]) =>
+                markedVolumeIds.includes(volumeId)
+                    ? {
+                          opacity: [1, 1, 1, 0],
+                          y: [0, -6, -6, -72],
+                          scale: [1, 1.04, 1.04, 0.55],
+                          rotate: [0, 0, 0, -10],
+                          transition: { duration: 1.3, times: [0, 0.2, 0.6, 1], ease: 'easeInOut' },
+                      }
+                    : removeAtOnce,
+        },
+        stamp: {
+            shown: { opacity: 0, scale: 1.8, rotate: -4 },
+            completed: (markedVolumeIds: string[]) =>
+                markedVolumeIds.includes(volumeId)
+                    ? {
+                          opacity: 1,
+                          scale: 1,
+                          rotate: -12,
+                          transition: { delay: 0.15, type: 'spring', stiffness: 520, damping: 18 },
+                      }
+                    : removeAtOnce,
+        },
+    }
+}
+
+function GuideCover({
+    guide,
+    count,
+    isMarked,
+    onMarkCompleted,
+}: {
+    guide: GuideProgress
+    count: number
+    isMarked: boolean
+    onMarkCompleted: () => void
+}): JSX.Element {
+    const variants = completionVariants(guide.volume.id)
     return (
-        <li>
+        <motion.li
+            layout="position"
+            variants={variants.cover}
+            initial={false}
+            animate="shown"
+            exit="completed"
+            className="relative"
+        >
+            <motion.span
+                aria-hidden="true"
+                variants={variants.stamp}
+                className="pointer-events-none absolute left-1/2 top-[30%] z-10 -ml-[3.25rem] w-[6.5rem] rounded-sm border-[3px] border-green bg-primary py-1 text-center text-sm font-bold uppercase tracking-wider text-green"
+            >
+                Completed
+            </motion.span>
             <Cover placement="your_learning" volume={guide.volume} count={count} to={nextChapterPath(guide)} />
             <Progress.Root
                 value={guide.readChapterCount}
@@ -91,52 +156,75 @@ function InProgressGuide({ guide, count }: { guide: GuideProgress; count: number
                     <Progress.Indicator />
                 </Progress.Track>
             </Progress.Root>
-            <span className="mt-1 block text-sm text-secondary tabular-nums">
-                {guide.readChapterCount} of {guide.chapterCount} chapters
-            </span>
-        </li>
+            {guide.nextChapter ? (
+                <span className="mt-1 block text-sm text-secondary tabular-nums">
+                    {guide.readChapterCount} of {guide.chapterCount} chapters
+                </span>
+            ) : (
+                <MarkCompletedButton volumeId={guide.volume.id} isMarked={isMarked} onMarked={onMarkCompleted} />
+            )}
+        </motion.li>
     )
 }
 
-function InProgressGuides({ guides }: { guides: GuideProgress[] }): JSX.Element {
-    const counts = usePocketGuideCounts()
+function MarkCompletedButton({
+    volumeId,
+    isMarked,
+    onMarked,
+}: {
+    volumeId: string
+    isMarked: boolean
+    onMarked: () => void
+}): JSX.Element {
+    const markGuideCompleted = useMarkGuideCompleted()
+    const posthog = usePostHog()
     return (
-        <ul className="m-0 mt-6 grid list-none grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-6 p-0">
-            {guides.map((guide) => (
-                <InProgressGuide key={guide.volume.id} guide={guide} count={counts[guide.volume.id] ?? 0} />
-            ))}
+        <OSButton
+            type="button"
+            variant="secondary"
+            size="sm"
+            width="full"
+            className="mt-2"
+            disabled={isMarked}
+            onClick={() => {
+                onMarked()
+                markGuideCompleted(volumeId)
+                posthog?.capture('pocket_guide_interaction', {
+                    kind: 'guide_marked_completed',
+                    placement: 'your_learning',
+                    volume: volumeId,
+                })
+            }}
+        >
+            Mark as completed
+        </OSButton>
+    )
+}
+
+function GuideCovers({ guides }: { guides: GuideProgress[] }): JSX.Element {
+    const counts = usePocketGuideCounts()
+    const [markedVolumeIds, setMarkedVolumeIds] = React.useState<string[]>([])
+    return (
+        <ul className="peer m-0 mt-6 grid list-none grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-6 p-0 empty:hidden">
+            <AnimatePresence initial={false} custom={markedVolumeIds}>
+                {guides.map((guide) => (
+                    <GuideCover
+                        key={guide.volume.id}
+                        guide={guide}
+                        count={counts[guide.volume.id] ?? 0}
+                        isMarked={markedVolumeIds.includes(guide.volume.id)}
+                        onMarkCompleted={() => setMarkedVolumeIds((volumeIds) => [...volumeIds, guide.volume.id])}
+                    />
+                ))}
+            </AnimatePresence>
         </ul>
     )
 }
 
-function FinishedGuides({ guides }: { guides: GuideProgress[] }): JSX.Element {
-    const counts = usePocketGuideCounts()
+function NoGuidesLine({ hasCompletedGuides }: { hasCompletedGuides: boolean }): JSX.Element {
     return (
-        <LearnGroup title="Finished">
-            <ul className="m-0 mt-3 grid list-none grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-4 p-0">
-                {guides.map((guide) => (
-                    <li key={guide.volume.id}>
-                        <Cover
-                            placement="your_learning"
-                            volume={guide.volume}
-                            count={counts[guide.volume.id] ?? 0}
-                            to={pocketGuideUrl(guide.volume)}
-                        />
-                        <span className="mt-2 flex items-center gap-1 text-xs text-secondary tabular-nums">
-                            {guide.chapterCount} chapters
-                            <Check className="size-3.5 text-green" strokeWidth={2.5} aria-hidden="true" />
-                        </span>
-                    </li>
-                ))}
-            </ul>
-        </LearnGroup>
-    )
-}
-
-function NoGuidesLine(): JSX.Element {
-    return (
-        <p className="m-0 mt-6 text-secondary">
-            You haven't started a guide yet.{' '}
+        <p className="m-0 mt-6 text-secondary peer-[:not(:empty)]:hidden">
+            {hasCompletedGuides ? "You've completed every guide you started." : "You haven't started a guide yet."}{' '}
             <Link to="/learn" className="font-semibold text-red dark:text-yellow">
                 Browse pocket guides
             </Link>
@@ -243,19 +331,20 @@ function LearningSections({
     isProfileSettled: boolean
 }): JSX.Element {
     const startedGuides = guides.filter((guide) => guide.readChapterCount > 0)
-    const inProgressGuides = startedGuides.filter((guide) => guide.nextChapter)
-    const finishedGuides = startedGuides.filter((guide) => !guide.nextChapter)
+    const completedGuideIds = useCompletedGuideIds()
+    const shownGuides = startedGuides.filter((guide) => guide.nextChapter || !completedGuideIds.has(guide.volume.id))
 
     return (
-        <>
-            {inProgressGuides.length > 0 && <InProgressGuides guides={inProgressGuides} />}
-            {finishedGuides.length > 0 && <FinishedGuides guides={finishedGuides} />}
-            {isProfileSettled && startedGuides.length === 0 && <NoGuidesLine />}
+        <MotionConfig reducedMotion="user">
+            <GuideCovers guides={shownGuides} />
+            {isProfileSettled && shownGuides.length === 0 && (
+                <NoGuidesLine hasCompletedGuides={startedGuides.length > 0} />
+            )}
             {isProfileSettled && !profileId && <SignInLine />}
             {isProfileSettled && profileId && (
                 <QuestionsToHelp profileId={profileId} startedVolumes={startedGuides.map(({ volume }) => volume)} />
             )}
-        </>
+        </MotionConfig>
     )
 }
 

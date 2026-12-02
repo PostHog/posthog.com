@@ -24,22 +24,19 @@ type ChapterMove = {
 
 const progressChangeListeners = new Set<() => void>()
 
-function markChapterRead(volumeId: string, chapterSlug: string): boolean {
+// Not a volume id: the profile's learnProgress merge unions any key holding a string list, so completions sync for free.
+const COMPLETED_GUIDES_KEY = '_completed'
+
+function addToLocalProgress(listKey: string, slug: string): void {
     const progress = readLocalProgress()
-    const chapterSlugs = readChapterSlugs(progress, volumeId)
-    if (chapterSlugs.includes(chapterSlug)) return false
-    writeLocalProgress({ ...progress, [volumeId]: [...chapterSlugs, chapterSlug] })
+    const slugs = readChapterSlugs(progress, listKey)
+    if (slugs.includes(slug)) return
+    writeLocalProgress({ ...progress, [listKey]: [...slugs, slug] })
     progressChangeListeners.forEach((onProgressChange) => onProgressChange())
-    return true
 }
 
 export function unreadChapters(bookPages: BookPageEntry[], readChapterSlugs: Set<string>): BookPageEntry[] {
     return bookPages.filter((page) => page.page && !readChapterSlugs.has(learnChapterSlug(page)))
-}
-
-function isLastUnreadChapter(bookPages: BookPageEntry[], readChapterSlugs: string[], chapterSlug: string): boolean {
-    const unreadChapterSlugs = unreadChapters(bookPages, new Set(readChapterSlugs)).map(learnChapterSlug)
-    return unreadChapterSlugs.length === 1 && unreadChapterSlugs[0] === chapterSlug
 }
 
 function isMoveToNextChapter({ pages, basePath, currentSlug, targetHref }: ChapterMove): boolean {
@@ -51,20 +48,26 @@ function isMoveToNextChapter({ pages, basePath, currentSlug, targetHref }: Chapt
     return targetPath === learnChapterPath(basePath, nextChapter) || targetPath === normalizeUrl(nextChapter.url)
 }
 
-/** `bookPages` is the whole guide, not a section: reading its last unread chapter throws confetti. */
-export function useMarkChapterRead(bookPages: BookPageEntry[]): (volumeId: string, chapterSlug: string) => void {
+export function useMarkChapterRead(): (volumeId: string, chapterSlug: string) => void {
     const { user, syncLocalLearnProgress } = useUser()
-    const { setConfetti } = useAppActions()
-    const readProgress = useReadProgress()
     return (volumeId, chapterSlug) => {
-        const finishesGuide = isLastUnreadChapter(bookPages, readChapterSlugs(readProgress, volumeId), chapterSlug)
-        if (markChapterRead(volumeId, chapterSlug) && finishesGuide) setConfetti(true)
+        addToLocalProgress(volumeId, chapterSlug)
         if (user) syncLocalLearnProgress(user)
     }
 }
 
-export function useMarkChapterReadOnMove(bookPages: BookPageEntry[]): (move: ChapterMove) => void {
-    const markChapterReadAndSync = useMarkChapterRead(bookPages)
+export function useMarkGuideCompleted(): (volumeId: string) => void {
+    const { user, syncLocalLearnProgress } = useUser()
+    const { setConfetti } = useAppActions()
+    return (volumeId) => {
+        addToLocalProgress(COMPLETED_GUIDES_KEY, volumeId)
+        setConfetti(true)
+        if (user) syncLocalLearnProgress(user)
+    }
+}
+
+export function useMarkChapterReadOnMove(): (move: ChapterMove) => void {
+    const markChapterReadAndSync = useMarkChapterRead()
     return (move) => {
         if (isMoveToNextChapter(move)) markChapterReadAndSync(move.volumeId, move.currentSlug)
     }
@@ -117,4 +120,8 @@ export function useReadProgress(): ReadChapterSlugsByVolume {
 export function useReadChapterSlugs(volumeId: string): Set<string> {
     const readProgress = useReadProgress()
     return useMemo(() => new Set(readChapterSlugs(readProgress, volumeId)), [readProgress, volumeId])
+}
+
+export function useCompletedGuideIds(): Set<string> {
+    return useReadChapterSlugs(COMPLETED_GUIDES_KEY)
 }

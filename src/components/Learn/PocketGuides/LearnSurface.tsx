@@ -158,7 +158,7 @@ function ChapterEngagement({
     isFrontMatter: boolean
 }): JSX.Element {
     const endRef = React.useRef<HTMLDivElement>(null)
-    const markChapterRead = useMarkChapterRead(useBookPages(volume))
+    const markChapterRead = useMarkChapterRead()
     const markChapterReadRef = React.useRef(markChapterRead)
     markChapterReadRef.current = markChapterRead
     const { windows } = useAppWindows()
@@ -233,7 +233,7 @@ export default function LearnSurface({ volumeId, chapter, basePath, section }: L
     const bodies = useBookBodies()
     const counts = usePocketGuideCounts()
     const readChapterSlugs = useReadChapterSlugs(volumeId)
-    const markChapterReadOnMove = useMarkChapterReadOnMove(bookPages)
+    const markChapterReadOnMove = useMarkChapterReadOnMove()
     const coverRef = React.useRef<HTMLDivElement>(null)
 
     const entry = React.useMemo(() => {
