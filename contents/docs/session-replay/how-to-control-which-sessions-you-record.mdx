@@ -56,7 +56,7 @@ Trigger groups are configured on the [replay ingestion settings page](https://ap
 | [Web](/docs/libraries/js) | posthog-js 1.369.0+ |
 | [iOS](/docs/libraries/ios) | 4.1.0+ |
 | [Android](/docs/libraries/android) | 4.1.0+ |
-| [React Native](/docs/libraries/react-native) | posthog-react-native 4.89.0+ with `@posthog/react-native-plugin` (3.0+ for a group minimum duration) |
+| [React Native](/docs/libraries/react-native) | posthog-react-native 4.89.0+ with `@posthog/react-native-plugin` 3.0+ |
 | [Flutter](/docs/libraries/flutter) | 6.1.0+ |
 | [Kotlin Multiplatform](/docs/libraries/kmp) | 1.1.0+ |
 
@@ -150,6 +150,8 @@ On mobile, URL triggers match the screen name: the `$screen_name` property of yo
 
 - iOS automatic screen capture uses the view controller's class name without "ViewController", so `CheckoutViewController` becomes `Checkout`.
 - Android automatic screen capture uses the Activity's label, or its class name if the Activity has no label of its own.
+- In a single-Activity Android app, such as a Jetpack Compose or Compose Multiplatform app, automatic capture names the whole app. Call `screen()` for each screen you want to match.
+- React Native uses the route name from your navigation library, for example `Checkout`.
 - Flutter uses the route name, for example `/checkout`.
 - A screen you capture manually uses the name you pass.
 
@@ -364,9 +366,9 @@ On the web, this preserves the original behavior where recording starts if **any
 Legacy mobile SDKs ignored URL triggers and the match type. They recorded a session only when the event trigger, the sample rate, and the linked flag all passed. Trigger groups apply URL triggers and the match type on mobile too, so after migration mobile can record more or fewer sessions than before:
 
 - **More:** with "ANY", an event trigger, and 20% sampling, mobile used to record only sampled sessions that sent the event. The migrated groups record every session that sends the event, plus 20% of all other sessions.
-- **Fewer:** the migration copies your URL triggers as they are. On mobile, a URL trigger matches the screen name, so a web URL pattern never matches. With "ALL", a group that has a web URL pattern records no mobile sessions.
+- **Fewer:** the migration copies your URL triggers as they are. On mobile, a URL trigger matches the screen name, so a web URL pattern never matches. A group that needs its URL condition records no mobile sessions: a group with "ALL", or a group whose only condition is a URL.
 
-Review the generated groups before you click **Create**. If a group has a web URL pattern, replace it with your screen names, or remove the URL condition.
+Review the generated groups before you click **Create**. If a group has a web URL pattern, edit it after you create it: add your screen-name patterns, such as `Checkout.*`, to the same URL condition. A URL condition matches when any of its patterns matches, so this keeps mobile recording without changing what web records.
 
 </CalloutBox>
 
