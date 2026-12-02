@@ -3,9 +3,18 @@ title: Deciding which products we build
 sidebar: Handbook
 showTitle: true
 ---
-Providing all the tools in one is a core part of our strategy.
+Providing all the tools in one is a core part of our strategy. 
 
-Shipping them in the right order is key to a fast return on investment from every new product.
+## Are we currently looking for new products to build?
+
+We currently feel like we have a wide spread of products that covers most of the needs for our customers and our mission. At the moment we are more interested in improving quality, scalability, and depth of our existing products, than we are in launching new product categories. Thus, the default answer for the question "should we build this as a new product?" is probably "no."
+
+However, many of the things that we think of as "products" would be thought of as features at other companies. This is probably worth a quick definition:
+
+- Product: Does a job a customer would adopt PostHog for even with no other PostHog product turned on. It usually has its own users, its own usage-based meter, and competitors that sell only that thing.
+- Feature: Helps one specific product do its job better and has little or no use without that product. If it's priced separately, the price is an add-on to that product.
+
+If the thing you are thinking of is a feature, then it's likely cool to build. If you're considering a truly new product, then you'll have to make a strong argument, and should consider how you can add quality, scalability, and depth to our existing products.
 
 ## How we pick new products
 
