@@ -138,7 +138,7 @@ I won't enumerate all the process and posture changes we're implementing here, b
 
 - We've significantly tightened our package release workflows (moving to the trusted publisher model).
 
-- Increased the scrutiny any PR modifying a workflow file gets (requiring a specific review from someone on our security team).  
+- Increased the scrutiny any PR modifying a workflow file gets (requiring a specific review from someone on our <SmallTeam slug="security">security team</SmallTeam>).  
 
 - Switched to pnpm 10 (to disable `preinstall`/`postinstall` scripts and use `minimumReleaseAge`).
 
@@ -148,4 +148,4 @@ PostHog is, in many of our engineers minds, first and foremost a data company. W
 
 At a higher level, we've started to take broad security a lot more seriously, even prior to this incident. In July, we hired <TeamMember name="Tom Piccirello">Tom P</TeamMember>, who's been fully dedicated to improving our overall security posture. Both our incident response and the analysis in this post-mortem simply wouldn't have been possible without the tools and practices he's put in place, and while there's a huge amount still to do, we feel good about the progress we're making. We have to do better here, and we feel confident we will.
 
-Given the prominence of this attack and our desire to take this work seriously, we wanted to use this as a chance to say that if you'd like to work in our security team, and write post-mortems like these (or, better still, write analysis like this about attacks you stopped), we're always looking for new talent. Email `tom.p at posthog dot com`, or apply directly on our [careers page](/careers).
+Given the prominence of this attack and our desire to take this work seriously, we wanted to use this as a chance to say that if you'd like to work in our <SmallTeam slug="security">security team</SmallTeam>, and write post-mortems like these (or, better still, write analysis like this about attacks you stopped), we're always looking for new talent. Email `tom.p at posthog dot com`, or apply directly on our [careers page](/careers).

@@ -116,7 +116,7 @@ Past a certain spend, it's worth challenging the tool or contract itself, if fea
 ## Frequently asked questions 🤨
 - Can I use my personal card for a work-related expense?
   - No, you **must use** your Brex or Revolut for all work-related expenses.
-  - The company earns points which we use towards billboard campaigns. The Finance team also doesn't have the bandwidth to process lots of reimbursement requests.
+  - The company earns points which we use towards billboard campaigns. The <SmallTeam slug="finance">Finance team</SmallTeam> also doesn't have the bandwidth to process lots of reimbursement requests.
 - What if I accidentally used my personal card for a work-related expense?
   - Claim a reimbursement with an itemized receipt on Brex within 90 days of incurring the expense, with a memo (context on what was the expense for and why your Brex wasn't used).
   - We cannot process any reimbursements without a receipt.

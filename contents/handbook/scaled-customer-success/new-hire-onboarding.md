@@ -6,7 +6,7 @@ showTitle: true
 
 ## Your first few weeks
 
-Welcome to the PostHog's Onboarding team! We only hire about 1 in 400 applicants, so you've done well to make it here! Unlike a lot of companies, we don't have a super-long onboarding process and would prefer you to be up and running with your customer base as quickly as possible. 
+Welcome to the PostHog's <SmallTeam slug="scaled-customer-success">Onboarding team</SmallTeam>! We only hire about 1 in 400 applicants, so you've done well to make it here! Unlike a lot of companies, we don't have a super-long onboarding process and would prefer you to be up and running with your customer base as quickly as possible. 
 
 Here are the things you should focus on in your first few weeks at PostHog to help you achieve that. 
 
@@ -18,7 +18,7 @@ Below is a rough plan for your first month - use it as a guide, not a contract. 
 
 - Familiarize yourself with [how we work at PostHog](/handbook/company/culture).
 - Meet with <TeamMember name="Magda Olszewska" showOnlyFirstName />, who will run through this plan and answer any questions you may have. In addition, come equipped to talk about any nuances around how you prefer to work (e.g., schedules, family time, etc.).
-- Setup relevant [tools](/handbook/growth/sales/sales-and-cs-tools) and check out [tools](/handbook/scaled-customer-success/scaled-customer-success-team#tooling) specific for the Onboarding team.
+- Setup relevant [tools](/handbook/growth/sales/sales-and-cs-tools) and check out [tools](/handbook/scaled-customer-success/scaled-customer-success-team#tooling) specific for the <SmallTeam slug="scaled-customer-success">Onboarding team</SmallTeam>.
 - If you start on a Monday, join your first PostHog All Hands (at 4.30 pm UK/8.30 am PT) and be prepared to have a strong opinion on whether pineapple belongs on pizza.
 - If you start on a Monday, join your first Onboarding standup.
   - We fill in a GitHub issue every week before this meeting, so we are prepared for the discussion topics. Magda will add your GitHub handle to the template.
@@ -92,7 +92,7 @@ This is when you start working with your customers. Reach out, take the first ca
  - You've embraced PostHog's culture: You're the driver, you take initiative, prioritize your time well, and work independently.
 
 **By the end of month 2:**
- - You're a PostHog power user - most questions you raise can only be answered by product engineers rather than the support team.
+ - You're a PostHog power user - most questions you raise can only be answered by product engineers rather than the <SmallTeam slug="support">support team</SmallTeam>.
  - You should show steady growth in both call volume and outreach activity, with a minimum of 15 outreach emails sent per day.
  - You fully participate in team discussions and contribute to team projects. You raise the bar.
 

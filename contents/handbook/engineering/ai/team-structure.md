@@ -16,7 +16,7 @@ The <SmallTeam slug="posthog-ai" /> is responsible for the architecture, perform
 
 <SmallTeam slug="surfaces" /> builds PostHog Desktop, an agent-powered product workspace. Everything you and your team need to build and manage your self-driving product. The product is organized around channels that create a multiplayer experience around working with agents, then augment the agent sessions with PostHog's data and channel context that learns over time
 
-The PostHog Desktop team owns the desktop app and the task execution pipeline.
+The <SmallTeam slug="surfaces">PostHog Desktop team</SmallTeam> owns the desktop app and the task execution pipeline.
 
 ### The Self-driving team
 

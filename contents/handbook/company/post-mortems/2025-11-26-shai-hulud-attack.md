@@ -133,7 +133,7 @@ I won't enumerate all the process and posture changes we're implementing here, b
 
 - We've significantly tightened our package release workflows (moving to the trusted publisher model).
 
-- Increased the scrutiny any PR modifying a workflow file gets (requiring a specific review from someone on our security team).
+- Increased the scrutiny any PR modifying a workflow file gets (requiring a specific review from someone on our <SmallTeam slug="security">security team</SmallTeam>).
 
 - Switched to pnpm 10 (to disable `preinstall`/`postinstall` scripts and use `minimumReleaseAge`).
 

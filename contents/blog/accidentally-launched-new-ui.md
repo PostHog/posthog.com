@@ -28,7 +28,7 @@ Users on X noticed before we did.
 
 ![Posts on X from users reacting to the new PostHog UI on November 2](https://res.cloudinary.com/dmukukwp6/image/upload/x_ui_nov_2_grabs_4d197a3311.png)
 
-How’d that happen? Ruby, the PM for team [Surfaces](/teams/surfaces), was taking one user off the internal testing flag for the new UI. The flag’s conditions weren’t in the order she remembered, and a 0% rollout condition sat at the bottom. She figured she’d added it by accident and deleted it. But that condition was the one keeping everyone else *out*.
+How’d that happen? Ruby, the PM for team <SmallTeam slug="surfaces">Surfaces</SmallTeam>, was taking one user off the internal testing flag for the new UI. The flag’s conditions weren’t in the order she remembered, and a 0% rollout condition sat at the bottom. She figured she’d added it by accident and deleted it. But that condition was the one keeping everyone else *out*.
 
 With it gone, the flag turned on for everyone.
 

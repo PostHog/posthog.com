@@ -13,7 +13,7 @@ Our Sales and Customer Success teams look after customers paying $20k a year or 
  - Technical Account Managers focused on expansion from existing customers and closing new business from product-led leads.
  - Customer Success Managers focused on the retention of customers using all of our products already.
  - Onboarding Specialists focused on ensuring newer and smaller customers are set up for success with PostHog.
- - [Forward Deployed Engineers](/teams/forward-deployed-engineering) focused on getting embedded with customers to fill the gap between what PostHog does and what the customer needs.
+ - <SmallTeam slug="forward-deployed-engineering">Forward Deployed Engineers</SmallTeam> focused on getting embedded with customers to fill the gap between what PostHog does and what the customer needs.
 
 We've proven that [the way we do sales](/sales) works at a small scale, we are now growing the team in line with increased top-of-funnel growth for PostHog. Please check our [careers page](/careers) for our open roles. 
 
@@ -43,7 +43,7 @@ Ultimately, we want someone who we'd want to buy from.
 
 #### Culture interview
 
-This is our usual first-round interview with a member of the Talent team. 
+This is our usual first-round interview with a member of the <SmallTeam slug="talent">Talent team</SmallTeam>. 
 
 #### Technical interview and demo
 
@@ -84,7 +84,7 @@ Overall, you should spend at least 80% of your time and energy on the task and l
 
 #### Culture interview
 
-This is our usual first-round interview with a member of the People & Ops team.
+This is our usual first-round interview with a member of the <SmallTeam slug="people">People & Ops team</SmallTeam>.
 
 #### Small Team interview
 
@@ -107,7 +107,7 @@ Scheduled throughout the day, you'll also have:
 *   A kick-off call (30 min) - a session with Dana or Phil to go over the task for the day!
 *   A product demo (30 min) - a session spent understanding your demoing style, your comfort with PostHog, and with ambiguous situations.
 *   A peer team interview (30 min) - a session dedicated to team members to get to know you, and for you to ask as many questions as you have!
-*   A short chat with a co-founder, Blitzscale Team member, or relevant Group Lead - a brief conversation about culture and motivation.
+*   A short chat with a co-founder, <SmallTeam slug="blitzscale" /> member, or relevant Group Lead - a brief conversation about culture and motivation.
 
 You'll also have access to a dedicated Slack channel with the team throughout the day. Use it - share progress, ask questions, surface blockers.
 

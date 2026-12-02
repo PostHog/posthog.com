@@ -26,7 +26,7 @@ Well, the relationship between product managers and product marketers is one of 
 
 ## Initiate the first contact
 
-At the beginning of this quarter, I started to support the [Error Tracking team](/teams/error-tracking). None of the team members, including the product manager, <TeamMember name="Cory Slater" showOnlyFirstName />, had ever worked with a product marketer before.
+At the beginning of this quarter, I started to support the <SmallTeam slug="error-tracking">Error Tracking team</SmallTeam>. None of the team members, including the product manager, <TeamMember name="Cory Slater" showOnlyFirstName />, had ever worked with a product marketer before.
 
 I decided I had to make myself visible and prove I could be valuable. So, I made first contact by scheduling a call with Cory, rather than waiting for them to come to me. 
 
@@ -50,7 +50,7 @@ At PostHog, every team has a dedicated Slack channel, and this is the most impor
 
 The product managers and the engineers might not always know which feature is marketable. I can ask the team for updates but they might not remember to always give me the features I can actually talk about. Sometimes, I see potential where they don't. I'm the one following the Slack threads and picking what to add to the comms. 
 
-For example, this month, I started doing a monthly product digest for each of my products, where I list things the team has been working on. I had been collecting updates from the team channel for a while, and when I had enough, I started a thread with the Error Tracking team to make sure I wasn't missing anything. 
+For example, this month, I started doing a monthly product digest for each of my products, where I list things the team has been working on. I had been collecting updates from the team channel for a while, and when I had enough, I started a thread with the <SmallTeam slug="error-tracking">Error Tracking team</SmallTeam> to make sure I wasn't missing anything. 
 
 ![error tracking weekly digest thread](https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2026_06_02_at_18_12_04_2x_05bac906cd.png)
 

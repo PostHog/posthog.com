@@ -26,7 +26,7 @@ Every developer marketing team I've ever talked to struggles to get the people a
 
 This is crazy compared to previous places I've worked where speaking opportunities were seen as favors or obligations, and many other dev tool companies will tell you the same.
 
-Here's how our IRL events team at PostHog makes it happen (without twisting any arms). 
+Here's how our <SmallTeam slug="builder-relations">IRL events team</SmallTeam> at PostHog makes it happen (without twisting any arms). 
 
 ## Product engineers FTW
 
@@ -98,7 +98,7 @@ Still, you can always have too much of a good thing, so we try to toe the line t
 
 We also take the geography into consideration with demo opportunities. In places like Seattle -  with lots of ICP overlap for us - we present more opportunities than smaller markets like, say, Kansas City. Either one. Or both. Combined. 
 
-<TeamMember name="Dylan Martin" showOnlyFirstName /> is one of our engineers in Seattle who is often willing to demo and genuinely enjoys it. Here's a recap of his event where he demoed self-driving for his local [AI Tinkerers dev tools edition](https://seattle.aitinkerers.org/talks/rsvp_AOTRq88tjJo) meetup:
+[Dylan](https://posthog.com/community/profiles/30455) is one of our engineers in Seattle who is often willing to demo and genuinely enjoys it. Here's a recap of his event where he demoed self-driving for his local [AI Tinkerers dev tools edition](https://seattle.aitinkerers.org/talks/rsvp_AOTRq88tjJo) meetup:
 
 ![A Slack recap from Dylan after demoing Self-driving at AI Tinkerers, sharing takes on the event and the community](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/demo_blog_post_image_3_5e7cda8041.png)
 

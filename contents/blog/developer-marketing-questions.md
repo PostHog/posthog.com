@@ -122,7 +122,7 @@ Some of these things, like [in-person events](/events), PostHog does really well
 
 Afterwards, we did what we always do after a failure: we ran a post-mortem to discuss it without assigning blame. Looking back, here's what I learned about community at PostHog:
 
-- **You must be able to clearly define what your community is.** We jumped to launching this event because we had a busy public Slack channel and people kept saying they liked our community. If we'd have taken a cold, hard look, we would have realized that we didn't have a community at all, but just a tech support forum. This would have led us to invest more in building our support team earlier, rather than trying to host fireside chats.
+- **You must be able to clearly define what your community is.** We jumped to launching this event because we had a busy public Slack channel and people kept saying they liked our community. If we'd have taken a cold, hard look, we would have realized that we didn't have a community at all, but just a tech support forum. This would have led us to invest more in building our <SmallTeam slug="support">support team</SmallTeam> earlier, rather than trying to host fireside chats.
 
 - **I am not personally good at events.** Seriously, I panic at the idea of organizing my own birthday parties. I had to push against myself to make it work. The timing wasn't quite right either, but we also needed [an expert](/community/profiles/34023) who could open events as a channel for us authentically.
 
@@ -159,7 +159,7 @@ People often ask how we measure the performance of the billboards, but that's ki
 
 Thanks! We put a lot of effort into merch.
 
-Our merch doesn't really exist to be profitable. It exists to spark joy. Justifying its existence isn't a matter of figuring out the ROI, it's a matter of whether we have confidence in the concepts. It helps that we have [an incredibly stylish and talented graphics team](/teams/graphics) who design everything in-house.
+Our merch doesn't really exist to be profitable. It exists to spark joy. Justifying its existence isn't a matter of figuring out the ROI, it's a matter of whether we have confidence in the concepts. It helps that we have <SmallTeam slug="graphics">an incredibly stylish and talented graphics team</SmallTeam> who design everything in-house.
 
 In terms of suppliers, we have tried many over the years. Currently we work with [Micromerch](https://www.micromerch.com/). Much of our clothing stock is sourced from [AS Colour](https://ascolour.co.uk/) or [Stella & Stanley](https://stanleystella.com/en-gb) and, until recently, most of the modelling was done by our team because we thought that would be fun. That's me in the [Scrabble t-shirt](/merch?product=scrabble-t-shirt), for example!
 

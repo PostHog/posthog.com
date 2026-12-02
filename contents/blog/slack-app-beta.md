@@ -28,7 +28,7 @@ Try it yourself → [setup docs](/docs/slack/setup)
 
 ## @PostHog in the #papercuts channel
 
-<TeamMember name="Paul D'Ambra" /> was the first to fall in love with @PostHog. Among other important [blitzscale](/teams/blitzscale) duties, he owns the `#papercuts` Slack channel, where anyone can post the small bugs and nits they hit in the app. He'd been fixing them with PostHog Desktop like a good engineer. Now he mentions @PostHog in nearly every thread.
+[Paul D'Ambra](/community/profiles/30173) was the first to fall in love with @PostHog. Among other important <SmallTeam slug="blitzscale">blitzscale</SmallTeam> duties, he owns the `#papercuts` Slack channel, where anyone can post the small bugs and nits they hit in the app. He'd been fixing them with PostHog Desktop like a good engineer. Now he mentions @PostHog in nearly every thread.
 
 ![Paul mentions @PostHog in #papercuts](https://res.cloudinary.com/dmukukwp6/image/upload/slackbot_papercuts_1_877de83ae8.png)
 
@@ -48,7 +48,7 @@ Here's a few examples of @PostHog usage across the org chart:
 
 ### The one where it built a new feature for the web app
 
-<TeamMember name="Will Wearing" /> ([technical account manager](/blog/technical-account-manager)) asked @PostHog to add support to copy and paste for markdown into PostHog [notebooks](/docs/notebooks) with proper rendering. The bot wrote the code, added 20 test cases, and auto-closed a related stale GitHub issue.
+[Will Wearing](/community/profiles/41941) ([technical account manager](/blog/technical-account-manager)) asked @PostHog to add support to copy and paste for markdown into PostHog [notebooks](/docs/notebooks) with proper rendering. The bot wrote the code, added 20 test cases, and auto-closed a related stale GitHub issue.
 
 ![Will Wearing prompts @PostHog](https://res.cloudinary.com/dmukukwp6/image/upload/slackbot_will_w_1_5398cb556b.png)
 
@@ -66,7 +66,7 @@ Clearing CI is as much of a job as the code generation itself, and the bot stick
 
 It's not just code generation. You can tag @PostHog with a data question and it runs the same agent loop as [PostHog AI](/ai). The only difference is that answers turn up where you're already working (i.e. wasting time searching for the perfect reaction emoji).
 
-<TeamMember name="Cory Slater" /> (product manager) asked @PostHog to pull context on a [Session Replay](/session-replay) user he was interviewing that afternoon. The bot came back with a full brief: account value, product usage, how long she'd been a customer.
+[Cory Slater](/community/profiles/34160) (product manager) asked @PostHog to pull context on a [Session Replay](/session-replay) user he was interviewing that afternoon. The bot came back with a full brief: account value, product usage, how long she'd been a customer.
 
 Then it went further. In addition to detecting zero [MCP](/docs/model-context-protocol) activity, it noticed she works across two PostHog projects with replicated feature flag configs. The bot flagged it as odd and suggested Cory ask about that in the interview. Clever robot.
 
@@ -74,7 +74,7 @@ Then it went further. In addition to detecting zero [MCP](/docs/model-context-pr
 
 ### The one where it updated the company handbook
 
-<TeamMember name="Lizzie Epton" showOnlyFirstName /> (product marketer), asked in #team-marketing what URL format to use when linking to the PostHog app in emails. She got an answer in the thread – then asked @PostHog to write it into the company [handbook](/handbook). She didn't specify which repo, but the bot figured it out.
+[Lizzie](/community/profiles/43387) (product marketer), asked in #team-marketing what URL format to use when linking to the PostHog app in emails. She got an answer in the thread – then asked @PostHog to write it into the company [handbook](/handbook). She didn't specify which repo, but the bot figured it out.
 
 ![Lizzie prompts @PostHog](https://res.cloudinary.com/dmukukwp6/image/upload/slackbot_lizzie_1_a6f77f3495.png)
 
@@ -86,7 +86,7 @@ Then it went further. In addition to detecting zero [MCP](/docs/model-context-pr
 
 ### The one where it did the logs legwork
 
-<TeamMember name="Lucas Ricoy" /> (product engineer) asked @PostHog to check whether a recent <Link to="https://github.com/PostHog/posthog/pull/58177" external>PR</Link>, which aimed to tag WebStats queries by strategy for better performance visibility, actually worked. The logs API was returning stale data (which threw off the bot), but once Lucas confirmed the cutover had happened, the bot not only confirmed the new ones were appearing, but also that one query – `stats_table_path_bounce_query` – was showing up as a bottleneck.
+[Lucas Ricoy](/community/profiles/33028) (product engineer) asked @PostHog to check whether a recent <Link to="https://github.com/PostHog/posthog/pull/58177" external>PR</Link>, which aimed to tag WebStats queries by strategy for better performance visibility, actually worked. The logs API was returning stale data (which threw off the bot), but once Lucas confirmed the cutover had happened, the bot not only confirmed the new ones were appearing, but also that one query – `stats_table_path_bounce_query` – was showing up as a bottleneck.
 
 ![Lucas Ricoy prompts @PostHog](https://res.cloudinary.com/dmukukwp6/image/upload/slackbot_lucas_r_1_cda9922574.png)
 

@@ -34,7 +34,7 @@ Memes are not just funny images – they can be a devastatingly effective way of
 
 Here are a few things that were really important to our strategy, but spread far more effectively when dressed up in meme form:
 
-- Our graphics team wanted to spend a quarter on more systems-focused work and improving what we already have, vs. spending too much time on shipping net new stuff. We called this **Serious Summer** and it made it much easier to know whether to say yes or no to something.
+- Our <SmallTeam slug="graphics">graphics team</SmallTeam> wanted to spend a quarter on more systems-focused work and improving what we already have, vs. spending too much time on shipping net new stuff. We called this **Serious Summer** and it made it much easier to know whether to say yes or no to something.
 - Hitting $100m ARR is fine as a target. But hitting **The Hundy** has become [PostHog lore](/handbook/company/lore) at this point (355 mentions in Slack and rising), and you see people genuinely asking "How can we help hit the hundy?"
 - We want PostHog to be known for making it easy to reliably capture and use data from your product from a positioning perspective. But Steve Ballmer has made this point much more effectively in GIF and Slackmoji form, and we frequently use him when product teams are thinking about what to build next. Thanks Steve.
 

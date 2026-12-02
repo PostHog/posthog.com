@@ -4,7 +4,7 @@ sidebar: Handbook
 showTitle: true
 ---
 
-> This page covers more of the operational detail of how the New Business Sales team (Technical Account Executives and BDRs) generally works - for a broader overview of roles and responsibilities, visit the [overview page](/handbook/growth/sales/overview). If you're looking for how the Technical Account Manager team works, see [their How we work page](/handbook/growth/sales/how-we-work).
+> This page covers more of the operational detail of how the <SmallTeam slug="sales-cs">New Business Sales team</SmallTeam> (Technical Account Executives and BDRs) generally works - for a broader overview of roles and responsibilities, visit the [overview page](/handbook/growth/sales/overview). If you're looking for how the Technical Account Manager team works, see [their How we work page](/handbook/growth/sales/how-we-work).
 
 ## Roles
 
@@ -131,7 +131,7 @@ Example: With a flat quota of $250,000 and 3 fully ramped people, and 1 ramping,
 
 ## Travel to see customers
 
-You are likely to need to travel a lot more than the typical PostHog team member in order to meet customers. Please make sure that you follow our company [travel policy](/handbook/people/spending-money) and act in PostHog's best interests. We trust you to do the right thing here and won't pre-approve your travel plans, but we do keep track of what people are spending and the Ops team will follow up with you if it looks like you are wasting money here. We are not a giant company that pays for fancy flights, accommodation, and meals so please be sensible.
+You are likely to need to travel a lot more than the typical PostHog team member in order to meet customers. Please make sure that you follow our company [travel policy](/handbook/people/spending-money) and act in PostHog's best interests. We trust you to do the right thing here and won't pre-approve your travel plans, but we do keep track of what people are spending and the <SmallTeam slug="people">Ops team</SmallTeam> will follow up with you if it looks like you are wasting money here. We are not a giant company that pays for fancy flights, accommodation, and meals so please be sensible.
 
 ## Working with engineering teams
 
