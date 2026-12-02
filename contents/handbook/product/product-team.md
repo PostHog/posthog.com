@@ -31,7 +31,7 @@ Here is a overview that shows which of our PMs currently works with which team:
 
 -   <SmallTeam slug="data-modeling" />
 -   <SmallTeam slug="data-tools" />
--   <SmallTeam slug="managed-warehouse" />
+-   <SmallTeam slug="warehouse" />
 -   <SmallTeam slug="warehouse-sources" />
 
 </fieldset>

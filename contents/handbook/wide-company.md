@@ -33,7 +33,7 @@ We deliberately keep the number of levels and people managers at PostHog to the 
 
 This means that, if you need something or need to flag an issue, you are strongly encouraged to communicate _directly_ with the person or team working on the thing you care about. We want to avoid people going up and down the org chart via managers as much as possible. 90% of the time, this approach means you'll get what you need faster. 10% of the time, this might cause a tiny bit of confusion if what you are asking for doesn't beautifully align with that team's objectives. We believe that trade-off is ok - we'll figure it out. 
 
-We have a tiny exec team - this is what they are responsible for:
+We have a tiny <SmallTeam slug="blitzscale">exec team</SmallTeam> - this is what they are responsible for:
 - Set the overall direction and strategy for PostHog
 - Decide which products to build
 - Make key people decisions (e.g. who to hire, pay, disciplinary issues)

@@ -177,6 +177,14 @@
     ],
     "rewrites": [
         {
+            "source": "/install.sh",
+            "destination": "https://releases.posthog.com/hog/install.sh"
+        },
+        {
+            "source": "/install.ps1",
+            "destination": "https://releases.posthog.com/hog/install.ps1"
+        },
+        {
             "source": "/docs/references/:slug(.*-\\d.*).md",
             "destination": "/docs/references/version-unavailable.md"
         },
@@ -1966,8 +1974,8 @@
             "destination": "/desktop"
         },
         {
-            "source": "/slack-app",
-            "destination": "/slack"
+            "source": "/slack-app:ext(\\.md)?",
+            "destination": "/slack:ext?"
         },
         {
             "source": "/blog/autoresearch-query-bug",

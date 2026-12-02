@@ -34,7 +34,7 @@ By early this year, our system was choking on the load, and many of our largest 
 
 **Author** <TeamMember name="Robbie Coomber" photo />
 
-Our first step was to spin off a query performance team with the aim of improving query performance across the entire PostHog platform. We quickly built an MVP of query precomputation: [a library](https://github.com/PostHog/posthog/tree/master/products/analytics_platform/backend/lazy_computation) that different teams could use to precompute their queries.
+Our first step was to spin off a <SmallTeam slug="query-performance">query performance team</SmallTeam> with the aim of improving query performance across the entire PostHog platform. We quickly built an MVP of query precomputation: [a library](https://github.com/PostHog/posthog/tree/master/products/analytics_platform/backend/lazy_computation) that different teams could use to precompute their queries.
 
 There are different kinds of queries, but the kind this applies to best is a timeseries query – a series of time buckets over some range of time, which is exactly what experiments use.
 
