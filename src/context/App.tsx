@@ -523,7 +523,7 @@ const LEARN_TV_WINDOW: AppSetting = {
     },
 }
 
-// Max window width shared by the homepage and every page without its own size setting.
+// Matches the windowed max-width in global.css, which sets the rendered width.
 const DEFAULT_MAX_WINDOW_WIDTH = 1200
 
 const appSettings: AppSettings = {
@@ -534,7 +534,7 @@ const appSettings: AppSettings = {
                 height: 500,
             },
             max: {
-                width: DEFAULT_MAX_WINDOW_WIDTH,
+                width: 1200,
                 height: 1500,
             },
             fixed: false,
@@ -988,7 +988,7 @@ const appSettings: AppSettings = {
                 height: 1,
             },
             max: {
-                width: DEFAULT_MAX_WINDOW_WIDTH,
+                width: 10000,
                 height: 10000,
             },
         },
@@ -1003,7 +1003,7 @@ const appSettings: AppSettings = {
                 height: 1,
             },
             max: {
-                width: DEFAULT_MAX_WINDOW_WIDTH,
+                width: 10000,
                 height: 10000,
             },
         },
@@ -1018,7 +1018,7 @@ const appSettings: AppSettings = {
                 height: 1,
             },
             max: {
-                width: DEFAULT_MAX_WINDOW_WIDTH,
+                width: 10000,
                 height: 10000,
             },
         },
@@ -1033,7 +1033,7 @@ const appSettings: AppSettings = {
                 height: 1,
             },
             max: {
-                width: DEFAULT_MAX_WINDOW_WIDTH,
+                width: 10000,
                 height: 10000,
             },
         },
@@ -1108,8 +1108,8 @@ const appSettings: AppSettings = {
                 height: 480,
             },
             max: {
-                width: DEFAULT_MAX_WINDOW_WIDTH,
-                height: 675,
+                width: 1440,
+                height: 810,
             },
             fixed: false,
             autoHeight: true,
@@ -1947,7 +1947,7 @@ export const Provider = ({ children, element, location }: AppProviderProps) => {
                 height: isSSR ? 0 : window.innerHeight * 0.2,
             },
             max: {
-                width: isSSR ? 0 : Math.min(window.innerWidth * 0.9, DEFAULT_MAX_WINDOW_WIDTH),
+                width: isSSR ? 0 : window.innerWidth * 0.9,
                 height: isSSR ? 0 : window.innerHeight * 0.9,
             },
         }
