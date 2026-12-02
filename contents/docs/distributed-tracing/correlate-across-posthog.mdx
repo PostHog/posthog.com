@@ -104,9 +104,11 @@ Manage correlation keys and fetch spans with identity attributes using a persona
 
 | Endpoint | What it does |
 | --- | --- |
-| `GET tracing_config/` | Read person keys, session keys, and span retention |
-| `PATCH tracing_config/` | Update `tracing_distinct_id_attribute_keys` or `tracing_session_id_attribute_keys` |
-| `POST tracing/spans/trace/:trace_id/` | Return a trace summary or paginated spans with attributes |
+| `GET tracing_config/` | Read identity keys and span retention |
+| `PATCH tracing_config/` | Update identity keys or span retention |
+| `POST tracing/spans/trace/:trace_id/` | Return a trace summary or paginated spans |
+
+For custom keys, send `tracing_distinct_id_attribute_keys` or `tracing_session_id_attribute_keys` in the `PATCH tracing_config/` body. See the [Tracing API reference](/docs/api/tracing) for full request schemas.
 
 ## SQL
 
