@@ -260,6 +260,24 @@ end
 
 Reasons are `experience_continuity`, `unsupported_definition`, `unresolved_dependency`, or `missing_context`. Unresolved flags use the missing-flag default. The SDK also warns about definitions that cannot be evaluated locally.
 
+#### Known-absent property keys
+
+From version 3.41.0, pass `person_property_keys_known_absent:` and `group_property_keys_known_absent:` to list property keys you know the person or group doesn't have:
+
+```ruby
+flags = posthog.evaluate_flags(
+  "user_123",
+  person_properties: { plan: "pro" },
+  person_property_keys_known_absent: ["email"],
+  groups: { company: "acme" },
+  group_property_keys_known_absent: { company: ["industry"] }
+)
+```
+
+Local evaluation treats a listed key as unset, even if you also pass a value for it. `is_not_set` and the negated operators, such as `is_not` and `not_icontains`, match. Other operators don't. An operator the SDK can't evaluate locally, or a condition without a value, still falls back to `/flags`. A listed `$feature_enrollment/<flag key>` means the person isn't enrolled, so the flag's release conditions decide it.
+
+The legacy flag methods and `SendFeatureFlagsOptions` accept the same options. Fallback `/flags` requests include the listed keys. Each list allows up to 1000 keys, per group type for groups. A longer list raises `ArgumentError`, except on `capture(send_feature_flags:)`, which logs a warning and captures the event without flags.
+
 #### Evaluating feature flags locally in unicorn server
 
 If you have `preload_app true` in your unicorn config, you can use the [`after_fork`](https://www.rubydoc.info/gems/unicorn/Unicorn%2FConfigurator:after_fork) hook (which is part of the unicorn's configuration) to enable the feature flag cache to receive the updates from PostHog.
