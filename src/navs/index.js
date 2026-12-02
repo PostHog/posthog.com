@@ -3563,7 +3563,7 @@ export const docsMenu = {
             icon: 'IconPlug',
             color: 'purple',
             url: '/docs/model-context-protocol',
-            description: 'Connect PostHog to Claude, Cursor, and other agents',
+            description: 'Connect PostHog to Claude Code, Codex, Grok Build, and other agents',
         },
         {
             name: 'PostHog CLI',
@@ -4081,6 +4081,10 @@ export const docsMenu = {
                         {
                             name: 'What you actually get when you pay for a session recording',
                             url: '/docs/billing/what-you-pay-for-per-recording',
+                        },
+                        {
+                            name: 'What you actually get when you pay for a feature flag',
+                            url: '/docs/billing/what-you-pay-for-per-feature-flag',
                         },
                         {
                             name: 'Pre-paid plans',

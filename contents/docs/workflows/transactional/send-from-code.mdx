@@ -36,7 +36,7 @@ Send with a [project secret API key](/docs/api/project-secret-api-keys) that has
   classes="rounded"
 />
 
-The key can send emails and read their status, and nothing else. Keep it on your server, and never ship it to the browser. For a service that only reads statuses, set the scope to **Read**.
+The key can send emails, upload attachments, and read the status of a send. Keep it on your server, and never ship it to the browser. For a service that only reads statuses, set the scope to **Read**.
 
 ## Send the HTML
 
@@ -159,14 +159,22 @@ curl -X POST "https://us.posthog.com/api/messaging/send/email/" \
 | `attachments` | No | Files to attach. See [attachments](/docs/workflows/transactional/attachments). |
 | `sensitive` | No | See [sensitive data and tracking](/docs/workflows/transactional/sensitive-data). |
 | `tracking` | No | Turn opens, clicks, and engagement events on or off. |
-| `idempotency_key` | No | Send one so a retry never sends the email twice. See [retries and errors](/docs/workflows/transactional/retries-and-errors). |
+| `headers` | No | Up to 8 email headers to add, such as `{"X-Entity-Ref-ID": "order-1234"}`. See [headers and tags](#headers-and-tags). |
+| `tags` | No | Up to 10 names and values, such as `{"plan": "pro"}`, to break down the email's events by. See [headers and tags](#headers-and-tags). |
+| `Idempotency-Key` header | No | Send one so a retry never sends the email twice. Send it as a header, not in the body. See [retries and errors](/docs/workflows/transactional/retries-and-errors). |
 
 A request has `template_id` or `template_key`, not both. A project can have up to 1,000 keys, so use one key for each kind of email, never one for each recipient.
-
 
 To let your team change an email without a deploy, keep it as a [template in PostHog](/docs/workflows/transactional/templates) instead, and send its template ID. Both get the same checks, statuses, events, and metrics.
 
 <CopyPrompt prompt="Move our transactional emails to send through PostHog, keeping the HTML in our code." skill="sending-transactional-emails" />
+
+### Headers and tags
+
+Only a send with `template_key` takes `headers` and `tags`. Both are objects of names to string values.
+
+- **`headers`:** `In-Reply-To`, `References`, `List-Unsubscribe`, `List-Unsubscribe-Post`, `List-Id`, and any header that starts with `X-`, except `X-PostHog-` and `X-SES-`. A value has up to 870 ASCII characters and no line breaks. Only an `X-` header takes other characters, up to 200 bytes of UTF-8. When PostHog sets a header itself, such as `List-Unsubscribe` on marketing email, PostHog's value wins.
+- **`tags`:** a name has 1 to 64 letters, digits, `_`, or `-`, and starts with a letter or a digit. A value has 1 to 256 of the same characters. Each of the email's [engagement events](#email-engagement-events) carries them in `$email_tags`, so you can break down by a property such as `$email_tags.plan`.
 
 ## See it in PostHog
 
@@ -209,11 +217,17 @@ PostHog sends nothing when one of these checks fails. Each returns `400`.
 
 | Code | Cause |
 | --- | --- |
-| `sender_not_verified` | No verified sender can send from `from`, or there's no `from` and no verified default sender. |
+| `sender_not_verified` | The project has no verified sender, no verified sender can send from `from`, or the default sender isn't verified. |
+| `sender_required` | There's no `from` and no default sender, and the project has more than one verified sender. Send `from`, or set a default sender. |
+| `sandbox_fields_unsupported` | The project has no verified domain, so the [test sender](/docs/workflows/email/test-sender) sends the email, and the send has `cc`, `bcc`, `attachments`, `headers`, `tags`, reply headers, or a marketing `category`. |
 | `sensitive_template` | The send has `"sensitive": false`, but a sensitive template has the same key. |
 | `too_many_keys` | The project has 1,000 keys, and this `template_key` is new. |
 | `invalid_request` | `cc`, `bcc`, or `attachments` breaks a rule above. `attr` names the field. |
+| `invalid_header` | A header in `headers` breaks a rule above. |
+| `invalid_tag` | A tag in `tags` breaks a rule above. |
 | A field code, such as `required` | Another field is missing or breaks a rule above. `attr` names it. |
+
+When the test sender sends an email, PostHog ignores `from` and `reply_to`. The `202` response then has a `warnings` list with a `sandbox_sender` warning and a `setup_url` to [verify your domain](/docs/workflows/domain).
 
 See [retries and errors](/docs/workflows/transactional/retries-and-errors) for the errors every send can get.
 

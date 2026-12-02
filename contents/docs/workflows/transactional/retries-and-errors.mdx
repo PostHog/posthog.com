@@ -27,7 +27,7 @@ Send it as the `Idempotency-Key` header, or `idempotencyKey` in the SDKs. A key 
 
 ## What to retry
 
-Use `code` in your error handling. The `detail` text can change.
+The SDKs retry the codes marked **Yes** for you, up to two times, with the same idempotency key. Use `code` in your own error handling. The `detail` text can change.
 
 | Status | `code` | Retry? | What to do |
 | --- | --- | --- | --- |
@@ -37,6 +37,7 @@ Use `code` in your error handling. The `detail` text can change.
 | | `network_error` (SDKs) | Yes | Same as a `503`. |
 | `400` | A field code, such as `required` or `invalid` | No | Fix the field that `attr` names. |
 | `400` | `invalid_idempotency_key` | No | Send 1 to 255 visible ASCII characters. |
+| `400` | `sandbox_fields_unsupported` | No | Your project has no verified domain, so the [test sender](/docs/workflows/email/test-sender) can't send `cc`, `bcc`, `attachments`, reply headers, or a marketing `category`. Remove them, or [verify a domain](/docs/workflows/domain). |
 | `400` | `template_not_transactional` | No | [Make it transactional](/docs/workflows/transactional/templates#use-an-existing-template). |
 | `400` | `template_not_sendable` | No | Add a subject and body, and publish. |
 | `400` | `marketing_template` | No | Remove its marketing category. |
@@ -56,4 +57,4 @@ The SDKs also check some fields before they call PostHog, and return an `invalid
 
 ## Rate limits
 
-Each key can send 600 requests a minute and 20,000 an hour. All the keys in a project share the same limits in total. [Status lookups](/docs/workflows/transactional/status) have their own limits, so they don't use up the limits for sends. See [API and SDK limits](/docs/workflows/reference/limits#api-and-sdk-limits) for every limit on a send.
+A project can send 600 emails a minute and 20,000 an hour, and all its keys share these limits. The limits rise with the project's [sending tier](/docs/workflows/reference/limits#sending-tiers), to about 1% of its daily allowance a minute and 10% an hour at the top tiers. [Status lookups](/docs/workflows/transactional/status) have their own limits, so they don't use up the limits for sends. See [API and SDK limits](/docs/workflows/reference/limits#api-and-sdk-limits) for every limit on a send.

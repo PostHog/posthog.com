@@ -16,6 +16,33 @@
             ]
         },
         {
+            "source": "/forum/:path*",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex"
+                }
+            ]
+        },
+        {
+            "source": "/questions/:path*",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex"
+                }
+            ]
+        },
+        {
+            "source": "/community/:path*",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex"
+                }
+            ]
+        },
+        {
             "source": "/docs/:path*",
             "headers": [
                 {
@@ -66,6 +93,10 @@
                 {
                     "key": "Content-Type",
                     "value": "text/plain; charset=utf-8"
+                },
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex"
                 }
             ]
         },
@@ -101,6 +132,23 @@
                 {
                     "key": "Content-Type",
                     "value": "text/plain; charset=utf-8"
+                }
+            ]
+        },
+        {
+            "source": "/.well-known/ai-catalog.json",
+            "headers": [
+                {
+                    "key": "Content-Type",
+                    "value": "application/ai-catalog+json"
+                },
+                {
+                    "key": "Access-Control-Allow-Origin",
+                    "value": "*"
+                },
+                {
+                    "key": "Cache-Control",
+                    "value": "public, max-age=3600"
                 }
             ]
         },
@@ -8076,6 +8124,11 @@
         {
             "source": "/questions/subscriptions",
             "destination": "/forum/following",
+            "statusCode": 301
+        },
+        {
+            "source": "/questions/topic/pricing",
+            "destination": "/pricing",
             "statusCode": 301
         },
         {

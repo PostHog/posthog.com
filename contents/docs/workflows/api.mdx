@@ -58,7 +58,7 @@ Send the key as a bearer token.
 | Key | Endpoints | Scopes |
 | --- | --- | --- |
 | [Project secret API key](/docs/api/project-secret-api-keys) | Sending endpoints | `transactional_email:write` to send and upload attachments, `transactional_email:read` to read the status of a send, and `messaging_preference:write` to update opt-outs |
-| [Personal API key](/docs/api/personal-api-keys) | Project endpoints | `hog_flow:read` to read and `hog_flow:write` to make changes. The send history and the suppression list also need `person:read`, because they show recipients. Counts of what people did after an email also need `query:read`. |
+| [Personal API key](/docs/api/personal-api-keys) | Project endpoints | `hog_flow:read` to read and `hog_flow:write` to make changes. The send history and the suppression list also need `person:read`, because they show recipients. Counts of what people did after an email also need `query:read`. Launching or scheduling a broadcast also needs `person:read`. Counting an audience with `user_blast_radius` also needs the read scope for the data its filters use, such as `person:read`, `group:read`, or `query:read`. |
 
 Keep a project secret API key on your server. Keep a `hog_flow:write` key as safe as a password: it can turn on automations that email real people.
 
