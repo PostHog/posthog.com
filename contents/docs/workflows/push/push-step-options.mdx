@@ -4,8 +4,6 @@ showTitle: true
 title: Push step settings
 ---
 
-import { CopyPrompt } from "../_snippets/switch-prompt"
-
 The **Push** [step](/docs/workflows/automations/steps) in an automation sends a notification to every device that a person registered with your [push channels](/docs/workflows/push#connect-a-push-channel). This page covers each setting on the step, and what your app gets.
 
 Text fields take variables, for example `{event.properties.chat_id}` or `{person.properties.name}`. The body uses Liquid instead, for example `{{ person.properties.name }}`.
@@ -33,8 +31,6 @@ Text fields take variables, for example `{event.properties.chat_id}` or `{person
 | **TTL (seconds)** | How long FCM or APNs keeps the message for a device that's offline. |
 
 The step also has **Android** and **iOS** sections. On Android, you can set the priority, channel ID, sound, tag, icon, color, and click action. On iOS, you can set the sound, badge, subtitle, category, thread ID, interruption level, and mutable content.
-
-<CopyPrompt prompt="Add a push notification step to our onboarding automation." skill="building-workflows" />
 
 ## Delivery
 

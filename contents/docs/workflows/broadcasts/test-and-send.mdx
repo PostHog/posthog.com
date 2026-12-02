@@ -4,6 +4,8 @@ sidebar: Docs
 showTitle: true
 ---
 
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
 Sent email can't be unsent, so check it in a real inbox first.
 
 ## Send a test
@@ -51,3 +53,9 @@ To add delays, branches, or a follow-up email, click **Actions**, then **Open in
 To archive a broadcast, click **Archive** in its **Actions** menu, or in its menu in the list. Any schedule stops sending. You can't archive a broadcast while it's sending.
 
 An archived broadcast can go back to a draft with **Restore as draft**, or you can **Delete** it for good.
+
+## Follow up with your agent
+
+After a send, your agent can report how the broadcast did over the [PostHog MCP](/docs/workflows/mcp). It reads the results only:
+
+<CopyPrompt prompt="Report opens, clicks, bounces, and conversions for our most recent broadcast." skill="measuring-email-performance" />

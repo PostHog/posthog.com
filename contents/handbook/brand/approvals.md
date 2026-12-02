@@ -15,7 +15,7 @@ Not everything needs sign-off. Here's a rough guide:
 | New illustration or hedgehog                                 | Yes – [submit a request](/handbook/brand/art-requests)    |
 | Conference booth design                                      | Yes                                                       |
 | Print materials (going to a vendor)                          | Yes, before print                                         |
-| Merch design                                                 | Handled by Team Graphics                                  |
+| Merch design                                                 | Handled by <SmallTeam slug="graphics">Team Graphics</SmallTeam>                                  |
 | Partnerships or third-party co-branding                      | Yes                                                       |
 | Major website changes outside of the handbook, docs, or articles | Yes                                                   |
 | Social media graphics (simple)                               | Recommended if it's a significant post, otherwise no      |

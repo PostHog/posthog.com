@@ -16,14 +16,14 @@ A manager at PostHog has a short list of responsibilities:
 That's it.
 
 A manager at PostHog is _not_ responsible for:
-1. Deciding compensation - we have a [compensation calculator](/handbook/people/compensation) and the [process](/handbook/people/compensation#pay-reviews) is managed by the exec team
+1. Deciding compensation - we have a [compensation calculator](/handbook/people/compensation) and the [process](/handbook/people/compensation#pay-reviews) is managed by the <SmallTeam slug="blitzscale">exec team</SmallTeam>
 2. Setting tasks for your direct reports - that is not how [small teams](/handbook/company/small-teams) work
 3. Providing a [career progression](/handbook/people/career-progression) plan for your team
-4. Figuring out team structure - today that is all handled by the exec team
+4. Figuring out team structure - today that is all handled by the <SmallTeam slug="blitzscale">exec team</SmallTeam>
 5. "Approving," whether that's projects, expenses, days off, or accounts - people should have admin access by default to most things
 6. Dealing with HR issues - [you should escalate these](/handbook/people/grievances) to Fraser or Charles
-7. Anything legal-related, e.g. someone wants to quit or thinks they did something illegal - route this to the exec team
-8. Deciding to hire or fire people - the exec team do this
+7. Anything legal-related, e.g. someone wants to quit or thinks they did something illegal - route this to the <SmallTeam slug="blitzscale">exec team</SmallTeam>
+8. Deciding to hire or fire people - the <SmallTeam slug="blitzscale">exec team</SmallTeam> do this
 
 This guidance applies to all teams, irrespective of whether you manage an engineering or non-engineering team. 
 
@@ -94,7 +94,7 @@ Talking about long-term career goals every now and again is also important but e
 
 ### Performance
 
-We care about having a consistent, transparent, and fair way to handle recurring performance issues. We don’t want this to be a source of stress for you - it’s not your core responsibility as a team lead, and we want you to feel supported. The People & Ops team will prompt you to consider performance within your team at key moments to make this easy and straightforward, but you should proactively give feedback and raise concerns with your exec as they arise.
+We care about having a consistent, transparent, and fair way to handle recurring performance issues. We don’t want this to be a source of stress for you - it’s not your core responsibility as a team lead, and we want you to feel supported. The <SmallTeam slug="people">People & Ops team</SmallTeam> will prompt you to consider performance within your team at key moments to make this easy and straightforward, but you should proactively give feedback and raise concerns with your exec as they arise.
 
 - We expect you to regularly give proactive, actionable feedback to everyone on your team - it’s the most direct way to help troubleshoot issues upstream. This is particularly important at the 30-day, 60-day and 80-day check-ins after a new starter joins.
 -  The team lead will be asked to consider the following questions that are aligned with our values:
@@ -104,7 +104,7 @@ We care about having a consistent, transparent, and fair way to handle recurring
 - We expect you to actively raise performance issues with your exec.
   - Once you do, your exec will take the lead on the process. You’ll likely deliver feedback directly to the employee, but your exec will support and coach you through those conversations.
   - Your exec will look after the process and make any decisions required.
-  - If it ever comes to someone leaving, your exec will work with the People team to handle it carefully, sensitively and fairly.
+  - If it ever comes to someone leaving, your exec will work with the <SmallTeam slug="people">People team</SmallTeam> to handle it carefully, sensitively and fairly.
 
 ### The keeper test
 
@@ -116,7 +116,7 @@ As PostHog grows, it's increasingly important that all team leads help us keep t
 
 The keeper test is only sent for team members who have passed their [probation period](/handbook/people/compensation#probation-period). New starters are covered by the [30, 60, and 80-day check-ins](/handbook/people/onboarding#306090-day-check-ins) instead, so if you do not get a keeper test form for someone who joined recently, that is expected.
 
-That form will be shared with the relevant team Blitzscale member, so they can help where necessary.
+That form will be shared with the relevant <SmallTeam slug="blitzscale">team Blitzscale</SmallTeam> member, so they can help where necessary.
 
 Feedback also flows the other way. Direct reports are periodically asked to give feedback on their manager through an automated form, rating them against what we expect managers to focus on and explaining why. This keeps the bar for managers high too, and gives them honest signal on how they're doing.
 
@@ -145,7 +145,7 @@ We have compared statistics in Weave against other (imperfect!) metrics that can
 
 Two things:
 - You will conduct the technical interview by default. You'll also kick off the SuperDay with candidates, and be their main point of contact in Slack. Please help us keep hiring moving by giving feedback quickly!
-- If you think your team needs someone, make a <PrivateLink url="https://github.com/PostHog/company-internal/issues/new/choose">new hire request</PrivateLink>. The exec and people team are generally on top of hiring for all teams, but this is a good approach if you think something has been missed. You'll also be asked to do one of these anyway if we're hiring for a new type of role.
+- If you think your team needs someone, make a <PrivateLink url="https://github.com/PostHog/company-internal/issues/new/choose">new hire request</PrivateLink>. The exec and <SmallTeam slug="people">people team</SmallTeam> are generally on top of hiring for all teams, but this is a good approach if you think something has been missed. You'll also be asked to do one of these anyway if we're hiring for a new type of role.
 
 See the `#technical-interviewers` channel for more info here. 
 
@@ -161,7 +161,7 @@ Additionally, managers who are excelling with their teams may have limited inter
 
 ## What to expect from your Blitzscale team member if they are your manager
 
-The Blitzscale team's mission is to enable all other PostHog small teams to be successful. If you report into a Blitzscale team member here is what you can expect from them:- 
+The <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam>'s mission is to enable all other PostHog small teams to be successful. If you report into a <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam> member here is what you can expect from them:- 
 
 - They will make sure you know what our mission is and how you and your team contribute to that
 - They will make sure you know what our strategy is and how you and your team contribute to that
@@ -175,7 +175,7 @@ Here is a list of things you should not expect from them
 - micromanaging
 - lots of 1-1s
 - a detailed plan of how to do your job or be a manager
-- regularly work through problems live.... it's "you're the driver" not "blitzscale team member is the driver" it's not as catchy 
+- regularly work through problems live.... it's "you're the driver" not "<SmallTeam slug="blitzscale">blitzscale team</SmallTeam> member is the driver" it's not as catchy 
 
 
 ## Recommended reading

@@ -93,7 +93,7 @@ A common complaint about hackathons is that they are a waste of time. You spend 
 
 What does this look like in reality? Our [Logs](/logs) product can give you an idea:
 
-1. By the end of the 2025 offsite hackathon, the team had built OTEL log capture into ClickHouse, a query API, and a basic frontend.
+1. By the end of the 2025 offsite hackathon, the team had built OTEL log capture into our warehouse, a query API, and a basic frontend.
 
 2. After the offsite, the team felt it was worth continuing as Frank was looking into an internal logging solution anyways. He thought it could be “good enough” within one sprint.
 

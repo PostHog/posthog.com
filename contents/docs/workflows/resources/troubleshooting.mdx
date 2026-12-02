@@ -22,7 +22,7 @@ Start with the logs. Every run records each step it took, and why a step failed 
 | `the recipient has no email address` | Add a filter so only people with an email address reach the step. |
 | `is not a valid email address` or `has no reachable mail servers` | The address would hard bounce, so PostHog didn't send. Fix the address. |
 | `email sending is paused for this workflow` | Too many bounces or spam reports from this automation. Clean up its audience, then resume it. |
-| `email sending is suspended for this project` | See [deliverability](/docs/workflows/email/deliverability#when-something-goes-wrong). |
+| `email sending is suspended for this project` | See [keep your deliverability healthy](/docs/workflows/email/deliverability#if-a-rate-goes-over-the-line) and [how bounces, complaints, and suppressions work](/docs/workflows/concepts/bounces-and-suppressions). |
 
 To find every bounce or spam report, click **Bounced** or **Marked as spam** on an automation's **Metrics** tab. It opens **Invocations**, filtered to those runs.
 
@@ -77,7 +77,7 @@ The error `code` says why, and whether to retry. See [retries and errors](/docs/
 
 Open the run's logs:
 
-- **No active device token found:** the device never registered. Check your [SDK setup](/docs/workflows/push#register-devices).
+- **No active FCM device token found** or **No active APNS device token found:** the device never registered. Check your [SDK setup](/docs/workflows/push#register-devices).
 - **Rejected the device token as invalid:** the device registered with a different Firebase project or bundle ID. For APNs, check that the channel's **Environment** matches your app build.
 - **Rejected the integration credentials:** check the Firebase service account key, or the APNs signing key, key ID, and team ID.
 - **The device is no longer reachable:** the app was uninstalled or the token expired. PostHog removes the token.

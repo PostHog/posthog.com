@@ -33,8 +33,8 @@ export const applications: CarouselSlide[] = [
                     />
                 </aside>
                 <p>
-                    PostHog AI can find, watch, and summarize session recordings and you can do it from Cursor, Claude
-                    Code, VS Code, or any MCP-compatible agent.
+                    PostHog AI can find, watch, and summarize session recordings and you can do it from Claude Code,
+                    Codex, Grok Build, VS Code, or any MCP-compatible agent.
                 </p>
 
                 <div className="@container">

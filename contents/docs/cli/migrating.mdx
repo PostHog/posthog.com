@@ -96,7 +96,7 @@ Look in particular at:
 - The names of CI secrets, such as `POSTHOG_CLI_API_KEY`. You can't read their values, and you don't need to.
 - `PostHog/resolve-release@v1` in a GitHub Actions workflow. It runs posthog-cli inside the action, so [it changes too](#posthogresolve-release).
 
-Also look for a PostHog build plugin: `@posthog/nextjs-config`, `@posthog/webpack-plugin`, `@posthog/rollup-plugin` or `@posthog/nuxt`. A plugin runs the CLI for the build, so [it changes differently](#update-build-plugins).
+Also look for a PostHog build plugin: `@posthog/nextjs-config`, `@posthog/webpack-plugin`, `@posthog/rollup-plugin`, `@posthog/nuxt`, the `com.posthog.android` Gradle plugin, posthog-ios's `upload-symbols.sh`, or the `posthog-react-native` Xcode and Gradle scripts. A plugin runs the CLI for the build, so [it changes differently](#update-build-plugins).
 
 List what you found before you change anything, so the person can check it.
 
@@ -268,16 +268,25 @@ A script that reads hog's output passes `-o text` or `-o json`, as [Output](#out
 When a PostHog build plugin is the only thing that runs posthog-cli, update the plugin to a version that runs hog itself.
 The plugin config stays the same.
 
-| Plugin                    | First version that runs hog |
-| ------------------------- | --------------------------- |
-| `@posthog/nextjs-config`  | 1.13.0                      |
-| `@posthog/webpack-plugin` | 1.9.0                       |
-| `@posthog/rollup-plugin`  | 1.7.0                       |
-| `@posthog/nuxt`           | 1.10.0                      |
+| Plugin                                                  | First version that runs hog |
+| ------------------------------------------------------- | --------------------------- |
+| `@posthog/nextjs-config`                                | 1.13.0                      |
+| `@posthog/webpack-plugin`                               | 1.9.0                       |
+| `@posthog/rollup-plugin`                                | 1.7.0                       |
+| `@posthog/nuxt`                                         | 1.10.0                      |
+| `com.posthog.android` (Android Gradle plugin)           | 1.9.0                       |
+| `upload-symbols.sh` (posthog-ios)                       | 4.2.4                       |
+| `posthog-react-native` (JavaScript source map scripts)  | 4.90.0                      |
 
 Older versions run posthog-cli and need `personalApiKey`, so keep the key until the plugin is on one of these versions.
 In GitHub Actions, GitLab.com and Depot CI, the plugin can then use the job's OIDC token too:
 run `hog ci setup` as in [Log in from CI](#log-in-from-ci), then remove `personalApiKey` from the plugin config.
+
+The Android, iOS and React Native integrations run hog when it's installed, so install hog where the build runs, as in [Install hog](#install-hog).
+Without hog, they keep running posthog-cli and warn that it's deprecated.
+React Native's native symbol uploads run through the posthog-ios and Gradle plugin versions the app resolves, so they follow those rows.
+To keep posthog-cli while hog is installed, set `postHogExecutable = "posthog-cli"` in the Android Gradle plugin.
+With OIDC, remove `postHogApiKey` from the Android Gradle plugin config.
 
 The plugins still read posthog-cli's environment variables, such as `POSTHOG_RELEASE_MODE`, and print a warning to rename each one, as in [the table below](#environment-variables).
 

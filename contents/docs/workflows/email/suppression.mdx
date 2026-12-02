@@ -4,7 +4,9 @@ sidebar: Docs
 showTitle: true
 ---
 
-The suppression list holds addresses PostHog stops emailing, because email to them bounces or gets reported as spam. It protects your [deliverability](/docs/workflows/email/deliverability), so you don't have to clean your lists by hand.
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
+The suppression list holds addresses PostHog stops emailing, because email to them bounces or gets reported as spam. It protects your [deliverability](/docs/workflows/email/deliverability), so you don't have to clean your lists by hand. To learn why bounces and complaints harm your reputation, see [bounces, complaints, and suppressions](/docs/workflows/concepts/bounces-and-suppressions).
 
 An [opt-out](/docs/workflows/email/opt-outs) is a person's choice. A suppression is about the address: it can't, or shouldn't, get email.
 
@@ -26,6 +28,10 @@ Find the list under [**Messaging** > **Suppression list**](https://app.posthog.c
   alt="The suppression list"
   classes="rounded"
 />
+
+Your agent can review the list for you. It reads the list only, and removes nothing:
+
+<CopyPrompt prompt="List the most recent addresses on our PostHog suppression list and group them by reason." skill="building-workflows" />
 
 ## What it blocks
 

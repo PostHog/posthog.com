@@ -1,18 +1,19 @@
 ---
-title: Deliverability
+title: Keep your deliverability healthy
 sidebar: Docs
 showTitle: true
 ---
 
-Landing in the inbox comes down to three things: a domain that's set up correctly, a clean sending record, and email people want. PostHog runs the sending infrastructure. You bring the domain and the list.
+import { CopyPrompt } from "../_snippets/switch-prompt"
 
-## What PostHog handles
+<span id="what-posthog-handles" />
 
-- **No IP to warm up.** Email goes out through Amazon SES on shared IP addresses that already carry steady traffic.
-- **Transactional email goes first.** It never waits for your allowance, and goes out ahead of marketing email.
-- **Marketing grows with your record.** Your [sending allowance](/docs/workflows/broadcasts/large-audiences#your-sending-allowance) starts small and grows as you send clean email.
+This guide shows how to keep your email out of the spam folder: watch your sending health, keep your bounce and complaint rates low, and separate marketing from transactional email. PostHog runs the sending infrastructure. You bring the domain and the list.
 
-All projects in a region share one Amazon SES account, so one bad list can hurt everyone. That's why PostHog judges and limits each project on its own record.
+To understand the model behind these steps, read:
+
+- [How email reputation and deliverability work](/docs/workflows/concepts/deliverability-and-reputation), for shared Amazon SES IP addresses, SES tenants, DNS authentication, and domain reputation.
+- [How bounces, complaints, and suppressions work](/docs/workflows/concepts/bounces-and-suppressions), for what happens after a bounce or complaint, and how PostHog escalates when rates spike.
 
 ## Watch your sending health
 
@@ -23,7 +24,7 @@ The **Reputation** tab, under **Messaging**, shows your bounce and spam complain
 | Bounce rate (hard bounces) | 2% |
 | Spam complaint rate | 0.1% |
 
-A few sends don't decide a rate. The bounce rate counts from 200 emails, and the complaint rate from 1,000 emails or 3 complaints.
+Rates apply once sending volume is large enough to be meaningful.
 
 <ProductScreenshot
   imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/reputation_light_a2db2bb9d4.png"
@@ -32,38 +33,50 @@ A few sends don't decide a rate. The bounce rate counts from 200 emails, and the
   classes="rounded"
 />
 
-## When something goes wrong
+<CopyPrompt prompt="Check our email bounce rate, spam complaint rate, and current sending allowance, and flag any workflow driving bounces." skill="measuring-email-performance" />
 
-- **Your tier drops.** If your rates over the last 7 days are over a line, your project drops one tier, at most once a week. It climbs back the same way it [climbed the first time](/docs/workflows/broadcasts/large-audiences#your-sending-allowance).
-- **One workflow can pause.** PostHog can pause email from one workflow whose rates spike. Sends from it return `sending_paused`.
-- **Sending can be suspended.** PostHog or Amazon can stop all email from a project. Sends return `sending_suspended`, and a banner asks you to contact support. When sending starts again, the project starts again at tier 0.
+Check the tab the day after a big send. Complaints arrive hours after the email.
 
-PostHog also puts hard-bounced addresses and spam complaints on your [suppression list](/docs/workflows/email/suppression), so you don't email them again.
+<span id="when-something-goes-wrong" />
+
+### If a rate goes over the line
+
+- **Your tier drops.** Your project drops one tier, and its daily allowance goes down. It climbs back as it sends clean email. See [sending tiers](/docs/workflows/reference/limits#sending-tiers).
+- **One workflow pauses.** Sends from that workflow return `sending_paused`. Find the cause in its audience or content, then click **Resume sending** on the workflow's page. If it pauses again within 7 days of a resume, or PostHog staff paused it, only support can resume it.
+- **Sending is suspended.** Sends return `sending_suspended`, and a banner asks you to contact support. When sending starts again, the project starts again at tier 0.
 
 ## Keep your rates low
 
 - **Send only to people who asked:** signups, customers, and opt-ins. Never a bought or scraped list.
-- **Leave the suppression list alone.** Retrying a bounced address only bounces again.
+- **Leave the [suppression list](/docs/workflows/email/suppression) alone.** Retrying a bounced address only bounces again.
 - **Make unsubscribing easy.** Add an [unsubscribe link](/docs/workflows/email/unsubscribes) to every marketing email. Someone who can't find it clicks "Report spam" instead.
 - **Use a sender people know.** The same name and from address every time.
 - **Write a subject that matches the email.** No all caps, and no "RE:" on emails that aren't replies.
 - **Send steadily.** A weekly email to active people builds your record. A blast to a list that hasn't heard from you in months damages it.
 - **Drop people who never engage.** Send to a [cohort](/docs/data/cohorts) of active people, not everyone.
 
-Before a big send, send a test to your own address and to a personal Gmail or Outlook account. If it lands in spam for you, it will for them. Check **Reputation** the next day, because complaints arrive hours later.
+Before a big send, send a test to your own address and to a personal Gmail or Outlook account. If it lands in spam for you, it will for them. Gmail does not report spam complaints to senders, so this test also catches problems that your complaint rate can't show.
 
-## Keep marketing away from transactional
+<span id="keep-marketing-away-from-transactional" />
 
-1. **Pick a transactional [category](/docs/workflows/email/opt-outs#marketing-or-transactional)** for emails people need. They go out first and never wait.
-2. **Use a subdomain per stream,** such as `news.example.com` for marketing and `account.example.com` for transactional. A complaint spike on marketing then stays on the marketing subdomain.
+## Separate marketing from transactional
+
+1. **Pick a transactional [category](/docs/workflows/email/opt-outs#marketing-or-transactional)** for emails people need. They go out first and never wait for your allowance. See [marketing vs. transactional email](/docs/workflows/concepts/marketing-vs-transactional).
+2. **Use a subdomain per stream,** such as `news.example.com` for marketing and `account.example.com` for transactional. [Verify both domains](/docs/workflows/domain). A complaint spike on marketing then stays on the marketing subdomain.
+
+## Request a higher allowance
+
+Your [sending allowance](/docs/workflows/reference/limits#sending-tiers) starts at tier 0, or at tier 3 in an organization with a paid subscription and good billing standing, and grows as you send clean email. If you move from another provider and need more volume sooner:
+
+1. Go to the **Reputation** tab.
+2. On the **Sending allowance** card, click **Request a higher allowance**. The link shows only when it is enabled for your organization and your organization can open a support ticket.
+3. Add your use case to the support request, which has your sending record filled in, and send it.
 
 ## Questions
 
 **Can I get a dedicated IP?** No. A dedicated IP only builds a reputation with large, regular volume, and [Amazon recommends shared IPs](https://docs.aws.amazon.com/ses/latest/dg/dedicated-ip.html) for everyone else.
 
 **Can I use my own SMTP server or email provider?** No. You bring the domain, and PostHog sends through Amazon SES.
-
-**Can I get a higher allowance sooner?** If the **Sending allowance** card on the **Reputation** tab shows **Request a higher allowance**, click it. It opens a support request with your sending record filled in.
 
 **Does this apply to push, SMS, or webhooks?** No. Only email has a sending reputation and allowance.
 

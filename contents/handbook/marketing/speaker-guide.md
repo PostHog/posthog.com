@@ -12,7 +12,7 @@ You volunteered or have been asked  to speak at a dev meetup, give a demo at a c
 
 Before you build anything, answer three questions:
 
-**Who's in the room?** A meetup for early-stage founders is different from a Clickhouse conference. Find out: their [persona](/handbook/who-we-build-for). Are they product engineers or founders? What sized team do they work at? What stack? What company stage? Also, how many people will be in the room? Ask the organizer — they want your talk to land too.
+**Who's in the room?** A meetup for early-stage founders is different from a database conference. Find out: their [persona](/handbook/who-we-build-for). Are they product engineers or founders? What sized team do they work at? What stack? What company stage? Also, how many people will be in the room? Ask the organizer — they want your talk to land too.
 
 **What format are you filling?** Confirm the exact setup:
 

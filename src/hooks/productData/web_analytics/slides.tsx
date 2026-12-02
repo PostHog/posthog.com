@@ -47,8 +47,8 @@ export const applications: CarouselSlide[] = [
                     />
                 </aside>
                 <p>
-                    Ask PostHog AI about traffic from Cursor, Claude Code, VS Code, or any MCP-compatible agent – then
-                    keep coding with the answer in context.
+                    Ask PostHog AI about traffic from Claude Code, Codex, Grok Build, VS Code, or any MCP-compatible
+                    agent – then keep coding with the answer in context.
                 </p>
                 <div className="@container">
                     <LabeledList
