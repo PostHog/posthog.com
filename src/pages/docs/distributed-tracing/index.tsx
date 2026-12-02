@@ -99,7 +99,7 @@ export const Content = () => {
                     <ResourceItem
                         type="Web app"
                         title="Query traces with SQL"
-                        description="Run custom percentiles, breakdowns, and exports on posthog.trace_spans in HogQL"
+                        description="Run custom percentiles, breakdowns, and exports on posthog.trace_spans with SQL"
                         url="/docs/distributed-tracing/sql"
                     />
                     <ResourceItem

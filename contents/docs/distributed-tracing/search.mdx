@@ -4,99 +4,83 @@ sidebar: Docs
 showTitle: true
 ---
 
-{/* Scope: covers GA viewer controls on /tracing, including the facet rail (rolled out on US Cloud via tracing-facet-rail). Excludes feature-flagged saved views (tracing-saved-views), endpoints tab (tracing-endpoints-view), and impact strip (tracing-impact-strip). */}
+Use [Tracing](https://app.posthog.com/tracing) to narrow thousands of spans down to a slow, failed, or specific request. Filter from the top **filter bar**, toggle values in the left **facet rail**, or drag across a chart to zoom into a spike.
 
-import DurationUnits from './_snippets/duration-units.mdx'
+## Display modes
 
-A busy service sends thousands of spans every hour, so scrolling the raw list rarely helps. Filter down to the exact service, status, duration, or attribute you care about before opening a trace.
-
-- **When you need it.** You have spans arriving in PostHog and want to isolate slow, errored, or specific requests. If you haven't instrumented an app yet, start with [Install tracing](/docs/distributed-tracing/installation).
-- **What you get.** You get a filtered list of traces or spans, paired with volume and latency charts that zoom into spikes.
-- **How you know it worked.** The count next to the display toggle updates to match your filters, and clicking a row opens its trace waterfall.
-
-## Gather what you need
-
-Send at least one span to your PostHog project over OTLP or a PostHog SDK. Open [Tracing](https://app.posthog.com/tracing) in PostHog.
-
-## Pick a display mode
-
-Use the segmented toggle above the results table to change what each row represents.
+Use the segmented toggle above the results table to choose what each row represents:
 
 | Mode | What each row shows | Reach for it when |
 | --- | --- | --- |
 | **Spans** | Every matching span individually, including child spans | You're filtering on a child attribute like a database query or downstream HTTP call |
-| **Traces** | One row per trace, shown as its root span | You want an overview of whole requests without duplicate child rows |
+| **Traces** | One row per trace, shown as its root span | You want one row per request without duplicate child rows |
 | **Operations** | Spans aggregated by service and span name | You want to rank endpoints by request rate, error rate, or p95 latency |
 
-**Spans** is the default view mode. See [Analyze operations and compare windows](/docs/distributed-tracing/operations-and-compare) for the **Operations** table and time comparisons.
+**Spans** is the default mode. **Traces** mode sends `rootSpans: false`, so a child span match still displays that trace's root row.
 
-## Narrow results with filters
+Switch to **Spans** mode to inspect matching child rows directly, or see [Analyze operations and compare windows](/docs/distributed-tracing/operations-and-compare) for **Operations** mode.
 
-Use the filter bar at the top to combine filters with AND logic. The default time window is the last hour (`-1h`) in UTC.
+## Filter bar
 
-1. Pick one or more services in the **All services** dropdown.
-2. Click the search box to add a filter from three groups: **Spans**, **Span attributes**, or **Span resource attributes**.
-3. Choose an operator and a value, then press Enter.
-4. Adjust the date range picker on the right or click the refresh button to pull fresh spans.
+The filter bar combines filters with `AND` logic and defaults to the last hour (`-1h`) in UTC. Pick services in **All services**, filter in the search box (**Spans**, **Span attributes**, or **Span resource attributes**), or adjust the date range picker.
 
-Built-in fields under **Spans** cover the core OpenTelemetry envelope:
+### Span fields
+
+The **Spans** group filters on the OpenTelemetry span envelope:
 
 | Field | Format or values | Notes |
 | --- | --- | --- |
 | `trace_id` | 32-character hex or base64 | Matches every span in that trace |
 | `span_id` | 16-character hex or base64 | Matches one span |
 | `name` | String | Span operation name, such as `POST /checkout` |
-| `duration` | Milliseconds | Enter `1000` to filter spans slower than one second |
+| `duration` | Milliseconds | Enter `1000` to match spans taking one second (`duration` uses milliseconds, not nanoseconds) |
 | `status_code` | `OK` or `Error` | `OK` matches both OpenTelemetry `Unset` (`0`) and `OK` (`1`). `Error` matches `2` |
 | `kind` | `Unspecified`, `Internal`, `Server`, `Client`, `Producer`, `Consumer` | Maps to OpenTelemetry span kinds `0` through `5` |
 
-In the web viewer, available operators depend on the field:
+Available operators in the filter bar depend on the field:
 
 - `trace_id`, `span_id`, `kind`, and `status_code` offer `exact` and `is_not`.
 - `duration` offers `exact`, `is_not`, `gt`, `gte`, `lt`, and `lte`.
-- `name` offers `exact`, `is_not`, `icontains`, `not_icontains`, prefix/suffix matches, `regex`, and `not_regex`.
-- Span attributes and span resource attributes offer the same string operators as `name`, plus `is_set` and `is_not_set`.
+- `name` offers `exact`, `is_not`, `icontains`, `not_icontains`, prefix and suffix matches, `regex`, and `not_regex`.
 
-In the [Tracing API](/docs/api/tracing), string fields and attributes accept the full string operator set, numeric fields accept `exact`, `gt`, `gte`, `lt`, and `lte`, and attributes accept `is_set` and `is_not_set`.
+### Span and resource attributes
 
-In the [Tracing API](/docs/api/tracing) and [PostHog MCP](/docs/distributed-tracing/surfaces/mcp), `type: "span"` filters accept `is_root_span` (`Boolean`), which requires the root span itself to match. By contrast, **Traces** mode in the web viewer sends `rootSpans: false`, so a filter match on any child span still selects the trace and displays its root row.
+**Span attributes** and **Span resource attributes** support the same string operators as `name`, plus `is_set` and `is_not_set`.
 
-<DurationUnits />
+Autocomplete only suggests attribute keys observed inside your active date range. If an attribute key doesn't appear in the picker, widen the date range and search again.
 
-## Filter with the facet rail
+## Facet rail
 
-On US Cloud, the Tracing viewer displays a facet rail on the left by default so you can toggle common filter values without typing them into the search bar. It includes **Service** and **Status** (folding `Unset` into `OK`), shows curated resource-attribute facets (**Environment**, **Version**, **Namespace**, **Deployment**, and **Host**) whenever your spans emit those keys, and lets you add custom facets for any span or resource attribute. Clicking a value cycles through unchecked, included, and excluded (**Service** is include-only). Click **Hide filters** or **Show filters** to the left of the display toggle to collapse or reopen the rail. PostHog remembers your collapsed state per user.
+On US Cloud, the facet rail opens on the left by default so you can toggle common filter values without typing in the filter bar. Click **Hide filters** or **Show filters** beside the display toggle to collapse or reopen it (PostHog remembers your choice per user).
 
-## Brush charts to zoom
+The rail always shows **Service** and **Status** (folding `Unset` into `OK`). It adds **Environment**, **Version**, **Namespace**, **Deployment**, and **Host** when your spans emit those attributes.
 
-The chart area sits directly above the list and syncs with your active filters.
+You can also pin custom facets for any span or resource attribute. Clicking a value cycles through unchecked, included, and excluded (**Service** is include-only).
 
-- **Activity sparkline.** Shows span volume over time. Drag across any spike to zoom the date range to that window.
-- **Latency heatmap.** Plots span duration against time, so p99 outliers stand out from normal traffic. Drag a box over a slow band to filter both the time window and duration range at once.
-- **Duration histogram.** Replaces the activity bars when you sort by **Duration** and shows where your slowest spans cluster.
+## Volume and latency charts
 
-Switch between **Activity** and **Heatmap** using the chart toggle above the plot. Heatmap mode isn't available while a time comparison is active.
+Use the **Activity** and **Heatmap** toggle above the chart area to switch plots (heatmap mode is disabled while a time comparison is active).
 
-## Check it worked
+### Volume over time
 
-Look for these signals after applying filters:
+**Activity** mode defaults to a bar chart of span volume by service. Drag across any spike to zoom the date range to that window.
 
-- **Updated count.** The matching count beside the **Spans / Traces / Operations** toggle updates without an error banner.
-- **Synced chart.** The sparkline or heatmap redraws for your chosen services and time range.
-- **Trace drilldown.** Clicking any row opens the trace drawer anchored on that span.
+### Latency heatmap
 
-## Customize columns and sort
+**Heatmap** mode plots span duration against time so p99 outliers stand out from normal traffic. Drag a box over a slow band to filter both the time window and duration range at once.
 
-The list starts with seven built-in columns: **Timestamp**, **Name**, **Service**, **Kind**, **Duration**, **Status**, and **Trace ID**. Click **Timestamp** or **Duration** in the table header to sort.
+### Duration distribution
 
-- **Sort by Timestamp.** Orders newest or oldest first using cursor pagination.
-- **Sort by Duration.** Orders slowest or fastest first using offset pagination, and switches the chart to the duration histogram.
+Sorting the table by **Duration** replaces **Volume over time** automatically and shows where your slowest spans cluster.
 
-Click **Configure columns** on the right of the display bar to add span or resource attributes, hide built-in columns, or reorder them. Drag column dividers to resize widths, or promote an attribute to a column from the [span inspector](/docs/distributed-tracing/inspect-traces).
+## Sorting and columns
 
-## Fix what goes wrong
+The table starts with seven built-in columns: **Timestamp**, **Name**, **Service**, **Kind**, **Duration**, **Status**, and **Trace ID**. Click **Timestamp** (cursor pagination) or **Duration** (offset pagination) in the header to sort.
 
-- **No spans match your filter.** Check the date range first, since the viewer defaults to the last hour. Check that `duration` is in milliseconds rather than nanoseconds. If you're filtering on a child span attribute in **Traces** mode, switch to **Spans** mode to see matching child rows.
-- **An attribute doesn't appear in autocomplete.** Autocomplete only suggests keys observed inside your active date range. Widen the date range, then search again.
+Click **Configure columns** on the right of the display bar to add span or resource attributes, hide built-in columns, or reorder them. Drag column dividers to resize widths, or promote an attribute to a column from the [span inspector](/docs/distributed-tracing/inspect-traces#span-inspector).
 
-See also: [Inspect traces and spans](/docs/distributed-tracing/inspect-traces) · [Analyze operations and compare windows](/docs/distributed-tracing/operations-and-compare) · [Query traces with SQL](/docs/distributed-tracing/sql)
+## Related
+
+- [Inspect traces and spans](/docs/distributed-tracing/inspect-traces)
+- [Analyze operations and compare windows](/docs/distributed-tracing/operations-and-compare)
+- [Query traces with SQL](/docs/distributed-tracing/sql)

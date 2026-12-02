@@ -4,21 +4,13 @@ sidebar: Docs
 showTitle: true
 ---
 
-{/* Scope: covers querying posthog.trace_spans in the PostHog SQL editor (https://app.posthog.com/sql) and the embedded SQL tab inside /tracing (rolled out on US Cloud via tracing-scene-tabs). */}
+Query `posthog.trace_spans` with [SQL](/docs/sql) when you need custom percentiles, attribute breakdowns, or exports beyond the viewer controls. Run queries in the [SQL editor](https://app.posthog.com/sql), the **SQL** tab inside [Tracing](https://app.posthog.com/tracing) on US Cloud, or the [Query API](/docs/api/queries) using standard [SQL expressions and ClickHouse functions](/docs/sql/clickhouse-functions).
 
-Query your spans directly in PostHog SQL when you need custom percentiles, attribute aggregations, or reports beyond the viewer controls.
+Always include the `posthog.` namespace (`FROM posthog.trace_spans`). Querying `trace_spans` without the prefix fails with ``Unknown table `trace_spans` ``.
 
-- **When you need it.** You want custom groupings, quantiles, or exports over raw span records in the [SQL editor](https://app.posthog.com/sql) or the **SQL** tab inside [Tracing](https://app.posthog.com/tracing).
-- **What you get.** You get direct HogQL access to `posthog.trace_spans`, including span attributes, resource attributes, events, and links.
-- **How you know it worked.** The first starter query returns recent span rows with `trace_id_hex` and `duration_ms`.
+## Table schema
 
-## Gather what you need
-
-Send spans to your PostHog project, then open either the [SQL editor](https://app.posthog.com/sql) or the **SQL** tab inside [Tracing](https://app.posthog.com/tracing) (rolled out on US Cloud). Always qualify the table name as `posthog.trace_spans`, since spans are only registered under the `posthog.` namespace.
-
-## Read the table schema
-
-Each row in `posthog.trace_spans` represents one OpenTelemetry span.
+Each row in `posthog.trace_spans` represents one OpenTelemetry span:
 
 | Column | Type or encoding | Notes |
 | --- | --- | --- |
@@ -46,9 +38,11 @@ Each row in `posthog.trace_spans` represents one OpenTelemetry span.
 | `links` | Array (`String`) | JSON strings with `trace_id`, `span_id`, and `attributes` |
 | `dropped_links_count` | Integer | Span links dropped by the SDK before export |
 
-## Run starter queries
+## Example queries
 
-List recent spans from the last hour with durations converted to milliseconds:
+### Recent spans
+
+List spans from the last hour with hex IDs and millisecond durations:
 
 ```sql
 SELECT
@@ -64,6 +58,8 @@ WHERE timestamp > now() - INTERVAL 1 HOUR
 ORDER BY timestamp DESC
 LIMIT 100
 ```
+
+### Operation latency percentiles and error rate
 
 Compute p50, p95, p99 latency, and error rate per operation over the last 6 hours:
 
@@ -84,7 +80,9 @@ ORDER BY p95_ms DESC
 LIMIT 50
 ```
 
-Look up a single trace using its 32-character hex `trace_id`:
+### Lookup by hex trace ID
+
+Fetch every span in one trace from its 32-character hex `trace_id`:
 
 ```sql
 SELECT
@@ -100,23 +98,16 @@ WHERE trace_id = base64Encode(unhex('<trace_id_hex>'))
 ORDER BY timestamp ASC
 ```
 
-> **Convert hex IDs before filtering `trace_id`.** Pass a lowercase 32-character hex string with no dashes to `unhex()`. A dashed UUID gives the wrong byte length and silently matches zero rows.
+> **Strip dashes before calling `unhex()`.** Pass a lowercase 32-character hex string with no dashes to `base64Encode(unhex('...'))`. A dashed UUID decodes to 18 bytes rather than 16 and matches zero rows.
 
-## The cluster limits
+## Cluster and retention limits
 
-Two storage boundaries apply to `posthog.trace_spans`:
+- **Separate ClickHouse cluster.** `posthog.trace_spans` sits on the Logs cluster, separate from `events`. Joining `posthog.trace_spans` with `events` fails with `Cannot query tables from different clusters`, so run two queries for Product Analytics or [AI Observability](/docs/distributed-tracing/link-ai-observability#query-both-products-together).
+- **Retention and partition pruning.** Spans expire after `14` days by default (configurable under **Settings > Environment > Tracing** on US Cloud). Always filter on `timestamp` (and `service_name` before scanning `attributes`) so wide ranges don't time out.
 
-- **Separate ClickHouse cluster.** `posthog.trace_spans` sits on the Logs cluster, separate from `events`. A single SQL query can't join `posthog.trace_spans` with `events` and fails with `Cannot query tables from different clusters`. Run two queries when correlating with Product Analytics or [AI Observability](/docs/distributed-tracing/link-ai-observability#query-both-products-together).
-- **Default retention.** Spans expire after 14 days by default. Always include a `timestamp` filter, so ClickHouse prunes partitions quickly.
+## Related
 
-## Check it worked
-
-Your query returns span rows with readable hex `trace_id_hex` values and millisecond durations.
-
-## Fix what goes wrong
-
-- **Table `trace_spans` not found.** Add the `posthog.` prefix so the query reads `FROM posthog.trace_spans`.
-- **Hex `trace_id` filter returns zero rows.** Remove dashes and wrap the 32-character hex ID in `base64Encode(unhex('...'))`.
-- **Query times out on wide ranges.** Add a tighter `WHERE timestamp > now() - INTERVAL ...` bound and filter on `service_name` before scanning `attributes`.
-
-See also: [Link traces to AI Observability](/docs/distributed-tracing/link-ai-observability) · [Tracing API reference](/docs/api/tracing) · [Search and filter traces](/docs/distributed-tracing/search)
+- [SQL access in PostHog](/docs/sql)
+- [Link traces to AI Observability](/docs/distributed-tracing/link-ai-observability)
+- [Tracing API reference](/docs/api/tracing)
+- [Search and filter traces](/docs/distributed-tracing/search)

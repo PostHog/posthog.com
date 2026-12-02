@@ -189,10 +189,10 @@ To read the prompts and the model responses, query the `posthog.ai_events` table
 - **With a PostHog SDK, only the trace ID joins the two products.** `$ai_span_id` from an SDK identifies a generation or a span inside AI Observability and doesn't match `posthog.trace_spans.span_id`. With OpenTelemetry, `$ai_span_id` is the span ID in hexadecimal, so `base64Encode(unhex(...))` converts it to `span_id`.
 - **A trace can arrive without its root span.** If a process stops before flushing its root span, child spans still arrive, so don't filter on `is_root_span` alone when collecting trace IDs.
 - **PostHog does not link the two products in the UI.** A span doesn't show a button to its LLM trace, and an LLM trace doesn't show a button to its span.
-- **Spans sit on a separate cluster and expire after 14 days.** See [Query traces with SQL](/docs/distributed-tracing/sql#the-cluster-limits) for `posthog.trace_spans` limits.
+- **Spans sit on a separate cluster and expire after 14 days.** See [Query traces with SQL](/docs/distributed-tracing/sql#cluster-and-retention-limits) for `posthog.trace_spans` limits.
 
 ## Next steps
 
 - **[Traces](/docs/ai-observability/traces)** – how AI Observability groups generations and spans into a trace
-- **[Link error tracking](/docs/ai-observability/link-error-tracking)** – attach exceptions to the same `$ai_trace_id`
+- **[Link Error Tracking](/docs/ai-observability/link-error-tracking)** – attach exceptions to the same `$ai_trace_id`
 - **[Search logs](/docs/logs/search)** – filter logs by `trace_id`, in hexadecimal or base64

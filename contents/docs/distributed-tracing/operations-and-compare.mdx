@@ -4,23 +4,11 @@ sidebar: Docs
 showTitle: true
 ---
 
-{/* Scope: covers GA Operations tab, /tracing/operation detail scene, CompareMenuButton, ComparisonBar, TraceCompareTable, and TraceCompareFlame. Excludes feature-flagged Endpoints view (tracing-endpoints-view), alert creation presets (platform-alerts + platform-alerts-source-traces), user impact columns (tracing-impact-strip), and service page links (unified-apm-product). */}
+Aggregate spans by service and operation in [Tracing](https://app.posthog.com/tracing) to rank your slowest or highest-error endpoints, or diff windows to catch deploy regressions. Keep span names low-cardinality (like `GET /orders/:id` rather than `GET /orders/123`) and put variable IDs in attributes so dynamic paths don't fragment rows.
 
-Individual traces explain one slow request. Group spans by operation and compare time windows to spot which endpoint regressed across all traffic after a deploy.
+## Operations view
 
-- **When you need it.** Latency spiked or a deploy just landed, and you need to rank slow operations or diff performance against a baseline window.
-- **What you get.** You get per-operation throughput, error rate, and p50/p95/p99/p99.9 latency, plus a change-ranked diff table and call-tree flame graph.
-- **How you know it worked.** The **Operations** table ranks your busiest or slowest spans, and enabling **Compare** highlights regressions over 20% with red p95 deltas and the **Regressed** filter count.
-
-## Gather what you need
-
-Open [Tracing](https://app.posthog.com/tracing) with your target services and filters set. Keep span names low-cardinality (like `GET /users/:id` rather than `GET /users/123`), since aggregation groups by service and span name.
-
-## Rank operations
-
-Switch the display toggle from **Spans** to **Operations**. PostHog aggregates up to `5,000` operations matching your current filters and time range.
-
-Each row shows:
+Switch the display toggle from **Spans** to **Operations** to aggregate up to `5,000` operations matching your active filters and date range:
 
 | Column | What it measures |
 | --- | --- |
@@ -32,36 +20,30 @@ Each row shows:
 | **p50 / p95 / p99 / p99.9** | Median, 95th, 99th, and 99.9th percentile duration |
 | **Total time** | Cumulative duration across matching spans |
 
-Click any column header to sort. Sort by **p95** or **Error rate** to find broken or slow operations without opening traces one by one.
+Click any column header to sort by latency, volume, or error rate.
 
-## Drill into one operation
+### Operation details
 
-Click any row in the **Operations** table to open its operation detail page (`/tracing/operation`).
+Click any row in the **Operations** table to open its detail view (`/tracing/operation`):
 
-The detail page combines three tools for that single operation:
+- **Headline stats.** Shows requests, error rate, p50, p95, and p99 across the selected date range.
+- **Histogram and Heatmap.** Switch between **Histogram** and **Heatmap** to spot bimodal latency (such as cache hits versus cold queries). Drag across a slow bucket to filter sampled traces to that duration band.
+- **Sampled traces.** Step through example traces in your selected band and inspect their span waterfalls inline.
 
-1. **Headline stats.** Shows requests, error rate, p50, p95, and p99 for the selected date range.
-2. **Histogram or latency heatmap.** Switch between **Histogram** and **Heatmap** to spot bimodal latency (such as cache hits versus cold database queries). Drag across a slow bucket to filter sampled traces to that exact duration band.
-3. **Sampled traces.** Step through example traces matching your selected duration band and inspect their full span waterfall inline.
+## Compare time windows
 
-## Compare two time windows
-
-Use **Compare** in the display bar (available in **Spans** or **Traces** mode) to diff your active time window against a baseline.
-
-Pick one of four baselines from the **Compare** menu:
+Open **Compare** in the display bar from **Spans** or **Traces** mode to diff your active window against a baseline:
 
 - **vs previous period.** Shifts the baseline back by the exact length of your selected range.
 - **vs yesterday.** Compares against the same window 24 hours earlier.
 - **vs same time last week.** Compares against the same window 7 days earlier.
-- **Custom time windows.** Places two draggable, equal-length windows on the sparkline inside the visible range. Resizing one window resizes the other to match, and custom windows can overlap.
+- **Custom time windows.** Places two equal-length windows you can drag across the sparkline inside the visible range. Resizing one window resizes the other to match, and custom windows can overlap.
 
-> **Overlapping presets disable automatically.** If your range is longer than a preset shift, like a 48-hour range **vs yesterday**, PostHog disables that preset. Otherwise, overlapping windows wash out the delta.
+Presets shifting less than your active range (such as 48 hours **vs yesterday**) disable automatically so overlaps don't wash out the delta. Shorten your date range or pick **Custom time windows** instead.
 
-## Read the comparison table
+### Comparison table
 
-While a comparison is active, the span list turns into a comparison table grouped by service and operation. Rows sort by biggest movers first, so regressions float to the top without clicking.
-
-PostHog classifies each row using a `±20%` p95 latency threshold and a minimum sample size of `10` spans in both windows:
+While a comparison is active, the span list switches to an operation diff table sorted by biggest movers first. PostHog classifies each operation using a `±20%` p95 latency threshold and at least `10` spans in both windows:
 
 | Bucket | Rule |
 | --- | --- |
@@ -71,28 +53,16 @@ PostHog classifies each row using a `±20%` p95 latency threshold and a minimum 
 | **Gone** | Operation appeared in the baseline with zero spans in the current window |
 | **Unchanged** | Within ±20%, or fewer than 10 spans in either window |
 
-Use the segmented filter bar above the table (**All**, **Regressed**, **Improved**, **New**, **Gone**) to focus on one bucket. Only **New** and **Gone** rows show a tag. **Regressed** and **Improved** rows carry no tag and stand out through their colored p95 deltas (red for increases in latency and errors, green for decreases, neutral for count deltas) and filter counts.
+Filter buckets using the segmented bar above the table (**All**, **Regressed**, **Improved**, **New**, **Gone**). Only **New** and **Gone** rows carry status tags, while **Regressed** and **Improved** show colored p95 deltas (red for slower or higher-error rows, green for improvements).
 
-## Diff call trees
+### Comparison flame graph
 
-Click any row in the comparison table to open its flame graph. It aggregates the call tree for both windows and colors each child bar by its p50 shift at the same `±20%` threshold.
+Click any row in the comparison table to open a combined call-tree flame graph colored by p50 shift at the same `±20%` threshold. Hover a bar for current and baseline counts, percentiles, and deltas, or click it to zoom into that branch.
 
-Hover any bar to see current and baseline call counts, p50, p95, p99, total duration, and percentage deltas. Click a bar to zoom into that subtree, or use the search input to locate a specific child span.
+Click **Exit comparison** in the **Compare** menu to return to the span list.
 
-Click **Exit comparison** in the **Compare** menu or close the comparison bar to return to the regular span list.
+## Related
 
-## Check it worked
-
-Check for these signals:
-
-- **Operations table.** Rows rank service and span names with request rates, error rates, p50/p95/p99/p99.9 durations, and total time.
-- **Comparison bar.** Both UTC time windows appear above the table (presets stay non-overlapping, while custom windows can overlap).
-- **Comparison rows.** Operations with at least 10 spans in both windows show colored percentage deltas and move into the **Regressed** or **Improved** filter counts, while **New** and **Gone** rows display status tags.
-- **Diff flame graph.** Clicking a regressed row opens a flame graph showing which child span slowed down.
-
-## Fix what goes wrong
-
-- **Too many rows or noisy "New" operations.** Your span names include high-cardinality values such as user IDs, UUIDs, or raw URL paths. Replace variable segments with route templates (`GET /orders/:id`) and move variable values into span attributes.
-- **Compare preset is disabled.** Shorten your date range in the filter bar so it's narrower than the baseline shift. You can also switch to **Custom time windows** and drag the two overlays on the sparkline.
-
-See also: [Search and filter traces](/docs/distributed-tracing/search) · [Inspect traces and spans](/docs/distributed-tracing/inspect-traces) · [Use distributed tracing over PostHog MCP](/docs/distributed-tracing/surfaces/mcp)
+- [Search and filter traces](/docs/distributed-tracing/search)
+- [Inspect traces and spans](/docs/distributed-tracing/inspect-traces)
+- [Use distributed tracing over PostHog MCP](/docs/distributed-tracing/surfaces/mcp)

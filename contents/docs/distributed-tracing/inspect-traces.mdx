@@ -4,38 +4,22 @@ sidebar: Docs
 showTitle: true
 ---
 
-{/* Scope: covers GA TraceDrawer, TraceView (Waterfall and Flame graph), and SpanInspector tabs (Attributes, Query, Logs, Errors, Operations, Raw). Excludes feature-flagged inline AI events (tracing-ai-events), Metrics tab (metrics), and shared TraceDialog (tracing-trace-dialog). */}
+Click any row in [Tracing](https://app.posthog.com/tracing) (or a sampled trace on an [operation detail page](/docs/distributed-tracing/operations-and-compare#operation-details)) to open the trace drawer. The drawer pairs the left trace tree with the right span inspector and footer buttons to resize, hide the inspector, or toggle full screen.
 
-A slow or failed row doesn't show which call broke. Open the trace drawer to see every span in the request, find where wall-clock time went, and jump to correlated logs or errors.
+## Waterfall and flame graph
 
-- **When you need it.** You spotted a slow or errored row in [Tracing](https://app.posthog.com/tracing) and need the root cause inside that request.
-- **What you get.** The drawer opens a span waterfall or flame graph on the left and the span inspector on the right.
-- **How you know it worked.** Selecting any bar on the left updates the summary header and attributes on the right without leaving the trace.
-
-## Gather what you need
-
-Send spans to your PostHog project over OTLP or a PostHog SDK. Follow [Install tracing](/docs/distributed-tracing/installation) if your project doesn't have spans yet.
-
-## Open a trace
-
-Open [Tracing](https://app.posthog.com/tracing) and click any row in **Spans** or **Traces** mode. You can also inspect sampled traces inline from an [operation detail page](/docs/distributed-tracing/operations-and-compare).
-
-## Read the waterfall
-
-The left pane shows the trace tree, and the right pane inspects the selected span.
-
-Drag the divider to resize the inspector, or use the bottom-right drawer footer buttons to hide it or toggle fullscreen.
-
-The left pane supports two views:
+Switch the left pane between two views:
 
 | View | What it shows | Reach for it when |
 | --- | --- | --- |
 | **Waterfall** | Every span laid out chronologically as nested bars, colored by service | You want to see sequence, concurrency, gaps, and which call waited on what |
 | **Flame graph** | A call tree aggregating repeated operations by total duration | A trace has loops or N+1 queries and you want the heaviest call paths grouped together |
 
-If your instrumentation missed a parent span, PostHog groups orphan spans under a top-level `<parent span missing>` row so you don't lose child timing. Select that placeholder row to see the missing-parent details in the inspector.
+Clicking any bar in **Waterfall** mode updates the span inspector on the right. Clicking a bar in **Flame graph** mode zooms into that aggregated call path instead.
 
-Use keyboard shortcuts in **Waterfall** mode to move through large traces faster:
+### Keyboard shortcuts
+
+Use keyboard shortcuts in **Waterfall** mode to step through spans quickly:
 
 | Key | Action |
 | --- | --- |
@@ -43,40 +27,41 @@ Use keyboard shortcuts in **Waterfall** mode to move through large traces faster
 | `Left` / `Right` | Collapse or expand the selected span's children |
 | `Escape` | Close the trace drawer |
 
-## Navigate large traces
+### Pagination and trace links
 
-The trace API returns up to `2,000` spans per page. To load the next page, scroll to the bottom of the waterfall or click the load-more footer in the flame graph.
+The trace API loads up to `2,000` spans per page. Scroll to the bottom of the waterfall or click **Load more spans** in the flame graph footer to fetch the next page.
 
-Click the link icon in the drawer header to copy a direct URL to the trace. The URL includes the trace timestamp as a lookup hint, which keeps the lookup narrow (falling back to all retained spans if nothing matches within one hour of the timestamp).
+Click the link icon in the drawer header to copy a direct URL to the trace. The URL includes the trace timestamp to search within one hour each side, and falls back to all retained spans if nothing matches.
 
-## Use the span inspector
+### Missing parent spans
 
-The summary header shows the operation name, status badge (the HTTP status code such as `200` or `500` when `http.response.status_code` or `http.status_code` is present, otherwise `OK` for OK and Unset or `Error`), service dot, duration, and timestamp range. Copy `Span ID`, `Trace ID`, or a child span's `Parent span ID` from the header.
+When no span matching `parent_span_id` arrives in PostHog, orphan spans group under a top-level `<parent span missing>` row so child timing stays visible. This usually means an upstream service isn't instrumented, a sampler dropped the parent, or a short-lived serverless or CLI process exited before calling `flush()`.
 
-If every span with an identity resolves to one person or session, the drawer header also shows person and session chips.
+## Span inspector
 
-The inspector renders up to six tabs depending on what the span carries:
+### Summary header
 
-- **Attributes.** Lists span attributes, resource attributes, and OpenTelemetry span events. Use the inline buttons beside any attribute to include it in viewer filters, exclude it, or add it as a column in the span list.
-- **Query.** Appears whenever a span carries a `db.query.text` or `db.statement` attribute. Highlights and wraps the SQL with a copy button without reformatting it.
-- **Logs.** Shows correlated logs from [PostHog Logs](/docs/logs). Switch between **Whole trace** and **This span**, or click through to open the full Logs view with filters pre-applied.
-- **Errors.** Lists correlated issues from [Error Tracking](/docs/error-tracking) when you have Error Tracking viewer access. Switch between **This span**, **This trace**, and **This session**.
-- **Operations.** Shows the top 5 operations (with a "Showing 5 of N operations." note when there are more) across **Operation**, **Spans**, **Self time**, and **Share**, sorted by self time descending. Switch between **Whole trace** and **This span**, and click a row to highlight all matching spans in the waterfall or focus them in the flame graph.
+The top of the inspector shows the operation name, status badge, service dot, duration, and timestamp range. Buttons let you copy `Span ID`, `Trace ID`, or a child span's `Parent span ID`.
+
+The status badge shows the HTTP code (such as `200` or `500`) when `http.response.status_code` or `http.status_code` is set. Otherwise it shows `OK` (including OpenTelemetry `Unset`) or `Error`.
+
+When all loaded spans with an identity resolve to one user or session, the drawer header also displays person and session chips.
+
+### Inspector tabs
+
+The inspector renders up to six tabs depending on what the selected span carries:
+
+- **Attributes.** Lists span attributes, resource attributes, and OpenTelemetry span events. Inline buttons let you include an attribute in filters, exclude it, or add it as a list column.
+- **Query.** Appears when a span has `db.query.text` or `db.statement`, highlighting and wrapping the SQL with a copy button without reformatting it.
+- **Logs.** Shows correlated records from [Logs](/docs/logs) scoped to **Whole trace** or **This span**. If empty, verify your logger emits the active OpenTelemetry `trace_id` and `span_id`.
+- **Errors.** Lists correlated issues from [Error Tracking](/docs/error-tracking) across **This span**, **This trace**, and **This session** when you have Error Tracking access. If empty, verify `$exception` events carry `$trace_id`, `$span_id`, or `$session_id`.
+- **Operations.** Ranks the top 5 operations by self time descending (`Showing 5 of N operations.` when more exist) across **Operation**, **Spans**, **Self time**, and **Share**. Switch between **Whole trace** and **This span**, and click a row to highlight matching spans in the waterfall or focus them in the flame graph.
 - **Raw.** Displays the full span payload as an interactive JSON tree.
 
-> **Tabs stay out of the way when empty.** If you view **Query** on a span with a query attribute and click another span without one, the inspector falls back to **Attributes**. It restores **Query** when you select another span that carries `db.query.text` or `db.statement`.
+Empty tabs hide automatically. Selecting a span without a query attribute while on **Query** switches to **Attributes**, then restores **Query** on the next database span.
 
-## Check it worked
+## Related
 
-Check for these signals in the trace drawer:
-
-- **Complete tree.** The root span and child spans render in the waterfall with no `<parent span missing>` row.
-- **Span details.** Selecting a span shows its attributes and copyable `Trace ID` in the inspector header.
-- **Correlated tabs.** Switching to **Logs** or **Errors** loads matching entries when your app sends correlated IDs.
-
-## Fix what goes wrong
-
-- **Missing parent span row.** No span matching `parent_span_id` arrived in PostHog, so an upstream service isn't instrumented, a sampler dropped the parent, or a short-lived process exited early. Call `flush()` before exiting in serverless or CLI workloads.
-- **Logs or Errors tab is empty.** Check that your logger emits the active OpenTelemetry `trace_id` and `span_id`, and that `$exception` events carry `$trace_id`, `$span_id`, or `$session_id`. See [Link persons, sessions, logs, and errors](/docs/distributed-tracing/correlate-data).
-
-See also: [Search and filter traces](/docs/distributed-tracing/search) · [Link persons, sessions, logs, and errors](/docs/distributed-tracing/correlate-data) · [Analyze operations and compare windows](/docs/distributed-tracing/operations-and-compare)
+- [Search and filter traces](/docs/distributed-tracing/search)
+- [Link persons, sessions, logs, and errors](/docs/distributed-tracing/correlate-data)
+- [Analyze operations and compare windows](/docs/distributed-tracing/operations-and-compare)
