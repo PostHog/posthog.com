@@ -764,7 +764,7 @@ const appSettings: AppSettings = {
                 height: 400,
             },
             max: {
-                width: DEFAULT_MAX_WINDOW_WIDTH,
+                width: 2000,
                 height: 2000,
             },
             fixed: false,
