@@ -29,7 +29,7 @@ You can still track how campaigns on Substack by using this loophole <TeamMember
 
 In Q2+Q3 2025, we're testing Meta ads as a way to increase newsletter subscribers. You can view our ads in [Ads Manager](https://adsmanager.facebook.com/adsmanager/manage/campaigns?nav_entry_point=lep_237&nav_source=unknown&global_scope_id=643559792019437&business_id=643559792019437&act=1028028472241792&redirect_session_id=0302e4c2-f5ff-4150-92af-95821305a344&ads_manager_read_regions=true#).
 
-For access to the Ads Manager, please contact <TeamMember name="Lior Neu-ner" /> or <TeamMember name="Brian Young" />.
+For access to the Ads Manager, please contact <TeamMember name="Lior Neu-ner" /> or <TeamMember name="Joe Black" />, or ask the <SmallTeam slug="demand-gen" />.
 
 We do not have Meta's pixel installed, as we do not allow any third-party cookies on our site. For tracking conversions, we use Meta's Conversions API via the <PrivateLink url="https://us.posthog.com/project/2/functions/0196edd0-6d74-0000-636b-5f69c8e7e9f5">PostHog destination</PrivateLink>.
 
