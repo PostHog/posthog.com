@@ -9176,45 +9176,13 @@ export const docsMenu = {
                     ],
                 },
                 {
+                    name: 'Concepts',
+                },
+                {
                     name: 'Why distributed tracing',
                     url: '/docs/distributed-tracing/basics',
                     icon: 'IconBook',
                     color: 'seagreen',
-                },
-                {
-                    name: 'Where to use',
-                },
-                {
-                    name: 'PostHog Web',
-                    url: '/docs/distributed-tracing/search',
-                    icon: 'IconLaptop',
-                    color: 'blue',
-                    featured: true,
-                    children: [
-                        { name: 'Search and filter traces', url: '/docs/distributed-tracing/search' },
-                        { name: 'Inspect traces and spans', url: '/docs/distributed-tracing/inspect-traces' },
-                        {
-                            name: 'Operations and comparisons',
-                            url: '/docs/distributed-tracing/operations-and-compare',
-                        },
-                        { name: 'Query traces with SQL', url: '/docs/distributed-tracing/sql' },
-                    ],
-                },
-                {
-                    name: 'PostHog MCP',
-                    url: '/docs/distributed-tracing/surfaces/mcp',
-                    icon: 'IconMagic',
-                    color: 'purple',
-                    featured: true,
-                },
-                {
-                    name: 'API',
-                    url: '/docs/api/tracing',
-                    icon: 'IconBrackets',
-                    color: 'seagreen',
-                },
-                {
-                    name: 'Correlated data',
                 },
                 {
                     name: 'Persons, sessions, logs, and errors',
@@ -9223,10 +9191,49 @@ export const docsMenu = {
                     color: 'blue',
                 },
                 {
+                    name: 'Spans, retention, and SQL schema',
+                    url: '/docs/distributed-tracing/sql',
+                    icon: 'IconDatabase',
+                    color: 'purple',
+                },
+                {
+                    name: 'Use cases',
+                },
+                {
+                    name: 'Search and filter traces',
+                    url: '/docs/distributed-tracing/search',
+                    icon: 'IconSearch',
+                    color: 'blue',
+                    featured: true,
+                },
+                {
+                    name: 'Inspect traces and spans',
+                    url: '/docs/distributed-tracing/inspect-traces',
+                    icon: 'IconListTree',
+                    color: 'purple',
+                    featured: true,
+                },
+                {
+                    name: 'Operations and comparisons',
+                    url: '/docs/distributed-tracing/operations-and-compare',
+                    icon: 'IconGraph',
+                    color: 'orange',
+                    featured: true,
+                },
+                {
                     name: 'Link traces to AI Observability',
                     url: '/docs/distributed-tracing/link-ai-observability',
                     icon: 'IconLlmAnalytics',
                     color: 'purple',
+                },
+                {
+                    name: 'Reference',
+                },
+                {
+                    name: 'Tracing API',
+                    url: '/docs/api/tracing',
+                    icon: 'IconBrackets',
+                    color: 'seagreen',
                 },
             ],
         },

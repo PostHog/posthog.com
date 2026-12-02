@@ -1,5 +1,5 @@
 ---
-title: Query traces with SQL
+title: Spans, retention, and SQL schema
 sidebar: Docs
 showTitle: true
 ---
@@ -38,65 +38,14 @@ Each row in `posthog.trace_spans` represents one OpenTelemetry span:
 | `links` | Array(String) | JSON strings with `trace_id`, `span_id`, and attributes |
 | `dropped_links_count` | Integer | Span links dropped by the SDK before export |
 
-## Example queries
+## Cluster and retention limits
 
-### Recent spans
+- **Separate ClickHouse cluster.** `posthog.trace_spans` sits on the Logs cluster, separate from `events`. Joining them fails across clusters, so run two queries for Product Analytics or [AI Observability](/docs/distributed-tracing/link-ai-observability#query-both-products-together).
+- **Retention and partition pruning.** Spans expire after 14 days by default. On US Cloud, you can update retention for new spans once every 24 hours under **Settings > Environment > Tracing**. Always filter on `timestamp` (and `service_name` before scanning `attributes`) so wide ranges don't time out.
 
-List spans from the last hour with hex IDs and millisecond durations:
+## Base64 and hex trace IDs
 
-```sql
-SELECT
-    timestamp,
-    service_name,
-    name,
-    duration_nano / 1000000 AS duration_ms,
-    status_code,
-    lower(hex(tryBase64Decode(trace_id))) AS trace_id_hex,
-    lower(hex(tryBase64Decode(span_id))) AS span_id_hex
-FROM posthog.trace_spans
-WHERE timestamp > now() - INTERVAL 1 HOUR
-ORDER BY timestamp DESC
-LIMIT 100
-```
-
-### Operation latency percentiles and error rate
-
-Compute p50, p95, p99 latency, and error rate per operation over the last 6 hours:
-
-```sql
-SELECT
-    service_name,
-    name,
-    count() AS spans,
-    countIf(status_code = 2) AS errors,
-    round(100.0 * errors / spans, 2) AS error_rate_pct,
-    round(quantile(0.50)(duration_nano) / 1e6, 1) AS p50_ms,
-    round(quantile(0.95)(duration_nano) / 1e6, 1) AS p95_ms,
-    round(quantile(0.99)(duration_nano) / 1e6, 1) AS p99_ms
-FROM posthog.trace_spans
-WHERE timestamp > now() - INTERVAL 6 HOUR
-GROUP BY service_name, name
-ORDER BY p95_ms DESC
-LIMIT 50
-```
-
-### Lookup by hex trace ID
-
-Fetch every span in one trace from its 32-character hex `trace_id`:
-
-```sql
-SELECT
-    timestamp,
-    service_name,
-    name,
-    duration_nano / 1e6 AS duration_ms,
-    status_code,
-    attributes['http.response.status_code'] AS http_status
-FROM posthog.trace_spans
-WHERE trace_id = base64Encode(unhex('<trace_id_hex>'))
-  AND timestamp > now() - INTERVAL 1 DAY
-ORDER BY timestamp ASC
-```
+`posthog.trace_spans` stores `trace_id` and `span_id` as base64-encoded bytes rather than hex strings. Use `lower(hex(tryBase64Decode(trace_id)))` when reading spans, and `base64Encode(unhex('<trace_id_hex>'))` when filtering by a 32-character hex trace ID.
 
 <CalloutBox icon="IconWarning" title="Strip dashes before calling unhex()" type="caution">
 
@@ -104,14 +53,15 @@ Pass a lowercase 32-character hex string with no dashes to `base64Encode(unhex('
 
 </CalloutBox>
 
-## Cluster and retention limits
+See runnable SQL examples alongside each workflow:
 
-- **Separate ClickHouse cluster.** `posthog.trace_spans` sits on the Logs cluster, separate from `events`. Joining them fails across clusters, so run two queries for Product Analytics or [AI Observability](/docs/distributed-tracing/link-ai-observability#query-both-products-together).
-- **Retention and partition pruning.** Spans expire after 14 days by default. On US Cloud, you can update retention for new spans once every 24 hours under **Settings > Environment > Tracing**. Always filter on `timestamp` (and `service_name` before scanning `attributes`) so wide ranges don't time out.
+- [Search and filter traces](/docs/distributed-tracing/search#sql)
+- [Inspect traces and spans](/docs/distributed-tracing/inspect-traces#sql)
+- [Analyze operations and compare windows](/docs/distributed-tracing/operations-and-compare#sql)
+- [Link traces to AI Observability](/docs/distributed-tracing/link-ai-observability#query-both-products-together)
 
 ## Related
 
 - [SQL access in PostHog](/docs/sql)
-- [Link traces to AI Observability](/docs/distributed-tracing/link-ai-observability)
 - [Tracing API reference](/docs/api/tracing)
-- [Search and filter traces](/docs/distributed-tracing/search)
+- [Link persons, sessions, logs, and errors](/docs/distributed-tracing/correlate-data)

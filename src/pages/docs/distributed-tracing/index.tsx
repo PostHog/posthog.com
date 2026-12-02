@@ -62,12 +62,6 @@ export const Content = () => {
                 <ul className="m-0 mb-3 p-0 flex flex-col gap-4 md:grid grid-cols-1 @md:grid-cols-2">
                     <ResourceItem
                         type="Getting started"
-                        title="Why distributed tracing"
-                        description="What a trace is, what it shows you that nothing else does, and when it saves you"
-                        url="/docs/distributed-tracing/basics"
-                    />
-                    <ResourceItem
-                        type="Getting started"
                         title="Start here"
                         description="Set up an OpenTelemetry exporter or PostHog SDK and send your first spans"
                         url="/docs/distributed-tracing/start-here"
@@ -79,43 +73,49 @@ export const Content = () => {
                         url="/docs/distributed-tracing/installation"
                     />
                     <ResourceItem
-                        type="Web app"
-                        title="Search and filter traces"
-                        description="Filter by service, status, duration, and attributes, and brush latency heatmaps"
-                        url="/docs/distributed-tracing/search"
+                        type="Concepts"
+                        title="Why distributed tracing"
+                        description="What a trace is, what it shows you that nothing else does, and when it saves you"
+                        url="/docs/distributed-tracing/basics"
                     />
                     <ResourceItem
-                        type="Web app"
-                        title="Inspect traces and spans"
-                        description="Read span waterfalls and flame graphs, and pivot to logs, queries, and errors"
-                        url="/docs/distributed-tracing/inspect-traces"
-                    />
-                    <ResourceItem
-                        type="Web app"
-                        title="Analyze operations and compare windows"
-                        description="Rank operations by p95 latency and diff performance against a baseline window"
-                        url="/docs/distributed-tracing/operations-and-compare"
-                    />
-                    <ResourceItem
-                        type="Web app"
-                        title="Query traces with SQL"
-                        description="Run custom percentiles, breakdowns, and exports on posthog.trace_spans with SQL"
-                        url="/docs/distributed-tracing/sql"
-                    />
-                    <ResourceItem
-                        type="Correlated data"
+                        type="Concepts"
                         title="Link persons, sessions, logs, and errors"
                         description="Configure identity attribute keys and correlate traces across PostHog"
                         url="/docs/distributed-tracing/correlate-data"
                     />
                     <ResourceItem
-                        type="Surfaces"
-                        title="PostHog MCP"
-                        description="Let coding agents check service health, diff operations, and summarize traces"
-                        url="/docs/distributed-tracing/surfaces/mcp"
+                        type="Concepts"
+                        title="Spans, retention, and SQL schema"
+                        description="Review posthog.trace_spans columns, 14-day retention rules, and cluster limits"
+                        url="/docs/distributed-tracing/sql"
                     />
                     <ResourceItem
-                        type="Surfaces"
+                        type="Use cases"
+                        title="Search and filter traces"
+                        description="Filter spans by service, status, duration, and attributes across Web, MCP, API, and SQL"
+                        url="/docs/distributed-tracing/search"
+                    />
+                    <ResourceItem
+                        type="Use cases"
+                        title="Inspect traces and spans"
+                        description="Read waterfalls, flame graphs, MCP trace summaries, and correlated logs or errors"
+                        url="/docs/distributed-tracing/inspect-traces"
+                    />
+                    <ResourceItem
+                        type="Use cases"
+                        title="Analyze operations and compare windows"
+                        description="Rank operations by p95 latency and diff performance across deploy windows"
+                        url="/docs/distributed-tracing/operations-and-compare"
+                    />
+                    <ResourceItem
+                        type="Use cases"
+                        title="Link traces to AI Observability"
+                        description="Connect OpenTelemetry spans with LLM generations across PostHog SDKs and SQL"
+                        url="/docs/distributed-tracing/link-ai-observability"
+                    />
+                    <ResourceItem
+                        type="Reference"
                         title="Tracing API"
                         description="Query spans, aggregates, and service health programmatically over REST"
                         url="/docs/api/tracing"

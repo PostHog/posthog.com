@@ -4,11 +4,13 @@ sidebar: Docs
 showTitle: true
 ---
 
-Aggregate spans by service and operation in [Tracing](https://app.posthog.com/tracing) to rank your slowest or highest-error endpoints, or diff windows to catch deploy regressions. Keep span names low-cardinality (like `GET /orders/:id` rather than `GET /orders/123`) and put variable IDs in attributes so dynamic paths don't fragment rows.
+Aggregate spans by service and operation to rank your slowest or highest-error endpoints, or diff two windows to catch deploy regressions in the web app, PostHog MCP, the REST API, or SQL. Keep span names low-cardinality (`GET /orders/:id` rather than `GET /orders/123`) and put variable IDs in attributes so dynamic paths don't fragment rows.
 
-## Operations view
+## PostHog Web
 
-Switch the display toggle from **Spans** to **Operations** to aggregate up to 5,000 operations matching your active filters and date range:
+### Operations view
+
+Switch the display toggle in [Tracing](https://app.posthog.com/tracing) from **Spans** to **Operations** to aggregate up to 5,000 operations matching your active filters and date range:
 
 | Column | What it measures |
 | --- | --- |
@@ -30,7 +32,7 @@ Click any row in the **Operations** table to open its detail view:
 - **Histogram and Heatmap.** Switch between **Histogram** and **Heatmap** to spot bimodal latency (such as cache hits versus cold queries). Drag across a slow bucket to filter sampled traces to that duration band.
 - **Sampled traces.** Step through example traces in your selected band and inspect their span waterfalls inline.
 
-## Compare time windows
+### Compare time windows
 
 Open **Compare** in the display bar from **Spans** or **Traces** mode to diff your active window against a baseline:
 
@@ -41,7 +43,7 @@ Open **Compare** in the display bar from **Spans** or **Traces** mode to diff yo
 
 Presets shifting less than your active range (such as 48 hours **vs yesterday**) disable automatically so overlaps don't wash out the delta. Shorten your date range or pick **Custom time windows** instead.
 
-### Comparison table
+### Comparison table and flame graph
 
 While a comparison is active, the span list switches to an operation diff table sorted by biggest movers first. PostHog classifies each operation using a ±20% p95 latency threshold and at least 10 spans in both windows:
 
@@ -55,14 +57,59 @@ While a comparison is active, the span list switches to an operation diff table 
 
 Filter buckets using the segmented bar above the table (**All**, **Regressed**, **Improved**, **New**, **Gone**). Only **New** and **Gone** rows carry status tags, while **Regressed** and **Improved** show colored p95 deltas (red for slower or higher-error rows, green for improvements).
 
-### Comparison flame graph
+Click any row in the comparison table to open a combined call-tree flame graph colored by p50 shift at the same ±20% threshold. Hover a bar for current and baseline counts, percentiles, and deltas, or click it to zoom into that branch. Click **Exit comparison** in the **Compare** menu to return to the span list.
 
-Click any row in the comparison table to open a combined call-tree flame graph colored by p50 shift at the same ±20% threshold. Hover a bar for current and baseline counts, percentiles, and deltas, or click it to zoom into that branch.
+## PostHog MCP
 
-Click **Exit comparison** in the **Compare** menu to return to the span list.
+Connect the [PostHog MCP server](/docs/model-context-protocol) with `tracing:read` to rank operations and diff windows from your editor:
+
+| Tool | What it does |
+| --- | --- |
+| `apm-service-health` | Score service volume, error rate, and latency against a baseline window |
+| `apm-spans-aggregate` | Rank operations by request rate, error rate, and percentiles, with optional baseline comparison (`compare`) |
+| `apm-spans-tree` | Build or diff an aggregated call tree for a specific `serviceName` and `spanName` |
+| `apm-attribute-breakdown` | Break down span counts, errors, and latency by `breakdownKey` and `breakdownType` |
+
+Ask your agent questions like `"Check service health over the last hour compared to yesterday"`, `"Show the top 10 slowest operations by p95 latency in checkout-api over the last 6 hours"`, or `"Break down errored spans in payments by k8s.pod.name"`.
+
+## Tracing API
+
+Run operation rollups and window comparisons over REST with a personal API key scoped to `tracing:read` (full request schemas live in the [Tracing API reference](/docs/api/tracing)):
+
+| Endpoint | What it does |
+| --- | --- |
+| `POST /api/projects/:id/tracing/spans/service_health/` | Score service volume, error rate, and latency against a baseline |
+| `POST /api/projects/:id/tracing/spans/aggregate/` | Rank operations by latency percentiles, error rate, and baseline diff |
+| `POST /api/projects/:id/tracing/spans/tree/` | Build or diff an operation call tree |
+| `POST /api/projects/:id/tracing/spans/attribute-breakdown/` | Break down spans, errors, and latency by attribute key |
+| `POST /api/projects/:id/tracing/spans/latency_percentiles/` | Fetch operation latency percentiles across time windows |
+| `POST /api/projects/:id/tracing/spans/error-counts/` | Count errored spans by service or operation |
+
+## SQL
+
+Compute p50, p95, p99 latency, and error rate per operation over the last 6 hours on `posthog.trace_spans`:
+
+```sql
+SELECT
+    service_name,
+    name,
+    count() AS spans,
+    countIf(status_code = 2) AS errors,
+    round(100.0 * errors / spans, 2) AS error_rate_pct,
+    round(quantile(0.50)(duration_nano) / 1e6, 1) AS p50_ms,
+    round(quantile(0.95)(duration_nano) / 1e6, 1) AS p95_ms,
+    round(quantile(0.99)(duration_nano) / 1e6, 1) AS p99_ms
+FROM posthog.trace_spans
+WHERE timestamp > now() - INTERVAL 6 HOUR
+GROUP BY service_name, name
+ORDER BY p95_ms DESC
+LIMIT 50
+```
+
+See [Spans, retention, and SQL schema](/docs/distributed-tracing/sql) for the full `posthog.trace_spans` column table and cluster rules.
 
 ## Related
 
 - [Search and filter traces](/docs/distributed-tracing/search)
 - [Inspect traces and spans](/docs/distributed-tracing/inspect-traces)
-- [Use distributed tracing over PostHog MCP](/docs/distributed-tracing/surfaces/mcp)
+- [Spans, retention, and SQL schema](/docs/distributed-tracing/sql)

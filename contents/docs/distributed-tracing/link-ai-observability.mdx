@@ -127,7 +127,7 @@ with posthog.start_span(
 
 ## Query both products together
 
-`posthog.trace_spans` stores base64-encoded 16-byte IDs on a separate ClickHouse cluster from `events`, so a single SQL query can't join the two tables. See [Query traces with SQL](/docs/distributed-tracing/sql) for the full `posthog.trace_spans` schema, base64 conversion rules, cluster limits, and 14-day retention.
+`posthog.trace_spans` stores base64-encoded 16-byte IDs on a separate ClickHouse cluster from `events`, so a single SQL query can't join the two tables. See [Spans, retention, and SQL schema](/docs/distributed-tracing/sql) for the full schema, base64 conversion rules, cluster limits, and 14-day retention.
 
 Run the correlation as two queries using `lower(hex(tryBase64Decode(trace_id)))` on spans and `base64Encode(unhex('<trace_id_hex>'))` on 32-character lowercase hex IDs.
 
@@ -183,16 +183,20 @@ ORDER BY timestamp
 
 To read the prompts and the model responses, query the `posthog.ai_events` table instead of `events`. See [AI event data retention](/docs/ai-observability/data-retention).
 
+## PostHog MCP
+
+Connect the [PostHog MCP server](/docs/model-context-protocol) with `tracing:read` and `llm_analytics:read` (or `query:read`) so your coding agent can pull both sides of a request in one session. It can inspect the application waterfall with `apm-trace-get` and query matching LLM traces with `query-llm-traces-list` or `execute-sql` using the lowercase hex `trace_id`.
+
 ## Limitations
 
 - **The trace IDs must hold the same 16 bytes.** Strip dashes from proxy-written UUIDs before calling `unhex`, since a random UUID or dashed string won't match any span.
 - **With a PostHog SDK, only the trace ID joins the two products.** `$ai_span_id` from an SDK identifies a generation or a span inside AI Observability and doesn't match `posthog.trace_spans.span_id`. With OpenTelemetry, `$ai_span_id` is the span ID in hexadecimal, so `base64Encode(unhex(...))` converts it to `span_id`.
 - **A trace can arrive without its root span.** If a process stops before flushing its root span, child spans still arrive, so don't filter on `is_root_span` alone when collecting trace IDs.
 - **PostHog does not link the two products in the UI.** A span doesn't show a button to its LLM trace, and an LLM trace doesn't show a button to its span.
-- **Spans sit on a separate cluster and expire after 14 days.** See [Query traces with SQL](/docs/distributed-tracing/sql#cluster-and-retention-limits) for `posthog.trace_spans` limits.
+- **Spans sit on a separate cluster and expire after 14 days.** See [Spans, retention, and SQL schema](/docs/distributed-tracing/sql#cluster-and-retention-limits) for `posthog.trace_spans` limits.
 
-## Next steps
+## Related
 
-- **[Traces](/docs/ai-observability/traces)** – how AI Observability groups generations and spans into a trace
-- **[Link Error Tracking](/docs/ai-observability/link-error-tracking)** – attach exceptions to the same `$ai_trace_id`
-- **[Search logs](/docs/logs/search)** – filter logs by `trace_id`, in hexadecimal or base64
+- [Traces in AI Observability](/docs/ai-observability/traces)
+- [Link Error Tracking](/docs/ai-observability/link-error-tracking)
+- [Search logs](/docs/logs/search)

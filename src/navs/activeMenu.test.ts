@@ -160,7 +160,7 @@ describe('the real docs nav', () => {
         }
 
         const files = walkMdx(tracingRoot)
-        assert.ok(files.length >= 17, `expected Distributed tracing MDX pages, got ${files.length}`)
+        assert.ok(files.length >= 16, `expected Distributed tracing MDX pages, got ${files.length}`)
 
         for (const file of files) {
             const rel = path
@@ -173,6 +173,7 @@ describe('the real docs nav', () => {
 
         const urls = collectURLs(docsSections)
         assert.equal(urls.has('/docs/distributed-tracing/surfaces/web-app'), false)
+        assert.equal(urls.has('/docs/distributed-tracing/surfaces/mcp'), false)
 
         const tracingSection = docsSections.find((s) => s.name === 'Distributed tracing')
         assert.ok(tracingSection?.children)
@@ -181,9 +182,11 @@ describe('the real docs nav', () => {
         assert.equal(installItem?.url, '/docs/distributed-tracing/installation')
         assert.equal(installItem?.children?.[0]?.name, 'Overview')
 
-        const webAppItem = tracingSection.children.find((item) => item.name === 'PostHog Web')
-        assert.equal(webAppItem?.url, '/docs/distributed-tracing/search')
-        assert.equal(webAppItem?.children?.[0]?.name, 'Search and filter traces')
-        assert.equal(webAppItem?.children?.[0]?.url, '/docs/distributed-tracing/search')
+        for (const sectionName of ['Concepts', 'Use cases', 'Reference']) {
+            assert.ok(
+                tracingSection.children.some((item) => item.name === sectionName && !item.url),
+                `expected Distributed tracing sidebar section "${sectionName}"`
+            )
+        }
     })
 })
