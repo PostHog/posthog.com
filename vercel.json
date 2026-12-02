@@ -16,6 +16,33 @@
             ]
         },
         {
+            "source": "/forum/:path*",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex"
+                }
+            ]
+        },
+        {
+            "source": "/questions/:path*",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex"
+                }
+            ]
+        },
+        {
+            "source": "/community/:path*",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex"
+                }
+            ]
+        },
+        {
             "source": "/docs/:path*",
             "headers": [
                 {
@@ -8080,6 +8107,11 @@
         {
             "source": "/questions/subscriptions",
             "destination": "/forum/following",
+            "statusCode": 301
+        },
+        {
+            "source": "/questions/topic/pricing",
+            "destination": "/pricing",
             "statusCode": 301
         },
         {
