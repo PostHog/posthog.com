@@ -1,0 +1,27 @@
+{
+    "specVersion": "0.9",
+    "host": {
+        "displayName": "PostHog",
+        "identifier": "posthog.com",
+        "documentationUrl": "https://posthog.com/docs",
+        "logoUrl": "https://brand.posthog.com/logo/posthog-logomark-square.svg"
+    },
+    "entries": [
+        {
+            "identifier": "urn:air:posthog.com:mcp",
+            "type": "application/mcp-server-card+json",
+            "url": "https://mcp.posthog.com/mcp/server-card",
+            "publisher": {
+                "identifier": "posthog.com",
+                "displayName": "PostHog",
+                "identityType": "dns"
+            },
+            "extensions": {
+                "https://ai-catalog.org/extensions/policy-urls": {
+                    "privacyPolicyUrl": "https://posthog.com/privacy",
+                    "termsOfServiceUrl": "https://posthog.com/terms"
+                }
+            }
+        }
+    ]
+}
