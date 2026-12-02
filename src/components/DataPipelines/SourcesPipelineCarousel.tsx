@@ -259,5 +259,5 @@ const PIPELINE_TABS: Tab[] = [
 ]
 
 export default function SourcesPipelineCarousel(): JSX.Element {
-    return <HeroCarousel tabs={PIPELINE_TABS} staticHeight />
+    return <HeroCarousel tabs={PIPELINE_TABS} staticHeight fitContent />
 }
