@@ -1,6 +1,6 @@
 ---
 title: What most FDE teams get wrong (and how we're fixing it)
-date: 2026-12-02
+date: 2026-12-03
 author:
   - jon-su
 rootPage: /blog
@@ -32,7 +32,7 @@ But that's just not true anymore in 2026. FDE teams that still believe headcount
 
 Both of these are completely solvable when you work at an AI-native company. Here's how we're doing it at PostHog.
 
-![Customer value versus FDE headcount](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/fde_same_team_landscape_0d8b72be0b.png)
+![Traditional vs. AI-native FDE scaling](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/fde_scaling_677f8d2b97.png)
 
 ## The FDE brain: Our compounding knowledgebase
 
@@ -83,11 +83,11 @@ Everyone works differently. I use a personal vault in Zed, others use VS Code. E
 
 So we let work happen anywhere, but it all passes through one narrow entry point on its way into the brain:
 
-![The hourglass model](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/fde_brain_design_1addd0df3b.png)
+![How work gets into the FDE brain](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/fde_brain_hourglass_e223caea32.png)
 
 Reading works the same way: the brain is surface-agnostic on both ends. You can query it from a local Git copy, API routes, or a local or remote MCP server. Even the [PostHog Slack app](/docs/slack) can read from it.
 
-![Every surface that can query the FDE brain](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/fde_brain_6d06ae5e06.png)
+![Every surface that can query the FDE brain](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/fde_brain_surfaces_0ecbca0d5a.png)
 
 ### 2. Make it easy to contribute
 
@@ -186,10 +186,10 @@ The other benefit is that two FDEs asking the same question get the same answer 
 
 > "When my colleague Joshua went on PTO, I was able to take care of his clients easily. I knew exactly what was discussed prior and could ask any open questions on who made what decision previously."
 
-### 5. Track what's compounding
+### 5. Let it improve itself
 
-Once the brain was up, we wanted to know if it was paying off. Our first try was adding an `effort` field to every record and asking people to fill it in. Out of 442 files, zero had filled it out. Which makes sense – when you're deep in a customer engagement, something like that is the last thing on your mind.
+Another way we get it to scale even further is to make the brain to get better every time we use it, without relying on someone to remember to go back and update it. 
 
-So we made the brain log itself. Every deliverable now has a required `improvements` field that lists any gaps found in a skill, a standard, or the product (or stays empty if there were none).
+Every deliverable now has a required `improvements` field that lists any gaps found in  itself, a skill, a standard, or the product (or stays empty if there were none). Each gap becomes a fix to the brain, the docs, or the product.
 
-For example, one engagement found that our [semantic layer](/docs/semantic-layer) docs didn't match how the product behaved. This led to a [docs fix PR](https://github.com/PostHog/posthog.com/pull/21639), which was merged soon after. 
+For example, one engagement found that our [semantic layer](/docs/semantic-layer) docs didn't match how the product behaved, which led to a [docs fix PR](https://github.com/PostHog/posthog.com/pull/21639), which was merged soon after. 
