@@ -14,8 +14,6 @@ import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
 The Cloudflare R2 Data Catalog source syncs each Apache Iceberg table in an R2 bucket's catalog into PostHog through the Iceberg REST catalog API. PostHog reads the tables' Parquet data files using storage credentials that the catalog vends. Cloudflare also calls R2 Data Catalog the Basin Catalog.
 
-> **Note:** This source is in beta.
-
 To import plain files (CSV, JSON Lines, Parquet, or Delta Lake tables) instead of Iceberg tables, use the [Cloudflare R2 source](/docs/data-pipelines/sources/r2).
 
 ## Prerequisites
