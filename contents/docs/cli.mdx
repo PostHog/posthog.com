@@ -49,7 +49,7 @@ If you installed with the install script, this downloads the new version and che
 `hog completion <shell>` prints a script that completes commands and options when you press Tab, in bash, zsh, and fish. Homebrew installs it for you. Otherwise, save it once:
 
 ```bash
-echo 'eval "$(hog completion bash)"' >> ~/.bashrc            # bash
+echo 'eval "$(hog completion bash)"' >> ~/.bashrc           # bash
 hog completion zsh > "${fpath[1]}/_hog"                     # zsh
 hog completion fish > ~/.config/fish/completions/hog.fish   # fish
 ```
@@ -60,7 +60,29 @@ hog completion fish > ~/.config/fish/completions/hog.fish   # fish
 hog auth login
 ```
 
-This opens your browser. You pick a project and approve what hog can do. hog stores a short-lived token for that project in your system keychain, and renews it automatically. It also writes the host and project to `posthog.json` in the current folder.
+hog logs in with a device code, the same way you log in to a TV app. You approve the login in your browser, and hog never sees your password:
+
+1. hog asks where your PostHog account is hosted. Then it shows a link and a short code, such as `WHHS-GRXP`, and opens the link in your browser.
+2. In the browser, check that the code on the page is the same as the code in your terminal. The code connects the page to the hog that waits in your terminal. If the codes are different, or you didn't start this login, click **Deny**.
+3. Select your organization and project, and set what hog can do in each product area. The login only works in the project you select.
+4. Click **Approve**. hog sees the approval and finishes the login.
+
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/hog_cli_authorization_1064bc1fdc.png"
+  alt="The page where you approve a hog login, with the code, the organization and project, and the permissions"
+  classes="rounded max-w-sm"
+/>
+
+hog stores a short-lived token for that project in your system keychain, and renews it automatically. It also writes the host and project to `posthog.json` in the current folder.
+
+The code expires if nobody approves it in time. To get a new one, run `hog auth login` again.
+
+Because you approve in a browser, you can log in from anywhere hog runs:
+
+- **Over SSH:** hog shows the link but doesn't open a browser on the remote machine. Open the link on your own computer.
+- **From an agent or a script:** hog prints the link and the code, and exits. The agent gives them to you. After you approve, it runs `hog auth login --wait` to finish the login.
+
+To ask for read access only, add `--read-only`. You can add write scopes later with `hog auth add`.
 
 | Command | Description |
 | --- | --- |
@@ -82,8 +104,6 @@ In other CI providers, and in headless environments, set environment variables i
 | `HOG_PERSONAL_API_KEY` | A [personal API key](https://app.posthog.com/settings/user-api-keys) with the scopes required for the commands you run |
 | `HOG_PROJECT_ID` | Your PostHog project ID. This is the number in your project URL, such as `12345` in `https://us.posthog.com/project/12345`. You can also set `projectId` in `posthog.json` |
 | `HOG_HOST` | PostHog host to connect to. Defaults to `https://us.posthog.com`. Use `https://eu.posthog.com` for EU Cloud |
-
-hog reads only the `HOG_` names. It doesn't read posthog-cli's `POSTHOG_CLI_` variables.
 
 ### posthog.json
 
@@ -171,7 +191,7 @@ hog mcp add
 
 ### Setup for agents
 
-Agents don't automatically know that a CLI tool exists or is available, so we need to tell them.
+Agents are unlikely to automatically know that our CLI tool exists or that it's available to them, so we need to make them aware of it.
 
 1. [Install hog](#installation) and [log in](#authentication). An agent can do both. When an agent runs `hog auth login`, hog gives it a link for you to approve.
 2. Add this note to your agent's instructions file, such as `AGENTS.md` or `CLAUDE.md`:
@@ -205,7 +225,7 @@ hog skills add <skill>                 # copy a skill into this repository
 
 Agents only use hog if their instructions tell them to. Add the note from [Setup for agents](#setup-for-agents) to your agent's instructions file.
 
-If the note is there but the agent still ignores hog, check that the instructions file is one your agent actually reads. For example, Claude Code reads `CLAUDE.md`, and Codex reads `AGENTS.md`.
+If the note is there but the agent still ignores hog, check that your agent reads that file. Most coding agents, including Claude Code and Codex, read `AGENTS.md`.
 
 ### The tool list looks outdated
 
