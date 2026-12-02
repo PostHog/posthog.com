@@ -351,7 +351,7 @@ export default function Thread({ permalink, topics }: { permalink: string; topic
                 mutate,
             }}
         >
-            <SEO title={post.subject} />
+            <SEO title={`${post.subject} - PostHog Community Forum`} />
             <div className="@container">
                 <div className="px-4 @xl:px-5 py-2 border-b border-primary text-sm text-secondary flex items-center">
                     <Link

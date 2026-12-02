@@ -113,10 +113,7 @@ export default function PostHogDesktopTab({
                         subtitle={
                             <>
                                 Billed at exactly what the model provider charges, with no markup. See the{' '}
-                                <Link
-                                    to="/desktop"
-                                    className="text-red dark:text-yellow font-semibold"
-                                >
+                                <Link to="/desktop" className="text-red dark:text-yellow font-semibold">
                                     per-model rates
                                 </Link>
                                 .

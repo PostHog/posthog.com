@@ -19,7 +19,7 @@ seo:
     metaDescription: "We moved our warehouse product off DuckDB and DuckLake onto our own flavor of Trino and a new open table format, HogLake. Here's what broke at scale and why."
 ---
 
-Five months ago, we rebuilt [PostHog's warehouse product](/warehouse) on DuckDB instead of ClickHouse, as [we explained at the time](/blog/why-we-rebuilt-our-data-warehouse). We did it because a shared ClickHouse cluster couldn't handle hours-long modeling queries, and it lacked a cost-based query optimizer. DuckDB gave every customer their own instance, and tools like dbt could connect over Postgres. We're still fans.
+Five months ago, we rebuilt [PostHog's warehouse product](/warehouse) on DuckDB instead of our events warehouse. We did it because a shared events cluster couldn't handle hours-long modeling queries, and it lacked a cost-based query optimizer. DuckDB gave every customer their own instance, and tools like dbt could connect over Postgres. We're still fans.
 
 But we underestimated how big and complex our customers' workloads would get. We didn't want them to have just a good experience, we wanted the best experience you can get when you pay someone else to run your warehouse. It should work at any scale, at a fair price.
 

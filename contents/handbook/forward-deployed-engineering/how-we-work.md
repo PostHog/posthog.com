@@ -94,9 +94,9 @@ In practice:
 
 ## Sprints
 
-The FDE team works in fortnightly [Sprints](/handbook/company/sprints) that run from Monday to the Friday of the following week. Stand-ups are on Mondays and Wednesdays at 2.30pm UK / 9.30am ET.
+The <SmallTeam slug="forward-deployed-engineering">FDE team</SmallTeam> works in fortnightly [Sprints](/handbook/company/sprints) that run from Monday to the Friday of the following week. Stand-ups are on Mondays and Wednesdays at 2.30pm UK / 9.30am ET.
 
-On the closing Friday of a Sprint, a GitHub Action automatically closes the current Sprint's issue and creates a new issue for the next Sprint. FDE team members are expected to populate it before Sprint kick-off, which takes place at the Monday stand-up.
+On the closing Friday of a Sprint, a GitHub Action automatically closes the current Sprint's issue and creates a new issue for the next Sprint. <SmallTeam slug="forward-deployed-engineering">FDE team</SmallTeam> members are expected to populate it before Sprint kick-off, which takes place at the Monday stand-up.
 
 ## Working as a team
 

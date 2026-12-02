@@ -14,9 +14,14 @@ Exposures are the foundation of experiment analysis in PostHog. A user must be *
 
 An exposure occurs when a user encounters the part of your product where the experiment is running. This is the moment they become a participant in your experiment and start contributing to your metrics.
 
-**For most users**: If you're using PostHog feature flags with our SDKs, exposures are tracked automatically. When you call `getFeatureFlag()` or read a flag from a server-side `evaluateFlags` result, PostHog sends a `$feature_flag_called` event with all the necessary properties. You don't need to do anything extra.
+**For most users**: If you're using PostHog Feature Flags with our SDKs, exposures are tracked automatically. When you call `getFeatureFlag()` or read a flag from a server-side `evaluateFlags` result, the SDK sends a `$feature_flag_called` event with all the necessary properties. You don't need to do anything extra.
 
-**Technical details**: PostHog considers a user exposed when it receives a `$feature_flag_called` event containing:
+**Technical details**: On PostHog Cloud, PostHog copies each `$feature_flag_called` event for a multivariate flag into an `$experiment_exposure` event with the same properties. The default exposure event depends on when the experiment started:
+
+- Experiments that started on PostHog Cloud on or after September 1, 2026 count `$experiment_exposure`.
+- Experiments that started before that date, and experiments on self-hosted PostHog, count `$feature_flag_called`.
+
+The experiment's exposure criteria show which event it counts. PostHog considers a user exposed when it receives that event containing:
 - The property `$feature_flag` matching your experiment's flag key
 - The property `$feature_flag_response` with a variant value (e.g., "control" or "test")
 
@@ -67,7 +72,7 @@ The exposures chart shows:
 
 ## Custom exposure events
 
-While the default `$feature_flag_called` event works for most experiments, you might need a custom exposure event when:
+While the default exposure event works for most experiments, you might need a custom exposure event when:
 
 - You are using a different feature flag SDK that doesn't send `$feature_flag_called` events
 - You want more precise control over when users are considered exposed

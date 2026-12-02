@@ -24,7 +24,7 @@ Beyond the specific skills listed in the job description, we always generally lo
 
 #### 1. Culture interview
 
-This is our standard culture interview with the People & Ops team. We will at this stage also ask for work samples or portfolios, to get a better feeling for the work a candidate has done in the past. 
+This is our standard culture interview with the <SmallTeam slug="people">People & Ops team</SmallTeam>. We will at this stage also ask for work samples or portfolios, to get a better feeling for the work a candidate has done in the past. 
 
 #### 2. Technical interview and portfolio review
 
