@@ -59,7 +59,7 @@ For more example prompts, including multi-step recipes that chain several produc
 
 ## What your agent can do in each product
 
-The MCP server works across PostHog's products. Each product name below links to a guide for using that product over MCP.
+Each product below links to a guide for using it over MCP.
 
 | Product | What your agent can do |
 |---|---|
@@ -73,7 +73,7 @@ The MCP server works across PostHog's products. Each product name below links to
 | [Logs](/docs/logs/surfaces/mcp) | Search, filter, and analyze log data. |
 | [Surveys](/docs/surveys/surfaces/mcp) | Create, launch, and stop surveys. Read responses and summarize open-text answers. |
 | [AI Observability](/docs/ai-observability/surfaces/mcp) | Query LLM traces, check costs, monitor errors, and analyze model performance. |
-| [Data Warehouse](/docs/data-warehouse/surfaces/mcp) | Run HogQL queries, manage views, sync import sources, and annotate tables and columns. |
+| [Data Warehouse](/docs/data-warehouse/surfaces/mcp) | Run SQL queries, manage views, sync import sources, and annotate tables and columns. |
 | [Semantic layer](/docs/semantic-layer/mcp-tools) | Run governed metrics, so every agent session uses the same definition for a metric like MRR. |
 | [Endpoints](/docs/endpoints/surfaces/mcp) | Create and run endpoints, manage their versions, and read their execution logs. |
 | [Data Pipelines](/docs/data-pipelines/surfaces/mcp) | Build destinations and transformations, test them against real events, debug running functions, and manage batch exports. |
@@ -99,7 +99,7 @@ It's not a good fit when:
 
 ## Control what your agent can do
 
-Agents can write to your project, so review MCP tool calls before they run. An LLM can follow instructions it reads in untrusted data (prompt injection). To limit what an agent can do, use:
+Agents can write to your project and can follow instructions hidden in untrusted data (prompt injection), so review MCP tool calls before they run. To limit what an agent can do, use:
 
 - **[Read-only mode](/docs/model-context-protocol/faq#restricting-to-read-only-mcp-tools)** – Remove every MCP tool that creates, updates, or deletes data
 - **[MCP tool filtering](/docs/model-context-protocol/faq#filtering-available-mcp-tools)** – Limit the session to specific feature categories or named MCP tools
