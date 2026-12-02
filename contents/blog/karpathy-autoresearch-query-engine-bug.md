@@ -35,7 +35,7 @@ The interesting part for us is the second-order effect: the agent doesn't carry 
 
 ## Setting up autoresearch for our warehouse in a hackathon
 
-Every year, we run [hackathons](/newsletter/hackathons) at company offsites. A lot of what's now PostHog ([session replay](/session-replay), the [data warehouse](/warehouse), [logs](/logs), and more) started this way. At a smaller joint team offsite for the <SmallTeam slug="analytics-platform">Analytics Platform</SmallTeam> and <SmallTeam slug="query-performance">Query Performance</SmallTeam> teams in Lisbon, our hackathon project was to do Karpathy's thing, but for warehouse query performance.
+Every year, we run [hackathons](/newsletter/hackathons) at company offsites. A lot of what's now PostHog ([session replay](/session-replay), the [data warehouse](/warehouse), [logs](/logs), and more) started this way. At a smaller joint team offsite for the <SmallTeam slug="query-performance">Analytics Platform</SmallTeam> and <SmallTeam slug="query-performance">Query Performance</SmallTeam> teams in Lisbon, our hackathon project was to do Karpathy's thing, but for warehouse query performance.
 
 The stack we used:
 
