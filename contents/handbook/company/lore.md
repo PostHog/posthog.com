@@ -48,4 +48,4 @@ A beginner's guide to some of our custom Slack emojis and various anecdotes you'
 
 * Hire movers. Whenever someone asks the team for moving or packing tips, the unanimous, handbook-sanctioned answer is: hire movers. (And, while you're at it, hire packers.) This was settled in a lengthy thread where someone moving to a second-floor apartment a four-minute drive away — with a flight of stairs and lots of heavy furniture — asked for _packing_ hacks and instead received an avalanche of "hire movers" from everyone.
 
-* Max the hedgehog is (finally) responsible for a wedding. A videographer who filmed with Max posted about him on Instagram. A woman saw the post and sent him a message. They started to talk, and now they are engaged.
+* Max the hedgehog is responsible for at least one wedding. A videographer who filmed with Max posted about him on Instagram. A woman saw the post and sent him a message. They started to talk from there, and are now engaged.
