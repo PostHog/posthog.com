@@ -139,7 +139,7 @@ Options control how PostHog processes an event. They replace the legacy option p
 
 | Option | Type | What it does | Replaces |
 |---|---|---|---|
-| `process_person_profile` | Boolean | `false` doesn't create or update a person profile. An event for a person who already exists is still linked to that person and, unless person processing is off for the project, billed as an [identified event](/docs/data/anonymous-vs-identified-events) | `$process_person_profile` |
+| `process_person_profile` | Boolean | `false` doesn't create or update a person profile. If the distinct ID doesn't belong to a person yet, the event is an [anonymous event](/docs/data/anonymous-vs-identified-events). If it does, the event is still linked to that person and, unless PostHog has turned off person processing for your project, billed as an identified event | `$process_person_profile` |
 | `cookieless_mode` | Boolean | `true` processes the event with [cookieless tracking](/tutorials/cookieless-tracking) | `$cookieless_mode` |
 | `disable_skew_correction` | Boolean | `true` keeps your `timestamp` as sent instead of [correcting for clock skew](#timestamps-and-clock-skew), unless it's more than 23 hours in the future | `$ignore_sent_at` |
 | `product_tour_id` | String | Links the event to a product tour. You rarely need it | `$product_tour_id` |
