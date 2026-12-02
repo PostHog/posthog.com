@@ -379,7 +379,7 @@ Local evaluation is not possible for flags that:
    These SDKs decide the flag from the property before they check its release conditions:
 
    - `true` or `"true"` enables the flag. Any other value disables it.
-   - Without the property, the SDK evaluates the flag through the `/flags` endpoint, or leaves it unresolved when you only evaluate locally.
+   - Without the property, the SDK evaluates the flag through the `/flags` endpoint, or leaves it unresolved when you only evaluate locally. If you list the property as [known absent](#known-absent-property-keys), the SDK evaluates the flag's release conditions instead.
    - Older versions of these SDKs, and our [Elixir](/docs/libraries/elixir) SDK, ignore the property. They evaluate the flag's release conditions locally and don't fall back to `/flags`, so people who opted in get the rollout result, which is usually `false`.
 3. Depend on [static cohorts](/docs/data/cohorts#static-cohorts)
 4. Use the `is_not_set` property operator, since local evaluation can only check properties you provide – it can't determine whether a property is absent on a person. To evaluate these locally, list the keys you know are absent. See [Known-absent property keys](#known-absent-property-keys) below.
