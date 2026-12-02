@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { Helmet } from 'react-helmet'
 import { motion, useReducedMotion, type TargetAndTransition } from 'framer-motion'
 import ReaderView from 'components/ReaderView'
@@ -539,8 +539,13 @@ const SWAY: TargetAndTransition = {
     transition: { duration: 2.5, times: [0, 0.25, 0.75, 1], ease: 'easeInOut', repeat: Infinity },
 }
 
+const REST: TargetAndTransition = { y: 0, rotate: 0 }
+
 const PoliteHog = ({ className = '' }: { className?: string }) => {
     const reducedMotion = useReducedMotion()
+    const [open, setOpen] = useState(false)
+    // Radix tooltips do not open on touch, so a tap toggles it. The trigger's own close calls during the tap are ignored.
+    const tapping = useRef(false)
     return (
         <div className={className}>
             <Tooltip
@@ -548,8 +553,23 @@ const PoliteHog = ({ className = '' }: { className?: string }) => {
                 side="left"
                 className="block"
                 contentClassName="whitespace-nowrap leading-snug"
+                open={open}
+                onOpenChange={(next) => !tapping.current && setOpen(next)}
                 trigger={
-                    <motion.div className="origin-bottom" whileHover={reducedMotion ? undefined : SWAY}>
+                    <motion.div
+                        className="origin-bottom"
+                        animate={open && !reducedMotion ? SWAY : REST}
+                        onPointerDown={(event) => {
+                            tapping.current = event.pointerType !== 'mouse'
+                        }}
+                        onClick={() => {
+                            if (!tapping.current) return
+                            setOpen((current) => !current)
+                            setTimeout(() => {
+                                tapping.current = false
+                            })
+                        }}
+                    >
                         <CloudinaryImage
                             src={ART.please.src}
                             alt={ART.please.alt}
