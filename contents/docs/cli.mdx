@@ -8,7 +8,12 @@ import HogInstall from "./error-tracking/_snippets/cli/hog-install.mdx"
 
 `hog` is the PostHog CLI. Use it to work with PostHog from your terminal, your coding agents, local scripts, and CI/CD pipelines.
 
-- **Setup**: `hog setup` takes a project from nothing to PostHog installed and events arriving, one step at a time, with your coding agent
+<CalloutBox icon="IconInfo" title="Using PostHog, not installing it" type="fyi">
+
+This page is about installing hog on your computer or in CI, so that you and your agents can work with PostHog from the command line. To add PostHog to your app or website, follow the [installation guide](/docs/getting-started/install).
+
+</CalloutBox>
+
 - **API**: `hog api` gives you PostHog's API and MCP tool catalog as shell commands
 - **Queries**: `hog query run` runs SQL against your data
 - **Error tracking**: [Inject and upload source maps](/docs/error-tracking/upload-source-maps/cli) and other debug symbols
@@ -98,7 +103,6 @@ Run `hog config check` to check the file.
 
 | Command | Description |
 | --- | --- |
-| `hog setup` | Sets up PostHog in this project, one step at a time. `hog setup status` shows where the setup is |
 | `hog auth` | Log in, add scopes, check, and log out. See [Authentication](#authentication) |
 | `hog ci setup` | Asks an admin to trust this repository's CI jobs, so they use their OIDC token instead of a stored key |
 | `hog api` | List, search, and call the PostHog MCP tools from the shell |
@@ -167,14 +171,20 @@ hog mcp add
 
 ### Setup for agents
 
-Agents don't automatically know that a CLI tool exists or is available, so we need to tell them. Give your agent this prompt:
+Agents don't automatically know that a CLI tool exists or is available, so we need to tell them.
 
-```text
-Install hog, the PostHog CLI, with `curl -fsSL https://posthog.com/install.sh | sh`
-(or `irm https://posthog.com/install.ps1 | iex` in Windows PowerShell), then run `hog setup` and follow it.
+1. [Install hog](#installation) and [log in](#authentication). An agent can do both. When an agent runs `hog auth login`, hog gives it a link for you to approve.
+2. Add this note to your agent's instructions file, such as `AGENTS.md` or `CLAUDE.md`:
+
+```markdown
+## PostHog
+
+Use `hog`, the PostHog CLI, for PostHog tasks, such as querying data, managing feature flags, or uploading source maps.
+
+- `hog commands -o json` lists every command, with its options and the scopes it needs.
+- `hog skills search <keywords>` finds a step-by-step guide for a task, and `hog skills read <skill>` reads it.
+- When a command needs a login or a scope, its error names the `hog auth` command to run.
 ```
-
-`hog setup` walks the agent through PostHog setup, and adds a note to `AGENTS.md` (and `CLAUDE.md`) with the hog commands for later PostHog work. It stops when it needs you, for example to approve the login.
 
 ### Skills
 
@@ -193,7 +203,7 @@ hog skills add <skill>                 # copy a skill into this repository
 
 ### My agent doesn't know about the CLI
 
-Agents only use hog if their instructions tell them to. Run `hog setup` in the repository, or ask your agent to, as in [Setup for agents](#setup-for-agents). It adds the note to `AGENTS.md`.
+Agents only use hog if their instructions tell them to. Add the note from [Setup for agents](#setup-for-agents) to your agent's instructions file.
 
 If the note is there but the agent still ignores hog, check that the instructions file is one your agent actually reads. For example, Claude Code reads `CLAUDE.md`, and Codex reads `AGENTS.md`.
 
@@ -213,4 +223,4 @@ hog api search dashboard
 
 ### A command says hog is out of date
 
-Run `hog upgrade`. `hog setup` runs only on the latest version of hog.
+hog warns when a newer version is out, or when your version has a known problem. Run `hog upgrade`.
