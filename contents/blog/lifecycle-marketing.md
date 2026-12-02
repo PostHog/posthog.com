@@ -25,7 +25,7 @@ I’ll describe what’s changing and why, but first, I decided to go and ask so
 
 ## So I asked people who actually know
 
-[Lottie](/community/profiles/27881) has been running a [series](https://www.linkedin.com/in/lottiecoxon/recent-activity/articles/) where she interviews other design leads about how they work. It's a good format, so I stole it. I spoke to three lifecycle marketers:
+<TeamMember name="Lottie Coxon" showOnlyFirstName /> has been running a [series](https://www.linkedin.com/in/lottiecoxon/recent-activity/articles/) where she interviews other design leads about how they work. It's a good format, so I stole it. I spoke to three lifecycle marketers:
 
 - [Marc Thomas](https://www.linkedin.com/in/iammarcthomas/), a lifecycle consultant who built the flows at [Balsamiq](https://www.sequenzy.com/email-examples/brands/balsamiq)
 - [James Lester](https://www.linkedin.com/in/james-l-88560512b/), who leads Growth at Fyxer AI

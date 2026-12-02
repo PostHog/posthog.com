@@ -55,7 +55,7 @@ A colleague swears users love the new onboarding flow. You swear they hate it. I
 
 And because it's a Slack thread, it's [multiplayer](/docs/slack#follow-ups-in-a-thread). Your PM jumps in to ask about mobile, someone from support adds a segment, and the bot keeps refining the answer as the conversation goes.
 
-You can also make it recurring. [Subscriptions](/docs/product-analytics/subscriptions) pipe scheduled insights straight into a Slack channel. When something catches their eye, [Ian](/community/profiles/29296) and [Nat](/community/profiles/35321) from the editorial team `@PostHog` in that same thread to dig in.
+You can also make it recurring. [Subscriptions](/docs/product-analytics/subscriptions) pipe scheduled insights straight into a Slack channel. When something catches their eye, <TeamMember name="Ian Vanagas" showOnlyFirstName /> and <TeamMember name="Natalia Amorim">Nat</TeamMember> from the editorial team `@PostHog` in that same thread to dig in.
 
 ![Ian asks @PostHog to analyze web traffic in a Slack thread](https://res.cloudinary.com/dmukukwp6/image/upload/analyze_web_traffic_in_slack_6c927c34ef.png)
 <Caption>Every answer just raises three more questions. Mercifully, the bot doesn't tire of them.</Caption>

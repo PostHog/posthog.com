@@ -37,7 +37,7 @@ This can make things seem disjointed. The reality is — we've kept up about the
 
 When we're tiny, it's very easy for each exec to know, and be involved in, pretty much everything that is happening. At our current scale, there is too much for one person to hold it all in their head at a meaningful level of depth. Some people are better at this than others.
 
-Seeing this, the way we've divided the work is based on skills — [Raquel](/community/profiles/28693), [Charles](/community/profiles/28625), and [Ben](/community/profiles/30205) on the exec team are exceptionally good at handling a larger number of people and projects. [Tim](/community/profiles/27730) and [I](/community/profiles/27732) are better at things that need to go from 0 to 1. This has worked well for the four of us, each enjoying their role and being good at it.
+Seeing this, the way we've divided the work is based on skills — <TeamMember name="Raquel Smith" showOnlyFirstName />, <TeamMember name="Charles Cook" showOnlyFirstName />, and <TeamMember name="Ben White" showOnlyFirstName /> on the exec team are exceptionally good at handling a larger number of people and projects. <TeamMember name="Tim Glaser" showOnlyFirstName /> and [I](/community/profiles/27732) are better at things that need to go from 0 to 1. This has worked well for the four of us, each enjoying their role and being good at it.
 
 One of the mistakes I think _I_ have been making is talking in all-hands mostly about the projects I am focused on (a lot of AI). However, this doesn't reflect the bulk of the daily work at the company. The other stuff does greatly matter but I've not felt like an expert in it.
 

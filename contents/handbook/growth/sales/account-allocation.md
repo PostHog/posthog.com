@@ -327,7 +327,7 @@ For handover to take place there should be an Account Plan (saved as a note on t
 
 ### Account Plan
 
-Every account being handed over should have an up-to-date [Account Plan](/handbook/growth/sales/risk-mitigation-and-churn-prevention#quarterly-account-planning) saved as a note in Customer Analytics. The existing owner should ensure that this is current and schedule a handover call to walk through it with the new owner. Feel free to push back and ask for it as the new owner if this doesn't happen! Ask your team lead or [Simon](/community/profiles/28895) for help with this if you're not getting the information you need from the previous owner.
+Every account being handed over should have an up-to-date [Account Plan](/handbook/growth/sales/risk-mitigation-and-churn-prevention#quarterly-account-planning) saved as a note in Customer Analytics. The existing owner should ensure that this is current and schedule a handover call to walk through it with the new owner. Feel free to push back and ask for it as the new owner if this doesn't happen! Ask your team lead or <TeamMember name="Simon Fisher" showOnlyFirstName /> for help with this if you're not getting the information you need from the previous owner.
 
 ### Product Onboarding
 
@@ -503,7 +503,7 @@ Worth being aware of, but less likely to be blockers:
 
 ### Pushing back
 
-If you're seeing multiple flags — declining usage, no engagement, concentrated users, missing account plan — push back. An account with several of these signals isn't in steady state and probably needs more work from the previous owner before it's ready for CSM. Talk to [Dana](/community/profiles/52723) if you're unsure whether to accept an account.
+If you're seeing multiple flags — declining usage, no engagement, concentrated users, missing account plan — push back. An account with several of these signals isn't in steady state and probably needs more work from the previous owner before it's ready for CSM. Talk to <TeamMember name="Dana Zou" showOnlyFirstName /> if you're unsure whether to accept an account.
 
 ---
 

@@ -28,7 +28,7 @@ So, let’s start there.
 
 ### 1. “Your data volume is tiny”
 
-If you don’t have much data then you probably don’t need a data warehouse, says [Estefania](/community/profiles/39615) from [our Data Stack team](/teams/data-stack). Makes sense, but how much volume is enough to warrant a data warehouse exactly?
+If you don’t have much data then you probably don’t need a data warehouse, says <TeamMember name="Estefania Rabadan" showOnlyFirstName /> from [our Data Stack team](/teams/data-stack). Makes sense, but how much volume is enough to warrant a data warehouse exactly?
 
 It’s a rough guideline, but if you’re not either in the mid-millions of rows or anticipating being there soon then moving to a data warehouse is premature. Data warehouses are costly and only really pay off at scale anyway.
 
@@ -44,9 +44,9 @@ They’re less good for real-time, transactional workloads that require high con
 
 ### 3. “All your needs are already met” / “Money”
 
-PostHog Product Engineer [Bill](/community/profiles/39000) has a ‘if it ain’t broke, don’t fix it’ philosophy. If all your data needs are already met and you’re able to run all the analysis you anticipate needing, don’t rush to the hassle of creating new schemas and integrations for a data engineer to unpick later. Just stick with what you’ve got. 
+PostHog Product Engineer <TeamMember name="Bill Guowei Yang">Bill</TeamMember> has a ‘if it ain’t broke, don’t fix it’ philosophy. If all your data needs are already met and you’re able to run all the analysis you anticipate needing, don’t rush to the hassle of creating new schemas and integrations for a data engineer to unpick later. Just stick with what you’ve got. 
 
-[Andrew ‘Captain Obvious’ McGehee](/community/profiles/36723) follows a similarly pragmatic line of thinking, but this time with a bottom-line in mind. If you don’t need it, why would you _pay_ for it? Especially when you have to factor in the cost of not just the warehouse itself, but also the time spent maintaining it and the tooling to use it. 
+<TeamMember name="Andrew McGehee">Andrew ‘Captain Obvious’ McGehee</TeamMember> follows a similarly pragmatic line of thinking, but this time with a bottom-line in mind. If you don’t need it, why would you _pay_ for it? Especially when you have to factor in the cost of not just the warehouse itself, but also the time spent maintaining it and the tooling to use it. 
 
 Costs will balloon, says Andrew, because warehouses make it easy to store data indefinitely and run expensive queries accidentally. So, if you do go ahead, consider [setting billing limits](/docs/billing/limits-alerts).
 
@@ -54,7 +54,7 @@ Costs will balloon, says Andrew, because warehouses make it easy to store data i
 
 ### 4. “Someone else thinks it’s a good idea”
 
-[Marius](/community/profiles/30202) may have been [PostHog’s first employee](/founders/posthog-first-five), but he’s no rule-follower and advises against warehouses for warehouses sake. His view: don't let a "mature company" checklist dictate your stack.
+<TeamMember name="Marius Andra" showOnlyFirstName /> may have been [PostHog’s first employee](/founders/posthog-first-five), but he’s no rule-follower and advises against warehouses for warehouses sake. His view: don't let a "mature company" checklist dictate your stack.
 
 Maybe your CTO thinks you need a warehouse because you just hit a certain headcount. Maybe your principal engineer is looking greedily at the latest funding round and wants to play with a new toy. Maybe someone just thinks it’s "fashionable."
 
@@ -86,7 +86,7 @@ That can include not just what data should be referenced, but also [metric defin
 
 ### 4. Governance, unfortunately
 
-Nobody gets excited about governance (except for [Tom](/community/profiles/34651)), but it is important. If you’ve got a dozen hands all over your data then things are inevitably going to go wrong — and you need a way to find out who to blame and how to fix it.
+Nobody gets excited about governance (except for <TeamMember name="Tom Piccirello" showOnlyFirstName />), but it is important. If you’ve got a dozen hands all over your data then things are inevitably going to go wrong — and you need a way to find out who to blame and how to fix it.
 
 For example, if someone changes a column name in your production database without telling anyone, the downstream pipeline will fall apart and you'll have to look at your logs. A mature warehouse, however, will prevent the problem with schema controls, access limits to keep out nosey interns, and cost controls to stop marketing from accidentally causing a financial crisis. Again. 
 

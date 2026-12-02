@@ -58,7 +58,7 @@ If you’ve used PostHog for a while, you’ve seen [many versions of the sideba
 
 Some of these took a lot of debate, and we haven’t nailed it (yet). For example, **Analytics** is one item because people go from web analytics to a replay to the [SQL editor](/sql) in one session, and splitting them up takes needless clicks.
 
-Two additional categories, Monitor and Release, will be added soon and complete the new UX. If you disagree on the hierarchy, let [Adam Leith](/community/profiles/32193) know.
+Two additional categories, Monitor and Release, will be added soon and complete the new UX. If you disagree on the hierarchy, let <TeamMember name="Adam Leith" /> know.
 
 ## Agents do the work. People still check it.
 

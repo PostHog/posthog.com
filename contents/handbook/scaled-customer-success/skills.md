@@ -8,8 +8,8 @@ These are the Claude skills the onboarding team has built for work we do over an
 
 | Skill | Use it for | Where it lives | Owner |
 |---|---|---|---|
-| [Customer deep dive](#customer-deep-dive) | Researching an account before an email, a reply or a call | [PostHog/skills](https://github.com/PostHog/skills/tree/main/skills/team/onboarding/posthog-customer-deep-dive), as a Claude Code plugin | [Daniel](/community/profiles/34722) |
-| [Customer call follow-up](#customer-call-follow-up) | The follow-up email after a customer call | The skills store on our internal PostHog project | [Magda](/community/profiles/33065) |
+| [Customer deep dive](#customer-deep-dive) | Researching an account before an email, a reply or a call | [PostHog/skills](https://github.com/PostHog/skills/tree/main/skills/team/onboarding/posthog-customer-deep-dive), as a Claude Code plugin | <TeamMember name="Daniel Danilov" showOnlyFirstName /> |
+| [Customer call follow-up](#customer-call-follow-up) | The follow-up email after a customer call | The skills store on our internal PostHog project | <TeamMember name="Magda Olszewska" showOnlyFirstName /> |
 
 When you build a skill the rest of the team should use, add a row and a section here.
 
@@ -130,7 +130,7 @@ A typical call-prep run looks like this:
 
 ### Who to ask
 
-[Daniel](/community/profiles/34722) maintains the skill. Ask in `#team-onboarding`, or open an issue on the [PostHog/skills repo](https://github.com/PostHog/skills). If you change a file in the skill, bump the version in `.claude-plugin/plugin.json` in the same PR, or nobody's installed copy will update.
+<TeamMember name="Daniel Danilov" showOnlyFirstName /> maintains the skill. Ask in `#team-onboarding`, or open an issue on the [PostHog/skills repo](https://github.com/PostHog/skills). If you change a file in the skill, bump the version in `.claude-plugin/plugin.json` in the same PR, or nobody's installed copy will update.
 
 ## Customer call follow-up
 
@@ -161,4 +161,4 @@ The booking link, the survey link, the videos and the sign-off are Magda's, so s
 
 ### Who to ask
 
-[Magda](/community/profiles/33065) maintains the skill. Ask in `#team-onboarding`.
+<TeamMember name="Magda Olszewska" showOnlyFirstName /> maintains the skill. Ask in `#team-onboarding`.

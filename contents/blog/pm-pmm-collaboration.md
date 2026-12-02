@@ -26,7 +26,7 @@ Well, the relationship between product managers and product marketers is one of 
 
 ## Initiate the first contact
 
-At the beginning of this quarter, I started to support the [Error Tracking team](/teams/error-tracking). None of the team members, including the product manager, [Cory](/community/profiles/34160), had ever worked with a product marketer before.
+At the beginning of this quarter, I started to support the [Error Tracking team](/teams/error-tracking). None of the team members, including the product manager, <TeamMember name="Cory Slater" showOnlyFirstName />, had ever worked with a product marketer before.
 
 I decided I had to make myself visible and prove I could be valuable. So, I made first contact by scheduling a call with Cory, rather than waiting for them to come to me. 
 
@@ -75,7 +75,7 @@ At PostHog, most of us create an individual [quarterly planning issue](https://g
 
 Also, I regularly send them my campaign plans, creative directions, blogs, etc. The core assets are non-negotiable: the PM should always take a look at the product page, launch email, and launch blog.
 
-For example, before I sent a product digest for the Logs users a few weeks I go, I sent the email preview to [Abe](/community/profiles/34044), the Logs product manager. This is the feedback he had for me: 
+For example, before I sent a product digest for the Logs users a few weeks I go, I sent the email preview to <TeamMember name="Abe Basu" showOnlyFirstName />, the Logs product manager. This is the feedback he had for me: 
 
 ![abe logs email feedback](https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2026_06_02_at_18_25_52_2x_d294914bd4.png)
 

@@ -44,7 +44,7 @@ The long and still unhelpful answer is "It depends what you're good at."
 
 Non-marketers expect channel advice to be tiered somehow: start with small stuff like social posts, then graduate to medium stuff like events, then big stuff like billboards, then prestige stuff like TV. In reality you can use any channel whenever you want, they all take a lot of work to do well, and you should move between them based on what you can do best and what you can do authentically.
 
-"What you can do best" just means leaning into your strengths. At PostHog, we didn't decide to build [a newsletter](/newsletter) because we thought it was the only channel that mattered, we were just writers who knew how to do that well. A big reason we lean so hard on writing is that [James](/community/profiles/27732) simply wrote a lot early on, it worked, and we went from there — other startups aren't so lucky. If we were a group of former TV executives, we'd have done something different.
+"What you can do best" just means leaning into your strengths. At PostHog, we didn't decide to build [a newsletter](/newsletter) because we thought it was the only channel that mattered, we were just writers who knew how to do that well. A big reason we lean so hard on writing is that <TeamMember name="James Hawkins" showOnlyFirstName /> simply wrote a lot early on, it worked, and we went from there — other startups aren't so lucky. If we were a group of former TV executives, we'd have done something different.
 
 "What you can do authentically" is harder to define, but is something you should know intuitively. If a channel doesn't _feel_ like an authentic extension of your brand or your internal culture, listen to that. At PostHog we don't avoid webinars and gated whitepapers because those channels are ineffective — it's just that we think they're kind of lame and don't feel very PostHoggy.
 
@@ -106,7 +106,7 @@ We don't run paid marketing for betas. I've been game for trying it, but our big
 ></iframe>
 <Caption>DeskHog was a vibes-led idea, not a data-led one</Caption>
 
-This sometimes surprises people, but the marketing team at PostHog is not often very data-led. I think this stems from my early career as a journalist, where I was mentored to chase good stories over better metrics. There are definitely other team leads (like [Andy](/community/profiles/30208) and [Ian](/community/profiles/29296)) who are more attuned to the data than I am — but, again, there is no single unified theory here.
+This sometimes surprises people, but the marketing team at PostHog is not often very data-led. I think this stems from my early career as a journalist, where I was mentored to chase good stories over better metrics. There are definitely other team leads (like <TeamMember name="Andy Vandervell" showOnlyFirstName /> and <TeamMember name="Ian Vanagas" showOnlyFirstName />) who are more attuned to the data than I am — but, again, there is no single unified theory here.
 
 This isn't to say we are _data-blind_, however. Marketing is responsible for new user sign-ups and we track that figure and a few others closely. But where we can, we prefer to judge the success of things by other factors, like "Did users say they enjoyed this?" and "Do _we_ want to do this again?"
 
@@ -146,7 +146,7 @@ If anything, the PostHog marketing team is often under pressure to [_spend_ more
 ## "OK, but what about those billboards?"
 
 ![Two PostHog billboards](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/posthog_billboards_e88ae00afe.png)
-<Caption>Credit for billboards belongs mainly with <a href="/community/profiles/27881">Lottie</a></Caption>
+<Caption>Credit for billboards belongs mainly with <TeamMember name="Lottie Coxon" showOnlyFirstName /></Caption>
 
 We did the billboards initially as an experiment. It felt like a channel we could have a lot of fun with and that fit our strategy, so we gave them a go. [People seem to really like them](https://www.uglygtm.com/blog/posthog-best-billboards), so we keep doing more and the [old billboards get recycled into merch](/merch).
 

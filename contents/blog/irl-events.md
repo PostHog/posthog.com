@@ -44,7 +44,7 @@ The problem I see at other companies is if engineers in your org need convincing
 
 With more ownership and transparency, engineers will naturally _want_ to demo the products that they've built. This leads to more customer interaction, which leads to curiosity and empathy for users, which leads to more demos, interviews, and blogs. And it all loops back into itself. 
 
-This event recap from [Meikel](/community/profiles/32489) after he did a talk at a [dev meetup in Milan](/events/186) earlier this summer shows what it looks like when product engineers love what they work on and sharing it with users:
+This event recap from <TeamMember name="Meikel Ratz" showOnlyFirstName /> after he did a talk at a [dev meetup in Milan](/events/186) earlier this summer shows what it looks like when product engineers love what they work on and sharing it with users:
 
 ![A Slack recap from Meikel after speaking at a dev meetup in Milan, encouraging others to get out to IRL events](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/demo_blog_post_image_4_9dbad6d692.png)
 
@@ -78,9 +78,9 @@ We do provide some guidelines, resources, and assets from the brand team. For ex
 4. **Official branded slides, logos, hogs.** Anything [brand asset](/handbook/brand/assets) related is readily available.
 5. **Guidelines and tips.** We have some handbook pages and a newsletter on [how to give S-tier demos](/newsletter/how-to-demo) based on what's worked well in the past.
 
-Even before reaching out to speakers with opportunities, we use a [speaker-expertise skill](https://github.com/PostHog/posthog.com/tree/master/.claude/skills/speaker-expertise) that fellow builder relations teammate [Kliment](/community/profiles/42638) created. It takes that employee's GitHub handle, researches their merged PRs across the PostHog org over the last 6 months, and then produces an outline of their work, candidate tech-talk topics with detail, and a N/10 talk-worthiness score per topic. This helps us come to the table with starting ideas rather than putting that on the employee.
+Even before reaching out to speakers with opportunities, we use a [speaker-expertise skill](https://github.com/PostHog/posthog.com/tree/master/.claude/skills/speaker-expertise) that fellow builder relations teammate <TeamMember name="Kliment Minchev" showOnlyFirstName /> created. It takes that employee's GitHub handle, researches their merged PRs across the PostHog org over the last 6 months, and then produces an outline of their work, candidate tech-talk topics with detail, and a N/10 talk-worthiness score per topic. This helps us come to the table with starting ideas rather than putting that on the employee.
 
-Here's an excerpt from the skill output after looking at [Alex Lebedev](https://posthog.com/community/profiles/33371)'s work: 
+Here's an excerpt from the skill output after looking at <TeamMember name="Alex Lebedev" />'s work: 
 
 ![The speaker-expertise skill in action identifying a talk topic based on a teammate's GitHub activity](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/demo_blog_post_image_6_4d350267e9.png)
 
@@ -98,7 +98,7 @@ Still, you can always have too much of a good thing, so we try to toe the line t
 
 We also take the geography into consideration with demo opportunities. In places like Seattle -  with lots of ICP overlap for us - we present more opportunities than smaller markets like, say, Kansas City. Either one. Or both. Combined. 
 
-[Dylan](https://posthog.com/community/profiles/30455) is one of our engineers in Seattle who is often willing to demo and genuinely enjoys it. Here's a recap of his event where he demoed self-driving for his local [AI Tinkerers dev tools edition](https://seattle.aitinkerers.org/talks/rsvp_AOTRq88tjJo) meetup:
+<TeamMember name="Dylan Martin" showOnlyFirstName /> is one of our engineers in Seattle who is often willing to demo and genuinely enjoys it. Here's a recap of his event where he demoed self-driving for his local [AI Tinkerers dev tools edition](https://seattle.aitinkerers.org/talks/rsvp_AOTRq88tjJo) meetup:
 
 ![A Slack recap from Dylan after demoing Self-driving at AI Tinkerers, sharing takes on the event and the community](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/demo_blog_post_image_3_5e7cda8041.png)
 

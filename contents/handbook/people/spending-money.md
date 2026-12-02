@@ -18,7 +18,7 @@ If the answer is **yes**, it is likely the expense is in the best interest of th
 If not, think again.
 
 **The goal here is to empower you. However, when in doubt, ask your team lead for context, not permission.** 
-- Still in doubt? Ask [Janani](https://posthog.com/community/profiles/34497) in <PrivateLink url="https://posthog.slack.com/archives/C017WDX3BFZ">#team-people-and-ops</PrivateLink>.
+- Still in doubt? Ask <TeamMember name="Janani K">Janani</TeamMember> in <PrivateLink url="https://posthog.slack.com/archives/C017WDX3BFZ">#team-people-and-ops</PrivateLink>.
 
 
 ## How it works
@@ -76,13 +76,13 @@ We're legally prohibited from paying personal expenses on behalf of team member,
 ## Budget structure on Brex
 We're not going to police your spending with hard limits but we will continue to use budgets and limits on Brex for audits, and because categorizing this stuff properly is essential for things like Board reporting, tax compliance, and seeing how we're doing against our budget. 
 
-- Offsite budgets - managed by [Kendal](https://posthog.com/community/profiles/28628):
+- Offsite budgets - managed by <TeamMember name="Kendal Ijeh" showOnlyFirstName />:
   - Whole company offsite
   - Mixed team offsites
   - Small team offsites
   - Onboardings
 - Company software budget
-  - All subscriptions/tools used at a company level - ([Janani](https://posthog.com/community/profiles/34497) should be default admin for all of these, so she can handle receipts etc.
+  - All subscriptions/tools used at a company level - (<TeamMember name="Janani K">Janani</TeamMember> should be default admin for all of these, so she can handle receipts etc.
 - User Limit of $5,000 per month, per user
   - This covers all co-working/collaboration costs, training, individual software subscription, etc.
   - For subscriptions and other recurring monthly expenses, we recommend using the virtual card under your User Limit to ensure it gets categorized to the correct budget by default
@@ -104,7 +104,7 @@ Need help getting at the financial data or the tools to track your spend? Ask in
 - The person with the most context on the contract drives this. Keep your team lead and the responsible exec aware - they own the area and help decide whether the extra spend is worth it or whether we right-size.
 - Ping `@finance-folks` in Slack as soon as the overage looks material, and take it from there. That's usually enough - it keeps Finance in the loop so they can forecast it accurately.
 - Pull in <PrivateLink url="https://posthog.slack.com/archives/C08MYQX74KH">#legal</PrivateLink> if this is a _new_ contract, or if the legal details have changed and need a second look. Straight re-commits or renewals usually don't need legal, but a new contract always does (see [Adding tools](/handbook/company/adding-tools)).
-- For company-level tool billing, [Janani](https://posthog.com/community/profiles/34497) in <PrivateLink url="https://posthog.slack.com/archives/C017WDX3BFZ">#team-people-and-ops</PrivateLink> is the default admin, so billing stays owned and categorized correctly. The billing email for any vendor contract is finance@posthog.com.
+- For company-level tool billing, <TeamMember name="Janani K">Janani</TeamMember> in <PrivateLink url="https://posthog.slack.com/archives/C017WDX3BFZ">#team-people-and-ops</PrivateLink> is the default admin, so billing stays owned and categorized correctly. The billing email for any vendor contract is finance@posthog.com.
 
 There's no fixed dollar amount that trips a formal approval - we stay trust-based and lead with context, not permission. Use your judgement for what counts as material. But spend at this scale isn't comparable to a personal subscription, so be proactive and transparent about it _early_ rather than once the overage has already landed.
 
@@ -129,7 +129,7 @@ Past a certain spend, it's worth challenging the tool or contract itself, if fea
     - [Attaching receipts to any expense](https://www.brex.com/support/receipts-for-expenses#attaching-receipts-to-any-expense)
     - [Attaching receipts for multiple expenses](https://www.brex.com/support/receipts-for-expenses#attaching-receipts-to-multiple-expenses)
 - What do I do if I have a new tool/enterprise software subscription for the team to use?
-  - Add [Janani](https://posthog.com/community/profiles/34497) as the Billing Admin to manage payments.
+  - Add <TeamMember name="Janani K">Janani</TeamMember> as the Billing Admin to manage payments.
 - If I'm asked for a billing email – for bill payments or when signing a vendor contract – what do I use?
   - Use finance@posthog.com
 - A vendor or partner asks where to send their invoices – what do I tell them?
@@ -144,7 +144,7 @@ Past a certain spend, it's worth challenging the tool or contract itself, if fea
     - **International:** auto repay isn't available, so the 'Repay' button only tracks the expense. You need to manually transfer the amount **from your personal bank account to PostHog's bank account**, using the details provided in <PrivateLink url="https://github.com/PostHog/company-internal/blob/37179f74a66e8b779f8e6f116172511709646157/finance/banking.md">our banking runbook</PrivateLink>.
   - For Revolut charges, repay to the bank account details provided in <PrivateLink url="https://github.com/PostHog/company-internal/blob/37179f74a66e8b779f8e6f116172511709646157/finance/banking.md#repayments-to-revolut">our banking runbook</PrivateLink>
 - How do I get access to WeWork?
-  - We have a company All Access account - ask [Kendal](https://posthog.com/community/profiles/28628) in <PrivateLink url="https://posthog.slack.com/archives/C017WDX3BFZ">#team-people-and-ops</PrivateLink>.
+  - We have a company All Access account - ask <TeamMember name="Kendal Ijeh" showOnlyFirstName /> in <PrivateLink url="https://posthog.slack.com/archives/C017WDX3BFZ">#team-people-and-ops</PrivateLink>.
 - What if I've received a bill I need Finance to pay?
   - Submit the bill using the ['Bill Pay' feature on Brex](https://www.brex.com/support/bill-pay-overview#pay-a-bill), with context on what it is for, and which budget the bill should be coming out of, once you have verified it.
   - Finance processes all bill payments on Wednesdays.
@@ -167,7 +167,7 @@ If the inappropriate spend was due to a misunderstanding, e.g. you genuinely tho
 ## Expense guidelines
 ### Equipment
 #### Laptop & monitor
-Talk to [Tara](https://posthog.com/community/profiles/34526) who handles Macbook and Apple Studio Display purchases - ping her on <PrivateLink url="https://posthog.slack.com/archives/C017WDX3BFZ">#team-people-and-ops</PrivateLink>.
+Talk to <TeamMember name="Tara Alcantarilla-Howard" showOnlyFirstName /> who handles Macbook and Apple Studio Display purchases - ping her on <PrivateLink url="https://posthog.slack.com/archives/C017WDX3BFZ">#team-people-and-ops</PrivateLink>.
   - Having equipment purchases centralized helps ensure accurate accounting and tracking of fixed assets for the audit.
   - We expect you to ship the Macbook and Apple Studio Display back when you leave PostHog.
   - Apple Studio Displays are only for Product Engineers (high density screen), PM's and Sales/CS/Onboarding teams (built-in high quality webcam and microphone). For all other teams that feel they could benefit from an enhanced monitor, there are some really great competitors to the Studio Display at a fraction of the price - like the [Clarity Pro 27"](https://alogic.co.uk/products/clarity-pro-27-uhd-4k-monitor-with-65w-pd-and-webcam) or another solid option is this [LG screen](https://www.amazon.co.uk/LG-UltraFine-Monitor-27U730A-B-Built/dp/B0F7M27H6F/ref=asc_df_B0F7M27H6F?mcid=d91fd0cc5e06349887121f1ba2c4d6b6&tag=googshopuk-21&linkCode=df0&hvadid=696386561242&hvpos=&hvnetw=g&hvrand=11057029523976072922&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9045888&hvtargid=pla-2442615442699&psc=1&hvocijid=11057029523976072922-B0F7M27H6F-&hvexpln=0&gad_source=1)  You can purchase these using your personal limit.
@@ -182,7 +182,7 @@ Talk to [Tara](https://posthog.com/community/profiles/34526) who handles Macbook
       - US only: use your Brex since we earn cashback
       - Do not get AppleCare since it doesn't have great value for money
     - You can request a new laptop in `#team-people-and-ops` if it is over 4 years old, (for engineering machines) has less than 48GB of RAM, or is significantly impacting your productivity. We do ask that you do some diligence to make sure it's not a setup issue though - i.e. other applications aren't hogging the memory, etc.
-   - Phones and iPads are only provided if they're integral to your role (e.g. mobile team or content purposes). Reach out to [Tara](https://posthog.com/community/profiles/34526) in `#team-people-and-ops` and she'll get one ordered for you. 
+   - Phones and iPads are only provided if they're integral to your role (e.g. mobile team or content purposes). Reach out to <TeamMember name="Tara Alcantarilla-Howard" showOnlyFirstName /> in `#team-people-and-ops` and she'll get one ordered for you. 
 
 #### Other equipment
 - Keyboard/mouse/laptop stand: Check Amazon and Apple for discounts. Refurbished items usually work just fine. [Nextstand](https://www.amazon.co.uk/NEXSTAND-K2-Adjustable-Foldable-Portable/dp/B01HHYQBB8) make great value laptop stands that are portable. You can use your personal budget for this.
@@ -202,7 +202,7 @@ We are _strongly opposed_ to introducing new software that is designed for colla
 The cost of introducing new collaborative software is that it creates another place where todo items/comments/communication can exist. This creates a disproportionate amount of complexity.
 
 Individual software is down to your personal preference, and we encourage you to share cool software.
-- There are some tools used by team members individually - if they become more widely adopted, it makes sense to have a company account. Talk to [Tara](https://posthog.com/community/profiles/34526) on <PrivateLink url="https://posthog.slack.com/archives/C017WDX3BFZ">#team-people-and-ops</PrivateLink>
+- There are some tools used by team members individually - if they become more widely adopted, it makes sense to have a company account. Talk to <TeamMember name="Tara Alcantarilla-Howard" showOnlyFirstName /> on <PrivateLink url="https://posthog.slack.com/archives/C017WDX3BFZ">#team-people-and-ops</PrivateLink>
 
 You can ask for access to team/company tools by submitted a request in Slack. Find the Zluri app in Slack. type: /accessrequest and press enter. You'll get a pop up that allows you to search for the app you'd like access to. Add any specific information about license level/type if necessary. The request will then be sent to the team member who owns/manages access to the plaftorm. Once they have provided access to the platform, they'll confirm via the Zluri task and you'll also receive confirmation. You should then receive an email invite, or be able to login via SSO depending on the tool. If you do not see a tool in the app that you believe is centrally managed, drop a line in the [#team-people-and-ops] channel
 
@@ -218,7 +218,7 @@ You can ask for access to team/company tools by submitted a request in Slack. Fi
   - [ChatGPT](https://chatgpt.com) (including Codex): use the company workspace instead of a personal account, and ask in <PrivateLink url="https://posthog.slack.com/archives/C08U0ERMESF">#chat-gpt-team</PrivateLink> for a seat. Each seat has a small weekly allowance and then runs on workspace credits – see your usage in [Codex analytics](https://chatgpt.com/codex/cloud/settings/analytics), and ask in the channel if you need a higher limit.
 
 ### Coworking
-- If there's a WeWork where you are, use it – we have a company All Access account, so default to that rather than paying for another coworking space. Ask [Kendal](https://posthog.com/community/profiles/28628) in <PrivateLink url="https://posthog.slack.com/archives/C017WDX3BFZ">#team-people-and-ops</PrivateLink> for access.
+- If there's a WeWork where you are, use it – we have a company All Access account, so default to that rather than paying for another coworking space. Ask <TeamMember name="Kendal Ijeh" showOnlyFirstName /> in <PrivateLink url="https://posthog.slack.com/archives/C017WDX3BFZ">#team-people-and-ops</PrivateLink> for access.
 
 ### Travel
 - We travel in economy by default and do not pay for business class

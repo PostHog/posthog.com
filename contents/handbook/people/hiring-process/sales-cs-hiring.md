@@ -59,7 +59,7 @@ Part of this session will be a demo role-play so that we can assess how you talk
 
 #### Culture and motivation interview
 
-In this 30-minute interview, you'll meet with [Ben](/community/profiles/30205), who will be trying to answer "Are they a good cultural fit for the Sales team at PostHog?".  
+In this 30-minute interview, you'll meet with <TeamMember name="Ben White" showOnlyFirstName />, who will be trying to answer "Are they a good cultural fit for the Sales team at PostHog?".  
 
 #### Sales and Onboarding SuperDay
 
@@ -70,8 +70,8 @@ We will share the task with you at the start of the day. The task is representat
 A Sales and CS SuperDay usually looks like this (_there is a degree of flexibility due to time zone differences):_
 
 *   Kick-off session
-*   Meet with [Tim](/community/profiles/27730), who will be trying to answer "Would I buy from this person?"
-*   Meet with [Ben](/community/profiles/30205), who will be doing a culture and vibe check.
+*   Meet with <TeamMember name="Tim Glaser" showOnlyFirstName />, who will be trying to answer "Would I buy from this person?"
+*   Meet with <TeamMember name="Ben White" showOnlyFirstName />, who will be doing a culture and vibe check.
 *   Time to focus on the task, we can provide support via your personal Slack channel (use the channel, don't slide into people's DMs)
 *   PostHog demo role-play with the team lead
 *   Meet a few members of our team for a quick chat
@@ -92,7 +92,7 @@ The small team interview with the relevant team lead usually lasts 45 minutes.  
 
 #### Culture and motivation interview
 
-In this 30-minute interview, you'll meet with [Simon](/community/profiles/28895), who will be trying to answer "Are they a good cultural fit for the Customer Success team at PostHog?".
+In this 30-minute interview, you'll meet with <TeamMember name="Simon Fisher" showOnlyFirstName />, who will be trying to answer "Are they a good cultural fit for the Customer Success team at PostHog?".
 
 #### Customer Success SuperDay
 
