@@ -22,7 +22,7 @@ You pay per request, not per flag. A request is one call to our `/flags` endpoin
 
 A request that doesn't evaluate any active, billable flag isn't charged. The `$feature_flag_called` events your SDK sends for usage charts aren't flag requests either. [Cutting feature flag costs](/docs/feature-flags/cutting-costs#understanding-your-bill) explains what counts.
 
-[Local evaluation](/docs/feature-flags/local-evaluation) on your servers bills differently. Each time a server downloads your flag definitions, it counts as 10 requests – or as 1 request if nothing changed since the last download and your [SDK version sends ETags](/docs/feature-flags/cutting-costs#reducing-local-evaluation-costs). The flag checks your server then makes in memory are free.
+[Local evaluation](/docs/feature-flags/local-evaluation) on your servers bills differently. Each time a server downloads your flag definitions, it counts as 10 requests – or as 1 request if nothing changed since the last download and your [SDK version sends ETags](/docs/feature-flags/cutting-costs#reducing-local-evaluation-costs). The flag checks your server then makes in memory are free. A check that falls back to a `/flags` request is billed like any other request.
 
 > Asking [PostHog AI to create or change a flag](/docs/feature-flags/manage-flags-ai) spends [AI credits](/docs/posthog-ai/pricing). [Approvals](/docs/settings/approvals) for flag changes are part of the Scale and Enterprise [platform packages](/pricing).
 
@@ -40,7 +40,9 @@ Your customer opens your pricing page. Before the page can decide which version 
 
 **How it works at PostHog:** Flags are served by a dedicated [service written in Rust](https://github.com/PostHog/posthog/tree/master/rust/feature-flags), separate from the rest of PostHog. Flag definitions are cached in Redis, with S3 and then Postgres behind it if the cache misses. For each request, the service fetches the person's properties in one query, then evaluates every flag in memory, in parallel. We [rewrote it from Django](/blog/even-faster-more-reliable-flags) for this, and it now serves about 13,000 requests per second with a p99 under 100 ms ([how we got there](/blog/untangling-rayon-and-tokio)).
 
-On your servers, [local evaluation](/docs/feature-flags/local-evaluation) skips the network for each check. The SDK downloads your flag definitions every 30 seconds by default and evaluates flags in memory. It's available in 10 server-side SDKs. Definition downloads run on their own servers, apart from the ones that answer `/flags`, and when nothing has changed we reply `304 Not Modified` with no data at all.
+On your servers, [local evaluation](/docs/feature-flags/local-evaluation) skips the network for each check. The SDK downloads your flag definitions every 30 seconds by default (every 5 minutes in Go) and evaluates flags in memory. It's available in 10 server-side SDKs. Definition downloads run on their own servers, apart from the ones that answer `/flags`, and when nothing has changed we reply `304 Not Modified` with no data at all.
+
+If the SDK can't evaluate a flag in memory, it sends a normal `/flags` request instead, and we bill that request. This happens when you don't pass a property that the flag's conditions use, or when the server just started and has no definitions yet. To stop this, turn on the [local-only option](/docs/feature-flags/local-evaluation#step-3-evaluate-your-feature-flag) (`onlyEvaluateLocally` in Node.js). The SDK then returns no value instead of making a request.
 
 Without it, every flag check waits on a database query, and the page waits with it. This is a major reason why it can make more sense to use PostHog than to build your own flags. Anything you build yourself is something you then have to keep fast as your traffic grows.
 
@@ -172,7 +174,7 @@ No. They're the events that build each flag's usage charts, and they don't add t
 
 ### Is local evaluation cheaper?
 
-Often, for servers that check flags many times. Each server pays for its downloads of flag definitions, not for each check: 10 requests when the definitions changed, and 1 when they didn't if your [SDK version sends ETags](/docs/feature-flags/cutting-costs#reducing-local-evaluation-costs) – older SDK versions pay 10 either way. One server at the default 30-second interval downloads about 86,400 times a month. More servers multiply that, so [share one cache](/docs/feature-flags/local-evaluation/distributed-environments) between them.
+Often, for servers that check flags many times. Each server pays for its downloads of flag definitions, not for each check: 10 requests when the definitions changed, and 1 when they didn't if your [SDK version sends ETags](/docs/feature-flags/cutting-costs#reducing-local-evaluation-costs) – older SDK versions pay 10 either way. For example, one server that downloads every 30 seconds makes about 86,400 downloads a month. To estimate your own cost, use your SDK's interval. Go downloads every 5 minutes by default, and PHP doesn't download on a timer. More servers multiply that, so [share one cache](/docs/feature-flags/local-evaluation/distributed-environments) between them. A flag that the SDK can't evaluate in memory falls back to a billed `/flags` request, unless you turn on the [local-only option](/docs/feature-flags/local-evaluation#step-3-evaluate-your-feature-flag).
 
 ### Is it cheaper to build my own feature flags?
 
