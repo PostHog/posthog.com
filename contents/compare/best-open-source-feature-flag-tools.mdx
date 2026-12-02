@@ -241,7 +241,7 @@ The Pay-As-You-Go plan costs $75 per seat per month, hosted by Unleash or self-h
 
 ### What is Flipt?
 
-**Flipt** is a popular self-hosted option for feature flagging. Its core edition is free, and optional paid Pro and Enterprise plans add more features. It supports all basic [feature flag use cases](/product-engineers/feature-flag-benefits-use-cases), such as rolling out features based on segments (e.g. new users, email, country etc.), multiple variations, and percentage thresholds for rollouts.
+**Flipt** is a popular self-hosted option for feature flagging. Its core edition is free, and optional paid Pro and Enterprise plans add more features. It supports all basic [feature flag use cases](/product-engineers/feature-flag-benefits-use-cases), such as rolling out features based on segments (e.g. new users, email, or country), multiple variations, and percentage thresholds for rollouts.
 
 Flipt v2 is Git-native: flags live in a Git repository, so it needs no database. The older, database-backed v1 still gets releases.
 
@@ -275,9 +275,11 @@ The tier Flipt calls Open Source is free forever. Flipt Pro costs a flat $200 pe
 
 ![flipper](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/open-source-feature-flags/flipper.png)
 
+### What is Flipper?
+
 Flipper is the open-source Ruby gem behind the [feature flag platform used by GitHub](/product-engineers/github-gitlab-feature-flags). It's maintained by a small team who looked after it while they worked at GitHub, and who now also run Flipper Cloud.
 
-It supports six ways to enable a feature: boolean flags, individual actors, groups, a percentage of actors, a percentage of time, and expressions. It only supports Ruby applications.
+It only supports Ruby applications.
 
 ### What does Flipper include?
 
@@ -310,7 +312,7 @@ The open-source gem is free and has every gate type. Flipper Cloud offers a free
 
 FeatBit is an open-source feature flag and A/B testing tool. It supports custom user segments and rolling out by percentages, with feature flag scheduling on its Enterprise license. Flag usage and experiment data can be exported to tools like Segment, and it integrates with [Datadog](/compare/posthog-vs-datadog), Grafana, and New Relic.
 
-FeatBit is designed for self-hosting, with support for Helm Charts, Terraform, and OpenTelemetry for observability. It has three deployment options with the same core feature flag functionality: Standalone (Postgres only), Standard (Postgres or MongoDB, plus Redis for caching and messaging), and Professional (adds Kafka and ClickHouse for high-volume analytics). These are infrastructure setups, not pricing plans.
+FeatBit is designed for self-hosting, with support for Helm charts, Terraform, and OpenTelemetry for observability. It has three deployment options with the same core feature flag functionality: Standalone (Postgres only), Standard (Postgres or MongoDB, plus Redis for caching and messaging), and Professional (adds Kafka and ClickHouse for high-volume analytics). These are infrastructure setups, not pricing plans.
 
 There's also FeatBit Cloud, a hosted version with a free plan for up to 1,000 monthly active users.
 
@@ -484,9 +486,9 @@ Self-hosting gives you complete control over your data, which is particularly im
 <details>
   <summary>What is local evaluation and why does it matter?</summary>
 
-Local evaluation means feature flags are checked locally within your application rather than making a network request to a remote server for every check. 
+[Local evaluation](/docs/feature-flags/local-evaluation) means feature flags are checked locally within your application rather than making a network request to a remote server for every check. 
 
-This reduces latency and means your feature flags keep working even if the flag service goes down. All eight tools on this list support local evaluation in at least some of their SDKs. For **FeatureHub**, it depends on the type of API key you use. It's especially important for performance-sensitive applications and high-traffic services.
+This reduces latency and means your feature flags keep working even if the flag service goes down. All eight tools on this list support local evaluation in at least some of their SDKs. For **FeatureHub**, it depends on the type of API key you use. Local evaluation is especially important for performance-sensitive applications and high-traffic services.
 
 </details>
 
@@ -497,5 +499,6 @@ This reduces latency and means your feature flags keep working even if the flag 
 - [Should you build or buy? Feature flags as a service, explained](/blog/feature-flags-as-a-service)
 - [Feature flags vs configuration: Which should you choose?](/product-engineers/feature-flags-vs-configuration)
 - [The benefits of feature flags and how to use them](/product-engineers/feature-flag-benefits-use-cases)
+
 <NewsletterForm />
  
