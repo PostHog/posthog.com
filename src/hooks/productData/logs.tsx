@@ -240,7 +240,7 @@ export const logs = {
         title: 'MCP',
         headline: 'Debug logs from your editor',
         description:
-            'Let your coding agent query logs, mine patterns, and manage alerts from Claude Code, Codex, Grok Build, or any MCP-compatible agent.',
+            'Let your coding agent query logs, mine patterns, and manage alerts from Claude Code, Codex, Grok Build, VS Code, or any MCP-compatible agent.',
     },
     // Description from contents/docs/logs/installation/index.mdx
     installation: {

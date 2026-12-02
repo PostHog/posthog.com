@@ -213,7 +213,7 @@ export const errorTracking = {
         title: 'MCP',
         headline: 'Debug errors from your editor',
         description:
-            'Triage issues, inspect stack traces, and generate fixes from Claude Code, Codex, Grok Build, or any MCP-compatible agent.',
+            'Triage issues, inspect stack traces, and generate fixes from Claude Code, Codex, Grok Build, VS Code, or any MCP-compatible agent.',
     },
     installation: {
         title: 'Install',

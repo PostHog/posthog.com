@@ -220,7 +220,7 @@ export default function ProductAnalyticsLanding(): JSX.Element {
                         >
                             <p>
                                 <strong>MCP (Model Context Protocol)</strong> connects your AI coding agent directly to
-                                your PostHog data. Point Claude Code, Codex, or Grok Build at the{' '}
+                                your PostHog data. Point Claude Code, Codex, Grok Build, or Zed at the{' '}
                                 <Link to="/docs/model-context-protocol" state={{ newWindow: true }}>
                                     PostHog MCP server
                                 </Link>{' '}

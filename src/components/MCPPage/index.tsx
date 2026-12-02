@@ -420,7 +420,7 @@ function MCPResources(): JSX.Element {
 const faq: { question: string; answer: string; link?: { label: string; to: string } }[] = [
     {
         question: 'What is the PostHog MCP?',
-        answer: 'The PostHog MCP is a free, hosted Model Context Protocol (MCP) server that lets your AI agent use PostHog. From Claude Code, Codex, Grok Build, and other MCP clients, your agent can query analytics, debug errors, roll out feature flags, and run experiments in plain English.',
+        answer: 'The PostHog MCP is a free, hosted Model Context Protocol (MCP) server that lets your AI agent use PostHog. From Claude Code, Codex, Grok Build, VS Code, and other MCP clients, your agent can query analytics, debug errors, roll out feature flags, and run experiments in plain English.',
         link: { label: 'Setup guide', to: '/docs/model-context-protocol' },
     },
     {

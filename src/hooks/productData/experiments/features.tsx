@@ -255,7 +255,7 @@ export const features = {
         title: 'MCP',
         headline: 'Run experiments from your editor',
         description:
-            'Create A/B tests, check statistical significance, and manage the full experiment lifecycle from Claude Code, Codex, Grok Build, or any MCP-compatible agent.',
+            'Create A/B tests, check statistical significance, and manage the full experiment lifecycle from Claude Code, Codex, Grok Build, VS Code, or any MCP-compatible agent.',
         icon: <IconPlug />,
         color: 'blue',
         features: [

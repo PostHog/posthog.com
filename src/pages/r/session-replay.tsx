@@ -79,7 +79,7 @@ export default function SessionReplayLanding(): JSX.Element {
         <>
             <SEO
                 title="Session replay that shows you exactly what happened"
-                description="With PostHog MCP, your AI agent can query session replays, summarize user behavior, and turn bug reports into PRs, all from Claude Code, Codex, or Grok Build. Free for 5,000 web + 2,500 mobile recordings/month."
+                description="With PostHog MCP, your AI agent can query session replays, summarize user behavior, and turn bug reports into PRs, all from Claude Code, Codex, Grok Build, or Zed. Free for 5,000 web + 2,500 mobile recordings/month."
                 noindex
             />
             <ReaderView
@@ -129,7 +129,7 @@ export default function SessionReplayLanding(): JSX.Element {
                                 PostHog MCP
                             </Link>
                             , your AI agent can query session replays, summarize user behavior, and turn bug reports
-                            into PRs, all from Claude Code, Codex, or Grok Build. Free for 5,000 web + 2,500 mobile
+                            into PRs, all from Claude Code, Codex, Grok Build, or Zed. Free for 5,000 web + 2,500 mobile
                             recordings/month, no per-seat pricing, and we won't even ask for your credit card.
                         </p>
                     </div>
@@ -221,12 +221,13 @@ export default function SessionReplayLanding(): JSX.Element {
 
                         <QuestLogItem
                             title="MCP: Debug without leaving your editor"
-                            subtitle="Query replays from Claude Code, Codex, or Grok Build"
+                            subtitle="Query replays from Claude Code, Codex, Grok Build, or Zed"
                             icon="IconSparkles"
                         >
                             <p>
                                 <strong>MCP (Model Context Protocol)</strong> lets your AI coding agent query PostHog
-                                like it's part of your codebase. Point Claude Code, Codex, or Grok Build at the{' '}
+                                like it's part of your codebase. Point Claude Code, Codex, Grok Build, Zed, or VS Code
+                                at the{' '}
                                 <Link to="/docs/model-context-protocol" state={{ newWindow: true }}>
                                     PostHog MCP server
                                 </Link>{' '}

@@ -693,7 +693,7 @@ export default function ReplayVisionLanding(): JSX.Element {
                             <div>
                                 <WizardCommand command="mcp add" variant="bordered" slim />
                                 <p className="text-sm text-secondary mt-2 mb-0">
-                                    Works in Claude Code, Codex, Grok Build, and other MCP clients.
+                                    Works in Claude Code, Codex, Grok Build, VS Code, and other MCP clients.
                                 </p>
                             </div>
                         </div>
