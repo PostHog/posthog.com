@@ -194,10 +194,10 @@ const sceneBoundaries = ({ messages, endAt }: SlackScene, msPerChar: number, hol
 export const MUTED = 'text-[#616061] dark:text-[#ABABAD]'
 export const BORDER = 'border-[#DDDDDD] dark:border-[#35373B]'
 export const LINK = 'text-[#1264A3] dark:text-[#1D9BD1]'
-const CARD = `rounded border ${BORDER} bg-white dark:bg-[#222529]`
+const CARD = `rounded-md border ${BORDER} bg-white dark:bg-[#222529]`
 const SURFACE = 'bg-[#F8F8F8] dark:bg-[#222529]'
 const RULE = 'bg-[#DDDDDD] dark:bg-[#35373B]'
-const ACTIVE_CHANNEL = '!bg-[#1164A3] font-bold text-white'
+const ACTIVE_CHANNEL = '!bg-[#1164A3] text-white'
 const REACTION = 'flex items-center gap-1 rounded-full border border-[#1D9BD1] bg-[#1D9BD1]/10 px-2 py-0.5'
 export const PANE = 'bg-white text-[#1D1C1D] dark:bg-[#1A1D21] dark:text-[#D1D2D3]'
 
@@ -240,7 +240,7 @@ const streamed = (text: string, at: number, elapsed: number, msPerChar: number) 
 const Buttons = ({ labels, className }: { labels: string[]; className?: string }) => (
     <span className={cn('flex flex-wrap gap-1.5', className)}>
         {labels.map((label) => (
-            <span key={label} className={cn(CARD, 'px-2 py-0.5 font-bold')}>
+            <span key={label} className={cn(CARD, 'rounded px-3 py-1 font-bold')}>
                 {label}
             </span>
         ))}
@@ -457,20 +457,20 @@ const Block = ({ block, elapsed }: { block: SlackBlock; elapsed: number }) => {
 }
 
 export const Header = ({ name, time, bot }: { name: string; time: string; bot?: boolean }): JSX.Element => (
-    <p className="m-0 flex items-baseline gap-1.5 leading-tight">
-        <strong>{name}</strong>
+    <p className="m-0 flex items-baseline gap-2 leading-tight">
+        <strong className="font-extrabold">{name}</strong>
         {bot && (
             <span
                 className={cn(
                     SCENE_TEXT[9],
-                    'self-center rounded-sm bg-[#1D1C1D]/10 px-1 font-bold uppercase dark:bg-white/10',
+                    '-ml-1 self-center rounded-xs bg-[#1D1C1D]/10 px-1 py-px font-bold uppercase dark:bg-white/10',
                     MUTED
                 )}
             >
                 Agent
             </span>
         )}
-        <span className={cn(SCENE_TEXT[11], MUTED)}>{time}</span>
+        <span className={cn(SCENE_TEXT[10], MUTED)}>{time}</span>
     </p>
 )
 
@@ -486,7 +486,7 @@ export const MessageRow = ({
     /** Fades in. Turn off for a static message, so it shows before hydration. */
     enter?: boolean
 }): JSX.Element => (
-    <motion.div {...(enter ? LINE_ENTER : {})} className="flex items-start gap-2.5">
+    <motion.div {...(enter ? LINE_ENTER : {})} className="flex items-start gap-2">
         {avatar}
         <div className="flex min-w-0 flex-1 flex-col">
             {header}
@@ -495,23 +495,23 @@ export const MessageRow = ({
     </motion.div>
 )
 
-export const BotAvatar = ({ size = 28 }: { size?: 12 | 16 | 28 }): JSX.Element => (
+export const BotAvatar = ({ size = 28 }: { size?: 12 | 16 | 24 | 28 }): JSX.Element => (
     <span
         className={cn(
             SCENE_SIZE[size],
             'flex shrink-0 items-center justify-center border bg-white',
             BORDER,
-            size === 28 ? 'rounded-md' : 'rounded-sm'
+            size < 24 ? 'rounded-sm' : 'rounded-md'
         )}
     >
         <PostHogMark className="h-1/3" />
     </span>
 )
 
-export const PersonAvatar = ({ name, size = 28 }: { name: string; size?: 12 | 28 }): JSX.Element => {
+export const PersonAvatar = ({ name, size = 28 }: { name: string; size?: 12 | 16 | 28 }): JSX.Element => {
     const profile = useProfile(name)
     const url = profile?.avatar?.formats?.thumbnail?.url
-    const box = cn(SCENE_SIZE[size], 'shrink-0 overflow-hidden', size === 12 ? 'rounded-sm' : 'rounded-md')
+    const box = cn(SCENE_SIZE[size], 'shrink-0 overflow-hidden', size < 28 ? 'rounded-sm' : 'rounded-md')
     return url ? (
         <img src={url} alt="" className={cn(box, 'object-cover', `bg-${profile?.color || 'red'}`)} />
     ) : (
@@ -529,7 +529,7 @@ const Reaction = ({ heart }: { heart: boolean }) => (
                 <span className="leading-none">🧡</span> 1
             </span>
         )}
-        <span className="flex items-center rounded-full bg-[#1D1C1D]/5 px-2 py-0.5 dark:bg-white/10">
+        <span className="flex items-center rounded-full border border-transparent bg-[#1D1C1D]/5 px-2 py-0.5 dark:bg-white/10">
             <IconEmojiAdd className={SCENE_SIZE[12]} />
         </span>
     </span>
@@ -546,7 +546,7 @@ const Message = ({ message, elapsed }: { message: SlackMessage; elapsed: number 
                     <Rich text={message.text} />
                 </p>
                 {message.attachment && (
-                    <span className={cn(CARD, SCENE_TEXT[12], 'flex w-fit items-center gap-1.5 px-2 py-1')}>
+                    <span className={cn(CARD, SCENE_TEXT[12], 'flex w-fit items-center gap-2 px-3 py-2')}>
                         <IconDocument className={cn(SCENE_SIZE[14], MUTED)} />
                         {message.attachment}
                     </span>
@@ -575,12 +575,12 @@ const Message = ({ message, elapsed }: { message: SlackMessage; elapsed: number 
 }
 
 const Composer = ({ placeholder }: { placeholder: string }) => (
-    <div className="shrink-0 px-3 pb-3">
+    <div className="shrink-0 px-4 pb-4">
         <div
             aria-hidden
-            className="w-full overflow-hidden rounded border border-[#BBBBBB] text-left dark:border-[#565856] [&_svg]:shrink-0"
+            className="w-full overflow-hidden rounded-md border border-[#BBBBBB] text-left dark:border-[#565856] [&_svg]:shrink-0"
         >
-            <span className={cn('flex items-center gap-3 px-2.5 py-1', SURFACE, SCENE_TEXT[12], MUTED)}>
+            <span className={cn('flex items-center gap-3 px-2.5 py-1.5', SURFACE, SCENE_TEXT[12], MUTED)}>
                 <strong>B</strong>
                 <em>I</em>
                 <span className="underline">U</span>
@@ -590,10 +590,12 @@ const Composer = ({ placeholder }: { placeholder: string }) => (
                 <IconCode className={SCENE_SIZE[12]} />
             </span>
             <div className="px-2.5 py-2">
-                <p className={cn('m-0 min-h-[2.8em]', MUTED)}>{placeholder}</p>
+                <p className={cn('m-0', MUTED)}>{placeholder}</p>
             </div>
             <span className={cn('flex items-center gap-2.5 px-2.5 pb-1.5', MUTED)}>
-                <IconPlus className={SCENE_SIZE[14]} />
+                <span className="flex rounded-full bg-[#1D1C1D]/10 p-0.5 dark:bg-white/10">
+                    <IconPlus className={SCENE_SIZE[14]} />
+                </span>
                 <span className={cn(SCENE_TEXT[12], 'font-bold underline')}>Aa</span>
                 <IconAtSign className={SCENE_SIZE[14]} />
                 <span className="ml-auto flex items-center rounded px-1.5 py-0.5">
@@ -615,7 +617,7 @@ const SidebarSection = ({
     children: React.ReactNode
 }) => {
     const [open, setOpen] = useState(!collapsible)
-    const titleClassName = 'm-0 mb-0.5 flex items-center gap-1 px-2'
+    const titleClassName = 'm-0 mb-0.5 flex items-center gap-1.5 px-2 py-[3px]'
     return (
         <div className="flex flex-col gap-px">
             {collapsible ? (
@@ -625,16 +627,15 @@ const SidebarSection = ({
                     onClick={() => setOpen(!open)}
                     className={cn(
                         titleClassName,
-                        'cursor-pointer rounded-sm border-0 bg-transparent text-left text-inherit hover:bg-white/10',
-                        SCENE_TEXT[11]
+                        'cursor-pointer rounded-md border-0 bg-transparent text-left text-inherit hover:bg-white/10'
                     )}
                 >
-                    <IconChevronDown className={cn(SCENE_SIZE[10], !open && '-rotate-90')} />
+                    <IconChevronDown className={cn(SCENE_SIZE[14], !open && '-rotate-90')} />
                     {title}
                 </button>
             ) : (
-                <p aria-hidden className={cn(titleClassName, SCENE_TEXT[11])}>
-                    <IconChevronDown className={SCENE_SIZE[10]} />
+                <p aria-hidden className={titleClassName}>
+                    <IconChevronDown className={SCENE_SIZE[14]} />
                     {title}
                 </p>
             )}
@@ -643,7 +644,7 @@ const SidebarSection = ({
     )
 }
 
-const SIDEBAR_ROW = 'm-0 flex items-center gap-1.5 rounded-sm px-2 py-0.5'
+const SIDEBAR_ROW = 'm-0 flex items-center gap-2 rounded-md py-[3px] pl-5 pr-2 @3xl:pl-6'
 
 // A browser tab, not a site window: `Link` opens every site path in a window
 const NewTabLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
@@ -661,7 +662,7 @@ const PersonLink = ({ name }: { name: string }) => {
     const profile = useProfile(name)
     const content = (
         <>
-            <PersonAvatar name={name} size={12} />
+            <PersonAvatar name={name} size={16} />
             <span className="truncate">{name.split(' ')[0]}</span>
         </>
     )
@@ -687,7 +688,7 @@ const ChannelButton = ({
 }) => {
     const label = (
         <>
-            <span className="opacity-70">#</span>
+            <span>#</span>
             <span className="truncate">{name}</span>
         </>
     )
@@ -712,14 +713,14 @@ type ChannelPicker = { channel: string; channels: string[]; onSelectChannel?: (c
 const Sidebar = ({ channel, channels, onSelectChannel, people }: ChannelPicker & { people: string[] }) => (
     <div
         className={cn(
-            SCENE_TEXT[12],
-            'scrollbar-hide hidden min-h-0 w-40 shrink-0 flex-col gap-4 overflow-y-auto px-2 pb-2 pt-1 text-white/70 @lg:flex @3xl:w-52'
+            SCENE_TEXT[11.5],
+            'scrollbar-hide hidden min-h-0 w-40 shrink-0 flex-col gap-1 overflow-y-auto px-2 pb-2 pt-1.5 text-white/70 @lg:flex @3xl:w-56'
         )}
     >
-        <p aria-hidden className={cn(SCENE_TEXT[14], 'm-0 flex items-center gap-1 px-2 font-bold text-white')}>
+        <p aria-hidden className={cn(SCENE_TEXT[14], 'm-0 flex items-center gap-1 px-2 font-extrabold text-white')}>
             {WORKSPACE} <IconChevronDown className={SCENE_SIZE[14]} />
         </p>
-        <p aria-hidden className={cn(SCENE_TEXT[11], 'm-0 -mt-3 px-2 leading-snug')}>
+        <p aria-hidden className={cn(SCENE_TEXT[11], 'm-0 mb-2 px-2 leading-snug')}>
             {WORKSPACE_NOTE}
         </p>
         <SidebarSection title="Channels">
@@ -729,7 +730,11 @@ const Sidebar = ({ channel, channels, onSelectChannel, people }: ChannelPicker &
                     name={name}
                     active={name === channel}
                     onSelect={onSelectChannel}
-                    className={cn(SIDEBAR_ROW, name === channel ? ACTIVE_CHANNEL : 'text-inherit hover:bg-white/10')}
+                    className={cn(
+                        SIDEBAR_ROW,
+                        'gap-1',
+                        name === channel ? ACTIVE_CHANNEL : 'text-inherit hover:bg-white/10'
+                    )}
                 />
             ))}
         </SidebarSection>
@@ -738,14 +743,14 @@ const Sidebar = ({ channel, channels, onSelectChannel, people }: ChannelPicker &
                 aria-hidden
                 className={cn(
                     SCENE_TEXT[11],
-                    'm-0 -mt-2 flex items-center gap-1.5 rounded border border-dashed border-white/30 px-2 py-1.5 text-white/80'
+                    'm-0 mb-1 flex items-center gap-1.5 rounded border border-dashed border-white/30 px-2 py-1.5 text-white/80'
                 )}
             >
                 {/* On a wrapper, so the bounce keeps the rotation */}
                 <span className="flex shrink-0 motion-safe:animate-bounce">
                     <IconArrowRight className={cn(SCENE_SIZE[12], '-rotate-90')} />
                 </span>
-                Click a channel to open its thread
+                Click a channel to view it
             </p>
         )}
         <SidebarSection title="Direct messages" collapsible>
@@ -755,7 +760,7 @@ const Sidebar = ({ channel, channels, onSelectChannel, people }: ChannelPicker &
         </SidebarSection>
         <SidebarSection title="Apps">
             <NewTabLink href="/docs/slack">
-                <BotAvatar size={12} />
+                <BotAvatar size={16} />
                 PostHog
             </NewTabLink>
         </SidebarSection>
@@ -766,30 +771,30 @@ const ChannelPane = ({ scene, elapsed, replies }: { scene: SlackScene; elapsed: 
     const [starter] = scene.messages
     return (
         <div className="hidden min-w-0 flex-1 flex-col @3xl:flex">
-            <div aria-hidden className={cn('shrink-0 border-b px-4 pt-2', BORDER)}>
+            <div aria-hidden className={cn('shrink-0 border-b px-4 pt-2.5', BORDER)}>
                 <p className="m-0 flex items-baseline gap-2">
-                    <strong># {scene.channel}</strong>
+                    <strong className={cn(SCENE_TEXT[14], 'font-extrabold')}># {scene.channel}</strong>
                     <span className={cn(SCENE_TEXT[11], 'ml-auto', MUTED)}>{scene.label ?? SAMPLE_LABEL}</span>
                 </p>
-                <p className={cn('m-0 mt-1.5 flex gap-4', SCENE_TEXT[12])}>
-                    <span className="border-b-2 border-[#1D1C1D] pb-1.5 font-bold dark:border-[#D1D2D3]">Messages</span>
-                    <span className={cn('pb-1.5', MUTED)}>Bookmarks</span>
+                <p className={cn('m-0 mt-2 flex gap-4', SCENE_TEXT[10.5])}>
+                    <span className="border-b-2 border-[#1D1C1D] pb-2 font-bold dark:border-[#D1D2D3]">Messages</span>
+                    <span className={cn('pb-2', MUTED)}>Bookmarks</span>
                 </p>
             </div>
-            <div aria-hidden className="flex min-h-0 flex-1 flex-col justify-end gap-4 overflow-hidden px-4 pb-3">
-                <p className={cn('m-0 flex items-center gap-2', SCENE_TEXT[11], MUTED)}>
+            <div aria-hidden className="flex min-h-0 flex-1 flex-col justify-end gap-4 overflow-hidden px-4 pb-4">
+                <p className={cn('m-0 flex items-center', SCENE_TEXT[11])}>
                     <span className={cn('h-px flex-1', RULE)} />
-                    <span className={cn('rounded-full border px-2.5 py-0.5 font-bold', BORDER)}>Today</span>
+                    <span className={cn('rounded-full border px-4 py-0.5 font-bold', BORDER)}>Today</span>
                     <span className={cn('h-px flex-1', RULE)} />
                 </p>
                 {starter && elapsed >= starter.at && (
                     <div className="flex flex-col gap-1.5">
                         <Message message={starter} elapsed={elapsed} />
                         {replies > 0 && (
-                            <motion.p {...LINE_ENTER} className="m-0 flex items-center gap-2.5">
+                            <motion.p {...LINE_ENTER} className="m-0 flex items-center gap-2">
                                 <span className={cn(SCENE_SIZE[28], 'shrink-0')} />
-                                <span className={cn(SCENE_TEXT[12], 'flex items-center gap-1.5')}>
-                                    <BotAvatar size={16} />
+                                <span className={cn(SCENE_TEXT[11], 'flex items-center gap-2')}>
+                                    <BotAvatar size={24} />
                                     <span className={cn('font-bold', LINK)}>
                                         {replies} {replies === 1 ? 'reply' : 'replies'}
                                     </span>
@@ -805,13 +810,13 @@ const ChannelPane = ({ scene, elapsed, replies }: { scene: SlackScene; elapsed: 
 }
 
 const ThreadHeader = ({ scene, closable }: { scene: SlackScene; closable?: boolean }) => (
-    <p aria-hidden className={cn('m-0 flex shrink-0 items-baseline gap-2 border-b px-3 py-2', BORDER)}>
-        <strong>Thread</strong>
-        <span className={cn(SCENE_TEXT[12], MUTED)}># {scene.channel}</span>
+    <p aria-hidden className={cn('m-0 flex shrink-0 items-baseline gap-2 border-b px-4 py-2.5', BORDER)}>
+        <strong className={cn(SCENE_TEXT[14], 'font-extrabold')}>Thread</strong>
+        <span className={cn(SCENE_TEXT[10.5], MUTED)}># {scene.channel}</span>
         <span className={cn(SCENE_TEXT[11], 'ml-auto', closable && '@3xl:hidden', MUTED)}>
             {scene.label ?? SAMPLE_LABEL}
         </span>
-        {closable && <IconX className={cn(SCENE_SIZE[14], 'self-center @3xl:ml-auto', MUTED)} />}
+        {closable && <IconX className={cn(SCENE_SIZE[14], 'hidden self-center @3xl:ml-auto @3xl:block', MUTED)} />}
     </p>
 )
 
@@ -847,8 +852,8 @@ export default function SlackWindow({
 
     const replies = scene.messages.slice(1).filter(({ at }) => elapsed >= at).length
     const thread = (
-        <ScrollToLatest className="px-3 pt-3">
-            <div aria-hidden className="flex flex-col gap-3 pb-3">
+        <ScrollToLatest className="px-4 pt-3">
+            <div aria-hidden className="flex flex-col gap-4 pb-4">
                 {scene.messages
                     .filter(({ at }) => elapsed >= at)
                     .map((message, index) => (
@@ -871,7 +876,7 @@ export default function SlackWindow({
                     <div
                         className={cn(
                             SCENE_TEXT[12],
-                            'flex h-96 flex-col overflow-hidden rounded-md border leading-snug @2xl/reader-content:h-full',
+                            'flex h-96 flex-col overflow-hidden rounded-md border leading-[1.46] @2xl/reader-content:h-full',
                             BORDER,
                             PANE
                         )}
@@ -884,13 +889,16 @@ export default function SlackWindow({
                         title={
                             <span
                                 aria-hidden
-                                className="flex w-1/2 items-center gap-1.5 rounded bg-white/20 px-3 py-0.5 font-normal text-white"
+                                className={cn(
+                                    SCENE_TEXT[11],
+                                    'flex w-2/5 items-center gap-2 rounded-md bg-white/30 px-2.5 py-1 font-normal text-white @lg:ml-40 @lg:mr-auto @3xl:ml-56'
+                                )}
                             >
                                 <IconSearch className={cn(SCENE_SIZE[12], 'shrink-0')} />
                                 Search {WORKSPACE}
                             </span>
                         }
-                        className={cn(SCENE_TEXT[12], 'rounded-md border-[#3F0E40] bg-[#3F0E40] leading-snug')}
+                        className={cn(SCENE_TEXT[12], 'rounded-md border-[#3F0E40] bg-[#3F0E40] leading-[1.46]')}
                     >
                         <div className="flex min-h-0 flex-1">
                             <Sidebar
@@ -901,7 +909,7 @@ export default function SlackWindow({
                             />
                             <div
                                 className={cn(
-                                    'mb-1.5 ml-1.5 mr-1.5 flex min-w-0 flex-1 overflow-hidden rounded @lg:ml-0',
+                                    'mb-1 ml-1 mr-1 flex min-w-0 flex-1 overflow-hidden rounded-md @lg:ml-0',
                                     PANE
                                 )}
                             >
