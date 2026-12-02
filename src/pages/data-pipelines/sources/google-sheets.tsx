@@ -169,7 +169,7 @@ export default function GoogleSheetsSource(): JSX.Element {
                 title: 'Query your Google Sheets data in PostHog',
                 description:
                     'Connect Google Sheets to PostHog to join your spreadsheets to what users do in your product.',
-                image: 'images/og/cdp.jpg',
+                image: '/images/og/cdp.jpg',
             }}
             hero={{
                 before: 'Query your',

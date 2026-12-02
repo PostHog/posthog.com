@@ -174,7 +174,7 @@ export default function StripeSource(): JSX.Element {
                 title: 'Query your Stripe data in PostHog',
                 description:
                     'Connect Stripe to PostHog and answer revenue questions like which features drive revenue, or what customers do before they cancel.',
-                image: 'images/og/cdp.jpg',
+                image: '/images/og/cdp.jpg',
             }}
             hero={{
                 before: 'Query your',

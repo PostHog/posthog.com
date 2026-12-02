@@ -169,7 +169,7 @@ export default function HubSpotSource(): JSX.Element {
             seo={{
                 title: 'Query your HubSpot data in PostHog',
                 description: 'Connect HubSpot to PostHog to see what your leads and customers do in your product.',
-                image: 'images/og/cdp.jpg',
+                image: '/images/og/cdp.jpg',
             }}
             hero={{
                 before: 'Query your',

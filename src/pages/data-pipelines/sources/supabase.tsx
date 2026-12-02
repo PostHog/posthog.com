@@ -178,7 +178,7 @@ export default function SupabaseSource(): JSX.Element {
             seo={{
                 title: 'Query your Supabase data in PostHog',
                 description: 'Connect Supabase to PostHog to see what your users do in your product.',
-                image: 'images/og/cdp.jpg',
+                image: '/images/og/cdp.jpg',
             }}
             hero={{
                 before: 'Query your',
