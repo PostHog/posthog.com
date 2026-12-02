@@ -81,6 +81,9 @@ describe('the real docs nav', () => {
         const pages = {
             go: ['1.x.x', '2.x.x', 'migration'],
             rust: ['0.x.x', '1.x.x', 'migration'],
+            ios: ['3.x.x', '4.x.x', 'migration'],
+            android: ['3.x.x', '4.x.x', 'migration'],
+            flutter: ['5.x.x', '6.x.x', 'migration'],
             node: ['5.x.x', '6.x.x', 'migration'],
         }
         for (const [sdk, names] of Object.entries(pages)) {
@@ -100,6 +103,7 @@ describe('the real docs nav', () => {
         assert.equal(sectionFor('/docs/model-context-protocol'), 'Self-driving')
         assert.equal(sectionFor('/docs/model-context-protocol/tools'), 'Self-driving')
         assert.equal(sectionFor('/docs/cli'), 'Self-driving')
+        assert.equal(sectionFor('/docs/cli/migrating'), 'Self-driving')
         assert.equal(sectionFor('/docs/self-driving/web'), 'Self-driving')
     })
 

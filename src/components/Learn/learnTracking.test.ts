@@ -260,6 +260,7 @@ for (const initiallyAvailable of [false, true]) {
     } at mount) once`, (t) => {
         const { window, root } = browser(t)
         const snippetCalls: unknown[] = []
+        const chaptersMarkedRead: unknown[][] = []
         window.posthog = initiallyAvailable ? { capture: (...args: unknown[]) => snippetCalls.push(args) } : undefined
         let reachedEnd: (entries: Array<{ isIntersecting: boolean }>) => void = () =>
             assert.fail('The chapter observer must mount')
@@ -290,12 +291,20 @@ for (const initiallyAvailable of [false, true]) {
                 useStaticQuery: () => ({ pages: { nodes: [{ body: 'chapter', fields: { slug: '/chapter' } }] } }),
             },
             'gatsby-plugin-mdx': { MDXRenderer: passthrough },
-            'lucide-react': { BookOpen: () => null },
+            'lucide-react': { BookOpen: () => null, Check: () => null },
             'components/Link': passthrough,
             'components/OSButton': passthrough,
             '../../../hooks/usePocketGuideCounts': () => ({}),
             './Cover': () => null,
             './bookOpening': { openPocketGuide: () => undefined },
+            './chapterProgress': {
+                useMarkChapterRead:
+                    () =>
+                    (...args: unknown[]) =>
+                        chaptersMarkedRead.push(args),
+                useMarkChapterReadOnMove: () => () => undefined,
+                useReadChapterSlugs: () => new Set(),
+            },
             './bookContext': { useEntry: () => ({}) },
             '../../../context/App': { useAppWindows: () => ({ windows }) },
             '../../../constants/pocketGuides': {
@@ -324,6 +333,7 @@ for (const initiallyAvailable of [false, true]) {
             }
         }
         tick(initiallyAvailable ? 9 : 11)
+        assert.equal(chaptersMarkedRead.length, initiallyAvailable ? 0 : 1)
         const captures: unknown[][] = []
         window.posthog = { capture: (...args: unknown[]) => captures.push(args) }
         assert.equal(captures.length, 0)
@@ -342,6 +352,7 @@ for (const initiallyAvailable of [false, true]) {
             chapter: '101',
             threshold: '10_visible_seconds_and_end_reached',
         })
+        assert.deepEqual(chaptersMarkedRead, [['product-analytics', '101']])
         assert.deepEqual(snippetCalls, [])
         assert.equal(timers.size, 0)
         act(() => root.unmount())

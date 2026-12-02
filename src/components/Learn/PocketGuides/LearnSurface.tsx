@@ -1,7 +1,7 @@
 import React from 'react'
 import { MDXProvider } from '@mdx-js/react'
 import { graphql, useStaticQuery } from 'gatsby'
-import { BookOpen } from 'lucide-react'
+import { BookOpen, Check } from 'lucide-react'
 import { MDXRenderer } from 'gatsby-plugin-mdx'
 import Link from 'components/Link'
 import OSButton from 'components/OSButton'
@@ -15,6 +15,7 @@ import { openPocketGuide } from './bookOpening'
 import { EntryProvider, bookMdxComponents } from './bookComponents'
 import { useEntry } from './bookContext'
 import { learnChapterPath, learnChapterSlug, normalizeUrl, sectionPages, useBookPages } from './bookModel'
+import { useMarkChapterRead, useMarkChapterReadOnMove, useReadChapterSlugs } from './chapterProgress'
 import { isReaderWindowActive } from '../learnTracking'
 
 interface LearnBodyNode {
@@ -147,8 +148,19 @@ interface LearnSurfaceProps {
 }
 
 /** Count a chapter only after ten visible seconds and reaching its end. */
-function ChapterEngagement({ volume, chapter }: { volume: string; chapter: string }): JSX.Element {
+function ChapterEngagement({
+    volume,
+    chapter,
+    isFrontMatter,
+}: {
+    volume: string
+    chapter: string
+    isFrontMatter: boolean
+}): JSX.Element {
     const endRef = React.useRef<HTMLDivElement>(null)
+    const markChapterRead = useMarkChapterRead()
+    const markChapterReadRef = React.useRef(markChapterRead)
+    markChapterReadRef.current = markChapterRead
     const { windows } = useAppWindows()
     const { appWindow } = useWindow()
     const readerIsActive = isReaderWindowActive(windows, appWindow?.key)
@@ -163,18 +175,22 @@ function ChapterEngagement({ volume, chapter }: { volume: string; chapter: strin
 
         let visibleSeconds = 0
         let reachedEnd = false
+        let shouldMarkRead = !isFrontMatter
         let captured = false
-        const captureIfEngaged = () => {
-            const posthog = window.posthog
+        const recordIfEngaged = () => {
             if (
-                captured ||
-                !posthog ||
                 document.visibilityState !== 'visible' ||
                 !readerIsActiveRef.current ||
                 visibleSeconds < 10 ||
                 !reachedEnd
             )
                 return
+            if (shouldMarkRead) {
+                markChapterReadRef.current(volume, chapter)
+                shouldMarkRead = false
+            }
+            const posthog = window.posthog
+            if (captured || !posthog) return
             posthog.capture('learn_chapter_engaged', {
                 volume,
                 chapter,
@@ -189,7 +205,7 @@ function ChapterEngagement({ volume, chapter }: { volume: string; chapter: strin
             ([entry]) => {
                 if (entry.isIntersecting) {
                     reachedEnd = true
-                    captureIfEngaged()
+                    recordIfEngaged()
                 }
             },
             { root }
@@ -198,7 +214,7 @@ function ChapterEngagement({ volume, chapter }: { volume: string; chapter: strin
 
         const timer = window.setInterval(() => {
             if (document.visibilityState === 'visible' && readerIsActiveRef.current) visibleSeconds += 1
-            captureIfEngaged()
+            recordIfEngaged()
             if (captured) window.clearInterval(timer)
         }, 1000)
 
@@ -206,7 +222,7 @@ function ChapterEngagement({ volume, chapter }: { volume: string; chapter: strin
             observer.disconnect()
             window.clearInterval(timer)
         }
-    }, [volume, chapter])
+    }, [volume, chapter, isFrontMatter])
 
     return <div ref={endRef} className="h-px" aria-hidden="true" />
 }
@@ -216,6 +232,8 @@ export default function LearnSurface({ volumeId, chapter, basePath, section }: L
     const bookPages = useBookPages(volumeId)
     const bodies = useBookBodies()
     const counts = usePocketGuideCounts()
+    const readChapterSlugs = useReadChapterSlugs(volumeId)
+    const markChapterReadOnMove = useMarkChapterReadOnMove()
     const coverRef = React.useRef<HTMLDivElement>(null)
 
     const entry = React.useMemo(() => {
@@ -245,10 +263,12 @@ export default function LearnSurface({ volumeId, chapter, basePath, section }: L
     const firstChapter = chapters[0]
     const firstChapterPath = firstChapter ? learnChapterPath(basePath, firstChapter) : undefined
     const chapterPaths = new Set(chapters.map((page) => learnChapterPath(basePath, page)))
-    // Any chapter link opens the book, then lands on that chapter.
-    const openBook = (event: React.MouseEvent<HTMLDivElement>) => {
+    const handleLinkClick = (event: React.MouseEvent<HTMLDivElement>) => {
         const href = (event.target as Element).closest('a')?.getAttribute('href')?.replace(/\/$/, '')
-        if (!href || !chapterPaths.has(href)) return
+        if (!href) return
+        markChapterReadOnMove({ volumeId, pages, basePath, currentSlug: learnChapterSlug(entry), targetHref: href })
+        // Any chapter link on the front matter opens the book, then lands on that chapter.
+        if (!entry.isFrontMatter || !chapterPaths.has(href)) return
         const cover = coverRef.current?.querySelector<HTMLElement>('[data-pocket-guide-cover]') ?? null
         void openPocketGuide(event, cover, href)
     }
@@ -269,6 +289,18 @@ export default function LearnSurface({ volumeId, chapter, basePath, section }: L
                                     to={learnChapterPath(basePath, page)}
                                     className="group flex items-baseline gap-2 py-1.5 text-base font-normal text-secondary no-underline transition-colors hover:text-primary"
                                 >
+                                    <span className="w-4 shrink-0 self-center">
+                                        {readChapterSlugs.has(learnChapterSlug(page)) ? (
+                                            <>
+                                                <Check
+                                                    className="size-4 text-green"
+                                                    strokeWidth={2.5}
+                                                    aria-hidden="true"
+                                                />
+                                                <span className="sr-only">Read: </span>
+                                            </>
+                                        ) : null}
+                                    </span>
                                     <span className="min-w-0 underline-offset-4 group-hover:underline">
                                         {page.shortTitle}
                                     </span>
@@ -302,7 +334,7 @@ export default function LearnSurface({ volumeId, chapter, basePath, section }: L
         // Introductions end on the setup wizard; the padding keeps it off the window's bottom edge.
         <div
             className={`@container [&>div]:!p-0 ${entry.isFrontMatter ? 'pb-12' : ''}`}
-            onClickCapture={entry.isFrontMatter ? openBook : undefined}
+            onClickCapture={handleLinkClick}
         >
             <EntryProvider value={{ entry, pages, basePath }}>
                 <IntroContext.Provider value={intro}>
@@ -316,6 +348,7 @@ export default function LearnSurface({ volumeId, chapter, basePath, section }: L
                 key={entry.url}
                 volume={volumeId}
                 chapter={entry.isFrontMatter ? 'introduction' : learnChapterSlug(entry)}
+                isFrontMatter={entry.isFrontMatter}
             />
         </div>
     )

@@ -331,7 +331,7 @@ export const posthog = {
                     },
                 },
                 group_analytics: {
-                    available: true,
+                    available: 'Add-on',
                     features: {
                         group_by_events: true,
                     },
@@ -512,7 +512,7 @@ export const posthog = {
             },
             features: {
                 aggregated_results: true,
-                ai_response_summaries: 'Beta',
+                ai_response_summaries: true,
                 api_access: true,
                 automatic_nps_calculation: true,
                 calendar_invites: true,
@@ -699,8 +699,8 @@ export const posthog = {
             features: {
                 visual_builder: true,
                 // PostHog AI + MCP: create/edit workflows and email templates via natural language
-                // https://posthog.com/docs/workflows/surfaces/mcp
-                // https://posthog.com/docs/workflows/create-emails-ai
+                // https://posthog.com/docs/workflows/mcp
+                // https://posthog.com/docs/workflows/email-editor
                 ai_assistant: true,
                 campaign_tracking: true,
                 real_time_triggers: true,
@@ -771,7 +771,7 @@ export const posthog = {
                 real_time_reporting: false,
                 revenue_tracking: false,
                 script_size: '56.8 kb',
-                search_tools: false,
+                search_tools: 'Partial',
                 session_and_duration_tracking: false,
                 sessions: true,
                 snippet_install: true,
@@ -807,14 +807,15 @@ export const posthog = {
                 in_app_widget: true,
                 email_channel: true,
                 slack_channel: true,
+                teams_channel: 'Beta',
                 github_issues: true,
                 javascript_api: true,
                 saved_views: true,
                 private_notes: true,
                 workflow_automation: true,
-                sla_tracking: true,
-                historical_import: 'Zendesk (beta)',
-                ai_reply_agent: 'Coming soon',
+                sla_tracking: 'Via Workflows',
+                historical_import: 'Zendesk, Intercom, Pylon (beta)',
+                ai_reply_agent: 'Beta',
                 session_replay_attached: true,
                 events_attached: true,
                 errors_attached: true,
@@ -830,7 +831,7 @@ export const posthog = {
             open_source: true,
             open_core: true,
             reverse_proxy: true,
-            managed_reverse_proxy: 'Scale',
+            managed_reverse_proxy: true,
             self_host: true,
         },
         libraries: {
@@ -931,7 +932,7 @@ export const posthog = {
             dpa: true,
             gdpr_ready: true,
             hipaa_ready: true,
-            history_audit_logs: 'Scale',
+            history_audit_logs: 'Boost',
             role_based_access_control: 'Enterprise',
             saml_sso: 'Scale',
             siem: false,

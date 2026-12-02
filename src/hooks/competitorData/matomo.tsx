@@ -184,7 +184,7 @@ export const matomo = {
         },
         pricing: {
             free_tier: 'Self-hosted only', // On-Premise is free under GPL v3; Cloud is trial-only
-            self_serve: 'Trial only',
+            self_serve: true,
             transparent_pricing: true,
             usage_based_pricing: true,
         },

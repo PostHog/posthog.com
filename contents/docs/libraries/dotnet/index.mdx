@@ -270,6 +270,371 @@ See [using prompts in .NET](/docs/prompt-management#net) for versions, labels, c
 
 For installation instructions, see the [OpenAI guide for .NET](/docs/ai-observability/installation/openai#net-support) or the [Azure OpenAI guide for .NET](/docs/ai-observability/installation/azure-openai#net-support).
 
+## Transactional emails
+
+From version 2.20.0, `posthog.Emails` (or `IPostHogEmails`) sends transactional emails and reads their status. All email types are in the `PostHog.Emails` namespace. See [send transactional emails with .NET](/docs/workflows/installation/dotnet) for setup and examples.
+
+These `PostHogOptions` set up email. Each one is from 2.20.0, except `SecretKey`, which is older.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `SecretKey` | `null` | A project secret API key (`phs_...`). Sending needs the `transactional_email:write` scope (**Transactional email** set to Write). Reading a status needs `transactional_email:read` or `transactional_email:write`. Keys made with `hog_flow:write` still work. |
+| `AppHost` | Your Cloud region's app host | Your PostHog app URL, such as `https://posthog.example.com`. A Cloud `HostUrl` (`us.i.posthog.com`, `us.posthog.com`, `app.posthog.com`, `eu.i.posthog.com`, `eu.posthog.com`) maps to its region's app host. For any other `HostUrl`, such as a reverse proxy or a self-hosted PostHog, set it, or each call throws `missing_app_host`. It must use `https`. |
+| `AllowInsecureAppHost` | `false` | Lets the client send to an `http` `AppHost`, such as `http://localhost:8010`, for local development. The secret key and the email then travel unencrypted. Without it, an `http` `AppHost` throws `insecure_app_host`. |
+| `EmailRequestTimeout` | 15 seconds | The timeout for each attempt of an email request to PostHog. A value of zero or less uses 15 seconds. An attachment upload uses the `HttpClient` timeout (100 seconds by default) instead. |
+| `EmailRequestMaxRetries` | `2` | How many times the client retries an email request. A negative value uses `2`. Set `MaxRetries` on one send to change it for that send. |
+| `MigratedFrom` | `null` | The email provider your sends moved from, such as `resend`. The client sends it with each email request. It must be visible ASCII characters, or each call throws `invalid_migrated_from`. |
+
+The client retries a network error or timeout, a `409` with `idempotency_key_in_flight`, a `429` other than `quota_limited` or `upload_quota_exceeded`, and a `503`, with the same idempotency key. An attachment upload also retries a `429` or a `5xx` from the file storage. Before retry `n` (from 0), it waits about 2<sup>n</sup> seconds with jitter, at most 30 seconds, or the server's `Retry-After` when that is longer. When `Retry-After` asks for more than 30 seconds, it throws at once. Disposing the client waits for email requests in flight, retries included. After that, each call throws `client_closed`.
+
+From 2.26.3, the client sends email to `/api/messaging/`. A self-hosted PostHog needs a version from 2026-11-18 or later, or it answers with a `404`.
+
+### `PostHogClient.Emails`
+
+```csharp
+public IPostHogEmails Emails { get; }
+```
+
+The email client of a `PostHogClient`. From 2.20.0. With dependency injection, inject `IPostHogEmails` instead: `AddPostHog` registers it as a singleton that returns this property. When `IPostHogClient` is not a `PostHogClient`, resolving `IPostHogEmails` throws `InvalidOperationException`.
+
+**Examples:**
+
+```csharp
+using PostHog.Emails;
+
+public class SignupService(IPostHogEmails emails)
+{
+    public Task<SendEmailResult> WelcomeAsync(string to) =>
+        emails.SendAsync(new SendTemplateEmailOptions
+        {
+            To = to,
+            TemplateId = Guid.Parse("0190f6d2-7c1e-7b3a-9f5e-1c2d3e4f5a6b"),
+        });
+}
+```
+
+### `IPostHogEmails`
+
+```csharp
+public interface IPostHogEmails
+```
+
+Sends transactional email, from email templates made in PostHog or from content your code rendered, and reads the status of each email it sent. From 2.20.0.
+
+#### `IPostHogEmails.SendAsync`
+
+```csharp
+Task<SendEmailResult> SendAsync(SendEmailOptions email, CancellationToken cancellationToken = default)
+```
+
+Queues one email. Pass a `SendTemplateEmailOptions` to send a template made in PostHog, or a `SendCodeEmailOptions` to send content your code rendered. The client checks every option before it makes a request. With attachments, it uploads the files PostHog does not have yet, then sends the email only when every upload succeeded. It logs each warning that PostHog returns.
+
+**Parameters:**
+
+| Name | Description |
+| --- | --- |
+| `email` | `SendEmailOptions`. A `SendTemplateEmailOptions` or a `SendCodeEmailOptions`. From 2.20.0. Required. |
+| `cancellationToken` | `CancellationToken`. Cancels the send, retry waits included. From 2.20.0. Default: `default`. |
+
+**Returns:**
+
+| Type | Description |
+| --- | --- |
+| `Task<SendEmailResult>` | The queued email. It means PostHog queued the email, not that it was delivered. |
+
+**Raises:**
+
+| Type | Description |
+| --- | --- |
+| `ArgumentException` | An option is not valid, and no request was made: `To` is blank, `DistinctId` is empty, `IdempotencyKey` is not 1 to 255 visible ASCII characters, `MaxRetries` is negative, `TemplateId` is `Guid.Empty`, `TemplateKey` is not valid, `Subject` is missing, `Html` and `Text` are both missing, `ReplyTo`, `Cc` or `Bcc` holds a blank address, or an attachment is `null`, has no `Filename`, or is empty. |
+| `ArgumentNullException` | `email` is `null`. |
+| `EmailException` | PostHog did not queue the email, or the client can't tell whether it did. |
+
+**Examples:**
+
+```csharp
+var sent = await posthog.Emails.SendAsync(new SendCodeEmailOptions
+{
+    To = "user@example.com",
+    TemplateKey = "password-reset",
+    Subject = "Reset your password",
+    Html = "<p>Your code is 123456.</p>",
+    DistinctId = "user_123",
+    IdempotencyKey = "password-reset:user_123:42",
+});
+```
+
+#### `IPostHogEmails.GetAsync`
+
+```csharp
+Task<EmailStatus> GetAsync(string messageId, CancellationToken cancellationToken = default)
+```
+
+Reads the status of an email that `SendAsync` queued, for 30 days after the send. It retries like a send, but it does not retry `not_found`.
+
+**Parameters:**
+
+| Name | Description |
+| --- | --- |
+| `messageId` | `string`. The `Id` of the `SendEmailResult` that `SendAsync` returned, a UUID. From 2.20.0. Required. |
+| `cancellationToken` | `CancellationToken`. Cancels the read, retry waits included. From 2.20.0. Default: `default`. |
+
+**Returns:**
+
+| Type | Description |
+| --- | --- |
+| `Task<EmailStatus>` | The email's latest status. |
+
+**Raises:**
+
+| Type | Description |
+| --- | --- |
+| `ArgumentException` | `messageId` is not a UUID. No request was made. |
+| `ArgumentNullException` | `messageId` is `null`. |
+| `EmailException` | PostHog did not answer with the email's status. `Code` is `not_found` for an unknown ID, for an email older than 30 days, or for a few seconds after the send. |
+
+**Examples:**
+
+```csharp
+var status = await posthog.Emails.GetAsync(sent.Id);
+if (status.Status == "bounced")
+{
+    Console.WriteLine(status.Reason); // "hard", "soft" or "unknown"
+}
+```
+
+### `SendEmailOptions`
+
+```csharp
+public abstract class SendEmailOptions
+```
+
+The options that both kinds of send take. You can't make it yourself: use `SendTemplateEmailOptions` or `SendCodeEmailOptions`.
+
+**Properties:**
+
+| Name | Description |
+| --- | --- |
+| `To` | `string`. One recipient email address. From 2.20.0. Required. |
+| `DistinctId` | `string?`. The recipient's distinct ID. The email's events go to this person. Without it, they go to a person whose distinct ID is the email address. It must not be empty. From 2.20.0. Default: `null`. |
+| `IdempotencyKey` | `string?`. 1 to 255 visible ASCII characters, without spaces. A send with a key that PostHog already accepted queues nothing and returns the first send's result. The same key with other options fails with `idempotency_key_reused`. Pass a key that names the email, such as `welcome:user_123`, to cover retries outside this call too. From 2.20.0. Default: a new UUID for each call, which covers the client's own retries. |
+| `MaxRetries` | `int?`. Overrides `EmailRequestMaxRetries` for this send. `0` turns retries off. It must not be negative. From 2.20.0. Default: `null` (the client's `EmailRequestMaxRetries`). |
+
+### `SendTemplateEmailOptions`
+
+```csharp
+public sealed class SendTemplateEmailOptions : SendEmailOptions
+```
+
+Sends an email template made transactional in PostHog. The template sets its own sender, subject, content, sensitivity, and tracking. From 2.20.0. It also takes every property of `SendEmailOptions`.
+
+**Properties:**
+
+| Name | Description |
+| --- | --- |
+| `TemplateId` | `Guid`. The ID of an email template made transactional in PostHog. It must not be `Guid.Empty`. From 2.20.0. Required. |
+| `TemplateData` | `IReadOnlyDictionary<string, object>?`. Values for the template's `{{ variables.* }}` placeholders. From 2.20.0. Default: `null` (sends an empty object). |
+
+**Examples:**
+
+```csharp
+await posthog.Emails.SendAsync(new SendTemplateEmailOptions
+{
+    To = "user@example.com",
+    TemplateId = Guid.Parse("0190f6d2-7c1e-7b3a-9f5e-1c2d3e4f5a6b"),
+    TemplateData = new Dictionary<string, object> { ["name"] = "Ada" },
+});
+```
+
+### `SendCodeEmailOptions`
+
+```csharp
+public sealed class SendCodeEmailOptions : SendEmailOptions
+```
+
+Sends email content your code rendered. PostHog sends it as is and never stores it. It needs `Html`, `Text`, or both. To send a React email, render it to HTML first. From 2.20.0. It also takes every property of `SendEmailOptions`.
+
+A PostHog version that does not take `Cc` or `Bcc` yet refuses the send with `validation_error`, and `Field` names the field. A project that can't send files yet gets `field_not_accepted`. A PostHog version without file uploads, or a project that can't send email from code, answers `not_found` on `attachments`. None of them sends the email.
+
+**Properties:**
+
+| Name | Description |
+| --- | --- |
+| `TemplateKey` | `string`. Names the email, such as `password-reset`, so its metrics, logs, and status group under it in PostHog. Letters, digits, hyphens, and underscores, at most 400. From 2.20.0. Required. |
+| `Subject` | `string`. The subject line. From 2.20.0. Required. |
+| `Html` | `string?`. The HTML body. From 2.20.0. Default: `null`. |
+| `Text` | `string?`. The plain-text body. Without it, PostHog makes it from `Html`. From 2.20.0. Default: `null`. |
+| `From` | `string?`. A verified sender, such as `Acme <security@example.com>`. From 2.20.0. Default: `null` (the project's default sender). |
+| `ReplyTo` | `IReadOnlyList<string>?`. The addresses that replies go to. From 2.20.0. Default: `null`. |
+| `Cc` | `IReadOnlyList<string>?`. Bare addresses, such as `finance@example.com`, that get a visible copy. At most 10. An empty list is left out of the request. From 2.25.0. Default: `null`. |
+| `Bcc` | `IReadOnlyList<string>?`. Bare addresses that get a copy the other recipients never see. At most 10. An empty list is left out of the request. From 2.25.0. Default: `null`. |
+| `Attachments` | `IReadOnlyList<EmailAttachment>?`. Files sent with the email: at most 10, and at most 40 MB for the whole email after Base64 encoding, which is about 29 MB of files. The client checks both limits before any request. Uploads go to the storage host that PostHog names, never carry the secret key, and never follow a redirect. From 2.25.0. Default: `null`. |
+| `Sensitive` | `bool?`. Set `true` when the email carries login links, reset tokens, or codes. A sensitive email keeps its links unchanged unless `Tracking` turns clicks on, leaves its subject off engagement events, and keeps its content out of logs. Needs PostHog's API support for `sensitive`, which is rolling out. Until then, PostHog refuses a send that sets it. From 2.24.0. Default: `null` (the setting of the PostHog template whose key matches `TemplateKey`, or sensitive when no template matches). |
+| `Tracking` | `EmailTracking?`. What PostHog tracks for the email. Needs PostHog's API support for `tracking`, which is rolling out. Until then, PostHog refuses a send that sets it. From 2.24.0. Default: `null` (PostHog counts opens and captures engagement events, and tracks clicks only when the email is not sensitive). |
+| `CaptureEngagement` | `bool`. Obsolete from 2.24.0: use `Tracking = new EmailTracking { Engagement = false }`. Whether PostHog captures the email's engagement events. A send can't set both this and `Tracking`. From 2.20.0. Default: `true` (left out of the request unless you set it). |
+
+**Examples:**
+
+```csharp
+await posthog.Emails.SendAsync(new SendCodeEmailOptions
+{
+    To = "user@example.com",
+    TemplateKey = "invoice",
+    Subject = "Your invoice",
+    Html = "<img src=\"cid:logo\"><p>Your invoice is attached.</p>",
+    Cc = ["finance@example.com"],
+    Attachments =
+    [
+        new EmailAttachment { Filename = "invoice.pdf", Content = await File.ReadAllBytesAsync("invoice.pdf") },
+        new EmailAttachment { Filename = "logo.png", Content = logoBytes, ContentId = "logo" },
+    ],
+    Tracking = new EmailTracking { Clicks = false },
+});
+```
+
+### `EmailAttachment`
+
+```csharp
+public sealed class EmailAttachment
+```
+
+A file sent with a `SendCodeEmailOptions` email. The client names the file by the SHA-256 of its bytes, and uploads it only when PostHog does not have it yet. From 2.25.0.
+
+**Properties:**
+
+| Name | Description |
+| --- | --- |
+| `Filename` | `string`. The file name the recipient sees, such as `invoice.pdf`. No path. From 2.25.0. Required. |
+| `Content` | `ReadOnlyMemory<byte>`. The file's bytes. PostHog can't get a file from a path or a URL, so read the file first. An empty file throws `ArgumentException`. From 2.25.0. Required. |
+| `ContentType` | `string?`. The MIME type, such as `application/pdf`. From 2.25.0. Default: `null` (the type follows from `Filename`). |
+| `ContentId` | `string?`. Shows the file inline. With `logo`, reference it in the HTML as `<img src="cid:logo">`. From 2.25.0. Default: `null`. |
+
+### `EmailTracking`
+
+```csharp
+public sealed class EmailTracking
+```
+
+What PostHog tracks for an email your code rendered: opens, clicks, and engagement events. A `bool` converts to it implicitly: `true` is `All` and `false` is `None`. A kind that you do not set takes its default. Click tracking needs open tracking. From 2.24.0.
+
+**Attributes:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `EmailTracking()` | Constructor | Makes tracking that sets each kind on its own. |
+| `All` | `static EmailTracking` | Turns on opens, clicks, and engagement events. |
+| `None` | `static EmailTracking` | Turns off opens, clicks, and engagement events, and any kind PostHog adds later. The email then has no open pixel and no rewritten links. |
+| `FromBoolean(bool all)` | `static EmailTracking` | Returns `All` for `true` and `None` for `false`. |
+| `Opens` | `bool?` | Whether the email carries PostHog's open pixel. Default: `true`. |
+| `Clicks` | `bool?` | Whether PostHog rewrites the email's links to count clicks. Links that you opt out one by one stay as they are. Default: `true`, unless the email is sensitive. |
+| `Engagement` | `bool?` | Whether PostHog captures the email's engagement events (sent, delivered, opened, clicked, bounced) on the recipient. When a project admin turned engagement capture off, PostHog captures nothing. Default: `true`. |
+
+### `SendEmailResult`
+
+```csharp
+public sealed class SendEmailResult
+```
+
+The email PostHog queued. It does not mean that the email was delivered. From 2.20.0.
+
+**Attributes:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `Id` | `string` | The message ID, a UUID. Pass it to `GetAsync`. |
+| `Replayed` | `bool` | `true` when PostHog had already accepted this idempotency key and returned the first send's result. |
+| `Warnings` | `IReadOnlyList<EmailWarning>` | The warnings PostHog returned. The client also logs each one. Empty when there are none. |
+
+### `EmailWarning`
+
+```csharp
+public sealed class EmailWarning
+```
+
+A warning that PostHog returned with a queued email. From 2.20.0.
+
+**Attributes:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `Code` | `string` | PostHog's warning code. |
+| `Message` | `string` | What the warning means. |
+| `Fix` | `string?` | How to fix it, when PostHog said. |
+
+### `EmailStatus`
+
+```csharp
+public sealed class EmailStatus
+```
+
+What happened to an email that `SendAsync` queued. From 2.20.0.
+
+**Attributes:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `Id` | `string` | The message ID that `SendAsync` returned. |
+| `Status` | `string` | `queued` (waits to go out), `sent` (handed to the email provider), `failed` (not sent, and `Reason` says why), `delivered` (the recipient's mail server accepted it), `bounced`, or `complained`. Later PostHog versions can return other values. |
+| `CreatedAt` | `DateTimeOffset` | When PostHog queued the email. |
+| `StatusAt` | `DateTimeOffset` | When the email got its current status. |
+| `Reason` | `string?` | Why a failed email was not sent, such as `provider_error` or `recipient_suppressed`, or the bounce type of a bounced email: `hard`, `soft`, or `unknown`. `null` otherwise. |
+
+### `EmailException`
+
+```csharp
+public sealed class EmailException : Exception
+```
+
+PostHog did not queue the email or return its status, or the client can't tell whether it did. Branch on `Code`, PostHog's stable error code, or on `Name`, a coarse category. The message never contains the secret key or the request body. A `network_error` or a `503` does not mean the email failed, because PostHog can have queued it: retry with the same idempotency key. From 2.20.0.
+
+The standard exception constructors (`()`, `(string message)`, and `(string message, Exception innerException)`) set `Code` to `unexpected_error`.
+
+**Attributes:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `Code` | `string` | PostHog's error code, such as `recipient_suppressed` or `quota_limited`, or a client code from the table below. `api_error` when PostHog answered without a code. |
+| `Name` | `string` | A coarse category: `validation_error`, `missing_api_key`, `invalid_permission`, `not_found`, `concurrent_idempotent_requests`, `invalid_idempotent_request`, `rate_limit_exceeded`, `monthly_quota_exceeded`, `service_unavailable`, or `application_error`. |
+| `Message` | `string` | What went wrong, from PostHog's `detail` when it sent one. |
+| `StatusCode` | `HttpStatusCode?` | The HTTP status when PostHog answered, or the file storage's status for `attachment_upload_failed`. `null` for a client code. |
+| `Why` | `string?` | Why PostHog refused the request, when it said. For `attachment_upload_failed`, the file storage's answer. |
+| `Fix` | `string?` | How to fix the request, when PostHog said. |
+| `DocsUrl` | `Uri?` | A docs page about the error, when PostHog named one. |
+| `Field` | `string?` | The request field the error is about, such as `attachments`, when PostHog named one. |
+| `RetryAfter` | `TimeSpan?` | How long PostHog asked the client to wait before it sends again. |
+
+The client sets these codes itself, without an HTTP status unless the table says otherwise:
+
+| Code | Name | When |
+| --- | --- | --- |
+| `missing_secret_key` | `missing_api_key` | `SecretKey` is not set. |
+| `missing_app_host` | `application_error` | `HostUrl` is not PostHog Cloud and `AppHost` is not set, or `AppHost` is not an absolute `http` or `https` URL. |
+| `insecure_app_host` | `application_error` | `AppHost` uses `http` and `AllowInsecureAppHost` is `false`. |
+| `invalid_migrated_from` | `validation_error` | `MigratedFrom` holds characters that are not visible ASCII. |
+| `client_disabled` | `application_error` | The client is disabled, for example because it has no project token. |
+| `client_closed` | `application_error` | The client was disposed. |
+| `too_many_attachments` | `validation_error` | The email has more than 10 files. From 2.25.0. |
+| `message_too_large` | `validation_error` | The email is over 40 MB after Base64 encoding. From 2.25.0. |
+| `network_error` | `service_unavailable` | A request failed or timed out before PostHog answered. |
+| `api_error` | From the HTTP status | PostHog answered without an error code, or a success without a message ID or a status. |
+| `attachment_upload_failed` | `service_unavailable` for a `429` or `5xx`, otherwise `application_error` | The file storage refused or redirected an upload. `StatusCode` is the storage's status. From 2.25.0. |
+| `unexpected_error` | `application_error` | Only from the public constructors. |
+
+For the codes that PostHog returns, and which ones to retry, see [what to retry](/docs/workflows/transactional/retries-and-errors#what-to-retry).
+
+**Examples:**
+
+```csharp
+try
+{
+    await posthog.Emails.SendAsync(email);
+}
+catch (EmailException e) when (e.Name == "rate_limit_exceeded")
+{
+    // Retry later with the same IdempotencyKey.
+}
+```
+
 ## GeoIP properties
 
 The `posthog-dotnet` library disregards the server IP, does not add the GeoIP properties, and does not use the values for feature flag evaluations.

@@ -1,0 +1,41 @@
+---
+title: Template library
+sidebar: Docs
+showTitle: true
+---
+
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
+The template library keeps the emails your team reuses, such as your welcome email, your monthly update, or a branded layout. You can start a transactional email, a broadcast, or an automation's email step from any template in it.
+
+Find it under [**Templates** > **Email templates**](https://app.posthog.com/workflows/library).
+
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/email_template_library_light_15c0b7e32f.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/email_template_library_dark_0d8b997e3b.png"
+  alt="The Templates tab with Email templates selected, showing the preview cards, search, and the Created by, Tags, and Transactional only filters"
+  classes="rounded"
+/>
+
+## Save a template
+
+- **From scratch:** click **New template**, and write it in the [email editor](/docs/workflows/email-editor).
+- **From an email you wrote:** in the email editor, click **Save as new template**. Give it a **Template name** and an optional **Description**, then click **Save template**.
+
+## Find a template
+
+The library shows each template as a preview card. Use **Search templates**, or filter by **Created by**, **Tags**, or **Transactional only**.
+
+## Use a template
+
+In any email, click **Start from template**, and pick one. It replaces the email's content with a copy. Later edits to your email don't change the template, and edits to the template don't change your email.
+
+## Automation templates
+
+To reuse a whole automation, with its trigger and steps, save it as a workflow template under **Templates** > **Workflow templates**. See [templates and suggestions](/docs/workflows/automations/templates).
+
+## From your coding agent
+
+Your coding agent can list, write, and update email templates over [MCP](/docs/workflows/mcp), in the same format as the editor, so you can keep editing them by hand.
+
+<CopyPrompt prompt="Update the footer in all our email templates with our current company address." skill="designing-email-templates" />
