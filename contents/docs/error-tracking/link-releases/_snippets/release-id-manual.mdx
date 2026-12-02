@@ -1,16 +1,19 @@
-If you deploy with another CI system or a script, resolve the release with the [PostHog CLI](/docs/error-tracking/upload-source-maps/cli) 0.12.0 or later. Run these commands in your production deploy, from a checkout of your repository:
+If you deploy with another CI system or a script, resolve the release with [hog](/docs/cli), the PostHog CLI. Run these commands in your production deploy, from a checkout of your repository:
 
 ```bash
-npm install -g @posthog/cli
+curl -fsSL https://posthog.com/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
 
 # Set these from your CI secrets
-export POSTHOG_CLI_API_KEY=<personal_api_key>
-export POSTHOG_CLI_PROJECT_ID=<project_id>
+export HOG_PERSONAL_API_KEY=<personal_api_key>
+export HOG_PROJECT_ID=<project_id>
 # For EU cloud:
-# export POSTHOG_CLI_HOST=https://eu.posthog.com
+# export HOG_HOST=https://eu.posthog.com
 
-export POSTHOG_RELEASE_ID=$(posthog-cli release resolve)
+export POSTHOG_RELEASE_ID=$(hog error-tracking release -o text)
 ```
+
+In GitLab.com and Depot CI, hog can log in with the job's [OIDC token](/docs/api/oidc) instead of a personal API key.
 
 The command prints only the release ID. It reads the repository name and commit from Git. To choose your own, add `--release-name` and `--release-version`.
 
