@@ -122,7 +122,7 @@ These reports feed into a dashboard that tracks bug reports, helping us to ident
 
 ![bug table](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/aruba/arubug-table.png)
 
-The team also built a communication tab into bug reports, so support can send emails and leave notes on tickets with additional context without leaving the app. Every email is a ClickHouse event tied to the initial UUID of the report event, with emails (for now) sent and received via Zapier.
+The team also built a communication tab into bug reports, so support can send emails and leave notes on tickets with additional context without leaving the app. Every email is an event tied to the initial UUID of the report event, with emails (for now) sent and received via Zapier.
 
 ![communication-tab](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/aruba/conversation-tab.png)
 
@@ -181,11 +181,11 @@ Luke, Thomas, Ben and Cory built an MVP for automations in PostHog. In the MVP, 
 
 Even this basic functionality has numerous helpful use cases, but long-term we expect to add more sources and destinations, and the ability to create automations based on event thresholds.
 
-## HouseWatch: Centralized monitoring and management for ClickHouse
+## HouseWatch: Centralized monitoring and management for our warehouse
 
 - **Team HouseWatch:** Li Yi Yu, Yakko Majuri, and Tim Glaser
 
-PostHog uses ClickHouse as our main event database, but we end up using a huge range of tools (Grafana, Metabase, pganalyze etc.) to monitor and manage it. Team HouseWatch built a centralized dashboard, so we can eliminate all this bloat and have everything in one place.
+PostHog uses our warehouse as our main event database, but we end up using a huge range of tools (Grafana, Metabase, pganalyze etc.) to monitor and manage it. Team HouseWatch built a centralized dashboard, so we can eliminate all this bloat and have everything in one place.
 
 ![housewatch](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/aruba/housewatch.png)
 

@@ -100,6 +100,29 @@ flags = posthog.evaluate_flags("user_123", device_id=device_id)
 variant = flags.get_flag("signup-flow-experiment")
 ```
 
+```go
+payload := posthog.EvaluateFlagsPayload{DistinctId: "user_123"}
+// Set the device ID only when the request has one
+if deviceID != "" {
+    payload.DeviceId = posthog.Ptr(deviceID)
+}
+flags, err := client.EvaluateFlags(payload)
+if err != nil {
+    // Handle error (e.g. capture error and fallback to default behavior)
+}
+variant := flags.GetFlag("signup-flow-experiment")
+```
+
+```elixir
+{:ok, snapshot} =
+  PostHog.FeatureFlags.evaluate_flags(%{
+    distinct_id: "user_123",
+    device_id: device_id
+  })
+
+variant = PostHog.FeatureFlags.Evaluations.get_flag(snapshot, "signup-flow-experiment")
+```
+
 ```java
 PostHogFeatureFlagEvaluations flags = posthog.evaluateFlags(
     "user_123",
@@ -140,6 +163,8 @@ let variant = flags.get_flag("signup-flow-experiment");
 </MultiLanguage>
 
 In the JavaScript web SDK, the anonymous `distinct_id` is usually the same value as `$device_id`. After `identify()`, keep sending the user's `distinct_id` and the unchanged `$device_id`.
+
+If you use [local evaluation](/docs/feature-flags/local-evaluation), pass the device ID too. The SDK needs it to evaluate a device-bucketed flag on your server with the same result as PostHog.
 
 In Python SDK v7.6.0 and above, you can pass `device_id` directly as shown above. The SDK also supports setting `device_id` once per request context and reusing it for all evaluations in that scope:
 

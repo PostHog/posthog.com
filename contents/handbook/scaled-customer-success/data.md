@@ -23,13 +23,13 @@ Data used by Onboarding Specialists comes from three main sources:
 - Product settings and feature flags
 - Warehouse tables, pipeline source/destination info
 
-**ClickHouse**
+**Warehouse**
 - Event and person data for all teams (projects)
 - person to distinct_id mappings
 
 ### Query capabilities
 
-- **Metabase** queries production databases directly but cannot combine Postgres and ClickHouse in a single query
+- **Metabase** queries production databases directly but cannot combine Postgres and warehouse data in a single query
 - **PostHog analytics** limited to Team 2 data, but can query across databases in a single query
 
 - **Cross-organization analysis** requires Metabase for customer event analysis, including:
