@@ -37,6 +37,8 @@ Because scouts run on a schedule, the loop keeps noticing problems and opportuni
 
 Go to [**Self-driving > Scouts**](https://app.posthog.com/inbox/scouts), open the scout you want to change, and click **Settings**. Changes take effect on the scout's next run.
 
+To read what a scout does, open its **Instructions** tab. It shows the scout's active skill, a **Contents** list of its headings, and a **Files** list of the reference files that come with the skill. Select a file to read the detailed procedure. To give guidance to every scout, see [instructions for all scouts](#instructions-for-all-scouts).
+
 | Setting                        | What it does                                                                                                                                                                                                                                   |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Write signals to the inbox** | On by default. Turn it off for a [dry run](#dry-runs).                                                                                                                                                                                         |
@@ -50,6 +52,7 @@ Go to [**Self-driving > Scouts**](https://app.posthog.com/inbox/scouts), open th
 | **MCP servers**                | Which of your team's shared MCP servers this scout can use, on top of the PostHog MCP it always has.                                                                                                                                           |
 | **Repositories**               | Repositories from your connected GitHub account that the scout's sandbox clones before each run, so a scout that reasons about code can read the tree and run its checks. Read-only, up to 20 per scout.                                       |
 | **Write access**               | What the scout may change in your project, beyond its own reports and memory. Off by default. See [letting a scout maintain things](#letting-a-scout-maintain-things).                                                                         |
+| **Report actions**             | Which actions the scout can start on the pull requests of its reports. Off by default. See [letting a scout start report actions](#letting-a-scout-start-report-actions).                                                                      |
 | **Delete scout**               | Only on scouts your team authored, and permanent. To pause a scout without losing it, turn it off instead.                                                                                                                                     |
 
 ### Keeping a scout's reports out of the inbox
@@ -108,6 +111,8 @@ A built-in scout can use a default pre-check. To stop all pre-checks for a scout
 ## Running a scout on demand
 
 Scouts run themselves on their schedule, but you can also trigger a run on demand – useful to test a scout right after authoring it, or to refresh its findings without waiting for the next scheduled run. Open the scout from [**Self-driving > Scouts**](https://app.posthog.com/inbox/scouts) and click **Run now**. A scout that's still disabled can be run this way too, so you can see what it would surface before turning it on.
+
+To cancel a live run, open the scout and click **Stop run**. The button shows **Stopping…** until the run ends. You cannot use **Run now** or **Run with a note** while a run is live or stopping.
 
 On-demand runs count against the same daily run budget as scheduled runs, so repeatedly re-running the same scout can use up your project's daily allowance.
 
@@ -196,6 +201,24 @@ A few things to know before you turn a switch on:
 - **Only the scout's author or a project admin can grant write access.** The scout runs as its author, so it can never do more than that person could.
 
 A well-built maintaining scout keeps a curated list of what it looks after, applies small, verified fixes itself (re-running a stale view, retuning an alert it has back-tested, repairing a dead dashboard tile), caps how many changes it makes per run, and hands anything that drops data or changes meaning to a person with the exact change spelled out. Ask your agent to build one with the [authoring skill](https://github.com/PostHog/posthog/blob/master/products/signals/skills/authoring-scouts/SKILL.md), which carries the pattern.
+
+## Letting a scout start report actions
+
+A scout can also start an agent run that repairs the pull request of one of its reports. Report actions are separate from [write access](#letting-a-scout-maintain-things), and no actions are granted by default.
+
+Open the scout's [settings](#configuring-a-scout) and expand **Report actions**:
+
+| Action                | What the agent run does                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------- |
+| **Make it green**     | Fixes failing CI and merge conflicts on the report's open pull request. It does not merge it. |
+| **Resolve conflicts** | Updates the report's open pull request from its base branch and resolves the conflicts.       |
+
+Turn on the actions the scout needs, set the **Daily limit**, and click **Save report actions**.
+
+- **Each action runs with full access.** The agent run has the full access of the person that the scout's runs act as. Only that person can add an action or raise the daily limit. A project admin can remove an action or lower the limit.
+- **The daily limit counts a rolling 24 hours** across all of the scout's runs. The default is 3. You can set it from 0 to 20.
+- **A dry run never holds the grant.** Switch a scout to [dry run](#dry-runs) and it cannot start report actions.
+- **Changes apply from the scout's next run.**
 
 ## Every report is also an event
 
