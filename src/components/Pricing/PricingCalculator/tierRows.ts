@@ -14,6 +14,19 @@ export const formatTierPrice = (usd: string): string => {
     return `$${num}`
 }
 
+export const pluralUnit = (unit: string): string => {
+    if (unit === 'GB') return unit
+    return /(s|x|ch|sh)$/.test(unit) ? `${unit}es` : `${unit}s`
+}
+
+/** The free monthly allowance and the first paid price, or null for a plan with no free tier. */
+export const freeAllowance = (tiers: BillingTier[]): { upTo: number; thenFrom?: string } | null => {
+    const free = tiers.find((tier) => parseFloat(tier.unit_amount_usd) === 0 && tier.up_to !== null)
+    if (!free?.up_to) return null
+    const firstPaid = tiers.find((tier) => parseFloat(tier.unit_amount_usd) > 0)
+    return { upTo: free.up_to, thenFrom: firstPaid && formatTierPrice(firstPaid.unit_amount_usd) }
+}
+
 /**
  * The volume bands and prices of a billing plan, labeled for a reader rather than a slider. `/pricing.md` and the
  * agents' copy of each docs price calculator both read these rows, so the two always describe a tier the same way.

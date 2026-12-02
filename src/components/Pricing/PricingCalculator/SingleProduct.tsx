@@ -6,7 +6,7 @@ import { PricingTiers } from '../Plans'
 import { NumericFormat } from 'react-number-format'
 import AutosizeInput from 'react-input-autosize'
 import Audience from 'components/Docs/Audience'
-import { tierRows } from './tierRows'
+import { freeAllowance, pluralUnit, tierRows } from './tierRows'
 import type { BillingPlan, BillingProduct } from './calculatorLogic'
 
 const AgentPricing = ({ billingData }: { billingData?: BillingProduct }): JSX.Element | null => {
@@ -15,8 +15,7 @@ const AgentPricing = ({ billingData }: { billingData?: BillingProduct }): JSX.El
     if (!billingData || !paidPlan || !tiers?.length) return null
 
     const unit: string = paidPlan.unit || billingData.unit
-    const units = unit === 'GB' ? unit : `${unit}s`
-    const freeTier = tiers.find((tier) => parseFloat(tier.unit_amount_usd) === 0 && tier.up_to !== null)
+    const free = freeAllowance(tiers)
     const paidPrices = new Set(
         tiers.filter((tier) => parseFloat(tier.unit_amount_usd) > 0).map((tier) => tier.unit_amount_usd)
     )
@@ -26,7 +25,7 @@ const AgentPricing = ({ billingData }: { billingData?: BillingProduct }): JSX.El
         <Audience.Agents>
             <p>
                 {billingData.name} bills per {unit}.
-                {freeTier && ` The first ${freeTier.up_to?.toLocaleString('en-US')} ${units} each month are free.`}
+                {free && ` The first ${free.upTo.toLocaleString('en-US')} ${pluralUnit(unit)} each month are free.`}
                 {paidPrices.size > 1 && ` The price per ${unit} drops as volume grows.`} Prices for every product are in{' '}
                 <a href="/pricing.md">pricing.md</a>.
             </p>
