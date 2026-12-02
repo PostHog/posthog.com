@@ -5,7 +5,6 @@ import PostRow from 'components/Forum/PostRow'
 import { questionsTagFilter, questionsTagForLabel } from 'components/Forum/questionTags'
 import Link from 'components/Link'
 import { Progress } from 'components/UI/Progress'
-import type { ColorName } from 'components/UI/colors'
 import { useSyncExternalStore } from 'components/UI/utils'
 import usePocketGuideCounts from 'hooks/usePocketGuideCounts'
 import { useQuestions } from 'hooks/useQuestions'
@@ -24,15 +23,6 @@ import {
 } from '../PocketGuides/chapterProgress'
 
 const HELP_QUESTION_LIMIT = 3
-
-const PROGRESS_COLOR_BY_TOKEN: Record<PocketGuideVolume['token'], ColorName> = {
-    blue: 'blue',
-    purple: 'purple',
-    yellow: 'lemon',
-    seagreen: 'teal',
-    orange: 'tangerine',
-    red: 'coral',
-}
 
 type GuideProgress = {
     volume: PocketGuideVolume
@@ -140,7 +130,7 @@ function GuideCover({
             <motion.span
                 aria-hidden="true"
                 variants={variants.stamp}
-                className="pointer-events-none absolute left-1/2 top-[30%] z-10 -ml-[3.25rem] w-[6.5rem] rounded-sm border-[3px] border-green bg-primary py-1 text-center text-sm font-bold uppercase tracking-wider text-green"
+                className="pointer-events-none absolute left-1/2 top-[30%] z-10 -ml-[3.25rem] w-[6.5rem] rounded-sm border-[3px] border-brand-green bg-primary py-1 text-center text-sm font-bold uppercase tracking-wider text-brand-green"
             >
                 Completed
             </motion.span>
@@ -148,12 +138,11 @@ function GuideCover({
             <Progress.Root
                 value={guide.readChapterCount}
                 max={guide.chapterCount}
-                color={PROGRESS_COLOR_BY_TOKEN[guide.volume.token]}
                 className="mt-3"
                 aria-label={`${guide.volume.title} chapters read`}
             >
                 <Progress.Track>
-                    <Progress.Indicator />
+                    <Progress.Indicator className={`bg-${guide.volume.token}`} />
                 </Progress.Track>
             </Progress.Root>
             {guide.nextChapter ? (
