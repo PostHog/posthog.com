@@ -11,12 +11,16 @@ export default function ModelDemo(): JSX.Element {
     return (
         <div className="@container">
             <div className={cn(SCENE_TEXT[12], 'flex flex-col gap-3 rounded-md border p-3 leading-snug', BORDER, PANE)}>
-                <MessageRow avatar={<PersonAvatar name={PERSON} />} header={<Header name={PERSON} time="3:40 PM" />}>
+                <MessageRow
+                    enter={false}
+                    avatar={<PersonAvatar name={PERSON} />}
+                    header={<Header name={PERSON} time="3:40 PM" />}
+                >
                     <p className="m-0">
                         <Rich text={PROMPT} />
                     </p>
                 </MessageRow>
-                <MessageRow avatar={<BotAvatar />} header={<Header name="PostHog" time="3:41 PM" bot />}>
+                <MessageRow enter={false} avatar={<BotAvatar />} header={<Header name="PostHog" time="3:41 PM" bot />}>
                     <p className="m-0">{REPLY}</p>
                     <p className={cn('m-0', SCENE_TEXT[11], MUTED)}>
                         <span className={cn('underline', LINK)}>View session</span> · <strong>GPT-6.2 Sol</strong> ·

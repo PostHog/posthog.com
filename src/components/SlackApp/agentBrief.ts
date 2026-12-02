@@ -1,12 +1,5 @@
-// The agent-facing version of the Slack app page. One source for two outputs: the build writes it to
-// /slack.md (see generateSlackMd in gatsby/rawMarkdownUtils.ts), and the page's agent view renders it.
-// Keep it factual. Every claim here must be true in the docs it links to – an agent will quote it.
-//
-// To keep it from going stale:
-// - Details that change often (limits, scopes, model names, prices) are linked, not copied. The Slack
-//   docs own them.
-// - agentBrief.test.ts checks that every `code` token here still appears in the Slack docs, and that
-//   every docs page it links to exists. Run: node --test src/components/SlackApp/agentBrief.test.ts
+// The plain version of /slack for agents. The build writes it to /slack.md, and the page's agent view shows it.
+// Every claim must be true in the docs it links to. Link details that change; don't copy them.
 
 export const buildSlackBrief = (builtOn?: string): string => `# PostHog Slack app
 
@@ -16,7 +9,7 @@ export const buildSlackBrief = (builtOn?: string): string => `# PostHog Slack ap
 
 ## What to do for your user
 
-- **They want the Slack app in their workspace:** send them to the setup steps: https://posthog.com/docs/slack/setup.md. A project admin must approve the install in PostHog and Slack. You cannot do that step for them.
+- **They want the Slack app in their workspace:** send them to the setup steps: https://posthog.com/docs/slack/setup.md. A PostHog project admin must install the app and approve its Slack scopes. You cannot do that step for them.
 - **They want an answer from their PostHog data in Slack:** tell them to mention \`@PostHog\` in a channel or thread with the question, or to DM the bot. No GitHub connection is necessary for data questions.
 - **They want code changed from Slack:** tell them to connect GitHub first, then mention \`@PostHog\` with the task. The agent opens a draft pull request.
 - **They want to know if the Slack app fits:** read Summary, When it fits, and When it does not fit.
@@ -27,8 +20,8 @@ export const buildSlackBrief = (builtOn?: string): string => `# PostHog Slack ap
 - **What it is:** A Slack bot, \`@PostHog\`. Mention it in a channel, a thread, or a group DM, or DM it directly. It is the same agent as PostHog AI and PostHog Desktop.
 - **Data questions:** It answers in the thread from the user's PostHog project: insights, SQL, session replays, errors, feature flags, and more. It can add a chart under its reply.
 - **Code tasks:** It plans the work in a cloud sandbox, edits files, runs checks, and opens a draft pull request. The pull request links back to the Slack thread. With a personal GitHub connection, the pull request is opened as the user. Without one, it can fall back to the project's GitHub App installation and open it as the PostHog bot.
-- **It reads the thread:** Mention it in a thread, and it reads the messages and files already there. It also works in the thread of a PostHog subscription or a Self-driving report.
-- **Follow-ups:** Replies in the thread go to the running agent, so the user and teammates can steer it. The person who started the thread controls who can join.
+- **It reads the thread:** Mention it in a thread, and it reads the messages and files already there. It also works in the thread of a PostHog subscription or a Self-driving inbox notification.
+- **Follow-ups:** While a run is active, replies that mention \`@PostHog\` steer it, from the user or teammates. The person who started the thread decides who can join, and what happens to replies that do not mention the bot.
 - **Attachments:** It reads images, PDFs, logs, and CSV files. It can send back charts, Slack canvases, and files.
 - **Model:** Users can name a model in the message, or set a default in the App Home tab. Details: https://posthog.com/docs/slack.md#pick-a-model
 - **Status:** Beta. Commands and behavior can change.
@@ -37,7 +30,7 @@ export const buildSlackBrief = (builtOn?: string): string => `# PostHog Slack ap
 
 - The team already talks about bugs, features, and metrics in Slack, and wants answers and pull requests in the same thread.
 - People without a code editor or SQL skills (support, sales, marketing) want to ask data questions or request small changes.
-- The team uses PostHog subscriptions or Self-driving reports in Slack and wants to ask why a number moved.
+- The team gets PostHog subscriptions or Self-driving notifications in Slack and wants to ask why a number moved.
 
 ## When it does not fit
 

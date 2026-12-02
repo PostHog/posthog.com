@@ -116,7 +116,7 @@ test('serves the scale brief to agents that fetch /scale for a user', async (t) 
     assert.equal(String(fetch.mock.calls[0].arguments[0]), 'https://posthog.com/scale.md')
 })
 
-test('serves the Slack app brief to agents that fetch /slack for a user', async (t) => {
+test('serves the Slack app brief when /slack is asked for as Markdown', async (t) => {
     const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('# PostHog Slack app'))
 
     assert.ok(config.matcher.includes('/slack'))

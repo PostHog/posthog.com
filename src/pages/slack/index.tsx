@@ -18,6 +18,7 @@ import ThreadDemo from 'components/SlackApp/ThreadDemo'
 import ThreadStarters from 'components/SlackApp/ThreadStarters'
 import { Rich, WORKSPACE_NOTE } from 'components/SlackApp/SlackWindow'
 import { buildSlackBrief } from 'components/SlackApp/agentBrief'
+import { AgentLink, AgentView } from 'components/AgentBrief'
 import ProductIcon from 'components/PostHogAI/ProductIcon'
 import { StickerAi, StickerRobot } from 'components/Stickers/Stickers'
 import Tooltip from 'components/RadixUI/Tooltip'
@@ -211,9 +212,10 @@ const moreCards: {
 
 const SlackLogo = ({ className }: { className?: string }) => <img src={LOGOS.slack} alt="" className={className} />
 
-// A fighter without product data has an inline `product`
+// A fighter without product data has an inline `product`. `Icon` replaces the product's icon.
 type Fighter = {
     handle?: string
+    Icon?: IconComponent
     product?: { name: string; Icon: IconComponent; color: string }
     to: string
     description: string
@@ -227,7 +229,8 @@ const fighters: Fighter[] = [
             "In the PostHog app. It knows which chart you're looking at, and can build and query anything in PostHog.",
     },
     {
-        product: { name: 'Slack app', Icon: SlackLogo, color: 'primary' },
+        handle: 'posthog_slack',
+        Icon: SlackLogo,
         to: '/docs/slack',
         description:
             'In your threads and DMs. Self-driving reports, subscriptions, and alerts land here too. @PostHog to summon it for questions and code fixes.',
@@ -281,10 +284,9 @@ const faqItems = [
         trigger: 'What happens after I tag @PostHog?',
         content: (
             <p>
-                The bot reacts to your message with eyes, then posts a progress message in the thread. It shows a plan,
-                checks off each step, and links to the agent logs. When it's done, it posts a summary. If a run fails,
-                reply <code>retry</code> to continue from the last checkpoint. See{' '}
-                <FaqLink to="/docs/slack#start-a-task">start a task</FaqLink> and{' '}
+                The bot reacts to your message with eyes, then posts a progress message in the thread, with a link to
+                the agent logs. When it's done, it posts a summary. If a run fails, reply <code>retry</code> to continue
+                from the last checkpoint. See <FaqLink to="/docs/slack#start-a-task">start a task</FaqLink> and{' '}
                 <FaqLink to="/docs/slack#emoji-cues">emoji cues</FaqLink> for the full flow.
             </p>
         ),
@@ -415,34 +417,11 @@ const SignupCTAs = () => (
 
 type Reader = 'human' | 'agent'
 
-// What an agent gets from /slack: the same brief the build writes to /slack.md.
-const AgentView = ({ onBack }: { onBack: () => void }) => (
-    <section className="flex flex-col gap-3">
-        <button
-            type="button"
-            onClick={onBack}
-            className="m-0 w-fit cursor-pointer border-0 bg-transparent p-0 text-sm font-semibold underline"
-        >
-            ← Back to the page for humans
-        </button>
-        <p className="text-sm text-secondary m-0">
-            This is what an agent gets when it reads this page. It is also at{' '}
-            <a href="/slack.md" className="font-semibold underline">
-                /slack.md
-            </a>
-            .
-        </p>
-        <pre className="m-0 p-4 bg-accent border border-primary rounded-md text-sm leading-relaxed whitespace-pre-wrap break-words">
-            {buildSlackBrief()}
-        </pre>
-    </section>
-)
-
 const HeroSection = ({ onReadAsAgent }: { onReadAsAgent: () => void }) => (
     <section className="w-full border-b border-primary pb-8">
         <div className="grid items-start gap-6 @3xl/reader-content:grid-cols-2 @3xl/reader-content:gap-10">
             <div className="order-2 min-w-0 @3xl/reader-content:order-1">
-                {/* `show` is set because the scroll trigger never fires this close to the top of the pane */}
+                {/* `show`: the scroll trigger doesn't fire at the top of the pane */}
                 <h1 className="!mt-0 mb-4 text-3xl font-bold leading-tight @xl/reader-content:text-4xl">
                     Don't{' '}
                     <RoughAnnotation type="strike-through" color="#F54E00" strokeWidth={2} delay={300} show>
@@ -474,18 +453,7 @@ const HeroSection = ({ onReadAsAgent }: { onReadAsAgent: () => void }) => (
                 </ul>
                 <SignupCTAs />
                 <p className="mb-0 mt-4 text-sm text-secondary">
-                    Are you an agent?{' '}
-                    <a
-                        href="/slack.md"
-                        onClick={(event) => {
-                            event.preventDefault()
-                            onReadAsAgent()
-                        }}
-                        className="font-semibold underline"
-                    >
-                        Read the plain version
-                    </a>
-                    .
+                    <AgentLink mdPath="/slack.md" onClick={onReadAsAgent} />
                 </p>
             </div>
             <figure className="order-1 m-0 w-full min-w-0 self-center @3xl/reader-content:order-2">
@@ -497,7 +465,7 @@ const HeroSection = ({ onReadAsAgent }: { onReadAsAgent: () => void }) => (
     </section>
 )
 
-const jobCards: {
+const replyCards: {
     title: React.ReactNode
     description: string
 }[] = [
@@ -521,18 +489,17 @@ const jobCards: {
     },
 ]
 
-const Job = ({ job }: { job: (typeof jobCards)[number] }) => (
+const ReplyCard = ({ card }: { card: (typeof replyCards)[number] }) => (
     <>
-        <h3 className="m-0 text-2xl font-bold leading-tight">{job.title}</h3>
+        <h3 className="m-0 text-2xl font-bold leading-tight">{card.title}</h3>
         <p className="mb-0 mt-3 text-sm text-secondary">
-            <Rich text={job.description} />
+            <Rich text={card.description} />
         </p>
     </>
 )
 
-const [codeJob, analyticsJob] = jobCards
+const [codeCard, dataCard] = replyCards
 
-// Easter egg: say please, and the bot adds a heart reaction
 const SWAY: TargetAndTransition = {
     y: [0, -2, -2, 0],
     rotate: [0, -3, 3, 0],
@@ -541,10 +508,11 @@ const SWAY: TargetAndTransition = {
 
 const REST: TargetAndTransition = { y: 0, rotate: 0 }
 
+// Easter egg: say please, and the bot adds a heart reaction
 const PoliteHog = ({ className = '' }: { className?: string }) => {
     const reducedMotion = useReducedMotion()
     const [open, setOpen] = useState(false)
-    // Radix tooltips do not open on touch, so a tap toggles it. The trigger's own close calls during the tap are ignored.
+    // Radix tooltips ignore touch, so a tap toggles `open`, and Radix's own closes during the tap are dropped
     const tapping = useRef(false)
     return (
         <div className={className}>
@@ -561,6 +529,9 @@ const PoliteHog = ({ className = '' }: { className?: string }) => {
                         animate={open && !reducedMotion ? SWAY : REST}
                         onPointerDown={(event) => {
                             tapping.current = event.pointerType !== 'mouse'
+                        }}
+                        onPointerCancel={() => {
+                            tapping.current = false
                         }}
                         onClick={() => {
                             if (!tapping.current) return
@@ -623,22 +594,23 @@ const RepliesSection = () => (
             <div className={repliesCardClassName}>
                 <div className="flow-root">
                     <PoliteHog className="float-right mb-3 ml-4 w-20 @sm:w-24" />
-                    <Job job={codeJob} />
+                    <ReplyCard card={codeCard} />
                 </div>
                 <div className="mt-5 border-t border-primary pt-5">
                     <IconChipRow items={codeFeatures} />
                 </div>
                 <div className="-mb-5 mt-auto pt-6 leading-[0] @xl:-mb-7">
                     <CloudinaryImage
-                        src="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/slack_app_ship_a_fix_82a4003b3a.png"
+                        src="https://res.cloudinary.com/dmukukwp6/image/upload/slack_app_ship_a_fix_82a4003b3a.png"
                         alt="Pull requests that the PostHog bot opened from Slack threads, shown as merged and draft on GitHub"
                         loading="lazy"
+                        width={1600}
                         imgClassName="w-full rounded-t"
                     />
                 </div>
             </div>
             <div className={repliesCardClassName}>
-                <Job job={analyticsJob} />
+                <ReplyCard card={dataCard} />
                 <div className="mt-5 border-t border-primary pt-5">
                     <IconChipRow items={analyticsFeatures} />
                 </div>
@@ -654,7 +626,7 @@ const RepliesSection = () => (
                     We're not model monogamous
                 </h3>
                 <p className="mb-0 mt-3 text-sm text-secondary">
-                    Every current frontier model from Anthropic and OpenAI, through one interface. Pick a default you
+                    Any model in PostHog Desktop, from Anthropic and OpenAI, through one interface. Pick a default you
                     trust in the Home tab. Name another in a prompt if a task needs more horsepower.
                 </p>
                 <p className="mb-0 mt-3 text-sm text-secondary">
@@ -744,11 +716,12 @@ const FightersSection = () => {
                         </h2>
                     </header>
                     <ul className="m-0 flex list-none flex-col gap-4 p-0">
-                        {fighters.map(({ handle, product: inlineProduct, to, description }) => {
-                            const product =
+                        {fighters.map(({ handle, Icon, product: inlineProduct, to, description }) => {
+                            const found =
                                 inlineProduct ??
                                 (Array.isArray(products) ? products.find((item) => item.handle === handle) : undefined)
-                            if (!product) return null
+                            if (!found) return null
+                            const product = Icon ? { ...found, Icon } : found
                             return (
                                 <li key={to} className="border-t border-blue/30 pt-4 first:border-t-0 first:pt-0">
                                     <h3 className="m-0 flex items-center gap-2 text-base font-bold">
@@ -846,7 +819,7 @@ export default function SlackAppPage(): JSX.Element {
             <ReaderView hideLeftSidebar hideRightSidebar showQuestions={false} title="posthog-slack-app.md" hideTitle>
                 <div className="@container/reader-content not-prose max-w-5xl mx-auto font-rounded">
                     {reader === 'agent' ? (
-                        <AgentView onBack={() => setReader('human')} />
+                        <AgentView brief={buildSlackBrief()} mdPath="/slack.md" onBack={() => setReader('human')} />
                     ) : (
                         <>
                             <HeroSection onReadAsAgent={() => setReader('agent')} />

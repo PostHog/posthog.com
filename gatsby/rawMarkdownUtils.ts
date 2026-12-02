@@ -582,7 +582,11 @@ const MD_ONLY_PAGES: MdOnlyPage[] = [
 
 const pageLinkFor = (item: PlatformItem): string => item.link || `https://posthog.com/${item.slug}`
 const mdLinkFor = (item: PlatformItem): string =>
-    item.slug ? `https://posthog.com/${item.slug}.md` : item.link || 'https://posthog.com'
+    item.slug
+        ? `https://posthog.com/${item.slug}.md`
+        : item.link?.startsWith('https://posthog.com/')
+        ? `${item.link}.md`
+        : item.link || 'https://posthog.com'
 
 // Generate /platform.md — a machine-readable four-layer overview for LLMs/agents.
 export const generatePlatformMd = () => {
@@ -635,7 +639,7 @@ export const generateProductPagesMarkdown = () => {
     const publicPath = path.resolve(__dirname, '../public')
 
     const pages = [
-        // Web points at an existing page, no bespoke .md. MCP and Slack have their own: generateMcpMd, generateSlackMd
+        // Items without a slug link out. MCP and Slack have their own generators.
         ...PLATFORM_ITEMS.filter((item) => item.slug).map((item) => ({
             name: item.name,
             slug: item.slug as string,
@@ -689,7 +693,7 @@ export const generateMcpMd = () => {
     console.log('Generated: mcp.md')
 }
 
-// Like /mcp, the /slack page is a React page, and its agent view renders the same brief.
+// /slack is a React page, so its brief is written by hand. See components/AgentBrief.
 export const generateSlackMd = () => {
     const publicPath = path.resolve(__dirname, '../public')
     fs.writeFileSync(path.join(publicPath, 'slack.md'), buildSlackBrief(new Date().toISOString().slice(0, 10)), 'utf8')

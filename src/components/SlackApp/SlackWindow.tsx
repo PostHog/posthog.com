@@ -26,18 +26,17 @@ import { PostHogMark, ScrollToLatest } from '../Home/DataStory/sceneParts'
 import { SCENE_SIZE, SCENE_TEXT } from '../Home/DataStory/sceneScale'
 import { useEventClock, wordStream } from '../Home/DataStory/timeline'
 
-// `pace` stretches the written times so there's time to read. `hold` is how long the last frame stays before `onDone`.
+// `pace` slows the written times. `hold` is how long the last frame stays.
 const PLAYBACK = {
     window: { pace: 1.35, hold: 8000 },
     thread: { pace: 1, hold: 5000 },
 }
 const StreamContext = React.createContext(ANSWER_MS_PER_CHAR * PLAYBACK.window.pace)
 
-export type SlackBlock = { at: number } & (
+type SlackBlock = { at: number } & (
     | { type: 'text'; text: string }
     | { type: 'bullets'; items: string[] }
     | { type: 'plan'; steps: { label: string; doneAt: number }[] }
-    /** With `subscription`, it adds the report buttons and the reply hint */
     | {
           type: 'insight'
           /** Like "Trends • Last 14 days" */
@@ -47,6 +46,7 @@ export type SlackBlock = { at: number } & (
           series: { label: string; values: number[] }[]
           /** First, middle, and last */
           dates: string[]
+          /** Adds the report buttons and the reply hint */
           subscription?: boolean
       }
     /** Set `number` and `url` only in a real thread */
@@ -61,7 +61,7 @@ export type SlackBlock = { at: number } & (
       }
 )
 
-export type SlackMessage = { at: number; time: string } & (
+type SlackMessage = { at: number; time: string } & (
     | {
           from: 'person'
           /** A full name from the team profiles */
@@ -103,8 +103,8 @@ type Profile = {
     avatar: { formats: { thumbnail: { url: string } } } | null
 }
 
-// The same profiles as `TeamMember`
-export const useProfile = (name: string): Profile | undefined => {
+// Current team members, matched by full name
+const useProfile = (name: string): Profile | undefined => {
     const {
         profiles: { nodes },
     } = useStaticQuery(graphql`
@@ -203,7 +203,7 @@ export const PANE = 'bg-white text-[#1D1C1D] dark:bg-[#1A1D21] dark:text-[#D1D2D
 
 const RICH = /(@[A-Z][A-Za-z]+|`[^`]+`|\*[^*]+\*)/
 
-// Mentions, inline code, and italics. `split` puts each match at an odd index.
+// Mentions, inline code, and bold, as in Slack. `split` puts each match at an odd index.
 export const Rich = ({ text }: { text: string }): JSX.Element => (
     <>
         {text.split(RICH).map((part, index) =>
@@ -221,14 +221,21 @@ export const Rich = ({ text }: { text: string }): JSX.Element => (
                     {part.slice(1, -1)}
                 </code>
             ) : (
-                <em key={index}>{part.slice(1, -1)}</em>
+                <strong key={index}>{part.slice(1, -1)}</strong>
             )
         )}
     </>
 )
 
+// Hides a marker until its pair streams in, so `Rich` never shows a lone ` or *
+const hideOpenMarkers = (text: string) =>
+    ['`', '*'].reduce((result, marker) => {
+        const last = result.lastIndexOf(marker)
+        return result.split(marker).length % 2 === 0 ? result.slice(0, last) + result.slice(last + 1) : result
+    }, text)
+
 const streamed = (text: string, at: number, elapsed: number, msPerChar: number) =>
-    wordStream(text, at, msPerChar).textAt(elapsed)
+    hideOpenMarkers(wordStream(text, at, msPerChar).textAt(elapsed))
 
 const Buttons = ({ labels, className }: { labels: string[]; className?: string }) => (
     <span className={cn('flex flex-wrap gap-1.5', className)}>
@@ -411,16 +418,20 @@ const Block = ({ block, elapsed }: { block: SlackBlock; elapsed: number }) => {
                         <strong className="block">
                             {block.state === 'merged' ? 'Pull request merged' : 'Pull request opened'}
                         </strong>
-                        {/* The window is hidden from screen readers, so `ThreadDemo` repeats this link outside it */}
-                        <a
-                            href={block.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            tabIndex={-1}
-                            className={cn('block truncate hover:underline', LINK)}
-                        >
-                            {block.number ? `${block.repo}#${block.number}` : block.repo}
-                        </a>
+                        {/* `ThreadDemo` repeats this link for screen readers */}
+                        {block.url ? (
+                            <a
+                                href={block.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                tabIndex={-1}
+                                className={cn('block truncate hover:underline', LINK)}
+                            >
+                                {block.number ? `${block.repo}#${block.number}` : block.repo}
+                            </a>
+                        ) : (
+                            <span className={cn('block truncate', LINK)}>{block.repo}</span>
+                        )}
                     </span>
                 </motion.div>
             )
@@ -467,12 +478,15 @@ export const MessageRow = ({
     avatar,
     header,
     children,
+    enter = true,
 }: {
     avatar: React.ReactNode
     header: React.ReactNode
     children: React.ReactNode
+    /** Fades in. Turn off for a static message, so it shows before hydration. */
+    enter?: boolean
 }): JSX.Element => (
-    <motion.div {...LINE_ENTER} className="flex items-start gap-2.5">
+    <motion.div {...(enter ? LINE_ENTER : {})} className="flex items-start gap-2.5">
         {avatar}
         <div className="flex min-w-0 flex-1 flex-col">
             {header}
@@ -727,7 +741,7 @@ const Sidebar = ({ channel, channels, onSelectChannel, people }: ChannelPicker &
                     'm-0 -mt-2 flex items-center gap-1.5 rounded border border-dashed border-white/30 px-2 py-1.5 text-white/80'
                 )}
             >
-                {/* The bounce sets its own transform, so it goes on a wrapper to keep the rotation */}
+                {/* On a wrapper, so the bounce keeps the rotation */}
                 <span className="flex shrink-0 motion-safe:animate-bounce">
                     <IconArrowRight className={cn(SCENE_SIZE[12], '-rotate-90')} />
                 </span>

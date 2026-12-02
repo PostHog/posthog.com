@@ -1,10 +1,5 @@
-/**
- * The agent brief (/slack.md) copies a few facts from the Slack docs. These tests fail when the docs
- * change and the brief doesn't: every `code` token in the brief must still appear in the docs, and
- * every docs page it links to must still exist.
- *
- * Run: node --test src/components/SlackApp/agentBrief.test.ts
- */
+// Fails when the Slack docs change and the brief doesn't: code tokens, example prompts, and linked pages (not anchors).
+// Run: pnpm test:agent-briefs
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'

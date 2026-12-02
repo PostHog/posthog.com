@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import usePostHog from 'hooks/usePostHog'
 import Link from 'components/Link'
@@ -8,8 +8,8 @@ import SlackWindow, { type SlackScene } from './SlackWindow'
 export interface Demo {
     /** For analytics */
     title: string
-    /** The button text. Match the scene's first message. */
-    label: string
+    /** The button text. Defaults to the scene's first message. */
+    label?: string
     detail?: string
     Icon?: React.ComponentType<{ className?: string }>
     color?: string
@@ -20,7 +20,6 @@ export interface Demo {
 const prompts: Demo[] = [
     {
         title: 'Fix a dead-end screen',
-        label: "@PostHog new accounts get the Desktop sign-ups paused screen, and it's a dead end. It says we'll contact them, but nothing does. Please drop that, and send them to the hedgehog games instead?",
         scene: {
             channel: 'desktop',
             label: 'Real PR',
@@ -73,7 +72,6 @@ const prompts: Demo[] = [
     },
     {
         title: 'Write the rule into the handbook',
-        label: '@PostHog some applicants say they run more than one startup to get credits again. Can we write down that credits are once per founder and once per company, in the handbook and on /startups?',
         scene: {
             channel: 'startups',
             label: 'Real PR',
@@ -123,7 +121,6 @@ const prompts: Demo[] = [
     },
     {
         title: 'Fix a papercut',
-        label: "@PostHog I keep getting the unsaved notebook warning when I move between pages that aren't notebooks. It should only warn while a notebook is open.",
         scene: {
             channel: 'papercuts',
             label: 'Real PR',
@@ -175,7 +172,6 @@ const prompts: Demo[] = [
     },
     {
         title: 'Hide a button that adds nothing',
-        label: '@PostHog when an inbox report already has an open PR, the header shows View task next to Open in GitHub. The runs section already links the task. Can we hide it?',
         scene: {
             channel: 'team-signals',
             label: 'Real PR',
@@ -225,7 +221,6 @@ const prompts: Demo[] = [
     },
     {
         title: 'Fix a confusing pricing chart',
-        label: '@PostHog people read the Replay Vision plans chart as "the paid plan has no free credits", because of the price per credit row. Both plans get 2,500 free credits a month. Can you fix the chart?',
         scene: {
             channel: 'replay-vision',
             label: 'Real PR',
@@ -275,7 +270,6 @@ const prompts: Demo[] = [
     },
     {
         title: 'Keep the chart in view',
-        label: "@PostHog when you ask PostHog AI for a chart in the web chat, the chart folds into the collapsed tool calls row, so people don't see it. Can you keep it visible?",
         scene: {
             channel: 'team-posthog-ai',
             label: 'Real PR',
@@ -326,7 +320,6 @@ const prompts: Demo[] = [
     },
     {
         title: 'Share a sales tip',
-        label: '@PostHog I put a PostHog video in my Zoom waiting room, so customers who join early can watch it. Can you add the steps to the handbook, so the rest of the team can do it too?',
         scene: {
             channel: 'sales',
             label: 'Real PR',
@@ -375,7 +368,6 @@ const prompts: Demo[] = [
     },
     {
         title: 'Add a photo to the handbook',
-        label: '@PostHog the cafe section of the events page has no picture. Can you add this photo from our Madrid cafe event, with a caption?',
         scene: {
             channel: 'events',
             label: 'Real PR',
@@ -436,6 +428,8 @@ const Prompt = ({ text }: { text: string }) =>
         <>{text}</>
     )
 
+const firstText = ({ messages: [first] }: SlackScene) => (first.from === 'person' ? first.text : '')
+
 export default function ThreadDemo({
     demos = prompts,
     variant,
@@ -450,7 +444,19 @@ export default function ThreadDemo({
     const [runId, setRunId] = useState(0)
     const [picked, setPicked] = useState(false)
     const windowRef = useRef<HTMLDivElement>(null)
+    const layoutRef = useRef<HTMLDivElement>(null)
+    const focusChannel = useRef(false)
     const shouldReduceMotion = useReducedMotion()
+
+    // A new run remounts the window, so put keyboard focus back on the picked channel
+    useEffect(() => {
+        if (!focusChannel.current) return
+        focusChannel.current = false
+        const buttons = windowRef.current?.querySelectorAll<HTMLElement>('button[aria-current="true"]') ?? []
+        Array.from(buttons)
+            .find((button) => button.offsetParent)
+            ?.focus({ preventScroll: true })
+    }, [runId])
 
     const play = (index: number) => {
         setActiveIndex(index)
@@ -458,12 +464,17 @@ export default function ThreadDemo({
     }
 
     const pick = (index: number, trigger: 'list' | 'channel') => {
-        const { title, label } = demos[index]
+        const { title, scene } = demos[index]
         setPicked(true)
         play(index)
+        focusChannel.current = trigger === 'channel'
         // In one column, the window is below the prompts
-        windowRef.current?.scrollIntoView({ block: 'nearest', behavior: shouldReduceMotion ? 'auto' : 'smooth' })
-        posthog?.capture('ai_prompt_selected', { group: title, prompt: label, placement, trigger })
+        const singleColumn =
+            layoutRef.current && getComputedStyle(layoutRef.current).gridTemplateColumns.split(' ').length === 1
+        if (trigger === 'list' && singleColumn) {
+            windowRef.current?.scrollIntoView({ block: 'nearest', behavior: shouldReduceMotion ? 'auto' : 'smooth' })
+        }
+        posthog?.capture('ai_prompt_selected', { group: title, prompt: firstText(scene), placement, trigger })
     }
 
     const nextIndex = (activeIndex + 1) % demos.length
@@ -480,14 +491,19 @@ export default function ThreadDemo({
             )
         )
     ).sort()
-    // The window is hidden from screen readers, so repeat the last PR link here
+    // The window is hidden from screen readers
     const pr = scene.messages
         .flatMap((message) => (message.from === 'bot' ? message.blocks : []))
         .flatMap((block) => (block.type === 'pr' && block.url ? [block] : []))
         .at(-1)
 
+    // Focus inside stops the auto-play, so a run change does not take focus away
     const slackWindow = (
-        <div ref={windowRef} className={cn('min-w-0 scroll-mt-4', !channels && 'relative')}>
+        <div
+            ref={windowRef}
+            onFocus={() => setPicked(true)}
+            className={cn('min-w-0 scroll-mt-4', !channels && 'relative')}
+        >
             {/* In two columns, the thread fills its column and doesn't make the row taller */}
             <div className={cn(!channels && '@2xl/reader-content:absolute @2xl/reader-content:inset-0')}>
                 <SlackWindow
@@ -508,9 +524,12 @@ export default function ThreadDemo({
             {channels ? (
                 slackWindow
             ) : (
-                <div className="grid gap-x-8 gap-y-4 @2xl/reader-content:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+                <div
+                    ref={layoutRef}
+                    className="grid gap-x-8 gap-y-4 @2xl/reader-content:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+                >
                     <ul className="m-0 list-none p-0">
-                        {demos.map(({ title, label, detail, Icon, color }, index) => {
+                        {demos.map(({ title, label, detail, Icon, color, scene: demoScene }, index) => {
                             const active = index === activeIndex
                             return (
                                 <li key={title} className="border-b border-primary last:border-b-0">
@@ -526,7 +545,7 @@ export default function ThreadDemo({
                                         <span className="flex items-start gap-2 text-base font-bold leading-snug">
                                             {Icon && <Icon className={cn('mt-0.5 size-5 shrink-0', color)} />}
                                             <span>
-                                                <Prompt text={label} />
+                                                <Prompt text={label ?? firstText(demoScene)} />
                                             </span>
                                         </span>
                                         {detail && <span className="mt-1.5 text-sm text-secondary">{detail}</span>}

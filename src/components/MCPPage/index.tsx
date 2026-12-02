@@ -41,6 +41,7 @@ import {
 } from 'components/OSIcons/Icons'
 import posthogIcon from '../../images/posthog-icon-white.svg'
 import { buildMcpBrief } from './agentBrief'
+import { AgentLink, AgentView } from 'components/AgentBrief'
 import WaitingRoom from './WaitingRoom'
 import PromptDemo from './PromptDemo'
 import Highlight from './Highlight'
@@ -60,49 +61,9 @@ const toolCountLabel = toolCount >= 100 ? `${Math.floor(toolCount / 100) * 100}+
 
 type Reader = 'human' | 'agent'
 
-// What an agent gets from /mcp: the same brief the build writes to /mcp.md.
-function AgentView({ onBack }: { onBack: () => void }): JSX.Element {
-    return (
-        <section className="not-prose flex flex-col gap-3">
-            <button
-                type="button"
-                onClick={onBack}
-                className="m-0 w-fit cursor-pointer border-0 bg-transparent p-0 text-sm font-semibold underline"
-            >
-                ← Back to the page for humans
-            </button>
-            <p className="text-sm text-secondary m-0">
-                This is what an agent gets when it reads this page. It is also at{' '}
-                <a href="/mcp.md" className="font-semibold underline">
-                    /mcp.md
-                </a>
-                .
-            </p>
-            <pre className="m-0 p-4 bg-accent border border-primary rounded-md text-sm leading-relaxed whitespace-pre-wrap break-words">
-                {buildMcpBrief(toolCategories)}
-            </pre>
-        </section>
-    )
-}
-
 function MCPHeader({ onReadAsAgent }: { onReadAsAgent: () => void }): JSX.Element {
     const reducedMotion = useReducedMotion()
-    const agentLink = (
-        <>
-            Are you an agent?{' '}
-            <a
-                href="/mcp.md"
-                onClick={(event) => {
-                    event.preventDefault()
-                    onReadAsAgent()
-                }}
-                className="font-semibold underline"
-            >
-                Read the plain version
-            </a>
-            .
-        </>
-    )
+    const agentLink = <AgentLink mdPath="/mcp.md" onClick={onReadAsAgent} />
     return (
         <section id="overview" className="scroll-mt-20 not-prose w-full border-b border-primary pb-8">
             <div className="grid grid-cols-[minmax(0,1fr)_6rem] items-center gap-x-4 gap-y-4 @lg/reader-content:grid-cols-[minmax(0,1fr)_8rem] @lg/reader-content:gap-x-6 @xl/reader-content:grid-cols-[minmax(0,1fr)_10rem] @xl/reader-content:gap-x-8 @2xl/reader-content:grid-cols-[minmax(0,1fr)_12rem] @3xl/reader-content:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] @3xl/reader-content:gap-x-10">
@@ -725,7 +686,11 @@ export default function MCPPage(): JSX.Element {
             >
                 <div className="flex flex-col gap-12 max-w-5xl mx-auto w-full">
                     {reader === 'agent' ? (
-                        <AgentView onBack={() => setReader('human')} />
+                        <AgentView
+                            brief={buildMcpBrief(toolCategories)}
+                            mdPath="/mcp.md"
+                            onBack={() => setReader('human')}
+                        />
                     ) : (
                         <>
                             <MCPHeader onReadAsAgent={() => setReader('agent')} />

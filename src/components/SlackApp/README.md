@@ -13,7 +13,7 @@ A `SlackScene` has a `channel`, `messages`, `endAt`, a screen reader `summary`, 
 - Write `at` times at a brisk pace. `PLAYBACK` stretches them and sets how long the last frame holds.
 - Set `endAt` after the last text finishes streaming, because reduced motion shows the frame at `endAt`.
 - `person.name` must match a team profile to get a photo.
-- In text, `@Name` shows as a mention and backticks show as inline code.
+- In text, `@Name` shows as a mention, backticks show as inline code, and `*text*` shows as bold, as in Slack.
 
 `variant="thread"` shows only the thread, with no window, sidebar, or composer.
 
@@ -44,6 +44,6 @@ A static exchange for the models box. It uses the message parts from `SlackWindo
 
 ## `agentBrief`
 
-`buildSlackBrief()` returns the plain Markdown version of `/slack` for AI agents. The build writes it to `/slack.md` (`generateSlackMd` in `gatsby/rawMarkdownUtils.ts`), and the page's "Read the plain version" link shows the same text. It follows the `/mcp.md` pattern in `components/MCPPage/agentBrief.ts`.
+`buildSlackBrief()` returns the plain Markdown version of `/slack` for AI agents. The build writes it to `/slack.md`, and the page shows it with `components/AgentBrief`. See that README for how the parts connect.
 
-Keep it factual, and link details that change often. `agentBrief.test.ts` checks that each `code` token and example prompt is still in the Slack docs, and that each linked docs page exists. Run: `node --test src/components/SlackApp/agentBrief.test.ts`
+Keep it factual, and link details that change often. `agentBrief.test.ts` checks the brief against the Slack docs. Run: `pnpm test:agent-briefs`
