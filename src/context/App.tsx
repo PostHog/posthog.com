@@ -764,7 +764,7 @@ const appSettings: AppSettings = {
                 height: 400,
             },
             max: {
-                width: 2000,
+                width: DEFAULT_MAX_WINDOW_WIDTH,
                 height: 2000,
             },
             fixed: false,
@@ -988,7 +988,7 @@ const appSettings: AppSettings = {
                 height: 1,
             },
             max: {
-                width: 10000,
+                width: DEFAULT_MAX_WINDOW_WIDTH,
                 height: 10000,
             },
         },
@@ -1003,7 +1003,7 @@ const appSettings: AppSettings = {
                 height: 1,
             },
             max: {
-                width: 10000,
+                width: DEFAULT_MAX_WINDOW_WIDTH,
                 height: 10000,
             },
         },
@@ -1018,7 +1018,7 @@ const appSettings: AppSettings = {
                 height: 1,
             },
             max: {
-                width: 10000,
+                width: DEFAULT_MAX_WINDOW_WIDTH,
                 height: 10000,
             },
         },
@@ -1033,7 +1033,7 @@ const appSettings: AppSettings = {
                 height: 1,
             },
             max: {
-                width: 10000,
+                width: DEFAULT_MAX_WINDOW_WIDTH,
                 height: 10000,
             },
         },
@@ -1108,8 +1108,8 @@ const appSettings: AppSettings = {
                 height: 480,
             },
             max: {
-                width: 1440,
-                height: 810,
+                width: DEFAULT_MAX_WINDOW_WIDTH,
+                height: 675,
             },
             fixed: false,
             autoHeight: true,
