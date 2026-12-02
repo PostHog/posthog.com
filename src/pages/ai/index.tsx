@@ -584,7 +584,7 @@ const AccessSection = (): JSX.Element => {
                     <div className="mt-6 border-t border-primary pt-4">
                         <h4 className="m-0 text-base font-bold">Also in your terminal and CI</h4>
                         <p className="mb-0 mt-0.5 text-sm text-secondary">
-                            <code>posthog-cli api</code> gives you the MCP tool catalog as shell commands, including SQL
+                            <code>hog api</code> gives you the MCP tool catalog as shell commands, including SQL
                             queries.
                         </p>
                         <Link
