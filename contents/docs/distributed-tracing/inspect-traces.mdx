@@ -4,6 +4,8 @@ sidebar: Docs
 showTitle: true
 ---
 
+import KeyboardShortcut from 'components/KeyboardShortcut'
+
 Click any row in [Tracing](https://app.posthog.com/tracing) (or a sampled trace on an [operation detail page](/docs/distributed-tracing/operations-and-compare#operation-details)) to open the trace drawer. The drawer pairs the left trace tree with the right span inspector and footer buttons to resize, hide the inspector, or toggle full screen.
 
 ## Waterfall and flame graph
@@ -23,27 +25,27 @@ Use keyboard shortcuts in **Waterfall** mode to step through spans quickly:
 
 | Key | Action |
 | --- | --- |
-| `j` / `k` | Select the next or previous span |
-| `Left` / `Right` | Collapse or expand the selected span's children |
-| `Escape` | Close the trace drawer |
+| <KeyboardShortcut text="J" size="sm" className="" /> / <KeyboardShortcut text="K" size="sm" className="" /> | Select the next or previous span |
+| <KeyboardShortcut text="←" size="sm" className="" /> / <KeyboardShortcut text="→" size="sm" className="" /> | Collapse or expand the selected span's children |
+| <KeyboardShortcut text="Esc" size="sm" className="" /> | Close the trace drawer |
 
 ### Pagination and trace links
 
-The trace API loads up to `2,000` spans per page. Scroll to the bottom of the waterfall or click **Load more spans** in the flame graph footer to fetch the next page.
+The trace API loads up to 2,000 spans per page. Scroll to the bottom of the waterfall or click **Load more spans** in the flame graph footer to fetch the next page.
 
 Click the link icon in the drawer header to copy a direct URL to the trace. The URL includes the trace timestamp to search within one hour each side, and falls back to all retained spans if nothing matches.
 
 ### Missing parent spans
 
-When no span matching `parent_span_id` arrives in PostHog, orphan spans group under a top-level `<parent span missing>` row so child timing stays visible. This usually means an upstream service isn't instrumented, a sampler dropped the parent, or a short-lived serverless or CLI process exited before calling `flush()`.
+When no span matching `parent_span_id` arrives in PostHog, orphan spans group under a top-level **parent span missing** row so child timing stays visible. This usually means an upstream service isn't instrumented, a sampler dropped the parent, or a short-lived serverless or CLI process exited before calling `flush()`.
 
 ## Span inspector
 
 ### Summary header
 
-The top of the inspector shows the operation name, status badge, service dot, duration, and timestamp range. Buttons let you copy `Span ID`, `Trace ID`, or a child span's `Parent span ID`.
+The top of the inspector shows the operation name, status badge, service dot, duration, and timestamp range. Buttons let you copy **Span ID**, **Trace ID**, or a child span's **Parent span ID**.
 
-The status badge shows the HTTP code (such as `200` or `500`) when `http.response.status_code` or `http.status_code` is set. Otherwise it shows `OK` (including OpenTelemetry `Unset`) or `Error`.
+The status badge shows the HTTP code (such as 200 or 500) when `http.response.status_code` or `http.status_code` is set. Otherwise it shows **OK** (including OpenTelemetry Unset) or **Error**.
 
 When all loaded spans with an identity resolve to one user or session, the drawer header also displays person and session chips.
 
@@ -51,14 +53,16 @@ When all loaded spans with an identity resolve to one user or session, the drawe
 
 The inspector renders up to six tabs depending on what the selected span carries:
 
-- **Attributes.** Lists span attributes, resource attributes, and OpenTelemetry span events. Inline buttons let you include an attribute in filters, exclude it, or add it as a list column.
-- **Query.** Appears when a span has `db.query.text` or `db.statement`, highlighting and wrapping the SQL with a copy button without reformatting it.
-- **Logs.** Shows correlated records from [Logs](/docs/logs) scoped to **Whole trace** or **This span**. If empty, verify your logger emits the active OpenTelemetry `trace_id` and `span_id`.
-- **Errors.** Lists correlated issues from [Error Tracking](/docs/error-tracking) across **This span**, **This trace**, and **This session** when you have Error Tracking access. If empty, verify `$exception` events carry `$trace_id`, `$span_id`, or `$session_id`.
-- **Operations.** Ranks the top 5 operations by self time descending (`Showing 5 of N operations.` when more exist) across **Operation**, **Spans**, **Self time**, and **Share**. Switch between **Whole trace** and **This span**, and click a row to highlight matching spans in the waterfall or focus them in the flame graph.
-- **Raw.** Displays the full span payload as an interactive JSON tree.
+| Tab | What it shows |
+| --- | --- |
+| **Attributes** | Span attributes, resource attributes, and OpenTelemetry span events, with inline buttons to filter or add a column |
+| **Query** | Highlighted and wrapped SQL with a copy button when the span carries `db.query.text` or `db.statement` |
+| **Logs** | Correlated records from [Logs](/docs/logs) scoped to **Whole trace** or **This span** |
+| **Errors** | Correlated [Error Tracking](/docs/error-tracking) issues across **This span**, **This trace**, and **This session** |
+| **Operations** | Top 5 operations ranked by self time across **Whole trace** or **This span**. Click a row to focus matching spans |
+| **Raw** | Full span payload as an interactive JSON tree |
 
-Empty tabs hide automatically. Selecting a span without a query attribute while on **Query** switches to **Attributes**, then restores **Query** on the next database span.
+Empty tabs hide automatically. Selecting a span without a query attribute switches from **Query** to **Attributes**, then restores **Query** on the next database span. See [Link persons, sessions, logs, and errors](/docs/distributed-tracing/correlate-data) if correlated **Logs** or **Errors** stay empty.
 
 ## Related
 

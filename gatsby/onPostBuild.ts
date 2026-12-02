@@ -14,6 +14,7 @@ import {
     generatePlatformMd,
     generateProductPagesMarkdown,
     generateMcpMd,
+    generateScaleMd,
 } from './rawMarkdownUtils'
 import { MARKDOWN_CONTENT_PATHS } from '../src/constants'
 import { pocketGuideDestination } from '../src/constants/pocketGuides'
@@ -160,12 +161,15 @@ const generateMarkdownArtifacts = async (graphql: any) => {
     ])
     // Include product documentation and learning pages, excluding the handbook.
     const docsPages = filteredPages.filter((page) => /^\/(docs|learn)\//.test(page.fields.slug))
-    generateLlmsTxt(docsPages)
+    // Comparison pages get their own llms.txt section, for agents asked how PostHog compares with other tools.
+    const comparePages = filteredPages.filter((page) => page.fields.slug.startsWith('/compare/'))
+    generateLlmsTxt(docsPages, comparePages)
 
     // Generate the self-driving platform overview + per-product markdown for LLMs/agents
     generatePlatformMd()
     generateProductPagesMarkdown()
     generateMcpMd()
+    generateScaleMd()
 
     // Generate changelog.md (+ per-year archives) from build-time Roadmap nodes for LLMs/agents.
     // The /changelog page renders a virtualized UI, so the HTML-scrape path can't cover it.

@@ -8,14 +8,14 @@ Aggregate spans by service and operation in [Tracing](https://app.posthog.com/tr
 
 ## Operations view
 
-Switch the display toggle from **Spans** to **Operations** to aggregate up to `5,000` operations matching your active filters and date range:
+Switch the display toggle from **Spans** to **Operations** to aggregate up to 5,000 operations matching your active filters and date range:
 
 | Column | What it measures |
 | --- | --- |
 | **Service** | OpenTelemetry `service.name` |
 | **Operation** | Span `name` |
-| **Requests** | Request rate (`/s`, `/min`, or `/hr`) and total span count |
-| **Error rate** | Percentage of spans with `status_code = Error` |
+| **Requests** | Requests per second, minute, or hour, plus total span count |
+| **Error rate** | Percentage of spans with **Error** status |
 | **Errors** | Total errored span count |
 | **p50 / p95 / p99 / p99.9** | Median, 95th, 99th, and 99.9th percentile duration |
 | **Total time** | Cumulative duration across matching spans |
@@ -24,7 +24,7 @@ Click any column header to sort by latency, volume, or error rate.
 
 ### Operation details
 
-Click any row in the **Operations** table to open its detail view (`/tracing/operation`):
+Click any row in the **Operations** table to open its detail view:
 
 - **Headline stats.** Shows requests, error rate, p50, p95, and p99 across the selected date range.
 - **Histogram and Heatmap.** Switch between **Histogram** and **Heatmap** to spot bimodal latency (such as cache hits versus cold queries). Drag across a slow bucket to filter sampled traces to that duration band.
@@ -43,7 +43,7 @@ Presets shifting less than your active range (such as 48 hours **vs yesterday**)
 
 ### Comparison table
 
-While a comparison is active, the span list switches to an operation diff table sorted by biggest movers first. PostHog classifies each operation using a `±20%` p95 latency threshold and at least `10` spans in both windows:
+While a comparison is active, the span list switches to an operation diff table sorted by biggest movers first. PostHog classifies each operation using a ±20% p95 latency threshold and at least 10 spans in both windows:
 
 | Bucket | Rule |
 | --- | --- |
@@ -57,7 +57,7 @@ Filter buckets using the segmented bar above the table (**All**, **Regressed**, 
 
 ### Comparison flame graph
 
-Click any row in the comparison table to open a combined call-tree flame graph colored by p50 shift at the same `±20%` threshold. Hover a bar for current and baseline counts, percentiles, and deltas, or click it to zoom into that branch.
+Click any row in the comparison table to open a combined call-tree flame graph colored by p50 shift at the same ±20% threshold. Hover a bar for current and baseline counts, percentiles, and deltas, or click it to zoom into that branch.
 
 Click **Exit comparison** in the **Compare** menu to return to the span list.
 

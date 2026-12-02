@@ -16,36 +16,30 @@ Use the segmented toggle above the results table to choose what each row represe
 | **Traces** | One row per trace, shown as its root span | You want one row per request without duplicate child rows |
 | **Operations** | Spans aggregated by service and span name | You want to rank endpoints by request rate, error rate, or p95 latency |
 
-**Spans** is the default mode. **Traces** mode sends `rootSpans: false`, so a child span match still displays that trace's root row.
+**Spans** is the default mode. In **Traces** mode, matching any child span still selects the trace and shows its root row.
 
 Switch to **Spans** mode to inspect matching child rows directly, or see [Analyze operations and compare windows](/docs/distributed-tracing/operations-and-compare) for **Operations** mode.
 
 ## Filter bar
 
-The filter bar combines filters with `AND` logic and defaults to the last hour (`-1h`) in UTC. Pick services in **All services**, filter in the search box (**Spans**, **Span attributes**, or **Span resource attributes**), or adjust the date range picker.
+The filter bar combines filters with AND logic and defaults to the last hour in UTC. Pick services in **All services**, filter in the search box (**Spans**, **Span attributes**, or **Span resource attributes**), or adjust the date range picker.
 
 ### Span fields
 
 The **Spans** group filters on the OpenTelemetry span envelope:
 
-| Field | Format or values | Notes |
+| Field | Operators | Format or notes |
 | --- | --- | --- |
-| `trace_id` | 32-character hex or base64 | Matches every span in that trace |
-| `span_id` | 16-character hex or base64 | Matches one span |
-| `name` | String | Span operation name, such as `POST /checkout` |
-| `duration` | Milliseconds | Enter `1000` to match spans taking one second (`duration` uses milliseconds, not nanoseconds) |
-| `status_code` | `OK` or `Error` | `OK` matches both OpenTelemetry `Unset` (`0`) and `OK` (`1`). `Error` matches `2` |
-| `kind` | `Unspecified`, `Internal`, `Server`, `Client`, `Producer`, `Consumer` | Maps to OpenTelemetry span kinds `0` through `5` |
-
-Available operators in the filter bar depend on the field:
-
-- `trace_id`, `span_id`, `kind`, and `status_code` offer `exact` and `is_not`.
-- `duration` offers `exact`, `is_not`, `gt`, `gte`, `lt`, and `lte`.
-- `name` offers `exact`, `is_not`, `icontains`, `not_icontains`, prefix and suffix matches, `regex`, and `not_regex`.
+| `trace_id` | Equals, doesn't equal | 32-character hex or base64. Matches every span in that trace |
+| `span_id` | Equals, doesn't equal | 16-character hex or base64. Matches one span |
+| `name` | Equals, contains, prefix/suffix, regex (and negations) | Operation name, such as **POST /checkout** |
+| `duration` | Equals, doesn't equal, greater than, or less than | Milliseconds (enter 1000 for 1 second, not nanoseconds) |
+| `status_code` | Equals, doesn't equal | **OK** (includes OpenTelemetry Unset) or **Error** |
+| `kind` | Equals, doesn't equal | **Server**, **Client**, **Internal**, **Producer**, **Consumer**, or **Unspecified** |
 
 ### Span and resource attributes
 
-**Span attributes** and **Span resource attributes** support the same string operators as `name`, plus `is_set` and `is_not_set`.
+**Span attributes** and **Span resource attributes** support equals, contains, prefix, suffix, and regex matches (plus negations), along with set and not-set checks.
 
 Autocomplete only suggests attribute keys observed inside your active date range. If an attribute key doesn't appear in the picker, widen the date range and search again.
 
@@ -53,7 +47,7 @@ Autocomplete only suggests attribute keys observed inside your active date range
 
 On US Cloud, the facet rail opens on the left by default so you can toggle common filter values without typing in the filter bar. Click **Hide filters** or **Show filters** beside the display toggle to collapse or reopen it (PostHog remembers your choice per user).
 
-The rail always shows **Service** and **Status** (folding `Unset` into `OK`). It adds **Environment**, **Version**, **Namespace**, **Deployment**, and **Host** when your spans emit those attributes.
+The rail always shows **Service** and **Status** (folding Unset into **OK**). It adds **Environment**, **Version**, **Namespace**, **Deployment**, and **Host** when your spans emit those attributes.
 
 You can also pin custom facets for any span or resource attribute. Clicking a value cycles through unchecked, included, and excluded (**Service** is include-only).
 

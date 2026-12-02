@@ -25,7 +25,7 @@ Here's how I did it and what I learned along the way.
 
 ## Why does PostHog even have an SQL parser?
 
-PostHog lets you [access your data directly with SQL](/docs/sql). We transpile your SQL to raw ClickHouse SQL because:
+PostHog lets you [access your data directly with SQL](/docs/sql). Your SQL is HogQL, and we transpile it into the raw SQL our warehouse runs because:
 
 * We want to present a logical view of your data which is independent of the physical layout in the database.
 
@@ -33,7 +33,7 @@ PostHog lets you [access your data directly with SQL](/docs/sql). We transpile y
 
 * We can also add a bunch of performance optimizations and access controls.
 
-The majority of PostHog tools (e.g. product analytics, session replay, error tracking) have queries written in SQL and they go through the exact same transpilation process. But before we can do this transpilation, we need to use a parser to turn the SQL into an AST (Abstract Syntax Tree) that then gets transpiled into ClickHouse SQL. 
+The majority of PostHog tools (e.g. product analytics, session replay, error tracking) have queries written in SQL and they go through the exact same transpilation process. But before we can do this transpilation, we need to use a parser to turn the SQL into an AST (Abstract Syntax Tree) that then gets transpiled into the warehouse's raw SQL. 
 
 The parser is the first thing that touches a query, meaning it operates on untrusted input. Everything downstream, like access controls and optimizations, operate on the tree it produces.
 

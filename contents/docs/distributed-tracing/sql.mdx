@@ -6,36 +6,36 @@ showTitle: true
 
 Query `posthog.trace_spans` with [SQL](/docs/sql) when you need custom percentiles, attribute breakdowns, or exports beyond the viewer controls. Run queries in the [SQL editor](https://app.posthog.com/sql), the **SQL** tab inside [Tracing](https://app.posthog.com/tracing) on US Cloud, or the [Query API](/docs/api/queries) using standard [SQL expressions and ClickHouse functions](/docs/sql/clickhouse-functions).
 
-Always include the `posthog.` namespace (`FROM posthog.trace_spans`). Querying `trace_spans` without the prefix fails with ``Unknown table `trace_spans` ``.
+Always include `FROM posthog.trace_spans`. Querying `trace_spans` without the `posthog.` namespace fails with an unknown table error.
 
 ## Table schema
 
 Each row in `posthog.trace_spans` represents one OpenTelemetry span:
 
-| Column | Type or encoding | Notes |
+| Column | Type | Notes |
 | --- | --- | --- |
 | `uuid` | String | Unique row identifier |
 | `team_id` | Integer | Project identifier |
-| `trace_id` | Base64-encoded 16-byte ID | Decode to hex with `lower(hex(tryBase64Decode(trace_id)))` |
-| `span_id` | Base64-encoded 8-byte ID | Decode to hex with `lower(hex(tryBase64Decode(span_id)))` |
-| `parent_span_id` | Base64-encoded 8-byte ID | Empty or `AAAAAAAAAAA=` (8 zero bytes) on root spans. Filter root spans with `is_root_span` |
-| `is_root_span` | Boolean | `true` when the span has no parent |
+| `trace_id` | Base64 16-byte ID | Decode to hex with `lower(hex(tryBase64Decode(trace_id)))` |
+| `span_id` | Base64 8-byte ID | Decode to hex with `lower(hex(tryBase64Decode(span_id)))` |
+| `parent_span_id` | Base64 8-byte ID | Empty or `AAAAAAAAAAA=` (8 zero bytes) on root spans. Filter root spans with `is_root_span` |
+| `is_root_span` | Boolean | true when the span has no parent |
 | `name` | String | Operation name |
-| `kind` | Integer (`0` to `5`) | `0` Unspecified, `1` Internal, `2` Server, `3` Client, `4` Producer, `5` Consumer |
+| `kind` | Integer | 0 Unspecified, 1 Internal, 2 Server, 3 Client, 4 Producer, 5 Consumer |
 | `service_name` | String | OpenTelemetry `service.name` |
-| `status_code` | Integer (`0`, `1`, `2`) | `0` Unset, `1` OK, `2` Error |
+| `status_code` | Integer | 0 Unset, 1 OK, 2 Error |
 | `timestamp` | DateTime | Span start time |
 | `end_time` | DateTime | Span end time |
 | `observed_timestamp` | DateTime | Collector ingestion timestamp |
 | `time_bucket` | DateTime | Start of the 4-hour UTC interval that holds the span. Part of the sort key |
-| `duration_nano` | Integer (nanoseconds) | Divide by `1000000` for milliseconds |
-| `attributes` | Map (`String -> String`) | Span-level OpenTelemetry attributes |
-| `resource_attributes` | Map (`String -> String`) | Resource-level attributes such as `deployment.environment.name` |
+| `duration_nano` | Integer (nanoseconds) | Divide by 1,000,000 for milliseconds |
+| `attributes` | Map(String, String) | Span-level OpenTelemetry attributes |
+| `resource_attributes` | Map(String, String) | Resource-level attributes such as `deployment.environment.name` |
 | `resource_fingerprint` | Integer | Hash of `resource_attributes` |
 | `instrumentation_scope` | String | Emitting instrumentation library or module |
-| `events` | Array (`String`) | JSON strings with `time_unix_nano`, `name`, and `attributes` |
+| `events` | Array(String) | JSON strings with `time_unix_nano`, name, and attributes |
 | `dropped_events_count` | Integer | Span events dropped by the SDK before export |
-| `links` | Array (`String`) | JSON strings with `trace_id`, `span_id`, and `attributes` |
+| `links` | Array(String) | JSON strings with `trace_id`, `span_id`, and attributes |
 | `dropped_links_count` | Integer | Span links dropped by the SDK before export |
 
 ## Example queries
@@ -98,12 +98,16 @@ WHERE trace_id = base64Encode(unhex('<trace_id_hex>'))
 ORDER BY timestamp ASC
 ```
 
-> **Strip dashes before calling `unhex()`.** Pass a lowercase 32-character hex string with no dashes to `base64Encode(unhex('...'))`. A dashed UUID decodes to 18 bytes rather than 16 and matches zero rows.
+<CalloutBox icon="IconWarning" title="Strip dashes before calling unhex()" type="caution">
+
+Pass a lowercase 32-character hex string with no dashes to `base64Encode(unhex('...'))`. A dashed UUID decodes to 18 bytes rather than 16 and matches zero rows.
+
+</CalloutBox>
 
 ## Cluster and retention limits
 
-- **Separate ClickHouse cluster.** `posthog.trace_spans` sits on the Logs cluster, separate from `events`. Joining `posthog.trace_spans` with `events` fails with `Cannot query tables from different clusters`, so run two queries for Product Analytics or [AI Observability](/docs/distributed-tracing/link-ai-observability#query-both-products-together).
-- **Retention and partition pruning.** Spans expire after `14` days by default (configurable under **Settings > Environment > Tracing** on US Cloud). Always filter on `timestamp` (and `service_name` before scanning `attributes`) so wide ranges don't time out.
+- **Separate ClickHouse cluster.** `posthog.trace_spans` sits on the Logs cluster, separate from `events`. Joining them fails across clusters, so run two queries for Product Analytics or [AI Observability](/docs/distributed-tracing/link-ai-observability#query-both-products-together).
+- **Retention and partition pruning.** Spans expire after 14 days by default. On US Cloud, you can update retention for new spans once every 24 hours under **Settings > Environment > Tracing**. Always filter on `timestamp` (and `service_name` before scanning `attributes`) so wide ranges don't time out.
 
 ## Related
 

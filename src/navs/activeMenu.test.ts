@@ -106,6 +106,7 @@ describe('the real docs nav', () => {
         assert.equal(sectionFor('/docs/model-context-protocol'), 'Self-driving')
         assert.equal(sectionFor('/docs/model-context-protocol/tools'), 'Self-driving')
         assert.equal(sectionFor('/docs/cli'), 'Self-driving')
+        assert.equal(sectionFor('/docs/cli/migrating'), 'Self-driving')
         assert.equal(sectionFor('/docs/self-driving/web'), 'Self-driving')
     })
 
@@ -140,7 +141,7 @@ describe('the real docs nav', () => {
         }
     })
 
-    test('every Distributed tracing MDX page resolves to the Distributed tracing sidebar without duplicate non-Overview parent URLs', () => {
+    test('every Distributed tracing MDX page resolves to the Distributed tracing sidebar', () => {
         const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
         const tracingRoot = path.join(repoRoot, 'contents/docs/distributed-tracing')
 
@@ -159,7 +160,7 @@ describe('the real docs nav', () => {
         }
 
         const files = walkMdx(tracingRoot)
-        assert.ok(files.length >= 18, `expected Distributed tracing MDX pages, got ${files.length}`)
+        assert.ok(files.length >= 17, `expected Distributed tracing MDX pages, got ${files.length}`)
 
         for (const file of files) {
             const rel = path
@@ -170,19 +171,19 @@ describe('the real docs nav', () => {
             assert.equal(sectionFor(url), 'Distributed tracing', `${url} is missing from the Distributed tracing sidebar`)
         }
 
+        const urls = collectURLs(docsSections)
+        assert.equal(urls.has('/docs/distributed-tracing/surfaces/web-app'), false)
+
         const tracingSection = docsSections.find((s) => s.name === 'Distributed tracing')
         assert.ok(tracingSection?.children)
-        for (const item of tracingSection.children) {
-            if (item.url && item.children?.length) {
-                const first = item.children[0]
-                if (first.url === item.url) {
-                    assert.equal(
-                        first.name,
-                        'Overview',
-                        `Distributed tracing "${item.name}" shares ${item.url} with non-Overview child "${first.name}"`
-                    )
-                }
-            }
-        }
+
+        const installItem = tracingSection.children.find((item) => item.name === 'Install tracing')
+        assert.equal(installItem?.url, '/docs/distributed-tracing/installation')
+        assert.equal(installItem?.children?.[0]?.name, 'Overview')
+
+        const webAppItem = tracingSection.children.find((item) => item.name === 'PostHog Web')
+        assert.equal(webAppItem?.url, '/docs/distributed-tracing/search')
+        assert.equal(webAppItem?.children?.[0]?.name, 'Search and filter traces')
+        assert.equal(webAppItem?.children?.[0]?.url, '/docs/distributed-tracing/search')
     })
 })

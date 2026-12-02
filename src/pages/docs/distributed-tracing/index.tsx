@@ -17,7 +17,7 @@ export const Content = () => {
                         PostHog Distributed Tracing works with the OpenTelemetry Protocol (OTLP). Use standard
                         OpenTelemetry libraries to send spans to PostHog using your project token. On Node.js and
                         Python, the PostHog SDK can also create and export spans itself, with no OpenTelemetry
-                        dependency – see the <Link to="/docs/distributed-tracing/installation/nodejs">Node.js</Link> and{' '}
+                        dependency. See the <Link to="/docs/distributed-tracing/installation/nodejs">Node.js</Link> and{' '}
                         <Link to="/docs/distributed-tracing/installation/python">Python</Link> guides.
                     </p>
                 </div>
@@ -62,7 +62,7 @@ export const Content = () => {
                 <ul className="m-0 mb-3 p-0 flex flex-col gap-4 md:grid grid-cols-1 @md:grid-cols-2">
                     <ResourceItem
                         type="Getting started"
-                        title="Why you need tracing"
+                        title="Why distributed tracing"
                         description="What a trace is, what it shows you that nothing else does, and when it saves you"
                         url="/docs/distributed-tracing/basics"
                     />

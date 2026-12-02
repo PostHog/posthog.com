@@ -46,7 +46,7 @@ For language-specific setup, follow one of our installation guides:
 
 PostHog ingests spans using OpenTelemetry's standard model: a trace is a tree of spans, each with a `trace_id`, `span_id`, and `parent_span_id`, plus timing, a service name, and attributes.
 
-Wrap the operations you care about – incoming requests, outgoing calls, database queries – in spans, and enrich them with attributes for business context.
+Wrap the operations you care about (incoming requests, outgoing calls, database queries) in spans, and enrich them with attributes for business context.
 
 ```python
 from opentelemetry import trace
@@ -83,7 +83,7 @@ Once spans are flowing into PostHog, you can:
     icon="IconLogomark"
 >
 
-Distributed tracing uses the same OpenTelemetry-based ingestion as [Logs](/docs/logs), so a single OTel setup covers both. Your traces also live in the same PostHog project as [Session Replay](/docs/session-replay), [Error Tracking](/docs/error-tracking), and [Product Analytics](/docs/product-analytics) – one platform instead of another observability vendor to run.
+Distributed tracing uses the same OpenTelemetry-based ingestion as [Logs](/docs/logs), so a single OTel setup covers both. Your traces also live in the same PostHog project as [Session Replay](/docs/session-replay), [Error Tracking](/docs/error-tracking), and [Product Analytics](/docs/product-analytics), giving you one platform instead of another observability vendor to run.
 
 </QuestLogItem>
 

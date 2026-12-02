@@ -10,12 +10,24 @@ Attach PostHog identity and OpenTelemetry trace context to your telemetry so tra
 
 PostHog resolves person and session identity from span and resource attributes. The PostHog Node.js and Python SDKs (with request context) and the PostHog OpenTelemetry context processor emit `posthogDistinctId` and `sessionId` automatically.
 
-When those keys aren't set, PostHog checks these built-in fallback keys (including dot-prefixed keys such as `app.distinct_id` or `app.session_id`):
+| Identity | Default attribute key |
+| --- | --- |
+| **Person** | `posthogDistinctId` |
+| **Session** | `sessionId` |
 
-| Identity | Default key | Built-in fallback keys |
-| --- | --- | --- |
-| **Person (`distinct_id`)** | `posthogDistinctId` | `distinct.id`, `distinct_id`, `distinctId`, `distinctID`, `posthogDistinctID`, `posthog_distinct_id`, `posthog.distinct.id`, `posthog.distinct_id` |
-| **Session (`session_id`)** | `sessionId` | `session.id`, `session_id`, `sessionID`, `$session_id`, `posthogSessionId`, `posthogSessionID`, `posthog_session_id`, `posthog.session.id`, `posthog.session_id` |
+When the default key isn't present, PostHog checks built-in fallback keys, including dot-prefixed variants like `app.distinct_id`:
+
+<HiddenSection headingType="h4" title="Built-in fallback attribute keys" endWithDivider={false}>
+
+```text
+Person (distinct_id):
+distinct.id, distinct_id, distinctId, distinctID, posthogDistinctID, posthog_distinct_id, posthog.distinct.id, posthog.distinct_id
+
+Session (session_id):
+session.id, session_id, sessionID, $session_id, posthogSessionId, posthogSessionID, posthog_session_id, posthog.session.id, posthog.session_id
+```
+
+</HiddenSection>
 
 If your browser app uses `posthog-js`, enable [`tracing_headers`](/docs/libraries/js/config#tracing-headers) for your backend hostname so browser requests forward `X-POSTHOG-DISTINCT-ID` and `X-POSTHOG-SESSION-ID` to your server middleware.
 
@@ -25,7 +37,7 @@ Map custom ID keys like `app.user_id` or `enduser.id` in [**Settings > Environme
 
 ### Header chips on large or batch traces
 
-The drawer header shows person and session chips only after all pages load and every span with an identity agrees on one value. Scroll the waterfall or click **Load more spans** to fetch `2,000` spans per page.
+The drawer header shows person and session chips only after all pages load and every span with an identity agrees on one value. Scroll the waterfall or click **Load more spans** to fetch 2,000 spans per page.
 
 If a batch job mixes multiple users in one trace, the header hides the chip and each span keeps its ID in **Attributes**.
 
@@ -35,15 +47,15 @@ Inject the active OpenTelemetry `trace_id` and `span_id` into [Logs](/docs/logs)
 
 ## Error Tracking
 
-[Error Tracking](/docs/error-tracking) matches `$exception` events to traces and spans through three event properties:
+[Error Tracking](/docs/error-tracking) matches exception events to traces and spans through three properties on `$exception`:
 
-| Scope | Required `$exception` properties | Lookup window |
+| Scope | Required properties | Lookup window |
 | --- | --- | --- |
-| **This span** | Both `$trace_id` (32-char hex) and `$span_id` (16-char hex) | Within 1 hour before or after the trace |
+| **This span** | `$trace_id` (32-char hex) and `$span_id` (16-char hex) | Within 1 hour before or after the trace |
 | **This trace** | `$trace_id` (32-char hex) | Within 1 hour before or after the trace |
 | **This session** | `$session_id` matching the trace's resolved session ID | Within 6 hours before or after the trace |
 
-Set dollar-prefixed `$trace_id` and `$span_id` from your active span context on backend exceptions rather than plain `trace_id` or `span_id`. For browser exceptions, rely on `$session_id` when the trace resolves a session ID.
+Set dollar-prefixed `$trace_id` and `$span_id` from your active span context on backend exceptions rather than plain trace ID fields. For browser exceptions, rely on `$session_id` when the trace resolves a session ID.
 
 ## Related
 

@@ -4,7 +4,7 @@ sidebar: Handbook
 showTitle: true
 ---
 
-> Have something you want to announce? Let the Developer Marketing team know in `#team-marketing`! If it's an iterative update, you can also demo it in the all-hands, or post in `#tell-posthog-anything`. 
+> Have something you want to announce? Let the <SmallTeam slug="developer-marketing">Developer Marketing team</SmallTeam> know in `#team-marketing`! If it's an iterative update, you can also demo it in the all-hands, or post in `#tell-posthog-anything`. 
 
 Product marketers take responsibility for coordinating and publicizing news about PostHog, including product launches. We also help with [incident](/handbook/engineering/operations/incidents) and [maintenance announcements](/handbook/marketing/product-announcements#announcing-scheduled-maintenance), if needed. 
 
@@ -68,7 +68,7 @@ Here are some activities your Tier 1 launch could include:
 - Competitive comparison (can be added to the product page)
 - A case study
 - Blog announcement
-- Social media brief for Liam 
+- [Social media brief](/handbook/content/social-media#getting-your-launch-promoted-on-social) for Liam
 - Demo video
 - [Email announcement](/handbook/marketing/email-comms) (or multiple, if you want to segment users and personalize your message)
 - Custom designs for blog covers, social posts, etc. 
@@ -77,7 +77,7 @@ Here are some activities your Tier 1 launch could include:
 #### Some other things we've done for launches 
 
 - Having a messaging doc is very useful for bigger launches because it can be used by different content-producing teams, and it brings alignment on how we want to communicate the product.
-- Initiate communication with the billing team so you're on top of billing changes and schedule your announcements accordingly.
+- Initiate communication with the <SmallTeam slug="billing">billing team</SmallTeam> so you're on top of billing changes and schedule your announcements accordingly.
 - Meet with the related PM regularly to stay informed about changes and get their input on what you're writing. Read more about [how PMs and PMMs collaborate](/blog/pm-pmm-collaboration).
 - Create a separate Slack channel and communicate all updates there. Add all relevant stakeholders and make sure it's active. Post a weekly/bi-weekly update of the progress.
 - Create a canvas in your Slack channel where you'll be dropping all relevant links to things published, your launch plan, Figma files, etc. This makes it easier for engineers, PMs, and other stakeholders to find what you've been working on. 
@@ -165,7 +165,7 @@ When informing users about maintenance, it is important to answer all of the fol
 - What will the impact be? Will insights, etc., still function?
 - Why is the maintenance being done, and what benefit will there be for users?
 
-We typically notify users of upcoming maintenance by email, so the Developer Marketing team will need a way to [target the correct users](/handbook/marketing/email-comms#targeting-emails) before they can update them. For smaller maintenance updates which will not cause any user updates, engineering teams can also update our status page.
+We typically notify users of upcoming maintenance by email, so the <SmallTeam slug="developer-marketing">Developer Marketing team</SmallTeam> will need a way to [target the correct users](/handbook/marketing/email-comms#targeting-emails) before they can update them. For smaller maintenance updates which will not cause any user updates, engineering teams can also update our status page.
 
 ## Incident communications
 

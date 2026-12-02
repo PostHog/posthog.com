@@ -105,5 +105,5 @@ The Comms Lead is typically not responsible for:
 
 - **Updating the Status Page.** This should fall to the Incident Lead. 
 - **Updating VIP customers.** This usually is best handled by the Sales team. 
-- **Providing technical support to users.** They can leave that to the Support team. 
+- **Providing technical support to users.** They can leave that to the <SmallTeam slug="support">Support team</SmallTeam>. 
 - **Making technical decisions about the incident.** The Incident Lead will handle this. 

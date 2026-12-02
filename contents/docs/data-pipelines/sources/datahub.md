@@ -9,11 +9,11 @@ availability:
 sourceId: Datahub
 ---
 
-import SourceSetupIntro from "../_snippets/source-setup-intro.mdx"
-import SyncModes from "../_snippets/sync-modes.mdx"
-import TroubleshootingLink from "../_snippets/dw-troubleshooting-link.mdx"
+import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
+import SyncModes from "../\_snippets/sync-modes.mdx"
+import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The DataHub connector syncs your metadata catalog – datasets, dashboards, charts, pipelines, owners, domains, glossary, and tags – into the PostHog Data warehouse, so you can build governance reports and lineage-coverage analytics alongside your product data. Lineage edges ride along on the entities themselves: datasets carry their upstream lineage and data jobs carry their input/output edges.
+The DataHub connector syncs your metadata catalog – datasets, dashboards, charts, pipelines, owners, domains, glossary, tags, incidents, queries, ML metadata (models, model groups, features, feature tables, primary keys, and model deployments), and data platform instances – into the PostHog Data warehouse, so you can build governance reports and lineage-coverage analytics alongside your product data. Lineage edges ride along on the entities themselves: datasets carry their upstream lineage and data jobs carry their input/output edges.
 
 ## Prerequisites
 
@@ -46,5 +46,6 @@ All DataHub tables are full refresh only: the entity list API has no reliable "u
 
 - If you see an authentication error, your access token is invalid or has expired, or your instance doesn't have Metadata Service Authentication enabled. Enable it, generate a new token, then reconnect.
 - If you see a permissions error, the token's owner is missing the view privilege for that entity type. Check their DataHub policies, then reconnect.
+- If a sync fails because a single DataHub entity is larger than PostHog can read in one response, that entity exceeds the 64 MiB response limit. This is most likely in the `queries` table, since each row holds a full SQL statement. Turn that table off, or remove the oversized entity in DataHub, then sync again.
 
 <TroubleshootingLink />

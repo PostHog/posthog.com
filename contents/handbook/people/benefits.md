@@ -30,7 +30,7 @@ We also encourage people and teams to meet up in person _in addition_ to the off
 
 ## Free merch
 
-People like our merch. If you want more, <PrivateLink url="https://github.com/PostHog/runbooks/blob/main/docs/merch.md"> here's how to get it! </PrivateLink> 
+People like our merch. If you want more, <PrivateLink url="https://wiki.posthog.com/reference/merch"> here's how to get it! </PrivateLink> 
 
 As always, we expect you to use this with restraint and with your own good judgement. The merch store should not become your sole source of clothing for your wardrobe, nor where you go any time a friend has a birthday. But sure, go ahead and buy your mom (or yourself) a hat or a hoodie!
 
@@ -98,5 +98,5 @@ In countries where you are employed under Deel's EOR service, we make pension co
 #### Private health insurance
 
 We offer private health insurance in countries where it is considered market to do so.
-For Ireland, Spain, Netherlands, Portugal & Canada the health insurer varies depending on market and offering via the Deel platform and can be subject to change. Please login to Deel to find the policy relevant to your market or reach out to the Ops team if you have any questions. 
+For Ireland, Spain, Netherlands, Portugal & Canada the health insurer varies depending on market and offering via the Deel platform and can be subject to change. Please login to Deel to find the policy relevant to your market or reach out to the <SmallTeam slug="people">Ops team</SmallTeam> if you have any questions. 
 
