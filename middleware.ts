@@ -36,6 +36,29 @@ export const config = {
         '/mcp.md',
         '/scale',
         '/slack',
+        // Pricing and product pages, and the agent files that state free tiers. See PRICING_PATHS.
+        '/pricing',
+        '/pricing.md',
+        '/llms.txt',
+        '/llms-full.txt',
+        '/ai',
+        '/ai-observability',
+        '/desktop',
+        '/endpoints',
+        '/error-tracking',
+        '/experiments',
+        '/feature-flags',
+        '/heatmaps',
+        '/logs',
+        '/product-analytics',
+        '/replay-vision',
+        '/self-driving',
+        '/session-replay',
+        '/support',
+        '/surveys',
+        '/tracing',
+        '/web-analytics',
+        '/workflows',
     ],
 }
 
@@ -61,8 +84,35 @@ const LOG_TYPE = 'docs_request'
 // Set by the middleware on its own fetch of a page's `.md` sibling, which passes through the
 // middleware again and would otherwise be logged as a second request.
 const SUBREQUEST_HEADER = 'x-posthog-middleware-subrequest'
-// The matcher covers more prefixes; only /docs requests are logged.
+// The matcher covers more prefixes; only /docs requests and PRICING_PATHS are logged.
 const LOGGED_PATHS = /^\/docs(\/|$)/
+// Logged so that agent fetches of prices and free tiers can be counted. The product paths are the product pages that
+// `generateProductPagesMarkdown` in gatsby/rawMarkdownUtils.ts writes a `.md` sibling for. A page missing here gets
+// no Markdown for agents and no log line, so add new product pages to this list and to the matcher.
+export const PRICING_PATHS = new Set([
+    '/pricing',
+    '/pricing.md',
+    '/llms.txt',
+    '/llms-full.txt',
+    '/ai',
+    '/ai-observability',
+    '/desktop',
+    '/endpoints',
+    '/error-tracking',
+    '/experiments',
+    '/feature-flags',
+    '/heatmaps',
+    '/logs',
+    '/product-analytics',
+    '/replay-vision',
+    '/self-driving',
+    '/session-replay',
+    '/support',
+    '/surveys',
+    '/tracing',
+    '/web-analytics',
+    '/workflows',
+])
 // Logs are widely readable, so values are logged only for headers and query parameters known to carry
 // no credentials, IP or personal data. Every other one is logged by name only. `from` stays out because
 // it carries an email address.
@@ -185,7 +235,9 @@ async function negotiate(request: Request): Promise<NegotiationResult> {
 
     const url = new URL(request.url)
     const pathname = url.pathname.replace(/\/$/, '')
-    if (pathname.endsWith('.md')) return { response: undefined, negotiation: 'markdown_url' }
+    // llms.txt is Markdown already, so it has no sibling to fetch either.
+    if (pathname.endsWith('.md') || pathname.endsWith('.txt'))
+        return { response: undefined, negotiation: 'markdown_url' }
     if ((!acceptsMarkdown && !isAgentFetch) || !pathname) return { response: undefined, negotiation: 'not_requested' }
     const reason = acceptsMarkdown ? 'accept' : 'agent_fetcher'
 
@@ -231,7 +283,7 @@ function logRequest(request: Request, result: NegotiationResult): void {
     if (process.env.MIDDLEWARE_LOG_ENABLED !== 'true') return
     if (request.headers.has(SUBREQUEST_HEADER)) return
     const url = new URL(request.url)
-    if (!LOGGED_PATHS.test(url.pathname)) return
+    if (!LOGGED_PATHS.test(url.pathname) && !PRICING_PATHS.has(url.pathname.replace(/\/$/, ''))) return
     const headers = splitHeaders(request.headers)
 
     console.log(

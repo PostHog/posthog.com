@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test, type TestContext } from 'node:test'
 
-import middleware, { config } from './middleware.ts'
+import middleware, { config, PRICING_PATHS } from './middleware.ts'
 import { MCP_SERVER_URL } from './src/constants/index.ts'
 
 const page = 'https://posthog.com/docs/product-analytics'
@@ -127,15 +127,18 @@ test('serves the Slack app brief when /slack is asked for as Markdown', async (t
     assert.equal(String(fetch.mock.calls[0].arguments[0]), 'https://posthog.com/slack.md')
 })
 
-test('serves the FAQ as Markdown to agents that fetch /faq for a user', async (t) => {
-    const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('# FAQ'))
+test('serves the FAQ, pricing, and product pages as Markdown to agents that fetch them for a user', async (t) => {
+    const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('# Page'))
 
-    assert.ok(config.matcher.includes('/faq'))
-    const response = await middleware(
-        new Request('https://posthog.com/faq', { headers: { 'user-agent': 'ChatGPT-User/1.0' } })
-    )
-    assert.equal(await response?.text(), '# FAQ')
-    assert.equal(String(fetch.mock.calls[0].arguments[0]), 'https://posthog.com/faq.md')
+    for (const path of PRICING_PATHS) assert.ok(config.matcher.includes(path), path)
+    for (const path of ['/faq', '/pricing', '/feature-flags']) {
+        assert.ok(config.matcher.includes(path), path)
+        const response = await middleware(
+            new Request(`https://posthog.com${path}`, { headers: { 'user-agent': 'ChatGPT-User/1.0' } })
+        )
+        assert.equal(await response?.text(), '# Page', path)
+        assert.equal(String(fetch.mock.calls.at(-1)?.arguments[0]), `https://posthog.com${path}.md`)
+    }
 })
 
 const mcpClientHeaders = { accept: 'application/json, text/event-stream', 'content-type': 'application/json' }
@@ -295,6 +298,7 @@ test('logs why no Markdown was served, and requests for a Markdown URL', async (
     await middleware(new Request(page, { headers: { 'user-agent': 'ChatGPT-User/1.0' } }))
     await middleware(new Request(page, { headers: { accept: 'text/markdown' } }))
     await middleware(new Request(`${page}.md`, { headers: { 'user-agent': 'curl/8.0' } }))
+    await middleware(new Request('https://posthog.com/llms.txt', { headers: { 'user-agent': 'ChatGPT-User/1.0' } }))
     await middleware(new Request(page, { method: 'POST', headers: mcpClientHeaders, body: '{}' }))
 
     assert.deepEqual(
@@ -304,13 +308,14 @@ test('logs why no Markdown was served, and requests for a Markdown URL', async (
             ['html', 'no_sibling', 'agent_fetcher'],
             ['html', 'no_sibling', 'accept'],
             ['markdown', 'markdown_url', undefined],
+            ['markdown', 'markdown_url', undefined],
             ['mcp_error', 'mcp_client', undefined],
         ]
     )
     assert.equal(typeof lines[1].markdown_fetch_ms, 'number')
 })
 
-test("logs nothing when off, outside /docs, or for the middleware's own Markdown fetch", async (t) => {
+test("logs nothing when off, outside /docs and the pricing paths, or for the middleware's own Markdown fetch", async (t) => {
     const lines = mockSiblingAndLog(t)
     await middleware(new Request(page, { headers: { 'user-agent': 'Claude-User' } }))
     assert.equal(lines.length, 0)
@@ -322,5 +327,6 @@ test("logs nothing when off, outside /docs, or for the middleware's own Markdown
     assert.equal(lines.length, 0)
 
     await middleware(new Request('https://posthog.com/docs', { headers: { 'user-agent': 'Claude-User' } }))
-    assert.equal(lines.length, 1)
+    await middleware(new Request('https://posthog.com/pricing/', { headers: { 'user-agent': 'Mozilla/5.0' } }))
+    assert.equal(lines.length, 2)
 })
