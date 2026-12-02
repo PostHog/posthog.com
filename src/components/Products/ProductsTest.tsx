@@ -63,7 +63,7 @@ const sections = [
                 </Link>{' '}
                 to configure PostHog without leaving your{' '}
                 <Tooltip trigger={<span className="border-b border-primary border-dotted">ADE</span>}>
-                    <span>AI development environment – like Claude Code, Grok Build, and more.</span>
+                    <span>AI development environment – like Claude Code, Codex, Cursor, and more.</span>
                 </Tooltip>
                 .
             </>

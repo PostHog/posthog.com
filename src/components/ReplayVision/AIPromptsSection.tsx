@@ -7,7 +7,7 @@ import type { SectionComponentProps } from 'components/Products/ReaderViewProduc
 import hedgehogNoir5Png from 'hoggies/noir-5.png'
 
 const INTRO =
-    'Ask your AI agent to author scanners, scan a session, or read what Replay Vision found – without leaving your editor. Works in any MCP client via the PostHog MCP: Grok Build, Claude Code, Codex, VS Code, and more.'
+    'Ask your AI agent to author scanners, scan a session, or read what Replay Vision found – without leaving your editor. Works in any MCP client via the PostHog MCP: Claude Code, Codex, Cursor, and more.'
 
 // Detective hedgehog surveilling a wall of monitors – sits where Session
 // Replay's "AI prompts" section floats its hog.

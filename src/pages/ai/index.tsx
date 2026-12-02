@@ -611,7 +611,7 @@ const AccessSection = (): JSX.Element => {
                         PostHog in your <Highlight>coding agent</Highlight>
                     </h3>
                     <p className="mb-3 mt-0 text-sm text-secondary">
-                        Plug PostHog into Claude Code, Grok Build, or wherever you’re building.
+                        Plug PostHog into Claude Code, Codex, Cursor, or wherever you’re building.
                     </p>
                     <IconChipRow items={agentChips} />
                     <MCPInstallCTA className="mt-4 max-w-md" showDesktopLink={false} />

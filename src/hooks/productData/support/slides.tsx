@@ -123,7 +123,7 @@ export const applications: CarouselSlide[] = [
                             {
                                 label: 'Works anywhere MCP does',
                                 description:
-                                    "Grok Build, Claude Code, PostHog Code, VS Code, or any MCP-compatible agent that has 'Code' in the title.",
+                                    "PostHog Code, Claude Code, Codex, Cursor, or any MCP-compatible agent that has 'Code' in the title.",
                             },
                         ]}
                     />

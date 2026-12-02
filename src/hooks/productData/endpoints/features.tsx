@@ -182,7 +182,7 @@ export const features = {
         title: 'MCP',
         headline: 'Manage endpoints from your editor',
         description:
-            'Create, run, version, and debug endpoints from Claude Code, Grok Build, or any MCP-compatible agent.',
+            'Create, run, version, and debug endpoints from Claude Code, Codex, Cursor, or any MCP-compatible agent.',
         icon: <IconPlug />,
         color: 'blue',
         features: [

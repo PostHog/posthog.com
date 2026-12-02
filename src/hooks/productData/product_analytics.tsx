@@ -220,7 +220,7 @@ export const productAnalytics = {
         title: 'MCP',
         headline: 'Analyze product usage from your editor',
         description:
-            'Query trends, funnels, retention, and usage metrics from Grok Build, Claude Code, VS Code, or any MCP-compatible agent.',
+            'Query trends, funnels, retention, and usage metrics from Claude Code, Codex, Cursor, or any MCP-compatible agent.',
     },
     installation: {
         title: 'Install',
