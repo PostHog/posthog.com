@@ -14,6 +14,8 @@ Ruby apps run their source code directly, so there are no source maps to upload.
 
 To link each exception to the [release](/docs/error-tracking/releases) that produced it, create the release when you deploy and give its ID to your app. The [Ruby SDK](/docs/error-tracking/installation/ruby) reads the ID from the `POSTHOG_RELEASE_ID` environment variable and sends it as `$release_id` on every event. This also applies to [Rails](/docs/error-tracking/installation/ruby-on-rails) apps, since `posthog-rails` uses the Ruby SDK.
 
+If your app knows its release name and version when it starts, you can [name the release in your code](#name-the-release-in-your-code) instead of passing the ID.
+
 <Steps>
 
 <Step title="Update the SDK" badge="required">
@@ -57,3 +59,41 @@ If you don't use GitHub Actions, see [without GitHub Actions](#without-github-ac
 ## Without GitHub Actions
 
 <ReleaseIdManual />
+
+## Name the release in your code
+
+If your app knows its release name and version when it starts, give them to the SDK instead of the release ID. For example, a Docker image with its Git commit SHA in an environment variable can use the SHA as the version. Your deploy then doesn't have to pass the release ID to your app.
+
+This needs posthog-ruby 3.42.0 or later. On Rails, it needs posthog-rails 3.28.0 or later.
+
+Create the release when you deploy, with the `PostHog/resolve-release` action or the CLI as described above. The SDK doesn't create releases. Set the release name yourself, because your app must send the same name. In the action, set the `release-name` input. With the CLI, add `--release-name`.
+
+Then give the same name and version to the client:
+
+```ruby
+posthog = PostHog::Client.new({
+  api_key: '<ph_project_token>',
+  host: '<ph_client_api_host>',
+  error_tracking: {
+    release: { name: 'my-app', version: ENV.fetch('GIT_SHA') }
+  }
+})
+```
+
+On Rails, set it in the `PostHog.init` block:
+
+```ruby
+PostHog.init do |config|
+  config.api_key = '<ph_project_token>'
+  config.host = '<ph_client_api_host>'
+  config.error_tracking = {
+    release: { name: 'my-app', version: ENV.fetch('GIT_SHA') }
+  }
+end
+```
+
+The action uses the full commit SHA as the version by default, so give the full SHA. If you created the release with a build number, add it as `build:`. To give the release ID instead, use `release: { id: release_id }`.
+
+- The SDK adds this release to exceptions only. Other events don't get it.
+- When `POSTHOG_RELEASE_ID` is also set, exceptions use the release from `error_tracking`.
+- When the name and version match no release in your project, exceptions show no release.
