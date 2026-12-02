@@ -127,9 +127,10 @@ const LearnNav = ({
     /** Label pages with their full title instead of their `shortTitle`. */
     fullTitles?: boolean
 }) => {
-    const pages = sectionPages(useBookPages(volumeId ?? ''), section)
+    const bookPages = useBookPages(volumeId ?? '')
+    const pages = sectionPages(bookPages, section)
     const posthog = usePostHog()
-    const markChapterReadOnMove = useMarkChapterReadOnMove()
+    const markChapterReadOnMove = useMarkChapterReadOnMove(bookPages)
     const readChapterSlugs = useReadChapterSlugs(volumeId ?? '')
     const volume = volumeId ? volumeById(volumeId) : undefined
     const guideBasePath = volume ? pocketGuideUrl(volume) : basePath

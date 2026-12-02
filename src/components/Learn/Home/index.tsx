@@ -8,6 +8,7 @@ import SEO from 'components/seo'
 import { SearchInput } from 'components/UI/SearchInput'
 import ShelfCover from 'components/Learn/PocketGuides/ShelfCover'
 import usePocketGuideCounts from '../../../hooks/usePocketGuideCounts'
+import usePostHog from '../../../hooks/usePostHog'
 import { PUBLISHED_POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
 import PlaygroundPreview from './PlaygroundPreview'
 import PromptLibrary from './PromptLibrary'
@@ -37,7 +38,7 @@ const SECTIONS: Record<LearnHomeSection, { title: string; description: string }>
     },
     you: {
         title: 'Your learning – Learn – PostHog',
-        description: 'Your progress in each pocket guide you started.',
+        description: 'Your pocket guide progress and forum questions you can answer.',
     },
 }
 
@@ -118,6 +119,7 @@ function Hero(): JSX.Element {
 
 function PocketGuideCollection(): JSX.Element {
     const counts = usePocketGuideCounts()
+    const posthog = usePostHog()
     const [query, setQuery] = useState('')
     const q = query.trim().toLowerCase()
     const volumes = PUBLISHED_POCKET_GUIDE_VOLUMES.filter(
@@ -125,7 +127,21 @@ function PocketGuideCollection(): JSX.Element {
     )
     return (
         <section>
-            <h2 className="m-0 text-xl font-bold">Pocket guides</h2>
+            <div className="flex items-baseline justify-between gap-4">
+                <h2 className="m-0 text-xl font-bold">Pocket guides</h2>
+                <Link
+                    to="/learn/you"
+                    className="shrink-0 whitespace-nowrap text-sm font-semibold text-primary hover:underline"
+                    onClick={() =>
+                        posthog?.capture('pocket_guide_interaction', {
+                            kind: 'your_learning_link_click',
+                            placement: 'learn_home',
+                        })
+                    }
+                >
+                    Your learning &rarr;
+                </Link>
+            </div>
             <p className="mb-0 mt-1 text-secondary">
                 PostHog use case guides, in your pocket. Spot what's happening in your product, then fix it in a click.
             </p>

@@ -1,28 +1,22 @@
 import React from 'react'
-import { graphql, useStaticQuery } from 'gatsby'
-import dayjs from 'dayjs'
-import relativeTime from 'dayjs/plugin/relativeTime'
-import { IconCheckCircle } from '@posthog/icons'
-import CloudinaryImage from 'components/CloudinaryImage'
-import Panel from 'components/Docs/Panel'
+import { Check } from 'lucide-react'
+import { feedFields, feedPopulate } from 'components/Forum/hooks'
+import PostRow from 'components/Forum/PostRow'
 import { questionsTagFilter, questionsTagForLabel } from 'components/Forum/questionTags'
 import Link from 'components/Link'
-import OSButton from 'components/OSButton'
 import { Progress } from 'components/UI/Progress'
 import type { ColorName } from 'components/UI/colors'
+import { useSyncExternalStore } from 'components/UI/utils'
+import usePocketGuideCounts from 'hooks/usePocketGuideCounts'
 import { useQuestions } from 'hooks/useQuestions'
-import { useUser, User } from 'hooks/useUser'
-import type { ForumTagData, StrapiRecord } from 'lib/strapi'
+import { useUser } from 'hooks/useUser'
 import { useApp } from '../../../context/App'
-import { POCKET_GUIDE_VOLUMES, PocketGuideVolume, pocketGuideUrl } from '../../../constants/pocketGuides'
-import { readChapterSlugs, ReadChapterSlugsByVolume } from '../../../lib/learnProgress'
-import { learnChapterSlug, useBookPages } from '../PocketGuides/bookModel'
-import { useReadChapterSlugs, useReadProgress } from '../PocketGuides/chapterProgress'
+import { PUBLISHED_POCKET_GUIDE_VOLUMES, PocketGuideVolume, pocketGuideUrl } from '../../../constants/pocketGuides'
+import { type BookPageEntry, learnChapterPath, useBookPages } from '../PocketGuides/bookModel'
+import Cover from '../PocketGuides/Cover'
+import { unreadChapters, useReadChapterSlugs } from '../PocketGuides/chapterProgress'
 
-dayjs.extend(relativeTime)
-
-const HELP_QUESTION_LIMIT = 5
-const THANKS_LIMIT = 5
+const HELP_QUESTION_LIMIT = 3
 
 const PROGRESS_COLOR_BY_TOKEN: Record<PocketGuideVolume['token'], ColorName> = {
     blue: 'blue',
@@ -33,77 +27,120 @@ const PROGRESS_COLOR_BY_TOKEN: Record<PocketGuideVolume['token'], ColorName> = {
     red: 'coral',
 }
 
-const EmptyLine = ({ children }: { children: React.ReactNode }): JSX.Element => (
-    <p className="m-0 rounded border border-dashed border-primary p-4 text-sm text-secondary">{children}</p>
-)
+type GuideProgress = {
+    volume: PocketGuideVolume
+    chapterCount: number
+    readChapterCount: number
+    nextChapter?: BookPageEntry
+}
 
-function volumesWithSavedProgress(progress: ReadChapterSlugsByVolume): PocketGuideVolume[] {
-    return POCKET_GUIDE_VOLUMES.filter(
-        (volume) => !volume.comingSoon && readChapterSlugs(progress, volume.id).length > 0
+function LearnGroup({ title, children }: { title: string; children: React.ReactNode }): JSX.Element {
+    return (
+        <div className="mt-8">
+            <h3 className="m-0 text-lg font-bold">{title}</h3>
+            {children}
+        </div>
     )
 }
 
-function GuideProgressRow({ volume }: { volume: PocketGuideVolume }): JSX.Element | null {
-    const chapters = useBookPages(volume.id).filter((page) => page.page)
-    const readSlugs = useReadChapterSlugs(volume.id)
-    const readChapterCount = chapters.filter((chapter) => readSlugs.has(learnChapterSlug(chapter))).length
-    if (readChapterCount === 0) return null
+function nextChapterPath({ volume, nextChapter }: GuideProgress): string {
+    return nextChapter ? learnChapterPath(pocketGuideUrl(volume), nextChapter) : pocketGuideUrl(volume)
+}
+
+// useBookPages reads one volume per call, so each volume gets its own component instead of a hook in a loop.
+function WithGuideProgress({
+    volumes,
+    guidesSoFar = [],
+    children,
+}: {
+    volumes: PocketGuideVolume[]
+    guidesSoFar?: GuideProgress[]
+    children: (guides: GuideProgress[]) => JSX.Element
+}): JSX.Element {
+    const [volume, ...laterVolumes] = volumes
+    const bookPages = useBookPages(volume?.id ?? '')
+    const readSlugs = useReadChapterSlugs(volume?.id ?? '')
+    if (!volume) return children(guidesSoFar)
+    const chapterCount = bookPages.filter((page) => page.page).length
+    const unreadGuideChapters = unreadChapters(bookPages, readSlugs)
+    const guide = {
+        volume,
+        chapterCount,
+        readChapterCount: chapterCount - unreadGuideChapters.length,
+        nextChapter: unreadGuideChapters[0],
+    }
     return (
-        <li className="py-2">
-            <Link
-                to={pocketGuideUrl(volume)}
-                state={{ newWindow: true }}
-                className="block text-[15px] font-bold !text-primary"
-            >
-                {volume.title}
-            </Link>
+        <WithGuideProgress volumes={laterVolumes} guidesSoFar={[...guidesSoFar, guide]}>
+            {children}
+        </WithGuideProgress>
+    )
+}
+
+function InProgressGuide({ guide, count }: { guide: GuideProgress; count: number }): JSX.Element {
+    return (
+        <li>
+            <Cover placement="your_learning" volume={guide.volume} count={count} to={nextChapterPath(guide)} />
             <Progress.Root
-                value={readChapterCount}
-                max={chapters.length}
-                color={PROGRESS_COLOR_BY_TOKEN[volume.token]}
-                className="mt-1.5"
-                aria-label={`${volume.title} chapters read`}
+                value={guide.readChapterCount}
+                max={guide.chapterCount}
+                color={PROGRESS_COLOR_BY_TOKEN[guide.volume.token]}
+                className="mt-3"
+                aria-label={`${guide.volume.title} chapters read`}
             >
                 <Progress.Track>
                     <Progress.Indicator />
                 </Progress.Track>
             </Progress.Root>
-            <p className="m-0 mt-1 text-sm text-secondary tabular-nums">
-                {readChapterCount} of {chapters.length} chapters
-            </p>
+            <span className="mt-1 block text-sm text-secondary tabular-nums">
+                {guide.readChapterCount} of {guide.chapterCount} chapters
+            </span>
         </li>
     )
 }
 
-function GuideProgress({ volumes, isSignedIn }: { volumes: PocketGuideVolume[]; isSignedIn: boolean }): JSX.Element {
+function InProgressGuides({ guides }: { guides: GuideProgress[] }): JSX.Element {
+    const counts = usePocketGuideCounts()
     return (
-        <Panel
-            eyebrow="Your guides"
-            description={
-                isSignedIn
-                    ? 'Chapters you read in each guide you started.'
-                    : 'Saved in this browser. Sign in to keep it on every device.'
-            }
-        >
-            <ul className="peer m-0 list-none p-0">
-                {volumes.map((volume) => (
-                    <GuideProgressRow key={volume.id} volume={volume} />
+        <ul className="m-0 mt-6 grid list-none grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-6 p-0">
+            {guides.map((guide) => (
+                <InProgressGuide key={guide.volume.id} guide={guide} count={counts[guide.volume.id] ?? 0} />
+            ))}
+        </ul>
+    )
+}
+
+function FinishedGuides({ guides }: { guides: GuideProgress[] }): JSX.Element {
+    const counts = usePocketGuideCounts()
+    return (
+        <LearnGroup title="Finished">
+            <ul className="m-0 mt-3 grid list-none grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-4 p-0">
+                {guides.map((guide) => (
+                    <li key={guide.volume.id}>
+                        <Cover
+                            placement="your_learning"
+                            volume={guide.volume}
+                            count={counts[guide.volume.id] ?? 0}
+                            to={pocketGuideUrl(guide.volume)}
+                        />
+                        <span className="mt-2 flex items-center gap-1 text-xs text-secondary tabular-nums">
+                            {guide.chapterCount} chapters
+                            <Check className="size-3.5 text-green" strokeWidth={2.5} aria-hidden="true" />
+                        </span>
+                    </li>
                 ))}
             </ul>
-            <div className="hidden peer-empty:block">
-                <EmptyLine>
-                    You have not started a guide yet.{' '}
-                    <Link to="/learn" className="font-bold">
-                        Browse pocket guides
-                    </Link>
-                </EmptyLine>
-            </div>
-            <div className="mt-3 peer-empty:hidden">
-                <Link to="/learn" className="text-sm font-semibold !text-primary hover:underline">
-                    All pocket guides &rarr;
-                </Link>
-            </div>
-        </Panel>
+        </LearnGroup>
+    )
+}
+
+function NoGuidesLine(): JSX.Element {
+    return (
+        <p className="m-0 mt-6 text-secondary">
+            You haven't started a guide yet.{' '}
+            <Link to="/learn" className="font-semibold text-red dark:text-yellow">
+                Browse pocket guides
+            </Link>
+        </p>
     )
 }
 
@@ -121,23 +158,18 @@ function volumesWithForumTags(volumes: PocketGuideVolume[]): VolumeWithForumTag[
     })
 }
 
-function replyCountLabel(replyCount: number): string {
-    if (replyCount === 0) return 'no reply yet'
-    return `${replyCount} ${replyCount === 1 ? 'reply' : 'replies'}`
-}
-
 function OpenQuestionList({
     profileId,
     taggedVolumes,
 }: {
     profileId: number
     taggedVolumes: VolumeWithForumTag[]
-}): JSX.Element {
-    const { questions, isLoading } = useQuestions({
+}): JSX.Element | null {
+    const { questions } = useQuestions({
         limit: HELP_QUESTION_LIMIT,
         sort: ['createdAt:desc'],
-        fields: ['subject', 'permalink', 'numReplies', 'createdAt'],
-        populate: { profile: { fields: ['firstName'] }, forumTags: { fields: ['slug'] } },
+        fields: feedFields,
+        populate: feedPopulate,
         filters: {
             profile: { id: { $ne: profileId } },
             subject: { $ne: '' },
@@ -151,42 +183,28 @@ function OpenQuestionList({
         (first, second) =>
             Number((first.attributes.numReplies ?? 0) > 0) - Number((second.attributes.numReplies ?? 0) > 0)
     )
-    const productTitle = (forumTags: StrapiRecord<ForumTagData>[] = []) =>
-        taggedVolumes.find(({ forumTag }) => forumTags.some((tag) => tag.attributes.slug === forumTag))?.volume.title
+    const startedGuideTagSlugs = taggedVolumes.map(({ forumTag }) => forumTag)
+    const startedGuideTagIds = unansweredFirst
+        .flatMap((post) => post.attributes.forumTags?.data ?? [])
+        .filter((tag) => startedGuideTagSlugs.includes(tag.attributes.slug))
+        .map((tag) => tag.id)
 
-    if (!isLoading && unansweredFirst.length === 0) return <EmptyLine>No open questions right now.</EmptyLine>
+    if (unansweredFirst.length === 0) return null
 
     return (
-        <ul className="m-0 list-none p-0">
-            {unansweredFirst.map(({ id, attributes }) => {
-                const threadUrl = `/forum/p/${attributes.permalink}`
-                return (
-                    <li
-                        key={id}
-                        className="flex items-center gap-3 border-t border-primary py-3 first:border-t-0 first:pt-0"
-                    >
-                        <div className="min-w-0 flex-1">
-                            <Link to={threadUrl} className="block truncate text-[15px] font-bold !text-primary">
-                                {attributes.subject}
-                            </Link>
-                            <p className="m-0 truncate text-sm text-secondary">
-                                {[
-                                    attributes.profile?.data?.attributes?.firstName,
-                                    productTitle(attributes.forumTags?.data),
-                                    dayjs(attributes.createdAt).fromNow(),
-                                    replyCountLabel(attributes.numReplies ?? 0),
-                                ]
-                                    .filter(Boolean)
-                                    .join(' · ')}
-                            </p>
-                        </div>
-                        <OSButton asLink to={threadUrl} variant="secondary" size="sm" className="shrink-0">
-                            Answer
-                        </OSButton>
-                    </li>
-                )
-            })}
-        </ul>
+        <LearnGroup title="Questions you can help with">
+            <ul className="m-0 mt-3 list-none overflow-hidden rounded-md border border-primary bg-primary p-0 leading-normal [&>li:last-child]:border-b-0">
+                {unansweredFirst.map((post) => (
+                    <PostRow
+                        key={post.id}
+                        post={post}
+                        showTopic={false}
+                        showPin={false}
+                        filterTagIds={startedGuideTagIds}
+                    />
+                ))}
+            </ul>
+        </LearnGroup>
     )
 }
 
@@ -196,227 +214,79 @@ function QuestionsToHelp({
 }: {
     profileId: number
     startedVolumes: PocketGuideVolume[]
-}): JSX.Element {
+}): JSX.Element | null {
     const taggedVolumes = volumesWithForumTags(startedVolumes)
-    return (
-        <Panel
-            eyebrow="Questions you can help with"
-            description="Open forum questions about the products in guides you started."
-        >
-            {taggedVolumes.length === 0 && (
-                <EmptyLine>Start a pocket guide and questions about its product show here.</EmptyLine>
-            )}
-            {taggedVolumes.length > 0 && <OpenQuestionList profileId={profileId} taggedVolumes={taggedVolumes} />}
-        </Panel>
-    )
+    if (taggedVolumes.length === 0) return null
+    return <OpenQuestionList profileId={profileId} taggedVolumes={taggedVolumes} />
 }
 
-function askerLabel(askerFirstName?: string | null): string {
-    return askerFirstName ? `Asked by ${askerFirstName}` : ''
-}
-
-function Thanks({ profileId }: { profileId: number }): JSX.Element {
-    const { questions, total, isLoading } = useQuestions({
-        limit: THANKS_LIMIT,
-        sortBy: 'activity',
-        fields: ['subject', 'permalink', 'activeAt'],
-        populate: { profile: { fields: ['firstName'] } },
-        filters: {
-            resolved: { $eq: true },
-            resolvedBy: { profile: { id: { $eq: profileId } } },
-            profile: { id: { $ne: profileId } },
-        },
-    })
-    const solvedThreads = questions.data
-    const hasSolved = solvedThreads.length > 0
-
-    return (
-        <Panel
-            eyebrow="Thanks you received"
-            description={
-                hasSolved && total
-                    ? `${total} of your answers ${total === 1 ? 'was' : 'were'} marked as the solution.`
-                    : 'Answers of yours that someone marked as the solution.'
-            }
-        >
-            {!isLoading && !hasSolved && (
-                <EmptyLine>None yet. When someone marks your answer as the solution, it shows here.</EmptyLine>
-            )}
-            <ul className="m-0 list-none p-0">
-                {solvedThreads.map(({ id, attributes }) => (
-                    <li
-                        key={id}
-                        className="flex items-start gap-3 border-t border-primary py-3 first:border-t-0 first:pt-0"
-                    >
-                        <IconCheckCircle className="mt-0.5 size-5 shrink-0 text-green" />
-                        <div className="min-w-0 flex-1">
-                            <Link
-                                to={`/forum/p/${attributes.permalink}`}
-                                className="block truncate text-[15px] font-bold !text-primary"
-                            >
-                                {attributes.subject}
-                            </Link>
-                            <p className="m-0 text-sm text-secondary">
-                                {[
-                                    askerLabel(attributes.profile?.data?.attributes?.firstName),
-                                    dayjs(attributes.activeAt).fromNow(),
-                                ]
-                                    .filter(Boolean)
-                                    .join(' · ')}
-                            </p>
-                        </div>
-                    </li>
-                ))}
-            </ul>
-        </Panel>
-    )
-}
-
-type AchievementTier = {
-    id: number
-    attributes: {
-        title: string
-        description: string
-        icon?: { data?: { attributes?: { url?: `https://res.cloudinary.com/${string}` } } }
-    }
-}
-
-type TieredAchievementGroups = {
-    allAchievementGroup: { nodes: { achievements?: { data?: AchievementTier[] } }[] }
-}
-
-type ProfileWithAchievements = User['profile'] & { achievements?: { achievement?: { id: number } | null }[] }
-
-function achievementIdsHeldBy(profile: ProfileWithAchievements): number[] {
-    return (profile.achievements ?? []).flatMap((profileAchievement) =>
-        profileAchievement.achievement ? [profileAchievement.achievement.id] : []
-    )
-}
-
-function HelperAchievements({ heldAchievementIds }: { heldAchievementIds: number[] }): JSX.Element | null {
-    const { allAchievementGroup } = useStaticQuery<TieredAchievementGroups>(graphql`
-        query YourLearningAchievementLadders {
-            allAchievementGroup(filter: { tiered: { eq: true } }) {
-                nodes {
-                    achievements {
-                        data {
-                            id
-                            attributes {
-                                title
-                                description
-                                icon {
-                                    data {
-                                        attributes {
-                                            url
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    `)
-    const isHeld = (tier: AchievementTier) => heldAchievementIds.includes(Number(tier.id))
-    const nextTiers = allAchievementGroup.nodes.flatMap((group) => {
-        const nextTier = (group.achievements?.data ?? []).find((tier) => !isHeld(tier))
-        return nextTier ? [nextTier] : []
-    })
-    const shownTiers = allAchievementGroup.nodes.flatMap((group) =>
-        (group.achievements?.data ?? []).filter((tier) => isHeld(tier) || nextTiers.includes(tier))
-    )
-    if (shownTiers.length === 0) return null
-
-    return (
-        <Panel
-            eyebrow={
-                <Link to="/community/achievements" className="!text-primary hover:underline">
-                    Achievements
-                </Link>
-            }
-        >
-            <ul className="m-0 list-none p-0">
-                {shownTiers.map((tier) => {
-                    const isNext = nextTiers.includes(tier)
-                    const iconUrl = tier.attributes.icon?.data?.attributes?.url
-                    return (
-                        <li key={tier.id} className={`flex items-center gap-3 py-2 ${isNext ? 'opacity-60' : ''}`}>
-                            <span className={`size-9 shrink-0 ${isNext ? 'grayscale' : ''}`}>
-                                {iconUrl && <CloudinaryImage width={36} height={36} src={iconUrl} />}
-                            </span>
-                            <div className="min-w-0">
-                                <p className="m-0 text-[15px] font-bold text-primary">
-                                    {isNext ? 'Next: ' : ''}
-                                    {tier.attributes.title}
-                                </p>
-                                <p className="m-0 text-sm text-secondary">{tier.attributes.description}</p>
-                            </div>
-                        </li>
-                    )
-                })}
-            </ul>
-        </Panel>
-    )
-}
-
-function SignInPanel(): JSX.Element {
+function SignInLine(): JSX.Element {
     const { openSignIn } = useApp()
     return (
-        <Panel
-            eyebrow="Help others learn"
-            description="Sign in to see questions you can answer, thanks you received, and your achievements."
-        >
-            <div>
-                <OSButton variant="secondary" size="md" onClick={() => openSignIn()}>
-                    Sign in
-                </OSButton>
-            </div>
-        </Panel>
+        <p className="m-0 mt-8 text-secondary">
+            Your progress is saved in this browser.{' '}
+            <button type="button" onClick={() => openSignIn()} className="font-semibold text-red dark:text-yellow">
+                Sign in
+            </button>{' '}
+            to keep it on every device and to see forum questions you can answer.
+        </p>
+    )
+}
+
+function LearningSections({
+    guides,
+    profileId,
+    isProfileSettled,
+}: {
+    guides: GuideProgress[]
+    profileId?: number
+    isProfileSettled: boolean
+}): JSX.Element {
+    const startedGuides = guides.filter((guide) => guide.readChapterCount > 0)
+    const inProgressGuides = startedGuides.filter((guide) => guide.nextChapter)
+    const finishedGuides = startedGuides.filter((guide) => !guide.nextChapter)
+
+    return (
+        <>
+            {inProgressGuides.length > 0 && <InProgressGuides guides={inProgressGuides} />}
+            {finishedGuides.length > 0 && <FinishedGuides guides={finishedGuides} />}
+            {isProfileSettled && startedGuides.length === 0 && <NoGuidesLine />}
+            {isProfileSettled && !profileId && <SignInLine />}
+            {isProfileSettled && profileId && (
+                <QuestionsToHelp profileId={profileId} startedVolumes={startedGuides.map(({ volume }) => volume)} />
+            )}
+        </>
+    )
+}
+
+function subscribeToNothing(): () => void {
+    return () => undefined
+}
+
+// The server snapshot is false, so a hydrating render cannot read this browser's stored progress yet.
+function useIsHydrated(): boolean {
+    return useSyncExternalStore(
+        subscribeToNothing,
+        () => true,
+        () => false
     )
 }
 
 export default function YourLearning(): JSX.Element {
     const { user, isValidating } = useUser()
+    const isHydrated = useIsHydrated()
     const profileId = user?.profile?.id
-    const isSignedIn = Boolean(profileId)
-    const volumes = volumesWithSavedProgress(useReadProgress())
 
     return (
-        <div className="@container not-prose">
-            <h1 className="m-0 text-3xl font-bold !leading-tight">Your learning</h1>
-            <p className="m-0 mt-1 text-secondary">
-                {isSignedIn || isValidating ? 'Only you see this page.' : 'Your reading progress in this browser.'}
-            </p>
-            <div className="mt-6 flex flex-col gap-4 @3xl:flex-row @3xl:gap-6">
-                <div className="contents @3xl:flex @3xl:w-2/3 @3xl:flex-col @3xl:gap-4">
-                    {!isValidating && !isSignedIn && (
-                        <div className="order-2">
-                            <SignInPanel />
-                        </div>
+        <section>
+            <h2 className="m-0 text-xl font-bold">Your learning</h2>
+            {isHydrated && (
+                <WithGuideProgress volumes={PUBLISHED_POCKET_GUIDE_VOLUMES}>
+                    {(guides) => (
+                        <LearningSections guides={guides} profileId={profileId} isProfileSettled={!isValidating} />
                     )}
-                    {profileId && (
-                        <>
-                            <div className="order-2">
-                                <QuestionsToHelp profileId={profileId} startedVolumes={volumes} />
-                            </div>
-                            <div className="order-3">
-                                <Thanks profileId={profileId} />
-                            </div>
-                        </>
-                    )}
-                </div>
-                <aside className="contents @3xl:flex @3xl:w-1/3 @3xl:shrink-0 @3xl:flex-col @3xl:gap-4">
-                    <div className="order-1">
-                        <GuideProgress volumes={volumes} isSignedIn={isSignedIn} />
-                    </div>
-                    {user?.profile && (
-                        <div className="order-4">
-                            <HelperAchievements heldAchievementIds={achievementIdsHeldBy(user.profile)} />
-                        </div>
-                    )}
-                </aside>
-            </div>
-        </div>
+                </WithGuideProgress>
+            )}
+        </section>
     )
 }
