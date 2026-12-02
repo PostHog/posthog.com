@@ -25,7 +25,7 @@ When I joined PostHog's [Forward Deployed Engineering](/blog/forward-deployed-en
 
 I get where he's coming from. The traditional FDE model delivers value through completed projects, and to complete more projects, you needed more FDEs.
 
-But that's just not true anymore. FDE teams that still believe headcount is the bottleneck in 2026 are facing at least one of these operational inefficiencies:
+But that's just not true anymore in 2026. FDE teams that still believe headcount is the bottleneck are facing at least one of these operational inefficiencies:
 
 - **Mistake #1: Starting every FDE engagement from scratch.** When a new project comes in, most FDE teams scope it from zero. And if you give the same project to 10 teams, you'll get 10 different scopes and methods. That means lessons each engagement never build on top of each other.
 
@@ -186,6 +186,14 @@ A lot of the questions we ask the FDE brain are mundane, like "Where does this e
 
 For stuff like that, we just save them as a view, which is just a fixed query plus a template that renders the same answer every time. An agent can still call a view, but it spends a few tokens on one tool call instead of thousands reading files.
 
-The other benefit to this is that two FDEs asking the same question get the same answer in predictable formats. For example, one of those views is a handover report that shows what we built and who approved it, what comes next, and the key people involved in the engagement from the customer company. When one of our FDEs went on PTO, another used the brain to cover their customers:
+The other benefit to this is that two FDEs asking the same question get the same answer in predictable formats. For example, one of those views is a handover report that shows what we built and who approved it, what comes next, and the key people involved in the engagement from the customer company. When one of our FDEs went on PTO, another used that view to easily cover their customers:
 
 > "When my colleague Joshua went on PTO, I was able to take care of his clients easily. I knew exactly what was discussed prior and could ask any open questions on who made what decision previously."
+
+### 5. Track what's compounding
+
+Once we built out the FDE brain, we wanted a way to tell if it was actually paying off. Our first try was adding an `effort` field to every record and asking people to fill it in whenever they were writing to the brain. Out of 442 files, zero had filled it out. Which makes sense – when you're deep in a customer engagement, something like that is the last thing on your mind.
+
+Instead of asking people to log things, we made the FDE brain start logging itself. Every deliverable now has a required `improvements` field that lists any gaps we found in a skill, a standard, or the product itself, or it's left empty if there weren't any. 
+
+For example, one engagement found that our semantic layer docs didn't match how the product actually behaved. The FDE brain delivered this feedback and created the [docs fix](https://github.com/PostHog/posthog.com/pull/21639) which was merged soon after. 
