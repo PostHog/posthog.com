@@ -49,7 +49,7 @@ These switches can only add masking. When a switch is on, the SDK masks that con
 
 Things to know:
 
-- The SDK applies a change to the next frame it captures, without restarting the recording. When masking gets stricter, the SDK drops the frames that it captured with less masking and did not send yet.
+- The SDK applies a change to the next frame it captures, without restarting the recording. When masking gets stricter, the SDK drops the frames that it captured with less masking and did not queue for upload yet.
 - Password fields and views that you mark as masked stay masked. Views that you mark as unmasked, for example with `ph-no-mask`, stay unmasked.
 - In Flutter, a switch that is on acts like setting `maskAllTexts` or `maskAllImages` to `true`. If you set a `textMaskPolicy`, the policy still decides which text is masked.
 - These switches apply only to mobile apps. They don't change web recordings.
