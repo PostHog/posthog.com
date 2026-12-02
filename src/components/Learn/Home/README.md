@@ -7,7 +7,7 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | Route | Page file | Section |
 | --- | --- | --- |
 | `/learn` | `src/pages/learn/index.tsx` | Pocket guides: one collection of every volume in `POCKET_GUIDE_VOLUMES` |
-| `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary` with every Learn TV video, grouped by product. Each card opens the video in its own window. See [`LearnTV`](../LearnTV/README.md) |
+| `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary`, VHS tapes in groups with a preview on hover. Most tapes are placeholders. See [`LearnTV`](../LearnTV/README.md#vhs-tapes) |
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
 
@@ -41,6 +41,7 @@ The search matches each volume's title and description. The collection is one gr
 - `LearnLogo` is the "PostHog Learn" lockup: the hedgehog logomark from `@posthog/brand/logo`, then "PostHog Learn" in RoundHog (`font-rounded`). The mark size, gap, and baseline follow the brand's landscape lockup. Dark mode uses the mono white mark, the same as the homepage.
 - "data and agents" uses the same highlight classes as the homepage headline (`Home/HeroCopy`).
 - The start links open the Product Analytics pocket guide and the Product Analytics starter prompt.
+- The Videos section adds the Learn TV (`LearnTV/art/learn-tv-crt.svg`) on the right of the hero. Narrow windows hide it. The other sections have no TV.
 
 ## Analytics
 
