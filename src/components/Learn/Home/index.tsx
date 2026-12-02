@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { IconBadge, IconBook, IconCode, IconPlay, IconRocket, IconVideoCamera } from '@posthog/icons'
 import { Logo } from '@posthog/brand/logo'
+import { IconDiscord } from 'components/OSIcons'
 import Link from 'components/Link'
 import ReaderView from 'components/ReaderView'
 import { TreeMenu } from 'components/TreeMenu'
@@ -52,6 +53,12 @@ const NAV_ITEMS = [
     { name: 'You' },
     { name: 'Your learning', url: '/learn/you', icon: <IconBadge className="text-brand-green" /> },
     { name: 'Building a company?' },
+    {
+        name: 'Learn with friends',
+        url: 'https://discord.gg/QE2gACdXXa',
+        // Stroke the filled brand path so it matches the outline icons around it (same as the taskbar menu)
+        icon: <IconDiscord className="text-blue" fill="none" stroke="currentColor" strokeWidth={1.2} />,
+    },
     { name: 'Founders hub', url: '/founders', external: true, icon: <IconRocket className="text-primary" /> },
 ]
 
