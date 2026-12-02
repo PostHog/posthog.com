@@ -75,8 +75,13 @@ In cases where a critical post is going viral or coming from a high-profile indi
 If a situation looks like it needs attention from the team, put it in `#reply-guys` and tag the [Editorial](/teams/editorial) Team: <TeamMember name="Andy Vandervell" photo />, <TeamMember name="Ian Vanagas" photo />, and <TeamMember name="Liam Graham" photo />. Get guidance from them before choosing to respond.
 
 #### If you see a negative post about pricing 
+
+##### If it looks like a surprise one-off
+Feel free to reply linking them to [side project insurance](/side-project-insurance)
+
+##### If it looks like larger pricing conversation
 - Ask PostHog AI what happened. Try "Here's the post: [link]. Can you find their PostHog account? What drove the bill? Was it more traffic, a change in what they're capturing, or credits running out? Did they have billing limits set? Has anyone emailed them already? Who owns the account, and what could we do to help them spend less? Link me to what you found and tell me if you're guessing." Keep the account details in Slack.
-- Reply with "here are some things we use to reduce spend." Pick the bits that are relevant to their bill.
+- Reply expressing that we are here to help, and offering solutions ot reduce their spend. Pick the bits that are relevant to their bill.
 
 > 97% of people don't pay anything for PostHog and we do an unreasonable number of things to keep it that way:
 >
