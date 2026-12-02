@@ -24,21 +24,76 @@ When I joined PostHog's [Forward Deployed Engineering](/blog/forward-deployed-en
 
 I could see where he was coming from. The traditional FDE model delivers value through completed projects, and to complete more projects, people assume you need more FDEs.
 
-But that's not true in 2026. FDE teams that still believe headcount is the bottleneck are making at least one of these mistakes:
+But that's just not true anymore in 2026. FDE teams that still believe headcount is the bottleneck are making at least one of these mistakes:
 
 - **Mistake #1: Starting every FDE engagement from scratch.** When a new project comes in, most FDE teams scope it from zero. And if you give the same project to 10 teams, you'll get 10 different scopes and methods. That means lessons from each engagement never build on each other.
 
 - **Mistake #2: Tribal knowledge and scattered context.** People don't record the details of what actually happened. All of the questions, answers, lessons, and decisions get lost across Google Drive, Notion, Slack, and email. Or worse, it all sits on someone's local machine (or in their head).
 
-Both of these problems are completely solvable when you work at an AI-native company. Here's how we're doing it at PostHog.
+Both of these are completely solvable when you work at an AI-native company. Here's how we're doing it at PostHog.
 
 ![Customer value versus FDE headcount](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/fde_same_team_landscape_0d8b72be0b.png)
 
-## The FDE brain: Our compounding knowledge base
+## The FDE brain: Our compounding knowledgebase
 
 Every FDE engagement results in something we can reuse as a starting point for the next one, like a recurring question, a proven design pattern, or a failed process.
 
 Instead of losing those every time, our founding FDE [Joshua](/community/profiles/32997) came up with the idea of an FDE brain based on Andrej Karpathy's [LLM Wiki design](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). It turns raw documents into structured Markdown to capture work that [compounds across customers](/handbook/forward-deployed-engineering/how-we-work#compounding-work).
+
+The keyword here is "compounding." Each piece of information grows over time in five steps, like a ladder, which creates a snowball effect in the long run:
+
+![The compounding ladder](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/compounding_ladder_42349d4523.png)
+
+1. Knowledge usually starts as a customer **question**, such as "Why does a logged-in user on our iOS app see the wrong [feature flag](/feature-flags) until they restart?" The first FDE who encounters that question has to dig through the customer's app code, the SDK's flag loading, and the [identify flow](/docs/product-analytics/identify).
+
+2. Once we find the answer, we generalize it into a **reference** for similar questions. In this case, we learned that the customer's app was reading the flag once at startup before the SDK had loaded flags for the logged-in user, and kept the stale value.
+
+3. Over time, as that reference answer gets used in the wild, we spot learnings such as "Never read a flag before the SDK has loaded it for the identified user" and store them as **lessons**.
+
+4. Eventually, lessons cluster into groups and become a written **standard or playbook** for the team. For example, we turned our method for evaluating flags on the server at login into a playbook.
+
+5. After running the same playbook enough times across multiple engagements, we have enough experience to turn it into an agent **skill**. We also sync curated FDE skills from the brain into the PostHog [skills store](/docs/skills) so that Customer Success and Technical Account Managers can use the same tooling with their own customers.
+
+![FDE audit skills in the PostHog skills store](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/skill_store_fde_audit_skills_c720f6984d.png)
+
+The idea is for each engagement to start further up the ladder than the last. For example, in October, a customer asked us to audit their PostHog data. We didn't have anything for this in the FDE brain yet, so we built it from scratch and turned it into an agent skill.
+
+A month later, a second customer asked for a similar audit. I ran the same skill against their 12 projects and got a full plan back in one run. The run also caught five minor edge cases the original skill missed, and we updated the skill in the FDE brain for future engagements.
+
+## Turning project learnings into product value
+
+In the old view, an FDE team's value was typically tied to individual customer projects. Our vision for FDE is to bring customer learnings and feedback back into PostHog as product intelligence to benefit _every_ PostHog customer, and the FDE brain makes this connection tangible and traceable.
+
+Several FDE engagements have turned into product changes, including new features, bug fixes, docs, and feedback to other teams:
+
+- **[Feature flag creation intents](https://github.com/PostHog/posthog/pull/49586):** Users declare how they plan to evaluate a flag, such as [local evaluation](/docs/feature-flags/local-evaluation) or preventing flicker. The form then warns them about settings that would silently break it.
+- **[iOS SDK flag reload race fix](https://github.com/PostHog/posthog-ios/pull/501):** Calling `identify()` right after `init` could leave users with flags for the anonymous user instead of the identified one. We fixed it in the SDK.
+- **[Wizard audit subcommands](/docs/ai-engineering/ai-wizard#audit-subcommands):** Once a skill is hardened in production, we ship it in the PostHog Wizard. The audit subcommands let any customer run an automated health check on their PostHog setup.
+- **[Bot detection fix for server and mobile events](https://github.com/PostHog/posthog/pull/119634):** We stopped counting a missing user agent string as a bot on server and mobile SDK events. Our Papercuts Candidate [Scout](/blog/what-is-a-scout) found this one.
+
+Turning FDE brain knowledge into product changes also works great as a stress test. It's helped us expose real integration problems or product gaps – if we can't capture and solve the problem in a way that's reusable and extensible for others, then the job isn't done yet.
+
+## Lessons learned building our FDE brain
+
+The FDE brain itself is simple since it's just a Git repo of Markdown files. Instead of walking you through how it works, here are some lessons we'd share with any FDE team trying to build their own.
+
+### 1. Let people work anywhere
+
+Everyone works in different ways and on different surfaces. I prefer to work in a personal vault in Zed, but others like VS Code. All of our engagement context gets discussed in Slack, and customer meetings get transcribed in Granola.
+
+Instead of forcing everyone onto the same tools, we let work happen anywhere, but it all passes through one narrow entry point on its way into the brain:
+
+![The hourglass model](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/fde_brain_design_1addd0df3b.png)
+
+The same goes for reading from it. Early on, we learned to make the brain surface-agnostic on both ends. You can query it from a local Git copy, API routes, or a local or remote MCP server. Even the [PostHog Slack app](/docs/slack) can read from it.
+
+![Every surface that can query the FDE brain](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/fde_brain_6d06ae5e06.png)
+
+### 2. Make it easy to contribute
+
+The FDE brain is only useful if people actually contribute to it, so we made it as easy as possible for anyone to add more knowledge with a couple of skills and automations:
+
+- When I finish a piece of work, I ask my agent to record it. A skill picks the right record type, fills in the details, and then opens a pull request. The record types have highly structured, predefined schema templates (example below).
 
 <details>
 <summary>See the full deliverable schema</summary>
@@ -110,70 +165,10 @@ customer_required: true
 
 </details>
 
-The keyword here is "compounding." Each piece of information grows over time in five steps, like a ladder, which creates a snowball effect in the long run:
-
-![The compounding ladder](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/compounding_ladder_42349d4523.png)
-
-1. Knowledge usually starts as a customer **question**, such as "Why does a logged-in user on our iOS app see the wrong [feature flag](/feature-flags) until they restart?" The first FDE who encounters that question has to dig through the customer's app code, the SDK's flag loading, and the [identify flow](/docs/product-analytics/identify).
-
-2. Once we find the answer, we generalize it into a **reference** for similar questions. In this case, we learned that the customer's app was reading the flag once at startup before the SDK had loaded flags for the logged-in user, and kept the stale value.
-
-3. Over time, as that reference answer gets used in the wild, we spot learnings such as "Never read a flag before the SDK has loaded it for the identified user" and store them as **lessons**.
-
-4. Eventually, lessons cluster into groups and become a written **standard or playbook** for the team. For example, we turned our method for evaluating flags on the server at login into a playbook.
-
-5. After running the same playbook enough times across multiple engagements, we have enough experience to turn it into an agent **skill**. We also sync curated FDE skills from the brain into the PostHog [skills store](/docs/skills) so that Customer Success and Technical Account Managers can use the same tooling with their own customers.
-
-![FDE audit skills in the PostHog skills store](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/skill_store_fde_audit_skills_c720f6984d.png)
-
-The idea is for each engagement to start further up the ladder than the last. For example, in October, a customer asked us to audit their PostHog data. We didn't have anything for this in the FDE brain yet, so we built it from scratch and turned it into an agent skill.
-
-A month later, a second customer asked for a similar audit. I ran the same skill against their 12 projects and got a full plan back in one run. The run also caught five minor edge cases the original skill missed, and we updated the skill in the FDE brain for future engagements.
-
-## Turning project learnings into product value
-
-In the old view, an FDE team's value was typically tied to individual customer projects, even if they claimed otherwise. Our vision for FDE is to bring customer learnings and feedback back into PostHog as product intelligence to benefit _every_ PostHog customer, and the FDE brain makes this connection tangible and traceable.
-
-Several FDE engagements have turned into product changes, including new features, bug fixes, docs, and feedback to other teams:
-
-- **[Feature flag creation intents](https://github.com/PostHog/posthog/pull/49586):** Users declare how they plan to evaluate a flag, such as [local evaluation](/docs/feature-flags/local-evaluation) or preventing flicker. The form then warns them about settings that would silently break it.
-- **[iOS SDK flag reload race fix](https://github.com/PostHog/posthog-ios/pull/501):** Calling `identify()` right after `init` could leave users with flags for the anonymous user instead of the identified one. We fixed it in the SDK.
-- **[Wizard audit subcommands](/docs/ai-engineering/ai-wizard#audit-subcommands):** Once a skill is hardened in production, we ship it in the PostHog Wizard. The audit subcommands let any customer run an automated health check on their PostHog setup.
-- **[Bot detection fix for server and mobile events](https://github.com/PostHog/posthog/pull/119634):** We stopped counting a missing user agent string as a bot on server and mobile SDK events. Our Papercuts Candidate [Scout](/blog/what-is-a-scout) found this one.
-
-The Papercuts Candidate Scout is a small agent that runs on a cron and looks for product problems: bugs, SDK gaps, or missing docs. Every week it reads deliverables in the brain and our team Slack channel, writes up each product gap with evidence from an FDE engagement, and can open a fix as a follow-up.
-
-![The Papercuts Candidate Scout's finding on server and mobile events classed as bots](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/papercuts_scout_finding_af1e3386e8.png)
-
-Turning FDE brain knowledge into product changes also works great as a stress test. It's helped us expose real integration problems or product gaps – if we can't capture and solve the problem in a way that's reusable and extensible for others, then the job isn't done yet.
-
-## Lessons learned building our FDE brain
-
-The FDE brain itself is simple: it's a Git repo of Markdown files. Instead of walking you through how it works, here are some lessons we'd share with any FDE team trying to build their own.
-
-### 1. Let people work anywhere
-
-Everyone works in different ways and on different surfaces. I prefer to work in a personal vault in Zed, but others like VS Code. All of our engagement context gets discussed in Slack, and customer meetings get transcribed in Granola.
-
-Instead of forcing everyone onto the same tools, we let work happen anywhere, but it all passes through one narrow entry point on its way into the brain:
-
-![The hourglass model](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/fde_brain_design_1addd0df3b.png)
-
-The same goes for reading from it. Early on, we learned to make the brain surface-agnostic on both ends. You can query it from a local Git copy, API routes, or a local or remote MCP server. Even the [PostHog Slack app](/docs/slack) can read from it.
-
-![Every surface that can query the FDE brain](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/fde_brain_6d06ae5e06.png)
-
-### 2. Make it easy to contribute
-
-The FDE brain is only useful if people actually contribute to it, so we made it as easy as possible for anyone to add more knowledge with a couple of skills and automations:
-
-- When I finish a piece of work, I ask my agent to record it. A skill picks the right record type, fills in the details, and opens a pull request.
 - A daily job pulls our standup transcripts from Granola and turns them into meeting notes and team decisions.
 - Customer conversations in Slack come in through the Slack MCP.
 
 Every change still goes through a pull request. Automated checks catch obvious problems, then a triage step looks at which files a PR touches and decides how much review it needs (i.e. auto-merge, contributor self-review, peer full review).
-
-![PR triage flow](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/pr_triage_bd1548f7a1.png)
 
 ### 3. Turn lessons into checks
 
