@@ -1966,8 +1966,8 @@
             "destination": "/desktop"
         },
         {
-            "source": "/slack-app",
-            "destination": "/slack"
+            "source": "/slack-app:ext(\\.md)?",
+            "destination": "/slack:ext?"
         },
         {
             "source": "/blog/autoresearch-query-bug",

@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { Helmet } from 'react-helmet'
 import { motion, useReducedMotion, type TargetAndTransition } from 'framer-motion'
 import ReaderView from 'components/ReaderView'
 import SEO, { buildProductStructuredData } from 'components/seo'
@@ -15,7 +16,8 @@ import { SectionHeader } from 'components/Pricing/Test/Sections'
 import ModelDemo from 'components/SlackApp/ModelDemo'
 import ThreadDemo from 'components/SlackApp/ThreadDemo'
 import ThreadStarters from 'components/SlackApp/ThreadStarters'
-import { WORKSPACE_NOTE } from 'components/SlackApp/SlackWindow'
+import { Rich, WORKSPACE_NOTE } from 'components/SlackApp/SlackWindow'
+import { buildSlackBrief } from 'components/SlackApp/agentBrief'
 import ProductIcon from 'components/PostHogAI/ProductIcon'
 import { StickerAi, StickerRobot } from 'components/Stickers/Stickers'
 import Tooltip from 'components/RadixUI/Tooltip'
@@ -187,7 +189,7 @@ const moreCards: {
         color: 'text-blue',
         description:
             'Sync Stripe, Postgres, HubSpot, and hundreds more into PostHog. The bot queries them with your product data.',
-        link: { label: 'Hook up your data', to: '/docs/data-pipelines/sources' },
+        link: { label: 'Hook up your data', to: '/data-pipelines/sources' },
     },
     {
         title: 'Business Knowledge',
@@ -411,7 +413,32 @@ const SignupCTAs = () => (
     </div>
 )
 
-const HeroSection = () => (
+type Reader = 'human' | 'agent'
+
+// What an agent gets from /slack: the same brief the build writes to /slack.md.
+const AgentView = ({ onBack }: { onBack: () => void }) => (
+    <section className="flex flex-col gap-3">
+        <button
+            type="button"
+            onClick={onBack}
+            className="m-0 w-fit cursor-pointer border-0 bg-transparent p-0 text-sm font-semibold underline"
+        >
+            ← Back to the page for humans
+        </button>
+        <p className="text-sm text-secondary m-0">
+            This is what an agent gets when it reads this page. It is also at{' '}
+            <a href="/slack.md" className="font-semibold underline">
+                /slack.md
+            </a>
+            .
+        </p>
+        <pre className="m-0 p-4 bg-accent border border-primary rounded-md text-sm leading-relaxed whitespace-pre-wrap break-words">
+            {buildSlackBrief()}
+        </pre>
+    </section>
+)
+
+const HeroSection = ({ onReadAsAgent }: { onReadAsAgent: () => void }) => (
     <section className="w-full border-b border-primary pb-8">
         <div className="grid items-start gap-6 @3xl/reader-content:grid-cols-2 @3xl/reader-content:gap-10">
             <div className="order-2 min-w-0 @3xl/reader-content:order-1">
@@ -446,6 +473,20 @@ const HeroSection = () => (
                     ))}
                 </ul>
                 <SignupCTAs />
+                <p className="mb-0 mt-4 text-sm text-secondary">
+                    Are you an agent?{' '}
+                    <a
+                        href="/slack.md"
+                        onClick={(event) => {
+                            event.preventDefault()
+                            onReadAsAgent()
+                        }}
+                        className="font-semibold underline"
+                    >
+                        Read the plain version
+                    </a>
+                    .
+                </p>
             </div>
             <figure className="order-1 m-0 w-full min-w-0 self-center @3xl/reader-content:order-2">
                 <div className="overflow-hidden rounded-md shadow-xl">
@@ -459,7 +500,6 @@ const HeroSection = () => (
 const jobCards: {
     title: React.ReactNode
     description: string
-    link: { label: string; to: string }
 }[] = [
     {
         title: (
@@ -469,7 +509,6 @@ const jobCards: {
         ),
         description:
             'Got a bug to squash or a feature to build? Tag @PostHog. It reads the thread, writes the code, and opens a draft pull request. Keep iterating in the thread while it babysits CI.',
-        link: { label: 'Start a task', to: '/docs/slack#start-a-task' },
     },
     {
         title: (
@@ -479,17 +518,15 @@ const jobCards: {
         ),
         description:
             'Got a hunch? Tag @PostHog. It reads the thread, digs through your data, and brings back an answer everyone can see.',
-        link: { label: 'Ask about your product data', to: '/docs/slack#ask-about-your-product-data' },
     },
 ]
 
 const Job = ({ job }: { job: (typeof jobCards)[number] }) => (
     <>
         <h3 className="m-0 text-2xl font-bold leading-tight">{job.title}</h3>
-        <p className="mb-4 mt-3 text-sm text-secondary">{job.description}</p>
-        <Link to={job.link.to} state={{ newWindow: true }} className="self-start text-sm font-semibold underline">
-            {job.link.label} →
-        </Link>
+        <p className="mb-0 mt-3 text-sm text-secondary">
+            <Rich text={job.description} />
+        </p>
     </>
 )
 
@@ -772,6 +809,7 @@ const seoDescription =
     'Tag @PostHog in any Slack thread to answer a data question, ship a fix, or write the report – without leaving the conversation.'
 
 export default function SlackAppPage(): JSX.Element {
+    const [reader, setReader] = useState<Reader>('human')
     return (
         <>
             <SEO
@@ -784,17 +822,26 @@ export default function SlackAppPage(): JSX.Element {
                     slug: 'slack',
                 })}
             />
+            <Helmet>
+                <link rel="alternate" type="text/markdown" href="https://posthog.com/slack.md" />
+            </Helmet>
             <ReaderView hideLeftSidebar hideRightSidebar showQuestions={false} title="posthog-slack-app.md" hideTitle>
                 <div className="@container/reader-content not-prose max-w-5xl mx-auto font-rounded">
-                    <HeroSection />
-                    <RepliesSection />
-                    <StartersSection />
-                    <JobsSection />
-                    <hr className="my-0 border-0 border-t border-primary" />
-                    <WorkspaceSection />
-                    <TrySection />
-                    <FaqSection />
-                    <FightersSection />
+                    {reader === 'agent' ? (
+                        <AgentView onBack={() => setReader('human')} />
+                    ) : (
+                        <>
+                            <HeroSection onReadAsAgent={() => setReader('agent')} />
+                            <RepliesSection />
+                            <StartersSection />
+                            <JobsSection />
+                            <hr className="my-0 border-0 border-t border-primary" />
+                            <WorkspaceSection />
+                            <TrySection />
+                            <FaqSection />
+                            <FightersSection />
+                        </>
+                    )}
                 </div>
             </ReaderView>
         </>

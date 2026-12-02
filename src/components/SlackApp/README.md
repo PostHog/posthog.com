@@ -41,3 +41,9 @@ A static exchange for the models box. It uses the message parts from `SlackWindo
 - Art URLs and alt text are in `ART`. The current art is stand-in art.
 - The chip grids are `IconChipRow` (shared with `/ai`) and `IconChipRows` (shared with `/mcp`). Keep each grid to four items.
 - Check FAQ answers against [/docs/slack](/docs/slack) when the app changes.
+
+## `agentBrief`
+
+`buildSlackBrief()` returns the plain Markdown version of `/slack` for AI agents. The build writes it to `/slack.md` (`generateSlackMd` in `gatsby/rawMarkdownUtils.ts`), and the page's "Read the plain version" link shows the same text. It follows the `/mcp.md` pattern in `components/MCPPage/agentBrief.ts`.
+
+Keep it factual, and link details that change often. `agentBrief.test.ts` checks that each `code` token and example prompt is still in the Slack docs, and that each linked docs page exists. Run: `node --test src/components/SlackApp/agentBrief.test.ts`

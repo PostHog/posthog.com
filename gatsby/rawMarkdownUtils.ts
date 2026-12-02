@@ -11,6 +11,7 @@ import {
 } from '../src/components/SdkReferences/utils'
 import { getChangelogDocsPath, stripPostHogOrigin } from '../src/components/Changelog/docsLinks'
 import { buildMcpBrief, BriefToolCategory } from '../src/components/MCPPage/agentBrief'
+import { buildSlackBrief } from '../src/components/SlackApp/agentBrief'
 import { buildScaleBrief } from '../src/components/Scale/brief'
 import { calculatePrice, withCompanionAddons } from '../src/components/Pricing/PricingCalculator/calculatorLogic'
 
@@ -402,7 +403,7 @@ const PLATFORM_ITEMS: PlatformItem[] = [
     },
     {
         name: 'PostHog Slack app',
-        slug: 'slack-app',
+        link: 'https://posthog.com/slack',
         layer: 'product',
         oneLiner:
             'Tag @PostHog in any Slack thread to ship a fix, answer a data question, or edit content – without leaving the conversation.',
@@ -634,7 +635,7 @@ export const generateProductPagesMarkdown = () => {
     const publicPath = path.resolve(__dirname, '../public')
 
     const pages = [
-        // Web points at an existing page, no bespoke .md. MCP has its own: generateMcpMd
+        // Web points at an existing page, no bespoke .md. MCP and Slack have their own: generateMcpMd, generateSlackMd
         ...PLATFORM_ITEMS.filter((item) => item.slug).map((item) => ({
             name: item.name,
             slug: item.slug as string,
@@ -686,6 +687,13 @@ export const generateMcpMd = () => {
         'utf8'
     )
     console.log('Generated: mcp.md')
+}
+
+// Like /mcp, the /slack page is a React page, and its agent view renders the same brief.
+export const generateSlackMd = () => {
+    const publicPath = path.resolve(__dirname, '../public')
+    fs.writeFileSync(path.join(publicPath, 'slack.md'), buildSlackBrief(new Date().toISOString().slice(0, 10)), 'utf8')
+    console.log('Generated: slack.md')
 }
 
 export const generateScaleMd = () => {
@@ -1222,6 +1230,7 @@ ${llmsTxtCompareSection(compareLlmsTxtPages, false)}
 - [Pricing](https://posthog.com/pricing.md): plans, free tiers, and usage-based prices for every product
 - [FAQ](https://posthog.com/faq.md): short answers about PostHog, pricing and billing, privacy and compliance, self-hosting, and the company
 - [MCP brief](https://posthog.com/mcp.md): what the PostHog MCP server does, its limits, safety controls, and tools
+- [Slack app brief](https://posthog.com/slack.md): what the PostHog Slack app does, when it fits, setup, and pricing
 - [Scale brief](https://posthog.com/scale.md): how much data PostHog Cloud handled in one recent day, and where to find live uptime
 - [OpenAPI spec](https://posthog.com/openapi.json): the PostHog REST API as one OpenAPI document
 
