@@ -2,14 +2,15 @@ import { useMemo } from 'react'
 import { useStaticQuery, graphql } from 'gatsby'
 import { getSourceDocsPath } from '../lib/sourceDocs'
 
-export default function useSourcePlatforms() {
+export default function useSourcePlatforms({ includeUnreleased = false }: { includeUnreleased?: boolean } = {}) {
     const { allPostHogSource } = useStaticQuery(graphql`
         query SourcePlatforms {
-            allPostHogSource(filter: { unreleased: { ne: true } }, sort: { fields: name, order: ASC }) {
+            allPostHogSource(sort: { fields: name, order: ASC }) {
                 nodes {
                     name
                     slug
                     category
+                    unreleased
                     mdx {
                         fields {
                             slug
@@ -23,12 +24,14 @@ export default function useSourcePlatforms() {
 
     return useMemo(
         () =>
-            allPostHogSource.nodes.map((node: any) => ({
-                label: node.name,
-                url: getSourceDocsPath(node),
-                image: node.icon_url,
-                category: node.category as string | null,
-            })),
-        [allPostHogSource]
+            allPostHogSource.nodes
+                .filter((node: { unreleased?: boolean | null }) => includeUnreleased || node.unreleased !== true)
+                .map((node: any) => ({
+                    label: node.name,
+                    url: getSourceDocsPath(node),
+                    image: node.icon_url,
+                    category: node.category as string | null,
+                })),
+        [allPostHogSource, includeUnreleased]
     )
 }

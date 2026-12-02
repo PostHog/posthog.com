@@ -180,7 +180,7 @@ export const OnePlaceSlide = () => {
                     </div>
                     <div className="@lg:text-center mt-auto leading-tight">
                         <Link
-                            to="/docs/data-pipelines/sources"
+                            to="/data-pipelines/sources"
                             state={{ newWindow: true }}
                             className="text-sm font-semibold"
                         >

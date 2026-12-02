@@ -124,7 +124,7 @@ export const applications: CarouselSlide[] = [
     },
 ]
 
-export const topFeatures: CarouselSlide[] = [
+export const keyFeatures: CarouselSlide[] = [
     {
         ...slideStyle,
         slug: 'sources',
@@ -146,7 +146,7 @@ export const topFeatures: CarouselSlide[] = [
                             <>
                                 Stripe, HubSpot, Salesforce, Zendesk, Postgres, MySQL, BigQuery, and{' '}
                                 <Link
-                                    to="/docs/data-pipelines/sources"
+                                    to="/data-pipelines/sources"
                                     className="font-bold underline"
                                     state={{ newWindow: true }}
                                 >
