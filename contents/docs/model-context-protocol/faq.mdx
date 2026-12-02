@@ -140,7 +140,7 @@ If the login can reach more than one project, add a [pin](#pinning-to-a-specific
 
 ### Working with multiple accounts, organizations, or projects
 
-One MCP connection signs in as one account. Each agent session on it keeps its own active organization and project. A session starts from the connection's pin. Without a pin, it starts in the project you have open in PostHog. If the login can't reach that project, it starts in one the login can reach. Switching in one session doesn't move another.
+One MCP connection signs in as one account. Each agent session on it keeps its own active organization and project. A session starts from the connection's pin. Without a pin, it starts from the connection's default project: the project you had open in PostHog when the connection was first used. Switching projects in PostHog later doesn't move it, and it survives OAuth token refreshes. The default only changes if that project is deleted, the login loses access to it, or the connection goes unused for 30 days. Logins without the `project:read` scope keep following the project you have open in PostHog. If the login can't reach that project, it starts in one the login can reach. Switching in one session doesn't move another.
 
 To work across accounts or regions, or to give each project its own named entry, add a separate MCP server entry for each and give it a distinct name. The name is what your agent sees, so make it say which context it points to:
 
@@ -185,7 +185,7 @@ If you work across organizations or projects regularly, [pin each connection](#p
 
 #### Sessions and conversation IDs
 
-If your client doesn't keep an MCP session between requests, the server tracks the active context with a `conversation_id` that it returns on the first tool call. Your agent should send it back on later calls. A call without one starts a new conversation. That conversation uses the connection's pin or, if there's no pin, the project you have open in PostHog at that moment. The server refuses a switch without one and returns a new `conversation_id` to retry with. If your client can't keep the ID, pin the project or organization in the connection URL.
+If your client doesn't keep an MCP session between requests, the server tracks the active context with a `conversation_id` that it returns on the first tool call. Your agent should send it back on later calls. A call without one starts a new conversation. That conversation uses the connection's pin or, if there's no pin, the connection's [default project](#working-with-multiple-accounts-organizations-or-projects). The server refuses a switch without one and returns a new `conversation_id` to retry with. If your client can't keep the ID, pin the project or organization in the connection URL.
 
 ### Choosing a tool mode
 
@@ -250,47 +250,47 @@ https://mcp.posthog.com/mcp?features=flags,dashboards,insights
 
 Available features:
 
-| Feature                  | Description                                                                            |
-| ------------------------ | -------------------------------------------------------------------------------------- |
-| `workspace`              | Organization and project management                                                    |
-| `actions`                | [Action definitions](/docs/data/actions)                                               |
-| `platform_features`      | Activity logs, comments, approvals, and organization and role details                  |
-| `alerts`                 | [Alert management](/docs/product-analytics/alerts)                                     |
-| `annotations`            | [Annotation management](/docs/data/annotations)                                        |
-| `cohorts`                | [Cohort management](/docs/data/cohorts)                                                |
-| `conversations`          | [Support ticket management](/docs/support)                                             |
-| `dashboards`             | [Dashboard creation and management](/docs/product-analytics/dashboards)                |
-| `data_schema`            | Data schema exploration                                                                |
-| `data_warehouse`         | [Data warehouse management](/docs/data-warehouse)                                      |
-| `debug`                  | Debug and diagnostic MCP tools                                                         |
-| `docs`                   | PostHog documentation search                                                           |
-| `early_access_features`  | [Early access feature management](/docs/feature-flags/early-access-feature-management) |
-| `error_tracking`         | [Error monitoring and debugging](/docs/error-tracking)                                 |
-| `events`                 | Event and property definitions                                                         |
-| `experiments`            | [A/B testing experiments](/docs/experiments)                                           |
-| `flags`                  | [Feature flag management](/docs/feature-flags)                                         |
-| `hog_functions`          | [CDP function management](/docs/data-pipelines)                                                   |
-| `hog_function_templates` | CDP function template browsing                                                         |
-| `insights`               | [Run insight queries](/docs/product-analytics/insights). Saved insights are in `product_analytics` |
-| `product_analytics`      | Saved insights and other product analytics tools                                       |
+| Feature                  | Description                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------- |
+| `workspace`              | Organization and project management                                                                      |
+| `actions`                | [Action definitions](/docs/data/actions)                                                                 |
+| `platform_features`      | Activity logs, comments, approvals, and organization and role details                                    |
+| `alerts`                 | [Alert management](/docs/product-analytics/alerts)                                                       |
+| `annotations`            | [Annotation management](/docs/data/annotations)                                                          |
+| `cohorts`                | [Cohort management](/docs/data/cohorts)                                                                  |
+| `conversations`          | [Support ticket management](/docs/support)                                                               |
+| `dashboards`             | [Dashboard creation and management](/docs/product-analytics/dashboards)                                  |
+| `data_schema`            | Data schema exploration                                                                                  |
+| `data_warehouse`         | [Data warehouse management](/docs/data-warehouse)                                                        |
+| `debug`                  | Debug and diagnostic MCP tools                                                                           |
+| `docs`                   | PostHog documentation search                                                                             |
+| `early_access_features`  | [Early access feature management](/docs/feature-flags/early-access-feature-management)                   |
+| `error_tracking`         | [Error monitoring and debugging](/docs/error-tracking)                                                   |
+| `events`                 | Event and property definitions                                                                           |
+| `experiments`            | [A/B testing experiments](/docs/experiments)                                                             |
+| `flags`                  | [Feature flag management](/docs/feature-flags)                                                           |
+| `hog_functions`          | [CDP function management](/docs/data-pipelines)                                                          |
+| `hog_function_templates` | CDP function template browsing                                                                           |
+| `insights`               | [Run insight queries](/docs/product-analytics/insights). Saved insights are in `product_analytics`       |
+| `product_analytics`      | Saved insights and other product analytics tools                                                         |
 | `llm_analytics`          | [AI observability](/docs/ai-observability), including evaluations and [prompts](/docs/prompt-management) |
-| `logs`                   | [Log querying](/docs/logs)                                     |
-| `notebooks`              | [Notebook management](/docs/notebooks)                                                 |
-| `persons`                | [Person and group management](/docs/data/persons)                                      |
-| `reverse_proxy`          | Reverse proxy record management                                                        |
-| `health_issues`          | [Health checks](/docs/health-checks), including outdated SDKs                          |
-| `sql`                    | SQL query execution                                                                    |
-| `surveys`                | [Survey management](/docs/surveys)                                                     |
-| `workflows`              | [Workflow management](/docs/workflows)                                                 |
-| `endpoints`              | [Endpoint management](/docs/endpoints)                                                 |
-| `replay`                 | [Session replay](/docs/session-replay)                                                 |
-| `replay_vision`          | [Replay Vision scanners](/docs/replay-vision)                                          |
-| `web_analytics`          | [Web analytics](/docs/web-analytics)                                                   |
-| `customer_analytics`     | [Customer analytics](/docs/customer-analytics/start-here)                              |
-| `conversations`          | [Support tickets](/docs/support)                                                       |
-| `signals`                | [Self-driving signals and inbox](/docs/self-driving)                                   |
-| `tasks`                  | [Tasks](/docs/tasks)                                                                   |
-| `tracing`                | [Distributed tracing](/docs/distributed-tracing/start-here)                            |
+| `logs`                   | [Log querying](/docs/logs)                                                                               |
+| `notebooks`              | [Notebook management](/docs/notebooks)                                                                   |
+| `persons`                | [Person and group management](/docs/data/persons)                                                        |
+| `reverse_proxy`          | Reverse proxy record management                                                                          |
+| `health_issues`          | [Health checks](/docs/health-checks), including outdated SDKs                                            |
+| `sql`                    | SQL query execution                                                                                      |
+| `surveys`                | [Survey management](/docs/surveys)                                                                       |
+| `workflows`              | [Workflow management](/docs/workflows)                                                                   |
+| `endpoints`              | [Endpoint management](/docs/endpoints)                                                                   |
+| `replay`                 | [Session replay](/docs/session-replay)                                                                   |
+| `replay_vision`          | [Replay Vision scanners](/docs/replay-vision)                                                            |
+| `web_analytics`          | [Web analytics](/docs/web-analytics)                                                                     |
+| `customer_analytics`     | [Customer analytics](/docs/customer-analytics/start-here)                                                |
+| `conversations`          | [Support tickets](/docs/support)                                                                         |
+| `signals`                | [Self-driving signals and inbox](/docs/self-driving)                                                     |
+| `tasks`                  | [Tasks](/docs/tasks)                                                                                     |
+| `tracing`                | [Distributed tracing](/docs/distributed-tracing/start-here)                                              |
 
 > **Note:** Hyphens and underscores are treated as equivalent in feature names (e.g., `error-tracking` and `error_tracking` both work).
 
@@ -339,13 +339,13 @@ https://mcp.posthog.com/mcp?resources=none
 https://mcp.posthog.com/mcp?resources=feature-flags,docs
 ```
 
-| Value              | Lists                                                                                       |
-| ------------------ | ------------------------------------------------------------------------------------------- |
-| `none`             | No resources                                                                                |
-| `skills`           | Every skill (`posthog://skills/...`)                                                        |
+| Value              | Lists                                                                                        |
+| ------------------ | -------------------------------------------------------------------------------------------- |
+| `none`             | No resources                                                                                 |
+| `skills`           | Every skill (`posthog://skills/...`)                                                         |
 | `<skill category>` | The skills in one category, such as `feature-flags` for `posthog://skills/feature-flags/...` |
-| `docs`             | Docs pages (`posthog://docs/...`)                                                           |
-| `apps`             | UI apps that render MCP tool results (`ui://posthog/...`)                                   |
+| `docs`             | Docs pages (`posthog://docs/...`)                                                            |
+| `apps`             | UI apps that render MCP tool results (`ui://posthog/...`)                                    |
 
 Values are comma-separated, and a resource is listed if it matches any of them. Hyphens and underscores are treated as equivalent.
 If you don't set the parameter, every resource is listed.
