@@ -322,14 +322,14 @@ const profileFields = {
     populate: { avatar: { fields: ['url'] } },
 }
 
-const feedPopulate = {
+export const feedPopulate = {
     profile: profileFields,
     lastReplyBy: profileFields,
     forumTopic: { fields: ['label', 'slug', 'icon'] },
     forumTags: { fields: ['label', 'slug'] },
 }
 
-const feedFields = [
+export const feedFields = [
     'subject',
     'permalink',
     'body',
