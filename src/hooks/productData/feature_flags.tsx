@@ -223,7 +223,7 @@ export const featureFlags = {
         title: 'MCP',
         headline: 'Manage flags from your editor',
         description:
-            'Create flags, configure targeting rules, and check rollout status from Cursor, Claude Code, VS Code, or any MCP-compatible agent.',
+            'Create flags, configure targeting rules, and check rollout status from Claude Code, Codex, Grok Build, VS Code, or any MCP-compatible agent.',
     },
     installation: {
         title: 'Install',

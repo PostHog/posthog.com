@@ -70,7 +70,7 @@ We kept shipping, people kept coming!
 
 ### October 2020: Billions of events supported
 
-This was a major update – PostHog started providing [ClickHouse support](/blog/how-we-turned-clickhouse-into-our-eventmansion). Whilst we launched based on PostgreSQL, as it was the easiest option to ship quickly, this enabled us to scale to billions of events.
+This was a major update – PostHog moved event storage to our own analytics warehouse. Whilst we launched based on PostgreSQL, as it was the easiest option to ship quickly, this enabled us to scale to billions of events.
 
 ### November 2020: Building a platform
 

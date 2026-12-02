@@ -68,8 +68,8 @@ export const applications: CarouselSlide[] = [
         description: (
             <>
                 <p>
-                    Create, update, test-invoke, and debug pipeline functions from Cursor, Claude Code, VS Code, or any
-                    MCP-compatible agent.
+                    Create, update, test-invoke, and debug pipeline functions from Claude Code, Codex, Grok Build, VS
+                    Code, or any MCP-compatible agent.
                 </p>
                 <div className="@container">
                     <LabeledList
@@ -124,7 +124,7 @@ export const applications: CarouselSlide[] = [
     },
 ]
 
-export const topFeatures: CarouselSlide[] = [
+export const keyFeatures: CarouselSlide[] = [
     {
         ...slideStyle,
         slug: 'sources',
@@ -146,7 +146,7 @@ export const topFeatures: CarouselSlide[] = [
                             <>
                                 Stripe, HubSpot, Salesforce, Zendesk, Postgres, MySQL, BigQuery, and{' '}
                                 <Link
-                                    to="/docs/data-pipelines/sources"
+                                    to="/data-pipelines/sources"
                                     className="font-bold underline"
                                     state={{ newWindow: true }}
                                 >

@@ -149,4 +149,4 @@ For open betas, follow the same process you would for GA: a release first, then 
 - [Small teams and launching products](/handbook/company/small-teams#launching-new-products-and-features)
 - [Product announcements](/handbook/marketing/product-announcements)
 - [Per-product activation](/handbook/growth/growth-engineering/per-product-activation)
-- [Writing ClickHouse queries for new products](/handbook/engineering/databases/clickhouse-queries-new-products)
+- [Writing warehouse queries for new products](/handbook/engineering/databases/clickhouse-queries-new-products)

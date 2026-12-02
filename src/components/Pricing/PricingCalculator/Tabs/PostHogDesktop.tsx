@@ -114,7 +114,7 @@ export default function PostHogDesktopTab({
                             <>
                                 Billed at exactly what the model provider charges, with no markup. See the{' '}
                                 <Link
-                                    to="/docs/posthog-desktop/pricing"
+                                    to="/desktop"
                                     className="text-red dark:text-yellow font-semibold"
                                 >
                                     per-model rates

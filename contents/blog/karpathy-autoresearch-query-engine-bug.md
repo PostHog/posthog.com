@@ -21,7 +21,7 @@ tags:
 
 A few weeks ago at a team offsite in Lisbon, we pointed an AI agent at our query engine, fed it slow queries from production, and let it run overnight.
 
-By the next morning it had found something embarrassing: for almost three years, every query with a timestamp filter had not been using ClickHouse's primary key correctly. [The fix](https://github.com/PostHog/posthog/pull/54819) cut the number of granules ClickHouse had to scan by 62% on the benchmark query, and made the query itself meaningfully faster. 
+By the next morning it had found something embarrassing: for almost three years, every query with a timestamp filter had not been using our warehouse's primary key correctly. [The fix](https://github.com/PostHog/posthog/pull/54819) cut the number of granules our warehouse had to scan by 62% on the benchmark query, and made the query itself meaningfully faster. 
 
 This post is about the setup we used, the bug itself, and what we're building now so this kind of analysis happens automatically.
 
@@ -31,11 +31,11 @@ The general idea isn't ours. Andrej Karpathy [packaged it up](https://github.com
 
 Karpathy ran it for two days against a depth-12 nanochat training run and found [about 20 changes that improved validation loss](https://x.com/karpathy/status/2031135152349524125), some of which transferred to a bigger model. The shape isn't new (DeepMind's [FunSearch](https://www.nature.com/articles/s41586-023-06924-6) (2023) and [Sakana's AI Scientist](https://sakana.ai/ai-scientist/) (2024) are earlier examples), but Karpathy's repo is small and concrete enough to inspire you to build your own version in an afternoon.
 
-The interesting part for us is the second-order effect: the agent doesn't carry the bias that comes from living in a codebase. To us, the `toTimeZone()` wrap had just always been there. The kind of code you stop seeing. The agent has no priors. It runs every diagnostic, reads the surrounding ClickHouse and PostHog source for context, and treats a three-year-old expression with the same suspicion as the line you wrote yesterday.
+The interesting part for us is the second-order effect: the agent doesn't carry the bias that comes from living in a codebase. To us, the `toTimeZone()` wrap had just always been there. The kind of code you stop seeing. The agent has no priors. It runs every diagnostic, reads the surrounding database and PostHog source for context, and treats a three-year-old expression with the same suspicion as the line you wrote yesterday.
 
-## Setting up autoresearch for ClickHouse in a hackathon
+## Setting up autoresearch for our warehouse in a hackathon
 
-Every year, we run [hackathons](/newsletter/hackathons) at company offsites. A lot of what's now PostHog ([session replay](/session-replay), the [data warehouse](/warehouse), [logs](/logs), and more) started this way. At a smaller joint team offsite for the [Analytics Platform](/teams/analytics-platform) and [Query Performance](/teams/query-performance) teams in Lisbon, our hackathon project was to do Karpathy's thing, but for ClickHouse query performance.
+Every year, we run [hackathons](/newsletter/hackathons) at company offsites. A lot of what's now PostHog ([session replay](/session-replay), the [data warehouse](/warehouse), [logs](/logs), and more) started this way. At a smaller joint team offsite for the [Analytics Platform](/teams/analytics-platform) and [Query Performance](/teams/query-performance) teams in Lisbon, our hackathon project was to do Karpathy's thing, but for warehouse query performance.
 
 The stack we used:
 
@@ -43,13 +43,13 @@ The stack we used:
 
 - **[`pi-autoresearch`](https://github.com/davebcn87/pi-autoresearch)**: a community extension by `davebcn87` that wires Karpathy's loop into pi. You give it an objective, a baseline, a benchmark command, and a target metric. It iterates, commits each candidate, runs the benchmark, and keeps a journal so the run survives context resets.
 
-- **A campaign orchestration contract** that we wrote on top of `pi-autoresearch`. The basic loop "try something, measure, keep or discard" is too loose when a single ClickHouse query has hundreds of plausible rewrites. Without a structure, an agent can fiddle with a corner of the query until it gives up; with it, you get something closer to how someone would actually run an investigation. We structured each investigation into four parts:
+- **A campaign orchestration contract** that we wrote on top of `pi-autoresearch`. The basic loop "try something, measure, keep or discard" is too loose when a single warehouse query has hundreds of plausible rewrites. Without a structure, an agent can fiddle with a corner of the query until it gives up; with it, you get something closer to how someone would actually run an investigation. We structured each investigation into four parts:
   1.  A **campaign** with one slow query and one git branch.
-  2. This is broken into **lanes**, optimization directions tied to a suspected bottleneck: predicate ordering, [JSON parsing](/blog/clickhouse-materialized-columns), timezone handling, primary key usage, and so on. Lanes can be paused when they stop yielding signal, split when they turn out to be two ideas, or merged when wins from different lanes turn out to combine.
+  2. This is broken into **lanes**, optimization directions tied to a suspected bottleneck: predicate ordering, JSON parsing, timezone handling, primary key usage, and so on. Lanes can be paused when they stop yielding signal, split when they turn out to be two ideas, or merged when wins from different lanes turn out to combine.
   3. A concrete, testable **hypothesis** inside each lane.
   4. An **experiment** inside each hypothesis with one run, benchmark, and verdict. The agent has to do an explicit reflection pass after every experiment instead of letting the loop just hill-climb. 
 
-- **A throwaway ClickHouse test cluster**: this kept iteration speed high and benchmark numbers predictable. The same data shape as production but anonymized and running on cheaper hardware dedicated to the agent. Running on a developer laptop would have been too slow for a useful inner loop; running on production would have meant fighting noisy neighbors and risking interference with customer queries.
+- **A throwaway warehouse test cluster**: this kept iteration speed high and benchmark numbers predictable. The same data shape as production but anonymized and running on cheaper hardware dedicated to the agent. Running on a developer laptop would have been too slow for a useful inner loop; running on production would have meant fighting noisy neighbors and risking interference with customer queries.
 
 Range-narrowing also helped. When a target query times out, the agent halves the range (30 days, 14, 7, 3, 1) until it completes in one to ten seconds, then optimizes against that narrowed version. That window is short enough for fast iteration but long enough that index and partition effects still matter. The current best candidate is periodically retested at the full range; once it completes there, the campaign "graduates" back and continues from the original query.
 
@@ -57,16 +57,16 @@ During the hackathon, we hand-fed it slow queries that we'd grumbled about in th
 
 ## Discovering our silently broken primary key
 
-ClickHouse is fast because it can skip work. Our `events` table is `PARTITION BY toYYYYMM(timestamp)` and the primary key is `(team_id, toDate(timestamp), event, …)`. A well-formed query with a timestamp bound should make ClickHouse drop entire months of data and then jump straight to the right week within the months it does have to look at.
+Our warehouse is fast because it can skip work. Our `events` table is `PARTITION BY toYYYYMM(timestamp)` and the primary key is `(team_id, toDate(timestamp), event, …)`. A well-formed query with a timestamp bound should make the warehouse drop entire months of data and then jump straight to the right week within the months it does have to look at.
 
 That's not what was happening.
 
-When we added per-team timezone support to HogQL [in April 2023](https://github.com/PostHog/posthog/pull/14968), we did the sensible thing and wrapped every reference to `timestamp` in `toTimeZone(timestamp, team_tz)` so display dates were correct. What we didn't realize is that the ClickHouse query planner can't see through `toTimeZone()`. This meant it couldn't derive bounds on:
+When we added per-team timezone support to HogQL [in April 2023](https://github.com/PostHog/posthog/pull/14968), we did the sensible thing and wrapped every reference to `timestamp` in `toTimeZone(timestamp, team_tz)` so display dates were correct. What we didn't realize is that the warehouse query planner can't see through `toTimeZone()`. This meant it couldn't derive bounds on:
 
 - `toYYYYMM(timestamp)` from `toTimeZone(timestamp, tz) >= '2024-03-01'`, so partition pruning was off.
 - `toDate(timestamp)` so the primary key was being used for `team_id` and `event` but stopping there.
 
-The reason this hadn't already paged us is that ClickHouse also has a [MinMax skip index](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree#available-types-of-indices) on `timestamp`. A MinMax index stores the smallest and largest value of a column per "granule" (8,192 rows by default). When you compare `toTimeZone(timestamp, tz)` against a constant, ClickHouse can still evaluate that against each granule's min/max and skip the ones whose range doesn't overlap. This is much weaker than partition pruning, but it works, so queries weren't catastrophically slow, just measurably slower than they should have been.
+The reason this hadn't already paged us is that our warehouse also has a MinMax skip index on `timestamp`. A MinMax index stores the smallest and largest value of a column per "granule" (8,192 rows by default). When you compare `toTimeZone(timestamp, tz)` against a constant, the warehouse can still evaluate that against each granule's min/max and skip the ones whose range doesn't overlap. This is much weaker than partition pruning, but it works, so queries weren't catastrophically slow, just measurably slower than they should have been.
 
 That's the kind of bug that hides forever. It's slow, but not "page someone" slow. Every query is affected, so nobody can A/B compare against a "good" version. And the smoking gun lives in the output of `EXPLAIN PLAN indexes=1, json=1`, which nobody runs unless they already suspect something.
 
