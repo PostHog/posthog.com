@@ -166,7 +166,7 @@ Data-wise, we unfortunately don't have much of a clear read on how this version 
 
 ## Onboarding 8.0: The one with videos
 
-[Onboarding 8.0](https://github.com/PostHog/requests-for-comments-public/issues/414) rolled in some small, tactical changes to our emails and attempted to build on the cross-sell logic we started in Onboarding 7.0. It also used a lot of videos, as we'd just started building our video team at PostHog and were finally able to create richer assets.
+[Onboarding 8.0](https://github.com/PostHog/requests-for-comments-public/issues/414) rolled in some small, tactical changes to our emails and attempted to build on the cross-sell logic we started in Onboarding 7.0. It also used a lot of videos, as we'd just started building our <SmallTeam slug="youtube">video team</SmallTeam> at PostHog and were finally able to create richer assets.
 
 Under the hood, most of the changes were about cross-sell. We extended the cross-sell logic so it ran at every layer of the flow and went three products deep, and added three more cross-sell checks after a user's first 30 days. We also moved the add-on email to a more prominent spot (people liked it), added a pricing explanation step, and renamed Max AI to PostHog AI.
 

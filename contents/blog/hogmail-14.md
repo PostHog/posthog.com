@@ -18,7 +18,7 @@ category: General
 
 ## #posthog-blog
 
-👩‍💻 [All the cool things we built at our Rome hackathon](https://posthog.com/blog/rome-hackathon): Behind the scenes of the Team Product Analytics offsite in Rome, where they completed a 24-hour hackathon. Must read.
+👩‍💻 [All the cool things we built at our Rome hackathon](https://posthog.com/blog/rome-hackathon): Behind the scenes of the <SmallTeam slug="analytics">Team Product Analytics</SmallTeam> offsite in Rome, where they completed a 24-hour hackathon. Must read.
 
 🚴‍♂️ [What motivates me as a CEO](https://posthog.com/blog/what-motivates-me): James shares what motivates him and how that's changed as PostHog evolves.
 

@@ -65,7 +65,7 @@ Next quarter, we'll be working on our CDP – we want to make that a first class
 
 It's not all product: 
 
-- In our growth team, we made a lot of progress last year on conversion to revenue, which grew 6x, but we're now looking at ways to give away as much as we can, for free, to _get in first_. 
+- In our <SmallTeam slug="growth">growth team</SmallTeam>, we made a lot of progress last year on conversion to revenue, which grew 6x, but we're now looking at ways to give away as much as we can, for free, to _get in first_. 
 
 - In our customer success team, we're getting more targeted in our approach so we focus on high-growth companies.
 

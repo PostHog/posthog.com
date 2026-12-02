@@ -13,7 +13,7 @@ Our Sales and Customer Success teams look after customers paying $20k a year or 
  - Technical Account Managers focused on expansion from existing customers and closing new business from product-led leads.
  - Customer Success Managers focused on the retention of customers using all of our products already.
  - Onboarding Specialists focused on ensuring newer and smaller customers are set up for success with PostHog.
- - [Forward Deployed Engineers](/teams/forward-deployed-engineering) focused on getting embedded with customers to fill the gap between what PostHog does and what the customer needs.
+ - <SmallTeam slug="forward-deployed-engineering">Forward Deployed Engineers</SmallTeam> focused on getting embedded with customers to fill the gap between what PostHog does and what the customer needs.
 
 We've proven that [the way we do sales](/sales) works at a small scale, we are now growing the team in line with increased top-of-funnel growth for PostHog. Please check our [careers page](/careers) for our open roles. 
 
@@ -43,7 +43,7 @@ Ultimately, we want someone who we'd want to buy from.
 
 #### Culture interview
 
-This is our usual first-round interview with a member of the Talent team. 
+This is our usual first-round interview with a member of the <SmallTeam slug="talent">Talent team</SmallTeam>. 
 
 #### Technical interview and demo
 
@@ -59,7 +59,7 @@ Part of this session will be a demo role-play so that we can assess how you talk
 
 #### Culture and motivation interview
 
-In this 30-minute interview, you'll meet with [Ben](/community/profiles/30205), who will be trying to answer "Are they a good cultural fit for the Sales team at PostHog?".  
+In this 30-minute interview, you'll meet with <TeamMember name="Ben White" showOnlyFirstName />, who will be trying to answer "Are they a good cultural fit for the Sales team at PostHog?".  
 
 #### Sales and Onboarding SuperDay
 
@@ -70,8 +70,8 @@ We will share the task with you at the start of the day. The task is representat
 A Sales and CS SuperDay usually looks like this (_there is a degree of flexibility due to time zone differences):_
 
 *   Kick-off session
-*   Meet with [Tim](/community/profiles/27730), who will be trying to answer "Would I buy from this person?"
-*   Meet with [Ben](/community/profiles/30205), who will be doing a culture and vibe check.
+*   Meet with <TeamMember name="Tim Glaser" showOnlyFirstName />, who will be trying to answer "Would I buy from this person?"
+*   Meet with <TeamMember name="Ben White" showOnlyFirstName />, who will be doing a culture and vibe check.
 *   Time to focus on the task, we can provide support via your personal Slack channel (use the channel, don't slide into people's DMs)
 *   PostHog demo role-play with the team lead
 *   Meet a few members of our team for a quick chat
@@ -84,7 +84,7 @@ Overall, you should spend at least 80% of your time and energy on the task and l
 
 #### Culture interview
 
-This is our usual first-round interview with a member of the People & Ops team.
+This is our usual first-round interview with a member of the <SmallTeam slug="people">People & Ops team</SmallTeam>.
 
 #### Small Team interview
 
@@ -92,7 +92,7 @@ The small team interview with the relevant team lead usually lasts 45 minutes.  
 
 #### Culture and motivation interview
 
-In this 30-minute interview, you'll meet with [Simon](/community/profiles/28895), who will be trying to answer "Are they a good cultural fit for the Customer Success team at PostHog?".
+In this 30-minute interview, you'll meet with <TeamMember name="Simon Fisher" showOnlyFirstName />, who will be trying to answer "Are they a good cultural fit for the Customer Success team at PostHog?".
 
 #### Customer Success SuperDay
 
@@ -107,7 +107,7 @@ Scheduled throughout the day, you'll also have:
 *   A kick-off call (30 min) - a session with Dana or Phil to go over the task for the day!
 *   A product demo (30 min) - a session spent understanding your demoing style, your comfort with PostHog, and with ambiguous situations.
 *   A peer team interview (30 min) - a session dedicated to team members to get to know you, and for you to ask as many questions as you have!
-*   A short chat with a co-founder, Blitzscale Team member, or relevant Group Lead - a brief conversation about culture and motivation.
+*   A short chat with a co-founder, <SmallTeam slug="blitzscale" /> member, or relevant Group Lead - a brief conversation about culture and motivation.
 
 You'll also have access to a dedicated Slack channel with the team throughout the day. Use it - share progress, ask questions, surface blockers.
 

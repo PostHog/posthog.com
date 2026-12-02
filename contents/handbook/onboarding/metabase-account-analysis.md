@@ -65,7 +65,7 @@ Session replay controls must be added for each project separately.
 
 #### 5. Org membership permission level
 
-We use `all_admins_owners` to send our outreach emails on the onboarding team. You can copy all of them for your first email, and if the list gets too long, you can compare it with the list of active users in Vitally to see who might see your email. After a while, if you haven’t heard back, next time you can experiment with emailing recently active users from Vitally as well.
+We use `all_admins_owners` to send our outreach emails on the <SmallTeam slug="scaled-customer-success">onboarding team</SmallTeam>. You can copy all of them for your first email, and if the list gets too long, you can compare it with the list of active users in Vitally to see who might see your email. After a while, if you haven’t heard back, next time you can experiment with emailing recently active users from Vitally as well.
 
 ![Metabase admin owner member emails](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/9_Metabase_admin_and_owner_emails_a97b599cef.png)
 
@@ -113,7 +113,7 @@ Here, for example, you can see an error in the implementation of the Feature Fla
 
 ![Metabase billing deep dive dashboard example](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/15_Metabase_billing_deep_dive_example_6e669be134.png)
 
-The breakdown by “product x team_id” helps understand the usage per project (by project ID). It's a very popular feature request that the Billing team is working on so that it can also be accessible within PostHog.
+The breakdown by “product x team_id” helps understand the usage per project (by project ID). It's a very popular feature request that the <SmallTeam slug="billing">Billing team</SmallTeam> is working on so that it can also be accessible within PostHog.
 
 ![Metabase billing deep dive usage per project](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/16_Metabase_billing_deep_dive_usage_per_project_363939fdb4.png)
 

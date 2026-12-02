@@ -40,7 +40,7 @@ PostHog 1.34.0 focuses on supporting collaboration and helping you to find and s
 -   [Property group filtering](#new-property-group-filtering)
 -   [Smart insight naming](#improvement-smart-insight-naming)
 -   [Staff user controls](#new-staff-users)
--   [Sharding and replication support for ClickHouse](#new-sharding-and-replication-support-for-clickhouse)
+-   [Sharding and replication support for the warehouse](#new-sharding-and-replication-support-for-the-warehouse)
 
 ### New: Project homepages
 
@@ -80,11 +80,11 @@ Self-hosted users can now manage staff users on their instance settings. Staff u
 
 You can manage staff users either via the PostHog UI, or the API if you prefer - check out [the staff user docs](/docs/self-host/configure/instance-settings#staff-users) for more information.
 
-### New: Sharding and replication support for ClickHouse
+### New: Sharding and replication support for the warehouse
 
-Self-hosted users can now shard and replicate their data on ClickHouse to scale horizontally. This can help improve fault tolerance and improve query performance in certain situations.
+Self-hosted users can now shard and replicate their warehouse data to scale horizontally. This can help improve fault tolerance and improve query performance in certain situations.
 
-Check out the [horizontal scaling runbook](/docs/runbook/services/clickhouse/sharding-and-replication) for more information.
+Check out the [self-hosting docs](/docs/self-host) for more information.
 
 ### Other improvements & fixes
 

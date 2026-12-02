@@ -58,7 +58,7 @@ If you use an AI coding agent with the [PostHog MCP server](/docs/model-context-
 List all stale feature flags in my project.
 ```
 
-The MCP server calls `feature-flag-get-all` with `active: "STALE"` and returns the results. This works in any MCP client like Claude Code, Cursor, Windsurf, VS Code, and others. See [Manage flags with MCP](/docs/feature-flags/surfaces/mcp).
+The MCP server calls `feature-flag-get-all` with `active: "STALE"` and returns the results. This works in any MCP client like Claude Code, Codex, Grok Build, VS Code, and others. See [Manage flags with MCP](/docs/feature-flags/surfaces/mcp).
 
 ## 2. Removing flags from code
 
@@ -137,7 +137,7 @@ The AST-based clean up is not perfect, check the diffs carefully before committi
 
 ### Using an AI coding agent
 
-Update the list of flags to update and paste this prompt into any AI coding agent (Claude Code, Cursor, Copilot, etc.):
+Update the list of flags to update and paste this prompt into any AI coding agent (Claude Code, Codex, Grok Build, Copilot, etc.):
 
 ```text
 Find and remove all references to these feature flags in the codebase.
@@ -210,7 +210,7 @@ Some patterns teams use:
 
 - **Capture the decision in the same approval step.** When a human approves a flag for cleanup, also have them specify which path to keep. Pass that to whatever does the code edits.
 
-- **AI coding agent with mandatory human review.** Hand the flag list and rollout state to a coding agent (Claude Code, Cursor, Copilot Workspace, etc.) and have it open a *separate* PR with proposed code edits. Don't auto-merge. A human reviews the diff. Keep this PR distinct from the API-disable step so the blast radius of each change is clear.
+- **AI coding agent with mandatory human review.** Hand the flag list and rollout state to a coding agent (Claude Code, Codex, Grok Build, Copilot Workspace, etc.) and have it open a *separate* PR with proposed code edits. Don't auto-merge. A human reviews the diff. Keep this PR distinct from the API-disable step so the blast radius of each change is clear.
 
 - **Codeowners-based routing** so the right team gets pinged on the code-cleanup PR.
 

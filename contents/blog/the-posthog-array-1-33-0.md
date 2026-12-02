@@ -11,7 +11,7 @@ featuredImageType: full
 ogImage: generated
 excerpt: >-
   Introducing a full multivariate Experimentation suite, granular permissions on
-  dashboards, Altinity Cloud support for ClickHouse, configuring your instance
+  dashboards, Altinity Cloud support, configuring your instance
   from the PostHog UI and 290+ improvements/fixes.
 category: PostHog news
 tags:
@@ -19,7 +19,7 @@ tags:
   - Release notes
 ---
 
-PostHog 1.33.0 introduces a full Experimentation suite, enabling you to run multivariate experiments to ensure you maximize value for your end users. Introducing also support for a managed ClickHouse infrastructure through Altinity Cloud, insight legends and insight permalinks. Plus, there are over 290+ improvements and bugfixes included!
+PostHog 1.33.0 introduces a full Experimentation suite, enabling you to run multivariate experiments to ensure you maximize value for your end users. Introducing also support for managed warehouse infrastructure through Altinity Cloud, insight legends and insight permalinks. Plus, there are over 290+ improvements and bugfixes included!
 
 For Enterprise customers, we've also added the ability to set granular permissions on dashboards.
 
@@ -74,7 +74,7 @@ It's now possible to granularly control team members' access to dashboards – b
 
 ### New: Altinity Cloud support
 
-We've partnered with Altinity to offer a worry-free managed ClickHouse database. Altinity is an expert in ClickHouse and data infrastructure and helps large organizations to deploy, manage and scale their PostHog instance. If you need to self-host PostHog, but don't want to manage the deployment yourself then Altinity is the solution for you.
+We've partnered with Altinity to offer a worry-free managed warehouse database. Altinity is an expert in data infrastructure and helps large organizations to deploy, manage and scale their PostHog instance. If you need to self-host PostHog, but don't want to manage the deployment yourself then Altinity is the solution for you.
 
 <br />
 

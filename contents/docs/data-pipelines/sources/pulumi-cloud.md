@@ -13,11 +13,11 @@ import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import SyncModes from "../\_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-[Pulumi Cloud](https://www.pulumi.com/product/pulumi-cloud/) is the managed control plane for Pulumi infrastructure as code. This connector pulls your stacks and their tags, their full update history, Pulumi Deployments runs, the Insights resource index, policy issues, organization members, daily resources under management, and organization audit logs into the PostHog data warehouse, so you can measure deployment frequency, change-failure rate, and lead time for infrastructure changes alongside your product data.
+[Pulumi Cloud](https://www.pulumi.com/product/pulumi-cloud/) is the managed control plane for Pulumi infrastructure as code. This connector pulls your stacks and their tags, their full update history, Pulumi Deployments runs, the Insights resource index, policies and policy issues, organization members and teams, daily resources under management, and organization audit logs into the PostHog data warehouse, so you can measure deployment frequency, change-failure rate, and lead time for infrastructure changes alongside your product data.
 
 ## Prerequisites
 
-You need a Pulumi Cloud account and an access token for a member of the organization you want to sync. The **Audit logs** table additionally requires a Pulumi Cloud plan with audit logs enabled (Enterprise or Business Critical), and the **Deployments** table only has data if your organization uses Pulumi Deployments.
+You need a Pulumi Cloud account and an access token for a member of the organization you want to sync. The **Audit logs** and **Teams** tables additionally require a Pulumi Cloud plan that includes audit logs and teams (Enterprise or Business Critical), so they're not selected for sync by default. The **Deployments** table only has data if your organization uses Pulumi Deployments.
 
 ## Adding a data source
 
@@ -44,7 +44,7 @@ The **Organization** field takes your organization name as it appears in your Pu
 ## Troubleshooting
 
 - **401 Unauthorized** — the access token is invalid or has been revoked. Create a new access token in Pulumi Cloud and reconnect.
-- **403 Forbidden** — the token is valid but does not have access to the requested data. Check that the token's owner is a member of the organization, and for audit logs, that your plan has audit logs enabled.
-- **Audit logs table is empty or fails** — audit logs are only available on Pulumi Cloud plans with audit logs enabled. Deselect the table if your plan does not include them.
+- **403 Forbidden** — the token is valid but does not have access to the requested data. Check that the token's owner is a member of the organization, and for audit logs or teams, that your plan includes them.
+- **Audit logs or Teams table is empty or fails** — audit logs and teams are only available on Pulumi Cloud plans that include them (Enterprise or Business Critical). Deselect these tables if your plan does not include them.
 
 <TroubleshootingLink />
