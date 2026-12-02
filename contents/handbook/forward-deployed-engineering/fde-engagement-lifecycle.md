@@ -69,7 +69,7 @@ The customer has the proposal, and we're waiting for a signature.
 
 - Every proposal has an acceptance deadline. Set it to fit the customer's timeline. For example, if a customer must migrate within 30 days, the deadline must leave enough time to do the work after they sign. Put the deadline in the proposal, and tell the customer about it when you send it.
 - Answer the customer's technical questions, and update the proposal if the scope changes.
-- Pencil in a kickoff date and flag it to the wider FDE team, so we can plan capacity.
+- Pencil in a kickoff date and flag it to the wider <SmallTeam slug="forward-deployed-engineering">FDE team</SmallTeam>, so we can plan capacity.
 
 Once the customer signs, the engagement moves to **active engagement**. If they decline, or the deadline passes without a signature, close it as [assisted](#assisted) or [lost](#lost), depending on whether we delivered any work. If the customer comes back later, start again from scoping, because the scope and our capacity have probably changed.
 

@@ -113,7 +113,7 @@ The [PostHog test sender](/docs/workflows/email/test-sender) lets you send befor
 | Emails for each project | 1,000 a day |
 | Emails to each address | 1,000 a day across your organization |
 | Recipients | Active members of your organization with a verified email address |
-| Not supported | CC, BCC, attachments, a custom `from` or `reply_to`, UTM tags, and marketing categories |
+| Not supported | CC, BCC, attachments, a custom `from` or `reply_to`, and UTM tags. Sends from code also refuse marketing categories. |
 
 The limits refill through the day. When one is reached, PostHog skips the email with the reason `daily_cap_reached`.
 

@@ -95,7 +95,7 @@ Error tracking is usually bought by backend and full-stack engineers, replay by 
 | [CloudPeek](/customers/cloudpeek) | Log files on the server, to PostHog logs + error tracking | "We spot an exception in Error Tracking and pivot straight into Logs to understand the full context of what went wrong." |
 | [11x](/customers/11x) | Hotjar + FullStory, to PostHog | "Now, all our engineers use PostHog replays when looking into issues like that." |
 
-**Heard a great story?** Flag customers who switched from another tool, can name a result, praise us unprompted, or that other customers would recognize. Send [Sara](/community/profiles/35224) the customer, the product and what they said.
+**Heard a great story?** Flag customers who switched from another tool, can name a result, praise us unprompted, or that other customers would recognize. Send <TeamMember name="Sara Miteva" showOnlyFirstName /> the customer, the product and what they said.
 
 > **What customers are saying this week.** <PrivateLink url="https://posthog.slack.com/archives/C0C80AWLWQ0">#observability-intel-bots</PrivateLink> posts a roundup twice a week from sales calls and Slack: new switches, objections, competitor moves and Replay Vision feedback. Join it to stay current, and reply in the thread if something's wrong or missing.
 

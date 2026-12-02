@@ -69,7 +69,7 @@ Notes:
 - Automation is the base level everywhere a direct human coverage isn't needed. Below-$500 MRR accounts and sub-$20k steady-state accounts have no human owner by design.
 - TAM allocation can start during Implementing when a deal closed with a qualified expansion opp.
 - Growth TAM pickup can happen during Implementing for a fast-ramping sub-$20k account.
-- The onboarding team's coverage is wide because its trigger is first payment, which can land anywhere from Exploring through Ramping.
+- The <SmallTeam slug="scaled-customer-success">onboarding team</SmallTeam>'s coverage is wide because its trigger is first payment, which can land anywhere from Exploring through Ramping.
 - BDR coverage is top-of-funnel only: BDRs source and qualify accounts at Exploring (primarily via cold outbound to accounts with no inbound buying signal) and hand off to the TAE at Evaluating. They don't carry the account past that handoff.
 - FDE coverage is conditional where TAM, CSM, or TAE sell an FDE engagement to a customer account and then an FDE runs a short-term, hands-on technical engagement where the implementation need is more than a TAM or CSM can deliver. 
   - The 🟡 at Proving covers the case where an FDE helps prove technical fit during a POC with a top prospect. 

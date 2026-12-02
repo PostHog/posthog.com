@@ -24,14 +24,14 @@ Tim and James are responsible for making any final decision to let someone go.
 
 We use the following general process for managing people whose performance isn't up to the right standard. We modify this slightly depending on the specific nature of the role and how long they have been at PostHog, so the process isn't identical in every case:
 
--   Typically, a manager or member of the exec team will raise that a team member isn't meeting our performance expectations. They discuss what the issues are and a plan to improve. The relevant exec team member follows up with the person's manager.
--   The person's manager has a meeting with the team member to let them know explicitly that their performance is not meeting expectations, and that if it continues then they will not be able to continue at PostHog. This meeting may include a member of the exec team, depending on role.
+-   Typically, a manager or member of the <SmallTeam slug="blitzscale">exec team</SmallTeam> will raise that a team member isn't meeting our performance expectations. They discuss what the issues are and a plan to improve. The relevant <SmallTeam slug="blitzscale">exec team</SmallTeam> member follows up with the person's manager.
+-   The person's manager has a meeting with the team member to let them know explicitly that their performance is not meeting expectations, and that if it continues then they will not be able to continue at PostHog. This meeting may include a member of the <SmallTeam slug="blitzscale">exec team</SmallTeam>, depending on role.
     -   If the person is a manager, we usually collect feedback from their team beforehand.
 -   We outline to the team member exactly what good performance looks like. We collaborate with them to come up with a plan (e.g. specific things to ship), and a timeline for improvement. Usually this is a few weeks for someone new to PostHog, but may be longer if the person has been at PostHog for a while. We schedule a time for a follow up conversation at the end of this period.
     -   If the person doesn't accept the feedback at the time and/or we don't feel like there is a realistic path to them improving, we may follow up to let them go sooner than this.
 -   At the follow up meeting, we either confirm that performance has improved and they are on the right track, or that we have decided to let them go right away.
 
-In cases where a team member's role can no longer be justified, we usually make a decision as an exec team and then let the team member know straight away - unfortunately it is not feasible to let someone know that we are thinking of getting rid of their role.
+In cases where a team member's role can no longer be justified, we usually make a decision as an <SmallTeam slug="blitzscale">exec team</SmallTeam> and then let the team member know straight away - unfortunately it is not feasible to let someone know that we are thinking of getting rid of their role.
 
 In either case, we will usually ask the team member to stop working immediately. Final pay and severance are calculated as below.
 
@@ -39,7 +39,7 @@ In either case, we will usually ask the team member to stop working immediately.
 
 ## Communicating departures
 
-In the case of voluntary departure, we will ask the team member if they wish to share what they're up to next with the team. If you have resigned, please speak to the relevant team Blitzscale member to agree on who will communicate you are leaving. Please don't announce your resignation until the relevant member of the Blitzscale team has given the go ahead as they may need to prepare accordingly for the impact of your resignation.
+In the case of voluntary departure, we will ask the team member if they wish to share what they're up to next with the team. If you have resigned, please speak to the relevant <SmallTeam slug="blitzscale">team Blitzscale</SmallTeam> member to agree on who will communicate you are leaving. Please don't announce your resignation until the relevant member of the <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam> has given the go ahead as they may need to prepare accordingly for the impact of your resignation.
 
 In the case of involuntary departure, we will aim to be as transparent as possible about the reasons behind the departure, while respecting the individual's privacy.
 
@@ -52,7 +52,7 @@ At PostHog, we keep things simple: we don’t give personal or professional refe
 **Expectations for current employees:**
 If someone contacts you directly about a current or former employee:
 
--   Don’t answer the request yourself — just forward it to the People & Ops team.
+-   Don’t answer the request yourself — just forward it to the <SmallTeam slug="people">People & Ops team</SmallTeam>.
 -   Don’t share opinions or details about someone’s performance or why they left.
 -   Don’t speak (or appear to speak) on behalf of PostHog.
 
@@ -62,9 +62,9 @@ This helps us keep things consistent and protects everyone’s privacy.
 
 ## For team leads
 
-If a team lead has resigned, the Blitzscale team should figure out who will take on the team lead responsibilities and have that prepared to let the team know just before the resignation is announced or as part of the announcement.
+If a team lead has resigned, the <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam> should figure out who will take on the team lead responsibilities and have that prepared to let the team know just before the resignation is announced or as part of the announcement.
 
-For involuntary leavers, we will schedule a call. During the call, someone on the ops team will be on hand to deprovisioning accounts. This is run through our access management tool Zluri. For any steps that require manual completion, team members will received a slack message from Zluri to complete the step and confirm when it has been done. 
+For involuntary leavers, we will schedule a call. During the call, someone on the <SmallTeam slug="people">ops team</SmallTeam> will be on hand to deprovisioning accounts. This is run through our access management tool Zluri. For any steps that require manual completion, team members will received a slack message from Zluri to complete the step and confirm when it has been done. 
 
 We will then send over an email covering the following points with the team member:
 
@@ -92,4 +92,4 @@ If a team member has been allocated share options, we will confirm how many have
 
 ## Offboarding checklist
 
-This is maintained as an <PrivateLink url="https://github.com/PostHog/company-internal/blob/master/.github/ISSUE_TEMPLATE/offboarding.md">issue template in GitHub</PrivateLink>. The People team will create a new offboarding Issue for each leaver.
+This is maintained as an <PrivateLink url="https://github.com/PostHog/company-internal/blob/master/.github/ISSUE_TEMPLATE/offboarding.md">issue template in GitHub</PrivateLink>. The <SmallTeam slug="people">People team</SmallTeam> will create a new offboarding Issue for each leaver.

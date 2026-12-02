@@ -5,8 +5,8 @@ sidebar: Docs
 showTitle: true
 ---
 
-import { CallToAction } from 'components/CallToAction'
-import { CalloutBox } from 'components/Docs/CalloutBox'
+import { CallToAction } from "components/CallToAction";
+import { CalloutBox } from "components/Docs/CalloutBox";
 
 A report groups related [signals](/docs/self-driving/signals) into one item of work. Instead of triaging a noisy stream of findings, you get a single, framed problem with the evidence behind it.
 
@@ -47,6 +47,8 @@ With the new UI, your highest-priority reports are on Home under **For you today
 A report you resolve stays resolved – resolving is terminal, and a resolved report never quietly reopens. If the same problem comes back later, the loop files a **fresh** report for the new occurrence instead of reviving the old one.
 
 That's deliberate: the recurrence is genuinely new information. Reopening would blur two separate incidents into one item and lose the fact that a fix didn't hold, where a new report makes the pattern visible.
+
+Dismissing works the same way unless you said the issue isn't wanted. If you dismissed a report with **Won't fix - intentional behavior** or **Not relevant to this project**, new matching signals join the dismissed report and don't resurface. With any other reason, the next matching signal starts a fresh, linked report, and later matching signals join that one – so each dismissal leads to at most one new report. Research on the new report takes your dismissal reason and note into account, except after **Agent picked the wrong repository**, where it starts fresh.
 
 ## Next step
 

@@ -333,7 +333,7 @@ export const sessionReplay = {
         title: 'MCP',
         headline: 'Search replays from your editor',
         description:
-            'Find session recordings from Cursor, Claude Code, VS Code, or any MCP-compatible agent. Filter by events, user properties, and frustration signals.',
+            'Find session recordings from Claude Code, Codex, Grok Build, VS Code, or any MCP-compatible agent. Filter by events, user properties, and frustration signals.',
     },
     installation: {
         title: 'Install',

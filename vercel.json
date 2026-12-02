@@ -16,6 +16,33 @@
             ]
         },
         {
+            "source": "/forum/:path*",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex"
+                }
+            ]
+        },
+        {
+            "source": "/questions/:path*",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex"
+                }
+            ]
+        },
+        {
+            "source": "/community/:path*",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex"
+                }
+            ]
+        },
+        {
             "source": "/docs/:path*",
             "headers": [
                 {
@@ -109,6 +136,23 @@
             ]
         },
         {
+            "source": "/.well-known/ai-catalog.json",
+            "headers": [
+                {
+                    "key": "Content-Type",
+                    "value": "application/ai-catalog+json"
+                },
+                {
+                    "key": "Access-Control-Allow-Origin",
+                    "value": "*"
+                },
+                {
+                    "key": "Cache-Control",
+                    "value": "public, max-age=3600"
+                }
+            ]
+        },
+        {
             "source": "/.well-known/oauth/:app/logo.png",
             "headers": [
                 {
@@ -132,6 +176,14 @@
         }
     ],
     "rewrites": [
+        {
+            "source": "/install.sh",
+            "destination": "https://releases.posthog.com/hog/install.sh"
+        },
+        {
+            "source": "/install.ps1",
+            "destination": "https://releases.posthog.com/hog/install.ps1"
+        },
         {
             "source": "/docs/references/:slug(.*-\\d.*).md",
             "destination": "/docs/references/version-unavailable.md"
@@ -1922,8 +1974,8 @@
             "destination": "/desktop"
         },
         {
-            "source": "/slack-app",
-            "destination": "/slack"
+            "source": "/slack-app:ext(\\.md)?",
+            "destination": "/slack:ext?"
         },
         {
             "source": "/blog/autoresearch-query-bug",
@@ -7610,6 +7662,41 @@
             "destination": "/product-engineer/what-is-a-product-engineer"
         },
         {
+            "source": "/blog/how-we-turned-clickhouse-into-our-eventmansion:ext(\\.md)?",
+            "destination": "/docs/how-posthog-works:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/blog/clickhouse-announcement:ext(\\.md)?",
+            "destination": "/docs/how-posthog-works:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/blog/clickhouse-materialized-columns:ext(\\.md)?",
+            "destination": "/docs/sql/optimizing-queries:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/blog/secrets-of-posthog-query-performance:ext(\\.md)?",
+            "destination": "/docs/sql/optimizing-queries:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/blog/introducing-housewatch:ext(\\.md)?",
+            "destination": "/blog",
+            "statusCode": 301
+        },
+        {
+            "source": "/blog/posthog-altinity-announce:ext(\\.md)?",
+            "destination": "/blog",
+            "statusCode": 301
+        },
+        {
+            "source": "/blog/why-we-rebuilt-our-data-warehouse:ext(\\.md)?",
+            "destination": "/blog/moving-off-duckdb:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/product-engineer",
             "destination": "/product-engineer/what-is-a-product-engineer"
         },
@@ -7644,6 +7731,16 @@
         {
             "source": "/handbook/brand/design-principles",
             "destination": "/handbook/brand/foundations"
+        },
+        {
+            "source": "/handbook/engineering/clickhouse:ext(\\.md)?",
+            "destination": "/teams/clickhouse",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/engineering/clickhouse/:path*:ext(\\.md)?",
+            "destination": "/teams/clickhouse",
+            "statusCode": 301
         },
         {
             "source": "/login",
@@ -8080,6 +8177,11 @@
         {
             "source": "/questions/subscriptions",
             "destination": "/forum/following",
+            "statusCode": 301
+        },
+        {
+            "source": "/questions/topic/pricing",
+            "destination": "/pricing",
             "statusCode": 301
         },
         {

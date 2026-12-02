@@ -4,7 +4,7 @@ sidebar: Handbook
 showTitle: true
 ---
 
-If you plan on recording a demo, a screen share, or the PostHog UI for use on the PostHog website and/or YouTube channel, the PostHog YouTube team kindly asks you to watch the video below and follow the corresponding instructions for your recordings.
+If you plan on recording a demo, a screen share, or the PostHog UI for use on the PostHog website and/or YouTube channel, the PostHog <SmallTeam slug="youtube">YouTube team</SmallTeam> kindly asks you to watch the video below and follow the corresponding instructions for your recordings.
 
 > **Important!** While Loom is great for personal use videos, it does not meet our quality standards for videos that will be going on the PostHog website and/or YouTube channel. Please use [Screen Studio](https://screen.studio/download) for such recordings, steps listed below.
 
@@ -20,7 +20,7 @@ You like cookies? Then watch this video. Plus, you’ll learn about how to prope
 
 - [Download Screen Studio](https://screen.studio/download). 
 
-Screen Studio is free to record and edit with, but **exporting now requires a paid subscription**. If you just need to hand a `.screenstudio` project to the YouTube team (see step 7), the free version is enough and you don't need to upgrade.
+Screen Studio is free to record and edit with, but **exporting now requires a paid subscription**. If you just need to hand a `.screenstudio` project to the <SmallTeam slug="youtube">YouTube team</SmallTeam> (see step 7), the free version is enough and you don't need to upgrade.
 
 If you need to export the video yourself – for example to embed it in docs or the handbook – you will need to upgrade.
 
@@ -83,13 +83,13 @@ Now simply go up to the “File” menu and select “Save as...”.
 
 Use your name or the project’s name for the file name, and ensure the file ends in the `.screenstudio` file extension. 
 
-Drag that file into the <PrivateLink url="https://drive.google.com/drive/folders/1syLVUYgRkX81fP7LXzt1M7hSK0OarrWn?usp=drive_link">“ScreenStudio Projects” Google Drive</PrivateLink> and ping the YouTube team/member in the corresponding GitHub issue. <br />
+Drag that file into the <PrivateLink url="https://drive.google.com/drive/folders/1syLVUYgRkX81fP7LXzt1M7hSK0OarrWn?usp=drive_link">“ScreenStudio Projects” Google Drive</PrivateLink> and ping the <SmallTeam slug="youtube">YouTube team</SmallTeam>/member in the corresponding GitHub issue. <br />
         
 > **Important!** If your recording contains any customer-sensitive information that needs to be blurred or removed, please leave exact timestamps of where the information appears in the recording project. Please triple check your work, as our post team will not always be able to catch this on our own.  
 
 ## 8. (Optional) Export and upload to Cloudinary
 
-If your recording is going into docs or the handbook rather than through the YouTube team, export it from Screen Studio (this needs a paid plan – see step 1), then upload it to Cloudinary to get a URL you can embed.
+If your recording is going into docs or the handbook rather than through the <SmallTeam slug="youtube">YouTube team</SmallTeam>, export it from Screen Studio (this needs a paid plan – see step 1), then upload it to Cloudinary to get a URL you can embed.
 
 You don't need a Cloudinary login. Sign in on PostHog.com, then choose **Upload media** under **Moderator tools** in the account menu, upload the file, and copy the URL. See [uploading assets with Cloudinary](/handbook/engineering/posthog-com/assets) for the full walkthrough, and [videos in Markdown](/handbook/engineering/posthog-com/markdown#videos) for how to embed the URL once you have it.
 

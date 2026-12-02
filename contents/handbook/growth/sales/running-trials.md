@@ -65,7 +65,7 @@ To add an organization:
 
 The new cap does not apply immediately. It can take up to 30 minutes. If the prospect is already at the cap, the product starts again after the new cap applies.
 
-If the prospect will need more than 10x the free tier, talk to the Billing team before the prospect gets to the cap.
+If the prospect will need more than 10x the free tier, talk to the <SmallTeam slug="billing">Billing team</SmallTeam> before the prospect gets to the cap.
 
 ## Suggested timeline
 
