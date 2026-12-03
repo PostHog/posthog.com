@@ -48,7 +48,7 @@ If the numbers are stale but nothing shows as failed, scheduled runs are probabl
 
 **The view is suspended.** After a view fails 5 times in a row, PostHog stops scheduling it. The panel shows a banner with the error that suspended it and a **Resume schedule** button. Fix the cause first, then resume. Resuming without fixing the query just fails again. See [failures and suspension](/docs/data-warehouse/views/failures-and-suspension).
 
-Views can be suspended separately on ClickHouse and Trino (the managed warehouse). The web UI **Resume** button resumes both engines. To resume only one engine, use the [`view-resume`](/docs/data-warehouse/surfaces/mcp#view-management-tools) MCP tool with the `engine` parameter set to `clickhouse` or `trino`.
+Views can be suspended separately on our events warehouse and Trino (the managed warehouse). The web UI **Resume** button resumes both engines. To resume only one engine, use the [`view-resume`](/docs/data-warehouse/surfaces/mcp#view-management-tools) MCP tool with the `engine` parameter set to `clickhouse` or `trino`.
 
 ## The data is older than the refresh interval
 

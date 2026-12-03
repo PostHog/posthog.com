@@ -32,7 +32,17 @@ When linking CoinGecko, you'll need:
 
 <SyncModes />
 
-This source is full refresh only.
+Most CoinGecko tables use full refresh. The following chart tables support incremental sync on `timestamp`:
+
+- `coins_market_chart`
+- `coins_ohlc`
+- `exchanges_volume_chart`
+- `global_market_cap_chart`
+- `fear_and_greed_chart`
+
+Each incremental sync reads the most recent synced day again, because CoinGecko changes the values for the current day. The `exchanges_volume_chart` table also reads the 2 days before it again, because CoinGecko changes exchange volume for up to 2 days. These tables use merge for incremental sync, so a new value replaces the old row for the same primary key. Append is not available for these tables.
+
+The `exchanges_volume_chart`, `global_market_cap_chart`, and `fear_and_greed_chart` tables need a Pro key on the Analyst plan or above.
 
 ## Configuration
 

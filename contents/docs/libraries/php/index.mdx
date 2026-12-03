@@ -263,6 +263,7 @@ All possible options below:
 | `maximum_backoff_duration`<br/><br/>**Type:** Integer<br/>**Default:** `10000` | Request retry backoff. Retries stop after this duration is hit. |
 | `consumer`<br/><br/>**Type:** String<br/>**Default:** `lib_curl` | One of `socket`, `file`, `lib_curl`, `fork_curl`, and `noop`. Determines what transport option to use for analytics capture. |
 | `debug`<br/><br/>**Type:** Boolean<br/>**Default:** `false` | Output debug logs or not. |
+| `disabled`<br/><br/>**Type:** Boolean<br/>**Default:** `false` | Set to `true` to build a client that sends nothing, for example in tests. See [disabling the client](#disabling-the-client) to change this while the process runs. |
 | `max_queue_size`<br/><br/>**Type:** Integer<br/>**Default:** `1000` | Maximum number of events to queue before rejecting new events. Applies to queued consumers. |
 | `batch_size`<br/><br/>**Type:** Integer<br/>**Default:** `100` | Number of queued events to send in each batch. Applies to queued consumers. |
 | `compress_request`<br/><br/>**Type:** Boolean/String<br/>**Default:** `false` | Whether to gzip batch request payloads. |
@@ -563,7 +564,7 @@ The SDK throws these codes itself. The `invalid_*`, `too_many_attachments`, and 
 | `attachment_upload_failed` | The file storage refused or redirected an upload. Added in 4.25.0. |
 | `missing_secret_key` | The client has no `secretKey`. Added in 4.22.0. |
 | `missing_app_host` | `host` is not PostHog Cloud and `app_host` is not set. Added in 4.22.0. |
-| `client_disabled` | The client has no project token. Added in 4.22.0. |
+| `client_disabled` | The client is disabled. It has no project token, it was built with the `disabled` option, or `setDisabled(true)` turned it off. Added in 4.22.0. |
 | `client_closed` | The client shut down. Added in 4.22.0. |
 | `missing_curl` | The PHP `curl` extension is not loaded. Added in 4.22.0. |
 | `network_error` | No answer arrived. PostHog can still have queued the email, so retry with the same idempotency key. Added in 4.22.0. |
@@ -579,6 +580,24 @@ try {
     error_log($error->getErrorCode() . ': ' . $error->getMessage());
 }
 ```
+
+## Disabling the client
+
+To turn the client off while the process runs, call `PostHog::setDisabled(true)`. Call `PostHog::setDisabled(false)` to turn it back on. `PostHog::isDisabled()` reports the current state. The same methods are available on a `Client`.
+
+```php
+PostHog::setDisabled(true);
+PostHog::capture(['distinctId' => 'distinct_id', 'event' => 'event_name']); // Sends nothing
+PostHog::setDisabled(false);
+```
+
+While the client is disabled:
+
+- `capture()`, `captureException()`, `identify()`, `groupIdentify()`, `alias()`, and `raw()` drop the call and return `false`.
+- Flag evaluation returns defaults without a request.
+- The client does not fetch flag definitions or remote config, and does not send email.
+
+Events that the client accepted before you disabled it stay queued, and `flush()` and `shutdown()` still deliver them. A client built with the `disabled` option loads its flag definitions the first time you enable it. A client with no project token stays disabled, whatever you pass to `setDisabled()`.
 
 ## Flushing and shutting down
 

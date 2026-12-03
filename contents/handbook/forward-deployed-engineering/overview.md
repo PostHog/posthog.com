@@ -42,7 +42,7 @@ You can also check out our <PrivateLink url="https://fde-engagement-menu.hosthog
 
 ## When FDE gets involved
 
-The FDE team is small, so we're deliberate about where we spend time. Typical triggers:
+The <SmallTeam slug="forward-deployed-engineering">FDE team</SmallTeam> is small, so we're deliberate about where we spend time. Typical triggers:
 
 - A high-value prospect or customer with a technical blocker to adoption or expansion
 - An enterprise deal with a technical problem to solve that sales can't handle alone; see [how the FDE motion works for enterprise](/handbook/forward-deployed-engineering/enterprise-motion)

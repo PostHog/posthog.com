@@ -54,7 +54,7 @@ So, we're building out cloud dev machines. They're skill-driven so you just ask 
 
 > Start a dev box, run this PR in it, and record me a video of the changes that we're making so I can see the output of the test.
 
-This is powered by our internal developer CLI [`hogli`](https://github.com/PostHog/posthog/tree/master/tools/hogli), which also pushes CI checks down into local dev by helping agents better test code locally. It also includes a tool to quickly send feedback to our devex team when something is difficult (for people or agents), which helps [our devex team](/teams/developer-experience) make specific improvements fast.
+This is powered by our internal developer CLI [`hogli`](https://github.com/PostHog/posthog/tree/master/tools/hogli), which also pushes CI checks down into local dev by helping agents better test code locally. It also includes a tool to quickly send feedback to our <SmallTeam slug="developer-experience">devex team</SmallTeam> when something is difficult (for people or agents), which helps <SmallTeam slug="developer-experience">our devex team</SmallTeam> make specific improvements fast.
 
 ## Battling the bottleneck of CI
 

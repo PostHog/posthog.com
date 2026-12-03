@@ -105,7 +105,7 @@ export const CompensationCalculator = ({
     const breakpoints = useBreakpoint()
     const [job, setJob] = React.useState<string | null>(initialJob || 'Product Engineer')
     const [country, setCountry] = React.useState<string | null>('United States')
-    const [region, setRegion] = React.useState<string | null>('San Francisco, California')
+    const [region, setRegion] = React.useState<string | null>('California: San Francisco')
     const [level, setLevel] = React.useState<string | null>('Senior')
     const [step, setStep] = React.useState<string | null>('Established')
 

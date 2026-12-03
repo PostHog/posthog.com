@@ -44,6 +44,10 @@ Research can split a large change into dependent layers. PostHog creates a child
 
 Review and merge the layers in order. PostHog does not change the base after a dependency merges. After you merge a layer, delete its branch so that GitHub changes the base of the next pull request automatically. If you keep the branch, change the base of the next pull request yourself before you merge it.
 
+## When PostHog closes a pull request
+
+If **Close inactive reports** is on in [**Self-driving** > **Settings**](https://app.posthog.com/inbox/settings) and a report goes 14 days without [activity](/docs/self-driving/reports#inactive-reports), PostHog dismisses the report and closes the open pull requests it opened for it, with a comment on each pull request explaining why. Pull requests stay open if they come from work a person claimed (including tasks a person started), a person attached them, or an external agent linked them – the report is still dismissed. To get the change back, restore the report in PostHog and reopen the pull request. PostHog closes at most 50 reports per project per hour, so a large backlog closes gradually after you turn the setting on. A stacked layer closed this way leaves its parent plan open.
+
 ## Reviewing and merging
 
 Your job is to review the code the same way you would any other pull request, then click **Merge** when you're happy with it. If something needs tweaking, you can chat with the implementation agent directly and it'll make the changes you ask for.

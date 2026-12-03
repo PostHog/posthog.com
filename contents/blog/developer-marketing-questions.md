@@ -44,7 +44,7 @@ The long and still unhelpful answer is "It depends what you're good at."
 
 Non-marketers expect channel advice to be tiered somehow: start with small stuff like social posts, then graduate to medium stuff like events, then big stuff like billboards, then prestige stuff like TV. In reality you can use any channel whenever you want, they all take a lot of work to do well, and you should move between them based on what you can do best and what you can do authentically.
 
-"What you can do best" just means leaning into your strengths. At PostHog, we didn't decide to build [a newsletter](/newsletter) because we thought it was the only channel that mattered, we were just writers who knew how to do that well. A big reason we lean so hard on writing is that [James](/community/profiles/27732) simply wrote a lot early on, it worked, and we went from there — other startups aren't so lucky. If we were a group of former TV executives, we'd have done something different.
+"What you can do best" just means leaning into your strengths. At PostHog, we didn't decide to build [a newsletter](/newsletter) because we thought it was the only channel that mattered, we were just writers who knew how to do that well. A big reason we lean so hard on writing is that <TeamMember name="James Hawkins" showOnlyFirstName /> simply wrote a lot early on, it worked, and we went from there — other startups aren't so lucky. If we were a group of former TV executives, we'd have done something different.
 
 "What you can do authentically" is harder to define, but is something you should know intuitively. If a channel doesn't _feel_ like an authentic extension of your brand or your internal culture, listen to that. At PostHog we don't avoid webinars and gated whitepapers because those channels are ineffective — it's just that we think they're kind of lame and don't feel very PostHoggy.
 
@@ -106,7 +106,7 @@ We don't run paid marketing for betas. I've been game for trying it, but our big
 ></iframe>
 <Caption>DeskHog was a vibes-led idea, not a data-led one</Caption>
 
-This sometimes surprises people, but the marketing team at PostHog is not often very data-led. I think this stems from my early career as a journalist, where I was mentored to chase good stories over better metrics. There are definitely other team leads (like [Andy](/community/profiles/30208) and [Ian](/community/profiles/29296)) who are more attuned to the data than I am — but, again, there is no single unified theory here.
+This sometimes surprises people, but the marketing team at PostHog is not often very data-led. I think this stems from my early career as a journalist, where I was mentored to chase good stories over better metrics. There are definitely other team leads (like <TeamMember name="Andy Vandervell" showOnlyFirstName /> and <TeamMember name="Ian Vanagas" showOnlyFirstName />) who are more attuned to the data than I am — but, again, there is no single unified theory here.
 
 This isn't to say we are _data-blind_, however. Marketing is responsible for new user sign-ups and we track that figure and a few others closely. But where we can, we prefer to judge the success of things by other factors, like "Did users say they enjoyed this?" and "Do _we_ want to do this again?"
 
@@ -122,7 +122,7 @@ Some of these things, like [in-person events](/events), PostHog does really well
 
 Afterwards, we did what we always do after a failure: we ran a post-mortem to discuss it without assigning blame. Looking back, here's what I learned about community at PostHog:
 
-- **You must be able to clearly define what your community is.** We jumped to launching this event because we had a busy public Slack channel and people kept saying they liked our community. If we'd have taken a cold, hard look, we would have realized that we didn't have a community at all, but just a tech support forum. This would have led us to invest more in building our support team earlier, rather than trying to host fireside chats.
+- **You must be able to clearly define what your community is.** We jumped to launching this event because we had a busy public Slack channel and people kept saying they liked our community. If we'd have taken a cold, hard look, we would have realized that we didn't have a community at all, but just a tech support forum. This would have led us to invest more in building our <SmallTeam slug="support">support team</SmallTeam> earlier, rather than trying to host fireside chats.
 
 - **I am not personally good at events.** Seriously, I panic at the idea of organizing my own birthday parties. I had to push against myself to make it work. The timing wasn't quite right either, but we also needed [an expert](/community/profiles/34023) who could open events as a channel for us authentically.
 
@@ -146,7 +146,7 @@ If anything, the PostHog marketing team is often under pressure to [_spend_ more
 ## "OK, but what about those billboards?"
 
 ![Two PostHog billboards](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/posthog_billboards_e88ae00afe.png)
-<Caption>Credit for billboards belongs mainly with <a href="/community/profiles/27881">Lottie</a></Caption>
+<Caption>Credit for billboards belongs mainly with <TeamMember name="Lottie Coxon" showOnlyFirstName /></Caption>
 
 We did the billboards initially as an experiment. It felt like a channel we could have a lot of fun with and that fit our strategy, so we gave them a go. [People seem to really like them](https://www.uglygtm.com/blog/posthog-best-billboards), so we keep doing more and the [old billboards get recycled into merch](/merch).
 
@@ -159,7 +159,7 @@ People often ask how we measure the performance of the billboards, but that's ki
 
 Thanks! We put a lot of effort into merch.
 
-Our merch doesn't really exist to be profitable. It exists to spark joy. Justifying its existence isn't a matter of figuring out the ROI, it's a matter of whether we have confidence in the concepts. It helps that we have [an incredibly stylish and talented graphics team](/teams/graphics) who design everything in-house.
+Our merch doesn't really exist to be profitable. It exists to spark joy. Justifying its existence isn't a matter of figuring out the ROI, it's a matter of whether we have confidence in the concepts. It helps that we have <SmallTeam slug="graphics">an incredibly stylish and talented graphics team</SmallTeam> who design everything in-house.
 
 In terms of suppliers, we have tried many over the years. Currently we work with [Micromerch](https://www.micromerch.com/). Much of our clothing stock is sourced from [AS Colour](https://ascolour.co.uk/) or [Stella & Stanley](https://stanleystella.com/en-gb) and, until recently, most of the modelling was done by our team because we thought that would be fun. That's me in the [Scrabble t-shirt](/merch?product=scrabble-t-shirt), for example!
 

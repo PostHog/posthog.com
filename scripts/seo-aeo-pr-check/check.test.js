@@ -158,6 +158,25 @@ test('ignores known false alarms', () => {
         new Set(['/mcp-analytics'])
     )
     assert.equal(replacedByPage.length, 0)
+    const widened = analyzeRedirects(
+        [{ source: '/slack-app', destination: '/slack' }],
+        [{ source: '/slack-app:ext(\\.md)?', destination: '/slack:ext?' }]
+    )
+    assert.equal(widened.filter((f) => f.title.includes('removed')).length, 0)
+    const matcherOnly = analyzeFiles(
+        [
+            {
+                filename: 'middleware.ts',
+                status: 'modified',
+                patch: "@@\n         '/scale',\n+        '/slack',\n     ],",
+            },
+        ],
+        []
+    )
+    assert.deepEqual(
+        matcherOnly.map((f) => f.severity),
+        ['minor']
+    )
 
     const pageUrls = new Set(['/docs/real'])
     const files = [
