@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react'
 
-import { pocketGuideDestination } from '../../../constants/pocketGuides'
 import { useAppActions } from '../../../context/App'
 import { useUser } from '../../../hooks/useUser'
 import {
@@ -12,15 +11,7 @@ import {
     writeLocalProgress,
     type ReadChapterSlugsByVolume,
 } from '../../../lib/learnProgress'
-import { learnChapterPath, learnChapterSlug, normalizeUrl, type BookPageEntry } from './bookModel'
-
-type ChapterMove = {
-    volumeId: string
-    pages: BookPageEntry[]
-    basePath: string
-    currentSlug: string
-    targetHref: string
-}
+import { learnChapterSlug, type BookPageEntry } from './bookModel'
 
 const progressChangeListeners = new Set<() => void>()
 
@@ -39,15 +30,6 @@ export function unreadChapters(bookPages: BookPageEntry[], readChapterSlugs: Set
     return bookPages.filter((page) => page.page && !readChapterSlugs.has(learnChapterSlug(page)))
 }
 
-function isMoveToNextChapter({ pages, basePath, currentSlug, targetHref }: ChapterMove): boolean {
-    const chapters = pages.filter((page) => page.page)
-    const currentIndex = chapters.findIndex((page) => learnChapterSlug(page) === currentSlug)
-    const nextChapter = currentIndex >= 0 ? chapters[currentIndex + 1] : undefined
-    if (!nextChapter) return false
-    const targetPath = normalizeUrl(pocketGuideDestination(targetHref.split(/[?#]/)[0]))
-    return targetPath === learnChapterPath(basePath, nextChapter) || targetPath === normalizeUrl(nextChapter.url)
-}
-
 export function useMarkChapterRead(): (volumeId: string, chapterSlug: string) => void {
     const { user, syncLocalLearnProgress } = useUser()
     return (volumeId, chapterSlug) => {
@@ -63,13 +45,6 @@ export function useMarkGuideCompleted(): (volumeId: string) => void {
         addToLocalProgress(COMPLETED_GUIDES_KEY, volumeId)
         setConfetti(true)
         if (user) syncLocalLearnProgress(user)
-    }
-}
-
-export function useMarkChapterReadOnMove(): (move: ChapterMove) => void {
-    const markChapterReadAndSync = useMarkChapterRead()
-    return (move) => {
-        if (isMoveToNextChapter(move)) markChapterReadAndSync(move.volumeId, move.currentSlug)
     }
 }
 
