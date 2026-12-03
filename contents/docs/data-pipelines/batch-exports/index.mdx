@@ -176,7 +176,7 @@ A batch export is executed in batch runs depending on the configured frequency. 
 
 As an example, creating a batch export of events with daily frequency today will schedule the first batch run to start right as tomorrow begins. Thus, the data exported are events that PostHog received from 00:00:00 until 23:59:59 of today.
 
-> **Note:** When deciding which data falls within the bounds of a specific batch run, we look at the time when the data landed in PostHog's ClickHouse database. This means that network and processing delays can make an event that was sent within the bounds of a batch run fall in a future run.
+> **Note:** When deciding which data falls within the bounds of a specific batch run, we look at the time when the data landed in PostHog's warehouse. This means that network and processing delays can make an event that was sent within the bounds of a batch run fall in a future run.
 
 ### Tracking progress
 
