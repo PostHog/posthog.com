@@ -1,36 +1,28 @@
 import React from 'react'
 import Link from 'components/Link'
 import { ProductCTAs } from './CTAs'
+import FreeTierReceipt from './FreeTierReceipt'
 import { Emphasis } from 'components/UI/Emphasis'
 import type { EmphasisColor } from 'components/UI/Emphasis'
 import { PRODUCT_SURFACE_H1 } from 'components/Products/ReaderViewProduct/helpers'
+import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
 
 export { default as ProductAnalyticsVisual } from './ProductAnalytics'
-export { default as FreeTierReceipt } from './FreeTierReceipt'
 
 interface ProductHeroProps {
-    title: string
     description: React.ReactNode
     color?: EmphasisColor
-    wizardCommand?: string
     visual?: React.ReactNode
-    aside?: React.ReactNode
 }
 
-export default function ProductHero({
-    title,
-    description,
-    color = 'blue',
-    wizardCommand,
-    visual,
-    aside,
-}: ProductHeroProps): JSX.Element {
+export default function ProductHero({ description, color = 'blue', visual }: ProductHeroProps): JSX.Element {
+    const { name, wizardCommand } = useCurrentProduct() ?? {}
     return (
         <div className="@container relative @3xl:min-h-[26rem]">
             <div className="relative z-10 max-w-md space-y-6 @3xl:space-y-36">
                 <div className="space-y-4">
                     <h1 className={`${PRODUCT_SURFACE_H1} m-0`}>
-                        <Emphasis color={color}>{title}</Emphasis>
+                        <Emphasis color={color}>{name}</Emphasis>
                     </h1>
                     <p className="m-0 text-lg leading-relaxed">{description}</p>
                 </div>
@@ -45,11 +37,9 @@ export default function ProductHero({
                 </div>
             </div>
             {visual}
-            {aside && (
-                <div className="relative mt-8 flex justify-center @3xl:absolute @3xl:right-4 @3xl:bottom-0 @3xl:mt-0">
-                    {aside}
-                </div>
-            )}
+            <div className="relative mt-8 flex justify-center @3xl:absolute @3xl:right-4 @3xl:bottom-0 @3xl:mt-0">
+                <FreeTierReceipt />
+            </div>
         </div>
     )
 }

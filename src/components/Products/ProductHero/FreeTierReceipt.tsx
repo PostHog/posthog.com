@@ -1,6 +1,6 @@
 import React from 'react'
 import { Card } from 'components/UI/Card'
-import { useCurrentProduct } from 'components/Products/ProductRedesign'
+import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
 import 'components/Scale/receipt.css'
 
 const rule = 'border-t border-dashed border-[rgb(var(--text-primary)/0.4)]'

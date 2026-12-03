@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useRef } from 'react'
+import React, { useRef } from 'react'
 import SEO from 'components/seo'
 import ReaderView from 'components/ReaderView'
 import useProduct from 'hooks/useProduct'
@@ -6,24 +6,31 @@ import { useProductInterest } from 'hooks/useProductInterest'
 import ProgressBar from 'components/ProgressBar'
 import buildProductMenuTabs from 'components/Products/ReaderViewProduct/buildProductMenuTabs'
 import ProductSwitcher from 'components/Products/ReaderViewProduct/ProductSwitcher'
+import ProductHero from 'components/Products/ProductHero'
+import { ProductContext } from './context'
 
-const ProductContext = createContext<any>(null)
-
-export const useCurrentProduct = (): any => useContext(ProductContext)
+export { useCurrentProduct } from './context'
 
 interface ProductRedesignProps {
+    /** Handle from `useProduct`, e.g. `product_analytics`. */
     productHandle: string
-    children: React.ReactNode
+    /** Hero section at the top of the page. Title, buttons, and free tier receipt come from product data. */
+    hero: {
+        /** Sentence under the product name. */
+        description: React.ReactNode
+        /** Product-specific art, e.g. `ProductAnalyticsVisual`. Positions itself. */
+        visual?: React.ReactNode
+    }
 }
 
 /**
  * Same product-page chrome as `ProductReaderView` (sidebar tabs, product
- * switcher, SEO), with the article column left to `children`.
+ * switcher, SEO). Renders the hero as the `overview` section.
  *
  * The sidebar still comes from the product's `productMenu`. Give a section
  * `id` equal to a menu `slug` and the existing sidebar links scroll to it.
  */
-export default function ProductRedesign({ productHandle, children }: ProductRedesignProps): JSX.Element {
+export default function ProductRedesign({ productHandle, hero }: ProductRedesignProps): JSX.Element {
     const productData = useProduct({ handle: productHandle }) as any
 
     useProductInterest(productData?.slug)
@@ -60,7 +67,11 @@ export default function ProductRedesign({ productHandle, children }: ProductRede
                 productSelect={<ProductSwitcher activeHandle={productData.handle} surface="product" />}
             >
                 <div ref={contentRef} className="w-full">
-                    <ProductContext.Provider value={productData}>{children}</ProductContext.Provider>
+                    <ProductContext.Provider value={productData}>
+                        <section id="overview" className="not-prose scroll-mt-20">
+                            <ProductHero description={hero.description} visual={hero.visual} />
+                        </section>
+                    </ProductContext.Provider>
                 </div>
             </ReaderView>
         </>
