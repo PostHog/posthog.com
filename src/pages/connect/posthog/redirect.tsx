@@ -56,11 +56,9 @@ export default function PostHogRedirect(): JSX.Element {
 
         // Strapi puts the access token in the URL fragment, which the browser never
         // sends to a server. Errors carry no secret and stay in the query string.
-        // Reading `access_token` from the query is a fallback for a Strapi that
-        // still redirects the old way; remove it once squeak-strapi has shipped.
         const hashParams = new URLSearchParams(window.location.hash.slice(1))
         const params = new URLSearchParams(window.location.search)
-        const accessToken = hashParams.get('access_token') || params.get('access_token')
+        const accessToken = hashParams.get('access_token')
         const oauthError = params.get('error')
         const oauthErrorDescription = params.get('error_description')
 
