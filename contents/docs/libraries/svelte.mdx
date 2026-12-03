@@ -105,20 +105,17 @@ Work that the request starts keeps its IDs after `resolve(event)` settles. Pass 
 
 ## Feature flags
 
-To use client-side feature flags, import PostHog into your Svelte component and check if the feature is enabled (while ensuring the code only runs in the browser).
+To use client-side feature flags, import PostHog into your Svelte component and check if the feature is enabled in `onMount`, which only runs in the browser.
 
 ```js file=routes/+page.svelte
 <script>
   import posthog from 'posthog-js'
-  import { browser } from '$app/environment'
   import { onMount } from 'svelte'
   
   let coolFeature = $state(false)
   
   onMount(() => {
-    if (browser) {
-      coolFeature = posthog.isFeatureEnabled('cool-feature')
-    }
+    coolFeature = posthog.isFeatureEnabled('cool-feature')
   })
 </script>
 
