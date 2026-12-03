@@ -6,7 +6,7 @@ If your product sends OpenTelemetry spans to [Distributed tracing](/docs/distrib
 
 How much work this takes depends on how you send the LLM events:
 
-- **Through [OpenTelemetry](/docs/ai-observability/installation/opentelemetry).** The IDs already match, and you do not need to change your code. PostHog sets `$ai_trace_id` to the trace ID of each `gen_ai.*` span and `$ai_span_id` to its span ID. Export the same spans to Distributed tracing too, then go to [query both products together](#query-both-products-together).
+- **Through [OpenTelemetry](/docs/ai-observability/installation/opentelemetry).** The IDs already match, and you do not need to change your code. PostHog sets `$ai_trace_id` to the trace ID of each `gen_ai.*` span and `$ai_span_id` to its span ID. You only need to [send every span to Distributed tracing](#send-every-span-to-distributed-tracing) too.
 - **Through a PostHog SDK.** You must set `$ai_trace_id` to the trace ID of the span yourself. The sections below show how.
 
 In both cases, the two products store the IDs in different encodings, so you must convert them when you query.
@@ -24,6 +24,67 @@ In both cases, the two products store the IDs in different encodings, so you mus
 - [AI Observability](/docs/ai-observability/installation) sends `$ai_generation` events from the same service.
 - Both products send to the same PostHog project. SQL in PostHog is scoped to one project, so a query cannot join data across two projects.
 
+## Send every span to Distributed tracing
+
+If you send LLM events through [OpenTelemetry](/docs/ai-observability/installation/opentelemetry), the trace IDs already match. The `PostHogSpanProcessor` from the AI Observability setup forwards AI spans only, so add a second processor that sends every span to Distributed tracing:
+
+<MultiLanguage>
+
+```python file=Python
+from opentelemetry import trace
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import BatchSpanProcessor
+from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+from posthog.ai.otel import PostHogSpanProcessor
+
+provider = TracerProvider()
+
+# AI spans to AI Observability
+provider.add_span_processor(
+    PostHogSpanProcessor(api_key="<ph_project_token>", host="<ph_client_api_host>")
+)
+
+# All spans to Distributed tracing
+provider.add_span_processor(
+    BatchSpanProcessor(
+        OTLPSpanExporter(
+            endpoint="<ph_client_api_host>/i/v1/traces",
+            headers={"Authorization": "Bearer <ph_project_token>"},
+        )
+    )
+)
+
+trace.set_tracer_provider(provider)
+```
+
+```javascript file=Node.js
+import { NodeSDK } from '@opentelemetry/sdk-node'
+import { BatchSpanProcessor } from '@opentelemetry/sdk-trace-base'
+import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-proto'
+import { OpenAIInstrumentation } from '@opentelemetry/instrumentation-openai'
+import { PostHogSpanProcessor } from '@posthog/ai/otel'
+
+const sdk = new NodeSDK({
+  spanProcessors: [
+    // AI spans to AI Observability
+    new PostHogSpanProcessor({ projectToken: '<ph_project_token>', host: '<ph_client_api_host>' }),
+    // All spans to Distributed tracing
+    new BatchSpanProcessor(
+      new OTLPTraceExporter({
+        url: '<ph_client_api_host>/i/v1/traces',
+        headers: { Authorization: 'Bearer <ph_project_token>' },
+      })
+    ),
+  ],
+  instrumentations: [new OpenAIInstrumentation()],
+})
+sdk.start()
+```
+
+</MultiLanguage>
+
+You don't need to change the code that makes the LLM calls.
+
 ## Use the trace ID as `$ai_trace_id`
 
 The two products store a trace ID differently:
@@ -33,41 +94,47 @@ The two products store a trace ID differently:
 | Distributed tracing | span `trace_id` | A [W3C Trace Context](https://www.w3.org/TR/trace-context/) trace ID: 16 bytes, written as 32 lowercase hexadecimal characters |
 | AI Observability | `$ai_trace_id` | Any string that you choose |
 
-When you send LLM events through a PostHog SDK, `$ai_trace_id` is a string that you choose. Most examples set it to a new UUID. A UUID does not match any span, so the two products stay unlinked. To correlate them, set `$ai_trace_id` to the trace ID of the span that surrounds the LLM call.
+When you send LLM events through a PostHog SDK, set `$ai_trace_id` to the trace ID of the span around the LLM call. To also link each step of the AI trace to its span, set `$trace_id` and `$span_id` to the span's IDs.
 
 ### From a PostHog SDK span
 
-The PostHog Node.js SDK (version 5.52.0 and later) and Python SDK (version 7.58.0 and later) expose the active span as a W3C `traceparent` header value. The header has the form `00-<trace_id>-<span_id>-<flags>`, so the second field is the trace ID.
-
-Tracing is off until you set the `traces` option on the client. When tracing is off, `traceparent()` returns `null` (`None` in Python), so check the value before you use it.
+This example uses [tracing in the PostHog SDK](/docs/distributed-tracing/start-here), in Node.js 5.52.0 and later or Python 7.58.0 and later:
 
 <MultiLanguage>
 
 ```javascript file=JavaScript
 await posthog.withSpan('POST /api/chat', { kind: 'server' }, async (span) => {
-  const traceId = span.traceparent()?.split('-')[1]
+  // traceparent is "00-<trace_id>-<span_id>-<flags>"
+  const [, traceId, spanId] = span.traceparent()?.split('-') ?? []
 
-  const response = await openai.responses.create({
+  return await openai.responses.create({
     model: 'gpt-5',
     input: message,
     posthogDistinctId: req.userId,
-    posthogTraceId: traceId, // The same ID the span carries
+    posthogTraceId: traceId, // Links the AI trace
+    posthogProperties: {
+      $trace_id: traceId, // Links this step
+      $span_id: spanId,
+    },
   })
-
-  return response
 })
 ```
 
 ```python file=Python
 with posthog.start_span("POST /api/chat", kind="server") as span:
+    # traceparent is "00-<trace_id>-<span_id>-<flags>"
     traceparent = span.traceparent()
-    trace_id = traceparent.split("-")[1] if traceparent else None
+    _, trace_id, span_id, _ = traceparent.split("-") if traceparent else (None,) * 4
 
     response = client.responses.create(
         model="gpt-5",
         input=message,
         posthog_distinct_id=current_user.id,
-        posthog_trace_id=trace_id,  # The same ID the span carries
+        posthog_trace_id=trace_id,  # Links the AI trace
+        posthog_properties={
+            "$trace_id": trace_id,  # Links this step
+            "$span_id": span_id,
+        },
     )
 ```
 
@@ -93,6 +160,16 @@ trace_id = format(span_context.trace_id, "032x")
 ```
 
 </MultiLanguage>
+
+In Python (7.44.0 and later), you can set `capture_trace_context=True` on the client instead. The SDK then adds the active span's IDs as `$trace_id` and `$span_id` to every event, including the events from the AI integrations. That links both the AI trace and each step.
+
+```python
+posthog = Posthog(
+    "<ph_project_api_key>",
+    host="<ph_client_api_host>",
+    capture_trace_context=True,
+)
+```
 
 ### Across a service boundary
 
@@ -131,7 +208,12 @@ Once the trace IDs match, PostHog links the two products in both directions.
 
 ### From an AI trace to its spans
 
-An AI trace in [AI Observability](/docs/ai-observability/traces) shows an **Open distributed trace** button when Distributed tracing has spans with the same trace ID. If you set `$ai_trace_id` as the sections above show, the button appears in the trace header. To also get a button on each step, see [Link distributed tracing](/docs/ai-observability/link-distributed-tracing).
+An AI trace in [AI Observability](/docs/ai-observability/traces) shows an **Open distributed trace** button when Distributed tracing has spans with the same trace ID:
+
+- **In the trace header.** The button appears when the trace's `$ai_trace_id` matches a trace in Distributed tracing. It also appears when `$trace_id` on one of the trace's events matches.
+- **On a step.** Select a generation or a span. The button appears when that event's `$trace_id` matches a trace in Distributed tracing. It opens the trace on the span in `$span_id`.
+
+The button only appears while Distributed tracing has spans for the trace. Spans stay for 14 days by default.
 
 ### From a trace to its LLM events
 

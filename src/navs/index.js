@@ -7566,7 +7566,7 @@ export const docsMenu = {
                 },
                 {
                     name: 'Link Distributed Tracing',
-                    url: '/docs/ai-observability/link-distributed-tracing',
+                    url: '/docs/distributed-tracing/link-ai-observability',
                     icon: 'IconListTree',
                     color: 'purple',
                 },
