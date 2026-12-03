@@ -4,8 +4,7 @@ title: AI Observability basics
 
 import OSButton from 'components/OSButton'
 import CalloutBox from 'components/Docs/CalloutBox'
-import Figure from 'components/Learn/Figure'
-import TraceTree from 'components/Learn/TraceTree'
+import { ConversationFigure } from './_snippets/conversation-figure.tsx'
 
 This page covers how your LLM calls become analytics in PostHog and defines key concepts for AI Observability.
 
@@ -68,54 +67,7 @@ PostHog captures the full message array with roles intact, so you can see exactl
 
 Most LLM applications involve multiple calls. Traces, spans, and sessions let you see how they connect. Here's one conversation with a hedgehog-care assistant, as AI Observability groups it:
 
-<Figure>
-
-<div className="text-lg">
-
-<TraceTree
-rows={[
-{ kind: 'session', label: 'spike-care-chat', meta: '2 traces' },
-{
-kind: 'trace',
-label: 'chat_turn',
-meta: '1.9 s · $0.0017',
-depth: 1,
-message: { role: 'user', text: 'How many mealworms can Spike, my hedgehog, have?' },
-},
-{ kind: 'span', label: 'search_hoglet_handbook', meta: '240 ms', depth: 2 },
-{
-kind: 'generation',
-label: 'gpt-5',
-meta: '612 in · 94 out · 1.6 s · $0.0017',
-depth: 2,
-message: {
-role: 'assistant',
-text: 'Mealworms are a treat. Offer a few, a couple of times a week, next to his regular hedgehog food.',
-},
-},
-{
-kind: 'trace',
-label: 'chat_turn',
-meta: '1.2 s · $0.0014',
-depth: 1,
-message: { role: 'user', text: 'Can he have banana too?' },
-},
-{
-kind: 'generation',
-label: 'gpt-5',
-meta: '734 in · 52 out · 1.2 s · $0.0014',
-depth: 2,
-message: {
-role: 'assistant',
-text: 'A small piece now and then is fine. Skip grapes and raisins, which are toxic to hedgehogs.',
-},
-},
-]}
-/>
-
-</div>
-
-</Figure>
+<div><ConversationFigure /></div>
 
 Here's a breakdown of this hierarchy:
 

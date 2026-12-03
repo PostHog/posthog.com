@@ -2,6 +2,8 @@
 title: Instrumentation best practices
 ---
 
+import { ConversationFigure } from './_snippets/conversation-figure.tsx'
+
 The [SDK wrappers](/docs/ai-observability/installation) capture every LLM call your app makes, but each call arrives on its own. A few extra fields turn those calls into structured traces, and each one unlocks part of AI Observability:
 
 | Send | What it unlocks |
@@ -10,6 +12,10 @@ The [SDK wrappers](/docs/ai-observability/installation) capture every LLM call y
 | `$ai_session_id` on every turn of a conversation | The [Sessions](/docs/ai-observability/sessions) tab, and cost and errors per conversation |
 | `distinct_id` set to your user ID | Cost per user, and links to [Session Replay](/docs/session-replay) and product data |
 | Tool definitions and tool calls | The [Tools](/docs/ai-observability/tools) tab |
+
+Here's a conversation that sets a session ID, a trace ID for each turn, and a span. Hover or tap a number to see which field builds each level:
+
+<div><ConversationFigure /></div>
 
 ## Group each run into a trace
 
