@@ -4,7 +4,7 @@ title: Multimodal evals
 
 import CalloutBox from 'components/Docs/CalloutBox'
 
-An LLM judge can grade more than text. When a generation, trace, or session includes images, PDFs, audio, or video, PostHog sends those files to the judge along with the transcript. The judge sees what your user sent and what your app produced, not a text summary of it.
+An LLM judge can grade more than text. When a generation, trace, or session includes images, PDFs, audio, or video, PostHog sends those files to the judge along with the transcript. The judge sees what your user sent and what your app produced.
 
 Use multimodal evals for checks like:
 
@@ -34,13 +34,11 @@ Multimodal evals need three things:
 
 It works with every [**Evaluate** setting](/docs/ai-evals#choosing-what-to-evaluate): each generation, whole trace, or whole session. In a trace or session, a file that appears more than once is sent once.
 
-Turn the setting off for checks that only need text, like tone or format. Each file adds input tokens, so runs with attachments cost more.
+Turn the setting off for checks that only need text, like tone or format.
 
 ## What the judge receives
 
-The judge gets your evaluation prompt as its instructions, then one message with the files and the [transcript](/docs/ai-evals/judge-methods#what-the-judge-receives). Each file in the transcript shows as a numbered marker, like `[image 1]`, `[file 1]`, `[audio 1]`, or `[video 1]`. The file itself is attached above the transcript under the same label.
-
-For example, a user uploads a photo of a mug and asks your app for a listing description. The judge receives these instructions:
+For example, a user uploads a photo of a mug and asks your app for a listing description. The judge receives your evaluation prompt as its instructions:
 
 ```text
 You are an evaluator. Evaluate the following generation according to this criteria:
@@ -50,7 +48,7 @@ The user uploads a photo of a product and asks for a listing description. Return
 <output format instructions that PostHog adds>
 ```
 
-And this message:
+Then a message with the photo and the [transcript](/docs/ai-evals/judge-methods#what-the-judge-receives):
 
 ```text
 The transcript refers to these attachments as [image N], [file N], [audio N] or [video N].
@@ -61,8 +59,6 @@ Input: user: Write a listing description for this mug. [image 1]
 
 Output: assistant: A red ceramic mug with a white hedgehog print and a curved handle.
 ```
-
-The prompt doesn't mention `[image 1]`. Describe the check in plain words, and the judge matches it to the files.
 
 ## Which models read which files
 
