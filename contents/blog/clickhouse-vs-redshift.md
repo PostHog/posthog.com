@@ -41,7 +41,7 @@ ClickHouse was engineered to number crunch big data, returning aggregates at sub
 
 Like many open-source projects, ClickHouse can be optionally deployed via paid, managed solutions – including  one by ClickHouse Inc. known as ClickHouse Cloud, and another Kubernetes-based solution by Altinity Inc. known as Altinity.Cloud. 
 
-ClickHouse has enjoyed considerable success since its founding in 2016, counting Cloudflare, Microsoft, GitLab, Clearbit, and even us at PostHog as users. Because [ClickHouse](/docs/how-posthog-works/clickhouse) is often employed to power [user-facing analytics](/tutorials/embedded-analytics), it comes as no surprise that its users are traditional tech companies. 
+ClickHouse has enjoyed considerable success since its founding in 2016, counting Cloudflare, Microsoft, GitLab, and Clearbit as users. Because ClickHouse is often employed to power [user-facing analytics](/tutorials/embedded-analytics), it comes as no surprise that its users are traditional tech companies. 
 
 ## What is Amazon Redshift?
 
@@ -142,7 +142,7 @@ ClickHouse and Redshift are both fantastic OLAP solutions that can efficiently r
 
 Because of their differences, ClickHouse and AWS Redshift are sometimes used in conjunction, connected via an events manager (like AWS EventBridge) and an ETL solution (like AWS Glue). 
 
-We chose ClickHouse at [PostHog](https://posthog.com/) because we needed to return aggregations for unpredictable queries for hundreds of customers. Because of ClickHouse, PostHog is fast and can deliver results at “click of a button” speeds. 
+ClickHouse is a strong pick when you need to return aggregations for unpredictable queries across hundreds of customers at “click of a button” speeds. 
 
 ## Further reading
 

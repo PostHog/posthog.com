@@ -23,7 +23,7 @@ seo:
 
 [Our customer success team](/blog/customer-success-at-posthog) works with every customer above $20k ARR, but this leaves thousands of customers without someone to talk to.
 
-Helping all these customers was the responsibility of the onboarding team, but as we did it more, we realized our efforts were more like customer success *scaled* so that’s what our team name is now.
+Helping all these customers was the responsibility of the <SmallTeam slug="scaled-customer-success">onboarding team</SmallTeam>, but as we did it more, we realized our efforts were more like customer success *scaled* so that’s what our team name is now.
 
 The work of the <SmallTeam slug="scaled-customer-success" /> relies heavily on automations for customer records, account routing, prioritization, email sequences, follow-ups, alerts, sales handoffs, and more. We relied on an external customer success platform (CSP) to do this before.
 

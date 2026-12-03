@@ -130,7 +130,7 @@ function RowsReadPanel(): JSX.Element {
                     ))}
                 </div>
             </div>
-            <p className="m-0 mt-2 text-xs text-secondary">ClickHouse query logs, US and EU, {dayLabel}.</p>
+            <p className="m-0 mt-2 text-xs text-secondary">Warehouse query logs, US and EU, {dayLabel}.</p>
         </div>
     )
 }

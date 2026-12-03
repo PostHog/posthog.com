@@ -19,7 +19,7 @@ tags:
 
 PostHog ships code at a rapid pace, and that pace has only accelerated in recent months due to LLM adoption. We went from merging 1,354 PRs in October 2025 to more than 6,500 PRs in October 2026 so far (an increase of more than 380%).
 
-It's the job of the [Developer Experience team](/teams/developer-experience) to ensure engineers at PostHog are shipping as fast as possible while we work to balance code quality and CI stability. In fact, we have a goal of making [10,000 pull requests a month](/blog/10k-prs-a-month) easy. That said, it's difficult to keep up with CI maintenance just by observing and reacting manually.
+It's the job of the <SmallTeam slug="developer-experience">Developer Experience team</SmallTeam> to ensure engineers at PostHog are shipping as fast as possible while we work to balance code quality and CI stability. In fact, we have a goal of making [10,000 pull requests a month](/blog/10k-prs-a-month) easy. That said, it's difficult to keep up with CI maintenance just by observing and reacting manually.
 
 So we took inspiration from how things are being shipped elsewhere at PostHog. This October, 11% of merged PRs were [self-driving](/docs/self-driving), meaning PostHog opened them on its own after a [scout](/docs/self-driving/scouts) (a scheduled agent that explores your product data) found something worth acting on.
 
@@ -39,7 +39,7 @@ To accomplish this, we rely on our [GitHub warehouse source](/docs/data-pipeline
 
 ## Step 2: Add a queryable layer on the data (that agents can reach for)
 
-We originally considered existing services to analyze CI data and help the DevEx team better understand developer behavior and pain points, but we found that most of these services were built around measuring engineering team productivity. That's not really what we were interested in.
+We originally considered existing services to analyze CI data and help the <SmallTeam slug="developer-experience">DevEx team</SmallTeam> better understand developer behavior and pain points, but we found that most of these services were built around measuring engineering team productivity. That's not really what we were interested in.
 
 Instead, we built our own internal product called Engineering Analytics. Its [core vision](https://github.com/PostHog/posthog/blob/master/products/engineering_analytics/README.md#the-one-sentence-version) is:
 
@@ -53,7 +53,7 @@ In building this, we benefited from the many data analysis, logic, and display p
   classes="rounded"
 />
 
-Under the hood, Engineering Analytics is basically a curated view into the surfaces the DevEx team cares about: our CI system, the merge queue, and tests.
+Under the hood, Engineering Analytics is basically a curated view into the surfaces the <SmallTeam slug="developer-experience">DevEx team</SmallTeam> cares about: our CI system, the merge queue, and tests.
 
 Besides being a useful place for engineers to quickly get a general sense for CI health, we included MCP support from the start so our agents could query for specific data when investigating CI troubles or looking for optimization opportunities. This way, agents don't need to rely on the GitHub API, and we can better control the data and agentic flows here. It also lets us build and use specific [skills](https://github.com/PostHog/posthog/tree/master/products/engineering_analytics/skills) like [investigating-ci-failures](https://github.com/PostHog/posthog/tree/master/products/engineering_analytics/skills/investigating-ci-failures) that help agents find the commit that broke a particular CI job, and then check whether a later commit fixed it.
 
@@ -81,7 +81,7 @@ Thanks to Engineering Analytics combined with self-driving, we've shipped more t
 
 Finding the right signal-to-noise ratio requires some experimentation and a bit of prompt massaging. For us, having deterministic detectors has helped keep the signal-powered agents grounded in data we know we care about and expect to be continuously triaged.
 
-Besides the utility of the MCP-first approach, Engineering Analytics's UI has gained traction inside the DevEx team, primarily as a "one-stop shop" where we can get a useful, at-a-glance look across our ownership surfaces. Because of this, we are working on optimizing product performance by moving from ad-hoc queries into pre-computed tables and otherwise optimizing our queries whenever possible. As an added bonus from both UI and MCP sharing the query layer, optimizations here also benefit the performance of agents reaching for these tools.
+Besides the utility of the MCP-first approach, Engineering Analytics's UI has gained traction inside the <SmallTeam slug="developer-experience">DevEx team</SmallTeam>, primarily as a "one-stop shop" where we can get a useful, at-a-glance look across our ownership surfaces. Because of this, we are working on optimizing product performance by moving from ad-hoc queries into pre-computed tables and otherwise optimizing our queries whenever possible. As an added bonus from both UI and MCP sharing the query layer, optimizations here also benefit the performance of agents reaching for these tools.
 
 Finally, once we had GitHub and related CI data ingested, the team came up with other ways to build useful features around the data. As an example, we recently shipped a ["CI Explorer" feature](https://github.com/PostHog/posthog/pull/111949) that graphs out our CI workflows. It's a lot more intuitive (not to mention faster) than clicking around the static GitHub UI.
 
