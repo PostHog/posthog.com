@@ -1,0 +1,29 @@
+.product-analytics-hero-line {
+    animation: product-analytics-hero-reveal 2.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.product-analytics-hero-end {
+    animation: product-analytics-hero-fade 0.5s ease-out 2.2s both;
+}
+
+@keyframes product-analytics-hero-reveal {
+    from {
+        clip-path: inset(-10% 100% -10% 0);
+    }
+    to {
+        clip-path: inset(-10% -2% -10% 0);
+    }
+}
+
+@keyframes product-analytics-hero-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-analytics-hero-line,
+    .product-analytics-hero-end {
+        animation: none;
+    }
+}
