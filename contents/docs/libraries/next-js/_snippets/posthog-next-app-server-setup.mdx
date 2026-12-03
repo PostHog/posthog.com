@@ -18,10 +18,11 @@ import { getPostHog } from '@/lib/posthog'
 export default async function DashboardPage() {
     const posthog = await getPostHog()
 
-    const flags = await posthog.getAllFlags()
+    const flags = await posthog.evaluateFlags({ flagKeys: ['new-dashboard'] })
+    const showNewDashboard = flags.isEnabled('new-dashboard')
 
     return (
-        <div>{flags['new-dashboard'] ? <NewDashboard /> : <OldDashboard />}</div>
+        <div>{showNewDashboard ? <NewDashboard /> : <OldDashboard />}</div>
     )
 }
 ```
@@ -30,4 +31,4 @@ Without `getDistinctId`, PostHog can use the identity cookie and tracing headers
 
 > **Note:** `getPostHog()` calls `cookies()` and `headers()` internally, which opts the route into dynamic rendering. Pages using it cannot be statically generated. Keep `import 'server-only'` in the shared module so accidental imports from Client Components fail at build time.
 
-**Event flushing:** On Vercel, `@posthog/next` auto-detects [`waitUntil`](https://vercel.com/docs/functions/functions-api-reference/vercel-functions-package#waituntil) from `@vercel/functions` so events are flushed after the response is sent without blocking it. No manual `shutdown()` call is needed. In other environments, pass a custom `waitUntil` in the server client options with `createPostHog({ options: { waitUntil } })`, or events will be batched and flushed normally.
+**Event flushing:** On Vercel, `@posthog/next` auto-detects [`waitUntil`](https://vercel.com/docs/functions/functions-api-reference/vercel-functions-package#waituntil) when `@vercel/functions` is installed, so events are flushed after the response is sent without blocking it. No manual `shutdown()` call is needed. In other environments, pass a custom `waitUntil` in the server client options with `createPostHog({ options: { waitUntil } })`, or events will be batched and flushed normally.

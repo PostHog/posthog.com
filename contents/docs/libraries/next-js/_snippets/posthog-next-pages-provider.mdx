@@ -7,7 +7,7 @@ import { PostHogProvider, PostHogPageView } from '@posthog/next/pages'
 export default function App({ Component, pageProps }: AppProps) {
     return (
         <PostHogProvider
-            apiKey={process.env.NEXT_PUBLIC_POSTHOG_KEY!}
+            projectToken={process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN!}
             clientOptions={{ api_host: '/ingest', defaults: '<ph_posthog_js_defaults>' }}
         >
             <PostHogPageView captureRouteTemplate />
@@ -17,4 +17,4 @@ export default function App({ Component, pageProps }: AppProps) {
 }
 ```
 
-> **Note:** For the Pages Router, import from `@posthog/next/pages` instead of `@posthog/next`.
+> **Note:** For the Pages Router, import `PostHogProvider`, `PostHogPageView`, and `createPostHog` from `@posthog/next/pages`. Client hooks (`usePostHog`, `useFeatureFlag`, `useActiveFeatureFlags`, `PostHogFeature`) still import from `@posthog/next`.

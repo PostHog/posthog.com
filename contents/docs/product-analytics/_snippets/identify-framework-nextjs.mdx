@@ -1,4 +1,4 @@
-Once initialized in [`instrumentation-client.ts`](/docs/libraries/next-js), the `posthog-js` singleton is ready, so you import `posthog` directly and call `identify` as in the React example. The pre-release [`@posthog/next`](/docs/libraries/next-js/posthog-next) package instead exposes its own `usePostHog` hook and keeps client and server identity in sync:
+With [`@posthog/next`](/docs/libraries/next-js), use the `usePostHog` hook in a client component to call `identify`. `@posthog/next` keeps client and server identity in sync automatically:
 
 ```tsx
 'use client'
@@ -18,3 +18,5 @@ export function LoginButton() {
     return <button onClick={handleLogin}>Log in</button>
 }
 ```
+
+If you initialize `posthog-js` directly in `instrumentation-client.ts` instead of using `@posthog/next`, import `posthog` from `posthog-js` and call `posthog.identify(...)` directly as in the React example.

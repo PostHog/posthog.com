@@ -39,7 +39,7 @@ export const getServerSideProps: GetServerSideProps = async (ctx) => {
 }
 ```
 
-**Event flushing:** On Vercel, `@posthog/next` auto-detects [`waitUntil`](https://vercel.com/docs/functions/functions-api-reference/vercel-functions-package#waituntil) from `@vercel/functions` so events are flushed after the response is sent without blocking it. No manual `shutdown()` call is needed. In other environments, pass a custom `waitUntil` in the server client options with `createPostHog({ options: { waitUntil } })`, or events will be batched and flushed normally.
+**Event flushing:** On Vercel, `@posthog/next` auto-detects [`waitUntil`](https://vercel.com/docs/functions/functions-api-reference/vercel-functions-package#waituntil) when `@vercel/functions` is installed, so events are flushed after the response is sent without blocking it. No manual `shutdown()` call is needed. In other environments, pass a custom `waitUntil` in the server client options with `createPostHog({ options: { waitUntil } })`, or events will be batched and flushed normally.
 
 Then wire the bootstrap data into the provider:
 
@@ -50,7 +50,7 @@ import { PostHogProvider, PostHogPageView } from '@posthog/next/pages'
 export default function App({ Component, pageProps }: AppProps) {
     return (
         <PostHogProvider
-            apiKey={process.env.NEXT_PUBLIC_POSTHOG_KEY!}
+            projectToken={process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN!}
             clientOptions={{
                 api_host: '/ingest',
                 defaults: '<ph_posthog_js_defaults>',
