@@ -61,7 +61,7 @@ Timings are measured from the credit expiry date or the projected run-out date, 
 | Stage | Probability | Forecast category | When | What it means | Exit criteria |
 | --- | --- | --- | --- | --- | --- |
 | Upcoming | 50% | Pipeline | Until 3 months out | The opportunity exists and the renewal conversation hasn't started. | We've entered the 3-month renewal window and you've confirmed the date the customer would otherwise move to monthly. |
-| Engaged | 60% | Best Case | 3 months out | You've raised the renewal and the customer is getting the right people into the conversation. | The signer and the budget owner are identified and part of the conversation. You know whether the order form goes through procurement. |
+| Engaged | 60% | Best Case | 3 months out | You've raised the renewal and the customer is getting the right people into the conversation. | The signer and the budget owner are identified and part of the conversation. You know the process to get the order form signed. |
 | Sizing | 70% | Best Case | 3 to 2 months out | You've discussed the renewal and shared a quote. | Credit amount, discount, term, and start date are agreed in writing. |
 | Commercial Review | 80% | Commit | 2 months before the final billing period ends | The order form is out for signature in PandaDoc. | The order form is signed. |
 | Closed Won | 100% | Closed | | The order form is signed. | Contract Link is set and the Contract Start Date matches the billing period the credits cover. |
