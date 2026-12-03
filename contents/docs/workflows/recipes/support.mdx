@@ -85,7 +85,7 @@ What to change:
 - **The email** in the reply notification: its sender, subject, and text are empty in the template.
 - **The wording** of the acknowledgement and the nudge.
 - **The Slack alert** in the reopen automation: change the `plan` condition to how you mark important customers, or delete the Slack step.
-- **The waits** in the auto-resolve automation. Its first branch also checks that the ticket has had no message for 5 days. When you change the first wait, change that check to the same whole number and unit. For a wait of 1.5 days, set both to 36 hours.
+- **The waits** in the auto-resolve automation. Its first branch also checks that the ticket has had no message for 5 days. When you change the first wait, change that check to match, both the number and the unit, such as `hour` in place of `day`.
 - **The survey link.** The auto-resolve automation sends a CSAT survey. Paste your survey link into its `csat_survey_url` variable, or delete the survey steps. Keep them if you want a survey for tickets that this automation resolves: the CSAT send template doesn't run for tickets that an **Update ticket** step resolves. See [send CSAT surveys](#send-csat-surveys).
 
 ## Set SLA deadlines
