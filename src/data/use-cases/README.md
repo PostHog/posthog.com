@@ -15,6 +15,7 @@ Pages built from this registry (the use case library, the docs landing describe 
 | `section` | `setup` or `use-case`. Decides which sidebar section it sits in. |
 | `coverage` | `covered`, `partial`, or `gap`: how well our docs back it up today. |
 | `features` | Docs pages this use case relies on. Full paths, so they can point outside the product's docs. |
+| `capabilities` | The context-mill capability codes (RFC #604) that make this use case possible, like `AIO-2.1`. Empty when no product capability backs it yet, which usually means a product gap or one that belongs to another product. |
 
 ## Front matter (next step)
 

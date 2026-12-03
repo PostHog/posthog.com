@@ -12,7 +12,8 @@
                 "/docs/ai-observability/calculating-costs",
                 "/docs/ai-observability/custom-properties",
                 "/docs/ai-observability/dashboard"
-            ]
+            ],
+            "capabilities": ["AIO-2.1", "AIO-2.2"]
         },
         {
             "code": "AIO-UC-13",
@@ -26,7 +27,8 @@
                 "/docs/ai-observability/link-session-replay",
                 "/docs/ai-observability/link-error-tracking",
                 "/docs/ai-observability/troubleshooting"
-            ]
+            ],
+            "capabilities": ["AIO-1.1", "AIO-1.3", "AIO-0.4", "AIO-2.3"]
         },
         {
             "code": "AIO-UC-01",
@@ -40,7 +42,8 @@
                 "/docs/ai-observability/custom-properties",
                 "/docs/ai-observability/sessions",
                 "/docs/ai-observability/tools"
-            ]
+            ],
+            "capabilities": ["AIO-0.1", "AIO-0.2", "AIO-0.4"]
         },
         {
             "code": "AIO-UC-23",
@@ -49,7 +52,8 @@
             "summary": "Connect your provider, framework, gateway, or OpenTelemetry.",
             "section": "setup",
             "coverage": "covered",
-            "features": ["/docs/ai-observability/installation"]
+            "features": ["/docs/ai-observability/installation"],
+            "capabilities": ["AIO-0.1", "AIO-0.2"]
         },
         {
             "code": "AIO-UC-24",
@@ -63,7 +67,8 @@
                 "/docs/prompt-management",
                 "/docs/ai-evals/datasets",
                 "/docs/ai-evals"
-            ]
+            ],
+            "capabilities": ["AIO-0.2", "AIO-4.1", "AIO-5.1"]
         },
         {
             "code": "AIO-UC-25",
@@ -72,7 +77,8 @@
             "summary": "Map custom trace formats so they display properly.",
             "section": "setup",
             "coverage": "covered",
-            "features": ["/docs/ai-observability/custom-parser"]
+            "features": ["/docs/ai-observability/custom-parser"],
+            "capabilities": ["AIO-1.2"]
         },
         {
             "code": "AIO-UC-03",
@@ -86,7 +92,8 @@
                 "/docs/ai-evals/datasets",
                 "/docs/ai-evals/experiments",
                 "/docs/ai-evals/scorers"
-            ]
+            ],
+            "capabilities": ["AIO-4.1", "AIO-4.2", "AIO-4.3"]
         },
         {
             "code": "AIO-UC-22",
@@ -99,7 +106,8 @@
                 "/docs/ai-observability/privacy-mode",
                 "/docs/ai-observability/data-retention",
                 "/docs/ai-observability/summarization"
-            ]
+            ],
+            "capabilities": ["AIO-0.3"]
         },
         {
             "code": "AIO-UC-14",
@@ -112,7 +120,8 @@
                 "/docs/ai-observability/tools",
                 "/docs/ai-observability/spans",
                 "/docs/ai-observability/traces"
-            ]
+            ],
+            "capabilities": ["AIO-1.1", "AIO-2.3"]
         },
         {
             "code": "AIO-UC-07",
@@ -121,7 +130,8 @@
             "summary": "Capture feedback and spot frustration.",
             "section": "use-case",
             "coverage": "partial",
-            "features": ["/docs/ai-observability/collect-user-feedback", "/docs/ai-observability/sentiment"]
+            "features": ["/docs/ai-observability/collect-user-feedback", "/docs/ai-observability/sentiment"],
+            "capabilities": ["AIO-2.4"]
         },
         {
             "code": "AIO-UC-02",
@@ -130,7 +140,8 @@
             "summary": "Run evals on production traffic and read the results.",
             "section": "use-case",
             "coverage": "covered",
-            "features": ["/docs/ai-evals", "/docs/ai-evals/judge-methods", "/docs/ai-evals/backfills"]
+            "features": ["/docs/ai-evals", "/docs/ai-evals/judge-methods", "/docs/ai-evals/backfills"],
+            "capabilities": ["AIO-3.1", "AIO-3.2"]
         },
         {
             "code": "AIO-UC-08",
@@ -139,7 +150,8 @@
             "summary": "Get a regular report on how quality is trending.",
             "section": "use-case",
             "coverage": "covered",
-            "features": ["/docs/ai-evals/reports"]
+            "features": ["/docs/ai-evals/reports"],
+            "capabilities": ["AIO-3.3"]
         },
         {
             "code": "AIO-UC-06",
@@ -148,7 +160,8 @@
             "summary": "Group conversations into topics automatically.",
             "section": "use-case",
             "coverage": "covered",
-            "features": ["/docs/ai-observability/clusters"]
+            "features": ["/docs/ai-observability/clusters"],
+            "capabilities": ["AIO-2.4"]
         },
         {
             "code": "AIO-UC-20",
@@ -161,7 +174,8 @@
                 "/docs/ai-observability/surfaces/mcp",
                 "/docs/ai-observability/skills",
                 "/docs/ai-observability/surfaces/api"
-            ]
+            ],
+            "capabilities": ["AIO-5.4"]
         },
         {
             "code": "AIO-UC-16",
@@ -170,7 +184,8 @@
             "summary": "Hear when cost, latency, or quality jumps.",
             "section": "use-case",
             "coverage": "partial",
-            "features": ["/docs/alerts", "/docs/ai-observability/self-driving"]
+            "features": ["/docs/alerts", "/docs/ai-observability/self-driving"],
+            "capabilities": []
         },
         {
             "code": "AIO-UC-17",
@@ -179,7 +194,8 @@
             "summary": "Find which step makes responses slow.",
             "section": "use-case",
             "coverage": "partial",
-            "features": ["/docs/ai-observability/dashboard", "/docs/ai-observability/traces"]
+            "features": ["/docs/ai-observability/dashboard", "/docs/ai-observability/traces"],
+            "capabilities": ["AIO-1.1", "AIO-2.2"]
         },
         {
             "code": "AIO-UC-05",
@@ -188,7 +204,8 @@
             "summary": "Measure a model change against business metrics.",
             "section": "use-case",
             "coverage": "partial",
-            "features": ["/docs/experiments"]
+            "features": ["/docs/experiments"],
+            "capabilities": ["AIO-5.1"]
         },
         {
             "code": "AIO-UC-15",
@@ -197,7 +214,8 @@
             "summary": "Spot bad answers that never throw an error.",
             "section": "use-case",
             "coverage": "partial",
-            "features": ["/docs/ai-evals", "/docs/ai-observability/clusters", "/docs/ai-observability/self-driving"]
+            "features": ["/docs/ai-evals", "/docs/ai-observability/clusters", "/docs/ai-observability/self-driving"],
+            "capabilities": ["AIO-3.1", "AIO-2.3", "AIO-2.4"]
         },
         {
             "code": "AIO-UC-04",
@@ -206,7 +224,8 @@
             "summary": "Edit and release prompts without a deploy.",
             "section": "use-case",
             "coverage": "covered",
-            "features": ["/docs/prompt-management"]
+            "features": ["/docs/prompt-management"],
+            "capabilities": ["AIO-5.1", "AIO-5.2"]
         },
         {
             "code": "AIO-UC-12",
@@ -219,7 +238,8 @@
                 "/docs/ai-observability/spans",
                 "/docs/ai-observability/embeddings",
                 "/docs/ai-evals/judge-methods"
-            ]
+            ],
+            "capabilities": ["AIO-1.1", "AIO-3.1"]
         },
         {
             "code": "AIO-UC-09",
@@ -228,7 +248,8 @@
             "summary": "Split every metric by feature or agent.",
             "section": "use-case",
             "coverage": "partial",
-            "features": ["/docs/ai-observability/custom-properties", "/docs/ai-observability/clusters"]
+            "features": ["/docs/ai-observability/custom-properties", "/docs/ai-observability/clusters"],
+            "capabilities": ["AIO-2.2", "AIO-1.4"]
         },
         {
             "code": "AIO-UC-11",
@@ -240,7 +261,8 @@
             "features": [
                 "/docs/ai-observability/installation/claude-code",
                 "/docs/ai-observability/installation/opencode"
-            ]
+            ],
+            "capabilities": ["AIO-0.2"]
         },
         {
             "code": "AIO-UC-21",
@@ -253,7 +275,8 @@
                 "/docs/ai-observability/surfaces/api",
                 "/docs/ai-observability/data-retention",
                 "/docs/data-pipelines/batch-exports"
-            ]
+            ],
+            "capabilities": ["AIO-1.4", "AIO-5.4"]
         },
         {
             "code": "AIO-UC-19",
@@ -262,7 +285,8 @@
             "summary": "Understand and cap your AI Observability bill.",
             "section": "use-case",
             "coverage": "partial",
-            "features": ["/pricing", "/docs/billing/limits-alerts"]
+            "features": ["/pricing", "/docs/billing/limits-alerts"],
+            "capabilities": []
         },
         {
             "code": "AIO-UC-10",
@@ -271,7 +295,8 @@
             "summary": "Connect AI quality to conversion and retention.",
             "section": "use-case",
             "coverage": "gap",
-            "features": ["/docs/product-analytics/funnels", "/docs/experiments", "/docs/data/cohorts"]
+            "features": ["/docs/product-analytics/funnels", "/docs/experiments", "/docs/data/cohorts"],
+            "capabilities": ["AIO-1.4"]
         }
     ]
 }
