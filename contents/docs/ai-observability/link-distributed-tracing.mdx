@@ -1,0 +1,88 @@
+---
+title: Link distributed tracing
+---
+
+Connect your AI traces to [Distributed tracing](/docs/distributed-tracing) to see the application work around each model call. When the trace IDs match, an AI trace shows an **Open distributed trace** button that opens the spans of the same request.
+
+## Why link to distributed tracing?
+
+- **Find the cause of a slow request.** See whether the time went to the model call or to your own code.
+- **Debug a failure end to end.** Go from a failed generation to the spans of the same request.
+- **Attach a cost to a request.** Spans record the duration. Generations record the tokens and the cost.
+
+## Where the button appears
+
+- **In the trace header.** The button appears when the trace's `$ai_trace_id` matches a trace in Distributed tracing. It also appears when `$trace_id` on one of the trace's events matches.
+- **On a step.** Select a generation or a span. The button appears when that event's `$trace_id` matches a trace in Distributed tracing. It opens the trace on the span in `$span_id`.
+
+The button only appears while Distributed tracing has spans for the trace. Spans stay for 14 days by default.
+
+## Set up the link
+
+How you set up the link depends on how you send LLM events.
+
+### Through OpenTelemetry
+
+If you send LLM events through [OpenTelemetry](/docs/ai-observability/installation/opentelemetry), PostHog already sets `$ai_trace_id` to the trace ID of each `gen_ai.*` span. Export the same spans to Distributed tracing, and the trace header shows the button with no code changes.
+
+### Through a PostHog SDK
+
+Most examples set `$ai_trace_id` to a new UUID, which doesn't match any span. Set it to the trace ID of the span around the LLM call instead. That gives you the button in the trace header. To also get a button on each step, add the span's IDs as `$trace_id` and `$span_id`.
+
+The PostHog Node.js SDK (5.52.0 and later) and Python SDK (7.58.0 and later) give you the active span as a W3C `traceparent` value: `00-<trace_id>-<span_id>-<flags>`. Tracing is off until you set the `traces` option on the client, and `traceparent()` returns `null` (`None` in Python) until then.
+
+<MultiLanguage>
+
+```javascript file=JavaScript
+await posthog.withSpan('POST /api/chat', { kind: 'server' }, async (span) => {
+  const [, traceId, spanId] = span.traceparent()?.split('-') ?? []
+
+  return await openai.responses.create({
+    model: 'gpt-5',
+    input: message,
+    posthogDistinctId: req.userId,
+    posthogTraceId: traceId, // Button in the trace header
+    posthogProperties: {
+      $trace_id: traceId, // Button on this step
+      $span_id: spanId,
+    },
+  })
+})
+```
+
+```python file=Python
+with posthog.start_span("POST /api/chat", kind="server") as span:
+    traceparent = span.traceparent()
+    _, trace_id, span_id, _ = traceparent.split("-") if traceparent else (None,) * 4
+
+    response = client.responses.create(
+        model="gpt-5",
+        input=message,
+        posthog_distinct_id=current_user.id,
+        posthog_trace_id=trace_id,  # Button in the trace header
+        posthog_properties={
+            "$trace_id": trace_id,  # Button on this step
+            "$span_id": span_id,
+        },
+    )
+```
+
+</MultiLanguage>
+
+If you instrument with the OpenTelemetry SDKs instead, the Python SDK (7.44.0 and later) can add `$trace_id` and `$span_id` for you. Set `capture_trace_context=True` on the client. When a span is active, the SDK adds both IDs to every event that `capture()` and `capture_ai()` send, including the events from the AI integrations.
+
+```python
+posthog = Posthog(
+    "<ph_project_api_key>",
+    host="<ph_client_api_host>",
+    capture_trace_context=True,
+)
+```
+
+### Through a proxy or another service
+
+If a proxy or another service makes the LLM call, send the `traceparent` header with the request, so the receiving side continues the same trace. The PostHog LLM gateway reads the trace ID from this header, so its AI traces show the button in the trace header.
+
+## Query both products together
+
+To compare spans and LLM events in SQL, see [Link traces to AI Observability](/docs/distributed-tracing/link-ai-observability#query-both-products-together).

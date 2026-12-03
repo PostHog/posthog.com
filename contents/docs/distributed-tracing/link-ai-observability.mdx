@@ -131,44 +131,7 @@ Once the trace IDs match, PostHog links the two products in both directions.
 
 ### From an AI trace to its spans
 
-An AI trace in [AI Observability](/docs/ai-observability/traces) shows an **Open distributed trace** button when Distributed tracing has spans with the same trace ID:
-
-- **In the trace header.** The button appears when `$ai_trace_id`, or `$trace_id` on one of the trace's events, matches a trace in Distributed tracing. If you set `$ai_trace_id` as the sections above show, you get this button with no other changes.
-- **On a step.** When you select a generation or a span, the button appears if that event has a `$trace_id` that matches a trace in Distributed tracing. The button opens the trace on the span in `$span_id`.
-
-`$trace_id` and `$span_id` are the IDs of the active OpenTelemetry span, as 32 and 16 lowercase hexadecimal characters. To add them to your LLM events:
-
-- **Python SDK 7.44.0 and later:** set `capture_trace_context=True` on the client. When OpenTelemetry is installed and a span is active, the SDK adds both IDs to the events that `capture()` and `capture_ai()` send, including the events from the AI integrations.
-- **Other SDKs:** set `$trace_id` and `$span_id` as event properties yourself.
-
-<MultiLanguage>
-
-```python file=Python
-posthog = Posthog(
-    "<ph_project_api_key>",
-    host="<ph_client_api_host>",
-    capture_trace_context=True,
-)
-```
-
-```javascript file=JavaScript
-import { trace } from '@opentelemetry/api'
-
-const spanContext = trace.getActiveSpan()?.spanContext()
-
-const response = await openai.responses.create({
-  model: 'gpt-5',
-  input: message,
-  posthogDistinctId: req.userId,
-  posthogTraceId: spanContext?.traceId,
-  posthogProperties: {
-    $trace_id: spanContext?.traceId,
-    $span_id: spanContext?.spanId,
-  },
-})
-```
-
-</MultiLanguage>
+An AI trace in [AI Observability](/docs/ai-observability/traces) shows an **Open distributed trace** button when Distributed tracing has spans with the same trace ID. If you set `$ai_trace_id` as the sections above show, the button appears in the trace header. To also get a button on each step, see [Link distributed tracing](/docs/ai-observability/link-distributed-tracing).
 
 ### From a trace to its LLM events
 
