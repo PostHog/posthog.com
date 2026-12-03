@@ -18,6 +18,14 @@ import {
 import { MAX_PRODUCT_ANALYTICS, MILLION, TEN_MILLION } from 'components/Pricing/pricingLogic'
 import { features } from './product_analytics/features'
 import { applications, keyFeatures } from './product_analytics/slides'
+import ProductAnalyticsVisual from 'components/Products/ProductHero/ProductAnalytics'
+import {
+    CorrelationChart,
+    FunnelChart,
+    RetentionChart,
+    SQLResult,
+    TrendChart,
+} from 'components/Products/AskPostHog/ProductAnalytics'
 import { getTool } from '../../data/tools'
 import { PRODUCT_COLORS } from 'constants/productColors'
 import hedgehogChartPng from 'hoggies/chart.png'
@@ -119,6 +127,10 @@ export const productAnalytics = {
         // Hidden footer CTA rendered at the bottom of the Pricing surface.
         { slug: 'pricing-cta', name: 'Get started', hideFromNav: true },
     ],
+    hero: {
+        description: 'Analyze data from your product or anywhere in your stack using AI, pre-built tools, or SQL.',
+        visual: <ProductAnalyticsVisual />,
+    },
     overview: {
         title: 'Product analytics with autocapture',
         description: '"Show me retention for users who completed onboarding"',
@@ -442,6 +454,66 @@ export const productAnalytics = {
                 ],
             },
         ],
+        // "Ask PostHog" section on /product-analytics.
+        examples: {
+            intro: "Find out what's changing in your product using data from any source.",
+            chats: [
+                {
+                    topic: 'funnels',
+                    tool: 'query-funnel',
+                    color: 'yellow',
+                    prompt: 'Where do users drop off between signup and project_created?',
+                    answer: '59% of signups never create a project. The biggest drop is between verifying their email and finishing onboarding.',
+                    explanation: 'Funnels show where people get stuck in a flow, so you know which step to fix first.',
+                    docsUrl: '/docs/product-analytics/funnels',
+                    visual: <FunnelChart />,
+                },
+                {
+                    topic: 'trends',
+                    tool: 'query-trends',
+                    color: 'blue',
+                    prompt: 'Why did sign-ups drop 12% last Tuesday?',
+                    answer: "The drop is all from mobile Safari. Signups from every other browser held steady, and Tuesday's release changed the mobile signup form.",
+                    explanation:
+                        'Trends plot any event over time, and you can break them down by any property to find the cause.',
+                    docsUrl: '/docs/product-analytics/trends/overview',
+                    visual: <TrendChart />,
+                },
+                {
+                    topic: 'retention',
+                    tool: 'query-retention',
+                    color: 'lime',
+                    prompt: "Show weekly retention for users who completed onboarding vs those who didn't",
+                    answer: 'Users who finish onboarding are 3× more likely to still be active in week 4: 42% compared to 14%.',
+                    explanation:
+                        'Retention shows how many people come back after their first visit, split by any cohort.',
+                    docsUrl: '/docs/product-analytics/retention',
+                    visual: <RetentionChart />,
+                },
+                {
+                    topic: 'correlation',
+                    tool: 'query-retention',
+                    color: 'purple',
+                    prompt: 'Which features correlate with higher day-7 retention?',
+                    answer: 'Inviting a teammate in the first week is the strongest signal. Those users are 2.4× more likely to be active on day 7.',
+                    explanation:
+                        'PostHog AI compares the people who stay with the people who leave, and finds the actions that differ.',
+                    docsUrl: '/docs/product-analytics/retention',
+                    visual: <CorrelationChart />,
+                },
+                {
+                    topic: 'SQL',
+                    tool: 'execute-sql',
+                    color: 'coral',
+                    prompt: 'Write HogQL for unique users who triggered signup_completed but not project_created',
+                    answer: '4,812 users completed signup but never created a project. Here is the query:',
+                    explanation:
+                        'Write SQL against your events, persons, and any connected data source, or let PostHog AI write it for you.',
+                    docsUrl: '/docs/sql',
+                    visual: <SQLResult />,
+                },
+            ],
+        },
     },
     presenterNotes: {
         overview:

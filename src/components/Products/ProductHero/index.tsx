@@ -7,16 +7,12 @@ import type { EmphasisColor } from 'components/UI/Emphasis'
 import { PRODUCT_SURFACE_H1 } from 'components/Products/ReaderViewProduct/helpers'
 import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
 
-export { default as ProductAnalyticsVisual } from './ProductAnalytics'
-
 interface ProductHeroProps {
-    description: React.ReactNode
     color?: EmphasisColor
-    visual?: React.ReactNode
 }
 
-export default function ProductHero({ description, color = 'blue', visual }: ProductHeroProps): JSX.Element {
-    const { name, wizardCommand } = useCurrentProduct() ?? {}
+export default function ProductHero({ color = 'blue' }: ProductHeroProps): JSX.Element {
+    const { name, wizardCommand, hero } = useCurrentProduct() ?? {}
     return (
         <div className="@container relative @3xl:min-h-[26rem]">
             <div className="relative z-10 max-w-md space-y-6 @3xl:space-y-36">
@@ -24,7 +20,7 @@ export default function ProductHero({ description, color = 'blue', visual }: Pro
                     <h1 className={`${PRODUCT_SURFACE_H1} m-0`}>
                         <Emphasis color={color}>{name}</Emphasis>
                     </h1>
-                    <p className="m-0 text-lg leading-relaxed">{description}</p>
+                    <p className="m-0 text-lg leading-relaxed">{hero?.description}</p>
                 </div>
                 <div>
                     <ProductCTAs wizardCommand={wizardCommand} links={[]} />
@@ -36,8 +32,8 @@ export default function ProductHero({ description, color = 'blue', visual }: Pro
                     </p>
                 </div>
             </div>
-            {visual}
-            <div className="relative mt-8 flex justify-center @3xl:absolute @3xl:right-4 @3xl:bottom-0 @3xl:mt-0">
+            {hero?.visual}
+            <div className="relative mt-8 flex justify-center @3xl:absolute @3xl:right-4 @3xl:-bottom-24 @3xl:mt-0">
                 <FreeTierReceipt />
             </div>
         </div>

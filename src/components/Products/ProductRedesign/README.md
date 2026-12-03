@@ -23,7 +23,12 @@ Pricing, Docs, and Learn tabs still navigate away. Those surfaces are unchanged.
 
 ## What you own
 
-The template renders the hero (`components/Products/ProductHero`) as the `overview` section. The hero takes the title, CTAs, and free tier receipt from the product data. You pass `hero.description` and an optional `hero.visual`.
+All copy comes from the product data file (`src/hooks/productData/<product>.tsx`), so copy changes happen there:
+
+- The hero (`components/Products/ProductHero`) renders as the `overview` section. It takes the title, CTAs, free tier receipt, `hero.description`, and the optional `hero.visual` from the product data.
+- The "Ask PostHog" section (`components/Products/AskPostHog`) renders as the `ask-anything` section if the product data has `ai.examples`. Each chat sets its chart as `visual`, e.g. `<FunnelChart />`.
+
+Product-specific visuals live in code, in a folder or file named after the product (for example `ProductHero/ProductAnalytics` and `AskPostHog/ProductAnalytics.tsx`). Import them into the product data file directly, not through `ProductHero/index.tsx`.
 
 Inside the template, read the product data with `useCurrentProduct()` from `./context` instead of calling `useProduct` again. This template does not render `productMenu` sections.
 
@@ -34,10 +39,7 @@ import ProductRedesign from 'components/Products/ProductRedesign'
 
 export default function SessionReplay(): JSX.Element {
     return (
-        <ProductRedesign
-            productHandle="session_replay"
-            hero={{ description: '…', visual: <SessionReplayVisual /> }}
-        />
+        <ProductRedesign productHandle="session_replay" />
     )
 }
 ```

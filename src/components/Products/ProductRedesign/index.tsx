@@ -7,6 +7,7 @@ import ProgressBar from 'components/ProgressBar'
 import buildProductMenuTabs from 'components/Products/ReaderViewProduct/buildProductMenuTabs'
 import ProductSwitcher from 'components/Products/ReaderViewProduct/ProductSwitcher'
 import ProductHero from 'components/Products/ProductHero'
+import AskPostHog from 'components/Products/AskPostHog'
 import { ProductContext } from './context'
 
 export { useCurrentProduct } from './context'
@@ -14,23 +15,18 @@ export { useCurrentProduct } from './context'
 interface ProductRedesignProps {
     /** Handle from `useProduct`, e.g. `product_analytics`. */
     productHandle: string
-    /** Hero section at the top of the page. Title, buttons, and free tier receipt come from product data. */
-    hero: {
-        /** Sentence under the product name. */
-        description: React.ReactNode
-        /** Product-specific art, e.g. `ProductAnalyticsVisual`. Positions itself. */
-        visual?: React.ReactNode
-    }
 }
 
 /**
  * Same product-page chrome as `ProductReaderView` (sidebar tabs, product
- * switcher, SEO). Renders the hero as the `overview` section.
+ * switcher, SEO). Everything below comes from product data: the hero
+ * (`hero`) as the `overview` section, then the "Ask PostHog" section if the
+ * product has `ai.examples`.
  *
  * The sidebar still comes from the product's `productMenu`. Give a section
  * `id` equal to a menu `slug` and the existing sidebar links scroll to it.
  */
-export default function ProductRedesign({ productHandle, hero }: ProductRedesignProps): JSX.Element {
+export default function ProductRedesign({ productHandle }: ProductRedesignProps): JSX.Element {
     const productData = useProduct({ handle: productHandle }) as any
 
     useProductInterest(productData?.slug)
@@ -44,6 +40,8 @@ export default function ProductRedesign({ productHandle, hero }: ProductRedesign
             </div>
         )
     }
+
+    const examples = productData.ai?.examples
 
     const menuTabs = buildProductMenuTabs({
         productData,
@@ -63,14 +61,23 @@ export default function ProductRedesign({ productHandle, hero }: ProductRedesign
                 hideTitle
                 proseSize="lg"
                 showQuestions={false}
+                padding={false}
                 menuTabs={menuTabs}
                 productSelect={<ProductSwitcher activeHandle={productData.handle} surface="product" />}
             >
-                <div ref={contentRef} className="w-full">
+                <div
+                    ref={contentRef}
+                    className="w-full p-4 @lg/reader-content-container:px-6 @2xl/reader-content-container:px-8 @3xl/reader-content-container:px-10"
+                >
                     <ProductContext.Provider value={productData}>
                         <section id="overview" className="not-prose scroll-mt-20">
-                            <ProductHero description={hero.description} visual={hero.visual} />
+                            <ProductHero />
                         </section>
+                        {examples && (
+                            <section id="ask-anything" className="not-prose relative z-10 mt-12 scroll-mt-20 @3xl:mt-6">
+                                <AskPostHog intro={examples.intro} chats={examples.chats} />
+                            </section>
+                        )}
                     </ProductContext.Provider>
                 </div>
             </ReaderView>
