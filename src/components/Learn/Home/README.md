@@ -6,7 +6,7 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 
 | Route | Page file | Section |
 | --- | --- | --- |
-| `/learn` | `src/pages/learn/index.tsx` | Pocket guides: one collection of every published volume |
+| `/learn` | `src/pages/learn/index.tsx` | Pocket guides: one collection of every published volume, then Helpers |
 | `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary` with every Learn TV video, grouped by product. Each card opens the video in its own window. See [`LearnTV`](../LearnTV/README.md) |
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
@@ -26,6 +26,7 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 | `OpenConversations.tsx` | Open forum conversations, below Shipping & learning on `/learn/friends` |
 | `YourLearning.tsx` | The Your learning section |
 | `ShippingAndLearning.tsx` | The Shipping & learning section below the Discord card on `/learn/friends` |
+| `Helpers.tsx` | The Helpers section under the pocket guides |
 
 ## Sidebar
 
@@ -76,6 +77,12 @@ The page is private to the reader, and the hero is not shown on it. Progress is 
 
 - **Covers.** One `Cover` per guide in progress, with a progress bar and the chapter count under each. The bar uses the volume's `token`, the product color of the cover's spine, so the two always match. The `your_learning` placement hides the guide count on the cover, because the chapter count under it is the number that matters here. The grid fills each row with covers at least `9.5rem` wide, so all seven guides fit in two rows in a wide window. A cover opens the next unread chapter. Guides the reader has not started are left out, because the shelf at `/learn` lists them. A fully read guide keeps its cover, with a "Mark as completed" button in place of the chapter count. The button plays the site confetti, stamps the cover "Completed", and the cover flies off while the other covers slide into its place (`framer-motion` exit and layout animations, reduced to fades when the reader asks for reduced motion). It saves the volume id under the `_completed` key of the chapter progress, so it syncs to the profile with the chapters. A completed guide is left out of the grid only while it has no unread chapter, so a chapter added later brings its cover back. Only a click plays the stamp and the fly-off; a completion that arrives with the profile from another device removes the cover at once. Completed guides still count as started for the questions. With no guide left in the grid, one line links to the shelf, and it says whether the reader completed every guide they started or has not started one.
 - **Questions you can help with.** Up to three open forum questions that have the forum tag of a product whose guide the reader started, as forum feed rows (`Forum/PostRow`). Signed-in readers only. The group is absent when there are no questions. A signed-out reader sees one sign-in line in its place.
+
+## Helpers
+
+Up to eight community members who answered other people's forum questions in the current UTC month, from squeak-strapi's `GET /api/forum-helpers`, which picks the month. That route counts the replies, leaves out staff (a team or a `startDate`), blocked members, Max AI, replies to the member's own question, archived threads, and #introductions, and caches each month for an hour. The cards come in the route's order, by answer count, with no rank numbers: the section credits helpers and does not rank them. Each card links the name to the profile and the member's top forum topic to that topic. The section is not rendered while it loads, when the request fails, or when the month has no helpers.
+
+Members appear without opting in. An opt-out is not built yet.
 
 ## Analytics
 
