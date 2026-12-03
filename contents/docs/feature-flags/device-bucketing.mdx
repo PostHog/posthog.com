@@ -134,7 +134,7 @@ In the JavaScript web SDK, the anonymous `distinct_id` is usually the same value
 
 If you use [local evaluation](/docs/feature-flags/local-evaluation), pass the device ID too. The SDK needs it to evaluate a device-bucketed flag on your server with the same result as PostHog.
 
-In the Ruby SDK, pass `device_id:` to `evaluate_flags` and the other flag methods, or set the `$device_id` person property. If you pass both, the SDK uses `device_id:`. The device ID applies to person conditions only. Group conditions continue to use the group key. If the SDK has no device ID, it does not bucket on the `distinct_id`. Instead, the flag falls back to a server request. With `only_evaluate_locally: true`, the snapshot reports the flag as unresolved with the reason `missing_context`.
+In Ruby SDK v3.40.0 and above, pass `device_id:` to `evaluate_flags` and the other flag methods, or set the `$device_id` person property. If you pass both, the SDK uses `device_id:`. The device ID applies to person conditions only. Group conditions continue to use the group key. If the SDK has no device ID, it does not bucket on the `distinct_id`. Instead, the flag falls back to a server request. With `only_evaluate_locally: true`, the snapshot reports the flag as unresolved with the reason `missing_context`.
 
 In Python SDK v7.6.0 and above, you can pass `device_id` directly as shown above. The SDK also supports setting `device_id` once per request context and reusing it for all evaluations in that scope:
 
