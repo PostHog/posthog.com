@@ -155,7 +155,7 @@ In contrast, someone who’s worked exclusively at FAANG-type companies c.2012-2
 
 [Why do companies over-hire?](https://waysofworkingcollection.substack.com/p/why-do-companies-over-hire/) — **Josephine Conneely:** “If [hiring for growth] ask yourself, what would the leanest version of hiring look like? What is the expected output difference versus current hiring plans? It may be possible to achieve most of your growth goals with a smaller team.”
 
-[What we learned about hiring from our first five employees](https://posthog.com/blog/posthog-first-five) — **Andy Vandervell:** “While it's tempting to search for "that hire" who will magically transform your product and company, this is a fool's errand. Successful companies are built on collective strength, which is why talent compounds is one of our core values.”
+[What we learned about hiring from our first five employees](https://posthog.com/founders/posthog-first-five) — **Andy Vandervell:** “While it's tempting to search for "that hire" who will magically transform your product and company, this is a fool's errand. Successful companies are built on collective strength, which is why talent compounds is one of our core values.”
 
 _Words by Andy Vandervell, who thinks watermelon is pointless._
 
