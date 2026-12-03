@@ -63,7 +63,7 @@ This deserves its own session for specific users: data engineers, analytics engi
 | Workflows they repeat ("write the weekly growth update", "check a launch") | Team [skills](/docs/skills)                                                                                                                           |
 | Facts about the business: pricing, plans, policies                         | [Business Knowledge](/docs/business-knowledge) (private beta)                                                                                         |
 
-The semantic layer works by ensuring humans own agents' generations. Anything an agent proposes stays `proposed` until a person approves it, which gives your audience for this session a clear action item.
+The [semantic layer](/docs/semantic-layer) works by ensuring humans own agents' generations. Anything an agent proposes stays `proposed` until a person approves it, which gives your audience for this session a clear action item.
 
 **Before the session, get them 80% of the way there:**
 - Check their agents can reach the semantic layer. The `data-catalog-*` tools only show up in the PostHog MCP when their key has the `data_catalog` scope, and whoever approves metrics also needs `data_catalog_approval`.
@@ -74,7 +74,7 @@ The semantic layer works by ensuring humans own agents' generations. Anything an
   - one team skill for their most repeated workflow
   - the first draft of their project agent instructions (a project admin on their side has to save them)
 - Jot down every assumption you made, so they can correct you or confirm accuracy.
-- See if anyone from the data modeling team wants to join! The semantic layer is still new, so it could be useful to learn more from customers!
+- See if anyone from the data modeling team wants to join! The semantic layer is still new, so it could be useful to learn more from customers.
 
 **During the session:**
 1. Discover what their current problems are with agentic output, and the workload of sense checking their teams' work.
@@ -389,7 +389,7 @@ Build on what they learned in Session 1, applied to marketing use cases.
 
 ---
 
-## Optional: show how we use PostHog at PostHog
+## If there's time, show how we use PostHog at PostHog
 
 Real examples from our own work make PostHog use cases more concrete for customers. If there's time, spend a few minutes on how we use PostHog ourselves. Pick the example closest to the customer's use case, and show how they could copy it and adapt it to their own workflow. The goal is a starting point they take and own from there.
 
