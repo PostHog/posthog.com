@@ -370,7 +370,7 @@ Local evaluation is not possible for flags that:
 
 ### Known-absent property keys
 
-> **Note:** Supported in v4.28.0 and above of our [PHP](/docs/libraries/php) SDK, v3.41.0 and above of our [Ruby](/docs/libraries/ruby) SDK, and v8.9.0 and above of our [Python](/docs/libraries/python) SDK.
+> **Note:** Supported in v4.28.0 and above of our [PHP](/docs/libraries/php) SDK, v3.41.0 and above of our [Ruby](/docs/libraries/ruby) SDK, v8.9.0 and above of our [Python](/docs/libraries/python) SDK, and v1.14.0 and above of our [Rust](/docs/libraries/rust) SDK.
 
 If you know a person or group doesn't have a property, pass its key as known absent. Local evaluation then treats the key as unset, even if you also pass a value for it:
 
@@ -410,6 +410,21 @@ $flags = PostHog::evaluateFlags(
     personPropertyKeysKnownAbsent: ['email'],
     groupPropertyKeysKnownAbsent: ['company' => ['industry']],
 );
+```
+
+```rust
+use std::collections::HashMap;
+use posthog::EvaluateFlagsOptions;
+use serde_json::json;
+
+let mut options = EvaluateFlagsOptions::default();
+options.person_properties = Some(HashMap::from([("plan".to_string(), json!("pro"))]));
+options.person_property_keys_known_absent = Some(vec!["email".to_string()]);
+options.groups = Some(HashMap::from([("company".to_string(), "acme".to_string())]));
+options.group_property_keys_known_absent =
+    Some(HashMap::from([("company".to_string(), vec!["industry".to_string()])]));
+
+let flags = client.evaluate_flags("distinct_id_of_the_user", options).await?;
 ```
 
 </MultiLanguage>
