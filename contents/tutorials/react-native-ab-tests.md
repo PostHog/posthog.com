@@ -215,7 +215,7 @@ The final step is to add the experiment code. We'll add code that does the follo
 1. Fetch the `my-cool-experiment` flag.
 2. Change the background color of `SecondScreen` based on the value of the flag (`control` or `test`).
 
-To do this, we implement the [`useFeatureFlag`](/docs/libraries/react-native#usefeatureflag) hook:
+To do this, we implement the [`useFeatureFlag`](/docs/libraries/react-native/4.x.x#usefeatureflag) hook:
 
 ```js file=SecondScreen.js
 import { View, Button, StyleSheet } from 'react-native';
