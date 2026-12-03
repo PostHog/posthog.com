@@ -8511,6 +8511,16 @@ export const docsMenu = {
                     ],
                 },
                 {
+                    name: 'Recipes',
+                    url: '/docs/workflows/recipes',
+                    icon: 'IconBook',
+                    color: 'orange',
+                    children: [
+                        { name: 'Overview', url: '/docs/workflows/recipes' },
+                        { name: 'Support tickets', url: '/docs/workflows/recipes/support' },
+                    ],
+                },
+                {
                     name: 'Move from another provider',
                     url: '/docs/workflows/migrate',
                     icon: 'IconShuffle',
