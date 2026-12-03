@@ -106,7 +106,7 @@ The second transformation you can use to keep fewer events is [Downsampling](/do
 
 To configure it, search for **Downsampling** in **Transformations**, click **+ Create**, set the percentage of events you want to keep, and press **Create & enable**.
 
-![Downsampler app](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/tutorials/fewer-unwanted-events/downsampler.png)
+![Downsampling transformation configuration](https://res.cloudinary.com/dmukukwp6/image/upload/s5_downsampling_config_light_b6dc79f33d.png)
 
 The problem with downsampling (compared to the other methods covered) is that you have less control over event ingestion. By default, it keeps or drops all the events for each user based on their distinct ID. This keeps each user's funnels intact, but you lose whole users, so your user and event counts no longer match reality.
 
