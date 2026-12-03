@@ -57,7 +57,7 @@ The newest 6 posts of the `shipping-and-learning` forum topic, newest published 
 
 - **Images.** The photo fills the slot (`object-cover`). A Cloudinary image is requested at 800x450, twice the widest slot, and an animated GIF as its first frame only (`pg_1`). The alt text is the markdown alt, or the post subject when that alt is empty or a file name, which the forum editor writes for every upload. An image that fails to load turns its polaroid into a note of the same size.
 - **No layout shift.** While the posts load, the section shows 6 placeholder notes with the final geometry, and the heading keeps its line height. The "Share yours" text reserves 2 lines, so the web font swap does not change the row height.
-- The title links to the thread, and the whole item is its click target. The heading is the topic's label from the posts, so a renamed topic renames the section. "Share yours" opens `/forum/new` with the topic selected. With no posts the section is absent. Featured builds and structured fields are not built yet.
+- The title links to the thread, and the whole item is its click target. The heading is the topic's label from the posts, so a renamed topic renames the section. "Share yours" opens `/forum/new` with the topic selected. It is a disabled button until the posts load, because the new post form needs the topic id and the posts carry it. With no posts the section is absent. Featured builds and structured fields are not built yet.
 
 ## Hero
 

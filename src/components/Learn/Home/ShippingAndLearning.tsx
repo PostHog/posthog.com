@@ -203,12 +203,13 @@ export default function ShippingAndLearning(): JSX.Element | null {
                     Shipped something with PostHog? Post what you made and what you learned.
                 </p>
                 <OSButton
-                    asLink
+                    asLink={topic !== undefined}
+                    disabled={topic === undefined}
                     to="/forum/new"
                     state={{ topicId: topic?.id }}
                     variant="secondary"
                     size="md"
-                    className="shrink-0 whitespace-nowrap"
+                    className="shrink-0 self-start whitespace-nowrap @xl:self-auto"
                 >
                     Share yours
                 </OSButton>
