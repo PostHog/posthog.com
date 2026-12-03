@@ -12,22 +12,22 @@ On February 19th, PostHog's Logs product experienced a major incident, which cau
 
 ## Summary
 
-As with most queryable data in PostHog, we store data for Logs in a ClickHouse cluster. When we started building Logs, we decided to use a new, dedicated cluster, rather than building it on top of our main ClickHouse cluster, which is shared across most other PostHog products. This had a few advantages, allowing us to:
+As with most queryable data in PostHog, we store data for Logs in our warehouse. When we started building Logs, we decided to use a new, dedicated warehouse cluster, rather than building it on top of our main warehouse cluster, which is shared across most other PostHog products. This had a few advantages, allowing us to:
 -  iterate faster without cross-team or organisational risk
 - use later database versions without time consuming backwards compatibility testing
 - optimise the cluster for Logs specific access patterns
 -  isolate our other product from the impact of bugs or load from logs, a very high-data-volume system
 
-This new cluster uses S3 disks in ClickHouse, with data parts being automatically uploaded to S3 after 24 hours – this is what enables us to handle the significant data volume required for Logs (in PostHog, we alone produce about 500MB/s of logs from across our systems, or about 1PB/month uncompressed).
+This new cluster uses S3 disks, with data parts being automatically uploaded to S3 after 24 hours – this is what enables us to handle the significant data volume required for Logs (in PostHog, we alone produce about 500MB/s of logs from across our systems, or about 1PB/month uncompressed).
 
-A bug in ClickHouse caused it to unexpectedly attempt to delete almost all of the data parts in S3. The Logs database is replicated, with two replicas, however very early on in the project we had enabled "Zero Copy Replication" in the Logs cluster nodes. This is an experimental feature that ClickHouse **does not recommend** in production, for exactly this reason: a bug that should have caused a single replica to be deleted instead deleted the data everywhere.
+A bug in our warehouse's database engine caused it to unexpectedly attempt to delete almost all of the data parts in S3. The Logs database is replicated, with two replicas, however very early on in the project we had enabled "Zero Copy Replication" in the Logs cluster nodes. This is an experimental feature that is **not recommended** in production, for exactly this reason: a bug that should have caused a single replica to be deleted instead deleted the data everywhere.
 
 ## Timeline
 
 All times in UTC.
 
 - **Feb 19: 10:54**: A routine mutation was run to materialize an index
-- **Feb 19: 11:02**: The mutation finished, this triggered a bug in ClickHouse's zero-copy replication which caused one of the replicas to erroneously believe all of the data parts in the database were no longer referenced
+- **Feb 19: 11:02**: The mutation finished, this triggered a bug in the database engine's zero-copy replication which caused one of the replicas to erroneously believe all of the data parts in the database were no longer referenced
 - **Feb 19: 11:02-19:40**: During this time the replicas were busy diligently deleting all of the data stored in S3 for the entire database. As data is only moved to S3 after 24 hours, and the vast majority of our queries are for recent data, no automated alarms were triggered as the volume of query errors was relatively low
 - **Feb 19: 19:40**: One of the nodes in the cluster crashes and restarts, it fails to start up due to the large volume of missing data it can't find. Engineers investigate and after some checks discover that the vast majority of S3-backed data is missing
 - **Feb 19: 21:45**: It is determined that the data is most likely unrecoverable – disaster recovery procedures start
@@ -65,6 +65,6 @@ We lacked specific monitoring for the integrity of "cold" data stored in S3. Our
 
 ### Key takeaways
 
-1.  **Immediate Configuration Audit:** Disable Zero Copy Replication on all clusters immediately. Conduct a full audit of the Logs ClickHouse configuration and ensure no experimental features are used in production.
+1.  **Immediate Configuration Audit:** Disable Zero Copy Replication on all clusters immediately. Conduct a full audit of the Logs warehouse configuration and ensure no experimental features are used in production.
 2.  **Implement S3 Object Protection:** Enable S3 Versioning on the underlying storage buckets. This ensures that even if the database application issues a destructive command due to a bug, the underlying data objects can be recovered.
 3. Before a product is made Generally Available, we spot check configurations and our data integrity strategies to find and correct for potential single points of failure

@@ -50,6 +50,14 @@ That's deliberate: the recurrence is genuinely new information. Reopening would 
 
 Dismissing works the same way unless you said the issue isn't wanted. If you dismissed a report with **Won't fix - intentional behavior** or **Not relevant to this project**, new matching signals join the dismissed report and don't resurface. With any other reason, the next matching signal starts a fresh, linked report, and later matching signals join that one – so each dismissal leads to at most one new report. Research on the new report takes your dismissal reason and note into account, except after **Agent picked the wrong repository**, where it starts fresh.
 
+### Inactive reports
+
+To keep stale work out of your inbox, turn on **Close inactive reports** in [**Self-driving** > **Settings**](https://app.posthog.com/inbox/settings), under **Autonomy** > **Reports**. The setting applies to everyone in the project. When it's on, PostHog dismisses a report after 14 days without activity and closes the open pull requests it opened for that report. Pull requests from work a person claimed or attached stay open – see [implementation](/docs/self-driving/inbox/implementation).
+
+A new signal, an agent update to the work log, someone viewing or rating the report, or a commit, review, or state change on its pull request counts as activity. A plain conversation comment on the pull request doesn't count yet. Reports a person wrote are never closed this way.
+
+A report closed for inactivity shows the reason **No activity for 14 days** in your dismissed reports, and you can restore it. As with other dismissal reasons, the next matching signal starts a fresh, linked report. The setting is on by default for projects created on or after December 1, 2026 – older projects need to turn it on. Through the API, set `auto_close_inactive_reports_after_days` to `14` to turn it on or `0` to turn it off.
+
 ## Next step
 
 See where reports land and how you act on them.

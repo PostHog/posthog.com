@@ -22,7 +22,7 @@ We understand organizing travel can be a challenge when you have personal/family
 
 Once a year, the entire company will get together somewhere in the world for a week. Usually we'll all fly on Sunday, have an opening dinner, spend the week doing a mix of hard work, strategy, culture and fun activities and we then all fly back home on Friday. Our past offsites have been in Italy, Portugal and Iceland. We try to ensure that everyone has their own bedroom.
 
-These are organized by the Ops & People team, and we budget up to $3,000 per person in total for these. 
+These are organized by the <SmallTeam slug="people">Ops & People team</SmallTeam>, and we budget up to $3,000 per person in total for these. 
 
 Typical agenda:
 - A couple of structured social events
@@ -104,7 +104,7 @@ Here's a real-world example: <PrivateLink url="https://posthog.slack.com/canvas/
 
 The budget for these trips is up to $2,000 per person in total. Treat this as a guide rather than a hard cap. Some cities are more expensive than others, and hub offsites where several people fly in from overseas will usually go over it. We ask team members to use their best judgement for these and try to be thrifty where possible - these should be enjoyable, but not feel like a holiday. Generally it's easier to hit budget if you have people travel in on a Monday and out on a Friday - they don't need to be as long as a whole team offsite. 
 
-You should assign someone on the small team to be responsible for planning the offsite (doesn't have to be the lead), and they will be supported by the Ops & People team to ensure a successful experience. 
+You should assign someone on the small team to be responsible for planning the offsite (doesn't have to be the lead), and they will be supported by the <SmallTeam slug="people">Ops & People team</SmallTeam> to ensure a successful experience. 
 
 > On occasion during busy hiring peak time, we do recommend any team member involved in the interview process to dedicate at least one hour block per day during the offsites to accommodate candidate interviews so that this does not delay the hiring process on your team while you're away. Please coordinate directly with #team-talent if you have additional questions.
 
@@ -208,7 +208,7 @@ Below is a rough timeline for planning your next offsite, as well as links to te
   - To simplify this process, we give all team members access to a company card, and we ask people to book their own flights
   - We strongly recommend this approach as centralizing flight booking can be a huge headache for offsite lead, and this allows team members to accurately enter their personal information including airline frequent flier and trusted traveller numbers
   - Encourage folks to buy flights early and with the option to refund if they are unable to attend to save on costs. Use your judgement here - 20% or so is reasonable for the flexibility, but double the price is not really worth it.
-  - In the event that a new team member will be attending an offsite, but has not started yet, please contact the Ops team to help coordinate. In these cases, the process is:
+  - In the event that a new team member will be attending an offsite, but has not started yet, please contact the <SmallTeam slug="people">Ops team</SmallTeam> to help coordinate. In these cases, the process is:
     1. Preemptively create the new team member a Google account
     2. Issue them a Brex card to their work email with a sufficiently high temporary balance to cover travel costs
     3. Add them as a guest to any planning Slack channels and/or share any necessary itinerary information such as arrival dates/times and airports

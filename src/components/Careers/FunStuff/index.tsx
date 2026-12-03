@@ -129,18 +129,6 @@ const frameContents = [
         imagePosition: 'bottom',
     },
     {
-        title: 'Wrote the ClickHouse manual that other companies use',
-        content:
-            "We literally wrote a <a href='/handbook/engineering/clickhouse'>ClickHouse manual</a> that other companies use.",
-        image: (
-            <CloudinaryImage
-                src="https://res.cloudinary.com/dmukukwp6/image/upload/clickhouse_manual_066184063d.png"
-                alt="ClickHouse manual"
-            />
-        ),
-        imagePosition: 'bottom',
-    },
-    {
         title: 'Crazy popular with the YC crowd',
         content: 'One of the most adopted products by new YC startups',
         image: (

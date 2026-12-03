@@ -48,7 +48,7 @@ If a customer has emailed you directly and the conversation should live in suppo
 
 It depends on your role:
 
-- **Support team members** work from their **SME view**. This is available to you as a bookmark in your SME Slack channel.
+- **<SmallTeam slug="support">Support team</SmallTeam> members** work from their **SME view**. This is available to you as a bookmark in your SME Slack channel.
 - **Support heroes** work from their **team view**. This is available to you in your team's `#support-<team-name>` channel.
 
 If you ever forget where your view is, or you want to look at another team's view, click the **Saved views** button in <PrivateLink url="https://us.posthog.com/project/2/support/tickets">PostHog Support</PrivateLink> to see every available view.
@@ -110,7 +110,7 @@ Getting statuses right matters — it's how the rest of the team (and our report
 
 When you start working on a ticket, **assign it and save it**. This is the single easiest way to avoid two people investigating the same thing. Who you assign it to depends on your role:
 
-- If you're a **support team member**, assign the ticket to yourself.
+- If you're a **<SmallTeam slug="support">support team</SmallTeam> member**, assign the ticket to yourself.
 - If you're a **support hero**, you'll likely want to keep the ticket assigned to your team, so that every ticket your team is responsible for stays visible in your team's view.
 
 To reply to a customer, write your message in the message box and click send. Once your message has gone out, double-check the ticket is in the correct status.
@@ -141,7 +141,7 @@ Don't use private notes to communicate internally about a ticket — it's far to
 
 To escalate a ticket to an engineering team, **assign the ticket to that team**. That's it.
 
-Most tickets are <PrivateLink url="https://us.posthog.com/project/2/workflows/019f5ae1-273d-0000-0f78-6d4b55c8c042/workflow">default assigned</PrivateLink> to the support team, and are <PrivateLink url="https://us.posthog.com/project/2/workflows/019f46e8-6374-0000-60a1-79b42c416535/workflow">automatically tagged</PrivateLink> with the engineering team and SME grouping that best fit. To escalate to the relevant engineering team, all you need to do is assign the ticket to them.
+Most tickets are <PrivateLink url="https://us.posthog.com/project/2/workflows/019f5ae1-273d-0000-0f78-6d4b55c8c042/workflow">default assigned</PrivateLink> to the <SmallTeam slug="support">support team</SmallTeam>, and are <PrivateLink url="https://us.posthog.com/project/2/workflows/019f46e8-6374-0000-60a1-79b42c416535/workflow">automatically tagged</PrivateLink> with the engineering team and SME grouping that best fit. To escalate to the relevant engineering team, all you need to do is assign the ticket to them.
 
 If a ticket has been mis-categorized and is heading to a different team than the one it's tagged with, update the team and SME tags as needed.
 
@@ -171,7 +171,7 @@ A lot of the ticket flow runs automatically through PostHog workflows and realti
 
 ### Assignment notifications
 
-- When a ticket is **assigned to an engineering team's role** — for example when support routes a ticket to Team Ingestion, or one team passes a ticket to another — a <PrivateLink url="https://us.posthog.com/project/2/functions/019f83db-d0fe-0000-1f47-4134c9d318cc">realtime destination</PrivateLink> posts a notification into the team's `#support-<team-name>` channel with the customer, the latest message, and a link to the ticket. The channel is derived from the assignee role's name, so it always matches the current [teams page](/teams) naming — this is one of the reasons role names, team names, and `#support-*` channel names need to [stay in sync](/handbook/engineering/operations/support-hero#setting-your-team-up-for-support).
+- When a ticket is **assigned to an engineering team's role** — for example when support routes a ticket to <SmallTeam slug="ingestion">Team Ingestion</SmallTeam>, or one team passes a ticket to another — a <PrivateLink url="https://us.posthog.com/project/2/functions/019f83db-d0fe-0000-1f47-4134c9d318cc">realtime destination</PrivateLink> posts a notification into the team's `#support-<team-name>` channel with the customer, the latest message, and a link to the ticket. The channel is derived from the assignee role's name, so it always matches the current [teams page](/teams) naming — this is one of the reasons role names, team names, and `#support-*` channel names need to [stay in sync](/handbook/engineering/operations/support-hero#setting-your-team-up-for-support).
 - Assignments to the support, security, People & Ops (merch), and sales/CS teams are excluded — those have their own notification flows (see below). Assignments to individual people don't notify either: the ping is for "your team's queue just got a ticket", not for tickets someone has already picked up.
 - The same ticket and assignee combination notifies at most once per hour, so repeated or bulk re-assignments don't spam the channel. If a message can't be delivered to the team's channel (usually because the channel doesn't exist under the expected name, or the PostHog Slack app isn't in it), it's posted to `#alerts-support` instead with a warning.
 
@@ -183,7 +183,7 @@ A lot of the ticket flow runs automatically through PostHog workflows and realti
 
 ### SLAs / target response times
 
-- When a **new ticket is created**, <PrivateLink url="https://us.posthog.com/project/2/workflows/019f5ae1-273d-0000-0f78-6d4b55c8c042/workflow">this workflow</PrivateLink> identifies the customer's plan / account type and sets the relevant **First Response Time (FRT)** SLA deadline on the ticket. If the ticket is from a `top_20` or `churn_risk` customer, we notify `#support-top20`. This workflow also assigns most tickets to the support team by default.
+- When a **new ticket is created**, <PrivateLink url="https://us.posthog.com/project/2/workflows/019f5ae1-273d-0000-0f78-6d4b55c8c042/workflow">this workflow</PrivateLink> identifies the customer's plan / account type and sets the relevant **First Response Time (FRT)** SLA deadline on the ticket. If the ticket is from a `top_20` or `churn_risk` customer, we notify `#support-top20`. This workflow also assigns most tickets to the <SmallTeam slug="support">support team</SmallTeam> by default.
 - When a **response is received from a customer**, <PrivateLink url="https://us.posthog.com/project/2/workflows/019f5ac5-5f0f-0000-7038-e480e5fb0d07/workflow">this workflow</PrivateLink> uses similar logic to the FRT workflow to identify the plan / account type — we redo these checks in case the customer's plan has changed since the ticket was created — and sets the relevant **Next Response Time (NRT)** SLA deadline. The NRT is not applied if the ticket already has an SLA set that is shorter than the NRT the workflow would apply.
 - After a **PostHog team member responds**, <PrivateLink url="https://us.posthog.com/project/2/workflows/019eac53-1b80-0000-e2ff-106649acce49/workflow">this workflow</PrivateLink> sets the **update** SLA deadline — the time within which the customer should receive an update from us about the progress of our investigation.
 - If a ticket is **reopened by a team member** (e.g. they change the status from resolved back to open because it was resolved by mistake), <PrivateLink url="https://us.posthog.com/project/2/workflows/019eacc1-94cf-0000-d40d-8f93f16b3fe5/workflow">this workflow</PrivateLink> sets the NRT SLA deadline.
@@ -202,7 +202,7 @@ A lot of the ticket flow runs automatically through PostHog workflows and realti
 
 ### Security tickets
 
-- When a new security ticket is received, <PrivateLink url="https://us.posthog.com/project/2/workflows/019d9146-223a-0000-8165-1a3489e88b3d/workflow">this workflow</PrivateLink> auto-closes some known spam. If the ticket isn't known spam, we tag it with `team_security`, assign it to the security team, auto-respond to the customer letting them know about our disclosure program, and then notify `#security-reports`.
+- When a new security ticket is received, <PrivateLink url="https://us.posthog.com/project/2/workflows/019d9146-223a-0000-8165-1a3489e88b3d/workflow">this workflow</PrivateLink> auto-closes some known spam. If the ticket isn't known spam, we tag it with `team_security`, assign it to the <SmallTeam slug="security">security team</SmallTeam>, auto-respond to the customer letting them know about our disclosure program, and then notify `#security-reports`.
 - We use <PrivateLink url="https://us.posthog.com/project/2/workflows/019db5af-0548-0000-0075-af3c956357ad/workflow">this workflow</PrivateLink> to notify `#security-reports` when a customer responds on a security ticket.
 
 ### Merch tickets

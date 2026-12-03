@@ -9,7 +9,7 @@ availability:
 sourceId: Gcore
 ---
 
-The Gcore connector syncs your CDN data – resources, origin groups, SSL certificates, and hourly request and traffic statistics – into PostHog.
+The Gcore connector syncs your CDN data – resources, origin groups, SSL certificates, request logs, statistics, and activity logs – into PostHog.
 
 ## Adding a data source
 
@@ -21,17 +21,9 @@ The Gcore connector syncs your CDN data – resources, origin groups, SSL certif
 
 Once the syncs are complete, you can start using Gcore data in PostHog.
 
-## Available tables
+## Table notes
 
-| Table              | Description                                                                       | Sync method  |
-| ------------------ | --------------------------------------------------------------------------------- | ------------ |
-| `resources`        | CDN resources and their delivery domains, status, origins, and configuration      | Incremental  |
-| `origin_groups`    | Origin groups that supply content to CDN resources                                | Full refresh |
-| `ssl_certificates` | Certificates used for secure CDN delivery, including domains and validity periods | Full refresh |
-| `cdn_requests`     | Hourly counts of requests to CDN edge servers, grouped by resource                | Incremental  |
-| `cdn_traffic`      | Hourly traffic from CDN servers to clients, grouped by resource                   | Incremental  |
-
-**Incremental** tables sync only new or updated records on each run. **Full refresh** tables reload all data on each sync.
+The [supported tables](#supported-tables) section below lists all tables that the connector can sync, with their sync methods.
 
 Statistics tables (`cdn_requests` and `cdn_traffic`) contain hourly values for completed hours, with up to 365 days of history. By default, incremental syncs look back two days to refresh recent values.
 

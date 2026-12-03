@@ -42,7 +42,7 @@ Whenever an ad is served, an impression event flows into PostHog. Endpoints quer
 
 ![Qubs ad platform 1](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/Clean_Shot_2026_05_22_at_02_13_16_2x_4afb756338.png)
 
-The reason this works is that Endpoints don't lock Qubs into a constrained query language. SQL endpoints expose ClickHouse functions directly, which gives Gheorghe room to optimize for specific workloads. That matters most for the campaign performance endpoint, which scans terabytes of data per query. PostHog's AI helped him bootstrap simpler queries, but for such a high volume query, Gheorghe iterated 26 times by hand to hit the throughput he needed.
+The reason this works is that Endpoints don't lock Qubs into a constrained query language. SQL endpoints expose HogQL functions directly, which gives Gheorghe room to optimize for specific workloads. That matters most for the campaign performance endpoint, which scans terabytes of data per query. PostHog's AI helped him bootstrap simpler queries, but for such a high volume query, Gheorghe iterated 26 times by hand to hit the throughput he needed.
 
 ![Qubs ad platform 2](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/Clean_Shot_2026_05_22_at_02_13_03_2x_65887e618f.png)
 

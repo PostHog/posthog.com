@@ -123,6 +123,43 @@ variant := flags.GetFlag("signup-flow-experiment")
 variant = PostHog.FeatureFlags.Evaluations.get_flag(snapshot, "signup-flow-experiment")
 ```
 
+```java
+PostHogFeatureFlagEvaluations flags = posthog.evaluateFlags(
+    "user_123",
+    PostHogEvaluateFlagsOptions.builder()
+        .deviceId(deviceId)
+        .build()
+);
+
+Object variant = flags.getFlag("signup-flow-experiment");
+```
+
+```csharp
+var flags = await posthog.EvaluateFlagsAsync(
+    "user_123",
+    options: new AllFeatureFlagsOptions
+    {
+        DeviceId = deviceId,
+    }
+);
+var variant = flags.GetFlag("signup-flow-experiment")?.VariantKey;
+```
+
+```php
+$flags = PostHog::evaluateFlags("user_123", deviceId: $deviceId);
+$variant = $flags->getFlag("signup-flow-experiment");
+```
+
+```rust
+use posthog::EvaluateFlagsOptions;
+
+let mut options = EvaluateFlagsOptions::default();
+options.device_id = Some(device_id);
+
+let flags = client.evaluate_flags("user_123", options).await.unwrap();
+let variant = flags.get_flag("signup-flow-experiment");
+```
+
 </MultiLanguage>
 
 In the JavaScript web SDK, the anonymous `distinct_id` is usually the same value as `$device_id`. After `identify()`, keep sending the user's `distinct_id` and the unchanged `$device_id`.
@@ -139,6 +176,21 @@ with posthog.new_context():
     flags = posthog.evaluate_flags("user_123")
     variant = flags.get_flag("signup-flow-experiment")
 ```
+
+The Java, .NET, PHP, and Rust SDKs also accept a device ID:
+
+| SDK | First version | Pass the device ID with |
+| --- | --- | --- |
+| [Java](/docs/libraries/java) | `posthog-server` 2.29.0 | `deviceId` on `PostHogEvaluateFlagsOptions`, `PostHogFeatureFlagOptions`, or `PostHogFeatureFlagResultOptions` |
+| [.NET](/docs/libraries/dotnet) | `PostHog` 2.29.0, `PostHog.AspNetCore` 2.11.0 | `DeviceId` on `AllFeatureFlagsOptions` or `FeatureFlagOptions`, or on `PostHogFeatureFlagContext` for the `PostHog.AspNetCore` feature manager |
+| [PHP](/docs/libraries/php) | 4.29.0, `posthog-laravel` 0.7.0 | The `deviceId` argument on each flag evaluation method |
+| [Rust](/docs/libraries/rust) | 1.10.0 | `device_id` on `EvaluateFlagsOptions` |
+
+With [local evaluation](/docs/feature-flags/local-evaluation):
+
+- These SDKs hash the device ID instead of the `distinct_id` for the person conditions and the holdout of a device-bucketed flag. Group conditions still hash the group key.
+- If you don't pass a device ID, the SDK uses the `$device_id` person property when it is a non-empty string.
+- Without either, the SDK can't evaluate a person condition whose properties match, whatever its rollout percentage. It evaluates the flag through `/flags`, or the flag stays unresolved with the `missing_context` reason when you only evaluate locally.
 
 ## Shared devices and `reset()`
 

@@ -164,9 +164,8 @@ export const ProductOS = () => {
                                 data
                             </h2>
                             <p>
-                                We created <Link to="/docs/sql">SQL access</Link>, a translation layer over ClickHouse
-                                SQL. (You can use most ClickHouse features in our SQL insights, including JOINs and
-                                subqueries.)
+                                We created <Link to="/docs/sql">SQL access</Link> with HogQL, our own SQL dialect. (You
+                                can use JOINs, subqueries, and much more in our SQL insights.)
                             </p>
 
                             <p>
@@ -174,7 +173,7 @@ export const ProductOS = () => {
                                 in a PostHog UI, just enter SQL mode to write the exact query you need.
                             </p>
 
-                            <p>You can also query directly from our data warehouse (powered by ClickHouse).</p>
+                            <p>You can also query directly from our data warehouse.</p>
                         </div>
                         <aside className="shrink-0 md:basis-[500px]">
                             <CloudinaryImage

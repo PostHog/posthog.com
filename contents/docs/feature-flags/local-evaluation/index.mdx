@@ -364,8 +364,54 @@ Local evaluation is not possible for flags that:
 1. Have experience continuity enabled, which is set when you check ['persist flag across authentication steps'](/docs/feature-flags/creating-feature-flags#persisting-feature-flags-across-authentication-steps-optional) on your feature flag.
 2. Are linked to an [early access feature](/docs/feature-flags/early-access-feature-management)
 3. Depend on [static cohorts](/docs/data/cohorts#static-cohorts)
-4. Use the `is_not_set` property operator, since local evaluation can only check properties you provide — it can't determine whether a property is absent on a person.
+4. Use the `is_not_set` property operator, since local evaluation can only check properties you provide – it can't determine whether a property is absent on a person. To evaluate these locally, list the keys you know are absent. See [Known-absent property keys](#known-absent-property-keys) below.
 5. Have ["Stop evaluation at first matching condition set"](/docs/feature-flags/creating-feature-flags#stop-evaluation-at-first-matching-condition-set) (early exit) enabled. This restriction does not apply to v2.15.0 and above of our [Elixir](/docs/libraries/elixir) SDK, which honors early exit during local evaluation. Other SDKs currently evaluate all condition groups locally, even when this setting is enabled. This is a temporary limitation while support is rolled out across SDKs. For those SDKs, the setting only takes effect when flags are evaluated through the `/flags` endpoint.
+
+### Known-absent property keys
+
+> **Note:** Supported in v4.28.0 and above of our [PHP](/docs/libraries/php) SDK, v3.41.0 and above of our [Ruby](/docs/libraries/ruby) SDK, and v8.9.0 and above of our [Python](/docs/libraries/python) SDK.
+
+If you know a person or group doesn't have a property, pass its key as known absent. Local evaluation then treats the key as unset, even if you also pass a value for it:
+
+- `is_not_set`, `is_not`, `not_icontains`, `not_starts_with`, `not_ends_with`, and `not_regex` match.
+- Every other operator doesn't match, including `semver_neq`.
+- Operators the SDK can't evaluate locally, and conditions without a value, still fall back to the server.
+
+Listed keys are also sent with any fallback server request. Each list can hold up to 1000 keys, per group type for groups.
+
+<MultiLanguage>
+
+```python
+flags = posthog.evaluate_flags(
+    "distinct_id_of_the_user",
+    person_properties={"plan": "pro"},
+    person_property_keys_known_absent=["email"],
+    groups={"company": "acme"},
+    group_property_keys_known_absent={"company": ["industry"]},
+)
+```
+
+```ruby
+flags = posthog.evaluate_flags(
+  'distinct_id_of_the_user',
+  person_properties: { plan: 'pro' },
+  person_property_keys_known_absent: ['email'],
+  groups: { company: 'acme' },
+  group_property_keys_known_absent: { company: ['industry'] }
+)
+```
+
+```php
+$flags = PostHog::evaluateFlags(
+    distinctId: 'distinct_id_of_the_user',
+    personProperties: ['plan' => 'pro'],
+    groups: ['company' => 'acme'],
+    personPropertyKeysKnownAbsent: ['email'],
+    groupPropertyKeysKnownAbsent: ['company' => ['industry']],
+);
+```
+
+</MultiLanguage>
 
 ### Dynamic cohort restrictions
 
