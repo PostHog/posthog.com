@@ -194,8 +194,7 @@ To set them up:
 1. Create a hosted survey in [Surveys](/docs/surveys). Make the first question a rating from 1 to 5, and the second an open comment.
 2. To skip the rating question for customers who already picked a score in the email, set it to **Automatically submit on selection**. See [pre-fill a hosted survey](/docs/surveys/creating-surveys).
 3. Paste the survey's link into the `csat_survey_url` variable of the send template, and pick a sender in its email step.
-4. If another survey in your project also sends a `ticket_id`, add a **Conditional branch** step right after the trigger of the response template. Let it continue only when the `$survey_id` event property is your CSAT survey's ID, and send other surveys to the exit.
-5. Enable the response template, then the send template.
+4. Enable the response template, then the send template.
 
 The response template runs for each completed survey with a `ticket_id` property. A customer who clicks a rating and then closes the survey doesn't reach the ticket. The send template only emails tickets that have a customer email.
 
