@@ -161,6 +161,9 @@ const generateMarkdownArtifacts = async (graphql: any) => {
             fields: { slug },
             frontmatter: { title },
         })),
+        // Docs section index pages built in React (src/pages/docs/*) have no MDX node, so AI agents asking for
+        // their .md got a 404. The worker converts their built HTML like any other page.
+        ...REACT_DOCS_SECTION_PAGES.map((slug) => ({ fields: { slug }, frontmatter: { title: '' } })),
     ])
     // Include product documentation and learning pages, excluding the handbook.
     const docsPages = filteredPages.filter((page) => /^\/(docs|learn)\//.test(page.fields.slug))
@@ -232,6 +235,14 @@ const generateMarkdownArtifacts = async (graphql: any) => {
         console.error('Failed to generate changelog markdown:', error)
     }
 }
+
+// Docs section index pages rendered by React components in src/pages/docs/, not MDX.
+const REACT_DOCS_SECTION_PAGES = [
+    '/docs/customer-analytics',
+    '/docs/distributed-tracing',
+    '/docs/frameworks',
+    '/docs/revenue-analytics',
+]
 
 export const onPostBuild: GatsbyNode['onPostBuild'] = async ({ graphql }) => {
     if (process.env.GATSBY_MINIMAL === 'true') return
