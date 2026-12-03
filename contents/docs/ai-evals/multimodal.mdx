@@ -38,25 +38,31 @@ Turn the setting off for checks that only need text, like tone or format. Each f
 
 ## What the judge receives
 
-The judge gets the same [transcript](/docs/ai-evals/judge-methods#what-the-judge-receives) as a text-only evaluation. Each file in the transcript shows as a numbered marker, like `[image 1]`, `[file 1]`, `[audio 1]`, or `[video 1]`, and the file itself is attached under the same label.
+The judge gets your evaluation prompt as its instructions, then one message with the files and the [transcript](/docs/ai-evals/judge-methods#what-the-judge-receives). Each file in the transcript shows as a numbered marker, like `[image 1]`, `[file 1]`, `[audio 1]`, or `[video 1]`. The file itself is attached above the transcript under the same label.
 
-You don't need to mention the markers in your prompt. Describe the check in plain words, and the judge matches it to the files:
+For example, a user uploads a photo of a mug and asks your app for a listing description. The judge receives these instructions:
 
 ```text
-The user uploads a photo of a product and asks for a listing description.
+You are an evaluator. Evaluate the following generation according to this criteria:
 
-Return true if the description matches what is in the photo: the product type, color, and any visible text or brand. Return false if it describes anything that isn't in the photo.
+The user uploads a photo of a product and asks for a listing description. Return true if the description matches what is in the photo: the product type, color, and any visible text or brand. Return false if it describes anything that isn't in the photo.
+
+<output format instructions that PostHog adds>
 ```
 
-When a file can't be attached, the judge sees a note that says so, and PostHog tells it not to guess what the file contains. This happens when:
+And this message:
 
-- The SDK redacted the file before capture.
-- The model can't read that file type.
-- The file is over a size limit, or the run is over the attachment limit.
+```text
+The transcript refers to these attachments as [image N], [file N], [audio N] or [video N].
+Image 1:
+<the uploaded photo>
 
-Files that your app passes as web links stay as links in the transcript. PostHog doesn't download them, so the judge sees the URL, not the file.
+Input: user: Write a listing description for this mug. [image 1]
 
-If the model provider rejects the files, PostHog runs the judge again on the text only.
+Output: assistant: A red ceramic mug with a white hedgehog print and a curved handle.
+```
+
+The prompt doesn't mention `[image 1]`. Describe the check in plain words, and the judge matches it to the files.
 
 ## Which models read which files
 
@@ -80,18 +86,32 @@ OpenAI audio models read audio only. Pick a Gemini model to judge audio together
 | Image size | 7 MB on Anthropic, 15 MB on Gemini |
 | PDF size | 10 MB |
 | Video size | 15 MB |
-| Files sent inline in one run | 15 MB total |
+| Audio per judge run | 15 MB total |
 
-Some providers download each file from a link. Other files go inline, inside the request itself. All audio goes inline. The inline files in one run share the 15 MB total.
+## When a file isn't attached
 
-When a run has more than 20 files that the model can read, the judge gets the most recent ones: the latest input and the output it grades. The rest are listed to the judge as not attached.
+The run still completes, with no error. The judge grades the rest of the transcript. In place of each missing file, it gets a note and an instruction not to guess what the file contains:
+
+```text
+Image 2: not attached, too large.
+You can't see the attachments marked not attached. Don't guess what they contain.
+```
+
+A file isn't attached when:
+
+- **The SDK redacted it.** Turn on [full AI capture](/docs/ai-observability/large-events#using-the-sdk-integrations) so the file reaches PostHog.
+- **The model can't read it.** Pick a model from [Which models read which files](#which-models-read-which-files).
+- **It's too large.** See [Limits](#limits).
+- **The run has more than 20 files.** The judge gets the 20 most recent: the latest input and the output it grades.
+- **The model provider rejects the files.** PostHog runs the judge again with no files.
+- **Your app sent it as a web link.** PostHog doesn't download files from your app's URLs, so the judge sees only the URL, with no note. To have the judge see the file, capture the file data, like base64, instead of a link.
 
 ## Pricing
 
-A multimodal run counts as one AI Observability event, the same as any other [evaluation run](/docs/ai-evals#pricing). Your model provider charges for the extra input tokens. Use a lower sampling rate on evaluations that read large files.
+A multimodal run counts as one AI Observability event, the same as any other [evaluation run](/docs/ai-evals#pricing). Your model provider charges for the extra input tokens. If inference cost is a concern, use a lower sampling rate on evaluations that read large files.
 
 <CalloutBox icon="IconInfo" title="Test it before you rely on it" type="fyi">
 
-Judges can still miss details in an image or a recording. Check a sample of verdicts by hand before you raise the sampling rate. See [test and refine your eval](/docs/ai-evals#test-and-refine-your-eval).
+Judges can still miss details in an image or a recording. Check a sample of verdicts by hand before you trust the results. See [test and refine your eval](/docs/ai-evals#test-and-refine-your-eval).
 
 </CalloutBox>
