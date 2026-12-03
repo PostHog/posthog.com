@@ -11,6 +11,8 @@ Components for the Learn section at `/learn`: the shell and sidebar, the hub pag
 | [`LearnTV/`](LearnTV/README.md) | The Learn video player, the video list, and the video card |
 | [`PocketGuides/`](PocketGuides/README.md) | The guide reader, book model, covers, MDX components, and figures that only chapters use |
 
+Docs pages can use the figure parts too. The [AI Observability basics](/docs/ai-observability/basics) page draws a conversation with `Figure` and `TraceTree`.
+
 Put a new component in the folder that matches these rules:
 
 - If it imports `@posthog/twig-components`, or only wraps a component that does, put it in `TwigExhibits/`.
