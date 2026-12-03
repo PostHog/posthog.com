@@ -28,7 +28,7 @@ While it's tempting to [build your own tools](/blog/build-or-buy-feature-flags),
 <details>
 <summary>What features do you need in an open-source feature flag tool?</summary>
 
-A good open-source feature flag tool gives you control over how and when users see new features without locking you into a proprietary platform. Most solid tools include:
+A good open-source feature flag tool gives you control over how and when users see new features. Most solid tools include:
  
 - Boolean and multivariate flags for toggling features on/off or serving multiple variations
 - User targeting and segmentation to roll out features to specific groups
@@ -107,7 +107,7 @@ PostHog's core is open source under the MIT license, and feature flags are part 
 
 > #### Bottom line
 >
-> PostHog is the best choice if you want feature flags alongside [product analytics](/docs/product-analytics), [session replay](/docs/session-replay), [A/B testing](/experiments), and more in a single platform. Its [generous free tier](/pricing) makes it especially appealing for [startups and scaleups](/startups).
+> PostHog is the best choice if you want feature flags alongside product analytics, session replay, A/B testing, and more in a single platform. Its [generous free tier](/pricing) makes it especially appealing for [startups and scaleups](/startups).
 
 <WizardCTA
     command="feature-flags"
@@ -203,7 +203,7 @@ The open-source self-hosted version is free with no API request limits, though a
 
 ### What is Unleash?
 
-**Unleash** is a flag service with a strong community: it describes itself as the largest open-source feature flag solution on GitHub. It has 17 official SDKs, and there's a large selection of community-maintained SDKs for less popular frameworks, too.
+**Unleash** is a flag service with a strong community. It describes itself as the largest open-source feature flag solution on GitHub. It has 17 official SDKs, and there's a large selection of community-maintained SDKs for less popular frameworks, too.
 
 Unleash appeals to privacy-conscious organizations because its backend SDKs evaluate flags locally, so user data stays inside your application. Frontend SDKs send context to Unleash Edge or the Unleash server instead, so that data only stays in your infrastructure if you self-host Unleash or Unleash Edge.
 
@@ -213,7 +213,7 @@ You can use it to define targeting rules, gradual rollouts, and custom activatio
 
 - **Flags and strategies:** Feature flags with variants, targeting rules, gradual rollouts, and custom activation strategies.
 - **Local evaluation:** Backend SDKs evaluate flags locally and cache flag data in memory.
-- **Agent access:** An MCP server, generally available since May 2026.
+- **Agent access:** An MCP server, generally available since June 2026.
 
 ### Which SDKs does Unleash support?
 
@@ -245,7 +245,7 @@ The Pay-As-You-Go plan costs $75 per seat per month, hosted by Unleash or self-h
 
 Flipt v2 is Git-native: flags live in a Git repository, so it needs no database. The older, database-backed v1 still gets releases.
 
-The licensing changed with v2. Flipt v1 is open source under GPL-3.0, while the v2 server is source-available under the Fair Core License, with each version converting to MIT after two years. The SDKs are MIT licensed.
+Flipt v1 is open source under GPL-3.0, while the v2 server is source-available under the Fair Core License. The SDKs are MIT licensed.
 
 ### What does Flipt include?
 
@@ -261,11 +261,11 @@ The licensing changed with v2. Flipt v1 is open source under GPL-3.0, while the 
 
 ### How much does Flipt cost?
 
-The tier Flipt calls Open Source is free forever. Flipt Pro costs a flat $200 per month for up to 10 instances, and adds Git provider integrations, pull requests from the UI, and integrated secrets management. Enterprise plans have custom pricing. There's no hosted version.
+Flipt's Open Source tier is free forever. Flipt Pro costs a flat $200 per month for up to 10 instances, and adds Git provider integrations, pull requests from the UI, and integrated secrets management. Enterprise plans have custom pricing. There's no hosted version.
 
 > #### Bottom line
 >
-> Flipt is the pick for teams that want feature flags managed like code, in a Git repository. Check the license first: the current version is source-available rather than open source.
+> Flipt is the pick for teams that want feature flags managed like code, in a Git repository. Check the license first as the current version is source-available rather than open source.
 
 ## 6. Flipper
 
@@ -365,7 +365,7 @@ The server license is Apache 2.0 with the Commons Clause, which stops you from s
 
 ### How much does FeatureHub cost?
  
-FeatureHub offers a hosted option in addition to its open-source edition, and it includes all the open-source features. The hosted version is $4.99 per user per month, plus API request charges: $0.38 per 10,000 streaming requests, $0.35 per 10,000 REST requests, and $0.33 per 10,000 test requests. A 30-day free trial with 10,000 API requests is included.
+FeatureHub's hosted version includes all the open-source features and costs $4.99 per user per month, plus API request charges: $0.38 per 10,000 streaming requests, $0.35 per 10,000 REST requests, and $0.33 per 10,000 test requests. A 30-day free trial with 10,000 API requests is included.
  
 > #### Bottom line
 >
@@ -445,7 +445,7 @@ Seven of the eight do, so a coding agent like Claude Code or Cursor can work wit
 - **PostHog**: An agent can create, update, and schedule flags through the [MCP server](/docs/feature-flags/surfaces/mcp).
 - **GrowthBook**: An MCP server on every plan, hosted on Cloud or run locally when you self-host.
 - **Flagsmith**: An MCP server, in early release, that gives agents access to its management API.
-- **Unleash**: An MCP server that has been generally available since May 2026.
+- **Unleash**: An MCP server that has been generally available since June 2026.
 - **Flipt**: MCP servers for Flipt v1 and v2.
 - **Flipper**: An MCP server for Flipper Cloud.
 - **FeatBit**: An MCP server, in beta.
@@ -468,7 +468,7 @@ To learn more, read our guide on [what is a feature flag (and how it compares to
 <details>
   <summary>Should I build my own feature flags or use a service?</summary>
 
-For simple boolean flags, building your own is tempting and straightforward. But feature flag tools quickly become complex once you need targeting rules, percentage rollouts, audit logs, multi-environment support, and experimentation. 
+For simple boolean flags, [building your own](/blog/build-or-buy-feature-flags) is tempting and straightforward. But feature flag tools quickly become complex once you need targeting rules, percentage rollouts, audit logs, multi-environment support, and experimentation. 
 
 Most teams are better off using an existing tool – especially since open-source options are free to self-host. For a deeper dive, read our guide on [feature flags as a service](/blog/feature-flags-as-a-service).
 
