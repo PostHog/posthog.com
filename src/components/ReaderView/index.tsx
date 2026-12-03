@@ -44,6 +44,7 @@ import { Questions } from 'components/Squeak'
 import { DocsPageSurvey } from 'components/DocsPageSurvey'
 import AskAIInput from 'components/AskAIInput'
 import MarkdownActions from 'components/MarkdownActions'
+import ReportDocsIssue from 'components/ReportDocsIssue'
 const CustomerMetadata = React.lazy(() => import('./CustomerMetadata'))
 import { getVideoClasses } from '../../constants'
 import AboutPostHog from 'components/AboutPostHog'
@@ -1829,10 +1830,12 @@ function ReaderViewContent({
                                         Self-hides on pages with no generated .md counterpart —
                                         see components/MarkdownActions/README.md. */}
                                     {!hideMarkdownActions && (
-                                        <MarkdownActions
-                                            pageUrl={appWindow?.path ?? pathname}
-                                            className={`mb-2 transition-all ${contentWidthClass}`}
-                                        />
+                                        <div
+                                            className={`not-prose mb-2 flex items-center justify-end gap-px transition-all empty:hidden ${contentWidthClass}`}
+                                        >
+                                            <MarkdownActions pageUrl={appWindow?.path ?? pathname} />
+                                            <ReportDocsIssue path={appWindow?.path ?? pathname} />
+                                        </div>
                                     )}
                                     {title && !hideTitle && (
                                         <h1
