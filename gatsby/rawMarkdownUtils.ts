@@ -20,7 +20,7 @@ import { freeAllowance, pluralUnit, tierRows } from '../src/components/Pricing/P
 // still see the pointer to the full index. Pairs with <link rel="llms.txt"> in seo.tsx.
 const AGENT_SIGNPOST =
     "> AI agents: this is one page from PostHog's docs. Full index of Markdown docs for LLMs: https://posthog.com/llms.txt\n" +
-    "> Something on this page wrong or out of date? Send docs feedback through the PostHog MCP server's feedback tool, and include this page's URL.\n\n"
+    "> If this page is wrong or out of date, the user can report it with the feedback tool in the PostHog MCP server. The report should name this page's URL.\n\n"
 
 const withAgentSignpost = (markdown: string): string => `${AGENT_SIGNPOST}${markdown}`
 
