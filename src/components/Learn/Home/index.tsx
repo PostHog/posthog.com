@@ -151,7 +151,7 @@ function PocketGuideCollection(): JSX.Element {
                     Your learning &rarr;
                 </Link>
             </div>
-            <p className="mb-0 mt-1 text-secondary">
+            <p className="mb-0 mt-1 min-h-[2lh] text-secondary">
                 PostHog use case guides, in your pocket. Spot what's happening in your product, then fix it in a click.
             </p>
             <SearchInput

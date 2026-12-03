@@ -44,10 +44,28 @@ function pickSectionHeading(): string {
     return SECTION_HEADINGS[Math.floor(Math.random() * SECTION_HEADINGS.length)]
 }
 
+// Same boxes as a PostRow with a one-line title (the list truncates titles), so the rows do not move when the threads arrive.
+function ConversationRowPlaceholder(): JSX.Element {
+    return (
+        <li aria-hidden="true" className="border-b border-primary px-4 py-3 @xl:px-5">
+            <span className="flex h-[24.5px] items-center">
+                <span className="h-3 w-2/3 rounded-sm bg-accent" />
+            </span>
+            <span className="mt-0.5 flex h-5 items-center">
+                <span className="h-2.5 w-11/12 rounded-sm bg-accent" />
+            </span>
+            <span className="mt-1.5 flex h-5 items-center gap-1.5">
+                <span className="size-4 rounded-full bg-accent" />
+                <span className="h-2.5 w-40 rounded-sm bg-accent" />
+            </span>
+        </li>
+    )
+}
+
 export default function OpenConversations(): JSX.Element | null {
     const [sectionHeading] = useState(pickSectionHeading)
     const createdSince = dayjs().subtract(MAX_AGE_DAYS, 'day').startOf('day').toISOString()
-    const { questions } = useQuestions({
+    const { questions, isFirstLoad } = useQuestions({
         limit: CANDIDATE_LIMIT,
         sort: ['numReplies:asc', 'createdAt:desc'],
         fields: feedFields,
@@ -65,7 +83,7 @@ export default function OpenConversations(): JSX.Element | null {
     })
     const conversations = questions.data.filter((post) => !hasCommunityReply(post)).slice(0, SHOWN_CONVERSATION_LIMIT)
 
-    if (conversations.length === 0) return null
+    if (!isFirstLoad && conversations.length === 0) return null
 
     return (
         <section className="mt-12">
@@ -78,7 +96,11 @@ export default function OpenConversations(): JSX.Element | null {
                     Forum &rarr;
                 </Link>
             </div>
-            <ul className="m-0 mt-4 list-none overflow-hidden rounded-md border border-primary bg-primary p-0 leading-normal [&>li:last-child]:border-b-0">
+            <ul className="m-0 mt-4 list-none overflow-hidden rounded-md border border-primary bg-primary p-0 leading-normal [&>li:last-child]:border-b-0 [&_a.group]:truncate">
+                {isFirstLoad &&
+                    Array.from({ length: SHOWN_CONVERSATION_LIMIT }, (_, position) => (
+                        <ConversationRowPlaceholder key={position} />
+                    ))}
                 {conversations.map((post) => (
                     <PostRow key={post.id} post={post} showTopic showPin={false} />
                 ))}
