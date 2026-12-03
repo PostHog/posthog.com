@@ -40,7 +40,7 @@ PostHog offers a range of controls to limit what data is captured by session rec
 
 ## Mobile masking in project settings
 
-You can turn on text and image masking for all of your mobile apps from your project settings. In your [replay settings](https://app.posthog.com/settings/project-replay), go to **Privacy and masking** and find **Mobile apps**. It has two switches:
+You can turn on text and image masking for all of your mobile apps from your project settings. In your [replay settings](https://app.posthog.com/settings/project-replay#replay-masking), go to **Privacy and masking**. It has a **Web** group and a **Mobile apps** group. **Mobile apps** has two switches:
 
 - **Always mask all text in mobile apps**
 - **Always mask all images in mobile apps**
@@ -49,16 +49,16 @@ These switches can only add masking. When a switch is on, the SDK masks that con
 
 Things to know:
 
-- The SDK gets your project settings when your app sets up PostHog, usually at launch. An app that is already open keeps its current masking until then. When the SDK gets new settings, it applies them to the next frame it captures, without restarting the recording. When masking gets stricter, the SDK drops the frames that it captured with less masking and did not queue for upload yet.
+- The SDK gets your project settings when your app sets up PostHog, usually at launch. Until they arrive, it uses the settings it saved on the previous launch. An app that is already open keeps its current masking until its next launch. When the SDK gets new settings, it applies them to the next frame it captures, without restarting the recording. When masking gets stricter, the SDK drops the frames that it captured with less masking and did not queue for upload yet.
 - Password fields and views that you mark as masked stay masked. Views that you mark as unmasked, for example with `ph-no-mask`, stay unmasked.
 - In Flutter, a switch that is on acts like setting `maskAllTexts` or `maskAllImages` to `true`. If you set a `textMaskPolicy`, the policy still decides which text is masked.
-- These switches apply only to mobile apps. They don't change web recordings.
+- These switches apply only to mobile apps. They don't change web recordings. The setting under **Web**, for example **Total privacy**, applies only to web recordings and doesn't change masking in mobile apps.
 
 | SDK | Minimum version |
 | --- | --- |
 | Android | 4.2.0 |
 | iOS | 4.2.0 |
-| React Native (`@posthog/react-native-plugin`) | 3.0.0 |
+| React Native | 4.88.4, with `@posthog/react-native-plugin` 3.0.0 |
 | Flutter | 6.3.0 |
 | Kotlin Multiplatform | 1.2.0 |
 
