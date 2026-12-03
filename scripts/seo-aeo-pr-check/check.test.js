@@ -7,6 +7,7 @@ const {
     pageUrlsFromTree,
     contentPathToUrl,
     pocketGuidePathsFromSource,
+    sdkReferencesFromSource,
     redirectFor,
     addedH1s,
 } = require('./check')
@@ -163,6 +164,21 @@ test('ignores known false alarms', () => {
         [{ source: '/slack-app:ext(\\.md)?', destination: '/slack:ext?' }]
     )
     assert.equal(widened.filter((f) => f.title.includes('removed')).length, 0)
+    const widenedPattern = analyzeRedirects(
+        [{ source: '/docs/libraries/:sdk(node|python)/:major(\\d+)', destination: '/docs/libraries/:sdk/:major.x.x' }],
+        [
+            {
+                source: '/docs/libraries/:sdk(node|python|go)/:major(\\d+)',
+                destination: '/docs/libraries/:sdk/:major.x.x',
+            },
+        ]
+    )
+    assert.equal(widenedPattern.filter((f) => f.title.includes('removed')).length, 0)
+    const narrowedPattern = analyzeRedirects(
+        [{ source: '/docs/libraries/:sdk(node|python)/:major(\\d+)', destination: '/docs/libraries/:sdk/:major.x.x' }],
+        [{ source: '/docs/libraries/:sdk(node)/:major(\\d+)', destination: '/docs/libraries/:sdk/:major.x.x' }]
+    )
+    assert.equal(narrowedPattern.filter((f) => f.title.includes('removed')).length, 1)
     const matcherOnly = analyzeFiles(
         [
             {
@@ -230,4 +246,32 @@ export const POCKET_GUIDE_VOLUMES: PocketGuideVolume[] = [
         { filename: 'contents/learn/error-tracking/pocket-guide/hosts/SKILL.md', status: 'added', patch: '' },
     ]
     assert.deepEqual(analyzeFiles(files, [], { pageUrls, pocketGuides }), [])
+})
+
+test('treats published SDK reference pages from Strapi as pages', () => {
+    const sdkReferences = sdkReferencesFromSource(`
+const PUBLISHED_SDK_REFERENCES = [
+    'posthog-python',
+    'posthog-react-native',
+]
+
+const isSdkReferencePage = (file) => file === 'reference.md'`)
+    assert.deepEqual(sdkReferences, ['python', 'react-native'])
+    const files = [
+        { filename: 'contents/docs/libraries/react-native/index.mdx', status: 'removed', patch: '' },
+        { filename: 'contents/docs/libraries/ruby/index.mdx', status: 'removed', patch: '' },
+        {
+            filename: 'contents/docs/real.mdx',
+            status: 'modified',
+            patch: '@@\n+[a](/docs/libraries/react-native/migration) [b](/docs/libraries/python/4.x.x#x) [c](/docs/libraries/ruby/migration)',
+        },
+    ]
+    const findings = analyzeFiles(files, [], { pageUrls: new Set(['/docs/real']), sdkReferences })
+    assert.deepEqual(
+        findings.map((f) => [f.title, f.detail.includes('/docs/libraries/react-native')]),
+        [
+            ['Page deleted without a redirect', false],
+            ['1 link to missing pages', false],
+        ]
+    )
 })
