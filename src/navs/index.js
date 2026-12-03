@@ -7533,7 +7533,7 @@ export const docsMenu = {
                     ],
                 },
                 {
-                    name: 'Instrumentation best practices',
+                    name: 'Best practices',
                     url: '/docs/ai-observability/instrumentation',
                     icon: 'IconWrench',
                     color: 'orange',
@@ -7546,7 +7546,7 @@ export const docsMenu = {
                     featured: true,
                 },
                 {
-                    name: 'Tracking custom properties',
+                    name: 'Custom properties',
                     url: '/docs/ai-observability/custom-properties',
                     icon: 'IconGear',
                     color: 'purple',
