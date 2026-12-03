@@ -7553,19 +7553,22 @@ export const docsMenu = {
                     featured: true,
                 },
                 {
-                    name: 'Link Session Replay',
+                    name: 'Link other products',
+                },
+                {
+                    name: 'Session Replay',
                     url: '/docs/ai-observability/link-session-replay',
                     icon: 'IconRewindPlay',
                     color: 'blue',
                 },
                 {
-                    name: 'Link Error Tracking',
+                    name: 'Error Tracking',
                     url: '/docs/ai-observability/link-error-tracking',
                     icon: 'IconWarning',
                     color: 'red',
                 },
                 {
-                    name: 'Link Distributed Tracing',
+                    name: 'Distributed Tracing',
                     url: '/docs/distributed-tracing/link-ai-observability',
                     icon: 'IconListTree',
                     color: 'purple',
