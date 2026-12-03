@@ -17,7 +17,7 @@ tags:
   - Engineering
 seo:
   metaTitle: "What most forward deployed engineering teams get wrong"
-  metaDescription: "How our forward deployed engineers (FDEs) make their work compound with a shared knowledge base."
+  metaDescription: "Most FDE teams assume headcount is the bottleneck. Here's how our forward deployed engineers use an LLM wiki to make every engagement compound."
 ---
 
 When I joined PostHog's [Forward Deployed Engineering](/blog/forward-deployed-engineer) team four months ago, a well-meaning friend told me: "Are you sure? The FDE model doesn't scale."
@@ -30,11 +30,13 @@ But that's just not true anymore in 2026. FDE teams that still believe headcount
 
 - **Mistake #2: Tribal knowledge and scattered context.** People don't record the details of what actually happened. All of the questions, answers, lessons, and decisions get lost across Google Drive, Notion, Slack, and email. Or worse, it all sits on someone's local machine (or in their head).
 
-Both of these are completely solvable when you work at an AI-native company. Here's how we're doing it at PostHog.
+Both of these are completely solvable when you work at an AI-native company. Our fix is the FDE brain: a shared knowledge base that both people and agents can read and write. It turns every engagement into references, playbooks, and agent skills that the next engagement starts from. Here's how.
 
 ![Traditional vs. AI-native FDE scaling](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/fde_scaling_677f8d2b97.png)
 
-## The FDE brain: Our compounding knowledgebase
+## The FDE brain: Our compounding knowledge base
+
+The FDE brain is a Git repo of Markdown files that stores what our forward deployed engineers learn from customer engagements, in a structure that both people and AI agents can query.
 
 Every FDE engagement produces something the next one can start from, like a recurring question, a proven design pattern, or a failed process.
 
@@ -73,7 +75,7 @@ Several FDE engagements have turned into product changes, including new features
 
 Turning FDE brain knowledge into product changes is also a good stress test – if we can't solve a problem in a way others can reuse, the job isn't done.
 
-## Lessons learned building our FDE brain
+## How to build an FDE knowledge base: 5 lessons
 
 The FDE brain itself is simple since it's just a Git repo of Markdown files. Instead of a walkthrough, here's what we'd tell any FDE team building their own.
 
@@ -185,11 +187,19 @@ For those, we save the question as a view: a fixed query plus a template that re
 The other benefit is that two FDEs asking the same question get the same answer in the same format. One view is a handover report: what we built, who approved it, what comes next, and the key people on the customer side. It came in handy when Joshua went on PTO:
 
 > "When my colleague Joshua went on PTO, I was able to take care of his clients easily. I knew exactly what was discussed prior and could ask any open questions on who made what decision previously."
+>
+> – TODO: name, role
 
 ### 5. Let it improve itself
 
-Another way we get it to scale even further is to make the brain to get better every time we use it, without relying on someone to remember to go back and update it. 
+Another way we get it to scale even further is to make the brain get better every time we use it, without relying on someone to remember to go back and update it.
 
-Every deliverable now has a required `improvements` field that lists any gaps found in  itself, a skill, a standard, or the product (or stays empty if there were none). Each gap becomes a fix to the brain, the docs, or the product.
+Every deliverable now has a required `improvements` field that lists any gaps found in the deliverable itself, a skill, a standard, or the product (or stays empty if there were none). Each gap becomes a fix to the brain, the docs, or the product.
 
-For example, one engagement found that our [semantic layer](/docs/semantic-layer) docs didn't match how the product behaved, which led to a [docs fix PR](https://github.com/PostHog/posthog.com/pull/21639), which was merged soon after. 
+For example, one engagement found that our [semantic layer](/docs/semantic-layer) docs didn't match how the product behaved, which led to a [docs fix PR](https://github.com/PostHog/posthog.com/pull/21639), which was merged soon after.
+
+## The takeaway for FDE teams
+
+Headcount isn't the bottleneck for FDE teams when you can use AI to make knowledge compound and scale. Make every engagement record what we learned and put it all in one place that agents can query.
+
+To read more about how our FDE team works day to day, read about [how we work](/handbook/forward-deployed-engineering/how-we-work) in our handbook, or browse the FDE skills in the [PostHog skills store](/docs/skills).
