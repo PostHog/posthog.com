@@ -14,11 +14,14 @@ The templates are generalized from the automations that PostHog's own support te
 
 - **Support with at least one channel**, such as email, the widget, or Slack. See [start here](/docs/support/start-here).
 - **The ticket events and steps.** Tickets emit events, such as `$conversation_ticket_created`, that start automations. The **Get ticket**, **Update ticket**, and **Send message** steps read and change tickets. See [automate ticket handling](/docs/support/workflows) for each event and its properties.
+- **Status changes from a workflow start no automations.** When an **Update ticket** step changes the status, no `$conversation_ticket_status_changed` event is emitted. Only a status change by a person starts the automations that listen for it. The templates allow for this, and the recipes below say where.
 - **A verified sending domain**, for the recipes that email customers. Pick a sender in each email step before you enable the automation. See [set up your domain](/docs/workflows/domain).
-- **Slack connected**, for the recipes that post to Slack. See [Slack, SMS, and webhooks](/docs/workflows/automations/slack-sms-webhooks).
+- **Slack connected**, for the recipes that post to Slack. The templates leave the workspace and channel empty, so pick them in each Slack step, also in the branches, before you enable the automation. See [Slack, SMS, and webhooks](/docs/workflows/automations/slack-sms-webhooks).
 - **[Customer Analytics](/docs/customer-analytics)**, for the recipe that tells the account team.
 
 To see every support template, open [**Workflows** > **Templates**, filtered to support](https://app.posthog.com/workflows/templates?tagFilter=support).
+
+The template links on this page open US Cloud. If your project is on EU Cloud, change `app.posthog.com` to `eu.posthog.com` in the link, or find the template by its name in **Workflows** > **Templates**.
 
 ## Which recipe to use
 
@@ -83,7 +86,7 @@ What to change:
 - **The wording** of the acknowledgement and the nudge.
 - **The Slack alert** in the reopen automation: change the `plan` condition to how you mark important customers, or delete the Slack step.
 - **The waits** in the auto-resolve automation.
-- **The survey link.** The auto-resolve automation sends a CSAT survey. Paste your survey link into its `csat_survey_url` variable, or delete the survey steps. See [send CSAT surveys](#send-csat-surveys).
+- **The survey link.** The auto-resolve automation sends a CSAT survey. Paste your survey link into its `csat_survey_url` variable, or delete the survey steps. Keep them if you want a survey for tickets that this automation resolves: the CSAT send template only runs when a person resolves a ticket. See [send CSAT surveys](#send-csat-surveys).
 
 ## Set SLA deadlines
 
@@ -92,10 +95,10 @@ Most helpdesks decide behind the scenes when an SLA clock starts, pauses, and st
 | Template | Sets the deadline when | Deadline |
 | --- | --- | --- |
 | [**Ticket SLA: set first response time**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-5b93-e08a4c1f7d26) | A ticket is created | By the customer's `plan` person property. Enterprise and Pro tickets also get a tier tag, `tier_enterprise` or `tier_pro`. |
-| [**Ticket SLA: set next response time when the customer replies**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-c7a0-1d5e93b8f4e2) | The customer replies on a ticket that your team already answered | By `plan`. Skips tickets whose deadline has passed. If the ticket had a sooner deadline, it puts that one back, so more messages never push a deadline back. |
+| [**Ticket SLA: set next response time when the customer replies**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-c7a0-1d5e93b8f4e2) | The customer replies on a ticket that is no longer new | By `plan`. Skips new tickets, so a ticket that your team answered but left new keeps its follow-up deadline. Skips tickets whose deadline has passed. If the ticket had a sooner deadline, it puts that one back, so more messages never push a deadline back. |
 | [**Ticket SLA: set follow-up time after the team replies**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-9f14-b6c03e7a2d58) | Your team replies and leaves the ticket new or open | By tier tag, so open tickets don't go quiet. Replaces the first response deadline. It waits a minute and skips the ticket if a newer message came in. |
 | [**Ticket SLA: pause while pending, on hold or resolved**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-4a8c-d27f15e6b093) | The ticket is set to pending, on hold, or resolved | Clears the deadline, so the clock doesn't run while you wait on the customer. |
-| [**Ticket SLA: set next response time when a ticket is reopened**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-2e6f-8a4d1c9b5f73) | A pending, on hold, or resolved ticket is set back to open | By tier tag. Without it, a reopened ticket has no deadline, because the pause automation cleared it. |
+| [**Ticket SLA: set next response time when a ticket is reopened**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-2e6f-8a4d1c9b5f73) | A person sets a pending, on hold, or resolved ticket back to open | By tier tag. Without it, a ticket reopened by hand has no deadline, because the pause automation cleared it. When the reopen automation reopens a ticket after a customer reply, the next response template sets the deadline instead. |
 
 Use the first response template with at least the follow-up and pause templates. Otherwise the first deadline stays on the ticket after your team replies.
 
@@ -183,7 +186,7 @@ Ask customers how you did after you resolve their ticket, and bring the answers 
 
 | Template | What it does |
 | --- | --- |
-| [**Ticket CSAT: send survey after resolve**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-3d7e-c2b9f05a1e68) | A day after a ticket is resolved, checks that it's still resolved, then emails the customer. The email has a 1 to 5 rating, and each rating opens your survey with that score filled in. |
+| [**Ticket CSAT: send survey after resolve**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-3d7e-c2b9f05a1e68) | A day after a person resolves a ticket, checks that it's still resolved, then emails the customer. The email has a 1 to 5 rating, and each rating opens your survey with that score filled in. |
 | [**Ticket CSAT: post responses to Slack and the ticket**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-8e51-47f2d6b09c3a) | When a customer completes the survey, saves their answers as a private note on the ticket, and posts to Slack when they leave a comment or a low score. |
 
 To set them up:
@@ -191,7 +194,8 @@ To set them up:
 1. Create a hosted survey in [Surveys](/docs/surveys). Make the first question a rating from 1 to 5, and the second an open comment.
 2. To skip the rating question for customers who already picked a score in the email, set it to **Automatically submit on selection**. See [pre-fill a hosted survey](/docs/surveys/creating-surveys).
 3. Paste the survey's link into the `csat_survey_url` variable of the send template, and pick a sender in its email step.
-4. Enable the response template, then the send template.
+4. In the response template, add a filter on the `$survey_id` event property to the trigger, so answers to other surveys that carry a ticket ID don't reach the ticket as CSAT.
+5. Enable the response template, then the send template.
 
 The response template only runs for a completed survey with a ticket ID, so a customer who clicks a rating and then closes the survey doesn't reach the ticket. The send template only emails tickets that have a customer email.
 
