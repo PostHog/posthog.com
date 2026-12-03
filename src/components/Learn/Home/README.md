@@ -6,7 +6,7 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 
 | Route | Page file | Section |
 | --- | --- | --- |
-| `/learn` | `src/pages/learn/index.tsx` | Pocket guides: one collection of every published volume |
+| `/learn` | `src/pages/learn/index.tsx` | Pocket guides: one collection of every published volume, then Conversations you could add to |
 | `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary` with every Learn TV video, grouped by product. Each card opens the video in its own window. See [`LearnTV`](../LearnTV/README.md) |
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
@@ -21,6 +21,7 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 | `index.tsx` | `LearnHome`: SEO, the `ReaderView` shell, the sidebar items, the hero, and the pocket guide collection |
 | `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
 | `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
+| `OpenConversations.tsx` | Conversations you could add to, below the pocket guides on `/learn` |
 | `YourLearning.tsx` | The Your learning section |
 
 ## Sidebar
@@ -37,6 +38,17 @@ Each section has its own search on the page, so a reader searches only that sect
 ## Pocket guides
 
 The search matches each volume's title and description. The collection is one grid. When there are more volumes, group them into shelves by topic.
+
+## Conversations you could add to
+
+Up to five open forum threads where one more reply still helps, as forum feed rows (`Forum/PostRow`) with the topic shown. A thread shows when all of these are true:
+
+- It is from the last 30 days, is not resolved or archived, and has 3 replies or fewer.
+- It is not in #introductions or #shipping-and-learning.
+- Staff did not start it. Staff is a profile with a team or a `startDate`.
+- No profile other than the author's has replied, except staff.
+
+`useQuestions` applies every rule except the last one, because a Strapi filter cannot compare a reply's profile with the thread's author. The query gets the 20 threads with the fewest replies, newest first, and the section removes the threads with a community reply. The section is absent while it loads and when no thread qualifies.
 
 ## Hero
 
