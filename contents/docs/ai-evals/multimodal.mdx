@@ -8,10 +8,10 @@ An LLM judge can grade more than text. When a generation, trace, or session incl
 
 Use multimodal evals for checks like:
 
-- Does the product description match the photo the user uploaded?
+- Does the product description match the photo your user uploaded?
 - Did the agent read the right total from the receipt PDF?
 - Does the written summary match what was said in the call recording?
-- Does the generated image follow the user's request?
+- Does the generated image follow your user's request?
 
 ## Before you start
 
@@ -23,7 +23,7 @@ Multimodal evals need three things:
 
 ## Turn on attachments
 
-**Send attachments to the judge** is on by default for every LLM judge evaluation, new or existing.
+**Send attachments to the judge** is on by default for all LLM judge evaluations, including existing ones.
 
 1. Navigate to **AI Evals** > **Evaluations**
 2. Create an evaluation, or open an existing one
@@ -76,7 +76,7 @@ OpenAI audio models read audio only. Pick a Gemini model to judge audio together
 | Limit | Value |
 | --- | --- |
 | Files per judge run | 20 |
-| Videos per judge run | 10 (1 on Gemini 1.x and 2.0 models) |
+| Videos per judge run | 10 (1 on Gemini models before 2.5) |
 | Image size | 7 MB on Anthropic, 15 MB on Gemini |
 | PDF size | 10 MB |
 | Video size | 15 MB |
