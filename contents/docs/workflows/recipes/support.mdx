@@ -58,7 +58,7 @@ The AI task never replies to the customer. Your team reads the private note and 
 What to change:
 
 - **The categories.** Change the list in the AI task's instructions to the areas of your product. Keep the `category_` prefix, or change the check in the branch to match.
-- **What the AI task can read.** Add your docs or other tools as **Connectors**, so the AI task can find known issues and docs pages.
+- **What the AI task can read.** Add your docs as **Connectors**, so the AI task can find known issues and docs pages. Add only connectors that read. The task reads text that customers wrote, so a connector that can change data could act on instructions hidden in a ticket.
 - **The Slack channel** in both Slack steps.
 
 How PostHog's support team extends it:
@@ -193,8 +193,9 @@ To set them up:
 
 1. Create a hosted survey in [Surveys](/docs/surveys). Make the first question a rating from 1 to 5, and the second an open comment.
 2. To skip the rating question for customers who already picked a score in the email, set it to **Automatically submit on selection**. See [pre-fill a hosted survey](/docs/surveys/creating-surveys).
-3. Paste the survey's link into the `csat_survey_url` variable of the send template, and pick a sender in its email step.
-4. Enable the response template, then the send template.
+3. Launch the survey. Until it's launched, its link doesn't open for customers.
+4. Paste the survey's link into the `csat_survey_url` variable of the send template, and pick a sender in its email step.
+5. Enable the response template, then the send template.
 
 The response template runs for each completed survey with a `ticket_id` property. A customer who clicks a rating and then closes the survey doesn't reach the ticket. The send template only emails tickets that have a customer email.
 
