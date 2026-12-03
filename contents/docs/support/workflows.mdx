@@ -151,17 +151,17 @@ The output fields are available as `{variables.ticket.*}`.
 
 Changes one or more fields on a ticket. Only the fields you provide are changed.
 
-| Input field          | Type          | Required | Description                                                                                    |
-| -------------------- | ------------- | -------- | ---------------------------------------------------------------------------------------------- |
-| `ticket_id`          | string        | Yes      | UUID of the ticket to update                                                                   |
-| `status`             | choice        | No       | `new`, `open`, `pending`, `on_hold`, `resolved`                                                |
-| `priority`           | choice        | No       | `low`, `medium`, `high`, `critical`                                                            |
-| `sla_amount`         | string        | No       | Duration until SLA expires. Use `clear` to remove.                                             |
-| `sla_unit`           | choice        | No       | `minute`, `hour`, or `day` (default: `hour`)                                                   |
-| `sla_business_hours` | working hours | No       | Days, time of day, and timezone the SLA clock runs during. Default: all days, any time.        |
-| `assignee`           | assignee      | No       | Assign to a user or role. Leave empty to keep the current assignment.                          |
-| `tags`               | tags          | No       | Tags to apply to the ticket. Each tag can use variables, e.g. `{event.properties.region}`.     |
-| `tags_mode`          | choice        | No       | `add` (default) adds to the current tags, `set` replaces all tags, `remove` removes these tags |
+| Input field          | Type          | Required | Description                                                                                                             |
+| -------------------- | ------------- | -------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `ticket_id`          | string        | Yes      | UUID of the ticket to update                                                                                            |
+| `status`             | choice        | No       | `new`, `open`, `pending`, `on_hold`, `resolved`                                                                         |
+| `priority`           | choice        | No       | `low`, `medium`, `high`, `critical`                                                                                     |
+| `sla_amount`         | string        | No       | Duration until SLA expires. Use `clear` to remove.                                                                      |
+| `sla_unit`           | choice        | No       | `minute`, `hour`, or `day` (default: `hour`)                                                                            |
+| `sla_business_hours` | working hours | No       | Days, time of day, and timezone the SLA clock runs during. Applies only with `sla_amount`.                              |
+| `assignee`           | assignee      | No       | Assign to a user or role. Leave empty to keep the current assignment.                                                   |
+| `tags`               | tags          | No       | Tags to apply to the ticket. Each tag can use variables, e.g. `{event.properties.region}`.                              |
+| `tags_mode`          | choice        | No       | `add` (default) adds to the current tags, `set` replaces all tags, `remove` removes these tags. Needs at least one tag. |
 
 ### Send message
 
@@ -170,7 +170,7 @@ Posts a reply on a ticket, or saves it as a private note.
 | Input field  | Type    | Required | Description                                                                          |
 | ------------ | ------- | -------- | ------------------------------------------------------------------------------------ |
 | `ticket_id`  | string  | Yes      | UUID of the ticket to post on (default: `{event.properties.ticket_id}`)              |
-| `message`    | string  | Yes      | Text to post on the ticket. You can use variables.                                   |
+| `message`    | string  | Yes      | Text to post on the ticket, up to 5,000 characters. You can use variables.           |
 | `is_private` | boolean | No       | Save the message as a private note. The customer does not see it (default: `false`). |
 
 ## Build conditions
@@ -419,5 +419,5 @@ In the ticket list, SLAs show as one of three states:
 
 - **No infinite loops** – updates made by Workflows (via the external API) do not re-emit ticket events. A Workflow that changes a ticket's status does not trigger the "status changed" Workflow again.
 - **Event properties vs ticket data** – event properties give you a snapshot at the time of the event. If you need the latest ticket state (e.g. `message_count` or `sla`), use the **Get ticket** action first.
-- **Tags add by default** – Update ticket adds its tags to the existing tags. Set `tags_mode` to `set` to replace all tags with your tags, or to `remove` to remove only your tags from the ticket.
+- **Tags add by default** – Update ticket adds its tags to the existing tags. Set `tags_mode` to `set` to replace all tags with your tags, or to `remove` to remove only your tags from the ticket. If `tags` is empty, the tags do not change.
 - **Rate limits** – the external API used by Workflows is rate-limited to 120 requests/minute and 1,200 requests/hour per team.
