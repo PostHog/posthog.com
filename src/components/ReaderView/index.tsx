@@ -1833,8 +1833,8 @@ function ReaderViewContent({
                                         <div
                                             className={`not-prose mb-2 flex items-center justify-end gap-px transition-all empty:hidden ${contentWidthClass}`}
                                         >
-                                            <MarkdownActions pageUrl={appWindow?.path ?? pathname} />
                                             <ReportDocsIssue path={appWindow?.path ?? pathname} />
+                                            <MarkdownActions pageUrl={appWindow?.path ?? pathname} />
                                         </div>
                                     )}
                                     {title && !hideTitle && (

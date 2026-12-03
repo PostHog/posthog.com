@@ -1,55 +1,51 @@
 import React, { useState } from 'react'
-import { IconWarning } from '@posthog/icons'
+import { IconMessage, IconThumbsDown, IconThumbsUp } from '@posthog/icons'
 import Audience from 'components/Docs/Audience'
 import { Button } from 'components/UI/Button'
 import { Field } from 'components/UI/Field'
 import { Popover } from 'components/UI/Popover'
-import { Spinner } from 'components/UI/Spinner'
 import { Textarea } from 'components/UI/Textarea'
-import { MAX_DOCS_REPORT_COMMENT_LENGTH, reportableDocsPathOf } from 'lib/docsReport'
+import { Toggle, ToggleGroup } from 'components/UI/Toggle'
+import usePostHog from '../../hooks/usePostHog'
 
-type ReportState = 'writing' | 'sending' | 'sent' | 'failed'
+type ReportState = 'writing' | 'sent'
+type Rating = 'helpful' | 'could-be-better'
 
 interface ReportDocsIssueProps {
-    /** Current page path, e.g. `/docs/feature-flags/installation` */
     path?: string
 }
 
-/** "Something wrong?" popover that sends what a reader says is wrong with a docs page for checking. */
 export default function ReportDocsIssue({ path }: ReportDocsIssueProps): JSX.Element | null {
     const [reportState, setReportState] = useState<ReportState>('writing')
     const [comment, setComment] = useState('')
-    const [pendingReportId, setPendingReportId] = useState<string | null>(null)
-    const docsPath = reportableDocsPathOf(path)
+    const [rating, setRating] = useState<Rating | null>(null)
+    const posthog = usePostHog()
 
-    if (!docsPath) return null
+    if (!path?.startsWith('/docs/')) return null
 
-    const isSending = reportState === 'sending'
     const isSent = reportState === 'sent'
 
-    const sendReport = async (event: React.FormEvent) => {
+    const sendReport = (event: React.FormEvent) => {
         event.preventDefault()
-        const reportId = pendingReportId ?? crypto.randomUUID()
-        setPendingReportId(reportId)
-        setReportState('sending')
-        try {
-            const response = await fetch('/api/docs-report', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ path: docsPath, comment, reportId }),
-            })
-            if (!response.ok) throw new Error(`Report failed with ${response.status}`)
-            setComment('')
-            setPendingReportId(null)
-            setReportState('sent')
-        } catch {
-            setReportState('failed')
-        }
+        posthog?.capture('docs_page_feedback', { wasHelpful: rating === 'helpful', feedback: comment })
+        setComment('')
+        setReportState('sent')
     }
 
     const startNewReportAfterSent = (isOpen: boolean) => {
-        if (isOpen && isSent) setReportState('writing')
+        if (!isOpen || !isSent) return
+        setReportState('writing')
+        setRating(null)
     }
+
+    const rate = (values: string[]) => {
+        const chosenRating = values[0] as Rating
+        setRating(chosenRating)
+        setReportState('writing')
+        posthog?.capture('docs_page_review', { wasHelpful: chosenRating === 'helpful' })
+    }
+
+    const isCouldBeBetter = rating === 'could-be-better'
 
     return (
         <Audience.Humans>
@@ -58,47 +54,64 @@ export default function ReportDocsIssue({ path }: ReportDocsIssueProps): JSX.Ele
                     render={
                         <Button
                             appearance="flat"
-                            icon={<IconWarning className="text-secondary" />}
+                            icon={<IconMessage className="text-secondary" />}
                             className="px-1.5 py-1 text-sm leading-5"
                         />
                     }
-                    aria-label="Something wrong?"
+                    aria-label="Feedback"
                 >
-                    <span className="hidden text-secondary @sm/reader-content:inline">Something wrong?</span>
+                    <span className="hidden text-secondary @sm/reader-content:inline">Feedback</span>
                 </Popover.Trigger>
-                <Popover.Popup align="end" aria-label="Something wrong?" className="w-80 max-w-[calc(100vw-2rem)]">
-                    <form onSubmit={sendReport} className="flex flex-col gap-2">
-                        <Field.Root disabled={isSending || isSent}>
-                            <Field.Label>What's wrong with this page?</Field.Label>
-                            <Textarea
-                                value={comment}
-                                onChange={(event) => {
-                                    setComment(event.target.value)
-                                    setPendingReportId(null)
-                                }}
-                                maxLength={MAX_DOCS_REPORT_COMMENT_LENGTH}
-                                rows={4}
-                                required
-                                placeholder="The Node.js install command is out of date"
-                            />
-                        </Field.Root>
-                        <div className="flex items-center gap-2">
-                            <Button
-                                type="submit"
-                                variant="primary"
-                                size="sm"
-                                disabled={isSending || isSent || !comment.trim()}
-                            >
-                                Send
-                            </Button>
-                            <span className="text-sm text-secondary" role="status">
-                                {isSending && <Spinner className="align-middle" />}
-                                {isSent && 'Sent, thank you!'}
-                                {reportState === 'failed' && (
-                                    <span className="text-red dark:text-yellow">Couldn't send. Try again.</span>
-                                )}
-                            </span>
+                <Popover.Popup align="end" aria-label="Feedback" className="w-80 max-w-[calc(100vw-2rem)]">
+                    <form onSubmit={sendReport} className="flex flex-col gap-3">
+                        <div className="flex flex-col gap-2">
+                            <span className="text-sm font-semibold">Was this page useful?</span>
+                            <ToggleGroup value={rating ? [rating] : []} onValueChange={rate} required size="sm">
+                                <Toggle value="helpful">
+                                    <IconThumbsUp className="size-4" />
+                                    Helpful
+                                </Toggle>
+                                <Toggle value="could-be-better">
+                                    <IconThumbsDown className="size-4" />
+                                    Could be better
+                                </Toggle>
+                            </ToggleGroup>
                         </div>
+                        {rating && (
+                            <>
+                                <Field.Root disabled={isSent}>
+                                    <Field.Label>
+                                        {isCouldBeBetter ? "What's wrong or out of date?" : 'What helped? (optional)'}
+                                    </Field.Label>
+                                    {isCouldBeBetter && (
+                                        <Field.Description>Quote the part that's wrong if you can.</Field.Description>
+                                    )}
+                                    <Textarea
+                                        value={comment}
+                                        onChange={(event) => setComment(event.target.value)}
+                                        rows={3}
+                                        placeholder={
+                                            isCouldBeBetter
+                                                ? 'The Node.js install command is out of date'
+                                                : 'The install steps worked first time'
+                                        }
+                                    />
+                                </Field.Root>
+                                <div className="flex items-center gap-2">
+                                    <Button
+                                        type="submit"
+                                        variant="primary"
+                                        size="sm"
+                                        disabled={isSent || !comment.trim()}
+                                    >
+                                        Send
+                                    </Button>
+                                    <span className="text-sm text-secondary" role="status">
+                                        {isSent && 'Sent, thank you!'}
+                                    </span>
+                                </div>
+                            </>
+                        )}
                     </form>
                 </Popover.Popup>
             </Popover.Root>
