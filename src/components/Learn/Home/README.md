@@ -6,7 +6,7 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 
 | Route | Page file | Section |
 | --- | --- | --- |
-| `/learn` | `src/pages/learn/index.tsx` | Pocket guides: one collection of every published volume |
+| `/learn` | `src/pages/learn/index.tsx` | Pocket guides: one collection of every published volume, then Shipping & learning |
 | `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary` with every Learn TV video, grouped by product. Each card opens the video in its own window. See [`LearnTV`](../LearnTV/README.md) |
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
@@ -22,6 +22,7 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 | `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
 | `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
 | `YourLearning.tsx` | The Your learning section |
+| `ShippingAndLearning.tsx` | The Shipping & learning section below the pocket guides |
 
 ## Sidebar
 
@@ -37,6 +38,10 @@ Each section has its own search on the page, so a reader searches only that sect
 ## Pocket guides
 
 The search matches each volume's title and description. The collection is one grid. When there are more volumes, group them into shelves by topic.
+
+## Shipping & learning
+
+The newest 6 posts of the `shipping-and-learning` forum topic, newest published first, as they are: no staff filter and no title filter. Each post is one card: title, author, excerpt, the post's forum tags (`Forum/TagPills`), and the comment count. The title and the comment count link to the thread. The heading is the topic's label from the posts, so a renamed topic renames the section. "Share yours" opens `/forum/new` with the topic selected. With no posts the section is absent. Featured builds and structured fields are not built yet.
 
 ## Hero
 

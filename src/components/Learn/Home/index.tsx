@@ -13,6 +13,7 @@ import usePostHog from '../../../hooks/usePostHog'
 import { PUBLISHED_POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
 import PlaygroundPreview from './PlaygroundPreview'
 import PromptLibrary from './PromptLibrary'
+import ShippingAndLearning from './ShippingAndLearning'
 import YourLearning from './YourLearning'
 import VideoLibrary from '../LearnTV/VideoLibrary'
 
@@ -195,7 +196,12 @@ export default function LearnHome({ section }: { section: LearnHomeSection }): J
             >
                 <div className="@container not-prose">
                     {section !== 'you' && <Hero />}
-                    {section === 'pocket-guides' && <PocketGuideCollection />}
+                    {section === 'pocket-guides' && (
+                        <>
+                            <PocketGuideCollection />
+                            <ShippingAndLearning />
+                        </>
+                    )}
                     {section === 'videos' && <VideoLibrary />}
                     {section === 'prompts' && <PromptLibrary />}
                     {section === 'playground' && <PlaygroundPreview />}
