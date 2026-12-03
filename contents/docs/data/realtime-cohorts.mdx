@@ -35,6 +35,8 @@ Real-time cohorts are evaluated on PostHog's servers. A server-side SDK can't ev
 
 Feature previews usually change PostHog for you alone. This one works per project. When you opt in, the project you're in joins the beta, and so does each project you open while you stay opted in. Once a project joins, every member sees real-time cohorts, whether or not they opted in themselves. Any member who can view the project's cohorts can opt the project in.
 
+You can also join a project [through MCP](#manage-real-time-cohorts-with-mcp), or through the [API](#can-i-turn-real-time-on-through-the-api) with a personal API key or OAuth token that has the `cohort:write` scope. This needs edit access to cohorts, and it joins only that project. It doesn't turn on the feature preview, so your other projects don't join.
+
 If you joined the waitlist before the beta opened, you're already opted in. Your projects join the next time you open them in PostHog.
 
 Joining doesn't turn real-time on for any cohort. Every cohort in the project starts with real-time off, so your flags, cohorts, and insights work as before until you [turn real-time on for a cohort](#turn-real-time-on-for-a-cohort).
@@ -140,8 +142,9 @@ The same error blocks a rename from the cohort page, because saving there sends 
 
 ## Manage real-time cohorts with MCP
 
-With the [PostHog MCP server](/docs/model-context-protocol), your AI agent can turn real-time on and off, check whether a cohort is ready, and add the cohort to a feature flag. For example:
+With the [PostHog MCP server](/docs/model-context-protocol), your AI agent can join the project to the beta, turn real-time on and off, check whether a cohort is ready, and add the cohort to a feature flag. For example:
 
+- "Join this project to the real-time cohorts beta."
 - "Turn on real-time for the Power users cohort."
 - "Is the Power users cohort ready for feature flags? If it is, add it to the `new-onboarding` flag."
 - "Which of my cohorts can't be used in feature flags, and why?"
@@ -150,13 +153,14 @@ The agent uses these [MCP tools](/docs/model-context-protocol/tools):
 
 | Tool | What it does |
 | --- | --- |
+| `cohorts-realtime-join-prepare`, then `cohorts-realtime-join-execute` | Joins the project to the beta. The agent calls the second tool only after you reply "confirm". |
 | `cohorts-set-realtime` | Turns real-time on or off for a cohort. |
 | `cohorts-retrieve` | Reads a cohort, including `realtime_enabled` and `realtime.state`. |
 | `cohorts-list` | Lists cohorts with their `realtime_enabled`, `realtime.state`, and `realtime.reason`, and finds a cohort by name. |
 
-Everything else on this page still applies. Preparing a cohort takes just as long, so the agent can't hand you a ready cohort in one go. Ask it to check again later. The [table above](#what-the-cohort-page-and-the-tags-tell-you) explains each `realtime.state` it reports. PostHog refuses to turn real-time off while a flag, a workflow, or another real-time cohort reads the cohort, and the error names which one.
+A join can't be undone, and it gives every member of the project real-time cohorts. The agent shows you this first, and joins only after you reply "confirm". You need edit access to cohorts. Setup takes about a minute, as it does in the app. If the project doesn't join, the agent tells you why. The reasons are the [same as in the app](#join-the-beta).
 
-The agent can't join the beta for you. [Opt in from the app](#join-the-beta) first. Until the project joins, `cohorts-set-realtime` fails with "Realtime cohorts aren't available for this project."
+Everything else on this page still applies. Preparing a cohort takes just as long, so the agent can't hand you a ready cohort in one go. Ask it to check again later. The [table above](#what-the-cohort-page-and-the-tags-tell-you) explains each `realtime.state` it reports. PostHog refuses to turn real-time off while a flag, a workflow, or another real-time cohort reads the cohort, and the error names which one.
 
 ## How up to date is it?
 
@@ -184,7 +188,7 @@ Through the [cohorts API](/docs/api/cohorts) or [MCP](#manage-real-time-cohorts-
 
 Yes, for a project that has joined. Send `"realtime_enabled": true` when you create a cohort. If PostHog can't turn real-time on for it, the cohort still saves, and `realtime_enabled` comes back `false`. For an existing cohort, `POST` `{"enabled": true}` to `/api/projects/:project_id/cohorts/:id/realtime/`, or `{"enabled": false}` to turn it off. A refused turn-on or turn-off returns an error that says why.
 
-To join the beta, opt in from the PostHog app. API keys can't join a project.
+To join the beta through the API, `POST` to `/api/projects/:project_id/realtime_cohorts/join/` with a personal API key or OAuth token that has the `cohort:write` scope. The response's `state` is `setting_up` while PostHog sets up the project, and `serving` once it has joined. `not_open`, `refused`, and `failed` match the three reasons in [Join the beta](#join-the-beta) for a project that doesn't join.
 
 ### Do I still need the static cohort workaround?
 
