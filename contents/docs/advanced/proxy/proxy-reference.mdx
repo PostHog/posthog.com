@@ -30,6 +30,7 @@ If you set up your proxy from an older version of these guides, check it against
 - Allow `GET` and `POST` on all paths.
 - Don't redirect requests to PostHog's paths. The native capture v1 SDKs follow only a `307` or `308` redirect to the same scheme, host, and port, and drop the events on any other redirect. React Native's fetch follows every redirect, including one to another origin, so a redirect can send the `requestHeaders` you set in `posthog-react-native` 5.0 to that origin.
 - If your proxy answers CORS preflight (`OPTIONS`) requests with a fixed `Access-Control-Allow-Headers` list, add `Authorization`, `PostHog-Sdk-Info`, `PostHog-Attempt`, `PostHog-Request-Id`, and `PostHog-Request-Timestamp` to it, next to `Content-Type`, `Content-Encoding`, and any custom headers your SDK sends. `posthog-react-native` 5.0 on react-native-web sends these headers on capture requests. Without them, the browser blocks every capture request and events stay queued.
+- If your proxy sets its own CORS response headers on `/i/v1/*`, also send `Access-Control-Expose-Headers: Retry-After`. Otherwise the browser hides `Retry-After`, and react-native-web can't read how long capture asks it to wait.
 - Support 64MB request bodies, session recordings can be large.
 - Forward `X-Forwarded-For` to preserve client IPs for geolocation.
 - Avoid obvious paths like `/analytics`, `/posthog`, or `/ph`. Use `/e` or `/ingest` instead.
