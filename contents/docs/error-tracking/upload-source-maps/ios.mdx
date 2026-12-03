@@ -9,7 +9,7 @@ import StepVerifySymbolSetsUpload from "../_snippets/StepVerifySymbolSetsUpload"
 
 <CalloutBox icon="IconInfo" title="CLI version requirement" type="action">
 
-The upload script in posthog-ios 4.3.0 and later uploads with [hog](/docs/cli/migrating), PostHog's CLI. When hog isn't installed, it uploads with posthog-cli and warns that posthog-cli is deprecated. Earlier versions of the script only run posthog-cli, version [0.7.7](https://github.com/PostHog/posthog/releases/tag/posthog-cli%2Fv0.7.7) or later.
+The upload script in posthog-ios 4.2.4 and later uploads with [hog](/docs/cli), PostHog's CLI. When hog isn't installed, it uploads with posthog-cli and warns that posthog-cli is deprecated. Earlier versions of the script only run posthog-cli, version [0.7.7](https://github.com/PostHog/posthog/releases/tag/posthog-cli%2Fv0.7.7) or later.
 
 </CalloutBox>
 
@@ -212,8 +212,8 @@ npm install -g hog
 # Or Homebrew
 brew install posthog/tap/hog
 
-# Or the install script, for macOS and Linux
-curl -fsSL https://releases.posthog.com/hog/install.sh | sh
+# Or the install script
+curl -fsSL https://posthog.com/install.sh | sh
 ```
 
 ### Script fails with "error: hog needs you to act before it can upload"

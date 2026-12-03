@@ -76,7 +76,7 @@ More than one team sends emails through Workflows. To help other teams see what 
 For example, the <SmallTeam slug="developer-marketing" />:
 
 - Applies the `developer_marketing` tag to all of its automations and broadcasts.
-- Adds the `[EMAIL ONBOARDING]` prefix to the titles of its onboarding automations. This makes them different from the workflows that the <SmallTeam slug="growth" /> and the <SmallTeam slug="onboarding" /> run.
+- Adds the `[EMAIL ONBOARDING]` prefix to the titles of its onboarding automations. This makes them different from the workflows that the <SmallTeam slug="growth" /> and the <SmallTeam slug="scaled-customer-success" /> run.
 - Adds the `[EMAIL ONBOARDING]` prefix to the titles of the dynamic cohorts that those automations use.
 
 Before you edit, pause, or delete a workflow or cohort that has the tag or prefix of a different team, ask that team first. A change to a cohort can change who gets a different team's emails.
@@ -101,7 +101,7 @@ We solve both of these issues by using the <PrivateLink url="https://us.posthog.
 
 **Add this cohort to all broadcasts by default.**
 
-If you want to notify a specific group of users about a breaking change, incident, or other one-off scenario, you can create the cohort yourself and add it to the [GitHub issue](https://github.com/PostHog/marketing/issues/new?template=messaging-template.md). It really helps the Developer Marketing team and speeds up the process to get comms out. Give the cohort the same title prefix as the workflow that uses it. See [naming and tagging workflows](#naming-and-tagging-workflows).
+If you want to notify a specific group of users about a breaking change, incident, or other one-off scenario, you can create the cohort yourself and add it to the [GitHub issue](https://github.com/PostHog/marketing/issues/new?template=messaging-template.md). It really helps the <SmallTeam slug="developer-marketing">Developer Marketing team</SmallTeam> and speeds up the process to get comms out. Give the cohort the same title prefix as the workflow that uses it. See [naming and tagging workflows](#naming-and-tagging-workflows).
 
 ## Before you send
 

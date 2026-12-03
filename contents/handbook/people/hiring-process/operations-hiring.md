@@ -27,7 +27,7 @@ Outside of the skills listed in the job description, we are generally looking fo
 
 #### Culture interview
 
-This is our usual first round interview with a member of the People & Ops team. 
+This is our usual first round interview with a member of the <SmallTeam slug="people">People & Ops team</SmallTeam>. 
 
 #### Technical Interview 
 

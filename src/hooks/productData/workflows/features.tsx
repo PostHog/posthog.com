@@ -145,7 +145,7 @@ export const features = {
         // Headline/description reshaped from contents/docs/workflows/mcp.mdx
         headline: 'Build and ship a workflow without leaving your editor',
         description:
-            'Create a draft, edit its graph, test it, publish it, and read its stats and logs from Claude Code, Cursor, and other AI tools.',
+            'Create a draft, edit its graph, test it, publish it, and read its stats and logs from Claude Code, Codex, Grok Build, and other AI tools.',
         icon: <IconPlug />,
         color: 'blue',
         features: [

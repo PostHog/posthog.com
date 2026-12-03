@@ -31,13 +31,7 @@ tableOfContents: [
 
 import Audience from "components/Docs/Audience"
 
-<CalloutBox icon="IconInfo" title="The CLI docs are moving to hog" type="fyi">
-
-posthog-cli is deprecated and has been replaced by hog. We're rewriting the [CLI docs](/docs/cli) for hog. Until then, the other CLI pages describe posthog-cli, and this guide maps each posthog-cli command, flag and variable to hog.
-
-</CalloutBox>
-
-hog is the successor to posthog-cli. It does what posthog-cli does, with new command names, `HOG_` environment variables, and output that agents can read.
+[hog](/docs/cli) is the successor to posthog-cli. It does what posthog-cli does, with new command names, `HOG_` environment variables, and output that agents can read.
 
 <Audience>
 
@@ -139,17 +133,21 @@ Yarn 2 and later have no global installs, and Yarn 1 has no `dlx`, so use npm fo
 When the project ran posthog-cli through `@posthog/cli` in `package.json`, remove `@posthog/cli` and add `hog` with that package manager, so the lockfile changes with it.
 When it installed posthog-cli globally in CI, install hog the same way, with the same package manager.
 
-A project without Node, or a machine without a project, can use Homebrew or the install script:
+A project without Node, or a machine without a project, can use the install script or Homebrew:
 
 <MultiLanguage>
 
-```bash file=Homebrew
-brew install posthog/tap/hog
+```bash file=macOS/Linux
+curl -fsSL https://posthog.com/install.sh | sh
 ```
 
-```bash file=cURL
-# macOS and Linux
-curl -fsSL https://releases.posthog.com/hog/install.sh | sh
+```bash file=Windows
+# PowerShell. In WSL, use the macOS/Linux command
+irm https://posthog.com/install.ps1 | iex
+```
+
+```bash file=Homebrew
+brew install posthog/tap/hog
 ```
 
 </MultiLanguage>
@@ -275,8 +273,8 @@ The plugin config stays the same.
 | `@posthog/rollup-plugin`                                | 1.7.0                       |
 | `@posthog/nuxt`                                         | 1.10.0                      |
 | `com.posthog.android` (Android Gradle plugin)           | 1.9.0                       |
-| `upload-symbols.sh` (posthog-ios)                       | 4.3.0                       |
-| `posthog-react-native` (JavaScript source map scripts)  | 4.89.0                      |
+| `upload-symbols.sh` (posthog-ios)                       | 4.2.4                       |
+| `posthog-react-native` (JavaScript source map scripts)  | 4.90.0                      |
 
 Older versions run posthog-cli and need `personalApiKey`, so keep the key until the plugin is on one of these versions.
 In GitHub Actions, GitLab.com and Depot CI, the plugin can then use the job's OIDC token too:
@@ -400,7 +398,7 @@ Run `hog <command> --help` for every flag, or `hog commands -o json` for all of 
 
 These posthog-cli commands don't come to hog. Remove them from scripts and CI, and tell the person when a repository depends on one:
 
-- `api agents-md`. `hog setup` writes the AGENTS.md note for a project it sets up.
+- `api agents-md`. Add the PostHog note to your agent's instructions file yourself, as [Setup for agents](/docs/cli#setup-for-agents) shows.
 - `exp logs import`, `exp task`, and `exp query editor`.
 
 ### Flags that changed
