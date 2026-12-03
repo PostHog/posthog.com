@@ -125,20 +125,24 @@ PostHog can automatically sync marketing data from supported advertising platfor
 
 **Supported native sources:**
 
-| Platform      | Setup Guide                                               | Required Tables                               |
-| ------------- | --------------------------------------------------------- | --------------------------------------------- |
-| Google Ads    | [Setup guide](/docs/data-pipelines/sources/google-ads)    | `campaign` and `campaign_overview_stats`      |
-| LinkedIn Ads  | [Setup guide](/docs/data-pipelines/sources/linkedin-ads)  | `campaign_groups` and `campaign_group_stats`  |
-| Meta Ads      | [Setup guide](/docs/data-pipelines/sources/meta-ads)      | `campaigns` and `campaign_stats`              |
-| Pinterest Ads | [Setup guide](/docs/data-pipelines/sources/pinterest-ads) | `campaigns` and `campaign_analytics`          |
-| TikTok Ads    | [Setup guide](/docs/data-pipelines/sources/tiktok-ads)    | `campaigns` and `campaign_report`             |
-| Reddit Ads    | [Setup guide](/docs/data-pipelines/sources/reddit-ads)    | `campaigns` and `campaign_report`             |
-| Bing Ads      | [Setup guide](/docs/data-pipelines/sources/bing-ads)      | `campaigns` and `campaign_performance_report` |
-| Snapchat Ads  | [Setup guide](/docs/data-pipelines/sources/snapchat-ads)  | `campaigns` and `campaign_stats_daily`        |
-| Amazon Ads    | [Setup guide](/docs/data-pipelines/sources/amazon-ads)    | `sp_campaigns` and `sp_campaign_reports`      |
-| Rokt Ads      | [Setup guide](/docs/data-pipelines/sources/rokt-ads)      | `CampaignPerformance`                         |
+| Platform      | Setup Guide                                                  | Required Tables                               |
+| ------------- | ------------------------------------------------------------ | --------------------------------------------- |
+| Google Ads    | [Setup guide](/docs/data-pipelines/sources/google-ads)       | `campaign` and `campaign_overview_stats`      |
+| LinkedIn Ads  | [Setup guide](/docs/data-pipelines/sources/linkedin-ads)     | `campaign_groups` and `campaign_group_stats`  |
+| Meta Ads      | [Setup guide](/docs/data-pipelines/sources/meta-ads)         | `campaigns` and `campaign_stats`              |
+| Pinterest Ads | [Setup guide](/docs/data-pipelines/sources/pinterest-ads)    | `campaigns` and `campaign_analytics`          |
+| TikTok Ads    | [Setup guide](/docs/data-pipelines/sources/tiktok-ads)       | `campaigns` and `campaign_report`             |
+| Reddit Ads    | [Setup guide](/docs/data-pipelines/sources/reddit-ads)       | `campaigns` and `campaign_report`             |
+| Bing Ads      | [Setup guide](/docs/data-pipelines/sources/bing-ads)         | `campaigns` and `campaign_performance_report` |
+| Snapchat Ads  | [Setup guide](/docs/data-pipelines/sources/snapchat-ads)     | `campaigns` and `campaign_stats_daily`        |
+| Amazon Ads    | [Setup guide](/docs/data-pipelines/sources/amazon-ads)       | `sp_campaigns` and `sp_campaign_reports`      |
+| Rokt Ads      | [Setup guide](/docs/data-pipelines/sources/rokt-ads)         | `CampaignPerformance`                         |
+| Apple Ads     | [Setup guide](/docs/data-pipelines/sources/apple-search-ads) | `campaigns` and `campaign_report`             |
+| OpenAI Ads    | [Setup guide](/docs/data-pipelines/sources/openai-ads)       | `campaigns` and `campaign_insights`           |
 
 For Amazon Ads, Marketing Analytics includes Sponsored Products campaigns only.
+
+For Apple Ads, also sync `ad_groups` and `ad_group_report` to break down performance by ad group. OpenAI Ads data is available at the campaign level only.
 
 Each native source automatically handles data formatting and provides the required campaign and performance data. The configuration interface shows which tables are syncing and which still need to be enabled.
 
