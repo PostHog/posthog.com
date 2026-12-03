@@ -1,7 +1,7 @@
 ---
 sidebar: Docs
 showTitle: true
-title: Push notifications
+title: Set up push notifications
 ---
 
 Send push notifications to your iOS and Android apps from [automations](/docs/workflows/automations) and [broadcasts](/docs/workflows/broadcasts/push). Setup has three parts:
@@ -19,7 +19,7 @@ Pick the provider that your app sends through:
 - **Firebase Cloud Messaging (FCM)** for Android, and for iOS apps that send through Firebase.
 - **Apple Push Notifications (APNs)** for iOS apps that send to Apple directly.
 
-On the [**Channels** tab](https://app.posthog.com/workflows/channels), click **Connect** on the provider's card. Any project member can connect a channel. To change a channel after you connect it, or to change its identity verification, you need project admin access.
+On the [**Channels** tab](https://app.posthog.com/workflows/channels), click **Connect** on the provider's card. To connect a channel, change it, or change its identity verification, you need project admin access.
 
 <ProductScreenshot
   imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/channel_catalog_push_light_4934ccd69f.png"
@@ -139,7 +139,7 @@ With identity verification, your backend signs a short-lived token for the signe
 - In an automation, add a **Push** step. See [push step settings](/docs/workflows/push/push-step-options).
 - To send once to an audience, use a [push broadcast](/docs/workflows/broadcasts/push).
 
-Each person gets the notification on every device that they registered with the channels you pick. PostHog skips people who have no registered device.
+Each person gets the notification on the devices that they registered with the channels you pick. PostHog skips people who have no registered device. See [limits](/docs/workflows/reference/limits#api-and-sdk-limits) for how many channels and devices one send reaches.
 
 ## Pricing
 

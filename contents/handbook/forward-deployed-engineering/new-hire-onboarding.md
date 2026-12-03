@@ -4,7 +4,7 @@ sidebar: Handbook
 showTitle: true
 ---
 
-Welcome to the PostHog Forward Deployed Engineering team! We only hire about 1 in 400 applicants, so you've done well to make it here!
+Welcome to the PostHog <SmallTeam slug="forward-deployed-engineering">Forward Deployed Engineering team</SmallTeam>! We only hire about 1 in 400 applicants, so you've done well to make it here!
 
 Onboarding here is mostly self-serve – we won't sit you in a room for training for two weeks, and unlike a lot of companies, we'd prefer you get up and running with quickly. If you're not sure who's supposed to make something below happen, the person responsible is almost certainly you.
 
@@ -42,7 +42,7 @@ For each of these steps after you are finished record a short video (we use Loom
 - Integrate error tracking both on client and server.
 - Add in any other products as you see fit. We have a useful [framework](/handbook/customer-success/new-hire-onboarding#learning-posthog) which can be used as a guide.
 
-- Rerun the integration above with the [PostHog Wizard](/docs/ai-engineering/ai-wizard) to see how much easier it is, then ask it to audit your app. This is how other teams [self-serve discovery](/handbook/forward-deployed-engineering/how-to-get-fde-involved) before they bring the scope conversation to the FDE team.
+- Rerun the integration above with the [PostHog Wizard](/docs/ai-engineering/ai-wizard) to see how much easier it is, then ask it to audit your app. This is how other teams [self-serve discovery](/handbook/forward-deployed-engineering/how-to-get-fde-involved) before they bring the scope conversation to the <SmallTeam slug="forward-deployed-engineering">FDE team</SmallTeam>.
 
 At the end of the week share a full retro of what you've done and learned with the team, and also submit a PR to this page to improve it for future new starters.
 
@@ -56,7 +56,7 @@ This is when you start working with your customers. Ask the vault for the curren
 
 For weeks 2 and 3, also pick up support tickets, usually 1-2 per day, depending on your workload. A ticket is the quickest test of what you learned in week 1: a real customer problem, your answer, and their reply.
 
-- Have a read through how the FDE team [works with the Support team](/handbook/forward-deployed-engineering/working-with-support) and how to assign yourself tickets
+- Have a read through how the <SmallTeam slug="forward-deployed-engineering">FDE team</SmallTeam> [works with the Support team](/handbook/forward-deployed-engineering/working-with-support) and how to assign yourself tickets
 - Work through some tickets
 - Note each ticket that looked like it needed an FDE engagement instead of an answer, and why. Bring those notes to the team at the end of week 3. They show the [line between support and FDE](/handbook/forward-deployed-engineering/working-with-customers#boundaries-with-support) from the support side.
 
@@ -93,12 +93,12 @@ Things are going well if:
 
 PostHog has a transparent culture when it comes to [communication](/handbook/company/communication) so here are some useful Slack channels. You can invite yourself to these channels without needing to ask for permission:
 
-- #team-fde: the Forward Deployed Engineering team. This is where we spend most of our time working with each other.
+- #team-fde: the <SmallTeam slug="forward-deployed-engineering">Forward Deployed Engineering team</SmallTeam>. This is where we spend most of our time working with each other.
 - #group-cs-sales-support: cross-team discussion for everyone who owns customers.
 - #team-customer-success: the Customer Success team.
 - #team-product-led-sales: the Product-led sales team.
-- #team-new-business-sales: the New Business sales team.
-- #team-onboarding: the Onboarding team.
+- #team-new-business-sales: the <SmallTeam slug="sales-cs">New Business sales team</SmallTeam>.
+- #team-onboarding: the <SmallTeam slug="scaled-customer-success">Onboarding team</SmallTeam>.
 - #team-people-and-ops: for any ops-related topics.
 - #customer-churn: discussion of potential and actual customer churn.
 - #changelog: product launches.
@@ -115,6 +115,6 @@ We aren't all about work 24/7 here at PostHog so here are some more fun channels
 - #no-context-posthog: If we told you what this is for, that would be providing context.
 
 Here are also tips for Slack:
-- Ask one of your fellow to add you to the Team FDE Slack User Group. This will notify you anytime someone mentions @fde in any chat. 
+- Ask one of your fellow to add you to the <SmallTeam slug="forward-deployed-engineering">Team FDE</SmallTeam> Slack User Group. This will notify you anytime someone mentions @fde in any chat. 
 - Set up "Channel keywords" so you can notified about topics you care about. We recommend starting with "fde" as the first keyword but feel free to add your own. 
 - To help you focus on your most important notifications, you can set specific people as VIPs to make their messages stand out. Maybe your fellow FDEs can be VIPs?

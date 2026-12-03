@@ -26,7 +26,7 @@ showTitle: true
 
 Like many things at PostHog, this handbook has scrappy origins.
 
-[Tim](/community/profiles/27730) and [James](/community/profiles/27732) were planning on launching on [Hacker News](https://news.ycombinator.com/), and wanted to look as mature as possible. We felt that few people would want to use a flaky new startup's product seriously. So we asked ourselves: how do we signal that we're mature? 
+[Tim](/community/profiles/27730) and <TeamMember name="James Hawkins" showOnlyFirstName /> were planning on launching on [Hacker News](https://news.ycombinator.com/), and wanted to look as mature as possible. We felt that few people would want to use a flaky new startup's product seriously. So we asked ourselves: how do we signal that we're mature? 
 
 We looked around at some big, boring companies and realized they all had huge footer sections on their websites with lots of links! How do we produce a lot of content to add to our footer when the product, at that time, was so simple? The answer: we should write up how we want to work.
 
@@ -70,7 +70,7 @@ We kept shipping, people kept coming!
 
 ### October 2020: Billions of events supported
 
-This was a major update – PostHog started providing [ClickHouse support](/blog/how-we-turned-clickhouse-into-our-eventmansion). Whilst we launched based on PostgreSQL, as it was the easiest option to ship quickly, this enabled us to scale to billions of events.
+This was a major update – PostHog moved event storage to our own analytics warehouse. Whilst we launched based on PostgreSQL, as it was the easiest option to ship quickly, this enabled us to scale to billions of events.
 
 ### November 2020: Building a platform
 
@@ -112,7 +112,7 @@ We hired two Customer Success experts dealing with all inbound requests. We hire
 
 We had a fantastic year. While the tech market crashed, we grew 6x and reached millions in revenue, with a sub-two-month CAC payback period. We set $10m ARR as our next goal, with a gross margin of 70% – both of which should mean we've got all the metrics needed for the next fundraise.
 
-We optimized revenue growth by implementing a product-led CRM for our [customer success team](/teams/sales-cs), adding to our [content team](/teams/content) size, and creating a two-person growth engineering team. These teams all make a big difference!
+We optimized revenue growth by implementing a product-led CRM for our <SmallTeam slug="sales-cs">customer success team</SmallTeam>, adding to our <SmallTeam slug="developer-marketing">content team</SmallTeam> size, and creating a two-person growth engineering team. These teams all make a big difference!
 
 We deepened all of our product areas significantly – we frequently win deals as a standalone session recording, feature flagging or [experimentation](/experiments) tool. Session recording usage started to match product analytics usage.
 
@@ -198,7 +198,7 @@ We've started doing [growth reviews](/handbook/product/per-product-growth-review
 
 We hit 100,000 customers either paying or free, and over a quarter of a million users. We've started hiring a lot faster as growth has continued this year. We're now 65 ish people with ~9 products.
 
-We've added some people in [sales](/teams/sales-cs), but it is strictly (i) sales assist, talking to people that have asked to speak to us, and (ii) cross sell to existing customers. 
+We've added some people in <SmallTeam slug="sales-cs">sales</SmallTeam>, but it is strictly (i) sales assist, talking to people that have asked to speak to us, and (ii) cross sell to existing customers. 
 
 [We're inbound-led, and most customers buy from us without ever talking to sales](/sales), so we can remain efficient and either hire more engineers or cut our pricing for our customers so more of them recommend us! 
 

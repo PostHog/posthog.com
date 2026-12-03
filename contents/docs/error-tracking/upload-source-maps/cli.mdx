@@ -3,8 +3,8 @@ title: Upload source maps with CLI
 showStepsToc: true
 ---
 
-import CLIDownload from "../_snippets/cli/download.mdx"
-import CLIAuthenticate from "../_snippets/cli/authenticate.mdx"
+import CLIDownload from "../_snippets/cli/hog-install.mdx"
+import CLIAuthenticate from "../_snippets/cli/hog-authenticate.mdx"
 import CLIInject from "../_snippets/cli/inject.mdx"
 import CLIUpload from "../_snippets/cli/upload.mdx"
 import StepVerifySymbolSetsUpload from '../_snippets/StepVerifySymbolSetsUpload'
@@ -16,7 +16,7 @@ import WizardSection from './_snippets/wizard-section.mdx'
 
 <Steps>
 
-<Step title="Download CLI" badge="required">
+<Step title="Install hog" badge="required">
 
   <CLIDownload/>
 
@@ -26,10 +26,10 @@ import WizardSection from './_snippets/wizard-section.mdx'
 
   <CLIAuthenticate />
 
-  If you already keep your project's configuration in a dotenv-style file, you can load these variables from it with the `--dotenv-file` option instead of exporting them:
+  If you already keep your project's configuration in a dotenv-style file, you can load the `HOG_*` variables from it with the `--dotenv-file` option instead of exporting them:
 
   ```bash
-  posthog-cli --dotenv-file .env sourcemap upload --directory ./path/to/assets
+  hog error-tracking upload ./path/to/assets --dotenv-file .env
   ```
 
 </Step>
@@ -56,7 +56,7 @@ import WizardSection from './_snippets/wizard-section.mdx'
 
   You *must* serve the injected assets in deployed production app. The injected metadata is used during error capture to identify the correct source map to use.
 
-  If you serve a copy of the bundled assets as they were prior to running `posthog-cli sourcemap inject`, we won't be able to use the uploaded sourcemap to unminify or demangle your stack traces.
+  If you serve a copy of the bundled assets as they were prior to running `hog error-tracking inject`, we won't be able to use the uploaded sourcemap to unminify or demangle your stack traces.
 
 </Step>
 

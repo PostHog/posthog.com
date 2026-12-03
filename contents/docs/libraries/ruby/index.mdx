@@ -260,6 +260,24 @@ end
 
 Reasons are `experience_continuity`, `unsupported_definition`, `unresolved_dependency`, or `missing_context`. Unresolved flags use the missing-flag default. The SDK also warns about definitions that cannot be evaluated locally.
 
+#### Known-absent property keys
+
+From version 3.41.0, pass `person_property_keys_known_absent:` and `group_property_keys_known_absent:` to list property keys you know the person or group doesn't have:
+
+```ruby
+flags = posthog.evaluate_flags(
+  "user_123",
+  person_properties: { plan: "pro" },
+  person_property_keys_known_absent: ["email"],
+  groups: { company: "acme" },
+  group_property_keys_known_absent: { company: ["industry"] }
+)
+```
+
+Local evaluation treats a listed key as unset, even if you also pass a value for it. `is_not_set`, `is_not`, `not_icontains`, `not_starts_with`, `not_ends_with`, and `not_regex` match. Every other operator doesn't, including `semver_neq`. An operator the SDK can't evaluate locally, or a condition without a value, still falls back to `/flags`. A listed `$feature_enrollment/<flag key>` means the person isn't enrolled, so the flag's release conditions decide it.
+
+The legacy flag methods and `SendFeatureFlagsOptions` accept the same options. Fallback `/flags` requests include the listed keys. Each list allows up to 1000 keys, per group type for groups. A longer list raises `ArgumentError`, except on `capture(send_feature_flags:)`, which logs a warning and captures the event without flags.
+
 #### Evaluating feature flags locally in unicorn server
 
 If you have `preload_app true` in your unicorn config, you can use the [`after_fork`](https://www.rubydoc.info/gems/unicorn/Unicorn%2FConfigurator:after_fork) hook (which is part of the unicorn's configuration) to enable the feature flag cache to receive the updates from PostHog.
@@ -429,7 +447,249 @@ posthog.capture_exception(
 
 ## Transactional emails
 
-From version 3.30.0, use `posthog.emails` to send emails and check delivery status. See [send transactional emails with Ruby](/docs/workflows/installation/ruby) for setup and examples.
+From version 3.30.0, `posthog.emails` sends transactional emails and reads their status. This section is the reference. See [send transactional emails with Ruby](/docs/workflows/installation/ruby) for setup and examples.
+
+### Client options
+
+Pass these options to `PostHog::Client.new`. They are all available from version 3.30.0. A bad value raises `ArgumentError` when you create the client.
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `secret_key` | String | `nil` | A project secret API key (`phs_...`) with the **Transactional email** scope. `send` needs the Write scope. `get` needs Read or Write. The client also loads flag definitions with this key, so give it the **Feature flag** read scope too. |
+| `app_host` | String | Your Cloud region's app host | Your PostHog app URL, such as `https://posthog.example.com`. Must be an `http` or `https` URL. Set it when `host` is a reverse proxy or a self-hosted PostHog, because the client never sends the secret key to a host that might be a proxy. Without it, `us.i.posthog.com`, `us.posthog.com` and `app.posthog.com` map to `https://us.posthog.com`, and `eu.i.posthog.com` and `eu.posthog.com` map to `https://eu.posthog.com`. |
+| `email_request_timeout_seconds` | Numeric | `15` | The connect, read and write timeout of each email request, in seconds. Must be positive. |
+| `email_request_max_retries` | Integer | `2` | How many times the client retries an email request. `0` turns retries off. Pass `max_retries` to one `send` to change it for that send. |
+| `migrated_from` | String | `nil` | The email provider you moved from, such as `resend`. The client sends it with every email request. Visible ASCII characters only. |
+
+In Rails, pass the email options as a hash to `PostHog.init(...)`, not in its configuration block, and call `PostHog.emails`.
+
+### `PostHog::Client#emails`
+
+```ruby
+emails -> PostHog::Emails
+```
+
+The client's transactional email interface. A client without an `api_key` is disabled, and every call raises `EmailError` with code `client_disabled`. After `shutdown`, every call raises `client_closed`. `shutdown` waits for sends and status reads in flight, retries included, within its timeout. `test_mode` does not stop email requests.
+
+**Examples:**
+
+```ruby
+posthog = PostHog::Client.new(api_key: '<ph_project_token>', secret_key: ENV['POSTHOG_PROJECT_SECRET_API_KEY'])
+posthog.emails.send(to: 'user@example.com', template_key: 'welcome', subject: 'Welcome', html: html)
+```
+
+### `PostHog::Emails`
+
+Sends transactional email, from a template made in PostHog or from content your code rendered, and reads the status of each email sent. Reach it through `PostHog::Client#emails`. You do not create it yourself.
+
+Each request retries network errors, a `409` with code `idempotency_key_in_flight`, a `429` (except `quota_limited` and `upload_quota_exceeded`), and a `503`. An attachment upload also retries `attachment_upload_failed` with a `500`, `502` or `504`. The client waits about 1 second, then 2 seconds (doubling with jitter, at most 30 seconds), or the server's `Retry-After` when that is longer. When `Retry-After` is more than 30 seconds, the client raises the error at once. Every attempt of one send uses the same idempotency key, so a retry never sends the email twice.
+
+#### `PostHog::Emails#send`
+
+```ruby
+send(
+  to:, template_id: nil, template_data: nil, template_key: nil, subject: nil, html: nil, text: nil, from: nil,
+  reply_to: nil, cc: nil, bcc: nil, attachments: nil, sensitive: nil, tracking: nil, capture_engagement: nil,
+  distinct_id: nil, idempotency_key: nil, max_retries: nil
+) -> PostHog::Emails::SendResult
+```
+
+Queues one email. Pass exactly one form. The template form names a template made in PostHog with `template_id`, and takes only `template_data` with it. The code form names the email with `template_key`, and passes `subject` and `html`, `text` or both. A call that mixes the forms, or passes a field the form does not take, raises `ArgumentError` and sends nothing.
+
+The client logs each warning in the result at the `warn` level.
+
+**Parameters:**
+
+| Name | Description |
+|------|-------------|
+| `to` | `String`. One recipient email address. Added in 3.30.0. Required. |
+| `template_id` | `String`. Template form: the UUID of a template made transactional in PostHog. Added in 3.30.0. Required in the template form. |
+| `template_data` | `Hash`. Template form: values for the template's `{{ variables.* }}` placeholders. From 3.35.1, `Time`, `DateTime` and `ActiveSupport::TimeWithZone` values go as ISO 8601 in UTC. Added in 3.30.0. Default: `{}`. |
+| `template_key` | `String`. Code form: names the email, such as `password-reset`, so its metrics, logs and status group under it in PostHog. Letters, digits, hyphens and underscores, at most 400 characters. Added in 3.30.0. Required in the code form. |
+| `subject` | `String`. Code form: the subject line. Added in 3.30.0. Required in the code form. |
+| `html` | `String`. Code form: the HTML body. Added in 3.30.0. Required in the code form when `text` is not set. |
+| `text` | `String`. Code form: the plain-text body. Without it, PostHog derives it from `html`. Added in 3.30.0. Required in the code form when `html` is not set. |
+| `from` | `String`. Code form: a verified sender, such as `Acme <hello@example.com>`. Added in 3.30.0. Default: the project's default sender. |
+| `reply_to` | `String` or `Array<String>`. Code form: one reply-to address or a list. Added in 3.30.0. Default: `nil`. |
+| `cc` | `String` or `Array<String>`. Code form: addresses that get a visible copy, at most 10. An empty list sends no copy. Added in 3.34.0. Default: `nil`. |
+| `bcc` | `String` or `Array<String>`. Code form: addresses that get a hidden copy, at most 10. An empty list sends no copy. Added in 3.34.0. Default: `nil`. |
+| `attachments` | `Array<Hash>`. Code form: files sent with the email. See the attachment fields below. At most 10 files and 40 MB per email after Base64 encoding, about 29 MB of files. The subject and bodies count towards the 40 MB. The client hashes each file, uploads the files PostHog does not have yet, then sends the email naming each file by its SHA-256. Added in 3.34.0. Default: `nil`. |
+| `sensitive` | `Boolean`. Code form: `true` when the email carries login links, reset tokens or codes. A sensitive email keeps its links unchanged unless `tracking` turns clicks on, leaves its subject off engagement events, and keeps its content out of logs. Sent only when you set it. Added in 3.33.0. Default: the setting of the PostHog template whose key matches `template_key`, or `true` when no template matches. |
+| `tracking` | `Boolean` or `Hash`. Code form: what PostHog tracks for the email. See the tracking fields below. Sent only when you set it. Added in 3.33.0. Default: opens and engagement events on, clicks on only when the email is not sensitive. |
+| `capture_engagement` | `Boolean`. Deprecated in 3.33.0: use `tracking: { engagement: false }`. Code form: whether PostHog captures the email's engagement events. PostHog refuses a send that sets both. Sent only when you set it. Added in 3.30.0. Default: `nil` (PostHog reads it as on). |
+| `distinct_id` | `String`. The recipient's distinct ID in your product. The email's events go to this person. Added in 3.30.0. Default: a person whose distinct ID is the email address. |
+| `idempotency_key` | `String`. 1 to 255 visible ASCII characters, no spaces. A send with a key PostHog has already accepted queues nothing and returns the first send's result. Pass a key derived from what the email is for, such as `welcome:user_123`, when a job runner retries the send. Added in 3.30.0. Default: a new UUID for each call, which covers the client's own retries. |
+| `max_retries` | `Integer`. Overrides the client's `email_request_max_retries` for this send. `0` turns retries off. Added in 3.30.0. Default: `email_request_max_retries`. |
+
+**Attachment fields:**
+
+| Name | Description |
+|------|-------------|
+| `filename` | `String`. The name the recipient sees, such as `invoice.pdf`. Required. |
+| `content` | `String` or `Array<Integer>`. The file's bytes, as a binary String such as `File.binread(path)` returns, or as a list of byte values. Any other String is read as the file encoded as Base64, on one line or wrapped at 60, 64 or 76 characters. A `path` or URL is refused. Required. |
+| `content_type` | `String`. The MIME type. Default: the type that follows from `filename`. |
+| `content_id` | `String`. Shows the file inline where `html` has `<img src="cid:...">` with this ID. Default: `nil`. |
+
+**Tracking fields:**
+
+`true` turns on opens, clicks and engagement events, even for a sensitive email. `false` turns them all off: the email has no open pixel and no rewritten links, and PostHog captures no engagement events for it. A Hash sets each kind:
+
+| Name | Description |
+|------|-------------|
+| `opens` | `Boolean`. Count opens with an open pixel. Default: `true`. |
+| `clicks` | `Boolean`. Rewrite links to count clicks. Needs open tracking. Turn it on for a sensitive email only when its links are safe to rewrite. Default: `true` unless the email is sensitive. |
+| `engagement` | `Boolean`. Capture engagement events. A project whose admin turned engagement capture off captures nothing. Default: `true`. |
+
+**Returns:**
+
+| Type | Description |
+|------|-------------|
+| `PostHog::Emails::SendResult` | The queued email. A result means PostHog queued the email, not that it was delivered. |
+
+**Raises:**
+
+| Type | Description |
+|------|-------------|
+| `PostHog::EmailError` | PostHog did not queue the email, or the client could not tell whether it did. See the SDK codes under `PostHog::EmailError`. |
+| `ArgumentError` | An argument has the wrong type or format, or the call mixes the two forms. Raised before any request. |
+
+**Examples:**
+
+```ruby
+result = posthog.emails.send(
+  to: 'user@example.com',
+  template_key: 'password-reset',
+  subject: 'Reset your password',
+  html: rendered_html,
+  distinct_id: 'user_123',
+  idempotency_key: "password-reset:#{reset_request_id}"
+)
+result.id # => "01a18356-c56c-0001-e494-7666bc915188"
+```
+
+#### `PostHog::Emails#get`
+
+```ruby
+get(message_id) -> PostHog::Emails::Status
+```
+
+Reads the latest status of an email that `send` queued, for 30 days after the send. It uses the client's `email_request_max_retries`.
+
+**Parameters:**
+
+| Name | Description |
+|------|-------------|
+| `message_id` | `String`. The `id` of the `SendResult` that `send` returned. Must be a UUID. Added in 3.30.0. Required. |
+
+**Returns:**
+
+| Type | Description |
+|------|-------------|
+| `PostHog::Emails::Status` | The email's latest status. |
+
+**Raises:**
+
+| Type | Description |
+|------|-------------|
+| `PostHog::EmailError` | PostHog did not answer with a status. `code` is `not_found` for an unknown ID, an email older than 30 days, or for a few seconds after the send. |
+| `ArgumentError` | `message_id` is not a message ID. |
+
+**Examples:**
+
+```ruby
+status = posthog.emails.get(result.id)
+puts status.reason if status.status == 'bounced'
+```
+
+### `PostHog::Emails::SendResult`
+
+A `Struct` that `send` returns.
+
+**Attributes:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `id` | `String` | The queued email's message ID. Pass it to `get`. |
+| `replayed` | `Boolean` | `true` when PostHog had already accepted this idempotency key and returned the first send's result. |
+| `warnings` | `Array<PostHog::Emails::Warning>` | Warnings PostHog returned with the queued email. Empty when there are none. |
+
+### `PostHog::Emails::Warning`
+
+A `Struct` in `SendResult#warnings`.
+
+**Attributes:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `code` | `String` | The warning's code. `warning` when PostHog sent none. |
+| `message` | `String` | What PostHog warned about. Empty when PostHog sent none. |
+| `fix` | `String` or `nil` | How to fix it, when PostHog said. |
+
+### `PostHog::Emails::Status`
+
+A `Struct` that `get` returns.
+
+**Attributes:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `id` | `String` | The email's message ID. |
+| `status` | `String` | `queued`, `sent`, `failed`, `delivered`, `bounced` or `complained`. New values can appear, so handle a status you do not know. |
+| `created_at` | `Time` | When PostHog queued the email. |
+| `status_at` | `Time` | When the email reached its status. |
+| `reason` | `String` or `nil` | Why a failed email was not sent, such as `recipient_suppressed`, or the bounce type of a bounced email: `hard`, `soft` or `unknown`. |
+
+See [status and troubleshooting](/docs/workflows/transactional/status) for what each status and reason means.
+
+### `PostHog::EmailError`
+
+```ruby
+class PostHog::EmailError < StandardError
+```
+
+PostHog did not queue the email or return a status, or the client could not tell whether it did. `send` and `get` raise it. They never return an error. Branch on `code`, never on the message. The message never contains the secret key or the request body.
+
+**Attributes:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| `message` | `String` | What went wrong. |
+| `code` | `String` | PostHog's error code, such as `quota_limited`, or an SDK code from the table below. `api_error` when PostHog answered without a code. |
+| `name` | `String` | A coarse category: `validation_error`, `invalid_permission`, `not_found`, `concurrent_idempotent_requests`, `invalid_idempotent_request`, `monthly_quota_exceeded`, `rate_limit_exceeded`, `service_unavailable`, `missing_api_key` or `application_error`. |
+| `status_code` | `Integer` or `nil` | The HTTP status, when PostHog answered. For `attachment_upload_failed`, the file storage's status. |
+| `why` | `String` or `nil` | Why PostHog refused the request, when it said. |
+| `fix` | `String` or `nil` | How to fix the request, when PostHog said. |
+| `docs_url` | `String` or `nil` | A link to the docs for this error, when PostHog gave one. |
+| `field` | `String` or `nil` | The request field the error is about, such as `attachments__0`, when there is one. |
+| `retry_after` | `Float` or `nil` | Seconds PostHog asked the client to wait before it tries again. |
+
+**SDK codes:**
+
+The client raises these codes itself. For the codes PostHog returns, and which of them to retry, see [what to retry](/docs/workflows/transactional/retries-and-errors#what-to-retry).
+
+| Code | Description |
+|------|-------------|
+| `missing_app_host` | `host` is not PostHog Cloud and `app_host` is not set. No request was made. |
+| `missing_secret_key` | The client has no `secret_key`. No request was made. |
+| `client_disabled` | The client has no `api_key`. No request was made. |
+| `client_closed` | The client was shut down. No request was made. |
+| `network_error` | The request failed or timed out, or the reply broke off. PostHog can still have queued the email. The client retries it. |
+| `invalid_attachment` | The client can't send an attachment, for example it has no `filename`, its `content` is empty or not Base64, or it has an unknown key. `field` names the file, such as `attachments__0__content`. No request was made. Added in 3.34.0. |
+| `too_many_attachments` | More than 10 attachments. No request was made. Added in 3.34.0. |
+| `message_too_large` | The attachments, subject and bodies are more than 40 MB after Base64 encoding. No request was made. Added in 3.34.0. |
+| `attachment_upload_failed` | File storage refused an upload. No email was sent. Added in 3.34.0. |
+| `not_found` | With `field` `attachments`: PostHog has no attachment upload route for this project. No email was sent. |
+| `api_error` | PostHog answered without a message ID, a status or the file uploads, or gave an upload URL without `https` when `app_host` uses `https`. |
+
+**Examples:**
+
+```ruby
+begin
+  posthog.emails.send(to: 'user@example.com', template_key: 'welcome', subject: 'Welcome', html: html)
+rescue PostHog::EmailError => e
+  raise unless e.code == 'recipient_suppressed'
+end
+```
 
 ## Debug mode
 

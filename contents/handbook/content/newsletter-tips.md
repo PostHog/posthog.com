@@ -6,7 +6,7 @@ showTitle: true
 
 PostHog has unusually high editorial standards (especially for a B2B SaaS company). When I first started writing here, I struggled quite a bit. The feedback was good, but it was a lot, and for a while I couldn't tell if I was actually getting better or just spinning my wheels.
 
-This handbook page is all the stuff I would tell myself from back then if I could. I wrote it for any future writers who join our editorial team. (It might also be useful for anyone trying to understand our unique developer content marketing and style more deeply.) It won't make the learning curve disappear, but hopefully makes it easier! 
+This handbook page is all the stuff I would tell myself from back then if I could. I wrote it for any future writers who join our <SmallTeam slug="editorial">editorial team</SmallTeam>. (It might also be useful for anyone trying to understand our unique developer content marketing and style more deeply.) It won't make the learning curve disappear, but hopefully makes it easier! 
 
 ## Before you write anything
 
@@ -156,6 +156,6 @@ Writer's block is real and it will happen. It usually isn't actually about the w
 
 ---
 
-Things click eventually, but might just take longer than you'd expect. As always, don't hesitate to ask for help and feedback from the rest of the editorial team along the way. We want you to succeed!
+Things click eventually, but might just take longer than you'd expect. As always, don't hesitate to ask for help and feedback from the rest of the <SmallTeam slug="editorial">editorial team</SmallTeam> along the way. We want you to succeed!
 
 – <TeamMember name="Jina Yoon" />

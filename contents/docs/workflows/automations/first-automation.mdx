@@ -4,18 +4,72 @@ sidebar: Docs
 showTitle: true
 ---
 
+import Tab from "components/Tab"
 import { CopyPrompt } from "../_snippets/switch-prompt"
 
-You build an onboarding automation that welcomes new signups, waits for their first upload, and nudges the people who don't upload.
-
-<CopyPrompt prompt="Build an onboarding automation that welcomes new signups, waits 2 days for them to use our product, and nudges anyone who doesn't." skill="building-workflows" />
+In this tutorial, you build an onboarding automation that welcomes new signups, waits for their first upload, and nudges the people who don't upload. You learn how triggers, conversion goals, and **Wait until** steps work together, and how to test an automation without emailing anyone.
 
 ## Before you start
 
 - **Set up your domain**, or use the [test sender](/docs/workflows/email/test-sender) for now. See [set up your domain](/docs/workflows/domain).
 - **Capture events** for what people do, such as `signed_up` and `uploaded_file`, and identify people with their email. See [installation](/docs/workflows/installation/quick-start#capture-events-from-your-app).
 
-## 1. Create the automation
+## Build the automation
+
+Pick how you want to learn. Both paths build the same automation.
+
+<Tab.Group tabs={['With your agent', 'By hand']}>
+<Tab.List>
+<Tab>With your agent</Tab>
+<Tab>By hand</Tab>
+</Tab.List>
+<Tab.Panels>
+<Tab.Panel>
+
+<h3 id="connect-your-agent">Connect your agent</h3>
+
+Run `npx @posthog/wizard mcp add` to connect the [PostHog MCP](/docs/workflows/mcp) to Claude Code, Cursor, Codex, or another agent. Then copy this prompt into your agent:
+
+<CopyPrompt label="Guided tutorial prompt" skill="building-workflows" prompt="Walk me step by step through building a draft onboarding automation in PostHog: trigger on signed_up (once ever), set conversion goal uploaded_file with exit on goal, send a welcome email, wait up to 2 days for uploaded_file, and nudge anyone who didn't upload. Before creating each part, explain why it matters and pause after saving the draft so we can mock-test the welcome email step and review the Wait until branch and goal exit together. Leave the automation as a draft, and do not enable it until I review." />
+
+The agent explains each part before it builds it, and saves its work as a draft. Check what you see at each checkpoint before you tell it to continue.
+
+<h3 id="checkpoint-1-the-trigger-and-the-goal">Checkpoint 1: The trigger and the goal</h3>
+
+**What the agent builds:** a trigger on `signed_up`, with a frequency of one time ever, so each person goes through the automation only once. A conversion goal on `uploaded_file`, with **Exit when conversion goal is met**.
+
+**Why it matters:** with exit on goal, a person who uploads a file leaves the automation at once. Nobody gets a nudge for something they already did.
+
+**What you should see:** the agent names the trigger event, the frequency, the goal event, and the exit condition, and asks you to confirm them.
+
+<h3 id="checkpoint-2-the-welcome-email-and-the-wait">Checkpoint 2: The welcome email and the wait</h3>
+
+**What the agent builds:** a welcome email after the trigger, then a **Wait until** step for `uploaded_file`, with a max time of 2 days. The step has two paths:
+
+- **Event received** – the person uploaded a file. This path goes to the exit.
+- **No match within 2d** – the person didn't upload. This path sends the nudge email.
+
+**What you should see:** the agent saves the automation as a draft, and gives you a link to it. It pauses before it tests anything.
+
+<h3 id="checkpoint-3-a-mocked-step-test">Checkpoint 3: A mocked step test</h3>
+
+**What the agent does:** it runs a mocked test on one step at a time with a sample person, with real HTTP requests turned off. A single-step test verifies the welcome email (rendering, subject, and recipient) without sending anything. It does not simulate a later `uploaded_file` event or advance the two-day wait.
+
+**What you should see:**
+
+- The welcome email step succeeds for the test person, with no real email sent.
+- You confirm the **Wait until** edges (**Event received** to exit, **No match within 2d** to the nudge email) and the `uploaded_file` exit-on-goal setting on the draft canvas.
+
+<h3 id="checkpoint-4-review-and-publish">Checkpoint 4: Review and publish</h3>
+
+Open the draft in [**Workflows**](https://app.posthog.com/workflows). Check the trigger, the goal, both emails, and both paths on the canvas. Read each email in the editor.
+
+**What you should see:** the automation is still a draft. When it looks right, click **Enable**. Your agent never turns it on for you.
+
+</Tab.Panel>
+<Tab.Panel>
+
+<h3 id="1-create-the-automation">1. Create the automation</h3>
 
 Go to [**Workflows**](https://app.posthog.com/workflows), and click **New workflow**. Click **Blank workflow**. It starts with a trigger and an exit.
 
@@ -26,7 +80,7 @@ Go to [**Workflows**](https://app.posthog.com/workflows), and click **New workfl
   classes="rounded"
 />
 
-## 2. Pick the trigger
+<h3 id="2-pick-the-trigger">2. Pick the trigger</h3>
 
 Click the **Trigger** step. Click **Add trigger event**, then change the event to `signed_up`.
 
@@ -39,7 +93,7 @@ Under **Frequency**, pick **One time per period**, then change the period to **e
   classes="rounded"
 />
 
-## 3. Set the goal
+<h3 id="3-set-the-goal">3. Set the goal</h3>
 
 Scroll down to **Conversion goal**. Under **Detect conversion from events**, click **Add event**, and change the event to `uploaded_file`.
 
@@ -52,7 +106,7 @@ Under **Exit condition**, pick **Exit when conversion goal is met**. People leav
   classes="rounded"
 />
 
-## 4. Add the welcome email
+<h3 id="4-add-the-welcome-email">4. Add the welcome email</h3>
 
 Click **+** below the trigger. In the step list, click **Email**.
 
@@ -63,7 +117,7 @@ Click **+** below the trigger. In the step list, click **Email**.
   classes="rounded"
 />
 
-## 5. Write the welcome email
+<h3 id="5-write-the-welcome-email">5. Write the welcome email</h3>
 
 In the email step, pick a sender in **From**, and type a **Subject**. Click **Start blank** to open the [email editor](/docs/workflows/email-editor).
 
@@ -76,7 +130,7 @@ Write the email. Type `/` to add a block, such as a **Button**. Click **Done**.
   classes="rounded"
 />
 
-## 6. Wait for the first upload
+<h3 id="6-wait-for-the-first-upload">6. Wait for the first upload</h3>
 
 Click **+** below the welcome email, and click **Wait until**. Under **Events to wait for**, click **Add event**, and change the event to `uploaded_file`. Set **Max time to wait** to 2 **Day(s)**.
 
@@ -89,11 +143,11 @@ The step now has two paths: **Event received** for people who upload, and **No m
   classes="rounded"
 />
 
-## 7. Save the automation
+<h3 id="7-save-the-automation">7. Save the automation</h3>
 
 Click **Create as draft**. PostHog saves the automation, but it doesn't send anything yet. From now on, it saves your changes as you go.
 
-## 8. Nudge the people who didn't upload
+<h3 id="8-nudge-the-people-who-didnt-upload">8. Nudge the people who didn't upload</h3>
 
 Click **+** on the **No match within 2d** path, and click **Email**. Type a subject, click **Start blank**, write a short tip about how to upload a file, and click **Done**.
 
@@ -106,7 +160,7 @@ Leave the **Event received** path empty, so it goes to the exit.
   classes="rounded"
 />
 
-## 9. Test it
+<h3 id="9-test-it">9. Test it</h3>
 
 Click the welcome email step, and open the **Test** tab. Pick a person, and leave **Make real HTTP requests** off. Click **Run test**. PostHog shows what the step does, and sends nothing.
 
@@ -117,7 +171,7 @@ Click the welcome email step, and open the **Test** tab. Pick a person, and leav
   classes="rounded"
 />
 
-## 10. Turn it on
+<h3 id="10-turn-it-on">10. Turn it on</h3>
 
 Click **Enable**. The automation is now live, and everyone who signs up goes through it.
 
@@ -128,9 +182,23 @@ Click **Enable**. The automation is now live, and everyone who signs up goes thr
   classes="rounded"
 />
 
-## Next
+</Tab.Panel>
+</Tab.Panels>
+</Tab.Group>
 
-- [Triggers](/docs/workflows/automations/triggers)
-- [Steps](/docs/workflows/automations/steps)
-- [Test and debug an automation](/docs/workflows/automations/debug)
-- [Edit a live automation](/docs/workflows/automations/editing-live)
+## What you learned
+
+- A trigger with a frequency of one time ever starts the automation once for each person.
+- A conversion goal with exit on goal stops messages to people who already did the thing you want.
+- A **Wait until** step splits people into two paths: those who act within the max time, and those who don't.
+- A test with real HTTP requests turned off shows what each step does, and sends nothing.
+
+<span id="next" />
+
+## Next steps
+
+- [Product data and messaging](/docs/workflows/concepts/product-data-and-messaging) – why events make your messages better.
+- [Triggers](/docs/workflows/automations/triggers) – every way to start an automation.
+- [Steps](/docs/workflows/automations/steps) – every step you can add.
+- [Test and debug an automation](/docs/workflows/automations/debug) – find out why a person took a path.
+- [Edit a live automation](/docs/workflows/automations/editing-live) – change an automation after you enable it.

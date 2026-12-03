@@ -7,7 +7,7 @@ hideAnchor: true
 
 ## Technical Support Engineer hiring at PostHog
 
-Our [Support team](/teams/support) helps customers across all of PostHog's products. We work in the app and in shared Slack channels with our larger customers. Most of our customers are engineers, so the person who helps them must be technical too.
+Our <SmallTeam slug="support">Support team</SmallTeam> helps customers across all of PostHog's products. We work in the app and in shared Slack channels with our larger customers. Most of our customers are engineers, so the person who helps them must be technical too.
 
 A Technical Support Engineer (TSE) owns their tickets from start to finish. A TSE also ships fixes to the PostHog code and docs, becomes the support expert for a product area, and helps improve our support tooling and workflows. Please check our [careers page](/careers) for our open roles, and read more about [how the Support team works](/handbook/support/support-team).
 
@@ -36,7 +36,7 @@ We also think every support ticket means something failed somewhere. The app was
 
 #### Culture interview
 
-This is our usual first-round interview with a member of the Talent team.
+This is our usual first-round interview with a member of the <SmallTeam slug="talent">Talent team</SmallTeam>.
 
 #### Technical interview
 
