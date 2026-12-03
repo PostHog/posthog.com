@@ -1,0 +1,216 @@
+---
+title: Support tickets
+sidebar: Docs
+showTitle: true
+---
+
+import { CopyPrompt } from "../_snippets/switch-prompt"
+
+These recipes automate a support inbox in [PostHog Support](/docs/support): triage, ticket status, SLA deadlines, alerts for the account team, out-of-office cover, and CSAT surveys. Each recipe starts from a template, so you change a working automation instead of building one from nothing.
+
+PostHog's own support team runs on these automations. To read why they built them in Workflows and how they work day to day, see [how we run support through PostHog Workflows](/blog/support-workflows).
+
+## Before you start
+
+- **Support with at least one channel**, such as email, the widget, or Slack. See [start here](/docs/support/start-here).
+- **The ticket events and steps.** Tickets emit events, such as `$conversation_ticket_created`, that start automations. The **Get ticket**, **Update ticket**, and **Send message** steps read and change tickets. See [automate ticket handling](/docs/support/workflows) for each event and its properties.
+- **Slack connected**, for the recipes that post to Slack. See [Slack, SMS, and webhooks](/docs/workflows/automations/slack-sms-webhooks).
+- **[Customer Analytics](/docs/customer-analytics)**, for the recipe that tells the account team.
+
+To see every support template, open [**Workflows** > **Templates**, filtered to support](https://app.posthog.com/workflows/templates?tagFilter=support).
+
+## Which recipe to use
+
+| Recipe | Starts when | Templates |
+| --- | --- | --- |
+| [Triage new tickets with AI](#triage-new-tickets-with-ai) | A ticket is created | 1 |
+| [Keep tickets moving](#keep-tickets-moving) | A ticket is created, a message is sent, or the status changes | 4 |
+| [Set SLA deadlines](#set-sla-deadlines) | A ticket is created, a message is sent, or the status changes | 5 |
+| [Warn before a breach, and escalate](#warn-before-a-breach-and-escalate) | Any ticket activity | 2 |
+| [Tell the account team](#tell-the-account-team) | A ticket is created | 2 |
+| [Reassign while someone is out of office](#reassign-while-someone-is-out-of-office) | A customer replies | 1 |
+| [Send CSAT surveys](#send-csat-surveys) | A ticket is resolved, or a survey is completed | 2 |
+
+Start with triage and SLA deadlines. The other recipes build on the tags and deadlines that those two set.
+
+## Triage new tickets with AI
+
+A customer shouldn't have to pick a product area when they open a ticket, and you shouldn't have to keep a branch for each team. Instead, an AI task reads each new ticket, picks a category and a priority, and investigates.
+
+Template: [**Ticket: AI triage and investigation**](https://app.posthog.com/workflows/new/workflow?templateId=01a12fb6-3cfe-0000-5d45-25a5b3a944e0)
+
+How it works:
+
+1. A ticket is created.
+2. A read-only [AI task](/docs/workflows/automations/ai-steps#ai-tasks) reads the ticket, and looks up the customer's recent activity, errors, and session recordings. It starts its answer with one line in a fixed format: `TRIAGE: <category> | <priority>`.
+3. A conditional branch checks the line. The category must match `category_<name>`, and the priority must be `low`, `medium`, or `high`.
+4. If the line is valid, **Update ticket** adds the category tag and sets the priority. **Send message** saves the AI task's findings and a suggested reply as a private note. Then the automation posts to Slack.
+5. If the AI task failed, or its line is not valid, the ticket gets the `needs_triage` tag, and the automation posts to Slack, so a person triages it.
+
+The AI task never replies to the customer. Your team reads the private note and decides what to send.
+
+![The triage automation of PostHog's support team](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/image_5_85d7b81326.png)
+
+What to change:
+
+- **The categories.** Change the list in the AI task's instructions to the areas of your product. Keep the `category_` prefix, or change the check in the branch to match.
+- **What the AI task can read.** Add your docs or other tools as **Connectors**, so the AI task can find known issues and docs pages.
+- **The Slack channel** in both Slack steps.
+
+How PostHog's support team extends it:
+
+- **Checks before the AI task.** Spam and prompt-injection checks run first. Spam is resolved, and anything suspicious goes to a person, so the AI task never runs on it.
+- **A team tag, not a branch per team.** The AI task picks a team tag and an expert tag from the live pages that list the teams and their experts. The automation checks that each tag has the expected shape, and only then applies it. A [custom destination](/docs/data-pipelines/destinations/customizing-destinations) builds the Slack channel name from the team tag, so a new or renamed team needs no change to the automation.
+- **A second AI task for the investigation.** The first task only classifies. The automation then captures a custom event, and a second automation runs the investigation. Each task stays small, and you can change one without the other.
+
+<CopyPrompt prompt="Create a draft automation from the Ticket: AI triage and investigation template. Change the categories to the areas of our product, post to our support Slack channel, and explain each step before you save the draft. Do not enable it." skill="building-workflows" />
+
+## Keep tickets moving
+
+These four automations do what most helpdesks do out of the box. As automations, you can change each one to fit your process.
+
+| Template | What it does |
+| --- | --- |
+| [**Ticket: acknowledge new tickets**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-6b1e-2f4e8a6d71c3) | Replies on each new email or widget ticket to confirm that you have it. The reply goes out through the ticket's own channel, so the customer can reply straight back. Slack tickets are skipped. |
+| [**Support reply notification**](https://app.posthog.com/workflows/new/workflow?templateId=a638999a-bf53-4fde-af36-c85ad9827076) | Emails the customer when your team replies, so a widget customer doesn't have to check in the app. |
+| [**Ticket: reopen when the customer replies**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-1f8d-9b3a5c7e2d14) | Sets a pending, on hold, or resolved ticket back to open when the customer replies, so it shows in your queue again. |
+| [**Ticket: nudge, then auto-resolve pending tickets**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-a4c2-6e1d0f8b3a57) | After 5 days in pending with no reply, checks in with the customer on the ticket. After 2 more days with no reply, resolves the ticket, and a day later emails a CSAT survey. |
+
+What to change:
+
+- **The wording** of the acknowledgement and the nudge.
+- **The waits** in the auto-resolve automation.
+- **The survey link.** The auto-resolve automation sends a CSAT survey. Paste your survey link into its `csat_survey_url` variable, or delete the survey steps. See [send CSAT surveys](#send-csat-surveys).
+
+## Set SLA deadlines
+
+Most helpdesks decide behind the scenes when an SLA clock starts, pauses, and stops. In Workflows, each of these is a step that you can see and change. The SLA templates work as a set:
+
+| Template | Sets the deadline when | Deadline |
+| --- | --- | --- |
+| [**Ticket SLA: set first response time**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-5b93-e08a4c1f7d26) | A ticket is created | By the customer's plan. Also tags the ticket with its tier, such as `tier_enterprise`, which the other SLA templates read. |
+| [**Ticket SLA: set next response time when the customer replies**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-c7a0-1d5e93b8f4e2) | The customer replies | By plan. If the ticket already has a sooner deadline, or one that has passed, that one stays, so more messages never push a deadline back. |
+| [**Ticket SLA: set follow-up time after the team replies**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-9f14-b6c03e7a2d58) | Your team replies and leaves the ticket open | By tier, so open tickets don't go quiet. Replaces the first response deadline. |
+| [**Ticket SLA: pause while pending, on hold or resolved**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-4a8c-d27f15e6b093) | The ticket is set to pending, on hold, or resolved | Clears the deadline, so the clock doesn't run while you wait on the customer. |
+| [**Ticket SLA: set next response time when a ticket is reopened**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-2e6f-8a4d1c9b5f73) | Someone on your team reopens a ticket | By tier. Without it, a ticket that was reopened by hand has no deadline. |
+
+Use the first response template with at least the follow-up and pause templates. Otherwise the first deadline stays on the ticket after your team replies.
+
+What to change:
+
+- **The plan property.** The templates branch on an example `plan` person property, with `enterprise` and `pro` branches and a default for every other ticket. Change the branches to the property and the values that you use.
+- **The deadlines** in each **Update ticket** step.
+- **The working hours.** Each **Update ticket** step that sets a deadline has **Working hours**, which default to Monday to Friday, 9:00 to 17:00 UTC. A deadline only counts down during these hours.
+
+How PostHog's support team extends it:
+
+- **Important customers first.** Before the plan check, the first response automation reads the customer's account in [Customer Analytics](/docs/customer-analytics). Accounts that sales or customer success marked as high priority or a churn risk get the shortest deadline and an alert. The [**Ticket routing: prioritize important customers**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-f15b-82c6d9a3e047) template does a simpler version: it sets high priority, assigns the ticket to a lead, and posts to Slack.
+- **Fallbacks.** A ticket from a shared Slack or Microsoft Teams channel with no plan counts as Enterprise. When no deadline can be set, the automation posts to an alerts channel, instead of failing without a trace.
+
+<CopyPrompt prompt="Set up SLA deadlines for our support tickets from the Ticket SLA templates: first response, next response, follow-up, pause, and reopened. Ask me which person property holds the customer's plan, the deadline for each plan, and our working hours. Save each automation as a draft, and do not enable them." skill="building-workflows" />
+
+## Warn before a breach, and escalate
+
+Once tickets have deadlines, tell your team before a deadline passes.
+
+| Template | What it does |
+| --- | --- |
+| [**Ticket SLA: warn before a breach**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-e3b7-5f9a28c4d1e6) | Posts to Slack 1 hour before the deadline if the ticket is still open. |
+| [**Ticket SLA: escalate overdue tickets**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-7c25-a91e4b6f8d30) | A day after the deadline, if the ticket is still open, reassigns it to a lead or a team and posts to Slack. If the reassignment fails, Slack is told instead. |
+
+How the warning works:
+
+1. It starts on any activity that can change a deadline: a new ticket, a message from either side, or a status change.
+2. It waits 15 minutes, so the SLA automations set the deadline first.
+3. **Get ticket** reads the deadline. If the ticket is open and the deadline is more than 1 hour away, it waits until 1 hour before the deadline.
+4. It reads the ticket again. It only posts if the deadline is the same, the ticket is still open, and the ticket has no `sla_warned_<deadline>` tag.
+5. It posts to Slack, and adds the `sla_warned_<deadline>` tag, so each deadline gets one warning.
+
+The second read in step 4 matters: a lot can change while an automation waits. Read the ticket again after each wait, before you act on it.
+
+![A breach warning in Slack](https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2026_10_26_at_18_14_06_2x_1710873755.png)
+
+PostHog's support team warns 2 hours and again 30 minutes before each deadline. Instead of a Slack step, the automation captures a custom event. A custom destination picks the team's Slack channel from the assignee's role, so one automation serves every team.
+
+## Tell the account team
+
+Let the people who own a customer account know when their customer needs help.
+
+| Template | What it does |
+| --- | --- |
+| [**Ticket routing: notify the account owner**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-0d3a-6f84e1b7c259) | Looks up the customer's account in [Customer Analytics](/docs/customer-analytics). If the account has a CSM, tags the ticket `CSM_<name>` and posts to Slack. |
+| [**Ticket routing: notify the assignee when the customer replies**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-6a92-c4e07b1f5d38) | Emails the person a ticket is assigned to when the customer replies, so a reply doesn't wait until someone checks the inbox. |
+
+With the tag, each CSM filters the inbox by their own tag and sees every ticket from the customers they own. PostHog's support team also adds an `AE_<name>` tag for the account executive.
+
+![The account team alert in Slack](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/Clean_Shot_2026_10_26_at_18_16_10_2x_4757151426.png)
+
+## Reassign while someone is out of office
+
+When a customer replies on a ticket whose assignee is away, reassign it, so the reply doesn't wait for them.
+
+Template: [**Ticket routing: reassign while an agent is out of office**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-b8e6-3c0f72d94a15)
+
+How it works:
+
+1. A customer replies.
+2. **Get ticket** reads the assignee.
+3. A conditional branch has one condition for each person, with their email and the dates they're away:
+
+    ```sql
+    variables.ticket.assignee.user.email = 'alex@example.com'
+      and now() >= toDateTime('2026-12-22 00:00:00', 'UTC')
+      and now() < toDateTime('2027-01-02 00:00:00', 'UTC')
+    ```
+
+4. If the reply lands in that window, **Update ticket** reassigns the ticket, such as to your support role, and **Send message** adds a private note. If the reassignment fails, the automation posts to Slack.
+
+Because each condition has an end date, nobody has to switch it off when they're back. Each person adds their own dates before they leave.
+
+<CopyPrompt prompt="Add my time off to our out-of-office support automation: I'm away from [first day] to [day I'm back]. Reassign my tickets to our support role while I'm away, and save the change as a draft." skill="building-workflows" />
+
+## Send CSAT surveys
+
+Ask customers how you did after you resolve their ticket, and bring the answers back to the ticket.
+
+| Template | What it does |
+| --- | --- |
+| [**Ticket CSAT: send survey after resolve**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-3d7e-c2b9f05a1e68) | A day after a ticket is resolved, checks that it's still resolved, then emails the customer a one-click survey. |
+| [**Ticket CSAT: post responses to Slack and the ticket**](https://app.posthog.com/workflows/new/workflow?templateId=01a1352a-0c41-0000-8e51-47f2d6b09c3a) | When a customer completes the survey, saves their answers as a private note on the ticket, and posts to Slack when they leave a comment or a low score. |
+
+To set them up:
+
+1. Create a hosted survey in [Surveys](/docs/surveys). The response template expects the rating as the first question and the comment as the second.
+2. Paste the survey's link into the `csat_survey_url` variable of the send template.
+3. Enable the response template, then the send template.
+
+PostHog's support team sends a row of faces in the email. Each face links to the survey with that score already filled in, so the customer only clicks once.
+
+![A CSAT response in Slack](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/Clean_Shot_2026_10_26_at_18_18_26_2x_6510ccae29.png)
+
+## More ideas
+
+Each person on PostHog's support team builds their own automations, too:
+
+- **Personal SLA warnings.** A Slack warning 15 minutes before the deadline of each ticket assigned to you.
+- **Incident tags.** When an incident is declared, an AI task finds open tickets about it and tags them, so the whole incident is in one view.
+- **Follow a ticket.** Whoever escalates a ticket to an engineering team gets a follow tag, and an email on each reply or private note.
+- **Session context.** The [**Support tickets with session context**](https://app.posthog.com/workflows/new/workflow?templateId=f041bc74-fedd-4438-8455-ac97031b98a7) template has [Replay Vision](/docs/workflows/automations/ai-steps#replay-vision) summarize the customer's session and post it to Slack.
+
+## Tips
+
+- **Let your agent build it.** Describe the automation to your agent through the [PostHog MCP](/docs/workflows/mcp), and have it save a draft that you review in the editor. Ask it to explain a complex automation step by step, too. Some trigger conditions, such as the status filters in the SLA pause template, don't show in the editor.
+- **Write the description first.** A plain description of what the automation does and why lets your agent or a teammate change it safely later.
+- **Tag each automation**, such as `support` and its area (`sla`, `triage`, or `csat`), so you find it later.
+- **Give every path a fallback.** Data isn't always there when an automation runs. When a step can't do its job, post to an alerts channel instead of failing without a trace.
+- **Watch for automations that depend on each other.** When one automation needs another one's tags or deadline, wait a few minutes before you read the ticket, as the breach warning does. Also check that two automations can't start each other in a loop.
+- **Test big changes in a copy.** Run a copy of the automation next to the live one, compare the results, then switch over. See [edit a live automation](/docs/workflows/automations/editing-live).
+- **Know the AI task limits.** Each automation can create 100 AI tasks in a rolling 24 hours, and each project 500. You can [raise these limits](/docs/workflows/automations/ai-steps#limits). The cost of an AI task shows under the person who created the automation.
+
+## References
+
+- [How we run support through PostHog Workflows](/blog/support-workflows)
+- [Automate ticket handling](/docs/support/workflows): ticket events, statuses, and the ticket steps
+- [AI steps](/docs/workflows/automations/ai-steps)
+- [Templates and suggestions](/docs/workflows/automations/templates)
+- [Test and debug](/docs/workflows/automations/debug)
