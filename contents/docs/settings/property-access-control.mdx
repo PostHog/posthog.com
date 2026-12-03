@@ -54,6 +54,24 @@ You can also review and configure all existing property rules in the project's [
     classes="rounded"
 />
 
+## Feature flag release conditions
+
+A [feature flag's](/docs/feature-flags) release conditions can't use a person or group property that you don't have access to. If you add one, PostHog rejects the change.
+
+If a flag already uses a property that you don't have access to, you can still edit its name or payloads. You can also remove every such property from its release conditions. You can't:
+
+- Make other changes to its targeting
+- Turn the flag on
+- Change its key or bucketing settings
+
+PostHog shows this error: "This flag's release conditions use properties you don't have access to". Ask someone with access to make the change.
+
+If an active flag [depends on this flag](/docs/feature-flags/dependencies) and uses a property you don't have access to, you can't change this flag's targeting, bucketing, evaluation runtime, or evaluation contexts. You also can't turn it on.
+
+For a flag [change request](/docs/settings/approvals), PostHog checks the requester's property access when they submit the request. A later change to their access doesn't apply to it.
+
+A [scheduled flag change](/docs/feature-flags/scheduled-flag-changes) runs with the access of the member who made it. If that member is no longer in the organization, the change can't change targeting that uses person or group properties.
+
 ## Prevent a role from exporting your user base
 
 **Use case**: You want to prevent members of a specific role from querying and exporting email addresses.
