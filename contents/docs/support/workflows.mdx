@@ -158,7 +158,7 @@ Changes one or more fields on a ticket. Only the fields you provide are changed.
 | `priority`           | choice        | No       | `low`, `medium`, `high`, `critical`                                                                                     |
 | `sla_amount`         | string        | No       | Duration until SLA expires. Use `clear` to remove.                                                                      |
 | `sla_unit`           | choice        | No       | `minute`, `hour`, or `day` (default: `hour`)                                                                            |
-| `sla_business_hours` | working hours | No       | Days, time of day, and timezone the SLA clock runs during. Applies only with `sla_amount`.                              |
+| `sla_business_hours` | working hours | No       | Days, time of day, and timezone the SLA clock runs during. Applies only when `sla_amount` is a duration.                |
 | `assignee`           | assignee      | No       | Assign to a user or role. Leave empty to keep the current assignment.                                                   |
 | `tags`               | tags          | No       | Tags to apply to the ticket. Each tag can use variables, e.g. `{event.properties.region}`.                              |
 | `tags_mode`          | choice        | No       | `add` (default) adds to the current tags, `set` replaces all tags, `remove` removes these tags. Needs at least one tag. |
