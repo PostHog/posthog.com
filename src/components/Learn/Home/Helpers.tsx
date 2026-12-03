@@ -18,7 +18,11 @@ type Helper = {
 
 type HelpersResponse = { data?: { month: string; helpers: Helper[] } }
 
-const fetchHelpers = async (url: string): Promise<HelpersResponse> => (await fetch(url)).json()
+const fetchHelpers = async (url: string): Promise<HelpersResponse> => {
+    const response = await fetch(url)
+    if (!response.ok) throw new Error(`Failed to fetch forum helpers: ${response.status}`)
+    return response.json()
+}
 
 function HelperCard({ helper }: { helper: Helper }): JSX.Element {
     const { profile, topTopic, replyCount } = helper
