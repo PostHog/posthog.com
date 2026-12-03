@@ -17,13 +17,15 @@ Here's a conversation that sets a session ID, a trace ID for each turn, and a sp
 
 <div><ConversationFigure /></div>
 
+The examples below use Python, with a tab for each way to send events: the SDK wrappers, OpenTelemetry, and manual capture. In JavaScript, the SDK parameters use camelCase, like `posthogTraceId`.
+
 ## Group each run into a trace
 
 Pass the same trace ID to every wrapped call your app makes while it handles one request. Without it, each LLM call becomes its own trace, and you can't see which steps led to an answer.
 
 <MultiLanguage>
 
-```python
+```python file=SDK
 import uuid
 
 trace_id = str(uuid.uuid4())
@@ -31,22 +33,27 @@ trace_id = str(uuid.uuid4())
 response = client.responses.create(
     model="gpt-5-mini",
     input=[{"role": "user", "content": "Find a stay in Lisbon for four guests"}],
-    posthog_distinct_id=user.id,
     posthog_trace_id=trace_id,
-    posthog_properties={"$ai_session_id": conversation.id},
 )
 ```
 
-```ts
-const traceId = crypto.randomUUID()
+```python file=OpenTelemetry
+with tracer.start_as_current_span("find_stay"):
+    # Calls inside the span share its trace ID, which becomes $ai_trace_id
+    response = client.responses.create(
+        model="gpt-5-mini",
+        input=[{"role": "user", "content": "Find a stay in Lisbon for four guests"}],
+    )
+```
 
-const response = await openai.responses.create({
-    model: "gpt-5-mini",
-    input: [{ role: "user", content: "Find a stay in Lisbon for four guests" }],
-    posthogDistinctId: user.id,
-    posthogTraceId: traceId,
-    posthogProperties: { $ai_session_id: conversation.id },
-})
+```python file=Manual
+posthog.capture_ai(
+    event="$ai_generation",
+    properties={
+        "$ai_trace_id": trace_id,
+        # ...plus the model, input, and output
+    },
+)
 ```
 
 </MultiLanguage>
@@ -59,15 +66,112 @@ The LangChain, LangGraph, OpenAI Agents SDK, and Claude Agent SDK integrations c
 
 Set `$ai_session_id` in `posthog_properties` (Python) or `posthogProperties` (JavaScript), with the same value for every turn of a conversation. Use your own conversation or thread ID.
 
-One-shot workloads, like batch jobs or single generations, have no conversation. Send `$ai_session_id` as `null` for them, so the instrumentation checklist knows it's on purpose. See [Sessions](/docs/ai-observability/sessions).
+<MultiLanguage>
+
+```python file=SDK
+response = client.responses.create(
+    model="gpt-5-mini",
+    input=[{"role": "user", "content": message}],
+    posthog_properties={"$ai_session_id": conversation.id},  # The same for every turn
+)
+```
+
+```python file=OpenTelemetry
+with posthog.new_context():
+    posthog.tag("$ai_session_id", conversation.id)  # The PostHogSpanProcessor adds it to each span
+    response = client.responses.create(
+        model="gpt-5-mini",
+        input=[{"role": "user", "content": message}],
+    )
+```
+
+```python file=Manual
+posthog.capture_ai(
+    event="$ai_generation",
+    properties={
+        "$ai_session_id": conversation.id,  # The same for every turn
+        # ...plus the model, input, and output
+    },
+)
+```
+
+</MultiLanguage>
+
+One-shot workloads, like batch jobs or single generations, have no conversation. Send `$ai_session_id` as `null` (`None` in Python) for them, so the instrumentation checklist knows it's on purpose. See [Sessions](/docs/ai-observability/sessions).
 
 ## Identify the user
 
 Set `posthog_distinct_id` (Python) or `posthogDistinctId` (JavaScript) to the same user ID you use everywhere else in PostHog. Never use the trace ID. With a real user ID, you see cost per user, and each trace links to that person's sessions and product usage.
 
+<MultiLanguage>
+
+```python file=SDK
+response = client.responses.create(
+    model="gpt-5-mini",
+    input=[{"role": "user", "content": message}],
+    posthog_distinct_id=user.id,  # Your user ID, not the trace ID
+)
+```
+
+```python file=OpenTelemetry
+with posthog.new_context():
+    posthog.identify_context(user.id)  # The PostHogSpanProcessor adds it to each span
+    response = client.responses.create(
+        model="gpt-5-mini",
+        input=[{"role": "user", "content": message}],
+    )
+```
+
+```python file=Manual
+posthog.capture_ai(
+    event="$ai_generation",
+    distinct_id=user.id,  # Your user ID, not the trace ID
+    properties={
+        # ...the model, input, and output
+    },
+)
+```
+
+</MultiLanguage>
+
 ## Capture tool calls
 
-The SDK wrappers capture the tools you offer the model (`$ai_tools`) and the tool calls in its response automatically. With [manual capture](/docs/ai-observability/installation/manual-capture), send both yourself, with the tool calls in `$ai_output_choices`.
+The SDK wrappers capture the tools you offer the model (`$ai_tools`) and the tool calls in its response automatically.
+
+<MultiLanguage>
+
+```python file=SDK
+response = client.responses.create(
+    model="gpt-5-mini",
+    input=[{"role": "user", "content": "Find a stay in Lisbon for four guests"}],
+    tools=tools,  # Captured as $ai_tools, with any tool calls in the response
+)
+```
+
+```python file=OpenTelemetry
+# PostHog maps gen_ai.tool.definitions to $ai_tools,
+# and reads the tool calls from gen_ai.output.messages
+response = client.responses.create(
+    model="gpt-5-mini",
+    input=[{"role": "user", "content": "Find a stay in Lisbon for four guests"}],
+    tools=tools,
+)
+```
+
+```python file=Manual
+posthog.capture_ai(
+    event="$ai_generation",
+    properties={
+        "$ai_tools": tools,
+        "$ai_output_choices": output,  # The model's response, with its tool calls
+        # ...plus the model and input
+    },
+)
+```
+
+</MultiLanguage>
+
+With [manual capture](/docs/ai-observability/installation/manual-capture), send both yourself.
 
 ## Check your instrumentation
 
