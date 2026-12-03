@@ -4,7 +4,7 @@ sidebar: Docs
 showTitle: true
 ---
 
-import HogInstall from "./error-tracking/_snippets/cli/hog-install.mdx"
+import HogInstall from "./error-tracking/_snippets/cli/hog-install.mdx";
 
 `hog` is the PostHog CLI. Use it to work with PostHog from your terminal, your coding agents, local scripts, and CI/CD pipelines.
 
@@ -86,12 +86,12 @@ Because you approve in a browser, you can log in from anywhere hog runs:
 
 To ask for read access only, add `--read-only`. You can add write scopes later with `hog auth add`.
 
-| Command | Description |
-| --- | --- |
-| `hog auth status` | Shows whether hog is logged in, which login it uses, and why |
-| `hog auth add <scope...>` | Adds scopes to your login, such as `hog auth add insight:write` |
-| `hog auth logout` | Removes the login that commands in this folder use. `--all` removes every login |
-| `hog auth migrate` | Moves the login that posthog-cli saved into hog, so you don't have to log in again |
+| Command                   | Description                                                                        |
+| ------------------------- | ---------------------------------------------------------------------------------- |
+| `hog auth status`         | Shows whether hog is logged in, which login it uses, and why                       |
+| `hog auth add <scope...>` | Adds scopes to your login, such as `hog auth add insight:write`                    |
+| `hog auth logout`         | Removes the login that commands in this folder use. `--all` removes every login    |
+| `hog auth migrate`        | Moves the login that posthog-cli saved into hog, so you don't have to log in again |
 
 For EU Cloud, pass `--region eu`. For self-hosted PostHog, pass `--host <url>`.
 
@@ -107,11 +107,11 @@ To give several scopes, separate them with commas, as in `--scope error_tracking
 
 In other CI providers, and in headless environments, set environment variables instead:
 
-| Environment variable | Description |
-| --- | --- |
-| `HOG_PERSONAL_API_KEY` | A [personal API key](https://app.posthog.com/settings/user-api-keys) with the scopes required for the commands you run |
-| `HOG_PROJECT_ID` | Your PostHog project ID. This is the number in your project URL, such as `12345` in `https://us.posthog.com/project/12345`. You can also set `projectId` in `posthog.json` |
-| `HOG_HOST` | PostHog host to connect to. Defaults to `https://us.posthog.com`. Use `https://eu.posthog.com` for EU Cloud |
+| Environment variable   | Description                                                                                                                                                                |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `HOG_PERSONAL_API_KEY` | A [personal API key](https://app.posthog.com/settings/user-api-keys) with the scopes required for the commands you run                                                     |
+| `HOG_PROJECT_ID`       | Your PostHog project ID. This is the number in your project URL, such as `12345` in `https://us.posthog.com/project/12345`. You can also set `projectId` in `posthog.json` |
+| `HOG_HOST`             | PostHog host to connect to. Defaults to `https://us.posthog.com`. Use `https://eu.posthog.com` for EU Cloud                                                                |
 
 ### posthog.json
 
@@ -129,21 +129,21 @@ Run `hog config check` to check the file.
 
 ## Command reference
 
-| Command | Description |
-| --- | --- |
-| `hog auth` | Log in, add scopes, check, and log out. See [Authentication](#authentication) |
-| `hog ci setup` | Asks an admin to trust this repository's CI jobs, so they use their OIDC token instead of a stored key |
-| `hog api` | List, search, and call the PostHog MCP tools from the shell |
-| `hog query run <query>` | Runs a SQL query. `hog query check` checks a query without running it |
-| `hog error-tracking` | Inject, upload, and download debug symbols, and resolve releases. `hog et` is short for it |
-| `hog endpoints` | List, run, pull, diff, and push [endpoints](/docs/endpoints) |
-| `hog schema` | Generate a typed SDK from your event definitions, and check that it's up to date |
-| `hog skills` | List, read, and add PostHog's agent skills |
-| `hog mcp add` | Connects PostHog's MCP server to your agent |
-| `hog config` | Check `posthog.json`, or print its schema |
-| `hog upgrade` | Updates hog |
-| `hog feedback [message]` | Sends feedback about hog or PostHog to the PostHog team |
-| `hog commands` | Lists every command, with its arguments, options, and scopes |
+| Command                  | Description                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `hog auth`               | Log in, add scopes, check, and log out. See [Authentication](#authentication)                          |
+| `hog ci setup`           | Asks an admin to trust this repository's CI jobs, so they use their OIDC token instead of a stored key |
+| `hog api`                | List, search, and call the PostHog MCP tools from the shell                                            |
+| `hog query run <query>`  | Runs a SQL query. `hog query check` checks a query without running it                                  |
+| `hog error-tracking`     | Inject, upload, and download debug symbols, and resolve releases. `hog et` is short for it             |
+| `hog endpoints`          | List, run, pull, diff, and push [endpoints](/docs/endpoints)                                           |
+| `hog schema`             | Generate a typed SDK from your event definitions, and check that it's up to date                       |
+| `hog skills`             | List, read, and add PostHog's agent skills                                                             |
+| `hog mcp add`            | Connects PostHog's MCP server to your agent                                                            |
+| `hog config`             | Check `posthog.json`, or print its schema                                                              |
+| `hog upgrade`            | Updates hog                                                                                            |
+| `hog feedback [message]` | Sends feedback about hog or PostHog to the PostHog team                                                |
+| `hog commands`           | Lists every command, with its arguments, options, and scopes                                           |
 
 Run `hog <command> --help` for every option of a command.
 
@@ -151,29 +151,29 @@ Run `hog <command> --help` for every option of a command.
 
 These options work with any command, before or after it. Each one also has an environment variable.
 
-| Option | Environment variable | Description |
-| --- | --- | --- |
-| `--host <url>` | `HOG_HOST` | PostHog host to connect to. Defaults to `https://us.posthog.com` |
-| `-o, --output <format>` | `HOG_OUTPUT` | `text` or `json` |
-| `--raw` | `HOG_RAW` | Prints a command's full result as JSON |
-| `--debug` | `HOG_DEBUG` | Prints each HTTP request to stderr |
-| `--dotenv-file <path>` | `HOG_DOTENV_FILE` | Reads credentials from a dotenv file when the environment has none |
-| `--no-fail` | `HOG_NO_FAIL` | Exits with code 0 when a command fails. Use with caution |
+| Option                    | Environment variable        | Description                                                                   |
+| ------------------------- | --------------------------- | ----------------------------------------------------------------------------- |
+| `--host <url>`            | `HOG_HOST`                  | PostHog host to connect to. Defaults to `https://us.posthog.com`              |
+| `-o, --output <format>`   | `HOG_OUTPUT`                | `text` or `json`                                                              |
+| `--raw`                   | `HOG_RAW`                   | Prints a command's full result as JSON                                        |
+| `--debug`                 | `HOG_DEBUG`                 | Prints each HTTP request to stderr                                            |
+| `--dotenv-file <path>`    | `HOG_DOTENV_FILE`           | Reads credentials from a dotenv file when the environment has none            |
+| `--no-fail`               | `HOG_NO_FAIL`               | Exits with code 0 when a command fails. Use with caution                      |
 | `--skip-ssl-verification` | `HOG_SKIP_SSL_VERIFICATION` | Accepts any TLS certificate. Use only with a self-signed, self-hosted PostHog |
-| `--rate-limit <requests>` | `HOG_RATE_LIMIT` | The most requests per minute. No limit by default |
-| `--no-telemetry` | `HOG_NO_TELEMETRY` | Sends no anonymous usage data |
+| `--rate-limit <requests>` | `HOG_RATE_LIMIT`            | The most requests per minute. No limit by default                             |
+| `--no-telemetry`          | `HOG_NO_TELEMETRY`          | Sends no anonymous usage data                                                 |
 
 ### Output and exit codes
 
 hog prints tables for a person at a terminal, and JSON for an agent, a pipe, or a script. A script that reads hog's output should pass `-o text` or `-o json`, so the format doesn't depend on where it runs.
 
-| Exit code | Meaning |
-| --- | --- |
-| `0` | The command worked |
-| `1` | The command failed, or a check found problems |
-| `2` | A usage error, such as an unknown option |
-| `3` | A person has to act, such as to log in or approve in the browser |
-| `4` | The work started and is still running. The output names the `--wait` command that continues it |
+| Exit code | Meaning                                                                                        |
+| --------- | ---------------------------------------------------------------------------------------------- |
+| `0`       | The command worked                                                                             |
+| `1`       | The command failed, or a check found problems                                                  |
+| `2`       | A usage error, such as an unknown option                                                       |
+| `3`       | A person has to act, such as to log in or approve in the browser                               |
+| `4`       | The work started and is still running. The output names the `--wait` command that continues it |
 
 ## Using the CLI with a coding agent
 
@@ -252,3 +252,15 @@ hog api search dashboard
 ### A command says hog is out of date
 
 hog warns when a newer version is out, or when your version has a known problem. Run `hog upgrade`.
+
+### hog auth login fails behind a proxy or firewall
+
+hog sends requests through the proxy in `HTTPS_PROXY`. If the proxy or a firewall blocks PostHog, `hog auth login` fails with `host_unreachable`, and the error names the host to allow, such as `us.posthog.com`, or `eu.posthog.com` for EU Cloud.
+
+Allow that host through the proxy, or add it to `NO_PROXY` if hog can reach it directly. If the proxy asks for a user name and password (HTTP 407), put them in `HTTPS_PROXY`:
+
+```bash
+export HTTPS_PROXY=http://user:password@host:port
+```
+
+Then run `hog auth login` again. When you have to act like this, hog exits with code `3`.
