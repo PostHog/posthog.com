@@ -142,7 +142,7 @@ lower(hex(tryBase64Decode(trace_id)))
 base64Encode(unhex('<trace_id_hex>'))
 ```
 
-You cannot join the two tables in one query. The spans table sits on a different ClickHouse cluster from the events table, and a query that reads both fails with `Cannot query tables from different clusters`. Run the correlation as two queries instead.
+You cannot join the two tables in one query. The spans table sits on a different warehouse cluster from the events table, and a query that reads both fails with `Cannot query tables from different clusters`. Run the correlation as two queries instead.
 
 ### From spans to LLM events
 

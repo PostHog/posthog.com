@@ -1143,7 +1143,7 @@ export const generateLlmsTxt = (
         'docs-cdp': 'Customer Data Platform (CDP)',
         'docs-api': 'API',
         'docs-hogql': 'HogQL',
-        'docs-sql': 'SQL and ClickHouse',
+        'docs-sql': 'SQL',
         'docs-hog': 'Hog (Query Language)',
         'docs-model-context-protocol': 'Model Context Protocol (MCP)',
         'docs-ai-engineering': 'AI Engineering',
