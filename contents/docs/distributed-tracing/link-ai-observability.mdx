@@ -125,6 +125,55 @@ with posthog.start_span(
 
 </MultiLanguage>
 
+## See both products in the UI
+
+Once the trace IDs match, PostHog links the two products in both directions.
+
+### From an AI trace to its spans
+
+An AI trace in [AI Observability](/docs/ai-observability/traces) shows an **Open distributed trace** button when Distributed tracing has spans with the same trace ID:
+
+- **In the trace header.** The button appears when `$ai_trace_id`, or `$trace_id` on one of the trace's events, matches a trace in Distributed tracing. If you set `$ai_trace_id` as the sections above show, you get this button with no other changes.
+- **On a step.** When you select a generation or a span, the button appears if that event has a `$trace_id` that matches a trace in Distributed tracing. The button opens the trace on the span in `$span_id`.
+
+`$trace_id` and `$span_id` are the IDs of the active OpenTelemetry span, as 32 and 16 lowercase hexadecimal characters. To add them to your LLM events:
+
+- **Python SDK 7.44.0 and later:** set `capture_trace_context=True` on the client. When OpenTelemetry is installed and a span is active, the SDK adds both IDs to the events that `capture()` and `capture_ai()` send, including the events from the AI integrations.
+- **Other SDKs:** set `$trace_id` and `$span_id` as event properties yourself.
+
+<MultiLanguage>
+
+```python file=Python
+posthog = Posthog(
+    "<ph_project_api_key>",
+    host="<ph_client_api_host>",
+    capture_trace_context=True,
+)
+```
+
+```javascript file=JavaScript
+import { trace } from '@opentelemetry/api'
+
+const spanContext = trace.getActiveSpan()?.spanContext()
+
+const response = await openai.responses.create({
+  model: 'gpt-5',
+  input: message,
+  posthogDistinctId: req.userId,
+  posthogTraceId: spanContext?.traceId,
+  posthogProperties: {
+    $trace_id: spanContext?.traceId,
+    $span_id: spanContext?.spanId,
+  },
+})
+```
+
+</MultiLanguage>
+
+### From a trace to its LLM events
+
+In [Distributed tracing](/docs/distributed-tracing), the trace waterfall shows the `$ai_generation`, `$ai_span`, and `$ai_embedding` events whose `$ai_trace_id` matches the trace ID, in line with the spans. It shows up to 500 of these events. For a trace with more, a banner links to the full trace in AI Observability. Events older than the [AI event retention](/docs/ai-observability/data-retention) don't show.
+
 ## Query both products together
 
 Spans and LLM events live in different tables, and the tables store the trace ID in different encodings:
@@ -202,7 +251,6 @@ To read the prompts and the model responses, query the `posthog.ai_events` table
 - **One query cannot read both tables.** Spans and events sit on different clusters, so you must correlate in two steps.
 - **With a PostHog SDK, only the trace ID joins the two products.** `$ai_span_id` from an SDK identifies a generation or a span inside AI Observability. It does not match `posthog.trace_spans.span_id`. With OpenTelemetry, `$ai_span_id` is the span ID in hexadecimal, so `base64Encode(unhex(...))` converts it to a `span_id`.
 - **A trace can arrive without its root span.** If a process stops before the exporter sends the root span, the child spans still arrive. Do not filter on `is_root_span` alone when you collect trace IDs.
-- **PostHog does not link the two products in the UI.** A span does not show a button to its LLM trace, and an LLM trace does not show a button to its span.
 - **Spans and events expire at different times.** Spans stay for 14 days by default. Events in [Product Analytics](/docs/product-analytics) stay for much longer.
 
 ## Next steps
