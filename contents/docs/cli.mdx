@@ -4,92 +4,182 @@ sidebar: Docs
 showTitle: true
 ---
 
-import PlatformInstall, { cliInstallSchema } from "components/PlatformInstall"
-import CLIDownload from "./error-tracking/_snippets/cli/download.mdx"
+import HogInstall from "./error-tracking/_snippets/cli/hog-install.mdx"
 
-The PostHog CLI lets you use PostHog from your terminal, your coding agents, local scripts, and CI/CD pipelines.
+`hog` is the PostHog CLI. Use it to work with PostHog from your terminal, your coding agents, local scripts, and CI/CD pipelines.
 
-- **API**: Use `posthog-cli api` to access PostHog's API and MCP tool catalog from shell-friendly commands, including running SQL queries against your data
-- **Source maps**: [Inject and upload source maps](/docs/error-tracking/upload-source-maps/cli) for PostHog error tracking
-- **Schema management**: Download and check schema definitions for product analytics workflows
-- **Tasks:** List, create, update, and delete PostHog tasks
+<CalloutBox icon="IconInfo" title="Using PostHog, not installing it" type="fyi">
 
-The CLI is open source. You can find the code in the [`cli` directory of the PostHog repo](https://github.com/PostHog/posthog/tree/master/cli).
+This page is about installing hog on your computer or in CI, so that you and your agents can work with PostHog from the command line. To add PostHog to your app or website, follow the [installation guide](/docs/getting-started/install).
+
+</CalloutBox>
+
+- **API**: `hog api` gives you PostHog's API and MCP tool catalog as shell commands
+- **Queries**: `hog query run` runs SQL against your data
+- **Error tracking**: [Inject and upload source maps](/docs/error-tracking/upload-source-maps/cli) and other debug symbols
+- **Endpoints and schemas**: Keep [endpoints](/docs/endpoints) as YAML files, and generate typed SDKs from your [event schemas](/docs/product-analytics/schema-management)
+- **Skills and MCP**: Add PostHog's agent skills to a repository, and connect PostHog's [MCP server](/docs/model-context-protocol) to your agent
+
+hog replaces posthog-cli. If you use posthog-cli, follow [Migrate from posthog-cli to hog](/docs/cli/migrating).
+
+The CLI is open source. You can find the code in the [`hog` directory of the PostHog repo](https://github.com/PostHog/posthog/tree/master/hog).
 
 ## Installation
 
-Install the PostHog CLI with our wizard:
+<HogInstall />
 
-<PlatformInstall schema={cliInstallSchema} />
+To run hog once without installing it, use `npx hog`.
 
-If you'd rather not use our wizard, you can install the CLI with npm, the install script, Homebrew, or Cargo.
+The install script picks the build for your OS and processor, checks its checksum, and puts `hog` in `~/.local/bin`. It tells you when that folder isn't on your `PATH`. Every install puts `hog-worker`, the program hog runs for error tracking files, next to `hog`. If you copy hog to another machine or image, copy both files.
 
-<CLIDownload />
-
-> **Using Claude Code, Codex, or another coding agent?**: You should follow our [CLI setup for agents](#setup-for-agents) instructions.
+> **Using Claude Code, Codex, or another coding agent?** Follow [Setup for agents](#setup-for-agents).
 
 ### Updating
 
-To update the CLI, run:
+To update hog, run:
 
 ```bash
-posthog-cli update
+hog upgrade
 ```
 
-If you installed with the install script, this updates the CLI in place. If you installed with npm, Homebrew, or Cargo, it prints the command your package manager uses to update instead. For example, Homebrew users run `brew upgrade posthog-cli`.
+If you installed with the install script, this downloads the new version and checks its checksum. If you installed with Homebrew or npm, it shows the command your package manager uses, such as `brew upgrade hog`, and runs it when you confirm. `hog upgrade --check` only says whether a newer version is out.
 
-`posthog-cli update` is available from version 0.18.7. On an older version, reinstall the CLI with the same method you used to install it.
+### Shell completion
 
-### Authentication
+`hog completion <shell>` prints a script that completes commands and options when you press Tab, in bash, zsh, and fish. Homebrew installs it for you. Otherwise, save it once:
 
 ```bash
-posthog-cli login
+echo 'eval "$(hog completion bash)"' >> ~/.bashrc           # bash
+hog completion zsh > "${fpath[1]}/_hog"                     # zsh
+hog completion fish > ~/.config/fish/completions/hog.fish   # fish
 ```
 
-This opens a browser-based login flow, stores a personal API token locally, and reuses it for CLI commands.
+## Authentication
 
-For CI/CD, headless environments, or agents running without a browser, set environment variables instead:
+```bash
+hog auth login
+```
+
+hog logs in with a device code, the same way you log in to a TV app. You approve the login in your browser, and hog never sees your password:
+
+1. hog asks where your PostHog account is hosted. Then it shows a link and a short code, such as `WHHS-GRXP`, and opens the link in your browser.
+2. In the browser, check that the code on the page is the same as the code in your terminal. The code connects the page to the hog that waits in your terminal. If the codes are different, or you didn't start this login, click **Deny**.
+3. Select your organization and project, and set what hog can do in each product area. The login only works in the project you select.
+4. Click **Approve**. hog sees the approval and finishes the login.
+
+<div className="flex justify-center">
+  <ProductScreenshot
+    imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/hog_cli_authorization_1064bc1fdc.png"
+    alt="The page where you approve a hog login, with the code, the organization and project, and the permissions"
+    classes="rounded max-w-sm"
+  />
+</div>
+
+hog stores a short-lived token for that project in your system keychain, and renews it automatically. It also writes the host and project to `posthog.json` in the current folder.
+
+The code expires if nobody approves it in time. To get a new one, run `hog auth login` again.
+
+Because you approve in a browser, you can log in from anywhere hog runs:
+
+- **Over SSH:** hog shows the link but doesn't open a browser on the remote machine. Open the link on your own computer.
+- **From an agent or a script:** hog prints the link and the code, and exits. The agent gives them to you. After you approve, it runs `hog auth login --wait` to finish the login.
+
+To ask for read access only, add `--read-only`. You can add write scopes later with `hog auth add`.
+
+| Command | Description |
+| --- | --- |
+| `hog auth status` | Shows whether hog is logged in, which login it uses, and why |
+| `hog auth add <scope...>` | Adds scopes to your login, such as `hog auth add insight:write` |
+| `hog auth logout` | Removes the login that commands in this folder use. `--all` removes every login |
+| `hog auth migrate` | Moves the login that posthog-cli saved into hog, so you don't have to log in again |
+
+For EU Cloud, pass `--region eu`. For self-hosted PostHog, pass `--host <url>`.
+
+### In CI/CD
+
+In GitHub Actions, GitLab.com, and Depot CI, hog logs in with the job's [OIDC token](/docs/api/oidc), so you don't store a key in CI. Run `hog ci setup` once in the repository, with the scopes that the job's commands need. An organization admin then approves it in PostHog.
+
+```bash
+hog ci setup --scope error_tracking:write
+```
+
+To give several scopes, separate them with commas, as in `--scope error_tracking:write,query:read`. `hog commands -o json` lists the scopes that each command needs.
+
+In other CI providers, and in headless environments, set environment variables instead:
 
 | Environment variable | Description |
 | --- | --- |
-| `POSTHOG_CLI_HOST` | PostHog host to connect to. Defaults to `https://us.posthog.com`. Use `https://eu.posthog.com` for EU Cloud. |
-| `POSTHOG_CLI_PROJECT_ID` | Your PostHog project ID. This is the number in your project URL, such as `12345` in `https://us.posthog.com/project/12345`. |
-| `POSTHOG_CLI_API_KEY` | A personal API key with the scopes required for the commands you run. |
+| `HOG_PERSONAL_API_KEY` | A [personal API key](https://app.posthog.com/settings/user-api-keys) with the scopes required for the commands you run |
+| `HOG_PROJECT_ID` | Your PostHog project ID. This is the number in your project URL, such as `12345` in `https://us.posthog.com/project/12345`. You can also set `projectId` in `posthog.json` |
+| `HOG_HOST` | PostHog host to connect to. Defaults to `https://us.posthog.com`. Use `https://eu.posthog.com` for EU Cloud |
 
-`posthog-cli api` also accepts `POSTHOG_HOST`, `POSTHOG_PROJECT_ID`, and `POSTHOG_API_KEY` if you already use those names in your environment.
+### posthog.json
 
-For broad agent workflows, create a [personal API key](https://app.posthog.com/settings/user-api-keys?preset=mcp_server) with the **MCP Server** preset. For narrower automation, grant only the scopes needed for the specific command.
+hog reads project settings from `posthog.json`, from the current folder up to the git root. The closest one wins. It holds the `host` and `projectId`, and settings for error tracking, endpoints, and schemas. It never holds API keys, so you can commit it.
+
+```json
+{
+  "$schema": "https://raw.githubusercontent.com/PostHog/posthog/master/hog/posthog.schema.json",
+  "host": "https://us.posthog.com",
+  "projectId": 12345
+}
+```
+
+Run `hog config check` to check the file.
 
 ## Command reference
 
 | Command | Description |
 | --- | --- |
-| `posthog-cli login` | Authenticate with PostHog and store a personal API token locally |
-| `posthog-cli api` | Use agent-first PostHog API tools |
-| `posthog-cli sourcemap` | Upload bundled JavaScript chunks and source maps to PostHog |
-| `posthog-cli dsym` | Upload Apple dSYM debug symbol files |
-| `posthog-cli hermes` | Upload Hermes source maps |
-| `posthog-cli proguard` | Upload ProGuard mapping files |
-| `posthog-cli symbol-sets` | Manage uploaded symbol sets |
-| `posthog-cli exp` | Run experimental commands |
-| `posthog-cli help` | Print CLI help or help for a subcommand |
+| `hog auth` | Log in, add scopes, check, and log out. See [Authentication](#authentication) |
+| `hog ci setup` | Asks an admin to trust this repository's CI jobs, so they use their OIDC token instead of a stored key |
+| `hog api` | List, search, and call the PostHog MCP tools from the shell |
+| `hog query run <query>` | Runs a SQL query. `hog query check` checks a query without running it |
+| `hog error-tracking` | Inject, upload, and download debug symbols, and resolve releases. `hog et` is short for it |
+| `hog endpoints` | List, run, pull, diff, and push [endpoints](/docs/endpoints) |
+| `hog schema` | Generate a typed SDK from your event definitions, and check that it's up to date |
+| `hog skills` | List, read, and add PostHog's agent skills |
+| `hog mcp add` | Connects PostHog's MCP server to your agent |
+| `hog config` | Check `posthog.json`, or print its schema |
+| `hog upgrade` | Updates hog |
+| `hog feedback [message]` | Sends feedback about hog or PostHog to the PostHog team |
+| `hog commands` | Lists every command, with its arguments, options, and scopes |
+
+Run `hog <command> --help` for every option of a command.
 
 ## Global options
 
-These options apply to any command and go before the subcommand (for example, `posthog-cli --dry-run hermes upload ...`).
+These options work with any command, before or after it. Each one also has an environment variable.
 
-| Option | Description |
+| Option | Environment variable | Description |
+| --- | --- | --- |
+| `--host <url>` | `HOG_HOST` | PostHog host to connect to. Defaults to `https://us.posthog.com` |
+| `-o, --output <format>` | `HOG_OUTPUT` | `text` or `json` |
+| `--raw` | `HOG_RAW` | Prints a command's full result as JSON |
+| `--debug` | `HOG_DEBUG` | Prints each HTTP request to stderr |
+| `--dotenv-file <path>` | `HOG_DOTENV_FILE` | Reads credentials from a dotenv file when the environment has none |
+| `--no-fail` | `HOG_NO_FAIL` | Exits with code 0 when a command fails. Use with caution |
+| `--skip-ssl-verification` | `HOG_SKIP_SSL_VERIFICATION` | Accepts any TLS certificate. Use only with a self-signed, self-hosted PostHog |
+| `--rate-limit <requests>` | `HOG_RATE_LIMIT` | The most requests per minute. No limit by default |
+| `--no-telemetry` | `HOG_NO_TELEMETRY` | Sends no anonymous usage data |
+
+### Output and exit codes
+
+hog prints tables for a person at a terminal, and JSON for an agent, a pipe, or a script. A script that reads hog's output should pass `-o text` or `-o json`, so the format doesn't depend on where it runs.
+
+| Exit code | Meaning |
 | --- | --- |
-| `--host <HOST>` | PostHog host to connect to. Defaults to `https://us.posthog.com`. |
-| `--no-fail` | Disable non-zero exit codes on errors. Use with caution. |
-| `--skip-ssl-verification` | Skip SSL certificate verification when talking to the PostHog API. Use only with self-signed certificates. |
-| `--rate-limit <RATE_LIMIT>` | Set the number of requests per minute for the PostHog API client. Also settable via `POSTHOG_CLIENT_RATE_LIMIT`. |
-| `--dotenv-file <PATH>` | Load PostHog credentials from a dotenv-style file when not present in the process environment. |
-| `--dry-run` | Skip artifact processing and upload (sourcemap, dSYM, hermes, proguard) without contacting PostHog or requiring credentials. Intended for CI gates, not release builds. Also settable via `POSTHOG_CLI_DRY_RUN`. |
+| `0` | The command worked |
+| `1` | The command failed, or a check found problems |
+| `2` | A usage error, such as an unknown option |
+| `3` | A person has to act, such as to log in or approve in the browser |
+| `4` | The work started and is still running. The output names the `--wait` command that continues it |
 
 ## Using the CLI with a coding agent
 
 PostHog supports both CLI and [MCP](/docs/model-context-protocol) interfaces for agent workflows. You usually only need one, and which one you choose depends on how you want the agent to interact with PostHog.
+
+hog detects when a coding agent runs it, and gives the agent JSON output, errors with hints, and links for you to approve instead of prompts.
 
 ### When to use the CLI
 
@@ -101,71 +191,64 @@ MCP is useful when you're working with an AI agent that doesn't have access to t
 
 MCP is also preferred when you want a native tool-calling experience, you need typed tool calls and results, and your workflows are happening in an AI client rather than script, CI, or shell.
 
-### Setup for agents
-
-Agents don't automatically know that a CLI tool exists or is available, so we need to tell them. The PostHog wizard installation path inserts agent instructions into the instructions file your agent reads, such as `AGENTS.md` or `CLAUDE.md`.
+To connect the MCP server to your agent, run:
 
 ```bash
-npx -y @posthog/wizard@latest cli add
+hog mcp add
 ```
 
-If you wish to install the CLI directly, you should add a snippet in your agent's instructions or tell it directly to use the `posthog-cli` for PostHog tasks. You can manually install the snippet with `posthog-cli api agents-md install [--path AGENTS.md]`.
+### Setup for agents
+
+Agents are unlikely to automatically know that our CLI tool exists or that it's available to them, so we need to make them aware of it.
+
+1. [Install hog](#installation) and [log in](#authentication). An agent can do both. When an agent runs `hog auth login`, hog gives it a link for you to approve.
+2. Add this note to your agent's instructions file, such as `AGENTS.md` or `CLAUDE.md`:
+
+```markdown
+## PostHog
+
+Use `hog`, the PostHog CLI, for PostHog tasks, such as querying data, managing feature flags, or uploading source maps.
+
+- `hog commands -o json` lists every command, with its options and the scopes it needs.
+- `hog skills search <keywords>` finds a step-by-step guide for a task, and `hog skills read <skill>` reads it.
+- When a command needs a login or a scope, its error names the `hog auth` command to run.
+```
 
 ### Skills
 
-Skills add task-specific instructions for common PostHog workflows, installed per repo into `.agents/skills/`. You don't need to install them upfront: the instructions snippet tells agents to check `posthog-cli api skill list` for a matching skill before starting a PostHog task, install it, and follow it.
-
-You can also browse and pre-install skills yourself:
+Skills add task-specific instructions for common PostHog workflows. You don't need to install them upfront: agents can read a skill with hog when they need it.
 
 ```bash
-posthog-cli api skill list
-posthog-cli api skill install <skill-id>
+hog skills list                        # every skill
+hog skills search session replay       # find skills by keywords
+hog skills read <skill>                # read a skill
+hog skills add <skill>                 # copy a skill into this repository
 ```
 
-To see all skills as JSON, pass `--json`:
-
-```bash
-posthog-cli api skill list --json
-```
-
-Installed skills are a snapshot. To refresh one after an update, reinstall it with `--force`:
-
-```bash
-posthog-cli api skill install --force <skill-id>
-```
+`hog skills add` writes to the folder your agent reads, such as `.claude/skills/` for Claude Code or `.agents/skills/` for most other agents. To refresh a skill you added, add it again with `--force`.
 
 ## FAQ
 
 ### My agent doesn't know about the CLI
 
-Agents only use `posthog-cli api` if their instructions tell them to. The best way to set that up is the wizard, which installs the agent instructions globally for your agent — or use the CLI to install it into a single repo's instructions file:
+Agents only use hog if their instructions tell them to. Add the note from [Setup for agents](#setup-for-agents) to your agent's instructions file.
 
-```bash
-npx -y @posthog/wizard@latest cli add
-posthog-cli api agents-md install
-```
-
-If the snippet is installed but the agent still ignores the CLI, check that the instructions file is one your agent actually reads (for example, Claude Code reads `CLAUDE.md` and `AGENTS.md`, Codex reads `AGENTS.md`) and pass `--path` if needed.
-
-### The `api` command is unavailable
-
-Your CLI version is too old to include `api` or `posthog-cli update`. Reinstall the latest version with the method you used to [install it](#installation), then rerun the command. For example, with npm:
-
-```bash
-npm install -g @posthog/cli@latest
-posthog-cli api --agent-help
-```
+If the note is there but the agent still ignores hog, check that your agent reads that file. Most coding agents, including Claude Code and Codex, read `AGENTS.md`.
 
 ### The tool list looks outdated
 
-The tool catalog is bundled with the CLI, so an old binary serves an old catalog. [Update the CLI](#updating) and rerun the command:
+hog downloads the newest tool catalog from PostHog once a day. To download it now, run:
 
 ```bash
-posthog-cli update
+hog api refresh
 ```
 
-If a tool you used before is gone, names change as the PostHog API evolves — use `search` to find the current name:
+If a tool you used before is gone, names change as the PostHog API evolves. Use `search` to find the current name:
 
 ```bash
-posthog-cli api search dashboard
+hog api search dashboard
 ```
+
+### A command says hog is out of date
+
+hog warns when a newer version is out, or when your version has a known problem. Run `hog upgrade`.

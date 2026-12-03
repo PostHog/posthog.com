@@ -74,7 +74,7 @@ We continue to see this. There are many reasons to choose PostHog, but we still 
 
 We've written before about [how important hiring is](/newsletter/43-lessons-about-hiring-for-startups). Any advantage you can get here is huge. As non-obvious as it might seem, we've found being open source is one of them.
 
-This was true from the very beginning of PostHog. We can thank being open source for one of our earliest employees: King of ClickHouse, flip-flops, and moustaches: James Greenhill, aka Jams.
+This was true from the very beginning of PostHog. We can thank being open source for one of our earliest employees: King of databases, flip-flops, and moustaches: James Greenhill, aka Jams.
 
 ![Jams vs James](https://res.cloudinary.com/dmukukwp6/image/upload/jams_5b2b522eea.png)
 
@@ -175,7 +175,7 @@ Eventually, we made the [tough decision to shut it down](/blog/sunsetting-helm-s
 ### 3. You might be competing with yourself
 It can be hard to balance a free, open-source product and a paid, hosted option. No matter what you do, you'll face allegations that you are making the open-source version worse intentionally (whether that is true or not).
 
-To be honest, five years in, and we are still figuring this one out. PostHog has become more complex to host, even for us (our <SmallTeam slug="infrastructure" /> has grown to 5 people). We continue to offer a generous free tier, but many people still want to self-host and find it difficult to do so. Again, we're [working on it](/teams/developer-experience#goals)!
+To be honest, five years in, and we are still figuring this one out. PostHog has become more complex to host, even for us (our [Infrastructure Team](/teams) has grown to 5 people). We continue to offer a generous free tier, but many people still want to self-host and find it difficult to do so. Again, we're [working on it](/teams/developer-experience#goals)!
 
 What hasn't changed is open source being a [core value](/handbook/values) of our company. We have a broader definition of open source than most. We think it's not just the code you write, but your overall culture. We try to be open source in all the ways we can. Our [handbook](/handbook), [roadmap](/roadmap), and even this [newsletter](/newsletter) are all testaments to this.
 

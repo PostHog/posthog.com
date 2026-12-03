@@ -46,6 +46,14 @@ test('does not flag a move that keeps the same URL', () => {
     assert.equal(analyzeFiles(files, []).length, 0)
 })
 
+test('does not flag a removed page when an added file keeps the same URL', () => {
+    const files = [
+        { filename: 'contents/blog/post.md', status: 'removed', patch: '' },
+        { filename: 'contents/blog/post.mdx', status: 'added', patch: '', headContent: '---\ntitle: Post\n---\n' },
+    ]
+    assert.ok(!analyzeFiles(files, []).some((f) => f.title === 'Page deleted without a redirect'))
+})
+
 test('ignores snippets and ordinary content edits', () => {
     const files = [
         { filename: 'contents/docs/_snippets/install.mdx', status: 'removed', patch: '' },
@@ -150,6 +158,25 @@ test('ignores known false alarms', () => {
         new Set(['/mcp-analytics'])
     )
     assert.equal(replacedByPage.length, 0)
+    const widened = analyzeRedirects(
+        [{ source: '/slack-app', destination: '/slack' }],
+        [{ source: '/slack-app:ext(\\.md)?', destination: '/slack:ext?' }]
+    )
+    assert.equal(widened.filter((f) => f.title.includes('removed')).length, 0)
+    const matcherOnly = analyzeFiles(
+        [
+            {
+                filename: 'middleware.ts',
+                status: 'modified',
+                patch: "@@\n         '/scale',\n+        '/slack',\n     ],",
+            },
+        ],
+        []
+    )
+    assert.deepEqual(
+        matcherOnly.map((f) => f.severity),
+        ['minor']
+    )
 
     const pageUrls = new Set(['/docs/real'])
     const files = [

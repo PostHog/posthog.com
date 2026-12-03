@@ -13,7 +13,7 @@ import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import SyncModes from "../\_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-Connect your Dynatrace environment to sync problems, events, entity inventory (hosts, services, applications, process groups), audit logs, vulnerabilities, metric metadata, and SLOs into the PostHog data warehouse. This is useful for reporting on incident history, availability, and infrastructure alongside your product data.
+Connect your Dynatrace environment to sync problems, events, entity inventory (hosts, services, applications, process groups), audit logs, vulnerabilities, metric metadata, SLOs, and synthetic monitoring data into the PostHog data warehouse. This is useful for reporting on incident history, availability, and infrastructure alongside your product data.
 
 ## Prerequisites
 
@@ -36,6 +36,7 @@ When linking Dynatrace, you need two values:
   - `securityProblems.read` for vulnerabilities
   - `metrics.read` for metric metadata
   - `slo.read` for SLOs
+  - `syntheticLocations.read` for synthetic locations
 
 Tables the token can't read are flagged in the table picker, so you can deselect them instead of granting every scope.
 
@@ -47,18 +48,19 @@ Problems, events, and audit logs support incremental syncs based on their timest
 
 ## Available tables
 
-| Table               | Description                                                                       | Sync method  |
-| ------------------- | --------------------------------------------------------------------------------- | ------------ |
-| `problems`          | Problems detected by Dynatrace (initial sync goes back 365 days)                  | Incremental  |
-| `events`            | Events (initial sync goes back 30 days)                                           | Incremental  |
-| `audit_logs`        | Audit log events (initial sync goes back 30 days, requires audit logging enabled) | Incremental  |
-| `security_problems` | Security vulnerabilities detected by Dynatrace                                    | Full refresh |
-| `hosts`             | Host entities active in the last 30 days                                          | Full refresh |
-| `services`          | Service entities active in the last 30 days                                       | Full refresh |
-| `applications`      | Application entities active in the last 30 days                                   | Full refresh |
-| `process_groups`    | Process group entities active in the last 30 days                                 | Full refresh |
-| `metrics`           | Metric metadata (the metric catalog, not time series data)                        | Full refresh |
-| `slos`              | Service level objectives with current evaluation                                  | Full refresh |
+| Table                 | Description                                                                       | Sync method  |
+| --------------------- | --------------------------------------------------------------------------------- | ------------ |
+| `problems`            | Problems detected by Dynatrace (initial sync goes back 365 days)                  | Incremental  |
+| `events`              | Events (initial sync goes back 30 days)                                           | Incremental  |
+| `audit_logs`          | Audit log events (initial sync goes back 30 days, requires audit logging enabled) | Incremental  |
+| `security_problems`   | Security vulnerabilities detected by Dynatrace                                    | Full refresh |
+| `hosts`               | Host entities active in the last 30 days                                          | Full refresh |
+| `services`            | Service entities active in the last 30 days                                       | Full refresh |
+| `applications`        | Application entities active in the last 30 days                                   | Full refresh |
+| `process_groups`      | Process group entities active in the last 30 days                                 | Full refresh |
+| `metrics`             | Metric metadata (the metric catalog, not time series data)                        | Full refresh |
+| `slos`                | Service level objectives with current evaluation                                  | Full refresh |
+| `synthetic_locations` | Synthetic monitor locations (joins to executions on `locationId`)                 | Full refresh |
 
 **Incremental** tables sync only new or updated records on each run. **Full refresh** tables reload all data on each sync.
 

@@ -25,7 +25,7 @@ How it works:
 
 <CalloutBox icon="IconInfo" title="Note: First step is the exposure event" type="info">
 
-In experiment funnels, the first step is always the exposure event (by default the `$feature_flag_called` event, but can be customized in the exposure settings). This differs from product analytics funnels where you explicitly define all steps.
+In experiment funnels, the first step is always the exposure event. This is the [default exposure event](/docs/experiments/exposures#what-is-an-exposure) unless you customize it in the exposure settings. This differs from Product Analytics funnels where you explicitly define all steps.
 
 When defining your funnel metric, you only specify the events that should occur **after** the exposure. For example, if you want to measure a two-step funnel from exposure to purchase, you only need to add the purchase event - the exposure event is automatically included as the first step.
 

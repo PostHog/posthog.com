@@ -21,7 +21,7 @@ PostHog made huge strides in 2021. To name just a few landmarks, we:
 - Raised a [$15 million Series B ahead of schedule](/blog/why-we-raised-a-15m-series-b-ahead-of-schedule)
 - Became one of [YC's top-valued companies](/blog/yc-top-companies)
 - Rebranded our website [in just four weeks](/blog/postmortem-rebrand)
-- Migrated from [postgresql to ClickHouse](/blog/how-we-turned-clickhouse-into-our-eventmansion)
+- Migrated from Postgres to our own analytics warehouse
 - Achieved product market fit for PostHog Scale
 
 All of this (and more) lead to huge growth. Users grew by 4x, the number of open source contributors doubled and we acquired [numerous reference customers](/customers).
@@ -48,15 +48,15 @@ We set out to solve these pain points and the result is the new Data Management 
 ## Chapter II: Project Sparkle
 
 - **Starring:** Karl-Aksel Puulmann, Harry Waye and Guido Iaquinti
-- **Introducing:** Sharded ClickHouse and easier self-hosted deployments
+- **Introducing:** A sharded warehouse and easier self-hosted deployments
 
 We created 'Project Sparkle' to address two challenges: to **make PostHog scalable for anyone** and to **make self-hosting PostHog easier**.
 
-In [The secrets of PostHog query performance](/blog/secrets-of-posthog-query-performance), Karl-Aksel Puulmann details the work we've done to make PostHog faster and more scalable, including (among other things) a massive 55% improvement to query performance on PostHog Cloud.
+Karl-Aksel Puulmann led the work we've done to make PostHog faster and more scalable, including (among other things) a massive 55% improvement to query performance on PostHog Cloud.
 
 In [How we’re making PostHog deployments easier](/blog/improving-posthog-deployments), Harry Waye and Guido Iaquinti explain how PostHog's architecture has evolved since its launch in 2020, and the steps we're taking to make self-hosted deployments easier, including multi-layered testing and improved monitoring.
 
-Finally, we're delighted to officially confirm our [partnerhship with Altinity](/blog/posthog-altinity-announce) and the launch of [PostHog Marketplace](/marketplace). You may know [Altinity](https://altinity.com/) as experts in all things ClickHouse and data infrastructure. Altinity will be offering a variety of services to help give large organizations on PostHog an increased level of support for self-hosted deployments.
+Finally, we're delighted to officially confirm our partnership with Altinity and the launch of [PostHog Marketplace](/marketplace). You may know [Altinity](https://altinity.com/) as experts in data infrastructure. Altinity will be offering a variety of services to help give large organizations on PostHog an increased level of support for self-hosted deployments.
 
 Going forward, the marketplace is where you’ll be able to find third-party services which layer on top of PostHog, such as companies offering support, integration or development services. Altinity is the first such company, but there are more to come in the future. 
 

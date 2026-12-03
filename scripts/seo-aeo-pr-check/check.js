@@ -336,9 +336,14 @@ function analyzeRedirects(baseRedirects, headRedirects, pageUrls = null) {
     }
 
     // Compare by source: a redirect with a new destination still serves the old URL. A redirect that
-    // a real page replaces still serves the URL too.
+    // a real page replaces still serves the URL too, and so does a literal source that a new pattern
+    // covers (`/a` -> `/a:ext(\\.md)?`).
     const removed = baseRedirects.filter(
-        (r) => !headSourceSet.has(r.source) && !r.has && !(pageUrls && pageUrls.has(normalizeUrl(r.source)))
+        (r) =>
+            !headSourceSet.has(r.source) &&
+            !r.has &&
+            !(pageUrls && pageUrls.has(normalizeUrl(r.source))) &&
+            !(!/[:(*]/.test(r.source) && redirectFor(headSources, r.source))
     )
     if (removed.length > 0) {
         const sample = removed
@@ -414,6 +419,12 @@ function analyzeFiles(files, headRedirects, ctx = {}) {
     const missingLinks = []
     const redirectedLinks = []
     const imagesWithoutAlt = []
+    // GitHub reports a heavily edited move (for example .md to .mdx) as a removal plus an addition.
+    const servedUrls = new Set(
+        files
+            .filter((f) => f.status !== 'removed' && isPagePath(f.filename))
+            .map((f) => contentPathToUrl(f.filename, pocketGuides))
+    )
 
     for (const file of files) {
         const { filename, status, previous_filename: previousFilename, patch } = file
@@ -423,9 +434,7 @@ function analyzeFiles(files, headRedirects, ctx = {}) {
         // vercel.json rewrites every /teams/ URL to the team page, so a deleted team file never returns 404.
         if (lostPath && isPagePath(lostPath) && !lostPath.startsWith('contents/teams/')) {
             const oldUrl = contentPathToUrl(lostPath, pocketGuides)
-            const stillServed =
-                status === 'renamed' && isPagePath(filename) && contentPathToUrl(filename, pocketGuides) === oldUrl
-            if (!stillServed && !redirectFor(headRedirects, oldUrl)) {
+            if (!servedUrls.has(oldUrl) && !redirectFor(headRedirects, oldUrl)) {
                 findings.push({
                     severity: 'blocker',
                     title: status === 'removed' ? 'Page deleted without a redirect' : 'Page moved without a redirect',
@@ -535,7 +544,25 @@ function analyzeFiles(files, headRedirects, ctx = {}) {
             })
         }
 
-        if (filename === 'middleware.ts') {
+        // A diff that only adds paths to the matcher leaves every path that is served today unchanged.
+        const matcherEntry = (l) => l.trim().replace(/,$/, '')
+        const addedPaths = added.map(matcherEntry).filter((p) => !removed.map(matcherEntry).includes(p))
+        const onlyAddsMatcherPaths =
+            [...added, ...removed].every((l) => /^(['"])\/[^'"]*\1$/.test(matcherEntry(l))) &&
+            removed.every((l) => added.map(matcherEntry).includes(matcherEntry(l)))
+        if (filename === 'middleware.ts' && onlyAddsMatcherPaths) {
+            if (addedPaths.length > 0) {
+                findings.push({
+                    severity: 'minor',
+                    title: 'Markdown serving added for new paths',
+                    detail: `The middleware now also runs on ${addedPaths
+                        .map((p) => `\`${clean(p.slice(1, -1))}\``)
+                        .join(', ')}. Paths that it served before are unchanged.`,
+                    fix: 'Fetch each new path with `curl -H "Accept: text/markdown"` in the Vercel preview and confirm it returns Markdown.',
+                    file: filename,
+                })
+            }
+        } else if (filename === 'middleware.ts') {
             findings.push({
                 severity: 'blocker',
                 title: 'Markdown serving for AI agents changed',

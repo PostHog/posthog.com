@@ -19,6 +19,7 @@ import { posthog_ai } from './productData/posthog_ai'
 import { aiObservability } from './productData/ai_observability'
 import { aiEvals } from './productData/ai_evals'
 import { marketingAnalytics } from './productData/marketing_analytics'
+import { mcpAnalytics } from './productData/mcp_analytics'
 import { dataModeling } from './productData/data_modeling'
 import { workflows } from './productData/workflows'
 import { logs } from './productData/logs'
@@ -40,6 +41,7 @@ const initialProducts = [
     errorTracking,
     cdp,
     webAnalytics,
+    mcpAnalytics,
     experiments,
     posthog_ai,
     aiObservability,

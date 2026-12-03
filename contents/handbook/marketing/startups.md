@@ -25,7 +25,7 @@ Any company that is <2 years old and has raised less than $5M in funding is elig
 
 -   $50,000 in PostHog credits (valid for 12 months)
 -   One unique welcome pack for founders
--   Partner benefits with Speakeasy and Incident.io
+-   Partner benefits with Speakeasy, Incident.io, and Depot
 -   A monthly newsletter for founders
 
 > ❗Credits **cannot** be used toward a BAA under the Boost plan.
@@ -52,7 +52,7 @@ This program is similar to our startup program but has some key differences for 
    -   If they previously registered for the old deal and it expired, they need to re-register
 -   Up to 4 unique founder merch packs (different from the startup program)
 -   Access to HogPatch for the duration of their time in the batch
--   Partner benefits with Speakeasy and Incident.io
+-   Partner benefits with Speakeasy, Incident.io, and Depot
 
 You can find the copy for the latest deal on Bookface in this <PrivateLink url="https://docs.google.com/document/d/1dmsMxrfWSVhKZY4bQp5QIRiXS2iCvLGJah5EKWOvoeI/edit?tab=t.0#heading=h.o7fhsqrlnheo">doc</PrivateLink>. To post updates, you need to ask James or Tim to do it.
 
@@ -152,6 +152,7 @@ We currently partner with:
 
 -   **Incident.io** – $1,500 off a teams plan
 -   **Speakeasy** – 50% off for 6 months
+-   **Depot** – $5,000 of credit
 
 Discount codes are sent in the welcome email after signup.
 

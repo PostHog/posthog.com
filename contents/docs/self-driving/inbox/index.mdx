@@ -5,7 +5,7 @@ sidebar: Docs
 showTitle: true
 ---
 
-import { CallToAction } from 'components/CallToAction'
+import { CallToAction } from "components/CallToAction";
 
 The inbox is where self-driving hands work back to you. [Reports](/docs/self-driving/reports) and the pull requests the loop opens both land here, ranked by priority, so the most important work rises to the top.
 
@@ -29,7 +29,7 @@ From the inbox you:
 
 Nothing ships without you. The inbox is where you stay in control of what self-driving does.
 
-A resolved report stays resolved. If the same problem returns later, self-driving files a new report. It does not reopen the old one. Dismissed reports stay available in the `Dismissed` view, so you can review them or restore one.
+A resolved report stays resolved. If the same problem returns later, self-driving files a new report. It does not reopen the old one. The same applies to dismissed reports, unless you dismissed the report as **Won't fix - intentional behavior** or **Not relevant to this project** – see [when a report is done](/docs/self-driving/reports#when-a-report-is-done). Dismissed reports stay available in the `Dismissed` view, so you can review them or restore one. With [**Close inactive reports**](/docs/self-driving/reports#inactive-reports) turned on in [**Self-driving > Settings**](https://app.posthog.com/inbox/settings), PostHog also dismisses reports that have no activity for 14 days, and closes the PRs it opened for them. It's on by default for projects created on or after December 1, 2026 – older projects need to turn it on.
 
 Triage is also how you teach the loop. When you dismiss or snooze a report and say why, that note is [forwarded to the scout that filed it](/docs/self-driving/scouts#your-inbox-feedback-steers-scouts-too), so later runs read it before deciding what to surface. Explaining a bad report is the cheapest way to stop getting it.
 
