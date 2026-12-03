@@ -42,15 +42,24 @@ PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engi
 
 The ZIP contains the Unreal C++ source and prebuilt Rust static libraries for these platforms. Unreal links only the library for the platform that you build. You don't need Rust or Cargo.
 
-| Platform | Bundled library |
+| Platform | Target path |
 | --- | --- |
-| macOS (Apple silicon) | `libposthog_unreal_ffi.a` |
-| Linux x64 | `libposthog_unreal_ffi.a` |
-| Windows x64 | `posthog_unreal_ffi.lib` |
+| macOS (Apple silicon) | `Source/ThirdParty/PostHogRust/lib/aarch64-apple-darwin/` |
+| Linux x64 | `Source/ThirdParty/PostHogRust/lib/x86_64-unknown-linux-gnu/` |
+| Windows x64 | `Source/ThirdParty/PostHogRust/lib/x86_64-pc-windows-msvc/` |
 
-A bundled platform isn't necessarily validated in Unreal yet. The [status section of the SDK README](https://github.com/PostHog/posthog-unreal#status) lists the platforms and configurations that still need validation.
+macOS (Apple silicon) is validated in Unreal Engine 5.8. Linux x64 and Windows x64 are bundled and linked in CI, and still await full Unreal validation. See the [SDK repository](https://github.com/PostHog/posthog-unreal) for the latest platform details.
 
 The SDK isn't available on Fab. GitHub Releases is the only distribution.
+
+### Packaged macOS builds
+
+Sandboxed macOS apps require the `com.apple.security.network.client` entitlement to send events to PostHog. When using Unreal Engine 5.8's default Shipping entitlements, select the client template in `Config/DefaultEngine.ini`:
+
+```ini
+[/Script/MacTargetPlatform.XcodeProjectSettings]
+ShippingSpecificMacEntitlements=(FilePath="/Game/Build/Mac/Resources/Sandbox.Client.entitlements")
+```
 
 ## Configuration
 
@@ -152,22 +161,23 @@ Bind **On Setup Completed** before you call `Setup`. Initialization is asynchron
 - **On Setup Completed** with `true` means that a client exists. It doesn't wait for network access.
 - Check `IsDisabled()` separately. The Rust SDK can start disabled after an invalid configuration or a local startup failure.
 
-Before setup completes and after shutdown, SDK calls return `Closed`, and the SDK doesn't keep the events. If you capture events during startup, keep them until **On Setup Completed**, as the [example project](https://github.com/PostHog/posthog-unreal/tree/main/Examples/PostHogExample) does.
+Before setup completes and after shutdown, `Capture` and `Screen` return `EPostHogCaptureResult::Closed`, flag reads return `bFound = false` (or `bAvailable = false` for `GetFeatureFlags`), and `void` calls do nothing without buffering. If you capture events during startup, keep them until **On Setup Completed**, as the [example project](https://github.com/PostHog/posthog-unreal/tree/main/Examples/PostHogExample) does.
 
 The client survives level and world changes because it belongs to the game instance. The subsystem shuts the client down when the game instance shuts down.
 
-### Results
+### Capture results
 
-Most calls return an `EPostHogResult`. A result reports what happened locally, not ingestion:
+`Capture` and `Screen` return an `EPostHogCaptureResult`. Other mutating calls return `void`. A capture result reports what happened locally, not ingestion:
 
 | Result | Meaning |
 | --- | --- |
 | `Accepted` | The SDK added the event to its bounded queue. This doesn't mean that the event is persisted or ingested. |
-| `Ok` | The SDK ran the operation. The operation can still do nothing, such as a duplicate identify. |
-| `Closed` | There's no client, because setup hasn't completed or the client has shut down. |
-| `OptedOut` | The player opted out, so the SDK didn't capture the event. |
 | `Disabled` | The client is disabled. |
-| `InvalidInput` | An argument isn't valid. |
+| `OptedOut` | The player opted out, so the SDK didn't capture the event. |
+| `Closed` | There's no active client, because setup hasn't completed or the client has shut down. |
+| `Invalid` | An argument, such as the event name or properties, isn't valid. |
+| `Dropped` | A `BeforeSend` hook dropped the event (returned `false`, threw an exception, or exceeded size limits). |
+| `Reentrant` | Capture was called recursively on the same client from inside its `BeforeSend` hook. |
 
 ## Capturing events
 
@@ -330,6 +340,7 @@ The native client has these session methods:
 | Method | Description |
 | --- | --- |
 | `GetSessionId()` | Returns the current session ID. In `Automatic` mode, this can create a session. |
+| `IsSessionActive()` | Returns whether a session is currently active, without creating one in `Automatic` mode. |
 | `StartSession()` | Creates a session if there isn't one. |
 | `EndSession()` | Ends the current session. |
 | `ResetSession()` | Starts a new session ID without capturing an event. |
@@ -344,6 +355,8 @@ The plugin's `PostHogAnalytics` module adapts Unreal's `IAnalyticsProvider` inte
 The provider doesn't create a client. Set up the subsystem first, then get the provider:
 
 ```cpp
+#include "PostHogAnalyticsProvider.h"
+
 TSharedPtr<IAnalyticsProvider> Provider = PostHog->GetAnalyticsProvider();
 // Or, from any object in the game world:
 TSharedPtr<IAnalyticsProvider> WorldProvider = FPostHogAnalyticsProvider::GetForWorld(this);
@@ -389,7 +402,7 @@ Use [Feature Flags](/docs/feature-flags) to roll out features to selected player
 
 ```cpp
 const FPostHogFeatureFlagResult Flag = PostHog->GetFeatureFlag(TEXT("new-game-mode"));
-if (Flag.Status == EPostHogResult::Ok && Flag.bFound && Flag.bEnabled)
+if (Flag.bFound && Flag.bEnabled)
 {
     // Show the new game mode
 }
@@ -401,13 +414,12 @@ Flag reads use cached values and don't make a request. With `bPreloadFeatureFlag
 
 | Field | Description |
 | --- | --- |
-| `Status` | The result of the read. |
 | `bFound` | Whether the flag is known. A known `false` flag is different from a missing flag. |
 | `bEnabled` | Whether the flag is enabled. |
 | `Value` | A boolean, or the variant string of a multivariate flag. |
 | `bHasPayload` | Whether the flag has a payload. A JSON `null` payload counts as a payload. |
 | `Payload` | The JSON payload. |
-| `Record` | The complete SDK record, including evaluation metadata. |
+| `Record` | Raw SDK flag fields (`key`, `enabled`, `variant`, `has_payload`, and `payload`). |
 
 ### Multivariate flags
 
@@ -459,11 +471,11 @@ PostHog->ReloadFeatureFlags();
 UFUNCTION()
 void HandleFlagsChanged(const FPostHogFeatureFlagsUpdate& Update);
 
-// After setup:
+// Bind before calling Setup (or inside HandlePostHogSetup) so you don't miss disk-restored or startup updates:
 PostHog->OnFeatureFlagsChanged.AddDynamic(this, &UMyGameInstance::HandleFlagsChanged);
 ```
 
-The subsystem delivers updates on the game thread for automatic (including startup), restored, and manual loads. If several updates arrive between deliveries, you receive only the latest. An update includes only enabled flags. Use `GetFeatureFlags()` for all cached results. `bErrorsLoading` and `bPartial` report a load that had errors or returned only some flags.
+Bind **On Feature Flags Changed** before you call `Setup` (or inside your **On Setup Completed** handler). Updates that arrive during setup are buffered and delivered in order right after **On Setup Completed**, so binding later misses disk-restored and startup updates. The subsystem delivers updates on the game thread for automatic (including startup), restored, and manual loads, and rapid updates can fire multiple times. An update includes only enabled flags; use `GetFeatureFlags()` for all cached results. `bErrorsLoading` is `true` if the latest load failed, returned partial results, or had invalid payloads.
 
 ### Properties for flag evaluation
 
@@ -499,13 +511,17 @@ Options.Host = TEXT("<ph_client_api_host>");
 FPostHogConfig Config = Options.ToNative();
 Config.BeforeSend = [](FJsonObject& Event)
 {
-    Event.GetObjectField(TEXT("properties"))->RemoveField(TEXT("player_email"));
+    const TSharedPtr<FJsonObject>* Props = nullptr;
+    if (Event.TryGetObjectField(TEXT("properties"), Props) && Props)
+    {
+        (*Props)->RemoveField(TEXT("player_email"));
+    }
     return true; // Return false to drop the event
 };
 PostHog->SetupWithConfig(MoveTemp(Config), Options.bEnableInEditor, Options.bEnableOnDedicatedServer);
 ```
 
-The object includes `event`, `distinct_id`, `properties`, `options`, `groups`, `timestamp`, and `uuid`. Keep every field that you don't change.
+The object includes `event`, `distinct_id`, `properties`, `groups`, `timestamp`, and `uuid`, plus `options` when non-empty. Keep every field that you don't change.
 
 > **Warning:** Never block on the game thread in a `BeforeSend` hook. Shutdown waits for a running hook, and the engine closes clients on the game thread at exit. A hook that waits for the game thread, or for any thread that can shut down the client, can deadlock your game.
 
@@ -524,13 +540,13 @@ Events flush after 20 queued events or 30 seconds by default. To request deliver
 TSharedFuture<FPostHogDrainResult> Flush = Client->FlushAsync();
 
 // Later, for example in a tick:
-if (Flush.IsReady() && Flush.Get().Status == EPostHogResult::Ok)
+if (Flush.IsReady() && Flush.Get().Delivery == EPostHogDeliveryOutcome::Attempted)
 {
     // The SDK finished this flush attempt
 }
 ```
 
-`FPostHogDrainResult` reports persistence (`State`) and delivery (`Delivery`) separately. A completed flush can leave retries pending. It doesn't confirm ingestion.
+`FPostHogDrainResult` reports persistence (`State`, an `EPostHogPersistenceOutcome` such as `Persisted`, `MemoryOnly`, or `TimedOut`) and delivery (`Delivery`, an `EPostHogDeliveryOutcome` such as `Attempted`, `Stopped`, or `TimedOut`) separately. A completed flush can leave retries pending. It doesn't confirm ingestion.
 
 The subsystem shuts down its client when the game instance shuts down or the engine exits. To shut down earlier, call `Shutdown` and bind **On Shutdown Completed**:
 
@@ -538,7 +554,7 @@ The subsystem shuts down its client when the game instance shuts down or the eng
 PostHog->Shutdown();
 ```
 
-Shutdown stops new events immediately, then waits up to `ShutdownTimeoutMilliseconds` (three seconds by default) for SDK work. If the deadline stops delivery, the result reports `Delivery` as `TimedOut`. Network requests that are already in progress can finish in the background. `bJoined` is `true` after all SDK callbacks are done. You can call `Setup` again after shutdown completes.
+Shutdown stops new events immediately, then waits up to `ShutdownTimeoutMilliseconds` (three seconds by default) for SDK work. `OnShutdownCompleted` receives an `FPostHogDrainResult` whose `State` reports persistence (such as `Persisted`, `MemoryOnly`, or `TimedOut`) and whose `Delivery` reports whether the delivery worker finished cleanly (`Stopped`) or hit the deadline (`TimedOut`). Network requests that are already in progress can finish in the background. Native `FPostHogConfig` callbacks (`BeforeSend` and `OnFeatureFlagsChanged`) can still finish or be destroyed asynchronously off the game thread after shutdown, so capture only thread-safe, self-owning, or weak references (`TSharedPtr`, `TWeakPtr`, or `TWeakObjectPtr`) instead of raw pointers or references. You can call `Setup` again after shutdown completes.
 
 Live Coding and other dynamic module reloads aren't supported. Restart the editor after you rebuild C++ code.
 
@@ -579,8 +595,9 @@ PostHog->StopSessionReplay();
 Before recording starts, these conditions must be true:
 
 - Session Replay is enabled for your project. The SDK loads these settings asynchronously after setup, so check `IsSessionReplayActive()` before you expect frames.
-- The project's replay settings don't use sampling below 100%, a linked flag, a minimum duration, or event triggers. The SDK doesn't support these settings, so recording stays off.
+- The project's replay settings don't use sampling below 100%, a linked flag, a minimum duration, event triggers, or `triggerGroups`. The SDK doesn't support these settings, so recording stays off.
 - The player hasn't opted out. The SDK ignores a start while opted out. Start again after `OptIn`.
+- The engine is running with an active rendering RHI (recording isn't available on headless servers or with `-nullrhi`).
 
 After `StopSessionReplay`, frames that the SDK has already started to capture can still complete. The SDK keeps replay frames only in memory, so frames can be lost when the game exits or shuts down.
 
@@ -597,7 +614,7 @@ Set these fields on `Options.Replay` (`FPostHogReplaySettings`):
 
 ## Blueprint usage
 
-Get the **PostHog Game Instance Subsystem** node, then call these nodes on it:
+Add the **Get PostHogSubsystem** node, then call these nodes on it:
 
 | Category | Nodes |
 | --- | --- |
@@ -607,7 +624,7 @@ Get the **PostHog Game Instance Subsystem** node, then call these nodes on it:
 | Screenshot replay | **Start Session Replay**, **Stop Session Replay**, **Is Session Replay Active** |
 | Unreal Analytics | **Bind Analytics Provider**, **Unbind Analytics Provider** |
 
-To build properties, use **Make String Value**, **Make Boolean Value**, **Make Number Value**, **Make Object Value**, **Make Array Value**, or **Make Null Value** with **Set Property**. You can also use **Parse Properties** with a JSON object. To read flag values, use **Try Get Boolean**, **Try Get String**, and **Value To JSON**.
+To build properties, use **Make String Value**, **Make Boolean Value**, **Make Number Value**, **Make Object Value**, **Make Array Value**, or **Make Null Value** with **Set Property**. You can also use **Parse Properties** with a JSON object or serialize properties back to JSON with **Properties To JSON**. To read flag values, use **Try Get Boolean**, **Try Get String**, and **Value To JSON**.
 
 Screen views, registered properties, groups, sessions, flush, and `BeforeSend` are available only in C++ through the [native client](#the-native-client).
 
@@ -620,8 +637,9 @@ Screen views, registered properties, groups, sessions, flush, and `BeforeSend` a
 3. Check that `Capture` returns `Accepted`. `Closed` means that setup hasn't completed or the client has shut down.
 4. Verify that your project token and host match your PostHog project and region.
 5. Check whether the player opted out.
-6. Call `FlushAsync` to request delivery instead of waiting for the automatic interval.
-7. Check the Output Log for `LogPostHog` warnings and errors. The SDK logs why it disabled a client, failed deliveries, and storage errors there.
+6. In sandboxed macOS Shipping builds, verify that `com.apple.security.network.client` is enabled (see [packaged macOS builds](#packaged-macos-builds)).
+7. Call `FlushAsync` to request delivery instead of waiting for the automatic interval.
+8. Check the Output Log for warnings and errors under `LogPostHog`, `LogPostHogSubsystem`, `LogPostHogAnalytics`, `LogPostHogAnalyticsModule`, and `LogPostHogReplay`. The SDK logs why it disabled a client, failed deliveries, and storage errors there.
 
 ### Flags aren't found
 
@@ -629,4 +647,4 @@ Flags load asynchronously after setup. Bind **On Feature Flags Changed**, or rea
 
 ### Screenshot replay doesn't record
 
-Check that you called `StartSessionReplay` after any opt-in, that `IsSessionReplayActive()` returns `true`, and that your project's replay settings don't use sampling, a linked flag, a minimum duration, or event triggers.
+Check that you called `StartSessionReplay` after any opt-in, that `IsSessionReplayActive()` returns `true`, that the game is running with an active rendering RHI (not `-nullrhi` or a headless server), and that your project's replay settings don't use sampling, a linked flag, a minimum duration, event triggers, or `triggerGroups`.
