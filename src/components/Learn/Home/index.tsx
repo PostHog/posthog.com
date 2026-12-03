@@ -12,6 +12,7 @@ import usePocketGuideCounts from '../../../hooks/usePocketGuideCounts'
 import usePostHog from '../../../hooks/usePostHog'
 import { PUBLISHED_POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
 import PlaygroundPreview from './PlaygroundPreview'
+import Helpers from './Helpers'
 import PromptLibrary from './PromptLibrary'
 import YourLearning from './YourLearning'
 import VideoLibrary from '../LearnTV/VideoLibrary'
@@ -196,6 +197,7 @@ export default function LearnHome({ section }: { section: LearnHomeSection }): J
                 <div className="@container not-prose">
                     {section !== 'you' && <Hero />}
                     {section === 'pocket-guides' && <PocketGuideCollection />}
+                    {section === 'pocket-guides' && <Helpers />}
                     {section === 'videos' && <VideoLibrary />}
                     {section === 'prompts' && <PromptLibrary />}
                     {section === 'playground' && <PlaygroundPreview />}
