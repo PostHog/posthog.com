@@ -95,6 +95,27 @@ const faqs = [
         ),
     },
     {
+        q: 'What does the price of a session recording include?',
+        a: (
+            <p>
+                Recording the session without slowing your product down, masking private data on the device, storing the
+                recording, and playback for everyone on your team.{' '}
+                <Link to="/docs/billing/what-you-pay-for-per-recording">Our docs</Link> explain each step.
+            </p>
+        ),
+    },
+    {
+        q: 'What does the price of a feature flag include?',
+        a: (
+            <p>
+                Answering on every page load, giving each user the same answer every time, targeting on your user data,
+                and keeping your product working when something fails. You pay per flag request, not per flag, and
+                experiments bill as flag requests too.{' '}
+                <Link to="/docs/billing/what-you-pay-for-per-feature-flag">Our docs</Link> explain each step.
+            </p>
+        ),
+    },
+    {
         q: 'How long does PostHog retain data (events, recordings, logs)?',
         a: (
             <>
