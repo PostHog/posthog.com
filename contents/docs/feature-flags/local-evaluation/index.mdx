@@ -370,7 +370,7 @@ Local evaluation is not possible for flags that:
 
 ### Known-absent property keys
 
-> **Note:** Supported in v4.28.0 and above of our [PHP](/docs/libraries/php) SDK, v3.41.0 and above of our [Ruby](/docs/libraries/ruby) SDK, and v8.9.0 and above of our [Python](/docs/libraries/python) SDK.
+> **Note:** Supported in v4.28.0 and above of our [PHP](/docs/libraries/php) SDK, v3.41.0 and above of our [Ruby](/docs/libraries/ruby) SDK, v8.9.0 and above of our [Python](/docs/libraries/python) SDK, and v2.10.0 and above of our [Go](/docs/libraries/go) SDK.
 
 If you know a person or group doesn't have a property, pass its key as known absent. Local evaluation then treats the key as unset, even if you also pass a value for it:
 
@@ -410,6 +410,16 @@ $flags = PostHog::evaluateFlags(
     personPropertyKeysKnownAbsent: ['email'],
     groupPropertyKeysKnownAbsent: ['company' => ['industry']],
 );
+```
+
+```go
+flags, err := client.EvaluateFlags(posthog.EvaluateFlagsPayload{
+    DistinctId:                    "distinct_id_of_the_user",
+    PersonProperties:              posthog.NewProperties().Set("plan", "pro"),
+    PersonPropertyKeysKnownAbsent: []string{"email"},
+    Groups:                        posthog.NewGroups().Set("company", "acme"),
+    GroupPropertyKeysKnownAbsent:  map[string][]string{"company": {"industry"}},
+})
 ```
 
 </MultiLanguage>
