@@ -1,13 +1,13 @@
 import React from 'react'
 import { Card } from 'components/UI/Card'
-import useProduct from 'hooks/useProduct'
+import { useCurrentProduct } from 'components/Products/ProductRedesign'
 import 'components/Scale/receipt.css'
 
 const rule = 'border-t border-dashed border-[rgb(var(--text-primary)/0.4)]'
 const allocation = new Intl.NumberFormat('en-US', { notation: 'compact', compactDisplay: 'long' })
 
-export default function FreeTierReceipt({ productHandle }: { productHandle: string }): JSX.Element | null {
-    const { freeLimit, unit } = (useProduct({ handle: productHandle }) as any) ?? {}
+export default function FreeTierReceipt(): JSX.Element | null {
+    const { freeLimit, unit } = useCurrentProduct() ?? {}
     if (!freeLimit || !unit) {
         return null
     }

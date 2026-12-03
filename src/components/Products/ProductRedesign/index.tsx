@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { createContext, useContext, useRef } from 'react'
 import SEO from 'components/seo'
 import ReaderView from 'components/ReaderView'
 import useProduct from 'hooks/useProduct'
@@ -6,6 +6,10 @@ import { useProductInterest } from 'hooks/useProductInterest'
 import ProgressBar from 'components/ProgressBar'
 import buildProductMenuTabs from 'components/Products/ReaderViewProduct/buildProductMenuTabs'
 import ProductSwitcher from 'components/Products/ReaderViewProduct/ProductSwitcher'
+
+const ProductContext = createContext<any>(null)
+
+export const useCurrentProduct = (): any => useContext(ProductContext)
 
 interface ProductRedesignProps {
     productHandle: string
@@ -56,7 +60,7 @@ export default function ProductRedesign({ productHandle, children }: ProductRede
                 productSelect={<ProductSwitcher activeHandle={productData.handle} surface="product" />}
             >
                 <div ref={contentRef} className="w-full">
-                    {children}
+                    <ProductContext.Provider value={productData}>{children}</ProductContext.Provider>
                 </div>
             </ReaderView>
         </>
