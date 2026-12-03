@@ -216,7 +216,7 @@ export const tools = [
         handle: 'trends',
         name: 'Graphs & trends',
         searchDescription: 'Plot events over time with filters and breakdowns.',
-        slug: 'trends',
+        slug: 'product-analytics',
         category: 'dataviz',
     },
     {
