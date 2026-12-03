@@ -14,7 +14,7 @@ The templates are generalized from the automations that PostHog's own support te
 
 - **Support with at least one channel**, such as email, the widget, or Slack. See [start here](/docs/support/start-here).
 - **The ticket events and steps.** Tickets emit events, such as `$conversation_ticket_created`, that start automations. The **Get ticket**, **Update ticket**, and **Send message** steps read and change tickets. See [automate ticket handling](/docs/support/workflows) for each event and its properties.
-- **Status changes from a workflow start no automations.** When an **Update ticket** step changes the status, no `$conversation_ticket_status_changed` event is emitted, so automations that listen for a status change don't start. Status changes from anywhere else, such as a teammate, emit the event. The recipes below say where this matters.
+- **Status changes from a workflow start no automations.** When an **Update ticket** step changes the status, no `$conversation_ticket_status_changed` event is emitted. Automations that start on a status change, such as the SLA pause, don't run for that change. The recipes below say where this matters.
 - **A verified sending domain**, for the recipes that email customers. Pick a sender in each email step before you enable the automation. See [set up your domain](/docs/workflows/domain).
 - **Slack connected**, for the recipes that post to Slack. The templates leave the workspace and channel empty, so pick them in each Slack step, also in the branches, before you enable the automation. See [Slack, SMS, and webhooks](/docs/workflows/automations/slack-sms-webhooks).
 - **[Customer Analytics](/docs/customer-analytics)**, for the recipe that tells the account team.
@@ -194,10 +194,9 @@ To set them up:
 1. Create a hosted survey in [Surveys](/docs/surveys). Make the first question a rating from 1 to 5, and the second an open comment.
 2. To skip the rating question for customers who already picked a score in the email, set it to **Automatically submit on selection**. See [pre-fill a hosted survey](/docs/surveys/creating-surveys).
 3. Paste the survey's link into the `csat_survey_url` variable of the send template, and pick a sender in its email step.
-4. In the response template's trigger, limit it to your CSAT survey, so answers to other surveys that carry a ticket ID don't reach the ticket as CSAT. Then check that the trigger still requires a completed survey and a `ticket_id` property, and add those filters back if they're gone.
-5. Enable the response template, then the send template.
+4. Enable the response template, then the send template.
 
-The response template only runs for a completed survey with a ticket ID, so a customer who clicks a rating and then closes the survey doesn't reach the ticket. The send template only emails tickets that have a customer email.
+The response template runs for each completed survey with a `ticket_id` property. A customer who clicks a rating and then closes the survey doesn't reach the ticket. If another survey in your project also sends a `ticket_id`, its answers reach the ticket too. The send template only emails tickets that have a customer email.
 
 ![A CSAT response in Slack](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/Clean_Shot_2026_10_26_at_18_18_26_2x_6510ccae29.png)
 
