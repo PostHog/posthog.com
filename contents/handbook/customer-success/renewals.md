@@ -60,6 +60,7 @@ Timings are measured from the credit expiry date or the projected run-out date, 
 
 | Stage | Probability | Forecast category | When | What it means | Exit criteria |
 | --- | --- | --- | --- | --- | --- |
+| Churn Risk | 20% | Pipeline | Anytime prior to renewal | The customer is not engaged in the renewal conversation, and is actively at risk of churning. | The account is no longer at risk. |
 | Upcoming | 50% | Pipeline | Until 3 months out | The opportunity exists and the renewal conversation hasn't started. | We've entered the 3-month renewal window and you've confirmed the date the customer would otherwise move to monthly. |
 | Engaged | 60% | Best Case | 3 months out | You've raised the renewal and the customer is getting the right people into the conversation. | The signer and the budget owner are identified and part of the conversation. You know the process to get the order form signed. |
 | Sizing | 70% | Best Case | 3 to 2 months out | You've discussed the renewal and shared a quote. | Credit amount, discount, term, and start date are agreed in writing. |
