@@ -7,7 +7,8 @@ const {
     pageUrlsFromTree,
     contentPathToUrl,
     pocketGuidePathsFromSource,
-    sdkReferencesFromSource,
+    sampleUrls,
+    lostUrls,
     redirectFor,
     addedH1s,
 } = require('./check')
@@ -165,18 +166,13 @@ test('ignores known false alarms', () => {
     )
     assert.equal(widened.filter((f) => f.title.includes('removed')).length, 0)
     const widenedPattern = analyzeRedirects(
-        [{ source: '/docs/libraries/:sdk(node|python)/:major(\\d+)', destination: '/docs/libraries/:sdk/:major.x.x' }],
-        [
-            {
-                source: '/docs/libraries/:sdk(node|python|go)/:major(\\d+)',
-                destination: '/docs/libraries/:sdk/:major.x.x',
-            },
-        ]
+        [{ source: '/docs/libraries/:sdk(node|go)/:major(\\d+):ext(\\.md)?', destination: '/docs/libraries/:sdk' }],
+        [{ source: '/docs/libraries/:sdk(node|go|rust)/:major(\\d+):ext(\\.md)?', destination: '/docs/libraries/:sdk' }]
     )
     assert.equal(widenedPattern.filter((f) => f.title.includes('removed')).length, 0)
     const narrowedPattern = analyzeRedirects(
-        [{ source: '/docs/libraries/:sdk(node|python)/:major(\\d+)', destination: '/docs/libraries/:sdk/:major.x.x' }],
-        [{ source: '/docs/libraries/:sdk(node)/:major(\\d+)', destination: '/docs/libraries/:sdk/:major.x.x' }]
+        [{ source: '/docs/libraries/:sdk(node|go)/:major(\\d+)', destination: '/docs/libraries/:sdk' }],
+        [{ source: '/docs/libraries/:sdk(node)/:major(\\d+)', destination: '/docs/libraries/:sdk' }]
     )
     assert.equal(narrowedPattern.filter((f) => f.title.includes('removed')).length, 1)
     const matcherOnly = analyzeFiles(
@@ -248,30 +244,35 @@ export const POCKET_GUIDE_VOLUMES: PocketGuideVolume[] = [
     assert.deepEqual(analyzeFiles(files, [], { pageUrls, pocketGuides }), [])
 })
 
-test('treats published SDK reference pages from Strapi as pages', () => {
-    const sdkReferences = sdkReferencesFromSource(`
-const PUBLISHED_SDK_REFERENCES = [
-    'posthog-python',
-    'posthog-react-native',
-]
+test('samples the URLs of a redirect source', () => {
+    assert.deepEqual(sampleUrls('/a'), ['/a'])
+    assert.deepEqual(sampleUrls('/a/:sdk(node|go)/:major(\\d+):ext(\\.md)?'), [
+        '/a/node/1.md',
+        '/a/node/1',
+        '/a/go/1.md',
+        '/a/go/1',
+    ])
+    assert.deepEqual(sampleUrls('/a/:path*'), ['/a/sample/sub', '/a'])
+    assert.deepEqual(sampleUrls('/a/(.*)'), [])
+})
 
-const isSdkReferencePage = (file) => file === 'reference.md'`)
-    assert.deepEqual(sdkReferences, ['python', 'react-native'])
+test('asks the preview about deleted pages and removed redirects that nothing else serves', () => {
     const files = [
         { filename: 'contents/docs/libraries/react-native/index.mdx', status: 'removed', patch: '' },
-        { filename: 'contents/docs/libraries/ruby/index.mdx', status: 'removed', patch: '' },
-        {
-            filename: 'contents/docs/real.mdx',
-            status: 'modified',
-            patch: '@@\n+[a](/docs/libraries/react-native/migration) [b](/docs/libraries/python/4.x.x#x) [c](/docs/libraries/ruby/migration)',
-        },
+        { filename: 'contents/docs/kept.mdx', status: 'removed', patch: '' },
     ]
-    const findings = analyzeFiles(files, [], { pageUrls: new Set(['/docs/real']), sdkReferences })
-    assert.deepEqual(
-        findings.map((f) => [f.title, f.detail.includes('/docs/libraries/react-native')]),
-        [
-            ['Page deleted without a redirect', false],
-            ['1 link to missing pages', false],
-        ]
-    )
+    const baseRedirects = [
+        { source: '/old/:sdk(node|go)', destination: '/new/:sdk' },
+        { source: '/gone', destination: '/docs/kept' },
+    ]
+    const headRedirects = [{ source: '/old/:sdk(node)', destination: '/new/:sdk' }]
+    assert.deepEqual(lostUrls(files, baseRedirects, headRedirects, new Set(['/docs/kept'])), [
+        '/docs/libraries/react-native',
+        '/old/go',
+        '/gone',
+    ])
+
+    // A page that the preview serves, such as an SDK reference from Strapi, is not deleted.
+    const pageUrls = new Set(['/docs/libraries/react-native'])
+    assert.deepEqual(analyzeFiles(files.slice(0, 1), [], { pageUrls }), [])
 })

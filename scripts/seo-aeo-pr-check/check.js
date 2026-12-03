@@ -25,9 +25,13 @@ const CHECKED_URL_PREFIX =
 // Pages that gatsby/createPages.ts builds from API data, with no file under contents/.
 const GENERATED_URL_PATTERN = /\/(api|references|tags|categories)(\/|$)|^\/docs\/data-pipelines\/\w+s\//
 const POCKET_GUIDES_PATH = 'src/constants/pocketGuides.ts'
-const SDK_REFERENCES_PATH = 'gatsby/sdkMarkdownReferences.js'
 const PRODUCTION_ORIGIN = 'https://posthog.com'
 const MAX_PRODUCTION_CHECKS = 50
+// .github/workflows/deploy-preview.yml builds each same-repo PR and deploys it to this Cloudflare Pages project.
+const PREVIEW_WORKFLOW = 'deploy-preview.yml'
+const PREVIEW_JOB = 'Build & deploy preview'
+const previewOrigin = (number) => `https://pr-${number}.posthog-preview.pages.dev`
+const SAMPLE_VALUES = ['sample', '1', '.md', 'sample/sub']
 
 function isPagePath(filename) {
     if (!filename || !filename.startsWith('contents/') || !PAGE_EXTENSIONS.test(filename)) {
@@ -77,23 +81,6 @@ function pocketGuidePathsFromSource(source) {
     return paths
 }
 
-// Reads the SDK names from PUBLISHED_SDK_REFERENCES in gatsby/sdkMarkdownReferences.js. gatsby/onPreBootstrap.ts
-// writes their pages from Strapi at build time, so they have no file in the tree.
-function sdkReferencesFromSource(source) {
-    const start = (source || '').indexOf('PUBLISHED_SDK_REFERENCES = [')
-    if (start === -1) {
-        return []
-    }
-    const list = source.slice(start, source.indexOf(']', start))
-    return [...list.matchAll(/['"]posthog-([\w-]+)['"]/g)].map((match) => match[1])
-}
-
-// True for /docs/libraries/<sdk>, /docs/libraries/<sdk>/migration, and /docs/libraries/<sdk>/<major>.x.x.
-function isSdkReferenceUrl(path, sdkReferences = []) {
-    const match = /^\/docs\/libraries\/([^/]+)(\/migration|\/\d+\.x\.x)?$/.exec(path)
-    return Boolean(match && sdkReferences.includes(match[1]))
-}
-
 function sourceToRegExp(source) {
     const paramPattern = /(\/)?:(\w+)(\([^)]*\))?([*+?])?/g
     let pattern = ''
@@ -121,6 +108,41 @@ function sourceToRegExp(source) {
     return new RegExp(`^${pattern}/?$`)
 }
 
+// Concrete URLs that a redirect source matches: each listed alternative of a group, and one value for
+// each other parameter. Empty when a parameter has a pattern that no sample value fills.
+function sampleUrls(source) {
+    const paramPattern = /(\/)?:(\w+)(\([^)]*\))?([*+?])?/g
+    let urls = ['']
+    let lastIndex = 0
+    for (const match of source.matchAll(paramPattern)) {
+        const [text, slash = '', , group, modifier] = match
+        let values
+        if (group) {
+            const inner = group.slice(1, -1)
+            const alternatives = inner
+                .split('|')
+                .filter((alternative) => /^(?:[\w-]|\\.)+$/.test(alternative))
+                .map((alternative) => alternative.replace(/\\(.)/g, '$1'))
+            const generic = SAMPLE_VALUES.find((value) => new RegExp(`^(?:${inner})$`).test(value))
+            values = [...new Set([...alternatives, ...(generic ? [generic] : [])])]
+        } else {
+            values = [modifier === '*' || modifier === '+' ? 'sample/sub' : 'sample']
+        }
+        const parts = values.map((value) => `${slash}${value}`)
+        if (modifier === '?' || (!group && modifier === '*')) {
+            parts.push('')
+        }
+        const literal = source.slice(lastIndex, match.index)
+        if (parts.length === 0 || /[(*]/.test(literal)) {
+            return []
+        }
+        urls = urls.flatMap((url) => parts.map((part) => `${url}${literal}${part}`))
+        lastIndex = match.index + text.length
+    }
+    const rest = source.slice(lastIndex)
+    return /[(*]/.test(rest) ? [] : [...new Set(urls.map((url) => `${url}${rest}`))]
+}
+
 function escapeRegExp(text) {
     return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
@@ -138,19 +160,6 @@ function redirectFor(redirects, url) {
     })
 }
 
-// True when the head source only adds alternatives to the groups of the base source
-// (`:sdk(node|python)` -> `:sdk(node|python|ruby)`), so it still matches every URL the base source matched.
-function widensSource(baseSource, headSource) {
-    const groups = /\(([^()]*)\)/g
-    if (baseSource.replace(groups, '()') !== headSource.replace(groups, '()')) {
-        return false
-    }
-    const headGroups = [...headSource.matchAll(groups)].map((match) => match[1].split('|'))
-    return [...baseSource.matchAll(groups)].every((match, i) =>
-        match[1].split('|').every((alternative) => headGroups[i].includes(alternative))
-    )
-}
-
 function isTemporary(redirect) {
     return redirect.permanent === false || [302, 303, 307].includes(redirect.statusCode)
 }
@@ -164,7 +173,7 @@ function normalizeUrl(url) {
 }
 
 // True when the URL is a known page or redirect, or sits outside the paths this check can verify.
-function resolvesToPage(url, pageUrls, redirects, sdkReferences = []) {
+function resolvesToPage(url, pageUrls, redirects) {
     if (!pageUrls) {
         return true
     }
@@ -172,7 +181,7 @@ function resolvesToPage(url, pageUrls, redirects, sdkReferences = []) {
     if (!CHECKED_URL_PREFIX.test(`${path}/`) || GENERATED_URL_PATTERN.test(path)) {
         return true
     }
-    return pageUrls.has(path) || isSdkReferenceUrl(path, sdkReferences) || Boolean(redirectFor(redirects, path))
+    return pageUrls.has(path) || Boolean(redirectFor(redirects, path))
 }
 
 function pageUrlsFromTree(tree, pocketGuides = {}) {
@@ -201,12 +210,12 @@ function addedLinks(patch) {
 
 // Returns the paths that production serves without an error. Production has every page that
 // already ships, including routes that gatsby/createPages.ts builds and this check cannot predict.
-async function livePaths(urls) {
+async function livePaths(urls, origin = PRODUCTION_ORIGIN) {
     const paths = [...new Set(urls.map(normalizeUrl))].slice(0, MAX_PRODUCTION_CHECKS)
     const results = await Promise.all(
         paths.map(async (path) => {
-            const url = new URL(path, PRODUCTION_ORIGIN)
-            if (url.origin !== PRODUCTION_ORIGIN) {
+            const url = new URL(path, origin)
+            if (url.origin !== origin) {
                 return null
             }
             try {
@@ -291,7 +300,7 @@ function clean(text) {
         .slice(0, 200)
 }
 
-function analyzeRedirects(baseRedirects, headRedirects, pageUrls = null, sdkReferences = []) {
+function analyzeRedirects(baseRedirects, headRedirects, pageUrls = null) {
     const findings = []
     const baseKeys = new Set(baseRedirects.map(redirectKey))
     const headSourceSet = new Set(headRedirects.map((r) => r.source))
@@ -327,7 +336,7 @@ function analyzeRedirects(baseRedirects, headRedirects, pageUrls = null, sdkRefe
         if (
             !destination.includes(':') &&
             destination.startsWith('/') &&
-            !resolvesToPage(destination, pageUrls, headSources, sdkReferences)
+            !resolvesToPage(destination, pageUrls, headSources)
         ) {
             findings.push({
                 severity: 'blocker',
@@ -366,16 +375,11 @@ function analyzeRedirects(baseRedirects, headRedirects, pageUrls = null, sdkRefe
         }
     }
 
-    // Compare by source: a redirect with a new destination still serves the old URL. A redirect that
-    // a real page replaces still serves the URL too, and so does a literal source that a new pattern
-    // covers (`/a` -> `/a:ext(\\.md)?`), or a pattern that a wider pattern replaces.
+    // Compare by source: a redirect with a new destination still serves the old URL. A redirect is
+    // also still served when a page or another redirect at the PR head serves every URL it matched
+    // (`/a` -> `/a:ext(\\.md)?`, or `:sdk(node|go)` -> `:sdk(node|go|rust)`).
     const removed = baseRedirects.filter(
-        (r) =>
-            !headSourceSet.has(r.source) &&
-            !r.has &&
-            !(pageUrls && pageUrls.has(normalizeUrl(r.source))) &&
-            !(!/[:(*]/.test(r.source) && redirectFor(headSources, r.source)) &&
-            !headSources.some((h) => widensSource(r.source, h.source))
+        (r) => !headSourceSet.has(r.source) && !r.has && !isStillServed(r.source, pageUrls, headSources)
     )
     if (removed.length > 0) {
         const sample = removed
@@ -393,6 +397,30 @@ function analyzeRedirects(baseRedirects, headRedirects, pageUrls = null, sdkRefe
         })
     }
     return findings
+}
+
+function isStillServed(source, pageUrls, headSources) {
+    const urls = sampleUrls(source)
+    return (
+        urls.length > 0 &&
+        urls.every((url) => (pageUrls && pageUrls.has(normalizeUrl(url))) || Boolean(redirectFor(headSources, url)))
+    )
+}
+
+// URLs that the PR may stop serving: deleted or moved pages, and samples of removed redirects that
+// nothing at the PR head serves yet. The preview build decides if they still work.
+function lostUrls(files, baseRedirects, headRedirects, pageUrls, pocketGuides = {}) {
+    const headSourceSet = new Set(headRedirects.map((r) => r.source))
+    const headSources = headRedirects.filter((r) => !r.has)
+    const pages = files
+        .map((f) => (f.status === 'removed' ? f.filename : f.status === 'renamed' ? f.previous_filename : null))
+        .filter(isPagePath)
+        .map((filename) => contentPathToUrl(filename, pocketGuides))
+    const redirects = baseRedirects
+        .filter((r) => !headSourceSet.has(r.source) && !r.has)
+        .flatMap((r) => sampleUrls(r.source))
+        .filter((url) => !pageUrls.has(normalizeUrl(url)) && !redirectFor(headSources, url))
+    return [...pages, ...redirects].filter((url) => !pageUrls.has(normalizeUrl(url)))
 }
 
 function analyzeVercelConfig(baseConfig, headConfig) {
@@ -443,13 +471,11 @@ function analyzeVercelConfig(baseConfig, headConfig) {
 // ctx.pageUrls: every page URL at the PR head, or null when the tree was not loaded.
 // ctx.sizes: file size in bytes by path at the PR head.
 // ctx.pocketGuides: pocket guide public paths by volume id, from pocketGuidePathsFromSource.
-// ctx.sdkReferences: SDKs whose reference pages Strapi writes at build time, from sdkReferencesFromSource.
 function analyzeFiles(files, headRedirects, ctx = {}) {
     const findings = []
     const pageUrls = ctx.pageUrls || null
     const sizes = ctx.sizes || {}
     const pocketGuides = ctx.pocketGuides || {}
-    const sdkReferences = ctx.sdkReferences || []
     const missingLinks = []
     const redirectedLinks = []
     const imagesWithoutAlt = []
@@ -468,11 +494,7 @@ function analyzeFiles(files, headRedirects, ctx = {}) {
         // vercel.json rewrites every /teams/ URL to the team page, so a deleted team file never returns 404.
         if (lostPath && isPagePath(lostPath) && !lostPath.startsWith('contents/teams/')) {
             const oldUrl = contentPathToUrl(lostPath, pocketGuides)
-            if (
-                !servedUrls.has(oldUrl) &&
-                !isSdkReferenceUrl(oldUrl, sdkReferences) &&
-                !redirectFor(headRedirects, oldUrl)
-            ) {
+            if (!servedUrls.has(oldUrl) && !(pageUrls && pageUrls.has(oldUrl)) && !redirectFor(headRedirects, oldUrl)) {
                 findings.push({
                     severity: 'blocker',
                     title: status === 'removed' ? 'Page deleted without a redirect' : 'Page moved without a redirect',
@@ -665,7 +687,7 @@ function analyzeFiles(files, headRedirects, ctx = {}) {
         if (isPagePath(filename)) {
             for (const link of addedLinks(patch)) {
                 const path = normalizeUrl(link)
-                if (!resolvesToPage(link, pageUrls, headRedirects, sdkReferences)) {
+                if (!resolvesToPage(link, pageUrls, headRedirects)) {
                     missingLinks.push({ file: filename, link })
                 } else if (pageUrls && !pageUrls.has(path) && redirectFor(headRedirects, path)) {
                     redirectedLinks.push({ file: filename, link })
@@ -907,10 +929,53 @@ async function getText(github, owner, repo, path, ref) {
     }
 }
 
-async function checkPullRequest({ github, core, owner, repo, number, reviewer, backupNote }) {
+// The preview build of the PR head serves every page that Gatsby builds, which includes pages from
+// Strapi and other APIs that have no file in the tree. It does not apply the vercel.json redirects.
+// Returns 'pending' while the build runs, because the check runs again when it completes.
+async function previewFor(github, owner, repo, pr) {
+    if (pr.head.repo?.full_name !== pr.base.repo.full_name) {
+        return null
+    }
+    // A push starts this check and the preview build together, so give the build time to show.
+    let latest
+    for (let attempt = 0; attempt < 4 && !latest; attempt++) {
+        if (attempt > 0) {
+            await new Promise((resolve) => setTimeout(resolve, 15000))
+        }
+        const { data } = await github.rest.actions.listWorkflowRuns({
+            owner,
+            repo,
+            workflow_id: PREVIEW_WORKFLOW,
+            head_sha: pr.head.sha,
+            per_page: 1,
+        })
+        latest = data.workflow_runs[0]
+    }
+    if (!latest) {
+        return null
+    }
+    if (latest.status !== 'completed') {
+        return 'pending'
+    }
+    // Other jobs in the workflow, such as the broken link check, can fail after the deploy.
+    const { data } = await github.rest.actions.listJobsForWorkflowRun({ owner, repo, run_id: latest.id })
+    const deploy = data.jobs.find((job) => job.name === PREVIEW_JOB)
+    return deploy?.conclusion === 'success' ? previewOrigin(pr.number) : null
+}
+
+async function checkPullRequest({ github, core, owner, repo, number, reviewer, backupNote, headSha }) {
     const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: number })
     if (pr.state !== 'open' || pr.draft) {
         core.info(`#${number}: skipped (${pr.draft ? 'draft' : pr.state})`)
+        return
+    }
+    if (headSha && headSha !== pr.head.sha) {
+        core.info(`#${number}: skipped (the preview is for an old commit)`)
+        return
+    }
+    const preview = await previewFor(github, owner, repo, pr)
+    if (preview === 'pending') {
+        core.info(`#${number}: skipped until the preview build completes`)
         return
     }
 
@@ -939,10 +1004,6 @@ async function checkPullRequest({ github, core, owner, repo, number, reviewer, b
         touchesPages || touchesVercel
             ? pocketGuidePathsFromSource(await getText(github, owner, repo, POCKET_GUIDES_PATH, pr.head.sha))
             : {}
-    const sdkReferences =
-        touchesPages || touchesVercel
-            ? sdkReferencesFromSource(await getText(github, owner, repo, SDK_REFERENCES_PATH, pr.head.sha))
-            : []
     if (touchesPages || touchesVercel || files.some((f) => IMAGE_EXTENSIONS.test(f.filename))) {
         const { data: tree } = await github.rest.git.getTree({ owner, repo, tree_sha: pr.head.sha, recursive: 'true' })
         if (!tree.truncated) {
@@ -972,6 +1033,19 @@ async function checkPullRequest({ github, core, owner, repo, number, reviewer, b
     const headRedirects = headConfig?.redirects || []
     const baseConfig = touchesVercel ? await getJsonFile(github, owner, repo, 'vercel.json', baseSha) : null
 
+    if (pageUrls && preview) {
+        const urls = [
+            ...files.filter((f) => isPagePath(f.filename)).flatMap((f) => addedLinks(f.patch)),
+            ...(touchesVercel ? headRedirects.map((r) => r.destination) : []),
+        ].filter((url) => url?.startsWith('/') && !url.includes(':') && !resolvesToPage(url, pageUrls, headRedirects))
+        urls.push(
+            ...lostUrls(files, touchesVercel ? baseConfig?.redirects || [] : [], headRedirects, pageUrls, pocketGuides)
+        )
+        for (const path of await livePaths(urls, preview)) {
+            pageUrls.add(path)
+        }
+    }
+
     if (pageUrls) {
         // Before a link or redirect target counts as missing, confirm that production does not serve it.
         const baseKeys = new Set((baseConfig?.redirects || []).map(redirectKey))
@@ -980,15 +1054,15 @@ async function checkPullRequest({ github, core, owner, repo, number, reviewer, b
             ...(touchesVercel ? headRedirects : [])
                 .filter((r) => !baseKeys.has(redirectKey(r)) && r.destination?.startsWith('/'))
                 .map((r) => r.destination),
-        ].filter((url) => !url.includes(':') && !resolvesToPage(url, pageUrls, headRedirects, sdkReferences))
+        ].filter((url) => !url.includes(':') && !resolvesToPage(url, pageUrls, headRedirects))
         for (const path of await livePaths(targets)) {
             pageUrls.add(path)
         }
     }
 
-    const findings = analyzeFiles(files, headRedirects, { pageUrls, sizes, pocketGuides, sdkReferences })
+    const findings = analyzeFiles(files, headRedirects, { pageUrls, sizes, pocketGuides })
     if (touchesVercel) {
-        findings.push(...analyzeRedirects(baseConfig?.redirects || [], headRedirects, pageUrls, sdkReferences))
+        findings.push(...analyzeRedirects(baseConfig?.redirects || [], headRedirects, pageUrls))
         findings.push(...analyzeVercelConfig(baseConfig, headConfig))
     }
 
@@ -1036,15 +1110,27 @@ async function run({ github, context, core }) {
     const { owner, repo } = context.repo
     const reviewer = process.env.SEO_REVIEWER
     const backupNote = process.env.SEO_BACKUP_NOTE || ''
+    const workflowRun = context.payload.workflow_run
     const numbers = context.payload.pull_request
         ? [context.payload.pull_request.number]
+        : workflowRun
+        ? workflowRun.pull_requests.map((pr) => pr.number)
         : (process.env.PR_NUMBERS || '')
               .split(',')
               .map((n) => parseInt(n.trim(), 10))
               .filter((n) => Number.isInteger(n) && n > 0)
 
     for (const number of numbers) {
-        await checkPullRequest({ github, core, owner, repo, number, reviewer, backupNote })
+        await checkPullRequest({
+            github,
+            core,
+            owner,
+            repo,
+            number,
+            reviewer,
+            backupNote,
+            headSha: workflowRun?.head_sha,
+        })
     }
 }
 
@@ -1057,7 +1143,8 @@ module.exports = {
     buildComment,
     contentPathToUrl,
     pocketGuidePathsFromSource,
-    sdkReferencesFromSource,
+    sampleUrls,
+    lostUrls,
     isPagePath,
     redirectFor,
     addedH1s,
