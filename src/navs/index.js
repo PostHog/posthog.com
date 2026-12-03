@@ -7680,6 +7680,12 @@ export const docsMenu = {
                     color: 'yellow',
                 },
                 {
+                    name: 'Multimodal evals',
+                    url: '/docs/ai-evals/multimodal',
+                    icon: 'IconEye',
+                    color: 'yellow',
+                },
+                {
                     name: 'Backfills',
                     url: '/docs/ai-evals/backfills',
                     icon: 'IconRewindPlay',
