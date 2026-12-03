@@ -227,7 +227,9 @@ let server = McpAnalytics::new(posthog.clone(), options).instrument(NotesServer)
 
 - `feedback_field` and `required_feedback_field` add report arguments, each sent as `$mcp_feedback_<name>` when the value matches its schema.
 - `feedback_description` replaces the tool's description.
+- The other feedback options need `feedback_tool`. Without it, `build()` fails with `feedback options need feedback_tool`.
 - `on_feedback` runs after the event is sent. Return `None` to keep the default reply.
+- The report `on_feedback` gets is the agent's text before redaction. The event gets the redacted copy, so redact the report yourself before you file it anywhere.
 
 ## Custom dispatchers
 
