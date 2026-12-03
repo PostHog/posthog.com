@@ -12,6 +12,7 @@ import usePocketGuideCounts from '../../../hooks/usePocketGuideCounts'
 import usePostHog from '../../../hooks/usePostHog'
 import { PUBLISHED_POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
 import PlaygroundPreview from './PlaygroundPreview'
+import OpenConversations from './OpenConversations'
 import PromptLibrary from './PromptLibrary'
 import ShippingAndLearning from './ShippingAndLearning'
 import YourLearning from './YourLearning'
@@ -199,6 +200,7 @@ export default function LearnHome({ section }: { section: LearnHomeSection }): J
                     {section === 'pocket-guides' && (
                         <>
                             <PocketGuideCollection />
+                            <OpenConversations />
                             <ShippingAndLearning />
                         </>
                     )}

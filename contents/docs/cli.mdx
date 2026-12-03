@@ -132,6 +132,7 @@ Run `hog config check` to check the file.
 | Command | Description |
 | --- | --- |
 | `hog auth` | Log in, add scopes, check, and log out. See [Authentication](#authentication) |
+| `hog setup` | Takes this folder from nothing to PostHog installed and events arriving, one step at a time. It also looks in your app for tools whose data PostHog can import into the [data warehouse](/docs/data-warehouse), such as Stripe, Supabase, or a Postgres database, and ends with a link to connect each one. It reads package names, `.env` key names, and script tags, never `.env` values |
 | `hog ci setup` | Asks an admin to trust this repository's CI jobs, so they use their OIDC token instead of a stored key |
 | `hog api` | List, search, and call the PostHog MCP tools from the shell |
 | `hog query run <query>` | Runs a SQL query. `hog query check` checks a query without running it |
