@@ -79,7 +79,7 @@ npm start
 
 When you go to a route that doesn’t exist, like [http://localhost:3000/test](http://localhost:3000/test), your app captures a `not_found` event and returns the component.
 
-![Not found event](https://res.cloudinary.com/dmukukwp6/video/upload/v1710055416/posthog.com/contents/images/tutorials/broken-link-checker/not-found.mp4)
+![Not found event](https://res.cloudinary.com/dmukukwp6/image/upload/s2_not_found_events_light_d068349378.png)
 
 ## Checking 404s with a scout
 
