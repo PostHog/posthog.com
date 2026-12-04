@@ -17,9 +17,17 @@ We recommend using the same PostHog project across your product to ensure accura
 
 If you are using the [JavaScript snippet](/docs/getting-started/install?tab=snippet) or [`posthog-js`](/docs/libraries/js#option-2-install-via-package-manager), PostHog automatically sets a first-party cookie that works between subdomains. For example, the same cookie would work for `posthog.com`, `us.posthog.com`, and `merch.posthog.com`. If you initialize `posthog-js` or the snippet with either `localStorage+cookie` (the default) or just `cookie`, you don’t need to do more work to make this happen.
 
-If you set the `defaults` config option to `2026-08-29` or later, the shared cookie also wins over stale values in each subdomain's `localStorage`. This keeps the identity and session in sync when a user is identified on one subdomain while a tab is open on another. See [persistence](/docs/libraries/js/persistence#synchronize-identity-and-sessions-across-subdomains) for details.
+If you set the `defaults` config option to `2026-08-29` or later, the shared cookie also wins over stale values in each subdomain's `localStorage`. This keeps the identity and session in sync when a user is identified on one subdomain while a tab is open on another.
 
 First-party cookies ensure you get the most data possible, as third-party cookies often get blocked or removed. Similarly, you can [set up a reverse proxy to send events from your domain](/docs/advanced/proxy) so they aren’t intercepted by tracking blockers.
+
+A few things to know about cross subdomain tracking:
+
+- **Use the same project token everywhere.** Add the snippet or `posthog-js` with the same project token to your main domain and every subdomain. You don't need to bootstrap IDs between subdomains.
+- **It only works between subdomains.** A cookie can't be shared between different domains like `posthog.com` and `hogflix.com`. For those, pass the IDs as shown in the next section.
+- **It doesn't work on `localhost` or shared hosting domains.** Browsers don't share cookies between `localhost` and `app.localhost`, or between subdomains of public suffixes like `vercel.app` and `herokuapp.com`. Test cross subdomain tracking on your own domain.
+- **Moving between subdomains isn't an outbound click.** The web analytics dashboard only counts clicks to a different domain as outbound clicks. To see users move from your website to your app, use [paths](/docs/product-analytics/paths) or a [funnel](/docs/product-analytics/funnels) with a `$host` filter on each step.
+- **Cookieless mode works across subdomains too.** With [cookieless tracking](/docs/privacy/data-collection#cookieless-tracking), PostHog calculates a privacy-preserving hash from the user's IP address, user agent, and root domain. This means the same visitor gets the same ID on `website.com` and `app.website.com`. The hash changes daily, and it doesn't work across different domains.
 
 ## Cross website tracking by passing IDs across domains
 
@@ -30,6 +38,8 @@ If you are using anonymous events, call `posthog.identify()` or `posthog.createP
 ### Getting IDs on the first website
 
 To do this, first, we need to get the `distinct_id` and `session_id` from the first website. To do this, we can call `posthog.get_distinct_id()` and `posthog.get_session_id()` and pass them in the URL hash to the second domain.
+
+You can use query parameters (`?distinct_id=...`) instead of the hash (`#distinct_id=...`) if you prefer. Both work. The difference is that browsers don't send the hash to the server, so the IDs stay out of your server logs. If you use query parameters, read them on the second website with `window.location.search` instead of `window.location.hash`.
 
 A bare-bones example in React looks like this:
 
@@ -93,6 +103,40 @@ createRoot(document.getElementById('root')).render(
 ```
 
 This ensures that the `distinct_id` and `session_id` are the same on both domains.
+
+### Using the JavaScript snippet
+
+If you can only add the [JavaScript snippet](/docs/getting-started/install?tab=snippet) and some custom JavaScript to your websites, the setup is the same without React.
+
+On the first website, keep your snippet as it is and add this script after it. It adds the IDs to any link to your second domain when a user clicks it:
+
+```html
+<script>
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="https://domain2.com"]')
+    // Skip if PostHog hasn't loaded yet, so the link still works
+    if (!link || !posthog.__loaded) return
+    const url = new URL(link.href)
+    url.hash = `session_id=${posthog.get_session_id()}&distinct_id=${posthog.get_distinct_id()}`
+    link.href = url.toString()
+  })
+</script>
+```
+
+On the second website, keep the snippet's first part (the `!function(t,e){...}` loader) and replace its `posthog.init()` call with one that reads the IDs and bootstraps them:
+
+```js
+const hashParams = new URLSearchParams(window.location.hash.substring(1))
+
+posthog.init("<ph_project_token>", {
+  api_host: "<ph_client_api_host>",
+  defaults: "<ph_posthog_js_defaults>",
+  bootstrap: {
+    sessionID: hashParams.get('session_id'),
+    distinctID: hashParams.get('distinct_id')
+  }
+})
+```
 
 ### Identifying and merging users on the second website
 
@@ -228,6 +272,29 @@ posthog.capture('checkout_returned', {
   $referring_domain: 'yoursite.com'
 })
 ```
+
+## Tracking users inside an iframe
+
+If you embed a widget, form, or app in an iframe on another domain, PostHog in the iframe creates a new anonymous user. This is because browsers treat the iframe's storage as third-party and keep it separate from the page around it. The result is two people for one visitor: one on the page and one in the iframe.
+
+To connect them, pass the IDs from the page into the iframe and bootstrap them, the same as for a second website. This requires PostHog with the same project token on both the page and the iframe.
+
+On the page, set the iframe's `src` in the `loaded` callback, so the IDs are ready before the iframe loads:
+
+```js
+posthog.init("<ph_project_token>", {
+  api_host: "<ph_client_api_host>",
+  defaults: "<ph_posthog_js_defaults>",
+  loaded: (posthog) => {
+    const iframe = document.getElementById('posthog-widget')
+    iframe.src = `https://widgets.example.com/form#session_id=${posthog.get_session_id()}&distinct_id=${posthog.get_distinct_id()}`
+  }
+})
+```
+
+In the iframe, use the same `bootstrap` initialization as the [second website](#using-the-javascript-snippet). Browsers can block or clear the iframe's storage, so pass the IDs every time the iframe loads.
+
+If you host pages for your customers and they embed your widgets on their own websites, this only works when their pages also run PostHog with your project token. Without it, there are no IDs on the page to pass into the iframe. To [record sessions across iframes](/docs/session-replay/iframes), also set `session_recording.recordCrossOriginIframes` on both.
 
 ## Using third-party cookies (or their equivalent)
 
