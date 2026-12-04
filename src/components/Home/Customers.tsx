@@ -346,10 +346,6 @@ export const Customers = ({ tableClassName = '' }: { tableClassName?: string }) 
 
     return (
         <div id="customers">
-            <h2 className="mb-2">Social proof</h2>
-            <p className="mt-0">
-                Yes they actually use us, no it's not just some random engineer who tried us out 2+ years ago.
-            </p>
             <div className="@container">
                 <div className="relative grid grid-cols-2 gap-x-2 @lg:gap-x-4">
                     {groups.map((group, index) => (
