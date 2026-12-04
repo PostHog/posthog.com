@@ -28,7 +28,7 @@ The from name is your organization's name, then "via PostHog", such as "Hedgebox
 
 - It sends up to 1,000 emails a day for each project, and up to 1,000 a day to each address across your organization. The limits refill through the day. When one is reached, PostHog skips the email with the reason `daily_cap_reached`. Use the test sender to test, not for real traffic.
 - It ignores a custom `from` and `reply_to`.
-- For emails your code sends, it refuses CC, BCC, attachments, `headers`, `tags`, and reply headers.
+- For emails your code sends, it refuses CC, BCC, attachments, and reply headers.
 - Automation email steps can use a marketing category. PostHog still skips people who opted out, are suppressed, or reached the frequency cap.
 - It doesn't add UTM tags, and you can't turn off open and click tracking.
 

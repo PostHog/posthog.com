@@ -37,7 +37,7 @@ The SDKs retry the codes marked **Yes** for you, up to two times, with the same 
 | | `network_error` (SDKs) | Yes | Same as a `503`. |
 | `400` | A field code, such as `required` or `invalid` | No | Fix the field that `attr` names. |
 | `400` | `invalid_idempotency_key` | No | Send 1 to 255 visible ASCII characters. |
-| `400` | `sandbox_fields_unsupported` | No | Your project has no verified domain, so the [test sender](/docs/workflows/email/test-sender) can't send `cc`, `bcc`, `attachments`, `headers`, `tags`, or reply headers. Remove them, or [verify a domain](/docs/workflows/domain). |
+| `400` | `sandbox_fields_unsupported` | No | Your project has no verified domain, so the [test sender](/docs/workflows/email/test-sender) can't send `cc`, `bcc`, `attachments`, or reply headers. Remove them, or [verify a domain](/docs/workflows/domain). |
 | `400` | `template_not_transactional` | No | [Make it transactional](/docs/workflows/transactional/templates#use-an-existing-template). |
 | `400` | `template_not_sendable` | No | Add a subject and body, and publish. |
 | `400` | `marketing_template` | No | Remove its marketing category. |
