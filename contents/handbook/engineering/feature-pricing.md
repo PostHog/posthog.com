@@ -41,15 +41,17 @@ The main exception to this rule are our platform packages, which are flat-fee mo
 
 ### Most of our revenue should come from collecting data
 
-The bulk of our revenue should come from the ingestion, processing, and storage of the core data categories - user, application, business, and agent data. See [product priorities](/handbook/product/product-priorities) for what these are.
+The bulk of our revenue should come from the ingestion, processing, and storage of the core data categories - user, application, business, and agent data. See [our product priorities](/handbook/which-products#our-product-priorities) for what these are.
 
 Things that use data should charge people if using those products is costly to us (e.g. AI products, or things that require a lot of compute, etc.).
+
+It's okay for us to have some loss leaders, but only if they bring in a lot more than we lose on them (10x for revenue gained vs lost is a ballpark figure but don't treat it as a hard goal).
 
 ### Each product should have a path to pay for itself
 
 When picking the pricing for a new product, we should ensure we pick a pricing that allows the product to pay for itself in the mid term.
 
-While we don't have loss leaders, we accept that we might not fully understand our cost base and make money on every product on day one. We welcome this pressure to do things more efficiently and get the costs down over time.
+Outside of the loss leaders above, we accept that we might not fully understand our cost base and make money on every product on day one. We welcome this pressure to do things more efficiently and get the costs down over time.
 
 A good pricing structure allows us to bring costs down over time with pricing staying fixed, thus increasing our margins.
 

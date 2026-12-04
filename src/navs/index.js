@@ -1259,10 +1259,6 @@ export const handbookSidebar = [
                 url: '/handbook/product/per-product-cost-margin-analysis',
             },
             {
-                name: 'Product priorities',
-                url: '/handbook/product/product-priorities',
-            },
-            {
                 name: 'Prioritizing work for mature products',
                 url: '/handbook/product/prioritizing-work-for-mature-products',
             },

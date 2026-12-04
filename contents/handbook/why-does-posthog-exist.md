@@ -49,6 +49,20 @@ _Once_ we land a customer, we then let them pull _us_ upmarket as they grow. But
 
 Because we have all the context on both users and the product, we can automate large chunks of the cycle of shipping -> observing -> iterating.
 
+### AI tooling and self-driving
+
+For a little while AI and self-driving was seen as the future of PostHog. The data pyramid with "let PostHog self-drive" was seen as the ultimate goal.
+
+Though it wasn't stated explicitly (and it should have been), this changed with our Data Data Data refocusing.
+
+The future of PostHog is collecting and storing data, and providing tools that let people action that data. Letting people use agents to analyze that data is an imperative; expecting people to use our agents to analyze that data is not.
+
+We need to distinguish between the goals of PostHog overall, and the goals of the individual products. Our overarching goal is to equip every developer to build successful products. We do that primarily by collecting their data and giving them the tools - including but not limited to self-driving - to build successful products.
+
+Importantly, if someone wants to set up their own system for this, we should be okay with that. We should think of <SmallTeam slug="self-driving">self-driving</SmallTeam> as a product similar to our warehouse products (modeling, ETL, etc.) - people can use ours if they like it, but they can also bring their own. We can have huge, visionary goals for these products - the self-driving team should still aim to make our customers' products completely self-driving. But that's the goal of the individual product - not the goal of PostHog as a whole.
+
+This means that self-driving should not get any extra priority over any of our other products. It probably has a great opportunity for cross-sell from nearly every product, which is awesome. But we don't need to force people into it, and we don't need to see it as the "future" of PostHog.
+
 ## Secret master plan
 
 * Ship every tool and all the data that engineering teams need to understand their product and users
