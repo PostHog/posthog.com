@@ -13,13 +13,28 @@ tags:
   - product analytics
 ---
 
-**Estimated reading time:** 5 minutes ☕
+
 
 For some users, cost is a big concern. Too many events can cause unexpected costs when first trying a developer platform like PostHog. We want to make sure we are providing value to you as a customer, and if that means capturing fewer events, we’ll do it.
 
-For others, PostHog can overwhelm them with events. We try our best to help you avoid this by providing filtering tools for [insights](/docs/product-analytics/insights), [internal users](/tutorials/filter-internal-users), and [privacy](/tutorials/property-filter). We recommend having as much data as possible, because you never know what you need, but if you are feeling overwhelmed, there are solutions.
+For others, PostHog can overwhelm them with events. We try our best to help you avoid this by providing filtering tools for [insights](/docs/product-analytics/insights), [internal users](/tutorials/filter-internal-users), and [privacy](/tutorials/property-filter). We recommend having as much data as possible, because you never know what you need, but being overwhelmed isn't uncommon.
 
-PostHog provides options to capture fewer events and limit the number of unwanted ones. This can help lower costs and stress for new or overwhelmed users. In this tutorial, we'll explore how to limit the number of unwanted events you capture in PostHog.
+PostHog provides options to capture fewer events and limit the number of unwanted ones. This can help lower costs and stress for new or overwhelmed users. In this tutorial, we'll explore how.
+
+## Finding what creates your events
+
+Before you cut anything, find out which events make up most of your volume. The [billable usage dashboard template](/templates/posthog-billable-usage) breaks your usage down by event, SDK library, and product. You can also run this query in the [SQL editor](https://us.posthog.com/sql) to see your top events and the hosts they come from:
+
+```sql
+SELECT event, properties.$host AS host, count() AS events
+FROM events
+WHERE timestamp > now() - INTERVAL 30 DAY
+GROUP BY event, host
+ORDER BY events DESC
+LIMIT 20
+```
+
+A few events usually make up most of the volume. Start with those, and pick the methods below that fit them.
 
 ## Configuring autocapture
 
@@ -40,9 +55,46 @@ posthog.init("<ph_project_token>", {
 
 You can also disable `pageview` and `pageleave` with the `capture_pageview` option and session recordings with `disable_session_recording`. You can find all the [configuration options for our JavaScript library](/docs/libraries/js/config) in our docs.
 
-Disabling these options still enables you to use other PostHog features such as `posthog.capture()` calls or feature flags. If limiting unwanted events is what is important for you, disabling autocapture and using capture calls gives you more control over the events you are capturing.
+Disabling these options still enables you to use other PostHog features such as `posthog.capture()` calls or feature flags. If limiting unwanted events is what is important for you, disabling autocapture and using capture calls gives you more control.
 
 If you'd rather keep autocapture but limit where it runs, set [allow and ignore lists](/docs/product-analytics/autocapture#configuring-interaction-autocapture) for URLs, elements, and CSS selectors. You can also turn autocapture off without a code change by disabling **Enable autocapture for web** in your [autocapture settings](https://us.posthog.com/settings/environment-autocapture).
+
+## Turning off other automatic events
+
+Autocapture isn't the only source of automatic events. The JavaScript SDK can also capture page leaves, heatmap data, dead clicks, and web vitals. If you don't use the features they power, turn them off when you initialize PostHog:
+
+```js
+posthog.init("<ph_project_token>", {
+  api_host: "<ph_client_api_host>",
+  defaults: "<ph_posthog_js_defaults>",
+  capture_pageleave: false, // $pageleave, used for bounce rate and time on page
+  capture_heatmaps: false, // $$heatmap, used for heatmaps
+  capture_dead_clicks: false, // $dead_click
+  capture_performance: false, // $web_vitals
+});
+```
+
+Check what each event powers before you turn it off. For example, [web analytics](/docs/web-analytics) uses `$pageleave` to calculate bounce rate.
+
+## Not capturing events in development
+
+Events from `localhost` or a staging site count toward your bill like any other event. To stop the SDK from capturing on those hosts, opt them out by default:
+
+```js
+posthog.init("<ph_project_token>", {
+  api_host: "<ph_client_api_host>",
+  defaults: "<ph_posthog_js_defaults>",
+  opt_out_capturing_by_default: ["localhost", "127.0.0.1"].includes(
+    window.location.hostname
+  ),
+});
+```
+
+Add your own staging hostnames to the list. To filter test data you've already captured out of your insights, see our tutorial on [filtering internal users](/tutorials/filter-internal-users).
+
+## Identifying users only when needed
+
+By default, the JavaScript SDK captures [anonymous events](/docs/data/anonymous-vs-identified-events) until a user has a person profile, for example after you call `identify()`. Anonymous events can be up to 4x cheaper than identified ones, so only identify users when you need to, such as when they sign up or log in.
 
 ## Using feature flags
 
@@ -100,6 +152,23 @@ You can track how it is working in the transformation's **Metrics** and **Logs**
 
 > Be sure to test your filters drop the events you expect, because a filter that is too broad can drop large amounts of events. Use the transformation's built-in testing to check which events it would drop before you enable it.
 
+## Sampling events in the SDK
+
+If you need some of a noisy event but not all of it, sample it in the browser before it is sent. The JavaScript SDK includes a `sampleByEvent` function for the `before_send` option:
+
+```js
+import { sampleByEvent } from "posthog-js/customizations";
+
+posthog.init("<ph_project_token>", {
+  api_host: "<ph_client_api_host>",
+  defaults: "<ph_posthog_js_defaults>",
+  // keep half of dead click and web vitals events
+  before_send: sampleByEvent(["$dead_click", "$web_vitals"], 0.5),
+});
+```
+
+Unlike the downsampling transformation below, this only samples the events you name. You can also [sample by distinct ID, session ID, or a custom function](/docs/libraries/js/usage#sampling-events-using-our-provided-customization).
+
 ## Downsampling transformation (not recommended)
 
 The second transformation you can use to keep fewer events is [Downsampling](/docs/data-pipelines/transformations/downsampling-plugin). It reduces the number of events your project ingests by a percentage.
@@ -118,6 +187,8 @@ On top of this, you must guess what percentage you need. A percentage of a large
 
 Hopefully, these options helped you get your event data ingestion and costs in control. From that, you can increase the amount you are capturing again. Here are some recommendations to help you out:
 
+- Want more ways to lower your bill? See our docs on [cutting product analytics costs](/docs/product-analytics/cutting-costs).
+- Worried about a surprise bill? Set [billing limits and alerts](/docs/billing/limits-alerts).
 - Not getting enough events? Check out our [event tracking guide](/tutorials/event-tracking-guide).
 - Trouble with pageview captures on your single-page app? Check out our [tutorial on how to set it up](/tutorials/single-page-app-pageviews).
 - Want to avoid using cookies in your tracking? Follow our [cookieless tracking tutorial](/tutorials/cookieless-tracking).
