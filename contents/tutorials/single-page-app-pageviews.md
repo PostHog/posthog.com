@@ -65,7 +65,7 @@ export default defineConfig({
 });
 ```
 
-Next, initialize PostHog in `app/entry.client.tsx`, which is where your app enters in the browser, and pass it to your app with the `PostHogProvider` component. If you don't have this file yet, run `npx react-router reveal entry.client` to create it. PostHog will automatically track pageviews if initialized with updated defaults.
+Next, initialize PostHog in `app/entry.client.tsx` and pass it to your app with the `PostHogProvider` component. If you don't have this file yet, run `npx react-router reveal entry.client` to create it.
 
 ```tsx
 // app/entry.client.tsx
@@ -94,7 +94,7 @@ startTransition(() => {
 
 ## Tracking pageviews in React Router v6
 
-If you are using React Router v6 (`react-router-dom`) in a Vite app, initialize PostHog in `src/main.jsx` and wrap your router in the `PostHogProvider` component. PostHog will automatically track pageviews if initialized with updated defaults.
+If you are using React Router v6 (`react-router-dom`) in a Vite app, initialize PostHog in `src/main.jsx` and wrap your router in the `PostHogProvider` component. 
 
 ```js
 // src/main.jsx
@@ -123,7 +123,7 @@ createRoot(document.getElementById('root')).render(
 
 ## Tracking pageviews in Vue
 
-After creating a [Vue app](/docs/libraries/vue-js) and setting up the `vue-router`, initialize PostHog in your `src/main.js` file **before** you mount your app. If PostHog is initialized with updated defaults, it automatically tracks pageviews.
+After creating a [Vue app](/docs/libraries/vue-js) and setting up the `vue-router`, initialize PostHog in your `src/main.js` file **before** you mount your app. 
 
 ```js
 // src/main.js
@@ -145,7 +145,7 @@ app.mount('#app')
 
 ## Tracking pageviews in Svelte
 
-If you haven't already, start by creating a `hooks.client.js` file for [your SvelteKit app](/docs/libraries/svelte) in your `src` folder. SvelteKit runs its `init` function once when your app starts in the browser. PostHog automatically tracks your pageviews once initialized with updated defaults.
+If you haven't already, start by creating a `hooks.client.js` file for [your SvelteKit app](/docs/libraries/svelte) in your `src` folder. SvelteKit runs its `init` function once when your app starts in the browser.
 
 ```js
 // src/hooks.client.js
