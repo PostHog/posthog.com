@@ -53,4 +53,4 @@ Because we have all the context on both users and the product, we can automate l
 
 * Ship every tool and all the data that engineering teams need to understand their product and users
 * Use that to speed up the cycle of shipping -> observing -> iterating
-* Eventually, automate the entire cycle
+* Let people use agents to analyze that data and automate the cycle - ours if they like them, or their own
