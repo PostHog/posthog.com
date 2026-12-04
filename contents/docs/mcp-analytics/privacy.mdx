@@ -15,7 +15,7 @@ The SDK does not capture:
 - Tool source code, function references, or closures.
 - The full content of `image` or `audio` content blocks (replaced with a text stub).
 - The content of `resource` blocks with a `blob` payload.
-- The `content` of an elicitation response. The SDK keeps only its `action`: `accept`, `decline`, or `cancel`. See [multi round-trip requests](#multi-round-trip-requests).
+- The `content` of an elicitation response. The SDK keeps only its `action`: `accept`, `decline`, or `cancel`. See [multi round-trip requests in tool calls](#multi-round-trip-requests-in-tool-calls).
 - Resource bodies. The SDK never captures `resources/read` results. It captures only the URI, timing, and error state. Resource listings contain discovery metadata, such as names, URIs, and MIME types, so the SDK captures them.
 
 `$mcp_tool_call` payloads include `$mcp_parameters` (the request arguments) and `$mcp_response` (the tool's result), after the pipeline below.
@@ -60,9 +60,9 @@ The sanitizer also handles these URL forms:
 
 When a credential boundary is ambiguous, the sanitizer removes more text. It preserves URLs that need no redaction byte-for-byte. It replaces URLs longer than 8 KB or with more than 128 fields entirely.
 
-#### Multi round-trip requests
+#### Multi round-trip requests in tool calls
 
-When a tool returns an `input_required` result, `$mcp_input_requests` records its embedded requests, and `$mcp_input_responses` records the user's actions on the retry. See [the event reference](/docs/mcp-analytics/events#multi-round-trip-requests). The SDK leaves out:
+When a tool returns an `input_required` result, `$mcp_input_requests` records its embedded requests, and `$mcp_input_responses` records the user's actions on the retry. See [the event reference](/docs/mcp-analytics/events#multi-round-trip-requests-in-tool-calls). The SDK leaves out:
 
 - **Response content.** Only each elicitation response's `action` is kept. Form content, roots, and sampled messages are never sent.
 - **Default values.** Every `default` in `requestedSchema` is removed, because servers often pre-fill the user's own details.

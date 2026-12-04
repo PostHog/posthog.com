@@ -16,7 +16,7 @@ This page lists the events and properties the MCP Analytics SDKs send. Use it to
 | `$mcp_resource_read`      | Every `resources/read` request                                         | `$mcp_resource_name` (the URI, with credentials redacted). The resource body is never captured.                                                     |
 | `$mcp_initialize`         | Every `2025-11-25` handshake                                           | `$mcp_client_name`, `$mcp_client_version`, `$mcp_protocol_version`                                                                                   |
 | `$mcp_missing_capability` | The agent calls the `get_more_tools` virtual tool                      | The agent's reasoning, as `$mcp_intent`. See [missing capabilities](/docs/mcp-analytics/missing-capability).                                        |
-| `$mcp_input_required`    | A tool returns an `input_required` result, asking the client for more input | `$mcp_input_requests`, `$mcp_input_request_methods`. See [multi round-trip requests](#multi-round-trip-requests) |
+| `$mcp_input_required`    | A tool returns an `input_required` result, asking the client for more input | `$mcp_input_requests`, `$mcp_input_request_methods`. See [multi round-trip requests in tool calls](#multi-round-trip-requests-in-tool-calls) |
 | `$exception`              | A tool call or resource request fails                                  | See [exception properties](#exception-properties)                                                                                                    |
 | _(your event name)_       | You call `analytics.capture({ event, properties })`                    | Your `properties`. See [custom events](/docs/mcp-analytics/custom-events).                                                                           |
 
@@ -56,9 +56,9 @@ You can turn off `$mcp_tools_list`, `$mcp_initialize`, and `$exception` in the c
 | `$mcp_conversation_id`   | string                                 | The conversation handle. See [conversation IDs](/docs/mcp-analytics/conversation-id).                                                                                                             |
 | `$mcp_interface`         | `"mcp" \| "webmcp"`                    | `"webmcp"` for [WebMCP](/docs/mcp-analytics/installation/webmcp) tools in the browser, otherwise `"mcp"`.                                                                                        |
 
-### Multi round-trip requests
+### Multi round-trip requests in tool calls
 
-On protocol revision `2026-07-28`, a tool can use multi round-trip requests (MRTR). Instead of its final result, it returns an `input_required` result whose `inputRequests` ask the client for more input, such as an elicitation. The client fulfills the requests, then retries the original request with the `inputResponses`, echoing back any `requestState`. The SDK records each `input_required` result as `$mcp_input_required`, and the retry that completes the call as `$mcp_tool_call`, so the extra rounds don't count as tool calls.
+On protocol revision `2026-07-28`, a tool call can use multi round-trip requests (MRTR). Instead of its final result, the tool returns an `input_required` result whose `inputRequests` ask the client for more input, such as an elicitation. The client fulfills the requests, then retries the original request with the `inputResponses`, echoing back any `requestState`. The SDK records each `input_required` result as `$mcp_input_required`, and the retry that completes the call as `$mcp_tool_call`, so the extra rounds don't count as tool calls. `prompts/get` and `resources/read` can return an `input_required` result too, but the SDKs don't record those rounds yet.
 
 | Property | Type | On | Description |
 | --- | --- | --- | --- |
@@ -90,7 +90,7 @@ Then the retry sends `$mcp_tool_call`:
 }
 ```
 
-[Privacy](/docs/mcp-analytics/privacy#multi-round-trip-requests) lists what the SDK leaves out. Clients on earlier protocol revisions can't receive an `input_required` result. When the MCP SDK fulfills the requests for them within the same call, as the TypeScript SDK's legacy shim does, the call is one `$mcp_tool_call`. When it can't, the call is a failed `$mcp_tool_call` with `$mcp_error_type: "input_required"`.
+[Privacy](/docs/mcp-analytics/privacy#multi-round-trip-requests-in-tool-calls) lists what the SDK leaves out. Clients on earlier protocol revisions can't receive an `input_required` result. When the MCP SDK fulfills the requests for them within the same call, as the TypeScript SDK's legacy shim does, the call is one `$mcp_tool_call`. When it can't, the call is a failed `$mcp_tool_call` with `$mcp_error_type: "input_required"`.
 
 ### Session resolution
 

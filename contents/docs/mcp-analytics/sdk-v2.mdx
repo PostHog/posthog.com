@@ -45,4 +45,4 @@ No SDK handles tasks yet:
 | --- | --- |
 | **Tasks** (`io.modelcontextprotocol/tasks`) | A tool returning a task handle records an instant success, so task-based tools look fast and always-succeeding. |
 
-Every SDK captures multi round-trip requests (`resultType: "input_required"`). Each `input_required` result is a `$mcp_input_required` event, and the retry that completes the call is the `$mcp_tool_call`. See [multi round-trip requests](/docs/mcp-analytics/events#multi-round-trip-requests).
+Every SDK captures multi round-trip requests (`resultType: "input_required"`) in tool calls. Each `input_required` result is a `$mcp_input_required` event, and the retry that completes the call is the `$mcp_tool_call`. Rounds from `prompts/get` and `resources/read` aren't recorded yet. See [multi round-trip requests in tool calls](/docs/mcp-analytics/events#multi-round-trip-requests-in-tool-calls).
