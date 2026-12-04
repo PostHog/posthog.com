@@ -39,6 +39,12 @@ The more a customer uses a product, generally the higher their bill should be. T
 
 The main exception to this rule are our platform packages, which are flat-fee monthly add-ons. These are designed to give our larger customers additional flexibility & controls (e.g. RBAC), without hindering individual user adoption (vs. a per-seat price). Flat-fee add-ons should be reserved for functionality where cost _doesn't_ scale with usage, e.g. extended retention should be charged usage-based, not as a flat-fee add-on.
 
+### Most of our revenue should come from collecting data
+
+The bulk of our revenue should come from the ingestion, processing, and storage of the core data categories - user, application, business, and agent data. See [product priorities](/handbook/product/product-priorities) for what these are.
+
+Things that use data should charge people if using those products is costly to us (e.g. AI products, or things that require a lot of compute, etc.).
+
 ### Each product should have a path to pay for itself
 
 When picking the pricing for a new product, we should ensure we pick a pricing that allows the product to pay for itself in the mid term.

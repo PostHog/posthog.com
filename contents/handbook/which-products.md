@@ -9,6 +9,8 @@ Shipping them in the right order is key to a fast return on investment from ever
 
 ## How we pick new products
 
+Collecting data comes first, and putting it to use comes second. See [product priorities](/handbook/product/product-priorities) for how we rank the products we already have, and which kinds of products we don't offer.
+
 Until products are built and launched, it's hard to predict which ones will do well. Because of this, we want to be working on a mix of new products at any given time. Some we're very sure will do well, others might be more of a bet with a potentially big outcome.
 
 Products should fit these criteria before we build them:
