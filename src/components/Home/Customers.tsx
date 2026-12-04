@@ -206,7 +206,6 @@ export const companyAttributes: Record<string, string[]> = {
         'legora',
     ],
     devTool: [
-        'ycombinator',
         'elevenlabs',
         'convex',
         'supabase',
@@ -227,7 +226,7 @@ export const companyAttributes: Record<string, string[]> = {
 
 export const Customers = ({ tableClassName = '' }: { tableClassName?: string }) => {
     const { getCustomers, hasCaseStudy } = useCustomers()
-    const [currentBreakdown, setCurrentBreakdown] = useState('colorful')
+    const [currentBreakdown, setCurrentBreakdown] = useState('devTool')
     const [isAnimating, setIsAnimating] = useState(false)
     const logoRefs = React.useRef<Record<string, HTMLElement>>({})
 
@@ -370,7 +369,7 @@ export const Customers = ({ tableClassName = '' }: { tableClassName?: string }) 
                                 </div>
                             </div>
                         ))}
-                        <div className="pointer-events-auto absolute left-1/2 top-2 -translate-x-1/2">
+                        <div className="pointer-events-auto absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                             <Tooltip
                                 trigger={
                                     <button
