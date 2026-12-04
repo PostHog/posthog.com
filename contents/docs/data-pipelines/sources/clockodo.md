@@ -9,11 +9,11 @@ availability:
 sourceId: Clockodo
 ---
 
-import SourceSetupIntro from "../_snippets/source-setup-intro.mdx"
-import SyncModes from "../_snippets/sync-modes.mdx"
-import TroubleshootingLink from "../_snippets/dw-troubleshooting-link.mdx"
+import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
+import SyncModes from "../\_snippets/sync-modes.mdx"
+import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The Clockodo connector syncs your Clockodo time-tracking data into PostHog, so you can analyze time and project data alongside your product data.
+The Clockodo connector syncs your Clockodo time-tracking data, including holiday quotas, holiday and overtime carry-overs, and holiday calendars, into PostHog, so you can analyze time and project data alongside your product data.
 
 ## Prerequisites
 
@@ -41,6 +41,8 @@ Clockodo exposes no server-side modified-since filter, so this source is full re
 ## Supported tables
 
 <SourceTables />
+
+The `nonbusiness_days` table covers 2011 to next year. The Clockodo API returns holiday dates for one year per request, so the table has one row for each holiday in each year it falls on.
 
 ## Troubleshooting
 

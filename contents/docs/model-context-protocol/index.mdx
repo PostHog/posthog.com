@@ -11,7 +11,7 @@ import PlatformInstall from "components/PlatformInstall"
 
 The PostHog [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction) server is a free, hosted endpoint that lets your AI agent use PostHog – with just plain text questions your agents can ship a feature flag from a prompt, dig into a stack trace without leaving your editor, run a HogQL query through Claude, triage a support ticket, set up a CDP destination, and much more.
 
-It works with any MCP-compatible client, including [PostHog Desktop](/desktop), Claude Code, Claude Desktop, Cursor, Codex, VS Code, Windsurf, and Zed.
+It works with any MCP-compatible client, including [PostHog Desktop](/desktop), Claude Code, Codex, Grok Build, Claude Desktop, VS Code, and Zed.
 
 > Connecting to the MCP server and calling its MCP tools is free, but some MCP tools use LLMs internally and may be billed as PostHog AI spend. These AI-powered MCP tools are only available when [AI data processing is enabled](/docs/posthog-ai/allow-access) in your organization settings.
 
@@ -53,9 +53,57 @@ Once connected, your agent can read and write across PostHog's products. Here's 
   outcome="Updates issue status and creates an assignment rule in one go."
 />
 
-There's a lot more – analytics queries, feature flag and experiment management, SQL, CDP destinations, support ticket triage, and multi-step recipes that chain it all together. You can also run governed metrics from your [semantic layer](/docs/semantic-layer), so every agent session answers "what's our MRR?" with the same canonical definition.
+For more example prompts, including multi-step recipes that chain several products together, see the use cases.
 
 **[Browse all use cases →](/docs/model-context-protocol/use-cases)**
+
+## What your agent can do in each product
+
+Each product below links to a guide for using it over MCP.
+
+| Product | What your agent can do |
+|---|---|
+| [Product Analytics](/docs/product-analytics/surfaces/mcp) | Query trends, funnels, retention, and custom SQL. Create and update saved insights and dashboards. |
+| [Web Analytics](/docs/web-analytics/surfaces/mcp) | Check traffic after a deploy, investigate a drop, audit UTM tagging, and read a page's heatmap. |
+| [Session Replay](/docs/session-replay/surfaces/mcp) | Find and read sessions to investigate a bug report or confirm a fix. |
+| [Replay Vision](/docs/replay-vision/mcp) | Create scanners, scan sessions on demand, and read and search the results. |
+| [Feature Flags](/docs/feature-flags/surfaces/mcp) | Create flags, configure targeting rules, check rollout status, and schedule changes. |
+| [Experiments](/docs/experiments/surfaces/mcp) | Create an experiment, launch it, read its results, and end it. |
+| [Error Tracking](/docs/error-tracking/surfaces/mcp) | Triage issues, read stack traces, update issue status, and link issues to GitHub, GitLab, Linear, or Jira. |
+| [Logs](/docs/logs/surfaces/mcp) | Search, filter, and analyze log data. |
+| [Surveys](/docs/surveys/surfaces/mcp) | Create, launch, and stop surveys. Read responses and summarize open-text answers. |
+| [AI Observability](/docs/ai-observability/surfaces/mcp) | Query LLM traces, check costs, monitor errors, and analyze model performance. |
+| [Data Warehouse](/docs/data-warehouse/surfaces/mcp) | Run SQL queries, manage views, sync import sources, and annotate tables and columns. |
+| [Semantic layer](/docs/semantic-layer/mcp-tools) | Run governed metrics, so every agent session uses the same definition for a metric like MRR. |
+| [Endpoints](/docs/endpoints/surfaces/mcp) | Create and run endpoints, manage their versions, and read their execution logs. |
+| [Data Pipelines](/docs/data-pipelines/surfaces/mcp) | Build destinations and transformations, test them against real events, debug running functions, and manage batch exports. |
+| [Workflows](/docs/workflows/mcp) | Write and send emails, build broadcasts and automations, and see how each email performed. |
+| [Support](/docs/support/surfaces/mcp) | List and update tickets, and fill in reply macros for the current ticket. |
+| [MCP Analytics](/docs/mcp-analytics/surfaces/mcp) | Investigate tool usage and failures in your own MCP server. |
+| [AI wizard](/docs/model-context-protocol/use-cases#install-posthog-from-chat) | Install PostHog in a GitHub repository. The wizard makes the code changes and opens a pull request. |
+
+The server also has MCP tools for dashboards, notebooks, cohorts, alerts, access control, billing, and more. The [MCP tools reference](/docs/model-context-protocol/tools) lists every MCP tool, grouped by category.
+
+## When to use the PostHog MCP server
+
+Use the PostHog MCP server when:
+
+- Your product data is in PostHog, or you're deciding where to put it
+- You want one MCP server for Product Analytics, Feature Flags, Experiments, Error Tracking, Session Replay, and Support, instead of one server per tool
+- Your agent needs to act, not only read – for example, to create a flag, start an experiment, resolve an error, or write a survey
+
+It's not a good fit when:
+
+- Your data is in another analytics tool that you don't plan to send to PostHog – the server only works with PostHog projects
+- You need bulk data exports – the server has [rate limits](/docs/model-context-protocol/faq#are-there-rate-limits), so use [batch exports](/docs/data-pipelines/batch-exports) or [Endpoints](/docs/endpoints) instead
+
+## Control what your agent can do
+
+Agents can write to your project and can follow instructions hidden in untrusted data (prompt injection), so review MCP tool calls before they run. To limit what an agent can do, use:
+
+- **[Read-only mode](/docs/model-context-protocol/faq#restricting-to-read-only-mcp-tools)** – Remove every MCP tool that creates, updates, or deletes data
+- **[MCP tool filtering](/docs/model-context-protocol/faq#filtering-available-mcp-tools)** – Limit the session to specific feature categories or named MCP tools
+- **[Project restrictions](/docs/model-context-protocol/faq#limiting-an-agent-to-specific-projects)** – Limit the login to specific projects. [Pinning a connection](/docs/model-context-protocol/faq#pinning-to-a-specific-organization-or-project) to a project only sets the agent's starting context – it can still switch to any project the login can access
 
 ## Go deeper
 

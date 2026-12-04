@@ -6,7 +6,7 @@ Here's a look at the fields on each data type. To learn more about how to think 
 
 ## Event fields
 
-Each event contains the following base fields within ClickHouse:
+Each event contains the following base fields within our warehouse:
 
 | Column                | Type                   | Description                                                                                                                                                     |
 | --------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -23,7 +23,7 @@ Each event contains the following base fields within ClickHouse:
 | **person_properties** | `VARCHAR`              | A JSON object with all the properties for a user, which can be altered using the `$set`, `$set_once`, and `$unset` arguments                                    |
 | **group\***           | Various                | Columns used for [group analytics](/manual/group-analytics)                                                                                                     |
 
-Events are _only_ stored within ClickHouse, and once they have been written they can't be changed. This limitation comes from a trade-off in the design of ClickHouse: inserting data and running queries on large tables is extremely fast, but updating or deleting specific rows is generally not efficient.
+Events are _only_ stored within our warehouse, and once they have been written they can't be changed. This limitation comes from a trade-off in the design of the warehouse: inserting data and running queries on large tables is extremely fast, but updating or deleting specific rows is generally not efficient.
 
 ## Person fields
 
@@ -33,13 +33,13 @@ Each person contains the following base fields within PostgreSQL:
 | -------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | **id**         | `integer`     | Sequential ID for the person                                                                                                 |
 | **team_id**    | `integer`     | Foreign key which links to the team                                                                                          |
-| **uuid**       | `UUID`        | UUID of the person within ClickHouse. This is referenced by the `person_id` field on events                                  |
+| **uuid**       | `UUID`        | UUID of the person within the warehouse. This is referenced by the `person_id` field on events                                  |
 | **created_at** | `timestamptz` | The timestamp of the earliest event associated with this person                                                              |
 | **last_seen_at** | `timestamptz` | The timestamp of the person's most recent event, rounded to the hour. See [skipping `last_seen_at` updates](/docs/product-analytics/person-properties#last_seen_at-field). |
 | **properties** | `jsonb`       | A JSON object with all the properties for a user, which can be altered using the `$set`, `$set_once`, and `$unset` arguments |
-| **version**    | `bigint`      | Incremented every time a person is updated. Helps to keep ClickHouse and PostgreSQL in sync.                                 |
+| **version**    | `bigint`      | Incremented every time a person is updated. Helps to keep the warehouse and PostgreSQL in sync.                                 |
 
-Persons are stored in PostgreSQL but are additionally replicated into ClickHouse for certain queries. For example, when viewing the global list of persons from the dashboard, this information is retrieved from ClickHouse.
+Persons are stored in PostgreSQL but are additionally replicated into the warehouse for certain queries. For example, when viewing the global list of persons from the dashboard, this information is retrieved from the warehouse.
 
 Person properties are also stored directly on each event. Their value is determined during ingestion by looking up the person who sent the event in PostgreSQL and combining these values with any updates from the event itself.
 

@@ -9,7 +9,7 @@ availability:
 sourceId: Paddle
 ---
 
-The Paddle connector syncs customers, discounts, discount groups, prices, products, subscriptions, transactions, adjustments, explore metrics, customer addresses, customer businesses, and subscription history from your Paddle account into PostHog.
+The Paddle connector syncs customers, discounts, discount groups, prices, products, subscriptions, transactions, adjustments, explore metrics, customer addresses, customer businesses, subscription history, events, customer payment methods, and customer credit balances from your Paddle account into PostHog.
 
 ## Adding a data source
 
@@ -25,11 +25,13 @@ The Paddle connector syncs customers, discounts, discount groups, prices, produc
    - Subscriptions
    - Transactions
    - Adjustments
+   - Notifications (only required for the `events` table)
+   - Payment methods (only required for the `customer_payment_methods` table)
    - Addresses (only required for the `customer_addresses` table)
    - Businesses (only required for the `customer_businesses` table)
    - Metrics (only required for the `explore_metrics` table)
 
-   A key without the Addresses, Businesses, or Metrics permissions can still sync all other tables.
+   A key without the Notifications, Payment methods, Addresses, Businesses, or Metrics permissions can still sync all other tables.
 
    Copy the generated API key (it starts with `pdl_live_...` for live keys or `pdl_sdbx_...` for sandbox keys).
 
@@ -49,4 +51,4 @@ Once the syncs are complete, you can start using Paddle data in PostHog.
 
 ## Sync methods
 
-The `transactions`, `explore_metrics`, and `subscription_history` tables support incremental syncing. The `transactions` table uses `billed_at` as its replication key, `explore_metrics` uses `timestamp`, and `subscription_history` uses `occurred_at`. All other tables (customers, discounts, discount groups, prices, products, subscriptions, adjustments, customer addresses, and customer businesses) are synced via full table refresh.
+The `transactions`, `explore_metrics`, `subscription_history`, and `events` tables support incremental syncing. The `transactions` table uses `billed_at` as its replication key, `explore_metrics` uses `timestamp`, and `subscription_history` and `events` use `occurred_at`. Paddle keeps events for 90 days, so the first sync of the `events` table imports only the events from the last 90 days. All other tables (customers, discounts, discount groups, prices, products, subscriptions, adjustments, customer addresses, customer businesses, customer payment methods, and customer credit balances) are synced via full table refresh.

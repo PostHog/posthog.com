@@ -19,7 +19,7 @@ We use <PrivateLink url="https://us.posthog.com/project/2/support/tickets">PostH
 Customers can [create tickets from Slack](/handbook/support/posthog-support#how-do-tickets-get-created) by adding the 🎫 emoji reaction (or mentioning `@SupportHog`). This means they can get help even when you're asleep or on holiday. Let your customer know about this, and remind them now and then.
 
 
-If you're working on a ticket the customer raised in Slack, assign yourself as the owner in PostHog Support, and then either resolve it or assign it to Team Support if you need to escalate it.
+If you're working on a ticket the customer raised in Slack, assign yourself as the owner in PostHog Support, and then either resolve it or assign it to <SmallTeam slug="support">Team Support</SmallTeam> if you need to escalate it.
 
 > Tip: Customer messages from SupportHog channels also go to <PrivateLink url="https://posthog.slack.com/archives/C05MUMZLC13">#support-managed-customers</PrivateLink>. Find the ticket there and follow the link to see the ticket in PostHog.
 
@@ -80,9 +80,9 @@ Escalate to support or the [relevant engineering team](/handbook/engineering/fea
 - Need more context or further digging → support
 - Issue needs deep technical domain knowledge → engineering
 
-Our support team are technical engineers and handle most tickets. When in doubt, escalate to support.
+Our <SmallTeam slug="support">support team</SmallTeam> are technical engineers and handle most tickets. When in doubt, escalate to support.
 
-If you're escalating to support, assign the ticket to the support team.
+If you're escalating to support, assign the ticket to the <SmallTeam slug="support">support team</SmallTeam>.
 
 If you're escalating to engineering, [assign the ticket to that team](/handbook/support/posthog-support#escalating-a-ticket) and check the team tag makes sense.
 

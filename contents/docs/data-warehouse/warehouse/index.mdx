@@ -36,7 +36,7 @@ A closer look at the pieces PostHog manages for you:
 
 ## How this fits into PostHog
 
-The warehouse doesn't replace ClickHouse or any other part of PostHog. Insights, product analytics, and every other PostHog feature keep running on PostHog's existing query engine, unchanged, and your events keep flowing in exactly as before.
+The warehouse doesn't replace our events warehouse or any other part of PostHog. Insights, product analytics, and every other PostHog feature keep running on PostHog's existing query engine, unchanged, and your events keep flowing in exactly as before.
 
 The warehouse is an addition: a dedicated database that receives the same data, where you can run isolated workloads on a query engine that PostHog manages for you. Point BI dashboards, notebooks, and scheduled jobs at it, build your own tables in it, and none of it competes with the queries powering your PostHog project.
 

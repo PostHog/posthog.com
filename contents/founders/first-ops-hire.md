@@ -68,7 +68,7 @@ Finally, your first ops hire needs to recuse themselves from general office goss
 
 ## Further reading
 
-- [What we learned about hiring from our first five employees](/blog/posthog-first-five)
+- [What we learned about hiring from our first five employees](/founders/posthog-first-five)
 - [The ops toolkit for early-stage startups](/blog/startup-ops-toolkit)
 - [Startups, stop treating engineers like a different species](/blog/stop-treating-engineers-differently)
 - [How we run our hiring process](/handbook/people/hiring-process) at PostHog
