@@ -41,7 +41,7 @@ Ownership of making sure data types get collected:
 
 - **UI** - <SmallTeam slug="growth" />, with guidance from <SmallTeam slug="platform-ux" />
 - **MCP responses** - <SmallTeam slug="growth" />, with help from <SmallTeam slug="context-and-mcp" /> for structural things if needed
-- **Email** - marketing
+- **Email** - <SmallTeam slug="developer-marketing" />
 
 ## Everything else
 
