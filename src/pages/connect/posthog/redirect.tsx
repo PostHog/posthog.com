@@ -9,7 +9,9 @@ import Wizard from 'components/Wizard'
 import { useWindow } from '../../../context/Window'
 import { useApp } from '../../../context/App'
 import { navigate } from 'gatsby'
-import { consumePostHogOAuthReturnPath } from 'lib/posthogOAuth'
+import usePostHog from 'hooks/usePostHog'
+import { consumePostHogOAuthReturnPath, peekPostHogOAuthReturnPath } from 'lib/posthogOAuth'
+import { normalizeOAuthCallbackError, STRAPI_UNAVAILABLE_MESSAGE } from 'lib/strapiAuth'
 
 // Landing page for the PostHog OAuth flow. Strapi finishes the PKCE exchange
 // with oauth.posthog.com server-side, then redirects the browser here with
@@ -24,9 +26,11 @@ export default function PostHogRedirect(): JSX.Element {
     const { closeWindow, openSignIn } = useApp()
     const { loginWithProvider, linkCurrent, getJwt } = useUser()
     const { addToast } = useToast()
+    const posthog = usePostHog()
     const [errorMessage, setErrorMessage] = useState<string | null>(null)
     const [pending, setPending] = useState<{ pendingToken: string; emailInUse: boolean } | null>(null)
     const [slow, setSlow] = useState(false)
+    const [hasReturnPath, setHasReturnPath] = useState(false)
     const hasRun = useRef(false)
 
     // Tell the user the spinner is still working once the resolve call runs long,
@@ -36,12 +40,18 @@ export default function PostHogRedirect(): JSX.Element {
         return () => clearTimeout(timer)
     }, [])
 
+    useEffect(() => {
+        setHasReturnPath(Boolean(peekPostHogOAuthReturnPath()))
+    }, [])
+
     const returnToStartingPage = () => {
         const returnPath = consumePostHogOAuthReturnPath()
         if (returnPath) {
             navigate(returnPath, { replace: true })
+        } else if (appWindow) {
+            closeWindow(appWindow)
         } else {
-            closeWindow(appWindow!)
+            navigate('/community', { replace: true })
         }
     }
 
@@ -73,15 +83,32 @@ export default function PostHogRedirect(): JSX.Element {
         const intent = localStorage.getItem('posthog_oauth_intent')
         localStorage.removeItem('posthog_oauth_intent')
 
-        // The OAuth provider can redirect back with an error (e.g. the user declined
-        // consent) and no access_token — surface it instead of "Missing access token".
+        // The OAuth provider or Strapi callback can redirect back with an error
+        // and no access_token, so sanitize server errors and emit diagnostics.
         if (oauthError) {
-            setErrorMessage(oauthErrorDescription || 'PostHog sign-in was cancelled or did not complete.')
+            const normalized = normalizeOAuthCallbackError(oauthError, oauthErrorDescription)
+            posthog?.capture('squeak error', {
+                source: 'connect.posthog.redirect',
+                provider: 'posthog',
+                oauth_error: oauthError,
+                fallback: normalized.isStrapiUnavailable,
+                strapi_unavailable: normalized.isStrapiUnavailable,
+                error: normalized.message,
+            })
+            setErrorMessage(normalized.message)
             return
         }
 
         if (!accessToken) {
-            setErrorMessage('Missing access token. Please try signing in again.')
+            posthog?.capture('squeak error', {
+                source: 'connect.posthog.redirect',
+                provider: 'posthog',
+                reason: 'missing_access_token',
+                fallback: true,
+                strapi_unavailable: true,
+                error: STRAPI_UNAVAILABLE_MESSAGE,
+            })
+            setErrorMessage(STRAPI_UNAVAILABLE_MESSAGE)
             return
         }
 
@@ -107,9 +134,7 @@ export default function PostHogRedirect(): JSX.Element {
             }
 
             if (!result || 'error' in result) {
-                setErrorMessage(
-                    (result && 'error' in result && result.error) || 'There was an error signing in with PostHog.'
-                )
+                setErrorMessage((result && 'error' in result && result.error) || STRAPI_UNAVAILABLE_MESSAGE)
                 return
             }
 
@@ -130,11 +155,32 @@ export default function PostHogRedirect(): JSX.Element {
         openSignIn()
     }
 
+    const handleReturnToPage = () => {
+        addToast({
+            title: "Couldn't sign you in",
+            description: errorMessage || STRAPI_UNAVAILABLE_MESSAGE,
+            error: true,
+            duration: 6000,
+        })
+        returnToStartingPage()
+    }
+
     return (
         <>
             <SEO title="Signing in" noindex />
             {errorMessage ? (
                 <Wizard
+                    leftNavigation={
+                        hasReturnPath ? (
+                            <button
+                                type="button"
+                                className="text-sm text-red dark:text-yellow font-semibold"
+                                onClick={handleReturnToPage}
+                            >
+                                Back to previous page
+                            </button>
+                        ) : undefined
+                    }
                     rightNavigation={
                         <CallToAction type="primary" size="sm" onClick={handleTryAgain}>
                             Try again
