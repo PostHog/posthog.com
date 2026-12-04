@@ -202,7 +202,7 @@ Once all this data is connected, Grafana provides 25 built-in visualization type
 
 ### What does Grafana include?
 
-- **Maturity:** Grafana is one of the most mature tools on this list. Grafana Labs was founded in 2014, was last valued at over $6B (in August 2024), and has acquired companies like k6 and Amixr to add to its product suite.
+- **Maturity:** Grafana is one of the most mature tools on this list. Grafana Labs was founded in 2014, was reportedly valued at around $9B in early 2026, and has acquired companies like k6 and Amixr to add to its product suite.
 - **A full observability stack:** Infrastructure engineers are Grafana's core customer. For them, it provides most of the tools they need, like logging with Loki, tracing with Tempo, metrics with Mimir, and visualization with Grafana.
 - **Plugins:** A massive library of data source and visualization plugins, with more than 200 data sources.
 - **SQL expressions:** You can join and transform the results of several queries with SQL.
@@ -306,17 +306,17 @@ Lightdash also provides integrations for warehouses, version control tools (like
 - **Metrics in code:** Lightdash was built around dbt, and now describes itself as open source agentic BI. You define metrics and dimensions in your dbt project or in standalone Lightdash YAML, so dbt is no longer required.
 - **Content as code:** Like Evidence, Lightdash lets teams manage everything (like charts and dashboards) as code.
 - **Developer workflow:** Lightdash's developer focus doesn't stop there. It also provides version history, preview projects, content validation, and CI/CD tooling.
-- **AI agents and MCP:** Included in Lightdash Cloud. If you self-host, they need an Enterprise license key.
+- **AI agents and MCP:** Available on Lightdash Cloud with usage-based pricing. If you self-host, they need an Enterprise license key.
 
 ### How much does Lightdash cost?
 
 The open source version is free to self-host, and includes the core BI platform.
 
-Lightdash has a cloud hosted option that requires zero configuration, is updated daily, and enables unlimited users and visualizations. It starts at $3,000 per month with a 21-day free trial. Enterprise pricing is custom.
+Lightdash Cloud Pro is hosted by Lightdash, always runs the latest version, and includes unlimited users. It starts at $3,000 per month with a 21-day free trial. Enterprise pricing is custom.
 
 > #### Bottom line
 >
-> Lightdash is the best fit for data teams that define metrics in dbt or YAML and want BI and AI agents on top of them. The AI features and the hosted plan are priced for larger teams, starting at $3,000 a month.
+> Lightdash is the best fit for data teams that define metrics in dbt or YAML and want BI and AI agents on top of them. The hosted plan is priced for larger teams, starting at $3,000 a month, and AI features are billed on usage on top of that.
 
 ## Other open source tools worth knowing
 
@@ -390,7 +390,7 @@ They're typically used for reporting on business metrics (e.g. revenue, operatio
 <details>
   <summary>What is the best business intelligence tool for startups?</summary>
 
-[PostHog](#1-posthog) provides startups like [HeadshotPro](/customers/headshotpro) with a full suite of tools they need to build a great product, including pre-built [web](/docs/web-analytics) and [revenue analytics](/docs/revenue-analytics) dashboards, simple connectors for their existing data sources ([Postgres](/docs/data-pipelines/sources/postgres), [Stripe](/docs/data-pipelines/sources/stripe), [HubSpot](/docs/data-pipelines/sources/hubspot), etc.), and a bunch more.
+[PostHog](#1-posthog) provides startups with a full suite of tools they need to build a great product, including pre-built [web](/docs/web-analytics) and [revenue analytics](/docs/revenue-analytics) dashboards, simple connectors for their existing data sources ([Postgres](/docs/data-pipelines/sources/postgres), [Stripe](/docs/data-pipelines/sources/stripe), [HubSpot](/docs/data-pipelines/sources/hubspot), etc.), and a bunch more. [HeadshotPro](/customers/headshotpro), for example, uses it to analyze their [Google Ads](/docs/data-pipelines/sources/google-ads) data next to their product data.
 
 </details>
 </details>
@@ -478,7 +478,7 @@ You can query this data alongside your product events using PostHog's [SQL edito
 <details>
   <summary>What is the best open source alternative to Tableau or Power BI?</summary>
 
-**Superset** is the most direct open source alternative to Tableau and Power BI for enterprise data teams – it has 40+ visualization types, a semantic layer, and scales to petabyte-level data. 
+**Superset** is the most direct open source alternative to Tableau and Power BI for enterprise data teams – it has 40+ visualization types, a semantic layer, and connects to petabyte-scale databases and engines. 
 
 **Metabase** is a simpler, more accessible alternative for teams that want Tableau-like dashboards without the complexity. 
 
@@ -501,11 +501,11 @@ If you want product analytics alongside SQL and dashboards, **PostHog** covers b
   <summary>What tools can each open source BI tool replace?</summary>
 
 - **PostHog** is less of a traditional replacement for tools like Looker and Tableau and more a replacement for your suite of dev tools like [Amplitude](/compare/posthog-vs-amplitude), [Mixpanel](/compare/posthog-vs-mixpanel), [Fullstory](/compare/posthog-vs-fullstory), [LaunchDarkly](/compare/posthog-vs-launchdarkly), [Hotjar](/compare/posthog-vs-hotjar), [Sentry](/compare/posthog-vs-sentry), and [Survicate](/compare/best-survicate-alternatives).
-- **Metabase** is a simpler alternative to BI tools like Tableau, Power BI, and Looker. It's also similar to SQL + viz tools like Mode, Superset, and Redash.
-- **Superset** generally replaces BI tools like Tableau and Power BI, as well as SQL + viz tools like Mode and Metabase. Its semantic layer is a lighter version of LookML and dbt metrics.
+- **Metabase** is a simpler alternative to BI tools like Tableau, Power BI, and Looker. It's also similar to SQL + viz tools like Mode (now ThoughtSpot Analyst Studio), Superset, and Redash.
+- **Superset** generally replaces BI tools like Tableau and Power BI, as well as SQL + viz tools like Mode and Metabase. Its semantic layer is a lighter version of LookML and the dbt Semantic Layer (MetricFlow).
 - **Grafana** focuses on replacing monitoring, visualization, and logging tools like Kibana, [Datadog](/compare/best-datadog-alternatives), New Relic, and [Splunk](/compare/best-splunk-alternatives).
-- **Evidence** replaces dashboard builders like Tableau, Looker, and Power BI, as well as data notebook tools like Hex and Jupyter.
-- **Redash** is a simple replacement for SQL + viz tools like Mode, Metabase, and Superset, as well as more powerful BI tools like Tableau and Looker Studio.
+- **Evidence** replaces drag-and-drop BI tools like Tableau, Looker, and Power BI.
+- **Redash** is a simple replacement for SQL + viz tools like Mode, Metabase, and Superset, as well as more powerful BI tools like Tableau and Looker.
 - **Lightdash** replaces BI tools like Looker (especially closely, as its metrics layer plays a similar role to LookML), Tableau, and Power BI.
 
 </details>
@@ -529,10 +529,10 @@ If you want product analytics alongside SQL and dashboards, **PostHog** covers b
 Most of them now do, though not always in the free version:
 
 - **PostHog**: [PostHog AI](/ai) can generate and fix SQL queries for you and answer questions about your data, and the [MCP server](/docs/model-context-protocol) lets agents query it.
-- **Metabase**: Metabot, its built-in AI agent, answers questions in natural language, builds charts, and writes and fixes SQL. Since April 2026, it and an MCP server are on every plan, including open source if you bring your own AI provider key. On Metabase Cloud, the optional Metabase AI service costs $3.75 per 1 million tokens after the first 1 million.
+- **Metabase**: Metabot, its built-in AI agent, answers questions in natural language, builds charts, and writes and fixes SQL. Since April 2026, it and an MCP server are on every plan, including open source (Metabot needs your own AI provider key there; the MCP server doesn't). On Metabase Cloud, the optional Metabase AI service costs $3.75 per 1 million tokens after the first 1 million.
 - **Superset**: No built-in AI query generation, but it has an MCP server. On Preset, the Preset Chatbot and Preset MCP Server are Enterprise features, with a 14-day Chatbot trial on Professional.
 - **Grafana**: Grafana Assistant turns natural language into PromQL, LogQL, TraceQL, and SQL queries, and builds dashboards. It's built into Grafana Cloud, and open source Grafana users can access it through Grafana Cloud. The MCP server is open source.
-- **Evidence**: An AI agent that can look up documentation, check your schema, and write queries for you, in Evidence Studio only.
+- **Evidence**: Evidence Agent (Studio only) answers questions and builds reports from your existing reports and SQL. It works in Studio, Slack, or any MCP client through Studio's hosted MCP server.
 - **Lightdash**: AI agents that build queries from your semantic layer, plus an MCP server, in Lightdash Cloud or with an Enterprise license if you self-host.
 - **Redash**: Neither.
 
