@@ -410,6 +410,20 @@ export function useMenuData(): MenuType[] {
         {
             trigger: 'Company',
             items: [
+                { type: 'label', label: 'Read' },
+                {
+                    type: 'item',
+                    label: 'Blog',
+                    link: '/blog',
+                    icon: <Icons.IconPencil className="size-4 text-yellow" />,
+                },
+                {
+                    type: 'item',
+                    label: 'Newsletter',
+                    link: '/newsletter',
+                    icon: <Icons.IconNewspaper className="size-4 text-red" />,
+                },
+                { type: 'separator' },
                 { type: 'label', label: 'Meta' },
                 {
                     type: 'item',
@@ -465,20 +479,6 @@ export function useMenuData(): MenuType[] {
                     label: 'AI Research',
                     link: '/research',
                     icon: <Icons.IconBrain className="size-4 text-purple" />,
-                },
-                { type: 'separator' },
-                { type: 'label', label: 'Read' },
-                {
-                    type: 'item',
-                    label: 'Blog',
-                    link: '/blog',
-                    icon: <Icons.IconPencil className="size-4 text-yellow" />,
-                },
-                {
-                    type: 'item',
-                    label: 'Newsletter',
-                    link: '/newsletter',
-                    icon: <Icons.IconNewspaper className="size-4 text-red" />,
                 },
             ],
         },
