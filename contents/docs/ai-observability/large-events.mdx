@@ -14,6 +14,8 @@ AI events can get big – a single generation can carry megabytes of prompt cont
 
 On the capture v1 SDKs, the SDK integrations always use this path. On older SDK versions, this path is opt-in, and how you opt in depends on how you capture AI events today.
 
+Once your images, PDFs, audio, or video reach PostHog, LLM judges can grade them. See [Multimodal evals](/docs/ai-evals/multimodal).
+
 ## Using the SDK integrations
 
 By default, our [SDK integrations](/docs/ai-observability/installation) redact base64 media and may truncate very long strings before capture. To capture everything in full, pass a single flag when creating your PostHog client:
