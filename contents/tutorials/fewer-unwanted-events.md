@@ -23,7 +23,7 @@ PostHog provides options to capture fewer events and limit the number of unwante
 
 ## Finding what creates your events
 
-Before you cut anything, find out which events make up most of your volume. The [billable usage dashboard template](/templates/posthog-billable-usage) breaks your usage down by event, SDK library, and product. You can also run this query in the [SQL editor](https://us.posthog.com/sql) to see your top events and the hosts they come from:
+Before you cut anything, find out which events make up your volume. The [billable usage dashboard template](/templates/posthog-billable-usage) breaks your usage down by event, SDK library, and product. You can ask PostHog AI or run this query in the [SQL editor](https://us.posthog.com/sql) to see your top events and the hosts they come from:
 
 ```sql
 SELECT event, properties.$host AS host, count() AS events
@@ -40,7 +40,7 @@ A few events usually make up most of the volume. Start with those, and pick the 
 
 [Autocapture](/docs/product-analytics/autocapture) is a powerful way to capture user behavior and interactions without needing to manually set up events. It captures data you didn't know you need before you realize you need it. This helps you do analysis without waiting days or weeks for manually instrumented events to show up.
 
-The potential challenge for high-traffic apps and sites is too many events being captured.
+The potential challenge for high-traffic apps and sites is too many events captured.
 
 To counteract this, autocapture is configurable. For example, you can use the frontend JavaScript library without enabling autocapture. Just set `autocapture` to `false` when initializing the library. This disables [**interaction** autocapture](/docs/product-analytics/autocapture#interaction-autocapture) but not [**navigation** autocapture](/docs/product-analytics/autocapture#navigation-and-lifecycle-event-autocapture), so `$pageview` and `$pageleave` events are still captured.
 
@@ -59,9 +59,21 @@ Disabling these options still enables you to use other PostHog features such as 
 
 If you'd rather keep autocapture but limit where it runs, set [allow and ignore lists](/docs/product-analytics/autocapture#configuring-interaction-autocapture) for URLs, elements, and CSS selectors. You can also turn autocapture off without a code change by disabling **Enable autocapture for web** in your [autocapture settings](https://us.posthog.com/settings/environment-autocapture).
 
+### Adding the no capture class
+
+Another way to get fewer events from specific parts of your site is using the `ph-no-capture` class. You can add the class to any element to prevent it from being autocaptured. For example, you could wrap whole sections in a `<div>` with a `ph-no-capture` class, and none of the events in that section would be autocaptured.
+
+```html
+<div class="ph-no-capture">
+  <button>Clicking me won't get autocaptured</button>
+</div>
+```
+
+This enables you to prevent autocapture on high-volume or sensitive parts of your website. For example, you could add `ph-no-capture` to your navbar to cut down on navigation click events, while keeping pageviews.
+
 ## Turning off other automatic events
 
-Autocapture isn't the only source of automatic events. The JavaScript SDK can also capture page leaves, heatmap data, dead clicks, and web vitals. If you don't use the features they power, turn them off when you initialize PostHog:
+Autocapture isn't the only source of automatic events. The JavaScript SDK can also capture page leaves, heatmap data, dead clicks, web vitals, and much more. If you don't use the features they power, turn them off when you initialize PostHog:
 
 ```js
 posthog.init("<ph_project_token>", {
@@ -127,18 +139,6 @@ if (!posthog.isFeatureEnabled("disable-event-capture")) {
 Flags load asynchronously, and `isFeatureEnabled()` returns `undefined` until they do. This means a check that runs straight after `posthog.init()` still captures the event. For events that fire on page load, put the check inside `posthog.onFeatureFlags()`.
 
 Feature flags work well as “kill switches” in situations where you want fewer events. You can collect events from a specific area and then turn the event capture off when you’ve got the data and insights you’re looking for.
-
-## Adding the no capture class
-
-Another way to get fewer events from specific parts of your site is using the `ph-no-capture` class. You can add the class to any element to prevent it from being autocaptured. For example, you could wrap whole sections in a `<div>` with a `ph-no-capture` class, and none of the events in that section would be autocaptured.
-
-```html
-<div class="ph-no-capture">
-  <button>Clicking me won't get autocaptured</button>
-</div>
-```
-
-This enables you to prevent autocapture on high-volume or sensitive parts of your website. For example, you could add `ph-no-capture` to your navbar to cut down on navigation click events, while keeping pageviews.
 
 ## Drop events transformation
 
