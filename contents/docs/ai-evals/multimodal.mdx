@@ -82,7 +82,9 @@ OpenAI audio models read audio only. Pick a Gemini model to judge audio together
 | Image size | 7 MB on Anthropic, 15 MB on Gemini |
 | PDF size | 10 MB |
 | Video size | 15 MB |
-| Audio per judge run | 15 MB total |
+| Files sent inline, per judge run | 15 MB total |
+
+The judge sends most files as links, and the provider downloads them. The rest go inline, inside the request, and share the 15 MB total. All audio goes inline, and so do PDFs on OpenAI and every file on Gemini 2.0 models.
 
 ## When a file isn't attached
 
