@@ -7569,7 +7569,8 @@ export const docsMenu = {
                 },
                 {
                     name: 'Distributed Tracing',
-                    url: '/docs/distributed-tracing/link-ai-observability',
+                    // The anchor keeps the page in the Distributed tracing sidebar
+                    url: '/docs/distributed-tracing/link-ai-observability#why-correlate-spans-and-llm-events',
                     icon: 'IconListTree',
                     color: 'purple',
                 },
