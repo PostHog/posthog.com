@@ -15,12 +15,6 @@ import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
 The ShapelessAI connector pulls your connected social accounts, posts, agent jobs, tags, and daily metrics from ShapelessAI into the PostHog Data warehouse, so you can analyze your social media publishing alongside your product data.
 
-<CalloutBox icon="IconInfo" title="Beta" type="fyi">
-
-The ShapelessAI source is in beta.
-
-</CalloutBox>
-
 ## Prerequisites
 
 You need a ShapelessAI account and an API key with the `read` scope.
