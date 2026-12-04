@@ -1,0 +1,64 @@
+---
+title: Product priorities
+sidebar: Handbook
+showTitle: true
+---
+
+PostHog overall does two things, and in this order:
+
+1. We collect customer data.
+2. We put that data to use.
+
+Our primary emphasis should be making sure we collect every type of data for our customers: user data, application data, business data, and agent data.
+
+Our secondary emphasis should be on putting that data to use.
+
+Putting the data to use is where customers see the value, so those products should probably get more attention from a marketing standpoint. But when it comes to our product strategy, we can't do anything with data unless we are collecting the data. So collecting is higher on our internal list of product priorities.
+
+## The types of data we collect
+
+- **User data**
+  - Events
+  - Replays
+  - Persons
+- **Application data**
+  - Logs
+  - Metrics
+  - Errors
+- **Business data**
+  - Data collected in other products (including prod DBs) pulled in via [warehouse sources](/docs/data-pipelines/sources)
+- **Agent data**
+  - AI Observability events
+  - MCP analytics events
+
+Yes, agent data can be thought of as user data or application data or some mix of the two. But, it's an important category of data that we need to make sure we collect, so it's a pillar of its own. Some data types can also fit more than one category - for example, you can get errors, logs, and metrics from the browser, and events from backend SDKs.
+
+These categories are somewhat distinct from the actual data structures we use. The data structures we use are limited to events, replays, persons, logs, metrics, and warehouse sources. Everything we build should be built on top of one of these data structures. Any new data type that isn't built on top of these needs to be a conscious decision that involves the <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam>.
+
+Collecting each of these data types should be seen as our primary emphasis by showing them and their status very visibly in the UI, recommending it via MCP, suggesting via email, etc.
+
+Ownership of making sure data types get collected:
+
+- **UI** - <SmallTeam slug="growth" />, with guidance from <SmallTeam slug="platform-ux" />
+- **MCP responses** - <SmallTeam slug="growth" />, with help from <SmallTeam slug="context-and-mcp" /> for structural things if needed
+- **Email** - marketing
+
+## Everything else
+
+Everything else we do is secondary and falls into three categories: puts data to use, is "data-adjacent," or doesn't use data.
+
+**Puts data to use:** user-defined queries, product analytics queries like trends, funnels, and paths, SQL, dashboards, web analytics, replay vision, feature flags, experiments, customer analytics, scouts, reports, endpoints, marketing analytics, surveys, heatmaps, workflows, destinations, batch exports, notebooks, etc.
+
+**Data-adjacent:** ELT, AEO/GEO tool, email, warehouse-native experiments. Data-adjacent things are okay to offer if it completes a product category, but they won't receive marketing or sales attention, and the team's primary focus should be on the things that bring data in or that use data directly.
+
+**Doesn't use data:** things that don't collect unique categories of data, don't put data to use, and aren't data-adjacent (for example, ReviewHog, live debugging, or tasks as a sellable product) are not tools that we offer. We can build them as internal tools if there is sufficient need. They should not get any space in the UI for our customers, and MCP tooling should not be available for them. (It's fine for internal tools to be available to us in the UI and MCP - this is about what our customers see.)
+
+## AI tooling
+
+The future of PostHog is collecting and storing data, and providing tools that let people action that data. Letting people use agents to analyze that data is an imperative; expecting people to use our agents to analyze that data is not.
+
+We need to distinguish between the goals of PostHog overall, and the goals of the individual products. Our overarching goal is to equip every developer to build successful products. We do that primarily by collecting their data and giving them the tools to build successful products.
+
+Importantly, if someone wants to set up their own system for this, we should be okay with that. We should think of our AI tools as products similar to our warehouse products (modeling, ETL, etc.) - people can use ours if they like it, but they can also bring their own. We can have huge, visionary goals for these products. But that's the goal of the individual product - not the goal of PostHog as a whole.
+
+This means that our AI products should not get any extra priority over any of our other products. They probably have a great opportunity for cross-sell from nearly every product, which is awesome. But we don't need to force people into them.
