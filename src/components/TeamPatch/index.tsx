@@ -376,7 +376,7 @@ export default function TeamPatch({
                     y={imageYOffset ? imageYOffset : '0'}
                     width="288"
                     height="305"
-                    href={imageUrl?.replace('/upload/', '/upload/w_600,c_limit,q_auto,f_auto/')}
+                    href={imageUrl?.replace('/upload/', '/upload/q_auto,f_auto/')}
                     className={`transform ${imageScale ? 'scale-' + imageScale : 'scale-75'}`}
                     preserveAspectRatio="xMidYMid meet"
                     style={{ pointerEvents: 'none', transformOrigin: 'center center' }}
