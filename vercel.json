@@ -7476,7 +7476,7 @@
         },
         {
             "source": "/eu",
-            "destination": "/pricing"
+            "destination": "/blog/posthog-cloud-eu"
         },
         {
             "source": "/pricing/philosophy",
