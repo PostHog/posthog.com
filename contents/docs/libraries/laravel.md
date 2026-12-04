@@ -5,6 +5,8 @@ platformLogo: laravel
 
 You can integrate PostHog with Laravel using the [experimental Laravel SDK](#laravel-sdk-experimental) or the [PHP SDK with manual instrumentation](#manual-setup-with-the-php-sdk). Both approaches are supported. The Laravel SDK builds on the PHP SDK and adds automatic request context, exception reporting, and worker lifecycle management.
 
+Using [Laravel Rust](https://laravel.com/rust)? See the [Laravel Rust guide](/docs/libraries/laravel-rust) for the Rust SDK's `laravel` feature.
+
 import AgentIntegrationSection from "../components/AgentIntegrationSection.mdx"
 
 ## Laravel SDK (experimental)
