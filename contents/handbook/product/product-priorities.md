@@ -53,6 +53,41 @@ Everything else we do is secondary and falls into three categories: puts data to
 
 **Doesn't use data:** things that don't collect unique categories of data, don't put data to use, and aren't data-adjacent (for example, ReviewHog, live debugging, or tasks as a sellable product) are not tools that we offer. We can build them as internal tools if there is sufficient need. They should not get any space in the UI for our customers, and MCP tooling should not be available for them. (It's fine for internal tools to be available to us in the UI and MCP - this is about what our customers see.)
 
+## Where people come across our products
+
+There are four places where people come across our products:
+
+- **Web UI** - owned by <SmallTeam slug="platform-ux" />
+- **Mobile UI** - follows from web UI
+- **MCP** - owned by <SmallTeam slug="context-and-mcp" />
+- **Marketing** - owned by marketing
+  - Content
+  - Website
+
+The tricky ones are the web UI, and therefore the mobile UI, as well as the marketing website.
+
+## Navigation principles
+
+How things should be grouped is something that needs dedicated user research to see what lands best, and is owned by <SmallTeam slug="platform-ux" />. In absence of that, some principles that should work as a guiding light:
+
+- **Navigation should be consistent.** Buttons should not move, things should not be pushed to the top to get more clicks.
+- **Navigation should reflect the entry-point for jobs that users are trying to do.**
+  - For example, Collect -> Manage -> Monitor -> Analyze/Understand -> Action. These names can be changed, but the concept of defined groups of actions is what we should aim for.
+  - If something has to do with collecting data, it should be found in the Collect area, even if it relates to a specific product. Individual product views can link to the Collect pane for the relevant data.
+- **Cross-sell is how you get someone from one product to another.**
+  - These can be dedicated CTAs, OR they can simply use features from another product area to make your product better. For example, experiments having a button or suggestion to watch replays of people in the experiment is a cross-sell to the replay product.
+- **Products that are closest to the data types should be prioritized in their groups.**
+  - For example, product analytics is closer to events than experiments is, though they both use events.
+  - This doesn't necessarily mean that they should be listed in a certain order (it's possible that alphabetical listing makes the most sense), but that the default experience for an event type is the product that most directly uses that data.
+- **Secondary products should know how they contribute to the primary data type.** Often it's through stickiness - the more deeply someone uses events, the less likely they are to churn.
+  - If stickiness is the goal, growth happens when you can get someone who is already using a related product to use your product.
+
+## Inbox
+
+The inbox has been relegated to a mostly self-driving product surface. This should instead be a place where anyone goes to find anything they need to know about their PostHog instance. It shouldn't only list reports - it should list alerts about event schema deviations, notices about failed source syncs, suggestions to disable modeled tables that aren't used.
+
+If the self-driving team can't take it on, and maybe even if they can, inbox should be a separate team to manage how information is raised across the platform to the person who needs to see it.
+
 ## AI tooling
 
 The future of PostHog is collecting and storing data, and providing tools that let people action that data. Letting people use agents to analyze that data is an imperative; expecting people to use our agents to analyze that data is not.
