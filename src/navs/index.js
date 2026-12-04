@@ -1472,6 +1472,10 @@ export const handbookSidebar = [
                         name: 'Getting people to talk to you',
                         url: '/handbook/growth/sales/getting-people-to-talk-to-you',
                     },
+                    {
+                        name: 'Engaging unengaged customers',
+                        url: '/handbook/growth/sales/engaging-unengaged-customers',
+                    },
                 ],
             },
             {
