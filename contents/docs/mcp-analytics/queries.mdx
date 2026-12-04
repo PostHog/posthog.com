@@ -136,13 +136,13 @@ Counts the `action` of each elicitation response, per tool. A retry that returns
 SELECT
   properties.$mcp_tool_name AS tool,
   JSONExtractString(choice.2, 'action') AS action,
-  count() AS answers
+  count() AS responses
 FROM events
 ARRAY JOIN JSONExtractKeysAndValuesRaw(properties.$mcp_input_responses) AS choice
 WHERE event IN ('$mcp_tool_call', '$mcp_input_required')
   AND timestamp > now() - INTERVAL 7 DAY
 GROUP BY tool, action
-ORDER BY answers DESC
+ORDER BY responses DESC
 ```
 
 An empty `action` is a response to a request other than elicitation, such as `roots/list`.
