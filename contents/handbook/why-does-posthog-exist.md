@@ -67,4 +67,4 @@ This means that self-driving should not get any extra priority over any of our o
 
 * Ship every tool and all the data that engineering teams need to understand their product and users
 * Use that to speed up the cycle of shipping -> observing -> iterating
-* Eventually, automate the entire cycle
+* Let people use agents to analyze that data and automate the cycle - ours if they like them, or their own
