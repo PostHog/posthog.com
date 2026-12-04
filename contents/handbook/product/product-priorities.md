@@ -15,6 +15,8 @@ Our secondary emphasis should be on putting that data to use.
 
 Putting the data to use is where customers see the value, so those products should probably get more attention from a marketing standpoint. But when it comes to our product strategy, we can't do anything with data unless we are collecting the data. So collecting is higher on our internal list of product priorities.
 
+Letting people use agents to analyze that data is an imperative; expecting people to use our agents to analyze that data is not. If someone wants to bring their own agents or set up their own system, we should be okay with that.
+
 ## The types of data we collect
 
 - **User data**
@@ -81,17 +83,10 @@ How things should be grouped and how people get around the app are things that n
   - This doesn't necessarily mean that they should be listed in a certain order (it's possible that alphabetical listing makes the most sense), but that the default experience for an event type is the product that most directly uses that data.
 - **Secondary products should know how they contribute to the primary data type.** Often it's through stickiness - the more deeply someone uses events, the less likely they are to churn.
   - If stickiness is the goal, growth happens when you can get someone who is already using a related product to use your product.
+- **AI products get surfaced based on what they do.**
+  - If it's something the user can interact with in real-time to make using PostHog easier (eg PostHog AI), it can get priority.
+  - If it's something that surfaces information as part of an optional product (eg self-driving), it doesn't get extra priority. It should be surfaced in the inbox (if relevant) and in the most relevant navigation grouping.
 
 ## Inbox
 
 The Inbox should be a place where anyone goes to find anything they need to know about their PostHog instance. It should list alerts about event schema deviations, notices about failed source syncs, suggestions to disable modeled tables that aren't used, and reports from the self-driving product. Importantly, using any one product (eg self-driving) shouldn't be a requirement for using the inbox.
-
-## AI tooling
-
-The future of PostHog is collecting and storing data, and providing tools that let people action that data. Letting people use agents to analyze that data is an imperative; expecting people to use our agents to analyze that data is not.
-
-We need to distinguish between the goals of PostHog overall, and the goals of the individual products. Our overarching goal is to equip every developer to build successful products. We do that primarily by collecting their data and giving them the tools to build successful products.
-
-Importantly, if someone wants to set up their own system for this, we should be okay with that. We should think of our AI tools as products similar to our warehouse products (modeling, ETL, etc.) - people can use ours if they like it, but they can also bring their own. We can have huge, visionary goals for these products. But that's the goal of the individual product - not the goal of PostHog as a whole.
-
-This means that our AI products should not get any extra priority over any of our other products. They probably have a great opportunity for cross-sell from nearly every product, which is awesome. But we don't need to force people into them.
