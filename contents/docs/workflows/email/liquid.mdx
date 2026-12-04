@@ -81,7 +81,7 @@ To send each person their own numbers, such as a yearly recap, save the numbers 
   </tr>
   <tr>
     <td colspan="2">
-      Plan used: {{ person.properties.plan_used_percent | default: 0 }}%
+      Plan used: {{ person.properties.plan_used_percent | default: 0 | at_most: 100 }}%
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #e5e7eb;">
         <tr>
           <td width="{{ person.properties.plan_used_percent | default: 0 | at_most: 100 }}%" style="background: #1d4aff; height: 8px; font-size: 0;">&nbsp;</td>
@@ -94,7 +94,7 @@ To send each person their own numbers, such as a yearly recap, save the numbers 
 <p><a href="https://app.example.com/reports/yearly">See your full report</a></p>
 ```
 
-- The bar is a table cell with a width, because many mail apps ignore CSS on `div` elements. `at_most: 100` keeps the bar inside the table when someone is over their plan.
+- The bar is a table cell with a width, because many mail apps ignore CSS on `div` elements.
 - The numbers are part of the email, so you don't need to host a private image.
 - For a file, such as a PDF report, link to it. Put it behind the person's login in your app, or use a signed link from your own storage that expires. Marketing emails [can't carry attachments](/docs/workflows/transactional/attachments#marketing-emails-and-broadcasts).
 
