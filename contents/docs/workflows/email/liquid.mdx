@@ -97,9 +97,9 @@ To send each person their own numbers, such as a yearly recap, save the numbers 
 ```
 
 - The bar is a table cell with a width, because many mail apps ignore CSS on `div` elements.
-- `plus: 0` turns the property into a number, so the label and the bar start from the same value. Only the bar is limited: `at_least` and `at_most` keep it between 0 and 100% when someone is over their plan.
+- `plus: 0` turns the property into a number, so the label and the bar show the same value. `at_least` and `at_most` keep the bar between 0 and 100% when someone is over their plan.
 - The numbers are part of the email, so you don't need to host a private image.
-- For a file, such as a PDF report, link to it. Put it behind the person's login in your app, or use a signed link from your own storage that expires. Add `data-ph-no-track` and `data-ph-no-utm` to a signed link. A click then doesn't save its address in [engagement events](/docs/workflows/email/engagement-events), and no UTM tags break its signature. Marketing emails [can't carry attachments](/docs/workflows/transactional/attachments#marketing-emails-and-broadcasts).
+- For a file, such as a PDF report, link to it. Put it behind the person's login in your app, or use a signed link from your own storage that expires. Add `data-ph-no-track` to a signed link, so a click doesn't save its address in [engagement events](/docs/workflows/email/engagement-events). Marketing emails [can't carry attachments](/docs/workflows/transactional/attachments#marketing-emails-and-broadcasts).
 
 ## When it goes wrong
 
