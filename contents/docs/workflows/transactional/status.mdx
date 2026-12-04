@@ -4,21 +4,24 @@ sidebar: Docs
 showTitle: true
 ---
 
-import { CopyPrompt } from "../_snippets/switch-prompt"
+import { CopyPrompt } from "../_snippets/switch-prompt";
 
 Each send returns a message ID. Use it to check what happened to the email for 30 days. A key with the **Transactional email** scope set to **Read** or **Write** can read statuses.
 
 Debugging a send? Your agent can read the timeline of each send and explain what went wrong. It reads only, and sends nothing:
 
-<CopyPrompt prompt="Check the delivery timeline for our latest transactional emails to ada@example.com and explain why any failed." skill="measuring-email-performance" />
+<CopyPrompt
+  prompt="Check the delivery timeline for our latest transactional emails to ada@example.com and explain why any failed."
+  skill="measuring-email-performance"
+/>
 
 ## Check a status
 
 <MultiLanguage selector="tabs">
 
 ```js file=Node.js
-const { data } = await posthog.emails.get(messageId)
-console.log(data.status, data.reason)
+const { data } = await posthog.emails.get(messageId);
+console.log(data.status, data.reason);
 ```
 
 ```python file=Python
@@ -63,14 +66,14 @@ curl "https://us.posthog.com/api/messaging/emails/<message_id>/" \
 
 </MultiLanguage>
 
-| `status` | What it means |
-| --- | --- |
-| `queued` | Waiting to go out. |
-| `sent` | Handed to the email provider. |
-| `delivered` | The recipient's mail server accepted it. |
-| `bounced` | The mail server refused it. `reason` is `hard`, `soft`, or `unknown`. |
-| `complained` | The recipient marked it as spam. |
-| `failed` | It wasn't sent. `reason` says why. |
+| `status`     | What it means                                                         |
+| ------------ | --------------------------------------------------------------------- |
+| `queued`     | Waiting to go out.                                                    |
+| `sent`       | Handed to the email provider.                                         |
+| `delivered`  | The recipient's mail server accepted it.                              |
+| `bounced`    | The mail server refused it. `reason` is `hard`, `soft`, or `unknown`. |
+| `complained` | The recipient marked it as spam.                                      |
+| `failed`     | It wasn't sent. `reason` says why.                                    |
 
 New statuses can appear, so handle values you don't know.
 
@@ -79,6 +82,7 @@ A `failed` email's `reason` is one of:
 - `provider_error` or `provider_rejected`: the email provider refused it.
 - `recipient_suppressed`, `recipient_unreachable`, or `missing_recipient`: PostHog skipped it because of the recipient.
 - `sending_paused` or `sending_suspended`: check the **Reputation** tab.
+- `transactional_email_paused` or `sandbox_recipient_not_member`: PostHog refused the send because its workflow is turned off, or because the [test sender](/docs/workflows/email/test-sender) only sends to members of your organization.
 - `canceled`, `workflow_unavailable`, or an error such as `timeout`: the send stopped before it went out. More of these can appear.
 
 A lookup returns `404` for an email sent a few seconds ago, because its first status takes a few seconds to arrive. Retry shortly. It also returns `404` for an email older than 30 days, or an ID from another project.
@@ -98,7 +102,7 @@ It returns the same fields as a lookup by ID, for the latest send with that key.
 
 Work down the list:
 
-1. **Did the send return a message ID?** If not, its error `code` says why. See [retries and errors](/docs/workflows/transactional/retries-and-errors).
+1. **Did the send return a message ID?** If not, its error `code` says why. See [retries and errors](/docs/workflows/transactional/retries-and-errors). A send refused because its workflow is turned off or its recipient is outside your organization, and each recipient of a refused batch, still shows in the Log as `failed`, under its own message ID that a lookup by your idempotency key doesn't find.
 2. **Is it in the Log?** If not, check that your key is from the right project.
 3. **Is it `queued`?** Transactional emails go out ahead of marketing emails, so this is usually short. If it lasts minutes, [contact support](https://app.posthog.com/#panel=support).
 4. **Is it `failed` or `bounced`?** `reason` says why.
