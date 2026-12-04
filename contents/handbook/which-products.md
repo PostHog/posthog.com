@@ -16,7 +16,7 @@ Many of the things that we think of as "products" would be thought of as feature
 
 If the thing you are thinking of is a feature, then go for it!
 
-If you're considering a truly new product, then you'll have to make a strong argument, and should consider how you can add quality, scalability, and depth to our existing products.
+If you're considering a truly new product, then you'll have to make a strong argument to your Blitzscale person, and should consider how you you'll get to the quality, scalability, and depth of our existing products. You might do this through an [RFC](https://posthog.com/handbook/company/communication#requests-for-comment-rfcs) or prototype. 
 
 ## How we pick new products
 
