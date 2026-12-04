@@ -222,8 +222,8 @@ err = analytics.CaptureInputRequired(ctx, posthogmcp.InputRequired{
 	EventContext:   posthogmcp.EventContext{SessionID: sessionID},
 	ToolName:       "search_docs",
 	Duration:       time.Since(started),
-	InputRequests:  result.InputRequests,  // the questions, as the tool returned them
-	InputResponses: params.InputResponses, // set when this request answers an earlier question
+	InputRequests:  result.InputRequests,  // the input_required result's inputRequests
+	InputResponses: params.InputResponses, // set on a retry
 })
 
 err = analytics.CaptureMissingCapability(ctx, posthogmcp.MissingCapability{
@@ -233,7 +233,7 @@ err = analytics.CaptureMissingCapability(ctx, posthogmcp.MissingCapability{
 })
 ```
 
-Use `CaptureInputRequired` instead of `CaptureToolCall` when the tool asks the user something. Pass the request's `InputResponses` as you received them, to `InputRequired.InputResponses`, or to `ToolCall.InputResponses` for the call that finishes. The SDK keeps only what the user chose. Pass only the tool's arguments as `Parameters`: on a retry, the whole request also holds what the user typed. A question passed to `CaptureToolCall` logs a warning and sends nothing.
+Use `CaptureInputRequired` instead of `CaptureToolCall` when the tool returns an `input_required` result. On a retry, pass the request's `inputResponses` as you received them, to `InputRequired.InputResponses`, or to `ToolCall.InputResponses` when the retry completes the call. The SDK keeps only the `action` of each response. Pass only the tool's arguments as `Parameters`: a retry's `params` also hold the `inputResponses`. An `input_required` result passed to `CaptureToolCall` logs a warning and sends nothing.
 
 ## Limits
 

@@ -128,9 +128,9 @@ ORDER BY times_asked DESC
 LIMIT 50
 ```
 
-## How users answer tool questions
+## Elicitation responses per tool
 
-Counts what users chose when a tool asked them to confirm or fill in a form, per tool. A tool that asks again carries the choice on its next `$mcp_input_required`, so the query reads both events.
+Counts the `action` of each elicitation response, per tool. A retry that returns another `input_required` result records the actions on its `$mcp_input_required`, so the query reads both events.
 
 ```sql
 SELECT
@@ -145,7 +145,7 @@ GROUP BY tool, action
 ORDER BY answers DESC
 ```
 
-An empty `action` is an answer to a request that isn't a question, such as a roots request.
+An empty `action` is a response to a request other than elicitation, such as `roots/list`.
 
 ## Tool call volume by client and tool, daily
 

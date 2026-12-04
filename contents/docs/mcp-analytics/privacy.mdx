@@ -15,7 +15,7 @@ The SDK does not capture:
 - Tool source code, function references, or closures.
 - The full content of `image` or `audio` content blocks (replaced with a text stub).
 - The content of `resource` blocks with a `blob` payload.
-- What a user types when a tool asks them something. The SDK keeps only whether they accepted, declined, or canceled. See [questions a tool asks](#questions-a-tool-asks).
+- The `content` of an elicitation response. The SDK keeps only its `action`: `accept`, `decline`, or `cancel`. See [multi round-trip requests](#multi-round-trip-requests).
 - Resource bodies. The SDK never captures `resources/read` results. It captures only the URI, timing, and error state. Resource listings contain discovery metadata, such as names, URIs, and MIME types, so the SDK captures them.
 
 `$mcp_tool_call` payloads include `$mcp_parameters` (the request arguments) and `$mcp_response` (the tool's result), after the pipeline below.
@@ -41,7 +41,7 @@ The SDK runs a deterministic sanitizer:
 - **PostHog API key patterns** (`ph[a-z]_…`) in any string value -> replaced with `"[redacted]"`.
 - **Credentials inside URLs** – replaced with `[redacted]`. This applies to string values in resource names, parameters, responses, and exception messages. See the URL rules below.
 - **Credential-looking words** – detected through entropy and known formats, such as `sk-…` and PEM markers. The SDK replaces these words in parameters, responses, intent, and exception messages. It preserves surrounding diagnostic text.
-- **Personal data in intent and questions**: emails, phone numbers, IP addresses, card numbers, and US Social Security numbers in `$mcp_intent` and in the `message` of each question a tool asks are replaced with `[redacted]`. This pass doesn't apply to `$mcp_parameters` or `$mcp_response`, because structured tool data often holds the same shapes as legitimate values.
+- **Personal data in intent and elicitations**: emails, phone numbers, IP addresses, card numbers, and US Social Security numbers in `$mcp_intent` and in the `message` of each elicitation request are replaced with `[redacted]`. This pass doesn't apply to `$mcp_parameters` or `$mcp_response`, because structured tool data often holds the same shapes as legitimate values.
 
 Automatic sanitization is not configurable. It detects known key formats and sensitive property names, but it cannot detect every secret. Other text, including exception messages, remains unchanged. Use your [before-send hook](#3-your-before-send-hook-optional) for additional filtering.
 
@@ -60,18 +60,18 @@ The sanitizer also handles these URL forms:
 
 When a credential boundary is ambiguous, the sanitizer removes more text. It preserves URLs that need no redaction byte-for-byte. It replaces URLs longer than 8 KB or with more than 128 fields entirely.
 
-#### Questions a tool asks
+#### Multi round-trip requests
 
-When a tool asks the user for input, `$mcp_input_requests` records the question and `$mcp_input_responses` records the user's choice. See [the event reference](/docs/mcp-analytics/events#tools-that-ask-the-user). The SDK leaves out:
+When a tool returns an `input_required` result, `$mcp_input_requests` records its embedded requests, and `$mcp_input_responses` records the user's actions on the retry. See [the event reference](/docs/mcp-analytics/events#multi-round-trip-requests). The SDK leaves out:
 
-- **The answers.** Only `accept`, `decline`, or `cancel` is kept. A form's content, the client's roots, and sampled messages are never sent.
-- **Pre-filled form values.** Every `default` in the form's schema is removed, because servers often pre-fill the user's own details.
-- **Requests that aren't questions.** A sampling or roots request keeps only its `method`, because a prompt can repeat the conversation.
-- **The server's state.** `requestState` is never sent.
+- **Response content.** Only each elicitation response's `action` is kept. Form content, roots, and sampled messages are never sent.
+- **Default values.** Every `default` in `requestedSchema` is removed, because servers often pre-fill the user's own details.
+- **Requests other than elicitation.** A `sampling/createMessage` or `roots/list` request keeps only its `method`, because a sampling prompt can repeat the conversation.
+- **`requestState`.** It's never sent.
 
-The question's `message` goes through the personal data pass above and is cut to 2,048 characters. The rest of the question goes through the credential passes, like `$mcp_parameters`. Form labels and choices are kept as they are, so remove them in your before-send hook if they hold user data. In Go and Rust, turning off response capture also keeps only each question's type and mode.
+Each elicitation's `message` goes through the personal data pass above and is cut to 2,048 characters. The rest of the request goes through the credential passes, like `$mcp_parameters`. Titles, descriptions, and enum values in `requestedSchema` are kept, so remove them in your before-send hook if they hold user data. In Go and Rust, turning off response capture keeps only each request's `method` and, for an elicitation, its `mode`.
 
-In a [custom dispatcher](/docs/mcp-analytics/installation), pass only the tool's name and arguments as `parameters`. The whole request of a retry also holds what the user typed.
+In a [custom dispatcher](/docs/mcp-analytics/installation), pass only the tool's name and arguments as `parameters`. A retry's `params` also hold its `inputResponses`.
 
 ### 2. Truncation
 

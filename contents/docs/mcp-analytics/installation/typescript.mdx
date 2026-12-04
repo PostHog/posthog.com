@@ -386,10 +386,10 @@ posthog.captureInitialize({
 
 Pass `errorType` to `captureToolCall` to set `$mcp_error_type` to your own label, such as `validation`.
 
-When a tool asks the user something, `prepareToolResult()` returns `inputRequests`. Capture that with `captureInputRequired()` instead of `captureToolCall()`. Pass the request's `inputResponses` to both, as you received them. The SDK keeps only what the user chose:
+When the tool returns an `input_required` result, `prepareToolResult()` returns its `inputRequests`. Capture it with `captureInputRequired()` instead of `captureToolCall()`. On a retry, pass the request's `inputResponses` to either method, as you received them. The SDK keeps only the `action` of each response:
 
 ```ts
-// With MCP SDK 2.x, a low-level handler finds the answers on ctx.mcpReq.inputResponses.
+// With MCP SDK 2.x, a low-level handler reads them from ctx.mcpReq.inputResponses.
 const inputResponses = request.params.inputResponses
 
 if (final.inputRequests) {
@@ -406,7 +406,7 @@ if (final.inputRequests) {
 }
 ```
 
-Pass only the tool's arguments as `parameters`, never the whole `request.params`: on a retry, it also holds what the user typed. A question passed to `captureToolCall()` logs a warning and sends nothing.
+Pass only the tool's arguments as `parameters`, never the whole `request.params`: on a retry, it also holds the `inputResponses`. An `input_required` result passed to `captureToolCall()` logs a warning and sends nothing.
 
 Other capture methods cover the rest of the protocol:
 

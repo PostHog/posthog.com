@@ -245,7 +245,7 @@ posthog.capture_tools_list(tool_names=[t["name"] for t in tools], **common)
 
 `PostHogMCP` also takes `capture_model`, `enable_conversation_id`, `server_build`, `missing_capability_tool_name`, and `mcp_exception_autocapture`. The `instrument()` hooks (`identify`, `intent_fallback`, `event_properties`, `event_options`) don't run on this path. Pass identity on each `capture_*` call. On a stateless server, pass the tool's descriptor as `original_tool=` to `prepare_tool_call`. Call `flush()` or `shutdown()` yourself.
 
-When a tool asks the user something, `prepare_tool_result()` sets `input_requests`. Capture that with `capture_input_required()` instead of `capture_tool_call()`. Pass the request's `inputResponses` to both, as you received them. The SDK keeps only what the user chose:
+When the tool returns an `input_required` result, `prepare_tool_result()` sets its `input_requests`. Capture it with `capture_input_required()` instead of `capture_tool_call()`. On a retry, pass the request's `inputResponses` to either method, as you received them. The SDK keeps only the `action` of each response:
 
 ```python
 input_responses = params.get("inputResponses")  # from the tools/call request
@@ -265,7 +265,7 @@ else:
     posthog.capture_tool_call(name, input_responses=input_responses, **common)  # and the fields above
 ```
 
-Pass only the tool's arguments as `parameters`, never the whole request params: on a retry, they also hold what the user typed. A question passed to `capture_tool_call()` logs a warning and sends nothing.
+Pass only the tool's arguments as `parameters`, never the whole request `params`: on a retry, they also hold the `inputResponses`. An `input_required` result passed to `capture_tool_call()` logs a warning and sends nothing.
 
 Pass `client_user_agent` and `vendor_client` from the request headers on HTTP. They tell apart clients that report the same name. Leave them unset on stdio.
 

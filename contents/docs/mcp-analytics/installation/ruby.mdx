@@ -215,9 +215,9 @@ posthog.capture_tool_call(
 | `capture_tools_list(tool_names:, ...)` | `$mcp_tools_list` | You answer `tools/list`. |
 | `capture_tool_call(name, ...)` | `$mcp_tool_call` and `$exception` | A tool ran. |
 | `capture_missing_capability(context:, ...)` | `$mcp_missing_capability` | The agent called `get_more_tools`. |
-| `capture_input_required(name, input_requests:, input_responses:, ...)` | `$mcp_input_required` | The tool asked the user something instead of finishing. |
+| `capture_input_required(name, input_requests:, input_responses:, ...)` | `$mcp_input_required` | The tool returned an `input_required` result. |
 
-`PostHog::MCP.input_requests(result)` returns the questions when the result asks the user something, and `nil` otherwise. Pass the request's `inputResponses` to both capture methods, as you received them. The SDK keeps only what the user chose:
+`PostHog::MCP.input_requests(result)` returns the `inputRequests` of an `input_required` result, and `nil` for any other result. On a retry, pass the request's `inputResponses` to either method, as you received them. The SDK keeps only the `action` of each response:
 
 ```ruby
 input_responses = params[:inputResponses]
@@ -230,7 +230,7 @@ else
 end
 ```
 
-Pass only the tool's arguments as `parameters`, never the whole request params: on a retry, they also hold what the user typed. A question passed to `capture_tool_call` logs a warning and sends nothing.
+Pass only the tool's arguments as `parameters`, never the whole request `params`: on a retry, they also hold the `inputResponses`. An `input_required` result passed to `capture_tool_call` logs a warning and sends nothing.
 
 ### 4. Attribute the caller
 
