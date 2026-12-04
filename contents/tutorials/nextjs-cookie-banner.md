@@ -46,7 +46,7 @@ posthog.init('<ph_project_token>', {
 
 After setting this up and running `npm run dev`, PostHog starts autocapturing events, but a PostHog-related cookie is set for the user without their consent.
 
-![Cookie set](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/tutorials/nextjs-cookie-banner/cookie.png)
+![Cookie set](https://res.cloudinary.com/dmukukwp6/image/upload/s1_cookie_devtools_light_cac3f05d7b.png)
 
 ## Ensuring cookies aren't set on initial load
 
@@ -200,7 +200,9 @@ export function Banner() {
 
 Now, when users make a choice, PostHog opts them in or out of tracking cookies and stores the choice in local storage. Users who accept get a PostHog cookie. Users who decline get no cookie, and PostHog tracks them with cookieless tracking.
 
-![Full cookie banner demo](https://res.cloudinary.com/dmukukwp6/video/upload/cookie_73efa36bc7.mp4)
+![Cookie banner before a choice, with local storage empty](https://res.cloudinary.com/dmukukwp6/image/upload/s4_before_click_light_332dc5e6b9.png)
+
+![After declining, the banner is hidden and local storage stores the choice](https://res.cloudinary.com/dmukukwp6/image/upload/s4_after_decline_light_1f45edea0f.png)
 
 ## Further reading
 
