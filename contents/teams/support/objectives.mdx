@@ -117,11 +117,11 @@ This quarter we're grouping into three squads by the overall direction of the qu
 </details>
 
 <details>
-<summary>Give our support agents a memory of tickets (<TeamMember name="Steven Shults" photo />)</summary>
+<summary>Improve the MCP server to help agents answer privacy and data retention questions (<TeamMember name="Steven Shults" photo />)</summary>
 
-- **Rationale:** Our agents learn things on every ticket, but they write to sandboxes that get wiped on restart, so knowledge never builds up and the same mistakes repeat across agents. Giving them more shared context means fewer iterations, and faster resolution, even if the investigation is continued by a different team member.
-- **What we'll ship:** A shared, persistent ticket memory. Notes would be stored alongside each ticket, corrections that every agent learns from, and personal preferences per engineer, as well as notes stored in a shared place for knowledge that can be applied to later tickets.
-- **We'll know we're successful when:** AI agents build on earlier investigations and corrections instead of repeating them, and the team spends less time iterating with agents on each ticket.
+- **Rationale:** When asked about privacy and data retention questions, agents connected to our MCP server have been generating lengthy lists of questions for customers to copy/paste into a support ticket. This generates unnecessary support tickets and causes customers to wait for information that is already available.
+- **What we'll ship:** MCP server instructions, skills, and tools to help agents find the answers to privacy and data retention questions, and direct customers to self-serve options where available. If the the agent is unable to answer each of the questions, it’ll offer to open a support ticket on the remaining unanswered questions. The customer will be presented with a draft to approve before the ticket is opened.
+- **We'll know we're successful when:** We see a drop in the volume of AI-written support tickets with questions about privacy and data retention drops, and an increase in the volume of such questions answered successfully by agents connected to the PostHog MCP server.
 
 </details>
 
