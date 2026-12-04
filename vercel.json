@@ -239,6 +239,11 @@
     ],
     "redirects": [
         {
+            "source": "/nothing-to-see-here",
+            "destination": "https://youtu.be/dQw4w9WgXcQ",
+            "statusCode": 302
+        },
+        {
             "source": "/vibe-check",
             "destination": "/sales",
             "statusCode": 301
