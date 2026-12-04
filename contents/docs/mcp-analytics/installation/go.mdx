@@ -222,6 +222,7 @@ err = analytics.CaptureInputRequired(ctx, posthogmcp.InputRequired{
 	EventContext:   posthogmcp.EventContext{SessionID: sessionID},
 	ToolName:       "search_docs",
 	Duration:       time.Since(started),
+	Parameters:     arguments,
 	InputRequests:  result.InputRequests,  // the input_required result's inputRequests
 	InputResponses: params.InputResponses, // set on a retry
 })
@@ -233,7 +234,7 @@ err = analytics.CaptureMissingCapability(ctx, posthogmcp.MissingCapability{
 })
 ```
 
-Use `CaptureInputRequired` instead of `CaptureToolCall` when the tool returns an `input_required` result. On a retry, pass the request's `inputResponses` as you received them, to `InputRequired.InputResponses`, or to `ToolCall.InputResponses` when the retry completes the call. The SDK keeps only the `action` of each response. Pass only the tool's arguments as `Parameters`: a retry's `params` also hold the `inputResponses`. An `input_required` result passed to `CaptureToolCall` logs a warning and sends nothing.
+Use `CaptureInputRequired` instead of `CaptureToolCall` when the tool returns an `input_required` result. On a retry, pass the request's `inputResponses` as you received them, to `InputRequired.InputResponses`, or to `ToolCall.InputResponses` when the retry completes the call. The SDK keeps only the `action` of each response. Pass only the tool's arguments as `Parameters`: a retry's `params` also hold the `inputResponses`. An `input_required` result passed to `CaptureToolCall` logs a warning once and sends nothing. With `IsError` or `Error` set, it sends the failed call without that result.
 
 ## Limits
 

@@ -389,12 +389,13 @@ Pass `errorType` to `captureToolCall` to set `$mcp_error_type` to your own label
 When the tool returns an `input_required` result, `prepareToolResult()` returns its `inputRequests`. Capture it with `captureInputRequired()` instead of `captureToolCall()`. On a retry, pass the request's `inputResponses` to either method, as you received them. The SDK keeps only the `action` of each response:
 
 ```ts
-// With MCP SDK 2.x, a low-level handler reads them from ctx.mcpReq.inputResponses.
-const inputResponses = request.params.inputResponses
+// In a setRequestHandler('tools/call', (request, ctx) => ...) handler, MCP SDK 2.x puts them on ctx.mcpReq.
+const inputResponses = ctx.mcpReq?.inputResponses ?? request.params.inputResponses
 
 if (preparedResult.inputRequests) {
   posthog.captureInputRequired({
     toolName: name,
+    parameters: prepared.args,
     inputRequests: preparedResult.inputRequests,
     inputResponses,
     durationMs: Date.now() - start,
@@ -406,7 +407,7 @@ if (preparedResult.inputRequests) {
 }
 ```
 
-Pass only the tool's arguments as `parameters`, never the whole `request.params`: on a retry, it also holds the `inputResponses`. An `input_required` result passed to `captureToolCall()` logs a warning and sends nothing.
+Pass only the tool's arguments as `parameters`, never the whole `request.params`: on a retry, it also holds the `inputResponses`. An `input_required` result passed to `captureToolCall()` logs a warning once and sends nothing. With `isError: true`, it sends the failed call without that result.
 
 Other capture methods cover the rest of the protocol:
 

@@ -58,10 +58,10 @@ You can turn off `$mcp_tools_list`, `$mcp_initialize`, and `$exception` in the c
 
 ### Multi round-trip requests in tool calls
 
-Protocol revision `2026-07-28` lets a tool ask for more input before it finishes, such as asking the user to confirm a payment. The spec calls this pattern multi round-trip requests (MRTR):
+A tool can ask for more input before it finishes, such as asking the user to confirm a payment. On earlier protocol revisions, the server sends the client a request during the call. On revision `2026-07-28`, the tool returns a result that asks for the input instead. The spec calls this pattern multi round-trip requests (MRTR):
 
 1. The tool returns an `input_required` result instead of its final result. Its `inputRequests` say what it needs, usually an [elicitation](https://modelcontextprotocol.io/docs/2026-07-28/learn/client-concepts#elicitation): a message or form the client shows the user.
-2. The client collects the input, then retries the original request with the `inputResponses`. It also sends back any `requestState` the tool returned.
+2. The client collects the input, then retries the original request with the `inputResponses`. It also sends back any `requestState` the tool returned. The retry is a new request, with its own ID.
 3. The tool runs again with the input. It returns its final result, or another `input_required` result.
 
 The SDK sends `$mcp_input_required` for each `input_required` result, and `$mcp_tool_call` for the retry that completes the call. So a tool that asks for input still counts as one tool call. Both events carry `$mcp_parameters`, the tool's arguments.

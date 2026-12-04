@@ -254,6 +254,7 @@ prepared_result = posthog.prepare_tool_result(result, prepared)
 if prepared_result.input_requests is not None:
     posthog.capture_input_required(
         name,
+        parameters=prepared.args,
         input_requests=prepared_result.input_requests,
         input_responses=input_responses,
         duration_ms=(time.monotonic() - start) * 1000,
@@ -265,7 +266,7 @@ else:
     posthog.capture_tool_call(name, input_responses=input_responses, **common)  # and the fields above
 ```
 
-Pass only the tool's arguments as `parameters`, never the whole request `params`: on a retry, they also hold the `inputResponses`. An `input_required` result passed to `capture_tool_call()` logs a warning and sends nothing.
+Pass only the tool's arguments as `parameters`, never the whole request `params`: on a retry, they also hold the `inputResponses`. An `input_required` result passed to `capture_tool_call()` logs a warning once and sends nothing. With `is_error=True`, it sends the failed call without that result.
 
 Pass `client_user_agent` and `vendor_client` from the request headers on HTTP. They tell apart clients that report the same name. Leave them unset on stdio.
 

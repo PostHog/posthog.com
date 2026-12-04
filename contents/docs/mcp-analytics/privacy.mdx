@@ -67,9 +67,10 @@ When a tool returns an `input_required` result, `$mcp_input_requests` records it
 - **What the user entered.** Only each elicitation response's `action` is kept, not its `content`. The roots in a `roots/list` response and the message in a `sampling/createMessage` response aren't sent either.
 - **Pre-filled values.** Every `default` in the form's `requestedSchema` is removed, because servers often pre-fill the user's own details.
 - **Requests other than elicitation.** A `sampling/createMessage` or `roots/list` request keeps only its `method`, because a sampling prompt can repeat the conversation.
+- **An elicitation request's `_meta` and `task`.** Both are dropped.
 - **`requestState`.** It's never sent.
 
-Each elicitation's `message` goes through the personal data pass above and is cut to 2,048 characters. The rest of the request goes through the credential passes, like `$mcp_parameters`. Titles, descriptions, and enum values in `requestedSchema` are kept, so remove them in your before-send hook if they hold user data. In Go and Rust, turning off response capture keeps only each request's `method` and, for an elicitation, its `mode`.
+Each elicitation's `message` goes through the personal data pass above and is cut to 2,048 characters. The rest of the request goes through the credential passes, like `$mcp_parameters`. Titles, descriptions, and enum values in `requestedSchema` are kept, so remove them in your before-send hook if they hold user data. A URL mode elicitation keeps its `url`, with credentials redacted like any URL. In Go and Rust, turning off response capture with `WithCaptureResponses(false)` or `capture_responses(false)` keeps only each request's `method` and, for an elicitation, its `mode`.
 
 In a [custom dispatcher](/docs/mcp-analytics/installation), pass only the tool's arguments as `parameters`. A retry's `params` also hold its `inputResponses`, which include what the user entered.
 
