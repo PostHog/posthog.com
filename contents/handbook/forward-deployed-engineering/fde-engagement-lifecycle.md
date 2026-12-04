@@ -50,6 +50,12 @@ At this stage, we qualify the opportunity. Answer these questions:
 
 Once the customer agrees to a scoping call, or asks an FDE for a formal proposal, the opportunity moves to **scoping**.
 
+#### Stale opportunities
+
+To keep our opportunity pipeline view realistic, we leave out any opportunity that hasn't had an update in 30 days. If something hasn't moved in that time, it's probably not a priority for the customer.
+
+Leaving an opportunity out of the view isn't the same as closing it. It remains in our vault, and it comes back into view as soon as it gets a new update. If we know an opportunity won't go ahead, [close it](#5-closed) as [lost](#lost) or [disqualified](#disqualified) instead.
+
 ### 2. Scoping
 
 The opportunity is qualified, and the customer is open to an engagement. Now we work out exactly what needs to be delivered for the engagement.
