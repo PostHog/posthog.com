@@ -54,7 +54,7 @@ Generate environment files for your project with `ng g environments`. Configure 
 
   ```ts file=app.ts
   // src/app/app.ts
-  import { Component } from "@angular/core";
+  import { Component, signal } from "@angular/core";
   import { RouterOutlet } from "@angular/router";
   import { PosthogService } from "./services/posthog";
 
@@ -65,6 +65,8 @@ Generate environment files for your project with `ng g environments`. Configure 
     imports: [RouterOutlet],
   })
   export class App {
+    protected readonly title = signal("angular-app");
+
     constructor(posthogService: PosthogService) {}
   }
   ```
