@@ -219,7 +219,7 @@ PostHog sends nothing when one of these checks fails. Each returns `400`.
 | --- | --- |
 | `sender_not_verified` | The project has no verified sender, no verified sender can send from `from`, or the default sender isn't verified. |
 | `sender_required` | There's no `from` and no default sender, and the project has more than one verified sender. Send `from`, or set a default sender. |
-| `sandbox_fields_unsupported` | The project has no verified domain, so the [test sender](/docs/workflows/email/test-sender) sends the email, and the send has `cc`, `bcc`, `attachments`, `headers`, `tags`, reply headers, or a marketing `category`. |
+| `sandbox_fields_unsupported` | The project has no verified domain, so the [test sender](/docs/workflows/email/test-sender) sends the email, and the send has `cc`, `bcc`, `attachments`, `headers`, `tags`, or reply headers. |
 | `sensitive_template` | The send has `"sensitive": false`, but a sensitive template has the same key. |
 | `too_many_keys` | The project has 1,000 keys, and this `template_key` is new. |
 | `invalid_request` | `cc`, `bcc`, or `attachments` breaks a rule above. `attr` names the field. |
