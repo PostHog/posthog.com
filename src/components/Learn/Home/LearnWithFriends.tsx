@@ -1,10 +1,10 @@
 import React from 'react'
 import { IconDiscord } from 'components/OSIcons'
 import OSButton from 'components/OSButton'
+import LiveSessions from './LiveSessions'
 import OpenConversations from './OpenConversations'
 import ShippingAndLearning from './ShippingAndLearning'
-
-const DISCORD_INVITE_URL = 'https://discord.gg/QE2gACdXXa'
+import { POSTHOG_DISCORD_INVITE_URL } from './useDiscordSessions'
 
 function DiscordCard(): JSX.Element {
     return (
@@ -19,7 +19,7 @@ function DiscordCard(): JSX.Element {
             <OSButton
                 asLink
                 external
-                to={DISCORD_INVITE_URL}
+                to={POSTHOG_DISCORD_INVITE_URL}
                 variant="primary"
                 size="md"
                 className="shrink-0 self-start whitespace-nowrap @xl:self-auto"
@@ -36,6 +36,7 @@ export default function LearnWithFriends(): JSX.Element {
             <h2 className="m-0 text-xl font-bold leading-7">Learn with friends</h2>
             <p className="m-0 mt-1 text-secondary">Other builders, shipping things and asking questions in public.</p>
             <DiscordCard />
+            <LiveSessions />
             <ShippingAndLearning />
             <OpenConversations />
         </section>
