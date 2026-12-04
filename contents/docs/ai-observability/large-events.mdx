@@ -46,7 +46,7 @@ With the flag on, nothing is truncated or redacted. On posthog-python 8.0.0+ and
 
 ## Calling capture_ai directly
 
-If you build AI events yourself instead of using the integrations, call `capture_ai` (Python) or `captureAi` (Node) instead of `capture`. It takes the same arguments as `capture` and returns the captured event's UUID. The other capture v1 SDKs have an AI capture method too: `EnqueueAI` in Go, `capture_ai` in Rust, and `captureAi` in React Native 5.0 and later, which returns `undefined` when the event isn't queued, such as when the user has opted out. Your SDK's [migration guide](/docs/libraries#sdk-versions-and-capture-v1) lists its AI settings.
+If you build AI events yourself instead of using the integrations, call `capture_ai` (Python) or `captureAi` (Node) instead of `capture`. It takes the same arguments as `capture` and returns the captured event's UUID. The other capture v1 SDKs have an AI capture method too: `EnqueueAI` in Go, `capture_ai` in Rust, and `captureAi` in posthog-react-native 5.0+, posthog-ios 4.0+, posthog-android 4.0+, posthog_flutter 6.0+ and [posthog-kmp](/docs/libraries/kmp#ai-events) 0.12.0+. These SDKs return `undefined` (React Native), `nil` (iOS) or `null` instead of a UUID when the event isn't queued, for example when the user has opted out. On Flutter web, `captureAi` does nothing and returns `null`. Your SDK's [migration guide](/docs/libraries#sdk-versions-and-capture-v1) lists its AI settings.
 
 <CalloutBox icon="IconWarning" title="Plain capture drops large events in Python" type="caution">
 
@@ -97,6 +97,39 @@ const uuid = posthog.captureAi('$ai_generation', {
   $ai_input: messages,
   $ai_output_choices: choices,
 })
+```
+
+```ios_swift
+let uuid = PostHogSDK.shared.captureAi("$ai_generation", properties: [
+    "$ai_trace_id": traceId,
+    "$ai_model": "gpt-5",
+    "$ai_input": messages,
+    "$ai_output_choices": choices,
+])
+```
+
+```android_kotlin
+val uuid = PostHog.captureAi(
+    event = "\$ai_generation",
+    properties = mapOf(
+        "\$ai_trace_id" to traceId,
+        "\$ai_model" to "gpt-5",
+        "\$ai_input" to messages,
+        "\$ai_output_choices" to choices,
+    ),
+)
+```
+
+```flutter
+final uuid = await Posthog().captureAi(
+  eventName: r'$ai_generation',
+  properties: {
+    r'$ai_trace_id': traceId,
+    r'$ai_model': 'gpt-5',
+    r'$ai_input': messages,
+    r'$ai_output_choices': choices,
+  },
+);
 ```
 
 </MultiLanguage>
