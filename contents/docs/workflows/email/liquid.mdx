@@ -67,7 +67,7 @@ The [Liquid docs](https://shopify.github.io/liquid/filters/abs/) list the standa
 
 ## Show personal stats
 
-To send each person their own numbers, such as a yearly recap, save the numbers as [person properties](/docs/data/persons) before you send. Save each one as a plain number, such as `42` for 42%, not as text such as `"42%"`. When a plan has no limit, skip the percentage instead of dividing by zero. Then show them in a broadcast with a **Custom HTML** block:
+To send each person their own numbers, such as a yearly recap, save the numbers as [person properties](/docs/data/persons) before you send. Save each one as a plain number, such as `42` for 42%, not as text such as `"42%"`. For a plan with no limit, save `0` instead of dividing by zero. Then show them in a broadcast with a **Custom HTML** block:
 
 ```html
 {% assign used = person.properties.plan_used_percent | default: 0 | plus: 0 %}
