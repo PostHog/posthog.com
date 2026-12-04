@@ -73,7 +73,7 @@ I also periodically ask Cowork to check its own setup! “Where are you getting 
 
 The thing that actually makes all these suggestions *work* is the context the agent has to reason about your work. Ok this is boring and obvious, so I’m going to be extremely specific about what you actually do. 
 
-Out of the box, an agent knows nothing about you. It doesn't know Joe runs the Marketing small team (or even what a small team is), or that "activation" means something specific in our billing flow, or that this quarter the CSM north star is 120% NRR. Before you schedule anything, you have to hand over the context *and* have a way to keep that context fresh.
+Out of the box, an agent knows nothing about you. It doesn't know Joe runs the <SmallTeam slug="developer-marketing">Marketing small team</SmallTeam> (or even what a small team is), or that "activation" means something specific in our billing flow, or that this quarter the CSM north star is 120% NRR. Before you schedule anything, you have to hand over the context *and* have a way to keep that context fresh.
 
 My setup lives under `~/Documents/Claude/Memory/`:
 

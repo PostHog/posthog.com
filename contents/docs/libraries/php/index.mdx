@@ -263,6 +263,7 @@ All possible options below:
 | `maximum_backoff_duration`<br/><br/>**Type:** Integer<br/>**Default:** `10000` | Request retry backoff. Retries stop after this duration is hit. |
 | `consumer`<br/><br/>**Type:** String<br/>**Default:** `lib_curl` | One of `socket`, `file`, `lib_curl`, `fork_curl`, and `noop`. Determines what transport option to use for analytics capture. |
 | `debug`<br/><br/>**Type:** Boolean<br/>**Default:** `false` | Output debug logs or not. |
+| `disabled`<br/><br/>**Type:** Boolean<br/>**Default:** `false` | Set to `true` to build a client that sends nothing, for example in tests. See [disabling the client](#disabling-the-client) to change this while the process runs. |
 | `max_queue_size`<br/><br/>**Type:** Integer<br/>**Default:** `1000` | Maximum number of events to queue before rejecting new events. Applies to queued consumers. |
 | `batch_size`<br/><br/>**Type:** Integer<br/>**Default:** `100` | Number of queued events to send in each batch. Applies to queued consumers. |
 | `compress_request`<br/><br/>**Type:** Boolean/String<br/>**Default:** `false` | Whether to gzip batch request payloads. |
@@ -279,6 +280,324 @@ All possible options below:
 | `excluded_exceptions`<br/><br/>**Type:** Array of class strings<br/>**Default:** `[]` | Throwable classes to skip during automatic capture. |
 | `max_frames`<br/><br/>**Type:** Integer<br/>**Default:** `20` | Maximum number of stack frames included in `$exception_list`. |
 | `context_provider`<br/><br/>**Type:** Callable or `null`<br/>**Default:** `null` | Callback that returns `distinctId` and extra event properties for automatic captures. |
+
+## Transactional emails
+
+From version 4.22.0, `PostHog::emails()` sends transactional emails and reads their status. See [send transactional emails with PHP](/docs/workflows/installation/php) for setup and examples.
+
+### Client options
+
+Pass `secretKey` to `PostHog::init()` or the `Client` constructor as a named argument. Pass the other options in the options array. A bad email option throws `InvalidArgumentException` when you create the client.
+
+| Attribute | Description |
+| --------- | ----------- |
+| `secretKey`<br/><br/>**Type:** String<br/>**Default:** `null` | A project secret API key (`phs_...`). Sending needs the **Transactional email** scope set to Write. Reading a status needs Read or Write. Without it, a call throws `EmailError` with the code `missing_secret_key`. |
+| `app_host`<br/><br/>**Type:** String<br/>**Default:** Your Cloud region's app host | Your PostHog app URL. The client maps a PostHog Cloud `host`, such as `us.i.posthog.com`, to `https://us.posthog.com` or `https://eu.posthog.com`. Set `app_host` when `host` is a reverse proxy or a self-hosted PostHog. Without it, a call throws `EmailError` with the code `missing_app_host`. A value without a scheme gets `https://`. |
+| `email_request_timeout_ms`<br/><br/>**Type:** Integer<br/>**Default:** `15000` | The timeout for each email request, in milliseconds. It must be more than 0. |
+| `email_request_max_retries`<br/><br/>**Type:** Integer<br/>**Default:** `2` | How many times the client retries an email request. It must be 0 or more. Pass `max_retries` to one `send()` to change it for that send. |
+| `migrated_from`<br/><br/>**Type:** String<br/>**Default:** `null` | The email provider you moved from, such as `resend`. The client sends it in the `X-PostHog-Migrated-From` header. It must be visible ASCII characters. |
+
+### `PostHog::emails`
+
+```php
+public static function emails(): Emails
+```
+
+Returns the email API of the default client. Added in 4.22.0.
+
+Before `PostHog::init()`, it returns the API of a client without a project token, and each call throws `EmailError` with the code `client_disabled`.
+
+**Returns:**
+
+| Type | Description |
+| ---- | ----------- |
+| `Emails` | The email API of the default client. |
+
+**Examples:**
+
+```php
+PostHog::init('<ph_project_token>', ['host' => '<ph_client_api_host>'], secretKey: '<ph_secret_key>');
+$result = PostHog::emails()->send(['to' => 'user@example.com', 'template_id' => '0190f6d2-7c1e-7b3a-9f5e-1c2d3e4f5a6b']);
+```
+
+### `Client::emails`
+
+```php
+public function emails(): Emails
+```
+
+Returns the email API of this client. Added in 4.22.0.
+
+The client captures no event for a send. PostHog captures the send and its engagement events.
+
+**Returns:**
+
+| Type | Description |
+| ---- | ----------- |
+| `Emails` | The email API of this client. |
+
+**Examples:**
+
+```php
+$client = new PostHog\Client('<ph_project_token>', ['host' => '<ph_client_api_host>'], secretKey: '<ph_secret_key>');
+$result = $client->emails()->send(['to' => 'user@example.com', 'template_id' => '0190f6d2-7c1e-7b3a-9f5e-1c2d3e4f5a6b']);
+```
+
+### `Emails`
+
+```php
+final class PostHog\Emails
+```
+
+Sends transactional email, from a template made in PostHog or from content that your code rendered, and reads the status of each email it sent. Get it from `PostHog::emails()` or `Client::emails()`. Added in 4.22.0.
+
+The client retries a `network_error`, a `409` with `idempotency_key_in_flight`, a `429` other than `quota_limited` and `upload_quota_exceeded`, and a `503`, with the same idempotency key. It waits about 1 second, then 2 seconds, or as long as the server's `Retry-After` asks. When `Retry-After` asks for more than 30 seconds, it throws at once. It also retries an attachment upload that gets a `429`, `500`, `502`, `503`, or `504`. Each request times out after `email_request_timeout_ms`, and an attachment upload gets 1 more millisecond for each 100 bytes of the file. From version 4.26.1, the client sends to `/api/messaging/`, and a self-hosted PostHog from before 2026-11-18 answers with a `404`.
+
+**Functions:**
+
+| Name | Description |
+| ---- | ----------- |
+| `send` | Queue one email, from a template made in PostHog or from content that your code rendered. |
+| `get` | Read the status of an email that `send` queued. |
+
+#### `PostHog\Emails::send`
+
+```php
+public function send(array $email): SendEmailResult
+```
+
+Queues one email. It blocks until PostHog answers or the retries stop.
+
+Pass exactly one form. The template form sends a template made transactional in PostHog with `template_id`, and the template sets its own sender, subject, content, tracking, and sensitive setting. The code form names the email with `template_key` and passes `subject` and `html`, `text`, or both. PostHog sends that content as it is and does not store it. A key that the form does not take throws `invalid_form`. A `null` value counts as left out. The client sends `sensitive`, `tracking`, and `capture_engagement` only when you set them, and a PostHog version that does not take a key refuses the send with an error that names the key.
+
+**Parameters:**
+
+| Name | Description |
+| ---- | ----------- |
+| `to` | `string`. One recipient email address. Both forms. Added in 4.22.0. Required. |
+| `distinct_id` | `string`. The recipient's distinct ID in your product. Without it, the email's events go to a person whose distinct ID is the email address. The client does not take it from the request context. Both forms. Added in 4.22.0. Default: `null`. |
+| `idempotency_key` | `string`. 1 to 255 visible ASCII characters, without spaces. Every retry of the call sends the same key. A send with a key that PostHog already accepted queues nothing and returns the first send's result. Use a key from what the email is for, such as `welcome:user_123`, to cover retries outside the call too. Both forms. Added in 4.22.0. Default: a new UUID v4 for each call. |
+| `max_retries` | `int`. How many times the client retries this send. Set it to `0` when a job runner retries the send. Both forms. Added in 4.22.0. Default: `email_request_max_retries`. |
+| `template_id` | `string`. The UUID of a template made transactional in PostHog. Template form. Added in 4.22.0. Required in the template form. |
+| `template_data` | `array<string, mixed>`. A value for each `{{ variables.* }}` placeholder in the template. A list throws `invalid_template_data`. Template form. Added in 4.22.0. Default: `[]`. |
+| `template_key` | `string`. Names the email, so PostHog groups its metrics and logs. Letters, digits, `-`, and `_`, at most 400 characters. Code form. Added in 4.22.0. Required in the code form. |
+| `subject` | `string`. The subject line. It cannot be empty. Code form. Added in 4.22.0. Required in the code form. |
+| `html` | `string`. The HTML body. To send a React email, render it to HTML first. Code form. Added in 4.22.0. Required when `text` is empty. |
+| `text` | `string`. The plain text body. Without it, PostHog makes it from `html`. Code form. Added in 4.22.0. Required when `html` is empty. |
+| `from` | `string`. A verified sender, such as `Acme <hello@example.com>`. Without it, PostHog uses the project's default sender. Code form. Added in 4.22.0. Default: `null`. |
+| `reply_to` | `string` or `list<string>`. One reply-to address or a list. An empty list counts as left out. Code form. Added in 4.22.0. Default: `null`. |
+| `cc` | `string` or `list<string>`. One copy address or a list of at most 10. An empty list counts as left out. Code form. Added in 4.25.0. Default: `null`. |
+| `bcc` | `string` or `list<string>`. One blind copy address or a list of at most 10. An empty list counts as left out. Code form. Added in 4.25.0. Default: `null`. |
+| `attachments` | `list<array>`. At most 10 files. The email can be at most 40 MB after Base64 encoding, about 29 MB of files. The 40 MB includes the subject and the bodies, and counts `html` two times when you leave out `text`. The client checks both limits first, hashes each file with SHA-256, and uploads only the files that PostHog does not have yet. It uploads only to an `https` storage URL, unless `app_host` is `http://` for local development, and it does not follow a redirect. An empty list counts as left out. Code form. Added in 4.25.0. Default: `null`. |
+| `attachments[]['filename']` | `string`. The file name, as UTF-8. Added in 4.25.0. Required. |
+| `attachments[]['content']` | `string`. The file's bytes, such as `file_get_contents()` returns. Do not pass Base64. If you have Base64, pass `base64_decode($content)`. PostHog cannot get a file from a path or a URL, and a `path` key throws `invalid_attachment`. Added in 4.25.0. Required. |
+| `attachments[]['content_type']` | `string`. The file's MIME type, as UTF-8. Added in 4.25.0. Default: `null`. |
+| `attachments[]['content_id']` | `string`. Shows the file inline. Use a `content_id` of `logo` in the HTML as `<img src="cid:logo">`. Added in 4.25.0. Default: `null`. |
+| `sensitive` | `bool`. Set it to `true` for an email with login links, reset tokens, or codes. A sensitive email keeps its links unchanged unless `tracking` turns clicks on. PostHog keeps its subject off engagement events and its content out of logs. Code form. Added in 4.24.0. Default: the setting of the PostHog template whose key matches `template_key`, or `true` when no template matches. |
+| `tracking` | `bool` or `array`. What PostHog tracks for the email. Left out, PostHog tracks opens and engagement events, and tracks clicks unless the email is sensitive. `true` turns on opens, clicks, and engagement events, also for a sensitive email. `false` turns them all off: the email has no open pixel and no rewritten links. An array sets each kind. Click tracking needs open tracking. If a project admin turned engagement capture off, PostHog captures no engagement events. Code form. Added in 4.24.0. Default: `null`. |
+| `tracking['opens']` | `bool`. Tracks opens. Added in 4.24.0. Default: `true`. |
+| `tracking['clicks']` | `bool`. Tracks clicks. Turn it on for a sensitive email only when its links are safe to rewrite. Added in 4.24.0. Default: `true`, or `false` for a sensitive email. |
+| `tracking['engagement']` | `bool`. Captures engagement events. Added in 4.24.0. Default: `true`. |
+| `capture_engagement` | `bool`. **Deprecated** from 4.24.0. Use `tracking` with `engagement`. A send cannot set both. Code form. Added in 4.22.0. Default: `null`. |
+
+**Returns:**
+
+| Type | Description |
+| ---- | ----------- |
+| `SendEmailResult` | The queued email. It means that PostHog queued the email, not that PostHog delivered it. |
+
+**Raises:**
+
+| Type | Description |
+| ---- | ----------- |
+| `EmailError` | PostHog did not queue the email, or the client could not tell if it did. A failed argument check has an `invalid_*` code and sends nothing. With attachments, the code is `too_many_attachments`, `message_too_large`, or `invalid_attachment` before any request, `attachment_upload_failed` when the storage refused an upload, and `network_error` with a `field` that names the attachment when the storage did not answer. |
+
+**Examples:**
+
+```php
+$client->emails()->send([
+    'to' => 'user@example.com',
+    'template_id' => '0190f6d2-7c1e-7b3a-9f5e-1c2d3e4f5a6b',
+    'template_data' => ['name' => 'Ada'],
+    'distinct_id' => 'user_123',
+    'idempotency_key' => 'welcome:user_123',
+]);
+
+$client->emails()->send([
+    'to' => 'user@example.com',
+    'template_key' => 'receipt',
+    'subject' => 'Your receipt',
+    'html' => $renderedHtml,
+    'bcc' => 'finance@example.com',
+    'attachments' => [
+        ['filename' => 'receipt.pdf', 'content' => file_get_contents($receiptPath)],
+    ],
+    'tracking' => ['clicks' => false],
+]);
+```
+
+#### `PostHog\Emails::get`
+
+```php
+public function get(string $messageId): EmailStatus
+```
+
+Reads the status of an email that `send()` queued, for 30 days after the send. It uses `email_request_max_retries`.
+
+**Parameters:**
+
+| Name | Description |
+| ---- | ----------- |
+| `$messageId` | `string`. The UUID that `SendEmailResult::getId()` returned. Added in 4.22.0. Required. |
+
+**Returns:**
+
+| Type | Description |
+| ---- | ----------- |
+| `EmailStatus` | The email's latest status. |
+
+**Raises:**
+
+| Type | Description |
+| ---- | ----------- |
+| `EmailError` | PostHog did not answer with a status. The code is `not_found` for an unknown ID, an email older than 30 days, or for a few seconds after the send. The code is `invalid_message_id` when `$messageId` is not a UUID. |
+
+**Examples:**
+
+```php
+$status = $client->emails()->get($result->getId());
+if ($status->getStatus() === 'bounced') {
+    echo $status->getReason();
+}
+```
+
+### `SendEmailResult`
+
+```php
+class PostHog\SendEmailResult
+```
+
+The queued email. Added in 4.22.0.
+
+**Attributes:**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `getId()` | `string` | The message ID. Pass it to `Emails::get()`. |
+| `isReplayed()` | `bool` | `true` when PostHog already accepted this idempotency key and returned the first send's result. |
+| `getWarnings()` | `list<EmailWarning>` | Warnings that PostHog returned. The client also logs each warning with `error_log()`. |
+
+### `EmailWarning`
+
+```php
+class PostHog\EmailWarning
+```
+
+A warning that PostHog returned with a queued email. Added in 4.22.0.
+
+**Attributes:**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `getCode()` | `string` | The warning's code. |
+| `getMessage()` | `string` | What the warning is about. |
+| `getFix()` | `?string` | What to change, when PostHog said. |
+
+### `EmailStatus`
+
+```php
+class PostHog\EmailStatus
+```
+
+What happened to an email that `Emails::send()` queued. Added in 4.22.0.
+
+**Attributes:**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `getId()` | `string` | The message ID that `send()` returned. |
+| `getStatus()` | `string` | One of `queued`, `sent`, `failed`, `delivered`, `bounced`, or `complained`. PostHog can add new values. |
+| `getCreatedAt()` | `DateTimeImmutable` | When PostHog queued the email. |
+| `getStatusAt()` | `DateTimeImmutable` | When the email got its current status. |
+| `getReason()` | `?string` | For a `failed` email, why PostHog did not send it, such as `provider_error` or `recipient_suppressed`. For a `bounced` email, the bounce type: `hard`, `soft`, or `unknown`. Otherwise `null`. |
+
+### `EmailError`
+
+```php
+class PostHog\EmailError extends RuntimeException
+```
+
+PostHog did not queue the email, or the client could not tell if it did. Added in 4.22.0.
+
+Use `getErrorCode()` to decide what to do. The message never contains the secret key or the request body. For the codes that PostHog returns, see [what to retry](/docs/workflows/transactional/retries-and-errors#what-to-retry).
+
+**Attributes:**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `getErrorCode()` | `string` | PostHog's error code, such as `recipient_suppressed`, or an SDK code from the table below. |
+| `getErrorName()` | `string` | A coarse category: `validation_error`, `missing_api_key`, `invalid_permission`, `not_found`, `concurrent_idempotent_requests`, `invalid_idempotent_request`, `rate_limit_exceeded`, `monthly_quota_exceeded`, `service_unavailable`, or `application_error`. |
+| `getStatusCode()` | `?int` | The HTTP status, or `null` when PostHog did not answer. |
+| `getMessage()` | `string` | What went wrong. |
+| `getWhy()` | `?string` | Why PostHog refused the request, when it said. |
+| `getFix()` | `?string` | How to fix the request, when PostHog or the SDK said. |
+| `getDocsUrl()` | `?string` | A page that explains the error, when PostHog sent one. |
+| `getField()` | `?string` | The request field that the error is about, such as `subject` or `attachments__0__content`. |
+| `getRetryAfterMs()` | `?int` | How long PostHog asked the client to wait, in milliseconds. |
+
+The SDK throws these codes itself. The `invalid_*`, `too_many_attachments`, and `message_too_large` codes have the name `validation_error`, and the client sends no request.
+
+| Code | Description |
+| ---- | ----------- |
+| `invalid_recipient` | `to` is not a nonempty string. Added in 4.22.0. |
+| `invalid_distinct_id` | `distinct_id` is not a nonempty string. Added in 4.22.0. |
+| `invalid_template_id` | `template_id` is not a UUID. Added in 4.22.0. |
+| `invalid_template_data` | `template_data` is not an associative array. Added in 4.22.0. |
+| `invalid_template_key` | `template_key` has other characters or is longer than 400. Added in 4.22.0. |
+| `invalid_idempotency_key` | `idempotency_key` is not 1 to 255 visible ASCII characters. Added in 4.22.0. |
+| `invalid_max_retries` | `max_retries` is not an integer of 0 or more. Added in 4.22.0. |
+| `invalid_form` | The send has both forms or neither, a key that its form does not take, or a key with the wrong type. Also when the email cannot be encoded as JSON. Added in 4.22.0. |
+| `invalid_message_id` | The ID passed to `get()` is not a UUID. Added in 4.22.0. |
+| `invalid_attachment` | An attachment item is not valid. The message never repeats the file's content. Added in 4.25.0. |
+| `too_many_attachments` | The send has more than 10 attachments. Added in 4.25.0. |
+| `message_too_large` | The email is larger than 40 MB after Base64 encoding. Added in 4.25.0. |
+| `attachment_upload_failed` | The file storage refused or redirected an upload. Added in 4.25.0. |
+| `missing_secret_key` | The client has no `secretKey`. Added in 4.22.0. |
+| `missing_app_host` | `host` is not PostHog Cloud and `app_host` is not set. Added in 4.22.0. |
+| `client_disabled` | The client is disabled. It has no project token, it was built with the `disabled` option, or `setDisabled(true)` turned it off. Added in 4.22.0. |
+| `client_closed` | The client shut down. Added in 4.22.0. |
+| `missing_curl` | The PHP `curl` extension is not loaded. Added in 4.22.0. |
+| `network_error` | No answer arrived. PostHog can still have queued the email, so retry with the same idempotency key. Added in 4.22.0. |
+| `response_too_large` | PostHog answered with more than 1 MB. Added in 4.22.0. |
+| `api_error` | PostHog answered without an error code, or answered a success without a message ID or a status. Added in 4.22.0. |
+
+**Examples:**
+
+```php
+try {
+    $client->emails()->send($email);
+} catch (PostHog\EmailError $error) {
+    error_log($error->getErrorCode() . ': ' . $error->getMessage());
+}
+```
+
+## Disabling the client
+
+To turn the client off while the process runs, call `PostHog::setDisabled(true)`. Call `PostHog::setDisabled(false)` to turn it back on. `PostHog::isDisabled()` reports the current state. The same methods are available on a `Client`.
+
+```php
+PostHog::setDisabled(true);
+PostHog::capture(['distinctId' => 'distinct_id', 'event' => 'event_name']); // Sends nothing
+PostHog::setDisabled(false);
+```
+
+While the client is disabled:
+
+- `capture()`, `captureException()`, `identify()`, `groupIdentify()`, `alias()`, and `raw()` drop the call and return `false`.
+- Flag evaluation returns defaults without a request.
+- The client does not fetch flag definitions or remote config, and does not send email.
+
+Events that the client accepted before you disabled it stay queued, and `flush()` and `shutdown()` still deliver them. A client built with the `disabled` option loads its flag definitions the first time you enable it. A client with no project token stays disabled, whatever you pass to `setDisabled()`.
 
 ## Flushing and shutting down
 

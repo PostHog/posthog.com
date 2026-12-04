@@ -169,7 +169,7 @@ We always welcome contributions from our community and this time we want to than
 
 - [@Balajivenkatesh](https://github.com/balajivenkatesh) for [improving the way we send data to a webhook](https://github.com/PostHog/posthog-patterns-app/pull/1) in [our Patterns connector](/apps/patterns-connector).
 
-- [@msmans](https://github.com/msmans) for [adding ClickHouse pod distribution](https://github.com/PostHog/charts-clickhouse/pull/582).
+- [@msmans](https://github.com/msmans) for [adding warehouse pod distribution](https://github.com/PostHog/charts-clickhouse/pull/582).
  
 - [@krzd](https://github.com/krzd) for [updating some Debian-specific documentation](https://github.com/PostHog/posthog.com/pull/4307).
 

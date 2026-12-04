@@ -25,8 +25,6 @@ OLAP databases store data in a columnar format that is primed for aggregations, 
 
 Products with massive volumes of data, like [business intelligence tools](/blog/best-open-source-business-intelligence-tools), stock market trading books, and apps with lots of charts and graphs, can benefit from using  OLAP databases. 
 
-At PostHog, we use ClickHouse to power our analytics warehouse – lovingly dubbed our Events Mansion. ClickHouse was a saving grace when our Postgres setup was grinding to a halt due to our growth. 
-
 But what about Apache Druid? An accomplished database in its own right, Druid approaches common analytical problems very differently. 
 
 In this article, we’ll explore those differences, including how they work, who uses which, and why.
@@ -47,7 +45,7 @@ ClickHouse is about keeping every component of the database tightly woven via a 
 
 ### How ClickHouse works
 
-ClickHouse's cornerstone principle is that ClickHouse should do the work for you. ClickHouse automatically ingests, compresses, and creates [materialized views of data](/blog/clickhouse-materialized-columns) with minimal set-up required from the user.
+ClickHouse's cornerstone principle is that ClickHouse should do the work for you. ClickHouse automatically ingests, compresses, and creates materialized views of data with minimal set-up required from the user.
 
 Here's what that looks like in practice:
 
@@ -135,8 +133,6 @@ Additionally, Druid is the best solution for applications that need real-time da
 
 ### Which companies use ClickHouse and why?
 
-- **PostHog:** We [switched from Postgres to Clickhouse](/blog/how-we-turned-clickhouse-into-our-eventmansion) as we scaled and never looked back. By utilizing ClickHouse’s dedicated engines and materialized views, we are able to efficiently return event data to our users with minimal overhead and support billion-event scale companies.
-
 - **Ebay:** Ebay [switched](https://www.youtube.com/watch?v=KI0AqpmcSOk) from Druid to ClickHouse with Apache Zookeeper to dramatically reduce its server costs and simplify its backend. Originally, Ebay’s Druid setup was sprawling and complicated to maintain, racking up serious engineering costs. After switching to ClickHouse, Ebay’s overall infrastructure was reduced by a whopping 90%.
 
 - **Uber:** Uber [moved](https://www.uber.com/blog/logging/) its logging platform to ClickHouse, improving data compression and halving its infrastructure costs. Given that Uber needs to log a lot of geographical information during car rides, ClickHouse was the apt solution for streaming data.
@@ -188,7 +184,5 @@ While both offer enormous advantages over traditional databases for columnar dat
 - [Altinity's 2021 analysis](https://altinity.com/blog/clickhouse-nails-cost-efficiency-challenge-against-druid-rockset) comparing the performance and cost efficiency of ClickHouse, Druid and Rockset. Altinity, maintains a useful [database of ClickHouse benchmarks](https://altinity.com/blog/tag/benchmark/) in a variety of use cases. 
 
 - ClickHouse's CTO, Alexey Milovidov, [2022 talk "Building for Fast"](https://www.youtube.com/watch?v=CAS2otEoerM).
-
-- [How we turned ClickHouse into our event mansion](/blog/how-we-turned-clickhouse-into-our-eventmansion) by our own James Greenhill explores in more depth why we chose ClickHouse for PostHog. We also maintain an internal [ClickHouse manual](/handbook/engineering/clickhouse).
 
 <NewsletterForm />

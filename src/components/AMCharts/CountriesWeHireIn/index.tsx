@@ -161,17 +161,17 @@ export default function CountriesWeHireIn({
 
         am5.addLicense('AM5M-1930-8548-3690-4255')
 
-        const root = am5.Root.new(chartRef.current)
+        const root = am5.Root.new(chartRef.current, { renderer: am5.SVGRenderer })
         root.setThemes([am5themes_Animated.new(root)])
 
         const chart = root.container.children.push(
             am5map.MapChart.new(root, {
-                projection: am5map.geoOrthographic(),
+                projection: am5map.geoEqualEarth(),
                 panX: 'rotateX',
-                panY: 'rotateY',
+                panY: 'translateY',
                 wheelY: 'zoom',
                 homeGeoPoint: { latitude: 20, longitude: 0 },
-                zoomLevel: 1,
+                zoomLevel: 1.2,
             })
         )
 
@@ -182,19 +182,6 @@ export default function CountriesWeHireIn({
                 position: 'absolute',
             })
         )
-
-        // Log zoom level and rotation when they change
-        chart.events.on('wheelended', function () {
-            console.log('Zoom level:', chart.get('zoomLevel'))
-            console.log('Rotation X:', chart.get('rotationX'))
-            console.log('Rotation Y:', chart.get('rotationY'))
-        })
-
-        chart.events.on('panended', function () {
-            console.log('Zoom level:', chart.get('zoomLevel'))
-            console.log('Rotation X:', chart.get('rotationX'))
-            console.log('Rotation Y:', chart.get('rotationY'))
-        })
 
         // Add background series with rounded edges
         const backgroundSeries = chart.series.unshift(am5map.MapPolygonSeries.new(root, {}))
@@ -220,6 +207,7 @@ export default function CountriesWeHireIn({
         const polygonSeries = chart.series.push(
             am5map.MapPolygonSeries.new(root, {
                 geoJSON: am5geodata_worldLow,
+                exclude: ['AQ'],
             })
         )
 

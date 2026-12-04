@@ -68,7 +68,7 @@ PostHog drops events with invalid UUIDs.
 
 On legacy capture, there are very few cases where it would be good to provide an event UUID, because PostHog generates these for you. On [capture v1](/docs/api/capture-v1#event-uuids), every event must carry a `uuid`, and PostHog SDKs generate it.
 
-When generating UUIDs, there are many gotchas to be aware of. For example, deduping based on event UUID is not guaranteed due to how merges work in [ClickHouse](/docs/how-posthog-works/clickhouse).
+When generating UUIDs, there are many gotchas to be aware of. For example, deduping based on event UUID is not guaranteed due to how merges work in our warehouse.
 
 ## Ignored an invalid timestamp, event was still ingested
 

@@ -201,6 +201,9 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
       # that template in the app instead of encoding this guide's SKILL.md into the link.
       appTemplate: String
       seo: FrontmatterSEO
+      # Opt-in for the Plain template (src/templates/Plain.js): a right-hand table of contents.
+      # Declared so the template's query works in builds where no page sets it.
+      showToc: Boolean
       hogpedia: FrontmatterHogpedia
       # A scout template's SKILL.md sibling carries the canonical monorepo frontmatter, so these
       # are declared here rather than left to inference – see components/SelfDrivingInbox.
@@ -574,6 +577,7 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
       sourceId: String
       name: String
       slug: String
+      category: String
       icon_url: String
       docsUrl: String
       unreleased: Boolean
@@ -808,6 +812,50 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
     type McpLeaderboard implements Node @dontInfer {
         rows: [McpLeaderboardRow!]!
         fetchedAt: Date @dateformat
+    }
+    type ScaleTotals {
+        rowsRead: Float!
+        events: Float!
+        logs: Float!
+        flags: Float!
+        mcp: Float!
+        reports: Float!
+        salesCalls: Float!
+    }
+    type ScaleQueryDurations {
+        queries: Float!
+        medianMs: Float!
+        shareUnderOneSecond: Float!
+        counts: [Float!]!
+    }
+    type ScaleLogOrgSizes {
+        orgs: Float!
+        shares: [Float!]!
+    }
+    type ScaleMcpClient {
+        label: String!
+        share: Float!
+    }
+    type ScaleLatency {
+        hours: [String!]!
+        median: [Float!]!
+        p99: [Float!]!
+    }
+    type ScaleStatus {
+        polledAt: String!
+        eventLag: ScaleLatency!
+        flagResponse: ScaleLatency!
+    }
+    type ScaleData implements Node @dontInfer {
+        dayLabel: String!
+        relativeDay: String!
+        totals: ScaleTotals!
+        logBytes: Float!
+        rowsReadSeries: [Float!]!
+        queryDurations: ScaleQueryDurations!
+        logOrgSizes: ScaleLogOrgSizes!
+        mcpClients: [ScaleMcpClient!]!
+        status: ScaleStatus
     }
     type AIAdoptionPoint {
         month: String!

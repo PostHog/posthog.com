@@ -33,6 +33,10 @@ Laravel's package discovery registers the service provider and facade automatica
 
 Configure the SDK in `config/posthog.php`. It's enabled by default; set `POSTHOG_ENABLED=false` to disable it.
 
+To turn PostHog off for part of the app, call `PostHog::setDisabled(true)`, and call `PostHog::setDisabled(false)` to turn it back on. This lasts for the current request, job, or command, and the next one starts from configuration again. While disabled, nothing is captured, autocapture and context collection stop, and flag evaluation returns defaults. Events already queued are still delivered. `PostHog::isDisabled()` reports the current state.
+
+To start each request, job, and command disabled, set `POSTHOG_DISABLED=true`, which sets `sdk.disabled` in `config/posthog.php`. `setDisabled(false)` can't turn on a client that `POSTHOG_ENABLED=false` or a missing project token turned off.
+
 For browser events and session replay, install the [JavaScript SDK](/docs/libraries/js) separately.
 
 ### SDK configuration
@@ -223,6 +227,8 @@ PostHog::capture("checkout_completed", ["items" => 2], "account-123");
 $fake->assertCaptured("checkout_completed");
 $fake->assertCapturedCount(1);
 ```
+
+The fake follows `PostHog::setDisabled()` and `posthog.sdk.disabled`. While disabled, it records nothing, so `assertNotCaptured()` and `assertNothingCaptured()` pass without checking anything. `POSTHOG_ENABLED=false` does not affect the fake.
 
 Run `php artisan posthog:doctor` to validate local configuration without sending a diagnostic event. To send a test event explicitly, run `php artisan posthog:test --send`.
 

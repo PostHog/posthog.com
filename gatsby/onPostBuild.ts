@@ -14,6 +14,8 @@ import {
     generatePlatformMd,
     generateProductPagesMarkdown,
     generateMcpMd,
+    generateSlackMd,
+    generateScaleMd,
 } from './rawMarkdownUtils'
 import { MARKDOWN_CONTENT_PATHS } from '../src/constants'
 import { pocketGuideDestination } from '../src/constants/pocketGuides'
@@ -106,13 +108,15 @@ const generateMarkdownArtifacts = async (graphql: any) => {
         generateSdkTypeMarkdown(node)
     })
 
-    // Generate pricing.md from billing API data
+    // Generate pricing.md from billing API data. llms.txt and the product .md pages state the free tiers from it too.
+    let billingProducts: any[] = []
     try {
         const billingUrl = `${process.env.BILLING_SERVICE_URL}/api/products-v2?display_friendly=true`
         const billingData = await fetch(billingUrl, {
             headers: { 'Content-Type': 'application/json' },
         }).then((res) => res.json())
-        generatePricingMd(billingData.products)
+        billingProducts = billingData.products
+        generatePricingMd(billingProducts)
     } catch (error) {
         console.error('Failed to generate pricing.md:', error)
     }
@@ -162,12 +166,14 @@ const generateMarkdownArtifacts = async (graphql: any) => {
     const docsPages = filteredPages.filter((page) => /^\/(docs|learn)\//.test(page.fields.slug))
     // Comparison pages get their own llms.txt section, for agents asked how PostHog compares with other tools.
     const comparePages = filteredPages.filter((page) => page.fields.slug.startsWith('/compare/'))
-    generateLlmsTxt(docsPages, comparePages)
+    generateLlmsTxt(docsPages, comparePages, billingProducts)
 
     // Generate the self-driving platform overview + per-product markdown for LLMs/agents
     generatePlatformMd()
-    generateProductPagesMarkdown()
+    generateProductPagesMarkdown(billingProducts)
     generateMcpMd()
+    generateSlackMd()
+    generateScaleMd()
 
     // Generate changelog.md (+ per-year archives) from build-time Roadmap nodes for LLMs/agents.
     // The /changelog page renders a virtualized UI, so the HTML-scrape path can't cover it.

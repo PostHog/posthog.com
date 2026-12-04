@@ -84,7 +84,7 @@ Got a request for a dashboard? DM the team on our community Slack!
 
 - **Team Not-ShuffleHog:** Joe Black and Eli Kinsey
 
-For Joe, one hackathon project wasn't enough. He also worked with Eli Kinsey from the Website & Docs team to ship [PostHog Tracks](/tracks), a new way to discover tutorials organized by role.
+For Joe, one hackathon project wasn't enough. He also worked with Eli Kinsey from the <SmallTeam slug="website">Website & Docs team</SmallTeam> to ship [PostHog Tracks](/tracks), a new way to discover tutorials organized by role.
 
 Tracks groups tutorials into curated lesson groups based on the common use-cases we see in PostHog. There are lesson tracks for Product Engineers, Front-end Developers, and Product Managers. 
 
@@ -122,7 +122,7 @@ These reports feed into a dashboard that tracks bug reports, helping us to ident
 
 ![bug table](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/aruba/arubug-table.png)
 
-The team also built a communication tab into bug reports, so support can send emails and leave notes on tickets with additional context without leaving the app. Every email is a ClickHouse event tied to the initial UUID of the report event, with emails (for now) sent and received via Zapier.
+The team also built a communication tab into bug reports, so support can send emails and leave notes on tickets with additional context without leaving the app. Every email is an event tied to the initial UUID of the report event, with emails (for now) sent and received via Zapier.
 
 ![communication-tab](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/aruba/conversation-tab.png)
 
@@ -167,7 +167,7 @@ In the future, we hope to extend this feature to PostHog users who want to do th
 
 - **Team Plops (People & Ops):** Coua Phang and Kendal Hall
 
-Our hackathon isn't just for engineering. The People & Ops team used the time to plan summer events (IRL and virtual) for the PostHog team.
+Our hackathon isn't just for engineering. The <SmallTeam slug="people">People & Ops team</SmallTeam> used the time to plan summer events (IRL and virtual) for the PostHog team.
 
 In June they've planned a virtual engraving workshop, in July a virtual escape room experience, and in August we're getting together in Cambridge, UK for a scavenger hunt around the city, and a barbecue.
 
@@ -181,11 +181,11 @@ Luke, Thomas, Ben and Cory built an MVP for automations in PostHog. In the MVP, 
 
 Even this basic functionality has numerous helpful use cases, but long-term we expect to add more sources and destinations, and the ability to create automations based on event thresholds.
 
-## HouseWatch: Centralized monitoring and management for ClickHouse
+## HouseWatch: Centralized monitoring and management for our warehouse
 
 - **Team HouseWatch:** Li Yi Yu, Yakko Majuri, and Tim Glaser
 
-PostHog uses ClickHouse as our main event database, but we end up using a huge range of tools (Grafana, Metabase, pganalyze etc.) to monitor and manage it. Team HouseWatch built a centralized dashboard, so we can eliminate all this bloat and have everything in one place.
+PostHog uses our warehouse as our main event database, but we end up using a huge range of tools (Grafana, Metabase, pganalyze etc.) to monitor and manage it. Team HouseWatch built a centralized dashboard, so we can eliminate all this bloat and have everything in one place.
 
 ![housewatch](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/aruba/housewatch.png)
 

@@ -3,24 +3,30 @@ title: Upload mappings for Android
 showStepsToc: true
 ---
 
-import CLIDownload from "../_snippets/cli/download.mdx"
-import CLIAuthenticate from "../_snippets/cli/authenticate.mdx"
+import HogInstall from "../_snippets/cli/hog-install.mdx"
+import HogAuthenticate from "../_snippets/cli/hog-authenticate.mdx"
 import StepVerifySymbolSetsUpload from '../_snippets/StepVerifySymbolSetsUpload'
 
 
 <Steps>
 
-<Step title="Download CLI" badge="required">
+<Step title="Install hog" badge="required">
 
-> [CLI v0.7.4](https://github.com/PostHog/posthog/releases/tag/posthog-cli%2Fv0.7.4) or later
+> [Gradle plugin 1.9.0](https://github.com/PostHog/posthog-android/blob/main/posthog-android-gradle-plugin/CHANGELOG.md) or later uploads with hog
 
-<CLIDownload/>
+<HogInstall />
+
+<CalloutBox icon="IconInfo" title="Builds without hog" type="fyi">
+
+When hog isn't installed, the Gradle plugin uploads with posthog-cli and warns that posthog-cli is deprecated. Earlier plugin versions only run posthog-cli, version 0.7.4 or later. To keep posthog-cli while hog is installed, set `postHogExecutable = "posthog-cli"`. See [Migrate from posthog-cli to hog](/docs/cli/migrating).
+
+</CalloutBox>
 
 </Step>
 
 <Step title="Authenticate" badge="required">
 
-<CLIAuthenticate />
+<HogAuthenticate />
 
 </Step>
 
@@ -41,7 +47,7 @@ plugins {
 }
 ```
 
-If you are running this in CI/CD, you can configure the CLI directly on the Gradle task instead of relying on `POSTHOG_CLI_HOST`, `POSTHOG_CLI_PROJECT_ID`, and `POSTHOG_CLI_API_KEY` environment variables:
+If you are running this in CI/CD, you can configure hog directly on the Gradle task instead of relying on the `HOG_HOST`, `HOG_PROJECT_ID`, and `HOG_PERSONAL_API_KEY` environment variables:
 
 ```kotlin
 import com.posthog.android.PostHogCliExecTask
@@ -53,13 +59,15 @@ tasks.withType<PostHogCliExecTask> {
 }
 ```
 
-You can also set `postHogExecutable` if you want to use a custom `posthog-cli` path.
+`postHogApiKey` is optional. Without it, hog uses the job's OIDC login from `hog ci setup`, or the machine's `hog auth login`.
+
+You can also set `postHogExecutable` to a custom CLI path. The plugin runs it as hog when the file is named `hog`, and as posthog-cli otherwise.
 
 </Step>
 
 <Step title="Upload native debug symbols (NDK)" badge="optional">
 
-> Requires [PostHog Android SDK 3.60.0](https://github.com/PostHog/posthog-android/releases/tag/android-v3.60.0) or later with `errorTrackingConfig.captureNativeCrashes` enabled, [Gradle plugin 1.5.0](https://github.com/PostHog/posthog-android/releases/tag/androidPlugin-v1.5.0) or later, and [CLI 0.7.32](https://github.com/PostHog/posthog/releases/tag/posthog-cli%2Fv0.7.32) or later.
+> Requires [PostHog Android SDK 3.60.0](https://github.com/PostHog/posthog-android/releases/tag/android-v3.60.0) or later with `errorTrackingConfig.captureNativeCrashes` enabled, [Gradle plugin 1.5.0](https://github.com/PostHog/posthog-android/releases/tag/androidPlugin-v1.5.0) or later. Uploads with posthog-cli need [CLI 0.7.32](https://github.com/PostHog/posthog/releases/tag/posthog-cli%2Fv0.7.32) or later.
 
 If your app includes native C or C++ code built with the NDK, upload the `.so` debug symbols so native crash stack traces resolve to function names, files, and line numbers.
 
@@ -91,7 +99,7 @@ You can also run the upload task explicitly, for any variant, without enabling t
 You can also upload a directory of `.so` files directly, without the Gradle plugin:
 
 ```bash
-posthog-cli symbol-sets upload --directory app/build/intermediates/merged_native_libs/release
+hog error-tracking upload app/build/intermediates/merged_native_libs/release --kind elf
 ```
 
 PostHog matches crash frames to uploaded symbols by each library's GNU build ID, which the NDK emits by default. Each build has its own build ID, so symbols must be re-uploaded for every build you ship.
