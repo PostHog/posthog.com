@@ -24,13 +24,13 @@ When I joined PostHog's [Forward Deployed Engineering](/blog/forward-deployed-en
 
 I could see where he was coming from. The traditional FDE model delivers value through completed projects, and to complete more projects, people assume you need more FDEs.
 
-But that's just not true anymore in 2026. FDE teams that still believe headcount is the bottleneck are making at least one of these mistakes:
+But that's not true anymore. FDE teams that still believe headcount is the bottleneck are making at least one of these mistakes:
 
 - **Mistake #1: Starting every FDE engagement from scratch.** When a new project comes in, most FDE teams scope it from zero, so lessons from previous ones never build on each other.
 
 - **Mistake #2: Tribal knowledge and scattered context.** People don't record the details of what actually happened. All of the questions, answers, lessons, and decisions get lost across Google Drive, Notion, Slack, and email. Or worse, it all sits on someone's local machine (or in their head).
 
-Both of these are completely solvable when you work at an AI-native company. Our fix is the FDE brain: a shared knowledge base that both people and agents can read and write. It turns every engagement into references, playbooks, and agent skills that the next engagement starts from. Here's how.
+Both are solvable when you work at an AI-native company. Our fix is the FDE brain: a shared knowledge base that both people and agents can read and write. It turns every engagement into references, playbooks, and agent skills that the next engagement starts from. Here's how.
 
 ![Traditional vs. AI-native FDE scaling](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/fde_scaling_677f8d2b97.png)
 
@@ -40,13 +40,13 @@ The FDE brain is a Git repo of Markdown files that stores what our forward deplo
 
 Every FDE engagement produces something the next one can start from, like a recurring question, a proven design pattern, or a failed process.
 
-To stop losing them, our founding FDE [Joshua](/community/profiles/32997) came up with an FDE brain based on Andrej Karpathy's [LLM Wiki design](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). It turns raw documents into structured Markdown to capture work that [compounds across customers](/handbook/forward-deployed-engineering/how-we-work#compounding-work).
+To stop losing them, our founding FDE <TeamMember name="Joshua Ordehi" /> came up with an FDE brain based on Andrej Karpathy's [LLM Wiki design](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). It turns raw documents into structured Markdown to capture work that [compounds across customers](/handbook/forward-deployed-engineering/how-we-work#compounding-work).
 
 The keyword here is "compounding." Each piece of information climbs a five-step ladder and snowballs over time:
 
 ![The compounding ladder](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/compounding_ladder_42349d4523.png)
 
-1. Knowledge usually starts as a customer **question**, such as "Why does a logged-in user on our iOS app see the wrong [feature flag](/feature-flags) until they restart?" The first FDE who encounters that question has to dig through the customer's app code, the SDK's flag loading, and the [identify flow](/docs/product-analytics/identify).
+1. Knowledge starts as a customer **question**, such as "Why does a logged-in user on our iOS app see the wrong [feature flag](/feature-flags) until they restart?" The first FDE who encounters that question has to dig through the customer's app code, the SDK's flag loading, and the [identify flow](/docs/product-analytics/identify).
 
 2. Once we find the answer, we generalize it into a **reference** for similar questions. Here, the customer's app read the flag once at startup before the SDK had loaded flags for the logged-in user, and kept the stale value.
 
@@ -58,7 +58,7 @@ The keyword here is "compounding." Each piece of information climbs a five-step 
 
 ![FDE audit skills in the PostHog skills store](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/skill_store_fde_audit_skills_c720f6984d.png)
 
-The idea is for each engagement to start further up the ladder than the last. For example, in October, a customer asked us to audit their PostHog data. We didn't have anything for this in the FDE brain yet, so we built it from scratch and turned it into an agent skill.
+The idea is to start each engagement further up the ladder than the last. For example, in October, a customer asked us to audit their PostHog data. We didn't have anything for this in the FDE brain yet, so we built it from scratch and turned it into an agent skill.
 
 A month later, a second customer asked for a similar audit. I ran the same skill against their 12 projects and got a full plan back in one go. It also caught five minor edge cases the original skill missed, and we updated the skill in the FDE brain for future engagements.
 
@@ -68,16 +68,16 @@ In the old view, an FDE team's value was typically tied to individual customer p
 
 Several FDE engagements have turned into product changes, including new features, bug fixes, docs, and feedback to other teams:
 
-- **[Feature flag creation intents](https://github.com/PostHog/posthog/pull/49586):** Users declare how they plan to evaluate a flag, such as [local evaluation](/docs/feature-flags/local-evaluation) or preventing flicker. The form then warns them about settings that would silently break it.
+- **[Feature flag creation intents](https://github.com/PostHog/posthog/pull/49586):** Users declare how they plan to evaluate a flag, such as [local evaluation](/docs/feature-flags/local-evaluation) or [preventing flicker](/docs/feature-flags/bootstrapping). The form then warns them about settings that would silently break it.
 - **[iOS SDK flag reload race fix](https://github.com/PostHog/posthog-ios/pull/501):** Calling `identify()` right after `init` could leave users with flags for the anonymous user instead of the identified one.
 - **[Wizard audit subcommands](/docs/ai-engineering/ai-wizard#audit-subcommands):** Once a skill is hardened in production, we ship it in the PostHog Wizard. The audit subcommands let any customer run an automated health check on their PostHog setup.
-- **[Bot detection fix for server and mobile events](https://github.com/PostHog/posthog/pull/119634):** We stopped counting a missing user agent string as a bot on server and mobile SDK events. Our Papercuts Candidate [Scout](/blog/what-is-a-scout) found this one.
+- **[Bot detection fix for server and mobile events](https://github.com/PostHog/posthog/pull/119634):** We stopped counting a missing user agent string as a bot on server and mobile SDK events. Our "Papercuts Candidate" [Scout](/blog/what-is-a-scout) found this one.
 
 Turning FDE brain knowledge into product changes is also a good stress test – if we can't solve a problem in a way others can reuse, the job isn't done.
 
 ## How to build an FDE knowledge base: 5 lessons
 
-The FDE brain itself is simple since it's just a Git repo of Markdown files. Instead of a walkthrough, here's what we'd tell any FDE team building their own.
+The FDE brain itself is simple. Instead of a walkthrough, here's what we'd tell any FDE team building their own.
 
 ### 1. Let people work anywhere
 
@@ -184,7 +184,7 @@ Many questions we ask the brain are mundane, like "Where does this engagement st
 
 For those, we save the question as a view: a fixed query plus a template that renders the same answer every time. An agent can still call a view, but it spends a few tokens on one tool call instead of thousands reading files.
 
-The other benefit is that two FDEs asking the same question get the same answer in the same format. One view is a handover report: what we built, who approved it, what comes next, and the key people on the customer side. It came in handy when Joshua went on PTO:
+The other benefit is that two FDEs asking the same question get the same answer in the same format. One view is a handover report: what we built, who approved it, what comes next, and the key people on the customer side:
 
 > "When my colleague Joshua went on PTO, I was able to take care of his clients easily. I knew exactly what was discussed prior and could ask any open questions on who made what decision previously."
 >
@@ -192,7 +192,7 @@ The other benefit is that two FDEs asking the same question get the same answer 
 
 ### 5. Let it improve itself
 
-Another way we get it to scale even further is to make the brain get better every time we use it, without relying on someone to remember to go back and update it.
+We make the brain get better every time we use it, without relying on someone to remember to go back and update it.
 
 Every deliverable now has a required `improvements` field that lists any gaps found in the deliverable itself, a skill, a standard, or the product (or stays empty if there were none). Each gap becomes a fix to the brain, the docs, or the product.
 
@@ -200,6 +200,6 @@ For example, one engagement found that our [semantic layer](/docs/semantic-layer
 
 ## The takeaway for FDE teams
 
-Headcount isn't the bottleneck for FDE teams when you can use AI to make knowledge compound and scale. Make every engagement record what we learned and put it all in one place that agents can query.
+Headcount isn't the bottleneck for FDE teams when you can use AI to make knowledge compound and scale. Make every engagement record what you learned and put it all in one place that agents can query.
 
-To read more about how our FDE team works day to day, read about [how we work](/handbook/forward-deployed-engineering/how-we-work) in our handbook, or browse the FDE skills in the [PostHog skills store](/docs/skills).
+For more on how our FDE team works day to day, read [how we work](/handbook/forward-deployed-engineering/how-we-work) in our handbook, or run the same audits yourself with the [Wizard's audit subcommands](/docs/ai-engineering/ai-wizard#audit-subcommands).
