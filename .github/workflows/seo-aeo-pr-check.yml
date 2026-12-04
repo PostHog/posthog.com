@@ -8,12 +8,19 @@ name: SEO/AEO PR check
 # and Markdown serving changes, and large performance costs.
 # Lower-risk findings show in that comment only, and never start one.
 #
+# For a same-repo PR, the check waits for the preview build, then asks the preview which URLs work.
+# The run on push stops while that build runs, and the `workflow_run` trigger runs the check after it.
+#
 # `pull_request_target` gives a write token for fork and bot PRs. Safe: the checkout is the base
 # branch (never PR code), and the script reads the PR diff through the API as data only.
+# `workflow_run` also checks out the base branch, and only sends HEAD requests to the preview.
 # nosemgrep: github-actions-pull-request-target
 on:
     pull_request_target:
         types: [opened, reopened, ready_for_review, synchronize]
+    workflow_run:
+        workflows: ['Deploy preview to Cloudflare Pages']
+        types: [completed]
     workflow_dispatch:
         inputs:
             pr_numbers:
@@ -22,12 +29,13 @@ on:
                 type: string
 
 permissions:
+    actions: read
     contents: read
     pull-requests: write
     issues: write
 
 concurrency:
-    group: seo-aeo-pr-check-${{ github.event.pull_request.number || github.run_id }}
+    group: seo-aeo-pr-check-${{ github.event.pull_request.number || github.event.workflow_run.pull_requests[0].number || github.run_id }}
     cancel-in-progress: true
 
 jobs:
