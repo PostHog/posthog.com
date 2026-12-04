@@ -83,7 +83,7 @@ When you go to a route that doesn’t exist, like [http://localhost:3000/test](h
 
 ## Checking 404s with a scout
 
-You could send a Slack message for every `not_found` event, but most 404s aren’t worth your attention: bots probing for `/wp-admin`, typos, and one-off guesses. The ones worth fixing are links on your own site that point nowhere and old URLs that people keep visiting.
+You could send a Slack message for every `not_found` event, but most 404s aren’t worth your attention. They are bots probing for `/wp-admin`, typos, and one-off guesses. The ones worth fixing are links on your own site that point nowhere and old URLs that people keep visiting.
 
 A [scout](/docs/self-driving/scouts) is a scheduled agent that reads your PostHog data, decides what’s worth surfacing, and files a [report](/docs/self-driving/reports) with the evidence and a suggested fix. We can create one to check our `not_found` events every day.
 
@@ -98,7 +98,7 @@ that share a cause, like a moved section, into one report, and suggest the fix:
 update the link or add a redirect.
 ```
 
-The agent checks your data and builds the scout with you. Once it’s created, send its reports to Slack:
+Once it’s created, send its reports to Slack:
 
 1. Open the scout and click **Settings**.
 
@@ -106,7 +106,7 @@ The agent checks your data and builds the scout with you. Once it’s created, s
 
 3. Choose **Channel** and pick the channel to post in. PostHog needs to be in the channel, so invite it with `/invite @PostHog` first.
 
-To test it, click **Run now**. The scout treats visits from your own testing, like 404s on `localhost`, as noise, so expect it to find nothing until real users hit your broken links. On a quiet day, the scout also finds nothing worth reporting, which means your links are healthy. When it does find something, the report lands in your [inbox](/docs/self-driving/inbox) and your Slack channel with the dead URL, the page linking to it, and the fix.
+To test it, click **Run now**. The scout treats visits from your own testing, like 404s on `localhost`, as noise, so expect it to find nothing until real users hit your broken links. When it does find something, the report lands in your [inbox](/docs/self-driving/inbox) and your Slack channel with the dead URL, the page linking to it, and the fix.
 
 <CalloutBox type="info" title="Catching 404s from crawlers and AI agents">
 
