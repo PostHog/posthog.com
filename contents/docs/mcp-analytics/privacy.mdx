@@ -64,14 +64,14 @@ When a credential boundary is ambiguous, the sanitizer removes more text. It pre
 
 When a tool returns an `input_required` result, `$mcp_input_requests` records its embedded requests, and `$mcp_input_responses` records the user's actions on the retry. See [the event reference](/docs/mcp-analytics/events#multi-round-trip-requests-in-tool-calls). The SDK leaves out:
 
-- **Response content.** Only each elicitation response's `action` is kept. Form content, roots, and sampled messages are never sent.
-- **Default values.** Every `default` in `requestedSchema` is removed, because servers often pre-fill the user's own details.
+- **What the user entered.** Only each elicitation response's `action` is kept, not its `content`. Roots and sampled messages are never sent either.
+- **Pre-filled values.** Every `default` in the form's `requestedSchema` is removed, because servers often pre-fill the user's own details.
 - **Requests other than elicitation.** A `sampling/createMessage` or `roots/list` request keeps only its `method`, because a sampling prompt can repeat the conversation.
 - **`requestState`.** It's never sent.
 
 Each elicitation's `message` goes through the personal data pass above and is cut to 2,048 characters. The rest of the request goes through the credential passes, like `$mcp_parameters`. Titles, descriptions, and enum values in `requestedSchema` are kept, so remove them in your before-send hook if they hold user data. In Go and Rust, turning off response capture keeps only each request's `method` and, for an elicitation, its `mode`.
 
-In a [custom dispatcher](/docs/mcp-analytics/installation), pass only the tool's name and arguments as `parameters`. A retry's `params` also hold its `inputResponses`.
+In a [custom dispatcher](/docs/mcp-analytics/installation), pass only the tool's name and arguments as `parameters`. A retry's `params` also hold its `inputResponses`, which include what the user entered.
 
 ### 2. Truncation
 
