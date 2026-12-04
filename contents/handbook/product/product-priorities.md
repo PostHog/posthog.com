@@ -84,7 +84,7 @@ How things should be grouped and how people get around the app are things that n
 
 ## Inbox
 
-The inbox has been relegated to a mostly self-driving product surface. This should instead be a place where anyone goes to find anything they need to know about their PostHog instance. It shouldn't only list reports - it should list alerts about event schema deviations, notices about failed source syncs, suggestions to disable modeled tables that aren't used.
+The inbox has been relegated to a mostly self-driving product surface. This should instead be a place where anyone goes to find anything they need to know about their PostHog instance. It shouldn't only list reports - it should list alerts about event schema deviations, notices about failed source syncs, suggestions to disable modeled tables that aren't used. Importantly, using any one product (eg self-driving) shouldn't be a requirement for using the inbox.
 
 If the self-driving team can't take it on, and maybe even if they can, inbox should be a separate team to manage how information is raised across the platform to the person who needs to see it.
 
