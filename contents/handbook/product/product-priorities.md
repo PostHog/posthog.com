@@ -66,7 +66,7 @@ There are four places where people come across our products:
   - Content
   - Website
 
-The tricky ones are the web UI, and therefore the mobile UI, as well as the marketing website.
+The tricky ones are the web UI, and therefore the mobile UI, as well as the marketing website, because everyone wants their product to be the most visible for the best reach.
 
 ## Principles for UI & navigation priority of products
 
