@@ -14,6 +14,7 @@ import { PUBLISHED_POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
 import PlaygroundPreview from './PlaygroundPreview'
 import PromptLibrary from './PromptLibrary'
 import LearnWithFriends from './LearnWithFriends'
+import NextLiveSession from './NextLiveSession'
 import YourLearning from './YourLearning'
 import VideoLibrary from '../LearnTV/VideoLibrary'
 
@@ -125,6 +126,7 @@ function Hero(): JSX.Element {
                         ))}
                     </div>
                 </div>
+                <NextLiveSession />
             </div>
         </section>
     )

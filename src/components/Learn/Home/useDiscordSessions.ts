@@ -5,7 +5,7 @@ const FEED_URL = '/api/discord-sessions'
 const FETCH_TIMEOUT_MS = 8000
 const DAY_MS = 24 * 60 * 60 * 1000
 const DAYS_IN_WEEK = 7
-const SESSION_LENGTH_MS = 60 * 60 * 1000
+export const SESSION_LENGTH_MS = 60 * 60 * 1000
 
 const fetchFeed = async (url: string): Promise<DiscordSessionsFeed> => {
     const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
@@ -25,6 +25,11 @@ function dropEndedStarts(sessions: DiscordSession[], nowMs: number): DiscordSess
 }
 
 export type DiscordSessionsStatus = 'loading' | 'loaded' | 'empty' | 'failed'
+
+export const FALLBACK_COPY = {
+    empty: { title: 'Nothing scheduled right now', detail: 'Check back soon, or say hi in the Discord' },
+    failed: { title: "Sessions didn't load", detail: "They're all listed in the PostHog Discord" },
+}
 
 /** Upcoming Discord sessions, one per event, soonest first, and whether the feed is still loading, empty, or failed. */
 export function useDiscordSessions(): { sessions: DiscordSession[]; status: DiscordSessionsStatus } {
