@@ -6,7 +6,7 @@ const FAILURE_CACHE = 'public, s-maxage=60'
 const ENDPOINT_TIMEOUT_MS = 8000
 const REQUIRED_COLUMNS = ['id', 'name', 'status', 'starts_at', 'channel_name', 'location', 'url', 'is_recurring']
 // Event text is untrusted: rows pass only with a link to a PostHog Discord event and text within Discord's own 100 character limits.
-const POSTHOG_DISCORD_EVENT_PATH = /^\/events\/1465397904901673123\/\d+(\/\d+)?$/
+const POSTHOG_DISCORD_EVENT_PATH = /^(\/events\/1465397904901673123\/\d+)(\/\d+)?$/
 const MAX_TEXT_LENGTH = 100
 
 export interface DiscordSession {
@@ -45,8 +45,9 @@ function groupByEvent(rows: (Omit<DiscordSession, 'startTimes'> & { startsAt: st
 function toPostHogDiscordEventUrl(value: unknown): string | null {
     if (typeof value !== 'string' || !URL.canParse(value)) return null
     const url = new URL(value)
-    if (url.origin !== 'https://discord.com' || !POSTHOG_DISCORD_EVENT_PATH.test(url.pathname)) return null
-    return `${url.origin}${url.pathname}`
+    const eventPath = url.pathname.match(POSTHOG_DISCORD_EVENT_PATH)?.[1]
+    if (url.origin !== 'https://discord.com' || !eventPath) return null
+    return `${url.origin}${eventPath}`
 }
 
 const toFeed = ({ columns = [], results = [] }: { columns?: string[]; results?: unknown[][] }): DiscordSessionsFeed => {
