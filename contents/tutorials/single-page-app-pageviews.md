@@ -12,13 +12,14 @@ tags:
   - product analytics
 ---
 
-A single-page application (or SPA) dynamically loads content for new pages using JavaScript instead of loading new pages from the server. Ideally, this enables users to navigate around the app without waiting for new pages to load, providing a seamless user experience.
+A single-page application (or SPA) dynamically loads content for new pages using JavaScript instead of loading new pages from the server. Ideally, this enables users to navigate the app without waiting for new pages to load, providing a seamless user experience.
 
 PostHog's JavaScript Web SDK automatically captures pageview events on page load. The problem with SPAs is that **page loads don't happen beyond the initial one**. This means user navigation in your SPA isn't tracked.
 
 Luckily, you can opt in to tracking this behavior by setting the `defaults` config option when initializing PostHog. Any `defaults` date from `2025-05-24` onward sets `capture_pageview: 'history_change'`, which captures SPA navigation using the browser [history API](https://developer.mozilla.org/en-US/docs/Web/API/History_API).
 
-This tutorial shows you how to follow the recommended approach for the most popular SPA frameworks like [Next.js](#tracking-pageviews-in-nextjs-app-router), [React Router](#tracking-pageviews-in-react-router-v7-and-later), [Vue](#tracking-pageviews-in-vue), [Svelte](#tracking-pageviews-in-svelte), and [Angular](#tracking-pageviews-in-angular). 
+
+This tutorial shows you how to automatically capture pageviews following the recommended approach with the updated defaults for the most popular SPA frameworks like [Next.js](#tracking-pageviews-in-nextjs-app-router), [React Router](#tracking-pageviews-in-react-router-v7-and-later), [Vue](#tracking-pageviews-in-vue), [Svelte](#tracking-pageviews-in-svelte), and [Angular](#tracking-pageviews-in-angular). 
 
 > **Prerequisite:** Each of these requires you to have an app created and PostHog installed. To install the [PostHog JavaScript Web SDK](/docs/libraries/js), run the following command for the package manager of your choice:
 >
@@ -36,7 +37,7 @@ This tutorial shows you how to follow the recommended approach for the most popu
 
 ## Tracking pageviews in Next.js (app router)
 
-To add PostHog to your [Next.js app](/docs/libraries/next-js) and use it to capture pageviews, create an `instrumentation-client.js` file in the root of your project (Next.js 15.3 or later). Initialize PostHog in it with your project token and host (from your [project settings](https://us.posthog.com/project/settings)). PostHog will automatically capture pageviews if initialized with updated defaults.
+To add PostHog to your [Next.js app](/docs/libraries/next-js) and use it to capture pageviews, create an `instrumentation-client.js` file in the root of your project (Next.js 15.3 or later). Initialize PostHog in it with your project token and host (from your [project settings](https://us.posthog.com/project/settings)).
 
 ```js
 // instrumentation-client.js
@@ -161,7 +162,7 @@ export function init() {
 
 ## Tracking pageviews in Angular
 
-To start tracking pageviews in [Angular](/docs/libraries/angular), begin by initializing PostHog in `src/main.ts`. PostHog automatically tracks your pageviews when initialized with updated defaults.
+To start tracking pageviews in [Angular](/docs/libraries/angular), begin by initializing PostHog in `src/main.ts`.
 
 ```ts
 // src/main.ts
