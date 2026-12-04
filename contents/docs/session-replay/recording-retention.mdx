@@ -22,7 +22,15 @@ When you select a different retention period, a confirmation modal appears befor
 
 </CalloutBox>
 
-You can choose 30 days, 90 days, 6 months, 1 year, or 5 years. The longest available retention period depends on your PostHog plan, and any shorter period is available too:
+You can choose one of these retention periods:
+
+- 30 days
+- 90 days
+- 6 months (180 days)
+- 1 year (365 days)
+- 5 years (1825 days)
+
+The longest available retention period depends on your PostHog plan, and any shorter period is available too:
 
 | Plan | Data retention |
 |-----------|---------------|
@@ -31,6 +39,8 @@ You can choose 30 days, 90 days, 6 months, 1 year, or 5 years. The longest avail
 | Boost | Up to 1 year
 | Scale | Up to 1 year
 | Enterprise | Up to 5 years
+
+A shorter period helps when a policy requires deleting recordings sooner, for example after 6 months for compliance.
 
 > **Note:** When a recording expires, the deletion is not immediate. Recordings may still appear for a short time after the retention period expires or when manually deleted via the UI. Once a recording has been deleted we are unable to restore it - this makes data retention a useful feature if you are subject to data protection regulations.
 
