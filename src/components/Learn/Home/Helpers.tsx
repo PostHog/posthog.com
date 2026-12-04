@@ -1,71 +1,85 @@
 import React from 'react'
-import useSWR from 'swr'
-import dayjs from 'dayjs'
+import { graphql, useStaticQuery } from 'gatsby'
 import Link from 'components/Link'
 import TopicIcon from 'components/Forum/TopicIcon'
 import { ProfileAvatar } from 'components/Forum/PostRow'
-import { ProfileData, StrapiRecord } from 'lib/strapi'
 
-const MAX_HELPERS_SHOWN = 8
-
-type Helper = {
-    replyCount: number
+type ForumContributor = {
+    profileId: number
+    firstName: string | null
+    lastName: string | null
+    color: string | null
+    gravatarURL: string | null
+    avatarUrl: string | null
     topTopic: { label: string; slug: string; icon: string | null } | null
-    profile: StrapiRecord<
-        Pick<ProfileData, 'firstName' | 'lastName' | 'avatar' | 'gravatarURL'> & { color: string | null }
-    >
 }
 
-type HelpersResponse = { data?: { month: string; helpers: Helper[] } }
-
-const fetchHelpers = async (url: string): Promise<HelpersResponse> => {
-    const response = await fetch(url)
-    if (!response.ok) throw new Error(`Failed to fetch forum helpers: ${response.status}`)
-    return response.json()
+function displayName({ firstName, lastName }: ForumContributor): string {
+    return [firstName, lastName].filter(Boolean).join(' ') || 'Anonymous'
 }
 
-function HelperCard({ helper }: { helper: Helper }): JSX.Element {
-    const { profile, topTopic, replyCount } = helper
-    const { firstName, lastName } = profile.attributes
-    const name = [firstName, lastName].filter(Boolean).join(' ') || 'Anonymous'
+function sortByFirstName(contributors: ForumContributor[]): ForumContributor[] {
+    return [...contributors].sort((first, second) =>
+        displayName(first).localeCompare(displayName(second), 'en', { sensitivity: 'accent' })
+    )
+}
+
+function ContributorCard({ contributor }: { contributor: ForumContributor }): JSX.Element {
+    const { profileId, color, gravatarURL, avatarUrl, topTopic } = contributor
+    const avatarProfile = { id: profileId, gravatarURL, avatar: { url: avatarUrl }, attributes: { color } }
     return (
-        <li className="flex flex-col rounded-md border border-primary bg-primary p-4">
-            <div className="flex items-center gap-3">
-                <ProfileAvatar profile={profile} className="size-10" />
-                <div className="min-w-0">
-                    <Link
-                        to={`/community/profiles/${profile.id}`}
-                        className="block truncate font-bold leading-tight !text-primary hover:underline"
-                    >
-                        {name}
-                    </Link>
+        <li className="flex items-center gap-3 rounded-md border border-primary bg-primary p-4">
+            <ProfileAvatar profile={avatarProfile} className="size-10" />
+            <div className="flex min-w-0 flex-col gap-0.5">
+                <Link
+                    to={`/community/profiles/${profileId}`}
+                    className="block truncate text-base font-bold leading-6 !text-primary hover:underline"
+                >
+                    {displayName(contributor)}
+                </Link>
+                <span className="flex h-5 min-w-0 items-center text-sm leading-5">
                     {topTopic && (
                         <Link
                             to={`/forum/t/${topTopic.slug}`}
-                            className="mt-0.5 inline-flex items-center gap-1 text-sm !text-secondary hover:underline"
+                            wrapperClassName="flex min-w-0"
+                            className="inline-flex min-w-0 max-w-full items-center gap-1 !text-secondary hover:underline"
                         >
                             <TopicIcon icon={topTopic.icon} className="size-4" />
-                            {topTopic.label}
+                            <span className="truncate">{topTopic.label}</span>
                         </Link>
                     )}
-                </div>
+                </span>
             </div>
-            <p className="m-0 mt-3 text-sm font-bold tabular-nums">
-                {replyCount} {replyCount === 1 ? 'answer' : 'answers'}
-            </p>
         </li>
     )
 }
 
 export default function Helpers(): JSX.Element | null {
-    const { data: response } = useSWR(`${process.env.GATSBY_SQUEAK_API_HOST}/api/forum-helpers`, fetchHelpers)
-    const helpers = response?.data?.helpers?.slice(0, MAX_HELPERS_SHOWN) ?? []
-    if (!response?.data || helpers.length === 0) return null
-    const { month } = response.data
+    const { allForumContributor } = useStaticQuery(graphql`
+        query CrackedContributors {
+            allForumContributor {
+                nodes {
+                    profileId
+                    firstName
+                    lastName
+                    color
+                    gravatarURL
+                    avatarUrl
+                    topTopic {
+                        label
+                        slug
+                        icon
+                    }
+                }
+            }
+        }
+    `)
+    const contributors = sortByFirstName(allForumContributor.nodes)
+    if (contributors.length === 0) return null
     return (
         <section className="mt-12">
             <div className="flex items-baseline justify-between gap-4">
-                <h2 className="m-0 text-xl font-bold">Helpers</h2>
+                <h2 className="m-0 text-xl font-bold">Cracked contributors</h2>
                 <Link
                     to="/forum"
                     className="shrink-0 whitespace-nowrap text-sm font-semibold text-primary hover:underline"
@@ -74,12 +88,11 @@ export default function Helpers(): JSX.Element | null {
                 </Link>
             </div>
             <p className="mb-0 mt-1 text-secondary">
-                Community members who answered other people's questions in {dayjs(`${month}-01`).format('MMMM')}. Thank
-                you.
+                Thank you to everyone who answered another member's question in the forum this month.
             </p>
             <ul className="m-0 mt-5 grid list-none grid-cols-1 gap-4 p-0 @md:grid-cols-2 @3xl:grid-cols-4">
-                {helpers.map((helper) => (
-                    <HelperCard key={helper.profile.id} helper={helper} />
+                {contributors.map((contributor) => (
+                    <ContributorCard key={contributor.profileId} contributor={contributor} />
                 ))}
             </ul>
         </section>
