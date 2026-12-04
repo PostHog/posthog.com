@@ -43,8 +43,8 @@ tableOfContents: [
         depth: 1,
     },
     {
-        url: 'capture-server-side-request-errors',
-        value: 'Capture server-side request errors',
+        url: 'capture-errors',
+        value: 'Capture errors',
         depth: 1,
     },
     {
@@ -244,6 +244,33 @@ export const config = {
 
 When `api_host` is a relative proxy path (such as `/ingest`) and `NEXT_PUBLIC_POSTHOG_HOST` is set to your absolute PostHog URL, `PostHogProvider` automatically derives `ui_host` so toolbar and app links point to the right PostHog region (such as `https://eu.posthog.com`). If `NEXT_PUBLIC_POSTHOG_HOST` is omitted, relative, or differs from `proxy.host`, pass `clientOptions.ui_host` explicitly (e.g. `https://us.posthog.com` or `https://eu.posthog.com`).
 
+### Passing function options in the app router
+
+Because `PostHogProvider` is a React Server Component in the App Router, non-serializable `clientOptions` such as `before_send` or `loaded` cannot be passed to it directly from `app/layout.tsx`. When you need function options, replace `<PostHogProvider>` with `<ClientPostHogProvider>` inside a `'use client'` wrapper:
+
+```tsx file=app/providers.tsx
+'use client'
+
+import { ClientPostHogProvider, PostHogPageView } from '@posthog/next'
+
+export function Providers({ children }: { children: React.ReactNode }) {
+    return (
+        <ClientPostHogProvider
+            clientOptions={{
+                api_host: '/ingest',
+                defaults: '<ph_posthog_js_defaults>',
+                before_send: (event) => event,
+            }}
+        >
+            <PostHogPageView captureRouteTemplate />
+            {children}
+        </ClientPostHogProvider>
+    )
+}
+```
+
+Render `<Providers>{children}</Providers>` in `app/layout.tsx` instead of `<PostHogProvider>`. Do not nest `PostHogProvider` and `ClientPostHogProvider` in the same tree. `ClientPostHogProvider` applies the same `@posthog/next` defaults, secret-key checks, `ui_host` derivation, and same-origin tracing headers, though server-side `bootstrapFlags` is only available on `PostHogProvider` (pass any server-evaluated flags via `clientOptions.bootstrap` instead). Because `ClientPostHogProvider` initializes `posthog-js` eagerly during client render, avoid calling React state setters synchronously inside `clientOptions.loaded`.
+
 ### Pageview and pageleave behavior
 
 `PostHogPageView` captures `$pageview` events on initial mount and whenever the pathname changes (matching `posthog-js`'s `'history_change'` mode without refiring on query-only or hash-only updates). It preserves query parameters, `basePath`, and `trailingSlash` in `$current_url`, and automatically enables `$pageleave` capture while mounted unless you pass `clientOptions={{ capture_pageleave: false }}`.
@@ -404,17 +431,37 @@ Work that the callback starts keeps the context after the callback settles, incl
 
 </Step>
 
-<Step title="Capture server-side request errors" badge="recommended">
+<Step title="Capture errors" badge="recommended">
 
-`@posthog/next` enables automatic browser exception capture by default. On Next.js 15 and later, capture server-side request errors by exporting `onRequestError` from your root `instrumentation.ts` file:
+`@posthog/next` enables automatic browser exception capture by default. You can disable it with `clientOptions={{ capture_exceptions: false }}`.
+
+### Server-side and process errors
+
+On Next.js 15 and later, export `register` and `onRequestError` from your root `instrumentation.ts` file (`onRequestError` requires Next.js 15 and later; `register` also works on Next.js 13.2 to 14 with `experimental: { instrumentationHook: true }` in `next.config`):
 
 ```ts file=instrumentation.ts
-export { onRequestError } from '@posthog/next'
+export { register, onRequestError } from '@posthog/next'
 ```
 
-Next.js calls this hook when a Server Component, Route Handler, Server Action, or edge middleware throws during a request. The hook links the exception to the user and session from the `X-POSTHOG-DISTINCT-ID` and `X-POSTHOG-SESSION-ID` [tracing headers](#tracing-headers), otherwise from the PostHog identity cookie while its session is still active. It also adds the request URL (without the query string), method, path, and user agent. Import this hook from `@posthog/next` for both App Router and Pages Router applications.
+- **`register`** initializes the shared server-side `posthog-node` client at startup with `enableExceptionAutocapture: true` by default, capturing uncaught exceptions and unhandled promise rejections in the Node.js runtime. It is a safe no-op in the Edge runtime.
+- **`onRequestError`** runs when a Server Component, Route Handler, Server Action, or edge middleware throws during a request. It links the exception to the user and session from the `X-POSTHOG-DISTINCT-ID` and `X-POSTHOG-SESSION-ID` [tracing headers](#tracing-headers), or from the PostHog identity cookie while its session is still active, and attaches the request URL (without the query string), method, path, and user agent.
 
-Use `createOnRequestError()` when you need to add properties, filter errors, configure `consent`, or customize the server client. It reads the project token from `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN`; pass `projectToken` if yours is in another variable. You can disable automatic browser exception capture with `clientOptions={{ capture_exceptions: false }}`.
+Import both hooks from `@posthog/next` for both App Router and Pages Router applications.
+
+When you need custom shared `posthog-node` options (`secretKey`, `beforeSend`, `fetch`, `privacyMode`, `flushAt`, etc.), pass them to `createRegister({ serverOptions })` and omit those shared options from downstream Node.js initializers (`serverOptions` on `PostHogProvider` and `createOnRequestError`, and `options` on `createPostHog` and `createPostHogSpanContext` – keeping `host` only if overriding `NEXT_PUBLIC_POSTHOG_HOST`), because the shared Node.js client is cached per `projectToken` and `host` and initialized at startup by `register`. Use `createOnRequestError()` to add properties, filter errors, configure `consent`, or set a custom `projectToken` or `host`. Because `register` and `createRegister` are no-ops in the Edge runtime, Edge `createOnRequestError` and `withPostHogProxy` handlers still need their own `serverOptions`:
+
+```ts file=instrumentation.ts
+import { createRegister, createOnRequestError } from '@posthog/next'
+
+export const register = createRegister({
+    host: 'https://eu.i.posthog.com',
+    serverOptions: { privacyMode: true },
+})
+
+export const onRequestError = createOnRequestError({
+    host: 'https://eu.i.posthog.com',
+})
+```
 
 Next.js does not report errors thrown in `proxy.ts` (Next.js 16) or in Node.js middleware (Next.js 15) to `onRequestError`. Wrap your proxy with `withPostHogProxy` to capture them. It rethrows each error at once, so the response does not wait for PostHog, and `onRequestError` skips an error the wrapper already captured:
 
@@ -428,7 +475,68 @@ export const config = {
 }
 ```
 
-To also capture uncaught exceptions and unhandled promise rejections outside a request, follow the [Next.js error tracking guide](/docs/error-tracking/installation/nextjs).
+### React error boundaries
+
+Wrap components inside `PostHogProvider` with `<PostHogErrorBoundary>` to catch client-side React render errors, report them to PostHog, and render a fallback UI. Import it from `@posthog/next` (App Router) or `@posthog/next/pages` (Pages Router):
+
+```tsx file=components/SectionErrorBoundary.tsx
+'use client'
+
+import { PostHogErrorBoundary } from '@posthog/next'
+
+export function SectionErrorBoundary({ children }: { children: React.ReactNode }) {
+    return (
+        <PostHogErrorBoundary
+            fallback={({ resetError }) => (
+                <div>
+                    <p>Something went wrong.</p>
+                    <button onClick={resetError}>Try again</button>
+                </div>
+            )}
+        >
+            {children}
+        </PostHogErrorBoundary>
+    )
+}
+```
+
+`PostHogErrorBoundary` rethrows Next.js App Router control-flow errors (`notFound()`, `redirect()`, `permanentRedirect()`, `forbidden()`, `unauthorized()`, and dynamic-rendering bailouts) instead of capturing them, so Next.js continues handling navigation and HTTP error fallbacks. In App Router Server Components, static JSX `fallback` elements and plain-object `additionalProperties` can be passed directly; function `fallback`, function `children`, or function `additionalProperties` props must be passed from a `'use client'` component. In persistent layouts, call `resetError` or key the boundary by route to clear fallback state across navigations.
+
+### App router global errors
+
+When Next.js App Router renders `app/global-error.tsx`, it replaces the root `app/layout.tsx`, so `<PostHogProvider>` is not mounted. Call `captureGlobalError(error)` from `@posthog/next` in a `useEffect`:
+
+```tsx file=app/global-error.tsx
+'use client'
+
+import { useEffect } from 'react'
+import { captureGlobalError } from '@posthog/next'
+
+export default function GlobalError({
+    error,
+    reset,
+}: {
+    error: Error & { digest?: string }
+    reset: () => void
+}) {
+    useEffect(() => {
+        captureGlobalError(error)
+    }, [error])
+
+    return (
+        <html>
+            <body>
+                <h2>Something went wrong</h2>
+                <button onClick={() => reset()}>Try again</button>
+            </body>
+        </html>
+    )
+}
+```
+
+`captureGlobalError` uses the already-initialized browser client when available, or initializes `posthog-js` with `@posthog/next` defaults first. It attaches `error.digest` as `nextjs_error_digest`, is safe during SSR, and never throws. If `<PostHogProvider>` uses custom `clientOptions` – especially reverse-proxy (`api_host: '/ingest'`), consent (`opt_out_capturing_by_default: true`), or privacy and filtering (`property_denylist`, `mask_personal_data_properties`) settings – pass the same `clientOptions` object to `captureGlobalError(error, { clientOptions })`. On a cold-load root-layout crash, `captureGlobalError` initializes the shared browser client before `<PostHogProvider>` mounts, and `<PostHogProvider>` does not re-initialize it after `reset()`.
+
+For source map uploads and additional Error Tracking setup, see the [Next.js Error Tracking guide](/docs/error-tracking/installation/nextjs).
 
 </Step>
 
