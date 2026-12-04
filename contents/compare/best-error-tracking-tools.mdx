@@ -20,11 +20,9 @@ seo:
     }
 ---
 
-import { CalloutBox } from 'components/Docs/CalloutBox'
+Every developer has shipped a bug that slipped through tests: no one is perfect. What matters is how quickly you find out, understand the cause, and ship a fix. Enter error tracking tools.
 
-Every developer has shipped a bug that slipped through tests: no one is perfect. What matters is how quickly you find out, understand the cause, and ship a fix. Enter, error tracking tools.
-
-A good error tracking tool will give you context, not just stack traces: it'll show you what the user did right before the exception, which release it came from, and what else broke as a result.
+A good error tracking tool will give you context, not just [stack traces](/docs/error-tracking/stack-traces): it'll show you what the user did right before the exception, which release it came from, and what else broke as a result.
 
 This guide compares the most popular error tracking tools for developers right now, what features they do and don't offer, and who they're built for, so you can decide which one is right for your needs.
 
@@ -34,14 +32,14 @@ This guide compares the most popular error tracking tools for developers right n
 At a minimum, most good error tracking tools will offer things like:
 
 -   Real-time error capture and grouping
--   Full stack traces, source maps, and contextual metadata
+-   Full stack traces, [source maps](/docs/error-tracking/upload-source-maps), and contextual metadata
 -   Alerts and assignment workflows for triage
 -   SDKs for major languages and frameworks
 -   Integration with CI/CD, [logs](/compare/best-log-monitoring-tools), and performance data
 
-The absolute best error tools tend to go a bit further by including things like:
+The best error tracking tools go further with:
 
-- **Integration with session replay:** Useful for linking session recordings to real user sessions, so you can better understand the context of when an error occurs and debug the steps.
+- **Integration with session replay:** Useful for linking errors to the session recordings where they happened, so you can better understand the context of when an error occurs and debug the steps.
 
 - **Integration with product analytics:** Useful so you can correlate the impact of errors on product usage, conversion, and revenue.
 
@@ -340,7 +338,7 @@ You can steer it from [Slack](/slack), the [web app](/ai), or your own editor vi
 <details>
   <summary>What's the best error tracking tool for developers?</summary>
 
-If you want full context, including stack traces, user sessions, and console logs, **PostHog** is the best choice. It combines error tracking, session replay, analytics, and feature flags in one platform. For large-scale reliability and performance monitoring, **Sentry** is another strong option.
+If you want full context, including stack traces, user sessions, and console logs, **PostHog** is the best choice. It combines [error tracking](/error-tracking), session replay, analytics, and feature flags in one platform. For large-scale reliability and performance monitoring, **Sentry** is another strong option.
 
 </details>
 
@@ -382,7 +380,7 @@ Yes. **PostHog** (MIT, open core), **GlitchTip** (MIT), and **SigNoz** (MIT, ope
 <details>
   <summary>What are the best Datadog alternatives for error tracking?</summary>
 
-If your focus is on application-level errors and user experience rather than infrastructure monitoring, **PostHog** and **Sentry** are the best Datadog alternatives. For teams who prefer open-source observability platforms, **SigNoz** is an excellent choice built on OpenTelemetry.
+If your focus is on application-level errors and user experience rather than infrastructure monitoring, **PostHog** and **Sentry** are the best [Datadog alternatives](/compare/best-datadog-alternatives). For teams who prefer open-source observability platforms, **SigNoz** is an excellent choice built on OpenTelemetry.
 
 </details>
 
