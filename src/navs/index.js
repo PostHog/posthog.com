@@ -2008,7 +2008,7 @@ export const handbookSidebar = [
                 url: '/handbook/engineering/posthog-com/overview',
             },
             {
-                name: 'Should I open an issue or a PR?',
+                name: 'Which website changes need approval?',
                 url: '/handbook/engineering/posthog-com/issue-or-pr',
             },
             {
@@ -3079,12 +3079,16 @@ export const docsMenu = {
                             },
                             children: [
                                 {
-                                    name: 'Setup and usage',
-                                    url: '/docs/libraries/react-native',
+                                    name: '5.x.x',
+                                    url: '/docs/libraries/react-native/5.x.x',
                                 },
                                 {
-                                    name: 'Reference',
-                                    url: '/docs/references/posthog-react-native',
+                                    name: '4.x.x',
+                                    url: '/docs/libraries/react-native/4.x.x',
+                                },
+                                {
+                                    name: 'Migration guide',
+                                    url: '/docs/libraries/react-native/migration',
                                 },
                             ],
                         },
