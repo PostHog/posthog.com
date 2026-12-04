@@ -6,7 +6,6 @@ author:
   - ian-vanagas
   - yakko-majuri
 date: 2026-12-03
-featuredVideo: 'https://www.youtube-nocookie.com/embed/I_WJc8T5lL8'
 tags:
   - configuration
   - events
