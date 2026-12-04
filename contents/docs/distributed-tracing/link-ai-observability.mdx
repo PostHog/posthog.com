@@ -125,22 +125,16 @@ with posthog.start_span(
 
 </MultiLanguage>
 
-## See both products in the UI
+## Open the spans from an AI trace
 
-Once the trace IDs match, PostHog links the two products in both directions.
-
-### From an AI trace to its spans
-
-An AI trace in [AI Observability](/docs/ai-observability/traces) shows an **Open distributed trace** button when Distributed tracing has spans with the same trace ID:
+Once the trace IDs match, an AI trace in [AI Observability](/docs/ai-observability/traces) shows an **Open distributed trace** button when Distributed tracing has spans with the same trace ID:
 
 - **In the trace header.** The button appears when the trace's `$ai_trace_id` matches a trace in Distributed tracing. It also appears when `$trace_id` on one of the trace's events matches.
-- **On a step.** Select a generation or a span. The button appears when that event's `$trace_id` matches a trace in Distributed tracing. It opens the trace on the span in `$span_id`.
+- **On a step.** Select a step. The button appears when that step's event has a `$trace_id` that matches a trace in Distributed tracing. It opens the trace on the span in `$span_id`.
 
-The button only appears while Distributed tracing has spans for the trace. Spans stay for 14 days by default.
+PostHog doesn't add `$trace_id` and `$span_id` to LLM events for you. To get the button on each step, send them as event properties: the 32-character trace ID and the 16-character span ID of the span around the LLM call. With the Python SDK (version 7.44.0 and later), you can set `capture_trace_context=True` on the client instead. It adds both IDs from the active OpenTelemetry span. Without these properties, only the header button appears. This includes every LLM event sent through OpenTelemetry.
 
-### From a trace to its LLM events
-
-In [Distributed tracing](/docs/distributed-tracing), the trace waterfall shows the `$ai_generation`, `$ai_span`, and `$ai_embedding` events whose `$ai_trace_id` matches the trace ID, in line with the spans. It shows up to 500 of these events. For a trace with more, a banner links to the full trace in AI Observability. Events older than the [AI event retention](/docs/ai-observability/data-retention) don't show.
+The button only appears while Distributed tracing has spans for the trace. Spans stay for 14 days by default. You also need view access to Distributed tracing. Without it, the button doesn't appear, even when the spans exist.
 
 ## Query both products together
 

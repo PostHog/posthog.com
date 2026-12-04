@@ -7568,9 +7568,9 @@ export const docsMenu = {
                     color: 'red',
                 },
                 {
-                    name: 'Distributed Tracing',
-                    // The anchor keeps the page in the Distributed tracing sidebar
-                    url: '/docs/distributed-tracing/link-ai-observability#why-correlate-spans-and-llm-events',
+                    name: 'Distributed tracing',
+                    // #top opens the page at the top. Any hash keeps the page in the Distributed tracing sidebar (see activeMenu.test.ts)
+                    url: '/docs/distributed-tracing/link-ai-observability#top',
                     icon: 'IconListTree',
                     color: 'purple',
                 },

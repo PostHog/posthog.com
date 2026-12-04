@@ -112,6 +112,11 @@ describe('the real docs nav', () => {
         assert.equal(sectionFor('/docs/self-driving/pricing'), 'Self-driving')
     })
 
+    // The AI Observability menu links to this page too. Its entry adds a hash, so it doesn't take the page over.
+    test('the AI Observability link page uses the Distributed tracing sidebar', () => {
+        assert.equal(sectionFor('/docs/distributed-tracing/link-ai-observability'), 'Distributed tracing')
+    })
+
     test('every docs URL resolves to a section that lists it', () => {
         const urls = collectURLs(docsSections)
         assert.ok(urls.size > 500, `expected the docs nav to hold hundreds of URLs, got ${urls.size}`)
