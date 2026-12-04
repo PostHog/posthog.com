@@ -45,6 +45,7 @@ import { DocsPageSurvey } from 'components/DocsPageSurvey'
 import AskAIInput from 'components/AskAIInput'
 import MarkdownActions from 'components/MarkdownActions'
 import ReportDocsIssue from 'components/ReportDocsIssue'
+import { RenderInClient } from 'components/RenderInClient'
 const CustomerMetadata = React.lazy(() => import('./CustomerMetadata'))
 import { getVideoClasses } from '../../constants'
 import AboutPostHog from 'components/AboutPostHog'
@@ -1486,6 +1487,10 @@ function ReaderViewContent({
     const { hash, pathname } = useLocation()
     const contentRef = useRef<HTMLDivElement>(null)
     const articleColumnRef = useRef<HTMLDivElement>(null)
+    const posthog = usePostHog()
+    const pagePath = appWindow?.path ?? pathname
+    const isFeedbackExperimentPage = showSurvey && !hideMarkdownActions && pagePath.startsWith('/docs/')
+    const isFeedbackButtonArm = () => posthog?.getFeatureFlag('docs-feedback-placement') === 'test'
 
     // Check if this is a customer page and get customer key
     const isCustomerPage = appWindow?.path?.startsWith('/customers/')
@@ -1833,8 +1838,18 @@ function ReaderViewContent({
                                         <div
                                             className={`not-prose mb-2 flex items-center justify-end gap-px transition-all empty:hidden ${contentWidthClass}`}
                                         >
-                                            <ReportDocsIssue path={appWindow?.path ?? pathname} />
-                                            <MarkdownActions pageUrl={appWindow?.path ?? pathname} />
+                                            {isFeedbackExperimentPage && (
+                                                <RenderInClient
+                                                    render={() =>
+                                                        isFeedbackButtonArm() ? (
+                                                            <ReportDocsIssue path={pagePath} />
+                                                        ) : (
+                                                            <></>
+                                                        )
+                                                    }
+                                                />
+                                            )}
+                                            <MarkdownActions pageUrl={pagePath} />
                                         </div>
                                     )}
                                     {title && !hideTitle && (

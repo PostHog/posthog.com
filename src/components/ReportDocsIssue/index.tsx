@@ -27,7 +27,11 @@ export default function ReportDocsIssue({ path }: ReportDocsIssueProps): JSX.Ele
 
     const sendReport = (event: React.FormEvent) => {
         event.preventDefault()
-        posthog?.capture('docs_page_feedback', { wasHelpful: rating === 'helpful', feedback: comment })
+        posthog?.capture('docs_page_feedback', {
+            wasHelpful: rating === 'helpful',
+            feedback: comment,
+            source: 'top_button',
+        })
         setComment('')
         setReportState('sent')
     }
@@ -42,7 +46,7 @@ export default function ReportDocsIssue({ path }: ReportDocsIssueProps): JSX.Ele
         const chosenRating = values[0] as Rating
         setRating(chosenRating)
         setReportState('writing')
-        posthog?.capture('docs_page_review', { wasHelpful: chosenRating === 'helpful' })
+        posthog?.capture('docs_page_review', { wasHelpful: chosenRating === 'helpful', source: 'top_button' })
     }
 
     const isCouldBeBetter = rating === 'could-be-better'
