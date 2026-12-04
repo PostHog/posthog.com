@@ -51,7 +51,7 @@ It's okay for us to have some loss leaders, but only if they bring in a lot more
 
 When picking the pricing for a new product, we should ensure we pick a pricing that allows the product to pay for itself in the mid term.
 
-Outside of the loss leaders above, we accept that we might not fully understand our cost base and make money on every product on day one. We welcome this pressure to do things more efficiently and get the costs down over time.
+Outside of the loss leaders above, we accept that we might not fully understand our cost base and make money on every product on day one. We welcome this pressure to do things more efficiently and get the costs down over time. That being said, we should not offer products who have no path to healthy margins - for instance, subsidizing AI tokens for 1/10th the cost when we don't control the cost of those tokens is not a viable path.
 
 A good pricing structure allows us to bring costs down over time with pricing staying fixed, thus increasing our margins.
 
