@@ -3186,8 +3186,12 @@ export const docsMenu = {
                             url: '/docs/libraries/nestjs',
                         },
                         {
-                            name: 'Laravel',
-                            url: '/docs/libraries/laravel',
+                            name: 'Laravel (PHP)',
+                            url: '/docs/libraries/laravel-php',
+                        },
+                        {
+                            name: 'Laravel (Rust)',
+                            url: '/docs/libraries/laravel-rs',
                         },
                         {
                             name: 'Next.js',

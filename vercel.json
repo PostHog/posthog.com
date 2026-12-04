@@ -1384,6 +1384,11 @@
             "statusCode": 301
         },
         {
+            "source": "/docs/libraries/laravel:ext(\\.md)?",
+            "destination": "/docs/libraries/laravel-php:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/docs/libraries/nuxt:ext(\\.md)?",
             "destination": "/docs/libraries/nuxt-js:ext?",
             "statusCode": 301
