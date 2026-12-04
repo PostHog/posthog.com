@@ -171,6 +171,6 @@ Other problems with a file, such as a hash that isn't 64 lowercase hex character
 
 Marketing emails, including broadcasts, can't carry attachments. Files on bulk sends make spam filtering and bounces more likely, and you can't fix or track a file after it's sent.
 
-Instead, show personal content in the email with [Liquid](/docs/workflows/email/liquid#show-personal-stats), and link to files. Put a file behind the person's login in your app, or use a signed link from your own storage that expires, with [link tracking and UTM tags turned off](/docs/workflows/email/link-tracking#leave-one-link-alone) for it.
+Instead, show personal content in the email with [Liquid](/docs/workflows/email/liquid#show-personal-stats), and link to files. Put a file behind the person's login in your app, or use a signed link from your own storage that expires. Add `data-ph-no-track` and `data-ph-no-utm` to a signed link, so [link tracking](/docs/workflows/email/link-tracking#leave-one-link-alone) doesn't save its address and [UTM tags](/docs/workflows/email/link-tracking#utm-tags) don't break its signature.
 
 Emails that you send from code are always transactional, so they skip marketing [opt-outs](/docs/workflows/email/opt-outs). Use them for receipts, invoices, tickets, and invites, not for marketing content.
