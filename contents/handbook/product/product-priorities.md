@@ -68,7 +68,7 @@ The tricky ones are the web UI, and therefore the mobile UI, as well as the mark
 
 ## Navigation principles
 
-How things should be grouped is something that needs dedicated user research to see what lands best, and is owned by <SmallTeam slug="platform-ux" />. In absence of that, some principles that should work as a guiding light:
+How things should be grouped and how people get around the app are things that needs dedicated user research to see what lands best, and are owned by <SmallTeam slug="platform-ux" />. As that is likely to change over time, here are some principles that should work as a guiding light:
 
 - **Navigation should be consistent.** Buttons should not move, things should not be pushed to the top to get more clicks.
 - **Navigation should reflect the entry-point for jobs that users are trying to do.**
