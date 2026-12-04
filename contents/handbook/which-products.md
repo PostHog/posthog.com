@@ -36,8 +36,7 @@ If we build a new product, it should meet all of these criteria:
 
 We build lots of cool things at hackathons and when inspiration strikes. Not all of those should become paid-for products, but it's nice to let them see the light of day, especially if it can make a customer happy. 
 
-We encourage you to build things that can be turned into open-source software and offered in that way. This is a great option for dev tools, tangential projects, and cool little things you just want to hack away at. 
-
+We won't discourage from building things that can be turned into freely available open-source software and offered in that way. This is a great option for dev tools, tangential projects, and cool little things you just want to hack away at.
 
 ## How new products get built
 
