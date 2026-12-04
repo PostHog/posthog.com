@@ -1,6 +1,6 @@
 ---
 title: The best error tracking tools for developers, compared
-date: 2026-03-30
+date: 2026-12-04
 rootPage: /compare
 sidebar: Compare
 showTitle: true
@@ -8,7 +8,7 @@ hideAnchor: true
 author:
     - natalia-amorim
 featuredImage: >-
-    https://res.cloudinary.com/dmukukwp6/image/upload/posthog.com/contents/images/blog/hog_ql.png
+    https://res.cloudinary.com/dmukukwp6/image/upload/best_error_tracking_tools_for_developers_5c47befe2e.png
 featuredImageType: full
 category: General
 tags:
@@ -28,7 +28,8 @@ A good error tracking tool will give you context, not just stack traces: it'll s
 
 This guide compares the most popular error tracking tools for developers right now, what features they do and don't offer, and who they're built for, so you can decide which one is right for your needs.
 
-## What features do you need in your error tracking tool?
+<details>
+<summary>What features do you need in your error tracking tool?</summary>
 
 At a minimum, most good error tracking tools will offer things like:
 
@@ -45,6 +46,24 @@ The absolute best error tools tend to go a bit further by including things like:
 - **Integration with product analytics:** Useful so you can correlate the impact of errors on product usage, conversion, and revenue.
 
 - **Very broad SDK and framework support:** Support for the likes of Next.js, Python, and React are typical among all the tools in this list, but some tools go deeper by offering SDKs for less popular frameworks, and even video game engines like Unreal Engine and Unity.
+
+</details>
+
+<details>
+<summary>What are the best error tracking tools? The short version</summary>
+
+| Tool | License | Best for | Free plan |
+|---|---|---|---|
+| **PostHog** | MIT (open core) | Errors tied to session replays, feature flags, and product data | 100k exceptions a month, unlimited users |
+| **Sentry** | FSL (source-available) | Deep error and performance monitoring | 5k errors a month, 1 user |
+| **Rollbar** | Proprietary | Tying new errors to the deploy that caused them | 5k occurrences a month, unlimited users |
+| **BugSnag** | Proprietary | Mobile app stability | 7.5k events a month, 1 user |
+| **GlitchTip** | MIT | Simple, self-hosted, Sentry-compatible tracking | 1k events a month (hosted) |
+| **SigNoz** | MIT (open core) | OpenTelemetry-based observability | None (30-day trial) |
+
+**PostHog** is the pick if you want each error to arrive with the user's session replay, feature flags, and product data attached. **Sentry** goes deepest on errors and performance, with tracing, logs, and profiling. **Rollbar** is built around deploys, and **BugSnag** around mobile stability. **GlitchTip** and **SigNoz** are the ones to self-host: GlitchTip for simplicity, SigNoz for a full OpenTelemetry stack.
+
+</details>
 
 Here's how some of the most popular error tracking tools compare at a glance:
 
@@ -67,174 +86,211 @@ Here's how some of the most popular error tracking tools compare at a glance:
 
 ## What's the best error tracking tool for developers?
 
-### 1. PostHog
 
-PostHog is an all-in-one developer platform that goes beyond error tracking and stack traces by combining [error tracking](/error-tracking), [session replay](/session-replay), [analytics](/product-analytics), and [feature flags](/feature-flags) into one platform. 
+## 1. PostHog
+
+- **Who it's for:** Developers, AI product builders, and startups or scaleups who want error tracking to be part of understanding their product rather than a separate tool.
+- **Who it isn't for:** SRE teams who need deep APM, profiling, and infrastructure monitoring; Sentry, Datadog, or SigNoz will serve them better.
+- **License:** [MIT](https://github.com/PostHog/posthog)
+
+![PostHog](https://res.cloudinary.com/dmukukwp6/image/upload/pasted_image_2026_10_26_T19_54_47_000_Z_413e741aba.png)
+
+PostHog is your product's context layer. It goes beyond error tracking and stack traces by combining [error tracking](/error-tracking), [session replay](/session-replay), [analytics](/product-analytics), [feature flags](/feature-flags), and [logs](/logs) in one platform, all tied to the same users.
 
 Each exception can be linked to the related session replay, user, and feature flag version. You can also view the user's actions, console output, and API calls leading up to the issue, then ship a fix behind a feature flag, test it, and measure the impact in analytics without ever having to switch between tools.
 
-PostHog also [supports autocapture of unhandled exceptions](/docs/error-tracking/capture), [filter by error type](/docs/error-tracking/monitoring), and [set event-based alerts](/docs/error-tracking/alerts) that trigger when specific issues occur, and offers built in [LLM observability](/ai-observability) for teams that need to observe and optimize AI products as well.
+PostHog [autocaptures unhandled exceptions](/docs/error-tracking/capture), lets you [filter by error type](/docs/error-tracking/monitoring) and [set alerts](/docs/error-tracking/alerts) that trigger when specific issues occur, and offers built-in [AI observability](/ai-observability) for teams that need to observe and optimize AI products as well.
 
-**Strengths:**
+### What does PostHog include?
 
--   Replay-linked debugging
--   Full user and session context
--   Transparent usage-based pricing with configurable caps
--   Unified suite: analytics, feature flags, surveys, experiments, LLM observability and more
+- **Capture:** Autocapture of unhandled exceptions across web, backend, and mobile SDKs, with [source maps](/docs/error-tracking/upload-source-maps) and [release tracking](/docs/error-tracking/releases).
+- **Triage:** Issue [grouping](/docs/error-tracking/grouping-issues) and [assignment](/docs/error-tracking/assigning-issues), [alerts](/docs/error-tracking/alerts) to Slack, Discord, Teams, or a webhook, and [spike detection](/docs/error-tracking/spikes).
+- **Context:** Every issue comes with the affected user's [session replay](/docs/session-replay), events, and properties, and SDKs can capture [local variable values](/docs/error-tracking/code-variables) at the time of the error.
+- **Integrations:** [GitHub, GitLab, Linear, and Jira](/docs/error-tracking/integrations) for source code context and issue tracking.
+- **Agent access:** The [MCP server](/docs/error-tracking/surfaces/mcp) lets an agent pull up issues and stack traces, propose fixes, and update issue status from your editor.
+- **SDKs:** JavaScript, React, Next.js, Node.js, Python, Ruby, Go, PHP, .NET, Elixir, Rust, iOS, Android, React Native, Flutter, Unity, and [other languages and frameworks](/docs/error-tracking/installation).
 
-**Community:**
+### How much does PostHog cost?
 
-- PostHog is fully open source under the MIT license and actively maintained at https://github.com/PostHog/posthog. 
+PostHog's free tier includes 100,000 exceptions every month, with unlimited users. After that, [pricing is usage-based](/docs/error-tracking/pricing), and the price per exception depends on your volume. You can set billing limits to avoid surprise bills, and no credit card is required to get started.
 
-- The [repository](https://github.com/PostHog/posthog) has 40k+ stars, 360+ contributors, and sees daily commits from both the core team and community.
+> #### Bottom line
+>
+> PostHog is the best choice for teams that want an integrated view of errors, user behavior, and product analytics in one place. It's also a great choice for any team that's building AI apps, since you get error tracking and an [AI observability tool](/compare/best-open-source-llm-observability-tools) inside one platform as well.
 
-- [Most development happens in public](/changelog), including product discussions and roadmap planning.
+<WizardCTA
+    command="error-tracking"
+    title="Set up error tracking with one command"
+    subtitle="The wizard sets up exception capture, with source map upload and releases."
+    learnMoreTo="/docs/error-tracking/installation"
+/>
 
-<CalloutBox icon="IconStarFilled" title="PostHog is best for" type="fyi">
+## 2. Sentry
 
-Teams that want an integrated view of errors, user behavior, and product analytics in one place. It's also a great choice for any team that's building AI apps, since you get error tracking and an [LLM observability tool](/compare/best-open-source-llm-observability-tools) inside one platform as well.
+- **Who it's for:** Established teams running large-scale web, mobile, or game applications that need deep error and performance monitoring.
+- **Who it isn't for:** Teams that want more than one user on the free plan, or a tool that also serves feature flags.
+- **License:** [FSL-1.1-Apache-2.0](https://github.com/getsentry/sentry) (source-available; each release becomes Apache 2.0 after two years)
 
-</CalloutBox>
-
-<WizardCTA />
-
-### 2. Sentry
+![Sentry](https://res.cloudinary.com/dmukukwp6/image/upload/pasted_image_2026_10_30_T19_43_33_556_Z_9ed4bc3f07.png)
 
 Sentry is a mature, battle-tested error and performance monitoring tool used across industries. It's stable, deeply integrated, and built for teams who value visibility over novelty.
 
-[Sentry](/compare/posthog-vs-sentry) has earned its reputation by being the tool developers turn to when uptime and reliability are non-negotiable. It provides rich grouping, detailed stack traces, breadcrumbs, release tracking, and performance monitoring across frontend, backend, and mobile SDKs. 
+[Sentry](/compare/posthog-vs-sentry) has earned its reputation by being the tool developers turn to when uptime and reliability are non-negotiable. It provides rich grouping, detailed stack traces, breadcrumbs, release tracking, and performance monitoring across frontend, backend, and mobile SDKs.
 
-It's highly scalable, with strong alerting and triage workflows.
+It has also grown well beyond errors: tracing, logs, session replay, and uptime and cron monitoring are included on every plan, including the free one.
 
-**Strengths**
+### What does Sentry include?
 
--   Wide SDK coverage and proven reliability
--   Performance tracing to identify slow transactions
--   Self-host option available
--   Mature ecosystem and integrations
+- **Error monitoring:** Grouping, stack traces, breadcrumbs, release tracking, and suspect commits.
+- **Beyond errors:** Tracing, logs, session replay, application metrics, and uptime and cron monitors on every plan. Profiling needs a paid plan.
+- **SDKs:** Official SDKs across web, backend, and mobile, plus Unity, Unreal Engine, and Godot, and crash reporting for PlayStation, Xbox, and Nintendo Switch.
+- **AI debugging:** Seer, its AI debugging agent, finds root causes, generates fixes, and opens pull requests. It's a paid add-on for Team plans and above.
+- **Agent access:** An official MCP server, available on the free plan.
+- **Self-hosting:** Free, but it comes with no dedicated support and doesn't include Seer.
 
-**Community**  
+### How much does Sentry cost?
 
-- Sentry is licensed under the Functional Source License (FSL), which they describe as eventually open source (it restricts certain commercial and competitive uses until it later converts to a permissive open-source license)
+Sentry's free Developer plan covers one user, with 5k errors, 50 session replays, 5 million tracing spans, and 5 GB of logs a month. The Team plan costs $29 per month ($26 billed annually) and Business costs $89 per month ($80 billed annually), each with 50k errors included. Extra volume is bought as reserved volume or through a pay-as-you-go budget. Enterprise pricing is custom.
 
-- It's one of the [most-starred monitoring tools](https://github.com/getsentry/sentry), with ~45k stars and 800+ contributors on GitHub.  
+> #### Bottom line
+>
+> Sentry is the proven choice for teams that need deep error and performance monitoring across many platforms, including game engines. Its free plan is limited to one user, and its AI debugging agent costs extra.
 
-- The team is highly active with weekly releases and there's a large selection of community supported SDKs as well.
+## 3. Rollbar
 
-<CalloutBox icon="IconStarFilled" title="Sentry is best for" type="fyi">
+- **Who it's for:** Fast-moving engineering teams that ship code multiple times a day and need to pinpoint which deploy introduced a new error.
+- **Who it isn't for:** Teams that need performance monitoring, log management, or a self-hosted option.
+- **License:** Proprietary, with [MIT-licensed SDKs](https://github.com/rollbar)
 
-Established teams running large-scale web or mobile applications needing reliability and deep insight, or game developers working with the Unreal and Unity engines.
-
-</CalloutBox>
-
-### 3. Rollbar
+![Rollbar](https://res.cloudinary.com/dmukukwp6/image/upload/rollbar_c04782ffbc.png)
 
 [Rollbar](/compare/best-rollbar-alternatives) connects errors directly to deploys, releases, and regressions. It's built for teams who deploy constantly and need to know the moment something breaks in production.
 
-Their superpower is speed. Rollbar specializes in tracking when new releases cause errors, and integrates with GitHub, GitLab, Jira, and Slack, automatically associating new exceptions with recent deployments.
+Their superpower is speed. Rollbar specializes in tracking when new releases cause errors, and integrates with GitHub, GitLab, Bitbucket, Jira, and Slack. Once your CI/CD pipeline reports deploys to Rollbar, it flags the suspect deploy behind each new or reactivated error.
+
+In 2025 it added session replay, and in 2026 it launched Resolve, an agent that writes a fix, runs the tests, and opens a PR.
 
 If you value velocity and automation over depth, this is a tool that can help you ship multiple times a day without fear.
 
-**Strengths**
+### What does Rollbar include?
 
--   Release tracking and rollback detection
--   Strong CI/CD and issue tracker integrations
--   Automations for regression alerts and triage
+- **Deploy and version tracking:** See which errors were introduced, reactivated, or resolved in each version, with the suspect deploy flagged.
+- **Alerts and automation:** Notification rules for new and reactivated errors, plus Agent Automation rules that trigger AI root cause analysis or a fix.
+- **Session replay:** Included on every plan, with 1,000 replays free each month.
+- **AI fixes:** Resolve investigates an error and opens a tested fix pull request on GitHub. It runs on AI credits, which paid plans include.
+- **Agent access:** An official, MIT-licensed MCP server.
 
-**Community**  
+### How much does Rollbar cost?
 
-- Rollbar maintains several open SDK repositories across languages, including [rollbar.js](https://github.com/rollbar/rollbar.js), [rollbar-python](https://github.com/rollbar/pyrollbar), and [rollbar-java](https://github.com/rollbar/rollbar-java). 
+Rollbar's free plan includes 5,000 occurrences and 1,000 session replays a month, with unlimited users and 30-day retention. The Essentials plan starts at $9 per month and Advanced at $13 per month, both for 10,000 occurrences, and they scale with volume from there. Enterprise pricing is custom.
 
-- Each repo has hundreds of stars and regular maintenance, though the core product itself is proprietary.
+> #### Bottom line
+>
+> Rollbar is a focused choice for teams that deploy constantly and want every new error tied to the deploy that caused it, with AI fixes on top. It doesn't cover tracing or logs.
 
-<CalloutBox icon="IconStarFilled" title="Rollbar is best for" type="fyi">
+## 4. BugSnag
 
-Fast-moving engineering teams that ship code multiple times a day and need to pinpoint exactly which commit, branch, or release introduced a new exception.
+- **Who it's for:** Mobile and web app teams that prioritize fixes by how much they affect app stability.
+- **Who it isn't for:** Teams that want session replay, or more than one user on the free plan.
+- **License:** Proprietary, with [MIT-licensed SDKs](https://github.com/bugsnag)
 
-</CalloutBox>
+BugSnag is a mobile and web app monitoring tool focused on app stability metrics. It's owned by SmartBear, which announced a rename to Insight Hub in 2024 but markets it as BugSnag again today.
 
-### 4. Bugsnag
+It was built around the insight that not every error is made equal; it measures the share of sessions and users that are error-free, calculates stability scores, and surfaces the most impactful issues first so teams can prioritize issues that have the greatest impact on real-world experience.
 
-Bugsnag is a leading tool for mobile and frontend error monitoring focused on app stability metrics.
+Their clean dashboards and SDK coverage across iOS, Android, React Native, Flutter, Unity, Unreal Engine, and web make it a go-to for app developers.
 
-It was built around the insight that not every error is made equal; it measures crash-free sessions, calculates stability scores, and surfaces the most impactful issues first so teams can prioritize issues that have the greatest impact on real-world experience. 
+### What does BugSnag include?
 
-Their clean dashboards and SDK coverage across iOS, Unity, React Native, Android, and web make it a go-to for app developers.
+- **Stability scores:** Session and user stability measured against target and critical thresholds. BugSnag's docs say stability features need the Preferred or Enterprise plan.
+- **Platforms:** Support for over 50 platforms, including Flutter, Unreal Engine, Kotlin Multiplatform, and Nintendo Switch.
+- **Performance monitoring:** Real user monitoring and OpenTelemetry-based distributed tracing, with spans included from the free plan.
+- **Build integrations:** Fastlane, a Gradle plugin, Bitbucket Pipelines, a CLI, and a Build API for reporting builds, source maps, and deploys.
+- **Agent access:** SmartBear's official MCP server has a BugSnag endpoint, with a "Fix with MCP" action.
+- **Deployment:** SaaS or on-premise.
 
-**Strengths**
+### How much does BugSnag cost?
 
--   Excellent mobile SDKs and coverage
--   Stability and health metrics help prioritize fixes
--   Integrates with common mobile CI/CD pipelines
+BugSnag's free plan covers one user, with 7,500 events and 1 million spans a month and 7-day retention. The paid Select and Preferred plans start at 50,000 and 100,000 events a month, with unlimited users, and are priced by event and span volume. Enterprise pricing is custom.
 
-**Community**  
+> #### Bottom line
+>
+> BugSnag is a good fit for mobile and web app teams that want to prioritize by stability rather than raw error counts. It has no session replay, and its free plan is limited to one user.
 
-- Bugsnag's core platform is closed source, but it maintains open SDKs for most major platforms ([JavaScript](https://github.com/bugsnag/bugsnag-js), [Android](https://github.com/bugsnag/bugsnag-android), [Unity](https://github.com/bugsnag/bugsnag-unity), and others). 
+## 5. GlitchTip
 
-- Each repo has hundreds to a few thousand stars, and updates are frequent.
+- **Who it's for:** Small teams or privacy-sensitive organizations that want simple, self-hosted error tracking that works with Sentry's SDKs.
+- **Who it isn't for:** Teams that want session replay or built-in AI debugging. GlitchTip has neither.
+- **License:** [MIT](https://gitlab.com/glitchtip/glitchtip-backend)
 
-<CalloutBox icon="IconStarFilled" title="Bugsnag is best for" type="fyi">
+GlitchTip is an open-source, Sentry-compatible error tracking platform. It's a lightweight, predictable error tracker that's yours to run however you want.
 
-Mobile and frontend teams focused on improving user stability and retention by combining error data with usage metrics.
-
-</CalloutBox>
-
-### 5. GlitchTip
-
-GlitchTip is an open-source, privacy-friendly alternative to Sentry. It's a lightweight, predictable error tracker that's yours to run however you want.
-
-Its Sentry API compatibility means you can often switch without changing SDKs. GlitchTip's simplicity is also its strength: no over-engineered dashboards, no surprise upgrades, no opaque billing – just a clean UI, grouped errors, and self-hosted reliability for small teams. 
+It's compatible with Sentry's client SDKs, so you can often switch by changing the DSN. GlitchTip's simplicity is also its strength: no over-engineered dashboards, no surprise upgrades – just a clean UI, grouped errors, and self-hosted reliability for small teams.
 
 It's a compelling choice for smaller engineering teams or privacy-sensitive organizations.
 
-**Strengths**
+### What does GlitchTip include?
 
--   Easy deployment with Docker
--   Free and privacy-friendly
--   Maintains Sentry protocol compatibility
+- **Sentry SDK compatibility:** Keep Sentry's SDKs and point them at GlitchTip. Session tracking isn't supported.
+- **More than errors:** Performance monitoring, uptime monitoring, and logs.
+- **Source maps and alerts:** Source map uploads through its CLI, which is in beta, and alerts by email, webhook, or Slack.
+- **Agent access:** A built-in MCP server, on hosted and self-hosted. There are no built-in AI features, by design.
+- **Deployment:** Docker Compose or Helm, with a minimum of 256 MB of RAM for its smallest setup.
 
-**Community**  
+### How much does GlitchTip cost?
 
-- [GlitchTip](https://mastodon.online/@glitchtip) is fully open source under the MIT license, with active contributions from the developer community. 
+Self-hosting GlitchTip is free under the MIT license, though it asks self-hosting users for a suggested donation. Hosted plans start with a free tier of 1,000 events a month, then cost $15 per month for 100k events, $50 for 500k, and $250 for 3 million.
 
-- It's a lightweight alternative to Sentry with regular maintenance and transparent development.
+> #### Bottom line
+>
+> GlitchTip is the simplest way to self-host error tracking, especially if you already use Sentry's SDKs. It trades feature depth for simplicity: there's no session replay and no AI debugging.
 
-<CalloutBox icon="IconStarFilled" title="GlitchTip is best for" type="fyi">
+## 6. SigNoz
 
-Small teams or organizations that value control and simplicity over feature depth.
+- **Who it's for:** Backend or infrastructure teams who prefer open frameworks and want self-hosted observability built on OpenTelemetry.
+- **Who it isn't for:** Teams that want session replay, or a free hosted plan.
+- **License:** [MIT](https://github.com/SigNoz/signoz) (open core, with enterprise features under a separate license)
 
-</CalloutBox>
-
-### 6. SigNoz
+![SigNoz](https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/signoz_76f4af91fa.webp)
 
 SigNoz is an open-source observability platform built on OpenTelemetry.
 
-It collects metrics, traces, and errors into one open-source platform designed to replace proprietary APM tools like [Datadog](/compare/best-datadog-alternatives) or New Relic. It's self-hostable, cost-effective, and ideal for teams standardizing on open telemetry stacks.
+It brings logs, metrics, traces, and exceptions into one platform designed to replace proprietary APM tools like [Datadog](/compare/best-datadog-alternatives) or New Relic. It's self-hostable, cost-effective, and ideal for teams standardizing on OpenTelemetry.
 
-**Strengths**
+Its error tracking is an Exceptions view built from the trace data your services already send, rather than a standalone error tracker.
 
--   Unified tracing, metrics, and error monitoring
--   OpenTelemetry-native and vendor-neutral
--   No licensing lock-in
+### What does SigNoz include?
 
-**Community**  
+- **Exceptions:** Groups exceptions by service, type, and message, links each one to its trace, and supports alerts on exception data.
+- **Unified observability:** Logs, metrics, and traces in the same tool.
+- **OpenTelemetry-native:** You instrument with OpenTelemetry instead of a proprietary agent, including for frontend and mobile apps.
+- **AI and agents:** Noz, an AI teammate with natural-language querying, on SigNoz Cloud, and an MCP server you can use hosted or run yourself.
+- **Self-hosting:** The Community Edition is free. SAML SSO, fine-grained RBAC, and anomaly detection need a paid edition.
 
-- [SigNoz](https://github.com/SigNoz/signoz) is open source under the Apache 2.0 license, with 32k+ stars and a rapidly growing contributor base. 
+### How much does SigNoz cost?
 
-- It's one of the most active OpenTelemetry-native observability projects and ships frequent updates.
+SigNoz's self-hosted Community Edition is free. SigNoz Cloud's Teams plan costs $49 per month, which includes $49 of usage, then $0.30 per GB of logs and traces and $0.10 per million metric samples. There's a 30-day free trial but no free cloud plan, and Enterprise starts at $4,000 per month.
 
-<CalloutBox icon="IconStarFilled" title="SigNoz is best for" type="fyi">
+> #### Bottom line
+>
+> SigNoz is the pick if you want errors as part of an open-source, OpenTelemetry-based observability stack you can self-host. If you mainly want error tracking with user context, a dedicated tool will take less setup.
 
-Backend or infrastructure teams who prefer open frameworks and self-hosted observability.
+## Other error tracking tools worth knowing
 
-</CalloutBox>
+Five more options, if none of the six fit:
+
+- **Honeybadger**: Error tracking, uptime monitoring, logging, and lightweight APM in one tool. Its free plan covers 5,000 errors a month for one user, and the Team plan starts at $26 a month.
+- **AppSignal**: Error tracking and performance monitoring with logging and uptime monitoring. It has a free plan with 30,000 requests a month.
+- **Datadog Error Tracking**: Makes most sense if you already use [Datadog](/compare/best-datadog-alternatives). It costs $25 a month, billed annually, for the first 50,000 errors.
+- **Firebase Crashlytics**: Google's crash reporter for mobile apps, at no cost. A web version entered public preview in November 2026.
+- **Bugsink**: A self-hosted, errors-only tracker that works with Sentry's SDKs. Its license is source-available rather than open source.
 
 ## Which error tracking tool should you choose?
 
-* Want an all-in-one platform that connects errors to user sessions, analytics, feature flags, experiments, and more? Go with **[PostHog](/error-tracking)**.  
-* Need deep stack traces, transaction tracing, and mature triage workflows? **Sentry** is the proven choice.  
-* Shipping constantly and need instant visibility into which release broke what? Choose **Rollbar**.  
-* Focused on mobile or frontend stability metrics like crash-free sessions? **Bugsnag** is a good fit.  
+* Want errors connected to session replays, analytics, feature flags, and logs, and fixable by your agents through the MCP? Go with **[PostHog](/error-tracking)**.  
+* Need deep stack traces, tracing, profiling, and mature triage workflows? **Sentry** is the proven choice.  
+* Shipping constantly and need instant visibility into which deploy broke what? Choose **Rollbar**.  
+* Focused on mobile or web app stability scores? **BugSnag** is a good fit.  
 * Want a simple, self-hosted option compatible with Sentry clients? Try **GlitchTip**.  
 * Prefer an open-source observability stack built on OpenTelemetry? **SigNoz** is probably the answer.
 
@@ -245,14 +301,28 @@ Here's the (short) sales pitch.
 We're biased, obviously, but PostHog is the best choice for error tracking if:
 
 - You want errors connected to session replays, feature flags, and analytics so you can see not just what broke, but who was affected and what they were doing
+- You want your coding agent to triage and fix errors through [the MCP](/mcp)
 - You value open source and transparent pricing
 - You want to try before you buy with 100k exceptions free every month
 
-It's completely free to get started – no credit card required. Our [setup wizard](/wizard) handles configuration in minutes, or you can check out our [docs](/docs) to do it yourself.
+It's completely free to get started – no credit card required. Our [setup wizard](/docs/ai-engineering/ai-wizard) handles configuration in minutes, or you can check out our [docs](/docs/error-tracking/start-here) to do it yourself.
 
-<WizardCTA />
+<WizardCTA
+    title="Start tracking errors with one command"
+    subtitle="The wizard installs PostHog in your app, so you're ready to capture your first exceptions."
+    learnMoreTo="/docs/error-tracking/start-here"
+/>
 
-## FAQ
+## Frequently asked questions
+
+<details>
+<summary>What does it mean for PostHog to be your product's context layer?</summary>
+
+It means your errors sit next to everything else you know about the user. [Error tracking](/error-tracking), [session replay](/session-replay), [product analytics](/product-analytics), [feature flags](/feature-flags), [experiments](/experiments), and [logs](/logs) all write to the same place and share one model of users and sessions. For any error, you can see who hit it, watch their session, and check which flag or release introduced it.
+
+The [data warehouse](/warehouse) and [data pipelines](/data-pipelines) extend it to the business data that lives elsewhere, like Stripe, HubSpot, and Postgres. So you can see how much revenue an error puts at risk, and an agent working from [Slack](/slack), the [CLI](/docs/cli), or your editor via [the MCP](/mcp) can investigate it without stitching tools together.
+
+</details>
 
 <details>
 <summary>PostHog says it makes your product "self-driving" – what does that mean?</summary>
@@ -277,35 +347,35 @@ If you want full context, including stack traces, user sessions, and console log
 <details>
   <summary>What's the difference between PostHog and Sentry?</summary>
 
-**Sentry** focuses primarily on deep error monitoring and performance tracing. **PostHog** has error tracking, [logs](/logs), and [distributed tracing](/tracing) too, and adds the broader context of product analytics, session replays, feature flags, and more.
+**Sentry** focuses primarily on deep error monitoring and performance tracing. **PostHog** has error tracking, [logs](/logs), and [distributed tracing](/tracing) too, and adds the broader context of product analytics, session replays, feature flags, and more. See our [PostHog vs Sentry comparison](/compare/posthog-vs-sentry) for the details.
 
 </details>
 
 <details>
   <summary>Are there open-source error tracking tools?</summary>
 
-Yes. **PostHog** (MIT) and **GlitchTip** (MIT) offer open-source editions. **Sentry** is self-hostable with its main web app source-available under the Functional Source License (FSL), which converts to Apache-2.0 after two years. These options are ideal for teams who want full data ownership and flexibility in how they run their error tracking systems.
+Yes. **PostHog** (MIT, open core), **GlitchTip** (MIT), and **SigNoz** (MIT, open core) are open source. **Sentry** is self-hostable with its main web app source-available under the Functional Source License (FSL), which converts to Apache-2.0 after two years. These options are ideal for teams who want full data ownership and flexibility in how they run their error tracking systems.
 
 </details>
 
 <details>
   <summary>Which error tracking tool integrates best with CI/CD workflows?</summary>
 
-**Rollbar** integrates deeply with CI/CD pipelines and tools like GitHub, GitLab, Slack, and Jira. It automatically ties new errors to specific releases, helping teams detect regressions right after deployment.
+**Rollbar** integrates deeply with CI/CD pipelines and tools like GitHub, GitLab, Bitbucket, Slack, and Jira. Once your pipeline reports deploys, it ties new errors to the suspect deploy, helping teams detect regressions right after deployment.
 
 </details>
 
 <details>
   <summary>Which error tracking tool is best for mobile apps?</summary>
 
-**Bugsnag** is built for mobile error tracking and app stability. It supports iOS, Android, and other major mobile SDKs and provides useful metrics like crash-free sessions and stability scores to help teams prioritize fixes.
+**BugSnag** is built for mobile error tracking and app stability. It supports iOS, Android, React Native, Flutter, and Unity, and provides stability scores to help teams prioritize fixes. **Sentry** and **PostHog** also have mobile SDKs, and **Firebase Crashlytics** is free for mobile apps.
 
 </details>
 
 <details>
   <summary>Which is the cheapest error tracking tool?</summary>
 
-**PostHog** offers transparent, usage-based pricing with generous free tiers across all products. Most small teams can use PostHog entirely for free, and its billing caps prevent surprise overages. Open-source tools like GlitchTip are also cost-effective for teams comfortable managing their own hosting.
+**PostHog** offers transparent, usage-based pricing with generous free tiers across all products, including 100,000 exceptions a month. Most small teams can use PostHog entirely for free, and its billing limits prevent surprise overages. For comparison, the free plans from Sentry and Rollbar include 5,000 errors a month, and BugSnag's includes 7,500 events. Open-source tools like GlitchTip are also cost-effective for teams comfortable managing their own hosting.
 
 </details>
 
@@ -321,11 +391,51 @@ If your focus is on application-level errors and user experience rather than inf
 
 PostHog is more than an error tracker – it gives developers full context by combining [all the tools needed to build a successful product](/products) in one platform.  
 
-- **All-in-one toolkit:** [Product analytics](/product-analytics), [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [surveys](/surveys), [LLM observability](/ai-observability), and [error tracking](/error-tracking)  
+- **Your product's context layer:** [Product analytics](/product-analytics), [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [surveys](/surveys), [AI observability](/ai-observability), [logs](/logs), and [error tracking](/error-tracking), all tied to the same users  
 - **Developer-first:** Transparent APIs, SQL query builder, open source, and a public roadmap  
 - **Transparent pricing:** Generous free tiers and [usage-based billing](/pricing)  
 - **Trusted by teams:** Used by [Supabase, Lovable, ElevenLabs, ResearchGate](/customers), and more
 
 </details>
+
+<details>
+  <summary>Which error tracking tools include session replay?</summary>
+
+- **PostHog**: Yes. Every issue links to the affected user's session replay, with 5,000 web and 2,500 mobile recordings free every month.
+- **Sentry**: Yes, with 50 replays a month on the free plan.
+- **Rollbar**: Yes, with 1,000 replays a month free on every plan.
+- **BugSnag**, **GlitchTip**, and **SigNoz**: No.
+
+</details>
+
+<details>
+  <summary>Which error tracking tools support source maps?</summary>
+
+Most of them. **PostHog**, **Sentry**, **Rollbar**, and **BugSnag** all let you upload source maps, so minified JavaScript stack traces point back to your real code. **GlitchTip** supports them through its CLI, which is in beta. **SigNoz** doesn't document source map support for its Exceptions view.
+
+</details>
+
+<details>
+  <summary>Which error tracking tools have AI debugging or an MCP server?</summary>
+
+All six have an MCP server, so a coding agent like Claude Code or Cursor can work with your errors:
+
+- **PostHog**: The [MCP server](/docs/error-tracking/surfaces/mcp) lets an agent triage issues, read stack traces, propose fixes, and update issue status. [PostHog AI](/ai) is included as well.
+- **Sentry**: An official MCP server on every plan, plus Seer, a paid AI debugging agent that finds root causes and opens pull requests.
+- **Rollbar**: An official MCP server, plus Resolve, an AI agent that opens tested fix pull requests on GitHub.
+- **BugSnag**: SmartBear's MCP server has a BugSnag endpoint. There are no native AI features.
+- **GlitchTip**: A built-in MCP server, and no AI features, by design.
+- **SigNoz**: An MCP server, plus Noz, an AI teammate on SigNoz Cloud.
+
+</details>
+
+## Further reading
+
+- [In-depth: PostHog vs Sentry](/compare/posthog-vs-sentry)
+- [The best Sentry alternatives & competitors, compared](/compare/best-sentry-alternatives)
+- [The best Rollbar alternatives & competitors, compared](/compare/best-rollbar-alternatives)
+- [The best Datadog alternatives & competitors, compared](/compare/best-datadog-alternatives)
+- [The best log monitoring tools for developers, compared](/compare/best-log-monitoring-tools)
+- [The best APM tools for developers, compared](/compare/best-apm-tools-for-developers)
 
 <NewsletterForm />
