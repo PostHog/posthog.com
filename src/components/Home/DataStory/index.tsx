@@ -49,7 +49,7 @@ const STEPS = [
         title: 'Let PostHog drive',
         description: (
             <>
-                Enable <StepLink to="/self-driving">Self-Driving</StepLink> and when a report is ready, PostHog writes
+                Enable <StepLink to="/self-driving">Self-Driving</StepLink> and PostHog writes
                 the pull request for you. You review and merge. After the change ships, PostHog checks whether it
                 worked. Any new problem starts the loop again.
             </>
