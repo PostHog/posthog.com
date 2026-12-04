@@ -47,7 +47,7 @@ Ownership of making sure data types get collected:
 
 ## Everything else
 
-Everything else we do is secondary and falls into three categories: puts data to use, is "data-adjacent," or doesn't use data.
+Everything else we do falls into three categories: puts data to use, is "data-adjacent," or doesn't use data.
 
 **Puts data to use:** user-defined queries, product analytics queries like trends, funnels, and paths, SQL, dashboards, web analytics, replay vision, feature flags, experiments, customer analytics, scouts, reports, endpoints, marketing analytics, surveys, heatmaps, workflows, destinations, batch exports, notebooks, etc.
 
