@@ -1,4 +1,5 @@
 import useSWR from 'swr'
+import { useSyncExternalStore } from 'components/UI/utils'
 import type { DiscordSession, DiscordSessionsFeed } from '../../../api/discord-sessions'
 
 const FEED_URL = '/api/discord-sessions'
@@ -6,6 +7,8 @@ const FETCH_TIMEOUT_MS = 8000
 const DAY_MS = 24 * 60 * 60 * 1000
 const DAYS_IN_WEEK = 7
 const SESSION_LENGTH_MS = 60 * 60 * 1000
+const CLOCK_TICK_MS = 60 * 1000
+const FEED_REFRESH_MS = 5 * 60 * 1000
 
 const fetchFeed = async (url: string): Promise<DiscordSessionsFeed> => {
     const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
@@ -15,21 +18,50 @@ const fetchFeed = async (url: string): Promise<DiscordSessionsFeed> => {
 
 export const POSTHOG_DISCORD_INVITE_URL = 'https://discord.gg/QE2gACdXXa'
 
+let clockMs = Date.now()
+let clockTimer: ReturnType<typeof setInterval> | null = null
+const clockListeners = new Set<() => void>()
+
+function tickClock(): void {
+    clockMs = Date.now()
+    clockListeners.forEach((listener) => listener())
+}
+
+function subscribeToClock(listener: () => void): () => void {
+    clockListeners.add(listener)
+    clockMs = Date.now()
+    clockTimer ??= setInterval(tickClock, CLOCK_TICK_MS)
+    return () => {
+        clockListeners.delete(listener)
+        if (clockListeners.size > 0 || clockTimer === null) return
+        clearInterval(clockTimer)
+        clockTimer = null
+    }
+}
+
+const readClock = (): number => clockMs
+
 // The edge serves a cached feed for up to 75 minutes, so starts that ended since are dropped here.
 function dropEndedStarts(sessions: DiscordSession[], nowMs: number): DiscordSession[] {
-    return sessions.flatMap((session) => {
-        const startTimes = session.startTimes.filter((startsAt) => Date.parse(startsAt) + SESSION_LENGTH_MS > nowMs)
-        if (startTimes.length === 0) return []
-        return [{ ...session, startTimes, isLive: session.isLive && Date.parse(startTimes[0]) <= nowMs }]
-    })
+    return sessions
+        .flatMap((session) => {
+            const startTimes = session.startTimes.filter((startsAt) => Date.parse(startsAt) + SESSION_LENGTH_MS > nowMs)
+            if (startTimes.length === 0) return []
+            return [{ ...session, startTimes, isLive: session.isLive && Date.parse(startTimes[0]) <= nowMs }]
+        })
+        .sort((first, second) => Date.parse(first.startTimes[0]) - Date.parse(second.startTimes[0]))
 }
 
 export type DiscordSessionsStatus = 'loading' | 'loaded' | 'empty' | 'failed'
 
 /** Upcoming Discord sessions, one per event, soonest first, and whether the feed is still loading, empty, or failed. */
 export function useDiscordSessions(): { sessions: DiscordSession[]; status: DiscordSessionsStatus } {
-    const { data, error } = useSWR<DiscordSessionsFeed>(FEED_URL, fetchFeed, { revalidateOnFocus: false })
-    const sessions = dropEndedStarts(data?.sessions ?? [], Date.now())
+    const { data, error } = useSWR<DiscordSessionsFeed>(FEED_URL, fetchFeed, {
+        revalidateOnFocus: false,
+        refreshInterval: FEED_REFRESH_MS,
+    })
+    const nowMs = useSyncExternalStore(subscribeToClock, readClock, readClock)
+    const sessions = dropEndedStarts(data?.sessions ?? [], nowMs)
     if (sessions.length > 0) return { sessions, status: 'loaded' }
     if (data) return { sessions, status: 'empty' }
     if (error) return { sessions, status: 'failed' }
