@@ -89,12 +89,10 @@ callback_handler = PosthogCallbackHandler(
 
 ## Apple Foundation Models
 
-On iOS and other Apple platforms, `PostHogAI.capture` turns privacy mode on by default. Pass `privacyMode: false` to send prompts and responses for a call:
+On iOS and other Apple platforms, sessions created with `postHog:` have privacy mode on by default. Pass `postHogPrivacyMode: false` to send prompts, responses, and tool arguments and results for a session:
 
 ```swift
-let reply = try await PostHogAI.capture(session, model: "apple-foundation-model", provider: "apple", privacyMode: false) {
-    try await session.respond(to: prompt)
-}
+let session = LanguageModelSession(instructions: "Be brief.", postHog: .shared, postHogPrivacyMode: false)
 ```
 
 With privacy mode on, `$ai_error` only holds the error's type and enum case, such as `GenerationError.exceededContextWindowSize`. The names of the tools a turn called (`$ai_tools_called`) are still sent. See the [Apple Foundation Models installation guide](/docs/ai-observability/installation/apple-foundation-models).
