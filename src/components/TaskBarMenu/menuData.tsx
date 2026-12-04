@@ -292,20 +292,6 @@ export function useMenuData(): MenuType[] {
         {
             trigger: 'Community',
             items: [
-                { type: 'label', label: 'Read' },
-                {
-                    type: 'item',
-                    label: 'Blog',
-                    link: '/blog',
-                    icon: <Icons.IconPencil className="size-4 text-yellow" />,
-                },
-                {
-                    type: 'item',
-                    label: 'Newsletter',
-                    link: '/newsletter',
-                    icon: <Icons.IconNewspaper className="size-4 text-red" />,
-                },
-                { type: 'separator' },
                 { type: 'label', label: 'Chat' },
                 {
                     type: 'item' as const,
@@ -369,6 +355,56 @@ export function useMenuData(): MenuType[] {
                     link: '/sparks-joy',
                     icon: <IconSparksJoy className="size-4" />,
                 },
+                { type: 'separator' },
+                { type: 'label', label: 'Follow us', mobileDestination: false }, // Every item below is desktop-only
+                {
+                    type: 'item',
+                    label: 'X',
+                    link: 'https://x.com/posthog',
+                    icon: <IconXNotTwitter className="size-4 text-black dark:text-white" />,
+                    external: true,
+                    mobileDestination: false, // Omit from mobile menu
+                },
+                {
+                    type: 'item',
+                    label: 'LinkedIn',
+                    link: 'https://www.linkedin.com/company/posthog',
+                    icon: <IconLinkedIn className="size-4" />,
+                    external: true,
+                    mobileDestination: false, // Omit from mobile menu
+                },
+                {
+                    type: 'item',
+                    label: 'Substack',
+                    link: 'https://newsletter.posthog.com',
+                    icon: <IconSubstack className="size-4" />,
+                    external: true,
+                    mobileDestination: false, // Omit from mobile menu
+                },
+                {
+                    type: 'item',
+                    label: 'YouTube',
+                    link: 'https://www.youtube.com/@posthog',
+                    icon: <IconYouTube className="size-4" />,
+                    external: true,
+                    mobileDestination: false, // Omit from mobile menu
+                },
+                {
+                    type: 'item',
+                    label: 'Instagram',
+                    link: 'https://www.instagram.com/teamposthog',
+                    icon: <IconInstagram className="size-4" />,
+                    external: true,
+                    mobileDestination: false, // Omit from mobile menu
+                },
+                {
+                    type: 'item',
+                    label: 'GitHub',
+                    link: 'https://github.com/posthog',
+                    icon: <IconGithub className="size-4" />,
+                    external: true,
+                    mobileDestination: false, // Omit from mobile menu
+                },
             ],
         },
         {
@@ -431,54 +467,18 @@ export function useMenuData(): MenuType[] {
                     icon: <Icons.IconBrain className="size-4 text-purple" />,
                 },
                 { type: 'separator' },
-                { type: 'label', label: 'Follow us', mobileDestination: false }, // Every item below is desktop-only
+                { type: 'label', label: 'Read' },
                 {
                     type: 'item',
-                    label: 'X',
-                    link: 'https://x.com/posthog',
-                    icon: <IconXNotTwitter className="size-4 text-black dark:text-white" />,
-                    external: true,
-                    mobileDestination: false, // Omit from mobile menu
+                    label: 'Blog',
+                    link: '/blog',
+                    icon: <Icons.IconPencil className="size-4 text-yellow" />,
                 },
                 {
                     type: 'item',
-                    label: 'LinkedIn',
-                    link: 'https://www.linkedin.com/company/posthog',
-                    icon: <IconLinkedIn className="size-4" />,
-                    external: true,
-                    mobileDestination: false, // Omit from mobile menu
-                },
-                {
-                    type: 'item',
-                    label: 'Substack',
-                    link: 'https://newsletter.posthog.com',
-                    icon: <IconSubstack className="size-4" />,
-                    external: true,
-                    mobileDestination: false, // Omit from mobile menu
-                },
-                {
-                    type: 'item',
-                    label: 'YouTube',
-                    link: 'https://www.youtube.com/@posthog',
-                    icon: <IconYouTube className="size-4" />,
-                    external: true,
-                    mobileDestination: false, // Omit from mobile menu
-                },
-                {
-                    type: 'item',
-                    label: 'Instagram',
-                    link: 'https://www.instagram.com/teamposthog',
-                    icon: <IconInstagram className="size-4" />,
-                    external: true,
-                    mobileDestination: false, // Omit from mobile menu
-                },
-                {
-                    type: 'item',
-                    label: 'GitHub',
-                    link: 'https://github.com/posthog',
-                    icon: <IconGithub className="size-4" />,
-                    external: true,
-                    mobileDestination: false, // Omit from mobile menu
+                    label: 'Newsletter',
+                    link: '/newsletter',
+                    icon: <Icons.IconNewspaper className="size-4 text-red" />,
                 },
             ],
         },
@@ -554,21 +554,27 @@ export function useMenuData(): MenuType[] {
                 },
                 {
                     type: 'item',
+                    label: 'Subprocessors',
+                    link: '/subprocessors',
+                    icon: <Icons.IconServer className="size-4 text-orange" />,
+                },
+                {
+                    type: 'item',
                     label: 'SOC 2',
                     link: '/docs/privacy/soc2',
                     icon: <Icons.IconShieldLock className="size-4 text-teal" />,
                 },
                 {
                     type: 'item',
-                    label: 'HIPAA',
-                    link: '/docs/privacy/hipaa-compliance',
-                    icon: <Icons.IconStethoscope className="size-4 text-red" />,
+                    label: 'GDPR',
+                    link: '/docs/privacy/gdpr-compliance',
+                    icon: <Icons.IconGlobe className="size-4 text-blue" />,
                 },
                 {
                     type: 'item',
-                    label: 'Subprocessors',
-                    link: '/subprocessors',
-                    icon: <Icons.IconServer className="size-4 text-orange" />,
+                    label: 'HIPAA',
+                    link: '/docs/privacy/hipaa-compliance',
+                    icon: <Icons.IconStethoscope className="size-4 text-red" />,
                 },
                 { type: 'separator' },
                 { type: 'label', label: 'Misc' },
