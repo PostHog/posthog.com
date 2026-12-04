@@ -7,22 +7,22 @@ Providing all the tools in one is a core part of our strategy.
 
 ## Are we currently looking for new products to build?
 
-We currently feel like we have a wide spread of products that covers most of the needs for our customers and our mission. At the moment we are more interested in improving quality, scalability, and depth of our existing products, than we are in launching new product categories. Thus, the default answer for the question "should we build this as a new product?" is probably "no."
+We currently feel like we have a wide spread of products that covers most of the needs for our customers and our mission. At the moment we are more interested in improving quality, scalability, and depth of our existing products, than we are in launching new product categories. Thus, the default answer for the question "should we build this as a new product?" is probably "no", but we are always interested in building new _features_.
 
-However, many of the things that we think of as "products" would be thought of as features at other companies. This is probably worth a quick definition:
+Many of the things that we think of as "products" would be thought of as features at other companies. This is probably worth a quick definition:
 
-- Product: Does a job a customer would adopt PostHog for even with no other PostHog product turned on. It usually has its own users, its own usage-based meter, and competitors that sell only that thing.
+- Product: Does a job a customer would adopt PostHog for even with no other PostHog product turned on. It usually has its own users, its own pricing, and competitors that sell only that thing.
 - Feature: Helps one specific product do its job better and has little or no use without that product. If it's priced separately, the price is an add-on to that product.
 
-If the thing you are thinking of is a feature, then it's likely cool to build. If something is a requirement for most customers to consider using our tooling for a certain area then it's most likely a feature, and it probably makes sense to build in that area. 
+If the thing you are thinking of is a feature, then go for it!
 
 If you're considering a truly new product, then you'll have to make a strong argument, and should consider how you can add quality, scalability, and depth to our existing products.
 
 ## How we pick new products
 
-In the case that we do decide to take on a new product, it should fit these criteria before we build it:
+If we build a new product, it should meet all of these criteria:
 
-- The product is data-focused
+- The product is data-focused - it helps you ingest, manage, query, or use data to build better products
 - It has an initial ICP of [someone on the product team](https://posthog.com/handbook/who-we-build-for#our-current-persona)
   - Ideally, the ICP does not change quickly to someone far removed from the product team
 - It already has $1bn competitors on the market, or is in an extremely fast-growing market
