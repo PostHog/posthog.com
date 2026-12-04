@@ -7479,6 +7479,10 @@
             "destination": "/blog/posthog-cloud-eu"
         },
         {
+            "source": "/gdpr",
+            "destination": "/blog/posthog-cloud-eu"
+        },
+        {
             "source": "/pricing/philosophy",
             "destination": "/pricing#philosophy"
         },
