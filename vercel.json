@@ -1388,6 +1388,11 @@
             "statusCode": 301
         },
         {
+            "source": "/docs/libraries/laravel:ext(\\.md)?",
+            "destination": "/docs/libraries/laravel-php:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/docs/libraries/nuxt:ext(\\.md)?",
             "destination": "/docs/libraries/nuxt-js:ext?",
             "statusCode": 301
@@ -4293,6 +4298,16 @@
         {
             "source": "/docs/sql/variables:ext(\\.md)?",
             "destination": "/docs/data-warehouse/sql/variables:ext?"
+        },
+        {
+            "source": "/docs/how-posthog-works/clickhouse:ext(\\.md)?",
+            "destination": "/docs/how-posthog-works/data-model:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/sql/clickhouse-functions:ext(\\.md)?",
+            "destination": "/docs/sql/functions:ext?",
+            "statusCode": 301
         },
         {
             "source": "/manual/toolbar",
@@ -7470,7 +7485,11 @@
         },
         {
             "source": "/eu",
-            "destination": "/pricing"
+            "destination": "/blog/posthog-cloud-eu"
+        },
+        {
+            "source": "/gdpr",
+            "destination": "/blog/posthog-cloud-eu"
         },
         {
             "source": "/pricing/philosophy",

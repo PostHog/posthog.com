@@ -12,14 +12,17 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write # lets hog get an OIDC token for PostHog
+      contents: read
     steps:
       - uses: actions/checkout@v6
 
       - name: Resolve PostHog release
         id: posthog-release
-        uses: PostHog/resolve-release@v1
+        uses: PostHog/resolve-release@v2
         with:
-          api-key: ${{ secrets.POSTHOG_CLI_API_KEY }}
+          hog-version: 1
           project-id: ${{ vars.POSTHOG_PROJECT_ID }}
           # For EU cloud:
           # host: https://eu.posthog.com
@@ -31,15 +34,15 @@ jobs:
         run: ./deploy.sh
 ```
 
-The action finds the release for this commit, or creates it, and puts its ID in the `release-id` output. It names the release after the repository and uses the commit SHA as the version. If the same workflow also uploads source maps with that name and version, both steps use the same release.
+The action installs [hog](/docs/cli), finds the release for this commit, or creates it, and puts its ID in the `release-id` output. hog logs in with the job's [OIDC token](/docs/api/oidc), so you don't store a PostHog key in GitHub. Run `hog ci setup --scope error_tracking:write` once in the repository, and an organization admin approves it in PostHog. It names the release after the repository and uses the commit SHA as the version. If the same workflow also uploads source maps with that name and version, both steps use the same release.
 
 <div className="overflow-x-hidden">
 
 | **Input** | **Required** | **Description** |
 | --- | --- | --- |
-| `api-key` | Yes | Personal API key with the error tracking write scope. Get it from your [personal API key settings](https://app.posthog.com/settings/user-api-keys#variables) |
-| `project-id` | Yes | PostHog project ID. Get it from your [project settings](https://app.posthog.com/settings/project#variables) |
-| `host` | No | PostHog host URL. Defaults to US cloud. For EU cloud, set it to `https://eu.posthog.com` |
+| `hog-version` | Yes | The hog version to install, such as `1.0.0`, or `1` for the newest 1.x |
+| `project-id` | No | PostHog project ID. Get it from your [project settings](https://app.posthog.com/settings/project#variables). Defaults to `projectId` in `posthog.json` |
+| `host` | No | PostHog host URL. Defaults to `host` in `posthog.json`, then US cloud. For EU cloud, set it to `https://eu.posthog.com` |
 | `release-name` | No | Release name. Defaults to the repository name |
 | `release-version` | No | Release version. Defaults to the commit SHA |
 

@@ -3186,8 +3186,12 @@ export const docsMenu = {
                             url: '/docs/libraries/nestjs',
                         },
                         {
-                            name: 'Laravel',
-                            url: '/docs/libraries/laravel',
+                            name: 'Laravel (PHP)',
+                            url: '/docs/libraries/laravel-php',
+                        },
+                        {
+                            name: 'Laravel (Rust)',
+                            url: '/docs/libraries/laravel-rs',
                         },
                         {
                             name: 'Next.js',
@@ -4110,10 +4114,6 @@ export const docsMenu = {
                             url: '/docs/how-posthog-works/ingestion-pipeline',
                         },
                         {
-                            name: 'ClickHouse',
-                            url: '/docs/how-posthog-works/clickhouse',
-                        },
-                        {
                             name: 'Querying data',
                             url: '/docs/how-posthog-works/queries',
                         },
@@ -4373,7 +4373,7 @@ export const docsMenu = {
                                 },
                                 {
                                     name: 'Supported functions',
-                                    url: '/docs/sql/clickhouse-functions',
+                                    url: '/docs/sql/functions',
                                 },
                                 {
                                     name: 'Supported aggregations',
@@ -8512,6 +8512,16 @@ export const docsMenu = {
                             name: 'Create and test your first broadcast',
                             url: '/docs/workflows/tutorials/first-broadcast',
                         },
+                    ],
+                },
+                {
+                    name: 'Recipes',
+                    url: '/docs/workflows/recipes',
+                    icon: 'IconBook',
+                    color: 'orange',
+                    children: [
+                        { name: 'Overview', url: '/docs/workflows/recipes' },
+                        { name: 'Support tickets', url: '/docs/workflows/recipes/support' },
                     ],
                 },
                 {
