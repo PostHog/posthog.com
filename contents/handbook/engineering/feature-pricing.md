@@ -43,7 +43,7 @@ The main exception to this rule are our platform packages, which are flat-fee mo
 
 The bulk of our revenue should come from the ingestion, processing, and storage of the core data categories - user, application, business, and agent data. See [our product priorities](/handbook/which-products#our-product-priorities) for what these are.
 
-Things that use data should charge people if using those products is costly to us (e.g. AI products, or things that require a lot of compute, etc.).
+Things that only _use_ data should charge people only if using those products is costly to us (e.g. AI products, or things that require a lot of compute, etc.).
 
 It's okay for us to have some loss leaders, but only if they bring in a lot more than we lose on them (10x for revenue gained vs lost is a ballpark figure but don't treat it as a hard goal).
 
