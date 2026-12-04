@@ -81,7 +81,7 @@ Upcoming Discord scheduled events, from the `discord_upcoming_sessions` PostHog 
 - `LearnLogo` is the "PostHog Learn" lockup: the hedgehog logomark from `@posthog/brand/logo`, then "PostHog Learn" in RoundHog (`font-rounded`). The mark size, gap, and baseline follow the brand's landscape lockup. Dark mode uses the mono white mark, the same as the homepage.
 - "data and agents" uses the same highlight classes as the homepage headline (`Home/HeroCopy`).
 - The start links open the Product Analytics pocket guide and the Product Analytics starter prompt.
-- `NextLiveSession` shows the Discord session that is live now, or else the soonest one, from the same feed as Live sessions. It has "Join on Discord" and "Add to calendar" (a Google Calendar template with a one-hour length). It keeps its height in every state. When the feed is empty or fails, it shows the same copy as the fallback ticket, "Join on Discord" opens the Discord invite, and "Add to calendar" is not shown.
+- `NextLiveSession` shows the Discord session that is live now, or else the soonest one, from the same feed as Live sessions. It has "Join on Discord" and "Add to calendar" (a Google Calendar template with a one-hour length). It keeps its height in every state. When the feed is empty or fails, it shows the same copy as the fallback ticket, "Join on Discord" opens the Discord invite, and "Add to calendar" stays in place but is disabled.
 
 ## Your learning
 

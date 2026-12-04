@@ -2,7 +2,7 @@ import React from 'react'
 import { IconCalendar } from '@posthog/icons'
 import { IconDiscord } from 'components/OSIcons'
 import { Badge } from 'components/UI/Badge'
-import { ButtonLink } from 'components/UI/Button'
+import { Button, ButtonLink } from 'components/UI/Button'
 import { Skeleton } from 'components/UI/Skeleton'
 import type { DiscordSession } from '../../../api/discord-sessions'
 import {
@@ -66,7 +66,7 @@ function stripContent(sessions: DiscordSession[], status: DiscordSessionsStatus)
     }
 }
 
-/** The hero's next Discord session: the one live now, else the soonest. Empty and failed feeds keep the strip's height. */
+/** The hero's next Discord session: the one live now, else the soonest. Empty and failed feeds keep the strip's height, with Add to calendar disabled. */
 export default function NextLiveSession(): JSX.Element {
     const { sessions, status } = useDiscordSessions()
     const isLoading = status === 'loading'
@@ -98,8 +98,8 @@ export default function NextLiveSession(): JSX.Element {
                         Join on Discord
                     </ButtonLink>
                 </Skeleton>
-                {content.calendarUrl && (
-                    <Skeleton shape="rect" loading={isLoading}>
+                <Skeleton shape="rect" loading={isLoading}>
+                    {content.calendarUrl ? (
                         <ButtonLink
                             to={content.calendarUrl}
                             external
@@ -110,8 +110,12 @@ export default function NextLiveSession(): JSX.Element {
                         >
                             Add to calendar
                         </ButtonLink>
-                    </Skeleton>
-                )}
+                    ) : (
+                        <Button size="sm" appearance="outline" icon={<IconCalendar className="size-4" />} disabled>
+                            Add to calendar
+                        </Button>
+                    )}
+                </Skeleton>
             </div>
         </div>
     )
