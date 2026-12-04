@@ -67,9 +67,11 @@ The [Liquid docs](https://shopify.github.io/liquid/filters/abs/) list the standa
 
 ## Show personal stats
 
-To send each person their own numbers, such as a yearly recap, save the numbers as [person properties](/docs/data/persons) before you send. Then show them in a broadcast with a **Custom HTML** block:
+To send each person their own numbers, such as a yearly recap, save the numbers as [person properties](/docs/data/persons) before you send. Save each one as a plain number, such as `42` for 42%, not as text such as `"42%"`. When a plan has no limit, skip the percentage instead of dividing by zero. Then show them in a broadcast with a **Custom HTML** block:
 
 ```html
+{% assign used = person.properties.plan_used_percent | default: 0 | plus: 0 %}
+{% assign bar = used | at_least: 0 | at_most: 100 %}
 <table role="presentation" width="100%" cellpadding="6" style="border-collapse: collapse;">
   <tr>
     <td>Projects created</td>
@@ -81,10 +83,10 @@ To send each person their own numbers, such as a yearly recap, save the numbers 
   </tr>
   <tr>
     <td colspan="2">
-      Plan used: {{ person.properties.plan_used_percent | default: 0 | at_most: 100 }}%
+      Plan used: {{ used }}%
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #e5e7eb;">
         <tr>
-          <td width="{{ person.properties.plan_used_percent | default: 0 | at_most: 100 }}%" style="background: #1d4aff; height: 8px; font-size: 0;">&nbsp;</td>
+          <td width="{{ bar }}%" style="background: #1d4aff; height: 8px; font-size: 0;">&nbsp;</td>
           <td style="font-size: 0;">&nbsp;</td>
         </tr>
       </table>
@@ -95,8 +97,9 @@ To send each person their own numbers, such as a yearly recap, save the numbers 
 ```
 
 - The bar is a table cell with a width, because many mail apps ignore CSS on `div` elements.
+- `plus: 0` turns the property into a number, so the label and the bar start from the same value. Only the bar is limited: `at_least` and `at_most` keep it between 0 and 100% when someone is over their plan.
 - The numbers are part of the email, so you don't need to host a private image.
-- For a file, such as a PDF report, link to it. Put it behind the person's login in your app, or use a signed link from your own storage that expires. Marketing emails [can't carry attachments](/docs/workflows/transactional/attachments#marketing-emails-and-broadcasts).
+- For a file, such as a PDF report, link to it. Put it behind the person's login in your app, or use a signed link from your own storage that expires. Add `data-ph-no-track` and `data-ph-no-utm` to a signed link. A click then doesn't save its address in [engagement events](/docs/workflows/email/engagement-events), and no UTM tags break its signature. Marketing emails [can't carry attachments](/docs/workflows/transactional/attachments#marketing-emails-and-broadcasts).
 
 ## When it goes wrong
 
