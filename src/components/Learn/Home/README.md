@@ -6,11 +6,11 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 
 | Route | Page file | Section |
 | --- | --- | --- |
-| `/learn` | `src/pages/learn/index.tsx` | Pocket guides: one collection of every published volume, then Cracked contributors |
+| `/learn` | `src/pages/learn/index.tsx` | Pocket guides: one collection of every published volume |
 | `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary` with every Learn TV video, grouped by product. Each card opens the video in its own window. See [`LearnTV`](../LearnTV/README.md) |
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
-| `/learn/friends` | `src/pages/learn/friends.tsx` | Learn with friends: a Discord card, then Shipping & learning, then open forum conversations |
+| `/learn/friends` | `src/pages/learn/friends.tsx` | Learn with friends: a Discord card, then Shipping & learning, then open forum conversations, then Cracked contributors |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
 
 Each page renders `<LearnHome section="..." />`. Every section shows the same sidebar. Every section except Your learning shows the hero.
@@ -22,11 +22,11 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 | `index.tsx` | `LearnHome`: SEO, the `ReaderView` shell, the sidebar items, the hero, and the pocket guide collection |
 | `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
 | `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
-| `LearnWithFriends.tsx` | The Learn with friends section: the heading, the Discord card, Shipping & learning, and open forum conversations, in one column |
+| `LearnWithFriends.tsx` | The Learn with friends section: the heading, the Discord card, Shipping & learning, open forum conversations, and Cracked contributors, in one column |
 | `OpenConversations.tsx` | Open forum conversations, below Shipping & learning on `/learn/friends` |
 | `YourLearning.tsx` | The Your learning section |
 | `ShippingAndLearning.tsx` | The Shipping & learning section below the Discord card on `/learn/friends` |
-| `Helpers.tsx` | The Cracked contributors section under the pocket guides |
+| `Helpers.tsx` | The Cracked contributors section, below open forum conversations on `/learn/friends` |
 
 ## Sidebar
 

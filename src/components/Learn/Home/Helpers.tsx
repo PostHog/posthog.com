@@ -54,7 +54,7 @@ function ContributorCard({ contributor }: { contributor: ForumContributor }): JS
     )
 }
 
-export default function Helpers(): JSX.Element | null {
+export default function CrackedContributors(): JSX.Element | null {
     const { allForumContributor } = useStaticQuery(graphql`
         query CrackedContributors {
             allForumContributor {
