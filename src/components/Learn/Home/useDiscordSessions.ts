@@ -18,28 +18,28 @@ const fetchFeed = async (url: string): Promise<DiscordSessionsFeed> => {
 
 export const POSTHOG_DISCORD_INVITE_URL = 'https://discord.gg/QE2gACdXXa'
 
-let clockMs = Date.now()
-let clockTimer: ReturnType<typeof setInterval> | null = null
+let clockTimer: ReturnType<typeof setTimeout> | null = null
 const clockListeners = new Set<() => void>()
 
-function tickClock(): void {
-    clockMs = Date.now()
-    clockListeners.forEach((listener) => listener())
+function scheduleNextMinuteTick(): void {
+    clockTimer = setTimeout(() => {
+        clockListeners.forEach((notify) => notify())
+        scheduleNextMinuteTick()
+    }, CLOCK_TICK_MS - (Date.now() % CLOCK_TICK_MS))
 }
 
 function subscribeToClock(listener: () => void): () => void {
     clockListeners.add(listener)
-    clockMs = Date.now()
-    clockTimer ??= setInterval(tickClock, CLOCK_TICK_MS)
+    if (clockTimer === null) scheduleNextMinuteTick()
     return () => {
         clockListeners.delete(listener)
         if (clockListeners.size > 0 || clockTimer === null) return
-        clearInterval(clockTimer)
+        clearTimeout(clockTimer)
         clockTimer = null
     }
 }
 
-const readClock = (): number => clockMs
+const readClock = (): number => Math.floor(Date.now() / CLOCK_TICK_MS) * CLOCK_TICK_MS
 
 // The edge serves a cached feed for up to 75 minutes, so starts that ended since are dropped here.
 function dropEndedStarts(sessions: DiscordSession[], nowMs: number): DiscordSession[] {
