@@ -1,0 +1,197 @@
+---
+title: Send to many recipients
+sidebar: Docs
+showTitle: true
+---
+
+Send one transactional email to up to 100 recipients in one request, such as a weekly digest or an alert to each member of a team. Each recipient gets their own email, with its own message ID, statuses, and events. It's the same email that a single send to that recipient makes.
+
+Batch sends are for emails each person needs. To send marketing to an audience, use a [broadcast](/docs/workflows/broadcasts) instead, so opt-outs apply.
+
+## Send a batch
+
+Name a [template in PostHog](/docs/workflows/transactional/templates) with its template ID. Pass the data that every recipient shares once, and each recipient's own data next to them. A recipient's data is merged over the shared data: a top-level key that a recipient sets replaces the same key in the shared data.
+
+<MultiLanguage selector="tabs">
+
+```js file=Node.js
+const { data, error } = await posthog.emails.batch(
+    { templateId, templateData: { team: "Hedgebox" } },
+    [
+        { to: "ada@example.com", distinctId: "user_123", idempotencyKey: "digest-2026-49-user_123", templateData: { first_name: "Ada" } },
+        { to: "alan@example.com", distinctId: "user_456", idempotencyKey: "digest-2026-49-user_456", templateData: { first_name: "Alan" } },
+    ]
+)
+```
+
+```python file=Python
+result = posthog.emails.batch(
+    template_id=template_id,
+    template_data={"team": "Hedgebox"},
+    recipients=[
+        {"to": "ada@example.com", "distinct_id": "user_123", "idempotency_key": "digest-2026-49-user_123", "template_data": {"first_name": "Ada"}},
+        {"to": "alan@example.com", "distinct_id": "user_456", "idempotency_key": "digest-2026-49-user_456", "template_data": {"first_name": "Alan"}},
+    ],
+)
+```
+
+```ruby file=Ruby
+result = $posthog.emails.batch(
+  template_id: template_id,
+  template_data: { team: 'Hedgebox' },
+  recipients: [
+    { to: 'ada@example.com', distinct_id: 'user_123', idempotency_key: 'digest-2026-49-user_123', template_data: { first_name: 'Ada' } },
+    { to: 'alan@example.com', distinct_id: 'user_456', idempotency_key: 'digest-2026-49-user_456', template_data: { first_name: 'Alan' } }
+  ]
+)
+```
+
+```rust file=Rust
+let result = posthog
+    .emails()
+    .batch(
+        TemplateBatch::new(
+            template_id,
+            vec![
+                BatchRecipient::new("ada@example.com")
+                    .distinct_id("user_123")
+                    .idempotency_key("digest-2026-49-user_123")
+                    .template_data(json!({ "first_name": "Ada" })),
+                BatchRecipient::new("alan@example.com")
+                    .distinct_id("user_456")
+                    .idempotency_key("digest-2026-49-user_456")
+                    .template_data(json!({ "first_name": "Alan" })),
+            ],
+        )
+        .template_data(json!({ "team": "Hedgebox" })),
+    )
+    .await?;
+```
+
+```php file=PHP
+$result = PostHog::emails()->batch([
+    'template_id' => $templateId,
+    'template_data' => ['team' => 'Hedgebox'],
+    'recipients' => [
+        ['to' => 'ada@example.com', 'distinct_id' => 'user_123', 'idempotency_key' => 'digest-2026-49-user_123', 'template_data' => ['first_name' => 'Ada']],
+        ['to' => 'alan@example.com', 'distinct_id' => 'user_456', 'idempotency_key' => 'digest-2026-49-user_456', 'template_data' => ['first_name' => 'Alan']],
+    ],
+]);
+```
+
+```go file=Go
+result, err := client.Emails().Batch(ctx, posthog.TemplateEmailBatch{
+    TemplateID:   templateID,
+    TemplateData: map[string]interface{}{"team": "Hedgebox"},
+    Recipients: []posthog.BatchRecipient{
+        {To: "ada@example.com", DistinctID: "user_123", IdempotencyKey: "digest-2026-49-user_123", TemplateData: map[string]interface{}{"first_name": "Ada"}},
+        {To: "alan@example.com", DistinctID: "user_456", IdempotencyKey: "digest-2026-49-user_456", TemplateData: map[string]interface{}{"first_name": "Alan"}},
+    },
+})
+```
+
+```csharp file=.NET
+var result = await emails.BatchAsync(new SendTemplateBatchOptions
+{
+    TemplateId = templateId,
+    TemplateData = new Dictionary<string, object> { ["team"] = "Hedgebox" },
+    Recipients =
+    [
+        new BatchRecipient { To = "ada@example.com", DistinctId = "user_123", IdempotencyKey = "digest-2026-49-user_123", TemplateData = new Dictionary<string, object> { ["first_name"] = "Ada" } },
+        new BatchRecipient { To = "alan@example.com", DistinctId = "user_456", IdempotencyKey = "digest-2026-49-user_456", TemplateData = new Dictionary<string, object> { ["first_name"] = "Alan" } },
+    ],
+});
+```
+
+```elixir file=Elixir
+{:ok, result} =
+  PostHog.Emails.batch(
+    template_id: template_id,
+    template_data: %{team: "Hedgebox"},
+    recipients: [
+      %{to: "ada@example.com", distinct_id: "user_123", idempotency_key: "digest-2026-49-user_123", template_data: %{first_name: "Ada"}},
+      %{to: "alan@example.com", distinct_id: "user_456", idempotency_key: "digest-2026-49-user_456", template_data: %{first_name: "Alan"}}
+    ]
+  )
+```
+
+```bash file=REST
+curl -X POST "https://us.posthog.com/api/messaging/send/email_batch/" \
+  -H "Authorization: Bearer $POSTHOG_PROJECT_SECRET_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"template_id": "<template_id>", "message_data": {"team": "Hedgebox"}, "recipients": [{"to": "ada@example.com", "distinct_id": "user_123", "idempotency_key": "digest-2026-49-user_123", "message_data": {"first_name": "Ada"}}, {"to": "alan@example.com", "distinct_id": "user_456", "idempotency_key": "digest-2026-49-user_456", "message_data": {"first_name": "Alan"}}]}'
+```
+
+</MultiLanguage>
+
+| Field | Required | What it does |
+| --- | --- | --- |
+| `template_id` | Yes | The template that every recipient gets. |
+| `message_data` | No | Data that every recipient shares (`templateData` or `template_data` in the SDKs). |
+| `recipients` | Yes | 1 to 100 recipients. |
+| `recipients[].to` | Yes | The recipient. |
+| `recipients[].distinct_id` | No | The recipient's distinct ID, so the send lands on their person. See [link emails to your users](/docs/workflows/transactional/send-from-code#link-emails-to-your-users). |
+| `recipients[].message_data` | No | This recipient's data, merged over the shared data. |
+| `recipients[].idempotency_key` | Yes in the API | A key for this recipient's email, different for each recipient. The SDKs make one when you leave it out. See [idempotency keys](#idempotency-keys). |
+
+A batch request has no `Idempotency-Key` header, because each recipient has its own key. A batch doesn't take `scheduled_at`, `cc`, `bcc`, `attachments`, `headers`, or `tags`. Send those emails one at a time with a [single send](/docs/workflows/transactional/send-from-code).
+
+### Send the same content from code
+
+To send the same content to every recipient, replace `template_id` with the fields of a [code send](/docs/workflows/transactional/send-from-code#send-the-html): `template_key`, `subject`, and `html` or `text`. A batch also takes `from`, `reply_to`, `sensitive`, and `tracking`. Each recipient gets the same content, so a recipient can't have its own `message_data`. The SDK batch methods take these fields too.
+
+## Read the results
+
+PostHog returns `200` with one result for each recipient, in the order of the request. One recipient can fail while the others are queued:
+
+```json
+{
+  "results": [
+    {"message_id": "0192a4c8-5b2e-7d3f-8a1c-2e4f6b8d0a1c", "status": "queued", "replayed": false},
+    {"message_id": "0192a4c8-6d1a-7e2b-9c3d-4f5a6b7c8d9e", "error": {"code": "recipient_suppressed", "detail": "...", "status": 422, "retryable": false}}
+  ]
+}
+```
+
+Each result has the recipient's message ID, also when it has an error. Use it to [check the status](/docs/workflows/transactional/status) of that email. An error has the same codes as a single send, such as `recipient_suppressed`. See [retries and errors](/docs/workflows/transactional/retries-and-errors#what-to-retry).
+
+The SDKs return a result for each recipient too, with the recipient's position, address, idempotency key, message ID, and a status:
+
+| Status | What it means | What to do |
+| --- | --- | --- |
+| `queued` | PostHog accepted the email. | Nothing. Check its status later, as for a single send. |
+| `failed` | PostHog didn't queue the email. The error says why, such as a suppressed address. | Fix the cause before you send it again. |
+| `unconfirmed` | The SDK can't tell if PostHog queued the email, such as after a lost response. It can still go out. | Send it again with the same email and the same idempotency key, within 24 hours of the first request that used the key. It then goes out once. |
+
+In the API, a result error with `"retryable": true` is the same as `unconfirmed`. Its code is `delivery_unavailable`.
+
+## When the whole batch fails
+
+PostHog refuses some requests as a whole, such as when the project is over its email quota, or the email is paused. The response then has an error and no `results`. The SDKs return the error with a result for each recipient.
+
+| Status | `code` | What to do |
+| --- | --- | --- |
+| `413` | `content_too_large` | The batch is larger than PostHog takes at once. Split the recipients into smaller batches. |
+| `400` | `content_too_large` | The shared content or `message_data` is over 256 KiB. Smaller batches don't help. Make it smaller, or send those emails one at a time. |
+| `429` | `throttled` | The batch would go over the [send rate limit](/docs/workflows/transactional/retries-and-errors#rate-limits). Each recipient counts toward it. Wait for the time in the `Retry-After` header. |
+| `503` | `delivery_unavailable` | PostHog didn't confirm the batch, so some of its emails can still go out. Send the batch again with the same idempotency key for each recipient. |
+
+When a response is lost, or PostHog refuses a retry of a batch whose first response was lost, some emails can still go out. Send each recipient again with the same idempotency key, or [look the email up by its key](/docs/workflows/transactional/status#find-an-email-by-its-idempotency-key). The SDKs mark these recipients as `unconfirmed`.
+
+The SDKs retry a batch for you after a network error, a rate limit, or a `503`, with the same key for each recipient.
+
+## Idempotency keys
+
+Build each recipient's key from the record that the email is for, such as `digest-2026-49-user_123` for one person's digest of one week. Then a new run of the same job makes the same keys, and PostHog sends nothing twice. Never build a key from the time of the run.
+
+- **Different for each recipient.** Two recipients with the same key fail the whole batch with `400`.
+- **Made by an SDK.** A key that an SDK makes covers only its own retries in that call. When a job can stop and run again, pass keys that you build.
+- **Shared with single sends.** A batch recipient and a single send with the same key and the same email are one email.
+
+For the other rules of idempotency keys, see [retries and errors](/docs/workflows/transactional/retries-and-errors#idempotency-keys).
+
+## Limits
+
+- **100 recipients a request.** For more, send more batches. The SDKs return an error for more than 100 recipients, and send nothing.
+- **5 MiB a request.** The shared content and `message_data` can be up to 256 KiB.
+- **Rate limits.** Each recipient counts toward the project's [send rate limit](/docs/workflows/reference/limits#api-and-sdk-limits), the same as a single send.

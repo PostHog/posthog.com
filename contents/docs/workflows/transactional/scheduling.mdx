@@ -1,0 +1,174 @@
+---
+title: Schedule an email
+sidebar: Docs
+showTitle: true
+---
+
+Send a transactional email at a set time, up to 7 days ahead, such as a reminder the day before a trial ends. PostHog holds the email and sends it at that time. Scheduling works on PostHog Cloud, US and EU.
+
+## Send it later
+
+Add `scheduled_at` to a send (`scheduledAt` or `ScheduledAt` in some SDKs). It works on both kinds of send: an email [from your code](/docs/workflows/transactional/send-from-code#send-the-html) with `template_key`, and a [template in PostHog](/docs/workflows/transactional/templates) with `template_id`.
+
+<MultiLanguage selector="tabs">
+
+```js file=Node.js
+const { data, error } = await posthog.emails.send({
+    to: "ada@example.com",
+    templateKey: "trial-ending",
+    subject: "Your trial ends tomorrow",
+    html,
+    distinctId: "user_123",
+    idempotencyKey: "trial-ending-8f14e45f",
+    scheduledAt: reminderAt,
+})
+```
+
+```python file=Python
+result = posthog.emails.send(
+    to="ada@example.com",
+    template_key="trial-ending",
+    subject="Your trial ends tomorrow",
+    html=html,
+    distinct_id="user_123",
+    idempotency_key="trial-ending-8f14e45f",
+    scheduled_at=reminder_at,
+)
+```
+
+```ruby file=Ruby
+result = $posthog.emails.send(
+  to: 'ada@example.com',
+  template_key: 'trial-ending',
+  subject: 'Your trial ends tomorrow',
+  html: html,
+  distinct_id: 'user_123',
+  idempotency_key: 'trial-ending-8f14e45f',
+  scheduled_at: reminder_at
+)
+```
+
+```rust file=Rust
+let result = posthog
+    .emails()
+    .send(
+        CodeEmail::new("ada@example.com", "trial-ending", "Your trial ends tomorrow")
+            .html(html)
+            .distinct_id("user_123")
+            .idempotency_key("trial-ending-8f14e45f")
+            .scheduled_at(reminder_at),
+    )
+    .await?;
+```
+
+```php file=PHP
+$result = PostHog::emails()->send([
+    'to' => 'ada@example.com',
+    'template_key' => 'trial-ending',
+    'subject' => 'Your trial ends tomorrow',
+    'html' => $html,
+    'distinct_id' => 'user_123',
+    'idempotency_key' => 'trial-ending-8f14e45f',
+    'scheduled_at' => $reminderAt,
+]);
+```
+
+```go file=Go
+result, err := client.Emails().Send(ctx, posthog.CodeEmail{
+    To:             "ada@example.com",
+    TemplateKey:    "trial-ending",
+    Subject:        "Your trial ends tomorrow",
+    HTML:           html,
+    DistinctID:     "user_123",
+    IdempotencyKey: "trial-ending-8f14e45f",
+    ScheduledAt:    reminderAt,
+})
+```
+
+```csharp file=.NET
+var result = await emails.SendAsync(new SendCodeEmailOptions
+{
+    To = "ada@example.com",
+    TemplateKey = "trial-ending",
+    Subject = "Your trial ends tomorrow",
+    Html = html,
+    DistinctId = "user_123",
+    IdempotencyKey = "trial-ending-8f14e45f",
+    ScheduledAt = reminderAt,
+});
+```
+
+```elixir file=Elixir
+{:ok, result} =
+  PostHog.Emails.send(
+    to: "ada@example.com",
+    template_key: "trial-ending",
+    subject: "Your trial ends tomorrow",
+    html: html,
+    distinct_id: "user_123",
+    idempotency_key: "trial-ending-8f14e45f",
+    scheduled_at: reminder_at
+  )
+```
+
+```bash file=REST
+curl -X POST "https://us.posthog.com/api/messaging/send/email/" \
+  -H "Authorization: Bearer $POSTHOG_PROJECT_SECRET_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: trial-ending-8f14e45f" \
+  -d '{"template_key": "trial-ending", "to": "ada@example.com", "distinct_id": "user_123", "subject": "Your trial ends tomorrow", "html": "<p>Your trial ends tomorrow.</p>", "scheduled_at": "2026-12-10T09:00:00Z"}'
+```
+
+</MultiLanguage>
+
+The time needs a UTC offset:
+
+- **In the API:** an ISO 8601 time, such as `2026-12-10T09:00:00Z` or `2026-12-10T10:00:00+01:00`. Seconds and their fraction are optional.
+- **In the SDKs:** your language's date and time type with a time zone, such as a `datetime` with `tzinfo` in Python, a `time.Time` in Go, or a `DateTimeOffset` in .NET. Most SDKs also take an ISO 8601 string with an offset.
+
+PostHog keeps the time to the millisecond, and rounds a finer time up to the next millisecond, so the email never goes out early. A time that has already passed sends the email now.
+
+Work out the time once, from data you store, such as when the trial ends. Then send the same time with the same [idempotency key](/docs/workflows/transactional/retries-and-errors#idempotency-keys) on every retry. The key covers the time, so the same key with a different time gets `422 idempotency_key_reused`.
+
+## The response
+
+PostHog returns `202` with a message ID, as for any send, and two more fields:
+
+```json
+{
+  "message_id": "0192a4c8-5b2e-7d3f-8a1c-2e4f6b8d0a1c",
+  "replayed": false,
+  "status": "scheduled",
+  "scheduled_at": "2026-12-10T09:00:00Z"
+}
+```
+
+| `status` | What it means |
+| --- | --- |
+| `scheduled` | The email waits for `scheduled_at`. |
+| `queued` | The time had already passed, so the email goes out now. `scheduled_at` is `null`. |
+
+The SDKs check that PostHog confirmed the time. Their result has the confirmed time, or no time when the email goes out now.
+
+A [status lookup](/docs/workflows/transactional/status) returns `scheduled` until the time comes. Then it moves through the usual statuses, such as `sent` and `delivered`.
+
+PostHog checks the email again before it goes out, such as its recipient. An email that fails a check doesn't go out, and its status is `failed`, with a `reason`.
+
+## Limits
+
+- **7 days ahead.** A time more than 7 days after the request gets `400 scheduled_too_far`.
+- **PostHog Cloud only.** The SDKs schedule only through `https://us.posthog.com` or `https://eu.posthog.com`. On any other host, such as a self-hosted PostHog, a reverse proxy, or a custom domain, they send nothing and return `scheduling_requires_cloud`.
+- **No changes after you send.** You can't cancel, move, or list scheduled emails yet. A send with the same idempotency key and a new time doesn't move the email.
+- **One email at a time.** A [batch send](/docs/workflows/transactional/batch) doesn't take `scheduled_at`. Schedule each email with its own send.
+
+## Errors
+
+Scheduled sends can get the same errors as any other send. See [retries and errors](/docs/workflows/transactional/retries-and-errors). These codes are only for scheduled sends:
+
+| Code | From | What to do |
+| --- | --- | --- |
+| `scheduled_too_far` | PostHog, `400` | Send a time at most 7 days ahead. |
+| A field code, with `attr` set to `scheduled_at` | PostHog, `400` | Send an ISO 8601 time with a UTC offset, such as `2026-12-10T09:00:00Z`. |
+| `invalid_scheduled_at` | SDKs | Send a real date and time with a UTC offset. The SDK sends nothing. |
+| `scheduling_requires_cloud` | SDKs | Send through PostHog Cloud. The SDK sends nothing. |
+| `schedule_not_confirmed` | SDKs | PostHog accepted the email but didn't confirm its time, so it can go out at another time. The error has the message ID. [Read its status](/docs/workflows/transactional/status) before you send it again. If you send it again, use the same idempotency key. If the SDK made the key, don't send it again. |
