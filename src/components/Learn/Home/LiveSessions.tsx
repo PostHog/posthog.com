@@ -3,6 +3,7 @@ import { IconDiscord } from 'components/OSIcons'
 import { Skeleton } from 'components/UI/Skeleton'
 import type { DiscordSession } from '../../../api/discord-sessions'
 import {
+    FALLBACK_COPY,
     POSTHOG_DISCORD_INVITE_URL,
     PLACEHOLDER_SESSION,
     PLACEHOLDER_TIME_LABELS,
@@ -155,16 +156,12 @@ function sessionTicket(session: DiscordSession, isLoading: boolean): TicketConte
     }
 }
 
-const FALLBACK_COPY = {
-    empty: { title: 'Nothing scheduled right now', place: 'Check back soon, or say hi in the Discord' },
-    failed: { title: "Sessions didn't load", place: "They're all listed in the PostHog Discord" },
-}
-
 function fallbackTicket(status: 'empty' | 'failed'): TicketContent {
     return {
         dateBlock: <span className="text-xs font-bold uppercase tracking-widest">General admission</span>,
         serial: 'PostHog Discord',
-        ...FALLBACK_COPY[status],
+        title: FALLBACK_COPY[status].title,
+        place: FALLBACK_COPY[status].detail,
         note: null,
         isLive: false,
         joinUrl: POSTHOG_DISCORD_INVITE_URL,
