@@ -140,3 +140,5 @@ What users want is often at odds with what’s coolest. The most common pain poi
 While new capabilities are cool, ensuring your agent actually solves your customer’s problems is even cooler. Ultimately, building an AI agent is not just a showcase of your AI skillz, but a [product engineering problem](/blog/what-is-a-product-engineer). This requires you to talk to users, ship features they want, and iterate.
 
 <NewsletterForm />
+
+[^1]: CFMP is a product that one of our users offers. Without that context, the question looks like a bunch of typos.
