@@ -12,6 +12,7 @@ import usePostHog from './usePostHog'
 import Link from 'components/Link'
 import { useToast } from '../context/Toast'
 import {
+    classifyMeCatchError,
     fetchAndParseStrapiJson,
     isAbortError,
     isTransientMeFailure,
@@ -797,13 +798,15 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
 
             meData = parsed.data
         } catch (error) {
+            const { status, timedOut, transientFailure } = classifyMeCatchError(error)
             posthog?.capture('community', {
                 error: 'failed to fetch user',
-                timed_out: isAbortError(error),
-                transient_failure: true,
+                status,
+                timed_out: timedOut,
+                transient_failure: transientFailure,
             })
             console.error(error)
-            return { user: null, transientFailure: true }
+            return { user: null, transientFailure }
         }
 
         setUser(meData)

@@ -83,6 +83,16 @@ export function isAbortError(error: unknown): boolean {
     )
 }
 
+export function getErrorStatus(error: unknown): number | undefined {
+    if (typeof error === 'object' && error !== null && 'status' in error) {
+        const status = (error as { status?: unknown }).status
+        if (typeof status === 'number') {
+            return status
+        }
+    }
+    return undefined
+}
+
 export function looksLikeServerErrorText(message: unknown): boolean {
     if (typeof message !== 'string') return false
     const trimmed = message.trim()
@@ -167,7 +177,16 @@ export async function parseStrapiJsonResponse<T = any>(
         rawText = await readTextWithAbort(res, signal)
     } catch (error) {
         if (signal?.aborted || isAbortError(error)) {
-            throw isAbortError(error) ? error : new DOMException('The operation was aborted.', 'AbortError')
+            const msg = error instanceof Error && error.message ? error.message : 'The operation was aborted.'
+            const abortErr = new DOMException(msg, 'AbortError')
+            if (typeof res.status === 'number') {
+                Object.defineProperty(abortErr, 'status', {
+                    value: res.status,
+                    enumerable: true,
+                    configurable: true,
+                })
+            }
+            throw abortErr
         }
         return {
             ok: false,
@@ -239,11 +258,11 @@ export function isTransientMeFailure({
     timedOut?: boolean
     networkError?: boolean
 }): boolean {
-    if (timedOut || networkError) {
-        return true
-    }
     if (status === 401 || status === 403) {
         return false
+    }
+    if (timedOut || networkError) {
+        return true
     }
     if (isJson === false) {
         return true
@@ -252,6 +271,21 @@ export function isTransientMeFailure({
         return status >= 500 || status === 408 || status === 429
     }
     return false
+}
+
+export function classifyMeCatchError(error: unknown): {
+    status?: number
+    timedOut: boolean
+    transientFailure: boolean
+} {
+    const status = getErrorStatus(error)
+    const timedOut = isAbortError(error)
+    const transientFailure = isTransientMeFailure({
+        status,
+        timedOut,
+        networkError: !timedOut,
+    })
+    return { status, timedOut, transientFailure }
 }
 
 export function normalizeStrapiAuthError({
