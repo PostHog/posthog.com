@@ -18,8 +18,18 @@ Name a [template in PostHog](/docs/workflows/transactional/templates) with its t
 const { data, error } = await posthog.emails.batch(
     { templateId, templateData: { team: "Hedgebox" } },
     [
-        { to: "ada@example.com", distinctId: "user_123", idempotencyKey: "digest-2026-49-user_123", templateData: { first_name: "Ada" } },
-        { to: "alan@example.com", distinctId: "user_456", idempotencyKey: "digest-2026-49-user_456", templateData: { first_name: "Alan" } },
+        {
+            to: "ada@example.com",
+            distinctId: "user_123",
+            idempotencyKey: "digest-2026-49-user_123",
+            templateData: { first_name: "Ada" },
+        },
+        {
+            to: "alan@example.com",
+            distinctId: "user_456",
+            idempotencyKey: "digest-2026-49-user_456",
+            templateData: { first_name: "Alan" },
+        },
     ]
 )
 ```
@@ -29,8 +39,18 @@ result = posthog.emails.batch(
     template_id=template_id,
     template_data={"team": "Hedgebox"},
     recipients=[
-        {"to": "ada@example.com", "distinct_id": "user_123", "idempotency_key": "digest-2026-49-user_123", "template_data": {"first_name": "Ada"}},
-        {"to": "alan@example.com", "distinct_id": "user_456", "idempotency_key": "digest-2026-49-user_456", "template_data": {"first_name": "Alan"}},
+        {
+            "to": "ada@example.com",
+            "distinct_id": "user_123",
+            "idempotency_key": "digest-2026-49-user_123",
+            "template_data": {"first_name": "Ada"},
+        },
+        {
+            "to": "alan@example.com",
+            "distinct_id": "user_456",
+            "idempotency_key": "digest-2026-49-user_456",
+            "template_data": {"first_name": "Alan"},
+        },
     ],
 )
 ```
@@ -40,8 +60,18 @@ result = $posthog.emails.batch(
   template_id: template_id,
   template_data: { team: 'Hedgebox' },
   recipients: [
-    { to: 'ada@example.com', distinct_id: 'user_123', idempotency_key: 'digest-2026-49-user_123', template_data: { first_name: 'Ada' } },
-    { to: 'alan@example.com', distinct_id: 'user_456', idempotency_key: 'digest-2026-49-user_456', template_data: { first_name: 'Alan' } }
+    {
+      to: 'ada@example.com',
+      distinct_id: 'user_123',
+      idempotency_key: 'digest-2026-49-user_123',
+      template_data: { first_name: 'Ada' }
+    },
+    {
+      to: 'alan@example.com',
+      distinct_id: 'user_456',
+      idempotency_key: 'digest-2026-49-user_456',
+      template_data: { first_name: 'Alan' }
+    }
   ]
 )
 ```
@@ -73,8 +103,18 @@ $result = PostHog::emails()->batch([
     'template_id' => $templateId,
     'template_data' => ['team' => 'Hedgebox'],
     'recipients' => [
-        ['to' => 'ada@example.com', 'distinct_id' => 'user_123', 'idempotency_key' => 'digest-2026-49-user_123', 'template_data' => ['first_name' => 'Ada']],
-        ['to' => 'alan@example.com', 'distinct_id' => 'user_456', 'idempotency_key' => 'digest-2026-49-user_456', 'template_data' => ['first_name' => 'Alan']],
+        [
+            'to' => 'ada@example.com',
+            'distinct_id' => 'user_123',
+            'idempotency_key' => 'digest-2026-49-user_123',
+            'template_data' => ['first_name' => 'Ada'],
+        ],
+        [
+            'to' => 'alan@example.com',
+            'distinct_id' => 'user_456',
+            'idempotency_key' => 'digest-2026-49-user_456',
+            'template_data' => ['first_name' => 'Alan'],
+        ],
     ],
 ]);
 ```
@@ -84,8 +124,18 @@ result, err := client.Emails().Batch(ctx, posthog.TemplateEmailBatch{
     TemplateID:   templateID,
     TemplateData: map[string]interface{}{"team": "Hedgebox"},
     Recipients: []posthog.BatchRecipient{
-        {To: "ada@example.com", DistinctID: "user_123", IdempotencyKey: "digest-2026-49-user_123", TemplateData: map[string]interface{}{"first_name": "Ada"}},
-        {To: "alan@example.com", DistinctID: "user_456", IdempotencyKey: "digest-2026-49-user_456", TemplateData: map[string]interface{}{"first_name": "Alan"}},
+        {
+            To:             "ada@example.com",
+            DistinctID:     "user_123",
+            IdempotencyKey: "digest-2026-49-user_123",
+            TemplateData:   map[string]interface{}{"first_name": "Ada"},
+        },
+        {
+            To:             "alan@example.com",
+            DistinctID:     "user_456",
+            IdempotencyKey: "digest-2026-49-user_456",
+            TemplateData:   map[string]interface{}{"first_name": "Alan"},
+        },
     },
 })
 ```
@@ -97,8 +147,20 @@ var result = await emails.BatchAsync(new SendTemplateBatchOptions
     TemplateData = new Dictionary<string, object> { ["team"] = "Hedgebox" },
     Recipients =
     [
-        new BatchRecipient { To = "ada@example.com", DistinctId = "user_123", IdempotencyKey = "digest-2026-49-user_123", TemplateData = new Dictionary<string, object> { ["first_name"] = "Ada" } },
-        new BatchRecipient { To = "alan@example.com", DistinctId = "user_456", IdempotencyKey = "digest-2026-49-user_456", TemplateData = new Dictionary<string, object> { ["first_name"] = "Alan" } },
+        new BatchRecipient
+        {
+            To = "ada@example.com",
+            DistinctId = "user_123",
+            IdempotencyKey = "digest-2026-49-user_123",
+            TemplateData = new Dictionary<string, object> { ["first_name"] = "Ada" },
+        },
+        new BatchRecipient
+        {
+            To = "alan@example.com",
+            DistinctId = "user_456",
+            IdempotencyKey = "digest-2026-49-user_456",
+            TemplateData = new Dictionary<string, object> { ["first_name"] = "Alan" },
+        },
     ],
 });
 ```
@@ -109,8 +171,18 @@ var result = await emails.BatchAsync(new SendTemplateBatchOptions
     template_id: template_id,
     template_data: %{team: "Hedgebox"},
     recipients: [
-      %{to: "ada@example.com", distinct_id: "user_123", idempotency_key: "digest-2026-49-user_123", template_data: %{first_name: "Ada"}},
-      %{to: "alan@example.com", distinct_id: "user_456", idempotency_key: "digest-2026-49-user_456", template_data: %{first_name: "Alan"}}
+      %{
+        to: "ada@example.com",
+        distinct_id: "user_123",
+        idempotency_key: "digest-2026-49-user_123",
+        template_data: %{first_name: "Ada"}
+      },
+      %{
+        to: "alan@example.com",
+        distinct_id: "user_456",
+        idempotency_key: "digest-2026-49-user_456",
+        template_data: %{first_name: "Alan"}
+      }
     ]
   )
 ```
@@ -119,7 +191,24 @@ var result = await emails.BatchAsync(new SendTemplateBatchOptions
 curl -X POST "https://us.posthog.com/api/messaging/send/email_batch/" \
   -H "Authorization: Bearer $POSTHOG_PROJECT_SECRET_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"template_id": "<template_id>", "message_data": {"team": "Hedgebox"}, "recipients": [{"to": "ada@example.com", "distinct_id": "user_123", "idempotency_key": "digest-2026-49-user_123", "message_data": {"first_name": "Ada"}}, {"to": "alan@example.com", "distinct_id": "user_456", "idempotency_key": "digest-2026-49-user_456", "message_data": {"first_name": "Alan"}}]}'
+  -d '{
+    "template_id": "<template_id>",
+    "message_data": {"team": "Hedgebox"},
+    "recipients": [
+      {
+        "to": "ada@example.com",
+        "distinct_id": "user_123",
+        "idempotency_key": "digest-2026-49-user_123",
+        "message_data": {"first_name": "Ada"}
+      },
+      {
+        "to": "alan@example.com",
+        "distinct_id": "user_456",
+        "idempotency_key": "digest-2026-49-user_456",
+        "message_data": {"first_name": "Alan"}
+      }
+    ]
+  }'
 ```
 
 </MultiLanguage>
@@ -161,7 +250,7 @@ The SDKs return a result for each recipient too, with the recipient's position, 
 | --- | --- | --- |
 | `queued` | PostHog accepted the email. | Nothing. Check its status later, as for a single send. |
 | `failed` | PostHog didn't queue the email. The error says why, such as a suppressed address. | Fix the cause before you send it again. |
-| `unconfirmed` | The SDK can't tell if PostHog queued the email, such as after a lost response. It can still go out. | Send it again with the same email and the same idempotency key, within 24 hours of the first request that used the key. It then goes out once. After 24 hours, look it up by its key first. |
+| `unconfirmed` | The SDK can't tell if PostHog queued the email, such as after a lost response. It can still go out. | Send it again with the same email and the same idempotency key, within 24 hours of the first request that used the key. The key stops PostHog from sending it twice. If the resend is unconfirmed too, send it again the same way within those 24 hours. After 24 hours, look it up by its key first. |
 
 In the API, a result error with `"retryable": true` is the same as `unconfirmed`. Its code is `delivery_unavailable`.
 
@@ -176,7 +265,7 @@ PostHog refuses some requests as a whole, such as when the project is over its e
 | `429` | `throttled` | The batch would go over the [send rate limit](/docs/workflows/transactional/retries-and-errors#rate-limits). Each recipient counts toward it. Wait for the time in the `Retry-After` header. |
 | `503` | `delivery_unavailable` | PostHog didn't confirm the batch, so some of its emails can still go out. Send the same batch again, with the same idempotency key for each recipient, within 24 hours. |
 
-When a response is lost, or PostHog refuses a retry of a batch whose first response was lost, some emails can still go out. Send the same batch again within 24 hours, with the same template, data, recipients, and keys. Or [look each email up by its key](/docs/workflows/transactional/status#find-an-email-by-its-idempotency-key). The SDKs mark these recipients as `unconfirmed`.
+When a response is lost, or PostHog refuses a retry of a batch whose first response was lost, some emails can still go out. Send the same batch again within 24 hours, with the same template, data, recipients, and keys. Or [look each email up by its key](/docs/workflows/transactional/status#find-an-email-by-its-idempotency-key). Within one call, the SDKs mark these recipients as `unconfirmed`. A new call that PostHog refuses reports them as `failed`, even when an earlier call queued their emails.
 
 If the retry gets `batch_unavailable` or a `404`, another batch gets the same answer, and the refusal doesn't prove that the earlier request sent nothing. For a batch with `template_id`, check the template ID. Then, within 24 hours of the first request with each key, send each recipient on its own with a [single send](/docs/workflows/transactional/send-from-code) that repeats the batch's email exactly: the same address, distinct ID, and key, and the same template ID with the merged data, or the same `template_key`, content, and options. After 24 hours, look each email up by its key instead.
 

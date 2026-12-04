@@ -170,7 +170,7 @@ Scheduled sends can get the same errors as any other send. See [retries and erro
 | Code | From | What to do |
 | --- | --- | --- |
 | `scheduled_too_far` | PostHog, `400` | Send a time at most 7 days ahead. |
-| A field code, with `attr` set to `scheduled_at` | PostHog, `400` | Send an ISO 8601 time with a UTC offset, such as `2026-12-10T09:00:00Z`. |
+| A field code, with `attr` set to `scheduled_at` | PostHog, `400` | Send an ISO 8601 time in the next 7 days, with a UTC offset, in the format `YYYY-MM-DDThh:mm:ssZ`. |
 | `invalid_scheduled_at` | SDKs | Send a real date and time with a UTC offset. The SDK sends nothing. |
 | `scheduling_requires_cloud` | SDKs | Send through PostHog Cloud. The SDK sends nothing. |
 | `schedule_not_confirmed` | SDKs | PostHog accepted the email but didn't confirm its time, so it can go out at another time. The error has the message ID. [Read its status](/docs/workflows/transactional/status) before you send it again. If you send it again, use the same idempotency key and the same request, within 24 hours. If the SDK made the key, don't send it again. |
