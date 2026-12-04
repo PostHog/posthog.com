@@ -23,6 +23,10 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 
 ## Installation
 
+The SDK requires Erlang/OTP 28.3 or later and Elixir 1.18.4 or later, so every app runs on an `:ssl` that supports the post-quantum hybrid TLS key exchange `x25519mlkem768`. Compiling the SDK on an older OTP fails with a message naming the minimum.
+
+OTP 29 or later prefers `x25519mlkem768` by default. OTP 28.3 or later offers it after the classical groups. To prefer it there for PostHog's requests only, set a custom `api_client_module`, as the [`PostHog.API.Client` docs](https://hexdocs.pm/posthog/PostHog.API.Client.html) show. Either way, it needs OTP built against OpenSSL 3.5 or later.
+
 import ElixirInstall from '../../integrate/_snippets/install-elixir.mdx'
 
 <ElixirInstall />
