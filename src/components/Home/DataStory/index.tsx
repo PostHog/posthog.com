@@ -15,7 +15,7 @@ const StepLink = ({ to, children }: { to: string; children: React.ReactNode }): 
     </Link>
 )
 
-const SourceCountLink = (): JSX.Element => <StepLink to={SOURCES_URL}>{useSourceCountLabel()} other tools</StepLink>
+const SourceCountLink = (): JSX.Element => <StepLink to={SOURCES_URL}>{useSourceCountLabel()} sources</StepLink>
 
 const STEPS = [
     {
@@ -46,11 +46,11 @@ const STEPS = [
         Scene: ActScene,
     },
     {
-        title: 'Let PostHog self-drive',
+        title: 'Let PostHog drive',
         description: (
             <>
-                If you enable <StepLink to="/self-driving">self-driving</StepLink>, when a report is ready, PostHog
-                writes the pull request for you. You review and merge. After the change ships, PostHog checks whether it
+                Enable <StepLink to="/self-driving">Self-Driving</StepLink> and when a report is ready, PostHog writes
+                the pull request for you. You review and merge. After the change ships, PostHog checks whether it
                 worked. Any new problem starts the loop again.
             </>
         ),
