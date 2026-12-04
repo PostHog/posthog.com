@@ -46,7 +46,7 @@ With the flag on, nothing is truncated or redacted. On posthog-python 8.0.0+ and
 
 ## Calling capture_ai directly
 
-If you build AI events yourself instead of using the integrations, call `capture_ai` (Python) or `captureAi` (Node) instead of `capture`. It takes the same arguments as `capture` and returns the captured event's UUID. The other capture v1 SDKs have an AI capture method too: `EnqueueAI` in Go, `capture_ai` in Rust, and `captureAi` in React Native 5.0 and later. Your SDK's [migration guide](/docs/libraries#sdk-versions-and-capture-v1) lists its AI settings.
+If you build AI events yourself instead of using the integrations, call `capture_ai` (Python) or `captureAi` (Node) instead of `capture`. It takes the same arguments as `capture` and returns the captured event's UUID. The other capture v1 SDKs have an AI capture method too: `EnqueueAI` in Go, `capture_ai` in Rust, and `captureAi` in React Native 5.0 and later, which returns `undefined` when the event isn't queued, such as when the user has opted out. Your SDK's [migration guide](/docs/libraries#sdk-versions-and-capture-v1) lists its AI settings.
 
 <CalloutBox icon="IconWarning" title="Plain capture drops large events in Python" type="caution">
 
@@ -87,6 +87,15 @@ const uuid = posthog.captureAi({
     $ai_input: messages,
     $ai_output_choices: choices,
   },
+})
+```
+
+```react-native
+const uuid = posthog.captureAi('$ai_generation', {
+  $ai_trace_id: traceId,
+  $ai_model: 'gpt-5',
+  $ai_input: messages,
+  $ai_output_choices: choices,
 })
 ```
 
