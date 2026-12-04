@@ -8,6 +8,7 @@ import { useQuestions } from 'hooks/useQuestions'
 import { QuestionData, StrapiRecord } from 'lib/strapi'
 
 const TOPIC_SLUG = 'shipping-and-learning'
+const FALLBACK_HEADING = 'Shipping & learning'
 const POST_LIMIT = 6
 const MARKDOWN_IMAGE = /!\[([^\]]*)\]\(([^)\s]+)/
 const IMAGE_FILE_NAME = /\.(png|jpe?g|gif|webp|avif|svg)$/i
@@ -20,10 +21,26 @@ const PINBOARD_TILTS = [
     '-rotate-[0.75deg]',
     'rotate-[0.5deg]',
 ]
+// The 300 shades of brand.posthog.com, which `@posthog/brand` calls `lighter`.
+const STICKY_NOTE_PAPERS = [
+    'bg-brand-lemon-lighter',
+    'bg-brand-coral-lighter',
+    'bg-brand-teal-lighter',
+    'bg-brand-blue-lighter',
+    'bg-brand-lime-lighter',
+    'bg-brand-purple-lighter',
+    'bg-brand-tangerine-lighter',
+    'bg-brand-corn-blue-lighter',
+    'bg-brand-yellow-lighter',
+    'bg-brand-violet-lighter',
+    'bg-brand-green-lighter',
+    'bg-brand-cobalt-lighter',
+]
 
 type BodyImage = { url: string; alt: string }
 
 type ShippedPost = {
+    id: number
     subject: string
     threadUrl: string
     excerpt: string
@@ -50,6 +67,7 @@ function printUrl(url: string): string {
 function toShippedPost(post: StrapiRecord<QuestionData>): ShippedPost {
     const { subject, permalink, body, numReplies, profile } = post.attributes
     return {
+        id: post.id,
         subject,
         threadUrl: `/forum/p/${permalink}`,
         excerpt: removeMarkdown(body || '', { useImgAltText: false }).slice(0, 900),
@@ -123,6 +141,7 @@ function PinboardItem({ post, position }: { post?: ShippedPost; position: number
     const [hasImageFailed, setHasImageFailed] = useState(false)
     const image = hasImageFailed ? null : post?.image ?? null
     const tilt = PINBOARD_TILTS[position % PINBOARD_TILTS.length]
+    const paper = image ? 'bg-white' : STICKY_NOTE_PAPERS[(post?.id ?? 0) % STICKY_NOTE_PAPERS.length]
     const slot = image ? (
         <div className="aspect-video overflow-hidden bg-black/10">
             <img
@@ -140,23 +159,7 @@ function PinboardItem({ post, position }: { post?: ShippedPost; position: number
     )
     return (
         <li className={`relative ${tilt}`}>
-            {image && (
-                <span
-                    aria-hidden="true"
-                    className="absolute -top-2 left-1/2 z-10 h-5 w-16 -translate-x-1/2 rotate-2 bg-white/70 shadow-sm"
-                />
-            )}
-            {!image && (
-                <span
-                    aria-hidden="true"
-                    className="absolute -top-1.5 left-1/2 z-10 size-3 -translate-x-1/2 rounded-full bg-red shadow-md"
-                />
-            )}
-            <article
-                className={`relative flex flex-col gap-3 p-3 pb-4 text-black shadow-lg ${
-                    image ? 'bg-white' : 'bg-light-yellow'
-                }`}
-            >
+            <article className={`relative flex flex-col gap-3 p-3 pb-4 text-black shadow-lg ${paper}`}>
                 {image && slot}
                 <Title post={post} />
                 {!image && slot}
@@ -166,7 +169,7 @@ function PinboardItem({ post, position }: { post?: ShippedPost; position: number
     )
 }
 
-export default function ShippingAndLearning(): JSX.Element | null {
+export default function ShippingAndLearning(): JSX.Element {
     const { questions, isFirstLoad } = useQuestions({
         limit: POST_LIMIT,
         sort: ['publishedAt:desc', 'id:desc'],
@@ -174,18 +177,23 @@ export default function ShippingAndLearning(): JSX.Element | null {
         populate: feedPopulate,
         filters: { $and: [{ forumTopic: { slug: { $eq: TOPIC_SLUG } } }] },
     })
+    // SWR retries a failed request with isLoading true again, so the first settle decides the state.
+    const [hasSettled, setHasSettled] = useState(false)
+    if (!isFirstLoad && !hasSettled) setHasSettled(true)
     const posts = questions.data
     const topic = posts[0]?.attributes.forumTopic?.data
-    if (!isFirstLoad && !topic) return null
+    const isUnavailable = hasSettled && !topic
 
-    const shippedPosts: (ShippedPost | undefined)[] = isFirstLoad
-        ? Array.from({ length: POST_LIMIT }, () => undefined)
-        : posts.map(toShippedPost)
+    const shippedPosts: (ShippedPost | undefined)[] = topic
+        ? posts.map(toShippedPost)
+        : Array.from({ length: POST_LIMIT }, () => undefined)
 
     return (
         <section className="mt-12 leading-normal">
             <div className="flex items-baseline justify-between gap-4">
-                <h2 className="m-0 h-7 text-xl font-bold leading-7">{topic?.attributes.label ?? '\u00a0'}</h2>
+                <h2 className="m-0 h-7 text-xl font-bold leading-7">
+                    {topic?.attributes.label ?? (isUnavailable ? FALLBACK_HEADING : '\u00a0')}
+                </h2>
                 <Link
                     to={`/forum/t/${TOPIC_SLUG}`}
                     className="shrink-0 whitespace-nowrap text-sm font-semibold text-primary hover:underline"
@@ -193,11 +201,22 @@ export default function ShippingAndLearning(): JSX.Element | null {
                     All posts &rarr;
                 </Link>
             </div>
-            <ul className="m-0 mt-4 grid list-none grid-cols-1 gap-8 rounded-md border border-primary bg-accent p-6 @md:grid-cols-2 @2xl:grid-cols-3 @xl:p-8">
-                {shippedPosts.map((post, position) => (
-                    <PinboardItem key={post?.threadUrl ?? position} post={post} position={position} />
-                ))}
-            </ul>
+            <div className="relative mt-4">
+                <ul
+                    className={`m-0 grid list-none grid-cols-1 gap-8 rounded-md border border-primary bg-accent p-6 @md:grid-cols-2 @2xl:grid-cols-3 @xl:p-8 ${
+                        isUnavailable ? '[&>li]:invisible' : ''
+                    }`}
+                >
+                    {shippedPosts.map((post, position) => (
+                        <PinboardItem key={post?.threadUrl ?? position} post={post} position={position} />
+                    ))}
+                </ul>
+                {isUnavailable && (
+                    <p className="absolute inset-0 m-0 flex items-center justify-center p-6 text-center text-secondary">
+                        No posts to show right now.
+                    </p>
+                )}
+            </div>
             <div className="mt-6 flex flex-col gap-3 rounded-md border border-dashed border-primary p-4 @xl:flex-row @xl:items-center @xl:justify-between">
                 <p className="m-0 flex min-h-12 items-center text-secondary">
                     Shipped something with PostHog? Post what you made and what you learned.

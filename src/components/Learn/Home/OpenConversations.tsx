@@ -62,7 +62,7 @@ function ConversationRowPlaceholder(): JSX.Element {
     )
 }
 
-export default function OpenConversations(): JSX.Element | null {
+export default function OpenConversations(): JSX.Element {
     const [sectionHeading] = useState(pickSectionHeading)
     const createdSince = dayjs().subtract(MAX_AGE_DAYS, 'day').startOf('day').toISOString()
     const { questions, isFirstLoad } = useQuestions({
@@ -81,9 +81,12 @@ export default function OpenConversations(): JSX.Element | null {
             ],
         },
     })
+    // SWR retries a failed request with isLoading true again, so the first settle decides the state.
+    const [hasSettled, setHasSettled] = useState(false)
+    if (!isFirstLoad && !hasSettled) setHasSettled(true)
     const conversations = questions.data.filter((post) => !hasCommunityReply(post)).slice(0, SHOWN_CONVERSATION_LIMIT)
-
-    if (!isFirstLoad && conversations.length === 0) return null
+    const hasNoConversations = conversations.length === 0
+    const isUnavailable = hasSettled && hasNoConversations
 
     return (
         <section className="mt-12">
@@ -96,15 +99,26 @@ export default function OpenConversations(): JSX.Element | null {
                     Forum &rarr;
                 </Link>
             </div>
-            <ul className="m-0 mt-4 list-none overflow-hidden rounded-md border border-primary bg-primary p-0 leading-normal [&>li:last-child]:border-b-0 [&_a.group]:truncate">
-                {isFirstLoad &&
-                    Array.from({ length: SHOWN_CONVERSATION_LIMIT }, (_, position) => (
-                        <ConversationRowPlaceholder key={position} />
+            <div className="relative mt-4">
+                <ul
+                    className={`m-0 list-none overflow-hidden rounded-md border border-primary bg-primary p-0 leading-normal [&>li:last-child]:border-b-0 [&_a.group]:truncate ${
+                        isUnavailable ? '[&>li]:invisible' : ''
+                    }`}
+                >
+                    {hasNoConversations &&
+                        Array.from({ length: SHOWN_CONVERSATION_LIMIT }, (_, position) => (
+                            <ConversationRowPlaceholder key={position} />
+                        ))}
+                    {conversations.map((post) => (
+                        <PostRow key={post.id} post={post} showTopic showPin={false} />
                     ))}
-                {conversations.map((post) => (
-                    <PostRow key={post.id} post={post} showTopic showPin={false} />
-                ))}
-            </ul>
+                </ul>
+                {isUnavailable && (
+                    <p className="absolute inset-0 m-0 flex items-center justify-center p-6 text-center text-secondary">
+                        No open conversations to show right now.
+                    </p>
+                )}
+            </div>
         </section>
     )
 }
