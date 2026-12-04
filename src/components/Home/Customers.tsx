@@ -365,7 +365,7 @@ export const Customers = ({ tableClassName = '' }: { tableClassName?: string }) 
                                 </div>
                             </div>
                         ))}
-                        <div className="pointer-events-auto absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+                        <div className="pointer-events-auto absolute left-1/2 top-2 -translate-x-1/2">
                             <Tooltip
                                 trigger={
                                     <button
