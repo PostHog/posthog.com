@@ -153,15 +153,15 @@ PostHog returns `200` with one result for each recipient, in the order of the re
 }
 ```
 
-Each result has the recipient's message ID, also when it has an error. Use it to [check the status](/docs/workflows/transactional/status) of that email. An error has the same codes as a single send, such as `recipient_suppressed`. See [retries and errors](/docs/workflows/transactional/retries-and-errors#what-to-retry).
+Each result has a message ID, also when it has an error. Use it to [check the status](/docs/workflows/transactional/status) of that email. With `idempotency_key_reused`, the ID is the earlier email that holds the key, not this recipient's email. An error has the same codes as a single send, such as `recipient_suppressed`. See [retries and errors](/docs/workflows/transactional/retries-and-errors#what-to-retry).
 
-The SDKs return a result for each recipient too, with the recipient's position, address, idempotency key, message ID, and a status:
+The SDKs return a result for each recipient too, with the recipient's position, address, idempotency key, and a status. It has a message ID when PostHog returned one. Without one, [look the email up by its key](/docs/workflows/transactional/status#find-an-email-by-its-idempotency-key).
 
 | Status | What it means | What to do |
 | --- | --- | --- |
 | `queued` | PostHog accepted the email. | Nothing. Check its status later, as for a single send. |
 | `failed` | PostHog didn't queue the email. The error says why, such as a suppressed address. | Fix the cause before you send it again. |
-| `unconfirmed` | The SDK can't tell if PostHog queued the email, such as after a lost response. It can still go out. | Send it again with the same email and the same idempotency key, within 24 hours of the first request that used the key. It then goes out once. |
+| `unconfirmed` | The SDK can't tell if PostHog queued the email, such as after a lost response. It can still go out. | Send it again with the same email and the same idempotency key, within 24 hours of the first request that used the key. It then goes out once. After 24 hours, look it up by its key first. |
 
 In the API, a result error with `"retryable": true` is the same as `unconfirmed`. Its code is `delivery_unavailable`.
 
@@ -174,15 +174,17 @@ PostHog refuses some requests as a whole, such as when the project is over its e
 | `413` | `content_too_large` | The batch is larger than PostHog takes at once. Split the recipients into smaller batches. |
 | `400` | `content_too_large` | The shared content or `message_data` is over 256 KiB. Smaller batches don't help. Make it smaller, or send those emails one at a time. |
 | `429` | `throttled` | The batch would go over the [send rate limit](/docs/workflows/transactional/retries-and-errors#rate-limits). Each recipient counts toward it. Wait for the time in the `Retry-After` header. |
-| `503` | `delivery_unavailable` | PostHog didn't confirm the batch, so some of its emails can still go out. Send the batch again with the same idempotency key for each recipient. |
+| `503` | `delivery_unavailable` | PostHog didn't confirm the batch, so some of its emails can still go out. Send the same batch again, with the same idempotency key for each recipient, within 24 hours. |
 
-When a response is lost, or PostHog refuses a retry of a batch whose first response was lost, some emails can still go out. Send each recipient again with the same idempotency key, or [look the email up by its key](/docs/workflows/transactional/status#find-an-email-by-its-idempotency-key). The SDKs mark these recipients as `unconfirmed`.
+When a response is lost, or PostHog refuses a retry of a batch whose first response was lost, some emails can still go out. Send the same batch again within 24 hours, with the same template, data, recipients, and keys. Or [look each email up by its key](/docs/workflows/transactional/status#find-an-email-by-its-idempotency-key). The SDKs mark these recipients as `unconfirmed`.
 
 The SDKs retry a batch for you after a network error, a rate limit, or a `503`, with the same key for each recipient.
 
 ## Idempotency keys
 
-Build each recipient's key from the record that the email is for, such as `digest-2026-49-user_123` for one person's digest of one week. Then a new run of the same job makes the same keys, and PostHog sends nothing twice. Never build a key from the time of the run.
+Build each recipient's key from the record that the email is for, such as `digest-2026-49-user_123` for one person's digest of one week. Then a new run of the same job makes the same keys, and PostHog doesn't send an email twice. Never build a key from the time of the run.
+
+PostHog keeps a key for 7 days. The SDKs tell you to send an `unconfirmed` email again within 24 hours of the first request with its key. To be safe, rerun a job within 24 hours. After that, look each email up by its key before you send it again.
 
 - **Different for each recipient.** Two recipients with the same key fail the whole batch with `400`.
 - **Made by an SDK.** A key that an SDK makes covers only its own retries in that call. When a job can stop and run again, pass keys that you build.

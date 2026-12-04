@@ -116,10 +116,12 @@ curl -X POST "https://us.posthog.com/api/messaging/send/email/" \
   -H "Authorization: Bearer $POSTHOG_PROJECT_SECRET_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: trial-ending-8f14e45f" \
-  -d '{"template_key": "trial-ending", "to": "ada@example.com", "distinct_id": "user_123", "subject": "Your trial ends tomorrow", "html": "<p>Your trial ends tomorrow.</p>", "scheduled_at": "2026-12-10T09:00:00Z"}'
+  -d '{"template_key": "trial-ending", "to": "ada@example.com", "distinct_id": "user_123", "subject": "Your trial ends tomorrow", "html": "<p>Your trial ends tomorrow.</p>", "scheduled_at": "<time_in_the_next_7_days>"}'
 ```
 
 </MultiLanguage>
+
+In the REST example, replace `<time_in_the_next_7_days>` with a time, such as `2026-12-10T09:00:00Z`.
 
 The time needs a UTC offset:
 
@@ -171,4 +173,4 @@ Scheduled sends can get the same errors as any other send. See [retries and erro
 | A field code, with `attr` set to `scheduled_at` | PostHog, `400` | Send an ISO 8601 time with a UTC offset, such as `2026-12-10T09:00:00Z`. |
 | `invalid_scheduled_at` | SDKs | Send a real date and time with a UTC offset. The SDK sends nothing. |
 | `scheduling_requires_cloud` | SDKs | Send through PostHog Cloud. The SDK sends nothing. |
-| `schedule_not_confirmed` | SDKs | PostHog accepted the email but didn't confirm its time, so it can go out at another time. The error has the message ID. [Read its status](/docs/workflows/transactional/status) before you send it again. If you send it again, use the same idempotency key. If the SDK made the key, don't send it again. |
+| `schedule_not_confirmed` | SDKs | PostHog accepted the email but didn't confirm its time, so it can go out at another time. The error has the message ID. [Read its status](/docs/workflows/transactional/status) before you send it again. If you send it again, use the same idempotency key and the same request, within 24 hours. If the SDK made the key, don't send it again. |
