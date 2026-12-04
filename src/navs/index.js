@@ -2008,7 +2008,7 @@ export const handbookSidebar = [
                 url: '/handbook/engineering/posthog-com/overview',
             },
             {
-                name: 'Should I open an issue or a PR?',
+                name: 'Which website changes need approval?',
                 url: '/handbook/engineering/posthog-com/issue-or-pr',
             },
             {
