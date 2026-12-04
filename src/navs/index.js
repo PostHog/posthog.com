@@ -7541,7 +7541,7 @@ export const docsMenu = {
                     ],
                 },
                 {
-                    name: 'Instrumentation best practices',
+                    name: 'Best practices',
                     url: '/docs/ai-observability/instrumentation',
                     icon: 'IconWrench',
                     color: 'orange',
@@ -7554,23 +7554,33 @@ export const docsMenu = {
                     featured: true,
                 },
                 {
-                    name: 'Tracking custom properties',
+                    name: 'Custom properties',
                     url: '/docs/ai-observability/custom-properties',
                     icon: 'IconGear',
                     color: 'purple',
                     featured: true,
                 },
                 {
-                    name: 'Link Session Replay',
+                    name: 'Link other products',
+                },
+                {
+                    name: 'Session Replay',
                     url: '/docs/ai-observability/link-session-replay',
                     icon: 'IconRewindPlay',
                     color: 'blue',
                 },
                 {
-                    name: 'Link Error Tracking',
+                    name: 'Error Tracking',
                     url: '/docs/ai-observability/link-error-tracking',
                     icon: 'IconWarning',
                     color: 'red',
+                },
+                {
+                    name: 'Distributed tracing',
+                    // #top opens the page at the top. Any hash keeps the page in the Distributed tracing sidebar (see activeMenu.test.ts)
+                    url: '/docs/distributed-tracing/link-ai-observability#top',
+                    icon: 'IconListTree',
+                    color: 'purple',
                 },
                 {
                     name: 'Tracing',
