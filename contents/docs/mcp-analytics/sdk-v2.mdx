@@ -37,12 +37,14 @@ Both sources are unverified. See [model capture](/docs/mcp-analytics/events#mode
 
 MCP App tools are captured like any other tool call. Instrumenting doesn't change what the App returns: `ui://` resources, structured output, and metadata pass through unchanged. Resource reads never include the body.
 
+## Multi round-trip requests
+
+Every SDK captures multi round-trip requests (`resultType: "input_required"`) in tool calls. Each `input_required` result is a `$mcp_input_required` event, and the retry that completes the call is the `$mcp_tool_call`. See [multi round-trip requests in tool calls](/docs/mcp-analytics/events#multi-round-trip-requests-in-tool-calls).
+
 ## Not instrumented yet
 
-No SDK handles tasks yet:
+No SDK records multi round-trip requests from `prompts/get` or `resources/read` yet. No SDK handles tasks yet:
 
 | `2026-07-28` feature | What you get today |
 | --- | --- |
 | **Tasks** (`io.modelcontextprotocol/tasks`) | A tool returning a task handle records an instant success, so task-based tools look fast and always-succeeding. |
-
-Every SDK captures multi round-trip requests (`resultType: "input_required"`) in tool calls. Each `input_required` result is a `$mcp_input_required` event, and the retry that completes the call is the `$mcp_tool_call`. Rounds from `prompts/get` and `resources/read` aren't recorded yet. See [multi round-trip requests in tool calls](/docs/mcp-analytics/events#multi-round-trip-requests-in-tool-calls).
