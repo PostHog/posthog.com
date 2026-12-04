@@ -4,7 +4,7 @@ sidebar: Docs
 showTitle: true
 ---
 
-<!-- DRAFT for launch. Written against PostHog/posthog master. Engine list: confirm which engines are live at launch. -->
+<!-- DRAFT for launch. Written against PostHog/posthog master. Engine list: the four engines on master since PostHog/posthog#147648. -->
 
 A **check** is one prompt answered by one engine in one run.
 Every number in AI visibility is counted from checks, so it helps to know how they're collected.
@@ -30,16 +30,14 @@ Each project chooses its engines in **Settings**, under **Engines**.
 | --- | --- | --- | --- |
 | **Claude** | Anthropic's API with its web search tool, up to 3 searches per answer | Yes | Yes |
 | **ChatGPT** | OpenAI's Responses API with its web search tool, asked to stop at 3 searches per answer | Yes | Yes |
-| **Perplexity** | Perplexity Sonar through its API, with web search | Yes | No |
-| **Exa** | Exa's answer API, which cites from Exa's own search index | Yes | No |
 | **Claude (no search)** | The same Claude model with no tools | No | No |
 | **ChatGPT (no search)** | The same OpenAI model with no tools | No | No |
 
-<!-- Models today: claude-sonnet-5 (AEO_ANTHROPIC_MODEL) and gpt-6-luna (AEO_OPENAI_MODEL). Perplexity is off until AEO_PERPLEXITY_ENABLED. Exa runs only where EXA_API_KEY is set. Decide whether the docs name models. -->
+<!-- Models today: claude-sonnet-5 (AEO_ANTHROPIC_MODEL) and gpt-6-luna (AEO_OPENAI_MODEL). Decide whether the docs name models. -->
 
 An engine that isn't available on your PostHog instance shows "This engine isn't set up for this project yet" and doesn't run, whatever its setting says.
 
-Setup turns on Claude and ChatGPT and turns the others off. Turn more on in Settings. Perplexity and Exa run only where PostHog has set them up for your instance.
+Setup turns on Claude and ChatGPT. Turn on the no-search engines in Settings.
 
 ### How each engine is collected
 
@@ -51,8 +49,6 @@ This is a different thing from a person typing into the ChatGPT or Claude app:
 - The apps decide for themselves whether to search the web. The web-search engines here always have search available.
 
 So treat **ChatGPT** in AI visibility as "OpenAI's model with web search, asked through the API", and compare trends rather than single answers with what you see in the app.
-
-**Exa** is a search engine with an answer API, not an assistant. Its citations show whether a search index built for AI finds your pages, and it's useful as a baseline next to the assistants.
 
 ## What models know vs what they search
 
@@ -67,7 +63,7 @@ Until a model trained after your page was published ships, the page can only rea
 
 The two kinds of engine measure each of these:
 
-- **Web-search engines** (Claude, ChatGPT, Perplexity, Exa) measure what a model finds and cites live. Improving and publishing pages moves these numbers.
+- **Web-search engines** (Claude and ChatGPT) measure what a model finds and cites live. Improving and publishing pages moves these numbers.
 - **No-search engines** (Claude (no search), ChatGPT (no search)) answer from the model's training data alone. They never cite a page, so read their mention rate and sentiment only. They move when a new model ships, not when you publish.
 
 No-search checks are left out of the Overview, Rankings, and the prompt page totals, so they never lower your citation rate. They have their own column in the prompt list, a prompt's per-engine stats, and its check history.

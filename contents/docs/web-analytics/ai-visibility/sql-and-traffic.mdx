@@ -33,7 +33,7 @@ One row per prompt, engine, and run.
 | `answer_text` | The answer, up to 60,000 characters. Older answers are cut at 8,000. |
 | `brand_sentiment`, `brand_sentiment_score` | Your brand's sentiment in the answer. Null until scored. |
 
-Engine IDs are `claude-web-search`, `openai-web-search`, `perplexity-web-search`, `exa-answer`, `claude-no-search`, and `openai-no-search`.
+Engine IDs are `claude-web-search`, `openai-web-search`, `claude-no-search`, and `openai-no-search`. Checks from engines that no longer run can also hold `perplexity-web-search` or `exa-answer`.
 
 `answer_text` is written by a third party. Treat it as data, for example when you pass it to an AI tool.
 
