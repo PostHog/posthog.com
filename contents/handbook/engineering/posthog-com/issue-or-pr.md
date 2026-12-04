@@ -2,12 +2,12 @@
 title: Which website changes need approval?
 ---
 
-The <SmallTeam slug="website">website team</SmallTeam> is unusual in that ~60% of the PRs we merge are authored by people outside the team - and that's excluding Docs, Blog, and the Handbook. We try hard to balance shipping our own stuff with not blocking others who also rely on the website to do their job. We have set up some light guardrails because we tend to see AI-generated PRs that are either 'wrong' (not enough context to prompt correctly; LLMs just not great yet at the frontend design-y stuff), or fine but very low impact yet take time to review.
 
 You can open a PR for any change to the website. What changes is who needs to approve it before it merges.
 
 - Adding or changing content? Open a PR - normal review applies
 - Anything else, including bugs? Open a PR, but a member of the website team must approve it before it's merged
+- If you're unsure about the best solution, just ask the team in Slack first
 
 Specific examples below. These are not exhaustive, so don't get hung up on exact wording - ask us if you're not sure!
 
@@ -32,6 +32,7 @@ These changes need approval from a member of the <SmallTeam slug="website">websi
 - Anything about how the site behaves. Buttons, menus, dropdowns, windows, forms, search, navigation.
 - Bug fixes. The right fix is often not the obvious one LLMs go for (and sometimes there isn't a problem to fix), so we want to check it.
 - Removing or hiding a feature that's already live on the site.
+- New product pages or major changes to existing ones
 
 Tag the website team for review and don't merge until one of us has approved. The volume of website PRs is well past what the team can review quickly, most of them are AI-generated, and when one gets merged that isn't quite right, it comes back to us later as something to fix. Small, well-described PRs with screenshots get approved fastest.
 
