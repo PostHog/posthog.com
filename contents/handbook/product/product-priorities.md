@@ -66,12 +66,11 @@ There are four places where people come across our products:
   - Content
   - Website
 
-The tricky ones are the web UI, and therefore the mobile UI, as well as the marketing website, because everyone wants their product to be the most visible for the best reach.
+The tricky ones are the web UI, and therefore the mobile UI, as well as the marketing website, because everyone wants their product to be the most visible for the best reach. So, we need some principles that help us know how to do this in a way that's best for our customers and best for PostHog.
 
-## Principles for UI & navigation priority of products
+### Principles for UI & navigation priority of products
 
-How things should be grouped and how people get around the app are things that needs dedicated user research to see what lands best, and are owned by <SmallTeam slug="platform-ux" />. As that is likely to change over time, here are some principles that should work as a guiding light:
-
+- **<SmallTeam slug="platform-ux" /> owns the homepage, product grouping, and navigation of the app.** These are things that require dedicated user research to see what lands best, and shouldn't necessarily be decided by this document. The rest of the principles below will help them make these decisions.
 - **Navigation should be consistent.** Buttons should not move, things should not be pushed to the top to get more clicks.
 - **Navigation should reflect the entry-point for jobs that users are trying to do.**
   - For example, Collect -> Manage -> Monitor -> Analyze/Understand -> Action. These names can be changed, but the concept of defined groups of actions is what we should aim for.
