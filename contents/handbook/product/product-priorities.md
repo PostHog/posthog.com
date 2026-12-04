@@ -31,7 +31,7 @@ Putting the data to use is where customers see the value, so those products shou
   - AI Observability events
   - MCP analytics events
 
-Yes, agent data can be thought of as user data or application data or some mix of the two. But, it's an important category of data that we need to make sure we collect, so it's a pillar of its own. Some data types can also fit more than one category - for example, you can get errors, logs, and metrics from the browser, and events from backend SDKs.
+> Yes, agent data can be thought of as user data or application data or some mix of the two. But, it's an important category of data that we need to make sure we collect, so it's a pillar of its own. Some data types can also fit more than one category - for example, you can get errors, logs, and metrics from the browser, and events from backend SDKs.
 
 These categories are somewhat distinct from the actual data structures we use. The data structures we use are limited to events, replays, persons, logs, metrics, and warehouse sources. Everything we build should be built on top of one of these data structures. Any new data type that isn't built on top of these needs to be a conscious decision that involves the <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam>.
 
