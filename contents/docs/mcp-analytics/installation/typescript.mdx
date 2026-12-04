@@ -354,7 +354,7 @@ const start = Date.now()
 const result = await runTool(name, prepared.args)
 
 // Adds the conversation handle to the result, and returns the session to capture:
-const final = posthog.prepareToolResult(result, prepared)
+const preparedResult = posthog.prepareToolResult(result, prepared)
 
 posthog.captureToolCall({
   toolName: name,
@@ -363,17 +363,17 @@ posthog.captureToolCall({
   llmModel: prepared.llmModel,
   llmModelSource: prepared.llmModelSource,
   parameters: prepared.args,
-  response: final.result,
+  response: preparedResult.result,
   durationMs: Date.now() - start,
   isError: false,
-  sessionId: final.sessionId,
-  conversationId: final.conversationId,
+  sessionId: preparedResult.sessionId,
+  conversationId: preparedResult.conversationId,
   distinctId: user.id,
   protocolVersion: requestProtocolVersion,
   groups: { organization: user.orgId },
 })
 
-return final.result
+return preparedResult.result
 
 // Only on a 2025-11-25 initialize handshake:
 posthog.captureInitialize({
@@ -392,14 +392,14 @@ When the tool returns an `input_required` result, `prepareToolResult()` returns 
 // With MCP SDK 2.x, a low-level handler reads them from ctx.mcpReq.inputResponses.
 const inputResponses = request.params.inputResponses
 
-if (final.inputRequests) {
+if (preparedResult.inputRequests) {
   posthog.captureInputRequired({
     toolName: name,
-    inputRequests: final.inputRequests,
+    inputRequests: preparedResult.inputRequests,
     inputResponses,
     durationMs: Date.now() - start,
-    sessionId: final.sessionId,
-    conversationId: final.conversationId,
+    sessionId: preparedResult.sessionId,
+    conversationId: preparedResult.conversationId,
   })
 } else {
   posthog.captureToolCall({ toolName: name, inputResponses /* ...the fields above */ })

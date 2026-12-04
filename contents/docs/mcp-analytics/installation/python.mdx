@@ -219,7 +219,7 @@ def handle_tools_call(request, name, arguments):
         raise
 
     # Adds the conversation handle to the result, and returns the session to capture.
-    final = posthog.prepare_tool_result(result, prepared)
+    prepared_result = posthog.prepare_tool_result(result, prepared)
     posthog.capture_tool_call(
         name,
         intent=prepared.intent,
@@ -227,13 +227,13 @@ def handle_tools_call(request, name, arguments):
         llm_model=prepared.llm_model,
         llm_model_source=prepared.llm_model_source,
         parameters=prepared.args,
-        response=final.result,
+        response=prepared_result.result,
         duration_ms=(time.monotonic() - start) * 1000,
-        session_id=final.session_id,
-        conversation_id=final.conversation_id,
+        session_id=prepared_result.session_id,
+        conversation_id=prepared_result.conversation_id,
         **common,
     )
-    return final.result
+    return prepared_result.result
 ```
 
 Capture the handshake and the tool listing the same way. Only send `capture_initialize` for a `2025-11-25` handshake, because `2026-07-28` has none:
@@ -250,15 +250,15 @@ When the tool returns an `input_required` result, `prepare_tool_result()` sets i
 ```python
 input_responses = params.get("inputResponses")  # from the tools/call request
 
-final = posthog.prepare_tool_result(result, prepared)
-if final.input_requests is not None:
+prepared_result = posthog.prepare_tool_result(result, prepared)
+if prepared_result.input_requests is not None:
     posthog.capture_input_required(
         name,
-        input_requests=final.input_requests,
+        input_requests=prepared_result.input_requests,
         input_responses=input_responses,
         duration_ms=(time.monotonic() - start) * 1000,
-        session_id=final.session_id,
-        conversation_id=final.conversation_id,
+        session_id=prepared_result.session_id,
+        conversation_id=prepared_result.conversation_id,
         **common,
     )
 else:
