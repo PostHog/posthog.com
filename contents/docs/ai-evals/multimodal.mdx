@@ -18,7 +18,7 @@ Use multimodal evals for checks like:
 Multimodal evals need three things:
 
 1. **The files are captured in PostHog.** By default, the SDK integrations redact base64 media before they send events. Turn on full AI capture so the files reach PostHog. See [Capturing large AI events](/docs/ai-observability/large-events#using-the-sdk-integrations).
-2. **The evaluation uses an LLM judge with the LLM with explanation method.** [Decision model](/docs/ai-evals/judge-methods#explanation-or-decision-model) judges and [code-based (Hog)](/docs/ai-evals/judge-methods#code-based-evaluations-hog) evaluations grade the text only.
+2. **The evaluation uses an LLM judge.** Under **Choose how it decides**, pick **LLM judge**. [Decision model](/docs/ai-evals/judge-methods#explanation-or-decision-model), [Code](/docs/ai-evals/judge-methods#code-based-evaluations-hog), and **Sentiment** evaluations grade the text only.
 3. **The judge model can read the file type.** See [Which models read which files](#which-models-read-which-files).
 
 ## Turn on attachments
@@ -27,7 +27,7 @@ Multimodal evals need three things:
 
 1. Navigate to **AI Evals** > **Evaluations**
 2. Create an evaluation, or open an existing one
-3. Set **Judge method** to **LLM with explanation**
+3. Under **Choose how it decides**, pick **LLM judge**
 4. Pick a **Model** that reads the files you capture
 5. Check that **Send attachments to the judge** is selected
 6. Save the evaluation
@@ -65,8 +65,8 @@ Output: assistant: A red ceramic mug with a white hedgehog print and a curved ha
 | File type | Formats | Providers |
 | --- | --- | --- |
 | **Images** | PNG, JPEG, WebP, GIF | Any provider with a model that reads images. Gemini doesn't read GIF. |
-| **PDFs** | PDF | OpenAI, Anthropic, Gemini |
-| **Audio** | WAV, MP3 (all). AAC, AIFF, FLAC, OGG (Gemini only) | Gemini, OpenAI audio models like `gpt-audio` |
+| **PDFs** | PDF | OpenAI (not Azure OpenAI), Anthropic, Gemini |
+| **Audio** | WAV, MP3 (all). AAC, AIFF, FLAC, OGG (Gemini only) | Gemini, OpenAI audio models like `gpt-audio` (not Azure OpenAI) |
 | **Video** | MP4, MPEG, MOV, WebM | Gemini |
 
 On OpenRouter, the judge gets the file types its model reads, based on OpenRouter's model catalog.
@@ -84,7 +84,9 @@ OpenAI audio models read audio only. Pick a Gemini model to judge audio together
 | Video size | 15 MB |
 | Files sent inline, per judge run | 15 MB total |
 
-The judge sends most files as links, and the provider downloads them. The rest go inline, inside the request, and share the 15 MB total. All audio goes inline, and so do PDFs on OpenAI and every file on Gemini 2.0 models.
+A file goes as a link when PostHog stored it apart from the event and the provider downloads links. Every other file goes inline, inside the request, and shares the 15 MB total. For example, all audio goes inline, and so do PDFs on OpenAI and OpenRouter.
+
+Each file also has to fit in one captured AI event. The SDKs send events up to 8 MB, and base64 encoding leaves about 6 MB of that for the raw file. See [Capturing large AI events](/docs/ai-observability/large-events#limits).
 
 ## When a file isn't attached
 
@@ -98,8 +100,9 @@ You can't see the attachments marked not attached. Don't guess what they contain
 A file isn't attached when:
 
 - **The SDK redacted it.** Turn on [full AI capture](/docs/ai-observability/large-events#using-the-sdk-integrations) so the file reaches PostHog.
-- **The model can't read it.** Pick a model from [Which models read which files](#which-models-read-which-files).
+- **The format isn't in [Which models read which files](#which-models-read-which-files), or the model can't read it.** For a format in the table, pick a model that reads it.
 - **It's too large.** See [Limits](#limits).
+- **The transcript is too long.** PostHog cuts a long transcript to fit the judge's text limit. A file mentioned only in a cut part isn't sent, and the judge gets no note for it.
 - **The run has more than 20 files.** The judge gets the 20 most recent: the latest input and the output it grades.
 - **The model provider rejects the files.** PostHog runs the judge again with no files.
 - **Your app sent it as a web link.** PostHog doesn't download files from your app's URLs, so the judge sees only the URL, with no note. To have the judge see the file, capture the file data, like base64, instead of a link.
