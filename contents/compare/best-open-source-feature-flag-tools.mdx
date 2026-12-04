@@ -488,7 +488,7 @@ Self-hosting gives you complete control over your data, which is particularly im
 
 [Local evaluation](/docs/feature-flags/local-evaluation) means feature flags are checked locally within your application rather than making a network request to a remote server for every check. 
 
-This reduces latency and means your feature flags keep working even if the flag service goes down. All eight tools on this list support local evaluation in at least some of their SDKs. For **FeatureHub**, it depends on the type of API key you use. Local evaluation is especially important for performance-sensitive applications and high-traffic services.
+This reduces latency. It can also keep flags working during an outage, if the SDK has cached flag definitions and the properties it needs to evaluate them. A cold start or a condition that can't be evaluated locally can still need a remote request or a fallback value. All eight tools on this list support local evaluation in at least some of their SDKs. For **FeatureHub**, it depends on the type of API key you use. Local evaluation is especially important for performance-sensitive applications and high-traffic services.
 
 </details>
 
