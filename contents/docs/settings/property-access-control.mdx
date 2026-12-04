@@ -64,9 +64,9 @@ If a flag already uses a property that you don't have access to, you can still c
 - Turn the flag on, or restore a deleted flag as active
 - Change its key, [device bucketing](/docs/feature-flags/device-bucketing) setting, or experience continuity setting
 
-For these changes, the error starts "This flag's release conditions use properties you don't have access to" and lists the properties. Adding a restricted property shows a different error that starts "You don't have access to these properties, so release conditions can't use them". Either way, ask someone with access to make the change.
+For these changes, the error starts "This flag's release conditions use properties you don't have access to" and lists the properties. Adding a restricted property to a flag that doesn't already use one shows a different error that starts "You don't have access to these properties, so release conditions can't use them". Either way, ask someone with access to make the change.
 
-If an active flag [depends on this flag](/docs/feature-flags/dependencies), directly or through other flags, and uses a property you don't have access to, you can't change this flag's targeting, key, bucketing settings, evaluation runtime, or evaluation contexts. You also can't turn it on.
+If an active flag [depends on this flag](/docs/feature-flags/dependencies), directly or through other flags, and uses a property you don't have access to, you can't change this flag's release conditions, key, device bucketing setting, experience continuity setting, evaluation runtime, or evaluation contexts. You also can't turn it on or restore it. The error starts "Flags that depend on this flag use properties you don't have access to".
 
 For a flag [change request](/docs/settings/approvals), PostHog checks the requester's property access when they submit the request. A later change to their access doesn't apply to it.
 
