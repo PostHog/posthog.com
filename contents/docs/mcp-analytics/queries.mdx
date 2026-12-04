@@ -128,6 +128,25 @@ ORDER BY times_asked DESC
 LIMIT 50
 ```
 
+## How users answer tool questions
+
+Counts what users chose when a tool asked them to confirm or fill in a form, per tool. A tool that asks again carries the choice on its next `$mcp_input_required`, so the query reads both events.
+
+```sql
+SELECT
+  properties.$mcp_tool_name AS tool,
+  JSONExtractString(choice.2, 'action') AS action,
+  count() AS answers
+FROM events
+ARRAY JOIN JSONExtractKeysAndValuesRaw(properties.$mcp_input_responses) AS choice
+WHERE event IN ('$mcp_tool_call', '$mcp_input_required')
+  AND timestamp > now() - INTERVAL 7 DAY
+GROUP BY tool, action
+ORDER BY answers DESC
+```
+
+An empty `action` is an answer to a request that isn't a question, such as a roots request.
+
 ## Tool call volume by client and tool, daily
 
 Use this query to show daily call volume on a dashboard.

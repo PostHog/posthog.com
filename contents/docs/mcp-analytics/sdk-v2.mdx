@@ -39,11 +39,10 @@ MCP App tools are captured like any other tool call. Instrumenting doesn't chang
 
 ## Not instrumented yet
 
-These gaps apply to the TypeScript, Python, and Ruby SDKs alike. For Go and Rust, see the note after the table.
+No SDK handles tasks yet:
 
 | `2026-07-28` feature | What you get today |
 | --- | --- |
 | **Tasks** (`io.modelcontextprotocol/tasks`) | A tool returning a task handle records an instant success, so task-based tools look fast and always-succeeding. |
-| **Multi round-trip** (`resultType: "input_required"`) | Each round counts as its own `$mcp_tool_call`, inflating call counts and durations. |
 
-Go and Rust send each `input_required` round as `$mcp_input_required`, and the retry is the `$mcp_tool_call`. They don't handle tasks.
+Multi round-trip results (`resultType: "input_required"`) are captured in every SDK. Each question is a `$mcp_input_required` event, and the call that finishes is the `$mcp_tool_call`. See [tools that ask the user](/docs/mcp-analytics/events#tools-that-ask-the-user).

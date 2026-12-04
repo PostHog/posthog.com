@@ -219,10 +219,11 @@ err = analytics.CaptureUnknownTool(ctx, posthogmcp.UnknownTool{
 })
 
 err = analytics.CaptureInputRequired(ctx, posthogmcp.InputRequired{
-	EventContext: posthogmcp.EventContext{SessionID: sessionID},
-	ToolName:     "search_docs",
-	Duration:     time.Since(started),
-	Methods:      []string{"elicitation/create"}, // the method of each request, never its content
+	EventContext:   posthogmcp.EventContext{SessionID: sessionID},
+	ToolName:       "search_docs",
+	Duration:       time.Since(started),
+	InputRequests:  result.InputRequests,  // the questions, as the tool returned them
+	InputResponses: params.InputResponses, // set when this request answers an earlier question
 })
 
 err = analytics.CaptureMissingCapability(ctx, posthogmcp.MissingCapability{
@@ -231,6 +232,8 @@ err = analytics.CaptureMissingCapability(ctx, posthogmcp.MissingCapability{
 	Intent:       report, // the agent's description of what it needed
 })
 ```
+
+Use `CaptureInputRequired` instead of `CaptureToolCall` when the tool asks the user something. Pass the request's `InputResponses` as you received them, to `InputRequired.InputResponses`, or to `ToolCall.InputResponses` for the call that finishes. The SDK keeps only what the user chose. Pass only the tool's arguments as `Parameters`: on a retry, the whole request also holds what the user typed. A question passed to `CaptureToolCall` logs a warning and sends nothing.
 
 ## Limits
 

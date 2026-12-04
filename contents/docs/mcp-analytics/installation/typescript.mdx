@@ -386,6 +386,28 @@ posthog.captureInitialize({
 
 Pass `errorType` to `captureToolCall` to set `$mcp_error_type` to your own label, such as `validation`.
 
+When a tool asks the user something, `prepareToolResult()` returns `inputRequests`. Capture that with `captureInputRequired()` instead of `captureToolCall()`. Pass the request's `inputResponses` to both, as you received them. The SDK keeps only what the user chose:
+
+```ts
+// With MCP SDK 2.x, a low-level handler finds the answers on ctx.mcpReq.inputResponses.
+const inputResponses = request.params.inputResponses
+
+if (final.inputRequests) {
+  posthog.captureInputRequired({
+    toolName: name,
+    inputRequests: final.inputRequests,
+    inputResponses,
+    durationMs: Date.now() - start,
+    sessionId: final.sessionId,
+    conversationId: final.conversationId,
+  })
+} else {
+  posthog.captureToolCall({ toolName: name, inputResponses /* ...the fields above */ })
+}
+```
+
+Pass only the tool's arguments as `parameters`, never the whole `request.params`: on a retry, it also holds what the user typed. A question passed to `captureToolCall()` logs a warning and sends nothing.
+
 Other capture methods cover the rest of the protocol:
 
 - `captureToolsList({ toolNames })` sends `$mcp_tools_list`. Without it, a dispatcher server has no listing events, so you can't find tools that are advertised but never called.
