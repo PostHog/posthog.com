@@ -185,6 +185,12 @@ Find them through the billing contact on the account, whoever signed the last or
 
 Keep it additive. The message is "here is money you could keep", never "your engineers set this up wrong."
 
+### Reach the people who read the data
+
+The engineers who installed PostHog are often not the people who use it most. PMs, marketers, founders, and analysts who open dashboards every week are better contacts, and they are more likely to want help.
+
+Look at who views dashboards and insights most often, then send one of them a specific improvement to a dashboard they already use, like a breakdown that would answer the question it is built around, or a filter that removes internal traffic.
+
 ### Send the work, not the offer
 
 "Want to hop on a call?" asks them for time. A finished piece of work gives them something, like an insight or funnel built on their data, a short Loom walking through something you found, or a savings breakdown by product with the change behind each number.
@@ -248,6 +254,10 @@ Don't push when they push back. Close the loop publicly with a clean "let's put 
 ### Strike while energy is high
 
 Same-day follow-ups after calls beat polished follow-ups sent a week later. Small unexpected perks (custom merch codes, personalized touches) sent in the momentum window punch above their weight.
+
+### Don't mention changes you saw them make
+
+Don't name specific settings, flags, or pages you saw them change or view in their account unless you've already discussed it with them. It can feel like we are watching them. Lead with usage numbers and an open question instead.
 
 ### Log what you sent
 
