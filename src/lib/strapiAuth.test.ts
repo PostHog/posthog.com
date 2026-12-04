@@ -23,10 +23,12 @@ const {
     STRAPI_LINK_UNAVAILABLE_MESSAGE,
     STRAPI_UNAVAILABLE_MESSAGE,
     checkStrapiAvailability,
+    classifyMeCatchError,
     consumeReturnPathFromStorage,
     executePostHogOAuthStart,
     fetchAndParseStrapiJson,
     fetchWithTimeout,
+    getErrorStatus,
     isSafeReturnPath,
     isTransientMeFailure,
     normalizeOAuthCallbackError,
@@ -178,6 +180,62 @@ test('isTransientMeFailure preserves JWT on outages while clearing on 401/403', 
 
     const html403 = await parseStrapiJsonResponse(new Response('<html>403 Forbidden</html>', { status: 403 }))
     assert.equal(isTransientMeFailure({ status: html403.status, isJson: html403.isJson }), false)
+
+    // Definitive 401/403 must still win even when timedOut or networkError is true.
+    assert.equal(isTransientMeFailure({ status: 401, timedOut: true }), false)
+    assert.equal(isTransientMeFailure({ status: 403, timedOut: true }), false)
+    assert.equal(isTransientMeFailure({ status: 401, networkError: true }), false)
+    assert.equal(isTransientMeFailure({ status: 502, timedOut: true }), true)
+    assert.equal(isTransientMeFailure({ status: 200, timedOut: true }), true)
+
+    // 401/403 response whose body stalls past timeout must preserve status on the AbortError
+    // so /me clears the revoked JWT instead of treating it as transient.
+    for (const status of [401, 403]) {
+        let caught: unknown
+        try {
+            await fetchAndParseStrapiJson('https://strapi.example/api/users/me', {}, 15, async () => ({
+                ok: false,
+                status,
+                text: () => new Promise(() => {}),
+            }) as unknown as Response)
+        } catch (err) {
+            caught = err
+        }
+        assert.ok(caught instanceof DOMException && caught.name === 'AbortError')
+        assert.equal(getErrorStatus(caught), status)
+        assert.deepEqual(classifyMeCatchError(caught), {
+            status,
+            timedOut: true,
+            transientFailure: false,
+        })
+    }
+
+    // 503 response with stalled body must remain transient, as must pre-header timeouts/network errors.
+    let stalled503: unknown
+    try {
+        await fetchAndParseStrapiJson('https://strapi.example/api/users/me', {}, 15, async () => ({
+            ok: false,
+            status: 503,
+            text: () => new Promise(() => {}),
+        }) as unknown as Response)
+    } catch (err) {
+        stalled503 = err
+    }
+    assert.deepEqual(classifyMeCatchError(stalled503), {
+        status: 503,
+        timedOut: true,
+        transientFailure: true,
+    })
+    assert.deepEqual(classifyMeCatchError(new DOMException('The operation was aborted.', 'AbortError')), {
+        status: undefined,
+        timedOut: true,
+        transientFailure: true,
+    })
+    assert.deepEqual(classifyMeCatchError(new TypeError('Failed to fetch')), {
+        status: undefined,
+        timedOut: false,
+        transientFailure: true,
+    })
 })
 
 test('parseStrapiJsonResponse handles HTML 502 pages and empty bodies without throwing SyntaxError', async () => {
