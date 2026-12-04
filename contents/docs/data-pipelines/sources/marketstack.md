@@ -13,7 +13,7 @@ import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import SyncModes from "../\_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-[Marketstack](https://marketstack.com) (an APILayer product) is a REST API for real-time, intraday, and historical stock market data covering 70+ exchanges and 125,000+ tickers. Linking Marketstack as a source pulls end-of-day, intraday, splits, and dividends data, company profiles, analyst ratings, and SEC filings along with market reference tables (tickers, exchanges, currencies, timezones) into your PostHog data warehouse, where you can join it with your product data.
+[Marketstack](https://marketstack.com) (an APILayer product) is a REST API for real-time, intraday, and historical stock market data covering 70+ exchanges and 125,000+ tickers. Linking Marketstack as a source pulls end-of-day, intraday, splits, and dividends data, company profiles, analyst ratings, SEC filings, commodity prices and history, and government bond yields along with market reference tables (tickers, exchanges, currencies, timezones, and lists of indices, bonds, and ETFs) into your PostHog data warehouse, where you can join it with your product data.
 
 ## Prerequisites
 
@@ -31,8 +31,9 @@ When configuring the source, provide:
 - **Access key** - your Marketstack API access key from the [dashboard](https://marketstack.com/dashboard).
 - **Symbols** (optional) - a comma-separated list of ticker symbols, e.g. `AAPL,MSFT,TSLA`. Symbols are **required** for the EOD, intraday, splits, dividends, ticker info, and company ratings tables — those endpoints return data per symbol. The reference tables (tickers, exchanges, currencies, timezones) don't need symbols.
 - **CIK codes** (optional) - a comma-separated list of SEC Central Index Key codes, e.g. `0000320193`. CIK codes are **required** for the submissions table.
+- **Commodity names** (optional) - a comma-separated list of commodity names, e.g. `gold,aluminum`. Commodity names are **required** for the commodities and commodity history tables.
 
-The `tickerinfo`, `companyratings`, and `submissions` tables are only available on Marketstack API v2. The `companyratings` endpoint allows one request per minute, so each symbol adds about a minute to its sync.
+The `tickerinfo`, `companyratings`, `submissions`, `commodities`, `commoditieshistory`, `bond`, `bondlist`, `indexlist`, and `etflist` tables are only available on Marketstack API v2. The `companyratings`, `commodities`, and `commoditieshistory` endpoints allow one request per minute, so each symbol or commodity adds about a minute to their sync. The `bond` table makes one request for each country in the bond list. Marketstack counts each `etflist` request as 20 requests against your quota.
 
 Marketstack enforces a rate limit of 5 requests per second and a monthly request quota tied to your plan, so keep the number of symbols and the historical range in mind when backfilling.
 
@@ -40,7 +41,7 @@ Marketstack enforces a rate limit of 5 requests per second and a monthly request
 
 <SyncModes />
 
-The time-series tables (`eod`, `intraday`, `splits`, `dividends`) support incremental sync — after the first backfill, each run only requests data on or after the latest synced `date`, using Marketstack's `date_from` filter. The reference and lookup tables (`tickers`, `exchanges`, `currencies`, `timezones`, `tickerinfo`, `companyratings`, `submissions`) are full-refresh snapshots.
+The time-series tables (`eod`, `intraday`, `splits`, `dividends`, `commoditieshistory`) support incremental sync — after the first backfill, each run only requests data on or after the latest synced `date`, using Marketstack's `date_from` filter. The reference and lookup tables (`tickers`, `exchanges`, `currencies`, `timezones`, `tickerinfo`, `companyratings`, `submissions`, `commodities`, `bond`, `bondlist`, `indexlist`, `etflist`) are full-refresh snapshots.
 
 ## Configuration
 
@@ -54,6 +55,7 @@ The time-series tables (`eod`, `intraday`, `splits`, `dividends`) support increm
 
 - **`missing_symbols` / no rows for EOD, intraday, splits, dividends, ticker info, or company ratings** - these tables require at least one symbol. Add symbols to the source configuration and resync.
 - **`missing_cik_codes`** - the submissions table requires at least one CIK code. Add CIK codes to the source configuration and resync.
+- **`missing_commodity_names`** - the commodities and commodity history tables require at least one commodity name. Add commodity names to the source configuration and resync.
 - **`function_access_restricted`** - your Marketstack plan doesn't include this endpoint (intraday requires a paid plan). Upgrade your plan or deselect the restricted table.
 - **`usage_limit_reached`** - you've hit your monthly request quota. Upgrade your plan or wait for the quota to reset, then resync.
 - **`invalid_access_key`** - the access key is wrong or deactivated. Generate a new key in your Marketstack dashboard and reconnect.
