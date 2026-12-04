@@ -67,8 +67,8 @@ More advanced tools add:
 
 We evaluated these tools based on their:
 - Ability to connect to data sources, query them with SQL, and build dashboards
-- Their open source credentials (license, what the free self-hosted version includes, and how actively it's maintained)
-- Their unique positioning in the business intelligence space
+- Open source credentials (license, what the free self-hosted version includes, and how actively it's maintained)
+- Unique positioning in the business intelligence space
 
 </details>
 
@@ -93,7 +93,7 @@ Its business intelligence stack contains four key pieces:
 
 1. A [data warehouse](/warehouse) that stores data captured into PostHog and, through [data pipelines](/data-pipelines), syncs with external sources you already use, like [Stripe](/docs/data-pipelines/sources/stripe), [HubSpot](/docs/data-pipelines/sources/hubspot), [Postgres](/docs/data-pipelines/sources/postgres), [Google Sheets](/docs/data-pipelines/sources/google-sheets), [S3](/docs/data-pipelines/sources/s3), [Snowflake](/docs/data-pipelines/sources/snowflake), and more.
 
-2. [Product analytics](/docs/product-analytics) which provides a simple but powerful interface for building dashboards and insights including trends, funnels, retention graphs, user paths, and more. 
+2. [Product analytics](/docs/product-analytics), which provides a simple but powerful interface for building dashboards and insights including trends, funnels, retention graphs, user paths, and more. 
 
 3. A [SQL editor](/docs/data-warehouse/query) for direct access to your data along with its own set of visualizations and customization.
 
@@ -101,9 +101,9 @@ Its business intelligence stack contains four key pieces:
 
 ### What does PostHog include?
 
-- **Product and business data together:** PostHog has the flexibility of a business intelligence tool, while including the full suite of tools product and engineering teams need. You can query events, persons, and sessions next to synced sources in one SQL query, with less data spaghetti trying to connect them all together.
+- **Product and business data together:** PostHog has the flexibility of a business intelligence tool, while including the full suite of tools product and engineering teams need. You can query events, persons, and sessions next to synced sources in one SQL query, with less data spaghetti.
 - **Modeling:** [Views and materialized views](/docs/data-warehouse/views) to shape your data before you chart it.
-- **Experiments on warehouse data:** You can [analyze A/B tests from warehouse data](/docs/experiments/data-warehouse), and set up and run them natively using our experimentation and feature flag products.
+- **Experiments on warehouse data:** You can [analyze A/B tests from warehouse data](/docs/experiments/data-warehouse), and set up and run them natively using our experimentation and [feature flag](/feature-flags) products.
 - **AI and agents:** [PostHog AI](/ai) can generate and fix SQL queries, answer questions about your data, and more. The [MCP server](/docs/model-context-protocol) and [CLI](/docs/cli) enable your [AI agents](/newsletter/building-ai-agents) and tools to directly interact with PostHog's products.
 
 ### How much does PostHog cost?
@@ -137,11 +137,11 @@ Metabase is an [open source analytics tool](/compare/best-open-source-analytics-
 
 Once connected, Metabase offers an easy to use and powerful query builder. Visualizations can be built with or without SQL. In charts built with the query builder, users can drill down to filter, break out, or view the underlying records.
 
-Once built, Metabase then enables teams to build and organize with dashboards and collections. They also provide permissioning to ensure only the right people have access to sensitive insights, though row and column security and SAML SSO need a paid plan.
+Teams can then organize their work in dashboards and collections, with permissions so only the right people see sensitive insights, though row and column security and SAML SSO need a paid plan.
 
 ### What does Metabase include?
 
-- **Simple setup and querying:** Metabase is praised for its simplicity. It really is easy to connect to a data source and start querying fast. Its visualization builder is just as simple, with a clean UI that doesn't require a power user to figure out. This means non-analysts can self-serve their data needs.
+- **Simple setup and querying:** Metabase is praised for its simplicity. It's easy to connect to a data source and start querying fast. Its visualization builder is just as simple, with a clean UI that doesn't require a power user to figure out. This means non-analysts can self-serve their data needs.
 - **Data Studio:** Added in 2026 for data modeling, with models, measures, segments, and transforms, plus a curated semantic layer called the Library. Some Data Studio features need a paid plan.
 - **AI on every plan:** Metabot, its built-in AI agent, answers questions in natural language, builds charts, and writes and fixes SQL.
 - **Agent access:** A built-in MCP server on every plan, including open source.
@@ -167,7 +167,7 @@ Metabase Cloud provides a fully managed Metabase instance hosted in your region.
 
 Apache Superset is a modern, open source exploration and visualization platform. Superset formed out of a 2015 Airbnb hackathon project.
 
-It provides both no-code and SQL options for queries and 40+ pre-installed visualizations. In terms of “modernity”, it's lightweight, scalable, and integrates with any SQL-based database, including cloud-native and petabyte-scale ones. 
+It provides both no-code and SQL options for queries and 40+ pre-installed visualizations. It's lightweight, scalable, and integrates with any SQL-based database, including cloud-native and petabyte-scale ones. 
 
 ### What does Superset include?
 
@@ -198,7 +198,7 @@ Preset provides a scalable, enterprise-hosted version of Superset. It's a compan
 
 Grafana is an open source observability and data visualization platform. It queries metrics, logs, traces, and profiles wherever they're stored, with connectors for big infrastructure providers, popular services, and other tools. 
 
-Once all this data is connected, Grafana provides 25 built-in visualization types, plus more than 100 panel plugins, to build all sorts of dashboards. It also provides more tools for making use of this data like alerts, transformations, and annotations.
+Once all this data is connected, Grafana provides 25 built-in visualization types, plus more than 100 panel plugins, to build all sorts of dashboards. It also has alerts, transformations, and annotations.
 
 ### What does Grafana include?
 
@@ -257,7 +257,7 @@ Evidence Studio is the cloud version of Evidence. Announced in June 2025 as the 
 
 ![Redash](https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/redash_b3a8f5a223.png)
 
-Redash is a tool that enables you to easily connect to your data sources, query them with SQL, and build dashboards for your team.
+Redash lets you connect to your data sources, query them with SQL, and build dashboards for your team.
 
 It supports a range of:
 
@@ -275,7 +275,7 @@ Redash is a narrower product than the other alternatives on this list. It focuse
 - **Query editor:** A great query writing experience with autocomplete, keyboard shortcuts, snippets, and results caching.
 - **Dashboards:** Useful dashboards built with its collection of visualizations and sharing tools.
 - **Sign-in:** SSO through Google OAuth, SAML 2.0, or LDAP.
-- **Self-hosting:** Because of this simpler feature set, Redash can be simpler and lighter to self-host. It runs on Docker Compose with PostgreSQL and Redis.
+- **Self-hosting:** Its smaller feature set makes Redash lighter to self-host. It runs on Docker Compose with PostgreSQL and Redis.
 
 ### How much does Redash cost?
 
@@ -297,14 +297,14 @@ Redash doesn't have an official hosted version. Databricks acquired Redash in Ju
 
 Lightdash turns your dbt project, or metrics you define in Lightdash YAML, into BI dashboards.
 
-Once set up leveraging your existing dbt models, it makes creating visualizations easy. These don't require SQL and instead rely on their data catalog, pre-built metrics, and point and click explorer. It also has AI agents to help users self-serve their data needs, on Lightdash Cloud and the Enterprise edition. 
+Once set up, it makes creating visualizations easy. These don't require SQL and instead rely on its data catalog, pre-built metrics, and point and click explorer. It also has AI agents to help users self-serve their data needs, on Lightdash Cloud and the Enterprise edition. 
 
 Lightdash also provides integrations for warehouses, version control tools (like GitHub and GitLab), alerting (Slack), and sharing. This helps it easily connect to your existing stack. 
 
 ### What does Lightdash include?
 
 - **Metrics in code:** Lightdash was built around dbt, and now describes itself as open source agentic BI. You define metrics and dimensions in your dbt project or in standalone Lightdash YAML, so dbt is no longer required.
-- **Content as code:** Like Evidence, this lets teams manage everything (like charts and dashboards) as code.
+- **Content as code:** Like Evidence, Lightdash lets teams manage everything (like charts and dashboards) as code.
 - **Developer workflow:** Lightdash's developer focus doesn't stop there. It also provides version history, preview projects, content validation, and CI/CD tooling.
 - **AI agents and MCP:** Included in Lightdash Cloud. If you self-host, they need an Enterprise license key.
 
@@ -322,8 +322,8 @@ Lightdash has a cloud hosted option that requires zero configuration, is updated
 
 Three more options, if none of the seven fit:
 
-- **Rill**: An Apache 2.0 BI-as-code tool from Rill Data. You define a metrics layer in YAML and SQL and explore it in dashboards, with an MCP server for agents. Rill Cloud starts at $250 a month after a 30-day trial.
-- **DataEase**: A GPLv3, drag-and-drop BI tool from FIT2CLOUD. Permissions, scheduled reports, SSO, and embedding are in its paid X-Pack.
+- **Rill**: An Apache 2.0 BI-as-code tool from Rill Data. You define a metrics layer in YAML and SQL and explore it in dashboards, with an MCP server for agents. Rill Cloud starts at $20 per seat a month, plus compute, with a $250 usage credit.
+- **DataEase**: A GPLv3-based, drag-and-drop BI tool from FIT2CLOUD. Permissions, scheduled reports, SSO, and embedding are in its paid X-Pack.
 - **Cube**: An Apache 2.0 semantic layer rather than a full BI tool. The open source Cube Core has no dashboard interface of its own, so you pair it with a BI front end.
 
 ## Which open source BI tool should you choose?
@@ -393,18 +393,21 @@ They're typically used for reporting on business metrics (e.g. revenue, operatio
 [PostHog](#1-posthog) provides startups like [HeadshotPro](/customers/headshotpro) with a full suite of tools they need to build a great product, including pre-built [web](/docs/web-analytics) and [revenue analytics](/docs/revenue-analytics) dashboards, simple connectors for their existing data sources ([Postgres](/docs/data-pipelines/sources/postgres), [Stripe](/docs/data-pipelines/sources/stripe), [HubSpot](/docs/data-pipelines/sources/hubspot), etc.), and a bunch more.
 
 </details>
+
 <details>
   <summary>What is the best business intelligence tool for data analysts?</summary>
 
-[Metabase](#2-metabase) provides a comprehensive set of database connectors as well as powerful query building and visualization tools that make it easy for data analysts to build dashboards and insights.
+[Superset](#3-superset) gives data analysts a full SQL editor, a no-code chart builder, and 40+ visualization types on top of any SQL database, so they can explore data and build dashboards without paying for a license.
 
 </details>
+
 <details>
   <summary>What is the best business intelligence tool for infra engineers?</summary>
 
-[Grafana](#4-grafana) provides engineers with the "intelligence" they're looking for: observability, monitoring, and more for their infrastructure. They also provide a ton of plugins for all the tools and services engineers use.
+[Grafana](#4-grafana) provides engineers with the "intelligence" they're looking for: observability, monitoring, and more for their infrastructure. It also has a ton of plugins for all the tools and services engineers use.
 
 </details>
+
 <details>
   <summary>What is the best business intelligence tool for product managers?</summary>
 
@@ -434,16 +437,16 @@ In practice, most BI tools are optimized for the reporting layer.
 
 Data analytics tools go deeper – running ad hoc queries, statistical analysis, and cohort breakdowns on behavioral data.
 
-**PostHog** sits closer to the data analytics end: it's less about static revenue dashboards and more about understanding user behavior, running experiments, and making product decisions from live data.
+**PostHog** sits closer to the data analytics end: it's less about static revenue dashboards and more about understanding user behavior, running [experiments](/experiments), and making product decisions from live data.
 
 </details>
 
 <details>
-  <summary>What is the best free and open source business intelligence tool? </summary>
+  <summary>What is the best free and open source business intelligence tool?</summary>
 
 We're biased, but we think [PostHog](#1-posthog) is one of the best free BI tools around, especially for startups and scale-ups who also need things like product analytics, feature flags, experiments, and error tracking.
 
-It offers easy connectors to the sources you already use, easy-to-use visualizations, and full SQL querying, and it puts all your data in one place so you can query product and company data together. 
+It offers simple connectors to the sources you already use, easy-to-use visualizations, and full SQL querying, and it puts all your data in one place so you can query product and company data together. 
 
 There's a generous free tier of 1 million events and 1 million rows synced for free every month if you [sign up for our Cloud hosted version](https://app.posthog.com/signup), too.
 
@@ -497,7 +500,7 @@ If you want product analytics alongside SQL and dashboards, **PostHog** covers b
 - **PostHog** is less of a traditional replacement for tools like Looker and Tableau and more a replacement for your suite of dev tools like [Amplitude](/compare/posthog-vs-amplitude), [Mixpanel](/compare/posthog-vs-mixpanel), [Fullstory](/compare/posthog-vs-fullstory), [LaunchDarkly](/compare/posthog-vs-launchdarkly), [Hotjar](/compare/posthog-vs-hotjar), [Sentry](/compare/posthog-vs-sentry), and [Survicate](/compare/best-survicate-alternatives).
 - **Metabase** is a simpler alternative to BI tools like Tableau, Power BI, and Looker. It's also similar to SQL + viz tools like Mode, Superset, and Redash.
 - **Superset** generally replaces BI tools like Tableau and Power BI, as well as SQL + viz tools like Mode and Metabase. Its semantic layer is a lighter version of LookML and dbt metrics.
-- **Grafana** focuses on replacing monitoring, visualization, and logging tools like Kibana, [Datadog](/compare/best-datadog-alternatives), New Relic, and Splunk.
+- **Grafana** focuses on replacing monitoring, visualization, and logging tools like Kibana, [Datadog](/compare/best-datadog-alternatives), New Relic, and [Splunk](/compare/best-splunk-alternatives).
 - **Evidence** replaces dashboard builders like Tableau, Looker, and Power BI, as well as data notebook tools like Hex and Jupyter.
 - **Redash** is a simple replacement for SQL + viz tools like Mode, Metabase, and Superset, as well as more powerful BI tools like Tableau and Looker Studio.
 - **Lightdash** replaces BI tools like Looker (especially closely, as its metrics layer plays a similar role to LookML), Tableau, and Power BI.
@@ -522,8 +525,8 @@ If you want product analytics alongside SQL and dashboards, **PostHog** covers b
 
 Most of them now do, though not always in the free version:
 
-- **PostHog**: PostHog AI can generate and fix SQL queries for you and answer questions about your data, and the [MCP server](/docs/model-context-protocol) lets agents query it.
-- **Metabase**: Metabot, its built-in AI agent, answers questions in natural language, builds charts, and writes and fixes SQL. Since April 2026, it and an MCP server are on every plan, including open source if you bring your own AI provider key. On Metabase Cloud, the optional Metabase AI service costs $3.75 per 1 million tokens.
+- **PostHog**: [PostHog AI](/ai) can generate and fix SQL queries for you and answer questions about your data, and the [MCP server](/docs/model-context-protocol) lets agents query it.
+- **Metabase**: Metabot, its built-in AI agent, answers questions in natural language, builds charts, and writes and fixes SQL. Since April 2026, it and an MCP server are on every plan, including open source if you bring your own AI provider key. On Metabase Cloud, the optional Metabase AI service costs $3.75 per 1 million tokens after the first 1 million.
 - **Superset**: No built-in AI query generation, but it has an MCP server. On Preset, the Preset Chatbot and Preset MCP Server are Enterprise features, with a 14-day Chatbot trial on Professional.
 - **Grafana**: Grafana Assistant turns natural language into PromQL, LogQL, TraceQL, and SQL queries, and builds dashboards. It's built into Grafana Cloud, and open source Grafana users can access it through Grafana Cloud. The MCP server is open source.
 - **Evidence**: An AI agent that can look up documentation, check your schema, and write queries for you, in Evidence Studio only.
