@@ -12,7 +12,7 @@ export interface TraceTreeRow {
     label: string
     /** The numbers that make the row worth reading: tokens, latency, cost. */
     meta?: string
-    /** Nesting depth. The trace is 0; its children are 1. */
+    /** Nesting depth. The outermost row is 0; its children are 1. */
     depth?: number
     /** Annotates this row with a hoverable number, for the one or two rows carrying the point. */
     marker?: { n: number; label: string; gloss: string }

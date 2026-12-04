@@ -34,8 +34,8 @@ const ROWS: TraceTreeRow[] = [
         depth: 2,
         marker: {
             n: 3,
-            label: '$ai_span or $ai_parent_id',
-            gloss: 'Capture the steps around your LLM calls as spans, or set $ai_parent_id, to fill in the tree.',
+            label: '$ai_span and $ai_parent_id',
+            gloss: 'Capture the steps around your LLM calls as $ai_span events, and set $ai_parent_id to nest them.',
         },
     },
     {
@@ -69,7 +69,7 @@ const ROWS: TraceTreeRow[] = [
 
 export function ConversationFigure(): JSX.Element {
     return (
-        <Figure>
+        <Figure placement="docs">
             <div className="text-lg">
                 <TraceTree rows={ROWS} />
             </div>

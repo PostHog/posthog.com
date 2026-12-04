@@ -17,7 +17,7 @@ Here's a conversation that sets a session ID, a trace ID for each turn, and a sp
 
 <div><ConversationFigure /></div>
 
-The examples below use Python, with a tab for each way to send events: the SDK wrappers, OpenTelemetry, and manual capture. In JavaScript, the SDK parameters use camelCase, like `posthogTraceId`.
+The examples below use Python, with a tab for each way to send events: the SDK wrappers, OpenTelemetry, and manual capture. In JavaScript, the SDK wrapper parameters use camelCase, like `posthogTraceId`. For JavaScript with OpenTelemetry or manual capture, see [OpenTelemetry](/docs/ai-observability/installation/opentelemetry) and [manual capture](/docs/ai-observability/installation/manual-capture).
 
 ## Group each run into a trace
 
@@ -40,9 +40,9 @@ response = client.responses.create(
 ```python file=OpenTelemetry
 with tracer.start_as_current_span("find_stay"):
     # Calls inside the span share its trace ID, which becomes $ai_trace_id
-    response = client.responses.create(
+    response = client.chat.completions.create(
         model="gpt-5-mini",
-        input=[{"role": "user", "content": "Find a stay in Lisbon for four guests"}],
+        messages=[{"role": "user", "content": "Find a stay in Lisbon for four guests"}],
     )
 ```
 
@@ -79,9 +79,9 @@ response = client.responses.create(
 ```python file=OpenTelemetry
 with posthog.new_context():
     posthog.tag("$ai_session_id", conversation.id)  # The PostHogSpanProcessor adds it to each span
-    response = client.responses.create(
+    response = client.chat.completions.create(
         model="gpt-5-mini",
-        input=[{"role": "user", "content": message}],
+        messages=[{"role": "user", "content": message}],
     )
 ```
 
@@ -97,7 +97,7 @@ posthog.capture_ai(
 
 </MultiLanguage>
 
-One-shot workloads, like batch jobs or single generations, have no conversation. Send `$ai_session_id` as `null` (`None` in Python) for them, so the instrumentation checklist knows it's on purpose. See [Sessions](/docs/ai-observability/sessions).
+One-shot workloads, like batch jobs or single generations, have no conversation. Send `$ai_session_id` as `null` (`None` in Python) for them, so the instrumentation checklist knows it's on purpose. This works with the SDK wrappers and manual capture only, because OpenTelemetry can't send a null attribute. See [Sessions](/docs/ai-observability/sessions).
 
 ## Identify the user
 
@@ -116,9 +116,9 @@ response = client.responses.create(
 ```python file=OpenTelemetry
 with posthog.new_context():
     posthog.identify_context(user.id)  # The PostHogSpanProcessor adds it to each span
-    response = client.responses.create(
+    response = client.chat.completions.create(
         model="gpt-5-mini",
-        input=[{"role": "user", "content": message}],
+        messages=[{"role": "user", "content": message}],
     )
 ```
 
@@ -136,7 +136,7 @@ posthog.capture_ai(
 
 ## Capture tool calls
 
-The SDK wrappers capture the tools you offer the model (`$ai_tools`) and the tool calls in its response automatically.
+The SDK wrappers capture the tools you offer the model (`$ai_tools`) and the tool calls in its response automatically. With manual capture, send both yourself, with the tool calls in `$ai_output_choices`.
 
 <MultiLanguage>
 
@@ -149,11 +149,11 @@ response = client.responses.create(
 ```
 
 ```python file=OpenTelemetry
-# PostHog maps gen_ai.tool.definitions to $ai_tools,
-# and reads the tool calls from gen_ai.output.messages
-response = client.responses.create(
+# PostHog reads the tool calls from gen_ai.output.messages. $ai_tools needs an
+# instrumentation that sets gen_ai.tool.definitions, and openai-v2 doesn't
+response = client.chat.completions.create(
     model="gpt-5-mini",
-    input=[{"role": "user", "content": "Find a stay in Lisbon for four guests"}],
+    messages=[{"role": "user", "content": "Find a stay in Lisbon for four guests"}],
     tools=tools,
 )
 ```
@@ -170,8 +170,6 @@ posthog.capture_ai(
 ```
 
 </MultiLanguage>
-
-With [manual capture](/docs/ai-observability/installation/manual-capture), send both yourself.
 
 ## Check your instrumentation
 
