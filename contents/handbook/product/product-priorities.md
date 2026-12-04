@@ -15,8 +15,6 @@ Our secondary emphasis should be on putting that data to use.
 
 Putting the data to use is where customers see the value, so those products should probably get more attention from a marketing standpoint. But when it comes to our product strategy, we can't do anything with data unless we are collecting the data. So collecting is higher on our internal list of product priorities.
 
-Letting people use agents to analyze that data is an imperative; expecting people to use our agents to analyze that data is not. If someone wants to bring their own agents or set up their own system, we should be okay with that.
-
 ## The types of data we collect
 
 - **User data**
@@ -50,6 +48,8 @@ Ownership of making sure data types get collected:
 Everything else we do falls into three categories: puts data to use, is "data-adjacent," or doesn't use data.
 
 **Puts data to use:** user-defined queries, product analytics queries like trends, funnels, and paths, SQL, dashboards, web analytics, replay vision, feature flags, experiments, customer analytics, scouts, reports, endpoints, marketing analytics, surveys, heatmaps, workflows, destinations, batch exports, notebooks, etc.
+
+> Letting people use agents to analyze that data is an imperative; expecting people to use our agents to analyze that data is not. If someone wants to bring their own agents or set up their own system, we should be okay with that. Agents that analyze fall into the "puts data to use" category.
 
 **Data-adjacent:** ELT, AEO/GEO tool, email, warehouse-native experiments. Data-adjacent things are okay to offer if it completes a product category, but they won't receive marketing or sales attention, and the team's primary focus should be on the things that bring data in or that use data directly.
 
