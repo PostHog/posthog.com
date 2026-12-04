@@ -178,7 +178,7 @@ PostHog refuses some requests as a whole, such as when the project is over its e
 
 When a response is lost, or PostHog refuses a retry of a batch whose first response was lost, some emails can still go out. Send the same batch again within 24 hours, with the same template, data, recipients, and keys. Or [look each email up by its key](/docs/workflows/transactional/status#find-an-email-by-its-idempotency-key). The SDKs mark these recipients as `unconfirmed`.
 
-If the retry gets `batch_unavailable` or a `404`, another batch gets the same answer, and the refusal doesn't prove that the earlier request sent nothing. Check the template ID. Then, within 24 hours of the first request with each key, send each recipient on its own with a [single send](/docs/workflows/transactional/send-from-code) that repeats the batch's email exactly: the same address, distinct ID, and key, and the same template ID with the merged data, or the same `template_key`, content, and options. After 24 hours, look each email up by its key instead.
+If the retry gets `batch_unavailable` or a `404`, another batch gets the same answer, and the refusal doesn't prove that the earlier request sent nothing. For a batch with `template_id`, check the template ID. Then, within 24 hours of the first request with each key, send each recipient on its own with a [single send](/docs/workflows/transactional/send-from-code) that repeats the batch's email exactly: the same address, distinct ID, and key, and the same template ID with the merged data, or the same `template_key`, content, and options. After 24 hours, look each email up by its key instead.
 
 The SDKs retry a batch for you after a network error, a rate limit, or a `503`, with the same key for each recipient.
 
