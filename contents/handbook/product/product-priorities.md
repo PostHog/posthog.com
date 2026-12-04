@@ -68,7 +68,7 @@ There are four places where people come across our products:
 
 The tricky ones are the web UI, and therefore the mobile UI, as well as the marketing website.
 
-## Navigation principles
+## Principles for UI & navigation priority of products
 
 How things should be grouped and how people get around the app are things that needs dedicated user research to see what lands best, and are owned by <SmallTeam slug="platform-ux" />. As that is likely to change over time, here are some principles that should work as a guiding light:
 
