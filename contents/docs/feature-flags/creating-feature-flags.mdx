@@ -208,9 +208,9 @@ For more sophisticated feature rollouts, you can also create **feature flag depe
 
 Learn more about [feature flag dependencies](/docs/feature-flags/dependencies).
 
-<CalloutBox icon="IconInfo" title="Limited dependencies with different run times" type="fyi">
+<CalloutBox icon="IconInfo" title="Dependencies need compatible runtimes" type="fyi">
 
-Currently, [feature flag dependencies](/docs/feature-flags/dependencies) are limited when flags have different runtime environments. Ensure dependent flags share compatible runtime settings.
+A flag can only depend on a flag that evaluates everywhere it does. The base flag must evaluate on both client and server, or in the same runtime as the dependent flag. If it does not, PostHog rejects the save with an error like "Cannot depend on flag (ID: 123) because it evaluates server-side only and this flag evaluates client-side only." See [evaluation runtime requirements](/docs/feature-flags/dependencies#evaluation-runtime-requirements).
 
 </CalloutBox>
 

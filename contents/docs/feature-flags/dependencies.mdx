@@ -66,6 +66,27 @@ If you instead rolled out each feature to 10% on its own, you'd get a *different
 
 For more on how rollout hashing works, see [how the hash works](/docs/feature-flags/best-practices#how-the-hash-works).
 
+## Evaluation runtime requirements
+
+A dependent flag can only depend on a base flag that evaluates everywhere the dependent flag does. The base flag's [evaluation runtime](/docs/feature-flags/creating-feature-flags#evaluation-runtime-optional) must be **Both client and server**, or the same runtime as the dependent flag. This is because where the base flag doesn't evaluate, the dependent flag reads it as `false`.
+
+| Dependent flag runtime | Base flag runtimes allowed                  |
+| ---------------------- | ------------------------------------------- |
+| Both client and server | Both client and server                      |
+| Client-side only       | Both client and server, or client-side only |
+| Server-side only       | Both client and server, or server-side only |
+
+PostHog rejects a save that breaks this rule when you:
+
+- Add a dependency on a base flag with an incompatible runtime
+- Change the dependent flag's runtime, or turn the dependent flag on, while it has a dependency with an incompatible runtime
+- Change the base flag's runtime so that it excludes the runtime of an active flag that depends on it
+- Copy a flag with its dependencies to another project, and a copied dependency has an incompatible runtime
+
+The error tells you which flag to change, for example: "Cannot depend on flag (ID: 123) because it evaluates server-side only and this flag evaluates client-side only." To fix it, set the base flag to evaluate on both client and server, or set the dependent flag to the same runtime as the base flag.
+
+Turning a flag off is never blocked. A flag that already has a dependency with an incompatible runtime can still be saved, as long as the save does not add that dependency, change the flag's runtime, or turn the flag on.
+
 ## Supported dependency types
 
 Feature flag dependencies support several condition types:
@@ -91,3 +112,4 @@ If your dependent flag isn't working as expected:
 2. **Verify conditions**: Confirm the dependency condition matches the base flag's return value exactly
 3. **Review rollout percentage**: Even if conditions are met, the rollout percentage still applies
 4. **Check user properties**: Ensure the user meets all conditions, not just the flag dependency
+5. **Check evaluation runtimes**: Ensure the base flag evaluates in every runtime where the dependent flag evaluates. See [evaluation runtime requirements](#evaluation-runtime-requirements)
