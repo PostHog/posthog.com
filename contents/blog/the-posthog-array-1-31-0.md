@@ -31,7 +31,7 @@ Happy holidays from PostHog! PostHog 1.31.0 is our last release of the year, int
 
 **Release highlights:**
 
--   [Group Analytics](#group-analytics)
+-   [Group Analytics](#new-group-analytics)
 -   [Improved Correlation Analysis](#improved-correlation-analysis)
 -   [Improved user experience](#improved-user-experience)
 
