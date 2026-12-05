@@ -10,7 +10,7 @@ import { fetchAndProcessMCPTools, writeMCPToolsToFile } from './utils/fetchMCPTo
 import { fetchScoutSkills, writeScoutSkillsToFile } from './utils/fetchScoutSkills'
 import { enrichVideos } from './enrichVideos'
 import { cacheFetchResponsesInDevelopment } from './devFetchCache'
-import { PUBLISHED_SDK_REFERENCES, isSdkReferencePage } from './sdkMarkdownReferences'
+import { PUBLISHED_SDK_REFERENCES, VERSION_ONLY_REFERENCE_SDKS, isSdkReferencePage } from './sdkMarkdownReferences'
 
 export const PAGEVIEW_CACHE_KEY = 'onPreBootstrap@@posthog-pageviews'
 export const MCP_TOOLS_CACHE_KEY = 'onPreBootstrap@@mcp-tools'
@@ -170,12 +170,13 @@ async function writeSdkMarkdownReferences(reporter: Reporter): Promise<void> {
         fs.mkdirSync(dir, { recursive: true })
         fs.writeFileSync(path.join(dir, `${page}.md`), attributes.markdown)
     }
-    const missing = PUBLISHED_SDK_REFERENCES.filter(
-        (id) => !fs.existsSync(path.join(LIBRARIES, id.replace(/^posthog-/, ''), 'reference.md'))
-    )
+    const missing = PUBLISHED_SDK_REFERENCES.filter((id) => {
+        const expectedFile = VERSION_ONLY_REFERENCE_SDKS[id] ? `${VERSION_ONLY_REFERENCE_SDKS[id]}.md` : 'reference.md'
+        return !fs.existsSync(path.join(LIBRARIES, id.replace(/^posthog-/, ''), expectedFile))
+    })
     if (missing.length) {
         reporter.panicOnBuild(
-            `Strapi has no reference page for ${missing.join(', ')}, which serves their /docs/libraries/<sdk> pages.`
+            `Strapi has no reference page for ${missing.join(', ')}, which serves their SDK reference pages.`
         )
     }
 }

@@ -19,6 +19,7 @@ export type CheckboxOption = {
     description?: string
     defaultValue?: boolean
     showWhen?: (selectedValue: string) => boolean
+    excludes?: string[]
     group?: 'essential' | 'advanced'
 }
 
@@ -32,6 +33,7 @@ export type InputField = {
     max?: number
     placeholder?: string
     showWhen?: (selectedValue: string) => boolean
+    showWhenCheckbox?: string
     group?: 'essential' | 'advanced'
 }
 
@@ -129,13 +131,23 @@ export const ConfigBuilder: React.FC<ConfigBuilderProps> = ({
     }
 
     const handleCheckboxToggle = (checkboxId: string) => {
-        setConfig((prev) => ({
-            ...prev,
-            checkboxes: {
+        const option = checkboxes.find((c) => c.id === checkboxId)
+        setConfig((prev) => {
+            const nextChecked = !prev.checkboxes[checkboxId]
+            const nextCheckboxes = {
                 ...prev.checkboxes,
-                [checkboxId]: !prev.checkboxes[checkboxId],
-            },
-        }))
+                [checkboxId]: nextChecked,
+            }
+            if (nextChecked && option?.excludes) {
+                for (const excludedId of option.excludes) {
+                    nextCheckboxes[excludedId] = false
+                }
+            }
+            return {
+                ...prev,
+                checkboxes: nextCheckboxes,
+            }
+        })
     }
 
     const handleInputChange = (inputId: string, value: string | number) => {
@@ -176,7 +188,11 @@ export const ConfigBuilder: React.FC<ConfigBuilderProps> = ({
     }
 
     const visibleCheckboxes = checkboxes.filter((c) => !c.showWhen || c.showWhen(config.selectedValue))
-    const visibleInputs = inputs.filter((i) => !i.showWhen || i.showWhen(config.selectedValue))
+    const visibleInputs = inputs.filter(
+        (i) =>
+            (!i.showWhen || i.showWhen(config.selectedValue)) &&
+            (!i.showWhenCheckbox || Boolean(config.checkboxes[i.showWhenCheckbox]))
+    )
     const essentialCheckboxes = visibleCheckboxes.filter((c) => c.group !== 'advanced')
     const advancedCheckboxes = visibleCheckboxes.filter((c) => c.group === 'advanced')
     const essentialInputs = visibleInputs.filter((i) => i.group !== 'advanced')
