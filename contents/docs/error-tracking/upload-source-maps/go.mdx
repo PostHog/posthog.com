@@ -117,9 +117,9 @@ docker rm my-app-symbols
 hog error-tracking upload ./bin
 ```
 
-Replace `/app/my-app` with the binary's path in the image. For a build over SSH, copy the binary back to the runner with `scp`, then run the same `hog error-tracking upload`.
+Replace `/app/my-app` with the binary's path in the image. For a build over SSH, copy the binary back to the runner with `scp`, then run the same `hog error-tracking upload`. The runner needs SSH access of its own for that copy.
 
-- Pros: CI stores no long-lived key, in its secrets, build args, or image layers. The OIDC token lasts a few minutes and works in one project. The upload step is the same as in other CI.
+- Pros: CI stores no long-lived key, in its secrets, build args, or image layers. The OIDC token is short-lived, and only works for this project and the runs the trust policy allows. The upload step is the same as in other CI. hog runs only on the runner, so the image and the server don't need it.
 - Cons: The job takes more steps, and the build has to expose its output, with `docker cp` or a multi-stage `docker build --output`. It works only in GitHub Actions, GitLab.com, and Depot CI. Each build has its own build ID, so upload the binary you ship, not one from a second build.
 
 **Upload inside the build with a personal API key.** Run the upload in the build stage right after the build, and pass `HOG_PERSONAL_API_KEY` in as a build secret so it never reaches the runtime image.
