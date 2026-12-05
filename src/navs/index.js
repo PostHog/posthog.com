@@ -8644,6 +8644,12 @@ export const docsMenu = {
                     color: 'yellow',
                 },
                 {
+                    name: 'Experiments',
+                    url: '/docs/workflows/transactional/experiments',
+                    icon: 'IconFlask',
+                    color: 'purple',
+                },
+                {
                     name: 'Broadcasts',
                 },
                 {
