@@ -17,24 +17,24 @@ PostHog retains distributed tracing spans in `posthog.trace_spans` for **14 days
 
 ### PostHog Web
 
-1. On US Cloud, open [**Settings > Environment > Tracing**](https://app.posthog.com/settings/environment-tracing).
-2. Select a retention period (14 or 30 days, or longer on eligible plans).
+1. On US Cloud, open [**Settings > Project > Tracing**](https://app.posthog.com/settings/project-tracing).
+2. Select a retention period. 14 days is free. Longer periods (30 days, 90 days, 1 year, or custom 30-day months) need a paid plan.
 3. Click **Change retention** in the confirmation dialog.
 
 ### Tracing API
 
-Read or update an environment's span retention using a personal API key against `/api/projects/:id/tracing_config/`:
+Use `/api/environments/:environment_id/tracing_config/` to read or update a specific environment. `/api/projects/:id/tracing_config/` acts on the project's default environment:
 
 ```bash
 HOST="<ph_app_host>"
 curl -X PATCH \
-  "$HOST/api/projects/<id>/tracing_config/" \
+  "$HOST/api/environments/<environment_id>/tracing_config/" \
   -H "Authorization: Bearer <PERSONAL_API_KEY>" \
   -H "Content-Type: application/json" \
   -d '{"retention_days": 30}'
 ```
 
-The response returns `retention_days` and `retention_last_updated` alongside the project's identity attribute keys.
+The response returns `retention_days` and `retention_last_updated` alongside the environment's identity attribute keys.
 
 ## Related
 

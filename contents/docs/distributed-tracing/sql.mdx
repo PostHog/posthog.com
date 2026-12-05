@@ -4,7 +4,7 @@ sidebar: Docs
 showTitle: true
 ---
 
-Distributed tracing stores each OpenTelemetry span as a row in `posthog.trace_spans`. Query the table with [SQL](/docs/sql) in the [SQL editor](https://app.posthog.com/sql), the **SQL** tab inside [Tracing](https://app.posthog.com/tracing) on US Cloud, or the [Query API](/docs/api/queries). Queries support [SQL expressions and ClickHouse functions](/docs/sql/clickhouse-functions).
+Distributed tracing stores each OpenTelemetry span as a row in `posthog.trace_spans`. Query the table with [SQL](/docs/sql) in the [SQL editor](https://app.posthog.com/sql), the **SQL** tab inside [Tracing](https://app.posthog.com/tracing) on US Cloud, or the [Query API](/docs/api/queries). Queries support [SQL expressions and functions](/docs/sql/functions).
 
 Always include `FROM posthog.trace_spans`. Querying `trace_spans` without the `posthog.` namespace fails with an unknown table error.
 
@@ -64,11 +64,11 @@ Pass a lowercase 32-character hex string with no dashes to `base64Encode(unhex('
 
 `posthog.trace_spans` stores `duration_nano` in nanoseconds (`1000000` per millisecond, `1e9` per second). UI filters, PostHog MCP tools, and the Tracing API take `duration` in milliseconds (`1000` for one second).
 
-### Cluster and partition pruning
+### Cluster and query performance
 
 `posthog.trace_spans` sits on the Logs ClickHouse cluster, separate from `events`. Joining the two tables in one SQL query fails across clusters, so run two queries when correlating traces with Product Analytics or AI Observability events.
 
-Always filter on `timestamp` (and `service_name` before scanning `attributes`) so ClickHouse prunes partitions quickly. See [Data retention](/docs/distributed-tracing/data-retention) for default retention and environment settings.
+Filter on `time_bucket` and `timestamp` together, and add `service_name` before you scan `attributes`. ClickHouse uses `time_bucket` in the sort key to skip data quickly. See [Data retention](/docs/distributed-tracing/data-retention) for default retention and environment settings.
 
 ## Related
 

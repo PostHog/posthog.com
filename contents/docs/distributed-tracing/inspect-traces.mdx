@@ -8,7 +8,7 @@ Inspect a single trace to see where wall-clock time went, spot N+1 loops, and re
 
 ## PostHog Web
 
-Click any row in [Tracing](https://app.posthog.com/tracing) (or a sampled trace on an [operation detail page](/docs/distributed-tracing/operations-and-compare#operation-details)) to open the trace drawer. The drawer pairs the left trace tree with the right span inspector and footer buttons to resize, hide the inspector, or toggle full screen.
+Click any row in [Tracing](https://app.posthog.com/tracing) (or a sampled trace on an [operation detail page](/docs/distributed-tracing/operations-and-compare#operation-details)) to open the trace drawer. The drawer pairs the left trace tree with the right span inspector. Drag the drawer's edge to resize it, or use the footer buttons (**Hide span details** and **Full screen**).
 
 ### Waterfall and flame graph
 
@@ -19,7 +19,7 @@ Switch the left pane between two views:
 | **Waterfall** | Every span laid out chronologically as nested bars, colored by service | You want to see sequence, concurrency, gaps, and which call waited on what |
 | **Flame graph** | A call tree aggregating repeated operations by total duration | A trace has loops or N+1 queries and you want the heaviest call paths grouped together |
 
-Clicking any bar in **Waterfall** mode updates the span inspector on the right. Clicking a bar in **Flame graph** mode zooms into that aggregated call path instead.
+Clicking any bar in **Waterfall** mode updates the span inspector on the right. Clicking a bar in **Flame graph** mode zooms into that aggregated call path and leaves the span inspector unchanged.
 
 ### Keyboard shortcuts and pagination
 
@@ -45,7 +45,7 @@ The top of the inspector shows the operation name, status badge, service dot, du
 
 The status badge shows the HTTP code (such as 200 or 500) when `http.response.status_code` or `http.status_code` is set. Otherwise it shows **OK** (including OpenTelemetry Unset) or **Error**.
 
-When all loaded spans with an identity resolve to one user or session, the drawer header also displays person and session chips. Depending on what the selected span carries, the inspector renders up to six tabs:
+The drawer header also shows person and session chips once all span pages load and every span with an identity resolves to one user or session. The inspector renders up to seven tabs based on what the selected span carries:
 
 | Tab | What it shows |
 | --- | --- |
@@ -54,6 +54,7 @@ When all loaded spans with an identity resolve to one user or session, the drawe
 | **Logs** | Correlated records from [Logs](/docs/logs) scoped to **Whole trace** or **This span** |
 | **Errors** | Correlated [Error Tracking](/docs/error-tracking) issues across **This span**, **This trace**, and **This session** |
 | **Operations** | Top 5 operations ranked by descending self time (**Operation**, **Spans**, **Self time**, **Share**, with a "Showing 5 of N operations." note). Click a row to focus matching spans |
+| **Metrics** | Metric samples linked to the trace through OpenTelemetry exemplars, scoped to **Whole trace** or **This span**, with a **View metrics** button |
 | **Raw** | Full span payload as an interactive JSON tree |
 
 Empty tabs hide automatically. Selecting a span without a query attribute switches from **Query** to **Attributes**, then restores **Query** on the next span that has one. See [Linking to other data](/docs/distributed-tracing/correlate-data) if correlated **Logs** or **Errors** stay empty.
@@ -62,20 +63,20 @@ Empty tabs hide automatically. Selecting a span without a query attribute switch
 
 Connect the [PostHog MCP server](/docs/model-context-protocol) with `tracing:read` and call `apm-trace-get`, for example "Summarize trace 4bf92f3577b34da6a3ce929d0e0e4736 and point me to the slow code path".
 
-By default, `apm-trace-get` summarizes up to the first 2,000 spans in roughly 3 to 6 KB:
+By default, `apm-trace-get` summarizes up to the first 2,000 spans in about 3 KB, whatever the trace size:
 
 - **Headline timing.** Total trace duration, root span, span count, service count, and error count.
 - **Top self-time spans.** Spans whose own duration isn't covered by children, pointing to work without child spans.
 - **Critical path.** The chain of spans the end time waits on, collapsing N+1 loops and omitting spans under 1% of root duration.
 - **Repeated spans and errors.** Repeated span names (potential N+1 queries) and error spans with exception messages.
 
-When a trace exceeds 2,000 spans, `apm-trace-get` flags truncation in the summary and omits later spans from counts, errors, and the critical path. Use these parameters to paginate raw spans instead:
+When a trace exceeds 2,000 spans, `apm-trace-get` summarizes only the first page and sets `summary.truncated` to `true`, so counts, errors, and the critical path omit later spans. Paginate raw spans with `summary: false` instead:
 
 | Parameter | Behavior |
 | --- | --- |
-| `summary` | Defaults to true. Set to false when a trace is truncated or you need raw spans (2,000 per page) |
+| `summary` | Defaults to `true`. Set to `false` when `summary.truncated` is `true` or you need raw spans (2,000 per page) |
 | `offset` | Paginates raw span results in 2,000-span increments |
-| `excludeAttributes` | Skips large attributes like `db.query.text` (or the older `db.statement`) when fetching raw spans |
+| `excludeAttributes` | Omits all span attributes, resource attributes, and events from raw spans to keep pages small. Ignored when `summary` is `true` |
 
 ## Tracing API
 

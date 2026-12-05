@@ -10,7 +10,7 @@ See [Linking to other data](/docs/distributed-tracing/correlate-data) for attrib
 
 ## Propagate identity and trace context
 
-Enable [tracing headers](/docs/libraries/js/config#tracing-headers) in `posthog-js` so browser requests send `X-POSTHOG-DISTINCT-ID` and `X-POSTHOG-SESSION-ID` to your server. On the backend, emit log records and exceptions inside an active trace span:
+Enable [tracing headers](/docs/libraries/js/config#tracing-headers) in `posthog-js` so browser requests send `X-POSTHOG-DISTINCT-ID` and `X-POSTHOG-SESSION-ID` to your server. On the backend, emit log records and exceptions inside an active trace span. The Node.js example needs `posthog-node` 6.0.0 or later:
 
 <MultiLanguage>
 
@@ -63,7 +63,7 @@ with new_context():
 
 </MultiLanguage>
 
-OpenTelemetry log bridges and `posthog.logger` attach the active `trace_id` and `span_id` automatically. Exceptions need explicit `$trace_id` and `$span_id` properties (lowercase hex) to match **This span** and **This trace** scopes in Error Tracking.
+OpenTelemetry log bridges and `posthog.logger` (Node.js) attach the active `trace_id` and `span_id` automatically. With an active OpenTelemetry span, both SDKs also add `$trace_id` and `$span_id` to exceptions. With PostHog SDK spans, set them yourself as lowercase hex to match **This span** and **This trace** in Error Tracking.
 
 ## PostHog Web
 
@@ -71,7 +71,7 @@ Open any trace in [Tracing](https://app.posthog.com/tracing) to jump between con
 
 ### Persons and Session Replay
 
-Click the person chip in the drawer header to open that person's profile. Click **View recording** to watch the [Session Replay](/docs/session-replay) at the trace timestamp. For custom user or session keys like `app.user_id`, configure **Link to person** and **Link to session** in [**Settings > Environment > Tracing**](https://app.posthog.com/settings/environment-tracing).
+Click the person chip in the drawer header to open that person's profile. Click **View recording** to watch the [Session Replay](/docs/session-replay) at the trace timestamp. For custom user or session keys like `app.user_id`, configure **Link to person** and **Link to session** in [**Settings > Project > Tracing**](https://app.posthog.com/settings/project-tracing).
 
 ### Correlated Logs
 
@@ -90,17 +90,20 @@ Connect the [PostHog MCP server](/docs/model-context-protocol) with `tracing:rea
 | `query-apm-spans` | Find slow or errored traces and extract their trace IDs |
 | `apm-trace-get` | Summarize a trace waterfall, self time, and errors |
 | `query-logs` | Pull log lines matching a trace or span ID |
-| `query-error-tracking-issue-events` | Read exception occurrences carrying `$trace_id` or `$session_id` |
+| `query-error-tracking-issues-list` | Find Error Tracking issues matching a `$trace_id` or `$session_id` event property filter |
+| `query-error-tracking-issue-events` | Sample one issue's exception events, with stack traces, `$trace_id`, and `$session_id` (requires `issueId`) |
 | `execute-sql` | Run two-step SQL queries across spans and events |
+
+To inspect an exception for a trace ID, call `query-error-tracking-issues-list` with a `$trace_id` event property filter in `filterGroup` to get the `issueId`. Then pass that `issueId` to `query-error-tracking-issue-events` for the stack trace.
 
 Try prompts like these with your agent:
 
-- "Find the slowest errored checkout trace from the last hour, pull log lines for its trace ID, and check the exception stack trace"
+- "Find the slowest errored checkout trace from the last hour, pull log lines for its trace ID, find any matching Error Tracking issue by `$trace_id`, and inspect its exception stack trace"
 - "List the top distinct IDs hit by 500 traces in the last 6 hours and query their recent feature flag events"
 
 ## Tracing API
 
-Manage correlation keys and fetch spans with identity attributes using a personal API key against `/api/projects/:id/`:
+Manage correlation keys and fetch spans with identity attributes using a personal API key. Use `/api/environments/:environment_id/tracing_config/` for a specific environment, or `/api/projects/:id/` for the project's default environment:
 
 | Endpoint | What it does |
 | --- | --- |
@@ -114,9 +117,9 @@ For custom keys, send `tracing_distinct_id_attribute_keys` or `tracing_session_i
 
 `posthog.trace_spans` sits on the Logs ClickHouse cluster, separate from `events` on the Analytics cluster. Correlate across products with two queries in the [SQL editor](https://app.posthog.com/sql) or the [Query API](/docs/api/queries).
 
-### Trace slow requests to user events
+### Trace slow requests to exceptions and session activity
 
-First, pull slow root spans with their hex `trace_id` and `posthogDistinctId` attribute:
+First, pull slow root spans with their hex `trace_id`, `posthogDistinctId`, and `sessionId` attributes:
 
 ```sql
 SELECT
@@ -127,25 +130,42 @@ SELECT
 FROM posthog.trace_spans
 WHERE is_root_span
   AND duration_nano > 2000000000
+  AND user_id IS NOT NULL
   AND user_id != ''
   AND timestamp > now() - INTERVAL 1 DAY
 ORDER BY duration_nano DESC
 LIMIT 20
 ```
 
-Then query `events` on the Analytics cluster for those users' exceptions or product actions:
+Next, query `$exception` events on the Analytics cluster by the trace IDs from the first query. Filtering on `properties.$trace_id` scopes exceptions to those exact requests rather than pulling unrelated errors from the same user:
+
+```sql
+SELECT
+  timestamp,
+  distinct_id,
+  properties.$trace_id AS trace_id,
+  properties.$exception_types AS types,
+  properties.$current_url AS current_url
+FROM events
+WHERE event = '$exception'
+  AND properties.$trace_id IN ('<hex_id_1>', '<hex_id_2>')
+  AND timestamp > now() - INTERVAL 1 DAY
+ORDER BY timestamp DESC
+LIMIT 50
+```
+
+To see session activity around the slow request, run a separate lookup on `events` using a `session_id` from the first query:
 
 ```sql
 SELECT
   timestamp,
   event,
   distinct_id,
-  properties.$trace_id AS trace_id,
   properties.$current_url AS current_url
 FROM events
-WHERE distinct_id IN ('<id_1>', '<id_2>')
+WHERE properties.$session_id = '<session_id>'
   AND timestamp > now() - INTERVAL 1 DAY
-ORDER BY timestamp DESC
+ORDER BY timestamp ASC
 LIMIT 50
 ```
 

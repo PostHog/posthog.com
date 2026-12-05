@@ -74,7 +74,7 @@ Ask your agent questions like "Check service health over the last hour compared 
 
 ## Tracing API
 
-Run operation rollups and window comparisons over REST with a personal API key scoped to `tracing:read` under `/api/projects/:id/tracing/spans/` (full request schemas live in the [Tracing API reference](/docs/api/tracing)):
+Run operation rollups and window comparisons over REST with a personal API key under `/api/projects/:id/tracing/spans/` (full request schemas live in the [Tracing API reference](/docs/api/tracing)). Every endpoint below needs `tracing:read`, and `error-counts/` also needs `error_tracking:read`:
 
 | Endpoint | What it does |
 | --- | --- |
@@ -82,8 +82,8 @@ Run operation rollups and window comparisons over REST with a personal API key s
 | `POST aggregate/` | Rank operations by latency percentiles, error rate, and baseline diff |
 | `POST tree/` | Build or diff an operation call tree |
 | `POST attribute-breakdown/` | Break down spans, errors, and latency by attribute key |
-| `POST latency_percentiles/` | Fetch operation latency percentiles across time windows |
-| `POST error-counts/` | Count errored spans by service or operation |
+| `POST latency_percentiles/` | Fetch p50, p95, and p99 request latency over time for the filtered services |
+| `POST error-counts/` | Count Error Tracking exceptions per trace, span, or session (also needs `error_tracking:read`) |
 
 ## SQL
 
