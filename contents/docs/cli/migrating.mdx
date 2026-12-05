@@ -275,6 +275,7 @@ The plugin config stays the same.
 | `com.posthog.android` (Android Gradle plugin)           | 1.9.0                       |
 | `upload-symbols.sh` (posthog-ios)                       | 4.2.4                       |
 | `posthog-react-native` (JavaScript source map scripts)  | 4.90.0                      |
+| `@posthog/react-native-plugin` (iOS dSYMs)              | 3.0.0                       |
 
 Older versions run posthog-cli and need `personalApiKey`, so keep the key until the plugin is on one of these versions.
 In GitHub Actions, GitLab.com and Depot CI, the plugin can then use the job's OIDC token too:
@@ -283,6 +284,8 @@ run `hog ci setup` as in [Log in from CI](#log-in-from-ci), then remove `persona
 The Android, iOS and React Native integrations run hog when it's installed, so install hog where the build runs, as in [Install hog](#install-hog).
 Without hog, they keep running posthog-cli and warn that it's deprecated.
 React Native's native symbol uploads run through the posthog-ios and Gradle plugin versions the app resolves, so they follow those rows.
+On iOS, `@posthog/react-native-plugin` 2.x installs posthog-ios 3.x, which runs only posthog-cli. Plugin 3.0 installs posthog-ios 4.2.x through Swift Package Manager.
+posthog-ios 3.x is the last version on CocoaPods, so an iOS app that installs posthog-ios with CocoaPods keeps running posthog-cli until it moves to Swift Package Manager and posthog-ios 4.2.4 or later.
 To keep posthog-cli while hog is installed, set `postHogExecutable = "posthog-cli"` in the Android Gradle plugin.
 With OIDC, remove `postHogApiKey` from the Android Gradle plugin config.
 
