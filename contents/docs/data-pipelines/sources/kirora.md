@@ -13,7 +13,7 @@ import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import SyncModes from "../\_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The Kirora connector syncs your contacts, events, messages, campaigns, journeys, templates, forms, and sending setup into the PostHog Data warehouse, so you can analyze them alongside your product data. The Kirora source is currently in beta.
+The Kirora connector syncs your contacts, events, messages, campaigns, journeys, templates, forms, and sending setup into the PostHog Data warehouse, so you can analyze them alongside your product data.
 
 ## Prerequisites
 
