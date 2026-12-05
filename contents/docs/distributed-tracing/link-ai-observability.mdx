@@ -24,7 +24,7 @@ In both cases, the two products store the IDs in different encodings, so you mus
 - [AI Observability](/docs/ai-observability/installation) sends `$ai_generation` events from the same service.
 - Both products send to the same PostHog project. SQL in PostHog is scoped to one project, so a query cannot join data across two projects.
 
-## Share one trace ID
+## Use the trace ID as `$ai_trace_id`
 
 The two products store a trace ID differently:
 
@@ -44,35 +44,30 @@ Tracing is off until you set the `traces` option on the client. When tracing is 
 <MultiLanguage>
 
 ```javascript file=JavaScript
-await posthog.withSpan(
-  'POST /api/chat',
-  { kind: 'server' },
-  async (span) => {
-    const tp = span.traceparent()?.split('-')
-    const traceId = tp?.[1]
+await posthog.withSpan('POST /api/chat', { kind: 'server' }, async (span) => {
+  const traceId = span.traceparent()?.split('-')[1]
 
-    return await openai.responses.create({
-      model: 'gpt-5',
-      input: message,
-      posthogDistinctId: req.userId,
-      posthogTraceId: traceId,
-    })
-  }
-)
+  const response = await openai.responses.create({
+    model: 'gpt-5',
+    input: message,
+    posthogDistinctId: req.userId,
+    posthogTraceId: traceId, // The same ID the span carries
+  })
+
+  return response
+})
 ```
 
 ```python file=Python
-with posthog.start_span(
-    "POST /api/chat", kind="server"
-) as span:
-    tp = span.traceparent()
-    trace_id = tp.split("-")[1] if tp else None
+with posthog.start_span("POST /api/chat", kind="server") as span:
+    traceparent = span.traceparent()
+    trace_id = traceparent.split("-")[1] if traceparent else None
 
     response = client.responses.create(
         model="gpt-5",
         input=message,
         posthog_distinct_id=current_user.id,
-        posthog_trace_id=trace_id,
+        posthog_trace_id=trace_id,  # The same ID the span carries
     )
 ```
 
@@ -87,15 +82,14 @@ If you instrument with the OpenTelemetry SDKs, read the trace ID from the active
 ```javascript file=JavaScript
 import { trace } from '@opentelemetry/api'
 
-const span = trace.getActiveSpan()
-const traceId = span?.spanContext().traceId
+const traceId = trace.getActiveSpan()?.spanContext().traceId
 ```
 
 ```python file=Python
 from opentelemetry import trace
 
-ctx = trace.get_current_span().get_span_context()
-trace_id = format(ctx.trace_id, "032x")
+span_context = trace.get_current_span().get_span_context()
+trace_id = format(span_context.trace_id, "032x")
 ```
 
 </MultiLanguage>
@@ -109,6 +103,7 @@ Some proxies store the trace ID from the header as a dashed UUID, for example `4
 <MultiLanguage>
 
 ```javascript file=JavaScript
+// Caller: pass the trace context onward
 const traceparent = span.traceparent()
 await fetch('https://llm-proxy.internal/chat', {
   method: 'POST',
@@ -118,22 +113,47 @@ await fetch('https://llm-proxy.internal/chat', {
 ```
 
 ```python file=Python
+# Receiver: continue the trace and reuse its ID
 with posthog.start_span(
     "POST /chat",
     kind="server",
     parent=request.headers.get("traceparent"),
 ) as span:
-    tp = span.traceparent()
-    trace_id = tp.split("-")[1] if tp else None
+    traceparent = span.traceparent()
+    trace_id = traceparent.split("-")[1] if traceparent else None
 ```
 
 </MultiLanguage>
 
+## Open the spans from an AI trace
+
+Once the trace IDs match, an AI trace in [AI Observability](/docs/ai-observability/traces) shows an **Open distributed trace** button when Distributed tracing has spans with the same trace ID:
+
+- **In the trace header.** The button appears when the trace's `$ai_trace_id` matches a trace in Distributed tracing. It also appears when `$trace_id` on one of the trace's events matches.
+- **On a step.** Select a step. The button appears when that step's event has a `$trace_id` that matches a trace in Distributed tracing. It opens the trace on the span in `$span_id`.
+
+PostHog doesn't add `$trace_id` and `$span_id` to LLM events for you. To get the button on each step, send them as event properties: the 32-character trace ID and the 16-character span ID of the span around the LLM call. With the Python SDK (version 7.44.0 and later), you can set `capture_trace_context=True` on the client instead. It adds both IDs from the active OpenTelemetry span. Without these properties, only the header button appears. This includes every LLM event sent through OpenTelemetry.
+
+The button only appears while Distributed tracing has spans for the trace. Spans stay for 14 days by default. You also need view access to Distributed tracing. Without it, the button doesn't appear, even when the spans exist.
+
 ## Query both products together
 
-`posthog.trace_spans` stores base64-encoded 16-byte IDs on a separate ClickHouse cluster from `events`, so a single SQL query can't join the two tables. See [Data schema](/docs/distributed-tracing/sql) and [Data retention](/docs/distributed-tracing/data-retention) for the full schema, base64 conversion rules, cluster limits, and 14-day retention.
+Spans and LLM events live in different tables, and the tables store the trace ID in different encodings:
 
-Run the correlation as two queries using `lower(hex(tryBase64Decode(trace_id)))` on spans and `base64Encode(unhex('<hex_id>'))` on 32-character lowercase hex IDs.
+- `posthog.trace_spans.trace_id` holds the 16-byte trace ID, base64-encoded. The [SQL editor](https://app.posthog.com/sql) returns it in that form.
+- `$ai_trace_id` on the `events` table holds 32 lowercase hexadecimal characters, or a dashed UUID if a proxy wrote it.
+
+Convert between them with these two expressions:
+
+```sql
+-- Span trace ID to the AI Observability format
+lower(hex(tryBase64Decode(trace_id)))
+
+-- AI Observability trace ID to the span format
+base64Encode(unhex('<trace_id_hex>'))
+```
+
+You cannot join the two tables in one query. The spans table sits on a different warehouse cluster from the events table, and a query that reads both fails with `Cannot query tables from different clusters`. Run the correlation as two queries instead.
 
 ### From spans to LLM events
 
@@ -141,10 +161,10 @@ First, list the traces that interest you, with their IDs in hexadecimal:
 
 ```sql
 SELECT
-  lower(hex(tryBase64Decode(trace_id))) AS hex_id,
-  service_name,
-  name,
-  duration_nano / 1e6 AS duration_ms
+    lower(hex(tryBase64Decode(trace_id))) AS trace_id_hex,
+    service_name,
+    name,
+    duration_nano / 1e6 AS duration_ms
 FROM posthog.trace_spans
 WHERE is_root_span
   AND timestamp > now() - INTERVAL 1 DAY
@@ -158,21 +178,15 @@ Then read the LLM events for those IDs. The query removes dashes from `$ai_trace
 
 ```sql
 SELECT
-  lower(
-    replaceAll(
-      toString(properties.$ai_trace_id), '-', ''
-    )
-  ) AS hex_id,
-  count() AS generations,
-  sum(toFloat(properties.$ai_total_cost_usd))
-    AS cost_usd,
-  sum(toFloat(properties.$ai_latency))
-    AS llm_seconds
+    lower(replaceAll(toString(properties.$ai_trace_id), '-', '')) AS trace_id_hex,
+    count() AS generations,
+    sum(toFloat(properties.$ai_total_cost_usd)) AS cost_usd,
+    sum(toFloat(properties.$ai_latency)) AS llm_seconds
 FROM events
 WHERE event = '$ai_generation'
-  AND hex_id IN ('<hex_id_1>', '<hex_id_2>')
+  AND trace_id_hex IN ('<trace_id_hex>', '<trace_id_hex>')
   AND timestamp > now() - INTERVAL 1 DAY
-GROUP BY hex_id
+GROUP BY trace_id_hex
 ```
 
 ### From LLM events to spans
@@ -181,34 +195,28 @@ Start from the LLM events, for example the most expensive traces of the day. The
 
 ```sql
 SELECT
-  service_name,
-  name,
-  duration_nano / 1e6 AS duration_ms,
-  status_code
+    service_name,
+    name,
+    duration_nano / 1e6 AS duration_ms,
+    status_code
 FROM posthog.trace_spans
-WHERE trace_id IN (
-  base64Encode(unhex('<hex_id>'))
-)
+WHERE trace_id IN (base64Encode(unhex('<trace_id_hex>')))
   AND timestamp > now() - INTERVAL 1 DAY
 ORDER BY timestamp
 ```
 
 To read the prompts and the model responses, query the `posthog.ai_events` table instead of `events`. See [AI event data retention](/docs/ai-observability/data-retention).
 
-## PostHog MCP
-
-Connect the [PostHog MCP server](/docs/model-context-protocol) with `tracing:read` and `query:read` (or `llm_analytics:read`) so your coding agent can inspect an application waterfall with `apm-trace-get` and query matching LLM traces with `query-llm-traces-list` or `execute-sql` using the lowercase hex `trace_id`.
-
 ## Limitations
 
-- **The trace IDs must hold the same 16 bytes.** Strip dashes from proxy-written UUIDs before calling `unhex`, since a random UUID or dashed string won't match any span.
-- **With a PostHog SDK, only the trace ID joins the two products.** `$ai_span_id` from an SDK identifies a generation inside AI Observability rather than an OTel span ID. With OpenTelemetry, `$ai_span_id` matches the hex span ID.
-- **A trace can arrive without its root span.** If a process stops before flushing its root span, child spans still arrive, so don't filter on `is_root_span` alone when collecting trace IDs.
-- **PostHog does not link the two products in the UI.** A span doesn't show a button to its LLM trace, and an LLM trace doesn't show a button to its span.
-- **Spans sit on a separate cluster and expire after 14 days by default.** See [Data schema](/docs/distributed-tracing/sql) and [Data retention](/docs/distributed-tracing/data-retention) for limits.
+- **The trace IDs must hold the same 16 bytes.** A dashed UUID that a proxy writes from a `traceparent` header is the correct ID in a different format. Remove the dashes before you pass it to `unhex`. `unhex` accepts a dashed UUID without an error, but it returns a value of the wrong length, so the query silently finds nothing. A random UUID that your code generates does not match any span.
+- **One query cannot read both tables.** Spans and events sit on different clusters, so you must correlate in two steps.
+- **With a PostHog SDK, only the trace ID joins the two products.** `$ai_span_id` from an SDK identifies a generation or a span inside AI Observability. It does not match `posthog.trace_spans.span_id`. With OpenTelemetry, `$ai_span_id` is the span ID in hexadecimal, so `base64Encode(unhex(...))` converts it to a `span_id`.
+- **A trace can arrive without its root span.** If a process stops before the exporter sends the root span, the child spans still arrive. Do not filter on `is_root_span` alone when you collect trace IDs.
+- **Spans and events expire at different times.** Spans stay for 14 days by default. Events in [Product Analytics](/docs/product-analytics) stay for much longer.
 
-## Related
+## Next steps
 
-- [Traces in AI Observability](/docs/ai-observability/traces)
-- [Correlate across PostHog](/docs/distributed-tracing/correlate-across-posthog)
-- [Search Logs](/docs/logs/search)
+- **[Traces](/docs/ai-observability/traces)** – how AI Observability groups generations and spans into a trace
+- **[Link error tracking](/docs/ai-observability/link-error-tracking)** – attach exceptions to the same `$ai_trace_id`
+- **[Search logs](/docs/logs/search)** – filter logs by `trace_id`, in hexadecimal or base64
