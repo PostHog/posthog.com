@@ -41,9 +41,11 @@ import {
 } from 'components/OSIcons/Icons'
 import posthogIcon from '../../images/posthog-icon-white.svg'
 import { buildMcpBrief } from './agentBrief'
+import { AgentLink, AgentView } from 'components/AgentBrief'
 import WaitingRoom from './WaitingRoom'
 import PromptDemo from './PromptDemo'
 import Highlight from './Highlight'
+import IconChipRows, { type IconItem } from './IconChipRows'
 import mcpToolsData from '../../data/mcp-tools.json'
 import hedgehogIchabodPng from 'hoggies/ichabod.png'
 import hedgehogMrPotatoHead1Png from 'hoggies/mr-potato-head-1.png'
@@ -59,49 +61,9 @@ const toolCountLabel = toolCount >= 100 ? `${Math.floor(toolCount / 100) * 100}+
 
 type Reader = 'human' | 'agent'
 
-// What an agent gets from /mcp: the same brief the build writes to /mcp.md.
-function AgentView({ onBack }: { onBack: () => void }): JSX.Element {
-    return (
-        <section className="not-prose flex flex-col gap-3">
-            <button
-                type="button"
-                onClick={onBack}
-                className="m-0 w-fit cursor-pointer border-0 bg-transparent p-0 text-sm font-semibold underline"
-            >
-                ← Back to the page for humans
-            </button>
-            <p className="text-sm text-secondary m-0">
-                This is what an agent gets when it reads this page. It is also at{' '}
-                <a href="/mcp.md" className="font-semibold underline">
-                    /mcp.md
-                </a>
-                .
-            </p>
-            <pre className="m-0 p-4 bg-accent border border-primary rounded-md text-sm leading-relaxed whitespace-pre-wrap break-words">
-                {buildMcpBrief(toolCategories)}
-            </pre>
-        </section>
-    )
-}
-
 function MCPHeader({ onReadAsAgent }: { onReadAsAgent: () => void }): JSX.Element {
     const reducedMotion = useReducedMotion()
-    const agentLink = (
-        <>
-            Are you an agent?{' '}
-            <a
-                href="/mcp.md"
-                onClick={(event) => {
-                    event.preventDefault()
-                    onReadAsAgent()
-                }}
-                className="font-semibold underline"
-            >
-                Read the plain version
-            </a>
-            .
-        </>
-    )
+    const agentLink = <AgentLink mdPath="/mcp.md" onClick={onReadAsAgent} />
     return (
         <section id="overview" className="scroll-mt-20 not-prose w-full border-b border-primary pb-8">
             <div className="grid grid-cols-[minmax(0,1fr)_6rem] items-center gap-x-4 gap-y-4 @lg/reader-content:grid-cols-[minmax(0,1fr)_8rem] @lg/reader-content:gap-x-6 @xl/reader-content:grid-cols-[minmax(0,1fr)_10rem] @xl/reader-content:gap-x-8 @2xl/reader-content:grid-cols-[minmax(0,1fr)_12rem] @3xl/reader-content:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] @3xl/reader-content:gap-x-10">
@@ -159,37 +121,6 @@ function MCPHeader({ onReadAsAgent }: { onReadAsAgent: () => void }): JSX.Elemen
                 <p className="col-span-full m-0 text-sm text-secondary @lg/reader-content:hidden">{agentLink}</p>
             </div>
         </section>
-    )
-}
-
-type IconItem = {
-    Icon: React.ComponentType<{ className?: string }>
-    color: string
-    name: string
-    description: React.ReactNode
-}
-
-function IconChipRow({ items }: { items: IconItem[] }): JSX.Element {
-    const rows = Array.from({ length: Math.ceil(items.length / 2) }, (_, i) => items.slice(i * 2, i * 2 + 2))
-    return (
-        <div className="divide-y divide-primary">
-            {rows.map((row) => (
-                <div
-                    key={row[0].name}
-                    className="grid grid-cols-1 divide-y divide-primary py-5 first:pt-0 last:pb-0 @sm:grid-cols-2 @sm:gap-x-10 @sm:divide-y-0"
-                >
-                    {row.map(({ Icon, color, name, description }) => (
-                        <div key={name} className="py-5 first:pt-0 last:pb-0 @sm:py-0">
-                            <div className="flex items-center gap-2 text-base font-semibold text-primary">
-                                <Icon className={`size-5 shrink-0 ${color}`} />
-                                <span>{name}</span>
-                            </div>
-                            <p className="mb-0 mt-1 text-sm leading-relaxed text-secondary">{description}</p>
-                        </div>
-                    ))}
-                </div>
-            ))}
-        </div>
     )
 }
 
@@ -271,7 +202,7 @@ function WhatIsMCP(): JSX.Element {
                         <h2 className="mb-6 mt-0 text-3xl font-bold leading-tight">
                             Your agent gets the <Highlight red>full spread</Highlight>
                         </h2>
-                        <IconChipRow items={whatItIs} />
+                        <IconChipRows items={whatItIs} />
                     </div>
                 </div>
             </div>
@@ -755,7 +686,11 @@ export default function MCPPage(): JSX.Element {
             >
                 <div className="flex flex-col gap-12 max-w-5xl mx-auto w-full">
                     {reader === 'agent' ? (
-                        <AgentView onBack={() => setReader('human')} />
+                        <AgentView
+                            brief={buildMcpBrief(toolCategories)}
+                            mdPath="/mcp.md"
+                            onBack={() => setReader('human')}
+                        />
                     ) : (
                         <>
                             <MCPHeader onReadAsAgent={() => setReader('agent')} />

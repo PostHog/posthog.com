@@ -3,20 +3,29 @@ title: Deciding which products we build
 sidebar: Handbook
 showTitle: true
 ---
-Providing all the tools in one is a core part of our strategy.
+Providing all the tools in one is a core part of our strategy. 
 
-Shipping them in the right order is key to a fast return on investment from every new product.
+## Are we currently looking for new products to build?
+
+We currently feel like we have a wide spread of products that covers most of the needs for our customers and our mission. At the moment we are more interested in improving quality, scalability, and depth of our existing products, than we are in launching new product categories. Thus, the default answer for the question "should we build this as a new product?" is probably "no", but we are always interested in building new _features_.
+
+Many of the things that we think of as "products" would be thought of as features at other companies. This is probably worth a quick definition:
+
+- Product: Does a job a customer would adopt PostHog for even with no other PostHog product turned on. It usually has its own users, its own pricing, and competitors that sell only that thing.
+- Feature: Helps one specific product do its job better and has little or no use without that product. If it's priced separately, the price is an add-on to that product.
+
+If the thing you are thinking of is a feature, then go for it!
+
+If you're considering a truly new product, then you'll have to make a strong argument to your Blitzscale person, and should consider how you you'll get to the quality, scalability, and depth of our existing products. You might do this through an [RFC](https://posthog.com/handbook/company/communication#requests-for-comment-rfcs) or prototype. 
 
 ## How we pick new products
 
-Until products are built and launched, it's hard to predict which ones will do well. Because of this, we want to be working on a mix of new products at any given time. Some we're very sure will do well, others might be more of a bet with a potentially big outcome.
+If we build a new product, it should meet all of these criteria:
 
-Products should fit these criteria before we build them:
-
-- They add more data (for example, more events) or different types of data (for example, errors or logs), or use the data we already have
-- They have an initial ICP of [someone on the product team](https://posthog.com/handbook/who-we-build-for#our-current-persona)
+- The product is data-focused - it helps you ingest, manage, query, or use data to build better products
+- It has an initial ICP of [someone on the product team](https://posthog.com/handbook/who-we-build-for#our-current-persona)
   - Ideally, the ICP does not change quickly to someone far removed from the product team
-- They already have $1bn competitors on the market, or are in extremely fast-growing markets
+- It already has $1bn competitors on the market, or is in an extremely fast-growing market
   - For example, AI Observability did not have a $1bn competitor when we started it, but the market was growing very quickly
 - Someone is very excited about building this product internally
   - People pursuing their interests get more done, go much further, and execute to a better standard
@@ -27,8 +36,7 @@ Products should fit these criteria before we build them:
 
 We build lots of cool things at hackathons and when inspiration strikes. Not all of those should become paid-for products, but it's nice to let them see the light of day, especially if it can make a customer happy. 
 
-We encourage you to build things that can be turned into open-source software and offered in that way. This is a great option for dev tools, tangential projects, and cool little things you just want to hack away at. 
-
+We won't discourage from building things that can be turned into freely available open-source software and offered in that way. This is a great option for dev tools, tangential projects, and cool little things you just want to hack away at.
 
 ## How new products get built
 
