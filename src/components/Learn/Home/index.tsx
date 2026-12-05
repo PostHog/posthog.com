@@ -12,12 +12,12 @@ import usePocketGuideCounts from '../../../hooks/usePocketGuideCounts'
 import usePostHog from '../../../hooks/usePostHog'
 import { PUBLISHED_POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
 import PlaygroundPreview from './PlaygroundPreview'
-import OpenConversations from './OpenConversations'
 import PromptLibrary from './PromptLibrary'
+import LearnWithFriends from './LearnWithFriends'
 import YourLearning from './YourLearning'
 import VideoLibrary from '../LearnTV/VideoLibrary'
 
-export type LearnHomeSection = 'pocket-guides' | 'videos' | 'prompts' | 'playground' | 'you'
+export type LearnHomeSection = 'pocket-guides' | 'videos' | 'prompts' | 'playground' | 'friends' | 'you'
 
 const SECTIONS: Record<LearnHomeSection, { title: string; description: string }> = {
     'pocket-guides': {
@@ -38,6 +38,11 @@ const SECTIONS: Record<LearnHomeSection, { title: string; description: string }>
         description:
             'Twig is a demo vacation rental site with PostHog built in. Click around, then see the events behind it.',
     },
+    friends: {
+        title: 'Learn with friends – Learn – PostHog',
+        description:
+            'See what other builders shipped with PostHog, join their conversations, and find them on Discord.',
+    },
     you: {
         title: 'Your learning – Learn – PostHog',
         description: 'Your pocket guide progress and forum questions you can answer.',
@@ -51,15 +56,15 @@ const NAV_ITEMS = [
     { name: 'Videos', url: '/learn/videos', icon: <IconVideoCamera className="text-brand-tangerine" /> },
     { name: 'Prompts', url: '/learn/prompts', icon: <IconCode className="text-brand-blue" /> },
     { name: 'Playground', url: '/learn/playground', icon: <IconPlay className="text-brand-teal" /> },
-    { name: 'You' },
-    { name: 'Your learning', url: '/learn/you', icon: <IconBadge className="text-brand-green" /> },
-    { name: 'Building a company?' },
     {
         name: 'Learn with friends',
-        url: 'https://discord.gg/QE2gACdXXa',
+        url: '/learn/friends',
         // Stroke the filled brand path so it matches the outline icons around it (same as the taskbar menu)
         icon: <IconDiscord className="text-blue" fill="none" stroke="currentColor" strokeWidth={1.2} />,
     },
+    { name: 'You' },
+    { name: 'Your learning', url: '/learn/you', icon: <IconBadge className="text-brand-green" /> },
+    { name: 'Building a company?' },
     { name: 'Founders hub', url: '/founders', external: true, icon: <IconRocket className="text-primary" /> },
 ]
 
@@ -150,7 +155,7 @@ function PocketGuideCollection(): JSX.Element {
                     Your learning &rarr;
                 </Link>
             </div>
-            <p className="mb-0 mt-1 text-secondary">
+            <p className="mb-0 mt-1 min-h-[2lh] text-secondary">
                 PostHog use case guides, in your pocket. Spot what's happening in your product, then fix it in a click.
             </p>
             <SearchInput
@@ -178,7 +183,7 @@ function PocketGuideCollection(): JSX.Element {
     )
 }
 
-/** The Learn home at `/learn`, `/learn/videos`, `/learn/prompts`, `/learn/playground`, and `/learn/you`: a sidebar, the hero (not on `/learn/you`), then one section. */
+/** The Learn home at `/learn`, `/learn/videos`, `/learn/prompts`, `/learn/playground`, `/learn/friends`, and `/learn/you`: a sidebar, the hero (not on `/learn/you`), then one section. */
 export default function LearnHome({ section }: { section: LearnHomeSection }): JSX.Element {
     const { title, description } = SECTIONS[section]
     return (
@@ -197,10 +202,10 @@ export default function LearnHome({ section }: { section: LearnHomeSection }): J
                 <div className="@container not-prose">
                     {section !== 'you' && <Hero />}
                     {section === 'pocket-guides' && <PocketGuideCollection />}
-                    {section === 'pocket-guides' && <OpenConversations />}
                     {section === 'videos' && <VideoLibrary />}
                     {section === 'prompts' && <PromptLibrary />}
                     {section === 'playground' && <PlaygroundPreview />}
+                    {section === 'friends' && <LearnWithFriends />}
                     {section === 'you' && <YourLearning />}
                 </div>
             </ReaderView>
