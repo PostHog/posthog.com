@@ -30,6 +30,16 @@ Levels:
 
 **Note:** Group and session properties aren't supported yet.
 
+## Cohorts and actions
+
+PostHog calculates cohort members without the access rules of a member, so a filter on a hidden property could show which persons match a hidden value. When property access control hides a property from a member, PostHog refuses these changes from that member:
+
+- Cohort criteria or action steps that filter on a property they can't read. This includes the cohorts and actions that the criteria reach, at any depth.
+- Cohort criteria or action steps that add a SQL expression filter, or another filter that can read any property. This applies when any property is hidden from the member.
+- A new or restored cohort built from a query. This applies when any property is hidden from the member.
+
+A member can still rename a cohort or action that already uses a hidden property. A member can also remove each hidden property from the cohort criteria.
+
 ## Set access for a property
 
 1. Go to [Property definitions](https://app.posthog.com/data-management/properties)
