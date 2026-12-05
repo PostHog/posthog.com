@@ -3564,6 +3564,10 @@ export const docsMenu = {
                                     name: 'Depot CI',
                                     url: '/docs/api/oidc/depot',
                                 },
+                                {
+                                    name: 'Custom OIDC issuer',
+                                    url: '/docs/api/oidc/custom-issuer',
+                                },
                             ],
                         },
                         {

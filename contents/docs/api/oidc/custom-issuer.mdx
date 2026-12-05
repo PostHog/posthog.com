@@ -1,0 +1,86 @@
+---
+title: Authenticate your own workloads with a custom OIDC issuer
+sidebar: Docs
+showTitle: true
+---
+
+<CalloutBox icon="IconInfo" title="Not available to everyone yet" type="fyi">
+
+Custom OIDC issuers are behind a feature flag while we roll them out, so you may not see the option in your project. To turn it on for your organization, [contact support](https://app.posthog.com/#panel=support).
+
+</CalloutBox>
+
+A trusted workload doesn't have to run in CI. If your own identity provider issues OpenID Connect tokens to your services, such as internal tools, scheduled jobs, or services in your cluster, PostHog can trust that issuer. Each service exchanges its token for a short-lived PostHog token that works on one project, so you store no personal API key. The [overview](/docs/api/oidc) covers trust policies and the token exchange for every provider.
+
+Custom issuers require the [Scale or Enterprise plan](/platform-packages).
+
+## What your issuer needs
+
+PostHog trusts an issuer only through its public [OpenID Connect discovery document](https://openid.net/specs/openid-connect-discovery-1_0.html):
+
+- The issuer URL uses HTTPS, names a host rather than an IP address, and has no query string. It can't be the issuer of a [supported provider](/docs/api/oidc#supported-ci-providers). Use that provider instead.
+- PostHog fetches `<issuer>/.well-known/openid-configuration` from the public internet. The address must answer with HTTP 200 and no redirect, and the document must be uncompressed JSON of at most 64 KB.
+- The document's `issuer` is the issuer URL itself. A trailing slash doesn't matter.
+- The document's `jwks_uri` is an HTTPS URL that serves the issuer's public keys: at most 10 keys and 16 KB, RSA or EC only. RSA keys must be at least 2048 bits long.
+
+PostHog checks the discovery document and the keys when you save the policy, so a broken issuer shows up then, not when a workload first asks for a token.
+
+## What a token needs
+
+Each token your issuer signs for PostHog needs:
+
+- `iss` set to the issuer URL
+- `aud` set to the address you open PostHog at, such as `https://us.posthog.com` or `https://eu.posthog.com`
+- `sub` set to the same value on every token for this workload, such as `app:billing-sync`
+- `iat` and `exp`, with `exp` at most 1 hour after `iat`
+- A signature with one of `RS256`, `RS384`, `RS512`, `PS256`, `PS384`, `PS512`, `ES256`, `ES384`, or `ES512`
+- A `kid` header that names the signing key, when the key set holds more than one key
+- At most 100 claims besides the standard ones
+
+PostHog caches the issuer's keys for an hour. When a token names a key it hasn't seen, PostHog fetches the keys again, so you can rotate keys without waiting. PostHog also fetches them again when you add a trusted workload or turn one on, at most once a minute per issuer. To stop a key you removed from working, turn the trusted workload off and on again.
+
+## Which tokens a policy matches
+
+A custom issuer policy matches on `sub`, which OpenID Connect makes stable and unique within one issuer. You can also require any other claim of the token, with an exact value. A token that doesn't carry a required claim never matches. Claims that hold `true`, `false`, or a whole number match their text, such as `"true"` or `"42"`. Claims that hold a list or an object never match.
+
+Required claims are optional for a custom issuer, because PostHog doesn't know what your issuer puts in its tokens. Use them when one `sub` covers more than one environment, for example `env` set to `production`.
+
+## Set up a trusted workload
+
+1. In your project settings, go to **Trusted workloads** and click **Add trusted workload**.
+2. Under **Provider**, pick **Custom OIDC issuer**.
+3. Enter the **Issuer URL**, such as `https://auth.example.com`.
+4. Enter the **Subject**, the `sub` value your issuer puts in this workload's tokens.
+5. Under **Required claims**, add any other claims the token must carry.
+6. Give the trusted workload a **Name**, and pick its **Scopes**.
+7. Click **Add trusted workload**. PostHog reads the issuer's discovery document and keys, and tells you if it can't use them.
+
+Only organization admins and owners can add a trusted workload. Custom issuers can't be added with `hog ci setup`.
+
+## Exchange a token
+
+Your workload asks your issuer for a token with PostHog's address as its audience, then sends it to PostHog's token endpoint. No client credentials are needed:
+
+```bash
+curl -X POST "https://us.posthog.com/oauth/token/" \
+  -d "grant_type=urn:ietf:params:oauth:grant-type:token-exchange" \
+  -d "subject_token_type=urn:ietf:params:oauth:token-type:id_token" \
+  -d "subject_token=$OIDC_TOKEN" \
+  -d "resource=https://us.posthog.com/api/projects/<project_id>"
+```
+
+The response has the PostHog token in `access_token`. Send it as `Authorization: Bearer <access_token>`. It works for at most 10 minutes and never outlives the token it came from. When it expires, get a new token from your issuer and exchange it again.
+
+Workload tokens act as the oldest owner of the project's organization, limited to the project and to the scopes in the policy. The activity log names the workload by its `sub`.
+
+## Troubleshooting
+
+| Problem | Likely cause | What to do |
+| --- | --- | --- |
+| Saving the policy fails | PostHog can't read the discovery document or the keys | The error says which. Check that both URLs answer from the public internet without a redirect, and that the document's `issuer` is the issuer URL. |
+| [`workload_issuer_not_allowed`](/docs/api/oidc#workload_issuer_not_allowed) | No enabled policy in the project names the token's `iss`, the token isn't signed by one of the issuer's keys, the signing key is an RSA key shorter than 2048 bits, or PostHog can't read the issuer's discovery document or keys | Check that the policy's issuer is the token's `iss`, and that the token's `kid` names a key in the issuer's key set. |
+| [`workload_audience_mismatch`](/docs/api/oidc#workload_audience_mismatch) | The token's `aud` isn't the PostHog address the token is sent to | Ask your issuer for a token whose audience is the address you open PostHog at. |
+| [`workload_token_invalid`](/docs/api/oidc#workload_token_invalid) | The token expired, lacks `sub`, `iat`, or `exp`, lives longer than an hour, or carries more than 100 claims | The error says which. Change what your issuer puts in the token. |
+| [`workload_no_matching_policy`](/docs/api/oidc#workload_no_matching_policy) | The token's `sub` or a required claim doesn't match the policy, or the project ID is wrong | The error lists the claims the token sent. Compare them with the policy. |
+
+See [errors](/docs/api/oidc#errors) in the overview for every error code.
