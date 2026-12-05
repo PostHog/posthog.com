@@ -30,7 +30,7 @@ The MCP server exposes the skills store through a dedicated family of tools:
 | ------------------- | --------------------------------------------------------------------------------- |
 | `skill-list`        | List all available skills (name + description only)                               |
 | `skill-get`         | Fetch a skill by name – returns the body and a manifest of bundled files          |
-| `skill-file-get`    | Fetch a single bundled file by path (on demand)                                   |
+| `skill-file-get`    | Fetch a single bundled file by path (on demand), paged for long files             |
 | `skill-create`      | Store a new skill, optionally with bundled files                                  |
 | `skill-update`      | Publish a new version – provide full `body`, incremental `edits`, or `file_edits` |
 | `skill-file-create` | Add one bundled file to a skill (publishes a new version)                         |
@@ -146,6 +146,16 @@ If your skill needs scripts, reference docs, or assets, include them in the same
 ```
 
 The body can reference bundled files by path. Agents pull them with `skill-file-get` only when they actually need them.
+
+Long files are returned in pages of up to 8,000 characters by default. Each `skill-file-get` response includes `content_total_length` (the full file length in characters) and `content_next_offset`. To read the rest, the agent calls `skill-file-get` again with the same version and `content_next_offset` passed as `content_offset`, appending each page until `content_next_offset` is `null`:
+
+```json
+{
+  "skill_name": "make-fractals",
+  "file_path": "references/primer.md",
+  "content_offset": 8000
+}
+```
 
 ### Linking to bundled files
 
