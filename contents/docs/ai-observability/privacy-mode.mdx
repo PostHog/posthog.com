@@ -95,7 +95,7 @@ On iOS and other Apple platforms, privacy mode is off by default, like in the Py
 let session = LanguageModelSession(instructions: "Be brief.", postHog: .shared, postHogPrivacyMode: true)
 ```
 
-With privacy mode on, `$ai_error` only holds the error's type and enum case, such as `GenerationError.exceededContextWindowSize`. The names of the tools a turn called (`$ai_tools_called`) are still sent. See the [Apple Foundation Models installation guide](/docs/ai-observability/installation/apple-foundation-models).
+With privacy mode on, `$ai_error` doesn't hold the error's message. A Swift error is named by its type and enum case, such as `GenerationError.exceededContextWindowSize`, and an `NSError`, such as when the model fails to load, by its domain and code plus those of its innermost underlying error, such as `FoundationModels.LanguageModelError -1 (com.apple.appleneuralengine 64)`. The names of the tools a turn called (`$ai_tools_called`) are still sent. See the [Apple Foundation Models installation guide](/docs/ai-observability/installation/apple-foundation-models).
 
 ## OpenTelemetry
 
