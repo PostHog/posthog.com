@@ -37,7 +37,7 @@ Each token your issuer signs for PostHog needs:
 - A `kid` header that names the signing key, when the key set holds more than one key
 - At most 100 claims besides the standard ones
 
-PostHog caches the issuer's keys for an hour. When a token names a key it hasn't seen, PostHog fetches the keys again, so you can rotate keys without waiting. PostHog also fetches them again when you add a trusted workload or turn one on. To stop a key you removed from working at once, turn the trusted workload off and on again.
+PostHog caches the issuer's keys for an hour. When a token names a key it hasn't seen, PostHog fetches the keys again, so you can rotate keys without waiting. PostHog also fetches them again when you add a trusted workload or turn one on, at most once a minute per issuer. To stop a key you removed from working, turn the trusted workload off and on again.
 
 ## Which tokens a policy matches
 
