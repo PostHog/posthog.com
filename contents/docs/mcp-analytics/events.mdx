@@ -61,7 +61,7 @@ The SDK uses the first of these it finds:
 
 1. The `conversation_id` the agent sent, when [conversation IDs](/docs/mcp-analytics/conversation-id) are on.
 2. The session ID on a `2025-11-25` request.
-3. The server instance's session ID, which rotates after 30 minutes of inactivity.
+3. A session ID of the request's own over HTTP. On a one-client connection, such as stdio, the connection's session ID, which rotates once 30 or more minutes pass between the end of one tool call and the arrival of the next.
 
 `2026-07-28` has no protocol sessions, so only 1 and 3 apply. Every pod derives the same session ID from the same conversation handle, so sessions survive reconnects, restarts, and load balancing.
 
