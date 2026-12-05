@@ -28,7 +28,7 @@ Levels:
 - **Read only** – Can query the property but can't edit person property values.
 - **No access** – Can't view, query, or filter by the property. Explicit SQL reads return `NULL`, and whole-property objects omit the key.
 
-**Note:** Group and session properties aren't supported yet.
+**Note:** Session properties aren't supported yet.
 
 ## Set access for a property
 
@@ -53,6 +53,24 @@ You can also review and configure all existing property rules in the project's [
     alt="Property rules in the project access control settings"
     classes="rounded"
 />
+
+## Feature flag release conditions
+
+A [feature flag's](/docs/feature-flags) release conditions can't use a person or group property that you don't have access to. If you add one, PostHog rejects the change.
+
+If a flag already uses a property that you don't have access to, you can still change its description, tags, or payloads, and you can turn it off. You can also remove every such property from its release conditions. You can't:
+
+- Change anything else in its release conditions, including rollout percentages and variants
+- Turn the flag on, or restore a deleted flag as active
+- Change its key, [device bucketing](/docs/feature-flags/device-bucketing) setting, or experience continuity setting
+
+For these changes, the error starts "This flag's release conditions use properties you don't have access to" and lists the properties. Adding a restricted property to a flag that doesn't already use one shows a different error that starts "You don't have access to these properties, so release conditions can't use them". Either way, ask someone with access to make the change.
+
+If an active flag [depends on this flag](/docs/feature-flags/dependencies), directly or through other flags, and uses a property you don't have access to, you can't change this flag's release conditions, key, device bucketing setting, experience continuity setting, evaluation runtime, or evaluation contexts. You also can't turn it on or restore it. The error starts "Flags that depend on this flag use properties you don't have access to".
+
+For a flag [change request](/docs/settings/approvals), PostHog checks the requester's property access when they submit the request. A later change to their access doesn't apply to it.
+
+A [scheduled flag change](/docs/feature-flags/scheduled-flag-changes) runs with the access of the member who made it, so the rules above apply to it. If that member is no longer in the organization, a scheduled change that turns on the flag or changes its targeting fails when its release conditions use person or group properties. PostHog doesn't retry a change that fails this way.
 
 ## Prevent a role from exporting your user base
 
