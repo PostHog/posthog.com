@@ -93,7 +93,7 @@ Both tools enable you to run [A/B/n](/tutorials/abn-testing) and [multivariate](
 
 ### Feature management
 
-While both offer the core features you need, Statsig's feature flags are boolean-based, while PostHog supports [multivariate flags with JSON payloads](/docs/feature-flags/creating-feature-flags#served-value) _and_ boolean flags. This provides greater flexibility in testing and deploying different variations of a feature, making them more suitable for complex rollouts.
+While both offer the core features you need, Statsig's feature gates are boolean, with structured values handled separately through [Dynamic Config](https://docs.statsig.com/dynamic-config/overview), while PostHog supports [multivariate flags with JSON payloads](/docs/feature-flags/creating-feature-flags#served-value) _and_ boolean flags. This provides greater flexibility in testing and deploying different variations of a feature, making them more suitable for complex rollouts.
 
 <ProductComparisonTable
     competitors={['posthog', 'statsig']}
@@ -213,7 +213,7 @@ Other products, like product analytics and session replay, have separate but sim
 
 ### How much does Statsig cost?
 
-Statsig is free up to 1M requests per month. Thereafter, it's $150 per month for up to 5 million metered events, and then $50 per every 1 million events thereafter.
+[Statsig's](https://www.statsig.com/pricing) free Developer plan includes 2M events per month and unlimited flag and config checks. Pro starts at $150 per month with 5M events included, then $0.05 per 1K events.
 
 ### Does PostHog offer discounts for nonprofits and startups?
 

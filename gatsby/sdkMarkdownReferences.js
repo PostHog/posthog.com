@@ -16,6 +16,7 @@ const PUBLISHED_SDK_REFERENCES = [
     'posthog-ios',
     'posthog-android',
     'posthog-flutter',
+    'posthog-react-native',
 ]
 
 /**

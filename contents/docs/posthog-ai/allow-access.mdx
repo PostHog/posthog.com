@@ -15,32 +15,48 @@ You can pop PostHog AI open wherever you are in PostHog. Click on the [PostHog A
 PostHog AI chat is always available in the sidebar
 </Caption>
 
-## Allow access 
+## Allow access
 
-In order to use PostHog AI, you need to grant access to your project. This action requires [admin permissions](/docs/settings/access-control) for your organization.
+PostHog AI features use third-party LLM providers, so they need your organization's consent to process your data. This consent is on by default for new organizations: you can use PostHog AI right away. You'll see the setting on the first step of onboarding, where you can turn it off.
 
-Because PostHog AI features use third-party LLM providers, we require organizations to opt in with admin approval. In most cases, this is just a formality, but we've made it explicit as we take data governance seriously.
+AI data processing is off for your organization if:
 
-There are two ways to grant PostHog AI access to your project as an organization admin.
+- An admin turned it off
+- Your organization signed a [Business Associate Agreement (BAA)](/baa). Signing a BAA turns AI data processing off, because the BAA doesn't cover our AI providers
+- Your organization was created while the default was off
+
+Turning it on or off requires [admin permissions](/docs/settings/access-control) for your organization.
+
+If your organization asked us to lock AI data processing off, nobody in your organization can turn it on. [Contact support](/docs/support-options) to change this.
+
+If AI data processing is off, there are two ways to turn it on as an organization admin.
 
 ### Option 1: PostHog AI chat
 
-The very first time you enter a prompt in the chat, PostHog AI will ask you to grant it access to your project. As an admin, you can enable it directly within the chat. 
+When you enter a prompt in the chat, PostHog AI asks you to grant it access. As an admin, you can turn it on directly within the chat.
 
 <ProductVideo
-  videoLight= "https://res.cloudinary.com/dmukukwp6/video/upload/allow_posthog_ai_a148e2f744.mp4" 
-  alt="Allow PostHog AI access" 
+  videoLight= "https://res.cloudinary.com/dmukukwp6/video/upload/allow_posthog_ai_a148e2f744.mp4"
+  alt="Allow PostHog AI access"
   classes="rounded"
   autoPlay={true}
 />
 
 ### Option 2: Organization settings
 
-Alternatively, you can enable PostHog AI in your [organization settings](https://app.posthog.com/settings/organization-details#organization-ai-consent).
+You can also turn PostHog AI on or off in your [organization settings](https://app.posthog.com/settings/organization-details#organization-ai-consent).
 
 1. Go to **Settings** > **Organization** > **General**
-2. Find the **PostHog AI data analysis** section
-3. Toggle the switch to "on"
+2. Find the **AI service providers** section
+3. Toggle **Enable PostHog features that use third-party AI services**
+
+When this setting is off, PostHog AI isn't available and no data is shared with AI providers.
+
+<CalloutBox icon="IconInfo" title="Not the same as AI training" type="fyi">
+
+This is a separate setting from **Internal AI training** ("Enable AI training on anonymized data"), which controls whether PostHog can use anonymized, aggregated data to train its own AI features. Internal AI training is on by default for new organizations on US Cloud and off by default on EU Cloud. Signing a BAA turns both settings off. See the [PostHog AI FAQ](/docs/posthog-ai/faq#do-the-ai-providers-train-on-my-data-does-posthog).
+
+</CalloutBox>
 
 <ProductScreenshot
     imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/SCR_20251107_nmhv_aafc81cdbb.png"
@@ -53,4 +69,4 @@ Alternatively, you can enable PostHog AI in your [organization settings](https:/
 
 This consent setting also controls access to AI-powered tools in the [PostHog MCP server](/docs/model-context-protocol). When AI data processing is disabled, tools that use LLMs internally (such as `vision-scanners-draft`, which drafts a Replay Vision scanner from a goal) are filtered out and not available to MCP clients.
 
-When you enable AI data processing approval, these tools become available alongside PostHog AI chat.
+When AI data processing is on, these tools are available alongside PostHog AI chat.

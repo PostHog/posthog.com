@@ -70,7 +70,7 @@ Every batch carries a session ID and a window ID, so ingestion can put the piece
 
 Your support team gets a bug report on Monday about something that happened on Friday. The recording needs to still be there, and it needs to load in seconds despite being much larger than just the individual event in question. 
 
-**How it works at PostHog:** Ingestion buffers each session for up to 10 seconds, compresses it with Snappy, and writes it to object storage (S3) in blocks. A ClickHouse table keeps the metadata for each recording, such as who it was, which pages they visited, how many times they clicked, and any console errors, plus where each block lives. That's what makes recordings searchable without opening each one.
+**How it works at PostHog:** Ingestion buffers each session for up to 10 seconds, compresses it with Snappy, and writes it to object storage (S3) in blocks. A warehouse table keeps the metadata for each recording, such as who it was, which pages they visited, how many times they clicked, and any console errors, plus where each block lives. That's what makes recordings searchable without opening each one.
 
 Recordings are stored by retention period and expire on their own. Free plans keep recordings for 30 days, and pay-as-you-go keeps them for 90, while [platform packages](/pricing) enable you to go up to one year, or five years on Enterprise. You can also [export a recording to JSON](/docs/session-replay/recording-retention#exporting-recordings) to keep it for longer.
 
@@ -107,7 +107,7 @@ Every one of those jobs still exists when you run replay yourself. This table sh
 | Recording it | A web recorder, SDKs for iOS, Android, React Native, and Flutter, and sampling and triggers on the device | rrweb on the web, and a separate approach for each mobile platform | When a browser or framework update changes how your pages render |
 | Keeping it private | Masking on the device, header scrubbing, and an encryption key for each recording | Masking rules for every sensitive screen, and a way to delete one person's recordings | When someone ships a new form |
 | Not losing it | A capture endpoint for recordings, Kafka, and an overflow lane | An endpoint, a queue, and logic that puts batches from many tabs back together | When traffic spikes or batches arrive late |
-| Storing it | Compressed blocks in object storage, metadata in ClickHouse, and expiry by retention period | A bucket, a metadata database, and a job that deletes expired recordings | When storage grows faster than you planned |
+| Storing it | Compressed blocks in object storage, metadata in our warehouse, and expiry by retention period | A bucket, a metadata database, and a job that deletes expired recordings | When storage grows faster than you planned |
 | Watching it | A player with console, network, and error panels, inactivity skipping, comments, and sharing | rrweb's player, plus the UI around it | When the player can't rebuild a page your team just changed |
 | Finding it | Filters on events, people, flags, and errors, plus AI search and Replay Vision | A link from each recording to your analytics, and a search UI | When someone asks for "the users who hit this bug" |
 

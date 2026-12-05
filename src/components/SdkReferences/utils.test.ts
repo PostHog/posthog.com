@@ -150,10 +150,11 @@ describe('sdkReferenceSlug, getSdkReferenceUrl, and getLegacyHogRefSdkIds', () =
         assert.equal(getSdkReferenceUrl('posthog-ios'), '/docs/libraries/ios')
         assert.equal(getSdkReferenceUrl('posthog-android'), '/docs/libraries/android')
         assert.equal(getSdkReferenceUrl('posthog-flutter'), '/docs/libraries/flutter')
+        assert.equal(getSdkReferenceUrl('posthog-react-native'), '/docs/libraries/react-native')
     })
 
     test('routes remaining HogRef SDKs to /docs/references/<id>', () => {
-        assert.equal(getSdkReferenceUrl('posthog-react-native'), '/docs/references/posthog-react-native')
+        assert.equal(getSdkReferenceUrl('posthog-php'), '/docs/references/posthog-php')
     })
 
     test('skips migrated SDKs when computing legacy HogRef SDK IDs', () => {
@@ -162,7 +163,8 @@ describe('sdkReferenceSlug, getSdkReferenceUrl, and getLegacyHogRefSdkIds', () =
             assert.equal(legacyIds.includes(migratedId), false, `${migratedId} must not be sourced from HogRef`)
         }
         assert.equal(legacyIds.includes('posthog-js'), false)
-        assert.ok(legacyIds.includes('posthog-react-native'))
+        assert.equal(legacyIds.includes('posthog-react-native'), false)
+        assert.ok(legacyIds.includes('posthog-php'))
     })
 
     test('PUBLISHED_SDK_METADATA matches PUBLISHED_SDK_REFERENCES and resolves known logos', () => {

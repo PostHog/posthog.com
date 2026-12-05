@@ -11,8 +11,10 @@ import {
 } from '../src/components/SdkReferences/utils'
 import { getChangelogDocsPath, stripPostHogOrigin } from '../src/components/Changelog/docsLinks'
 import { buildMcpBrief, BriefToolCategory } from '../src/components/MCPPage/agentBrief'
+import { buildSlackBrief } from '../src/components/SlackApp/agentBrief'
 import { buildScaleBrief } from '../src/components/Scale/brief'
 import { calculatePrice, withCompanionAddons } from '../src/components/Pricing/PricingCalculator/calculatorLogic'
+import { freeAllowance, pluralUnit, tierRows } from '../src/components/Pricing/PricingCalculator/tierRows'
 
 // Prepended to every generated .md file so LLM crawlers landing on a single page
 // still see the pointer to the full index. Pairs with <link rel="llms.txt"> in seo.tsx.
@@ -402,7 +404,7 @@ const PLATFORM_ITEMS: PlatformItem[] = [
     },
     {
         name: 'PostHog Slack app',
-        slug: 'slack-app',
+        link: 'https://posthog.com/slack',
         layer: 'product',
         oneLiner:
             'Tag @PostHog in any Slack thread to ship a fix, answer a data question, or edit content – without leaving the conversation.',
@@ -581,7 +583,11 @@ const MD_ONLY_PAGES: MdOnlyPage[] = [
 
 const pageLinkFor = (item: PlatformItem): string => item.link || `https://posthog.com/${item.slug}`
 const mdLinkFor = (item: PlatformItem): string =>
-    item.slug ? `https://posthog.com/${item.slug}.md` : item.link || 'https://posthog.com'
+    item.slug
+        ? `https://posthog.com/${item.slug}.md`
+        : item.link?.startsWith('https://posthog.com/')
+        ? `${item.link}.md`
+        : item.link || 'https://posthog.com'
 
 // Generate /platform.md — a machine-readable four-layer overview for LLMs/agents.
 export const generatePlatformMd = () => {
@@ -620,7 +626,7 @@ ${CONTEXT_WAREHOUSE_BLURB}
 ---
 
 Self-driving in depth — signals, Inbox, scouts, and the PR loop: https://posthog.com/docs/self-driving.md
-Pricing: every tool has a generous free tier, then usage-based pricing. Exact numbers: https://posthog.com/pricing.md
+Pricing: 97% of companies use PostHog for free. Every tool has a generous free tier, then usage-based pricing. Exact numbers: https://posthog.com/pricing.md
 All docs are available as Markdown (append \`.md\` to any docs URL). Full index: https://posthog.com/llms.txt
 `
 
@@ -630,11 +636,11 @@ All docs are available as Markdown (append \`.md\` to any docs URL). Full index:
 
 // Generate a clean .md for each product/tool page (built from the curated taxonomy, not HTML-scraped,
 // since the slide-based pages don't convert to useful markdown).
-export const generateProductPagesMarkdown = () => {
+export const generateProductPagesMarkdown = (billingProducts: any[] = []) => {
     const publicPath = path.resolve(__dirname, '../public')
 
     const pages = [
-        // Web points at an existing page, no bespoke .md. MCP has its own: generateMcpMd
+        // Items without a slug link out. MCP and Slack have their own generators.
         ...PLATFORM_ITEMS.filter((item) => item.slug).map((item) => ({
             name: item.name,
             slug: item.slug as string,
@@ -652,7 +658,10 @@ ${page.oneLiner}
 
 ${page.name} is ${page.descriptor}.
 
-PostHog is the platform for self-driving products: it pairs the full context of your data (events, errors, logs, replays, and more) with agents that ship better products, faster.
+${productPageFreeTier(
+    page.slug,
+    billingProducts
+)}PostHog is the platform for self-driving products: it pairs the full context of your data (events, errors, logs, replays, and more) with agents that ship better products, faster.
 
 - Full page: ${page.pageLink}
 - All products and tools: https://posthog.com/platform.md
@@ -686,6 +695,13 @@ export const generateMcpMd = () => {
         'utf8'
     )
     console.log('Generated: mcp.md')
+}
+
+// /slack is a React page, so its brief is written by hand. See components/AgentBrief.
+export const generateSlackMd = () => {
+    const publicPath = path.resolve(__dirname, '../public')
+    fs.writeFileSync(path.join(publicPath, 'slack.md'), buildSlackBrief(new Date().toISOString().slice(0, 10)), 'utf8')
+    console.log('Generated: slack.md')
 }
 
 export const generateScaleMd = () => {
@@ -1057,8 +1073,10 @@ ${bodies.join('\n')}`
 
 export const generateLlmsTxt = (
     pages,
-    comparePages: Array<{ fields: { slug: string }; frontmatter: { title: string } }> = []
+    comparePages: Array<{ fields: { slug: string }; frontmatter: { title: string } }> = [],
+    billingProducts: any[] = []
 ) => {
+    const freeTier = freeTierMarkdown(billingProducts)
     console.log('Generating llms.txt file...')
 
     const compareLlmsTxtPages = comparePages.map(({ fields: { slug }, frontmatter: { title } }) => ({
@@ -1125,7 +1143,7 @@ export const generateLlmsTxt = (
         'docs-cdp': 'Customer Data Platform (CDP)',
         'docs-api': 'API',
         'docs-hogql': 'HogQL',
-        'docs-sql': 'SQL and ClickHouse',
+        'docs-sql': 'SQL',
         'docs-hog': 'Hog (Query Language)',
         'docs-model-context-protocol': 'Model Context Protocol (MCP)',
         'docs-ai-engineering': 'AI Engineering',
@@ -1192,7 +1210,7 @@ export const generateLlmsTxt = (
 
     // llms.txt: what PostHog is, then one line per docs section
     let llmsTxtContent = `${LLMS_TXT_INTRO}
-${LLMS_TXT_HOW_POSTHOG_WORKS}
+${freeTier}${LLMS_TXT_HOW_POSTHOG_WORKS}
 ${LLMS_TXT_AGENT_INSTRUCTIONS}
 ${llmsTxtProductsAndTools()}
 ${LLMS_TXT_SEARCH_DOCS}
@@ -1222,6 +1240,7 @@ ${llmsTxtCompareSection(compareLlmsTxtPages, false)}
 - [Pricing](https://posthog.com/pricing.md): plans, free tiers, and usage-based prices for every product
 - [FAQ](https://posthog.com/faq.md): short answers about PostHog, pricing and billing, privacy and compliance, self-hosting, and the company
 - [MCP brief](https://posthog.com/mcp.md): what the PostHog MCP server does, its limits, safety controls, and tools
+- [Slack app brief](https://posthog.com/slack.md): what the PostHog Slack app does, when it fits, setup, and pricing
 - [Scale brief](https://posthog.com/scale.md): how much data PostHog Cloud handled in one recent day, and where to find live uptime
 - [OpenAPI spec](https://posthog.com/openapi.json): the PostHog REST API as one OpenAPI document
 
@@ -1238,7 +1257,7 @@ ${llmsTxtCompareSection(compareLlmsTxtPages, false)}
     let llmsFullTxtContent = `${LLMS_TXT_INTRO}
 > This file links every docs page. For a shorter index, see https://posthog.com/llms.txt
 
-${LLMS_TXT_HOW_POSTHOG_WORKS}
+${freeTier}${LLMS_TXT_HOW_POSTHOG_WORKS}
 ${LLMS_TXT_AGENT_INSTRUCTIONS}
 ${llmsTxtProductsAndTools()}
 ${LLMS_TXT_SEARCH_DOCS}`
@@ -1273,50 +1292,131 @@ ${LLMS_TXT_SEARCH_DOCS}`
     console.log('Generated: llms-full.txt')
 }
 
+const PRODUCT_DISPLAY_ORDER = [
+    'product_analytics',
+    'session_replay',
+    'feature_flags',
+    'surveys',
+    'error_tracking',
+    'data_warehouse',
+    'realtime_destinations',
+]
+
+// The products /pricing.md lists, in its order: known products first, then any new ones from the billing API
+const orderedBilledProducts = (products: any[]): any[] => {
+    const billed = products.filter(
+        (p) => p.type !== 'platform_and_support' && !p.legacy_product && !p.inclusion_only && !p.companion_of
+    )
+    return [
+        ...PRODUCT_DISPLAY_ORDER.map((type) => billed.find((p) => p.type === type)).filter(Boolean),
+        ...billed.filter((p) => !PRODUCT_DISPLAY_ORDER.includes(p.type)),
+    ]
+}
+
+// /pricing.md skips these add-ons too: custom retention replaced the 30-day add-on, but billing doesn't mark it
+// `legacy_product`
+const isListedAddon = (addon: any): boolean => !addon.legacy_product && addon.type !== 'logs_retention_30d'
+
+type FreeAllowanceRow = { type: string; name: string; unit: string; upTo: number; thenFrom?: string }
+
+const freeAllowanceRow = (item: any): FreeAllowanceRow | null => {
+    const plan = item.plans?.find((p: any) => p.tiers)
+    const allowance = plan && freeAllowance(plan.tiers)
+    if (!allowance) return null
+    return { type: item.type, name: item.name, unit: plan.unit || item.unit, ...allowance }
+}
+
+// Each free monthly allowance that the tier tables in /pricing.md show, so agents get it in one list
+const freeAllowanceRows = (products: any[], { addons }: { addons: boolean }): FreeAllowanceRow[] =>
+    orderedBilledProducts(products)
+        .flatMap((product) => [
+            freeAllowanceRow(product),
+            ...(addons
+                ? (withCompanionAddons(product, products).addons || []).filter(isListedAddon).map((addon: any) => {
+                      const row = freeAllowanceRow(addon)
+                      return row && { ...row, name: `${row.name} (${product.name})` }
+                  })
+                : []),
+        ])
+        .filter((row): row is FreeAllowanceRow => row !== null)
+
+const formatAllowance = ({ upTo, unit }: FreeAllowanceRow): string =>
+    `${upTo.toLocaleString('en-US')} ${pluralUnit(unit)}`
+
+const formatThenFrom = ({ thenFrom, unit }: FreeAllowanceRow): string => (thenFrom ? `${thenFrom} per ${unit}` : '')
+
+// The claim the /pricing page leads with (`src/components/Pricing/Redesign/Hero.tsx`)
+const FREE_TIER_CLAIM = '97% of companies use PostHog for free.'
+
+const FREE_TIER_TERMS =
+    "Each allowance resets every month, whether or not you have a card on file, and all of an organization's projects share it. You pay only for usage above it, and there are no per-seat charges. Self-driving is the exception: its free credits cover the first month only."
+
+const freeTierMarkdown = (products: any[]): string => {
+    const rows = freeAllowanceRows(products, { addons: false })
+    if (rows.length === 0) return ''
+    return `## Free tier
+
+${FREE_TIER_CLAIM} Every product below is free up to its monthly allowance:
+
+${rows
+    .map(
+        (row) =>
+            `- ${row.name}: ${formatAllowance(row)} free${row.thenFrom ? `, then from ${formatThenFrom(row)}` : ''}`
+    )
+    .join('\n')}
+
+${FREE_TIER_TERMS} Every tier and price: https://posthog.com/pricing.md
+
+`
+}
+
+// The billing product that prices each product page, for the free tier line in its .md. A page with no
+// entry, such as Heatmaps, keeps only the pricing link.
+const PRODUCT_PAGE_BILLING_TYPE: Record<string, string> = {
+    'product-analytics': 'product_analytics',
+    'web-analytics': 'product_analytics',
+    'session-replay': 'session_replay',
+    'feature-flags': 'feature_flags',
+    experiments: 'feature_flags',
+    'error-tracking': 'error_tracking',
+    surveys: 'surveys',
+    'ai-observability': 'llm_analytics',
+    logs: 'logs',
+    'data-warehouse': 'data_warehouse',
+    cdp: 'realtime_destinations',
+    workflows: 'workflows_emails',
+    ai: 'posthog_ai',
+    'replay-vision': 'replay_vision',
+    desktop: 'posthog_code_usage',
+}
+
+const productPageFreeTier = (slug: string, products: any[]): string => {
+    const product = products.find((p) => p.type === PRODUCT_PAGE_BILLING_TYPE[slug])
+    const row = product && freeAllowanceRow(product)
+    if (!row) return ''
+    const thenFrom = formatThenFrom(row)
+    return `**Free tier:** The first ${formatAllowance(row)} each month are free${
+        thenFrom ? `, then from ${thenFrom}` : ''
+    }, billed as ${row.name}. ${FREE_TIER_CLAIM}
+
+`
+}
+
 // Function to generate pricing.md file for LLM and human consumption
 export const generatePricingMd = (products: any[]) => {
     console.log('Generating pricing.md file...')
 
     const formatVolume = (n: number): string => n.toLocaleString('en-US')
 
-    const formatPrice = (usd: string): string => {
-        const num = parseFloat(usd)
-        if (num === 0) return '**Free**'
-        // Show enough decimal places to be meaningful
-        if (num >= 1) return `$${num.toFixed(2)}`
-        if (num >= 0.01) return `$${num}`
-        // For very small numbers, trim trailing zeros but keep significant digits
-        return `$${num}`
-    }
-
     const tierTable = (tiers: any[], unit: string): string => {
         if (!tiers || tiers.length === 0) return ''
 
-        // A GB-month already includes the months, and one unbounded tier has no volume bands
-        const singleTier = tiers.length === 1 && tiers[0].up_to === null
-        const rows: string[] = []
-        rows.push(`| ${singleTier || unit.endsWith('-month') ? 'Volume' : 'Monthly volume'} | Price per ${unit} |`)
-        rows.push('|---|---|')
-
-        for (let i = 0; i < tiers.length; i++) {
-            const tier = tiers[i]
-            const price = formatPrice(tier.unit_amount_usd)
-            const prevUpTo = i > 0 ? tiers[i - 1].up_to : 0
-
-            if (singleTier) {
-                rows.push(`| Every ${unit} | ${price} |`)
-            } else if (tier.up_to === null) {
-                // Last tier (unlimited)
-                rows.push(`| Above ${formatVolume(prevUpTo)} | ${price} |`)
-            } else if (parseFloat(tier.unit_amount_usd) === 0) {
-                // Free tier
-                rows.push(`| First ${formatVolume(tier.up_to)} | ${price} |`)
-            } else {
-                rows.push(`| ${formatVolume(prevUpTo + 1)} – ${formatVolume(tier.up_to)} | ${price} |`)
-            }
-        }
-
-        return rows.join('\n')
+        const { volumeHeader, rows } = tierRows(tiers, unit)
+        return [
+            `| ${volumeHeader} | Price per ${unit} |`,
+            '|---|---|',
+            ...rows.map(({ volume, price }) => `| ${volume} | ${price === 'Free' ? '**Free**' : price} |`),
+        ].join('\n')
     }
 
     // Product descriptions and display order
@@ -1359,28 +1459,10 @@ export const generatePricingMd = (products: any[]) => {
         },
     }
 
-    const productDisplayOrder = [
-        'product_analytics',
-        'session_replay',
-        'feature_flags',
-        'surveys',
-        'error_tracking',
-        'data_warehouse',
-        'realtime_destinations',
-    ]
-
     // Separate products from the platform product
     const platformProduct = products.find((p) => p.type === 'platform_and_support')
     // Companion products are listed with their parent's add-ons below
-    const billedProducts = products.filter(
-        (p) => p.type !== 'platform_and_support' && !p.legacy_product && !p.inclusion_only && !p.companion_of
-    )
-
-    // Sort products: known order first, then any new ones from the API
-    const orderedProducts = [
-        ...productDisplayOrder.map((type) => billedProducts.find((p) => p.type === type)).filter(Boolean),
-        ...billedProducts.filter((p) => !productDisplayOrder.includes(p.type)),
-    ]
+    const orderedProducts = orderedBilledProducts(products)
 
     // Build product sections
     const productSections: string[] = []
@@ -1416,8 +1498,7 @@ export const generatePricingMd = (products: any[]) => {
     const productAddons: any[] = []
     for (const product of orderedProducts) {
         for (const addon of withCompanionAddons(product, products).addons || []) {
-            // Custom retention replaced the 30-day add-on, but billing doesn't mark it `legacy_product`
-            if (addon.legacy_product || addon.type === 'logs_retention_30d') continue
+            if (!isListedAddon(addon)) continue
             productAddons.push({ ...addon, parentName: product.name })
         }
     }
@@ -1540,6 +1621,18 @@ export const generatePricingMd = (products: any[]) => {
         }
     }
 
+    const allowances = freeAllowanceRows(products, { addons: true })
+    const freeTierTable = allowances.length
+        ? `## Free every month
+
+${FREE_TIER_CLAIM} ${FREE_TIER_TERMS}
+
+| Product | Free every month | Then from |
+|---|---|---|
+${allowances.map((row) => `| ${row.name} | ${formatAllowance(row)} | ${formatThenFrom(row)} |`).join('\n')}
+`
+        : ''
+
     // Assemble the full document
     const content = `# PostHog Pricing
 
@@ -1549,6 +1642,7 @@ export const generatePricingMd = (products: any[]) => {
 
 All prices are in USD. Full interactive pricing calculator: https://posthog.com/pricing
 
+${freeTierTable}
 ## How pricing works
 
 PostHog has two plans:

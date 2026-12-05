@@ -98,6 +98,9 @@ jobs:
             - name: Check middleware
               run: pnpm test:middleware
 
+            - name: Check agent briefs
+              run: pnpm test:agent-briefs
+
             - name: Build site
               run: pnpm build
               env:

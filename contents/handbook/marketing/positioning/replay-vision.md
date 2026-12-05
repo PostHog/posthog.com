@@ -12,7 +12,7 @@ Replay Vision is batch AI analysis of your session replays. Point a scanner at a
 
 There are several YC startups that do this to a much smaller extent as a separate tool, making them quite limited. They also don't have the full data platform and other engineering tools PostHog has. Replay Vision lets you write the criteria, run your scanners continuously, and use the output anywhere in PostHog.
 
-2,500 credits free every month, which is 500 standard observations (or 1,250 lite ones), no credit card. After that, it's a flat $0.01 per credit, roughly $0.02 to $0.15 per observation depending on the model, with no tier upgrade or add-on to buy.
+1,000 credits free every month, which is 200 standard observations (or 500 lite ones), no credit card. After that, it's a flat $0.01 per credit, roughly $0.02 to $0.15 per observation depending on the model, with no tier upgrade or add-on to buy.
 
 ## The unique belief (in terms of Replay Vision)
 
@@ -143,7 +143,7 @@ Any of these can be the champion. The common thread is someone drowning in recor
 - Two bills, one of them for storage you're already paying us for.
 - Session data leaves your platform and lands with a vendor you haven't diligenced.
 - Their output can't come back as events, so nothing charts, nothing feeds an experiment, nothing reaches your Inbox.
-- $0.02 to $0.15 per observation with 500 free every month is hard to beat by adding a vendor.
+- $0.02 to $0.15 per observation with 200 free every month is hard to beat by adding a vendor.
 
 ## Objections
 

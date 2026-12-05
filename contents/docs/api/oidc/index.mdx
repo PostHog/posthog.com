@@ -15,9 +15,10 @@ The general name for this is workload identity federation. Other platforms have 
 Install hog with one of these:
 
 ```bash
-curl -fsSL https://releases.posthog.com/hog/install.sh | sh   # macOS and Linux, into ~/.local/bin
-brew install posthog/tap/hog                                  # Homebrew
-npm install -g hog                                            # npm, or pnpm add -g, bun add -g
+curl -fsSL https://posthog.com/install.sh | sh   # macOS, Linux and WSL, into ~/.local/bin
+irm https://posthog.com/install.ps1 | iex        # Windows PowerShell
+brew install posthog/tap/hog                     # Homebrew
+npm install -g hog                               # npm, or pnpm add -g, bun add -g
 ```
 
 In GitHub Actions and Depot CI, add the [`PostHog/setup-hog`](https://github.com/PostHog/setup-hog) action to the job. It installs hog, checks the download against the release checksums, and puts hog on `PATH`:
