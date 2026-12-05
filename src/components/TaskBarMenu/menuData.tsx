@@ -292,20 +292,6 @@ export function useMenuData(): MenuType[] {
         {
             trigger: 'Community',
             items: [
-                { type: 'label', label: 'Read' },
-                {
-                    type: 'item',
-                    label: 'Blog',
-                    link: '/blog',
-                    icon: <Icons.IconPencil className="size-4 text-yellow" />,
-                },
-                {
-                    type: 'item',
-                    label: 'Newsletter',
-                    link: '/newsletter',
-                    icon: <Icons.IconNewspaper className="size-4 text-red" />,
-                },
-                { type: 'separator' },
                 { type: 'label', label: 'Chat' },
                 {
                     type: 'item' as const,
@@ -374,18 +360,32 @@ export function useMenuData(): MenuType[] {
         {
             trigger: 'Company',
             items: [
-                { type: 'label', label: 'Meta' },
+                { type: 'label', label: 'Read' },
                 {
                     type: 'item',
-                    label: 'About',
-                    link: '/about',
-                    icon: getMenuIcon(companyMenu.children, '/about', 'IconLogomark', 'gray'),
+                    label: 'Blog',
+                    link: '/blog',
+                    icon: <Icons.IconPencil className="size-4 text-yellow" />,
+                },
+                {
+                    type: 'item',
+                    label: 'Newsletter',
+                    link: '/newsletter',
+                    icon: <Icons.IconNewspaper className="size-4 text-red" />,
                 },
                 {
                     type: 'item',
                     label: 'Handbook',
                     link: '/handbook',
                     icon: getMenuIcon(companyMenu.children, '/handbook', 'IconBook', 'seagreen'),
+                },
+                { type: 'separator' },
+                { type: 'label', label: 'Meta' },
+                {
+                    type: 'item',
+                    label: 'About',
+                    link: '/about',
+                    icon: getMenuIcon(companyMenu.children, '/about', 'IconLogomark', 'gray'),
                 },
                 {
                     type: 'item',
@@ -554,21 +554,27 @@ export function useMenuData(): MenuType[] {
                 },
                 {
                     type: 'item',
+                    label: 'Subprocessors',
+                    link: '/subprocessors',
+                    icon: <Icons.IconServer className="size-4 text-orange" />,
+                },
+                {
+                    type: 'item',
                     label: 'SOC 2',
                     link: '/docs/privacy/soc2',
                     icon: <Icons.IconShieldLock className="size-4 text-teal" />,
                 },
                 {
                     type: 'item',
-                    label: 'HIPAA',
-                    link: '/docs/privacy/hipaa-compliance',
-                    icon: <Icons.IconStethoscope className="size-4 text-red" />,
+                    label: 'GDPR',
+                    link: '/docs/privacy/gdpr-compliance',
+                    icon: <Icons.IconGlobe className="size-4 text-blue" />,
                 },
                 {
                     type: 'item',
-                    label: 'Subprocessors',
-                    link: '/subprocessors',
-                    icon: <Icons.IconServer className="size-4 text-orange" />,
+                    label: 'HIPAA',
+                    link: '/docs/privacy/hipaa-compliance',
+                    icon: <Icons.IconStethoscope className="size-4 text-red" />,
                 },
                 { type: 'separator' },
                 { type: 'label', label: 'Misc' },
