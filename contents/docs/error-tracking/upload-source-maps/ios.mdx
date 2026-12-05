@@ -86,6 +86,56 @@ $(DWARF_DSYM_FOLDER_PATH)/$(DWARF_DSYM_FILE_NAME)/Contents/Resources/DWARF/$(EXE
 
 This makes Xcode wait for the app's dSYM contents before running the upload script.
 
+<CalloutBox icon="IconWarning" title="If your app installs posthog-ios with CocoaPods" type="caution">
+
+We recommend moving to Swift Package Manager and posthog-ios 4.2.4 or later, which uploads with hog. posthog-ios 4.x isn't published to CocoaPods.
+
+posthog-ios 3.x, the last version on CocoaPods, uploads only with posthog-cli, which is deprecated. Use this as a last resort until you can move. It needs posthog-cli 0.7.7 or later.
+
+1. Install `posthog-cli`:
+
+<MultiLanguage>
+
+```bash file=Npm
+npm install -g @posthog/cli
+```
+
+```bash file=Curl
+curl -LsSf https://download.posthog.com/cli | sh
+```
+
+```bash file=Homebrew
+brew install posthog/tap/posthog-cli
+```
+
+</MultiLanguage>
+
+2. Call the `login` command. This opens your browser where you select your organization, project, and API scopes to grant:
+
+```bash
+posthog-cli login
+```
+
+In CI, set these environment variables instead:
+
+| Environment variable | Description |
+| --- | --- |
+| `POSTHOG_CLI_HOST` | The PostHog host to connect to [default: https://us.posthog.com] |
+| `POSTHOG_CLI_PROJECT_ID` | PostHog project ID |
+| `POSTHOG_CLI_API_KEY` | **Personal API key** with `error tracking write` and `organization read` scopes |
+
+3. In the Run Script phase, use the CocoaPods script path:
+
+```bash
+${PODS_ROOT}/PostHog/build-tools/upload-symbols.sh
+```
+
+The `POSTHOG_INCLUDE_SOURCE=1` and `POSTHOG_SKIP_ON_CONFLICT=1` prefixes below work with this path too. Skipping conflicts needs posthog-ios 3.64.7 and posthog-cli 0.7.12 or later.
+
+When you're ready to move, follow the [migration guide](/docs/cli/migrating).
+
+</CalloutBox>
+
 </Step>
 
 <Step title="Optional: Include source code context" badge="optional">
