@@ -1,9 +1,5 @@
 const algoliaConfig = require('./gatsby/algoliaConfig')
-const {
-    PUBLISHED_SDK_REFERENCES,
-    isNoindexSdkReference,
-    isSdkReferenceFile,
-} = require('./gatsby/sdkMarkdownReferences')
+const { isNoindexSdkReference, isSdkReferenceFile } = require('./gatsby/sdkMarkdownReferences')
 
 require('dotenv').config({
     path: `.env.${process.env.NODE_ENV}.local`,
@@ -194,29 +190,11 @@ module.exports = {
                     return site.siteMetadata.siteUrl
                 },
                 resolvePages: async ({ allSitePage: { nodes: allPages }, site }) => {
-                    // Versioned SDK reference pages age out of the build, so keep them out of the sitemap.
-                    const VERSIONED_SDK_REFERENCE = /^\/docs\/references\/[a-z0-9-]+-(\d|latest)/
-
-                    // These SDKs' HogRef pages redirect to their Markdown references (see vercel.json).
-                    const isRedirectedSdkReference = (path) =>
-                        PUBLISHED_SDK_REFERENCES.some(
-                            (id) =>
-                                path === `/docs/references/${id}` ||
-                                path.startsWith(`/docs/references/${id}/`) ||
-                                path.startsWith(`/docs/references/${id}-`)
-                        )
-
                     // Forum, legacy questions and community pages send X-Robots-Tag: noindex (see vercel.json).
                     const NOINDEX_APP_PAGE = /^\/(forum|questions|community)(\/|$)/
 
                     const transformedPages = allPages
-                        .filter(
-                            ({ path }) =>
-                                !NOINDEX_APP_PAGE.test(path) &&
-                                !VERSIONED_SDK_REFERENCE.test(path) &&
-                                !isNoindexSdkReference(path) &&
-                                !isRedirectedSdkReference(path)
-                        )
+                        .filter(({ path }) => !NOINDEX_APP_PAGE.test(path) && !isNoindexSdkReference(path))
                         .map(({ path }) => {
                             return {
                                 path: `${site.siteMetadata.siteUrl}${path}`,

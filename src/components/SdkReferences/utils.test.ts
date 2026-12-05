@@ -13,7 +13,6 @@ import { LOGOS } from '../../constants/logos.ts'
 import {
     LIBRARY_REFERENCE_SDK_IDS,
     PUBLISHED_SDK_METADATA,
-    SUPPORTED_SDK_IDS,
     VERSION_ONLY_REFERENCE_SDKS,
     getSdkReferenceUrl,
     parseVersionedReferenceSlug,
@@ -21,13 +20,8 @@ import {
     unwrapSanitizedAnchorId,
 } from './utils.ts'
 
-const {
-    PUBLISHED_SDK_REFERENCES,
-    getLegacyHogRefSdkIds,
-    isNoindexSdkReference,
-    sdkReferenceSlug,
-    shouldBuildSdkReferenceNode,
-} = sdkMarkdownReferences
+const { PUBLISHED_SDK_REFERENCES, isNoindexSdkReference, sdkReferenceSlug, shouldBuildSdkReferenceNode } =
+    sdkMarkdownReferences
 
 type VercelHeaderRule = {
     source: string
@@ -122,7 +116,7 @@ describe('parseVersionedReferenceSlug', () => {
     })
 })
 
-describe('sdkReferenceSlug, getSdkReferenceUrl, and getLegacyHogRefSdkIds', () => {
+describe('sdkReferenceSlug and getSdkReferenceUrl', () => {
     test('LIBRARY_REFERENCE_SDK_IDS shares PUBLISHED_SDK_REFERENCES directly', () => {
         assert.equal(LIBRARY_REFERENCE_SDK_IDS, PUBLISHED_SDK_REFERENCES)
     })
@@ -153,18 +147,8 @@ describe('sdkReferenceSlug, getSdkReferenceUrl, and getLegacyHogRefSdkIds', () =
         assert.equal(getSdkReferenceUrl('posthog-react-native'), '/docs/libraries/react-native')
     })
 
-    test('routes remaining HogRef SDKs to /docs/references/<id>', () => {
+    test('routes SDKs without a Markdown reference to /docs/references/<id>', () => {
         assert.equal(getSdkReferenceUrl('posthog-php'), '/docs/references/posthog-php')
-    })
-
-    test('skips migrated SDKs when computing legacy HogRef SDK IDs', () => {
-        const legacyIds = getLegacyHogRefSdkIds(SUPPORTED_SDK_IDS)
-        for (const migratedId of PUBLISHED_SDK_REFERENCES) {
-            assert.equal(legacyIds.includes(migratedId), false, `${migratedId} must not be sourced from HogRef`)
-        }
-        assert.equal(legacyIds.includes('posthog-js'), false)
-        assert.equal(legacyIds.includes('posthog-react-native'), false)
-        assert.ok(legacyIds.includes('posthog-php'))
     })
 
     test('PUBLISHED_SDK_METADATA matches PUBLISHED_SDK_REFERENCES and resolves known logos', () => {
