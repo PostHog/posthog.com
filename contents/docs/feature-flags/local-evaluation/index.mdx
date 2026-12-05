@@ -90,7 +90,7 @@ import ConfigureSecretAPIKey from "../../integrate/_snippets/configure-secret-ap
 
 To evaluate the feature flag, call the flag evaluation method for your SDK. In server-side APIs, evaluate flags once and read values from the returned snapshot. The only difference is that you must provide any `person properties`, `groups`, or `group properties` used to evaluate the [release conditions](/docs/feature-flags/creating-feature-flags#release-conditions) of the flag. For a flag that uses [device bucketing](/docs/feature-flags/device-bucketing), you must also provide the device ID.
 
-Then, by default, PostHog attempts to evaluate the flag locally using definitions it loads on initialization and at the `poll interval`. If this fails, PostHog then makes a server request to fetch the flag value.
+Then, by default, PostHog attempts to evaluate the flag locally using definitions it loads on initialization and at the `poll interval`. If this fails, PostHog then makes a server request to fetch the flag value. The Python SDK loads the definitions on its first evaluation instead, unless you call `load_feature_flags()` first (see [cold start](#cold-start-and-fallback-defaults)).
 
 You can disable this behavior by setting `onlyEvaluateLocally` to `true`. In this case, PostHog will **only** attempt to evaluate the flag locally, and return `undefined` / `None` / `nil` if it was unable to.
 
@@ -105,6 +105,8 @@ const variant = posthog.getFeatureFlag("checkout-redesign") || false;
 // With a per-flag default, you control the experience
 const variant = posthog.getFeatureFlag("checkout-redesign") ?? "control";
 ```
+
+The Python SDK doesn't return `None` here. Its first evaluation fetches the definitions on the calling thread and waits for them, even with `only_evaluate_locally=True`. If PostHog is slow or unreachable, that can take about 30 seconds (a 10-second timeout, retried twice), and every evaluation waits again until a fetch succeeds. Call `posthog.load_feature_flags()` when your app starts to keep the first fetch off your request path.
 
 If you deploy frequently or have many short-lived workers, consider using a [shared flag definition cache](/docs/feature-flags/local-evaluation/distributed-environments) so definitions survive restarts and the cold start window is eliminated.
 
