@@ -60,10 +60,6 @@ const sdkReferenceSlug = (relativePath) => {
     return base.replace(/\/reference$/, '')
 }
 
-/** HogRef SDK IDs that still need legacy sourcing (everything not migrated to Markdown references). */
-const getLegacyHogRefSdkIds = (supportedSdkIds) =>
-    supportedSdkIds.filter((id) => !PUBLISHED_SDK_REFERENCES.includes(id))
-
 module.exports = {
     PUBLISHED_SDK_REFERENCES,
     VERSION_ONLY_REFERENCE_SDKS,
@@ -72,5 +68,4 @@ module.exports = {
     isSdkReferenceFile,
     shouldBuildSdkReferenceNode,
     sdkReferenceSlug,
-    getLegacyHogRefSdkIds,
 }

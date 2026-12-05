@@ -6,9 +6,8 @@ import ScrollArea from 'components/RadixUI/ScrollArea'
 import { getSdkReferenceUrl, parseVersionedReferenceSlug } from 'components/SdkReferences/utils'
 
 /**
- * Served (via a vercel.json rewrite) for versioned SDK reference URLs the build no longer
- * publishes. Only the newest few versions per SDK are built, so older ones age out — see
- * MAX_VERSIONS_PER_SDK in gatsby/sourceNodes.ts.
+ * Served (via a vercel.json rewrite) for versioned SDK reference URLs the build doesn't publish
+ * and no redirect in vercel.json covers.
  *
  * One page serves every SDK, which is why the copy below is generic and the specifics are filled
  * in on the client.
