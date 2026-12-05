@@ -15,6 +15,12 @@ If you're building with v0, you can connect to the PostHog MCP server to interac
 
 ## Vercel Functions
 
+<CalloutBox icon="IconInfo" title="Using Next.js on Vercel?" type="fyi">
+
+If your app uses Next.js, use [`@posthog/next`](/docs/libraries/next-js#use-posthog-on-the-server) instead of wiring `posthog-node` manually. `createPostHog()` auto-detects `waitUntil` when `@vercel/functions` is installed, so server-side events flush after the response is sent with no manual `shutdown()` or `after()` calls needed.
+
+</CalloutBox>
+
 To use PostHog in Vercel Functions, first install the `posthog-node` library:
 
 ```bash
