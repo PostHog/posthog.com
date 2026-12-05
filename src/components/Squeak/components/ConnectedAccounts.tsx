@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { CallToAction } from 'components/CallToAction'
 import { Logo } from '@posthog/brand/logo'
 import { useUser } from 'hooks/useUser'
+import usePostHog from 'hooks/usePostHog'
 import { useToast } from '../../../context/Toast'
 import { startPostHogOAuth } from 'lib/posthogOAuth'
 import { isPostHogEmail } from 'lib/employee'
@@ -17,6 +18,7 @@ const ConnectedAccounts: React.FC<{ hideHeading?: boolean; stacked?: boolean }> 
     stacked = false,
 }) => {
     const { user, unlinkProvider } = useUser()
+    const posthog = usePostHog()
     const { addToast } = useToast()
     const [busy, setBusy] = useState(false)
     const [error, setError] = useState<string | null>(null)
@@ -33,7 +35,18 @@ const ConnectedAccounts: React.FC<{ hideHeading?: boolean; stacked?: boolean }> 
     const isOAuthOnly = user.provider === 'posthog'
     const isLinked = isOAuthOnly || !!user.hasPosthogLogin
 
-    const handleConnect = () => startPostHogOAuth({ intent: 'link' })
+    const handleConnect = async () => {
+        setBusy(true)
+        setError(null)
+        const res = await startPostHogOAuth({
+            intent: 'link',
+            posthog,
+            onUnavailable: (message) => setError(message),
+        })
+        if (!res.ok) {
+            setBusy(false)
+        }
+    }
 
     const handleDisconnect = async () => {
         setBusy(true)
@@ -73,7 +86,7 @@ const ConnectedAccounts: React.FC<{ hideHeading?: boolean; stacked?: boolean }> 
                         </span>
                     )}
                     {!isLinked ? (
-                        <CallToAction type="secondary" size="sm" onClick={handleConnect}>
+                        <CallToAction type="secondary" size="sm" disabled={busy} onClick={handleConnect}>
                             Connect
                         </CallToAction>
                     ) : isEmployee ? (

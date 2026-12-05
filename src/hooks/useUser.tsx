@@ -11,32 +11,40 @@ import {
 import usePostHog from './usePostHog'
 import Link from 'components/Link'
 import { useToast } from '../context/Toast'
+import {
+    classifyMeCatchError,
+    fetchAndParseStrapiJson,
+    isAbortError,
+    isTransientMeFailure,
+    normalizeStrapiAuthError,
+    STRAPI_AUTH_TIMEOUT_MS,
+    STRAPI_LINK_UNAVAILABLE_MESSAGE,
+    STRAPI_UNAVAILABLE_MESSAGE,
+} from 'lib/strapiAuth'
 
 // Sentinel value used by posthog-js for cookieless tracking mode
 const COOKIELESS_SENTINEL_VALUE = '$posthog_cookieless'
 
-// Deadline for the OAuth resolve call. Without it a slow or hung request keeps
-// the sign-in page on an unbounded spinner with no way out.
-const RESOLVE_TIMEOUT_MS = 15000
-
-// Shared POST + JSON-parse + Strapi error extraction for the /api/auth/posthog/*
-// endpoints. Returns the parsed body plus a normalized `error` string; callers
-// handle the success shape (jwt vs ok). Throws only on network/JSON failure.
+// Shared POST + safe JSON-parse + Strapi error extraction for the
+// /api/auth/posthog/* endpoints. Avoids throwing on HTML 5xx responses and
+// bounds slow requests (headers + body) with STRAPI_AUTH_TIMEOUT_MS.
 const postPosthogAuth = async (
     path: string,
     body: Record<string, unknown>,
     token?: string | null
-): Promise<{ ok: boolean; data: any; error?: string }> => {
-    const res = await fetch(`${SQUEAK_HOST}/api/auth/posthog/${path}`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+): Promise<{ ok: boolean; status: number; data: any; isJson: boolean; error?: string }> => {
+    return fetchAndParseStrapiJson(
+        `${SQUEAK_HOST}/api/auth/posthog/${path}`,
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            },
+            body: JSON.stringify(body),
         },
-        body: JSON.stringify(body),
-    })
-    const data = await res.json()
-    return { ok: res.ok, data, error: data?.error?.message || data?.message }
+        STRAPI_AUTH_TIMEOUT_MS
+    )
 }
 
 export type User = {
@@ -187,14 +195,25 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     const posthog = usePostHog()
 
     const validateUser = async () => {
-        const jwt = localStorage.getItem('jwt')
-        const validatedUser = jwt ? await fetchUser(jwt) : null
-        if (!validatedUser) {
+        const storedJwt = localStorage.getItem('jwt')
+        if (!storedJwt) {
             clearUser()
             setIsValidating(false)
             return
         }
-        setJwt(jwt)
+        const { user: validatedUser, transientFailure } = await fetchUserWithStatus(storedJwt)
+        if (!validatedUser) {
+            // Only clear stored credentials on definitive auth rejection (e.g. 401/403).
+            // Transient Strapi outages or timeouts should not sign returning users out.
+            if (!transientFailure) {
+                clearUser()
+            } else {
+                setJwt(storedJwt)
+            }
+            setIsValidating(false)
+            return
+        }
+        setJwt(storedJwt)
         syncLocalLearnProgress(validatedUser)
         setIsValidating(false)
     }
@@ -239,6 +258,31 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         return user
     }
 
+    const reportPosthogAuthError = (
+        source: string,
+        params: {
+            status?: number
+            error?: string
+            isJson?: boolean
+            timedOut?: boolean
+            networkError?: boolean
+            fallbackMessage: string
+        }
+    ): string => {
+        const normalized = normalizeStrapiAuthError(params)
+        posthog?.capture('squeak error', {
+            source,
+            provider: 'posthog',
+            status: params.status,
+            is_json: params.isJson,
+            timed_out: params.timedOut,
+            fallback: normalized.isStrapiUnavailable,
+            strapi_unavailable: normalized.isStrapiUnavailable,
+            error: params.error || normalized.message,
+        })
+        return normalized.message
+    }
+
     const login = async ({
         email,
         password,
@@ -251,24 +295,40 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         try {
             posthog?.capture('squeak login start')
 
-            const userRes = await fetch(`${SQUEAK_HOST}/api/auth/local`, {
-                headers: {
-                    'Content-Type': 'application/json',
+            const parsed = await fetchAndParseStrapiJson<{ jwt?: string }>(
+                `${SQUEAK_HOST}/api/auth/local`,
+                {
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    method: 'POST',
+                    body: JSON.stringify({
+                        identifier: email,
+                        password,
+                    }),
                 },
-                method: 'POST',
-                body: JSON.stringify({
-                    identifier: email,
-                    password,
-                }),
-            })
+                STRAPI_AUTH_TIMEOUT_MS
+            )
 
-            const userData = await userRes.json()
-
-            if (!userRes.ok) {
-                throw new Error(userData?.error?.message)
+            if (!parsed.ok || !parsed.data?.jwt) {
+                const normalized = normalizeStrapiAuthError({
+                    status: parsed.status,
+                    error: parsed.error,
+                    isJson: parsed.isJson,
+                })
+                posthog?.capture('squeak error', {
+                    source: 'useUser.login',
+                    email,
+                    status: parsed.status,
+                    is_json: parsed.isJson,
+                    fallback: normalized.isStrapiUnavailable,
+                    strapi_unavailable: normalized.isStrapiUnavailable,
+                    error: parsed.error || normalized.message,
+                })
+                return { error: normalized.message }
             }
 
-            const user = await finalizeLogin(userData.jwt)
+            const user = await finalizeLogin(parsed.data.jwt)
 
             posthog?.capture('squeak login success', {
                 email,
@@ -276,19 +336,24 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
 
             return user
         } catch (error) {
+            const timedOut = isAbortError(error)
+            const normalized = normalizeStrapiAuthError({
+                timedOut,
+                networkError: true,
+            })
+
             posthog?.capture('squeak error', {
                 source: 'useUser.login',
                 email,
-                error: JSON.stringify(error),
+                timed_out: timedOut,
+                fallback: normalized.isStrapiUnavailable,
+                strapi_unavailable: normalized.isStrapiUnavailable,
+                error: error instanceof Error ? error.message : String(error),
             })
 
             console.error(error)
 
-            if (error instanceof Error) {
-                return { error: error.message }
-            }
-
-            return null
+            return { error: normalized.message }
         } finally {
             setIsLoading(false)
         }
@@ -306,33 +371,32 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         try {
             posthog?.capture('squeak oauth login start', { provider })
 
-            const controller = new AbortController()
-            const timeout = setTimeout(() => controller.abort(), RESOLVE_TIMEOUT_MS)
-            let res: Response
-            try {
-                // Send the token in the body, not the query string.
-                res = await fetch(`${SQUEAK_HOST}/api/auth/posthog/resolve`, {
+            // Send the token in the body, not the query string.
+            const parsed = await fetchAndParseStrapiJson<{
+                status?: string
+                pendingToken?: string
+                emailInUse?: boolean
+                jwt?: string
+            }>(
+                `${SQUEAK_HOST}/api/auth/posthog/resolve`,
+                {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ accessToken }),
-                    signal: controller.signal,
-                })
-            } finally {
-                clearTimeout(timeout)
-            }
+                },
+                STRAPI_AUTH_TIMEOUT_MS
+            )
 
-            const data = await res.json()
+            const data = parsed.data
 
-            if (!res.ok) {
-                const message = data?.error?.message || data?.message || `Sign-in failed (HTTP ${res.status}).`
-                // Capture the status and message so the failure is diagnosable.
-                posthog?.capture('squeak error', {
-                    source: 'useUser.loginWithProvider',
-                    provider,
-                    status: res.status,
-                    error: message,
+            if (!parsed.ok || !data) {
+                const message = reportPosthogAuthError('useUser.loginWithProvider', {
+                    status: parsed.status,
+                    error: parsed.error,
+                    isJson: parsed.isJson,
+                    fallbackMessage: STRAPI_UNAVAILABLE_MESSAGE,
                 })
-                console.error(message)
+                console.error(parsed.error || message)
                 return { error: message }
             }
 
@@ -346,9 +410,20 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
                 })
                 return {
                     status: 'needs_disambiguation',
-                    pendingToken: data.pendingToken,
-                    emailInUse: data.emailInUse,
+                    pendingToken: data.pendingToken!,
+                    emailInUse: !!data.emailInUse,
                 }
+            }
+
+            if (!data.jwt) {
+                const message = reportPosthogAuthError('useUser.loginWithProvider', {
+                    status: parsed.status,
+                    isJson: parsed.isJson,
+                    networkError: true,
+                    error: 'Missing jwt in PostHog resolve response',
+                    fallbackMessage: STRAPI_UNAVAILABLE_MESSAGE,
+                })
+                return { error: message }
             }
 
             const user = await finalizeLogin(data.jwt)
@@ -360,26 +435,17 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
 
             return user
         } catch (error) {
-            const timedOut = error instanceof DOMException && error.name === 'AbortError'
-
-            posthog?.capture('squeak error', {
-                source: 'useUser.loginWithProvider',
-                provider,
-                timed_out: timedOut,
+            const timedOut = isAbortError(error)
+            const message = reportPosthogAuthError('useUser.loginWithProvider', {
+                timedOut,
+                networkError: true,
                 error: error instanceof Error ? error.message : String(error),
+                fallbackMessage: STRAPI_UNAVAILABLE_MESSAGE,
             })
 
             console.error(error)
 
-            if (timedOut) {
-                return { error: 'Signing in took too long. Please try again.' }
-            }
-
-            if (error instanceof Error) {
-                return { error: error.message }
-            }
-
-            return null
+            return { error: message }
         } finally {
             setIsLoading(false)
         }
@@ -393,16 +459,31 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         pendingToken: string
     }): Promise<User | null | { error: string }> => {
         try {
-            const { ok, data, error } = await postPosthogAuth('create', { pendingToken })
-            if (!ok) {
-                return { error: error || 'Could not create account.' }
+            const { ok, status, data, isJson, error } = await postPosthogAuth('create', { pendingToken })
+            if (!ok || !data?.jwt) {
+                return {
+                    error: reportPosthogAuthError('useUser.createWithProvider', {
+                        status,
+                        error,
+                        isJson,
+                        networkError: ok && !data?.jwt,
+                        fallbackMessage: 'Could not create account.',
+                    }),
+                }
             }
             // await so a failure inside finalizeLogin (e.g. /me errors) is caught
             // here rather than becoming an unhandled rejection in the caller.
             return await finalizeLogin(data.jwt)
         } catch (error) {
             console.error(error)
-            return { error: 'Your account was created, but loading it failed. Please refresh and sign in.' }
+            return {
+                error: reportPosthogAuthError('useUser.createWithProvider', {
+                    timedOut: isAbortError(error),
+                    networkError: true,
+                    error: error instanceof Error ? error.message : String(error),
+                    fallbackMessage: STRAPI_UNAVAILABLE_MESSAGE,
+                }),
+            }
         }
     }
 
@@ -418,14 +499,33 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         password: string
     }): Promise<User | null | { error: string }> => {
         try {
-            const { ok, data, error } = await postPosthogAuth('link', { pendingToken, identifier, password })
-            if (!ok) {
-                return { error: error || 'Could not link account.' }
+            const { ok, status, data, isJson, error } = await postPosthogAuth('link', {
+                pendingToken,
+                identifier,
+                password,
+            })
+            if (!ok || !data?.jwt) {
+                return {
+                    error: reportPosthogAuthError('useUser.linkExisting', {
+                        status,
+                        error,
+                        isJson,
+                        networkError: ok && !data?.jwt,
+                        fallbackMessage: 'Could not link account.',
+                    }),
+                }
             }
             return await finalizeLogin(data.jwt)
         } catch (error) {
             console.error(error)
-            return { error: 'Your account was linked, but loading it failed. Please refresh and sign in.' }
+            return {
+                error: reportPosthogAuthError('useUser.linkExisting', {
+                    timedOut: isAbortError(error),
+                    networkError: true,
+                    error: error instanceof Error ? error.message : String(error),
+                    fallbackMessage: STRAPI_UNAVAILABLE_MESSAGE,
+                }),
+            }
         }
     }
 
@@ -433,30 +533,58 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     const linkCurrent = async ({ accessToken }: { accessToken: string }): Promise<{ ok: true } | { error: string }> => {
         try {
             const token = await getJwt()
-            const { ok, error } = await postPosthogAuth('link-current', { accessToken }, token)
+            const { ok, status, isJson, error } = await postPosthogAuth('link-current', { accessToken }, token)
             if (!ok) {
-                return { error: error || 'Could not connect PostHog.' }
+                return {
+                    error: reportPosthogAuthError('useUser.linkCurrent', {
+                        status,
+                        error,
+                        isJson,
+                        fallbackMessage: 'Could not connect PostHog.',
+                    }),
+                }
             }
             await fetchUser(token)
             return { ok: true }
         } catch (error) {
             console.error(error)
-            return { error: 'Could not connect PostHog. Please try again.' }
+            return {
+                error: reportPosthogAuthError('useUser.linkCurrent', {
+                    timedOut: isAbortError(error),
+                    networkError: true,
+                    error: error instanceof Error ? error.message : String(error),
+                    fallbackMessage: STRAPI_LINK_UNAVAILABLE_MESSAGE,
+                }),
+            }
         }
     }
 
     const unlinkProvider = async (): Promise<{ ok: true } | { error: string }> => {
         try {
             const token = await getJwt()
-            const { ok, error } = await postPosthogAuth('unlink', {}, token)
+            const { ok, status, isJson, error } = await postPosthogAuth('unlink', {}, token)
             if (!ok) {
-                return { error: error || 'Could not disconnect PostHog.' }
+                return {
+                    error: reportPosthogAuthError('useUser.unlinkProvider', {
+                        status,
+                        error,
+                        isJson,
+                        fallbackMessage: 'Could not disconnect PostHog.',
+                    }),
+                }
             }
             await fetchUser(token)
             return { ok: true }
         } catch (error) {
             console.error(error)
-            return { error: 'Could not disconnect PostHog. Please try again.' }
+            return {
+                error: reportPosthogAuthError('useUser.unlinkProvider', {
+                    timedOut: isAbortError(error),
+                    networkError: true,
+                    error: error instanceof Error ? error.message : String(error),
+                    fallbackMessage: 'Could not disconnect PostHog. Please try again.',
+                }),
+            }
         }
     }
 
@@ -500,31 +628,43 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         try {
             posthog?.capture('squeak signup start')
 
-            const res = await fetch(`${SQUEAK_HOST}/api/auth/local/register`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
+            const parsed = await fetchAndParseStrapiJson<{ jwt?: string }>(
+                `${SQUEAK_HOST}/api/auth/local/register`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: email,
+                        email,
+                        password,
+                        firstName,
+                        lastName,
+                    }),
                 },
-                body: JSON.stringify({
-                    username: email,
+                STRAPI_AUTH_TIMEOUT_MS
+            )
+
+            if (!parsed.ok || !parsed.data?.jwt) {
+                const normalized = normalizeStrapiAuthError({
+                    status: parsed.status,
+                    error: parsed.error,
+                    isJson: parsed.isJson,
+                })
+                posthog?.capture('squeak error', {
+                    source: 'useUser.signup',
                     email,
-                    password,
-                    firstName,
-                    lastName,
-                }),
-            })
-
-            const userData = await res.json()
-
-            if (!res.ok) {
-                throw new Error(userData?.error?.message)
+                    status: parsed.status,
+                    is_json: parsed.isJson,
+                    fallback: normalized.isStrapiUnavailable,
+                    strapi_unavailable: normalized.isStrapiUnavailable,
+                    error: parsed.error || normalized.message,
+                })
+                return { error: normalized.message }
             }
 
-            const user = await fetchUser(userData.jwt)
-
-            localStorage.setItem('jwt', userData.jwt)
-            setJwt(userData.jwt)
-            if (user) syncLocalLearnProgress(user)
+            const user = await finalizeLogin(parsed.data.jwt)
 
             posthog?.capture('squeak signup success', {
                 email,
@@ -532,27 +672,37 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
 
             return user
         } catch (error) {
+            const timedOut = isAbortError(error)
+            const normalized = normalizeStrapiAuthError({
+                timedOut,
+                networkError: true,
+            })
+
             posthog?.capture('squeak error', {
-                type: 'useUser.signup',
+                source: 'useUser.signup',
                 email,
-                firstName,
-                lastName,
-                error: JSON.stringify(error),
+                timed_out: timedOut,
+                fallback: normalized.isStrapiUnavailable,
+                strapi_unavailable: normalized.isStrapiUnavailable,
+                error: error instanceof Error ? error.message : String(error),
             })
 
             console.error(error)
 
-            if (error instanceof Error) {
-                return { error: error.message }
-            }
-
-            return null
+            return { error: normalized.message }
         } finally {
             setIsLoading(false)
         }
     }
 
     const fetchUser = async (token?: string | null): Promise<User | null> => {
+        const { user } = await fetchUserWithStatus(token)
+        return user
+    }
+
+    const fetchUserWithStatus = async (
+        token?: string | null
+    ): Promise<{ user: User | null; transientFailure: boolean }> => {
         const meQuery = qs.stringify(
             {
                 populate: {
@@ -613,20 +763,51 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
             token = await getJwt()
         }
 
-        const meRes = await fetch(`${SQUEAK_HOST}/api/users/me?${meQuery}`, {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        })
-
-        if (!meRes.ok) {
-            posthog?.capture('community', {
-                error: 'failed to fetch user',
-            })
-            return null
+        if (!token) {
+            return { user: null, transientFailure: false }
         }
 
-        const meData: User = await meRes.json()
+        if (!SQUEAK_HOST) {
+            return { user: null, transientFailure: true }
+        }
+
+        let meData: User | null = null
+        try {
+            const parsed = await fetchAndParseStrapiJson<User>(
+                `${SQUEAK_HOST}/api/users/me?${meQuery}`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                },
+                STRAPI_AUTH_TIMEOUT_MS
+            )
+
+            if (!parsed.ok || !parsed.data) {
+                const transientFailure = isTransientMeFailure({
+                    status: parsed.status,
+                    isJson: parsed.isJson,
+                })
+                posthog?.capture('community', {
+                    error: 'failed to fetch user',
+                    status: parsed.status,
+                    transient_failure: transientFailure,
+                })
+                return { user: null, transientFailure }
+            }
+
+            meData = parsed.data
+        } catch (error) {
+            const { status, timedOut, transientFailure } = classifyMeCatchError(error)
+            posthog?.capture('community', {
+                error: 'failed to fetch user',
+                status,
+                timed_out: timedOut,
+                transient_failure: transientFailure,
+            })
+            console.error(error)
+            return { user: null, transientFailure }
+        }
 
         setUser(meData)
 
@@ -642,13 +823,21 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
             }).catch((error) => console.error(error))
         }
 
-        const notifications = await fetch(`${SQUEAK_HOST}/api/profile/notifications`, {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        }).then((res) => res.json())
-
-        setNotifications(notifications || [])
+        try {
+            const notifParsed = await fetchAndParseStrapiJson<any[]>(
+                `${SQUEAK_HOST}/api/profile/notifications`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                },
+                STRAPI_AUTH_TIMEOUT_MS
+            )
+            setNotifications(notifParsed.ok && Array.isArray(notifParsed.data) ? notifParsed.data : [])
+        } catch (error) {
+            console.error(error)
+            setNotifications([])
+        }
 
         // We don't want any error thrown here to bubble up to the caller.
         try {
@@ -675,7 +864,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
             console.error(error)
         }
 
-        return meData
+        return { user: meData, transientFailure: false }
     }
 
     const isSubscribed = async (contentType: 'topic' | 'question', id: number | string) => {
