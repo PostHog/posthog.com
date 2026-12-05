@@ -243,20 +243,7 @@ Native symbols upload with the native SDKs' tooling. These versions upload with 
 - **Android, bare React Native:** the `com.posthog.android` Gradle plugin 1.9.0 or later.
 - **Android, Expo:** `posthog-react-native` 4.90.0 or later, whose config plugin adds Gradle plugin 1.9.0.
 
-<CalloutBox icon="IconWarning" title="If your app uses @posthog/react-native-plugin 2.x" type="caution">
-
-We recommend upgrading to `@posthog/react-native-plugin` 3.0 or later, which installs posthog-ios 4.2.x and uploads dSYMs with hog. See the plugin's [migration guide](https://github.com/PostHog/posthog-js/blob/main/packages/react-native-plugin/MIGRATION.md).
-
-Plugin 2.x installs posthog-ios 3.x, which uploads dSYMs only with posthog-cli. posthog-cli is deprecated. Use this as a last resort until you can upgrade:
-
-- Keep posthog-cli installed and logged in next to hog: `npm install -g @posthog/cli`, then `posthog-cli login`.
-- In CI/CD builds, posthog-cli reads only `POSTHOG_CLI_API_KEY`, `POSTHOG_CLI_PROJECT_ID`, and `POSTHOG_CLI_HOST`, so set them from the same secrets as the `HOG_*` names. The job's OIDC token only covers the uploads that run hog.
-- With a dotenv file, keep both sets of names in the file. posthog-cli reads only the `POSTHOG_CLI_DOTENV_FILE` build setting, which the Expo plugin sets for you, and needs `posthog-cli` 0.8.4 or later.
-- On bare React Native with CocoaPods, use the CocoaPods script path in the iOS **Run Script** phase: `"${PODS_ROOT}/PostHog/build-tools/upload-symbols.sh"`.
-
-When you're ready to move, follow the [CLI migration guide](/docs/cli/migrating).
-
-</CalloutBox>
+Using `@posthog/react-native-plugin` 2.x? It installs posthog-ios 3.x, which can't upload with hog. See [React Native apps on plugin 2.x](/docs/cli/migrating#react-native-apps-on-posthogreact-native-plugin-2x).
 
 The native uploads log in the same way as the JavaScript source map upload, as the **Authenticate** step describes. On your machine, `hog auth login` covers them. In GitHub Actions, GitLab.com, and Depot CI, they use the job's OIDC token.
 
