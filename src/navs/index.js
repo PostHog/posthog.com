@@ -7389,6 +7389,11 @@ export const docsMenu = {
                             platformLogo: 'ollama',
                         },
                         {
+                            name: 'Apple Foundation Models',
+                            url: '/docs/ai-observability/installation/apple-foundation-models',
+                            platformLogo: 'ios',
+                        },
+                        {
                             name: 'AWS Bedrock',
                             url: '/docs/ai-observability/installation/aws-bedrock',
                             platformLogo: 'awsBedrock',
