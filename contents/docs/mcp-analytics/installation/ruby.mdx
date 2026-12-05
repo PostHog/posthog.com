@@ -215,6 +215,23 @@ posthog.capture_tool_call(
 | `capture_tools_list(tool_names:, ...)` | `$mcp_tools_list` | You answer `tools/list`. |
 | `capture_tool_call(name, ...)` | `$mcp_tool_call` and `$exception` | A tool ran. |
 | `capture_missing_capability(context:, ...)` | `$mcp_missing_capability` | The agent called `get_more_tools`. |
+| `capture_input_required(name, input_requests:, input_responses:, ...)` | `$mcp_input_required` | The tool returned an `input_required` result. |
+
+`PostHog::MCP.input_requests(result)` returns the `inputRequests` of an `input_required` result, and `nil` for any other result. On a retry, pass the request's `inputResponses` to either method, as you received them. The SDK keeps only the `action` of each response:
+
+```ruby
+input_responses = params[:inputResponses]
+requests = PostHog::MCP.input_requests(result)
+if requests
+  posthog.capture_input_required(name, parameters: prepared.args, input_requests: requests,
+                                       input_responses: input_responses, duration_ms: duration_ms,
+                                       distinct_id: user_id)
+else
+  posthog.capture_tool_call(name, input_responses: input_responses, distinct_id: user_id) # and the fields above
+end
+```
+
+Pass only the tool's arguments as `parameters`, never the whole request `params`: on a retry, they also hold the `inputResponses`. An `input_required` result passed to `capture_tool_call` logs a warning once and sends nothing. With `is_error: true`, it sends the failed call without that result.
 
 ### 4. Attribute the caller
 
@@ -249,7 +266,6 @@ Call `posthog.flush` at the end of a short-lived request handler, or `posthog.sh
 
 The Ruby SDK doesn't yet have:
 
-- `$mcp_input_required` events
 - The `send_feedback` tool (`$mcp_feedback`)
 - Argument names (`$mcp_input_keys`) and server build (`$mcp_server_build`)
 - Task handling
