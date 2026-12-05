@@ -1,6 +1,6 @@
 ---
 title: How to create a broken link (404) checker
-date: 2023-06-01
+date: 2026-12-03
 author:
   - ian-vanagas
 showTitle: true
@@ -13,14 +13,14 @@ tags:
 
 Broken links and 404s are frustrating for users. Without a way to check for them, you might not realize they exist and can’t fix them. 
 
-This tutorial shows you how to create a broken link checker for a Next.js app that sends a notification in Slack when a user visits a page that doesn’t exist.
+This tutorial shows you how to create a broken link checker for a Next.js app. It captures an event when a user visits a page that doesn’t exist, then uses a [scout](/docs/self-driving/scouts) to check those events every day and post the broken links worth fixing to Slack.
 
 ## Creating a Next.js app and adding PostHog
 
-To start, create a Next.js app. Run the command below, chose **not** to use TypeScript, and the defaults for all the other options (including **yes** to using the app router).
+To start, create a Next.js app. The command below creates a JavaScript app with the App Router and the default options for everything else.
 
 ```bash
-npx create-next-app@latest 404s
+npx create-next-app@latest 404s --js --yes
 ```
 
 Next, go into your newly created `404s` folder and install `posthog-js`.
@@ -30,43 +30,16 @@ cd 404s
 npm i posthog-js@1
 ```
 
-In the `app` folder, create a `provider.js` file where we initialize PostHog on the client side.
+In the root of your project (not the `app` folder), create an `instrumentation-client.js` file where we initialize PostHog on the client side. Next.js runs this file before your app loads, so you can import `posthog` from `posthog-js` anywhere in your app afterward.
 
 ```js
-// app/providers.js
-'use client'
+// instrumentation-client.js
 import posthog from 'posthog-js'
-import { PostHogProvider } from '@posthog/react'
-import { useEffect } from 'react'
 
-export default function PHProvider({ children }) {
-  useEffect(() => {
-    posthog.init('<ph_project_token>', {
-      api_host: '<ph_client_api_host>',
-      defaults: '<ph_posthog_js_defaults>',
-    })
-  }, []);
-
-  return <PostHogProvider client={posthog}>{children}</PostHogProvider>
-}
-```
-
-Once created, we can import the provider into the `layout.js` file to access PostHog throughout our app.
-
-```js
-// app/layout.js
-import './globals.css'
-import Providers from './providers'
-
-export default function RootLayout({ children }) {
-  return (
-    <html lang="en">
-      <Providers>
-        <body>{children}</body>
-      </Providers>
-    </html>
-  )
-}
+posthog.init('<ph_project_token>', {
+  api_host: '<ph_client_api_host>',
+  defaults: '<ph_posthog_js_defaults>',
+})
 ```
 
 ## Building a custom 404 page
@@ -74,15 +47,13 @@ export default function RootLayout({ children }) {
 To capture broken link events, create a custom 404 page to send details to PostHog. In your `app` folder, create a file named `not-found.js`. In this file, set up PostHog to send an event and return a component saying the page isn’t found.
 
 ```js
-//app/not-found.js
+// app/not-found.js
 'use client'
 import Link from 'next/link';
-import { usePostHog } from '@posthog/react';
+import posthog from 'posthog-js';
 import { useEffect } from 'react';
  
 export default function NotFound() {
-  const posthog = usePostHog();
-
   useEffect(() => {
     posthog.capture('not_found');
   }, []);
@@ -92,60 +63,56 @@ export default function NotFound() {
       <h2>Not Found</h2>
       <p>Could not find requested resource</p>
       <p>
-        <Link href="/blog">Go home</Link>
+        <Link href="/">Go home</Link>
       </p>
     </div>
   );
 }
 ```
 
-Once done, build the app and run it. We don’t use the development server as it triggers repeated reloads on pages not found. 
+Once done, build the app and run it. We don’t use the development server because React runs effects twice in development, which captures every 404 twice.
 
 ```bash
 npm run build
 npm start
 ```
 
-When you go to a route that doesn’t exist, like [http://localhost:3000/test](http://localhost:3000/test), your app captures a `not found` event and return the component.
+When you go to a route that doesn’t exist, like [http://localhost:3000/test](http://localhost:3000/test), your app captures a `not_found` event and returns the component.
 
-![Not found event](https://res.cloudinary.com/dmukukwp6/video/upload/v1710055416/posthog.com/contents/images/tutorials/broken-link-checker/not-found.mp4)
+![Not found event](https://res.cloudinary.com/dmukukwp6/image/upload/s2_not_found_events_light_d068349378.png)
 
-## Sending 404s to Slack
+## Checking 404s with a scout
 
-Since we want to send our 404s and broken links to somewhere we check frequently, we will set up a Slack webhook to send notifications. We can use our Slack realtime destinations for this.
+You could send a Slack message for every `not_found` event, but most 404s aren’t worth your attention. They are bots probing for non-existent pages, typos, and one-off guesses. The ones worth fixing are links on your own site that point nowhere and old URLs that people keep visiting.
 
-Start by going to the [data pipeline destinations tab](https://app.posthog.com/data-management/destinations) and search for the **Slack** destination and click **+ Create**. On the creation screen:
+A [scout](/docs/self-driving/scouts) is a scheduled agent that reads your PostHog data, decides what’s worth surfacing, and files a [report](/docs/self-driving/reports) with the evidence and a suggested fix. We can create one to check our `not_found` events every day.
 
-1. Follow the steps to integrate with your Slack workspace if you haven't already and then select it.
+Go to [**Self-driving > Scouts**](https://app.posthog.com/inbox/scouts), click **New scout**, then **Chat with an agent**, and describe what you want it to watch. For example:
 
-2. Make sure the PostHog integration is added to the channel you want to send messages to and select it.
-
-3. Under **Match event and actions**, select **not found**.
-
-4. Under **Blocks**, modify the text to include the pathname. For example:
-
-```json
-{
-  "text": {
-    "text": "*{person.name}* triggered 404 on '{event.properties.$pathname}'",
-    "type": "mrkdwn"
-  },
-  "type": "section"
-},
+```text
+Create a scout that checks my not_found events every day. Ignore one-off hits,
+typos, bots, and probes like /wp-admin. Report a broken URL when real visitors
+keep hitting it, or when my own site links to it. To find the linking page, use
+the $pageview before the 404 page's own $pageview in the same session. Group 404s
+that share a cause, like a moved section, into one report, and suggest the fix:
+update the link or add a redirect.
 ```
 
-5. Customize the name and description, and press **Create & enable**.
+Once it’s created, send its reports to Slack:
 
-<ProductScreenshot
-    imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2024_09_27_at_12_00_11_2x_55556fa886.png"
-    imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2024_09_27_at_11_59_45_2x_39d95d4685.png"
-    alt="Create Slack destination"
-    classes="rounded"
-/>
+1. Open the scout and click **Settings**.
 
-You can then test the destination and it will start sending 404s to Slack.
+2. Under **Slack destination**, connect your Slack workspace if you haven’t already and select it.
 
-![Slack message](https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2024_09_27_at_12_02_01_2x_522adc6cef.png)
+3. Choose **Channel** and pick the channel to post in. PostHog needs to be in the channel, so invite it with `/invite @PostHog` first.
+
+To test it, click **Run now**. The scout treats visits from your own testing, like 404s on `localhost`, as noise, so expect it to find nothing until real users hit your broken links. When it does find something, the report lands in your [inbox](/docs/self-driving/inbox) and your Slack channel with the dead URL, the page linking to it, and the fix.
+
+<CalloutBox type="info" title="Catching 404s from crawlers and AI agents">
+
+Visitors who don’t run JavaScript, like crawlers and AI agents, never trigger `not_found`. To have your scout see their 404s too, [send your server or CDN logs](/docs/web-analytics/sending-http-logs) to PostHog as `$http_log` events with their `status_code`.
+
+</CalloutBox>
 
 ## Further reading
 
