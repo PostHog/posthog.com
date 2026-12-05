@@ -17,7 +17,7 @@ export const Content = () => {
                         PostHog Distributed Tracing works with the OpenTelemetry Protocol (OTLP). Use standard
                         OpenTelemetry libraries to send spans to PostHog using your project token. On Node.js and
                         Python, the PostHog SDK can also create and export spans itself, with no OpenTelemetry
-                        dependency – see the <Link to="/docs/distributed-tracing/installation/nodejs">Node.js</Link> and{' '}
+                        dependency. See the <Link to="/docs/distributed-tracing/installation/nodejs">Node.js</Link> and{' '}
                         <Link to="/docs/distributed-tracing/installation/python">Python</Link> guides.
                     </p>
                 </div>
@@ -28,17 +28,17 @@ export const Content = () => {
                 <div>
                     <ul>
                         <li>
-                            <b>OpenTelemetry-compatible</b> - Use standard OpenTelemetry SDKs, no PostHog packages
+                            <b>OpenTelemetry-compatible.</b> Use standard OpenTelemetry SDKs, no PostHog packages
                             required. Works with any compatible client, or with the span API in{' '}
                             <code>posthog-node</code> and <code>posthog</code> for Python.
                         </li>
                         <li>
-                            <b>Part of the observability suite</b> - Traces use the same OpenTelemetry ingestion as{' '}
+                            <b>Part of the observability suite.</b> Traces use the same OpenTelemetry ingestion as{' '}
                             <Link to="/docs/logs">Logs</Link>, in the same PostHog project as session replays, errors,
                             and analytics.
                         </li>
                         <li>
-                            <b>No vendor lock-in</b> - Works with your existing OpenTelemetry setup.
+                            <b>No vendor lock-in.</b> Works with your existing OpenTelemetry setup.
                         </li>
                     </ul>
                 </div>
@@ -62,14 +62,8 @@ export const Content = () => {
                 <ul className="m-0 mb-3 p-0 flex flex-col gap-4 md:grid grid-cols-1 @md:grid-cols-2">
                     <ResourceItem
                         type="Getting started"
-                        title="Why you need tracing"
-                        description="What a trace is, what it shows you that nothing else does, and when it saves you"
-                        url="/docs/distributed-tracing/basics"
-                    />
-                    <ResourceItem
-                        type="Getting started"
                         title="Start here"
-                        description="A high-level overview of setting up tracing with OpenTelemetry"
+                        description="Set up an OpenTelemetry exporter or PostHog SDK and send your first spans"
                         url="/docs/distributed-tracing/start-here"
                     />
                     <ResourceItem
@@ -79,10 +73,64 @@ export const Content = () => {
                         url="/docs/distributed-tracing/installation"
                     />
                     <ResourceItem
-                        type="Related"
-                        title="Logs"
-                        description="Search and analyze your application logs – traces' sibling in the observability suite"
-                        url="/docs/logs"
+                        type="Concepts"
+                        title="Why distributed tracing"
+                        description="What a trace is, what it shows you that nothing else does, and when it saves you"
+                        url="/docs/distributed-tracing/basics"
+                    />
+                    <ResourceItem
+                        type="Concepts"
+                        title="Linking to other data"
+                        description="How spans connect to persons, Session Replay, Logs, Error Tracking, and AI Observability"
+                        url="/docs/distributed-tracing/correlate-data"
+                    />
+                    <ResourceItem
+                        type="Concepts"
+                        title="Data schema"
+                        description="Columns, base64 hex conversions, duration units, and cluster limits for posthog.trace_spans"
+                        url="/docs/distributed-tracing/sql"
+                    />
+                    <ResourceItem
+                        type="Concepts"
+                        title="Data retention"
+                        description="14-day default span retention, environment settings, and the 24-hour update cooldown"
+                        url="/docs/distributed-tracing/data-retention"
+                    />
+                    <ResourceItem
+                        type="Use cases"
+                        title="Search and filter traces"
+                        description="Filter spans by service, status, duration, and attributes across Web, MCP, API, and SQL"
+                        url="/docs/distributed-tracing/search"
+                    />
+                    <ResourceItem
+                        type="Use cases"
+                        title="Inspect traces and spans"
+                        description="Read waterfalls, flame graphs, MCP trace summaries, and correlated logs or errors"
+                        url="/docs/distributed-tracing/inspect-traces"
+                    />
+                    <ResourceItem
+                        type="Use cases"
+                        title="Operations and comparisons"
+                        description="Rank operations by p95 latency and diff performance across deploy windows"
+                        url="/docs/distributed-tracing/operations-and-compare"
+                    />
+                    <ResourceItem
+                        type="Use cases"
+                        title="Correlate across PostHog"
+                        description="Follow requests across Session Replay, Logs, Error Tracking, and SQL queries"
+                        url="/docs/distributed-tracing/correlate-across-posthog"
+                    />
+                    <ResourceItem
+                        type="Use cases"
+                        title="Link traces to AI Observability"
+                        description="Connect OpenTelemetry spans with LLM generations across PostHog SDKs and SQL"
+                        url="/docs/distributed-tracing/link-ai-observability"
+                    />
+                    <ResourceItem
+                        type="Reference"
+                        title="Tracing API"
+                        description="Query spans, aggregates, and service health programmatically over REST"
+                        url="/docs/api/tracing"
                     />
                 </ul>
             </section>
