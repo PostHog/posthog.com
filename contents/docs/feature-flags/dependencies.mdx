@@ -9,6 +9,7 @@ availability:
 ---
 
 Feature flag dependencies allow you to create a feature flag (called the dependent flag) that's dependent on the state of another flag (called the base flag). This enables sophisticated feature rollout strategies where one flag's activation depends on another flag's value.
+
 ## When to use flag dependencies
 
 Flag dependencies are useful for:
@@ -60,9 +61,9 @@ Here's a common pattern where you want to enable a new feature only for users in
 
 When the dependent flag is evaluated using any of the [evaluation methods](/docs/feature-flags/adding-feature-flag-code), PostHog automatically evaluates the base flag first. This ensures the new dashboard is only shown to beta program participants.
 
-Because every dependent flag references the same base flag, they all activate for the *same* 10% of users resulting in one consistent beta cohort across every feature. This behavior is because PostHog uses a deterministic hash of `{flag_key}.{distinct_id}` to determine rollout assignment. The `beta_program` base flag hashes each user to a stable position and enables the flag for the 10% below the threshold. Since each dependent flag rolls out at 100% to users where `beta_program` equals `true`, they all inherit that same 10% of users.
+Because every dependent flag references the same base flag, they all activate for the _same_ 10% of users resulting in one consistent beta cohort across every feature. This behavior is because PostHog uses a deterministic hash of `{flag_key}.{distinct_id}` to determine rollout assignment. The `beta_program` base flag hashes each user to a stable position and enables the flag for the 10% below the threshold. Since each dependent flag rolls out at 100% to users where `beta_program` equals `true`, they all inherit that same 10% of users.
 
-If you instead rolled out each feature to 10% on its own, you'd get a *different* 10% for each one. The flag key is part of the hash, so `new_dashboard.{distinct_id}` and `new_feature.{distinct_id}` would bucket the same user to different positions.  In other words, this means that they could be in one flag's rollout but not another's. Gating everything on a shared base flag is what ensures a single group of users see all your beta features.
+If you instead rolled out each feature to 10% on its own, you'd get a _different_ 10% for each one. The flag key is part of the hash, so `new_dashboard.{distinct_id}` and `new_feature.{distinct_id}` would bucket the same user to different positions. In other words, this means that they could be in one flag's rollout but not another's. Gating everything on a shared base flag is what ensures a single group of users see all your beta features.
 
 For more on how rollout hashing works, see [how the hash works](/docs/feature-flags/best-practices#how-the-hash-works).
 
@@ -81,6 +82,23 @@ Feature flag dependencies support several condition types:
 - `flag_name` equals `true` (matches any variant)
 - `flag_name` equals `false` (matches only if flag evaluates to `false`)
 
+## Evaluation runtime compatibility
+
+A flag can only depend on a flag whose [evaluation runtime](/docs/feature-flags/creating-feature-flags#evaluation-runtime-optional) is **Both client and server**, or the same runtime as the dependent flag. For example:
+
+- A **Server-side only** flag can't depend on a **Client-side only** flag.
+- A **Both client and server** flag can't depend on a **Client-side only** or **Server-side only** flag.
+
+This is because the dependent flag reads the base flag as `false` wherever the base flag doesn't evaluate. That can give different answers on the client and the server.
+
+PostHog rejects a save that would create a mismatch, including:
+
+- Adding a dependency on a flag with an incompatible runtime.
+- Changing a flag's runtime when that breaks one of its dependencies, or an active flag that depends on it.
+- Enabling a flag whose existing dependencies have an incompatible runtime. Disabling a flag is never blocked by this check.
+
+Mismatched dependencies saved before this check was added don't block unrelated edits, but they still read as `false` where the base flag doesn't evaluate. To fix them, set the base flag to **Both client and server**, or set both flags to the same runtime.
+
 ## Troubleshooting
 
 ### Dependent flag not activating
@@ -91,3 +109,13 @@ If your dependent flag isn't working as expected:
 2. **Verify conditions**: Confirm the dependency condition matches the base flag's return value exactly
 3. **Review rollout percentage**: Even if conditions are met, the rollout percentage still applies
 4. **Check user properties**: Ensure the user meets all conditions, not just the flag dependency
+5. **Check evaluation runtimes**: Ensure both flags have [compatible evaluation runtimes](#evaluation-runtime-compatibility). A dependent flag reads the base flag as `false` wherever the base flag doesn't evaluate
+
+### Can't save a flag because of a runtime mismatch
+
+This error appears when a dependency's evaluation runtime isn't compatible with the dependent flag's runtime. To fix it, either:
+
+- Set the base flag to **Both client and server**.
+- Set both flags to the same runtime.
+
+If you're changing a flag's runtime and other flags depend on it, remove the dependency from those flags, or keep this flag set to **Both client and server**.
