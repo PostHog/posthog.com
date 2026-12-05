@@ -149,11 +149,11 @@ export const tools = [
     },
     {
         handle: 'workflows_emails',
-        name: 'Workflows',
-        description: 'Automate workflows with your product data',
+        name: 'Messaging',
+        description: 'Send transactional email, broadcasts, and workflows from your product data',
         slug: 'workflows',
         category: 'automation',
-        aliases: ['Customer messaging'],
+        aliases: ['Workflows', 'Customer messaging'],
     },
     {
         handle: 'support',
