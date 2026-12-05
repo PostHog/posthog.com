@@ -327,14 +327,15 @@ When an opportunity with Annual Plan type is Closed Won, a Salesforce <PrivateLi
 
 Keep the renewal opportunity dates in line with the dates we actually invoice against. If the contract dates and the dates in Stripe disagree, the account owner must add a comment on the opportunity that records both dates and the confirmed one, and then correct the opportunity dates. See [when the contract dates and the billing dates don't match](/handbook/customer-success/renewals#when-the-contract-dates-and-the-billing-dates-dont-match).
 
-The renewal pipeline stages are:
+The renewal pipeline stages are below. [Renewal hygiene](/handbook/customer-success/renewals#renewal-hygiene) has the timing and exit criteria for each stage.
 
-1. Qualification (10%) - They have just became a PostHog customer and we're helping them getting set up.
-2. Meeting booked (20%) - They have reached a steady state where we consider them self-sufficient with PostHog.
-3. Product Evaluation (50%) - This step becomes relevant if decision makers have changed in organization or if new teams within the company are considering using us.
-4. Commercial & Legal Review (80%) - We are now working with them on contractual items such as custom pricing, MSAs etc.
-5. Closed Won (100%) - They have signed the contract.
-6. Closed Lost (0%) - At some point in the pipeline they decided not to renew. We should make a note as to the reasons why and optionally set a reminder task to follow up with them if we have improvements that could change their mind on our roadmap. This includes customers who move to monthly payments, even for one month. See [customers moving to monthly](/handbook/customer-success/renewals#customers-moving-to-monthly).
+0. Churn Risk (20%) - The customer is not engaged in the renewal conversation, and is actively at risk of churning.
+1. Upcoming (50%) - The opportunity exists and the renewal conversation hasn't started.
+2. Engaged (60%) - We've raised the renewal and the customer is getting the right people into the conversation.
+3. Sizing (70%) - We've discussed the renewal and shared a quote.
+4. Commercial Review (80%) - The order form is out for signature.
+5. Closed Won (100%) - They have signed the order form.
+6. Closed Lost (0%) - They decided not to renew. We should make a note as to the reasons why and optionally set a reminder task to follow up with them if we have improvements that could change their mind on our roadmap. This includes customers who pay a monthly invoice, even one partly covered by credits. See [customers moving to monthly](/handbook/customer-success/renewals#customers-moving-to-monthly).
 
 ### Opportunity notes
 
