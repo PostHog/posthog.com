@@ -9,7 +9,7 @@ import StepVerifySymbolSetsUpload from "../_snippets/StepVerifySymbolSetsUpload"
 
 <CalloutBox icon="IconInfo" title="CLI version requirement" type="action">
 
-The upload script in [posthog-ios 4.2.4](https://github.com/PostHog/posthog-ios/blob/main/CHANGELOG.md) and later uploads with [hog](/docs/cli), PostHog's CLI. posthog-ios 4.x installs with Swift Package Manager. If your builds upload with PostHog's previous CLI, follow the [migration guide](/docs/cli/migrating).
+The upload script in [posthog-ios 4.2.4](https://github.com/PostHog/posthog-ios/blob/main/CHANGELOG.md) and later uploads with [hog](/docs/cli), PostHog's CLI. posthog-ios 4.x installs with Swift Package Manager. If your builds upload with PostHog's previous CLI (`posthog-cli`), follow the [migration guide](/docs/cli/migrating).
 
 </CalloutBox>
 
@@ -86,7 +86,7 @@ $(DWARF_DSYM_FOLDER_PATH)/$(DWARF_DSYM_FILE_NAME)/Contents/Resources/DWARF/$(EXE
 
 This makes Xcode wait for the app's dSYM contents before running the upload script.
 
-Using CocoaPods? posthog-ios 4.x is only on Swift Package Manager. See [iOS apps on CocoaPods](/docs/cli/migrating#ios-apps-on-cocoapods-posthog-ios-3x).
+Using CocoaPods? posthog-ios 4.x isn't published to CocoaPods, so uploads with hog need Swift Package Manager. Apps that still install posthog-ios 3.x with CocoaPods can only upload with the deprecated `posthog-cli`. See [iOS apps on CocoaPods](/docs/cli/migrating#ios-apps-on-cocoapods-posthog-ios-3x).
 
 </Step>
 
