@@ -4,16 +4,21 @@ import {
     IconCheckCircle,
     IconCode,
     IconConfetti,
+    IconCorrelationAnalysis,
     IconCursorClick,
+    IconDatabase,
     IconEye,
+    IconFunnels,
     IconGraph,
     IconInfo,
     IconList,
     IconMagic,
     IconMessage,
     IconPieChart,
+    IconRetention,
     IconRocket,
     IconSparkles,
+    IconTrends,
 } from '@posthog/icons'
 import { MAX_PRODUCT_ANALYTICS, MILLION, TEN_MILLION } from 'components/Pricing/pricingLogic'
 import { features } from './product_analytics/features'
@@ -460,6 +465,8 @@ export const productAnalytics = {
             chats: [
                 {
                     topic: 'funnels',
+                    icon: <IconFunnels />,
+                    feature: features.funnels,
                     tool: 'query-funnel',
                     color: 'yellow',
                     prompt: 'Where do users drop off between signup and project_created?',
@@ -470,6 +477,8 @@ export const productAnalytics = {
                 },
                 {
                     topic: 'trends',
+                    icon: <IconTrends />,
+                    feature: features.trends,
                     tool: 'query-trends',
                     color: 'blue',
                     prompt: 'Why did sign-ups drop 12% last Tuesday?',
@@ -481,6 +490,8 @@ export const productAnalytics = {
                 },
                 {
                     topic: 'retention',
+                    icon: <IconRetention />,
+                    feature: features.retention,
                     tool: 'query-retention',
                     color: 'lime',
                     prompt: "Show weekly retention for users who completed onboarding vs those who didn't",
@@ -492,6 +503,7 @@ export const productAnalytics = {
                 },
                 {
                     topic: 'correlation',
+                    icon: <IconCorrelationAnalysis />,
                     tool: 'query-retention',
                     color: 'purple',
                     prompt: 'Which features correlate with higher day-7 retention?',
@@ -503,6 +515,8 @@ export const productAnalytics = {
                 },
                 {
                     topic: 'SQL',
+                    icon: <IconDatabase />,
+                    feature: features.sql_editor,
                     tool: 'execute-sql',
                     color: 'coral',
                     prompt: 'Write HogQL for unique users who triggered signup_completed but not project_created',

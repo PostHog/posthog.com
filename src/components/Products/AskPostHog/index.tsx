@@ -1,20 +1,21 @@
 import React, { useState } from 'react'
 import { Logo } from '@posthog/brand/logo'
-import { IconChat, IconChevronDown, IconWrench } from '@posthog/icons'
+import { IconChat, IconChevronDown, IconSend } from '@posthog/icons'
 import Link from 'components/Link'
-import { Select as BaseSelect } from '@base-ui/react/select'
-import { Select } from 'components/UI/Select'
 import { Tooltip } from 'components/UI/Tooltip'
-import { colorText } from 'components/UI/colors'
+import { colorEmphasis } from 'components/UI/colors'
 import type { ColorName } from 'components/UI/colors'
 import { SECTION_H2 } from 'components/Products/ReaderViewProduct/helpers'
 
 export interface AskPostHogChat {
-    /** Word after "Ask PostHog about", e.g. `funnels`. */
+    /** Name shown when there's no `feature`, e.g. `correlation`. */
     topic: string
+    icon: React.ReactNode
+    /** Entry from the product's `features` data, e.g. `features.funnels`. Fills the tool call details. */
+    feature?: { title: string; headline?: string; features?: { title: string }[] }
     color: ColorName
     prompt: string
-    /** PostHog AI tool shown as the tool call, e.g. `query-funnel`. */
+    /** PostHog AI tool shown in the tool call, e.g. `query-funnel`. */
     tool: string
     answer: string
     explanation: string
@@ -27,6 +28,74 @@ interface AskPostHogProps {
     /** Sentence at the top of the card. */
     intro: string
     chats: AskPostHogChat[]
+}
+
+const featureName = (chat: AskPostHogChat) => chat.feature?.title ?? chat.topic
+
+function DocsLink({ chat }: { chat: AskPostHogChat }) {
+    return (
+        <Link to={chat.docsUrl} state={{ newWindow: true }} className="font-semibold text-red dark:text-yellow">
+            Read the docs →
+        </Link>
+    )
+}
+
+function StatusDot({ read }: { read: boolean }) {
+    const status = read ? 'Completed' : 'Unread'
+    return (
+        <Tooltip.Root>
+            <Tooltip.Trigger
+                render={
+                    <span
+                        className={`block size-2.5 shrink-0 rounded-full ${
+                            read ? 'border border-current opacity-60' : 'bg-red'
+                        }`}
+                    />
+                }
+            >
+                <span className="sr-only">{status}</span>
+            </Tooltip.Trigger>
+            <Tooltip.Popup>{status}</Tooltip.Popup>
+        </Tooltip.Root>
+    )
+}
+
+function ToolCall({ chat }: { chat: AskPostHogChat }) {
+    const [open, setOpen] = useState(false)
+    const chip = `flex items-center gap-1.5 rounded px-2 py-1 text-xs font-semibold ${colorEmphasis[chat.color]}`
+    const label = (
+        <>
+            <span className="[&_svg]:size-3.5">{chat.icon}</span>
+            <span className="first-letter:uppercase">{featureName(chat)}</span>
+            <span className="font-normal opacity-70">· {chat.tool}</span>
+        </>
+    )
+    if (!chat.feature) return <span className={`w-fit ${chip}`}>{label}</span>
+    return (
+        <div className="w-full">
+            <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={chip}>
+                {label}
+                <IconChevronDown className={`size-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
+            </button>
+            {open && (
+                <div className="mt-2 flex flex-col items-start gap-2 border-l-2 border-primary py-1 pl-3 text-xs">
+                    {chat.feature?.headline && <span className="text-secondary">{chat.feature.headline}</span>}
+                    {chat.feature?.features && (
+                        <span className="flex flex-wrap gap-1">
+                            {chat.feature.features.map(({ title }) => (
+                                <span
+                                    key={title}
+                                    className="inline-flex items-center rounded bg-[rgb(var(--text-primary)/0.06)] px-1.5 py-0.5 text-secondary"
+                                >
+                                    {title}
+                                </span>
+                            ))}
+                        </span>
+                    )}
+                </div>
+            )}
+        </div>
+    )
 }
 
 export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Element | null {
@@ -47,26 +116,7 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                 <span className="mx-1 inline-flex size-12 -rotate-6 items-center justify-center rounded-xl bg-white shadow-xl [&_svg]:!h-auto [&_svg]:!w-8">
                     <Logo layout="logomark" />
                 </span>
-                PostHog about
-                <Select.Root value={String(activeIndex)} onValueChange={(value) => selectChat(Number(value))}>
-                    {/* Base UI trigger: the site's `Select.Trigger` is styled as a form field. */}
-                    <BaseSelect.Trigger
-                        aria-label="Topic"
-                        className={`inline-flex items-center gap-1 rounded underline decoration-dashed decoration-2 underline-offset-[6px] outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--text-primary)/0.3)] ${
-                            colorText[active.color]
-                        }`}
-                    >
-                        {active.topic}
-                        <IconChevronDown className="size-6" />
-                    </BaseSelect.Trigger>
-                    <Select.Popup alignItemWithTrigger={false} align="start">
-                        {chats.map((chat, index) => (
-                            <Select.Item key={chat.prompt} value={String(index)}>
-                                {chat.topic}
-                            </Select.Item>
-                        ))}
-                    </Select.Popup>
-                </Select.Root>
+                PostHog anything
             </h2>
             <p className="m-0 mb-6 text-secondary">{intro}</p>
 
@@ -82,36 +132,31 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                                 Recent <IconChevronDown className="size-4" />
                             </div>
                             <ul className="m-0 list-none space-y-0.5 p-0">
-                                {chats.map((chat, index) => {
-                                    const read = readIndexes.includes(index)
-                                    const status = read ? 'Completed' : 'Unread'
-                                    return (
-                                        <li key={chat.prompt}>
-                                            <button
-                                                type="button"
-                                                aria-pressed={index === activeIndex}
-                                                onClick={() => selectChat(index)}
-                                                className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm text-secondary hover:bg-[rgb(var(--text-primary)/0.04)] aria-pressed:bg-[rgb(var(--text-primary)/0.08)] aria-pressed:font-semibold aria-pressed:text-primary"
+                                {chats.map((chat, index) => (
+                                    <li key={chat.prompt}>
+                                        <button
+                                            type="button"
+                                            aria-pressed={index === activeIndex}
+                                            onClick={() => selectChat(index)}
+                                            className="flex w-full items-center gap-3 rounded px-2 py-2 text-left hover:bg-[rgb(var(--text-primary)/0.04)] aria-pressed:bg-[rgb(var(--text-primary)/0.08)]"
+                                        >
+                                            <span
+                                                className={`inline-flex size-8 shrink-0 items-center justify-center rounded [&_svg]:size-4 ${
+                                                    colorEmphasis[chat.color]
+                                                }`}
                                             >
-                                                <Tooltip.Root>
-                                                    <Tooltip.Trigger
-                                                        render={
-                                                            <span
-                                                                className={`size-2.5 shrink-0 rounded-full ${
-                                                                    read ? 'border border-current opacity-60' : 'bg-red'
-                                                                }`}
-                                                            />
-                                                        }
-                                                    >
-                                                        <span className="sr-only">{status}</span>
-                                                    </Tooltip.Trigger>
-                                                    <Tooltip.Popup>{status}</Tooltip.Popup>
-                                                </Tooltip.Root>
-                                                <span className="min-w-0 flex-1 truncate">{chat.prompt}</span>
-                                            </button>
-                                        </li>
-                                    )
-                                })}
+                                                {chat.icon}
+                                            </span>
+                                            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                                                <span className="text-sm font-semibold first-letter:uppercase">
+                                                    {featureName(chat)}
+                                                </span>
+                                                <span className="truncate text-xs text-secondary">{chat.prompt}</span>
+                                            </span>
+                                            <StatusDot read={readIndexes.includes(index)} />
+                                        </button>
+                                    </li>
+                                ))}
                             </ul>
                         </div>
                     </div>
@@ -127,22 +172,20 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                             PostHog AI
                         </div>
                         <div className="flex flex-col items-start gap-3 pl-8 text-sm">
-                            <span className="flex items-center gap-1.5 text-xs text-muted">
-                                <IconWrench className="size-3.5" />
-                                Call {active.tool}
-                            </span>
+                            <ToolCall key={active.prompt} chat={active} />
                             <p className="m-0">{active.answer}</p>
                             <div className="w-full overflow-hidden rounded-md border border-primary bg-primary">
                                 <div className="p-4">{active.visual}</div>
                             </div>
                             <p className="m-0 text-secondary">{active.explanation}</p>
-                            <Link
-                                to={active.docsUrl}
-                                state={{ newWindow: true }}
-                                className="font-semibold text-red dark:text-yellow"
-                            >
-                                Read the docs →
-                            </Link>
+                            <DocsLink chat={active} />
+                        </div>
+                        <div
+                            aria-hidden
+                            className="mt-2 flex items-center justify-between rounded-md border border-primary bg-primary px-3 py-2.5 text-sm text-muted"
+                        >
+                            Ask a follow-up…
+                            <IconSend className="size-5" />
                         </div>
                     </div>
                 </div>
