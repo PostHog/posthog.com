@@ -1,0 +1,96 @@
+---
+title: Prompts and topics
+sidebar: Docs
+showTitle: true
+---
+
+<!-- DRAFT for launch. Written against PostHog/posthog master. -->
+
+A **prompt** is a question you want AI assistants to answer, written the way a person would ask it.
+Every active prompt is answered by every engine that's on, on that engine's schedule.
+
+Good prompts are the questions your buyers ask before they know which product to pick, for example:
+
+- `What's the best way to share large files with clients?`
+- `Hedgebox vs other cloud storage for small teams`
+- `Which file sharing tools have end-to-end encryption?`
+
+## Add prompts
+
+On the **Prompts** tab, choose **Add prompts**, then either:
+
+- **Write your own** – Enter one prompt per line, and optionally a topic for all of them. A prompt that's already tracked gets the topic you enter.
+- **Suggest prompts** – PostHog reads your site and writes questions your buyers would ask, up to 50 at a time. You can describe what you do, name competitors and topics, or leave those for PostHog to work out. Pick the suggestions you want to track. Nothing is saved until you add it.
+
+Each suggestion is labeled by what it tests:
+
+| Label | Meaning |
+| --- | --- |
+| Differentiation | A need your buyers have that you meet and competitors don't |
+| Battleground | A need you and your competitors all meet |
+| Vulnerability | A need competitors meet better than you do |
+| Table stakes | Something every tool in the category does |
+| Branded | Names your brand, to check how assistants describe you |
+
+Suggestions need AI data processing approved for your organization. They usually take a minute or two, and you can close the dialog while they load.
+
+You can also import prompts in bulk with the API (`POST /api/projects/:project_id/aeo_prompts/bulk_import/`) or the `aeo-prompts-import` [MCP tool](/docs/web-analytics/ai-visibility/surfaces/mcp), up to 2,000 per request.
+
+### Limits
+
+- A project can have at most **100 active prompts** during early access. The **Prompt limit** chip on the Prompts tab shows how many are active, for example 20 / 100. Adding or turning on prompts past that is refused. Setup saves prompts past the limit paused and tells you it did. Contact support if you need more.
+- A prompt can be up to 2,000 characters long.
+
+## Branded and non-branded prompts
+
+A prompt is **branded** when it names your brand, for example `Is Hedgebox good for photographers?`.
+Answers to branded prompts almost always mention you, so they say little about how visible you are.
+
+PostHog marks a prompt as branded when its text contains your brand's name as a whole word, ignoring case. Your brand's name comes from your own domain: `hedgebox.net` gives `hedgebox`.
+
+The reports show **non-branded** prompts by default. Use the **Branded prompts** filter to switch to branded prompts or to every prompt.
+When your own brand changes, PostHog reclassifies past checks to match.
+
+## Topics
+
+A topic groups related prompts, such as "File sharing" or "Security".
+The Overview shows visibility per topic, and every report can be filtered to one topic.
+
+Each prompt has at most one topic. Topics that differ only in letter case count as one topic.
+
+### Manage topics
+
+In **Settings**, under **Topics**, you can:
+
+- **Rename** a topic. Its prompts and their past answers move to the new name.
+- **Merge** a topic into another. Every prompt in it moves to the topic you choose, archived prompts included, and their past answers move with them.
+- **Remove** a topic. Its prompts are kept and get no topic, and their past answers move to **No topic**.
+
+To change the topic of several prompts at once, select them in the prompt list and choose **Set topic**.
+Setting the topic this way, or editing one prompt's topic, applies to new checks only. Past answers keep the topic they ran with.
+
+## Edit, pause, and archive
+
+Open a prompt to edit it, or use the switch on its row to turn it on or off.
+
+- **Editing the text** adds a new version. Past checks keep the version they ran with, so a reworded prompt doesn't rewrite its history. The prompt page lists its versions when it has more than one.
+- **Turning a prompt off** stops its checks and keeps its results.
+- **Archiving** a prompt turns it off and hides it from the list. Its versions and results are kept. Turn on **Show archived** to find it again, and **Restore** it. A restored prompt stays off until you turn it on.
+
+## The prompt page
+
+Click a prompt to open it. Its tabs are:
+
+| Tab | What it shows |
+| --- | --- |
+| **Overview** | Visibility, citation rate, and citation position for this prompt, per engine, plus summaries of the other tabs |
+| **Answers** | The latest answer from each engine, with its sources and searches |
+| **Sources** | The sites and pages the engines cite for this prompt |
+| **Sentiment** | How the answers speak about you |
+| **Searches** | The searches the engines ran before answering |
+| **History** | Every check, with the engine, version, and result, and the prompt's versions |
+
+## Find prompts to improve
+
+Turn on **Needs improvement** in the prompt list to see the prompts that an engine answered in the chosen date range without citing your site.
+These are the prompts where a better page on your site could earn a citation.

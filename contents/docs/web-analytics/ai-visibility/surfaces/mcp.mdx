@@ -1,0 +1,59 @@
+---
+title: AI visibility over PostHog MCP
+sidebar: Docs
+showTitle: true
+---
+
+<!-- DRAFT for launch. Tool list from products/aeo/mcp/tools.yaml on master. Disabled on master: aeo-brands-competitor-candidates, aeo-engines-last-run. Re-check before publishing. -->
+
+The [PostHog MCP server](/docs/model-context-protocol) gives your AI agent the same AI visibility tools as the app.
+An agent can set up tracking, write and organize prompts, review competitors, and read the reports from Cursor, Claude Code, VS Code, or any other MCP client.
+
+## Before you start
+
+1. **Get access to AI visibility** – The tools need the same access as the page. See [Set up AI visibility](/docs/web-analytics/ai-visibility/start-here#before-you-start).
+2. **Connect the MCP server** – [Install it in your AI tool](#install-the-mcp-server) and give it access to your project.
+
+If your agent doesn't list the `aeo-*` tools, check that you have access to AI visibility.
+
+## What you can do
+
+- **Set up tracking** – `aeo-setup-context-get` returns what PostHog already knows about your site, and `aeo-setup-start` runs the same setup as the app. Follow it with `aeo-setup-get`, and stop it with `aeo-setup-cancel` or `aeo-setup-stop-checks`. `aeo-setup-reset` starts again from scratch.
+- **Manage prompts** – `aeo-prompts-list`, `aeo-prompts-get`, `aeo-prompts-update`, `aeo-prompts-archive`, and `aeo-prompts-import` list, edit, archive, and import prompts. `aeo-prompts-versions-list` shows a prompt's versions. `aeo-prompts-suggest` and `aeo-prompts-suggestion-get` write suggestions for you to pick from.
+- **Organize topics** – `aeo-prompts-topics-list`, `aeo-prompts-topics-rename`, `aeo-prompts-topics-merge`, and `aeo-prompts-topics-remove` manage topics, and `aeo-prompts-set-topic` sets the topic of several prompts at once.
+- **Read the reports** – `aeo-prompts-overview-get` returns the Overview, `aeo-prompts-rankings-get` the Rankings, and `aeo-prompts-citations-list` the answers behind a cited page, site, or search. `aeo-prompts-movers-get` lists the prompts and pages that moved most, and `aeo-prompts-search-detail-get` explains one web search. `aeo-brands-detail-get` returns what answers say about one brand, and `aeo-prompts-head-to-head-prompts-get` and `aeo-prompts-topic-brand-prompts-get` compare you with one brand across a topic's prompts. `aeo-prompts-checks-list` and `aeo-prompts-stats-get` cover one prompt. Lists of checks return the first 300 characters of each answer, and `aeo-prompts-check-get` returns one check with its whole answer.
+- **Manage brands** – `aeo-brands-list`, `aeo-brands-get`, `aeo-brands-create`, and `aeo-brands-update` manage your own brand, competitors, and the rest of the catalog.
+- **Choose engines** – `aeo-engines-list` and `aeo-engines-update` turn engines on or off and set how often they run.
+- **Work with keywords** – `aeo-keywords-list`, `aeo-keywords-get`, `aeo-keywords-create`, and `aeo-keywords-delete` manage the list. `aeo-keywords-suggest` and `aeo-keywords-suggestion-get` suggest keywords. `aeo-keywords-report-get` and `aeo-keywords-modifiers-get` return the keyword report and the words the engines add to their searches.
+- **Get a weekly report** – `aeo-prompts-create-dashboard` creates the [AI visibility weekly dashboard](/docs/web-analytics/ai-visibility/sql-and-traffic#the-weekly-dashboard).
+
+For questions the tools don't answer, `execute-sql` queries the [AI visibility tables](/docs/web-analytics/ai-visibility/sql-and-traffic) directly.
+
+Tools that turn on prompts or start checks make engines answer your prompts, so your agent should confirm with you before it calls them.
+
+## Example prompts
+
+- `Set up AI visibility for hedgebox.net and tell me what you set up.`
+- `Suggest 20 prompts about secure file sharing for small teams, and add the ones that aren't branded.`
+- `Which topics have the lowest visibility this month, and which sites do the engines cite instead of us?`
+- `Merge the "Sharing" topic into "File sharing".`
+- `Which competitors did the engines name most often last week? Add the real ones as competitors.`
+- `Turn on Claude (no search) weekly, and compare its mention rate with Claude after two weeks.`
+- `What do the engines add to their searches when they search for "client portal"?`
+- `Create the AI visibility weekly dashboard.`
+
+## Install the MCP server
+
+The recommended way to install is with the [AI wizard](/docs/ai-engineering/ai-wizard):
+
+```bash
+npx @posthog/wizard mcp add
+```
+
+You can also [configure it manually](/docs/model-context-protocol#get-started-in-30-seconds).
+
+## Related
+
+- [AI visibility overview](/docs/web-analytics/ai-visibility)
+- [Query checks with SQL](/docs/web-analytics/ai-visibility/sql-and-traffic)
+- [Web analytics over MCP](/docs/web-analytics/surfaces/mcp)

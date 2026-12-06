@@ -1,0 +1,78 @@
+---
+title: Read the Overview and Rankings
+sidebar: Docs
+showTitle: true
+---
+
+<!-- DRAFT for launch. Written against PostHog/posthog master. -->
+
+The **Overview** tab says how visible you are and what changed.
+The **Rankings** tab compares you with your competitors and shows which sites the engines rely on.
+
+## Filters
+
+Both tabs, and the Keywords tab, share a filter bar:
+
+- **Date range** – The last 30 days by default, up to 91 days. Checks run once a day, so ranges are whole days in your project's timezone.
+- **Engine** – One engine, or every engine.
+- **Topic** – One topic, **No topic**, or every topic.
+- **Branded prompts** – **Non-branded** by default, or **Branded**, or every prompt. Answers to prompts that name your brand almost always mention you, so non-branded prompts are the better measure of visibility. See [Branded and non-branded prompts](/docs/web-analytics/ai-visibility/prompts#branded-and-non-branded-prompts).
+
+Every number on the tab, and the comparison period, uses the same filters.
+The end of the filter bar shows when the data was last **Updated**, which is when the latest run finished, and how often the engines **Run**. Hover the run frequency to see each engine's. It reads **Varies** when engines run at different frequencies.
+The filters are part of the page's URL, so you can share a filtered view.
+
+## Overview
+
+### Headline numbers
+
+| Tile | What it shows |
+| --- | --- |
+| **Prompts tracked** | Active prompts. Paused and archived prompts don't count. |
+| **Visibility** | Share of answers that name your brand or link to your site |
+| **Cited as a source** | Share of answers that link to a page on your site |
+| **Citation position** | Where your link sits among the sources of answers that cite you, on average. #1 is first. |
+| **Mention place** | Where your brand is named among your competitors, by first mention, on average over the answers that name you. #1 is named first. It shows a dash until you add competitors, and **Not named** when no answer names you. |
+
+Each tile compares the date range with the period of the same length before it. Hover a tile to see how many answers it counts. Click **Visibility**, **Cited as a source**, or **Citation position** to chart that metric over time. The chart starts on the first day with check data, and a day without checks shows as a gap in the line.
+See the [metrics reference](/docs/web-analytics/ai-visibility/metrics) for the exact definitions.
+
+### What moved
+
+**Prompts that moved most** and **Your pages that moved most** list the biggest changes against the period before, in percentage points.
+A prompt or page needs at least 3 answers in both periods to be compared.
+
+### By engine and by topic
+
+- **By engine** shows visibility, citation position, and the number of answers for each engine.
+- **Visibility by topic** shows visibility for each topic. Click a topic to filter the page to it.
+- **Visibility by engine and topic** is a grid of both, so you can see, for example, that ChatGPT rarely names you for one topic while Claude does.
+
+### Sites and searches
+
+- **Sites the engines cite most** ranks the sites by the share of answers that link to them. Your own site is marked. Click a site to see the answers that cite it. Choose the insight button to open the same numbers as an insight.
+- **What the engines searched for** lists the web searches the engines ran before answering, with how many prompts ran each one and how often those answers linked to your site. Expand a search to see its details. See [Keywords and engine searches](/docs/web-analytics/ai-visibility/keywords-and-searches#what-the-engines-searched-for).
+
+The no-search engines don't search, so this table is empty when the engine filter is set to one of them.
+
+## Rankings
+
+### Brands
+
+The brands table ranks you and your competitors by **Visibility**: the share of answers that name the brand or link to its site.
+Each row also shows the **Change** against the period before, and **Positive sentiment**: a bar that splits the answers naming the brand into positive, neutral, and negative, with the positive share beside it. Hover it to see all three shares and how many answers were scored. Positive sentiment is blank until those answers are scored.
+
+Rankings compare you with up to 10 competitors:
+
+1. The competitors you confirmed in Settings, if there are any.
+2. Otherwise, the competitors setup suggested.
+3. Otherwise, the sites the engines cite most, leaving out your own site and sites that aren't brands, such as review sites, Reddit, YouTube, Wikipedia, and GitHub.
+
+Choose **Edit competitors** to change them. See [Brands and competitors](/docs/web-analytics/ai-visibility/brands-and-competitors).
+
+### Sites and pages
+
+- **Sites the engines cite most** – The top 20 sites by share of answers that link to them, with how many different pages of each site were cited.
+- **Pages the engines cite most** – The top 20 pages. For a page on your own site, **Page report** opens its traffic in Web analytics, including visits from AI assistants.
+
+Click any site or page to see the answers that cite it, newest first.
