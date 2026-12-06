@@ -9,7 +9,7 @@ availability:
 sourceId: ChartMogul
 ---
 
-The ChartMogul connector syncs your subscription analytics data – customers, plans, plan groups, invoices, activities, and data sources – into PostHog.
+The ChartMogul connector syncs your subscription analytics data – such as customers, subscriptions, plans, invoices, activities, CRM records, and metrics – into PostHog. The [supported tables](#supported-tables) section lists all tables and their sync methods.
 
 ## Adding a data source
 
@@ -20,19 +20,6 @@ The ChartMogul connector syncs your subscription analytics data – customers, p
 5. Select the tables you want to sync, set the sync method and frequency, then click **Import**.
 
 Once the syncs are complete, you can start using ChartMogul data in PostHog.
-
-## Available tables
-
-| Table | Description | Sync method |
-| ----- | ----------- | ----------- |
-| `customers` | Customers in your ChartMogul account | Full refresh |
-| `plans` | Subscription plans | Full refresh |
-| `plan_groups` | Groups of subscription plans | Full refresh |
-| `invoices` | Customer invoices | Full refresh |
-| `activities` | Subscription activities, synced incrementally on `date` | Incremental |
-| `data_sources` | Data sources configured in ChartMogul | Full refresh |
-
-**Incremental** tables sync only new or updated records on each run. **Full refresh** tables reload all data on each sync.
 
 ## Configuration
 

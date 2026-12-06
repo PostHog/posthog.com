@@ -88,7 +88,7 @@ When it came to envisioning the sort of culture he wanted to build at PostHog, n
 
 **James' review:** “No Rules Rules clarified how we should totally trust each person here. It also helped us realize just how much a smaller, stronger, and better paid group of people can accomplish... It’s just so counter to the way that other companies operate, where they focus on the whole function.”
 
-> **Putting it into practice:** We validated a lot of Netflix’s rules when [hiring our first five employees](/blog/posthog-first-five) - and we’ve rolled them into [our overall culture](/about).
+> **Putting it into practice:** We validated a lot of Netflix’s rules when [hiring our first five employees](/founders/posthog-first-five) - and we’ve rolled them into [our overall culture](/about).
 
 
 ![getting real](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/tracks/getting-real.jpg)
