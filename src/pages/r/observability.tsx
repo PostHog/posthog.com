@@ -31,7 +31,11 @@ const CONNECTIONS = [
                 name: 'Session Replay',
                 description: 'Watch the replay of the user who hit it.',
             },
-            { handles: ['logs'], name: 'Logs', description: 'Read the logs from the same trace or span.' },
+            {
+                handles: ['logs'],
+                name: 'Logs',
+                description: 'Read the logs from the same trace or span.',
+            },
             {
                 handles: ['traces'],
                 name: 'Tracing',
@@ -134,12 +138,14 @@ const PRODUCT_TABS = [
         bullets: [
             'Browser, mobile, and server-side exception autocapture',
             'Stack traces mapped to your original source code',
-            'Custom issue grouping rules',
-            'Alerts in Slack, Discord, Teams, or via webhooks',
+            'AI issue summaries with what happened, the likely cause, and who is affected',
+            'Custom issue grouping rules, plus suppression rules that drop noisy exceptions before they count toward your bill',
+            'Spike alerts when an issue suddenly gets worse, in Slack, Discord, Teams, or via webhooks',
+            'Logs and Trace tabs on each exception, when your server SDK attaches trace context',
         ],
-        imageLight: `${CLOUDINARY}/SCR_20250728_ryub_aa8398de10.png`,
-        imageDark: `${CLOUDINARY}/SCR_20250728_rzmm_23fa3181c4.png`,
-        alt: 'Error Tracking issue with stack trace',
+        imageLight: `${CLOUDINARY}/q_auto,f_auto/error_tracking_issue_session_logs_blurred_37025e5188.png`,
+        imageDark: `${CLOUDINARY}/q_auto,f_auto/error_tracking_issue_session_logs_dark_blurred_9e10819fab.png`,
+        alt: 'An Error Tracking issue with its volume chart, an AI summary of what happened and the likely cause, and the Logs tab showing logs from around the exception',
     },
     {
         handle: 'session_replay',
