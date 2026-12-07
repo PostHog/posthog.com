@@ -497,7 +497,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
                     description: 'Track website metrics alongside product data',
                 },
                 {
-                    slug: 'data-warehouse',
+                    slug: 'warehouse',
                     description: 'Query external data sources and add to dashboards',
                 },
                 {
