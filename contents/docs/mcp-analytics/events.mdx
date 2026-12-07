@@ -68,6 +68,8 @@ The SDK sends `$mcp_input_required` for each `input_required` result, and `$mcp_
 
 `prompts/get` and `resources/read` can return an `input_required` result too, but the SDKs don't record those yet.
 
+This needs `@posthog/mcp` 1.13.0, `posthog` 8.11.0 for Python, `posthog-ruby` 3.45.0, `posthog-go` v2.15.0, or `posthog` 1.18.0 for Rust. In Go, the MCP SDK must support `input_required` results too: go-sdk 1.8 or later, or mcp-go v1 or later.
+
 | Property | Type | On | Description |
 | --- | --- | --- | --- |
 | `$mcp_input_requests` | object | `$mcp_input_required` | The result's `inputRequests`, under their keys. An `elicitation/create` request keeps its `params`, such as `mode`, `message`, and `requestedSchema`. Any other input request, such as `sampling/createMessage` or `roots/list`, keeps only its `method`. |
@@ -102,7 +104,7 @@ The retry sends `$mcp_tool_call`. It keeps the user's action, but not the note t
 }
 ```
 
-A result with only a `requestState` records `{}` and `[]`. [Privacy](/docs/mcp-analytics/privacy#multi-round-trip-requests-in-tool-calls) lists everything the SDK leaves out.
+A result with only a `requestState` records `{}` and `[]`. In Go with go-sdk, such a result is recorded only on go-sdk 1.9 or later, and only when its `Content` is `nil`. Otherwise it's a `$mcp_tool_call`. [Privacy](/docs/mcp-analytics/privacy#multi-round-trip-requests-in-tool-calls) lists everything the SDK leaves out.
 
 Clients on earlier protocol revisions can't receive an `input_required` result. Some MCP SDKs, such as the TypeScript SDK with its [legacy shim](https://ts.sdk.modelcontextprotocol.io/v2/servers/input-required.html), ask the client for the input within the same call. That call is one `$mcp_tool_call`. When the MCP SDK can't do that, the call is a failed `$mcp_tool_call` with `$mcp_error_type: "input_required"`.
 
