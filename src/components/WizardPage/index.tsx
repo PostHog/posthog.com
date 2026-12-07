@@ -103,7 +103,7 @@ const frameworkCategories = [
     {
         label: 'Backend',
         frameworks: [
-            { name: 'Laravel', logo: 'laravel', url: '/docs/libraries/laravel' },
+            { name: 'Laravel', logo: 'laravel', url: '/docs/libraries/laravel-php' },
             { name: 'Django', logo: 'django', url: '/docs/libraries/django' },
             { name: 'Flask', logo: 'flask', url: '/docs/libraries/flask' },
             { name: 'FastAPI', logo: 'python', url: '/docs/libraries/python' },

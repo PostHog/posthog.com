@@ -35,6 +35,8 @@ Tools available:
 Output: <the generation's output response>
 ```
 
+When the generation includes images, PDFs, audio, or video, an **LLM with explanation** judge also receives those files. See [Multimodal evals](/docs/ai-evals/multimodal).
+
 #### Tool call and result correlation
 
 When the generation includes tool calls (common in agentic workflows), PostHog renders them with correlation IDs so the judge can match each tool result to the call that produced it:

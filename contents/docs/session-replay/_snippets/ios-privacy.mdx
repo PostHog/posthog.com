@@ -13,7 +13,7 @@ imvProfilePhoto.accessibilityIdentifier = "ph-no-capture"
 
 ### Unmasking views
 
-To explicitly prevent a `UIView` and all its subviews from being masked, even when `maskAllTextInputs` or `maskAllImages` is enabled, set the [accessibilityIdentifier](https://developer.apple.com/documentation/uikit/uiaccessibilityidentification/1623132-accessibilityidentifier) or [accessibilityLabel](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitylabel) to `ph-no-mask`:
+To explicitly prevent a `UIView` and all its subviews from being masked, even when `maskAllTextInputs` or `maskAllImages` is enabled, including by [project settings](/docs/session-replay/privacy#mobile-masking-in-project-settings), set the [accessibilityIdentifier](https://developer.apple.com/documentation/uikit/uiaccessibilityidentification/1623132-accessibilityidentifier) or [accessibilityLabel](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilitylabel) to `ph-no-mask`:
 
 ```swift
 let lblPublicTitle = UILabel(frame: CGRect(x: 50, y: 50, width: 200, height: 40))
