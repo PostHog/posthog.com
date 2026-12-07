@@ -1,12 +1,12 @@
 import useSWR from 'swr'
 import { useSyncExternalStore } from 'components/UI/utils'
 import type { DiscordSession, DiscordSessionsFeed } from '../../../api/discord-sessions'
+import { SESSION_LENGTH_MS } from 'lib/discordCalendar'
 
 const FEED_URL = '/api/discord-sessions'
 const FETCH_TIMEOUT_MS = 8000
 const DAY_MS = 24 * 60 * 60 * 1000
 const DAYS_IN_WEEK = 7
-export const SESSION_LENGTH_MS = 60 * 60 * 1000
 const CLOCK_TICK_MS = 60 * 1000
 const FEED_REFRESH_MS = 5 * 60 * 1000
 

@@ -31,13 +31,22 @@ import usePostHog from '../../../hooks/usePostHog'
 import { PUBLISHED_POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
 import PlaygroundPreview from './PlaygroundPreview'
 import PromptLibrary from './PromptLibrary'
+import LearnDiscord from './LearnDiscord'
 import LearnWithFriends from './LearnWithFriends'
 import LearnForum from './LearnForum'
 import NextLiveSession from './NextLiveSession'
 import YourLearning from './YourLearning'
 import VideoLibrary from '../LearnTV/VideoLibrary'
 
-export type LearnHomeSection = 'pocket-guides' | 'videos' | 'prompts' | 'playground' | 'friends' | 'forum' | 'you'
+export type LearnHomeSection =
+    | 'pocket-guides'
+    | 'videos'
+    | 'prompts'
+    | 'playground'
+    | 'friends'
+    | 'forum'
+    | 'discord'
+    | 'you'
 
 const SECTIONS: Record<LearnHomeSection, { title: string; description: string }> = {
     'pocket-guides': {
@@ -67,13 +76,17 @@ const SECTIONS: Record<LearnHomeSection, { title: string; description: string }>
         title: 'Forum – Learn with friends – Learn – PostHog',
         description: 'Forum threads about the pocket guides, and the questions that still wait on a human answer.',
     },
+    discord: {
+        title: 'Discord – Learn – PostHog',
+        description: 'Live sessions with the PostHog team and other builders on Discord, and where to ask what.',
+    },
     you: {
         title: 'Your learning – Learn – PostHog',
         description: 'Your pocket guide progress and forum questions you can answer.',
     },
 }
 
-const SECTIONS_WITHOUT_HERO: LearnHomeSection[] = ['you', 'forum']
+const SECTIONS_WITHOUT_HERO: LearnHomeSection[] = ['you', 'forum', 'discord']
 
 const NAV_ITEMS = [
     { name: 'Learn' },
@@ -221,7 +234,7 @@ function PocketGuideCollection(): JSX.Element {
     )
 }
 
-/** The Learn home at `/learn`, `/learn/videos`, `/learn/prompts`, `/learn/playground`, `/learn/friends`, `/learn/forum`, and `/learn/you`: a sidebar, the hero (not on `/learn/you` or `/learn/forum`), then one section. */
+/** The Learn home at `/learn`, `/learn/videos`, `/learn/prompts`, `/learn/playground`, `/learn/friends`, `/learn/forum`, `/learn/discord`, and `/learn/you`: a sidebar, the hero (not on `/learn/forum`, `/learn/discord`, or `/learn/you`), then one section. */
 export default function LearnHome({ section }: { section: LearnHomeSection }): JSX.Element {
     const { title, description } = SECTIONS[section]
     return (
@@ -245,6 +258,7 @@ export default function LearnHome({ section }: { section: LearnHomeSection }): J
                     {section === 'playground' && <PlaygroundPreview />}
                     {section === 'friends' && <LearnWithFriends />}
                     {section === 'forum' && <LearnForum />}
+                    {section === 'discord' && <LearnDiscord />}
                     {section === 'you' && <YourLearning />}
                 </div>
             </ReaderView>
