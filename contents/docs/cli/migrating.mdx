@@ -16,6 +16,9 @@ tableOfContents: [
     { url: 'update-build-plugins', value: 'Update build plugins', depth: 0 },
     { url: 'check-the-result', value: 'Check the result', depth: 0 },
     { url: 'steps-for-a-person', value: 'Steps for a person', depth: 0 },
+    { url: 'projects-that-cant-move-to-hog-yet', value: "Projects that can't move to hog yet", depth: 0 },
+    { url: 'ios-apps-on-cocoapods-posthog-ios-3x', value: 'iOS apps on CocoaPods (posthog-ios 3.x)', depth: 1 },
+    { url: 'react-native-apps-on-posthogreact-native-plugin-2x', value: 'React Native apps on @posthog/react-native-plugin 2.x', depth: 1 },
     { url: 'reference', value: 'Reference', depth: 0 },
     { url: 'what-stays-the-same', value: 'What stays the same', depth: 1 },
     { url: 'environment-variables', value: 'Environment variables', depth: 1 },
@@ -275,6 +278,7 @@ The plugin config stays the same.
 | `com.posthog.android` (Android Gradle plugin)           | 1.9.0                       |
 | `upload-symbols.sh` (posthog-ios)                       | 4.2.4                       |
 | `posthog-react-native` (JavaScript source map scripts)  | 4.90.0                      |
+| `@posthog/react-native-plugin` (iOS dSYMs)              | 3.0.0                       |
 
 Older versions run posthog-cli and need `personalApiKey`, so keep the key until the plugin is on one of these versions.
 In GitHub Actions, GitLab.com and Depot CI, the plugin can then use the job's OIDC token too:
@@ -283,6 +287,7 @@ run `hog ci setup` as in [Log in from CI](#log-in-from-ci), then remove `persona
 The Android, iOS and React Native integrations run hog when it's installed, so install hog where the build runs, as in [Install hog](#install-hog).
 Without hog, they keep running posthog-cli and warn that it's deprecated.
 React Native's native symbol uploads run through the posthog-ios and Gradle plugin versions the app resolves, so they follow those rows.
+iOS apps on CocoaPods and React Native apps on `@posthog/react-native-plugin` 2.x keep running posthog-cli until they upgrade, as [Projects that can't move to hog yet](#projects-that-cant-move-to-hog-yet) explains.
 To keep posthog-cli while hog is installed, set `postHogExecutable = "posthog-cli"` in the Android Gradle plugin.
 With OIDC, remove `postHogApiKey` from the Android Gradle plugin config.
 
@@ -324,6 +329,67 @@ An agent can't do these. Ask for each one, and say why:
 - Approve `hog ci setup` in PostHog. It needs an organization admin.
 - Delete `POSTHOG_CLI_API_KEY` from the CI secrets once a run passes with hog.
 - Delete the personal API key in PostHog when nothing else uses it.
+
+## Projects that can't move to hog yet
+
+Some native SDK versions upload only with posthog-cli. posthog-cli is deprecated, so use these steps only until you can upgrade.
+
+### iOS apps on CocoaPods (posthog-ios 3.x)
+
+We recommend moving to Swift Package Manager and posthog-ios 4.2.4 or later, whose `upload-symbols.sh` uploads with hog. posthog-ios 4.x isn't published to CocoaPods. Then follow the [iOS dSYM upload guide](/docs/error-tracking/upload-source-maps/ios).
+
+posthog-ios 3.x, the last version on CocoaPods, uploads only with posthog-cli 0.7.7 or later. To keep uploading until you move:
+
+1. Install `posthog-cli`:
+
+<MultiLanguage>
+
+```bash file=Npm
+npm install -g @posthog/cli
+```
+
+```bash file=Curl
+curl -LsSf https://download.posthog.com/cli | sh
+```
+
+```bash file=Homebrew
+brew install posthog/tap/posthog-cli
+```
+
+</MultiLanguage>
+
+2. Call the `login` command. This opens your browser where you select your organization, project, and API scopes to grant:
+
+```bash
+posthog-cli login
+```
+
+In CI, set these environment variables instead:
+
+| Environment variable | Description |
+| --- | --- |
+| `POSTHOG_CLI_HOST` | The PostHog host to connect to [default: https://us.posthog.com] |
+| `POSTHOG_CLI_PROJECT_ID` | PostHog project ID |
+| `POSTHOG_CLI_API_KEY` | **Personal API key** with `error tracking write` and `organization read` scopes |
+
+3. Follow the [iOS dSYM upload guide](/docs/error-tracking/upload-source-maps/ios) from **Configure build settings**, but use the CocoaPods script path in the Run Script phase:
+
+```bash
+${PODS_ROOT}/PostHog/build-tools/upload-symbols.sh
+```
+
+The `POSTHOG_INCLUDE_SOURCE=1` and `POSTHOG_SKIP_ON_CONFLICT=1` prefixes work with this path too. Skipping conflicts needs posthog-ios 3.64.7 and posthog-cli 0.7.12 or later.
+
+### React Native apps on @posthog/react-native-plugin 2.x
+
+We recommend upgrading to `@posthog/react-native-plugin` 3.0 or later, which installs posthog-ios 4.2.x and uploads dSYMs with hog. The plugin's [migration guide](https://github.com/PostHog/posthog-js/blob/main/packages/react-native-plugin/MIGRATION.md) lists the upgrade steps.
+
+Plugin 2.x installs posthog-ios 3.x, which uploads dSYMs only with posthog-cli. JavaScript source maps and Android symbols still upload with hog. To keep uploading dSYMs until you upgrade:
+
+- Keep posthog-cli installed and logged in next to hog: `npm install -g @posthog/cli`, then `posthog-cli login`.
+- In CI/CD builds, posthog-cli reads only `POSTHOG_CLI_API_KEY`, `POSTHOG_CLI_PROJECT_ID`, and `POSTHOG_CLI_HOST`, so set them from the same secrets as the `HOG_*` names. The job's OIDC token only covers the uploads that run hog.
+- With a dotenv file, keep both sets of names in the file. posthog-cli reads only the `POSTHOG_CLI_DOTENV_FILE` build setting, which the Expo plugin sets for you, and needs `posthog-cli` 0.8.4 or later.
+- On bare React Native with CocoaPods, use the CocoaPods script path in the iOS **Run Script** phase: `"${PODS_ROOT}/PostHog/build-tools/upload-symbols.sh"`.
 
 ## Reference
 
