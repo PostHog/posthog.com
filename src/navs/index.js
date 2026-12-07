@@ -1345,6 +1345,10 @@ export const handbookSidebar = [
                         url: '/handbook/growth/revops/closed-won-deal-desk',
                     },
                     {
+                        name: 'Deal desk plugin',
+                        url: '/handbook/growth/revops/deal-desk-plugin',
+                    },
+                    {
                         name: 'Consolidating billing across organizations',
                         url: '/handbook/growth/revops/billing-consolidation',
                     },
