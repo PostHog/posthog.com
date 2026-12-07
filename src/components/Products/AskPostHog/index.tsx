@@ -32,14 +32,6 @@ interface AskPostHogProps {
 
 const featureName = (chat: AskPostHogChat) => chat.feature?.title ?? chat.topic
 
-function DocsLink({ chat }: { chat: AskPostHogChat }) {
-    return (
-        <Link to={chat.docsUrl} state={{ newWindow: true }} className="font-semibold text-red dark:text-yellow">
-            Read the docs →
-        </Link>
-    )
-}
-
 function StatusDot({ read }: { read: boolean }) {
     const status = read ? 'Completed' : 'Unread'
     return (
@@ -47,7 +39,7 @@ function StatusDot({ read }: { read: boolean }) {
             <Tooltip.Trigger
                 render={
                     <span
-                        className={`block size-2.5 shrink-0 rounded-full ${
+                        className={`block size-2 shrink-0 rounded-full ${
                             read ? 'border border-current opacity-60' : 'bg-red'
                         }`}
                     />
@@ -57,6 +49,14 @@ function StatusDot({ read }: { read: boolean }) {
             </Tooltip.Trigger>
             <Tooltip.Popup>{status}</Tooltip.Popup>
         </Tooltip.Root>
+    )
+}
+
+function DocsLink({ chat }: { chat: AskPostHogChat }) {
+    return (
+        <Link to={chat.docsUrl} state={{ newWindow: true }} className="font-semibold text-red dark:text-yellow">
+            Read the docs →
+        </Link>
     )
 }
 
@@ -148,12 +148,12 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                                                 {chat.icon}
                                             </span>
                                             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                                                <span className="text-sm font-semibold first-letter:uppercase">
-                                                    {featureName(chat)}
+                                                <span className="flex items-center gap-1.5 text-sm font-semibold">
+                                                    <StatusDot read={readIndexes.includes(index)} />
+                                                    <span className="first-letter:uppercase">{featureName(chat)}</span>
                                                 </span>
                                                 <span className="truncate text-xs text-secondary">{chat.prompt}</span>
                                             </span>
-                                            <StatusDot read={readIndexes.includes(index)} />
                                         </button>
                                     </li>
                                 ))}
