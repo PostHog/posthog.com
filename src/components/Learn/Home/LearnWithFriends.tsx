@@ -1,6 +1,7 @@
 import React from 'react'
 import { IconDiscord } from 'components/OSIcons'
 import OSButton from 'components/OSButton'
+import CrackedContributors from './Helpers'
 import LiveSessions from './LiveSessions'
 import OpenConversations from './OpenConversations'
 import ShippingAndLearning from './ShippingAndLearning'
@@ -39,6 +40,7 @@ export default function LearnWithFriends(): JSX.Element {
             <LiveSessions />
             <ShippingAndLearning />
             <OpenConversations />
+            <CrackedContributors />
         </section>
     )
 }

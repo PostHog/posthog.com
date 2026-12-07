@@ -367,9 +367,9 @@ export const replayVision = {
     // fallback the generic tab block needs if that registration ever goes away. min doubles
     // as the "first N credits free" copy, so it tracks the free allocation.
     slider: {
-        marks: [2500, 10000, 50000, 100000],
-        min: 2500,
+        marks: [1000, 10000, 50000, 100000],
+        min: 1000,
         max: 100000,
     },
-    volume: 2500,
+    volume: 1000,
 }

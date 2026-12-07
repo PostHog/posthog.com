@@ -62,7 +62,7 @@ Since then, we've realized we weren't just onto a cool side project, we were ont
 
 After we finished Y Combinator, [we raised a $3.025m seed round](/blog/raising-3m-for-os). This was from Y Combinator's Continuity Fund, 1984 Ventures.
 
-As we started raising, we started hiring. We brought on board [Marius, Eric and James G](/blog/posthog-first-five).
+As we started raising, we started hiring. We brought on board [Marius, Eric and James G](/founders/posthog-first-five).
 
 ### May 2020: First 1,000 users
 

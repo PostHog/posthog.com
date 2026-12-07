@@ -2,7 +2,7 @@
 title: Replay recording retention
 ---
 
-export const ImgReplayRetentionSettings = "https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/configure_retention_period_in_replay_settings_81e98b6e9f.png"
+export const ImgReplayRetentionSettings = "https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/replay_retention_settings_6m_55e02639ee.png"
 
 Depending on how your app or website is built, recordings can take a lot of disk space. To manage this, we have the following session recording retention policy options in place. For how storage fits into the price of a recording, see [our breakdown of what you actually get when you pay for a session recording](/docs/billing/what-you-pay-for-per-recording).
 
@@ -22,7 +22,15 @@ When you select a different retention period, a confirmation modal appears befor
 
 </CalloutBox>
 
-The longest available retention period depends on your PostHog plan:
+You can choose one of these retention periods:
+
+- 30 days
+- 90 days
+- 6 months (180 days)
+- 1 year (365 days)
+- 5 years (1825 days)
+
+The longest available retention period depends on your PostHog plan, and any shorter period is available too:
 
 | Plan | Data retention |
 |-----------|---------------|
@@ -31,6 +39,8 @@ The longest available retention period depends on your PostHog plan:
 | Boost | Up to 1 year
 | Scale | Up to 1 year
 | Enterprise | Up to 5 years
+
+A shorter period helps when a policy requires deleting recordings sooner, for example after 6 months for compliance.
 
 > **Note:** When a recording expires, the deletion is not immediate. Recordings may still appear for a short time after the retention period expires or when manually deleted via the UI. Once a recording has been deleted we are unable to restore it - this makes data retention a useful feature if you are subject to data protection regulations.
 

@@ -74,6 +74,8 @@ curl "https://us.posthog.com/api/messaging/emails/<message_id>/" \
 
 New statuses can appear, so handle values you don't know.
 
+A [scheduled email](/docs/workflows/transactional/scheduling) has the status `scheduled` until its time comes.
+
 A `failed` email's `reason` is one of:
 
 - `provider_error` or `provider_rejected`: the email provider refused it.

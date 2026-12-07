@@ -62,7 +62,7 @@ From version 4.0:
 
 ### Web views and custom-drawn views
 
-A `WebView` is masked whole while `maskAllTextInputs` or `maskAllImages` is on, and recorded in full when both are off. Views that PostHog doesn't recognize as text or images, such as custom-drawn views, aren't masked automatically. Mask them with `ph-no-capture` or `postHogMask()`.
+A `WebView` is masked whole while `maskAllTextInputs` or `maskAllImages` is on, whether set in your app or in [project settings](/docs/session-replay/privacy#mobile-masking-in-project-settings), and recorded in full when neither is on. Views that PostHog doesn't recognize as text or images, such as custom-drawn views, aren't masked automatically. Mask them with `ph-no-capture` or `postHogMask()`.
 
 ### Precedence and propagation
 
