@@ -4,11 +4,9 @@ sidebar: Handbook
 showTitle: true
 ---
 
-The deal desk plugin is a Claude plugin that Finance and RevOps use to review a deal when a customer asks for more than the [contract rules](/handbook/growth/sales/contract-rules) allow. It shows the margin on the deal, what happens to that margin at other discounts and event sizes, and which existing accounts cost the most to serve.
+The deal desk plugin is a Claude plugin that Finance and RevOps use to review deals. It shows the margin on the deal, what happens to that margin at other discounts and event sizes, and which existing accounts cost the most to serve.
 
-It shows costs and margins, so it is for Finance and RevOps only. Reps quote from the contract rules page and don't need the plugin. If a deal needs an exception, the rep asks Finance, and Finance runs the plugin.
-
-Matt (Finance) owns the plugin and publishes every new version. RevOps maintains it with him.
+Quoting from the contract rules page doesn't require using the plugin. If a deal needs an exception, the rep asks Finance, and Finance runs the plugin.
 
 ## Getting it
 
@@ -34,7 +32,6 @@ You can also ask it to review a list of existing accounts. It ranks them by marg
 
 - Costs are averages across all customers, so a very large or unusual account can cost more or less than the plugin shows.
 - Logs has no cost yet, so any margin that includes logs revenue is too high.
-- Top-ups, credit rollover and credit expiry aren't modelled.
 
 The plugin's README and its output list the rest.
 
@@ -51,13 +48,10 @@ Where a change goes depends on what changed.
 
 ## Publishing a new version
 
-There is one deal desk plugin, and only Matt publishes it. In November and December 2026 two people each uploaded their own copy and built versions in parallel. Both copies were turned on at once, nobody could tell which one a chat had used, and the changes had to be merged by hand. These steps stop that happening again.
+There is one deal desk plugin, and only Matt publishes it. Follow these steps to prevent creating different versions.
 
 1. **Start from the published version.** Download the current version from the <PrivateLink url="https://claude.ai/customize/plugins/id/plugin_01CHiDNyPFpVQ57HBV3mRfNV">plugin page</PrivateLink> and check that `version` in `.claude-plugin/plugin.json` matches the page. Don't build on a copy from your Downloads folder or an older chat.
-2. **Say you're working on it.** Post in the deal desk thread with Matt before you start, so two changes don't run in parallel. If someone else is already changing it, wait for their version to be published and start from that one.
+2. **Say you're working on it.** Post in #team-revops before you start so two changes don't run in parallel. If someone else is already changing it, wait for their version to be published and start from that one.
 3. **Make the change and run the tests:** `python3 skills/posthog-deal-desk/tests/test_deal_check.py`. Add a test for anything new.
 4. **Bump the version** in `.claude-plugin/plugin.json` and add a line to the version history in `README.md` that says what changed and why.
 5. **Send the zip to Matt.** Matt uploads it as a new version of the same plugin and posts the new version number in the thread.
-6. **Don't upload your own copy,** even to test. A second plugin with the same name loads next to the real one, and you can't tell which one ran. To try a change before it's published, ask Matt to publish it, or test the script locally with the command in step 3.
-
-If you find an old copy in your own claude.ai account, check that everything in it is in the published version, then delete it.
