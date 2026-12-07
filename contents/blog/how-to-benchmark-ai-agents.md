@@ -195,7 +195,7 @@ Most of us don't have unlimited time and patience to do sequential runs. The goo
 - Private writable state (scratchpads, memory, vector stores, and DBs)
 - Separate evaluation so scoring happens independently
 
-DB state isn't the only leak. If your agent has tools to query ClickHouse, PostHog, [logs](/logs), and so on, an earlier benchmark run leaves traces in those sources. A subsequent run can find those error spikes or query histories and use them as clues. True isolation means isolating telemetry and log scopes too.
+DB state isn't the only leak. If your agent has tools to query your warehouse, PostHog, [logs](/logs), and so on, an earlier benchmark run leaves traces in those sources. A subsequent run can find those error spikes or query histories and use them as clues. True isolation means isolating telemetry and log scopes too.
 
 ![Isolate each trial's memory, outputs, and telemetry so agents cannot read other benchmark runs.](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/06_isolate_everything_v4_a4b4878c87.png)
 
@@ -255,7 +255,7 @@ For us, since most of our benchmarking needs at PostHog were for internal tasks,
 
 The solution that actually worked for us was to spin up an isolated PostHog sandbox seeded with a restored, real-world data slice.
 
-On the surface, the idea was simple: query a couple of DB tables (Postgres, ClickHouse), store them as Parquet files in S3, and then restore them in the VM with a local PostHog instance to make it look like the real deal. The bonus: data never leaves PostHog infra.
+On the surface, the idea was simple: query a couple of DB tables (Postgres, our warehouse), store them as Parquet files in S3, and then restore them in the VM with a local PostHog instance to make it look like the real deal. The bonus: data never leaves PostHog infra.
 
 ![Restore a real data slice into an isolated PostHog environment, shifting timestamps together so each benchmark can query the prepared data.](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/10_restored_data_slice_v8_ba0f337e6e.png)
 

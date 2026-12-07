@@ -5,8 +5,8 @@ import EventBoard from './Ingest/EventBoard'
 import QueryScene from './Query/QueryScene'
 import ActScene from './Act/ActScene'
 import SelfDriveScene from './SelfDrive/SelfDriveScene'
-import MergedFeed from './SelfDrive/MergedFeed'
 import Link from 'components/Link'
+import Highlights, { useStaticScaleData } from 'components/Scale/Highlights'
 import { SOURCES_URL, useSourceCountLabel } from './sourceCount'
 
 const StepLink = ({ to, children }: { to: string; children: React.ReactNode }): JSX.Element => (
@@ -58,17 +58,22 @@ const STEPS = [
     },
 ]
 
-export const StepsSection = (): JSX.Element => (
-    <section>
-        <h2 className="mb-3">
-            How PostHog helps you{' '}
-            <Emphasis className="bg-red/10 dark:bg-yellow/20 text-red dark:text-yellow">build better products</Emphasis>{' '}
-        </h2>
-        {STEPS.map(({ title, description, Scene }, index) => (
-            <StepFrame key={title} number={index + 1} title={title} description={description}>
-                <Scene />
-            </StepFrame>
-        ))}
-        <MergedFeed />
-    </section>
-)
+export const StepsSection = (): JSX.Element => {
+    const scaleData = useStaticScaleData()
+    return (
+        <section>
+            <h2 className="mb-3">
+                How PostHog helps you{' '}
+                <Emphasis className="bg-red/10 dark:bg-yellow/20 text-red dark:text-yellow">
+                    build better products
+                </Emphasis>{' '}
+            </h2>
+            {STEPS.map(({ title, description, Scene }, index) => (
+                <StepFrame key={title} number={index + 1} title={title} description={description}>
+                    <Scene />
+                </StepFrame>
+            ))}
+            {scaleData && <Highlights data={scaleData} headingLevel="h2" className="mt-24" />}
+        </section>
+    )
+}

@@ -99,9 +99,9 @@ Unless otherwise indicated, you can self-serve access requests to the following 
 ### Useful Slack channels
 
 - <PrivateLink url='https://posthog.slack.com/archives/C08M011SBCM'>#team-customer-success</PrivateLink> - the Customer Success team.
-- <PrivateLink url='https://posthog.slack.com/archives/C09677WV1GW'>#team-new-business-sales</PrivateLink> - the New Business sales team.
+- <PrivateLink url='https://posthog.slack.com/archives/C09677WV1GW'>#team-new-business-sales</PrivateLink> - the <SmallTeam slug="sales-cs">New Business sales team</SmallTeam>.
 - <PrivateLink url='https://posthog.slack.com/archives/C093XHYMGBE'>#team-product-led-sales</PrivateLink> - the Product-led sales team.
-- <PrivateLink url='https://posthog.slack.com/archives/C098D86DZDZ'>#team-onboarding</PrivateLink> - the Onboarding team.
+- <PrivateLink url='https://posthog.slack.com/archives/C098D86DZDZ'>#team-onboarding</PrivateLink> - the <SmallTeam slug="scaled-customer-success">Onboarding team</SmallTeam>.
 - <PrivateLink url='https://posthog.slack.com/archives/C090RCG671C'>#group-cs-sales-support</PrivateLink> - cross-team discussion for everyone who owns customers.
 - <PrivateLink url='https://posthog.slack.com/archives/C01MGUHFH6G'>#sales</PrivateLink> - for general sales topics.
 - <PrivateLink url='https://posthog.slack.com/archives/C03V7SP3Z3K'>#incidents</PrivateLink> - for notifications of incidents which may impact customers.  Make sure you set this to alert you for every message so that you know when something is up.

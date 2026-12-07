@@ -52,7 +52,7 @@ All the tools in this list offer one or more of these methods. We've also chosen
 | Matomo | GA replacement | ✔ | ✔ | ✔ | Self-host only |
 | Vercel | Vercel users | ✖ | ✖ | ✔ | 50k events |
 | Countly | Mobile apps | ✔ | ✔ | ✖ | Self-host only |
-| TelemetryDeck | iOS/Android apps | ✔ | ✖ | ✔ | 100k signals |
+| TelemetryDeck | iOS/Android apps | ✔ | ✖ | ✔ | 50k signals |
 | GoAccess | Sysadmins | ✔ | ✔ | ✔ | Unlimited |
 
 ### 1. PostHog
@@ -259,7 +259,7 @@ Countly offers a robust suite of features and an extensive range of integrations
 
 #### Who is Countly for?
 
-Countly's range of features make it particularly attractive to mobile app developers, especially those working on multi-platform apps across iOS, Mac, Windows, and Android. Its open source Community Edition is available on a AGPL v3 license, though this version removes the majority of its user behavior features, such as retention, revenue tracking, user tracking, cohorts, funnels, and user flow.   
+Countly's range of features make it particularly attractive to mobile app developers, especially those working on multi-platform apps across iOS, Mac, Windows, and Android. Its free, open source, self-hosted edition, Countly Lite, is available on an AGPL v3 license and includes funnels, retention, and cohorts, though advanced features like drill and journeys need a paid plan.   
 
 #### Features & benefits
 
@@ -313,7 +313,7 @@ TelemetryDeck makes GDPR compliance very easy. It doesn't collect enough persona
 
 #### How much does TelemetryDeck cost?
 
-TelemetryDeck's free plan gives you up to 100,000 signals per month – signals are TelemetryDeck's name for events. It offers 20% discount for annual plans, and has transparency pricing up to 500M signals for month; additional signals would require a custom quote.
+TelemetryDeck's free plan gives new accounts up to 50,000 signals per month – signals are TelemetryDeck's name for events. Accounts created before July 1, 2026 keep the earlier 100,000 signal allowance. It offers 20% discount for annual plans, and has transparency pricing up to 500M signals for month; additional signals would require a custom quote.
 
 ### 9. GoAccess
 

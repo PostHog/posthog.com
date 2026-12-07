@@ -20,7 +20,7 @@ const plans = {
             },
             benefits: [
                 '<span class="p-plan-benefit-lg">Everything in Open Source, plus:</span>',
-                'ClickHouse database for Petabyte scale',
+                'Warehouse built for petabyte scale',
                 'Integrations with services like Zapier',
                 'Permissioning and multiple projects',
                 'Dedicated support',
@@ -90,10 +90,28 @@ const faqs = [
             <p>
                 Collecting the event, processing it, storing it, and every query you run on it in PostHog. It also pays
                 for the engineers who keep that pipeline running, so your data arrives complete and correct.{' '}
-                <Link to="/docs/billing/what-you-pay-for-per-event">
-                    Our docs
-                </Link>{' '}
-                explains each step.
+                <Link to="/docs/billing/what-you-pay-for-per-event">Our docs</Link> explains each step.
+            </p>
+        ),
+    },
+    {
+        q: 'What does the price of a session recording include?',
+        a: (
+            <p>
+                Recording the session without slowing your product down, masking private data on the device, storing the
+                recording, and playback for everyone on your team.{' '}
+                <Link to="/docs/billing/what-you-pay-for-per-recording">Our docs</Link> explain each step.
+            </p>
+        ),
+    },
+    {
+        q: 'What does the price of a feature flag include?',
+        a: (
+            <p>
+                Answering on every page load, giving each user the same answer every time, targeting on your user data,
+                and keeping your product working when something fails. You pay per flag request, not per flag, and
+                experiments bill as flag requests too.{' '}
+                <Link to="/docs/billing/what-you-pay-for-per-feature-flag">Our docs</Link> explain each step.
             </p>
         ),
     },
@@ -304,8 +322,8 @@ const faqs = [
                     <Link to="/compare/posthog-vs-mixpanel">Mixpanel</Link>,{' '}
                     <Link to="/compare/posthog-vs-heap">Heap</Link>,{' '}
                     <Link to="/compare/posthog-vs-fullstory">FullStory</Link>,{' '}
-                    <Link to="/compare/posthog-vs-hotjar">Hotjar</Link>, <Link to="/compare/posthog-vs-ga4">GA4</Link>, and
-                    a lot more in our <Link to="/compare">comparison blogs</Link>.
+                    <Link to="/compare/posthog-vs-hotjar">Hotjar</Link>, <Link to="/compare/posthog-vs-ga4">GA4</Link>,
+                    and a lot more in our <Link to="/compare">comparison blogs</Link>.
                 </p>
             </>
         ),

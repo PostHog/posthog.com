@@ -208,7 +208,7 @@ Each node of the router then has its own conditions to route through to get to t
 
 Ideally all the structure you’ve built up to this point prevents failure, but you still need to [give the AI guardrails](/blog/envoy-wizard-llm-agent) because it _will_ inevitably smash into them.
 
-First, you need to know when something goes wrong, so [implement monitoring](/docs/ai-observability/start-here) from the beginning. <TeamMember name="Georgiy Tarasov" photo /> from our <SmallTeam slug="posthog-ai" /> relayed how important this is:
+First, you need to know when something goes wrong, so [implement monitoring](/docs/ai-observability/start-here) from the beginning. <TeamMember name="Georgiy Tarasov" photo /> from our <SmallTeam slug="self-driving">PostHog AI Team</SmallTeam> relayed how important this is:
 
 > Monitoring production traces is essential. We even built a [monitoring tool](/ai-observability) for [dogfooding](/product-engineers/dogfooding), and I wish we had that tool from the beginning. It becomes harder to monitor traces at scale (we’re here), so online evaluations will be helpful (our next priority).
 >
@@ -256,7 +256,7 @@ There are a few ways you can encourage this:
 
 -   **Have a consistent UX pattern across your app.** For us, that’s [Max](/max). This prevents death by a thousand AI widgets.
 
--   **Get your AI experts to embed in teams temporarily** to help those teams build AI functionality (our <SmallTeam slug="posthog-ai" /> does this). This helps AI-powered features get built faster while distributing AI knowledge throughout the organization.
+-   **Get your AI experts to embed in teams temporarily** to help those teams build AI functionality (our <SmallTeam slug="self-driving">PostHog AI Team</SmallTeam> does this). This helps AI-powered features get built faster while distributing AI knowledge throughout the organization.
 
 ### 8. Focus on speed
 

@@ -317,14 +317,6 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
                     body: JSON.stringify({ accessToken }),
                     signal: controller.signal,
                 })
-                // Fallback for a Strapi without the POST route yet; remove once
-                // squeak-strapi has shipped.
-                if (res.status === 404 || res.status === 405) {
-                    res = await fetch(
-                        `${SQUEAK_HOST}/api/auth/posthog/resolve?access_token=${encodeURIComponent(accessToken)}`,
-                        { signal: controller.signal }
-                    )
-                }
             } finally {
                 clearTimeout(timeout)
             }
