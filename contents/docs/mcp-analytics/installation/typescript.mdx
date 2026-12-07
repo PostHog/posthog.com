@@ -401,6 +401,8 @@ if (preparedResult.inputRequests) {
     durationMs: Date.now() - start,
     sessionId: preparedResult.sessionId,
     conversationId: preparedResult.conversationId,
+    distinctId: user.id,
+    groups: { organization: user.orgId },
   })
 } else {
   posthog.captureToolCall({ toolName: name, inputResponses /* ...the fields above */ })

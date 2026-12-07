@@ -224,7 +224,8 @@ input_responses = params[:inputResponses]
 requests = PostHog::MCP.input_requests(result)
 if requests
   posthog.capture_input_required(name, parameters: prepared.args, input_requests: requests,
-                                       input_responses: input_responses, duration_ms: duration_ms,
+                                       input_responses: input_responses,
+                                       duration_ms: (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started) * 1000,
                                        distinct_id: user_id)
 else
   posthog.capture_tool_call(name, input_responses: input_responses, distinct_id: user_id) # and the fields above
