@@ -1905,6 +1905,14 @@
             "destination": "/self-driving"
         },
         {
+            "source": "/teams/warehouse-sources",
+            "destination": "/teams/warehouse-pipelines"
+        },
+        {
+            "source": "/teams/warehouse-sources/:path*",
+            "destination": "/teams/warehouse-pipelines/:path*"
+        },
+        {
             "source": "/teams/product-analytics",
             "destination": "/teams/analytics"
         },
