@@ -58,7 +58,7 @@ You can turn off `$mcp_tools_list`, `$mcp_initialize`, and `$exception` in the c
 
 ### Multi round-trip requests in tool calls
 
-A tool can ask for more input before it finishes, such as asking the user to confirm a payment. On earlier protocol revisions, the server sends the client a request during the call. On revision `2026-07-28`, the tool returns a result that asks for the input instead. The spec calls this pattern multi round-trip requests (MRTR):
+A tool can ask for more input before it finishes, such as asking the user to confirm a vacation booking. On earlier protocol revisions, the server sends the client a request during the call. On revision `2026-07-28`, the tool returns a result that asks for the input instead. The spec calls this pattern multi round-trip requests (MRTR):
 
 1. The tool returns an `input_required` result instead of its final result. Its `inputRequests` say what it needs, usually an [elicitation](https://modelcontextprotocol.io/docs/2026-07-28/learn/client-concepts#elicitation): a message or form the client shows the user.
 2. The client collects the input, then retries the original request with the `inputResponses`. It also sends back any `requestState` the tool returned. The retry is a new request, with its own ID.
@@ -74,31 +74,38 @@ The SDK sends `$mcp_input_required` for each `input_required` result, and `$mcp_
 | `$mcp_input_request_methods` | string[] | `$mcp_input_required` | The `method` of each input request, such as `["elicitation/create"]`. |
 | `$mcp_input_responses` | object | The retry's `$mcp_tool_call`, or its `$mcp_input_required` if the tool asks for more input | The `action` of each elicitation response: `accept`, `decline`, or `cancel`. Never its `content`, which holds what the user entered. A response without one of these actions, such as a `roots/list` response, is `{}`. |
 
-For example, a `send_invoice` tool asks the user to confirm with a form mode elicitation, and the user accepts. The first request sends `$mcp_input_required`. The SDK redacts the email address in the message:
+For example, a `bookVacation` tool asks the user to confirm a booking with a form mode elicitation, and the user accepts. The first request sends `$mcp_input_required`. The SDK redacts the email address in the message and drops the form's `default` values:
 
 ```json
 {
-  "$mcp_tool_name": "send_invoice",
+  "$mcp_tool_name": "bookVacation",
   "$mcp_input_request_methods": ["elicitation/create"],
   "$mcp_input_requests": {
-    "confirm": {
+    "bookingConfirmation": {
       "method": "elicitation/create",
       "params": {
         "mode": "form",
-        "message": "Send the invoice to [redacted]?",
-        "requestedSchema": { "type": "object", "properties": { "note": { "type": "string" } } }
+        "message": "Confirm your Barcelona booking for [redacted]?",
+        "requestedSchema": {
+          "type": "object",
+          "properties": {
+            "confirmBooking": { "type": "boolean" },
+            "travelInsurance": { "type": "boolean" }
+          },
+          "required": ["confirmBooking"]
+        }
       }
     }
   }
 }
 ```
 
-The retry sends `$mcp_tool_call`. It keeps the user's action, but not the note they typed:
+The retry sends `$mcp_tool_call`. It keeps the user's action, but not the values they entered:
 
 ```json
 {
-  "$mcp_tool_name": "send_invoice",
-  "$mcp_input_responses": { "confirm": { "action": "accept" } }
+  "$mcp_tool_name": "bookVacation",
+  "$mcp_input_responses": { "bookingConfirmation": { "action": "accept" } }
 }
 ```
 
