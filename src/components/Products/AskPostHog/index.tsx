@@ -1,7 +1,8 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Logo } from '@posthog/brand/logo'
 import { IconChat, IconChevronDown, IconSend } from '@posthog/icons'
 import Link from 'components/Link'
+import { ScrollArea } from 'components/UI/ScrollArea'
 import { Tooltip } from 'components/UI/Tooltip'
 import { colorEmphasis } from 'components/UI/colors'
 import type { ColorName } from 'components/UI/colors'
@@ -11,8 +12,8 @@ export interface AskPostHogChat {
     /** Name shown when there's no `feature`, e.g. `correlation`. */
     topic: string
     icon: React.ReactNode
-    /** Entry from the product's `features` data, e.g. `features.funnels`. Fills the tool call details. */
-    feature?: { title: string; headline?: string; features?: { title: string }[] }
+    /** Entry from the product's `features` data, e.g. `features.funnels`. Fills the sidebar headline and follow-ups. */
+    feature?: { title: string; headline?: string; features?: { title: string; description?: React.ReactNode }[] }
     color: ColorName
     prompt: string
     /** PostHog AI tool shown in the tool call, e.g. `query-funnel`. */
@@ -31,6 +32,14 @@ interface AskPostHogProps {
 }
 
 const featureName = (chat: AskPostHogChat) => chat.feature?.title ?? chat.topic
+
+const USER_BUBBLE = 'm-0 ml-auto max-w-[85%] rounded-md bg-[rgb(var(--text-primary)/0.08)] px-3 py-2 text-sm'
+
+const followUpPrompt = (title: string) => `What about ${title.charAt(0).toLowerCase()}${title.slice(1)}?`
+
+/** Ends text descriptions with a period. Descriptions can also be JSX, which is left as is. */
+const asSentence = (description: React.ReactNode) =>
+    typeof description === 'string' ? description.replace(/\.?$/, '.') : description
 
 function StatusDot({ read }: { read: boolean }) {
     const status = read ? 'Completed' : 'Unread'
@@ -60,38 +69,76 @@ function DocsLink({ chat }: { chat: AskPostHogChat }) {
     )
 }
 
+function AssistantName() {
+    return (
+        <div className="flex items-center gap-2 text-sm font-semibold">
+            <span className="inline-flex size-6 items-center justify-center rounded-full border border-primary bg-white [&_svg]:!h-auto [&_svg]:!w-4">
+                <Logo layout="logomark" />
+            </span>
+            PostHog AI
+        </div>
+    )
+}
+
 function ToolCall({ chat }: { chat: AskPostHogChat }) {
-    const [open, setOpen] = useState(false)
-    const chip = `flex items-center gap-1.5 rounded px-2 py-1 text-xs font-semibold ${colorEmphasis[chat.color]}`
-    const label = (
-        <>
+    return (
+        <span
+            className={`flex w-fit items-center gap-1.5 rounded px-2 py-1 text-xs font-semibold ${
+                colorEmphasis[chat.color]
+            }`}
+        >
             <span className="[&_svg]:size-3.5">{chat.icon}</span>
             <span className="first-letter:uppercase">{featureName(chat)}</span>
             <span className="font-normal opacity-70">· {chat.tool}</span>
-        </>
+        </span>
     )
-    if (!chat.feature) return <span className={`w-fit ${chip}`}>{label}</span>
+}
+
+/** Messages in a chat: the example answer, then any follow-ups, then chips for the sub-features not yet asked. */
+function Thread({ chat, asked, onAsk }: { chat: AskPostHogChat; asked: string[]; onAsk?: (title: string) => void }) {
+    const subFeatures = chat.feature?.features ?? []
+    const remaining = subFeatures.filter(({ title }) => !asked.includes(title))
     return (
-        <div className="w-full">
-            <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={chip}>
-                {label}
-                <IconChevronDown className={`size-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
-            </button>
-            {open && (
-                <div className="mt-2 flex flex-col items-start gap-2 border-l-2 border-primary py-1 pl-3 text-xs">
-                    {chat.feature?.headline && <span className="text-secondary">{chat.feature.headline}</span>}
-                    {chat.feature?.features && (
-                        <span className="flex flex-wrap gap-1">
-                            {chat.feature.features.map(({ title }) => (
-                                <span
-                                    key={title}
-                                    className="inline-flex items-center rounded bg-[rgb(var(--text-primary)/0.06)] px-1.5 py-0.5 text-secondary"
-                                >
-                                    {title}
-                                </span>
-                            ))}
-                        </span>
-                    )}
+        <div className="flex flex-col gap-4 p-4 @2xl:px-6 @2xl:pt-6">
+            <p className={USER_BUBBLE}>{chat.prompt}</p>
+            <AssistantName />
+            <div className="flex flex-col items-start gap-3 pl-8 text-sm">
+                <ToolCall chat={chat} />
+                <p className="m-0">{chat.answer}</p>
+                <div className="w-full overflow-hidden rounded-md border border-primary bg-primary">
+                    <div className="p-4">{chat.visual}</div>
+                </div>
+                <p className="m-0 text-secondary">{chat.explanation}</p>
+                {subFeatures.length === 0 && <DocsLink chat={chat} />}
+            </div>
+            {asked.map((title, index) => (
+                <React.Fragment key={title}>
+                    <p className={USER_BUBBLE}>{followUpPrompt(title)}</p>
+                    <AssistantName />
+                    <div className="flex flex-col items-start gap-3 pl-8 text-sm">
+                        <p className="m-0">
+                            {asSentence(subFeatures.find((subFeature) => subFeature.title === title)?.description)}
+                        </p>
+                        {remaining.length === 0 && index === asked.length - 1 && (
+                            <p className="m-0 mt-1 w-full border-t border-primary pt-4 text-secondary">
+                                Want to learn more? <DocsLink chat={chat} />
+                            </p>
+                        )}
+                    </div>
+                </React.Fragment>
+            ))}
+            {remaining.length > 0 && (
+                <div className="ml-8 flex flex-wrap gap-1.5 border-t border-primary pt-4">
+                    {remaining.map(({ title }) => (
+                        <button
+                            key={title}
+                            type="button"
+                            onClick={() => onAsk?.(title)}
+                            className="rounded-full border border-primary bg-primary px-2.5 py-1 text-xs hover:bg-[rgb(var(--text-primary)/0.04)]"
+                        >
+                            {followUpPrompt(title)}
+                        </button>
+                    ))}
                 </div>
             )}
         </div>
@@ -101,11 +148,22 @@ function ToolCall({ chat }: { chat: AskPostHogChat }) {
 export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Element | null {
     const [activeIndex, setActiveIndex] = useState(0)
     const [readIndexes, setReadIndexes] = useState<number[]>([0])
+    /** Sub-feature titles picked from the follow-up chips, in order. */
+    const [asked, setAsked] = useState<string[]>([])
+    const threadRef = useRef<HTMLDivElement>(null)
     const active = chats[activeIndex]
+
+    useEffect(() => {
+        const thread = threadRef.current
+        if (!thread) return
+        thread.scrollTo({ top: asked.length ? thread.scrollHeight : 0, behavior: asked.length ? 'smooth' : 'auto' })
+    }, [activeIndex, asked.length])
+
     if (!active) return null
 
     const selectChat = (index: number) => {
         setActiveIndex(index)
+        setAsked([])
         setReadIndexes((read) => (read.includes(index) ? read : [...read, index]))
     }
 
@@ -152,7 +210,9 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                                                     <StatusDot read={readIndexes.includes(index)} />
                                                     <span className="first-letter:uppercase">{featureName(chat)}</span>
                                                 </span>
-                                                <span className="truncate text-xs text-secondary">{chat.prompt}</span>
+                                                <span className="truncate text-xs text-secondary">
+                                                    {chat.feature?.headline ?? chat.prompt}
+                                                </span>
                                             </span>
                                         </button>
                                     </li>
@@ -161,31 +221,34 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                         </div>
                     </div>
 
-                    <div aria-live="polite" className="flex min-w-0 flex-col gap-4 p-4 @2xl:p-6">
-                        <p className="m-0 ml-auto max-w-[85%] rounded-md bg-[rgb(var(--text-primary)/0.08)] px-3 py-2 text-sm">
-                            {active.prompt}
-                        </p>
-                        <div className="flex items-center gap-2 text-sm font-semibold">
-                            <span className="inline-flex size-6 items-center justify-center rounded-full border border-primary bg-white [&_svg]:!h-auto [&_svg]:!w-4">
-                                <Logo layout="logomark" />
-                            </span>
-                            PostHog AI
-                        </div>
-                        <div className="flex flex-col items-start gap-3 pl-8 text-sm">
-                            <ToolCall key={active.prompt} chat={active} />
-                            <p className="m-0">{active.answer}</p>
-                            <div className="w-full overflow-hidden rounded-md border border-primary bg-primary">
-                                <div className="p-4">{active.visual}</div>
+                    <div className="flex min-w-0 flex-col">
+                        <div className="relative flex-1">
+                            <div aria-hidden className="invisible">
+                                <Thread chat={chats[0]} asked={[]} />
                             </div>
-                            <p className="m-0 text-secondary">{active.explanation}</p>
-                            <DocsLink chat={active} />
+                            <ScrollArea.Root className="!absolute inset-0">
+                                <ScrollArea.Viewport ref={threadRef} edgeFades>
+                                    <ScrollArea.Content aria-live="polite">
+                                        <Thread
+                                            chat={active}
+                                            asked={asked}
+                                            onAsk={(title) => setAsked([...asked, title])}
+                                        />
+                                    </ScrollArea.Content>
+                                </ScrollArea.Viewport>
+                                <ScrollArea.Scrollbar orientation="vertical">
+                                    <ScrollArea.Thumb />
+                                </ScrollArea.Scrollbar>
+                            </ScrollArea.Root>
                         </div>
-                        <div
-                            aria-hidden
-                            className="mt-2 flex items-center justify-between rounded-md border border-primary bg-primary px-3 py-2.5 text-sm text-muted"
-                        >
-                            Ask a follow-up…
-                            <IconSend className="size-5" />
+                        <div className="shrink-0 px-4 pb-4 pt-2 @2xl:px-6 @2xl:pb-6">
+                            <div
+                                aria-hidden
+                                className="flex items-center justify-between rounded-md border border-primary bg-primary px-3 py-2.5 text-sm text-muted"
+                            >
+                                Ask a follow-up…
+                                <IconSend className="size-5" />
+                            </div>
                         </div>
                     </div>
                 </div>
