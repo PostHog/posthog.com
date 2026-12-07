@@ -53,13 +53,13 @@ PostHog works out from the criteria you choose whether a cohort can be real-time
 
 A cohort qualifies when every one of its criteria is one of these:
 
-| Criteria | Example |
-| --- | --- |
-| Any person property criteria | `email` does not end with "@gmail.com" |
-| Completed an event | Completed `signed up` in the last 30 days |
-| Did not complete an event | Did not complete `signed up` in the last 30 days |
-| Completed an event multiple times | Completed `watched video` at least 5 times in the last 2 weeks |
-| Another cohort, if that cohort also qualifies | In cohort "Power users" |
+| Criteria                                      | Example                                                        |
+| --------------------------------------------- | -------------------------------------------------------------- |
+| Any person property criteria                  | `email` does not end with "@gmail.com"                         |
+| Completed an event                            | Completed `signed up` in the last 30 days                      |
+| Did not complete an event                     | Did not complete `signed up` in the last 30 days               |
+| Completed an event multiple times             | Completed `watched video` at least 5 times in the last 2 weeks |
+| Another cohort, if that cohort also qualifies | In cohort "Power users"                                        |
 
 You can narrow the event criteria by event property, such as completed `purchase` where `plan` equals "pro".
 
@@ -95,14 +95,14 @@ Turning real-time on for a cohort also turns it on for the real-time cohorts it 
 
 The **Flag targeting** row on the cohort page, and the tag next to the cohort in the cohort list and the feature flag cohort picker, say whether a flag can target the cohort now:
 
-| Flag targeting row | Tag | What it means |
-| --- | --- | --- |
-| **Available**, with a lightning bolt | **Realtime** | Real-time is on and the cohort is ready. Flags can target it. |
-| **Preparing** | **Realtime · preparing** | PostHog is working through the cohort's past events. Flags can target it once this finishes. |
-| **Off** | **Realtime off** | The cohort qualifies, but real-time is off. Click **Turn on realtime**. |
-| **Unavailable** | **Realtime · unavailable** | Real-time is on, but nothing is preparing the cohort. Hover the info icon for the reason, and [contact support](https://app.posthog.com/#panel=support). |
-| **Unavailable** | **No flag targeting** | The cohort doesn't [qualify](#which-cohorts-qualify), so only the standard calculation runs for it. |
-| **Available**, without a bolt | No tag | The cohort has only person property criteria. Flags read those from the person as they evaluate, so they can always target it. |
+| Flag targeting row                   | Tag                        | What it means                                                                                                                                            |
+| ------------------------------------ | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Available**, with a lightning bolt | **Realtime**               | Real-time is on and the cohort is ready. Flags can target it.                                                                                            |
+| **Preparing**                        | **Realtime · preparing**   | PostHog is working through the cohort's past events. Flags can target it once this finishes.                                                             |
+| **Off**                              | **Realtime off**           | The cohort qualifies, but real-time is off. Click **Turn on realtime**.                                                                                  |
+| **Unavailable**                      | **Realtime · unavailable** | Real-time is on, but nothing is preparing the cohort. Hover the info icon for the reason, and [contact support](https://app.posthog.com/#panel=support). |
+| **Unavailable**                      | **No flag targeting**      | The cohort doesn't [qualify](#which-cohorts-qualify), so only the standard calculation runs for it.                                                      |
+| **Available**, without a bolt        | No tag                     | The cohort has only person property criteria. Flags read those from the person as they evaluate, so they can always target it.                           |
 
 ### Turn real-time off
 
@@ -164,7 +164,9 @@ Through the [cohorts API](/docs/api/cohorts), read `realtime.state`. It is `read
 
 Yes, for a project that has joined. Send `"realtime_enabled": true` when you create a cohort. If PostHog can't turn real-time on for it, the cohort still saves, and `realtime_enabled` comes back `false`. For an existing cohort, `POST` `{"enabled": true}` to `/api/projects/:project_id/cohorts/:id/realtime/`, or `{"enabled": false}` to turn it off. A refused turn-on or turn-off returns an error that says why.
 
-To join the beta, opt in from the PostHog app. API keys can't join a project.
+To join the beta through the API, `POST` to `/api/projects/:project_id/realtime_cohorts/join/` with a personal API key or OAuth token that has the `cohort:write` scope. The key's user needs edit access to cohorts. The response's `state` says where the project stands: `setting_up` while the join runs, `serving` once the project has joined, `available` when no join has started, and `not_open`, `refused`, or `failed` for the [reasons above](#join-the-beta) a project doesn't join. A `GET` to the same endpoint returns the current state.
+
+AI agents using the [PostHog MCP server](/docs/model-context-protocol) can join through the `cohorts-realtime-join-prepare` and `cohorts-realtime-join-execute` tools. The agent asks you to reply "confirm" before it joins, because a project can't leave the beta.
 
 ### Do I still need the static cohort workaround?
 
