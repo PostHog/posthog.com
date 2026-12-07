@@ -18,23 +18,58 @@ import 'components/Home/HeroCarousel/ProductContextDemo/animations.css'
 import { Popover } from 'components/RadixUI/Popover'
 import OSTabs from 'components/OSTabs'
 import { IconPlus, IconTrends } from '@posthog/icons'
+import { HedgehogNoir } from '@posthog/brand/hoggies'
 
 const CONNECTIONS = [
     {
-        source: 'metrics',
-        label: 'Metrics',
-        from: 'From a metric',
+        source: 'error_tracking',
+        label: 'Errors',
+        from: 'From an error',
         cards: [
+            {
+                handles: ['session_replay'],
+                name: 'Session Replay',
+                description: 'Watch the replay of the user who hit it.',
+            },
+            { handles: ['logs'], name: 'Logs', description: 'Read the logs from the same trace or span.' },
             {
                 handles: ['traces'],
                 name: 'Tracing',
-                description:
-                    'Click an exemplar to open the trace behind a data point, or jump to the traces for the same service and time window.',
+                description: 'Open the trace behind it, when your server SDK attaches trace context.',
+            },
+        ],
+    },
+    {
+        source: 'session_replay',
+        label: 'Replays',
+        from: 'From a replay',
+        cards: [
+            {
+                handles: ['error_tracking'],
+                name: 'Error Tracking',
+                description: 'Spot the exceptions the user ran into along the way.',
             },
             {
                 handles: ['logs'],
                 name: 'Logs',
-                description: 'Jump to the logs for the same service and time window.',
+                description: 'See the backend logs from the same session.',
+            },
+        ],
+    },
+    {
+        source: 'logs',
+        label: 'Logs',
+        from: 'From a log',
+        cards: [
+            {
+                handles: ['session_replay'],
+                name: 'Session Replay',
+                description: 'Jump to the replay of the user who triggered it.',
+            },
+            {
+                handles: ['error_tracking'],
+                name: 'Error Tracking',
+                description: 'See Error Tracking issues from the same session.',
             },
         ],
     },
@@ -57,54 +92,20 @@ const CONNECTIONS = [
         ],
     },
     {
-        source: 'error_tracking',
-        label: 'Errors',
-        from: 'From an error',
+        source: 'metrics',
+        label: 'Metrics',
+        from: 'From a metric',
         cards: [
-            {
-                handles: ['session_replay'],
-                name: 'Session Replay',
-                description: 'Watch the replay of the user who hit it.',
-            },
-            { handles: ['logs'], name: 'Logs', description: 'Read the logs from the same trace, span, or session.' },
             {
                 handles: ['traces'],
                 name: 'Tracing',
-                description: 'Open the trace behind it, when your server SDK attaches trace context.',
-            },
-        ],
-    },
-    {
-        source: 'logs',
-        label: 'Logs',
-        from: 'From a log',
-        cards: [
-            {
-                handles: ['session_replay'],
-                name: 'Session Replay',
-                description: 'Jump to the replay of the user who triggered it.',
-            },
-            {
-                handles: ['error_tracking'],
-                name: 'Error Tracking',
-                description: 'See Error Tracking issues from the same session.',
-            },
-        ],
-    },
-    {
-        source: 'session_replay',
-        label: 'Replays',
-        from: 'From a replay',
-        cards: [
-            {
-                handles: ['error_tracking'],
-                name: 'Error Tracking',
-                description: 'Spot the exceptions the user ran into along the way.',
+                description:
+                    'Click an exemplar to open the trace behind a data point, or jump to the traces for the same service and time window.',
             },
             {
                 handles: ['logs'],
                 name: 'Logs',
-                description: 'See the backend logs from the same session.',
+                description: 'Jump to the logs for the same service and time window.',
             },
         ],
     },
@@ -268,6 +269,12 @@ const ProductExplorer = ({
                                 {product?.Icon ? <product.Icon /> : <IconTrends />}
                             </span>
                             {tab.label}
+                            {/* Metrics is in open alpha per the docs, so the page says so and gives it no price */}
+                            {tab.handle === 'metrics' && (
+                                <span className="text-[10px] font-semibold uppercase tracking-wide leading-none px-1 py-0.5 rounded-sm border border-primary text-secondary">
+                                    Alpha
+                                </span>
+                            )}
                         </span>
                     ),
                     content: (
@@ -396,7 +403,19 @@ const ConnectionCards = ({
 
 /** A typical debugging path, shown on the connection map's nodes */
 const BUG_JOURNEY = [
-    { handle: 'metrics', label: 'Metrics', title: 'Spot the spike', description: 'Checkout latency has doubled.' },
+    {
+        handle: 'error_tracking',
+        label: 'Error Tracking',
+        title: 'Find the error',
+        description: 'A new exception is affecting checkout.',
+    },
+    {
+        handle: 'session_replay',
+        label: 'Session Replay',
+        title: 'Watch it break',
+        description: 'Customers are clicking Pay, but nothing happens.',
+    },
+    { handle: 'logs', label: 'Logs', title: 'Inspect the logs', description: 'Payment requests are timing out.' },
     {
         handle: 'traces',
         label: 'Tracing',
@@ -404,28 +423,21 @@ const BUG_JOURNEY = [
         description: 'Requests are getting stuck at the payment service.',
     },
     {
-        handle: 'error_tracking',
-        label: 'Error Tracking',
-        title: 'Find the error',
-        description: 'A new exception is affecting checkout.',
-    },
-    { handle: 'logs', label: 'Logs', title: 'Inspect the logs', description: 'Payment requests are timing out.' },
-    {
-        handle: 'session_replay',
-        label: 'Session Replay',
-        title: 'Watch it break',
-        description: 'Customers are clicking Pay, but nothing happens.',
+        handle: 'metrics',
+        label: 'Metrics',
+        title: 'Check how far it spreads',
+        description: 'Checkout latency has doubled for everyone, not just one user.',
     },
 ]
 
 /** Node positions share the map SVG's 1000 × 760 coordinate system */
 const MAP_HEIGHT = 760
 const MAP_NODES: Record<string, { x: number; y: number }> = {
-    metrics: { x: 500, y: 110 },
-    traces: { x: 840, y: 320 },
-    error_tracking: { x: 730, y: 640 },
-    logs: { x: 270, y: 640 },
-    session_replay: { x: 160, y: 320 },
+    error_tracking: { x: 500, y: 110 },
+    session_replay: { x: 840, y: 320 },
+    logs: { x: 730, y: 640 },
+    traces: { x: 270, y: 640 },
+    metrics: { x: 160, y: 320 },
 }
 
 const ConnectionMap = ({
@@ -453,13 +465,15 @@ const ConnectionMap = ({
     return (
         <div className="@container not-prose mb-6">
             <p className="text-sm text-secondary mb-2">Click a product to see the next clue it hands you.</p>
+            {/* The map follows QuestLog's own layout container. Keyed to the map's width alone, it flipped
+                between map and list as the step sidebar moved beside and above the content. */}
             <figure
-                className="product-context-demo grid gap-2 p-3 @sm:block @sm:p-0 @sm:aspect-[1000/800] @sm:[--node-w:31cqw] @lg:[--node-w:28cqw] paper-desk relative w-full m-0 mb-4 border border-primary rounded"
+                className="product-context-demo grid gap-2 p-3 @[800px]/quest-layout:block @[800px]/quest-layout:p-0 @[800px]/quest-layout:aspect-[1000/860] @[560px]:aspect-[1000/800] [--node-w:33cqw] @[560px]:[--node-w:28cqw] paper-desk relative w-full m-0 mb-4 border border-primary rounded"
                 data-running="true"
             >
                 <figcaption className="sr-only">Pick a starting point to see which products it links to.</figcaption>
                 <svg
-                    className="hidden @sm:block absolute inset-0 h-full w-full"
+                    className="hidden @[800px]/quest-layout:block absolute inset-0 h-full w-full"
                     viewBox={`0 0 1000 ${MAP_HEIGHT}`}
                     preserveAspectRatio="none"
                     fill="none"
@@ -494,6 +508,7 @@ const ConnectionMap = ({
                 {CONNECTIONS.map(({ source, from, cards }) => {
                     const product = productFor(source)
                     const step = BUG_JOURNEY.find((item) => item.handle === source)
+                    const stepNumber = BUG_JOURNEY.findIndex((item) => item.handle === source) + 1
                     const Icon = product?.Icon || IconTrends // Metrics has no product data entry
                     const isSelected = source === active.source
                     return (
@@ -524,9 +539,9 @@ const ConnectionMap = ({
                                     aria-pressed={isSelected}
                                     onClick={() => setSelected(source)}
                                     aria-haspopup="dialog"
-                                    className={`static @sm:absolute @sm:-translate-x-1/2 @sm:-translate-y-1/2 w-full @sm:w-[var(--node-w)] flex flex-col items-start gap-1 p-2.5 @lg:p-[1.6cqw] rounded-md border bg-primary text-left text-primary transition-all hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                                    className={`static @[800px]/quest-layout:absolute @[800px]/quest-layout:-translate-x-1/2 @[800px]/quest-layout:-translate-y-1/2 w-full @[800px]/quest-layout:w-[var(--node-w)] flex flex-col items-start gap-1 p-2.5 @[800px]/quest-layout:p-[1.6cqw] rounded-md border bg-primary text-left text-primary transition-all hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
                                         isSelected
-                                            ? 'border-primary shadow-lg @sm:scale-105 @sm:hover:scale-105'
+                                            ? 'border-primary shadow-lg @[800px]/quest-layout:scale-105 @[800px]/quest-layout:hover:scale-105'
                                             : 'border-primary'
                                     }`}
                                     style={{
@@ -537,7 +552,11 @@ const ConnectionMap = ({
                                         top: `${(MAP_NODES[source].y / MAP_HEIGHT) * 100}%`,
                                     }}
                                 >
-                                    <span className="flex items-center gap-1.5 w-full whitespace-nowrap text-[clamp(11px,2cqw,13px)] text-secondary">
+                                    <span className="flex items-center gap-1 @[560px]:gap-1.5 w-full whitespace-nowrap text-[clamp(11px,2cqw,13px)] text-secondary">
+                                        {/* Numbers show the order of the debugging path in the step title */}
+                                        <span className="inline-flex items-center justify-center shrink-0 size-[clamp(16px,2.6cqw,20px)] rounded-full bg-primary border border-primary text-[clamp(10px,1.8cqw,12px)] font-semibold text-primary">
+                                            {stepNumber}
+                                        </span>
                                         <Icon
                                             aria-hidden="true"
                                             className={`size-[clamp(13px,2.4cqw,18px)] shrink-0 ${
@@ -556,8 +575,7 @@ const ConnectionMap = ({
                                     <strong className="block text-[clamp(14px,2.8cqw,18px)] leading-tight">
                                         {step?.title}
                                     </strong>
-                                    {/* Too tight for the description on a narrow map; the list and the wide map have room */}
-                                    <span className="block @sm:hidden @lg:block text-[clamp(11px,2cqw,13px)] leading-snug text-secondary">
+                                    <span className="block text-[clamp(11px,2cqw,13px)] leading-snug text-secondary">
                                         {step?.description}
                                     </span>
                                 </button>
@@ -694,13 +712,12 @@ export default function PostHogObservabilityLanding(): JSX.Element {
                 contentMaxWidthClass="max-w-5xl"
                 showQuestions={false}
             >
-                <div className="grid grid-cols-1 @lg:grid-cols-[2fr_0.6fr] gap-10 items-center mb-12 max-w-7xl mx-auto">
+                <div className="grid grid-cols-1 @lg:grid-cols-[2fr_1fr] gap-10 items-center mb-12 max-w-7xl mx-auto">
                     <div>
                         <h1 className="text-3xl md:text-5xl !mb-4">The observability stack that knows your product</h1>
                         <p className="text-lg md:text-xl !mb-6 text-secondary">
-                            Debug production issues with the context you already have on your users. Errors, recordings,
-                            logs, traces, and metrics sit next to your product data, and your AI agent can investigate
-                            all of it through MCP.
+                            Debug production issues with user context. Errors, recordings, logs, traces, and metrics sit
+                            next to your product data, and your AI agent can investigate all of it through MCP.
                         </p>
                         <div className="flex flex-wrap gap-2 mb-6">
                             <CallToAction type="primary" size="md" to="https://app.posthog.com/signup">
@@ -741,15 +758,17 @@ export default function PostHogObservabilityLanding(): JSX.Element {
                     </div>
                     {/* On wide windows the hedgehog spans the logo row too, so the tall image leaves no gap above it */}
                     <div className="flex justify-center @lg:row-span-2">
-                        <CloudinaryImage
-                            src="https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/bug_catcher_719a67117f.png"
-                            alt="PostHog hedgehog with a magnifying glass"
-                            className="w-full max-w-[220px] mx-auto"
+                        {/* viewBox trims the empty margin around the drawing so the hog fills its column */}
+                        <HedgehogNoir
+                            variant="1"
+                            viewBox="88 90 825 862"
+                            title="PostHog hedgehog detective with a magnifying glass"
+                            className="w-full h-auto max-w-[320px] mx-auto"
                         />
                     </div>
 
                     <div className="-mt-4 @lg:mt-0">
-                        <div className="flex flex-wrap items-center gap-x-10 gap-y-6 text-primary dark:text-primary-dark">
+                        <div className="flex flex-wrap items-center gap-x-6 gap-y-6 text-primary dark:text-primary-dark">
                             <ElevenLabsLogo className="fill-current object-contain max-w-full h-7" />
                             <CloudinaryImage
                                 src="https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/2025_MG_Logo_Full_9fdb693543.png"
@@ -775,13 +794,14 @@ export default function PostHogObservabilityLanding(): JSX.Element {
                 <div className={isIdle ? 'quest-idle' : ''}>
                     <QuestLog firstSpeechBubble="Let's get observable!" lastSpeechBubble="Time to start shipping!">
                         <QuestLogItem
-                            title="Follow one bug from spike to impact"
-                            subtitle="Investigate a checkout slowdown end to end"
+                            title="Follow one bug from error to impact"
+                            subtitle="Investigate a broken checkout end to end"
                             icon="IconLogomark"
                         >
                             <p>
-                                Your checkout is slowing down. Investigate the problem and its impact on your users
-                                without leaving PostHog.
+                                Checkout is failing for some of your users. Investigate the problem and its impact on
+                                your users without leaving PostHog. One tool instead of three means no copy-pasting IDs
+                                and timestamps between dashboards.
                             </p>
 
                             <ConnectionMap allProducts={allProducts} onSelectProduct={setExplorerTab} />
@@ -910,7 +930,7 @@ export default function PostHogObservabilityLanding(): JSX.Element {
                         </QuestLogItem>
 
                         <QuestLogItem
-                            title="Free to start. Pay as you grow."
+                            title="Use for free"
                             subtitle="100k exceptions, 5k recordings, 10 GB of logs and traces"
                             icon="IconPiggyBank"
                         >
@@ -934,7 +954,7 @@ export default function PostHogObservabilityLanding(): JSX.Element {
                                     down to $0.15/GB at volume
                                 </li>
                                 <li>
-                                    <strong>Replay Vision:</strong> 2,500 free credits every month. Each scan costs 2 to
+                                    <strong>Replay Vision:</strong> 1,000 free credits every month. Each scan costs 2 to
                                     15 credits depending on the model.
                                 </li>
                                 <li>
@@ -961,6 +981,10 @@ export default function PostHogObservabilityLanding(): JSX.Element {
                                     </Link>
                                 </li>
                             </ul>
+
+                            <hr className="my-6" />
+
+                            <p>That's it! You're ready to start integrating.</p>
 
                             <div className="flex flex-wrap gap-2 mt-4">
                                 <CallToAction type="primary" size="md" to="https://app.posthog.com/signup">
