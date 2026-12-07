@@ -18,7 +18,7 @@ Custom issuers require the [Scale or Enterprise plan](/platform-packages).
 
 PostHog trusts an issuer only through its public [OpenID Connect discovery document](https://openid.net/specs/openid-connect-discovery-1_0.html):
 
-- The issuer URL uses HTTPS, names a host rather than an IP address, and has no query string. It can't be the issuer of a [supported provider](/docs/api/oidc#supported-ci-providers). Use that provider instead.
+- The issuer URL uses HTTPS, names a host rather than an IP address, and has no query string. The host is a domain you control, not a tunnel, paste or public storage service. It can't be the issuer of a [supported provider](/docs/api/oidc#supported-ci-providers). Use that provider instead.
 - PostHog fetches `<issuer>/.well-known/openid-configuration` from the public internet. The address must answer with HTTP 200 and no redirect, and the document must be uncompressed JSON of at most 64 KB.
 - The document's `issuer` is the issuer URL itself. A trailing slash doesn't matter.
 - The document's `jwks_uri` is an HTTPS URL that serves the issuer's public keys: at most 10 keys and 16 KB, RSA or EC only. RSA keys must be at least 2048 bits long.
@@ -37,13 +37,15 @@ Each token your issuer signs for PostHog needs:
 - A `kid` header that names the signing key, when the key set holds more than one key
 - At most 100 claims besides the standard ones
 
-PostHog reads the issuer's discovery document and keys every 5 minutes, and when you add a trusted workload or turn one on. Token exchanges use the keys from the last read. To rotate keys, publish the new key at least 5 minutes before your issuer signs with it. A key you remove stops working within 5 minutes, or at once if you turn the trusted workload off and on again. If PostHog can't read your issuer, it keeps using the last keys it read for up to an hour.
+PostHog reads the issuer's discovery document and keys every 5 minutes, and when you add a trusted workload, turn one on, or change its subject, required claims or scopes. Token exchanges use the keys from the last read. To rotate keys, publish the new key at least 5 minutes before your issuer signs with it. A key you remove stops working within 5 minutes, or at once if you turn the trusted workload off and on again. If PostHog can't reach your issuer, it keeps using the last keys it read for up to 10 minutes, then refuses tokens until it can read them again. If your issuer answers with a document PostHog can't use, PostHog refuses its tokens at once.
 
 ## Which tokens a policy matches
 
 A custom issuer policy matches on `sub`, which OpenID Connect makes stable and unique within one issuer. You can also require any other claim of the token, with an exact value. A token that doesn't carry a required claim never matches. Claims that hold `true`, `false`, or a whole number match their text, such as `"true"` or `"42"`. Claims that hold a list or an object never match.
 
 Required claims are optional for a custom issuer, because PostHog doesn't know what your issuer puts in its tokens. Use them when one `sub` covers more than one environment, for example `env` set to `production`.
+
+If your issuer's `sub` holds a name that someone else could take later, such as a username or a project path, also require a claim that never changes, such as an ID. Self-managed GitLab puts the project path in `sub`, so PostHog requires a `project_id` claim for those subjects.
 
 ## Set up a trusted workload
 
