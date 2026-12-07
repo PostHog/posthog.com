@@ -15,8 +15,6 @@ import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
 The Manus connector syncs your tasks, projects, project files, agents, skills, artifacts, connectors, devices, webhooks, and credit usage records into the PostHog data warehouse. Use it to analyze how your team uses Manus and what it spends in credits, alongside the rest of your product data.
 
-The Manus source is in beta.
-
 ## Prerequisites
 
 A Manus API key. PostHog only reads data, so read access is enough.
