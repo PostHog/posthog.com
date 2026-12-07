@@ -6,10 +6,11 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 
 | Route | Page file | Section |
 | --- | --- | --- |
-| `/learn` | `src/pages/learn/index.tsx` | Pocket guides: one collection of every published volume, then open forum conversations |
+| `/learn` | `src/pages/learn/index.tsx` | Pocket guides: one collection of every published volume |
 | `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary` with every Learn TV video, grouped by product. Each card opens the video in its own window. See [`LearnTV`](../LearnTV/README.md) |
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
+| `/learn/friends` | `src/pages/learn/friends.tsx` | Learn with friends: a Discord card, then Shipping & learning, then open forum conversations |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
 
 Each page renders `<LearnHome section="..." />`. Every section shows the same sidebar. Every section except Your learning shows the hero.
@@ -21,14 +22,17 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 | `index.tsx` | `LearnHome`: SEO, the `ReaderView` shell, the sidebar items, the hero, and the pocket guide collection |
 | `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
 | `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
-| `OpenConversations.tsx` | Open forum conversations, below the pocket guides on `/learn` |
+| `LearnWithFriends.tsx` | The Learn with friends section: the heading, the Discord card, Shipping & learning, and open forum conversations, in one column |
+| `OpenConversations.tsx` | Open forum conversations, below Shipping & learning on `/learn/friends` |
 | `YourLearning.tsx` | The Your learning section |
+| `ShippingAndLearning.tsx` | The Shipping & learning section below the Discord card on `/learn/friends` |
 
 ## Sidebar
 
 The sidebar is a `TreeMenu` with `appearance="sidebar"`.
 
 - **Videos** links to `/learn/videos`.
+- **Learn with friends** links to `/learn/friends`. It keeps the Discord icon, and the Discord invite is the card at the top of that page.
 - **Founders hub** links to the existing `/founders` page. Learn does not have its own Founders hub.
 
 ## Search
@@ -48,7 +52,17 @@ Up to five open forum threads where one more reply still helps, as forum feed ro
 - Staff did not start it. Staff is a profile with a team or a `startDate`.
 - No profile other than the author's has replied, except staff.
 
-`useQuestions` applies every rule except the last one, because a Strapi filter cannot compare a reply's profile with the thread's author. The query gets the 20 threads with the fewest replies, newest first, and the section removes the threads with a community reply. The section is absent while it loads and when no thread qualifies.
+`useQuestions` applies every rule except the last one, because a Strapi filter cannot compare a reply's profile with the thread's author. The query gets the 20 threads with the fewest replies, newest first, and the section removes the threads with a community reply. While it loads, the section shows 5 placeholder rows with the same geometry as the rows, so nothing moves when the threads arrive. When no thread qualifies or the request fails, the section keeps that geometry and shows one line in place of the rows.
+
+## Shipping & learning
+
+The newest 6 posts of the `shipping-and-learning` forum topic, newest published first, as they are: no staff filter and no title filter. The posts are pinned to a board, the physical-object style of the Learn home (the Prompts frame of the Learn Figma file). A post without an image is a sticky note. Its paper is one of the 12 `lighter` brand colors of `@posthog/brand` (the 300 shades of brand.posthog.com), picked by the post id, so a post keeps its color. The text stays black, because the paper is light in both color modes. A post whose body has an https markdown image is a polaroid of the first one. Notes and polaroids have no pins or tape. Both forms have one footprint: a 2-line title, one 16:9 slot (the excerpt on a note, the photo on a polaroid), and one meta line (avatar and name, then the comment count). So every item in a row has the same height, whatever its title, excerpt, or image. The excerpt fills its slot: a container query sets its line clamp to the number of lines the slot holds at its width. Notes tilt by less than 1 degree.
+
+- **Images.** The photo fills the slot (`object-cover`). A Cloudinary image is requested at 800x450, twice the widest slot, and an animated GIF as its first frame only (`pg_1`). The alt text is the markdown alt, or the post subject when that alt is empty or a file name, which the forum editor writes for every upload. An image that fails to load turns its polaroid into a note of the same size.
+- **No layout shift.** While the posts load, the section shows 6 placeholder notes with the final geometry, and the heading keeps its line height. The "Share yours" text reserves 2 lines, so the web font swap does not change the row height.
+- The title links to the thread, and the whole item is its click target. The heading is the topic's label from the posts, so a renamed topic renames the section. "Share yours" opens `/forum/new` with the topic selected. It is a disabled button until the posts load, because the new post form needs the topic id and the posts carry it. With no posts, or when the request fails, the section keeps the geometry of the placeholder notes and shows one line in their place. Featured builds and structured fields are not built yet.
+
+Both forum sections decide their state at the first settle of their request. SWR retries a failed request with `isLoading` set again, so a section that followed `isFirstLoad` would bring its placeholders back on every retry and remove them again.
 
 ## Hero
 
