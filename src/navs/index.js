@@ -1309,6 +1309,10 @@ export const handbookSidebar = [
                 url: '/handbook/growth/revops/lifecycle-analysis',
             },
             {
+                name: 'Deal desk plugin',
+                url: '/handbook/growth/revops/deal-desk-plugin',
+            },
+            {
                 name: 'Signup enrichment pipeline',
                 url: '/handbook/growth/revops/enrichment-pipeline',
             },
@@ -1343,10 +1347,6 @@ export const handbookSidebar = [
                     {
                         name: 'Closed-won deal desk automation',
                         url: '/handbook/growth/revops/closed-won-deal-desk',
-                    },
-                    {
-                        name: 'Deal desk plugin',
-                        url: '/handbook/growth/revops/deal-desk-plugin',
                     },
                     {
                         name: 'Consolidating billing across organizations',
