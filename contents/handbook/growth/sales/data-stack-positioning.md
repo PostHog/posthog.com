@@ -34,7 +34,7 @@ So we split the offering into two packages. Regular and Sexy.
 |------|-----------------|
 | Sources | Product + external data |
 | Ingestion | Events + sources |
-| Storage | Semantic layer, with ClickHouse under the hood |
+| Storage | Semantic layer, with our warehouse under the hood |
 | Modeling | Views and materialized views |
 | Orchestration | Not needed yet |
 | BI | Ask PostHog AI for insights and dashboards |

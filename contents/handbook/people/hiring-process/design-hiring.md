@@ -25,7 +25,7 @@ Beyond the specific skills listed in the job description, we always generally lo
 
 #### 1. Culture interview
 
-This is our standard first round culture interview with the People & Ops team. 
+This is our standard first round culture interview with the <SmallTeam slug="people">People & Ops team</SmallTeam>. 
 
 #### 2. Technical interview and portfolio review
 

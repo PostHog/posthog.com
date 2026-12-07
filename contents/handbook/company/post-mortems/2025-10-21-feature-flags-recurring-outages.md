@@ -206,7 +206,7 @@ While each incident had specific triggers, three of the four incidents shared th
 - Update flags service charts config to match values currently in ArgoCD
 - Define deployment strategy for short-term (considering deployment vs rollout to avoid 503s)
 - Define and implement Redis strategy
-- Establish feature flags team as hard code-owners for flags-related code
+- Establish <SmallTeam slug="feature-flags">feature flags team</SmallTeam> as hard code-owners for flags-related code
 
 ### Medium-term improvements
 

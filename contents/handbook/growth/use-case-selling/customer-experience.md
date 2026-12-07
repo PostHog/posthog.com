@@ -315,7 +315,7 @@ This expansion happens naturally because each step removes a layer of uncertaint
 - **self-driving:** [How to pitch self-driving](/handbook/growth/sales/how-to-pitch-self-driving) · [Signal sources](/docs/self-driving/inbox/sources)
 - **Privacy controls:** [Session Replay Privacy](/docs/session-replay/privacy)
 - **PostHog AI docs:** [Enable PostHog AI](/docs/posthog-ai/allow-access) · [Example prompts](/docs/posthog-ai/example-prompts)
-- **How we do support ourselves:** [Support team](/teams/support) — we're migrating off Zendesk onto this product, so our own experience is the reference story
+- **How we do support ourselves:** <SmallTeam slug="support">Support team</SmallTeam> — we're migrating off Zendesk onto this product, so our own experience is the reference story
 - **Competitive battlecard:** *To be added: Zendesk / Intercom / Front / FullStory / LogRocket / Hotjar competitive positioning*
 
 ## Appendix: Company archetype considerations

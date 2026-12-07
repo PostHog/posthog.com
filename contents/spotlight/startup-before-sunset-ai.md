@@ -75,7 +75,7 @@ In BeforeSunset's case, the team responded to the first launch by speaking to us
 
 “You must be patient and persistent; have faith in your ability to find answers or make a new path," advises Elif. "You have to be strong all the time, and know you are not alone. A good team makes everything easier, greater. Product is important, but humans are everything.”
 
-> **Putting it into action:** Failure is the best teacher, so if a product announcement doesn't go as planned then make sure to run a post-mortem process and think of how it can be improved. It can also help to use [surveys](/docs/surveys/manuals) to reach out to existing users and ask them for their advice directly!
+> **Putting it into action:** Failure is the best teacher, so if a product announcement doesn't go as planned then make sure to run a post-mortem process and think of how it can be improved. It can also help to use [surveys](/docs/surveys) to reach out to existing users and ask them for their advice directly!
 
 **More success stories from PostHog for Startups**
 - [How Golioth designs new IoT software and drives product development](/spotlight/startup-golioth)

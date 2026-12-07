@@ -6,7 +6,7 @@ showTitle: true
 
 ## Lead routing
 
-Generally speaking, companies already using PostHog and spending money will be routed to the product-led sales team. Leads where the customer is earlier in their lifecycle with us, e.g. using PostHog but not spending money, will go to the new business sales team. 
+Generally speaking, companies already using PostHog and spending money will be routed to the product-led sales team. Leads where the customer is earlier in their lifecycle with us, e.g. using PostHog but not spending money, will go to the <SmallTeam slug="sales-cs">new business sales team</SmallTeam>. 
 
 > We frequently tweak these rules and experiment with different signals to see which work best. Generally you should be aiming for a 20% conversion rate from these types of leads. 
 
@@ -17,7 +17,7 @@ They follow the [normal territory assignment rules](https://posthog.com/handbook
 2. Customers who have high ICP score and subscribe to the Scale plan
 3. Customers with MRR >$1K and >50% forecasted spend increase this month
 
-**New business sales team**
+**<SmallTeam slug="sales-cs">New business sales team</SmallTeam>**
 1. Completed the book a demo form (organic inbound, paid ads campaign, or outbound)
 2. [Onboarding specialist referral](/handbook/scaled-customer-success/sales-handover)
 3. First signup from a company with 500+ employees who have ingested at least 1 event and invited at least 1 person 

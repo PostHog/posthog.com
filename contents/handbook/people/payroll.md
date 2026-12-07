@@ -17,23 +17,25 @@ You should be able to find answers to most of your payroll questions here. If yo
 - Paid on the last working day of the month. You'll find all your payslips in Deel.
 - Canada is the exception: you're paid every two weeks.
 
-**Deel Contractors**
-
-- Paid monthly through your Deel invoice.
-
 If payday falls on a weekend or public holiday, you're paid on the working day before.
+
+**Contractors**
+
+- You invoice us monthly through Deel.
+- Your bank details and any rate changes are managed in Deel.
 
 ## When changes show up in your pay
 
 - Pay review changes take effect from the 1st of the month after your review. See [pay reviews](/handbook/people/compensation#pay-reviews).
 - Any change needs to reach payroll before that month's cutoff. If it misses the cutoff, it will be paid in the next payroll and backdated.
-- If you're under EOR or you're a contractor, you need to sign the pay change in Deel before it can be applied.
-- 
+- If you're under EOR, you need to sign the pay change in Deel before it can be applied.
+
 ## Your first payroll
 
 - Complete all your onboarding tasks in Deel (and BambooHR if you're in the US) during your first week. If anything is missing, you may not be included in your first payroll.
 - If you start after the payroll cutoff, you'll get your first payment in the next payroll cycle.
-- **UK only**
+
+**UK only**
 
 - We'll send you a new joiner form to fill in with your personal details.
 - Send us your P45 from your previous employer, or fill in the [HMRC starter checklist](https://www.gov.uk/government/publications/paye-starter-checklist) if you don't have one. Without it, you may be put on an emergency tax code.
@@ -43,7 +45,7 @@ If payday falls on a weekend or public holiday, you're paid on the working day b
 
 **Bank details**
 
-- Germany, EOR or contractor: update them in Deel.
+- Germany or EOR: update them in Deel.
 - UK: send them to <PrivateLink url="https://posthog.slack.com/team/U0B4W74LN83">@Milagros</PrivateLink> through a 1Password share link.
 - US: update them in BambooHR.
 
@@ -57,7 +59,6 @@ We'll never ask you to change your bank details through an email link or a messa
 **Moving**
 
 - If you're moving to another state or country, tell us before you move. It can change your taxes or the entity you're in.
-
 
 ## Retirement contributions
 

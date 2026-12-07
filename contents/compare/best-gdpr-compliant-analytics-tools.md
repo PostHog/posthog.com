@@ -52,7 +52,7 @@ All the tools in this list offer one or more of these methods. We've also chosen
 | Matomo | GA replacement | ✔ | ✔ | ✔ | Self-host only |
 | Vercel | Vercel users | ✖ | ✖ | ✔ | 50k events |
 | Countly | Mobile apps | ✔ | ✔ | ✖ | Self-host only |
-| TelemetryDeck | iOS/Android apps | ✔ | ✖ | ✔ | 100k signals |
+| TelemetryDeck | iOS/Android apps | ✔ | ✖ | ✔ | 50k signals |
 | GoAccess | Sysadmins | ✔ | ✔ | ✔ | Unlimited |
 
 ### 1. PostHog
@@ -313,7 +313,7 @@ TelemetryDeck makes GDPR compliance very easy. It doesn't collect enough persona
 
 #### How much does TelemetryDeck cost?
 
-TelemetryDeck's free plan gives you up to 100,000 signals per month – signals are TelemetryDeck's name for events. It offers 20% discount for annual plans, and has transparency pricing up to 500M signals for month; additional signals would require a custom quote.
+TelemetryDeck's free plan gives new accounts up to 50,000 signals per month – signals are TelemetryDeck's name for events. Accounts created before July 1, 2026 keep the earlier 100,000 signal allowance. It offers 20% discount for annual plans, and has transparency pricing up to 500M signals for month; additional signals would require a custom quote.
 
 ### 9. GoAccess
 

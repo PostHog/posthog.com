@@ -38,7 +38,7 @@ import hedgehogNoir5Png from 'hoggies/noir-5.png'
 // and a small version of the /mcp terminal. Not in the nav, so it's noindex.
 
 const TITLE = 'The AI that watches your product for you'
-const FREE_TIER = '5,000 recordings and 2,500 Replay Vision credits free every month.'
+const FREE_TIER = '5,000 recordings and 1,000 Replay Vision credits free every month.'
 const SIGNUP_URL = 'https://app.posthog.com/signup'
 
 // Same customers as the /r/session-replay ad page.
@@ -532,8 +532,8 @@ const faqs = [
                     .
                 </p>
                 <p className="m-0">
-                    Replay Vision gives you 2,500 credits free every month. One credit is $0.01, and each observation
-                    costs 2, 5, or 15 credits depending on the model. On the default model, 2,500 credits cover 500
+                    Replay Vision gives you 1,000 credits free every month. One credit is $0.01, and each observation
+                    costs 2, 5, or 15 credits depending on the model. On the default model, 1,000 credits cover 200
                     observations a month. See{' '}
                     <Link to="/replay-vision/pricing" className="underline" state={{ newWindow: true }}>
                         Replay Vision pricing
@@ -693,7 +693,7 @@ export default function ReplayVisionLanding(): JSX.Element {
                             <div>
                                 <WizardCommand command="mcp add" variant="bordered" slim />
                                 <p className="text-sm text-secondary mt-2 mb-0">
-                                    Works in Cursor, Claude Code, Codex, VS Code, Windsurf, and other MCP clients.
+                                    Works in Claude Code, Codex, Grok Build, VS Code, and other MCP clients.
                                 </p>
                             </div>
                         </div>

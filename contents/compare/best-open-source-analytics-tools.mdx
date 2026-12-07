@@ -74,7 +74,7 @@ What sets it apart from the other tools here is that all of that data lands in o
 
 The first million rows a month are free.
 
-Because the data is in one place, you can work with it from wherever you already are. The [PostHog MCP](/mcp) lets Claude, Cursor, Codex, or any MCP client query your project and make changes in plain English, and tagging [@PostHog in Slack](/slack) answers a data question or ships a fix as a draft pull request. The same foundation powers PostHog's [self-driving](/self-driving) features, where [agents watch your product data](/docs/self-driving/scouts) and flag what's worth fixing.
+Because the data is in one place, you can work with it from wherever you already are. The [PostHog MCP](/mcp) lets Claude Code, Codex, Grok Build, or any MCP client query your project and make changes in plain English, and tagging [@PostHog in Slack](/slack) answers a data question or ships a fix as a draft pull request. The same foundation powers PostHog's [self-driving](/self-driving) features, where [agents watch your product data](/docs/self-driving/scouts) and flag what's worth fixing.
 
 #### Who should use PostHog?
 
@@ -88,7 +88,7 @@ It's also the obvious pick if you're building an AI product: [AI observability](
 |--------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
 | Product analytics, web analytics, session replay, flags, experiments, error tracking, and AI observability in one platform | Self-hosting not recommended above ~300k events per month |
 | Built-in data warehouse: query product data and synced sources like Stripe and HubSpot with SQL | Steeper learning curve than lightweight analytics tools |
-| MCP and Slack app let you query and change your project from Claude, Cursor, Codex, or a Slack thread | Open-source release includes free-plan features only; paid features are cloud-only |
+| MCP and Slack app let you query and change your project from Claude Code, Codex, Grok Build, or a Slack thread | Open-source release includes free-plan features only; paid features are cloud-only |
 | Session replay for web and mobile apps                                                     |                                                                              |
 | Generous free tier: 1M events a month, and 97% of companies pay nothing                    |                                                                              |
 
@@ -165,7 +165,7 @@ Above the free tier, pricing is usage-based per product, and you can set a billi
 #### What is Matomo?
 
 - **Created:** 2007
-- **License:** AGPLv3
+- **License:** GPLv3 or later
 
 [Matomo](/compare/posthog-vs-matomo) is an open-source platform for website analytics. The user experience is closely modeled on the previous version of Google Analytics, known as Universal Analytics, which many people prefer to Google's current offering.
 
@@ -631,7 +631,7 @@ This is the default assumption with open source, and for the lightweight tools i
 
 The heavier tools are a different story. PostHog, Matomo, and Superset want more hardware to start with, and require more resources as you scaled: PostHog recommends its cloud above roughly 300k events a month, Matomo wants separate app and database servers past 1 million pageviews, and Superset expects Kubernetes in production. Past those thresholds, self-hosting requires regular maintenance to run reliably.
 
-Also consider what database your prefer. PostHog, Plausible, OpenPanel, and Rybbit store events in ClickHouse, which handles large volumes but is another service to run. Umami and Metabase use PostgreSQL, Matomo uses MySQL, or MariaDB. If your team already operates one of these, favor the tools built on it.
+Also consider what database your prefer. PostHog stores events in its own columnar warehouse, and Plausible, OpenPanel, and Rybbit use ClickHouse. These handle large volumes but are another service to run. Umami and Metabase use PostgreSQL, Matomo uses MySQL, or MariaDB. If your team already operates one of these, favor the tools built on it.
 
 ### Building your own
 
@@ -757,7 +757,7 @@ Most tools in this guide do one thing well. PostHog is built so that everything 
 
 - **All-in-one toolkit:** [Product analytics](/product-analytics), [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [surveys](/surveys), [error tracking](/error-tracking), [logs](/logs), and [AI observability](/ai-observability), sharing one model of your users and sessions
 - **One place for all your data:** A built-in [data warehouse](/warehouse) syncs Stripe, HubSpot, Salesforce, Postgres, and dozens of other sources next to your product data, and you can [query it all with SQL](/docs/sql)
-- **Built for agents as much as people:** The [MCP](/mcp) and [Slack app](/slack) let Claude, Cursor, Codex, or a Slack thread query your project and make changes, and [self-driving](/self-driving) features flag what's worth fixing
+- **Built for agents as much as people:** The [MCP](/mcp) and [Slack app](/slack) let Claude Code, Codex, Grok Build, or a Slack thread query your project and make changes, and [self-driving](/self-driving) features flag what's worth fixing
 - **Open source:** MIT-licensed and [actively maintained](https://github.com/PostHog/posthog) in public
 - **Free to start:** Every product has a monthly free tier, and 97% of companies use PostHog for free
 

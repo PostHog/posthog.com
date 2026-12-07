@@ -13,7 +13,8 @@ import { consumePostHogOAuthReturnPath } from 'lib/posthogOAuth'
 
 // Landing page for the PostHog OAuth flow. Strapi finishes the PKCE exchange
 // with oauth.posthog.com server-side, then redirects the browser here with
-// `?access_token=<PostHog provider token>`. We hand that token to
+// `#access_token=<PostHog provider token>`. Keep the token out of the query
+// string: the fragment is never sent to a server. We hand that token to
 // `/api/auth/posthog/resolve`, which keys off the durable OIDC `sub` and returns
 // either a session (JWT), a "needs disambiguation" state, or an error. A `link`
 // intent (set when connecting from account settings) instead links the identity
@@ -53,14 +54,17 @@ export default function PostHogRedirect(): JSX.Element {
         if (hasRun.current) return
         hasRun.current = true
 
+        // Strapi puts the access token in the URL fragment, which the browser never
+        // sends to a server. Errors carry no secret and stay in the query string.
+        const hashParams = new URLSearchParams(window.location.hash.slice(1))
         const params = new URLSearchParams(window.location.search)
-        const accessToken = params.get('access_token')
+        const accessToken = hashParams.get('access_token')
         const oauthError = params.get('error')
         const oauthErrorDescription = params.get('error_description')
 
         // Drop the provider access_token from the address bar/history right away
-        // so it isn't retained in browser history or leaked via the Referer header.
-        if (window.location.search) {
+        // so it isn't retained in browser history.
+        if (window.location.search || window.location.hash) {
             window.history.replaceState({}, '', window.location.pathname)
         }
 

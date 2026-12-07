@@ -6,19 +6,22 @@ import { FigureMarker } from './FigureMarker'
 /** One LLM call, in context: the trace that contains it, the steps around it, what each cost. */
 
 export interface TraceTreeRow {
-    /** What kind of event this row is – it decides the color and the label chip. */
-    kind: 'trace' | 'span' | 'generation'
+    /** What kind of event this row is – it decides the color and the label chip. A session isn't an event: it's the `$ai_session_id` that groups traces. */
+    kind: 'session' | 'trace' | 'span' | 'generation'
     /** The event's name, set in mono like the property value it is. */
     label: string
     /** The numbers that make the row worth reading: tokens, latency, cost. */
     meta?: string
-    /** Nesting depth. The trace is 0; its children are 1. */
+    /** Nesting depth. The outermost row is 0; its children are 1. */
     depth?: number
     /** Annotates this row with a hoverable number, for the one or two rows carrying the point. */
     marker?: { n: number; label: string; gloss: string }
+    /** A message to show under the row, so the tree reads like the conversation it captured. */
+    message?: { role: 'user' | 'assistant'; text: string }
 }
 
 const KIND: Record<TraceTreeRow['kind'], { text: string; classes: string }> = {
+    session: { text: '$ai_session_id', classes: 'bg-transparent text-secondary border border-dashed border-primary' },
     trace: { text: '$ai_trace', classes: 'bg-purple/10 text-purple border border-purple/40' },
     span: { text: '$ai_span', classes: 'bg-accent text-secondary border border-primary dark:bg-accent-dark' },
     generation: { text: '$ai_generation', classes: 'bg-orange/10 text-orange border border-orange/40' },
@@ -54,6 +57,12 @@ export default function TraceTree({ rows }: { rows: TraceTreeRow[] }): JSX.Eleme
                         <span className="min-w-0 font-code text-primary">{row.label}</span>
                         {row.meta && <span className="tabular-nums text-secondary">{row.meta}</span>}
                         {row.marker && <FigureMarker {...row.marker} />}
+                        {row.message && (
+                            <span className="basis-full pl-1 text-secondary">
+                                <span className="font-code text-[0.9em]">{row.message.role}:</span>{' '}
+                                <span className="italic">{row.message.text}</span>
+                            </span>
+                        )}
                     </motion.li>
                 )
             })}

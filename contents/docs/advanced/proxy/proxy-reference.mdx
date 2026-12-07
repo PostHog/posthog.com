@@ -17,6 +17,8 @@ Your proxy must route requests to these PostHog domains:
 
 Check your project URL in the [PostHog app](https://app.posthog.com) to confirm your region.
 
+These domains serve traffic from PostHog SDKs, such as events, flag evaluations, session recordings, and SDK assets. They don't serve the PostHog app, so you can't log in, sign up, reset a password, or verify an email through your proxy. Use `https://us.posthog.com` or `https://eu.posthog.com` for the app and for the [private API](/docs/api).
+
 ### Checklist
 
 If you set up your proxy from an older version of these guides, check it against this list. Older versions removed the `Authorization` header and kept the 1MB default request limit in nginx and ingress-nginx.
@@ -26,8 +28,11 @@ If you set up your proxy from an older version of these guides, check it against
 - If your proxy checks its own credentials in `Authorization`, move them to a separate header, such as `X-Proxy-Token`, and remove that header before you forward the request. Capture v1 SDKs always send the PostHog project token in `Authorization`, so a value set in the SDK's custom headers isn't sent on capture requests.
 - Forward every `PostHog-*` header, plus `Content-Type`, `Content-Encoding`, and `User-Agent`, unchanged. Capture v1 SDKs need them, and their request bodies can be compressed with `gzip`, `deflate`, `br`, or `zstd`.
 - Route `/i/v1/*` paths to the regional ingestion host, `us.i.posthog.com` or `eu.i.posthog.com`.
-- Return PostHog's status code and response body unchanged. Capture v1 SDKs read a result for each event from the response, and treat a `2xx` response without one as a failed request. PostHog compresses the response with `gzip` when the request has `Accept-Encoding: gzip`. If your proxy decodes the response body, also remove the `Content-Encoding` and `Content-Length` response headers.
-- Allow `GET` and `POST`** on all paths.
+- Return PostHog's status code, response body, and `Retry-After` header unchanged. Capture v1 SDKs read a result for each event from the response and treat a `2xx` response without one as a failed request. When they retry, they wait at least as long as `Retry-After` says. PostHog compresses the response with `gzip` when the request has `Accept-Encoding: gzip`. If your proxy decodes the response body, also remove the `Content-Encoding` and `Content-Length` response headers.
+- Allow `GET` and `POST` on all paths.
+- Don't redirect requests to PostHog's paths. The native capture v1 SDKs follow only a `307` or `308` redirect to the same scheme, host, and port, and drop the events on any other redirect. React Native's fetch follows every redirect, including one to another origin, so a redirect can send the `requestHeaders` you set in `posthog-react-native` 5.0 to that origin.
+- If your proxy answers CORS preflight (`OPTIONS`) requests with a fixed `Access-Control-Allow-Headers` list, add `Authorization`, `PostHog-Sdk-Info`, `PostHog-Attempt`, `PostHog-Request-Id`, and `PostHog-Request-Timestamp` to it, next to `Content-Type`, `Content-Encoding`, and any custom headers your SDK sends. `posthog-react-native` 5.0 on react-native-web sends these headers on capture requests. Without them, the browser blocks every capture request and events stay queued.
+- If your proxy sets its own CORS response headers on `/i/v1/*`, also send `Access-Control-Expose-Headers: Retry-After`. Otherwise the browser hides `Retry-After`, and react-native-web can't read how long capture asks it to wait.
 - Support 64MB request bodies, session recordings can be large.
 - Forward `X-Forwarded-For` to preserve client IPs for geolocation.
 - Avoid obvious paths like `/analytics`, `/posthog`, or `/ph`. Use `/e` or `/ingest` instead.
@@ -111,6 +116,8 @@ posthog.init('<ph_project_token>', {
 ```
 
 </MultiLanguage>
+
+If capture requests from react-native-web fail the CORS preflight, check that your proxy's `Access-Control-Allow-Headers` list includes the headers in the [checklist](#checklist).
 
 ### Events not appearing
 

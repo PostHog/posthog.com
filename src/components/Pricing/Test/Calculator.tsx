@@ -206,10 +206,25 @@ export const Calculator = ({ hideHeader = false, id = 'calculator' }: Calculator
                                 for startups and non-profits
                             </SidebarListItem>
                             <SidebarListItem>
-                                We're transparent about <Link href="/docs/billing/what-you-pay-for-per-event" className={sidebarLinkClasses}>
-                                    what you actually pay for
-                                </Link>{' '}
-                                so you can decide whether to build or buy each part of our stack.
+                                We're transparent about what you actually pay for with{' '}
+                                <Link href="/docs/billing/what-you-pay-for-per-event" className={sidebarLinkClasses}>
+                                    events
+                                </Link>
+                                ,{' '}
+                                <Link
+                                    href="/docs/billing/what-you-pay-for-per-recording"
+                                    className={sidebarLinkClasses}
+                                >
+                                    recordings
+                                </Link>
+                                , and{' '}
+                                <Link
+                                    href="/docs/billing/what-you-pay-for-per-feature-flag"
+                                    className={sidebarLinkClasses}
+                                >
+                                    feature flags
+                                </Link>
+                                , so you can decide whether to build or buy each part of our stack.
                             </SidebarListItem>
                         </SidebarList>
                     </div>

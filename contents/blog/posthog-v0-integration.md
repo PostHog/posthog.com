@@ -32,7 +32,7 @@ v0 can build directly on real codebases, enabling teams to ship production-ready
 
 With PostHog as a partner, v0 doesn’t just generate code against your repository – it can do so with an understanding of how your product actually behaves in production. It has access to experiment results, user behavior patterns, feature flag state, and error impact, which means the software you generate reflects real product data rather than assumptions about how the product should work.
 
-There's so much you can do with PostHog in v0 that we asked our Growth team what types of prompts they'd start with.
+There's so much you can do with PostHog in v0 that we asked our <SmallTeam slug="growth">Growth team</SmallTeam> what types of prompts they'd start with.
 
 ### Act based on experiment results
 
@@ -42,7 +42,7 @@ When iterating on onboarding or activation flows, existing experiments often alr
 
 > Based on the onboarding experiment testing long vs short signup, show me the metrics and then generate a signup flow aligned with the winning variant.
 
-**Insights from our Growth team:** You can use this when redesigning signup or pricing pages. For example, if a shorter signup form improved completion rate but reduced activation, that tells you friction wasn’t the only issue. You might keep the shorter form but strengthen the first-run experience, add clearer value framing, or tailor the flow by acquisition channel instead of treating all users the same.
+**Insights from our <SmallTeam slug="growth">Growth team</SmallTeam>:** You can use this when redesigning signup or pricing pages. For example, if a shorter signup form improved completion rate but reduced activation, that tells you friction wasn’t the only issue. You might keep the shorter form but strengthen the first-run experience, add clearer value framing, or tailor the flow by acquisition channel instead of treating all users the same.
 
 ### Turn ideas into multivariate flags
 
@@ -52,7 +52,7 @@ Product changes are rarely binary. v0 can help turn a concrete idea into a prope
 
 > Create a multivariate feature flag in PostHog for our new ‘Quick Actions’ button. Variant A is yellow, variant B is green.
 
-**Insights from our Growth team:** Use this for things like CTA color, button placement, or dashboard layout variations. Instead of debating whether a brighter button “feels more clickable,” you can ship both versions behind a multivariate flag and measure downstream impact. Not just clicks, but whether users actually complete the next meaningful action.
+**Insights from our <SmallTeam slug="growth">Growth team</SmallTeam>:** Use this for things like CTA color, button placement, or dashboard layout variations. Instead of debating whether a brighter button “feels more clickable,” you can ship both versions behind a multivariate flag and measure downstream impact. Not just clicks, but whether users actually complete the next meaningful action.
 
 ### Ask product questions and act on the answers
 
@@ -62,7 +62,7 @@ Understanding what users do often comes down to a few focused questions. v0 can 
 
 > Show me a funnel from page view to signup, broken down by referral source.
 
-**Insights from our Growth team:** You can use this when evaluating campaign traffic. If paid users convert differently from organic users, you could generate different landing page variants tailored to intent. It’s also helpful before rewriting homepage copy – if most drop-offs happen before pricing is even viewed, the issue likely isn’t the pricing table.
+**Insights from our <SmallTeam slug="growth">Growth team</SmallTeam>:** You can use this when evaluating campaign traffic. If paid users convert differently from organic users, you could generate different landing page variants tailored to intent. It’s also helpful before rewriting homepage copy – if most drop-offs happen before pricing is even viewed, the issue likely isn’t the pricing table.
 
 ### Find drop-offs and close the loop
 
@@ -72,7 +72,7 @@ Identifying where users drop off is only useful if it leads to follow-up. With P
 
 > Find my worst-performing funnel, then create a survey targeting users who dropped off asking what went wrong.
 
-**Insights from our Growth team:** You can use this for onboarding steps with unexplained friction. If users consistently abandon at, for example, “Connect your first integration,” you can automatically trigger a short survey for that segment and ask whether it’s confusion, missing documentation, or lack of perceived value. That feedback can immediately shape the next iteration.
+**Insights from our <SmallTeam slug="growth">Growth team</SmallTeam>:** You can use this for onboarding steps with unexplained friction. If users consistently abandon at, for example, “Connect your first integration,” you can automatically trigger a short survey for that segment and ask whether it’s confusion, missing documentation, or lack of perceived value. That feedback can immediately shape the next iteration.
 
 ### Create and summarize surveys
 
@@ -82,7 +82,7 @@ Qualitative feedback is most useful when patterns are clear. v0 can help create 
 
 > Create an open-text survey asking users: 'What's the one thing you'd change about our product?' and target it to users who've been active for at least 30 days.
 
-**Insights from our Growth team:** Try to use this after launches or major UI changes. Instead of manually reading hundreds of open-text responses, look for recurring themes like “navigation confusion” or “missing export options.” That will make it easier to prioritize fixes based on frequency and impact rather than on the loudest individual comment. Once survey responses come in, use a follow-up prompt to pull survey stats and identify the most common themes.
+**Insights from our <SmallTeam slug="growth">Growth team</SmallTeam>:** Try to use this after launches or major UI changes. Instead of manually reading hundreds of open-text responses, look for recurring themes like “navigation confusion” or “missing export options.” That will make it easier to prioritize fixes based on frequency and impact rather than on the loudest individual comment. Once survey responses come in, use a follow-up prompt to pull survey stats and identify the most common themes.
 
 ### Debug anticipating user impact 
 
@@ -92,7 +92,7 @@ Errors are easier to prioritize when they’re tied to user impact. v0 can query
 
 > Show me the top errors affecting the most users this week, and any new errors that appeared after yesterday’s deploy.
 
-**Insights from our Growth team:** This should be useful after releases. If a new deploy introduced an error affecting, let's say, 15% of active users in a critical flow, that takes priority over a rare edge-case bug. It will also help you connect technical issues to real user journeys – for example, whether the error blocks upgrade, onboarding, or core usage.
+**Insights from our <SmallTeam slug="growth">Growth team</SmallTeam>:** This should be useful after releases. If a new deploy introduced an error affecting, let's say, 15% of active users in a critical flow, that takes priority over a rare edge-case bug. It will also help you connect technical issues to real user journeys – for example, whether the error blocks upgrade, onboarding, or core usage.
 
 ### Keep LLM costs visible
 
@@ -102,7 +102,7 @@ When building AI features, cost trends matter as much as functionality. v0 can s
 
 > Which LLM model is costing me the most this week, and how is the spend trending?
 
-**Insights from our Growth team:** This comes handy when testing different models for AI-powered features. If GPT-4-level performance doesn’t meaningfully improve user outcomes compared to a cheaper model, that’s an immediate optimization opportunity. 
+**Insights from our <SmallTeam slug="growth">Growth team</SmallTeam>:** This comes handy when testing different models for AI-powered features. If GPT-4-level performance doesn’t meaningfully improve user outcomes compared to a cheaper model, that’s an immediate optimization opportunity. 
 
 ---
 

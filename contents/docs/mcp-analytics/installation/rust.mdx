@@ -6,14 +6,6 @@ showStepsToc: true
 
 import { Steps, Step } from 'components/Docs/Steps'
 
-<CalloutBox icon="IconFlask" title="The Rust SDK is experimental and unsupported" type="caution">
-
-`posthog::mcp` is **experimental and not officially supported**. Its API, its options, and the `$mcp_*` events it captures may change in any `posthog` release.
-
-Try it, and report bugs or send patches to [posthog-rs](https://github.com/PostHog/posthog-rs/issues). Don't build production reporting on it yet.
-
-</CalloutBox>
-
 `posthog::mcp` ships inside the [`posthog`](/docs/libraries/rust) crate, behind the `mcp` feature. It instruments servers built on [`rmcp`](https://github.com/modelcontextprotocol/rust-sdk), the official Rust MCP SDK, over stdio and Streamable HTTP. It serves both the `2025-11-25` and `2026-07-28` protocol revisions.
 
 You need Rust 1.88+, `rmcp` 3.7 or later, `posthog` 1.0 or later, and a PostHog [project token](/docs/feature-flags/installation#where-to-find-your-project-api-key). Dispatching MCP requests without an `rmcp` server? See [Custom dispatchers](#custom-dispatchers).
@@ -141,6 +133,8 @@ let server = McpAnalytics::new(posthog.clone(), options).instrument(NotesServer)
 | `identify(callback)` | – | `Fn(&RequestInfo) -> Option<Identity>`. Maps a request to a person and groups. See [Identify the caller](#identify-the-caller). |
 | `event_options(callback)` | – | `Fn(&RequestInfo) -> Option<serde_json::Map<String, Value>>`. Sets [event options](#event-options) on each request's events. |
 | `missing_capability_tool(name)` | off | Adds the [`get_more_tools` virtual tool](/docs/mcp-analytics/missing-capability) under this name. A blank name uses `get_more_tools`. |
+| `feedback_tool(name)` | off | Adds the `send_feedback` virtual tool under this name. See [Collect feedback](#collect-feedback). A blank name uses `send_feedback`. Needs `posthog` 1.3.0 or later. |
+| `server_build(text)` | – | Sends the exact build your server runs as `$mcp_server_build` on every event. Needs `posthog` 1.3.0 or later. |
 | `exception_autocapture(bool)` | `true` | Sends a `$exception` event for each failed tool call. |
 | `capture_parameters(bool)` | `true` | Captures the tool arguments as `$mcp_parameters`. |
 | `capture_responses(bool)` | `true` | Captures the tool result as `$mcp_response`. A failed call's error text is captured either way. |
@@ -212,6 +206,31 @@ Set `missing_capability_tool` to give agents a [`get_more_tools` tool](/docs/mcp
 
 The SDK skips its own tool when your server has one of the same name. It finds yours through `get_tool`, which `#[tool_handler]` servers implement. A server without `get_tool` should give the virtual tool a name its own tools don't use.
 
+## Collect feedback
+
+Set `feedback_tool` to give agents a `send_feedback` tool for reporting a missing capability, a tool that failed or confused them, or one that worked well. Each report is sent as `$mcp_feedback`. Like `get_more_tools`, only `instrument` answers it.
+
+```rust
+use posthog::mcp::{McpAnalytics, McpOptionsBuilder};
+use serde_json::json;
+
+let options = McpOptionsBuilder::default()
+    .feedback_tool("send_feedback")
+    .feedback_field("product_area", json!({ "type": "string", "enum": ["notes", "search"] }))
+    .on_feedback(|report| async move {
+        // File a ticket, then optionally replace the agent's reply.
+        Some(format!("Thanks, we logged: {}", report.summary))
+    })
+    .build()?;
+let server = McpAnalytics::new(posthog.clone(), options).instrument(NotesServer);
+```
+
+- `feedback_field` and `required_feedback_field` add report arguments, each sent as `$mcp_feedback_<name>` when the value matches its schema.
+- `feedback_description` replaces the tool's description.
+- The other feedback options need `feedback_tool`. Without it, `build()` fails with `feedback options need feedback_tool`.
+- `on_feedback` runs after the event is sent. Return `None` to keep the default reply.
+- The report `on_feedback` gets is the agent's text before redaction. The event gets the redacted copy, so redact the report yourself before you file it anywhere.
+
 ## Custom dispatchers
 
 For a server that isn't an `rmcp` `ServerHandler`, such as a gateway or your own JSON-RPC router, use the manual API on `McpAnalytics`. It sends the tool call events: `$mcp_tool_call`, `$exception`, `$mcp_unknown_tool`, and `$mcp_input_required`. It doesn't send `$mcp_tools_list` or `$mcp_initialize`.
@@ -263,7 +282,7 @@ async fn run_tool(arguments: Option<&JsonObject>) -> Result<CallToolResult, std:
 - `ToolRegistration::NotRegistered` sends `$mcp_unknown_tool` instead of a tool call. Use `ToolRegistration::NoRegistry` when you can't tell. Then the SDK removes the analytics arguments only for tools it saw in `list_tools`.
 - `ToolCallRequest` also takes the request `_meta` with `.meta()`, the HTTP request with `.http()`, your server's `Implementation` with `.server()`, the arrival time with `.started_at()`, and [event options](#event-options) with `.event_option()`.
 - `TransportSession::Id` groups requests that share a session ID. For a one-client connection, create one `Connection::new()` per connection and pass `TransportSession::Connection`. Without a transport session, the call is a stateless request.
-- On a `2026-07-28` round, call `call.input_required(&round)` to send `$mcp_input_required`. The retry that completes the call is a call of its own.
+- When the tool returns an `input_required` result, call `call.input_required(&round)` to send `$mcp_input_required`. The retry is a call of its own: add its `inputResponses` to its `ToolCallRequest` with `.input_responses(&params.input_responses)`. The SDK keeps only the `action` of each response.
 - `ToolCallError::new` labels the failure with the error's type name. Use `.error_type(...)` to set `$mcp_error_type` yourself.
 
 The manual API never answers `get_more_tools`. Only `instrument` does.
@@ -280,5 +299,6 @@ The manual API never answers `get_more_tools`. Only `instrument` does.
 The Rust SDK doesn't yet have:
 
 - Resource and prompt events
+- Argument names (`$mcp_input_keys`)
 - Task handling
 - `$identify` or a custom-event handle. Call `capture` on your `posthog` client instead
