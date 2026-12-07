@@ -15,8 +15,6 @@ import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
 The Google Gemini connector syncs models, files, context caches (cached contents), batch jobs, file search stores, and their documents from the Google Cloud project behind your Gemini API key into the PostHog Data warehouse.
 
-The Google Gemini source is in beta.
-
 ## Prerequisites
 
 You need a Gemini API key. If the key has API restrictions, it must allow the Generative Language API.
