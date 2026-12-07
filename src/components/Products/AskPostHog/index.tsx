@@ -7,7 +7,6 @@ import { Tooltip } from 'components/UI/Tooltip'
 import { colorEmphasis } from 'components/UI/colors'
 import type { ColorName } from 'components/UI/colors'
 import { SECTION_H2 } from 'components/Products/ReaderViewProduct/helpers'
-
 export interface AskPostHogChat {
     /** Name shown when there's no `feature`, e.g. `correlation`. */
     topic: string
@@ -168,10 +167,10 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
     }
 
     return (
-        <div className="@container rounded-md bg-primary p-4 shadow-[0_-8px_20px_-10px_rgb(0_0_0/0.25),0_25px_50px_-12px_rgb(0_0_0/0.25)] @2xl:p-6">
-            <h2 className={`${SECTION_H2} flex flex-wrap items-center gap-x-2.5 gap-y-2`}>
+        <div className="@container rounded-2xl bg-primary p-4 shadow-[0_-6px_20px_-6px_rgb(0_0_0/0.1),0_20px_25px_-5px_rgb(0_0_0/0.1),0_8px_10px_-6px_rgb(0_0_0/0.1)] @2xl:p-6">
+            <h2 className={`${SECTION_H2} !mb-1 flex flex-wrap items-center gap-x-[0.3em]`}>
                 Ask
-                <span className="mx-1 inline-flex size-12 -rotate-6 items-center justify-center rounded-xl bg-white shadow-xl [&_svg]:!h-auto [&_svg]:!w-8">
+                <span className="inline-flex shrink-0 [&_svg]:!h-auto [&_svg]:!w-[1.3em]">
                     <Logo layout="logomark" />
                 </span>
                 PostHog anything
@@ -221,7 +220,7 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                         </div>
                     </div>
 
-                    <div className="flex min-w-0 flex-col">
+                    <div className="flex min-w-0 flex-col bg-primary">
                         <div className="relative flex-1">
                             <div aria-hidden className="invisible">
                                 <Thread chat={chats[0]} asked={[]} />
