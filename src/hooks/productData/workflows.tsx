@@ -19,6 +19,8 @@ import { features } from './workflows/features'
 import { applications, keyFeatures } from './workflows/slides'
 import { getTool } from '../../data/tools'
 import { PRODUCT_COLORS } from 'constants/productColors'
+import hedgehogTransformerPng from 'hoggies/transformer.png'
+import hedgehogWorkflowsPng from 'hoggies/workflows.png'
 
 export const workflows = {
     ...getTool('workflows_emails'),
@@ -208,15 +210,15 @@ export const workflows = {
     questions: [
         {
             question: 'How do I set up an email drip campaign?',
-            url: '/docs/workflows/email-drip-campaign',
+            url: '/docs/workflows/automations/first-automation',
         },
         {
             question: 'How do I create emails with PostHog AI?',
-            url: '/docs/workflows/create-emails-ai',
+            url: '/docs/workflows/email-editor',
         },
         {
             question: 'How do I configure email, Slack, or other channels?',
-            url: '/docs/workflows/configure-channels',
+            url: '/docs/workflows/domain',
         },
         {
             question: 'How do I run A/B tests inside workflows?',
@@ -228,7 +230,7 @@ export const workflows = {
         },
         {
             question: 'How do I manage opt-outs and suppressions?',
-            url: '/docs/workflows/opt-outs',
+            url: '/docs/workflows/email/opt-outs',
         },
     ],
     comparison: {
@@ -312,11 +314,11 @@ export const workflows = {
     ],
     worksWith: ['experiments', 'product-analytics', 'feature-flags', 'error-tracking'],
     ai: {
-        image: 'https://res.cloudinary.com/dmukukwp6/image/upload/transformer_hedgehog_2a379334d7.png',
+        image: hedgehogTransformerPng,
         imageAlt: 'A robot hedgehog running a workflow',
         imageClasses: 'max-w-[360px]',
         description: 'build the automation and ship it on your behalf',
-        // Reshaped from ai.skills + contents/docs/workflows/create-emails-ai.mdx
+        // Reshaped from ai.skills + contents/docs/workflows/email-editor.mdx
         intro: 'Ask PostHog AI to generate email templates and set up multi-step workflows from the triggers, conditions, and actions you describe.',
         mcpFeatures: ['workflows'],
         skills: [
@@ -324,7 +326,7 @@ export const workflows = {
             'Sets up multi-step workflows from the triggers, conditions, and actions you describe',
             'Recommends which workflows to build and when to run them based on your product metrics',
         ],
-        // Prompts reshaped from previous ai.prompts + contents/docs/workflows/create-emails-ai.mdx.
+        // Prompts reshaped from previous ai.prompts + contents/docs/workflows/email-editor.mdx.
         // Tool names verified against src/data/mcp-tools.json (feature: workflows).
         groups: [
             {
@@ -379,14 +381,14 @@ export const workflows = {
         },
     ],
     hog: {
-        src: 'https://res.cloudinary.com/dmukukwp6/image/upload/posthog.com/src/images/sales/phone-hog-light.png',
-        alt: 'A hedgehog wiring up a workflow',
+        src: hedgehogWorkflowsPng,
+        alt: 'A hedgehog holding up a workflow',
         footerClasses: 'max-w-[360px]',
         classes: 'absolute bottom-0 right-0 w-auto h-auto max-w-[min(90vw,480px)] @2xl:max-w-xl',
     },
     hogs: {
         default: {
-            src: 'https://res.cloudinary.com/dmukukwp6/image/upload/workflows_hog_791169c2d0.png',
+            src: hedgehogWorkflowsPng,
             alt: 'A hedgehog automating workflows',
         },
         // Perches on the bottom-right of the Overview screenshot.

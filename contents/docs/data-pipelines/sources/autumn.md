@@ -33,7 +33,7 @@ You'll be asked for:
 
 <SyncModes />
 
-All Autumn tables are full refresh. Each sync replaces the contents of the table.
+The `Events` table supports incremental sync on the `timestamp` field. All other Autumn tables are full refresh. Each sync replaces the contents of the table.
 
 ## Configuration
 

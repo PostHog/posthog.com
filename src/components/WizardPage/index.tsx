@@ -13,6 +13,7 @@ import Link from 'components/Link'
 import ProductList from 'components/ProductList'
 import { getLogo, getDarkClassForLogo } from '../../constants/logos'
 import WizardCommand from 'components/WizardCommand'
+import hedgehogWizard1Png from 'hoggies/wizard-1.png'
 
 function WizardHeader(): JSX.Element {
     return (
@@ -42,11 +43,7 @@ function WizardHeader(): JSX.Element {
                     <WizardCommand slim />
                 </div>
                 <div className="shrink-0">
-                    <img
-                        src="https://res.cloudinary.com/dmukukwp6/image/upload/wizard_3f8bb7a240.png"
-                        alt="PostHog Wizard hedgehog"
-                        className="w-40 @lg:w-56"
-                    />
+                    <img src={hedgehogWizard1Png} alt="PostHog Wizard hedgehog" className="w-40 @lg:w-56" />
                 </div>
             </div>
         </header>
@@ -106,7 +103,7 @@ const frameworkCategories = [
     {
         label: 'Backend',
         frameworks: [
-            { name: 'Laravel', logo: 'laravel', url: '/docs/libraries/laravel' },
+            { name: 'Laravel', logo: 'laravel', url: '/docs/libraries/laravel-php' },
             { name: 'Django', logo: 'django', url: '/docs/libraries/django' },
             { name: 'Flask', logo: 'flask', url: '/docs/libraries/flask' },
             { name: 'FastAPI', logo: 'python', url: '/docs/libraries/python' },

@@ -95,7 +95,7 @@ In Yakko’s case, he:
 
 - created a key metrics dashboard that he would dig into a few times a day.
 - watched [session replays](/tutorials/explore-insights-session-recordings) of the feature to see if it was having the intended impact or causing any confusion (he fixed a few visual regressions as a result of this).
-- used the [user interview app](/docs/apps/user-interview) to prompt users who tried sampling for a user interview.
+- used the user interview app to prompt users who tried sampling for a user interview.
 
 ![Dashboard](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/measuring-feature-success/dashboard.png)
 

@@ -36,7 +36,7 @@ PostHog’s co-founders, Tim and James, wrote [our public handbook](/handbook/) 
 
 ## 2. Your early users could be your best hires
 
-In the early days, PostHog’s CEO, [James Hawkins](/james), would check out people who starred the repo and sometimes get in touch to gather feedback. One such call resulted in our third hire, [James Greenhill](/jams).
+In the early days, PostHog’s CEO, [James Hawkins](/community/profiles/27732), would check out people who starred the repo and sometimes get in touch to gather feedback. One such call resulted in our third hire, [James Greenhill](/community/profiles/30174).
 
 On the call, James G explained Uber (where he worked) had built a bunch of internal tools like PostHog for data control reasons. He found the project interesting and wanted to work on it. He ended up doing a few days of paid work and the rest is history.
 
@@ -155,7 +155,7 @@ In contrast, someone who’s worked exclusively at FAANG-type companies c.2012-2
 
 [Why do companies over-hire?](https://waysofworkingcollection.substack.com/p/why-do-companies-over-hire/) — **Josephine Conneely:** “If [hiring for growth] ask yourself, what would the leanest version of hiring look like? What is the expected output difference versus current hiring plans? It may be possible to achieve most of your growth goals with a smaller team.”
 
-[What we learned about hiring from our first five employees](https://posthog.com/blog/posthog-first-five) — **Andy Vandervell:** “While it's tempting to search for "that hire" who will magically transform your product and company, this is a fool's errand. Successful companies are built on collective strength, which is why talent compounds is one of our core values.”
+[What we learned about hiring from our first five employees](/founders/posthog-first-five) — **Andy Vandervell:** “While it's tempting to search for "that hire" who will magically transform your product and company, this is a fool's errand. Successful companies are built on collective strength, which is why talent compounds is one of our core values.”
 
 _Words by Andy Vandervell, who thinks watermelon is pointless._
 

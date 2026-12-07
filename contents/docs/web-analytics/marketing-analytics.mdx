@@ -79,29 +79,26 @@ The campaign breakdown table provides detailed performance metrics by individual
 
 ### Ad performance overview
 
-The ad performance overview displays summary metric cards at the top of the dashboard, organized into two collapsible groups:
+The ad performance overview shows up to five top-line metric cards above the chart. Each card has an icon that shows where the metric comes from. Hover over it to see the source:
 
-- **Ad platforms** – Metrics reported by your connected ad platforms, such as impressions, clicks, cost, and CTR
-- **PostHog** – Your configured conversion goals and cost per conversion
+- Ad platforms: Metrics reported by your connected ad platforms, such as impressions, clicks, cost, and CTR
+- PostHog: Your configured conversion goals and cost per conversion
 
-Each group shows how many metrics are currently visible out of the total available.
+By default, the overview shows up to two PostHog metrics and fills the remaining slots with ad platform metrics.
 
-#### Configure metrics
+#### Edit top-line metrics
 
-Click **Configure metrics** to customize which metrics appear in the overview. In the configuration modal, you can:
+To choose which metrics appear in the overview:
 
-- **Show or hide individual metrics** using the checkbox next to each metric name
-- **Show or hide entire groups** using the **Show all** and **Hide all** buttons for each section
-- **Reorder metrics** within each group using the up and down arrow buttons
-- **Reset to defaults** to restore the original visibility and order
+1. Click **Options** in the top right of the dashboard. This option isn't available on the **Search performance** tab.
+2. Click **Edit top-line metrics**.
+3. In the **Shown** list, use the up and down arrows to reorder the metrics.
+4. Under **Ad platforms** and **PostHog**, use the checkboxes to add or remove metrics. You can show up to five metrics. When five are selected, the other checkboxes are disabled until you clear one.
+5. Click **Apply** to save your changes, or **Cancel** to discard them. Click **Reset to defaults** to restore the default selection.
 
-Click **Apply** to save your changes or **Cancel** to discard them. Configuring overview metrics does not affect table columns or the underlying queries.
+You need to choose at least one metric. Editing top-line metrics does not affect table columns or the underlying queries.
 
-#### Collapse groups
-
-Click the group name (**Ad platforms** or **PostHog**) to collapse or expand that section. Collapsing a group hides the cards temporarily without removing them from your configuration.
-
-Visibility, order, and collapsed state are saved per project in your browser and persist across page reloads.
+Your selection and its order are saved per project in your browser and persist across page reloads.
 
 ## Settings and configuration
 
@@ -128,16 +125,24 @@ PostHog can automatically sync marketing data from supported advertising platfor
 
 **Supported native sources:**
 
-| Platform      | Setup Guide                                               | Required Tables                               |
-| ------------- | --------------------------------------------------------- | --------------------------------------------- |
-| Google Ads    | [Setup guide](/docs/data-pipelines/sources/google-ads)    | `campaign` and `campaign_overview_stats`      |
-| LinkedIn Ads  | [Setup guide](/docs/data-pipelines/sources/linkedin-ads)  | `campaign_groups` and `campaign_group_stats`  |
-| Meta Ads      | [Setup guide](/docs/data-pipelines/sources/meta-ads)      | `campaigns` and `campaign_stats`              |
-| Pinterest Ads | [Setup guide](/docs/data-pipelines/sources/pinterest-ads) | `campaigns` and `campaign_analytics`          |
-| TikTok Ads    | [Setup guide](/docs/data-pipelines/sources/tiktok-ads)    | `campaigns` and `campaign_report`             |
-| Reddit Ads    | [Setup guide](/docs/data-pipelines/sources/reddit-ads)    | `campaigns` and `campaign_report`             |
-| Bing Ads      | [Setup guide](/docs/data-pipelines/sources/bing-ads)      | `campaigns` and `campaign_performance_report` |
-| Snapchat Ads  | [Setup guide](/docs/data-pipelines/sources/snapchat-ads)  | `campaigns` and `campaign_stats_daily`        |
+| Platform      | Setup Guide                                                  | Required Tables                               |
+| ------------- | ------------------------------------------------------------ | --------------------------------------------- |
+| Google Ads    | [Setup guide](/docs/data-pipelines/sources/google-ads)       | `campaign` and `campaign_overview_stats`      |
+| LinkedIn Ads  | [Setup guide](/docs/data-pipelines/sources/linkedin-ads)     | `campaign_groups` and `campaign_group_stats`  |
+| Meta Ads      | [Setup guide](/docs/data-pipelines/sources/meta-ads)         | `campaigns` and `campaign_stats`              |
+| Pinterest Ads | [Setup guide](/docs/data-pipelines/sources/pinterest-ads)    | `campaigns` and `campaign_analytics`          |
+| TikTok Ads    | [Setup guide](/docs/data-pipelines/sources/tiktok-ads)       | `campaigns` and `campaign_report`             |
+| Reddit Ads    | [Setup guide](/docs/data-pipelines/sources/reddit-ads)       | `campaigns` and `campaign_report`             |
+| Bing Ads      | [Setup guide](/docs/data-pipelines/sources/bing-ads)         | `campaigns` and `campaign_performance_report` |
+| Snapchat Ads  | [Setup guide](/docs/data-pipelines/sources/snapchat-ads)     | `campaigns` and `campaign_stats_daily`        |
+| Amazon Ads    | [Setup guide](/docs/data-pipelines/sources/amazon-ads)       | `sp_campaigns` and `sp_campaign_reports`      |
+| Rokt Ads      | [Setup guide](/docs/data-pipelines/sources/rokt-ads)         | `CampaignPerformance`                         |
+| Apple Ads     | [Setup guide](/docs/data-pipelines/sources/apple-search-ads) | `campaigns` and `campaign_report`             |
+| OpenAI Ads    | [Setup guide](/docs/data-pipelines/sources/openai-ads)       | `campaigns` and `campaign_insights`           |
+
+For Amazon Ads, Marketing Analytics includes Sponsored Products campaigns only.
+
+For Apple Ads, also sync `ad_groups` and `ad_group_report` to break down performance by ad group. OpenAI Ads data is available at the campaign level only.
 
 Each native source automatically handles data formatting and provides the required campaign and performance data. The configuration interface shows which tables are syncing and which still need to be enabled.
 

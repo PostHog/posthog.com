@@ -85,6 +85,7 @@ describe('the real docs nav', () => {
             android: ['3.x.x', '4.x.x', 'migration'],
             flutter: ['5.x.x', '6.x.x', 'migration'],
             node: ['5.x.x', '6.x.x', 'migration'],
+            'react-native': ['4.x.x', '5.x.x', 'migration'],
         }
         for (const [sdk, names] of Object.entries(pages)) {
             const expected = sectionFor(`/docs/libraries/${sdk}`)
@@ -103,12 +104,18 @@ describe('the real docs nav', () => {
         assert.equal(sectionFor('/docs/model-context-protocol'), 'Self-driving')
         assert.equal(sectionFor('/docs/model-context-protocol/tools'), 'Self-driving')
         assert.equal(sectionFor('/docs/cli'), 'Self-driving')
+        assert.equal(sectionFor('/docs/cli/migrating'), 'Self-driving')
         assert.equal(sectionFor('/docs/self-driving/web'), 'Self-driving')
     })
 
     test('Self-driving pages use the Self-driving sidebar', () => {
         assert.equal(sectionFor('/docs/self-driving'), 'Self-driving')
         assert.equal(sectionFor('/docs/self-driving/pricing'), 'Self-driving')
+    })
+
+    // The AI Observability menu links to this page too. Its entry adds a hash, so it doesn't take the page over.
+    test('the AI Observability link page uses the Distributed tracing sidebar', () => {
+        assert.equal(sectionFor('/docs/distributed-tracing/link-ai-observability'), 'Distributed tracing')
     })
 
     test('every docs URL resolves to a section that lists it', () => {

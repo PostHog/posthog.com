@@ -7,12 +7,14 @@ import { ProductScreenshot } from 'components/ProductScreenshot'
 import { ProductVideo } from 'components/ProductVideo'
 import Link from 'components/Link'
 import CloudinaryImage from 'components/CloudinaryImage'
+import HoggieImage from 'components/HoggieImage'
 import PlatformInstall from 'components/PlatformInstall'
 import ProductList from 'components/ProductList'
 import WizardCTA from 'components/WizardCTA'
 import ElevenLabsLogo from 'components/CustomerLogos/ElevenLabsLogo'
 import HeygenLogo from 'components/CustomerLogos/HeygenLogo'
 import ExaLogo from 'components/CustomerLogos/ExaLogo'
+import hedgehogCodeBubblePng from 'hoggies/code-bubble.png'
 
 export default function PostHogMCPLanding(): JSX.Element {
     const [isIdle, setIsIdle] = useState(false)
@@ -46,7 +48,7 @@ export default function PostHogMCPLanding(): JSX.Element {
         <>
             <SEO
                 title="PostHog MCP - A product analyst that lives in your editor"
-                description="With PostHog MCP, your AI agents can grab session replays, summarize user behavior, build funnels, and turn bug reports into PRs, all from Claude Code, Cursor, Zed, or Windsurf. No per-seat pricing, no credit card."
+                description="With PostHog MCP, your AI agents can grab session replays, summarize user behavior, build funnels, and turn bug reports into PRs, all from Claude Code, Codex, Grok Build, or Zed. No per-seat pricing, no credit card."
                 noindex
             />
             <ReaderView
@@ -92,12 +94,12 @@ export default function PostHogMCPLanding(): JSX.Element {
                             </Link>
                             , your agents become PostHog geniuses. Instead of manually searching for insights, data, or
                             trends in the PostHog user interface, just ask your agent to use the PostHog MCP. Works with
-                            Cursor, Codex, Claude Code, Windsurf, VS Code, and others.
+                            Claude Code, Codex, Grok Build, VS Code, and others.
                         </p>
                     </div>
                     <div className="flex justify-center">
-                        <CloudinaryImage
-                            src="https://res.cloudinary.com/dmukukwp6/image/upload/Group_143773_7436a145da_622d666c76.png"
+                        <HoggieImage
+                            src={hedgehogCodeBubblePng}
                             alt="PostHog MCP in your editor"
                             className="w-full max-w-[350px] mx-auto"
                         />
@@ -210,7 +212,7 @@ export default function PostHogMCPLanding(): JSX.Element {
                             />
 
                             <ul>
-                                <li>Works with Claude, Cursor, Windsurf, and any MCP-compatible client</li>
+                                <li>Works with Claude Code, Codex, Grok Build, and any MCP-compatible client</li>
                                 <li>HogQL (our SQL) and the UI insight builder are there when you need them</li>
                                 <li>Full audit log of every query run on your data, by humans or agents</li>
                             </ul>

@@ -112,7 +112,7 @@ The event properties `$set` and `$set_once` can now be used on any event to set 
 
 Previously, this would only work on `$identify` events, making it so that you needed to call multiple methods in order to send an event and set user properties based on the same data. But now, you can do it all in one, as shown in the image above.
 
-### [Event Sequence Timer](https://posthog.com/plugins/event-sequence-timer-plugin)
+### Event Sequence Timer
 
 ![Event Sequence Timer](https://posthog-static-files.s3.us-east-2.amazonaws.com/Website-Assets/Array/time-events.png)
 
@@ -197,7 +197,7 @@ In addition to the highlights listed above, we also merged a bunch of PRs improv
 -   Fix getting earliest timestamp on EE with no events [\#3501](https://github.com/PostHog/posthog/pull/3501) ([macobo](https://github.com/macobo))
 -   Fix filtering sessions by action with property filters [\#3500](https://github.com/PostHog/posthog/pull/3500) ([macobo](https://github.com/macobo))
 -   Update plugin server to 0.10.3 [\#3498](https://github.com/PostHog/posthog/pull/3498) ([posthog-bot](https://github.com/posthog-bot))
--   Run all connections through clickhouse connection pooler [\#3495](https://github.com/PostHog/posthog/pull/3495) ([fuziontech](https://github.com/fuziontech))
+-   Run all connections through warehouse connection pooler [\#3495](https://github.com/PostHog/posthog/pull/3495) ([fuziontech](https://github.com/fuziontech))
 -   Reduce calls to api/action [\#3493](https://github.com/PostHog/posthog/pull/3493) ([timgl](https://github.com/timgl))
 -   e2e-test-runner: Only start webpack if not already running [\#3484](https://github.com/PostHog/posthog/pull/3484) ([macobo](https://github.com/macobo))
 -   Fix: funnels & retention person links, funnel calculations [\#3483](https://github.com/PostHog/posthog/pull/3483) ([macobo](https://github.com/macobo))
@@ -217,7 +217,7 @@ In addition to the highlights listed above, we also merged a bunch of PRs improv
 -   Bar chart by value [\#3457](https://github.com/PostHog/posthog/pull/3457) ([macobo](https://github.com/macobo))
 -   Update plugin server to 0.9.28 [\#3456](https://github.com/PostHog/posthog/pull/3456) ([posthog-bot](https://github.com/posthog-bot))
 -   Send all events to plugin server [\#3452](https://github.com/PostHog/posthog/pull/3452) ([mariusandra](https://github.com/mariusandra))
--   Fix setting up test databases on clickhouse [\#3451](https://github.com/PostHog/posthog/pull/3451) ([macobo](https://github.com/macobo))
+-   Fix setting up test databases on warehouse [\#3451](https://github.com/PostHog/posthog/pull/3451) ([macobo](https://github.com/macobo))
 -   Update plugin server to 0.9.26 [\#3450](https://github.com/PostHog/posthog/pull/3450) ([posthog-bot](https://github.com/posthog-bot))
 -   Update plugin server to 0.9.25 [\#3447](https://github.com/PostHog/posthog/pull/3447) ([posthog-bot](https://github.com/posthog-bot))
 -   change frequency of cohort calculation [\#3446](https://github.com/PostHog/posthog/pull/3446) ([EDsCODE](https://github.com/EDsCODE))
@@ -273,7 +273,7 @@ In addition to the highlights listed above, we also merged a bunch of PRs improv
 -   Support client-side compact number formatting & instrumentation [\#3360](https://github.com/PostHog/posthog/pull/3360) ([paolodamico](https://github.com/paolodamico))
 -   retention dashboard item refresh bug [\#3359](https://github.com/PostHog/posthog/pull/3359) ([EDsCODE](https://github.com/EDsCODE))
 -   3293 retention hourly bug [\#3358](https://github.com/PostHog/posthog/pull/3358) ([EDsCODE](https://github.com/EDsCODE))
--   Fix filtering on elements clickhouse [\#3354](https://github.com/PostHog/posthog/pull/3354) ([timgl](https://github.com/timgl))
+-   Fix filtering on elements warehouse [\#3354](https://github.com/PostHog/posthog/pull/3354) ([timgl](https://github.com/timgl))
 -   Clean-up post-migration of invite signup [\#3353](https://github.com/PostHog/posthog/pull/3353) ([paolodamico](https://github.com/paolodamico))
 -   Fix unselecting fields in action [\#3352](https://github.com/PostHog/posthog/pull/3352) ([timgl](https://github.com/timgl))
 -   Fix /demo feature flags loading issue [\#3350](https://github.com/PostHog/posthog/pull/3350) ([yakkomajuri](https://github.com/yakkomajuri))

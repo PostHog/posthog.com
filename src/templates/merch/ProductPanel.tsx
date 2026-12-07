@@ -117,7 +117,12 @@ export function ProductPanel(props: ProductPanelProps): React.ReactElement {
                         New
                     </div>
                 )}
-                <ProductCarousel product={product} activeSrc={activeSrc} containerWidth={containerWidth} />
+                <ProductCarousel
+                    key={product.id}
+                    product={product}
+                    activeSrc={activeSrc}
+                    containerWidth={containerWidth}
+                />
             </div>
             {subtitle && (
                 <div className="space-y-0.5 text-center">

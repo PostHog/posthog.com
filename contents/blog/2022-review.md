@@ -51,7 +51,7 @@ Tim and I therefore swapped a bunch of priorities around with each other, and (s
 
 There are two reasons we spotted this: the combination of (1) feedback from our teams and (2) a love / tradition of going for "salt of the earth curries".
 
-We regularly do [360 feedback dinners](../handbook/people/feedback) at offsites, but this feedback came from asking these questions about each other on the exec team in our 1:1s, randomly:
+We regularly do [360 feedback dinners](../handbook/people/feedback) at offsites, but this feedback came from asking these questions about each other on the <SmallTeam slug="blitzscale">exec team</SmallTeam> in our 1:1s, randomly:
 
 * What do I do that you experience as world-class?
 
@@ -89,7 +89,7 @@ It is always tempting to hire an outbound sales team. After all, we can sell the
 
 However, it just feels like [it'd be very hard to do outbound sales](../handbook/growth/sales/overview#strategy) to developers. I can't think of a worse group to target this way (this is coming from a place of experience as [I've run outbound sales teams](https://www.linkedin.com/in/j-hawkins/) before).
 
-Instead, we set up a growth team. We've had dramatic results from doing this – such as 25% improvements in our activation flow from single experiments. Yep, one experiment has led to a 25% increase in our monthly growth, forever. That's why we have such a low CAC payback period...
+Instead, we set up a <SmallTeam slug="growth">growth team</SmallTeam>. We've had dramatic results from doing this – such as 25% improvements in our activation flow from single experiments. Yep, one experiment has led to a 25% increase in our monthly growth, forever. That's why we have such a low CAC payback period...
 
 If we _had_ hired a sales team, I guarantee we'd be focusing on how to send more cold emails more effectively versus the more leveraged work of improving our onboarding, activation and billing flows.
 

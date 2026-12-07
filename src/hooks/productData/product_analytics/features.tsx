@@ -283,7 +283,7 @@ export const features = {
         title: 'MCP',
         headline: 'Analyze product usage from your editor',
         description:
-            'Query trends, funnels, retention, and usage metrics from Cursor, Claude Code, VS Code, or any MCP-compatible agent.',
+            'Query trends, funnels, retention, and usage metrics from Claude Code, Codex, Grok Build, VS Code, or any MCP-compatible agent.',
         icon: <IconPlug />,
         color: 'blue',
         features: [
@@ -349,7 +349,6 @@ export const features = {
         ],
         children: (
             <p className="mb-0">
-                MCP Analytics is in beta.{' '}
                 <Link to="/docs/mcp-analytics" state={{ newWindow: true }}>
                     Read the docs
                 </Link>{' '}

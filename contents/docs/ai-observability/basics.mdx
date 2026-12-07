@@ -4,6 +4,7 @@ title: AI Observability basics
 
 import OSButton from 'components/OSButton'
 import CalloutBox from 'components/Docs/CalloutBox'
+import { ConversationFigure } from './_snippets/conversation-figure.tsx'
 
 This page covers how your LLM calls become analytics in PostHog and defines key concepts for AI Observability.
 
@@ -64,21 +65,9 @@ PostHog captures the full message array with roles intact, so you can see exactl
 
 ## Grouping related events
 
-Most LLM applications involve multiple calls. Traces, spans, and sessions let you see how they connect:
+Most LLM applications involve multiple calls. Traces, spans, and sessions let you see how they connect. Here's one conversation with a hedgehog-care assistant, as AI Observability groups it:
 
-```mermaid
-graph TD
-    Session["Session"]
-    Trace["Trace"]
-    Generation1["Generation"]
-    Span["Span"]
-    Generation2["Generation"]
-
-    Session -.-> Trace
-    Trace --> Generation1
-    Trace --> Span
-    Span --> Generation2
-```
+<div><ConversationFigure /></div>
 
 Here's a breakdown of this hierarchy:
 

@@ -14,7 +14,7 @@ If as a new product manager or team lead you want to look at a wider range of me
 
 ### Revenue
 
-These queries are written and owned by the <SmallTeam slug="billing" />. They are standardised across products, and match the combined PostHog revenue queries. If you are intending a change, please chat to the billing team first.
+These queries are written and owned by the <SmallTeam slug="billing" />. They are standardised across products, and match the combined PostHog revenue queries. If you are intending a change, please chat to the <SmallTeam slug="billing">billing team</SmallTeam> first.
 
 - <PrivateLink url="https://us.posthog.com/project/2/dashboard/198672">Link to combined revenue dashboard</PrivateLink>
 - <PrivateLink url="https://us.posthog.com/project/2/dashboard/215472">Link to per-product revenue dashboard</PrivateLink>
@@ -70,7 +70,7 @@ We track a 4-week NPS score, but we don’t have the volume of responses we need
 
 ### Support
 
-Similar to our revenue metrics, we are reusing queries the support team has set up, broken down by product. If you need to make a change or want to understand how SLA reporting works in detail, speak to the support team.
+Similar to our revenue metrics, we are reusing queries the <SmallTeam slug="support">support team</SmallTeam> has set up, broken down by product. If you need to make a change or want to understand how SLA reporting works in detail, speak to the <SmallTeam slug="support">support team</SmallTeam>.
 
 - <PrivateLink url="https://us.posthog.com/project/2/dashboard/250270">Link to overall support dashboard</PrivateLink>
 - <PrivateLink url="https://us.posthog.com/project/2/insights/h0jiEYgF">Link to per-product ticket count insight</PrivateLink>
