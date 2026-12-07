@@ -117,15 +117,14 @@ export const workflows = {
     ],
     overview: {
         title: 'Email and automations on your product data',
-        description: '"Email everyone who signed up but never uploaded a file"',
+        description: '"Email everyone who signed up but never completed onboarding"',
         // Reshaped from contents/docs/workflows/index.mdx + start-here.mdx
         eli5: (
             <>
                 <p>
                     Workflows sends the messages your product needs. Transactional email goes out from your code,
                     broadcasts go to the people your product data picks, and automations start when someone does
-                    something in your product. Every send lands next to the events, replays, and revenue you already
-                    have in PostHog, so you can see what people did next.
+                    something in your product.
                 </p>
             </>
         ),
@@ -167,11 +166,11 @@ export const workflows = {
         rows: [
             [
                 'Product Engineers',
-                'Password resets, sign-in codes, and receipts from your backend, with each send next to what the person did after it',
+                'Send password resets, sign-in codes, and receipts from your backend, and track what people do afterwards',
             ],
             [
                 'Growth Engineers',
-                'Onboarding drips, upgrade nudges, and win-back emails that start on real user behavior',
+                'Set up onboarding drips, upgrade nudges, and win-back emails based on real user behavior',
             ],
             [
                 'Product Marketers',

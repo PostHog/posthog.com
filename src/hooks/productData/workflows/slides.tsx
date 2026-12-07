@@ -463,8 +463,8 @@ export const keyFeatures: CarouselSlide[] = [
         description: (
             <>
                 <p>
-                    Type / to add a block, {'{{'} to pull in anything you know about the person, and preview the email
-                    at every screen width.
+                    Create and edit emails using an easy-to-use WYSIWYG editor, and preview the email at every screen
+                    width.
                 </p>
                 <List
                     items={[
