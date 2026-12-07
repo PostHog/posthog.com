@@ -68,8 +68,6 @@ The SDK sends `$mcp_input_required` for each `input_required` result, and `$mcp_
 
 `prompts/get` and `resources/read` can return an `input_required` result too, but the SDKs don't record those yet.
 
-This needs `@posthog/mcp` 1.13.0, `posthog` 8.11.0 for Python, `posthog-ruby` 3.45.0, `posthog-go` v2.15.0, or `posthog` 1.18.0 for Rust. In Go, the MCP SDK must support `input_required` results too: go-sdk 1.8 or later, or mcp-go v1 or later.
-
 | Property | Type | On | Description |
 | --- | --- | --- | --- |
 | `$mcp_input_requests` | object | `$mcp_input_required` | The result's `inputRequests`, under their keys. An `elicitation/create` request keeps its `params`, such as `mode`, `message`, and `requestedSchema`. Any other input request, such as `sampling/createMessage` or `roots/list`, keeps only its `method`. |

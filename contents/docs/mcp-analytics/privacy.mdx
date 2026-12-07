@@ -70,7 +70,7 @@ When a tool returns an `input_required` result, `$mcp_input_requests` records it
 - **An elicitation request's `_meta` and `task`.** Both are dropped.
 - **`requestState`.** It's never sent.
 
-Each elicitation's `message` goes through the personal data pass above and is cut to 2,048 characters. The rest of the request goes through the credential passes, like `$mcp_parameters`. Titles, descriptions, and enum values in `requestedSchema` are kept, so remove them in your before-send hook if they hold user data. A URL mode elicitation keeps its `url`, with credentials redacted like any URL. Turning off response capture keeps only each request's `method` and, for an elicitation, its `mode`. The option is `captureResponses: false` in TypeScript, `capture_responses=False` in Python, `WithCaptureResponses(false)` in Go, and `capture_responses(false)` in Rust. In TypeScript and Python, it applies to `instrument()`, not to `captureInputRequired()` or `capture_input_required()`.
+Each elicitation's `message` goes through the personal data pass above and is cut to 2,048 characters. The rest of the request goes through the credential passes, like `$mcp_parameters`. Titles, descriptions, and enum values in `requestedSchema` are kept, so remove them in your before-send hook if they hold user data. A URL mode elicitation keeps its `url`, with credentials redacted like any URL. Turning off response capture keeps only each request's `method` and, for an elicitation, its `mode`.
 
 In a [custom dispatcher](/docs/mcp-analytics/installation), pass only the tool's arguments as `parameters`. A retry's `params` also hold its `inputResponses`, which include what the user entered.
 
