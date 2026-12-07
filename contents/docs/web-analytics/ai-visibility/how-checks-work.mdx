@@ -26,18 +26,21 @@ For each answer, PostHog stores:
 
 Each project chooses its engines in **Settings**, under **Engines**.
 
-| Engine | What answers | Web search | On after setup |
-| --- | --- | --- | --- |
-| **Claude** | Anthropic's API with its web search tool, up to 3 searches per answer | Yes | Yes |
-| **ChatGPT** | OpenAI's Responses API with its web search tool, asked to stop at 3 searches per answer | Yes | Yes |
-| **Claude (no search)** | The same Claude model with no tools | No | No |
-| **ChatGPT (no search)** | The same OpenAI model with no tools | No | No |
+| Engine | What answers |
+| --- | --- |
+| **Claude** | Anthropic's API with its web search tool, up to 3 searches per answer |
+| **ChatGPT** | OpenAI's Responses API with its web search tool, asked to stop at 3 searches per answer |
 
 <!-- Models today: claude-sonnet-5 (AEO_ANTHROPIC_MODEL) and gpt-6-luna (AEO_OPENAI_MODEL). Decide whether the docs name models. -->
 
 An engine that isn't available on your PostHog instance shows "This engine isn't set up for this project yet" and doesn't run, whatever its setting says.
 
-Setup turns on Claude and ChatGPT. Turn on the no-search engines in Settings.
+Setup turns on both engines. A project that ran ChatGPT (no search) before keeps it in Settings until it's turned off. See [Checks from older engines](#checks-from-older-engines).
+
+### Checks from older engines
+
+Projects that tried AI visibility early could also run Claude (no search), ChatGPT (no search), Perplexity, and Exa. Their past checks stay in your history with their engine labels.
+The no-search engines answered from the model's training data alone and never cited a page. Their checks are left out of the Overview, Rankings, and the prompt page totals, so they never lower your citation rate.
 
 ### How each engine is collected
 
@@ -46,7 +49,7 @@ This is a different thing from a person typing into the ChatGPT or Claude app:
 
 - The apps can use a different default model than the API.
 - The apps personalize answers with memory, history, and location. The API calls have none of these.
-- The apps decide for themselves whether to search the web. The web-search engines here always have search available.
+- The apps decide for themselves whether to search the web. Both engines here always have search available.
 
 So treat **ChatGPT** in AI visibility as "OpenAI's model with web search, asked through the API", and compare trends rather than single answers with what you see in the app.
 
@@ -61,12 +64,7 @@ New models usually ship some months after their training cutoff, and recent ones
 
 Until a model trained after your page was published ships, the page can only reach that model's answers through web search.
 
-The two kinds of engine measure each of these:
-
-- **Web-search engines** (Claude and ChatGPT) measure what a model finds and cites live. Improving and publishing pages moves these numbers.
-- **No-search engines** (Claude (no search), ChatGPT (no search)) answer from the model's training data alone. They never cite a page, so read their mention rate and sentiment only. They move when a new model ships, not when you publish.
-
-No-search checks are left out of the Overview, Rankings, and the prompt page totals, so they never lower your citation rate. They have their own column in the prompt list, a prompt's per-engine stats, and its check history.
+Both engines answer with web search on, so they measure what a model finds and cites live, on top of what it already knows. Improving and publishing pages moves these numbers.
 
 ## How often checks run
 

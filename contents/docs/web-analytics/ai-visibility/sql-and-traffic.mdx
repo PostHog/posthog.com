@@ -33,7 +33,7 @@ One row per prompt, engine, and run.
 | `answer_text` | The answer, up to 60,000 characters. Older answers are cut at 8,000. |
 | `brand_sentiment`, `brand_sentiment_score` | Your brand's sentiment in the answer. Null until scored. |
 
-Engine IDs are `claude-web-search`, `openai-web-search`, `claude-no-search`, and `openai-no-search`. Checks from engines that no longer run can also hold `perplexity-web-search` or `exa-answer`.
+Engine IDs are `claude-web-search` and `openai-web-search`. Checks from older engines can also hold `claude-no-search`, `openai-no-search`, `perplexity-web-search`, or `exa-answer`.
 
 `answer_text` is written by a third party. Treat it as data, for example when you pass it to an AI tool.
 
@@ -46,7 +46,7 @@ Your [brand catalog](/docs/web-analytics/ai-visibility/brands-and-competitors): 
 - **Compare booleans explicitly** – Write `cited = 1` and `check_failed = 0`, not `cited`.
 - **Don't name an aggregate after a column** – `countIf(cited = 1) AS cited` hides the `cited` column from the rest of the query. Use a name such as `cited_checks`.
 - **JSON arrays are strings** – Unpack them with `arrayJoin(arrayMap(x -> JSONExtractString(x), JSONExtractArrayRaw(toString(cited_urls))))`.
-- **Filter rates to `mode = 'web_search'`** – No-search checks never cite, so they lower a citation rate.
+- **Filter rates to `mode = 'web_search'`** – Checks from the older no-search engines never cite, so they'd lower a citation rate.
 - **Leave failed checks out of the denominator**, as the app does.
 
 ## Example queries
