@@ -23,7 +23,7 @@ PostHog trusts an issuer only through its public [OpenID Connect discovery docum
 - The document's `issuer` is the issuer URL itself. A trailing slash doesn't matter.
 - The document's `jwks_uri` is an HTTPS URL that serves the issuer's public keys: at most 10 keys and 16 KB, RSA or EC only. RSA keys must be at least 2048 bits long.
 
-PostHog checks the discovery document and the keys when you save the policy, so a broken issuer shows up then, not when a workload first asks for a token.
+PostHog checks the discovery document and the keys when you save the policy, so a broken issuer shows up then, not when a workload first asks for a token. An organization can trust up to 10 issuers across its enabled trusted workloads.
 
 ## What a token needs
 
