@@ -192,7 +192,7 @@ export const workflows = {
         headline: features.mcp.headline,
         description: features.mcp.description,
     },
-    // Description reshaped from contents/docs/workflows/installation.mdx
+    // Description reshaped from contents/docs/workflows/installation/quick-start.mdx
     installation: {
         title: 'Install',
         headline: 'Install',
@@ -204,7 +204,7 @@ export const workflows = {
     questions: [
         {
             question: 'How do I send a password reset email from my backend?',
-            url: '/docs/workflows/transactional-emails',
+            url: '/docs/workflows/transactional',
         },
         {
             question: 'How do I send a newsletter or launch email?',
@@ -212,23 +212,23 @@ export const workflows = {
         },
         {
             question: 'How do I set up an email drip campaign?',
-            url: '/docs/workflows/email-drip-campaign',
+            url: '/docs/workflows/automations/first-automation',
         },
         {
             question: 'Do I need to warm up an IP address?',
-            url: '/docs/workflows/sending-reputation',
+            url: '/docs/workflows/email/deliverability',
         },
         {
             question: 'How do I create emails with PostHog AI?',
-            url: '/docs/workflows/create-emails-ai',
+            url: '/docs/workflows/email-editor',
         },
         {
             question: 'How do I configure email, Slack, or other channels?',
-            url: '/docs/workflows/configure-channels',
+            url: '/docs/workflows/domain',
         },
         {
             question: 'How do I manage opt-outs and suppressions?',
-            url: '/docs/workflows/opt-outs',
+            url: '/docs/workflows/email/opt-outs',
         },
     ],
     comparison: {
@@ -324,7 +324,7 @@ export const workflows = {
         imageAlt: 'A robot hedgehog running a workflow',
         imageClasses: 'max-w-[360px]',
         description: 'build the automation and ship it on your behalf',
-        // Reshaped from ai.skills + contents/docs/workflows/create-emails-ai.mdx
+        // Reshaped from ai.skills + contents/docs/workflows/email-editor.mdx
         intro: 'Ask PostHog AI to write emails, draft broadcasts, and set up automations from the triggers, conditions, and actions you describe.',
         mcpFeatures: ['workflows', 'messaging'],
         skills: [

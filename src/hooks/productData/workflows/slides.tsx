@@ -28,7 +28,7 @@ const shot = (light: string, dark: string, alt: string) => ({
     alt,
 })
 
-// The send-your-own-HTML example from contents/docs/workflows/transactional-emails/api.mdx.
+// The send-your-own-HTML example from contents/docs/workflows/installation/api.mdx.
 const sendExamples = [
     {
         label: 'Node.js',
@@ -211,7 +211,7 @@ export const applications: CarouselSlide[] = [
                 <p>
                     Password resets, sign-in codes, and receipts go out with one API call, from Node.js, Python, Go,
                     Ruby, PHP, .NET, Rust, Elixir, or plain REST. Read the{' '}
-                    <DocsLink to="/docs/workflows/transactional-emails">transactional email docs</DocsLink>.
+                    <DocsLink to="/docs/workflows/transactional">transactional email docs</DocsLink>.
                 </p>
                 <List
                     items={[
@@ -271,9 +271,9 @@ export const applications: CarouselSlide[] = [
         description: (
             <>
                 <p>
-                    The <DocsLink to="/docs/workflows/surfaces/web-app">PostHog web app</DocsLink> holds your
-                    transactional emails, broadcasts, and automations, the template library, your channels, and your
-                    opt-out and suppression lists.
+                    The <DocsLink to="/docs/workflows/web-app">PostHog web app</DocsLink> holds your transactional
+                    emails, broadcasts, and automations, the template library, your channels, and your opt-out and
+                    suppression lists.
                 </p>
                 <List
                     items={[
@@ -314,9 +314,9 @@ export const applications: CarouselSlide[] = [
         description: (
             <>
                 <p>
-                    Use the <DocsLink to="/docs/workflows/surfaces/api">REST API</DocsLink> when you want automations
-                    under version control, generated from your own system, or created as part of a deploy. A new
-                    broadcast or automation starts as a draft, so nothing sends until you publish it. See the{' '}
+                    Use the <DocsLink to="/docs/workflows/api">REST API</DocsLink> when you want automations under
+                    version control, generated from your own system, or created as part of a deploy. A new broadcast or
+                    automation starts as a draft, so nothing sends until you publish it. See the{' '}
                     <DocsLink to="/docs/api/hog-flows">workflows API reference</DocsLink> and the{' '}
                     <DocsLink to="/docs/api/messaging">sending API reference</DocsLink>.
                 </p>
@@ -507,8 +507,9 @@ export const keyFeatures: CarouselSlide[] = [
                         [
                             'Session replays',
                             <>
-                                A <DocsLink to="/docs/workflows/replay-vision">Replay Vision</DocsLink> step watches the
-                                session behind the event that started an automation, and scores or summarizes it.
+                                A <DocsLink to="/docs/workflows/automations/ai-steps">Replay Vision</DocsLink> step
+                                watches the session behind the event that started an automation, and scores or
+                                summarizes it.
                             </>,
                         ],
                     ]}
@@ -533,7 +534,7 @@ export const keyFeatures: CarouselSlide[] = [
             <>
                 <p>
                     The parts of email nobody wants to build, already built. Read how{' '}
-                    <DocsLink to="/docs/workflows/sending-reputation">sending reputation</DocsLink> works.
+                    <DocsLink to="/docs/workflows/email/deliverability">sending reputation</DocsLink> works.
                 </p>
                 <List
                     items={[
