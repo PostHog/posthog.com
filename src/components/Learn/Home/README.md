@@ -36,7 +36,8 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 The sidebar is a `TreeMenu` with `appearance="sidebar"`.
 
 - **Videos** links to `/learn/videos`.
-- **Learn with friends** links to `/learn/friends`. It keeps the Discord icon, and the Discord invite is the card at the top of that page.
+- **Learn with friends** is a group. Its **Home** links to `/learn/friends`, and the community pages sit under it.
+- **You** items without a page yet are disabled with a **Soon** badge.
 - **Founders hub** links to the existing `/founders` page. Learn does not have its own Founders hub.
 
 ## Search

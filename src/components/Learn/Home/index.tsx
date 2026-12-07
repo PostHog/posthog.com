@@ -1,5 +1,23 @@
 import React, { useState } from 'react'
-import { IconBadge, IconBook, IconCode, IconPlay, IconRocket, IconVideoCamera } from '@posthog/icons'
+import {
+    IconBadge,
+    IconBook,
+    IconCalendar,
+    IconChat,
+    IconCode,
+    IconGraph,
+    IconHome,
+    IconMessage,
+    IconNewspaper,
+    IconPlay,
+    IconPlaylist,
+    IconRocket,
+    IconSparkles,
+    IconStar,
+    IconStore,
+    IconUser,
+    IconVideoCamera,
+} from '@posthog/icons'
 import { Logo } from '@posthog/brand/logo'
 import { IconDiscord } from 'components/OSIcons'
 import Link from 'components/Link'
@@ -57,16 +75,36 @@ const NAV_ITEMS = [
     { name: 'Videos', url: '/learn/videos', icon: <IconVideoCamera className="text-brand-tangerine" /> },
     { name: 'Prompts', url: '/learn/prompts', icon: <IconCode className="text-brand-blue" /> },
     { name: 'Playground', url: '/learn/playground', icon: <IconPlay className="text-brand-teal" /> },
+    { name: 'Learn with friends' },
+    { name: 'Home', url: '/learn/friends', icon: <IconHome className="text-blue" /> },
+    { name: 'Forum', url: '/forum', icon: <IconChat className="text-brand-purple" /> },
     {
-        name: 'Learn with friends',
-        url: '/learn/friends',
+        name: 'Discord',
+        url: 'https://discord.gg/posthog',
         // Stroke the filled brand path so it matches the outline icons around it (same as the taskbar menu)
         icon: <IconDiscord className="text-blue" fill="none" stroke="currentColor" strokeWidth={1.2} />,
     },
+    { name: 'Events', url: '/events', icon: <IconCalendar className="text-brand-tangerine" /> },
+    { name: 'Newsletter + blog', url: '/newsletter', icon: <IconNewspaper className="text-brand-teal" /> },
+    {
+        name: 'Building a company',
+        url: '/founders',
+        icon: <IconRocket className="text-primary" />,
+        children: [
+            { name: 'Founders hub', url: '/founders' },
+            { name: 'Startups', url: '/startups' },
+            { name: 'Students', url: '/students' },
+        ],
+    },
+    { name: 'Merch', url: '/merch', icon: <IconStore className="text-brand-green" /> },
     { name: 'You' },
     { name: 'Your learning', url: '/learn/you', icon: <IconBadge className="text-brand-green" /> },
-    { name: 'Building a company?' },
-    { name: 'Founders hub', url: '/founders', external: true, icon: <IconRocket className="text-primary" /> },
+    { name: 'Your profile', url: '/community/profiles/me', icon: <IconUser className="text-blue" /> },
+    { name: 'Your posts', disabled: true, icon: <IconMessage />, badge: { title: 'Soon' } },
+    { name: 'Your certificates', disabled: true, icon: <IconStar />, badge: { title: 'Soon' } },
+    { name: 'Your PostHog usage', disabled: true, icon: <IconGraph />, badge: { title: 'Soon' } },
+    { name: 'Picked for you', disabled: true, icon: <IconSparkles />, badge: { title: 'Soon' } },
+    { name: 'Shorts', disabled: true, icon: <IconPlaylist />, badge: { title: 'Soon' } },
 ]
 
 const START_LINKS = [
