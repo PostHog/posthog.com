@@ -135,14 +135,14 @@ You can use the [setup wizard](/docs/ai-engineering/ai-wizard) to get started in
 
 Metabase is an [open source analytics tool](/compare/best-open-source-analytics-tools) that easily connects to your existing database. 
 
-Once connected, Metabase offers an easy to use and powerful query builder. Visualizations can be built with or without SQL. In charts built with the query builder, users can drill down to filter, break out, or view the underlying records.
+Once connected, Metabase offers an easy-to-use, powerful query builder, and you can build visualizations with or without SQL. In charts built with the query builder, users can drill down to filter, break out, or view the underlying records.
 
 Teams can then organize their work in dashboards and collections, with permissions so only the right people see sensitive insights, though row and column security and SAML SSO need a paid plan.
 
 ### What does Metabase include?
 
 - **Simple setup and querying:** Metabase is praised for its simplicity. It's easy to connect to a data source and start querying fast. Its visualization builder is just as simple, with a clean UI that doesn't require a power user to figure out. This means non-analysts can self-serve their data needs.
-- **Data Studio:** Added in 2026 for data modeling, with models, measures, segments, and transforms, plus a curated semantic layer called the Library. Some Data Studio features need a paid plan.
+- **Data Studio:** Added in 2026 for data modeling, with metrics, measures, segments, and transforms, plus a curated semantic layer called the Library. Some Data Studio features need a paid plan.
 - **AI on every plan:** Metabot, its built-in AI agent, answers questions in natural language, builds charts, and writes and fixes SQL.
 - **Agent access:** A built-in MCP server on every plan, including open source.
 - **Embedding:** Guest embeds of dashboards and questions are free, with a "Powered by Metabase" badge. SSO embeds, the React SDK, and white-labeling are paid.
@@ -165,13 +165,11 @@ Metabase Cloud provides a fully managed Metabase instance hosted in your region.
 
 ![Superset](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/superset_6f35a66cc9.jpg)
 
-Apache Superset is a modern, open source exploration and visualization platform. Superset formed out of a 2015 Airbnb hackathon project.
+Apache Superset is a modern, open source exploration and visualization platform. It formed out of a 2015 Airbnb hackathon project.
 
 It provides both no-code and SQL options for queries and 40+ pre-installed visualizations. It's lightweight, scalable, and integrates with any SQL-based database, including cloud-native and petabyte-scale ones. 
 
 ### What does Superset include?
-
-Superset provides a few meta tools for making insight creation easier:
 
 - **Semantic layer:** A lightweight semantic layer for quickly defining custom dimensions and metrics. These abstractions map SQL to be more human-friendly.
 - **Datasets:** Tables (physical datasets) or saved SQL queries (virtual datasets) that you expose for charting, with metrics and calculated columns defined on top. This aims to be a middle point between a query-centric approach and a semantic-centric one.
@@ -182,7 +180,7 @@ Superset provides a few meta tools for making insight creation easier:
 
 Superset is free, and there's no paid edition. You pay for the infrastructure and the engineering time to run it.
 
-Preset provides a scalable, enterprise-hosted version of Superset. It's a company founded by the creator of Superset, Maxime Beauchemin. Its Starter plan is free for up to 5 users, and the Professional plan costs $20 per user per month billed annually, or $25 billed monthly.
+Preset, founded by Superset creator Maxime Beauchemin, provides a hosted version of Superset. Its Starter plan is free for up to 5 users, and the Professional plan costs $20 per user per month billed annually, or $25 billed monthly.
 
 > #### Bottom line
 >
@@ -226,7 +224,7 @@ Grafana Cloud provides all the key features of Grafana without the overhead of m
 
 ![Evidence](https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/evidence_c0c74bbd76.png)
 
-Evidence is business intelligence as code. It focuses on providing a modern design and dev experience for building polished and performant data products, like reports and dashboards, in SQL and markdown. 
+Evidence is business intelligence as code. It's built for making polished, performant data products, like reports and dashboards, in SQL and markdown. 
 
 In August 2026, Evidence open sourced Evidence Core, the framework that powers its hosted product, Evidence Studio. Studio runs queries server-side, on a managed lakehouse or directly in your warehouse, so it stays fast on hundreds of millions of rows. 
 
@@ -270,7 +268,7 @@ Redash has been a community-led project since April 2023, and it still ships rel
 
 ### What does Redash include?
 
-Redash is a narrower product than the other alternatives on this list. It focuses more on:
+Redash is narrower than the other tools on this list. It focuses on:
 
 - **Query editor:** A great query writing experience with autocomplete, keyboard shortcuts, snippets, and results caching.
 - **Dashboards:** Useful dashboards built with its collection of visualizations and sharing tools.
@@ -299,13 +297,13 @@ Lightdash turns your dbt project, or metrics you define in Lightdash YAML, into 
 
 Once set up, it makes creating visualizations easy. These don't require SQL and instead rely on its data catalog, pre-built metrics, and point and click explorer. It also has AI agents to help users self-serve their data needs, on Lightdash Cloud and the Enterprise edition. 
 
-Lightdash also provides integrations for warehouses, version control tools (like GitHub and GitLab), alerting (Slack), and sharing. This helps it easily connect to your existing stack. 
+Lightdash also provides integrations for warehouses, version control tools (like GitHub and GitLab), alerting (Slack), and sharing. 
 
 ### What does Lightdash include?
 
 - **Metrics in code:** Lightdash was built around dbt, and now describes itself as open source agentic BI. You define metrics and dimensions in your dbt project or in standalone Lightdash YAML, so dbt is no longer required.
 - **Content as code:** Like Evidence, Lightdash lets teams manage everything (like charts and dashboards) as code.
-- **Developer workflow:** Lightdash's developer focus doesn't stop there. It also provides version history, preview projects, content validation, and CI/CD tooling.
+- **Developer workflow:** It also provides version history, preview projects, content validation, and CI/CD tooling.
 - **AI agents and MCP:** Available on Lightdash Cloud with usage-based pricing. If you self-host, they need an Enterprise license key.
 
 ### How much does Lightdash cost?
@@ -422,7 +420,7 @@ Because it can easily combine product and business data, [PostHog](#1-posthog) i
 
 **Product analytics tools** are designed specifically to track user behavior in your product – events, funnels, retention, user paths, and cohorts. They typically handle their own event ingestion and are optimized for behavioral data rather than general-purpose SQL queries.
 
-**PostHog** bridges both: it captures product events natively and connects to your external data sources through a built-in data warehouse, so you can query product and business data together in one place.
+**PostHog** bridges both: it captures product events natively and connects to your external data sources through a [built-in data warehouse](/warehouse), so you can query product and business data together in one place.
 
 </details>
 
@@ -448,7 +446,7 @@ We're biased, but we think [PostHog](#1-posthog) is one of the best free BI tool
 
 It offers simple connectors to the sources you already use, easy-to-use visualizations, and full SQL querying, and it puts all your data in one place so you can query product and company data together. 
 
-There's a generous free tier of 1 million events and 1 million rows synced for free every month if you [sign up for our Cloud hosted version](https://app.posthog.com/signup), too.
+There's a generous free tier of 1 million events and 1 million rows synced every month if you [sign up for our Cloud hosted version](https://app.posthog.com/signup), too.
 
 If you don't want an all-in-one platform like PostHog, the next best option is [Metabase](#2-metabase).
 
@@ -457,7 +455,7 @@ If you don't want an all-in-one platform like PostHog, the next best option is [
 <details>
   <summary>Should I self-host a BI tool?</summary>
 
-It depends on your team's infrastructure capacity and data requirements. Self-hosting gives you full control over where your data lives – important for teams with strict data residency or compliance requirements. But it also means managing upgrades, backups, and scaling yourself.
+Self-hosting gives you full control over where your data lives – important for teams with strict data residency or compliance requirements. But it also means managing upgrades, backups, and scaling yourself.
 
 For most teams, a managed cloud option (PostHog Cloud, Metabase Cloud, Grafana Cloud) is the lower-effort path. For teams with existing DevOps capacity or strict data sovereignty requirements, self-hosting Metabase or Superset is a strong option.
 
