@@ -55,7 +55,7 @@ Each organization can only have one owner, and new users are added as members by
 | Inviting new members                                                                  | ✅                  | ✅            | ✅    |
 | Billing management                                                                    | ✅                  | ✅            | ✅    |
 | Project creation and deletion                                                         | ❌                  | ✅            | ✅    |
-| Project settings management (incl. [project-specific memberships](#private-projects)) | ❌                  | ✅            | ✅    |
+| Project settings management (incl. [project-specific memberships](#how-to-create-private-projects)) | ❌                  | ✅            | ✅    |
 | Organization settings management (incl. memberships)                                  | ❌                  | ✅            | ✅    |
 | Leaving the organization                                                              | ✅                  | ✅            | ❌    |
 | Transferring ownership                                                                | ❌                  | ❌            | ✅    |
