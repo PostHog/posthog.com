@@ -20,6 +20,8 @@ export type MemberSubscription = Omit<ForumSubscription, 'deliveryMode'> & { del
 
 export const toSlug = (label: string) => slugify(label, { lower: true, strict: true })
 
+export const AI_PROFILE_ID = 28378
+
 export const THROTTLED_MESSAGE = 'You are doing that too often. Please wait a minute, then try again.'
 
 // Strapi's rate limit answers 429. One notice at a time is enough, even when several requests hit the limit.

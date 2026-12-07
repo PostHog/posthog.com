@@ -226,12 +226,14 @@ export const useQuestions = (options?: UseQuestionsOptions) => {
 
     const total = data && data[0]?.meta?.pagination?.total
     const hasMore = total ? questions?.data.length < total : false
+    const hasFailed = !!error || (data?.some((page) => !Array.isArray(page?.data)) ?? false)
 
     return {
         hasMore,
         questions,
         fetchMore: () => setSize(size + 1),
         isLoading: isLoading || isValidating,
+        hasFailed,
         // Finer states for lists that animate. isLoading above stays as it was for other callers.
         isFirstLoad: isLoading && !data,
         isSwitching: isLoading && !!data,

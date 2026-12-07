@@ -22,13 +22,13 @@ const SECTION_HEADINGS = [
     'Come hang out',
 ]
 
-const staffMarkerPopulate = { fields: ['startDate'], populate: { teams: { fields: ['id'] } } }
+export const staffMarkerPopulate = { fields: ['startDate'], populate: { teams: { fields: ['id'] } } }
 const startedByCommunityMember = { profile: { teams: { id: { $null: true } }, startDate: { $null: true } } }
 
 // lib/strapi types teams as an array and leaves out startDate, but the API returns teams as { data: [...] }.
-type StaffMarkers = { teams?: { data?: unknown[] }; startDate?: string | null }
+export type StaffMarkers = { teams?: { data?: unknown[] }; startDate?: string | null }
 
-function isStaff(profileAttributes: StaffMarkers): boolean {
+export function isStaff(profileAttributes: StaffMarkers): boolean {
     return (profileAttributes.teams?.data?.length ?? 0) > 0 || !!profileAttributes.startDate
 }
 
@@ -45,7 +45,7 @@ function pickSectionHeading(): string {
 }
 
 // Same boxes as a PostRow with a one-line title (the list truncates titles), so the rows do not move when the threads arrive.
-function ConversationRowPlaceholder(): JSX.Element {
+export function ConversationRowPlaceholder(): JSX.Element {
     return (
         <li aria-hidden="true" className="border-b border-primary px-4 py-3 @xl:px-5">
             <span className="flex h-[24.5px] items-center">
