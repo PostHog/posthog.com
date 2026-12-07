@@ -468,6 +468,13 @@ Yes. PostHog includes a [data warehouse](/warehouse) that syncs with external so
 
 You can query this data alongside your product events using PostHog's [SQL editor](/docs/data-warehouse/query), build dashboards, and share insights across your team – all from the same platform where you run product analytics, session replay, and feature flags.
 
+It also has the pieces data teams expect from a modern BI stack:
+
+- **Data modeling:** Save queries as [views](/docs/data-warehouse/views), build views on top of other views, and [materialize](/docs/data-warehouse/views/materialize) them on a schedule. [Joins](/docs/data-warehouse/join) connect warehouse tables to your PostHog persons and events.
+- **Semantic layer:** The [semantic layer](/docs/semantic-layer) holds approved [metric definitions](/docs/semantic-layer/metrics), certified tables, and reviewed joins, so every person and agent gets the same number for metrics like MRR.
+- **Data quality:** [Data quality checks](/docs/data-warehouse/data-quality) (in beta) catch stale sources, null join keys, and duplicate rows in your tables, views, and metrics before they break a dashboard.
+- **Managed warehouse:** The [managed warehouse](/docs/data-warehouse/warehouse) (in beta) gives you a dedicated SQL endpoint for your product and business data, so you can also query it from your own code or other BI tools.
+
 </details>
 
 <details>
