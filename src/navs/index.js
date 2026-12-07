@@ -1524,8 +1524,8 @@ export const handbookSidebar = [
                         name: 'Automation & AI',
                     },
                     {
-                        name: 'Your AI setup',
-                        url: '/handbook/customer-success/ai-setup',
+                        name: 'How we set up our agents',
+                        url: '/handbook/customer-success/how-we-set-up-our-agents',
                     },
                     {
                         name: 'How we use automation',
