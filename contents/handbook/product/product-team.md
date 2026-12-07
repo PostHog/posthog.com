@@ -40,7 +40,6 @@ Here is a overview that shows which of our PMs currently works with which team:
 <legend className="bg-transparent"><TeamMember name="Annika Schmid" photo /></legend>
 
 -   <SmallTeam slug="self-driving" />
--   <SmallTeam slug="surfaces" />
 
 </fieldset>
 
@@ -49,6 +48,7 @@ Here is a overview that shows which of our PMs currently works with which team:
 
 -   <SmallTeam slug="error-tracking" />
 -   <SmallTeam slug="replay" />
+-   <SmallTeam slug="website" />
 - Cross-product growth reviews
 
 
@@ -67,8 +67,9 @@ Here is a overview that shows which of our PMs currently works with which team:
 <fieldset>
 <legend className="bg-transparent"><TeamMember name="Mike Warren" photo /></legend>
 
--   <SmallTeam slug="analytics" />
 -   <SmallTeam slug="query-performance" />
+-   <SmallTeam slug="analytics" />
+-   <SmallTeam slug="dashboards-and-charts" />
 
 
 </fieldset>
@@ -77,7 +78,6 @@ Here is a overview that shows which of our PMs currently works with which team:
 <legend className="bg-transparent"><TeamMember name="Marco Gancitano" photo /></legend>
 
 -   <SmallTeam slug="ai-observability" />
--   <SmallTeam slug="conversations" />
 -   <SmallTeam slug="mcp-analytics" />
 
 
@@ -88,13 +88,14 @@ Here is a overview that shows which of our PMs currently works with which team:
 
 -   <SmallTeam slug="experiments" />
 -   <SmallTeam slug="feature-flags" />
+-   <SmallTeam slug="surfaces" />
 
 </fieldset>
 
 <fieldset>
 <legend className="bg-transparent">Product teams with no PM currently</legend>
 
--   <SmallTeam slug="dashboards-and-charts" />
+-   <SmallTeam slug="conversations" />
 
 </fieldset>
 
