@@ -37,7 +37,7 @@ Each token your issuer signs for PostHog needs:
 - A `kid` header that names the signing key, when the key set holds more than one key
 - At most 100 claims besides the standard ones
 
-PostHog caches the issuer's keys for an hour. When a token names a key it hasn't seen, PostHog fetches the keys again, so you can rotate keys without waiting. PostHog also fetches them again when you add a trusted workload or turn one on, at most once a minute per issuer. To stop a key you removed from working, turn the trusted workload off and on again.
+PostHog reads the issuer's discovery document and keys every 5 minutes, and when you add a trusted workload or turn one on. Token exchanges use the keys from the last read. To rotate keys, publish the new key at least 5 minutes before your issuer signs with it. A key you remove stops working within 5 minutes, or at once if you turn the trusted workload off and on again. If PostHog can't read your issuer, it keeps using the last keys it read for up to an hour.
 
 ## Which tokens a policy matches
 
@@ -78,7 +78,7 @@ Workload tokens act as the oldest owner of the project's organization, limited t
 | Problem | Likely cause | What to do |
 | --- | --- | --- |
 | Saving the policy fails | PostHog can't read the discovery document or the keys | The error says which. Check that both URLs answer from the public internet without a redirect, and that the document's `issuer` is the issuer URL. |
-| [`workload_issuer_not_allowed`](/docs/api/oidc#workload_issuer_not_allowed) | No enabled policy in the project names the token's `iss`, the token isn't signed by one of the issuer's keys, the signing key is an RSA key shorter than 2048 bits, or PostHog can't read the issuer's discovery document or keys | Check that the policy's issuer is the token's `iss`, and that the token's `kid` names a key in the issuer's key set. |
+| [`workload_issuer_not_allowed`](/docs/api/oidc#workload_issuer_not_allowed) | No enabled policy in the project names the token's `iss`, the token isn't signed by one of the issuer's keys, the signing key is an RSA key shorter than 2048 bits or was published less than 5 minutes ago, or PostHog can't read the issuer's discovery document or keys | Check that the policy's issuer is the token's `iss`, and that the token's `kid` names a key in the issuer's key set. A new key works after PostHog's next read, within 5 minutes. |
 | [`workload_audience_mismatch`](/docs/api/oidc#workload_audience_mismatch) | The token's `aud` isn't the PostHog address the token is sent to | Ask your issuer for a token whose audience is the address you open PostHog at. |
 | [`workload_token_invalid`](/docs/api/oidc#workload_token_invalid) | The token expired, lacks `sub`, `iat`, or `exp`, lives longer than an hour, or carries more than 100 claims | The error says which. Change what your issuer puts in the token. |
 | [`workload_no_matching_policy`](/docs/api/oidc#workload_no_matching_policy) | The token's `sub` or a required claim doesn't match the policy, or the project ID is wrong | The error lists the claims the token sent. Compare them with the policy. |
