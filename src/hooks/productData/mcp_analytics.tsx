@@ -110,8 +110,7 @@ export const mcpAnalytics = {
         // class that hides the other color mode's image, so both would show.
         home: {
             src: 'https://res.cloudinary.com/dmukukwp6/image/upload/mcp_analytics_dashboard_light_f4327f4709.png',
-            srcDark:
-                'https://res.cloudinary.com/dmukukwp6/image/upload/mcp_analytics_dashboard_dark_aa82abfd74.png',
+            srcDark: 'https://res.cloudinary.com/dmukukwp6/image/upload/mcp_analytics_dashboard_dark_aa82abfd74.png',
             alt: 'MCP Analytics dashboard showing tool calls, error rates, and latency',
         },
     },
@@ -267,7 +266,7 @@ export const mcpAnalytics = {
             description: 'Pin tool-call volume, error rate, latency, and intent samples to a dashboard.',
         },
         {
-            slug: 'data-warehouse',
+            slug: 'warehouse',
             description: 'Query raw MCP events with HogQL in the SQL editor when you need more detail.',
         },
     ],

@@ -3,8 +3,8 @@ title: Upload source maps for Nuxt
 showStepsToc: true
 ---
 
-import CLIDownload from '../_snippets/cli/download.mdx'
-import CLIAuthenticate from '../_snippets/cli/authenticate.mdx'
+import CLIDownload from '../_snippets/cli/hog-install.mdx'
+import CLIAuthenticate from '../_snippets/cli/hog-authenticate.mdx'
 import WizardSection from './_snippets/wizard-section.mdx'
 
 <WizardSection />
@@ -42,10 +42,10 @@ export default defineNuxtConfig({
     'nitro:build:public-assets': async () => {
       console.log('Running PostHog sourcemap injection and upload...')
       try {
-        execSync("posthog-cli sourcemap inject --directory '.output'", { // +
+        execSync("hog error-tracking inject '.output'", { // +
           stdio: 'inherit', // +
         }) // +
-        execSync("posthog-cli sourcemap upload --directory '.output' --delete-after", { // +
+        execSync("hog error-tracking upload '.output' --kind js --delete-after", { // +
           stdio: 'inherit', // +
         }) // +
         console.log('PostHog sourcemap injection completed successfully')
@@ -73,7 +73,7 @@ Post-build scripts should automatically generate and upload source maps to PostH
 
 Before proceeding, confirm that source maps are being properly uploaded.
 
-You can verify the injection is successful by checking your `.mjs` bundle files for `//# chunkId=` comments. The `--delete-after` flag removes the `.map` files after upload so they won't be exposed in your public deployment — PostHog already has them. Make sure to serve the injected JS bundles in production, PostHog will use the `//# chunkId` comments to match them with the uploaded source maps.
+You can verify the injection is successful by checking your `.mjs` bundle files for `//# chunkId=` comments. The `--delete-after` flag removes the `.map` files after upload so they won't be exposed in your public deployment. PostHog already has them. Make sure to serve the injected JS bundles in production, PostHog will use the `//# chunkId` comments to match them with the uploaded source maps.
 
 <OSButton variant="secondary" asLink className="my-2" size="sm" to="https://app.posthog.com/error_tracking/configuration#selectedSetting=error-tracking-symbol-sets" external>
     Check symbol sets in PostHog
@@ -83,7 +83,7 @@ You can verify the injection is successful by checking your `.mjs` bundle files 
 
 <Step title="Next steps" >
 
-After configuring PostHog, update your build and deployment process to serve bundles **injected** with the `chunkId` comments. PostHog relies on these comments to display the correct stack traces. Remember to export the [required environment variables](#authenticate-the-posthog-cli) in your deployment process.
+After configuring PostHog, update your build and deployment process to serve bundles **injected** with the `chunkId` comments. PostHog relies on these comments to display the correct stack traces. Make sure the deployment process can log in to hog, as the **Authenticate the PostHog CLI** step describes.
 
 </Step>
 </Steps>

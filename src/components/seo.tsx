@@ -24,6 +24,7 @@ interface SEOProps {
 
 // PostHog's AT Protocol identity, used for Standard.site discovery links
 const STANDARD_SITE_DID = 'did:plc:go7eemqz4y5nhonj4kg5w2p6'
+const SLACK_APP_ID = 'A03M3FN0RSQ'
 
 export type LanguageAlternate = {
     hrefLang: string
@@ -79,6 +80,7 @@ export const SEO = ({
     return (
         <Helmet title={seo.title} titleTemplate={titleTemplate}>
             {lang && <html lang={lang} />}
+            <meta name="slack-app-id" content={SLACK_APP_ID} />
             {noindex && <meta name="robots" content="noindex" />}
             {seo.description && <meta name="description" content={seo.description} />}
             {seo.image && <meta name="image" content={seo.image} />}

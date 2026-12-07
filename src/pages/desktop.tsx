@@ -1866,14 +1866,7 @@ const CloudAgentsCallout = () => {
                     ))}
                 </div>
 
-                <OSButton
-                    asLink
-                    to="/desktop"
-                    state={{ newWindow: true }}
-                    variant="primary"
-                    size="md"
-                    className="mt-5"
-                >
+                <OSButton asLink to="/desktop" state={{ newWindow: true }} variant="primary" size="md" className="mt-5">
                     Set up an environment
                 </OSButton>
             </div>

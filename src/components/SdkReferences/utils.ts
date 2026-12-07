@@ -67,7 +67,12 @@ const CLIENT_FEATURES: PublishedSdkFeatures = {
 
 /** Metadata for SDKs whose reference page is generated from Strapi and carries no MDX frontmatter. */
 export const PUBLISHED_SDK_METADATA: Record<string, PublishedSdkMeta> = {
-    'posthog-node': { slug: 'node', label: 'Node.js', logoKey: 'nodejs', features: { ...SERVER_FEATURES, tracing: true } },
+    'posthog-node': {
+        slug: 'node',
+        label: 'Node.js',
+        logoKey: 'nodejs',
+        features: { ...SERVER_FEATURES, tracing: true },
+    },
     'posthog-python': {
         slug: 'python',
         label: 'Python',
@@ -83,6 +88,12 @@ export const PUBLISHED_SDK_METADATA: Record<string, PublishedSdkMeta> = {
         label: 'Flutter',
         logoKey: 'flutter',
         features: { ...CLIENT_FEATURES, autoCapture: false, surveys: true },
+    },
+    'posthog-react-native': {
+        slug: 'react-native',
+        label: 'React Native',
+        logoKey: 'reactNative',
+        features: { ...CLIENT_FEATURES, surveys: true },
     },
 }
 

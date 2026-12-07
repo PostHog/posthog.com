@@ -23,19 +23,26 @@ Once the syncs are complete, you can start using Smartsheet data in PostHog.
 
 ## Available tables
 
-| Table           | Description                                                                             | Sync method  |
-| --------------- | --------------------------------------------------------------------------------------- | ------------ |
-| `sheets`        | Sheets in your account                                                                  | Full refresh |
-| `reports`       | Reports in your account                                                                 | Full refresh |
-| `workspaces`    | Workspaces in your account                                                              | Full refresh |
-| `users`         | Users in your account (requires a system administrator account)                         | Full refresh |
-| `contacts`      | Contacts in your account                                                                | Full refresh |
-| `templates`     | Templates in your account                                                               | Full refresh |
-| `sheet_rows`    | Row data with cells for each sheet (join cell `columnId` to `sheet_columns`)            | Incremental  |
-| `sheet_columns` | Column definitions for each sheet                                                       | Full refresh |
-| `events`        | Organization activity stream (requires system administrator and Event Reporting add-on) | Incremental  |
-| `groups`        | Groups in your organization                                                             | Full refresh |
-| `group_members` | Members of each group                                                                   | Full refresh |
+| Table               | Description                                                                             | Sync method  |
+| ------------------- | --------------------------------------------------------------------------------------- | ------------ |
+| `sheets`            | Sheets in your account                                                                  | Full refresh |
+| `reports`           | Reports in your account                                                                 | Full refresh |
+| `workspaces`        | Workspaces in your account                                                              | Full refresh |
+| `users`             | Users in your account (requires a system administrator account)                         | Full refresh |
+| `contacts`          | Contacts in your account                                                                | Full refresh |
+| `templates`         | Templates in your account                                                               | Full refresh |
+| `sheet_rows`        | Row data with cells for each sheet (join cell `columnId` to `sheet_columns`)            | Incremental  |
+| `sheet_columns`     | Column definitions for each sheet                                                       | Full refresh |
+| `events`            | Organization activity stream (requires system administrator and Event Reporting add-on) | Incremental  |
+| `groups`            | Groups in your organization                                                             | Full refresh |
+| `group_members`     | Members of each group                                                                   | Full refresh |
+| `report_columns`    | Column definitions for each report                                                      | Full refresh |
+| `report_scope`      | Source sheets and workspaces of each report                                             | Full refresh |
+| `sheet_shares`      | Users and groups that each sheet is shared with, and their access level                 | Full refresh |
+| `report_shares`     | Users and groups that each report is shared with, and their access level                | Full refresh |
+| `workspace_shares`  | Users and groups that each workspace is shared with, and their access level             | Full refresh |
+| `sheet_discussions` | Discussions on each sheet and its rows, with their comments                             | Full refresh |
+| `sheet_attachments` | Metadata of files and links attached to each sheet, its rows, and its comments          | Full refresh |
 
 **Incremental** tables sync only new or updated records on each run. **Full refresh** tables reload all data on each sync.
 

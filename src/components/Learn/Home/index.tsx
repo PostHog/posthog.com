@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
-import { IconBook, IconCode, IconPlay, IconRocket, IconVideoCamera } from '@posthog/icons'
+import { IconBadge, IconBook, IconCode, IconPlay, IconRocket, IconVideoCamera } from '@posthog/icons'
 import { Logo } from '@posthog/brand/logo'
+import { IconDiscord } from 'components/OSIcons'
 import Link from 'components/Link'
 import ReaderView from 'components/ReaderView'
 import { TreeMenu } from 'components/TreeMenu'
@@ -8,12 +9,15 @@ import SEO from 'components/seo'
 import { SearchInput } from 'components/UI/SearchInput'
 import ShelfCover from 'components/Learn/PocketGuides/ShelfCover'
 import usePocketGuideCounts from '../../../hooks/usePocketGuideCounts'
-import { POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
+import usePostHog from '../../../hooks/usePostHog'
+import { PUBLISHED_POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
 import PlaygroundPreview from './PlaygroundPreview'
 import PromptLibrary from './PromptLibrary'
+import LearnWithFriends from './LearnWithFriends'
+import YourLearning from './YourLearning'
 import VideoLibrary from '../LearnTV/VideoLibrary'
 
-export type LearnHomeSection = 'pocket-guides' | 'videos' | 'prompts' | 'playground'
+export type LearnHomeSection = 'pocket-guides' | 'videos' | 'prompts' | 'playground' | 'friends' | 'you'
 
 const SECTIONS: Record<LearnHomeSection, { title: string; description: string }> = {
     'pocket-guides': {
@@ -34,6 +38,15 @@ const SECTIONS: Record<LearnHomeSection, { title: string; description: string }>
         description:
             'Twig is a demo vacation rental site with PostHog built in. Click around, then see the events behind it.',
     },
+    friends: {
+        title: 'Learn with friends – Learn – PostHog',
+        description:
+            'See what other builders shipped with PostHog, join their conversations, and find them on Discord.',
+    },
+    you: {
+        title: 'Your learning – Learn – PostHog',
+        description: 'Your pocket guide progress and forum questions you can answer.',
+    },
 }
 
 // Founders hub is the existing /founders page.
@@ -43,6 +56,14 @@ const NAV_ITEMS = [
     { name: 'Videos', url: '/learn/videos', icon: <IconVideoCamera className="text-brand-tangerine" /> },
     { name: 'Prompts', url: '/learn/prompts', icon: <IconCode className="text-brand-blue" /> },
     { name: 'Playground', url: '/learn/playground', icon: <IconPlay className="text-brand-teal" /> },
+    {
+        name: 'Learn with friends',
+        url: '/learn/friends',
+        // Stroke the filled brand path so it matches the outline icons around it (same as the taskbar menu)
+        icon: <IconDiscord className="text-blue" fill="none" stroke="currentColor" strokeWidth={1.2} />,
+    },
+    { name: 'You' },
+    { name: 'Your learning', url: '/learn/you', icon: <IconBadge className="text-brand-green" /> },
     { name: 'Building a company?' },
     { name: 'Founders hub', url: '/founders', external: true, icon: <IconRocket className="text-primary" /> },
 ]
@@ -111,15 +132,30 @@ function Hero(): JSX.Element {
 
 function PocketGuideCollection(): JSX.Element {
     const counts = usePocketGuideCounts()
+    const posthog = usePostHog()
     const [query, setQuery] = useState('')
     const q = query.trim().toLowerCase()
-    const volumes = POCKET_GUIDE_VOLUMES.filter(
+    const volumes = PUBLISHED_POCKET_GUIDE_VOLUMES.filter(
         (volume) => !q || `${volume.title} ${volume.description}`.toLowerCase().includes(q)
     )
     return (
         <section>
-            <h2 className="m-0 text-xl font-bold">Pocket guides</h2>
-            <p className="mb-0 mt-1 text-secondary">
+            <div className="flex items-baseline justify-between gap-4">
+                <h2 className="m-0 text-xl font-bold">Pocket guides</h2>
+                <Link
+                    to="/learn/you"
+                    className="shrink-0 whitespace-nowrap text-sm font-semibold text-primary hover:underline"
+                    onClick={() =>
+                        posthog?.capture('pocket_guide_interaction', {
+                            kind: 'your_learning_link_click',
+                            placement: 'learn_home',
+                        })
+                    }
+                >
+                    Your learning &rarr;
+                </Link>
+            </div>
+            <p className="mb-0 mt-1 min-h-[2lh] text-secondary">
                 PostHog use case guides, in your pocket. Spot what's happening in your product, then fix it in a click.
             </p>
             <SearchInput
@@ -147,7 +183,7 @@ function PocketGuideCollection(): JSX.Element {
     )
 }
 
-/** The Learn home at `/learn`, `/learn/videos`, `/learn/prompts`, and `/learn/playground`: a sidebar, the hero, then one section. */
+/** The Learn home at `/learn`, `/learn/videos`, `/learn/prompts`, `/learn/playground`, `/learn/friends`, and `/learn/you`: a sidebar, the hero (not on `/learn/you`), then one section. */
 export default function LearnHome({ section }: { section: LearnHomeSection }): JSX.Element {
     const { title, description } = SECTIONS[section]
     return (
@@ -164,11 +200,13 @@ export default function LearnHome({ section }: { section: LearnHomeSection }): J
                 leftSidebar={<TreeMenu items={NAV_ITEMS} appearance="sidebar" />}
             >
                 <div className="@container not-prose">
-                    <Hero />
+                    {section !== 'you' && <Hero />}
                     {section === 'pocket-guides' && <PocketGuideCollection />}
                     {section === 'videos' && <VideoLibrary />}
                     {section === 'prompts' && <PromptLibrary />}
                     {section === 'playground' && <PlaygroundPreview />}
+                    {section === 'friends' && <LearnWithFriends />}
+                    {section === 'you' && <YourLearning />}
                 </div>
             </ReaderView>
         </>

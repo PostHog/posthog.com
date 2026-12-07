@@ -2008,7 +2008,7 @@ export const handbookSidebar = [
                 url: '/handbook/engineering/posthog-com/overview',
             },
             {
-                name: 'Should I open an issue or a PR?',
+                name: 'Which website changes need approval?',
                 url: '/handbook/engineering/posthog-com/issue-or-pr',
             },
             {
@@ -3079,12 +3079,16 @@ export const docsMenu = {
                             },
                             children: [
                                 {
-                                    name: 'Setup and usage',
-                                    url: '/docs/libraries/react-native',
+                                    name: '5.x.x',
+                                    url: '/docs/libraries/react-native/5.x.x',
                                 },
                                 {
-                                    name: 'Reference',
-                                    url: '/docs/references/posthog-react-native',
+                                    name: '4.x.x',
+                                    url: '/docs/libraries/react-native/4.x.x',
+                                },
+                                {
+                                    name: 'Migration guide',
+                                    url: '/docs/libraries/react-native/migration',
                                 },
                             ],
                         },
@@ -3186,8 +3190,12 @@ export const docsMenu = {
                             url: '/docs/libraries/nestjs',
                         },
                         {
-                            name: 'Laravel',
-                            url: '/docs/libraries/laravel',
+                            name: 'Laravel (PHP)',
+                            url: '/docs/libraries/laravel-php',
+                        },
+                        {
+                            name: 'Laravel (Rust)',
+                            url: '/docs/libraries/laravel-rs',
                         },
                         {
                             name: 'Next.js',
@@ -4110,10 +4118,6 @@ export const docsMenu = {
                             url: '/docs/how-posthog-works/ingestion-pipeline',
                         },
                         {
-                            name: 'ClickHouse',
-                            url: '/docs/how-posthog-works/clickhouse',
-                        },
-                        {
                             name: 'Querying data',
                             url: '/docs/how-posthog-works/queries',
                         },
@@ -4373,7 +4377,7 @@ export const docsMenu = {
                                 },
                                 {
                                     name: 'Supported functions',
-                                    url: '/docs/sql/clickhouse-functions',
+                                    url: '/docs/sql/functions',
                                 },
                                 {
                                     name: 'Supported aggregations',
@@ -7537,7 +7541,7 @@ export const docsMenu = {
                     ],
                 },
                 {
-                    name: 'Instrumentation best practices',
+                    name: 'Best practices',
                     url: '/docs/ai-observability/instrumentation',
                     icon: 'IconWrench',
                     color: 'orange',
@@ -7550,23 +7554,33 @@ export const docsMenu = {
                     featured: true,
                 },
                 {
-                    name: 'Tracking custom properties',
+                    name: 'Custom properties',
                     url: '/docs/ai-observability/custom-properties',
                     icon: 'IconGear',
                     color: 'purple',
                     featured: true,
                 },
                 {
-                    name: 'Link Session Replay',
+                    name: 'Link other products',
+                },
+                {
+                    name: 'Session Replay',
                     url: '/docs/ai-observability/link-session-replay',
                     icon: 'IconRewindPlay',
                     color: 'blue',
                 },
                 {
-                    name: 'Link Error Tracking',
+                    name: 'Error Tracking',
                     url: '/docs/ai-observability/link-error-tracking',
                     icon: 'IconWarning',
                     color: 'red',
+                },
+                {
+                    name: 'Distributed tracing',
+                    // #top opens the page at the top. Any hash keeps the page in the Distributed tracing sidebar (see activeMenu.test.ts)
+                    url: '/docs/distributed-tracing/link-ai-observability#top',
+                    icon: 'IconListTree',
+                    color: 'purple',
                 },
                 {
                     name: 'Tracing',
@@ -7681,6 +7695,12 @@ export const docsMenu = {
                     name: 'Choose a judge method',
                     url: '/docs/ai-evals/judge-methods',
                     icon: 'IconTarget',
+                    color: 'yellow',
+                },
+                {
+                    name: 'Multimodal',
+                    url: '/docs/ai-evals/multimodal',
+                    icon: 'IconEye',
                     color: 'yellow',
                 },
                 {
@@ -8515,6 +8535,16 @@ export const docsMenu = {
                     ],
                 },
                 {
+                    name: 'Recipes',
+                    url: '/docs/workflows/recipes',
+                    icon: 'IconBook',
+                    color: 'orange',
+                    children: [
+                        { name: 'Overview', url: '/docs/workflows/recipes' },
+                        { name: 'Support tickets', url: '/docs/workflows/recipes/support' },
+                    ],
+                },
+                {
                     name: 'Move from another provider',
                     url: '/docs/workflows/migrate',
                     icon: 'IconShuffle',
@@ -8576,6 +8606,18 @@ export const docsMenu = {
                     url: '/docs/workflows/transactional/attachments',
                     icon: 'IconDocument',
                     color: 'orange',
+                },
+                {
+                    name: 'Schedule an email',
+                    url: '/docs/workflows/transactional/scheduling',
+                    icon: 'IconClock',
+                    color: 'blue',
+                },
+                {
+                    name: 'Send to many recipients',
+                    url: '/docs/workflows/transactional/batch',
+                    icon: 'IconPeople',
+                    color: 'green',
                 },
                 {
                     name: 'Status and troubleshooting',
@@ -8738,24 +8780,46 @@ export const docsMenu = {
                     name: 'Push notifications',
                 },
                 {
-                    name: 'Push overview',
+                    name: 'Overview',
                     url: '/docs/workflows/push/overview',
                     icon: 'IconBook',
                     color: 'blue',
                 },
                 {
-                    name: 'Set up push',
+                    name: 'Connect and send',
                     url: '/docs/workflows/push',
+                    icon: 'IconSend',
+                    color: 'blue',
+                },
+                {
+                    name: 'iOS',
+                    url: '/docs/workflows/push/ios',
                     icon: 'IconPhone',
                     color: 'blue',
-                    children: [
-                        { name: 'Connect and send', url: '/docs/workflows/push' },
-                        { name: 'iOS', url: '/docs/workflows/push/ios' },
-                        { name: 'Android', url: '/docs/workflows/push/android' },
-                        { name: 'React Native', url: '/docs/workflows/push/react-native' },
-                        { name: 'Flutter', url: '/docs/workflows/push/flutter' },
-                        { name: 'Import device tokens', url: '/docs/workflows/push/import-device-tokens' },
-                    ],
+                },
+                {
+                    name: 'Android',
+                    url: '/docs/workflows/push/android',
+                    icon: 'IconPhone',
+                    color: 'green',
+                },
+                {
+                    name: 'React Native',
+                    url: '/docs/workflows/push/react-native',
+                    icon: 'IconPhone',
+                    color: 'purple',
+                },
+                {
+                    name: 'Flutter',
+                    url: '/docs/workflows/push/flutter',
+                    icon: 'IconPhone',
+                    color: 'orange',
+                },
+                {
+                    name: 'Import device tokens',
+                    url: '/docs/workflows/push/import-device-tokens',
+                    icon: 'IconUpload',
+                    color: 'blue',
                 },
                 {
                     name: 'How it works',

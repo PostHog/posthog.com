@@ -8,7 +8,7 @@ showTitle: true
 
 First and foremost, we’re account-agnostic, which makes us different from other GTM teams. This means that we don’t have our book of customers, and our focus is on being fast, responsive, and available to a huge number of customers. This is precisely why we use, e.g., a Team Link for customers to book the call - they can choose a person closest to their time zone, and both the experience and value provided remain the same across the team. 
 
-Day-to-day, we collaborate closely with Account Executives and Account Managers, especially when a customer would benefit from a dedicated PostHog human, and the Support team on solving issues.
+Day-to-day, we collaborate closely with Account Executives and Account Managers, especially when a customer would benefit from a dedicated PostHog human, and the <SmallTeam slug="support">Support team</SmallTeam> on solving issues.
 
 Customer conversations are a mine of information about our users and their needs, which makes us a fantastic liaison for the Product teams. We share product feedback whenever it surfaces. 
 
@@ -45,7 +45,7 @@ Since the program focuses on customers who've signed up and have a forecasted bi
 
 Customers who normally fall outside the onboarding program still have a chance to get help! They can buy an Onboarding consultation [via our merch store](https://posthog.com/merch?product=30-min-onboarding-consultation).
 
-After making the purchase, the customer gets a link to book a meeting, and they can contact our Billing team if they can't find an appropriate time slot. The billing team handles issuing credits/refunds accordingly. However, since it's a paid service, we should prioritize these and try to make space in our calendars, if possible.
+After making the purchase, the customer gets a link to book a meeting, and they can contact our <SmallTeam slug="billing">Billing team</SmallTeam> if they can't find an appropriate time slot. The <SmallTeam slug="billing">billing team</SmallTeam> handles issuing credits/refunds accordingly. However, since it's a paid service, we should prioritize these and try to make space in our calendars, if possible.
 
 A few things to keep in mind:
 
@@ -81,7 +81,7 @@ Our role is pretty hybrid and lives at the intersection of other teams. As much 
 -   If the issue requires in-depth troubleshooting, you can direct the user to create a ticket from the app, or you can do so on their behalf. Just remember to let them know before you do, so they’re not surprised when they see it in the UI!
 -   Before escalating the issue to Support, gather as much information and context as possible so your handover is informative and thorough. You can also share a recording of the call with the team, highlighting the relevant timestamp.
 -   If a support issue lands in your inbox, [forward it to one of our support addresses and cc the customer](/handbook/support/posthog-support#forwarding-customer-emails). Make sure to double-check in PostHog Support that the ticket is not marked as Resolved.
-- Ideally, after the meeting with the user, they should know how to seek further help. That includes using PostHog AI, consulting the docs, and reaching out to our Support team.
+- Ideally, after the meeting with the user, they should know how to seek further help. That includes using PostHog AI, consulting the docs, and reaching out to our <SmallTeam slug="support">Support team</SmallTeam>.
 
 ### How to deepen your knowledge
 

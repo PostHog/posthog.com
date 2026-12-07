@@ -10,7 +10,7 @@ import Tab from 'components/Tab'
 
 <CalloutBox icon="IconInfo" title="CLI version requirement" type="action">
 
-The Xcode and Gradle upload scripts in `posthog-react-native` 4.90.0 and later upload with [hog](/docs/cli/migrating), PostHog's CLI. When hog isn't installed, they upload with posthog-cli and warn that posthog-cli is deprecated. Earlier versions of the scripts only run posthog-cli, version [0.7.8](https://github.com/PostHog/posthog/releases/tag/posthog-cli%2Fv0.7.8) or later. Native symbol uploads move to hog with the native SDKs' tooling, as [native crash symbolication](#native-crash-symbolication) explains.
+The Xcode and Gradle upload scripts in `posthog-react-native` 4.90.0 and later upload with [hog](/docs/cli), PostHog's CLI. Native symbol uploads need the versions that [native crash symbolication](#native-crash-symbolication) lists. If your builds upload with PostHog's previous CLI, follow the [migration guide](/docs/cli/migrating).
 
 </CalloutBox>
 
@@ -118,8 +118,8 @@ The plugin accepts the following options:
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `disableSandboxing` | `boolean` | `true` | iOS only. When `true`, sets `ENABLE_USER_SCRIPT_SANDBOXING=NO` on your main app target's Xcode build configurations during `expo prebuild`. This lets the source map upload script read `.git/` (for release metadata) and lets stock Expo projects build without manually declaring input/output files on every script phase. |
-| `skipOnConflict` | `boolean` | `false` | Adds `--skip-on-conflict` to JavaScript source map uploads on iOS and Android. Use this when the same build can upload the same source maps more than once and you want duplicate uploads to be skipped instead of failing. Requires `posthog-react-native` 4.49.1 or later. When `uploadNativeSymbols` is enabled, it also applies to native iOS dSYM uploads: a build whose dSYM already exists in PostHog with different content skips the upload and keeps the existing symbols instead of failing. The dSYM behavior requires `posthog-react-native` 4.56.1 or later, `posthog-ios` 3.64.7 or later, and `posthog-cli` 0.7.12 or later. |
-| `dotenvFile` | `string` | – | Path to a dotenv file containing your CLI credentials (API key, project ID, optional host), relative to the project root or absolute. During `expo prebuild` the path is wired into every upload hook: as the `POSTHOG_CLI_DOTENV_FILE` Xcode build setting on iOS, plus `HOG_DOTENV_FILE` from `posthog-react-native` 4.90.0, and as a `posthog.dotenvFile` entry in `android/gradle.properties` on Android. The JavaScript source map, dSYM, and ProGuard/R8 mapping uploads all read credentials from the file regardless of how the native build is started. Real environment variables take precedence and a missing file only logs a warning, so the same config works unchanged in CI. Requires `posthog-react-native` 4.60.0 or later. Uploads with posthog-cli also need `posthog-cli` 0.8.4 or later (older versions ignore the variable). |
+| `skipOnConflict` | `boolean` | `false` | Adds `--skip-on-conflict` to the Hermes source map upload (`hog error-tracking upload`) on iOS and Android. Use this when the same build can upload the same source maps more than once and you want duplicate uploads to be skipped instead of failing. Requires `posthog-react-native` 4.49.1 or later. When `uploadNativeSymbols` is enabled, it also applies to native iOS dSYM uploads: a build whose dSYM already exists in PostHog with different content skips the upload and keeps the existing symbols instead of failing. The dSYM behavior requires `posthog-react-native` 4.56.1 or later. |
+| `dotenvFile` | `string` | – | Path to a dotenv file containing your CLI credentials (API key, project ID, optional host), relative to the project root or absolute. During `expo prebuild` the path is wired into every upload hook: as the `HOG_DOTENV_FILE` Xcode build setting on iOS, and as a `posthog.dotenvFile` entry in `android/gradle.properties` on Android. The JavaScript source map, dSYM, and ProGuard/R8 mapping uploads all read credentials from the file regardless of how the native build is started. Real environment variables take precedence and a missing file only logs a warning, so the same config works unchanged in CI. |
 
 Example opting out of the sandbox change:
 
@@ -157,7 +157,7 @@ Example skipping duplicate JavaScript source map uploads:
 }
 ```
 
-Example reading CLI credentials from a gitignored `.env` file at build time:
+On your machine, `hog auth login` is enough. In a CI provider that `hog ci setup` doesn't support, such as EAS Build, you can read a personal API key from a gitignored `.env` file at build time:
 
 ```json
 {
@@ -176,8 +176,6 @@ HOG_PROJECT_ID=12345
 HOG_HOST=https://eu.posthog.com
 ```
 
-posthog-cli reads the `POSTHOG_CLI_API_KEY`, `POSTHOG_CLI_PROJECT_ID`, and `POSTHOG_CLI_HOST` names instead. The upload scripts still pass those names to hog for now, with a warning to rename them. While native symbol uploads run posthog-cli, keep both sets of names in the file.
-
 2. Android: Update the `/android/app/build.gradle` file from your app's root directory so that it looks like this:
 
 ```diff
@@ -195,19 +193,7 @@ android {
 
 3. iOS: Update the `/ios/$yourProjectName.xcodeproj/project.pbxproj` file (replace `$yourProjectName` with your project's actual name). You need to locate the `Bundle React Native code and images` build step.
 
-To do this through Xcode, open your project in Xcode, go to the project settings, navigate to Build Phases, and select Bundle React Native code and images. Use the command that matches your installed `posthog-react-native` version.
-
-#### `posthog-react-native` 4.61.0 and earlier
-
-```diff
-
-...
-
--`"$NODE_BINARY" --print "require('path').dirname(require.resolve('react-native/package.json')) + '/scripts/react-native-xcode.sh'"`
-+/bin/sh `"$NODE_BINARY" --print "require('path').join(require('path').dirname(require.resolve('posthog-react-native')), '..', 'tooling', 'posthog-xcode.sh')"` `"$NODE_BINARY" --print "require('path').dirname(require.resolve('react-native/package.json')) + '/scripts/react-native-xcode.sh'"`
-```
-
-#### `posthog-react-native` newer than 4.61.0
+To do this through Xcode, open your project in Xcode, go to the project settings, navigate to Build Phases, and select Bundle React Native code and images.
 
 ```diff
 
@@ -225,11 +211,11 @@ If you are not using the Expo plugin (step 1), you will need to also disable Use
 
 The steps above upload **JavaScript** source maps, which symbolicate exceptions thrown in your JS/TS code (including Hermes bytecode). They do **not** cover native iOS and Android crashes.
 
-If you enable [native crash autocapture](/docs/libraries/react-native#native-crash-autocapture) (`errorTracking.autocapture.nativeCrashes`, `errorTracking.autocapture.androidNdkCrashes`, or both), you also need to upload **native** debug symbols at build time so those crash reports are readable. This reuses the native PostHog SDKs' own tooling:
+If you enable [native crash autocapture](/docs/libraries/react-native#autocaptureoptions) (`errorTracking.autocapture.nativeCrashes`, `errorTracking.autocapture.androidNdkCrashes`, or both), you also need to upload **native** debug symbols at build time so those crash reports are readable. This reuses the native PostHog SDKs' own tooling:
 
 | Platform | Crashes | Symbols | Uploaded by |
 | --- | --- | --- | --- |
-| iOS | All native crashes (`nativeCrashes`) | dSYMs | posthog-ios's `upload-symbols.sh`. The posthog-ios 3.x version that `@posthog/react-native-plugin` installs runs posthog-cli |
+| iOS | All native crashes (`nativeCrashes`) | dSYMs | posthog-ios's `upload-symbols.sh`, which uploads with hog from posthog-ios 4.2.4 |
 | Android | Java/Kotlin crashes (`nativeCrashes`) | ProGuard/R8 mapping files, for minified release builds | The [`com.posthog.android` Gradle plugin](/docs/error-tracking/upload-mappings/android), which uploads with hog from 1.9.0 and also injects a matching map-id into the app |
 | Android | C/C++ (NDK) crashes (`androidNdkCrashes`) | `.so` debug symbols | The same Gradle plugin |
 
@@ -244,24 +230,24 @@ If you enable [native crash autocapture](/docs/libraries/react-native#native-cra
 Symbolicated native crashes need all three of these working together:
 
 1. **Build-time** – upload native symbols (this section).
-2. **Runtime** – enable [`errorTracking.autocapture.nativeCrashes`](/docs/libraries/react-native#native-crash-autocapture) (and `errorTracking.autocapture.androidNdkCrashes` for Android NDK crashes) and install `@posthog/react-native-plugin`.
+2. **Runtime** – enable [`errorTracking.autocapture.nativeCrashes`](/docs/libraries/react-native#autocaptureoptions) (and `errorTracking.autocapture.androidNdkCrashes` for Android NDK crashes) and install `@posthog/react-native-plugin`.
 3. **Server-side** – enable the **Enable exception autocapture** setting in your project's [error tracking settings](https://app.posthog.com/settings/project-error-tracking#error-tracking-exception-autocapture).
 
 </CalloutBox>
 
 ### Prerequisites
 
-JavaScript source maps upload with hog from `posthog-react-native` 4.90.0, but native symbol uploads use the native SDKs' tooling, which picks its own CLI:
+Native symbols upload with the native SDKs' tooling. These versions upload with hog:
 
-- **iOS dSYMs:** `@posthog/react-native-plugin` 3.0 installs posthog-ios 4.2.x, whose `upload-symbols.sh` uploads with hog from 4.2.4. Plugin 2.x installs posthog-ios 3.x, which runs only posthog-cli.
-- **Android, bare React Native:** the Gradle plugin uploads with hog from 1.9.0. Earlier versions run posthog-cli.
-- **Android, Expo:** from `posthog-react-native` 4.90.0, the config plugin adds Gradle plugin 1.9.0, which uploads with hog. Earlier versions add 1.8.0, which runs only posthog-cli.
+- **iOS dSYMs:** `@posthog/react-native-plugin` 3.0.0 or later, with posthog-ios 4.2.4 or later. Plugin 3.0 installs posthog-ios 4.2.x through Swift Package Manager. If Xcode resolved posthog-ios 4.2.2 or 4.2.3, update the package to the latest 4.2.x version.
+- **Android, bare React Native:** the `com.posthog.android` Gradle plugin 1.9.0 or later.
+- **Android, Expo:** `posthog-react-native` 4.90.0 or later, whose config plugin adds Gradle plugin 1.9.0.
 
-Where a native upload runs posthog-cli, keep posthog-cli installed and logged in next to hog: `npm install -g @posthog/cli`, then `posthog-cli login`. The Android `.so` debug symbol upload needs `posthog-cli` 0.7.32 or later.
+Using `@posthog/react-native-plugin` 2.x? It installs posthog-ios 3.x, which can't upload with hog. See [React Native apps on plugin 2.x](/docs/cli/migrating#react-native-apps-on-posthogreact-native-plugin-2x).
 
-In CI/CD builds (such as EAS Build), set `HOG_PERSONAL_API_KEY` and `HOG_PROJECT_ID` (and `HOG_HOST` for EU) for hog. posthog-cli reads only `POSTHOG_CLI_API_KEY`, `POSTHOG_CLI_PROJECT_ID`, and `POSTHOG_CLI_HOST`, so set both sets from the same secrets while native uploads run posthog-cli. The job's OIDC token in GitHub Actions, GitLab.com, and Depot CI only covers the uploads that run hog. See the [migration guide](/docs/cli/migrating#environment-variables) for the full list of names.
+The native uploads log in the same way as the JavaScript source map upload, as the **Authenticate** step describes. On your machine, `hog auth login` covers them. In GitHub Actions, GitLab.com, and Depot CI, they use the job's OIDC token.
 
-For local builds, log in with both `hog auth login` and `posthog-cli login`. To supply credentials from a file instead, use the `dotenvFile` plugin option described in the **Upload** step. It covers the native symbol uploads on both platforms too. On bare React Native, you get the same behavior by adding `posthog.dotenvFile=../.env` to `android/gradle.properties` (relative paths resolve against the `android/` directory; the mapping upload needs `posthog-android-gradle-plugin` 1.4.0 or later) and, on iOS, defining `HOG_DOTENV_FILE` and `POSTHOG_CLI_DOTENV_FILE` build settings (for example `$(SRCROOT)/../.env`) on your app target. posthog-cli reads only `POSTHOG_CLI_DOTENV_FILE`.
+In a CI provider that `hog ci setup` doesn't support, such as EAS Build, set `HOG_PERSONAL_API_KEY` and `HOG_PROJECT_ID` (and `HOG_HOST` for EU) in the build, or read them from a file with the `dotenvFile` plugin option described in the **Upload** step. On bare React Native, you get the same behavior by adding `posthog.dotenvFile=../.env` to `android/gradle.properties` (relative paths resolve against the `android/` directory) and, on iOS, defining a `HOG_DOTENV_FILE` build setting (for example `$(SRCROOT)/../.env`) on your app target.
 
 <Tab.Group tabs={['Expo', 'Bare React Native']}>
 <Tab.List>
@@ -304,38 +290,22 @@ If you aren't using the Expo config plugin, wire up the uploads manually.
 
 #### iOS
 
-In Xcode, add a **Run Script** build phase to your main app target and place it **last** so it runs after the dSYM bundle is produced. The `upload-symbols.sh` script ships with the transitive `posthog-ios` dependency. Use the script path that matches your [iOS dependency path](/docs/libraries/react-native#choose-an-ios-dependency-path-for-the-native-plugin). With `@posthog/react-native-plugin` 3.0 and later, use the **SwiftPM** path on every iOS dependency path, including CocoaPods. The **CocoaPods** path applies only to plugin 2.x on CocoaPods.
+In Xcode, add a **Run Script** build phase to your main app target and place it **last** so it runs after the dSYM bundle is produced. The `upload-symbols.sh` script ships with the posthog-ios package that `@posthog/react-native-plugin` installs through Swift Package Manager, so the path is the same on every [iOS dependency path](/docs/error-tracking/installation/react-native#ios-dependency-resolution-for-native-crash-capture), including CocoaPods:
 
-<MultiLanguage>
-
-```bash file=CocoaPods
-"${PODS_ROOT}/PostHog/build-tools/upload-symbols.sh"
-```
-
-```bash file=SwiftPM
+```bash
 "${BUILD_DIR%/Build/*}/SourcePackages/checkouts/posthog-ios/build-tools/upload-symbols.sh"
 ```
-
-</MultiLanguage>
 
 Then, for your Release configuration, set these build settings:
 
 - **Debug Information Format** (`DEBUG_INFORMATION_FORMAT`) to **DWARF with dSYM File**, so dSYMs are generated.
-- **User Script Sandboxing** (`ENABLE_USER_SCRIPT_SANDBOXING`) to **No**, so the script can locate dSYMs, read `.git/` for release metadata, and run `posthog-cli`.
+- **User Script Sandboxing** (`ENABLE_USER_SCRIPT_SANDBOXING`) to **No**, so the script can locate dSYMs, read `.git/` for release metadata, and run hog.
 
 To also upload native source files for source-code context (iOS only), prefix the script with `POSTHOG_INCLUDE_SOURCE=1`:
 
-<MultiLanguage>
-
-```bash file=CocoaPods
-POSTHOG_INCLUDE_SOURCE=1 "${PODS_ROOT}/PostHog/build-tools/upload-symbols.sh"
-```
-
-```bash file=SwiftPM
+```bash
 POSTHOG_INCLUDE_SOURCE=1 "${BUILD_DIR%/Build/*}/SourcePackages/checkouts/posthog-ios/build-tools/upload-symbols.sh"
 ```
-
-</MultiLanguage>
 
 This is the same flow as the [iOS dSYM upload guide](/docs/error-tracking/upload-source-maps/ios), which has a full Xcode walkthrough.
 

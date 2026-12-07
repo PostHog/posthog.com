@@ -57,7 +57,7 @@ PostHog AI is paid platform, with a generous free tier (see [Pricing](/handbook/
 
 PostHog AI is currently in beta as we migrate to the new single-loop architecture. Early results show significant improvements in reliability and capability, but we're still ironing out edge cases before moving to general availability.
 
-The <SmallTeam slug="posthog-ai" /> owns the architecture, performance, and UX/UI. Product teams are responsible for adding their product-specific tools and capabilities, with the PostHog AI team providing reviews and guidance (see [Team Structure](/handbook/engineering/ai/team-structure) for details on collaboration).
+The <SmallTeam slug="self-driving" /> owns the architecture, performance, and UX/UI. Product teams are responsible for adding their product-specific tools and capabilities, with the PostHog AI team providing reviews and guidance (see [Team Structure](/handbook/engineering/ai/team-structure) for details on collaboration).
 
 ## Deep research [Under development]
 
@@ -248,7 +248,7 @@ The core insight is that PostHog collects massive amounts of data across all our
 
 Here's the flow:
 
-1. **Signal generation**: Something happens in PostHog that indicates work needs to be done. This could be a recurring error pattern, frustration signals from session recordings, a survey response indicating a missing feature, or experiment results suggesting an optimization. The Signals team focuses on surfacing this data in useful ways.
+1. **Signal generation**: Something happens in PostHog that indicates work needs to be done. This could be a recurring error pattern, frustration signals from session recordings, a survey response indicating a missing feature, or experiment results suggesting an optimization. The <SmallTeam slug="self-driving">Signals team</SmallTeam> focuses on surfacing this data in useful ways.
 
 2. **Task creation**: An LLM-based system receives these signals, deduplicates them across data types, and translates them into concrete tasks with appropriate context. This uses a non-deterministic approach – we use a document store and LLMs to judge how to structure tasks. A vague signal like "users seem frustrated during checkout" becomes a specific task: "Investigate and fix timeout issues in payment processing, affecting 15% of transactions from company X."
 
@@ -337,7 +337,7 @@ When PostHog Desktop isn't the right fit (maybe you don't trust AI to ship code 
 
 ### Ownership
 
-The dedicated <SmallTeam slug="surfaces" /> owns the product. The <SmallTeam slug="posthog-ai" /> owns the background sandboxed agents. See [Team Structure](/handbook/engineering/ai/team-structure) for collaboration details.
+The dedicated <SmallTeam slug="surfaces" /> owns the product. The <SmallTeam slug="self-driving" /> owns the background sandboxed agents. See [Team Structure](/handbook/engineering/ai/team-structure) for collaboration details.
 
 ## Wizard: AI-powered onboarding [General availability]
 

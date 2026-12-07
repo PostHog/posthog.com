@@ -1,5 +1,5 @@
 ---
-title: Supported ClickHouse functions
+title: Supported SQL functions
 sidebar: Docs
 showTitle: true
 availability:
@@ -8,12 +8,12 @@ availability:
   enterprise: full
 ---
 
-This is an [ever-expanding](https://github.com/posthog/posthog/blob/master/posthog/hogql/functions/mapping.py) list of enabled ClickHouse functions.
+This is an [ever-expanding](https://github.com/posthog/posthog/blob/master/posthog/hogql/functions/mapping.py) list of functions that HogQL supports.
 
-You can find their full definitions in the [ClickHouse documentation](https://clickhouse.com/docs/en/sql-reference/functions). Additionally, we include a list of popular ones and their uses in the [HogQL expressions](/docs/hogql/expressions#functions-and-aggregations) and [SQL insight](/docs/data-warehouse/sql/useful-functions) documentation.
+We include a list of popular ones and their uses in the [HogQL expressions](/docs/hogql/expressions#functions-and-aggregations) and [SQL insight](/docs/data-warehouse/sql/useful-functions) documentation.
 
-Most of the type conversion functions are safer versions of the equivalent ClickHouse functions to avoid NULL/zero mistakes.
-If the function's name includes a leading underscore, then it's not safe and simply calls the underlying ClickHouse function.
+Most of the type conversion functions are safer versions of the equivalent warehouse functions to avoid NULL/zero mistakes.
+If the function's name includes a leading underscore, then it's not safe and simply calls the underlying warehouse function.
 
 ## Arithmetic
 
@@ -286,8 +286,8 @@ For direct PostgreSQL queries, `sha1` requires the `pgcrypto` extension. After i
 
 ## Strings
 
-- `left` – operates on UTF-8 characters, not bytes (maps to ClickHouse's `leftUTF8`)
-- `right` – operates on UTF-8 characters, not bytes (maps to ClickHouse's `rightUTF8`)
+- `left` – operates on UTF-8 characters, not bytes (maps to `leftUTF8`)
+- `right` – operates on UTF-8 characters, not bytes (maps to `rightUTF8`)
 - `lengthUTF8`
 - `leftPad` or `lpad`
 - `rightPad` or `rpad`

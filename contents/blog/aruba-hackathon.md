@@ -84,7 +84,7 @@ Got a request for a dashboard? DM the team on our community Slack!
 
 - **Team Not-ShuffleHog:** Joe Black and Eli Kinsey
 
-For Joe, one hackathon project wasn't enough. He also worked with Eli Kinsey from the Website & Docs team to ship [PostHog Tracks](/tracks), a new way to discover tutorials organized by role.
+For Joe, one hackathon project wasn't enough. He also worked with Eli Kinsey from the <SmallTeam slug="website">Website & Docs team</SmallTeam> to ship [PostHog Tracks](/tracks), a new way to discover tutorials organized by role.
 
 Tracks groups tutorials into curated lesson groups based on the common use-cases we see in PostHog. There are lesson tracks for Product Engineers, Front-end Developers, and Product Managers. 
 
@@ -167,7 +167,7 @@ In the future, we hope to extend this feature to PostHog users who want to do th
 
 - **Team Plops (People & Ops):** Coua Phang and Kendal Hall
 
-Our hackathon isn't just for engineering. The People & Ops team used the time to plan summer events (IRL and virtual) for the PostHog team.
+Our hackathon isn't just for engineering. The <SmallTeam slug="people">People & Ops team</SmallTeam> used the time to plan summer events (IRL and virtual) for the PostHog team.
 
 In June they've planned a virtual engraving workshop, in July a virtual escape room experience, and in August we're getting together in Cambridge, UK for a scavenger hunt around the city, and a barbecue.
 
