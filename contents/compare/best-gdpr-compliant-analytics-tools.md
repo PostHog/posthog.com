@@ -259,7 +259,7 @@ Countly offers a robust suite of features and an extensive range of integrations
 
 #### Who is Countly for?
 
-Countly's range of features make it particularly attractive to mobile app developers, especially those working on multi-platform apps across iOS, Mac, Windows, and Android. Its open source Community Edition is available on a AGPL v3 license, though this version removes the majority of its user behavior features, such as retention, revenue tracking, user tracking, cohorts, funnels, and user flow.   
+Countly's range of features make it particularly attractive to mobile app developers, especially those working on multi-platform apps across iOS, Mac, Windows, and Android. Its free, open source self-hosted edition, Countly Lite, is available on an AGPL v3 license and includes funnels, retention, and cohorts, though advanced features like Drill and Journeys need a paid plan.   
 
 #### Features & benefits
 
