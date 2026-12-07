@@ -342,7 +342,7 @@ AppsFlyer has three pricing tiers based on attributed conversions (non-organic i
 
 - **Who it's for:** teams in regulated industries who need to run analytics on their own servers or in a private cloud, with crash analytics and push notifications in the same box.
 
-- **Who it isn't for:** anyone who wants session replay (Countly doesn't offer it, on principle) or funnels and retention on the free self-hosted tier.
+- **Who it isn't for:** anyone who wants session replay (Countly doesn't offer it, on principle).
 
 ![Countly](https://res.cloudinary.com/dmukukwp6/image/upload/v1720790258/posthog.com/contents/Countly-31.png)
 
@@ -364,8 +364,8 @@ Countly is privacy-focused product analytics platform. It emphasizes 100% data o
 
 Countly offers three deployment options:
 
-- **Lite (self-hosted):** Free forever, open-source. Includes core analytics but limited features (no funnels, retention, cohorts, or heatmaps).
-- **Flex (private cloud):** Starts at $175/month with usage-based pricing and a 14-day free trial. Funnels, retention, and A/B testing are paid add-ons.
+- **Lite (self-hosted):** Free forever, open-source. Includes core analytics plus funnels, retention, cohorts, and crash analytics, but not advanced features like drill and journeys.
+- **Flex (private cloud):** Starts at $175/month with usage-based pricing and a 14-day free trial. Funnels, retention, crash analytics, and A/B testing are paid add-ons.
 - **Enterprise:** Custom pricing based on data points. Includes all features, SSO, white-labeling, SLA support, and professional services.
 
 ### How good is Countly's mobile support?
@@ -374,9 +374,9 @@ Countly offers three deployment options:
 
 - **Session replay:** None, by design; Countly argues against recording sessions on privacy grounds.
 
-- **Crash reporting:** Crash analytics with grouping and alerts on every tier, including Lite.
+- **Crash reporting:** Crash analytics with grouping and alerts, included in Lite and Enterprise, and part of the paid Intelligence add-on on Flex.
 
-- **Also included:** Push notifications on every tier; funnels, retention, A/B testing, and surveys are Flex add-ons or Enterprise.
+- **Also included:** Push notifications, funnels, retention, A/B testing, and surveys are in Lite and Enterprise, but are paid add-ons on Flex.
 
 > #### Bottom line
 >
@@ -520,7 +520,7 @@ The main considerations are SDK bloat (each SDK adds to your app size and can im
 <details>
   <summary>What's the best free mobile analytics tool?</summary>
 
-**Firebase** offers the most generous free tier – its analytics is completely free with no event limits, though you're capped at 500 distinct event names and there's no session replay. **Amplitude** gives you 2 million events and 10,000 replays a month. **PostHog**'s free tier includes 1 million events, 2,500 mobile session recordings, 100k errors, and 1 million feature flag requests per month. **Mixpanel** offers 1 million events per month free, including 10,000 session replays and 10 feature flags. **UXCam**'s free plan covers 3,000 sessions. **Countly** Lite is free and open source if you self-host, though it lacks funnels and retention. For pure marketing attribution, **AppsFlyer**'s Zero plan includes 12,000 free conversions for the first year, and **Adjust**'s Base plan 1,500 a month.
+**Firebase** offers the most generous free tier – its analytics is completely free with no event limits, though you're capped at 500 distinct event names and there's no session replay. **Amplitude** gives you 2 million events and 10,000 replays a month. **PostHog**'s free tier includes 1 million events, 2,500 mobile session recordings, 100k errors, and 1 million feature flag requests per month. **Mixpanel** offers 1 million events per month free, including 10,000 session replays and 10 feature flags. **UXCam**'s free plan covers 3,000 sessions. **Countly** Lite is free and open source if you self-host, and includes funnels, retention, and cohorts. For pure marketing attribution, **AppsFlyer**'s Zero plan includes 12,000 free conversions for the first year, and **Adjust**'s Base plan 1,500 a month.
 
 The best choice depends on which features matter most to your team.
 
