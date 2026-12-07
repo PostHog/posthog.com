@@ -226,9 +226,9 @@ export const notArchivedOrResolved = [
     { $or: [{ archived: { $null: true } }, { archived: { $eq: false } }] },
 ]
 
-type VolumeWithForumTag = { volume: PocketGuideVolume; forumTag: string }
+export type VolumeWithForumTag = { volume: PocketGuideVolume; forumTag: string }
 
-function volumesWithForumTags(volumes: PocketGuideVolume[]): VolumeWithForumTag[] {
+export function volumesWithForumTags(volumes: PocketGuideVolume[]): VolumeWithForumTag[] {
     return volumes.flatMap((volume) => {
         const forumTag = questionsTagForLabel(volume.docsProduct?.replace(/-/g, ' '))
         return forumTag ? [{ volume, forumTag }] : []
