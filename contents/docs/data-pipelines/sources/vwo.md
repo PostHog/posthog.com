@@ -44,16 +44,19 @@ Once the syncs are complete, you can start using VWO data in PostHog.
 
 ## Available tables
 
-| Table               | Description                                                   | Sync method  |
-| ------------------- | ------------------------------------------------------------- | ------------ |
-| `accounts`          | The VWO workspace selected for this connection                | Full refresh |
-| `campaigns`         | Experiments and campaigns in the workspace                    | Full refresh |
-| `campaign_sections` | Page sections used by campaigns, with their nested variations | Full refresh |
-| `feature_flags`     | Feature flags including variables and variations              | Full refresh |
-| `goals`             | Conversion goals configured for campaigns                     | Full refresh |
-| `metric_reports`    | Insights metric reports including goals and time intervals    | Full refresh |
-| `variations`        | Variations configured for campaigns                           | Full refresh |
-| `websites`          | Websites registered in the workspace                          | Full refresh |
+| Table                | Description                                                                                   | Sync method  |
+| -------------------- | --------------------------------------------------------------------------------------------- | ------------ |
+| `accounts`           | The VWO workspace selected for this connection                                                | Full refresh |
+| `campaigns`          | Experiments and campaigns in the workspace                                                    | Full refresh |
+| `campaign_sections`  | Page sections used by campaigns, with their nested variations                                 | Full refresh |
+| `custom_widgets`     | Custom widgets (changesets) that campaigns can reuse                                          | Full refresh |
+| `feature_flags`      | Feature flags including variables and variations                                              | Full refresh |
+| `feature_flag_rules` | Rules of each feature flag in each environment, such as rollouts, tests, and personalizations | Full refresh |
+| `goals`              | Conversion goals configured for campaigns                                                     | Full refresh |
+| `metric_reports`     | Insights metric reports including goals and time intervals                                    | Full refresh |
+| `projects`           | Feature Experimentation projects and their environments                                       | Full refresh |
+| `variations`         | Variations configured for campaigns                                                           | Full refresh |
+| `websites`           | Websites registered in the workspace                                                          | Full refresh |
 
 **Full refresh** tables reload all data on each sync.
 
