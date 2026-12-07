@@ -31,12 +31,13 @@ import usePostHog from '../../../hooks/usePostHog'
 import { PUBLISHED_POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
 import PlaygroundPreview from './PlaygroundPreview'
 import PromptLibrary from './PromptLibrary'
+import LearnDiscord from './LearnDiscord'
 import LearnWithFriends from './LearnWithFriends'
 import NextLiveSession from './NextLiveSession'
 import YourLearning from './YourLearning'
 import VideoLibrary from '../LearnTV/VideoLibrary'
 
-export type LearnHomeSection = 'pocket-guides' | 'videos' | 'prompts' | 'playground' | 'friends' | 'you'
+export type LearnHomeSection = 'pocket-guides' | 'videos' | 'prompts' | 'playground' | 'friends' | 'discord' | 'you'
 
 const SECTIONS: Record<LearnHomeSection, { title: string; description: string }> = {
     'pocket-guides': {
@@ -61,6 +62,10 @@ const SECTIONS: Record<LearnHomeSection, { title: string; description: string }>
         title: 'Learn with friends – Learn – PostHog',
         description:
             'See what other builders shipped with PostHog, join their conversations, and find them on Discord.',
+    },
+    discord: {
+        title: 'Discord – Learn – PostHog',
+        description: 'Live sessions with the PostHog team and other builders on Discord, and where to ask what.',
     },
     you: {
         title: 'Your learning – Learn – PostHog',
@@ -223,7 +228,7 @@ function PocketGuideCollection(): JSX.Element {
     )
 }
 
-/** The Learn home at `/learn`, `/learn/videos`, `/learn/prompts`, `/learn/playground`, `/learn/friends`, and `/learn/you`: a sidebar, the hero (not on `/learn/you`), then one section. */
+/** The Learn home at `/learn`, `/learn/videos`, `/learn/prompts`, `/learn/playground`, `/learn/friends`, `/learn/discord`, and `/learn/you`: a sidebar, the hero (not on `/learn/discord` or `/learn/you`), then one section. */
 export default function LearnHome({ section }: { section: LearnHomeSection }): JSX.Element {
     const { title, description } = SECTIONS[section]
     return (
@@ -240,12 +245,13 @@ export default function LearnHome({ section }: { section: LearnHomeSection }): J
                 leftSidebar={<TreeMenu items={NAV_ITEMS} appearance="sidebar" />}
             >
                 <div className="@container not-prose">
-                    {section !== 'you' && <Hero />}
+                    {section !== 'you' && section !== 'discord' && <Hero />}
                     {section === 'pocket-guides' && <PocketGuideCollection />}
                     {section === 'videos' && <VideoLibrary />}
                     {section === 'prompts' && <PromptLibrary />}
                     {section === 'playground' && <PlaygroundPreview />}
                     {section === 'friends' && <LearnWithFriends />}
+                    {section === 'discord' && <LearnDiscord />}
                     {section === 'you' && <YourLearning />}
                 </div>
             </ReaderView>

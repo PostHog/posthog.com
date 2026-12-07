@@ -11,9 +11,10 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
 | `/learn/friends` | `src/pages/learn/friends.tsx` | Learn with friends: a Discord card, then Shipping & learning, then open forum conversations, then Cracked contributors |
+| `/learn/discord` | `src/pages/learn/discord.tsx` | Discord, with no hero: live sessions (the next session, then 2 weeks), formats, recaps, server counts, and where to ask what |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
 
-Each page renders `<LearnHome section="..." />`. Every section shows the same sidebar. Every section except Your learning shows the hero.
+Each page renders `<LearnHome section="..." />`. Every section shows the same sidebar. Every section except Discord and Your learning shows the hero.
 
 ## Files
 
@@ -23,6 +24,7 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 | `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
 | `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
 | `LearnWithFriends.tsx` | The Learn with friends section: the heading, the Discord card, Shipping & learning, open forum conversations, and Cracked contributors, in one column |
+| `LearnDiscord.tsx` | The Discord section. Live sessions starts with `NextLiveSession`, then reuses the `LiveSessions` ticket, one per start in this week and next week (Monday to Sunday, in the reader's time zone). The member and online counts, the format details, and the recaps are sample data, marked with a Sample data badge, until the feed has the fields. Never show member messages, attendee lists, usernames, or the Discord widget: Discord's developer policy allows staff events and counts only |
 | `OpenConversations.tsx` | Open forum conversations, below Shipping & learning on `/learn/friends` |
 | `YourLearning.tsx` | The Your learning section |
 | `ShippingAndLearning.tsx` | The Shipping & learning section below the Discord card on `/learn/friends` |
@@ -73,6 +75,7 @@ Both forum sections decide their state at the first settle of their request. SWR
 
 Upcoming Discord scheduled events, from the `discord_upcoming_sessions` PostHog Endpoint (project 2) through the Gatsby function `src/api/discord-sessions.ts`. The function groups the rows by event id, so a weekly series is one session with its next start times. The edge caches the feed for 15 minutes and can serve it stale for one more hour, so the hook drops each start time one hour after it starts, sorts the sessions again by their next start, and removes the Live stamp from an event whose next start is still ahead. A clock store, read with `useSyncExternalStore`, ticks once a minute, so this also happens while the page stays open. The hook fetches the feed again every 5 minutes, so a session that a host starts after the page loads gets its Live stamp.
 
+- **Calendar.** `?format=ics` returns the same feed as an iCalendar file, one event per start, for the Subscribe link on `/learn/discord`. The text escapes `\`, `;`, `,`, and line breaks, so an event name cannot add calendar lines. The session length and timestamp format come from `src/lib/discordCalendar.ts`, which the Add to calendar link also uses.
 - **Untrusted text.** The function treats the event text as untrusted. It normalizes each `url` and keeps a row only when the url is a PostHog Discord event link (`https://discord.com/events/1465397904901673123/<event id>`), and drops an occurrence id from the end of the url, so Join opens the event for every start, the name, channel, and location are each 100 characters or fewer (Discord's own limits), and the start time is valid. One bad row does not hide the other sessions. When a column is missing from the Endpoint, or when no row passes these checks, the function returns a 502. The components render all text as plain text and link only to `url`. Keep these rules.
 - **Loading.** The server render has no reader time zone, so the skeleton prints fixed placeholder text (`PLACEHOLDER_TIME_LABELS`) in place of a formatted date. The skeleton has the final geometry, so nothing moves when the feed arrives.
 - **Empty or failed feed.** The section never collapses. It shows one ticket at the same geometry: "Nothing scheduled right now" for an empty feed, or "Sessions didn't load" for a failed one. Its stub links to the Discord invite (accessible name "Join the PostHog Discord"). A failed feed never says that nothing is scheduled.

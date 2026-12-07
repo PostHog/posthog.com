@@ -133,7 +133,7 @@ function TicketStub({ content, isLoading }: { content: TicketContent; isLoading:
     )
 }
 
-function Ticket({ content, isLoading }: { content: TicketContent; isLoading: boolean }): JSX.Element {
+export function Ticket({ content, isLoading }: { content: TicketContent; isLoading: boolean }): JSX.Element {
     return (
         <div className={`flex h-40 ${shadow}`}>
             <TicketBody content={content} isLoading={isLoading} />
@@ -142,7 +142,7 @@ function Ticket({ content, isLoading }: { content: TicketContent; isLoading: boo
     )
 }
 
-function sessionTicket(session: DiscordSession, isLoading: boolean): TicketContent {
+export function sessionTicket(session: DiscordSession, isLoading: boolean): TicketContent {
     const labels = isLoading ? PLACEHOLDER_TIME_LABELS : labelSessionTime(session)
     return {
         dateBlock: <DateBlock labels={labels} isLoading={isLoading} />,

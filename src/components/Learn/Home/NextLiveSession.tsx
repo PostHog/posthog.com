@@ -4,6 +4,7 @@ import { IconDiscord } from 'components/OSIcons'
 import { Badge } from 'components/UI/Badge'
 import { Button, ButtonLink } from 'components/UI/Button'
 import { Skeleton } from 'components/UI/Skeleton'
+import { SESSION_LENGTH_MS, toCalendarTimestamp } from 'lib/discordCalendar'
 import type { DiscordSession } from '../../../api/discord-sessions'
 import {
     DiscordSessionsStatus,
@@ -11,13 +12,10 @@ import {
     PLACEHOLDER_SESSION,
     PLACEHOLDER_TIME_LABELS,
     POSTHOG_DISCORD_INVITE_URL,
-    SESSION_LENGTH_MS,
     describePlace,
     labelSessionTime,
     useDiscordSessions,
 } from './useDiscordSessions'
-
-const toCalendarTimestamp = (timeMs: number): string => new Date(timeMs).toISOString().replace(/[-:]|\.\d{3}/g, '')
 
 function googleCalendarUrl({ name, url, startTimes }: DiscordSession): string {
     const startsAtMs = Date.parse(startTimes[0])
