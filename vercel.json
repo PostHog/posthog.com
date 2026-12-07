@@ -239,6 +239,11 @@
     ],
     "redirects": [
         {
+            "source": "/nothing-to-see-here",
+            "destination": "https://youtu.be/dQw4w9WgXcQ",
+            "statusCode": 302
+        },
+        {
             "source": "/vibe-check",
             "destination": "/sales",
             "statusCode": 301
@@ -251,6 +256,11 @@
         {
             "source": "/docs/libraries/node/reference:ext(\\.md)?",
             "destination": "/docs/libraries/node:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/react-native/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
             "statusCode": 301
         },
         {
@@ -380,7 +390,7 @@
         },
         {
             "source": "/docs/libraries/react-native/reference:ext(\\.md)?",
-            "destination": "/docs/references/posthog-react-native:ext?",
+            "destination": "/docs/libraries/react-native:ext?",
             "statusCode": 301
         },
         {
@@ -459,7 +469,7 @@
             "statusCode": 301
         },
         {
-            "source": "/docs/libraries/:sdk(node|python|go|rust|ios|android|flutter)/:major(\\d+):ext(\\.md)?",
+            "source": "/docs/libraries/:sdk(node|python|go|rust|ios|android|flutter|react-native)/:major(\\d+):ext(\\.md)?",
             "destination": "/docs/libraries/:sdk/:major.x.x:ext?",
             "statusCode": 301
         },
@@ -467,6 +477,26 @@
             "source": "/learn/ai-observability/pocket-guide/prompts-and-offline-evaluations",
             "destination": "/learn/ai-observability/pocket-guide/offline-evaluations",
             "permanent": true
+        },
+        {
+            "source": "/docs/references/posthog-react-native:ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-react-native/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-react-native-:version([^/]+?):ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-react-native-:version/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
+            "statusCode": 301
         },
         {
             "source": "/learn/ai-observability/pocket-guide/prompts-and-offline-evaluations.md",
@@ -1381,6 +1411,11 @@
         {
             "source": "/docs/libraries/rails:ext(\\.md)?",
             "destination": "/docs/libraries/ruby-on-rails:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/laravel:ext(\\.md)?",
+            "destination": "/docs/libraries/laravel-php:ext?",
             "statusCode": 301
         },
         {
@@ -2425,6 +2460,11 @@
         {
             "source": "/docs/integrate/:side(client|server)/flutter:ext(\\.md)?",
             "destination": "/docs/libraries/flutter:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/integrate/:side(client|server)/react-native:ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
             "statusCode": 301
         },
         {
@@ -7476,7 +7516,11 @@
         },
         {
             "source": "/eu",
-            "destination": "/pricing"
+            "destination": "/blog/posthog-cloud-eu"
+        },
+        {
+            "source": "/gdpr",
+            "destination": "/blog/posthog-cloud-eu"
         },
         {
             "source": "/pricing/philosophy",

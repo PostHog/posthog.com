@@ -13,7 +13,7 @@ import SourceSetupIntro from "../_snippets/source-setup-intro.mdx"
 import SyncModes from "../_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../_snippets/dw-troubleshooting-link.mdx"
 
-The GitBook connector syncs organizations, spaces, collections, and more into the PostHog data warehouse, so you can analyze them alongside your product data.
+The GitBook connector syncs organizations, spaces, collections, sites, site findings, site spaces, and more into the PostHog data warehouse, so you can analyze them alongside your product data.
 
 ## Prerequisites
 
@@ -35,7 +35,12 @@ You'll be asked for:
 
 <SyncModes />
 
-All GitBook tables are full refresh. Each sync replaces the contents of the table.
+Two GitBook tables can sync incrementally:
+
+- `site_answers` syncs incrementally on `createdAt`.
+- `site_findings` syncs incrementally on `updatedAt`.
+
+All other tables, including `site_spaces`, are full refresh. Each full refresh sync replaces the contents of the table.
 
 ## Configuration
 

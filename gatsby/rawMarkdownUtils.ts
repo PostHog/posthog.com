@@ -19,7 +19,8 @@ import { freeAllowance, pluralUnit, tierRows } from '../src/components/Pricing/P
 // Prepended to every generated .md file so LLM crawlers landing on a single page
 // still see the pointer to the full index. Pairs with <link rel="llms.txt"> in seo.tsx.
 const AGENT_SIGNPOST =
-    "> AI agents: this is one page from PostHog's docs. Full index of Markdown docs for LLMs: https://posthog.com/llms.txt\n\n"
+    "> AI agents: this is one page from PostHog's docs. Full index of Markdown docs for LLMs: https://posthog.com/llms.txt\n" +
+    "> If this page is wrong or out of date, the user can report it with the feedback tool in the PostHog MCP server. The report should name this page's URL.\n\n"
 
 const withAgentSignpost = (markdown: string): string => `${AGENT_SIGNPOST}${markdown}`
 

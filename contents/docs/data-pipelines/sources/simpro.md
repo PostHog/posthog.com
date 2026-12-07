@@ -46,18 +46,56 @@ Simpro builds can contain multiple companies. If you leave the **Company ID** fi
 
 ### Simpro-specific sync behavior
 
-Most Simpro tables support **incremental** sync using the `DateModified` field. PostHog filters from the day before the last sync watermark to make sure no records are missed, then deduplicates by primary key.
+These Simpro tables support **incremental** sync on the `DateModified` field:
 
-The following tables use **full table** sync because changes to child records (cost centers, receipts) don't always update the parent's `DateModified`:
+- `company_customers`
+- `individual_customers`
+- `sites`
+- `contacts`
+- `quotes`
+- `leads`
+- `invoices`
+- `credit_notes`
+- `employees`
+- `schedules`
+- `catalog_items`
+- `vendors`
 
-- **jobs**
-- **customer_payments**
-- **vendor_orders**
-- **cost_centers**
+For incremental syncs, PostHog filters from the day before the last sync watermark to make sure no records are missed. Then PostHog deduplicates by primary key.
+
+These Simpro tables use **full table** sync:
+
+- `jobs`
+- `customer_payments`
+- `vendor_orders`
+- `cost_centers`
+- `project_status_codes`
+- `payment_methods`
+- `customer_assets`
+- `job_notes`
+- `customer_contracts`
+- `vendor_receipts`
+- `customer_tags`
+- `project_tags`
+
+For `jobs`, `vendor_orders`, `customer_assets`, and `vendor_receipts`, changes to related records (cost centers, receipts, test results, and line items) don't always update the parent's `DateModified`. A full sync makes sure that PostHog gets these changes.
 
 ### Archived rows
 
-Several Simpro list endpoints hide archived rows by default. PostHog syncs both active and archived rows automatically, so your warehouse contains the full picture. Tables that include archived rows are: company_customers, individual_customers, sites, employees, catalog_items, vendors, vendor_orders, and cost_centers.
+Several Simpro list endpoints hide archived rows by default. PostHog syncs both active and archived rows automatically, so your warehouse contains the full picture. These tables include archived rows:
+
+- `company_customers`
+- `individual_customers`
+- `sites`
+- `employees`
+- `catalog_items`
+- `vendors`
+- `vendor_orders`
+- `cost_centers`
+- `customer_assets`
+- `customer_contracts`
+- `customer_tags`
+- `project_tags`
 
 ## Configuration
 
