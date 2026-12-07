@@ -111,8 +111,3 @@ The [quarterly per-product planning](/handbook/company/goal-setting) typically h
 To keep track of their projects across teams, PMs should track their personal quarterly goals transparently somewhere, for example in the [public PostHog Meta repo](https://github.com/PostHog/meta).
 
 As the PM team, we are usually also pursuing a couple of side projects each quarter with the goal of leveling up how we do Product at PostHog.
-
-“Business-as-usual” themes:
-
-- Make sure we standardise best practices & share knowledge as a group of 7 without central leadership, and without adding bureaucracy & friction
-- Use our PM brownbags to share how we use AI to be more effective
