@@ -282,7 +282,7 @@ async fn run_tool(arguments: Option<&JsonObject>) -> Result<CallToolResult, std:
 - `ToolRegistration::NotRegistered` sends `$mcp_unknown_tool` instead of a tool call. Use `ToolRegistration::NoRegistry` when you can't tell. Then the SDK removes the analytics arguments only for tools it saw in `list_tools`.
 - `ToolCallRequest` also takes the request `_meta` with `.meta()`, the HTTP request with `.http()`, your server's `Implementation` with `.server()`, the arrival time with `.started_at()`, and [event options](#event-options) with `.event_option()`.
 - `TransportSession::Id` groups requests that share a session ID. For a one-client connection, create one `Connection::new()` per connection and pass `TransportSession::Connection`. Without a transport session, the call is a stateless request.
-- On a `2026-07-28` round, call `call.input_required(&round)` to send `$mcp_input_required`. The retry that completes the call is a call of its own.
+- When the tool returns an `input_required` result, call `call.input_required(&round)` to send `$mcp_input_required`. The retry is a call of its own: add its `inputResponses` to its `ToolCallRequest` with `.input_responses(&params.input_responses)`. The SDK keeps only the `action` of each response.
 - `ToolCallError::new` labels the failure with the error's type name. Use `.error_type(...)` to set `$mcp_error_type` yourself.
 
 The manual API never answers `get_more_tools`. Only `instrument` does.

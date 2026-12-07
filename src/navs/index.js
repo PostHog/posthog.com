@@ -8600,6 +8600,18 @@ export const docsMenu = {
                     color: 'orange',
                 },
                 {
+                    name: 'Schedule an email',
+                    url: '/docs/workflows/transactional/scheduling',
+                    icon: 'IconClock',
+                    color: 'blue',
+                },
+                {
+                    name: 'Send to many recipients',
+                    url: '/docs/workflows/transactional/batch',
+                    icon: 'IconPeople',
+                    color: 'green',
+                },
+                {
                     name: 'Status and troubleshooting',
                     url: '/docs/workflows/transactional/status',
                     icon: 'IconCheckCircle',

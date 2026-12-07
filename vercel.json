@@ -504,6 +504,11 @@
             "statusCode": 301
         },
         {
+            "source": "/suh",
+            "destination": "/standard-unit-of-hedgehog",
+            "permanent": true
+        },
+        {
             "source": "/learn/ai-observability/pocket-guide/prompts-and-offline-evaluations",
             "destination": "/learn/ai-observability/pocket-guide/offline-evaluations",
             "permanent": true
@@ -1281,6 +1286,10 @@
         {
             "source": "/blog/best-ai-evaluation-tools-for-production",
             "destination": "/compare/best-ai-evaluation-tools-for-production"
+        },
+        {
+            "source": "/blog/best-open-source-business-intelligence-tools",
+            "destination": "/compare/best-open-source-bi-tools"
         },
         {
             "source": "/blog/tags/comparisons",
