@@ -85,6 +85,8 @@ If the session ID changes, `posthog.onSessionId()` callbacks run when the tab ne
 
 This setting synchronizes state only between sibling subdomains that share the first-party cookie. It doesn't enable cross-site or third-party cookie tracking.
 
+<span id="example-tracking-user-interests-across-subdomains" />
+
 ## Cookie-persisted properties
 
 With `localStorage+cookie` (default), most properties stay in `localStorage` while essential values like `distinct_id` and session ID go in the cookie. Pass keys to `cookie_persisted_properties` when you also need specific super properties readable across subdomains:

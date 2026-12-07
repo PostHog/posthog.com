@@ -37,6 +37,7 @@ posthog.capture(
 You need both options together. Choosing the beacon transport without an instant flush still queues the event.
 
 <span id="capturing-anonymous-events" />
+<span id="anonymous-and-identified-events" />
 
 ## Before login: anonymous events
 
@@ -62,6 +63,7 @@ Skipping person profiles avoids database joins and makes anonymous events up to 
 - **Changing the default.** Set [person_profiles](/docs/libraries/js/1.x.x#property-person_profiles) to `'always'` in [init](/docs/libraries/js/1.x.x#posthoginit) to create profiles for anonymous visitors too, or `'never'` to disable profiles everywhere. See [anonymous vs identified events](/docs/data/anonymous-vs-identified-events).
 
 <span id="identifying-users" />
+<span id="capturing-identified-events" />
 
 ## On login: identify users
 
@@ -92,6 +94,7 @@ posthog.reset()
 Pass `true` to [reset](/docs/libraries/js/1.x.x#posthogreset) on shared kiosks or test machines to rotate the device ID as well.
 
 <span id="alias" />
+<span id="group-analytics" />
 
 ## Link aliases and groups
 
@@ -107,6 +110,7 @@ posthog.group('company', 'company_42', {
 See [group analytics](/docs/product-analytics/group-analytics) and [Identity and groups](/docs/libraries/js/1.x.x#identity-and-groups) for all group and identity methods.
 
 <span id="super-properties" />
+<span id="removing-stored-super-properties" />
 
 ## Attach global properties
 
@@ -124,6 +128,9 @@ See [Events and properties](/docs/libraries/js/1.x.x#events-and-properties) for 
 <span id="overriding-server-properties" />
 <span id="enriched-flag-analytics" />
 <span id="early-access-feature-management" />
+<span id="bootstrapping-flags" />
+<span id="supplying-flags-from-your-own-backend" />
+<span id="experiments-ab-tests" />
 
 ## Evaluate feature flags
 
@@ -142,6 +149,7 @@ posthog.onFeatureFlags((_flags, _variants, { errorsLoading }) => {
 See the [feature flags docs](/docs/feature-flags), [experiments](/docs/experiments/start-here), [early access feature management](/docs/feature-flags/early-access-feature-management), and [Feature flags](/docs/libraries/js/1.x.x#feature-flags) in the reference for [isFeatureEnabled](/docs/libraries/js/1.x.x#posthogisfeatureenabled), [getFeatureFlagResult](/docs/libraries/js/1.x.x#posthoggetfeatureflagresult), [reloadFeatureFlags](/docs/libraries/js/1.x.x#posthogreloadfeatureflags), and [updateFlags](/docs/libraries/js/1.x.x#posthogupdateflags).
 
 <span id="surveys" />
+<span id="capturing-survey-events" />
 
 ## Run surveys
 
@@ -169,6 +177,9 @@ posthog.startSessionRecording()
 
 See [Session Replay docs](/docs/session-replay), [privacy controls](/docs/session-replay/privacy), and [Session replay](/docs/libraries/js/1.x.x#session-replay) in the reference.
 
+<span id="error-tracking" />
+<span id="logs" />
+
 ## Track errors and logs
 
 PostHog captures unhandled browser errors automatically once enabled in project settings or initialization config. Send handled errors manually with [captureException](/docs/libraries/js/1.x.x#posthogcaptureexception), and send structured browser logs with [logger](/docs/libraries/js/1.x.x#posthoglogger):
@@ -189,6 +200,9 @@ See [error tracking docs](/docs/error-tracking), the [JavaScript web logs guide]
 <span id="amending-or-sampling-events" />
 <span id="redacting-information-in-events" />
 <span id="blocking-bad-actors" />
+<span id="sampling-events" />
+<span id="sampling-events-using-our-provided-customization" />
+<span id="chaining-before_send-functions" />
 
 ## Filter events before send
 
@@ -204,6 +218,8 @@ posthog.init('<ph_project_token>', {
 ```
 
 <span id="debug-mode" />
+<span id="enabling-debug-mode" />
+<span id="view-logs-in-the-developer-console" />
 
 ## Debug in development
 
