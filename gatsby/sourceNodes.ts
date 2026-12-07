@@ -682,20 +682,13 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
             return
         }
 
-        const maxContributorsShown = 8
         const aiProfileId = Number(process.env.GATSBY_AI_PROFILE_ID)
         const now = new Date()
         const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1))
         const nextMonthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1))
 
-        type ContributorTopic = { label: string; slug: string; icon: string | null; sortOrder: number | null }
-        type ContributorTally = {
-            profileId: number
-            profile: any
-            replyCount: number
-            replyCountByTopicSlug: Map<string, { topic: ContributorTopic; replyCount: number }>
-        }
-        const tallyByProfileId = new Map<number, ContributorTally>()
+        type Contributor = { profileId: number; profile: any; latestAnswer: { subject: string; permalink: string } }
+        const contributorByProfileId = new Map<number, Contributor>()
 
         const isCountedReply = (reply: any) => {
             const profile = reply.attributes?.profile?.data
@@ -708,23 +701,14 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
             return profile.id !== aiProfileId
         }
 
-        const tallyReply = (reply: any) => {
+        const recordAnswer = (reply: any) => {
             const profile = reply.attributes.profile.data
-            const topic: ContributorTopic | undefined =
-                reply.attributes.question.data.attributes.forumTopic?.data?.attributes
-            const tally = tallyByProfileId.get(profile.id) ?? {
+            const { subject, permalink } = reply.attributes.question.data.attributes
+            contributorByProfileId.set(profile.id, {
                 profileId: profile.id,
                 profile: profile.attributes,
-                replyCount: 0,
-                replyCountByTopicSlug: new Map(),
-            }
-            tally.replyCount += 1
-            if (topic) {
-                const topicTally = tally.replyCountByTopicSlug.get(topic.slug) ?? { topic, replyCount: 0 }
-                topicTally.replyCount += 1
-                tally.replyCountByTopicSlug.set(topic.slug, topicTally)
-            }
-            tallyByProfileId.set(profile.id, tally)
+                latestAnswer: { subject, permalink },
+            })
         }
 
         const tallyRepliesFromPage = async (page: number): Promise<void> => {
@@ -739,10 +723,10 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
                             populate: { teams: { fields: ['id'] }, avatar: { fields: ['url'] } },
                         },
                         question: {
-                            fields: ['archived'],
+                            fields: ['archived', 'subject', 'permalink'],
                             populate: {
                                 profile: { fields: ['id'] },
-                                forumTopic: { fields: ['label', 'slug', 'icon', 'sortOrder'] },
+                                forumTopic: { fields: ['slug'] },
                             },
                         },
                     },
@@ -753,7 +737,7 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
             const response = await fetch(`${host}/api/replies?${query}`)
             if (!response.ok) throw new Error(`replies page ${page} returned ${response.status}`)
             const { data: replies, meta } = (await response.json()) as any
-            replies.filter(isCountedReply).forEach(tallyReply)
+            replies.filter(isCountedReply).forEach(recordAnswer)
             if (meta?.pagination?.pageCount > page) await tallyRepliesFromPage(page + 1)
         }
 
@@ -764,34 +748,19 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
             return
         }
 
-        const topTopicOf = ({ replyCountByTopicSlug }: ContributorTally) => {
-            const [topTopicTally] = [...replyCountByTopicSlug.values()].sort(
-                (first, second) =>
-                    second.replyCount - first.replyCount ||
-                    (first.topic.sortOrder ?? Infinity) - (second.topic.sortOrder ?? Infinity)
-            )
-            if (!topTopicTally) return null
-            const { label, slug, icon } = topTopicTally.topic
-            return { label, slug, icon: icon ?? null }
-        }
-
-        const topContributors = [...tallyByProfileId.values()]
-            .sort((first, second) => second.replyCount - first.replyCount || first.profileId - second.profileId)
-            .slice(0, maxContributorsShown)
-
-        topContributors.forEach((tally) => {
-            const { firstName, lastName, color, gravatarURL, avatar } = tally.profile
+        contributorByProfileId.forEach(({ profileId, profile, latestAnswer }) => {
+            const { firstName, lastName, color, gravatarURL, avatar } = profile
             const contributor = {
-                profileId: tally.profileId,
+                profileId,
                 firstName: firstName ?? null,
                 lastName: lastName ?? null,
                 color: color ?? null,
                 gravatarURL: gravatarURL || null,
                 avatarUrl: avatar?.data?.attributes?.url ?? null,
-                topTopic: topTopicOf(tally),
+                answer: latestAnswer,
             }
             createNode({
-                id: createNodeId(`forum-contributor-${tally.profileId}`),
+                id: createNodeId(`forum-contributor-${profileId}`),
                 parent: null,
                 children: [],
                 internal: {

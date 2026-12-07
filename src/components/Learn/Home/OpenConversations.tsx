@@ -13,14 +13,6 @@ const CANDIDATE_LIMIT = 20
 const MAX_AGE_DAYS = 30
 const MAX_REPLIES = 3
 const EXCLUDED_TOPIC_SLUGS = ['introductions', 'shipping-and-learning']
-const SECTION_HEADINGS = [
-    'Pull up a chair',
-    "Let's yap",
-    'Give your two cents',
-    'Join the discussion',
-    'Keep the conversation going',
-    'Come hang out',
-]
 
 export const staffMarkerPopulate = { fields: ['startDate'], populate: { teams: { fields: ['id'] } } }
 const startedByCommunityMember = { profile: { teams: { id: { $null: true } }, startDate: { $null: true } } }
@@ -38,10 +30,6 @@ function hasCommunityReply(post: StrapiRecord<QuestionData>): boolean {
         const replier = attributes.profile?.data
         return !!replier && replier.id !== authorId && !isStaff(replier.attributes as StaffMarkers)
     })
-}
-
-function pickSectionHeading(): string {
-    return SECTION_HEADINGS[Math.floor(Math.random() * SECTION_HEADINGS.length)]
 }
 
 // Same boxes as a PostRow with a one-line title (the list truncates titles), so the rows do not move when the threads arrive.
@@ -63,7 +51,6 @@ export function ConversationRowPlaceholder(): JSX.Element {
 }
 
 export default function OpenConversations(): JSX.Element {
-    const [sectionHeading] = useState(pickSectionHeading)
     const createdSince = dayjs().subtract(MAX_AGE_DAYS, 'day').startOf('day').toISOString()
     const { questions, isFirstLoad } = useQuestions({
         limit: CANDIDATE_LIMIT,
@@ -91,9 +78,9 @@ export default function OpenConversations(): JSX.Element {
     return (
         <section className="mt-12">
             <div className="flex items-baseline justify-between gap-4">
-                <h2 className="m-0 text-xl font-bold">{sectionHeading}</h2>
+                <h2 className="m-0 text-xl font-bold">Conversations you could add to</h2>
                 <Link
-                    to="/forum"
+                    to="/learn/forum"
                     className="shrink-0 whitespace-nowrap text-sm font-semibold text-primary hover:underline"
                 >
                     Forum &rarr;

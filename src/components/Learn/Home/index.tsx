@@ -86,7 +86,7 @@ const SECTIONS: Record<LearnHomeSection, { title: string; description: string }>
     },
 }
 
-const SECTIONS_WITHOUT_HERO: LearnHomeSection[] = ['you', 'forum', 'discord']
+const SECTIONS_WITHOUT_HERO: LearnHomeSection[] = ['friends', 'forum', 'discord', 'you']
 
 const NAV_ITEMS = [
     { name: 'Learn' },
@@ -234,7 +234,7 @@ function PocketGuideCollection(): JSX.Element {
     )
 }
 
-/** The Learn home at `/learn`, `/learn/videos`, `/learn/prompts`, `/learn/playground`, `/learn/friends`, `/learn/forum`, `/learn/discord`, and `/learn/you`: a sidebar, the hero (not on `/learn/forum`, `/learn/discord`, or `/learn/you`), then one section. */
+/** The Learn home at `/learn`, `/learn/videos`, `/learn/prompts`, `/learn/playground`, `/learn/friends`, `/learn/forum`, `/learn/discord`, and `/learn/you`: a sidebar, the hero (not on `/learn/friends`, `/learn/forum`, `/learn/discord`, or `/learn/you`), then one section. */
 export default function LearnHome({ section }: { section: LearnHomeSection }): JSX.Element {
     const { title, description } = SECTIONS[section]
     return (

@@ -3,6 +3,7 @@ import { IconDiscord } from 'components/OSIcons'
 import { Skeleton } from 'components/UI/Skeleton'
 import type { DiscordSession } from '../../../api/discord-sessions'
 import {
+    DiscordSessionsStatus,
     FALLBACK_COPY,
     POSTHOG_DISCORD_INVITE_URL,
     PLACEHOLDER_SESSION,
@@ -14,6 +15,7 @@ import {
 } from './useDiscordSessions'
 
 const NOTCH = '0.5rem'
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000
 
 function notchAt(x: string): React.CSSProperties {
     const hole = (y: string) =>
@@ -169,9 +171,20 @@ function fallbackTicket(status: 'empty' | 'failed'): TicketContent {
     }
 }
 
-/** Upcoming Discord sessions as admission tickets, one per event. Empty and failed feeds keep one fallback ticket, so the section never changes height. */
+function keepThisWeek(
+    sessions: DiscordSession[],
+    status: DiscordSessionsStatus
+): { sessions: DiscordSession[]; status: DiscordSessionsStatus } {
+    if (status !== 'loaded') return { sessions, status }
+    const weekEndsAtMs = Date.now() + WEEK_MS
+    const sessionsThisWeek = sessions.filter((session) => Date.parse(session.startTimes[0]) < weekEndsAtMs)
+    return { sessions: sessionsThisWeek, status: sessionsThisWeek.length > 0 ? 'loaded' : 'empty' }
+}
+
+/** Discord sessions starting in the next 7 days as admission tickets, one per event. Empty and failed feeds keep one fallback ticket, so the section never changes height. */
 export default function LiveSessions(): JSX.Element {
-    const { sessions, status } = useDiscordSessions()
+    const feed = useDiscordSessions()
+    const { sessions, status } = keepThisWeek(feed.sessions, feed.status)
     const isLoading = status === 'loading'
     const tickets =
         status === 'empty' || status === 'failed'
@@ -182,10 +195,7 @@ export default function LiveSessions(): JSX.Element {
               }))
     return (
         <section className="@container not-prose mt-12" aria-busy={isLoading}>
-            <h2 className="m-0 text-xl font-bold">Live sessions</h2>
-            <p className="mb-0 mt-1 text-secondary">
-                Learn with the team and other builders on Discord. Times are in your time zone.
-            </p>
+            <h2 className="m-0 text-xl font-bold">This week</h2>
             <ul className="m-0 mt-4 grid list-none snap-x snap-mandatory auto-cols-[92%] grid-flow-col gap-4 overflow-x-auto p-1 pb-2 [scrollbar-width:none] @2xl:auto-cols-[78%]">
                 {tickets.map(({ key, content }) => (
                     <li key={key} className="snap-start">
