@@ -8,7 +8,6 @@ import { useQuestions } from 'hooks/useQuestions'
 import { QuestionData, StrapiRecord } from 'lib/strapi'
 
 const TOPIC_SLUG = 'shipping-and-learning'
-const FALLBACK_HEADING = 'Shipping & learning'
 const POST_LIMIT = 6
 const MARKDOWN_IMAGE = /!\[([^\]]*)\]\(([^)\s]+)/
 const IMAGE_FILE_NAME = /\.(png|jpe?g|gif|webp|avif|svg)$/i
@@ -191,9 +190,7 @@ export default function ShippingAndLearning(): JSX.Element {
     return (
         <section className="mt-12 leading-normal">
             <div className="flex items-baseline justify-between gap-4">
-                <h2 className="m-0 h-7 text-xl font-bold leading-7">
-                    {topic?.attributes.label ?? (isUnavailable ? FALLBACK_HEADING : '\u00a0')}
-                </h2>
+                <h2 className="m-0 h-7 text-xl font-bold leading-7">Shipped by friends</h2>
                 <Link
                     to={`/forum/t/${TOPIC_SLUG}`}
                     className="shrink-0 whitespace-nowrap text-sm font-semibold text-primary hover:underline"

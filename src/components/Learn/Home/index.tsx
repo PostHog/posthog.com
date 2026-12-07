@@ -240,7 +240,7 @@ export default function LearnHome({ section }: { section: LearnHomeSection }): J
                 leftSidebar={<TreeMenu items={NAV_ITEMS} appearance="sidebar" />}
             >
                 <div className="@container not-prose">
-                    {section !== 'you' && <Hero />}
+                    {section !== 'you' && section !== 'friends' && <Hero />}
                     {section === 'pocket-guides' && <PocketGuideCollection />}
                     {section === 'videos' && <VideoLibrary />}
                     {section === 'prompts' && <PromptLibrary />}
