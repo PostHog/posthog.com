@@ -9,7 +9,7 @@ import StepVerifySymbolSetsUpload from "../_snippets/StepVerifySymbolSetsUpload"
 
 <CalloutBox icon="IconInfo" title="CLI version requirement" type="action">
 
-The upload script in posthog-ios 4.2.4 and later uploads with [hog](/docs/cli), PostHog's CLI. When hog isn't installed, it uploads with posthog-cli and warns that posthog-cli is deprecated. Earlier versions of the script only run posthog-cli, version [0.7.7](https://github.com/PostHog/posthog/releases/tag/posthog-cli%2Fv0.7.7) or later.
+The upload script in [posthog-ios 4.2.4](https://github.com/PostHog/posthog-ios/blob/main/CHANGELOG.md) and later uploads with [hog](/docs/cli), PostHog's CLI. posthog-ios 4.x installs with Swift Package Manager. If your builds upload with PostHog's previous CLI (`posthog-cli`), follow the [migration guide](/docs/cli/migrating).
 
 </CalloutBox>
 
@@ -72,19 +72,11 @@ Add a **Run Script** build phase:
 2. Go to **Build Phases** tab
 3. Click the **+** button and select **New Run Script Phase**
 4. Make sure it's set to run last (after "Copy Bundle Resources" or similar)
-5. Add the appropriate script for your package manager:
+5. Add this script:
 
-<MultiLanguage>
-
-```bash file=Swift Package Manager
+```bash
 ${BUILD_DIR%/Build/*}/SourcePackages/checkouts/posthog-ios/build-tools/upload-symbols.sh
 ```
-
-```bash file=CocoaPods-3.x
-${PODS_ROOT}/PostHog/build-tools/upload-symbols.sh
-```
-
-</MultiLanguage>
 
 6. In the **Input Files** section of the Run Script phase, add:
 
@@ -93,6 +85,8 @@ $(DWARF_DSYM_FOLDER_PATH)/$(DWARF_DSYM_FILE_NAME)/Contents/Resources/DWARF/$(EXE
 ```
 
 This makes Xcode wait for the app's dSYM contents before running the upload script.
+
+Using CocoaPods? posthog-ios 4.x isn't published to CocoaPods, so uploads with hog need Swift Package Manager. Apps that still install posthog-ios 3.x with CocoaPods can only upload with the deprecated `posthog-cli`. See [iOS apps on CocoaPods](/docs/cli/migrating#ios-apps-on-cocoapods-posthog-ios-3x).
 
 </Step>
 
@@ -103,17 +97,9 @@ By default, only debug symbols are uploaded. To include source code snippets in 
 1. In the Run Script build phase, click the chevron to expand
 2. Set the **environment Variable** when calling the upload script:
 
-<MultiLanguage>
-
-```bash file=Swift Package Manager
+```bash
 POSTHOG_INCLUDE_SOURCE=1 ${BUILD_DIR%/Build/*}/SourcePackages/checkouts/posthog-ios/build-tools/upload-symbols.sh
 ```
-
-```bash file=CocoaPods-3.x
-POSTHOG_INCLUDE_SOURCE=1 ${PODS_ROOT}/PostHog/build-tools/upload-symbols.sh
-```
-
-</MultiLanguage>
 
 **Note**: This increases upload size and build times. Only enable if you need source code context in PostHog's error tracking UI.
 
@@ -123,19 +109,9 @@ POSTHOG_INCLUDE_SOURCE=1 ${PODS_ROOT}/PostHog/build-tools/upload-symbols.sh
 
 If PostHog already has a dSYM with the same UUID but different content, the upload fails with `content_hash_mismatch` and stops your build. To skip these conflicting uploads and keep the existing symbols instead, set the `POSTHOG_SKIP_ON_CONFLICT` environment variable when calling the upload script:
 
-<MultiLanguage>
-
-```bash file=Swift Package Manager
+```bash
 POSTHOG_SKIP_ON_CONFLICT=1 ${BUILD_DIR%/Build/*}/SourcePackages/checkouts/posthog-ios/build-tools/upload-symbols.sh
 ```
-
-```bash file=CocoaPods-3.x
-POSTHOG_SKIP_ON_CONFLICT=1 ${PODS_ROOT}/PostHog/build-tools/upload-symbols.sh
-```
-
-</MultiLanguage>
-
-Requires posthog-ios 3.64.7 or later. Uploads with posthog-cli need posthog-cli 0.7.12 or later.
 
 </Step>
 
@@ -203,7 +179,7 @@ Remove the crash trigger button before shipping to production.
 
 ### Script fails with "error: hog not found"
 
-Neither hog nor posthog-cli was found. Install hog using one of these methods:
+The script couldn't find hog. Install it using one of these methods:
 
 ```bash
 # npm global install
@@ -218,7 +194,7 @@ curl -fsSL https://posthog.com/install.sh | sh
 
 ### Script fails with "error: hog needs you to act before it can upload"
 
-hog prints this when it has no login. Run `hog auth login` on the machine, or `hog auth migrate` if posthog-cli is logged in there. In CI, follow the **Authenticate** step.
+hog prints this when it has no login. Run `hog auth login` on the machine. In CI, follow the **Authenticate** step.
 
 ### Script fails with permission errors
 

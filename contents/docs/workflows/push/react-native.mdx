@@ -11,8 +11,8 @@ import ReactNativeCocoaPodsNotice from "../../_snippets/react-native-cocoapods-n
 
 ## Requirements
 
-- `posthog-react-native` 4.62.0 or later.
-- The [`@posthog/react-native-plugin`](https://www.npmjs.com/package/@posthog/react-native-plugin) package, 2.3.0 or later. Later sections give the versions that some features need.
+- `posthog-react-native` 4.62.0 or later. The examples on this page pass `projectToken`, which needs 4.84.0 or later; on earlier versions, pass `apiKey` instead.
+- The [`@posthog/react-native-plugin`](https://www.npmjs.com/package/@posthog/react-native-plugin) package, 2.3.0 or later, or 3.0 or later with `posthog-react-native` 5.0 and later. Later sections give the versions that some features need.
 - Push set up in your app, for example with `@react-native-firebase/messaging`, and notification permission from the user.
 - iOS 14 or later for automatic registration and open capture on iOS.
 
@@ -28,7 +28,7 @@ With the plugin installed, the SDK registers the device and captures opens by de
 
 ```react-native
 <PostHogProvider
-    apiKey="<ph_project_token>"
+    projectToken="<ph_project_token>"
     options={{
         host: '<ph_client_api_host>',
         // Both default to true
@@ -134,7 +134,7 @@ If your channel uses [identity verification](/docs/workflows/push#verify-device-
 
 ```react-native
 <PostHogProvider
-    apiKey="<ph_project_token>"
+    projectToken="<ph_project_token>"
     options={{
         host: '<ph_client_api_host>',
         pushIdentityProvider: async (distinctId, appId) => {

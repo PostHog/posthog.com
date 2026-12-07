@@ -104,7 +104,28 @@ In other CI providers, set `HOG_PERSONAL_API_KEY` and `HOG_PROJECT_ID` on the up
 
 hog defaults to US Cloud. If you're on EU Cloud or self-hosted, also set `HOG_HOST` (for example `https://eu.posthog.com`), or `host` in `posthog.json`.
 
-If your binary is built inside a Dockerfile, run the upload in the build stage right after the build, and pass the credentials in as build secrets so they never reach the runtime image.
+The job's OIDC token doesn't reach a build that runs inside `docker build`, or on another machine over SSH. Those builds have two ways to upload.
+
+**Upload from the runner (recommended).** Copy the built binary from the image to the CI runner, and upload it there with the job's OIDC token:
+
+```bash
+docker build -t my-app .
+docker create --name my-app-symbols my-app
+mkdir -p ./bin
+docker cp my-app-symbols:/app/my-app ./bin/my-app
+docker rm my-app-symbols
+hog error-tracking upload ./bin
+```
+
+Replace `/app/my-app` with the binary's path in the image. For a build over SSH, copy the binary back to the runner with `scp`, then run the same `hog error-tracking upload`. The runner needs SSH access of its own for that copy.
+
+- Pros: CI stores no long-lived key, in its secrets, build args, or image layers. The OIDC token is short-lived, and only works for this project and the runs the trust policy allows. The upload step is the same as in other CI. hog runs only on the runner, so the image and the server don't need it.
+- Cons: The job takes more steps, and the build has to expose its output, with `docker cp` or a multi-stage `docker build --output`. It works only in GitHub Actions, GitLab.com, and Depot CI. Each build has its own build ID, so upload the binary you ship, not one from a second build.
+
+**Upload inside the build with a personal API key.** Run the upload in the build stage right after the build, and pass `HOG_PERSONAL_API_KEY` in as a build secret so it never reaches the runtime image.
+
+- Pros: The upload is one step, and it works in any CI.
+- Cons: CI stores a personal API key, which keeps working until someone deletes it. Anyone who gets the key can act as your PostHog account, within its scopes, so limit it to the `error_tracking:write` scope and this project.
 
 </Step>
 
