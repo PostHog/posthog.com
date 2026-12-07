@@ -36,13 +36,17 @@ Sending or copying the prompt does not start a PostHog implementation task. Revi
 
 ## Choose how pull requests open
 
-Self-driving pull requests open as drafts by default. In the self-driving settings, project admins can choose **Draft** or **Ready for review** as the project default. Reviewers can set their own preference for reports that suggest them as reviewers.
+Self-driving pull requests open as drafts by default. In [**Settings > Self-driving**](https://app.posthog.com/settings/environment-self-driving#self-driving-autonomy), project admins can choose **Draft** or **Ready for review** as the project default. Reviewers can set their own preference for reports that suggest them as reviewers.
 
 ## Stacked pull requests
 
 Research can split a large change into dependent layers. PostHog creates a child report and pull request for each layer. A layer starts after its dependency has a pull request. PostHog sets the base of the layer's pull request when the layer starts. If the dependency pull request is open, the base is the dependency branch. If the dependency already merged, the base is the repository's base branch.
 
 Review and merge the layers in order. PostHog does not change the base after a dependency merges. After you merge a layer, delete its branch so that GitHub changes the base of the next pull request automatically. If you keep the branch, change the base of the next pull request yourself before you merge it.
+
+## When PostHog closes a pull request
+
+If **Close inactive reports** is on in [**Self-driving** > **Settings**](https://app.posthog.com/inbox/settings) and a report goes 14 days without [activity](/docs/self-driving/reports#inactive-reports), PostHog dismisses the report and closes the open pull requests it opened for it, with a comment on each pull request explaining why. Pull requests stay open if they come from work a person claimed (including tasks a person started), a person attached them, or an external agent linked them – the report is still dismissed. To get the change back, restore the report in PostHog and reopen the pull request. PostHog closes at most 50 reports per project per hour, so a large backlog closes gradually after you turn the setting on. A stacked layer closed this way leaves its parent plan open.
 
 ## Reviewing and merging
 

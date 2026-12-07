@@ -19,7 +19,6 @@ import { IconChevronDown } from '@posthog/icons'
 import { navigate } from 'gatsby'
 import { PRODUCT_CATEGORIES, buildProductMenuItems } from 'constants/productNavigation'
 import { PRODUCT_COLORS } from 'constants/productColors'
-import { TWIG_URL } from '../../constants'
 
 interface DocsMenuItem {
     name: string
@@ -178,14 +177,13 @@ const docsMenuItems: MenuItemType[] = [
     {
         type: 'item',
         label: 'Playground',
-        link: TWIG_URL,
-        external: true,
+        link: '/learn/playground',
         icon: <Icons.IconPlay className="size-4 text-orange" />,
     },
     {
         type: 'item',
         label: 'Pocket guides',
-        link: '/pocket-guides',
+        link: '/learn',
         icon: <Icons.IconCompass className="size-4 text-blue" />,
     },
     {

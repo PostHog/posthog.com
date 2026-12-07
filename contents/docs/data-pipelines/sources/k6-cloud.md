@@ -36,7 +36,9 @@ You'll be asked for:
 
 <SyncModes />
 
-All Grafana Cloud k6 tables are full refresh. Each sync replaces the contents of the table.
+- The `test_runs` table supports incremental sync on the `created` field.
+- The `test_run_metrics` and `test_run_labels` tables support incremental sync on the `test_run_created` field. Each incremental sync reads the test runs from the last day again, so it gets the metrics and labels of runs that were still running at the previous sync. These tables merge rows by primary key and do not support append. They are off by default and use the k6 v5 metrics API.
+- The `projects`, `load_tests`, `schedules`, `load_zones`, `labels`, and `test_run_distribution` tables use full refresh sync. Each full refresh sync replaces the contents of the table.
 
 ## Configuration
 

@@ -65,7 +65,7 @@ To learn more about session analysis, check out the [sessions documentation](/do
 **Note:** Sessions are currently only supported in `posthog-js`. 
 
 ### New: Async migration 0005
-There is a new async migration available which changes the persons table in ClickHouse to use `version` instead of `_timestamp` for collapsing entries. This helps avoid various data integrity issues due to race conditions and batching of Kafka messages within the plugin-server. 
+There is a new async migration available which changes the persons table in the warehouse to use `version` instead of `_timestamp` for collapsing entries. This helps avoid various data integrity issues due to race conditions and batching of Kafka messages within the plugin-server. 
 
 Curious about async migrations? Find out more in [the self-host docs](/docs/self-host/configure/async-migrations/overview), or examine this [new migration specficially on GitHub](https://github.com/PostHog/posthog/blob/master/posthog/async_migrations/migrations/0005_person_replacing_by_version.py).
 
@@ -102,14 +102,14 @@ The community has been busy building many new apps for the [PostHog App Store](/
 - [Unduplicator](/apps/unduplicator), for cleaning duplicate events during data imports
 - [URL Normalizer](/docs/data-pipelines/transformations/template-url-normalization), for introducing consistent casing across PostHog 
 - [Engage](/apps/engage-connector), for sending data to [Engage](https://engage.so/) for marketing automation
-- [Variance](/apps/variance-connector), for sending data to [Variance](https://www.variance.com/) so you can define PQLs
+- Variance, for sending data to [Variance](https://www.variance.com/) so you can define PQLs
 
 Interested in building your own app? [Here's how to get started](/docs/apps)!
 
-### Improved: Optimized ClickHouse space and speeding up queries
-The `properties` column takes up most of the space in any PostHog ClickHouse setup. [This release](https://github.com/PostHog/posthog/issues/10616) changes out the default compression scheme for ZSTD(3), reducing space by around 2.4x and speeding up uncached queries by up to 2.4x.
+### Improved: Optimized warehouse space and speeding up queries
+The `properties` column takes up most of the space in any PostHog warehouse setup. [This release](https://github.com/PostHog/posthog/issues/10616) changes out the default compression scheme for ZSTD(3), reducing space by around 2.4x and speeding up uncached queries by up to 2.4x.
 
-After running this migration only new data will use the updated compression scheme. To get the full benefit of compression on existing data, run `OPTIMIZE TABLE sharded_events FINAL` on your clickhouse cluster which will rewrite existing data.
+After running this migration only new data will use the updated compression scheme. To get the full benefit of compression on existing data, run `OPTIMIZE TABLE sharded_events FINAL` on your warehouse cluster which will rewrite existing data.
 
 ### Other improvements & fixes
 Version 1.38 also adds hundreds of other improvements and fixes, including...

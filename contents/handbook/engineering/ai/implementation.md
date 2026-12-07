@@ -287,7 +287,7 @@ For questions about working with PostHog AI, ask in the #team-posthog-ai Slack c
 
 Additional resources:
 
-- <SmallTeam slug="posthog-ai">PostHog AI team page</SmallTeam>
+- <SmallTeam slug="self-driving">Self-Driving team page</SmallTeam>
 - [PostHog AI user documentation](/docs/posthog-ai)
 - [PostHog AI objectives](/teams/posthog-ai/objectives)
 - [AI platform overview](/handbook/engineering/ai/ai-platform)

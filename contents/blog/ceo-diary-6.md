@@ -21,7 +21,7 @@ tags:
 
 We take pride in investing as much as possible in our ability to ship cool projects and not in hiring a gazillion managers. As a result, we only have an exec team of 5 (AKA <SmallTeam slug="blitzscale" />), with roughly 150 people working here. And that includes Tim and me as half of this team. Everyone else is doing a ton of individual contributor work.
 
-As we've grown, I've repeatedly underestimated how sharply the importance of communication from the exec team increases. I up the effort, but the requirement ups by more each time we grow, despite knowing it's important. I've even had feedback in [360 reviews](/handbook/people/feedback) of "if you did nothing else, just do a good job of the all-hands and that'd be great".
+As we've grown, I've repeatedly underestimated how sharply the importance of communication from the <SmallTeam slug="blitzscale">exec team</SmallTeam> increases. I up the effort, but the requirement ups by more each time we grow, despite knowing it's important. I've even had feedback in [360 reviews](/handbook/people/feedback) of "if you did nothing else, just do a good job of the all-hands and that'd be great".
 
 The number of people each exec is responsible for is increasing exponentially [as we scale](/newsletter/building-a-startup-that-scales). In the early days, we had zero direct or indirect reports each, at 15 people, we had roughly 8 people per exec. Today, it's around 35. By the next big offsite, it will be around 80.
 
@@ -37,7 +37,7 @@ This can make things seem disjointed. The reality is — we've kept up about the
 
 When we're tiny, it's very easy for each exec to know, and be involved in, pretty much everything that is happening. At our current scale, there is too much for one person to hold it all in their head at a meaningful level of depth. Some people are better at this than others.
 
-Seeing this, the way we've divided the work is based on skills — [Raquel](/community/profiles/28693), [Charles](/community/profiles/28625), and [Ben](/community/profiles/30205) on the exec team are exceptionally good at handling a larger number of people and projects. [Tim](/community/profiles/27730) and [I](/community/profiles/27732) are better at things that need to go from 0 to 1. This has worked well for the four of us, each enjoying their role and being good at it.
+Seeing this, the way we've divided the work is based on skills — <TeamMember name="Raquel Smith" showOnlyFirstName />, <TeamMember name="Charles Cook" showOnlyFirstName />, and <TeamMember name="Ben White" showOnlyFirstName /> on the <SmallTeam slug="blitzscale">exec team</SmallTeam> are exceptionally good at handling a larger number of people and projects. <TeamMember name="Tim Glaser" showOnlyFirstName /> and [I](/community/profiles/27732) are better at things that need to go from 0 to 1. This has worked well for the four of us, each enjoying their role and being good at it.
 
 One of the mistakes I think _I_ have been making is talking in all-hands mostly about the projects I am focused on (a lot of AI). However, this doesn't reflect the bulk of the daily work at the company. The other stuff does greatly matter but I've not felt like an expert in it.
 

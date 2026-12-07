@@ -808,7 +808,14 @@ export default function PostHogObservabilityLanding(): JSX.Element {
                             subtitle="Errors, logs, and replays with one command"
                             icon="IconMagicWand"
                         >
-                            <p>Set up Error Tracking, Logs, and Session Replay with one command.</p>
+                            <p>
+                                <strong>
+                                    Already shipping with PostHog Code, Claude Code, Codex, or Grok Build? Boy howdy,
+                                    you're going to love this.
+                                </strong>{' '}
+                                Wire up the PostHog MCP server and your agent can investigate an exception, pull the
+                                replay of the user who hit it, and tail the surrounding logs – all from your editor.
+                            </p>
 
                             <WizardCTA />
 

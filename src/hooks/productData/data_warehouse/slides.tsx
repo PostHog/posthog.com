@@ -77,8 +77,8 @@ export const applications: CarouselSlide[] = [
         description: (
             <>
                 <p>
-                    Ask questions about product, revenue, and customer data from Cursor, Claude Code, VS Code, or any
-                    MCP-compatible agent. Your agent writes the SQL, PostHog runs it.
+                    Ask questions about product, revenue, and customer data from Claude Code, Codex, Grok Build, VS
+                    Code, or any MCP-compatible agent. Your agent writes the SQL, PostHog runs it.
                 </p>
                 <div className="@container">
                     <LabeledList

@@ -119,7 +119,7 @@ Two concepts that separate useful logs from noise. You want both high cardinalit
 
 Cardinality is the number of unique values a field has. `posthogDistinctId` has high cardinality (millions of unique values). `log_level` has low cardinality (5 values). High-cardinality fields are what enable you to debug specific requests and users.
 
-Some teams avoid high-cardinality fields because older logging tools can't handle them efficiently. Modern columnar databases (like ClickHouse, which PostHog uses under the hood) handle high cardinality just fine. Don't let outdated tooling concerns stop you from logging the fields that matter.
+Some teams avoid high-cardinality fields because older logging tools can't handle them efficiently. Modern columnar databases (like the warehouse PostHog uses under the hood) handle high cardinality just fine. Don't let outdated tooling concerns stop you from logging the fields that matter.
 
 </details>
 
@@ -349,6 +349,8 @@ Drop rules run during ingestion, before logs are stored, so noisy or sensitive l
 Match rules by service name, severity, or any log attribute. Rules run top to bottom in ingestion order (after optional PII scrubbing and JSON parsing), so order them from most to least specific — drag the handle on each row to reorder.
 
 Because drop rules apply before storage, they're the fastest way to cut volume without shipping a code change. Pair them with the client-side practices above: sample at the source where you can, and use drop rules to catch the noise you can't.
+
+You don't pay for lines dropped by a drop rule, including lines over a rate limit.
 
 If you still want the trend from the lines you drop, add a [log-based metric](/docs/logs/metrics) first. Metric rules are evaluated before drop rules, so the count survives even though the logs don't.
 
