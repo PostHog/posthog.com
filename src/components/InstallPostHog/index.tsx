@@ -6,8 +6,8 @@ import Audience from 'components/Docs/Audience'
 import { AGENT_PROMPT } from 'components/CLIPage/install'
 import type { FlagCommand } from 'components/WizardCommand'
 
-/** Runs hog's setup once, without installing hog. */
-export const HOG_SETUP_COMMAND = 'npx hog setup'
+/** Runs hog's wizard once, without installing hog. People get the wizard. Agents get the prompt, which runs `hog setup`. */
+export const HOG_WIZARD_COMMAND = 'npx hog wizard'
 
 /**
  * The agent prompt. With a product, it names the product, e.g. "Set up PostHog with error tracking:
@@ -29,7 +29,7 @@ type InstallPostHogProps = {
 }
 
 /**
- * How to install PostHog in an app. People get tabs: the agent prompt, then `npx hog setup`, then the manual steps.
+ * How to install PostHog in an app. People get tabs: the agent prompt, then `npx hog wizard`, then the manual steps.
  * Agents (the page's Markdown export) get the agent prompt only.
  */
 export default function InstallPostHog({ framework, manual, flagCommand }: InstallPostHogProps): JSX.Element {
@@ -57,11 +57,10 @@ export default function InstallPostHog({ framework, manual, flagCommand }: Insta
                             </Tab.Panel>
                             <Tab.Panel>
                                 <p className="m-0 mb-2 text-[15px]">
-                                    Run this command in the directory of {project}. It takes the folder from nothing to
-                                    PostHog installed and events arriving, one step at a time.
+                                    Run this command in the directory of {project}. The wizard sets up PostHog for you.
                                 </p>
                                 <SingleCodeBlock language="bash" label="Terminal" showAskAI={false}>
-                                    {HOG_SETUP_COMMAND}
+                                    {HOG_WIZARD_COMMAND}
                                 </SingleCodeBlock>
                             </Tab.Panel>
                             {manual && (
