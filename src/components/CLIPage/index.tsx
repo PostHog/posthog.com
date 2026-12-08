@@ -98,7 +98,8 @@ function Definition({ term, children }: { term: React.ReactNode; children: React
 }
 
 function CopyLine({ prefix, text, prefixClassName }: { prefix: string; text: string; prefixClassName: string }) {
-    const [copied, setCopied] = useState(false)
+    // Show "copied" only after the write works. Without clipboard access, say so: the text is still selectable.
+    const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
     return (
         <div className="flex items-center gap-2 rounded border border-primary bg-accent py-2 pl-3 pr-2">
             <code className="min-w-0 flex-1 border-0 bg-transparent p-0 font-code text-sm text-primary">
@@ -108,13 +109,17 @@ function CopyLine({ prefix, text, prefixClassName }: { prefix: string; text: str
             <button
                 type="button"
                 onClick={async () => {
-                    await navigator.clipboard?.writeText(text).catch(() => undefined)
-                    setCopied(true)
-                    setTimeout(() => setCopied(false), 1400)
+                    try {
+                        await navigator.clipboard.writeText(text)
+                        setStatus('copied')
+                    } catch {
+                        setStatus('failed')
+                    }
+                    setTimeout(() => setStatus('idle'), 1400)
                 }}
                 className="shrink-0 rounded border border-primary bg-primary px-2 py-1 font-code text-xs text-secondary hover:text-primary"
             >
-                {copied ? 'copied' : 'copy'}
+                {status === 'copied' ? 'copied' : status === 'failed' ? 'copy failed' : 'copy'}
             </button>
         </div>
     )
