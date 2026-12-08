@@ -1,4 +1,5 @@
 import useSWR from 'swr'
+import dayjs from 'dayjs'
 import qs from 'qs'
 
 const FETCH_TIMEOUT_MS = 8000
@@ -7,7 +8,7 @@ const PAGE_SIZE = 25
 export interface InPersonEvent {
     id: number
     name: string
-    startsAt: string
+    date: string
     city: string
     url: string
 }
@@ -31,7 +32,7 @@ function toInPersonEvent({ id, attributes }: StrapiEvent): InPersonEvent {
     return {
         id,
         name: attributes.name,
-        startsAt: attributes.date,
+        date: attributes.date,
         city: (attributes.location?.label ?? '').split(',')[0].trim(),
         url: link.startsWith('https://') ? link : '/events',
     }
@@ -46,7 +47,7 @@ const fetchEvents = async (url: string): Promise<InPersonEvent[]> => {
 
 /** Public in-person events from today on, soonest first. */
 export function useUpcomingEvents(): { events: InPersonEvent[]; isLoading: boolean; hasFailed: boolean } {
-    const today = new Date().toISOString().slice(0, 10)
+    const today = dayjs().format('YYYY-MM-DD')
     const query = qs.stringify(
         {
             filters: { date: { $gte: today } },

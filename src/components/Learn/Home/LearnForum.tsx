@@ -143,7 +143,7 @@ export default function LearnForum(): JSX.Element {
     const selectedGuide = GUIDE_TAGS.find(({ volume }) => volume.id === selectedGuideId)
     const shownGuideTags = selectedGuide ? [selectedGuide] : GUIDE_TAGS
     const createdSince = dayjs().subtract(MAX_AGE_DAYS, 'day').startOf('day').toISOString()
-    const { questions, isFirstLoad, isSwitching, hasFailed } = useQuestions({
+    const { questions, hasMore, isFirstLoad, isSwitching, hasFailed } = useQuestions({
         limit: THREAD_LIMIT,
         sort: ['activeAt:desc', 'id:desc'],
         fields: feedFields,
@@ -228,6 +228,7 @@ export default function LearnForum(): JSX.Element {
                             <h3 className="m-0 text-lg font-bold">Waiting on a human</h3>
                             {hasSettled && (
                                 <span className="text-sm text-secondary">
+                                    {hasMore && 'At least '}
                                     {waitingPosts.length} {waitingPosts.length === 1 ? 'thread' : 'threads'}
                                 </span>
                             )}
@@ -237,7 +238,11 @@ export default function LearnForum(): JSX.Element {
                             posts={waitingPosts}
                             hasSettled={hasSettled}
                             shownTagIds={shownTagIds}
-                            emptyLine="Every recent guide thread has a reply from a person."
+                            emptyLine={
+                                hasMore
+                                    ? `Each of the ${THREAD_LIMIT} most recently active guide threads has a reply from a person.`
+                                    : 'Every recent guide thread has a reply from a person.'
+                            }
                         />
                     </section>
                     {hasSettled && (

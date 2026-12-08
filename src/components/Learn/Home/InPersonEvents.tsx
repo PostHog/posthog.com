@@ -8,15 +8,15 @@ const SHOWN_EVENT_LIMIT = 4
 const PLACEHOLDER_EVENT: InPersonEvent = {
     id: 0,
     name: 'Product for Engineers demo night',
-    startsAt: '2026-12-10T18:30:00.000Z',
+    date: '2026-12-10',
     city: 'London',
     url: '/events',
 }
 
-function DateStack({ startsAt, isLoading }: { startsAt: string; isLoading: boolean }): JSX.Element {
-    const startsAtDate = new Date(startsAt)
+function DateStack({ date, isLoading }: { date: string; isLoading: boolean }): JSX.Element {
+    const calendarDate = new Date(date)
     const format = (options: Intl.DateTimeFormatOptions) =>
-        isLoading ? '' : new Intl.DateTimeFormat(undefined, options).format(startsAtDate)
+        isLoading ? '' : new Intl.DateTimeFormat(undefined, { ...options, timeZone: 'UTC' }).format(calendarDate)
     return (
         <Skeleton
             loading={isLoading}
@@ -33,7 +33,7 @@ function DateStack({ startsAt, isLoading }: { startsAt: string; isLoading: boole
 function EventCell({ event, isLoading }: { event: InPersonEvent; isLoading: boolean }): JSX.Element {
     return (
         <li className="relative -mb-px -mr-px flex min-w-0 gap-3 border-b border-r border-primary p-4">
-            <DateStack startsAt={event.startsAt} isLoading={isLoading} />
+            <DateStack date={event.date} isLoading={isLoading} />
             <div className="min-w-0 flex-1">
                 <Skeleton loading={isLoading}>
                     <p className="m-0 truncate text-sm font-semibold text-secondary">{event.city}</p>

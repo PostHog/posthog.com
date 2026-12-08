@@ -200,9 +200,9 @@ export const useQuestions = (options?: UseQuestionsOptions) => {
         (offset) => `${process.env.GATSBY_SQUEAK_API_HOST}/api/questions?${query(offset, options, isModerator)}`,
         async (url: string) => {
             const jwt = await getJwt()
-            return fetch(url, user && jwt ? { headers: { Authorization: `Bearer ${jwt}` } } : undefined).then((r) =>
-                r.json()
-            )
+            const response = await fetch(url, user && jwt ? { headers: { Authorization: `Bearer ${jwt}` } } : undefined)
+            if (!response.ok) throw new Error(`${url} returned ${response.status}`)
+            return response.json()
         },
         {
             revalidateOnFocus: false,
