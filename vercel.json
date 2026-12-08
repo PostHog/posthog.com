@@ -7567,10 +7567,6 @@
             "destination": "/teams/client-libraries"
         },
         {
-            "source": "/eu",
-            "destination": "/blog/posthog-cloud-eu"
-        },
-        {
             "source": "/gdpr",
             "destination": "/blog/posthog-cloud-eu"
         },
