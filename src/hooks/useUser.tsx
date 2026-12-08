@@ -19,15 +19,16 @@ const COOKIELESS_SENTINEL_VALUE = '$posthog_cookieless'
 // the sign-in page on an unbounded spinner with no way out.
 const RESOLVE_TIMEOUT_MS = 15000
 
-// Shared POST + JSON-parse + Strapi error extraction for the /api/auth/posthog/*
+// Shared POST + JSON-parse + Strapi error extraction for the /api/auth/<provider>/*
 // endpoints. Returns the parsed body plus a normalized `error` string; callers
 // handle the success shape (jwt vs ok). Throws only on network/JSON failure.
-const postPosthogAuth = async (
+const postSqueakAuth = async (
+    provider: 'posthog' | 'discord',
     path: string,
     body: Record<string, unknown>,
     token?: string | null
 ): Promise<{ ok: boolean; data: any; error?: string }> => {
-    const res = await fetch(`${SQUEAK_HOST}/api/auth/posthog/${path}`, {
+    const res = await fetch(`${SQUEAK_HOST}/api/auth/${provider}/${path}`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -101,6 +102,8 @@ type UserContextValue = {
     }) => Promise<User | null | { error: string }>
     linkCurrent: (args: { accessToken: string }) => Promise<{ ok: true } | { error: string }>
     unlinkProvider: () => Promise<{ ok: true } | { error: string }>
+    linkDiscord: (args: { code: string; state: string }) => Promise<{ ok: true } | { error: string }>
+    unlinkDiscord: () => Promise<{ ok: true } | { error: string }>
     logout: () => Promise<void>
     signUp: (args: {
         email: string
@@ -153,6 +156,8 @@ export const UserContext = createContext<UserContextValue>({
     linkExisting: async () => null,
     linkCurrent: async () => ({ error: '' }),
     unlinkProvider: async () => ({ error: '' }),
+    linkDiscord: async () => ({ error: '' }),
+    unlinkDiscord: async () => ({ error: '' }),
     logout: async () => {
         // noop
     },
@@ -393,7 +398,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         pendingToken: string
     }): Promise<User | null | { error: string }> => {
         try {
-            const { ok, data, error } = await postPosthogAuth('create', { pendingToken })
+            const { ok, data, error } = await postSqueakAuth('posthog', 'create', { pendingToken })
             if (!ok) {
                 return { error: error || 'Could not create account.' }
             }
@@ -418,7 +423,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         password: string
     }): Promise<User | null | { error: string }> => {
         try {
-            const { ok, data, error } = await postPosthogAuth('link', { pendingToken, identifier, password })
+            const { ok, data, error } = await postSqueakAuth('posthog', 'link', { pendingToken, identifier, password })
             if (!ok) {
                 return { error: error || 'Could not link account.' }
             }
@@ -433,7 +438,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     const linkCurrent = async ({ accessToken }: { accessToken: string }): Promise<{ ok: true } | { error: string }> => {
         try {
             const token = await getJwt()
-            const { ok, error } = await postPosthogAuth('link-current', { accessToken }, token)
+            const { ok, error } = await postSqueakAuth('posthog', 'link-current', { accessToken }, token)
             if (!ok) {
                 return { error: error || 'Could not connect PostHog.' }
             }
@@ -448,7 +453,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     const unlinkProvider = async (): Promise<{ ok: true } | { error: string }> => {
         try {
             const token = await getJwt()
-            const { ok, error } = await postPosthogAuth('unlink', {}, token)
+            const { ok, error } = await postSqueakAuth('posthog', 'unlink', {}, token)
             if (!ok) {
                 return { error: error || 'Could not disconnect PostHog.' }
             }
@@ -457,6 +462,37 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         } catch (error) {
             console.error(error)
             return { error: 'Could not disconnect PostHog. Please try again.' }
+        }
+    }
+
+    const linkDiscord = async ({
+        code,
+        state,
+    }: {
+        code: string
+        state: string
+    }): Promise<{ ok: true } | { error: string }> => {
+        try {
+            const token = await getJwt()
+            if (!token) return { error: 'Sign in to connect Discord.' }
+            const { ok, error } = await postSqueakAuth('discord', 'link-current', { code, state }, token)
+            if (!ok) return { error: error || 'Could not connect Discord.' }
+            await fetchUser(token)
+            return { ok: true }
+        } catch {
+            return { error: 'Could not connect Discord. Please try again.' }
+        }
+    }
+
+    const unlinkDiscord = async (): Promise<{ ok: true } | { error: string }> => {
+        try {
+            const token = await getJwt()
+            const { ok, error } = await postSqueakAuth('discord', 'unlink', {}, token)
+            if (!ok) return { error: error || 'Could not disconnect Discord.' }
+            await fetchUser(token)
+            return { ok: true }
+        } catch {
+            return { error: 'Could not disconnect Discord. Please try again.' }
         }
     }
 
@@ -994,6 +1030,8 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         linkExisting,
         linkCurrent,
         unlinkProvider,
+        linkDiscord,
+        unlinkDiscord,
         logout,
         signUp,
         fetchUser,
