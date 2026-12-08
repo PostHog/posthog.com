@@ -76,8 +76,8 @@ importers:
         specifier: 0.17.6
         version: 0.17.6(react@18.3.1)
       '@posthog/hedgehog-mode':
-        specifier: ^0.0.63
-        version: 0.0.63(prop-types@15.8.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: ^0.1.0
+        version: 0.1.0(prop-types@15.8.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@posthog/icons':
         specifier: 0.36.6
         version: 0.36.6(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -3673,8 +3673,8 @@ packages:
       react:
         optional: true
 
-  '@posthog/hedgehog-mode@0.0.63':
-    resolution: {integrity: sha512-e323bc717Xk0IA8w2IFv5+q/xki7Z2rcNA0SAEAXp/uXBnYv8kq0s7f6JvTIvTDdoZRHzH5Z18Ao9WYT0ZE4Dg==}
+  '@posthog/hedgehog-mode@0.1.0':
+    resolution: {integrity: sha512-bEvh3sc6Cx8tfzxJRoqgcbkKxSns/FICcmxX13Y76kran9MjXn1BAQ5DPcLuWR5PwQMxgR63r8PjAbdEOlV60A==}
     engines: {node: '>=18'}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
@@ -21624,7 +21624,7 @@ snapshots:
     optionalDependencies:
       react: 18.3.1
 
-  '@posthog/hedgehog-mode@0.0.63(prop-types@15.8.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@posthog/hedgehog-mode@0.1.0(prop-types@15.8.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
       gsap: 3.13.0
       matter-js: 0.20.0
