@@ -18,14 +18,15 @@ This works like the [OIDC exchange for CI jobs](/docs/api/oidc): a trust policy 
 
 ## What you need
 
-- A Claude organization with workload authorization grants turned on. Anthropic gives it an issuer URL, `https://identity.anthropic.com/issuers/<issuer ID>`.
+- A Claude organization with access to workload authorization grants. They're in beta, and you can [request access](https://claude.com/form/workload-authorization-grants) from Anthropic.
+- A Claude developer role in the workspace your agents run in, to create vault credentials. See Anthropic's [workload authorization grants guide](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants).
 - Admin access to your PostHog organization. Only organization admins and owners can add a trusted workload.
 - A service account for the agent to act as, in your PostHog organization. You can create one while you add the trusted workload.
 
 ## How it works
 
-1. You add a trusted workload in PostHog. It names your Claude organization's issuer, the agents it trusts, the service account its tokens act as, and their scopes.
-2. You add a credential to the vault your agent sessions use. It names the PostHog MCP server and your PostHog project.
+1. You add a credential to the vault your agent sessions use. It names the PostHog MCP server and your PostHog project. Claude returns your organization's issuer URL.
+2. You add a trusted workload in PostHog. It names that issuer, the agents it trusts, the service account its tokens act as, and their scopes.
 3. When the agent calls the PostHog MCP server, Claude sends the grant to PostHog's token endpoint. The grant is single use and expires in 45 seconds.
 4. PostHog checks the grant's signature against your issuer's keys, finds the trust policy that matches its claims, and returns a PostHog token for the project, with the policy's scopes.
 5. The agent calls PostHog tools with that token. Claude gets a new token when it expires.
@@ -34,7 +35,7 @@ Tokens act as the policy's service account, limited to the project and to the po
 
 ## Which agents a policy matches
 
-A policy identifies your Claude organization by its **Issuer ID**, the `iss_...` part at the end of your issuer URL. Each Claude organization has its own issuer, so no other organization's agents can match.
+A policy identifies your Claude organization by its **Issuer ID**, the `iss_...` part at the end of your issuer URL, `https://identity.anthropic.com/issuers/iss_...`. Each Claude organization has its own issuer, so no other organization's agents can match.
 
 A policy must also set at least one of these conditions:
 
@@ -53,7 +54,27 @@ Values are matched exactly. A policy with more conditions beats one with fewer w
 | **Agents in a workspace** | `workspace` = `<workspace ID>` | Every agent in one Claude Console workspace gets the same access |
 | **One agent** | `agent_id` = `<agent ID>` | Only one agent gets access. Use this when agents in the workspace need different scopes. |
 
-## Set up the trusted workload
+## Set up
+
+### 1. Create a vault credential in Claude
+
+Create a vault for your agent sessions, then add a credential of type `wag` to it, through the Claude API or the `ant` CLI. Anthropic's [workload authorization grants guide](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants) has the full request. The credential's `auth` object needs:
+
+```json
+{
+  "type": "wag",
+  "mcp_server_url": "https://mcp.posthog.com/mcp",
+  "aud_tenant": "https://us.posthog.com/project/<project ID>"
+}
+```
+
+- `aud_tenant` is optional in Claude, but PostHog needs it. It tells PostHog which project the agent works in, so without it every grant is refused. It's your project URL: use `https://eu.posthog.com/project/<project ID>` for a project on EU Cloud.
+- Leave out `scope`. Every token gets the trusted workload's scopes.
+- Claude can't change a credential's `auth` fields later. To point it at another project, create a new credential, in a separate vault for each project.
+
+The response's `auth.issuer` is your Claude organization's issuer URL. Every `wag` credential in your Claude organization has the same issuer. Copy the `iss_...` part at its end.
+
+### 2. Add the trusted workload in PostHog
 
 1. In your project settings, go to **Trusted workloads** and click **Add trusted workload**.
 2. Under **Provider**, pick **Claude Managed Agents**.
@@ -61,13 +82,24 @@ Values are matched exactly. A policy with more conditions beats one with fewer w
 4. Under **Which runs can get a token**, pick **Agents in a workspace** or **One agent**, and enter the ID.
 5. Under **Service account**, pick the account the agent acts as, or create one.
 6. Give the trusted workload a **Name**, and pick the **Scopes** the agent needs, such as `dashboard:read` and `query:read`.
-7. Click **Add trusted workload**. PostHog shows the vault credential request with your project filled in, and a button to copy it.
+7. Click **Add trusted workload**. PostHog shows the credential request from step 1 with your project filled in.
 
 The service account's access rules apply on top of the scopes. If your project restricts access, give the service account access to what the agent needs.
 
-## Set up Claude
+### 3. Give the agent the PostHog MCP server
 
-This section is a work in progress. The Claude side of the setup will be documented here soon.
+Add the PostHog MCP server to the agent's `mcp_servers`, with a matching `mcp_toolset`. Its `url` must be the same server as the credential's `mcp_server_url`, or Claude connects without a token. See Anthropic's [MCP connector guide](https://platform.claude.com/docs/en/managed-agents/mcp-connector).
+
+```json
+{
+  "mcp_servers": [{ "type": "url", "name": "posthog", "url": "https://mcp.posthog.com/mcp" }],
+  "tools": [{ "type": "mcp_toolset", "mcp_server_name": "posthog" }]
+}
+```
+
+### 4. Start a session with the vault
+
+Pass the vault's ID in `vault_ids` when you create a session. Claude asks you to approve each PostHog tool call unless you change the toolset's permission policy. A tool call that fails to authenticate ends in a `session.error` event with `mcp_authentication_failed_error`. The table below lists what PostHog refuses and why.
 
 ## Troubleshooting
 
