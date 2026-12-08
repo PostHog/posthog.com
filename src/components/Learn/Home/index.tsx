@@ -85,7 +85,7 @@ const NAV_ITEMS = [
     { name: 'Forum', url: '/forum', icon: <IconChat className="text-brand-purple" /> },
     {
         name: 'Discord',
-        url: 'https://discord.gg/posthog',
+        url: '/learn/discord',
         // Stroke the filled brand path so it matches the outline icons around it (same as the taskbar menu)
         icon: <IconDiscord className="text-blue" fill="none" stroke="currentColor" strokeWidth={1.2} />,
     },
