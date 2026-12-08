@@ -77,7 +77,9 @@ export default function ConnectDiscord(): JSX.Element {
             >
                 <h3 className="text-base font-semibold leading-tight mb-2">Connect your Discord account</h3>
                 <p className="text-sm m-0">Sign in to posthog.com first, then connect Discord.</p>
-                {errorMessage && <p className="text-sm text-red dark:text-yellow font-semibold mt-2 mb-0">{errorMessage}</p>}
+                {errorMessage && (
+                    <p className="text-sm text-red dark:text-yellow font-semibold mt-2 mb-0">{errorMessage}</p>
+                )}
             </ConnectDiscordLayout>
         )
     }
@@ -109,7 +111,9 @@ export default function ConnectDiscord(): JSX.Element {
             <p className="text-sm m-0">
                 Discord will ask you to approve. We only read your Discord user id and show it on your profile.
             </p>
-            {errorMessage && <p className="text-sm text-red dark:text-yellow font-semibold mt-2 mb-0">{errorMessage}</p>}
+            {errorMessage && (
+                <p className="text-sm text-red dark:text-yellow font-semibold mt-2 mb-0">{errorMessage}</p>
+            )}
         </ConnectDiscordLayout>
     )
 }
