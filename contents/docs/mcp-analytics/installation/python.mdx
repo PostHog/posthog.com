@@ -243,7 +243,9 @@ posthog.capture_initialize(client_name="claude-code", client_version="1.2.3", **
 posthog.capture_tools_list(tool_names=[t["name"] for t in tools], **common)
 ```
 
-`PostHogMCP` also takes `capture_model`, `enable_conversation_id`, `server_build`, `missing_capability_tool_name`, and `mcp_exception_autocapture`. The `instrument()` hooks (`identify`, `intent_fallback`, `event_properties`, `event_options`) don't run on this path. Pass identity on each `capture_*` call. On a stateless server, pass the tool's descriptor as `original_tool=` to `prepare_tool_call`. Call `flush()` or `shutdown()` yourself.
+`PostHogMCP` also takes `capture_model`, `capture_error_messages`, `enable_conversation_id`, `server_build`, `missing_capability_tool_name`, and `mcp_exception_autocapture`. The `instrument()` hooks (`identify`, `intent_fallback`, `event_properties`, `event_options`) don't run on this path. Pass identity on each `capture_*` call. On a stateless server, pass the tool's descriptor as `original_tool=` to `prepare_tool_call`. Call `flush()` or `shutdown()` yourself.
+
+Error text has its own switch, `PostHogMCP(..., capture_error_messages=False)`. With it off, `capture_tool_call(error=exc)` sends `Tool <name> returned an error` and `capture_tools_list(error=exc)` sends `tools/list returned an error` as the error text. Both keep the exception's type and stack. `capture_tool_call` also keeps `$mcp_error_status`.
 
 When the tool returns an `input_required` result, `prepare_tool_result()` sets its `input_requests`. Capture it with `capture_input_required()` instead of `capture_tool_call()`. On a retry, pass the request's `inputResponses` to either method, as you received them. The SDK keeps only the `action` of each response:
 
