@@ -12,15 +12,15 @@ ogImage: generated
 
 ---
 
-> **Updated July 26, 2024:** Added information about Onboarding 6.0
-> **Updated Feb 18, 2025:** Added information about Onboarding 7.0
-> **Updated Nov 24, 2026:** Added information about Onboarding 8.0, 9.0, and 10.0
-
 Marketers believe onboarding emails are a powerful tool for driving engagement. Everyone else thinks they're annoying and ineffective. The truth, as always, is a little more complicated.
 
 People, and developers in particular, hate onboarding campaigns because the bad ones are so memorable. And how would you know what "good" looks like without signing up and risking a flood of tedious outreach emails from sales reps?
 
 We don’t do those sorts of outreach emails. This is what we do instead, and how we got there over 10 major iterations. We think it works and we've included performance data so you can judge for yourself.
+
+> **Updated July 26, 2024:** Added information about Onboarding 6.0
+> **Updated Feb 18, 2025:** Added information about Onboarding 7.0
+> **Updated Nov 24, 2026:** Added information about Onboarding 8.0, 9.0, and 10.0
 
 ## Onboarding 1.0: The one where it started costing lots
 
@@ -104,7 +104,7 @@ By this point we’d also changed our conversion event to mean a user enabling b
 - **Click-through-rate:** 4%
 - **Unsubscribe rate:** 0.4%
 
-Around this point we also started filtering out teams in our [ideal customer profile](/newsletter/ideal-customer-profile-framework) (ICP) using a scoring system implemented in Hubspot. If a user scored over a certain threshold they’d be moved out of the usual flow so our <SmallTeam slug="customer-success" /> could reach out directly. We’ve since removed this check because it felt too salesy and didn’t perform well, however. 
+Around this point we also started filtering out teams in our [ideal customer profile](/newsletter/ideal-customer-profile-framework) (ICP) using a scoring system implemented in Hubspot. If a user scored over a certain threshold they’d be moved out of the usual flow so our [Customer Success Team](/teams) could reach out directly. We’ve since removed this check because it felt too salesy and didn’t perform well, however. 
 
 ## Onboarding 5.0: The gosh-thats-complicated one
 
@@ -166,7 +166,7 @@ Data-wise, we unfortunately don't have much of a clear read on how this version 
 
 ## Onboarding 8.0: The one with videos
 
-[Onboarding 8.0](https://github.com/PostHog/requests-for-comments-public/issues/414) rolled in some small, tactical changes to our emails and attempted to build on the cross-sell logic we started in Onboarding 7.0. It also used a lot of videos, as we'd just started building our video team at PostHog and were finally able to create richer assets.
+[Onboarding 8.0](https://github.com/PostHog/requests-for-comments-public/issues/414) rolled in some small, tactical changes to our emails and attempted to build on the cross-sell logic we started in Onboarding 7.0. It also used a lot of videos, as we'd just started building our <SmallTeam slug="youtube">video team</SmallTeam> at PostHog and were finally able to create richer assets.
 
 Under the hood, most of the changes were about cross-sell. We extended the cross-sell logic so it ran at every layer of the flow and went three products deep, and added three more cross-sell checks after a user's first 30 days. We also moved the add-on email to a more prominent spot (people liked it), added a pricing explanation step, and renamed Max AI to PostHog AI.
 

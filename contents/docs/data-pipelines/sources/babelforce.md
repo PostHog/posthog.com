@@ -9,11 +9,11 @@ availability:
 sourceId: Babelforce
 ---
 
-import SourceSetupIntro from "../_snippets/source-setup-intro.mdx"
-import SyncModes from "../_snippets/sync-modes.mdx"
-import TroubleshootingLink from "../_snippets/dw-troubleshooting-link.mdx"
+import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
+import SyncModes from "../\_snippets/sync-modes.mdx"
+import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The babelforce connector syncs your contact center data – call reporting, agents, agent groups, queues, service numbers, recordings, SMS messages, and conversations – into PostHog.
+The babelforce connector syncs your contact center data – call reporting, agents, agent groups, queues, service numbers, recordings, SMS messages, conversations, phonebook entries, and conference calls – into PostHog.
 
 ## Prerequisites
 
@@ -32,7 +32,9 @@ To connect babelforce, you need:
 
 <SyncModes />
 
-The `calls` table supports incremental syncs using the call's `dateCreated` timestamp. All other tables are reference data and use full refresh.
+The `calls`, `inbound_call_reports`, `outbound_call_reports`, and `dialer_call_reports` tables support incremental syncs using the call's `dateCreated` timestamp. All other tables, including `phonebook` and `conferences`, use full refresh.
+
+Call timing figures can change until a call and its wrap-up end, so the three call report tables default to a 2-hour incremental lookback. Each incremental merge sync re-reads rows created in the last 2 hours. You can change the lookback per table.
 
 ## Configuration
 

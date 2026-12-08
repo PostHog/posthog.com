@@ -28,7 +28,6 @@ import {
 import useProducts from './useProducts'
 import { mcpAnalytics } from './productData/mcp_analytics'
 import { traces } from './productData/traces'
-import { support } from './productData/support'
 import { groupAnalytics } from './productData/group_analytics'
 import { dataPipelines } from './productData/data_pipelines'
 import { getTool } from '../data/tools'
@@ -69,7 +68,6 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
             color: 'green',
             colorSecondary: 'green',
         },
-        support,
         {
             ...getTool('posthog_code'),
             Icon: IconCoffee,
@@ -497,7 +495,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
                     description: 'Track website metrics alongside product data',
                 },
                 {
-                    slug: 'data-warehouse',
+                    slug: 'warehouse',
                     description: 'Query external data sources and add to dashboards',
                 },
                 {

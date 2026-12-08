@@ -6,17 +6,9 @@ showStepsToc: true
 
 import { Steps, Step } from 'components/Docs/Steps'
 
-<CalloutBox icon="IconFlask" title="The Ruby SDK is experimental and unsupported" type="caution">
-
-`PostHog::MCP` is **experimental and not officially supported**. The MCP Analytics team doesn't maintain it. Its API, its options, and the `$mcp_*` events it captures may change in a minor `posthog-ruby` release, and the gem logs a warning when you require it.
-
-Try it, and report bugs or send patches to [posthog-ruby](https://github.com/PostHog/posthog-ruby/issues). Don't build production reporting on it yet.
-
-</CalloutBox>
-
 `PostHog::MCP` ships inside the [`posthog-ruby`](/docs/libraries/ruby) gem. It instruments an `MCP::Server` from the official [Ruby MCP SDK](https://github.com/modelcontextprotocol/ruby-sdk) (`mcp` gem `>= 1.4`), whether you register tools as `MCP::Tool` classes or with `define_tool`. It works over stdio and Streamable HTTP, and serves both the `2025-11-25` and `2026-07-28` protocol revisions.
 
-You need Ruby 3.0+ and a PostHog [project token](/docs/feature-flags/installation#where-to-find-your-project-api-key). Dispatching MCP requests without an `MCP::Server`? See [Custom dispatchers](#custom-dispatchers).
+You need Ruby 3.2+ and a PostHog [project token](/docs/feature-flags/installation#where-to-find-your-project-api-key). Dispatching MCP requests without an `MCP::Server`? See [Custom dispatchers](#custom-dispatchers).
 
 <WizardCommand command="mcp-analytics" />
 
@@ -27,7 +19,7 @@ The [wizard](/blog/envoy-wizard-llm-agent) installs the gem and adds `PostHog::M
 <Step title="Install the gem" badge="required">
 
 ```ruby
-gem "posthog-ruby", "~> 3.0"
+gem "posthog-ruby", "~> 3.38"
 ```
 
 `PostHog::MCP.instrument` needs the `mcp` gem at runtime. You already have it, because you built your server with it.
@@ -56,7 +48,7 @@ If your app uses [`posthog-rails`](/docs/libraries/ruby) and calls `PostHog.init
 PostHog::MCP.instrument(server)
 ```
 
-`instrument` returns an analytics handle for [custom events](/docs/mcp-analytics/custom-events). On Ruby 3.2+, `analytics.capture` also works from a thread or fiber that the tool starts.
+`instrument` returns an analytics handle for [custom events](/docs/mcp-analytics/custom-events). `analytics.capture` also works from a thread or fiber that the tool starts.
 
 </Step>
 
@@ -223,6 +215,24 @@ posthog.capture_tool_call(
 | `capture_tools_list(tool_names:, ...)` | `$mcp_tools_list` | You answer `tools/list`. |
 | `capture_tool_call(name, ...)` | `$mcp_tool_call` and `$exception` | A tool ran. |
 | `capture_missing_capability(context:, ...)` | `$mcp_missing_capability` | The agent called `get_more_tools`. |
+| `capture_input_required(name, input_requests:, input_responses:, ...)` | `$mcp_input_required` | The tool returned an `input_required` result. |
+
+`PostHog::MCP.input_requests(result)` returns the `inputRequests` of an `input_required` result, and `nil` for any other result. On a retry, pass the request's `inputResponses` to either method, as you received them. The SDK keeps only the `action` of each response:
+
+```ruby
+input_responses = params[:inputResponses]
+requests = PostHog::MCP.input_requests(result)
+if requests
+  posthog.capture_input_required(name, parameters: prepared.args, input_requests: requests,
+                                       input_responses: input_responses,
+                                       duration_ms: (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started) * 1000,
+                                       distinct_id: user_id)
+else
+  posthog.capture_tool_call(name, input_responses: input_responses, distinct_id: user_id) # and the fields above
+end
+```
+
+Pass only the tool's arguments as `parameters`, never the whole request `params`: on a retry, they also hold the `inputResponses`. An `input_required` result passed to `capture_tool_call` logs a warning once and sends nothing. With `is_error: true`, it sends the failed call without that result.
 
 ### 4. Attribute the caller
 
@@ -252,3 +262,11 @@ The middleware sends the token in the `Mcp-Session-Id` header. On later requests
 ### 5. Flush
 
 Call `posthog.flush` at the end of a short-lived request handler, or `posthog.shutdown` when the process stops.
+
+## Limits
+
+The Ruby SDK doesn't yet have:
+
+- The `send_feedback` tool (`$mcp_feedback`)
+- Argument names (`$mcp_input_keys`) and server build (`$mcp_server_build`)
+- Task handling

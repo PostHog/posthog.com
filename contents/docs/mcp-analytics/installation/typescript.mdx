@@ -7,12 +7,6 @@ showStepsToc: true
 
 import { Steps, Step } from 'components/Docs/Steps'
 
-<CalloutBox icon="IconFlask" title="Beta SDK" type="fyi">
-
-`@posthog/mcp` is in beta (pre-1.0). Minor `0.x` releases may contain breaking API changes until `v1`. Pin a version during the beta.
-
-</CalloutBox>
-
 `@posthog/mcp` instruments servers built on the official [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk). It supports both SDK majors:
 
 | Your imports | MCP SDK major | Protocol revisions it serves |
@@ -360,7 +354,7 @@ const start = Date.now()
 const result = await runTool(name, prepared.args)
 
 // Adds the conversation handle to the result, and returns the session to capture:
-const final = posthog.prepareToolResult(result, prepared)
+const preparedResult = posthog.prepareToolResult(result, prepared)
 
 posthog.captureToolCall({
   toolName: name,
@@ -369,17 +363,17 @@ posthog.captureToolCall({
   llmModel: prepared.llmModel,
   llmModelSource: prepared.llmModelSource,
   parameters: prepared.args,
-  response: final.result,
+  response: preparedResult.result,
   durationMs: Date.now() - start,
   isError: false,
-  sessionId: final.sessionId,
-  conversationId: final.conversationId,
+  sessionId: preparedResult.sessionId,
+  conversationId: preparedResult.conversationId,
   distinctId: user.id,
   protocolVersion: requestProtocolVersion,
   groups: { organization: user.orgId },
 })
 
-return final.result
+return preparedResult.result
 
 // Only on a 2025-11-25 initialize handshake:
 posthog.captureInitialize({
@@ -391,6 +385,31 @@ posthog.captureInitialize({
 ```
 
 Pass `errorType` to `captureToolCall` to set `$mcp_error_type` to your own label, such as `validation`.
+
+When the tool returns an `input_required` result, `prepareToolResult()` returns its `inputRequests`. Capture it with `captureInputRequired()` instead of `captureToolCall()`. On a retry, pass the request's `inputResponses` to either method, as you received them. The SDK keeps only the `action` of each response:
+
+```ts
+// In a setRequestHandler('tools/call', (request, ctx) => ...) handler, MCP SDK 2.x puts them on ctx.mcpReq.
+const inputResponses = ctx.mcpReq?.inputResponses ?? request.params.inputResponses
+
+if (preparedResult.inputRequests) {
+  posthog.captureInputRequired({
+    toolName: name,
+    parameters: prepared.args,
+    inputRequests: preparedResult.inputRequests,
+    inputResponses,
+    durationMs: Date.now() - start,
+    sessionId: preparedResult.sessionId,
+    conversationId: preparedResult.conversationId,
+    distinctId: user.id,
+    groups: { organization: user.orgId },
+  })
+} else {
+  posthog.captureToolCall({ toolName: name, inputResponses /* ...the fields above */ })
+}
+```
+
+Pass only the tool's arguments as `parameters`, never the whole `request.params`: on a retry, it also holds the `inputResponses`. An `input_required` result passed to `captureToolCall()` logs a warning once and sends nothing. With `isError: true`, it sends the failed call without that result.
 
 Other capture methods cover the rest of the protocol:
 

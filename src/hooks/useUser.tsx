@@ -310,10 +310,13 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
             const timeout = setTimeout(() => controller.abort(), RESOLVE_TIMEOUT_MS)
             let res: Response
             try {
-                res = await fetch(
-                    `${SQUEAK_HOST}/api/auth/posthog/resolve?access_token=${encodeURIComponent(accessToken)}`,
-                    { signal: controller.signal }
-                )
+                // Send the token in the body, not the query string.
+                res = await fetch(`${SQUEAK_HOST}/api/auth/posthog/resolve`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ accessToken }),
+                    signal: controller.signal,
+                })
             } finally {
                 clearTimeout(timeout)
             }

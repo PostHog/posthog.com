@@ -35,7 +35,11 @@ You'll be asked for:
 
 <SyncModes />
 
-All Quo tables are full refresh. Each sync replaces the contents of the table.
+Most Quo tables are full refresh. Each sync replaces the contents of the table. These tables also support incremental sync:
+
+- `conversations` – Incremental on `createdAt` or `updatedAt`
+- `calls` – Incremental on `createdAt`
+- `messages` – Incremental on `createdAt`
 
 ## Configuration
 

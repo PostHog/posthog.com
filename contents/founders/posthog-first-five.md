@@ -70,7 +70,7 @@ On a call, Jams explained Uber had built a bunch of internal tools like PostHog 
 
 James on Jams: “It was obvious. We were learning tons from him around how to make the platform more scalable. He'd worked at a ton of really impressive places, but we didn't go outbound looking for him. He was someone who'd used the project, or he thought it was cool, so he was already qualified, just being interested.”
 
-Jams masterminded our [migration from Postgres to Clickhouse](/blog/how-we-turned-clickhouse-into-our-eventmansion), and scaling PostHog, so it can handle billions of events. He remains one of our infrastructure gurus while he works on building our data warehouse with Eric.
+Jams masterminded our migration from Postgres to our own analytics warehouse, and scaling PostHog, so it can handle billions of events. He remains one of our infrastructure gurus while he works on building our data warehouse with Eric.
 
 > **What we learned:** Don’t just rely on job ads, especially early on. Your first users could be your best hires because they likely understand the problem you’re trying to solve. Many of our best hires have come from recommendations, communities, and serendipitous connections.
 
