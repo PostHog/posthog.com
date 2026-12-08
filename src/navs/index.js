@@ -3556,6 +3556,10 @@ export const docsMenu = {
                                     name: 'Depot CI',
                                     url: '/docs/api/oidc/depot',
                                 },
+                                {
+                                    name: 'Claude Managed Agents',
+                                    url: '/docs/api/oidc/claude-managed-agents',
+                                },
                             ],
                         },
                         {

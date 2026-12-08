@@ -1,0 +1,115 @@
+---
+title: Connect Claude Managed Agents with a workload authorization grant
+sidebar: Docs
+showTitle: true
+---
+
+import { CalloutBox } from 'components/Docs/CalloutBox'
+
+<CalloutBox icon="IconWarning" title="Rolling out gradually" type="caution">
+
+We're rolling this out slowly to all accounts. If **Claude Managed Agents** isn't a provider under **Trusted workloads** in your project settings yet, your organization doesn't have it yet. [Contact us](/talk-to-a-human) if you want to try it early.
+
+</CalloutBox>
+
+A Claude Managed Agents session can use the PostHog MCP server without a PostHog API key in its vault. For each session, Claude sends PostHog a workload authorization grant: a short-lived token, signed by your Claude organization's issuer, that names the agent. PostHog checks it against a trusted workload in your project and returns a short-lived PostHog token for that project. You store no PostHog secret in Claude, so there is no long-lived key to leak or rotate.
+
+This works like the [OIDC exchange for CI jobs](/docs/api/oidc): a trust policy names the issuer, the conditions a token must meet, and the scopes it gets. The difference is that Claude does the exchange for you, so the agent needs no PostHog code or config.
+
+## What you need
+
+- A Claude organization with workload authorization grants turned on. Anthropic gives it an issuer URL, `https://identity.anthropic.com/issuers/<issuer ID>`.
+- An Anthropic API key for that organization. Vault credentials for this grant are created through the Claude API.
+- Admin access to your PostHog organization. Only organization admins and owners can add a trusted workload.
+- A service account for the agent to act as, in your PostHog organization. You can create one while you add the trusted workload.
+
+## How it works
+
+1. You add a trusted workload in PostHog. It names your Claude organization's issuer, the agents it trusts, the service account its tokens act as, and their scopes.
+2. You add a credential to the vault your agent sessions use. It names the PostHog MCP server and your PostHog project.
+3. When the agent calls the PostHog MCP server, Claude sends the grant to PostHog's token endpoint. The grant is single use and expires in 45 seconds.
+4. PostHog checks the grant's signature against your issuer's keys, finds the trust policy that matches its claims, and returns a PostHog token for the project, with the policy's scopes.
+5. The agent calls PostHog tools with that token. Claude gets a new token when it expires.
+
+Tokens act as the policy's service account, limited to the project and to the policy's scopes. Changes they make show up in the activity log as **Claude agent `<agent ID>`**, with a link to the trust policy.
+
+## Which agents a policy matches
+
+A policy identifies your Claude organization by its **Issuer ID**, the `iss_...` part at the end of your issuer URL. Each Claude organization has its own issuer, so no other organization's agents can match.
+
+A policy must also set at least one of these conditions:
+
+| Claim | What it holds | Example value |
+| --- | --- | --- |
+| `workspace` | The Claude Console workspace the agent runs in | `wrkspc_01abc` |
+| `agent_id` | The ID of one agent | `agent_01abc` |
+| `platform` | Where the agent runs. It doesn't count as the condition every policy needs. | `managed_agents` |
+
+Values are matched exactly. A policy with more conditions beats one with fewer when both match.
+
+## Presets in PostHog settings
+
+| Preset | Condition it sets | When to use it |
+| --- | --- | --- |
+| **Agents in a workspace** | `workspace` = `<workspace ID>` | Every agent in one Claude Console workspace gets the same access |
+| **One agent** | `agent_id` = `<agent ID>` | Only one agent gets access. Use this when agents in the workspace need different scopes. |
+
+## Set up the trusted workload
+
+1. In your project settings, go to **Trusted workloads** and click **Add trusted workload**.
+2. Under **Provider**, pick **Claude Managed Agents**.
+3. In **Issuer ID**, enter the `iss_...` part of your issuer URL.
+4. Under **Which runs can get a token**, pick **Agents in a workspace** or **One agent**, and enter the ID.
+5. Under **Service account**, pick the account the agent acts as, or create one.
+6. Give the trusted workload a **Name**, and pick the **Scopes** the agent needs, such as `dashboard:read` and `query:read`.
+7. Click **Add trusted workload**. PostHog shows the vault credential request with your project filled in, and a button to copy it.
+
+The service account's access rules apply on top of the scopes. If your project restricts access, give the service account access to what the agent needs.
+
+## Set up Claude
+
+Every Claude API call needs your `x-api-key`, `anthropic-version: 2023-06-01`, and the managed agents beta header. See Anthropic's docs for the current header value.
+
+### 1. Add the credential to a vault
+
+Add this credential to the vault your agent sessions use. Copy it from PostHog, or fill in your project:
+
+```http
+POST /v1/vaults/<vault ID>/credentials
+{
+  "auth": {
+    "type": "wag",
+    "mcp_server_url": "https://mcp.posthog.com/mcp",
+    "aud_tenant": "https://us.posthog.com/project/<project ID>"
+  }
+}
+```
+
+- `aud_tenant` tells PostHog which project the agent works in. It's your project URL: use `https://eu.posthog.com/project/<project ID>` for a project on EU Cloud.
+- `mcp_server_url` must be the same URL as the agent's PostHog MCP server.
+
+### 2. Give the agent the PostHog MCP server
+
+When you create the agent, add the PostHog MCP server and its tools:
+
+```json
+{
+  "mcp_servers": [{ "type": "url", "name": "posthog", "url": "https://mcp.posthog.com/mcp" }],
+  "tools": [{ "type": "mcp_toolset", "mcp_server_name": "posthog" }]
+}
+```
+
+### 3. Start a session with the vault
+
+Pass the vault's ID in `vault_ids` when you create a session. The agent can then call PostHog tools. Claude asks you to confirm each tool call unless you change the agent's permissions.
+
+## Troubleshooting
+
+| Problem | Likely cause | What to do |
+| --- | --- | --- |
+| [`workload_no_matching_policy`](/docs/api/oidc#workload_no_matching_policy) | No trusted workload in the project matches the agent, or `aud_tenant` names another project | Check the Issuer ID, the workspace or agent ID, and the project ID in `aud_tenant`. |
+| [`workload_token_invalid`](/docs/api/oidc#workload_token_invalid) | The grant expired, its signature doesn't verify, or it names a different project than `aud_tenant` | Start a new session. Claude sends a fresh grant for each exchange. |
+| `workload_service_account_unavailable` | The policy's service account is disabled or was removed from the organization | Enable the service account, or pick another one in the trusted workload. |
+| A tool call fails with `403` | The policy doesn't grant the scope the tool needs, or the service account has no access to the resource | Add the scope to the trusted workload, or give the service account access. |
+
+See [errors](/docs/api/oidc#errors) in the OIDC overview for every error code.
