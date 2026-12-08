@@ -1524,6 +1524,10 @@ export const handbookSidebar = [
                         name: 'Automation & AI',
                     },
                     {
+                        name: 'How we set up our agents',
+                        url: '/handbook/customer-success/how-we-set-up-our-agents',
+                    },
+                    {
                         name: 'How we use automation',
                         url: '/handbook/customer-success/how-we-use-automation',
                     },
@@ -2878,10 +2882,6 @@ export const docsMenu = {
                                     url: '/docs/libraries/js/config',
                                 },
                                 {
-                                    name: 'Snippet versioning',
-                                    url: '/docs/libraries/js/snippet-versioning',
-                                },
-                                {
                                     name: 'Security',
                                     url: '/docs/libraries/js/security',
                                 },
@@ -2890,12 +2890,8 @@ export const docsMenu = {
                                     url: '/docs/libraries/js/persistence',
                                 },
                                 {
-                                    name: 'Types',
-                                    url: '/docs/libraries/js/types',
-                                },
-                                {
-                                    name: 'Reference',
-                                    url: '/docs/references/posthog-js',
+                                    name: 'Version 1.x.x',
+                                    url: '/docs/libraries/js/1.x.x',
                                 },
                             ],
                         },
@@ -3563,6 +3559,10 @@ export const docsMenu = {
                                 {
                                     name: 'Depot CI',
                                     url: '/docs/api/oidc/depot',
+                                },
+                                {
+                                    name: 'Claude Managed Agents',
+                                    url: '/docs/api/oidc/claude-managed-agents',
                                 },
                             ],
                         },
@@ -6466,7 +6466,7 @@ export const docsMenu = {
                     children: [
                         {
                             name: 'JavaScript web SDK',
-                            url: '/docs/references/posthog-js?filter=error-tracking',
+                            url: '/docs/libraries/js/1.x.x#error-tracking',
                         },
                         {
                             name: 'Node.js SDK',
