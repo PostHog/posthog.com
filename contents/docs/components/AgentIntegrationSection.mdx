@@ -1,15 +1,10 @@
 ---
 props:
     framework: string
-    flagCommand: object
 ---
 
-## Install with the wizard
+import InstallPostHog from 'components/InstallPostHog'
 
-<p>Run this command in your project directory to add PostHog to your {props.framework} project. The wizard detects your framework, installs the SDK, and sets up your first events.</p>
+## Install PostHog
 
-import WizardCommand from 'components/WizardCommand'
-
-<WizardCommand flagCommand={props.flagCommand} />
-
-<p>Or set it up manually by following the rest of this guide.</p>
+<InstallPostHog framework={props.framework} manual="Follow the rest of this guide to install the SDK by hand." />

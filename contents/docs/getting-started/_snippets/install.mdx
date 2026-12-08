@@ -3,13 +3,13 @@ import Tab from "components/Tab"
 import SDKs from "../../integrate/_snippets/sdks.mdx"
 import Frameworks from "../../integrate/_snippets/frameworks.mdx"
 import API from "../../integrate/_snippets/api.mdx"
-import Wizard from "./wizard.mdx"
+import InstallPostHog from "components/InstallPostHog"
 import { WebsiteJSHtmlSnippet } from '../../product-analytics/installation/_snippets/js-web-snippets'
 
 <!-- prettier-ignore -->
 <Tab.Group tabs={['wizard', 'snippet', 'sdks', 'guides', 'api']}>
     <Tab.List>  
-        <Tab>AI wizard</Tab>
+        <Tab>With AI</Tab>
         <Tab>JS snippet</Tab>
         <Tab count="17">Libraries</Tab>
         <Tab count="26">Framework guides</Tab>
@@ -17,7 +17,7 @@ import { WebsiteJSHtmlSnippet } from '../../product-analytics/installation/_snip
     </Tab.List>
     <Tab.Panels>
         <Tab.Panel>
-            <Wizard />
+            <InstallPostHog />
         </Tab.Panel>
         <Tab.Panel>
             <WebsiteJSHtmlSnippet />

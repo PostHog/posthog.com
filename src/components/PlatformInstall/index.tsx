@@ -7,6 +7,8 @@ import ZoomHover from 'components/ZoomHover'
 import IconButton from './IconButton'
 import { CopyableCommand } from './CopyableCommand'
 import { InlineCommand } from './InlineCommand'
+import Audience from 'components/Docs/Audience'
+import { AGENT_PROMPT } from 'components/CLIPage/install'
 import { buildWizardCommand, buildSchemaCommand } from './buildCommand'
 import {
     mcpInstallSchema,
@@ -207,7 +209,7 @@ export default function PlatformInstall({
     // from flags via the shared builder so display/copy semantics can never drift from the card.
     if (variant === 'inline') {
         const inline = buildWizardCommand({ subcommand, fullCommand, copyOverride: copyCommandOverride })
-        return (
+        const button = (
             <InlineCommand
                 displayCommand={inline.displayCommand}
                 copyCommand={inline.copyCommand}
@@ -217,6 +219,16 @@ export default function PlatformInstall({
                 secondaryTo={secondaryTo}
                 onCopy={onCopy}
             />
+        )
+        if (subcommand || fullCommand) return button
+        // The plain install command: agents (the Markdown export) get the setup prompt instead of the wizard.
+        return (
+            <Audience>
+                <Audience.Humans>{button}</Audience.Humans>
+                <Audience.Agents>
+                    <p>{AGENT_PROMPT}</p>
+                </Audience.Agents>
+            </Audience>
         )
     }
 

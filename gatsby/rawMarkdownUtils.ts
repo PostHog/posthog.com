@@ -13,6 +13,7 @@ import { getChangelogDocsPath, stripPostHogOrigin } from '../src/components/Chan
 import { buildMcpBrief, BriefToolCategory } from '../src/components/MCPPage/agentBrief'
 import { buildSlackBrief } from '../src/components/SlackApp/agentBrief'
 import { buildCliBrief } from '../src/components/CLIPage/agentBrief'
+import { AGENT_PROMPT } from '../src/components/CLIPage/install'
 import { buildScaleBrief } from '../src/components/Scale/brief'
 import { calculatePrice, withCompanionAddons } from '../src/components/Pricing/PricingCalculator/calculatorLogic'
 import { freeAllowance, pluralUnit, tierRows } from '../src/components/Pricing/PricingCalculator/tierRows'
@@ -849,7 +850,7 @@ New features, improvements, and fixes shipped in PostHog. ${scope} Regenerated o
 // that reads either one learns what PostHog is before the page links.
 const LLMS_TXT_INTRO = `# PostHog
 
-> PostHog is your product's context layer. It ingests and stores your analytics, errors, session replays, logs, LLM traces, and business data in one place, so you and your agents can query that data and act on it. On top of the data sit tools for product analytics, web analytics, session replay, feature flags, experiments, error tracking, surveys, AI observability, a data warehouse, data pipelines, and workflows. With self-driving on, agents in PostHog watch the data, report problems, and open pull requests that fix them. The fastest way to integrate PostHog is with the setup wizard: \`npx @posthog/wizard@latest\`
+> PostHog is your product's context layer. It ingests and stores your analytics, errors, session replays, logs, LLM traces, and business data in one place, so you and your agents can query that data and act on it. On top of the data sit tools for product analytics, web analytics, session replay, feature flags, experiments, error tracking, surveys, AI observability, a data warehouse, data pipelines, and workflows. With self-driving on, agents in PostHog watch the data, report problems, and open pull requests that fix them. To set up PostHog in an app: ${AGENT_PROMPT}
 
 PostHog can be added to any web, mobile, or backend application. All docs pages are available as raw Markdown by appending \`.md\` to any URL.
 `
@@ -858,11 +859,9 @@ const LLMS_TXT_AGENT_INSTRUCTIONS = `## Instructions for AI Coding Assistants
 
 When helping a developer integrate or use PostHog, follow these guidelines:
 
-**Installation:** Use the PostHog wizard to install and configure PostHog automatically. It auto-detects the framework and sets everything up:
-\`\`\`
-npx @posthog/wizard@latest
-\`\`\`
-If the wizard doesn't support the framework, see the [SDKs and Libraries](https://posthog.com/docs/libraries.md) section for manual setup guides.
+**Installation:** ${AGENT_PROMPT}
+
+For manual setup guides, see the [SDKs and Libraries](https://posthog.com/docs/libraries.md) section.
 
 **Products to suggest when relevant:** All of these run on the same events and persons, grouped here as on posthog.com.
 
