@@ -33,6 +33,7 @@ Once the syncs are complete, you can start using Missive data in PostHog.
 | `messages`       | Messages in conversations such as emails, SMS, and chat messages (excludes drafts)     | Incremental  |
 | `comments`       | Internal comments that team members add to conversations                               | Incremental  |
 | `posts`          | Posts added by integrations and automations                                            | Incremental  |
+| `drafts`         | Unsent draft messages in conversations (removed when sent or deleted)                  | Full refresh |
 | `tasks`          | Tasks and tasked conversations                                                         | Incremental  |
 | `contacts`       | Contacts across all contact books                                                      | Incremental  |
 | `contact_books`  | Contact books (private or shared)                                                      | Full refresh |
@@ -57,7 +58,7 @@ When you merge conversations in Missive, the `conversation_id` on related entrie
 
 ### Fan-out tables
 
-The `messages`, `comments`, `posts`, `contacts`, and `contact_groups` tables send one API request for each parent conversation or contact book. These tables can take longer to sync in large workspaces.
+The `messages`, `comments`, `posts`, `drafts`, `contacts`, and `contact_groups` tables send one API request for each parent conversation or contact book. The `drafts` table skips conversations that have no drafts. These tables can take longer to sync in large workspaces.
 
 ## Configuration
 

@@ -28,7 +28,7 @@ Levels:
 - **Read only** – Can query the property but can't edit person property values.
 - **No access** – Can't view, query, or filter by the property. Explicit SQL reads return `NULL`, and whole-property objects omit the key.
 
-**Note:** Group and session properties aren't supported yet.
+**Note:** Session properties aren't supported yet.
 
 ## Set access for a property
 
@@ -53,6 +53,37 @@ You can also review and configure all existing property rules in the project's [
     alt="Property rules in the project access control settings"
     classes="rounded"
 />
+
+## Feature flag release conditions
+
+A [feature flag's](/docs/feature-flags) release conditions can't use a person or group property that you don't have access to. If you add one, PostHog rejects the change.
+
+If a flag already uses a property that you don't have access to, you can still change its description, tags, or payloads, and you can turn it off. You can also remove every such property from its release conditions. You can't:
+
+- Change anything else in its release conditions, including rollout percentages and variants
+- Turn the flag on, or restore a deleted flag as active
+- Change its key, [device bucketing](/docs/feature-flags/device-bucketing) setting, or experience continuity setting
+
+For these changes, the error starts "This flag's release conditions use properties you don't have access to" and lists the properties. Adding a restricted property to a flag that doesn't already use one shows a different error that starts "You don't have access to these properties, so release conditions can't use them". Either way, ask someone with access to make the change.
+
+If an active flag [depends on this flag](/docs/feature-flags/dependencies), directly or through other flags, and uses a property you don't have access to, you can't change this flag's release conditions, key, device bucketing setting, experience continuity setting, evaluation runtime, or evaluation contexts. You also can't turn it on or restore it. The error starts "Flags that depend on this flag use properties you don't have access to".
+
+For a flag [change request](/docs/settings/approvals), PostHog checks the requester's property access when they submit the request. A later change to their access doesn't apply to it.
+
+For a [scheduled flag change](/docs/feature-flags/scheduled-flag-changes), PostHog checks the access of the member who creates or edits the schedule. You can't save a schedule that turns on a flag whose release conditions use a property you don't have access to. You also can't save a schedule that sets release conditions that use such a property, even if they match the flag's current conditions. If an active flag that depends on this flag uses such a property, you can't save either kind of schedule. When the schedule runs, PostHog applies the change as saved, even if the member's access changed or they left the organization.
+
+A release condition on a [cohort](/docs/data/cohorts) doesn't count the properties in the cohort's criteria. Those criteria have their own rules, which [Cohorts and actions](#cohorts-and-actions) describes. If [resource access control](/docs/settings/access-control) hides a cohort from you, you can't add a release condition on that cohort, but you can keep one that the flag already has.
+
+## Cohorts and actions
+
+A cohort's criteria can't filter on a person, group, or event property that you don't have access to. PostHog also checks each cohort and [action](/docs/data/actions) that the criteria include, at any depth. The steps of an action follow the same rule.
+
+If a cohort or action already uses a property that you don't have access to, you can still rename it, and you can remove every such property from its criteria or steps. You can't make other changes to its criteria or steps. You also can't restore the cohort if it's deleted, or change it from static to dynamic.
+
+If any property is hidden from you, you also can't:
+
+- Add a SQL expression filter, or another filter that can read any property, to a cohort's criteria or an action's steps
+- Create or restore a cohort that is built from a query
 
 ## Prevent a role from exporting your user base
 

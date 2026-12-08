@@ -9,7 +9,7 @@ availability:
 sourceId: FlyIo
 ---
 
-The Fly.io connector syncs your infrastructure inventory – apps, machines, and volumes – into PostHog. Query your Fly.io fleet alongside product data for auditing, capacity planning, and correlating infrastructure state with user behavior.
+The Fly.io connector syncs your infrastructure inventory – apps, machines, volumes, regions, and Postgres clusters – into PostHog. Query your Fly.io fleet alongside product data for auditing, capacity planning, and correlating infrastructure state with user behavior.
 
 ## Adding a data source
 
@@ -26,13 +26,7 @@ The Fly.io connector syncs your infrastructure inventory – apps, machines, and
 
 Once the syncs are complete, you can start using Fly.io data in PostHog.
 
-## Available tables
-
-| Table      | Description                                                                                           | Sync method  |
-| ---------- | ----------------------------------------------------------------------------------------------------- | ------------ |
-| `apps`     | Apps in the organization. An app is the top-level unit that groups machines, volumes, and networking. | Full refresh |
-| `machines` | Machines (Firecracker microVMs) across the organization, one row per machine with its owning app.     | Full refresh |
-| `volumes`  | Volumes (persistent storage) across the organization, one row per volume with its owning app.         | Full refresh |
+## Sync method
 
 All tables use **full refresh**, meaning they reload all data on each sync. Incremental sync isn't available for Fly.io tables.
 

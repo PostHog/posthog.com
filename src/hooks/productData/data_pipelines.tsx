@@ -48,7 +48,7 @@ export const dataPipelines = {
     colorSecondary: 'blue',
     docsSlug: 'data-pipelines',
     forumTag: 'cdp-and-pipelines',
-    teamSlug: 'warehouse-sources',
+    teamSlug: 'warehouse-pipelines',
     wizardCommand: 'warehouse',
     pocketGuideVolume: 'data-pipelines',
     seo: {

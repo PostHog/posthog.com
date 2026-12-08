@@ -184,6 +184,7 @@ export const DocsPageSurvey = ({ filePath }: Props): JSX.Element => {
         if (posthog) {
             posthog.capture('docs_page_review', {
                 wasHelpful: wasHelpful,
+                source: 'page_survey',
             })
         }
 
@@ -195,6 +196,7 @@ export const DocsPageSurvey = ({ filePath }: Props): JSX.Element => {
             posthog.capture('docs_page_feedback', {
                 wasHelpful: state === 'helpful',
                 feedback,
+                source: 'page_survey',
             })
         }
 

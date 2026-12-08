@@ -161,6 +161,7 @@ curl -X POST "https://us.posthog.com/api/messaging/send/email/" \
 | `tracking` | No | Turn opens, clicks, and engagement events on or off. |
 | `headers` | No | Up to 8 email headers to add, such as `{"X-Entity-Ref-ID": "order-1234"}`. See [headers and tags](#headers-and-tags). |
 | `tags` | No | Up to 10 names and values, such as `{"plan": "pro"}`, to break down the email's events by. See [headers and tags](#headers-and-tags). |
+| `scheduled_at` | No | When to send it, up to 7 days ahead, on PostHog Cloud. See [schedule an email](/docs/workflows/transactional/scheduling). |
 | `Idempotency-Key` header | No | Send one so a retry never sends the email twice. Send it as a header, not in the body. See [retries and errors](/docs/workflows/transactional/retries-and-errors). |
 
 A request has `template_id` or `template_key`, not both. A project can have up to 1,000 keys, so use one key for each kind of email, never one for each recipient.
@@ -269,5 +270,7 @@ await posthog.emails.send({
 ## Next
 
 - [Templates in PostHog](/docs/workflows/transactional/templates)
+- [Schedule an email](/docs/workflows/transactional/scheduling)
+- [Send to many recipients](/docs/workflows/transactional/batch)
 - [Retries and errors](/docs/workflows/transactional/retries-and-errors)
 - [Examples](/docs/workflows/transactional/examples): sign-in codes, invites, and receipts with a PDF.

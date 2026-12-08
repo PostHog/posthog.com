@@ -35,7 +35,7 @@ alias(backend_unique_id, email)     # in the backend - THIS WILL NOT WORK
 **Release highlights:**
 
 - [New: Persons on events on by default](#new-persons-on-events-on-by-default)
-- [New: Count of events per user](#new-counts-of-events-per-user)
+- [New: Count of events per user](#new-count-of-events-per-user)
 - [New: Text cards on dashboards](#new-text-cards-on-dashboards)
 - [New: Ingestion warnings](#new-ingestion-warnings)
 - [New: App metrics](#new-app-metrics)

@@ -219,7 +219,7 @@ def handle_tools_call(request, name, arguments):
         raise
 
     # Adds the conversation handle to the result, and returns the session to capture.
-    final = posthog.prepare_tool_result(result, prepared)
+    prepared_result = posthog.prepare_tool_result(result, prepared)
     posthog.capture_tool_call(
         name,
         intent=prepared.intent,
@@ -227,13 +227,13 @@ def handle_tools_call(request, name, arguments):
         llm_model=prepared.llm_model,
         llm_model_source=prepared.llm_model_source,
         parameters=prepared.args,
-        response=final.result,
+        response=prepared_result.result,
         duration_ms=(time.monotonic() - start) * 1000,
-        session_id=final.session_id,
-        conversation_id=final.conversation_id,
+        session_id=prepared_result.session_id,
+        conversation_id=prepared_result.conversation_id,
         **common,
     )
-    return final.result
+    return prepared_result.result
 ```
 
 Capture the handshake and the tool listing the same way. Only send `capture_initialize` for a `2025-11-25` handshake, because `2026-07-28` has none:
@@ -244,6 +244,29 @@ posthog.capture_tools_list(tool_names=[t["name"] for t in tools], **common)
 ```
 
 `PostHogMCP` also takes `capture_model`, `enable_conversation_id`, `server_build`, `missing_capability_tool_name`, and `mcp_exception_autocapture`. The `instrument()` hooks (`identify`, `intent_fallback`, `event_properties`, `event_options`) don't run on this path. Pass identity on each `capture_*` call. On a stateless server, pass the tool's descriptor as `original_tool=` to `prepare_tool_call`. Call `flush()` or `shutdown()` yourself.
+
+When the tool returns an `input_required` result, `prepare_tool_result()` sets its `input_requests`. Capture it with `capture_input_required()` instead of `capture_tool_call()`. On a retry, pass the request's `inputResponses` to either method, as you received them. The SDK keeps only the `action` of each response:
+
+```python
+input_responses = params.get("inputResponses")  # from the tools/call request
+
+prepared_result = posthog.prepare_tool_result(result, prepared)
+if prepared_result.input_requests is not None:
+    posthog.capture_input_required(
+        name,
+        parameters=prepared.args,
+        input_requests=prepared_result.input_requests,
+        input_responses=input_responses,
+        duration_ms=(time.monotonic() - start) * 1000,
+        session_id=prepared_result.session_id,
+        conversation_id=prepared_result.conversation_id,
+        **common,
+    )
+else:
+    posthog.capture_tool_call(name, input_responses=input_responses, **common)  # and the fields above
+```
+
+Pass only the tool's arguments as `parameters`, never the whole request `params`: on a retry, they also hold the `inputResponses`. An `input_required` result passed to `capture_tool_call()` logs a warning once and sends nothing. With `is_error=True`, it sends the failed call without that result.
 
 Pass `client_user_agent` and `vendor_client` from the request headers on HTTP. They tell apart clients that report the same name. Leave them unset on stdio.
 
