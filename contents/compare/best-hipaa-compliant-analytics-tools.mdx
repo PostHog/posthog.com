@@ -47,7 +47,7 @@ The good news: there are solid options. This guide covers the best HIPAA-complia
 
 - **Who it's for:** Health tech startups and product engineers who want product analytics, session replay, feature flags, and error tracking under one BAA, at a published price.
 - **Who it isn't for:** Teams that need AI features covered by a BAA, or healthcare marketers whose main job is keeping PHI out of ad platforms; Freshpaint is built for that.
-- **License:** [MIT](https://github.com/PostHog/posthog)
+- **License:** [MIT](https://github.com/PostHog/posthog/blob/master/LICENSE), except the `ee` directory, which has a separate enterprise license
 
 ![PostHog Screenshot](https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2026_10_20_at_3_51_03_PM_2x_8730609a1c.png)
 
@@ -75,13 +75,13 @@ Having everything in one platform has two further benefits:
 |---|---|---|
 | ✔ | ✔ | [Platform packages](/platform-packages) – from $250/mo |
 
-A BAA is available for PostHog Cloud on any of PostHog's [platform packages](/platform-packages): Boost, Scale, or Enterprise. You fill in your details in the [BAA generator](/baa) and PostHog countersigns it.
+A BAA is available for PostHog Cloud on any of PostHog's [platform packages](/platform-packages): Boost, Scale, or Enterprise. You generate it on the [Legal documents page](https://app.posthog.com/legal) in the app, and PostHog countersigns it. You can [read the BAA text](/baa) before you sign.
 
 One BAA covers all these tools, with two exceptions. [PostHog AI and other AI features](/docs/privacy/hipaa-compliance) that send data to third-party LLM providers, and the [managed reverse proxy](/docs/advanced/proxy), are not covered by the BAA, so keep AI data analysis disabled in organizations that process PHI.
 
 You can also self-host the open-source edition of PostHog, but this isn't recommended as it's provided without guarantee or support.
 
-Health tech companies like [Juno](/customers/juno), an AI health assistant for people with chronic illness, use PostHog to find and fix bugs while user data stays masked and private.
+Health tech companies like [Juno](/customers/juno), an AI health assistant for people with chronic illness, use PostHog to find and fix bugs, and remove PII and PHI before they store anything.
 
 ### How much does PostHog cost?
 
@@ -107,7 +107,7 @@ A BAA needs a [platform package](/platform-packages) on top of that. Boost costs
 
 ![Mixpanel - hipaa analytics tools](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/open-source-analytics-tools/mixpanel.png)
 
-[Mixpanel](/compare/posthog-vs-mixpanel) is a product analytics tool with genuinely strong funnel and behavioral analysis – useful for healthcare teams tracking complex user journeys. It now includes session replay, and it added feature flags and experiments in October 2025, so you get more in one product than before.
+[Mixpanel](/compare/posthog-vs-mixpanel) is a product analytics tool with genuinely strong funnel and behavioral analysis – useful for healthcare teams tracking complex user journeys. It now includes session replay. It launched feature flags and rebuilt experiments for Enterprise in October 2025, then added them to the Free and Growth plans in August 2026, so you get more in one product than before.
 
 That said, surveys and error tracking still aren't included natively, so you'd likely need additional tools – and separate BAAs – for those.
 
@@ -115,7 +115,7 @@ That said, surveys and error tracking still aren't included natively, so you'd l
 
 - **Core reports:** Insights, Funnels, Flows, and Retention.
 - **Session replay:** On every plan, with 10,000 replays a month on the Free plan.
-- **Feature flags and experiments:** Built in since October 2025, with usage limits on the Free and Growth plans.
+- **Feature flags and experiments:** On Enterprise since October 2025, and on the Free and Growth plans, with usage limits, since August 2026.
 - **AI and agent access:** Mixpanel AI, plus an MCP server that connects your data to AI tools like Claude and ChatGPT.
 
 ### How is Mixpanel HIPAA compliant?
@@ -146,7 +146,7 @@ Mixpanel's Free plan covers up to 1 million events a month. The Growth plan star
 
 ![Countly - open source analytics tools](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/open-source-analytics-tools/countly-screenshot.png)
 
-**Countly** is an analytics platform for mobile, web, and desktop applications that also offers add-ons for remote configuration, A/B testing, and user surveys. Support for app crash and error reports, and push notifications, makes it particularly well-suited to [mobile app analytics](/compare/best-mobile-app-analytics-tools).
+**Countly** is an analytics platform for mobile, web, and desktop applications that also offers add-ons for A/B testing, user surveys, and in-app messages. Support for app crash and error reports, and push notifications, makes it particularly well-suited to [mobile app analytics](/compare/best-mobile-app-analytics-tools).
 
 It comes in three editions. Lite is free and open source, and you host it yourself. Flex is a dedicated instance that Countly hosts on Google Cloud. Enterprise runs on your own infrastructure, with support from Countly.
 
@@ -190,7 +190,7 @@ Freshpaint sits between your website or app and the advertising and analytics to
 ### What does Freshpaint include?
 
 - **Privacy-safe data collection:** Event tracking that replaces third-party trackers, with consent management and an allowlist for each destination.
-- **Integrations:** Advertising and analytics tools, such as Google Ads, Meta Ads, and Google Analytics, plus a data warehouse connection.
+- **Integrations:** Advertising and analytics tools, such as Google Ads, Meta Ads, and Google Analytics, plus data warehouse connections as a paid add-on.
 - **Analytics:** Web analytics, funnels, and last-touch attribution on every plan, with heatmaps and session replay from the Perform plan.
 - **AI:** Freshpaint AI, with web and privacy insights on every plan.
 
@@ -237,7 +237,7 @@ Piwik PRO offers HIPAA support, including a BAA, on its Enterprise plan for heal
 
 ### How much does Piwik PRO cost?
 
-Piwik PRO lists its Business plan from €36 a month and its Enterprise plan from €366 a month, billed annually. Healthcare Enterprise, the plan that includes a BAA, is listed from $30,000 a year.
+On its EU price list, Piwik PRO lists its Business plan from €36 a month, and its Enterprise plan from €366 a month billed annually. Its US pricing page has no Business plan, and lists Enterprise without a BAA from $25,000 a year. Healthcare Enterprise, the plan that includes a BAA, is listed from $30,000 a year.
 
 > #### Bottom line
 >
@@ -251,13 +251,13 @@ Piwik PRO lists its Business plan from €36 a month and its Enterprise plan fro
 
 ![amplitude](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/posthog-vs-amplitude/amplitude-screenshot.png)
 
-[Amplitude](/compare/posthog-vs-amplitude) sits somewhere between PostHog and Mixpanel. It's a product analytics tool at its core, but also has extra features such as session replay, feature flags, A/B testing, and Guides & Surveys. It also has anomaly detection, which will automatically flag when certain metrics fall outside expected trends, and an AI agent that creates charts from natural language questions like "signups in the last 30 days."
+[Amplitude](/compare/posthog-vs-amplitude) sits somewhere between PostHog and Mixpanel. It's a product analytics tool at its core, but also has extra features such as session replay, feature flags, A/B testing, and Guides & Surveys. On Growth and Enterprise, it also has anomaly detection, which will automatically flag when certain metrics fall outside expected trends, and an AI agent that creates charts from natural language questions like "signups in the last 30 days."
 
 ### What does Amplitude include?
 
 - **Analytics:** Product analytics, with alerts and heatmaps from the Plus plan.
 - **Session replay:** 10,000 replays a month on the Free plan.
-- **Feature flags and experiments:** Feature flags, plus feature and web experiments, with A/B/n testing from the Growth plan.
+- **Feature flags and experiments:** Feature flags, plus feature and web experiments. A/B/n feature experiments need the Growth plan, and A/B/n web experiments are on every plan.
 - **Guides and Surveys:** In-app guides and surveys.
 - **AI and agent access:** AI agents, including Global Agent for exploring your data in chat, plus an MCP server.
 
@@ -324,15 +324,15 @@ It's completely free to get started – no credit card required. You can add a p
 
 Passed in 1996, HIPAA (Health Insurance Portability and Accountability Act) defines the legal requirements for securing and handling health information, and the severe penalties for failing to do so.
 
-Data protected under HIPAA is called [Protected Health Information](/blog/what-is-personal-data-pii) (PHI), or ePHI when it's held or sent electronically. It's information about a person's past, present, or future health, their care, or payment for that care, which identifies them or could reasonably be used to identify them.
+Data protected under HIPAA is called [Protected Health Information](https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html) (PHI), or ePHI when it's held or sent electronically. It's information about a person's past, present, or future health, their care, or payment for that care, which identifies them or could reasonably be used to identify them, and which a covered entity or business associate holds or sends.
 
 This includes test results and diagnoses, but also demographic details such as birth dates, ethnicity, and gender when they're tied to an identifiable person's health information. Even an IP address can be considered ePHI under HIPAA when it's connected to someone's health care.
 
-While similar in some respects to the EU's General Data Protection Regulation (GDPR), HIPAA applies to specific kinds of organizations: health plans, healthcare clearinghouses, and most healthcare providers in the US (called covered entities), and the vendors that handle PHI for them (called business associates). Companies that also need to comply with the GDPR should see our guide to [GDPR-compliant analytics](/compare/best-gdpr-compliant-analytics-tools).
+While similar in some respects to the EU's General Data Protection Regulation (GDPR), HIPAA applies to specific kinds of organizations: health plans, healthcare clearinghouses, and US healthcare providers that send standard transactions, such as insurance claims, electronically (called covered entities), and the vendors that handle PHI for them (called business associates). Companies that also need to comply with the GDPR should see our guide to [GDPR-compliant analytics](/compare/best-gdpr-compliant-analytics-tools).
 
 There are three ways to be HIPAA-compliant while using analytics tools:
 
-1. [Self-host your analytics](/compare/best-open-source-analytics-tools), so data remains totally within your control.
+1. [Self-host your analytics](/compare/best-open-source-analytics-tools), so data stays on infrastructure you control. If that infrastructure is with a cloud provider, you still need a BAA with the provider.
 2. Sign a Business Associate Agreement (BAA) with a third-party analytics tool.
 3. [De-identify the data](https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html) before it reaches the tool, so it's no longer PHI. This can remove so much that the data stops being useful for analytics.
 
@@ -345,7 +345,7 @@ This guide isn't legal advice. Check your own obligations with a compliance expe
 
 Some services enable HIPAA compliance through the creation of a [Business Associate Agreement](https://www.hhs.gov/hipaa/for-professionals/covered-entities/sample-business-associate-agreement-provisions/index.html) (US Department of Health and Human Services). This is a contract in which a service provider commits to safeguard PHI and to use it only in the ways the contract allows. Business associates are also directly liable under HIPAA for how they handle it.
 
-It's worth noting that, because BAAs expose third-parties to increased risk and scrutiny, they are often an expensive option and/or require users to purchase a higher tier of license.
+It's worth noting that vendors often only offer a BAA on a higher-priced plan.
 
 Some analytics tools, such as [Google Analytics](/compare/best-ga4-alternatives), don't offer BAAs and are therefore not HIPAA-compliant.
 
@@ -356,7 +356,7 @@ Some analytics tools, such as [Google Analytics](/compare/best-ga4-alternatives)
 
 HIPAA applies to "covered entities": health plans, healthcare clearinghouses, and healthcare providers who transmit health information electronically in connection with standard transactions, such as billing an insurer.
 
-HIPAA also applies to "business associates." According to the [US Department of Health and Human Services](https://www.hhs.gov/hipaa/for-professionals/covered-entities/sample-business-associate-agreement-provisions/index.html), a business associate is a person or entity, outside the covered entity's workforce, that performs functions or services for a covered entity that involve access to PHI. A subcontractor that handles PHI on behalf of a business associate is a business associate too.
+HIPAA also applies to "business associates." According to the [US Department of Health and Human Services](https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html), a business associate is a person or entity, outside the covered entity's workforce, that performs functions or services for a covered entity that involve access to PHI. A subcontractor that handles PHI on behalf of a business associate is a business associate too.
 
 Mobile apps fall under HIPAA when the developer handles PHI on behalf of a covered entity or business associate. An app that a consumer chooses for their own use generally doesn't, [according to HHS](https://www.hhs.gov/sites/default/files/ocr-health-app-developer-scenarios-2-2016.pdf), even if they send its data to their doctor.
 
@@ -367,7 +367,7 @@ Under HIPAA, the hosted analytics tools in this guide would all be considered bu
 <details>
   <summary>What is PHI (Protected Health Information)?</summary>
 
-Protected Health Information (PHI) is any information about health status, provision of healthcare, or payment for healthcare that can be linked to an individual.
+Protected Health Information (PHI) is any information about health status, provision of healthcare, or payment for healthcare that can be linked to an individual, when a covered entity or business associate holds or sends it.
 
 This includes medical records, laboratory results, billing information, and any other information that identifies an individual and relates to their past, present, or future physical or mental health condition, treatment, or payment for healthcare services.
 
@@ -443,7 +443,7 @@ Based on our research, the best HIPAA-compliant analytics tools right now are:
 <details>
   <summary>How is PostHog different from other HIPAA-compliant analytics tools?</summary>
 
-**PostHog** is the only tool in this list that covers the full product development stack – product analytics, web analytics, session replay, feature flags, A/B testing, surveys, error tracking, AI observability, logs, and more – all under a single BAA. (PostHog AI and other AI features, and the managed reverse proxy, are [excluded](/docs/privacy/hipaa-compliance).) The BAA comes with the Boost package, at a published price of $250 a month. All products offer generous free tiers and [usage-based billing](/pricing) with no surprise overages.
+**PostHog** is the only tool in this list that covers the full product development stack – product analytics, web analytics, session replay, feature flags, A/B testing, surveys, error tracking, logs, and more – all under a single BAA. (PostHog AI and other AI features, and the managed reverse proxy, are [excluded](/docs/privacy/hipaa-compliance).) The BAA comes with the Boost package, at a published price of $250 a month. All products offer generous free tiers and [usage-based billing](/pricing), with billing limits you can set to avoid surprise bills.
 
 That matters for HIPAA compliance because every additional vendor means another BAA to negotiate, another data-sharing agreement to manage, and another potential liability surface.
 
@@ -452,7 +452,7 @@ That matters for HIPAA compliance because every additional vendor means another 
 <details>
   <summary>Does PostHog sign a BAA?</summary>
 
-Yes. PostHog signs a BAA for PostHog Cloud customers on the Boost, Scale, or Enterprise [platform package](/platform-packages). You fill in your details in the [BAA generator](/baa) and PostHog countersigns it. Boost costs $250 a month, and a custom BAA needs the Enterprise package.
+Yes. PostHog signs a BAA for PostHog Cloud customers on the Boost, Scale, or Enterprise [platform package](/platform-packages). You generate it on the [Legal documents page](https://app.posthog.com/legal) in the app, and PostHog countersigns it. Boost costs $250 a month, and a custom BAA needs the Enterprise package.
 
 The BAA doesn't cover PostHog AI and other AI features, or the managed reverse proxy. See the [HIPAA docs](/docs/privacy/hipaa-compliance) for how to set PostHog up.
 
