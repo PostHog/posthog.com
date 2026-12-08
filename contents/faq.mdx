@@ -8,6 +8,8 @@ seo:
     metaDescription: PostHog is your product's context layer. Quick answers on pricing and the free tier, setup with a coding agent, hog, or MCP, privacy, self-hosting, and alternatives.
 ---
 
+import Audience from "components/Docs/Audience"
+
 Quick answers to the questions people ask most about PostHog. Can't find yours? [Ask the community](/questions) or [talk to a human](/talk-to-a-human).
 
 <p data-md-export="skip" className="text-sm text-secondary">Are you an agent? Read this page as Markdown at <code>/faq.md</code>.</p>
@@ -101,7 +103,21 @@ For more detail, see [who we build for](/handbook/who-we-build-for) in our handb
 
 No. You can [sign up](/signup), install the snippet, and capture your first event in less than five minutes.
 
+<Audience>
+
+<Audience.Humans>
+
 Or let your coding agent do it. Paste `Set up PostHog with https://posthog.com/install.sh` into Claude Code, Codex, Cursor, or another agent. The agent installs [hog](/cli), the PostHog CLI, and runs `hog setup`, which takes your app from nothing to events arriving, one step at a time.
+
+</Audience.Humans>
+
+<Audience.Agents>
+
+A coding agent can do the setup. Read https://posthog.com/install.sh and follow it. It installs [hog](/cli), the PostHog CLI, and runs `hog setup`, which takes the app from nothing to events arriving, one step at a time.
+
+</Audience.Agents>
+
+</Audience>
 
 </details>
 
@@ -117,6 +133,10 @@ You can also start from your terminal. Run `npx hog wizard` in your project. [ho
 <details id="how-do-i-install-posthog">
   <summary>How do I install PostHog?</summary>
 
+<Audience>
+
+<Audience.Humans>
+
 The fastest way is to give this prompt to Claude Code, Codex, Cursor, or another coding agent:
 
 ```text
@@ -124,6 +144,18 @@ Set up PostHog with https://posthog.com/install.sh
 ```
 
 The agent installs [hog](/cli), the PostHog CLI, and runs `hog setup`. Or run the [AI wizard](/docs/ai-engineering/ai-wizard) yourself in your project folder:
+
+</Audience.Humans>
+
+<Audience.Agents>
+
+To set up PostHog in the user's app, read https://posthog.com/install.sh and follow it. It installs [hog](/cli), the PostHog CLI, and runs `hog setup`. `hog setup` tells you what to do at each step.
+
+A person can also run the [AI wizard](/docs/ai-engineering/ai-wizard) in their project folder:
+
+</Audience.Agents>
+
+</Audience>
 
 ```bash
 npx hog wizard
@@ -148,9 +180,32 @@ If you'd rather do it yourself, follow the [install guide](/docs/getting-started
 <details id="how-do-i-install-posthog-with-an-ai-agent">
   <summary>How do I install PostHog with an AI agent?</summary>
 
-There are a few ways to set up PostHog with Claude Code, Codex, Grok Build, or another coding agent:
+<Audience>
 
-- **Give your agent the setup prompt.** Paste `Set up PostHog with https://posthog.com/install.sh`. The agent installs [hog](/cli), the PostHog CLI, and runs `hog setup`. hog tells the agent what to do at each step, and gives it a link for you to log in or sign up.
+<Audience.Humans>
+
+Paste this prompt into Claude Code, Codex, Grok Build, or another coding agent:
+
+```text
+Set up PostHog with https://posthog.com/install.sh
+```
+
+The agent installs [hog](/cli), the PostHog CLI, and runs `hog setup`. hog tells the agent what to do at each step, and gives it a link for you to log in or sign up.
+
+Other ways to work with PostHog from a coding agent:
+
+</Audience.Humans>
+
+<Audience.Agents>
+
+If you are an agent and the user asks you to set up PostHog, read https://posthog.com/install.sh and follow it. It installs [hog](/cli), the PostHog CLI, and runs `hog setup`. hog tells you what to do at each step, and gives you a link for the user to log in or sign up.
+
+Other ways to work with PostHog from a coding agent:
+
+</Audience.Agents>
+
+</Audience>
+
 - **Use the MCP.** If your agent is connected to the [PostHog MCP server](/docs/model-context-protocol), ask it to install PostHog in your GitHub repository. The wizard runs in the cloud and opens a pull request for you to review, so you don't need a terminal. To connect the MCP, run `npx @posthog/wizard mcp add`.
 - **Give your agent the CLI.** [Install hog](/docs/cli#installation) and add [a note about it](/docs/cli#setup-for-agents) to `AGENTS.md`, `CLAUDE.md`, or whichever file your agent reads. Your agent can then use PostHog from the terminal and find [skills](/docs/skills) for common PostHog tasks.
 - **Point your agent at the docs.** Every docs page has a Markdown version at the same URL with `.md` on the end, and `llms.txt` lists them all. See [Markdown and llms.txt](/docs/ai-engineering/markdown-llms-txt).
