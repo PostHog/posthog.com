@@ -8,17 +8,16 @@ import { readFileSync } from 'node:fs'
 import { describe, test } from 'node:test'
 import { compile, pathToRegexp } from 'path-to-regexp'
 
-import sdkMarkdownReferences from '../../../gatsby/sdkMarkdownReferences.js'
-import { LOGOS } from '../../constants/logos.ts'
+import sdkMarkdownReferences from '../../gatsby/sdkMarkdownReferences.js'
+import { LOGOS } from '../constants/logos.ts'
 import {
     LIBRARY_REFERENCE_SDK_IDS,
     PUBLISHED_SDK_METADATA,
     VERSION_ONLY_REFERENCE_SDKS,
     getSdkReferenceUrl,
-    parseVersionedReferenceSlug,
     safeReferenceAnchorId,
     unwrapSanitizedAnchorId,
-} from './utils.ts'
+} from './sdkReferences.ts'
 
 const { PUBLISHED_SDK_REFERENCES, isNoindexSdkReference, sdkReferenceSlug, shouldBuildSdkReferenceNode } =
     sdkMarkdownReferences
@@ -37,7 +36,7 @@ type VercelRedirect = {
     missing?: unknown[]
 }
 
-const vercelConfig = JSON.parse(readFileSync(new URL('../../../vercel.json', import.meta.url), 'utf8')) as {
+const vercelConfig = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8')) as {
     headers: VercelHeaderRule[]
     redirects: VercelRedirect[]
     rewrites: unknown[]
@@ -67,54 +66,6 @@ function resolveFirstRedirect(pathname: string): { destination: string; statusCo
     }
     return null
 }
-
-describe('parseVersionedReferenceSlug', () => {
-    test('splits an SDK id from its version', () => {
-        assert.deepEqual(parseVersionedReferenceSlug('posthog-python-7.26.0'), {
-            sdk: 'posthog-python',
-            version: '7.26.0',
-        })
-    })
-
-    test('prefers the longest SDK id', () => {
-        assert.deepEqual(parseVersionedReferenceSlug('posthog-react-native-1.2.3'), {
-            sdk: 'posthog-react-native',
-            version: '1.2.3',
-        })
-    })
-
-    test('parses every migrated SDK including posthog-rust and resolves its library URL', () => {
-        for (const sdkId of LIBRARY_REFERENCE_SDK_IDS) {
-            const parsed = parseVersionedReferenceSlug(`${sdkId}-1.2.3`)
-            assert.deepEqual(parsed, { sdk: sdkId, version: '1.2.3' })
-            const slug = sdkId.replace(/^posthog-/, '')
-            const versionPage = VERSION_ONLY_REFERENCE_SDKS[sdkId]
-            const expected = versionPage ? `/docs/libraries/${slug}/${versionPage}` : `/docs/libraries/${slug}`
-            assert.equal(getSdkReferenceUrl(parsed!.sdk), expected)
-        }
-    })
-
-    test('ignores a .md suffix and a types subpath', () => {
-        assert.deepEqual(parseVersionedReferenceSlug('posthog-node-4.0.1.md'), {
-            sdk: 'posthog-node',
-            version: '4.0.1',
-        })
-        assert.deepEqual(parseVersionedReferenceSlug('posthog-js-1.0.0/types/Survey'), {
-            sdk: 'posthog-js',
-            version: '1.0.0',
-        })
-    })
-
-    test('returns null when no version was asked for', () => {
-        assert.equal(parseVersionedReferenceSlug('posthog-python'), null)
-        assert.equal(parseVersionedReferenceSlug('posthog-python.md'), null)
-        assert.equal(parseVersionedReferenceSlug('version-unavailable'), null)
-    })
-
-    test('returns null for an unknown SDK', () => {
-        assert.equal(parseVersionedReferenceSlug('posthog-jsx-1.0.0'), null)
-    })
-})
 
 describe('sdkReferenceSlug and getSdkReferenceUrl', () => {
     test('LIBRARY_REFERENCE_SDK_IDS shares PUBLISHED_SDK_REFERENCES directly', () => {

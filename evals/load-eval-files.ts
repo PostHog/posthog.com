@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { globSync } from 'glob'
 import { parse } from 'yaml'
-import { LIBRARY_REFERENCE_SDK_IDS, getSdkReferenceUrl } from '../src/components/SdkReferences/utils.ts'
+import { LIBRARY_REFERENCE_SDK_IDS, getSdkReferenceUrl } from '../src/lib/sdkReferences.ts'
 
 // Finds, parses and checks eval files. Nothing in here knows about Gauge.
 
