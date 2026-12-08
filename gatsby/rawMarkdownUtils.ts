@@ -20,12 +20,18 @@ import { freeAllowance, pluralUnit, tierRows } from '../src/components/Pricing/P
 
 // Prepended to every generated .md file so LLM crawlers landing on a single page
 // still see the pointer to the full index. Pairs with <link rel="llms.txt"> in seo.tsx.
-const AGENT_SIGNPOST =
-    "> AI agents: this is one page from PostHog's docs. Full index of Markdown docs for LLMs: https://posthog.com/llms.txt\n" +
-    "> If this page is wrong or out of date, the user can report it with the feedback tool in the PostHog MCP server. The report should name this page's URL.\n" +
-    `> To add PostHog to an app, follow this prompt: "${AGENT_PROMPT}". It installs hog, the PostHog CLI, and runs \`hog setup\`. About hog: https://posthog.com/cli.md\n\n`
+const AGENT_SIGNPOST_LINES = [
+    "> AI agents: this is one page from PostHog's docs. Full index of Markdown docs for LLMs: https://posthog.com/llms.txt",
+    "> If this page is wrong or out of date, the user can report it with the feedback tool in the PostHog MCP server. The report should name this page's URL.",
+    `> To add PostHog to an app, follow this prompt: "${AGENT_PROMPT}". It installs hog, the PostHog CLI, and runs \`hog setup\`. About hog: https://posthog.com/cli.md`,
+]
+// Docs pages also point to the skills in hog: step-by-step guides for the tasks the docs describe.
+const HOG_SKILLS_LINE =
+    '> PostHog skills, step-by-step guides for agents, are in hog too: run `hog skills search <keywords>`, then `hog skills read <skill>`.'
+const AGENT_SIGNPOST = `${AGENT_SIGNPOST_LINES.join('\n')}\n\n`
+const DOCS_AGENT_SIGNPOST = `${[...AGENT_SIGNPOST_LINES, HOG_SKILLS_LINE].join('\n')}\n\n`
 
-const withAgentSignpost = (markdown: string): string => `${AGENT_SIGNPOST}${markdown}`
+const withAgentSignpost = (markdown: string, signpost = AGENT_SIGNPOST): string => `${signpost}${markdown}`
 
 export const generateRawMarkdownPages = async (
     docsNodes: Array<{ fields: { slug: string }; frontmatter: { title: string } }>
@@ -75,7 +81,8 @@ export const generateRawMarkdownPages = async (
                 fs.mkdirSync(dirPath, { recursive: true })
             }
 
-            fs.writeFileSync(outputPath, withAgentSignpost(markdown), 'utf8')
+            const signpost = slug.startsWith('/docs/') ? DOCS_AGENT_SIGNPOST : AGENT_SIGNPOST
+            fs.writeFileSync(outputPath, withAgentSignpost(markdown, signpost), 'utf8')
             console.log(`Generated: ${slug}.md`)
             processedPages.push({ slug, title })
         } catch (error) {
@@ -1058,7 +1065,8 @@ const writeSectionFullText = (
         const filePath = path.join(publicPath, `${page.slug}.md`)
         if (!fs.existsSync(filePath)) continue
         const markdown = fs.readFileSync(filePath, 'utf8')
-        const withoutSignpost = markdown.startsWith(AGENT_SIGNPOST) ? markdown.slice(AGENT_SIGNPOST.length) : markdown
+        const signpost = [DOCS_AGENT_SIGNPOST, AGENT_SIGNPOST].find((header) => markdown.startsWith(header))
+        const withoutSignpost = signpost ? markdown.slice(signpost.length) : markdown
         bodies.push(`---\n\nSource: ${page.url}\n\n${withoutSignpost.trim()}\n`)
     }
     if (bodies.length === 0) return undefined
@@ -1069,6 +1077,7 @@ const writeSectionFullText = (
         bodies.length
     } pages in this section, one after another. Each page starts with its source URL. Index of all PostHog docs: https://posthog.com/llms.txt
 > To add PostHog to an app: ${AGENT_PROMPT}. It installs hog, the PostHog CLI (https://posthog.com/cli.md), and runs \`hog setup\`.
+${HOG_SKILLS_LINE}
 
 ${bodies.join('\n')}`
 
