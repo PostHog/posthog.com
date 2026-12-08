@@ -2441,7 +2441,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
         {
             handle: 'posthog_ai_data_stack',
             name: 'PostHog AI for your data',
-            slug: 'context-warehouse/posthog-ai',
+            slug: 'warehouse',
             category: 'data',
             parentIcon: 'ai',
             Icon: IconAI,
