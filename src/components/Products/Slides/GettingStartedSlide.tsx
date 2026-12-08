@@ -8,6 +8,7 @@ import { IconCheck, IconCopy } from '@posthog/icons'
 import { useToast } from '../../../context/Toast'
 import { Link } from 'gatsby'
 import OSButton from 'components/OSButton'
+import { HOG_WIZARD_COMMAND } from 'components/PlatformInstall/buildCommand'
 import Unicorn from './unicorn.gif'
 import ArrowStencil from './arrow-stencil.gif'
 import ArrowBlink from './arrow-blink.gif'
@@ -64,7 +65,7 @@ export default function GettingStartedSlide({ initialState, productName }: { ini
                     >
                         <div className="rounded p-2 bg-white text-left">
                             <div className="flex items-center gap-0.5">
-                                <code className="text-sm">npx -y @posthog/wizard@latest</code>
+                                <code className="text-sm">{HOG_WIZARD_COMMAND}</code>
                                 <OSButton size="xs" onClick={handleCopy} aria-label="Copy to clipboard">
                                     {justCopied ? (
                                         <IconCheck className="size-5 text-green" />
@@ -137,7 +138,7 @@ export default function GettingStartedSlide({ initialState, productName }: { ini
 
     const handleCopy = async () => {
         try {
-            await navigator.clipboard.writeText('npx -y @posthog/wizard@latest')
+            await navigator.clipboard.writeText(HOG_WIZARD_COMMAND)
             setJustCopied(true)
             setShowConfetti(true)
 

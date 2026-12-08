@@ -21,7 +21,7 @@ export default function Start(): JSX.Element {
                     features properly. Takes about ~8 minutes.
                 </p>
                 <p>
-                    <code>npx -y @posthog/wizard@latest</code>
+                    <code>npx hog wizard</code>
                 </p>
 
                 <h2>MCP</h2>

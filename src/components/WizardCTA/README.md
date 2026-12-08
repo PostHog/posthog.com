@@ -28,9 +28,13 @@ Two props, depending on how much of the command you want to own.
 **`command` appends a wizard subcommand.** Use this for the normal case — a documented wizard subcommand like `self-driving`, `ai-observability`, or `warehouse` (see [the wizard docs](/docs/ai-engineering/ai-wizard) for the list). You get the copy-button pinning for free: `-y` auto-confirms the npx prompt and `@latest` stops readers running a stale wizard, neither of which clutters the displayed command.
 
 ```mdx
+<WizardCTA />                          →  shows  npx hog wizard
+                                          copies npx -y hog@latest wizard
 <WizardCTA command="self-driving" />   →  shows  npx @posthog/wizard self-driving
                                           copies npx -y @posthog/wizard@latest self-driving
 ```
+
+Without a subcommand the button runs hog's wizard. Subcommands stay on `@posthog/wizard` until hog wizard has them.
 
 **`fullCommand` replaces the command outright.** Whatever you type is what shows in the box and what lands on the reader's clipboard — nothing is appended and nothing is pinned, so include `-y`/`@latest` yourself if you want them. It does not have to be a wizard command at all:
 
@@ -92,6 +96,6 @@ Set `imageAlt` whenever the image conveys meaning. It defaults to the hedgehog's
 
 ## Related
 
-- `components/PlatformInstall` — owns command building and the inline button. The displayed command is the clean `npx @posthog/wizard …`; the copied one pins `-y` and `@latest`. Don't assemble command strings here.
+- `components/PlatformInstall` — owns command building and the inline button. The displayed command is the clean `npx hog wizard` or `npx @posthog/wizard <subcommand>`; the copied one pins `-y` and `@latest`. Don't assemble command strings here.
 - `components/GDPRForm` — this banner with EU hosting copy and a signup button, used as `<GDPRForm />` in posts about GDPR and EU hosting.
 - `components/WizardHint` — same visual design, but collapsible and aimed at "there's an automated alternative to this manual setup" moments inside docs.

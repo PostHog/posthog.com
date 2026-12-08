@@ -11,6 +11,7 @@ import { IconMCP } from 'components/OSIcons'
 import { Logo } from '@posthog/brand/logo'
 import { CallToAction } from 'components/CallToAction'
 import IntegrationPrompt from 'components/IntegrationPrompt'
+import { LEGACY_WIZARD_COMMAND, LEGACY_WIZARD_COPY_COMMAND } from 'components/PlatformInstall/buildCommand'
 import { motion } from 'framer-motion'
 import ToolsTicker from 'components/Home/ToolsTicker'
 // NOTE: `components/PlatformInstall` (index/IconButton/schema/CopyableCommand), the new
@@ -116,7 +117,7 @@ export const CTAs = () => {
                     data-scheme="secondary"
                     className="mt-4 p-4 border border-primary rounded-md bg-primary [&_h3]:mt-0 [&_ul]:mb-0 [&_ul]:p-0"
                 >
-                    <IntegrationPrompt />
+                    <IntegrationPrompt fullCommand={LEGACY_WIZARD_COMMAND} copyCommand={LEGACY_WIZARD_COPY_COMMAND} />
                 </div>
             </motion.div>
             <div className="mt-4">
