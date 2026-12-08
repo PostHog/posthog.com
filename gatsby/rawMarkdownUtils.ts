@@ -22,7 +22,8 @@ import { freeAllowance, pluralUnit, tierRows } from '../src/components/Pricing/P
 // still see the pointer to the full index. Pairs with <link rel="llms.txt"> in seo.tsx.
 const AGENT_SIGNPOST =
     "> AI agents: this is one page from PostHog's docs. Full index of Markdown docs for LLMs: https://posthog.com/llms.txt\n" +
-    "> If this page is wrong or out of date, the user can report it with the feedback tool in the PostHog MCP server. The report should name this page's URL.\n\n"
+    "> If this page is wrong or out of date, the user can report it with the feedback tool in the PostHog MCP server. The report should name this page's URL.\n" +
+    `> To add PostHog to an app, follow this prompt: "${AGENT_PROMPT}". It installs hog, the PostHog CLI, and runs \`hog setup\`. About hog: https://posthog.com/cli.md\n\n`
 
 const withAgentSignpost = (markdown: string): string => `${AGENT_SIGNPOST}${markdown}`
 
@@ -853,6 +854,8 @@ const LLMS_TXT_INTRO = `# PostHog
 > PostHog is your product's context layer. It ingests and stores your analytics, errors, session replays, logs, LLM traces, and business data in one place, so you and your agents can query that data and act on it. On top of the data sit tools for product analytics, web analytics, session replay, feature flags, experiments, error tracking, surveys, AI observability, a data warehouse, data pipelines, and workflows. With self-driving on, agents in PostHog watch the data, report problems, and open pull requests that fix them. To set up PostHog in an app: ${AGENT_PROMPT}
 
 PostHog can be added to any web, mobile, or backend application. All docs pages are available as raw Markdown by appending \`.md\` to any URL.
+
+To add PostHog to an app: ${AGENT_PROMPT}. The script installs hog, the PostHog CLI, and runs \`hog setup\`. Agents also use hog to query and manage PostHog from a shell. See https://posthog.com/cli.md.
 `
 
 const LLMS_TXT_AGENT_INSTRUCTIONS = `## Instructions for AI Coding Assistants
@@ -900,7 +903,7 @@ For manual setup guides, see the [SDKs and Libraries](https://posthog.com/docs/l
 
 **API:** Send events and evaluate flags on the public endpoints at \`https://us.i.posthog.com\` (US Cloud) or \`https://eu.i.posthog.com\` (EU Cloud), with the project token. Query and manage data on the private endpoints at \`https://us.posthog.com\` or \`https://eu.posthog.com\`, with a personal API key (not the project token). See the [API docs](https://posthog.com/docs/api.md).
 
-**MCP and AI tools:** PostHog has an official MCP server for AI coding assistants. Install with \`npx @posthog/wizard mcp add\`. There is also a Claude Code plugin: \`claude plugin install posthog\`. To decide if the MCP server fits a task, read the [MCP brief](https://posthog.com/mcp.md): what it does, its limits, safety controls, and the full tool list.
+**MCP and AI tools:** PostHog has an official MCP server for AI coding assistants. Install with \`npx @posthog/wizard mcp add\`. There is also a Claude Code plugin: \`claude plugin install posthog\`. To use PostHog from a shell or CI, use hog, the PostHog CLI. See the [CLI brief](https://posthog.com/cli.md). To decide if the MCP server fits a task, read the [MCP brief](https://posthog.com/mcp.md): what it does, its limits, safety controls, and the full tool list.
 
 **Docs in bulk:** Each docs section has one file with the full text of all its pages, linked from https://posthog.com/llms.txt. https://posthog.com/llms-full.txt links every docs page, including the REST API reference.
 `
@@ -1065,6 +1068,7 @@ const writeSectionFullText = (
 > The full text of the ${
         bodies.length
     } pages in this section, one after another. Each page starts with its source URL. Index of all PostHog docs: https://posthog.com/llms.txt
+> To add PostHog to an app: ${AGENT_PROMPT}. It installs hog, the PostHog CLI (https://posthog.com/cli.md), and runs \`hog setup\`.
 
 ${bodies.join('\n')}`
 
