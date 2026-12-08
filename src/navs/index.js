@@ -3564,6 +3564,10 @@ export const docsMenu = {
                                     name: 'Claude Managed Agents',
                                     url: '/docs/api/oidc/claude-managed-agents',
                                 },
+                                {
+                                    name: 'Custom OIDC issuer',
+                                    url: '/docs/api/oidc/custom-issuer',
+                                },
                             ],
                         },
                         {
