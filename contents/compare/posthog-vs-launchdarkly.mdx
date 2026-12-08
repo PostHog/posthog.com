@@ -135,7 +135,7 @@ PostHog and LaunchDarkly take opposing approaches.
 **LaunchDarkly**'s pricing is harder to model without knowing your specific setup. The current tiers are:
 
 - **Developer (free):** Up to 5 service connections, 1,000 client-side MAU, and 100k experimentation MAU. Suitable for passion projects.
-- **Foundation:** $12/service connection/month + $10/1k client-side MAU/month. Includes unlimited seats, projects, and SSO. Experimentation is included but MAU for experiments is billed separately at $3/1k/month.
+- **Foundation:** 5 service connections and 1,000 client-side MAU free, then $12/service connection/month + $10/1k client-side MAU/month (billed monthly). Includes unlimited seats and projects. Experimentation is included but MAU for experiments is billed separately at $3/1k/month.
 - **Enterprise:** Custom pricing, need to contact sales. Everything in Foundation plus release automation, approval workflows, scheduling, SAML/SCIM, and custom roles.
 - **Guardian:** Custom pricing, need to contact sales. Everything in Enterprise plus guarded rollouts, automatic rollback, proactive failure notifications, and advanced release monitoring.
 
@@ -145,12 +145,12 @@ As mentioned earlier, many of the security, approval, and workflow features that
 
 #### Example scenarios
 
-- **Startup (1M requests/mo):** PostHog **$0** (free tier). LaunchDarkly Foundation – depends on service connections and MAU, but a small setup with ~5 connections and 5k MAUs** = ~$110/mo minimum.**
-- **Scaleup (10M requests/mo):** PostHog **$460/mo** (1M free + 1M @ $0.0001 + 8M @ $0.000045). LaunchDarkly – a mid-size setup with ~20 connections and 25k MAUs** = ~$490/mo, not counting Experimentation MAU.**
+- **Startup (1M requests/mo):** PostHog **$0** (free tier). LaunchDarkly Foundation – depends on service connections and MAU, but a small setup with ~5 connections and 5k MAUs** = ~$40/mo, before other usage.**
+- **Scaleup (10M requests/mo):** PostHog **$460/mo** (1M free + 1M @ $0.0001 + 8M @ $0.000045). LaunchDarkly – a mid-size setup with ~20 connections and 25k MAUs** = ~$420/mo, not counting Experimentation MAU.**
 | Scenario | PostHog Pricing | LaunchDarkly Pricing |
 |---|---|---|
-| **Startup (1M requests/mo)** | **$0** (free tier) | Foundation plan depends on service connections and MAU. Example: ~5 connections + 5k MAU ≈ **$110/mo minimum** |
-| **Scaleup (10M requests/mo)** | **$460/mo** (1M free + 1M @ $0.0001 + 8M @ $0.000045) | Mid-size setup: ~20 connections + 25k MAU ≈ **$490/mo**, not counting Experimentation MAU |
+| **Startup (1M requests/mo)** | **$0** (free tier) | Foundation plan depends on service connections and MAU. Example: ~5 connections + 5k MAU ≈ **$40/mo**, before other usage |
+| **Scaleup (10M requests/mo)** | **$460/mo** (1M free + 1M @ $0.0001 + 8M @ $0.000045) | Mid-size setup: ~20 connections + 25k MAU ≈ **$420/mo**, not counting Experimentation MAU |
 | **Enterprise (50M requests/mo)** | **$1,460/mo** (1M free + 1M @ $0.0001 + 8M @ $0.000045 + 40M @ $0.000025) | **Custom Enterprise pricing – contact sales** |
 
 ### Reporting and analytics
@@ -180,7 +180,7 @@ Both PostHog and LaunchDarkly have a range of integrations that enable them to i
 <ProductComparisonTable
     competitors={['posthog', 'launchdarkly']}
     rows={[
-        { label: 'Free integrations', description: 'Use integrations on the free plan', values: [true, false] },
+        { label: 'Free integrations', description: 'Use integrations on the free plan', values: [true, true] },
         'data_warehouse.features.warehouse_sources',
         'data_warehouse.features.batch_exports',
         'cdp.features.realtime_streaming',
@@ -217,7 +217,7 @@ Both PostHog and LaunchDarkly enable companies to remain secure and compliant wi
         {
             label: 'SAML SSO',
             description: 'Use SAML or single sign-on authentication',
-            values: ['Enterprise', 'Foundation and above'],
+            values: ['Enterprise', 'Enterprise'],
         },
         'feature_flags.management.features.approvals',
         {
@@ -284,7 +284,7 @@ Other products like product analytics and session replay have separate but simil
 LaunchDarkly's current plans are:
 
 - **Developer (free):** 5 service connections, 1,000 client-side MAU. Not suitable for production.
-- **Foundation:** $12/service connection/month + $10/1k client-side MAU/month. Unlimited seats. Experimentation included but Experimentation MAU billed at $3/1k/month.
+- **Foundation:** 5 service connections and 1,000 client-side MAU free, then $12/service connection/month + $10/1k client-side MAU/month (billed monthly). Unlimited seats. Experimentation included but Experimentation MAU billed at $3/1k/month.
 - **Enterprise:** Custom pricing. Includes approval workflows, flag scheduling, SAML/SCIM, and custom roles.
 - **Guardian:** Custom pricing. Everything in Enterprise plus automated rollback and release monitoring.
 

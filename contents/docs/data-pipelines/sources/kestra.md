@@ -13,7 +13,7 @@ import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import SyncModes from "../\_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The Kestra connector syncs workflow executions, task runs, task outputs, metrics, flow definitions, flow revisions, trigger state, logs, and daily execution statistics from your [Kestra](https://kestra.io/) instance into the PostHog data warehouse, so you can analyze orchestration data alongside your product data.
+The Kestra connector syncs workflow executions, task runs, task outputs, metrics, flow definitions, flow revisions, trigger state, logs, daily execution statistics, namespaces, and concurrency limits from your [Kestra](https://kestra.io/) instance into the PostHog data warehouse, so you can analyze orchestration data alongside your product data.
 
 ## Prerequisites
 
@@ -60,6 +60,8 @@ You'll be asked for:
 | `logs`                       | Incremental or full refresh         |
 | `task_outputs`               | Incremental or full refresh         |
 | `daily_execution_statistics` | Incremental (merge on `start_date`) |
+| `namespaces`                 | Full refresh                        |
+| `concurrency_limits`         | Full refresh                        |
 
 The `executions` table uses `start_date` as its incremental cursor. By default, each incremental sync re-reads the previous seven days so that recently updated executions are captured. To pick up changes older than seven days, run a full refresh.
 
@@ -70,6 +72,8 @@ The `logs` table uses `timestamp` as its incremental cursor. Because workers wri
 The `task_outputs` table fetches the outputs that each task run stored. It fans out over executions in the sync window, then over each task run with outputs. It uses `execution_start_date` as its incremental cursor and shares the same seven-day lookback as `executions`. Because it sends one request per task run, `task_outputs` is disabled by default in the schema picker.
 
 The `daily_execution_statistics` table holds one row per day for the whole Kestra instance. Each sync reads the last 30 days from the usage endpoint and merges on `start_date`, so older days are preserved. The first (oldest) day returned is always a partial count, so the sync drops it to avoid overwriting a full count from an earlier sync.
+
+The `namespaces` and `concurrency_limits` tables are full refresh only. Each sync reads all rows again.
 
 ## Configuration
 

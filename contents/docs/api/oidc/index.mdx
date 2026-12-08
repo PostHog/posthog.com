@@ -39,7 +39,7 @@ Each provider page explains what the job needs, which claims a policy matches, t
 | GitLab.com | `https://gitlab.com` | [OIDC for GitLab.com](/docs/api/oidc/gitlab) |
 | Depot CI | `https://identity.depot.dev` | [OIDC for Depot CI](/docs/api/oidc/depot) |
 
-More providers may follow later.
+More providers may follow later. Workloads outside CI, such as internal services, can use your own identity provider as a [custom OIDC issuer](/docs/api/oidc/custom-issuer). Custom issuers aren't available to everyone yet.
 
 ## How it works
 
@@ -194,7 +194,9 @@ The request is missing `subject_token`, uses an unsupported `subject_token_type`
 
 <h3 id="workload_issuer_not_allowed">workload_issuer_not_allowed</h3>
 
-The OIDC token comes from an issuer PostHog doesn't trust. Only the [supported providers](#supported-ci-providers) are trusted.
+The OIDC token comes from an issuer PostHog doesn't trust. Only the [supported providers](#supported-ci-providers) are trusted, plus any [custom OIDC issuer](/docs/api/oidc/custom-issuer) an enabled policy in the project names.
+
+For a custom issuer, the same error covers a token that isn't signed by one of the issuer's keys, and an issuer whose discovery document or keys PostHog can't read. The exchange can't be used to find out which projects trust an issuer.
 
 <h3 id="workload_token_invalid">workload_token_invalid</h3>
 
