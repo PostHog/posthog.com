@@ -29,7 +29,7 @@ A setup has more parts than the model. Most of us use one tool from each row:
 
 Most of us run Claude Code with the PostHog plugin. The install steps are in [Sales & CS tools](/handbook/growth/sales/sales-and-cs-tools#ai-investigation-tools). We keep several sessions open in an agent workspace at the same time, usually one for each account or task.
 
-- Sign in to Claude Code with your team plan account, not with an API key. API pricing costs PostHog much more for the same work.
+- Sign in to Claude Code with the claude.ai account that our team plan invited. Do not use an API key, because API pricing costs PostHog much more for the same work. If `ANTHROPIC_API_KEY` is set in your shell, Claude Code can use it instead of your login. Run `/status` to see which one Claude Code uses.
 - To work in a customer's project through the MCP, use the PostHog plugin in Claude Code. The `claude.ai` connector always signs in as you, and you cannot pick a project. Follow the [rules for impersonating users](/handbook/company/security#impersonating-users).
 
 ## Herdr and PostHog's shared pieces
