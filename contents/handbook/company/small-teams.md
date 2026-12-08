@@ -63,7 +63,7 @@ Team leads also take on a range of broader responsibilities that revolve around 
 
 ### Setting up support processes
 
-Setting up support processes is a team lead responsibility, but if you need any assistance just contact the Support team directly.
+Setting up support processes is a team lead responsibility, but if you need any assistance just contact the <SmallTeam slug="support">Support team</SmallTeam> directly.
 
 Team leads are responsible for creating a `#support-<team-name>` Slack channel and making sure their team is [set up for support](/handbook/engineering/operations/support-hero#setting-your-team-up-for-support), so that the team can be alerted to support issues. Once the support process is set up, team leads are responsible for ensuring a sustainable and fair support rotation and setting up support hero notifications.
 
@@ -71,7 +71,7 @@ To kick off any org change, search Slack for **Org Change** and select the workf
 
 ### Launching new products and features
 
-It's the responsibility of the team lead to keep Marketing and Billing teams informed about product progress, so that product marketers can coordinate launches and the Billing team can implement pricing.
+It's the responsibility of the team lead to keep Marketing and Billing teams informed about product progress, so that product marketers can coordinate launches and the <SmallTeam slug="billing">Billing team</SmallTeam> can implement pricing.
 
 For a complete walkthrough of the product lifecycle (from initial setup through GA), see [releasing new products and features](/handbook/product/releasing-new-products-and-features) and use [the new product RFC template](https://github.com/PostHog/requests-for-comments/blob/main/.github/ISSUE_TEMPLATE/new-product.md).
 
@@ -113,7 +113,7 @@ Similar to product, designers support small teams. [Read our guide](/handbook/en
 
 ## Managing larger cross-team projects
 
-Each project should be owned by an individual within a single small team. However, some projects affect multiple other teams and require their support. For example, the performance work owned by Karl in product analytics requires support from the pipeline and infrastructure team.
+Each project should be owned by an individual within a single small team. However, some projects affect multiple other teams and require their support. For example, the performance work owned by Karl in product analytics requires support from the pipeline and infrastructure team. It's often useful to create a `#project-` channel for managing cross-team projects.
 
 For these projects, we recommend the individual owning it write a "Status update" every 2 weeks on slack and add a link to this update in the "Updates on bigger projects that affect multiple teams" section of the all hands doc. These status updates might include: what's been done since the last update, any blockers, and what are the next steps.
 
@@ -136,15 +136,28 @@ See the [list of all small teams](/small-teams).
 
 ## Forming new small teams
 
+When deciding whether to split, merge, or close a team, use these principles:
+
+-   **Improve focus and reduce accidental collaboration.** This is the most important test. Teams should need less coordination to do their work.
+-   **Give the new team full ownership of its area.** We usually avoid horizontal teams that own one layer across many products.
+-   **Be clear about the team's type.** Teams have a few useful shapes, as described in [Team Topologies](https://teamtopologies.com/key-concepts). Ignoring these shapes leads to unclear responsibilities:
+    -   Product teams, such as Session Replay. Team Topologies calls these stream-aligned teams.
+    -   Enabling teams, such as DevEx, which help other teams build capabilities.
+    -   Platform teams, such as Infrastructure, which provide internal services that help other teams deliver.
+    -   Complicated subsystem teams, such as HogQL, which own work that needs specialist technical knowledge.
+-   **Account for the cost of change.** Closing or merging teams, or hiring people, takes effort. People need to learn how to work together, which reduces the time available for other work. Choosing not to change teams or hire can be the right decision.
+-   **Consider moving ownership instead.** We can move an area between existing teams without creating a new team.
+-   **Compare the team's stated purpose with its actual work.** A team name can hide a much wider scope. For example, we called a team "Web Analytics" while it worked on at least five other things.
+
 We have a defined [process for proposing changes to teams](/handbook/company/team-changes), or creating a new team.
 
 Once a decision is made, the following happens:
 
--   [ ] Ops team updates the <PrivateLink url="https://app.deel.com/organization-chart/organization/834ac289-7c04-4d93-91f0-8922c5664b77?groupBy=group-by-report">Org Chart</PrivateLink> in Deel.
+-   [ ] <SmallTeam slug="people">Ops team</SmallTeam> updates the <PrivateLink url="https://app.deel.com/organization-chart/organization/834ac289-7c04-4d93-91f0-8922c5664b77?groupBy=group-by-report">Org Chart</PrivateLink> in Deel.
 -   [ ] The team lead searches Slack for **Org Change** and selects the workflow to create the tracking issue. Ops will be notified and picks up execution from there.
 -   [ ] Exec informs everyone else in the company in the next all hands session.
 
-The small teams template contains a list of tasks for the Ops team and the team lead. 
+The small teams template contains a list of tasks for the <SmallTeam slug="people">Ops team</SmallTeam> and the team lead. 
 
 These include standard tasks, such as creating Slack groups and a team page to ensure the team can communicate efficiently.
 
@@ -172,14 +185,6 @@ No more than 6 people, but that's the only rule. It could be any group of people
 
 Eventually, yes. Other companies have a UX team that build components for everyone to use. Since we currently use [Ant Design](https://ant.design/), we don't need this just yet.
 
-### Can I still [step on toes](/handbook/values)?
-
-Yes. In fact, it's actively encouraged. 
-
-We still expect people to have an understanding of the entire company and what various people are working on. In engineering, we still expect you to understand how the entire system works, even if you're only working on infrastructure. You can only do your job well if you understand how it fits in with other parts of the system.
-
-You're actively encouraged to raise pull requests or propose changes to stuff that doesn't have anything to do with your small team.
-
 ### Can people change teams?
 
 Yes. If you've been on a team for a while and feel like you're running low on energy or new ideas, it might be time to think about a move. A fresh pair of eyes helps the team you join, and a change of problem helps you. It's also how ideas spread across PostHog.
@@ -193,13 +198,13 @@ A small team may also realize they no longer need someone, or that they could re
 
 #### How to move
 
-1. **Talk to your [Blitzscale team](/teams/blitzscale) member first.** Any move is at their discretion. They have the overview of which teams need help and where you'd be a good fit, and they make sure moves fit our hiring plans. Please don't go talking to other teams directly first, as it makes it harder to manage everyone's expectations.
+1. **Talk to your <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam> member first.** Any move is at their discretion. They have the overview of which teams need help and where you'd be a good fit, and they make sure moves fit our hiring plans. Please don't go talking to other teams directly first, as it makes it harder to manage everyone's expectations.
 2. **Check <PrivateLink url="https://ops.posthog.dev/proposed-hires">the proposed hires section</PrivateLink> in the ops platform** to see which teams currently have openings. You can also move to a team without an open role if Blitzscale thinks it makes sense.
 3. **Your old seat goes on the proposed hires board** so we can fill it with an internal or external hire. You need to be replaced in your current team before you can move. This is at discretion of Blitzscale.
 
 #### Moves because of a conflict
 
-If you have a conflict with someone, work it out with them directly first, or bring in your Blitzscale team member. A team move only happens if Blitzscale decides it's the only option. 
+If you have a conflict with someone, work it out with them directly first, or bring in your <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam> member. A team move only happens if Blitzscale decides it's the only option. 
 
 ### Aren't most small teams way too small?
 
@@ -213,7 +218,7 @@ The small team is responsible for creating roles for those that they need.
 
 We have a centralized team that will then help you hire.
 
-James and Tim used to interview every candidate because it's a standard startup failure for founders to get too removed from hiring. We've relaxed this so that someone from Team Blitzscale always interviews candidates, normally whichever team member sponsors the team the candidate will be joining.
+James and Tim used to interview every candidate because it's a standard startup failure for founders to get too removed from hiring. We've relaxed this so that someone from <SmallTeam slug="blitzscale">Team Blitzscale</SmallTeam> always interviews candidates, normally whichever team member sponsors the team the candidate will be joining.
 
 Regardless of the team, we aim to retain a high bar for new hires. In the words of James Greenhill: "If it's not a hell yes, it's a hell no." See [how we hire](/handbook/people/hiring-process) for more on this. 
 

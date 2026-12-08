@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react'
-import CloudinaryImage from 'components/CloudinaryImage'
+import CloudinaryImage, { isCloudinaryImage } from 'components/CloudinaryImage'
+import HoggieImage from 'components/HoggieImage'
 import Link from 'components/Link'
 import Input from 'components/OSForm/input'
 import { ToggleGroup } from 'components/RadixUI/ToggleGroup'
@@ -81,7 +82,8 @@ const AskAnything = ({ id, productData }: SectionComponentProps) => {
         if (!toolGroups.length) return null
         const remaining = new Set(filteredTools)
         const groups = toolGroups.map((g) => {
-            const tools = filteredTools.filter((t) => g.prefixes.some((p) => t.name.startsWith(p)))
+            // First match wins, so a tool never shows in two groups.
+            const tools = Array.from(remaining).filter((t) => g.prefixes.some((p) => t.name.startsWith(p)))
             tools.forEach((t) => remaining.delete(t))
             return { name: g.name, summary: g.summary, tools }
         })
@@ -152,8 +154,14 @@ const AskAnything = ({ id, productData }: SectionComponentProps) => {
                                             className="w-full h-auto"
                                             title={ai.imageAlt || 'Ask PostHog anything'}
                                         />
-                                    ) : (
+                                    ) : isCloudinaryImage(ai.image) ? (
                                         <CloudinaryImage
+                                            src={ai.image}
+                                            alt={ai.imageAlt || 'Ask PostHog anything'}
+                                            className="w-full"
+                                        />
+                                    ) : (
+                                        <HoggieImage
                                             src={ai.image}
                                             alt={ai.imageAlt || 'Ask PostHog anything'}
                                             className="w-full"

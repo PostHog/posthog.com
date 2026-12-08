@@ -27,7 +27,7 @@ Use the following principles:
 -   **Finite:** There should be an obvious end to the goal and cannot go on forever (i.e. NOT “improve dashboards”)
 -   **Assessable:** You can validate whether or not you’ve achieved the goal - it doesn’t need to be a metric (e.g. Increased signups by 20% or Events can be ingested in any order)
 -   **Meaningful:** If we achieve this goal it will solve a real need for our customers (i.e. a 10x improvement in performance sounds great as a goal - but it's not meaningful if our customers are happy with the current performance)
--   **Challenging:** It should too big for one person to solve on their own and require creativity or brute force to achieve in the proposed time-frame (e.g. ship correlation analysis with a killer feature no one else has)
+-   **Challenging:** It should be too big for one person to solve on their own and require creativity or brute force to achieve in the proposed time-frame (e.g. ship correlation analysis with a killer feature no one else has)
 -   **Homogenous:** The goal should be all about achieving a single meaningful thing and not a collection of unconnected things (i.e. NOT ‘Improve query performance and launch collaboration MVP’)
 
 ### Assign an owner
@@ -44,7 +44,7 @@ Consider:
 -   If you can get from your hacky MVP to production-ready easily. It's OK to start with basic, but be mindful of making it harder to fully roll something out in future.
 -   If you know what you're doing or need someone from another team's expertise to get the right architecture or overall approach. We have lots of experienced people, get their help if you would benefit from it.
 
-If this is a big feature which will need an announcement, content, or other marketing support then it's _never_ too early for [the owner](/handbook/engineering/development-process#assign-an-owner) to let the Developer Marketing team know. Drop a post in their Slack channel or tagging them on an issue.
+If this is a big feature which will need an announcement, content, or other marketing support then it's _never_ too early for [the owner](/handbook/engineering/development-process#assign-an-owner) to let the <SmallTeam slug="developer-marketing">Developer Marketing team</SmallTeam> know. Drop a post in their Slack channel or tagging them on an issue.
 
 ### Break up goals
 
@@ -174,7 +174,7 @@ pnpm --filter=@posthog/storybook test:visual:ci:update <path_to_story>
 
 #### Merge conflicts with visual regression snapshots
 
-It happens often that your PR will show conflics with our snapshots, as our CI pipeline will run `test-runner.ts` on every push, generating and pushing to your PR any significant visual changes.
+It happens often that your PR will show conflicts with our snapshots, as our CI pipeline will run `test-runner.ts` on every push, generating and pushing to your PR any significant visual changes.
 
 GitHub does not allow for conflict resolution inside their website, so you must do it manually.
 
@@ -340,7 +340,7 @@ If a deployment appears stuck, reach out in `#support-infrastructure` or ping `@
 
 If you build it, [document it](/docs). You're in the best position to do this, and it forces you to think things through from a user perspective.
 
-It's not the responsibility of either <SmallTeam slug="website" /> or <SmallTeam slug="marketing" /> teams to document features.
+It's not the responsibility of either <SmallTeam slug="website" /> or <SmallTeam slug="developer-marketing" /> teams to document features.
 
 See our [docs style guide](/handbook/content/posthog-style-guide) for tips on how to write great docs.
 
@@ -349,7 +349,7 @@ See our [docs style guide](/handbook/content/posthog-style-guide) for tips on ho
 There are a few different ways to release code here:
 
 * just release the code change directly
-    * when you have hign confidence the change is safe 
+    * when you have high confidence the change is safe 
 * release it behind a flag and slowly roll it out
     * when you don't need to run an AB test but want to be sure you can check the impact of the change 
 * release it behind a flag and roll it out on demand (we call this a closed beta)
@@ -391,7 +391,7 @@ A/B tests make sense when:
     - If the feature is designed to improve some other metric like retention or stickiness, then test away!
 - The change impacts user behavior (eg most backend changes should have code tests - not behavioral A/B tests)
 
-If you're not sure something should be A/B tested, run one anyway. Feature flags (which experiments run on top of) are a great kill-switch for rolling back features in case something goes sidwways. And it's always nice to know how your changes might move the numbers! 
+If you're not sure something should be A/B tested, run one anyway. Feature flags (which experiments run on top of) are a great kill-switch for rolling back features in case something goes sideways. And it's always nice to know how your changes might move the numbers! 
 
 It's easy to just think "this makes more sense, let's just roll it out." Sometimes that's okay, sometimes it has unintended consequences. We obviously can't and shouldn't test everything, but running A/B tests frequently gets you comfortable with being wrong, which is a _very_ handy skill to have.
 

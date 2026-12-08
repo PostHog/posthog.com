@@ -9,7 +9,7 @@ availability:
 sourceId: Crunchbase
 ---
 
-The Crunchbase connector syncs company, funding, and investment data from Crunchbase into PostHog, including organizations, people, funding rounds, acquisitions, investments, IPOs, and funds.
+The Crunchbase connector syncs company, funding, and investment data from Crunchbase into PostHog, including organizations, people, funding rounds, acquisitions, investments, IPOs, funds, jobs, degrees, ownerships, press references, categories, category groups, locations, addresses, principals, events, and event appearances.
 
 <CalloutBox icon="IconWarning" title="Crunchbase Enterprise or Applications license required" type="caution">
 
@@ -36,15 +36,26 @@ The data warehouse then starts syncing your Crunchbase data. You can see details
 
 ## Available tables
 
-| Table            | Description                                                                                                                           |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `organizations`  | Company data including description, website, founding date, categories, location, total funding, employee count, and operating status |
-| `people`         | Individual profiles with first and last names                                                                                         |
-| `funding_rounds` | Funding round details including announcement date, investment type, money raised, funded organization, and investor count             |
-| `acquisitions`   | Acquisition events with announcement date, acquirer, acquiree, and price                                                              |
-| `investments`    | Individual investment records with announcement date, investor, funding round, and amount invested                                    |
-| `ipos`           | IPO events including public date, stock symbol, money raised, and valuation                                                           |
-| `funds`          | Investment fund details with announcement date, money raised, and fund name                                                           |
+| Table               | Description                                                                                                                                                                                                      |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `organizations`     | Company data including description, website, founding date, categories, location, total funding, employee count, and operating status                                                                            |
+| `people`            | Individual profiles with first and last names                                                                                                                                                                    |
+| `funding_rounds`    | Funding round details including announcement date, investment type, money raised, funded organization, and investor count                                                                                        |
+| `acquisitions`      | Acquisition events with announcement date, acquirer, acquiree, and price                                                                                                                                         |
+| `investments`       | Individual investment records with announcement date, investor, funding round, and amount invested                                                                                                               |
+| `ipos`              | IPO events including public date, stock symbol, money raised, and valuation                                                                                                                                      |
+| `funds`             | Investment fund details with announcement date, money raised, and fund name                                                                                                                                      |
+| `jobs`              | Job records that link a person to an organization, with title, job type, current status, start and end dates, and description                                                                                    |
+| `degrees`           | Education records that link a person to a school, with degree type, subject, and start and completion dates                                                                                                      |
+| `ownerships`        | Ownership relationships between an owner and an owned organization, with ownership type and rank                                                                                                                 |
+| `press_references`  | Press articles with title, URL, author, publisher, posted date, language, and the entities they mention                                                                                                          |
+| `categories`        | Industry categories with name, category groups, and NAICS code                                                                                                                                                   |
+| `category_groups`   | Groups of related categories with name and member categories                                                                                                                                                     |
+| `locations`         | Locations with name, permalink, location type, country code, region code, and parent locations                                                                                                                   |
+| `addresses`         | Street addresses, such as an organization's headquarters, with name, street lines, postal code, region code, country code, location, and headquartered organization                                              |
+| `principals`        | Organizations and people merged into one table, so investor references on investments and funding rounds resolve against one table. Includes type, facets, name, description, website, location, and job details |
+| `events`            | Events such as conferences, meetups, and hackathons, with name, description, event type, start and end dates, venue, location, organizers, and categories                                                        |
+| `event_appearances` | Participation of an organization or a person in an event, with appearance type (exhibitor, speaker, sponsor, organizer, or contestant), event, participant, event start date, and event location                 |
 
 All tables use `uuid` as the primary key.
 

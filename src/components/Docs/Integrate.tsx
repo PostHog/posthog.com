@@ -102,13 +102,11 @@ const query = graphql`
                 fields: {
                     slug: {
                         in: [
-                            "/docs/libraries/js"
                             "/docs/libraries/elixir"
                             "/docs/libraries/java"
                             "/docs/libraries/kmp"
                             "/docs/libraries/php"
                             "/docs/libraries/react"
-                            "/docs/libraries/react-native"
                             "/docs/libraries/roblox"
                             "/docs/libraries/ruby"
                             "/docs/libraries/unity"
@@ -138,7 +136,8 @@ const query = graphql`
                             "/docs/libraries/gatsby"
                             "/docs/libraries/github"
                             "/docs/libraries/google-tag-manager"
-                            "/docs/libraries/laravel"
+                            "/docs/libraries/laravel-php"
+                            "/docs/libraries/laravel-rs"
                             "/docs/libraries/next-js"
                             "/docs/libraries/nuxt-js"
                             "/docs/libraries/phoenix"

@@ -37,7 +37,7 @@ Someone agreed to chat? Hooray! Make a GitHub issue to draft some questions, tag
 ### 4. Schedule the interview
 Who you talk to for interviews doesn’t really matter. Speak to engineers, founders, PMs, or anyone who seems keen to chat. If you’re unsure who to interview, email a few people at the company and see who bites.
  
->We use Calendly for scheduling external meetings, such as demos or product feedback calls. If you need an account, ask [Charles](https://posthog.com/community/profiles/28625) to invite you to the PostHog team account.
+>We use Calendly for scheduling external meetings, such as demos or product feedback calls. If you need an account, ask <TeamMember name="Charles Cook" showOnlyFirstName /> to invite you to the PostHog team account.
 
 **How to be a good interviewer:**
 1. Do some preliminary fact-finding (don't waste time asking general info about the interviewee's company and role)
@@ -63,9 +63,14 @@ Do what you need to do. The goal is to get the rubber stamp.
 >If your draft might include anything private such as screenshots of customer dashboards, keep it in an internal repo like <PrivateLink url="https://github.com/PostHog/requests-for-comments-internal">requests-for-comments-internal</PrivateLink> just to be safe.
 
 ### 7. Publish!
-Most people are excited to be featured and will sign off quickly. If you need artwork to go with the case study, use the [art or brand request template](https://github.com/PostHog/marketing/issues/new/choose) 
+Most people are excited to be featured and will sign off quickly.
 
-Once the case study is merged and live on the website, the last step is to send a merch credit to the participants as thank you.
+To publish the story, you'll need a cover image.
+- Use the [customer story image tool](https://brand.posthog.com/tools/images/customer-stories) made by <SmallTeam slug="graphics">team graphics</SmallTeam> to create your image. 
+- Upload it to Cloudinary, and include it in your PR.
+
+
+Once the case study is merged and live on the website, the last step is to send a [merch credit](/handbook/company/merch-store#customers) to the participants as thank you.
 
 That's it - you did it!
 

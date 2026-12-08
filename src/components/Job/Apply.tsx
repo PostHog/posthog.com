@@ -112,6 +112,20 @@ const components = {
             name={title}
         />
     ),
+    url: ({ title, required, path, placeholder }: IResumeComponentProps) => (
+        <Input
+            label={title}
+            type="url"
+            size="md"
+            direction="column"
+            touched={false}
+            data-path={path}
+            required={required}
+            placeholder="https://"
+            description={placeholder}
+            name={title}
+        />
+    ),
     longtext: ({ title, required, path, placeholder }: IResumeComponentProps) => (
         <Textarea
             label={title}
@@ -399,6 +413,7 @@ const Form = ({
                                             className={
                                                 type === 'string' ||
                                                 type === 'email' ||
+                                                type === 'url' ||
                                                 type === 'valueselect' ||
                                                 type === 'boolean'
                                                     ? 'sm:col-span-1 col-span-2 flex flex-col'

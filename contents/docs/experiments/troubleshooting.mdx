@@ -200,9 +200,9 @@ The flag is being evaluated in a context you didn't expect. Server-side evaluati
 
 ### Metric shows all "none" values with a property breakdown
 
-The property doesn't exist on the event you're measuring.
+The property doesn't exist on the exposure event. PostHog takes the breakdown value from each user's first exposure, not from the event you're measuring, so a property that is only on your metric event shows as "none".
 
-**Check:** Go to Data Management → Events → click the event → Properties tab. If your property isn't listed, your instrumentation needs to include it.
+**Check:** Go to Data Management → Events → click your [exposure event](/docs/experiments/exposures#what-is-an-exposure) → Properties tab. If your property isn't listed, your instrumentation needs to set it before users are exposed, so that the exposure event includes it.
 
 ## Solved community questions
 

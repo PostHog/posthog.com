@@ -14,15 +14,19 @@ tags:
 crosspost:
   - Founders
   - Blog
+seo:
+  metaTitle: 'What is the AARRR framework? Pirate metrics explained'
+  metaDescription: >-
+    The AARRR framework, or pirate metrics, is a five-stage customer funnel: acquisition, activation, retention, revenue, and referral. Here's how to use it.
 ---
-
-> **Want to build an AARRR funnel in PostHog?** Use our [AARRR dashboard template](/templates/aarrr-dashboard) to set one up quickly and easily.
 
 ## What is the AARRR framework?
 
 The AARRR framework, also known as "pirate metrics" or the AARRR funnel, is a classic framework for understanding customer behavior. It was originally [devised](https://www.slideshare.net/dmc500hats/startup-metrics-for-pirates-nov-2010) by startup guru Dave McClure in 2007. 
 
 It's useful for marketers, product managers, and growth hackers at startups, and applicable to any kind of online business, such as a B2B SaaS product, e-commerce website, or direct-to-consumer product.
+
+> **Want to build an AARRR funnel in PostHog?** Use our [AARRR dashboard template](/templates/aarrr-dashboard) to set one up quickly and easily.
 
 In this guide, you'll learn:
 
@@ -77,7 +81,7 @@ So those are the fundamentals of the pirate metrics framework, but why should yo
 
 So you're sold on the AARRR framework, how do you get started?
 
-It all starts with how you track user behavior in your product. While you can use Google Analytics to track some pirate metrics, it's best to use a product analytics tool like PostHog, [Amplitude](/compare/posthog-vs-amplitude) or [Mixpanel](/blog/posthog-vs-mixpanel).
+It all starts with how you track user behavior in your product. While you can use Google Analytics to track some pirate metrics, it's best to use a product analytics tool like PostHog, [Amplitude](/compare/posthog-vs-amplitude) or [Mixpanel](/compare/posthog-vs-mixpanel).
 
 > ☠️ **Try our AARRR dashboard template:** PostHog users can use our [customizable AARRR pirate metrics template](/templates/aarrr-dashboard) to get started. Simply input your events and tweak as you require.
 

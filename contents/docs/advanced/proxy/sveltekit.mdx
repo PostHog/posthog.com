@@ -283,7 +283,7 @@ The code above handles this by checking both `x-forwarded-for` from the incoming
 
 This proxy works with these SvelteKit adapters:
 
-- **adapter-node:** Works out of the box
+- **adapter-node:** Rejects request bodies over 512 KB by default, and session recordings are often larger. Raise the limit with the `BODY_SIZE_LIMIT` environment variable, for example `BODY_SIZE_LIMIT=64M`.
 - **adapter-vercel:** Works with SSR enabled
 - **adapter-netlify:** Works with SSR enabled
 - **adapter-cloudflare:** Works with SSR enabled

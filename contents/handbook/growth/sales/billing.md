@@ -7,7 +7,7 @@ showTitle: true
 
 ## Managing billing
 
-> This section explains how PostHog's billing system works. Most billing operations described below are handled exclusively by the <SmallTeam slug="billing" /> and are not self serve. Sales should coordinate with the billing team for any billing modifications, pricing changes, or technical billing tasks rather than attempting to implement these directly.
+> This section explains how PostHog's billing system works. Most billing operations described below are handled exclusively by the <SmallTeam slug="billing" /> and are not self serve. Use Billing admin to [switch an existing platform package](#switch-an-existing-platform-package) at the standard price. Sales should coordinate with the <SmallTeam slug="billing">billing team</SmallTeam> for other billing modifications, pricing changes, or technical billing tasks.
 >
 > Upfront invoices and prepurchase credits for signed order forms (new contracts, renewals, and early renewals) are different. The <SmallTeam slug="revops" /> handles them. Ask in <PrivateLink url="https://posthog.slack.com/archives/C0BSAUQENEA">#team-revops</PrivateLink>.
 
@@ -76,6 +76,8 @@ In either of the above scenarios the account owner needs to take action to ensur
 
 You can find a list of failed and overdue payments <PrivateLink url='https://us.posthog.com/project/2/insights/qEt5N1xg'>in PostHog</PrivateLink>
 
+> The <SmallTeam slug="finance" /> owns collections and failed payment recovery. Finance decides how and when we chase an unpaid invoice. The steps below are the default process. If a customer asks for a different plan, ask finance before you agree to it. RevOps still owns refunds and credits.
+
 #### Automated reminders and alerts
 
 PostHog Workflows send these messages for you. Do not send the same reminder yourself.
@@ -95,7 +97,7 @@ You should reach out to any known contacts, as well as any finance email address
 
 > If the billing contact left the company, or the invoice goes to the wrong person, [update the billing details in billing admin](/handbook/growth/sales/contracts#updating-the-billing-email-and-address).
 
-> Make it clear in this outreach that if we don't receive payment in the next 7 calendar days, their user access will be suspended. If they come back to you with genuine reasons why they need more time, use your discretion with the next steps.
+> Make it clear in this outreach that if we don't receive payment in the next 7 calendar days, their user access will be suspended. If they ask for more time, ask finance. Finance decides if we change the next steps.
 
 > If a credit-based customer asks to pay a late invoice by credit card instead, say no. Tell them to pay by bank transfer, and send the invoice PDF again. The [payment method rules](/handbook/growth/sales/contract-rules#payment-method) do not change because the invoice is late.
 
@@ -119,9 +121,9 @@ Reach out to all contacts letting them know that due to the failed payment we wi
 
 #### Step 5 - Cancelling their subscription
 
-You can cancel their subscription in Stripe - navigate to their Stripe customer page, and then click the `...` next to their active subscription to find the Cancel option.
+Only the billing and finance teams can cancel a subscription in Stripe. Reply in the alert thread, tag `@billing-support`, and ask them to cancel the subscription. Include the link to the Stripe subscription.
 
-At this point they will be notified about this automatically via the billing service.
+When the subscription is canceled, the billing service tells the customer automatically.
 
 #### Repeated failed payments
 
@@ -140,6 +142,20 @@ Make it explicit in your outreach that if we can't agree a pre-commitment, the a
 > Restoring access before the contract is signed is a judgement call for the account owner, but set and communicate the drop-dead date at the same time.
 
 RevOps will follow the routine [upfront payment setup](#upfront-payment-setup) so the invoice is sent, credits are applied and the subscription is scheduled correctly.
+
+#### Settlements, write-offs, and recoveries
+
+A customer can offer to pay only part of an overdue or uncollectible balance, or ask for a discount before they pay. Do not agree to a settlement or a partial payment yourself. Ask finance. Finance decides:
+
+- If we accept a settlement or a partial payment on an overdue or uncollectible balance.
+- When we write off a balance as uncollectible.
+- How we book a payment that we get after a write-off.
+
+If finance accepts a settlement that needs a credit note or a refund, RevOps issues it.
+
+#### Payments outside Stripe
+
+Some customers pay through a platform that is not Stripe, for example [AWS Marketplace](/handbook/growth/sales/selling-via-aws) or Vercel. Finance reconciles these payments against our invoices. If a payment does not show up, ask finance.
 
 ### Disputes and chargebacks
 
@@ -210,7 +226,7 @@ If a customer withholds tax, we treat it as a short payment. The unpaid balance 
 
 ### Stripe Products & Prices
 
-> ⚠️ Product and price modifications are restricted and handled exclusively by the <SmallTeam slug="billing" />. These changes are only made in rare cases and require billing team approval and implementation. Do not attempt to modify products or prices directly - contact the billing team for any pricing-related requests.
+> ⚠️ Product and price modifications are restricted and handled exclusively by the <SmallTeam slug="billing" />. These changes are only made in rare cases and require <SmallTeam slug="billing">billing team</SmallTeam> approval and implementation. Do not attempt to modify products or prices directly - contact the <SmallTeam slug="billing">billing team</SmallTeam> for any pricing-related requests.
 
 Each of our billable Products has an entry in Stripe with each Product having multiple Prices.
 We use a billing config file to determine what is shown in the UI and how billing should behave.
@@ -276,12 +292,22 @@ When calculating usage limits, discounts are taken into consideration _before_ t
 1. Add custom metadata if needed.
 
 ### Plans
-> ⚠️ Plan modifications are handled exclusively by the <SmallTeam slug="billing" />. Do not attempt to modify plans directly, contact the billing team for any plan related requests.
+> ⚠️ The <SmallTeam slug="billing" /> handles plan modifications, with one exception for [standard-price switches between existing platform packages](#switch-an-existing-platform-package) in Billing admin.
 
-You can find a list of available plans in the billing repo. These are found inside `costants/plans`, divided by folder.
+You can find a list of available plans in the billing repo. These are found inside `billing/constants/plans`, divided by folder.
 Each plan can have a list of features, and a price.
 Features are used to infer which features are available in the product, for a customer on that plan.
-You can manually change the plan for a customer by updating the `plans_map` in the billing admin panel.
+Editing a customer's `plans_map` changes feature access in PostHog only.
+
+### Switch an existing platform package
+
+Members of the `Sales/CS/Support` group in Billing admin can switch a customer with one existing platform package and a direct Stripe subscription to Boost, Scale, or Enterprise at the standard price.
+
+1. Open the customer in <PrivateLink url="https://billing.posthog.com/admin/billing/customer/">Billing admin</PrivateLink>. Cancel any active platform trial in **Trials** first.
+2. Click **Change platform package** next to **History**. Select the agreed package, then click **Change package**.
+3. Confirm the switch in **History**.
+
+Stripe invoices the prorated difference immediately for an upgrade. A downgrade adds a credit to the next invoice.
 
 ### Paid features for employee side projects
 
@@ -297,7 +323,7 @@ The flag only changes what a trial lends where the customer set no limit. If the
 
 ### Updating subscriptions
 
-Stripe subscriptions can be modified relatively freely for example if moving to a custom pricing plan. 
+The <SmallTeam slug="billing">Billing team</SmallTeam> uses these Stripe steps for manual changes such as custom pricing. For standard-price package switches, use the [Billing admin steps](#switch-an-existing-platform-package).
 
 ![Stripe subscription update](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/handbook/growth/sales/stripe-update-subscription.png)
 

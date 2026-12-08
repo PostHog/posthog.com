@@ -14,6 +14,7 @@ import { SingleCodeBlock } from 'components/CodeBlock'
 import { Heading } from 'components/Heading'
 import { InlineCode } from 'components/InlineCode'
 import { OverflowXSection } from 'components/OverflowXSection'
+import { safeReferenceAnchorId, unwrapSanitizedAnchorId } from 'components/SdkReferences/utils'
 
 // An SDK reference that the SDK repo generates and Strapi stores as Markdown. It renders as plain
 // Markdown, never as MDX, so a page can't run code. Its raw HTML, such as <details>, is sanitized.
@@ -26,19 +27,30 @@ const schema = { ...defaultSchema, attributes: { ...defaultSchema.attributes, co
 const text = (node): string =>
     !node ? '' : node.type === 'text' ? node.value : (node.children || []).map(text).join('')
 
-// A browser makes each element ID a global when no script has defined it, so a heading with the ID
-// `posthog` replaces `window.posthog` when posthog-js doesn't load, and the site's calls to it crash.
-const RESERVED_IDS = ['posthog']
-
-const safeId = (id: string) => (RESERVED_IDS.includes(id) ? `${id}-heading` : id)
-
 /** Gives each heading the ID that gatsby-remark-autolink-headers gives an MDX page, which the table of contents links to. */
 const headingIds = () => (tree) => {
     const slugger = new GithubSlugger()
     visit(tree, 'element', (node) => {
-        if (HEADINGS.includes(node.tagName)) node.properties.id = safeId(slugger.slug(text(node)))
+        if (HEADINGS.includes(node.tagName)) {
+            node.properties.id = safeReferenceAnchorId(slugger.slug(text(node)))
+            visit(node, 'element', (child) => {
+                if (child.tagName === 'code') {
+                    const existing = Array.isArray(child.properties?.className)
+                        ? child.properties.className
+                        : typeof child.properties?.className === 'string'
+                        ? child.properties.className.split(' ')
+                        : []
+                    child.properties = { ...child.properties, className: [...existing, 'heading-code'] }
+                }
+            })
+        } else {
+            const unwrapped = unwrapSanitizedAnchorId(node.properties?.id)
+            if (unwrapped) node.properties.id = unwrapped
+        }
         const href = node.tagName === 'a' && node.properties?.href
-        if (typeof href === 'string' && href.startsWith('#')) node.properties.href = `#${safeId(href.slice(1))}`
+        if (typeof href === 'string' && href.startsWith('#')) {
+            node.properties.href = `#${safeReferenceAnchorId(href.slice(1))}`
+        }
     })
 }
 
@@ -56,8 +68,34 @@ const components: Partial<Components> = {
             </SingleCodeBlock>
         )
     },
-    code: ({ node, inline, ...props }) => <InlineCode {...props} />,
-    a: ({ node, ...props }) => <Link {...props} />,
+    code: ({ node, inline, className, ...props }) => {
+        const classList = Array.isArray(className)
+            ? className
+            : typeof className === 'string'
+            ? className.split(' ')
+            : []
+        if (classList.includes('heading-code')) {
+            return <code className="font-mono font-semibold text-primary bg-transparent border-0 p-0" {...props} />
+        }
+        return <InlineCode className={className} {...props} />
+    },
+    a: ({ node, ...props }) =>
+        props.href ? (
+            <Link
+                {...props}
+                externalNoIcon={typeof props.href === 'string' && /\.md(?:$|[?#])/.test(props.href) ? true : undefined}
+            />
+        ) : (
+            <a
+                {...props}
+                aria-hidden={props.id && !props.children ? 'true' : undefined}
+                className={
+                    props.id && !props.children
+                        ? `scroll-mt-[108px]${props.className ? ` ${props.className}` : ''}`
+                        : props.className
+                }
+            />
+        ),
     blockquote: ({ node, ...props }) => <Blockquote {...props} />,
     table: ({ node, ...props }) => (
         <OverflowXSection>
@@ -91,7 +129,10 @@ export default function SdkMarkdownReference({ data: { sdkMarkdownReference } })
             <ReaderView
                 body={{ type: 'mdx', content: body }}
                 title={title}
-                tableOfContents={tableOfContents?.map((entry) => ({ ...entry, url: safeId(entry.url) }))}
+                tableOfContents={tableOfContents?.map((entry) => ({
+                    ...entry,
+                    url: safeReferenceAnchorId(entry.url),
+                }))}
                 renderMdx={renderMarkdown}
                 contentMaxWidthClass={contentMaxWidthClass}
                 showSurvey

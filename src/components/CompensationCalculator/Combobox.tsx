@@ -17,6 +17,7 @@ type ComboboxProps = {
 export const Combobox = (props: ComboboxProps) => {
     const [query, setQuery] = React.useState<string>('')
     const [focused, setFocused] = React.useState<boolean>(false)
+    const inputRef = React.useRef<HTMLInputElement>(null)
 
     const filteredOptions =
         query === ''
@@ -35,6 +36,9 @@ export const Combobox = (props: ComboboxProps) => {
             onChange={(value) => {
                 props.onChange(value)
                 setQuery('')
+                if (inputRef.current) {
+                    inputRef.current.value = (props.display ? props.display(value) : value) ?? ''
+                }
             }}
             nullable
         >
@@ -50,6 +54,7 @@ export const Combobox = (props: ComboboxProps) => {
                         className="flex items-center relative w-full focus:outline-none shadow-sm mt-1.5"
                     >
                         <HeadlessCombobox.Input
+                            ref={inputRef}
                             autoComplete="off"
                             onBlur={() => setFocused(false)}
                             onFocus={(event: React.FocusEvent<HTMLInputElement>) => {
@@ -85,7 +90,9 @@ export const Combobox = (props: ComboboxProps) => {
                         leaveTo="opacity-0"
                     >
                         <HeadlessCombobox.Options
-                            onMouseDown={(e) => e.preventDefault()}
+                            onMouseDown={(e: React.MouseEvent<HTMLUListElement>) => {
+                                if (e.target === e.currentTarget) e.preventDefault()
+                            }}                            
                             className="absolute top-full mt-1 w-full bg-white dark:bg-accent-dark dark:text-primary-dark rounded p-0 z-[50] text-sm max-h-[12rem] overflow-y-scroll py-1 focus:outline-none space-y-1 shadow-xl border border-black/10"
                         >
                             {filteredOptions.length === 0 && query !== '' ? (

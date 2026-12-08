@@ -9,7 +9,7 @@ Use steering instructions to tell Self-driving agents what matters to your proje
 
 ## Add instructions for an agent role
 
-1. Open [**Self-driving > Settings**](https://app.posthog.com/inbox/settings) in the project you want to configure.
+1. Open [**Settings > Self-driving**](https://app.posthog.com/settings/environment-self-driving#self-driving-steering) in the project you want to configure.
 2. Find **Steering**, below **Autonomy**.
 3. Choose **Research**, **Implementation**, or **Scouts**.
 4. Write your instructions in plain text or Markdown, then select **Save**.
@@ -70,12 +70,14 @@ To remove a role's instructions, clear its field and select **Save**. Agents in 
 
 ## Manage instructions through MCP
 
-An assistant connected to the [PostHog MCP server](/docs/model-context-protocol) can read and update steering instructions and shared project instructions for your current project.
+An assistant connected to the [PostHog MCP server](/docs/model-context-protocol) can read and update steering instructions and shared project instructions for your current project. It can also read and update other Self-driving project settings.
 
-| Tool                                 | What it does                                                                                                                  |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| `inbox-steering-instructions-get`    | Reads the **Research**, **Implementation**, and **Scouts** instructions. A role without instructions returns an empty string. |
-| `inbox-steering-instructions-update` | Saves instructions for one or more roles.                                                                                     |
+| Tool                                 | What it does                                                                                                                                    |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `inbox-steering-instructions-get`    | Reads the **Research**, **Implementation**, and **Scouts** instructions. A role without instructions returns an empty string.                   |
+| `inbox-steering-instructions-update` | Saves instructions for one or more roles.                                                                                                       |
+| `inbox-project-settings-get`         | Reads every Self-driving setting for the project, including steering instructions, automatic pull request settings, and the daily report limit. |
+| `inbox-project-settings-update`      | Changes project settings, including steering instructions. Only the fields you send change.                                                     |
 
 When you use `inbox-steering-instructions-update`:
 
@@ -84,3 +86,5 @@ When you use `inbox-steering-instructions-update`:
 - Roles that you don't send keep their current instructions.
 - Send an empty string to clear a role.
 - Each role accepts up to 20,000 characters.
+
+`inbox-project-settings-update` follows the same rules for steering instructions: send the full replacement text, and task agents can't change them. It can't change default custom sandbox images, which you change in the app. These settings are project defaults. To read or change one person's overrides, use `inbox-my-settings-get` and `inbox-my-settings-update`.

@@ -1,0 +1,73 @@
+import Tab from "components/Tab"
+
+<Tab.Group tabs={['Your machine', 'GitHub Actions, GitLab.com, and Depot CI', 'Other CI']}>
+
+<Tab.List>
+
+<Tab>Your machine</Tab>
+<Tab>GitHub Actions, GitLab.com, and Depot CI</Tab>
+<Tab>Other CI</Tab>
+
+</Tab.List>
+<Tab.Panels>
+
+<Tab.Panel>
+
+Log in to PostHog. This opens your browser, where you approve the login:
+
+```bash
+hog auth login
+```
+
+</Tab.Panel>
+<Tab.Panel>
+
+These CI providers can upload with the job's [OIDC token](/docs/api/oidc), so you don't store a personal API key in CI.
+
+1. Logged in with `hog auth login`, run this once in the repository:
+
+```bash
+hog ci setup --scope error_tracking:write
+```
+
+2. An organization admin approves the request in PostHog.
+3. Add the `host` and `projectId` that hog prints to `posthog.json`, and add the snippet it prints to the job.
+
+In GitHub Actions, the job needs the `id-token: write` permission:
+
+```yaml
+jobs:
+  build:
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PostHog/setup-hog@v1
+      # Your build steps
+```
+
+Remove any personal API key from the job. A key wins over the OIDC token.
+
+</Tab.Panel>
+<Tab.Panel>
+
+Set these environment variables in the job:
+
+<div className="h-fit overflow-x-hidden">
+
+| Environment variable | Description | Source |
+| --- | --- | --- |
+| `HOG_HOST` | The PostHog host to connect to, such as `https://eu.posthog.com` [default: https://us.posthog.com] | [Project settings](https://app.posthog.com/settings/project#variables) |
+| `HOG_PROJECT_ID` | PostHog project ID | [Project settings](https://app.posthog.com/settings/project#variables) |
+| `HOG_PERSONAL_API_KEY` | **Personal API key** with the `error_tracking:write` scope | [API key settings](https://app.posthog.com/settings/user-api-keys#variables) |
+
+</div>
+
+</Tab.Panel>
+
+</Tab.Panels>
+
+</Tab.Group>
+
+hog reads the `HOG_*` names. If your builds set older names, the [migration guide](/docs/cli/migrating#environment-variables) lists each rename.

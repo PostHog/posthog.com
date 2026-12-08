@@ -25,7 +25,7 @@ How it works:
 
 <CalloutBox icon="IconInfo" title="Note: First step is the exposure event" type="info">
 
-In experiment funnels, the first step is always the exposure event (by default the `$feature_flag_called` event, but can be customized in the exposure settings). This differs from product analytics funnels where you explicitly define all steps.
+In experiment funnels, the first step is always the exposure event. This is the [default exposure event](/docs/experiments/exposures#what-is-an-exposure) unless you customize it in the exposure settings. This differs from Product Analytics funnels where you explicitly define all steps.
 
 When defining your funnel metric, you only specify the events that should occur **after** the exposure. For example, if you want to measure a two-step funnel from exposure to purchase, you only need to add the purchase event - the exposure event is automatically included as the first step.
 
@@ -218,7 +218,7 @@ To create one, go to the [shared metrics tab](https://app.posthog.com/experiment
 
 Once created, choose **Shared** as a metric source when adding a primary or secondary metric to an experiment and then select the shared metric(s) you want to use.
 
-Both the shared metrics list and the selection modal include a search bar that filters metrics by name, description, or tags. You can also add and edit tags inline directly from either view, making it easy to organize and find metrics at scale. If you add tags to your shared metrics, you can quickly select all of the metrics associated with a specific tag.
+Both the shared metrics list and the selection modal include a search bar that filters metrics by name, description, or tags. The shared metrics list also has filter controls for **Created by**, **Tags**, and **Type** (mean, funnel, ratio, retention, percentile, or trend), so you can narrow the list without typing. You can also add and edit tags inline directly from either view, making it easy to organize and find metrics at scale.
 
 <ProductScreenshot
   imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2025_01_14_at_11_07_27_2x_9d55300e49.png"

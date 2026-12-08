@@ -88,7 +88,7 @@ PostHog acts as your product's context layer: an error shows up with the replay,
   <summary>Main differences between PostHog and Sentry</summary>
 
 * PostHog offers 100k free errors and 5,000 web and 2,500 mobile recordings free per month vs Sentry's 5k errors and 50 recordings on the free tier.
-* PostHog ties every error to user sessions, product analytics, session recordings, feature flags, [logs](/logs), and [distributed traces](/tracing). Sentry focuses on stack traces and performance monitoring.
+* PostHog can tie errors to user sessions, product analytics, session recordings, feature flags, [logs](/logs), and [distributed traces](/tracing). Sentry focuses on stack traces and performance monitoring.
 * PostHog includes SQL querying and warehouse syncs to analyze product data directly; Sentry doesn't offer a built-in SQL workspace or first-party warehouse connectors, and its data forwarding covers error events only and needs a Business or Enterprise plan.
 * Sentry supports 100+ platforms, including Unreal Engine, Godot, and game consoles; PostHog's official SDKs include Rust, Elixir, .NET, Unity, Godot, and Roblox, and an [Unreal Engine SDK](https://github.com/PostHog/posthog-unreal) is in development, but PostHog doesn't cover game consoles.
 * PostHog's AI features are included: 500 [PostHog AI](/ai) credits a month, a free [MCP server](/mcp), and a [Slack app](/slack). Sentry's Seer agent is a paid add-on at $40 per active contributor per month and isn't available on the free plan.
@@ -539,15 +539,15 @@ It provides crash reporting, performance monitoring, and user experience insight
 
 | | LogRocket | Sentry |
 |---|---|---|
-| **Free plan** | None (14-day trial) | 5k errors, 50 replays, 5M spans, 5 GB logs |
-| **Users on the free plan** | Trial only | 1 |
-| **Paid plans** | Core, Pro, and Enterprise, priced by session volume; from $176/month billed annually | Team $29/month, Business $89/month, plus usage |
+| **Free plan** | 1,000 sessions/month | 5k errors, 50 replays, 5M spans, 5 GB logs |
+| **Users on the free plan** | Not stated | 1 |
+| **Paid plans** | Core, Pro, and Enterprise, priced by session volume; Core from $83/month for 10k sessions, billed annually (month-to-month prices not published) | Team $29/month, Business $89/month, plus usage |
 | **AI features** | Galileo AI on Pro and above | Seer at $40 per active contributor per month, not on the free plan |
 | **Self-hosting** | Enterprise plans only | Free (FSL, source-available) |
 
 > #### Bottom line
 >
-> LogRocket, like PostHog, is focused more on engineering, product, and support teams. It's a good alternative to Sentry for these types of teams, though without a free plan it's a harder sell for small ones.
+> LogRocket, like PostHog, is focused more on engineering, product, and support teams. It's a good alternative to Sentry for these types of teams, though its free plan caps at 1,000 sessions per month, and Galileo AI needs a Pro plan.
 
 ## 7. AppSignal
 
@@ -719,7 +719,7 @@ It covers the basics well and skips the rest: there's no session replay, profili
 
 ## Which Sentry alternative should you choose?
 
-* Want every error to arrive with the replay, flags, logs, and user behind it, in a platform your agents can work from via the MCP, on a free tier you won't outgrow? Go with **PostHog**.
+* Want errors to arrive with the replay, flags, logs, and user behind them, in a platform your agents can work from via the MCP, on a free tier you won't outgrow? Go with **PostHog**.
 * Need simple, reliable error tracking without complexity? Try **Rollbar**.
 * Looking for AI-powered error resolution and strong .NET/Flutter support? Consider **Raygun**.
 * Enterprise-scale observability across your entire stack? **Datadog** ties everything together.

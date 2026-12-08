@@ -14,7 +14,7 @@ When a bug or feature request comes in, we tag it with the relevant label (see l
 
 Feature ownership does **not** mean that the owner is the **only** person/team who can contribute to the feature. If another team requires something from an existing feature that isn't supported, that non-owning team builds it. How you start depends on the size of the change (see [PR or context?](#pr-or-context)). The owner team is responsible for reviewing PRs to make sure the code patterns and UX makes sense for the feature overall. After the change is merged, the owner team then owns it (assuming no major bugs from the initial implementation).
 
-For example, web analytics wanted a heatmap insight type to see what times of day people were active. <TeamMember name="Javier Bahamondes" photo /> from web analytics opened up the necessary PRs to build this feature. It was reviewed by the product analytics team, then the owner of all insight types, who then took responsibility for it after it was merged.
+For example, web analytics wanted a heatmap insight type to see what times of day people were active. <TeamMember name="Javier Bahamondes" photo /> from web analytics opened up the necessary PRs to build this feature. It was reviewed by the <SmallTeam slug="analytics">product analytics team</SmallTeam>, then the owner of all insight types, who then took responsibility for it after it was merged.
 
 This process does four things:
 
@@ -35,7 +35,7 @@ This process does four things:
 
 The bigger the change, the more it shapes the owning team's direction, and they maintain it after it merges, so they get a say before the code exists.
 
-Not sure which row fits your change? If all else fails, ask the owning team. Not sure who owns it? See [Fuzzy ownership](/handbook/company/fuzzy-ownership).
+Not sure which row fits your change? If all else fails, ask the owning team. Not sure who owns it? See [Ownership](/handbook/company/ownership).
 
 ### If you open the PR, you own it
 
@@ -45,7 +45,7 @@ The owning team maintains your code after it merges, so they review it as their 
 
 -   Say what you prefer. If a PR doesn't meet your bar, or you'd rather get an issue than a PR, tell the author.
 -   Close an outside PR that conflicts with your team's direction, and say why. The author then gives you context instead.
--   Write your preferences down where agents read them. Many outside PRs start with an agent, so put your conventions, your bar, and when you'd rather get an issue in an `AGENTS.md` file next to the code you own. For an example, see the [Issue or PR?](https://github.com/PostHog/posthog.com/blob/master/AGENTS.md#issue-or-pr) section of the posthog.com `AGENTS.md`.
+-   Write your preferences down where agents read them. Many outside PRs start with an agent, so put your conventions, your bar, and when you'd rather get an issue in an `AGENTS.md` file next to the code you own. For an example, see the [Changes that need website team approval](https://github.com/PostHog/posthog.com/blob/master/AGENTS.md#changes-that-need-website-team-approval) section of the posthog.com `AGENTS.md`.
 
 Expect that the owning team may close your PR and build the change their own way. That's a normal outcome, not a judgment of your work.
 

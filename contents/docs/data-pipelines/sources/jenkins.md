@@ -39,7 +39,7 @@ You'll be asked for:
 
 <SyncModes />
 
-All Jenkins tables are full refresh. Each sync replaces the contents of the table.
+The `builds`, `build_changes`, `test_reports`, `build_stages`, and `build_artifacts` tables support incremental sync on `created_at`. The `jobs`, `nodes`, `queue_items`, and `views` tables are full refresh only. Each full refresh sync replaces the contents of the table.
 
 ## Configuration
 

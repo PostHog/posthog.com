@@ -4,22 +4,34 @@ import { ConfigBuilder, ConfigState } from 'components/Docs/ConfigBuilder'
 const generateCode = (config: ConfigState): string => {
     const { selectedValue, checkboxes, inputs } = config
     const apiKey = inputs.apiKey as string
-    const apiHost = selectedValue === 'eu-cloud' ? 'https://eu.i.posthog.com' : 'https://us.i.posthog.com'
+    const isEu = selectedValue === 'eu-cloud'
+    const cloudApiHost = isEu ? 'https://eu.i.posthog.com' : 'https://us.i.posthog.com'
+    const cloudUiHost = isEu ? 'https://eu.posthog.com' : 'https://us.posthog.com'
+    const proxyHost = String(inputs.proxyHost || '/ingest').trim() || '/ingest'
 
     const configLines: string[] = []
-    configLines.push(`    api_host: '${apiHost}',`)
+    if (checkboxes.useReverseProxy) {
+        configLines.push(`    api_host: '${proxyHost}',`)
+        configLines.push(`    ui_host: '${cloudUiHost}',`)
+    } else {
+        configLines.push(`    api_host: '${cloudApiHost}',`)
+    }
 
     if (checkboxes.useDefaults) configLines.push(`    defaults: '<ph_posthog_js_defaults>',`)
     if (!checkboxes.enableAutocapture) configLines.push(`    autocapture: false,`)
-    if (checkboxes.spaMode) configLines.push(`    capture_pageview: 'history_change',`)
     if (!checkboxes.enableSessionRecording) configLines.push(`    disable_session_recording: true,`)
+    if (checkboxes.captureExceptions) configLines.push(`    capture_exceptions: true,`)
     if (checkboxes.recordConsoleLogs) configLines.push(`    enable_recording_console_log: true,`)
     if (checkboxes.enableHeatmaps) configLines.push(`    capture_heatmaps: true,`)
     if (!checkboxes.enableSurveys) configLines.push(`    disable_surveys: true,`)
     if (checkboxes.disableFeatureFlags) configLines.push(`    advanced_disable_feature_flags: true,`)
+    if (checkboxes.cookielessMode) configLines.push(`    cookieless_mode: 'on_reject',`)
     if (checkboxes.maskAllText) configLines.push(`    mask_all_text: true,`)
     if (checkboxes.maskAllAttributes) configLines.push(`    mask_all_element_attributes: true,`)
-    if (checkboxes.optOutByDefault) configLines.push(`    opt_out_capturing_by_default: true,`)
+    if (checkboxes.optOutByDefault && !checkboxes.cookielessMode) {
+        configLines.push(`    opt_out_capturing_by_default: true,`)
+        configLines.push(`    opt_out_persistence_by_default: true,`)
+    }
 
     const persistence = inputs.persistence as string
     if (persistence && persistence !== 'localStorage+cookie') {
@@ -49,10 +61,18 @@ export const JSConfigBuilder: React.FC = () => {
             }}
             checkboxes={[
                 {
+                    id: 'useReverseProxy',
+                    label: 'Use a reverse proxy (recommended)',
+                    description:
+                        "Enable after you set up a proxy or PostHog managed proxy, so ad blockers don't drop events",
+                    defaultValue: false,
+                },
+                {
                     id: 'useDefaults',
                     label: 'Use recommended defaults',
-                    description: 'Sets defaults to the latest recommended behaviors',
-                    defaultValue: false,
+                    description:
+                        'Sets defaults to the latest snapshot, including SPA pageviews, rageclicks, and cross-subdomain cookies',
+                    defaultValue: true,
                 },
                 {
                     id: 'enableAutocapture',
@@ -61,15 +81,15 @@ export const JSConfigBuilder: React.FC = () => {
                     defaultValue: true,
                 },
                 {
-                    id: 'spaMode',
-                    label: 'Single-page app (SPA)',
-                    description: 'Detect page changes via history API instead of page loads',
-                    defaultValue: false,
-                },
-                {
                     id: 'enableSessionRecording',
                     label: 'Enable session recording',
                     description: 'Record user sessions for replay',
+                    defaultValue: true,
+                },
+                {
+                    id: 'captureExceptions',
+                    label: 'Enable error tracking',
+                    description: 'Automatically capture unhandled browser exceptions',
                     defaultValue: true,
                 },
                 {
@@ -101,9 +121,18 @@ export const JSConfigBuilder: React.FC = () => {
                     group: 'advanced',
                 },
                 {
+                    id: 'cookielessMode',
+                    label: 'Cookieless mode on reject',
+                    description:
+                        'Wait for consent, then send cookieless events on reject. Call posthog.opt_in_capturing() on accept and posthog.opt_out_capturing() on reject.',
+                    defaultValue: false,
+                    excludes: ['optOutByDefault'],
+                    group: 'advanced',
+                },
+                {
                     id: 'maskAllText',
                     label: 'Mask all text (privacy)',
-                    description: 'Replace all text content with asterisks in autocapture and recordings',
+                    description: 'Replace all text with asterisks in autocapture events',
                     defaultValue: false,
                     group: 'advanced',
                 },
@@ -117,8 +146,10 @@ export const JSConfigBuilder: React.FC = () => {
                 {
                     id: 'optOutByDefault',
                     label: 'Opt users out by default (GDPR)',
-                    description: 'Require explicit opt-in before tracking',
+                    description:
+                        'Capture and store nothing until consent. Call posthog.opt_in_capturing() on accept and posthog.opt_out_capturing() on revoke.',
                     defaultValue: false,
+                    excludes: ['cookielessMode'],
                     group: 'advanced',
                 },
                 {
@@ -149,6 +180,15 @@ export const JSConfigBuilder: React.FC = () => {
                     label: 'Project token',
                     type: 'text',
                     defaultValue: '<ph_project_token>',
+                },
+                {
+                    id: 'proxyHost',
+                    label: 'Reverse proxy host',
+                    description: 'Your proxy path (like /ingest) or managed proxy domain',
+                    type: 'text',
+                    placeholder: '/ingest or https://e.example.com',
+                    defaultValue: '/ingest',
+                    showWhenCheckbox: 'useReverseProxy',
                 },
                 {
                     id: 'persistence',

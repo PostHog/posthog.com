@@ -21,9 +21,10 @@ For customer and sales calls, we've standardized on three tools. Use these by de
 
 The three tools layer on top of each other: Zoom hosts the call, Gong records it to our shared library, and Granola gives you your own transcript and notes. Set them up in this order:
 
-1. **Zoom** – Run every customer and sales call on Zoom. You'll also need a Zoom Pro account for Gong recording to work – request one via `/zluri` if you don't have it. If you happen to use [Calendly](https://calendly.com/) for scheduling, you can set Zoom as its default location so booked calls land on Zoom automatically, but that's optional.
-2. **Gong** – Request access via `/zluri`, then connect it to your calls:
-   - Download the [Gong Meeting Manager](https://workspace.google.com/marketplace/app/gong_meeting_manager/779001639133) extension, which triggers a user consent page when you join calls.
+1. **Zoom** – Run every customer and sales call on Zoom. You'll also need a Zoom Pro account for Gong recording to work – request one via the `1Password SaaS Manager` Slack app if you don't have it. If you happen to use [Calendly](https://calendly.com/) for scheduling, you can set Zoom as its default location so booked calls land on Zoom automatically, but that's optional.
+2. **Gong** – Request access via the `1Password SaaS Manager` Slack app, then connect it to your calls:
+   - Install the [Gong Meeting Manager](https://workspace.google.com/marketplace/app/gong_meeting_manager/779001639133) add-on, which triggers a user consent page when you join calls. Install it from the add-ons panel in Google Calendar (the side panel on the right), not from the Marketplace link – the Marketplace can show it as blocked by an admin even when you have access.
+   - If Google Calendar also says the add-on is blocked, ask the ops team to add you to the GTM App access group in Google Workspace and check your Gong permissions.
    - Connect your Calendly link (if you use one) with the Gong consent page <PrivateLink url="https://posthog.slack.com/archives/C01MGUHFH6G/p1770157267662229?thread_ts=1770157176.458439&amp;cid=C01MGUHFH6G">using this guide on Slack</PrivateLink>.
    - Once connected, Gong automatically joins and records your Zoom calls into the shared library.
 3. **Granola** – Install the [Granola](https://www.granola.ai/) app and connect it to your calendar. It runs on your laptop and transcribes whatever call you're in (including your Zoom calls), so you get notes and a transcript without adding another bot to the meeting.
@@ -56,13 +57,22 @@ The fastest way to dig into an account is an AI agent wired into our tools. Not 
   - <PrivateLink url="https://us.posthog.com/project/2">PostHog App + Website</PrivateLink> reference within PostHog US instance
 - <PrivateLink url="https://quote.posthog.net/">QuoteHog</PrivateLink>
 - <PrivateLink url="https://posthog.lightning.force.com/">Salesforce</PrivateLink>
-- <PrivateLink url="https://posthog.vitally-eu.io/">Vitally</PrivateLink> - once you've logged in once with Google ask your Team Lead to upgrade your role to Team Member
+- <PrivateLink url="https://us.posthog.com/project/2/customer_analytics">PostHog Customer Analytics</PrivateLink> - make sure to <a href="#connect-your-google-account-to-customer-analytics">connect your Google account</a>
 - <PrivateLink url="https://us.posthog.com/project/2/support/tickets">PostHog Support</PrivateLink>
 - [Zoom](https://zoom.com/)
 - *Note: Add yourself to group emails sent to sales@posthog.com or cs@posthog.com by joining the corresponding Google Group ([sales@](https://groups.google.com/a/posthog.com/g/sales/about) or [cs@](https://groups.google.com/a/posthog.com/g/cs/about)). It's important you don't mark these emails as spam as Google will unsubscribe you from these group emails.*
 
+### Connect your Google account to Customer analytics
+
+Connect your Google account in <PrivateLink url="https://us.posthog.com/project/2/customer_analytics/configuration?tab=customer-analytics-calendar-sync#selectedSetting=customer-analytics-calendar-sync">Customer analytics settings</PrivateLink>. This syncs your Gmail and Google Calendar to the accounts in your book:
+
+- **Email** – Your email threads with a customer show on the **Emails** tab of their account. Customer analytics drops internal-only messages.
+- **Meetings** – Your customer meetings show on the **Meetings** tab of the account. Customer analytics skips private and internal-only meetings.
+
+The [automated relationship score](/handbook/customer-success/health-tracking#automated-relationship-score) uses this data for its email and meetings signals.
+
 ### Tools requiring approval
-You can self-serve access requests to the following tools using Zluri through Slack (type `/zluri` in any channel to start the request)
+You can self-serve access requests to the following tools using the `1Password SaaS Manager` Slack app
 - <PrivateLink url="https://us-26000.app.gong.io/home?workspace-id=8823646477612786274">Gong</PrivateLink> - our canonical meeting recorder. You'll need a Zoom Pro account too. See [connecting them together](#connecting-them-together) for setup.
 - <PrivateLink url="https://billing.posthog.com">PostHog Billing</PrivateLink>
 - [Stripe](https://dashboard.stripe.com/)
@@ -70,7 +80,7 @@ You can self-serve access requests to the following tools using Zluri through Sl
 - [Pitch](https://app.pitch.com/)
 
 ### Tools that you may find useful and not required
-Unless otherwise indicated, you can self-serve access requests to the following tools using Zluri through Slack (type `/zluri` in any channel to start the request)
+Unless otherwise indicated, you can self-serve access requests to the following tools using the `1Password SaaS Manager` Slack app
 - [BuildBetter](https://app.buildbetter.app) for storing historical demos and meetings – some teams still use it
 - [Calendly.com](https://calendly.com/) for shared meeting booking links
 - [Clay](https://www.clay.com/) for account and contact enrichment
@@ -89,9 +99,9 @@ Unless otherwise indicated, you can self-serve access requests to the following 
 ### Useful Slack channels
 
 - <PrivateLink url='https://posthog.slack.com/archives/C08M011SBCM'>#team-customer-success</PrivateLink> - the Customer Success team.
-- <PrivateLink url='https://posthog.slack.com/archives/C09677WV1GW'>#team-new-business-sales</PrivateLink> - the New Business sales team.
+- <PrivateLink url='https://posthog.slack.com/archives/C09677WV1GW'>#team-new-business-sales</PrivateLink> - the <SmallTeam slug="sales-cs">New Business sales team</SmallTeam>.
 - <PrivateLink url='https://posthog.slack.com/archives/C093XHYMGBE'>#team-product-led-sales</PrivateLink> - the Product-led sales team.
-- <PrivateLink url='https://posthog.slack.com/archives/C098D86DZDZ'>#team-onboarding</PrivateLink> - the Onboarding team.
+- <PrivateLink url='https://posthog.slack.com/archives/C098D86DZDZ'>#team-onboarding</PrivateLink> - the <SmallTeam slug="scaled-customer-success">Onboarding team</SmallTeam>.
 - <PrivateLink url='https://posthog.slack.com/archives/C090RCG671C'>#group-cs-sales-support</PrivateLink> - cross-team discussion for everyone who owns customers.
 - <PrivateLink url='https://posthog.slack.com/archives/C01MGUHFH6G'>#sales</PrivateLink> - for general sales topics.
 - <PrivateLink url='https://posthog.slack.com/archives/C03V7SP3Z3K'>#incidents</PrivateLink> - for notifications of incidents which may impact customers.  Make sure you set this to alert you for every message so that you know when something is up.
@@ -113,16 +123,11 @@ Why should engineers have all the fun? We routinely build our own internal tooli
 - <PrivateLink url='https://hogflix.dev/'>HogFlix</PrivateLink> - demo app.
 - <PrivateLink url='https://github.com/PostHog/hedgeground'>Hedgeground</PrivateLink> - LLM-focused demo app.
 - <PrivateLink url='https://reinvented-won.vercel.app/'>Wheel of Names</PrivateLink> - randomly pick a person.
-- <PrivateLink url='https://posthog-academy.vercel.app/'>Academy</PrivateLink> - training platform.
 - <PrivateLink url='https://quote.posthog.com'>QuoteHog</PrivateLink> - create quotes for customers. Automatically create quotes 90 days out from renewal by connecting QuoteHog to Salesforce, then switching on <strong>QuoteHog Bot Integration</strong> in the <strong>Salesforce Integration</strong> card on your profile page
-- <PrivateLink url='https://github.com/PostHog/hogspy'>HogSpy</PrivateLink> - Chrome extension for extra debugging info about PostHog usage.
+- <PrivateLink url='https://github.com/PostHog/hogspy'>PostHog staff Chrome extension</PrivateLink> - Chrome extension for extra debugging info about PostHog usage.
 - <PrivateLink url='https://github.com/PostHog/learn'>Learn</PrivateLink> - prompts for PostHog Code on how to use PostHog effectively.
-- <PrivateLink url='https://github.com/PostHog/yahe'>Yet Another Hog Spy</PrivateLink> - Chrome extension to identify SDKs used on a website.
-- <PrivateLink url='https://gotwatchtower.com/'>WatchTower</PrivateLink> - alerts for your accounts.
-- <PrivateLink url='https://github.com/PostHog/blake-bot'>Blake Bot</PrivateLink> - Slack bot to retrieve customer data.
-- <PrivateLink url='https://github.com/PostHog/vitally-mcp-server'>Vitally MCP Server</PrivateLink> - expose Vitally data over MCP (public version also available).
+- <PrivateLink url='https://github.com/PostHog/yahe'>Yet Another Hog Extension</PrivateLink> - Chrome extension to identify SDKs used on a website.
 - <PrivateLink url='https://github.com/PostHog/skills'>Claude Skills</PrivateLink> - miscellaneous skills for retrieving data.
-- <PrivateLink url='https://stakeholdermap.vercel.app'>Stakeholder Mapping</PrivateLink> - visualise accounts from Vitally data.
 - <PrivateLink url='https://github.com/PostHog/forage'>Forage</PrivateLink> - outbound sales tooling.
-- <PrivateLink url='https://sdkscanner.posthog.dev/'>SDK Scanner</PrivateLink> - spy on tools used by customers.
+- <PrivateLink url='https://sdk-scanner.posthog.dev/'>SDK Scanner</PrivateLink> - detect other SDKs installed by customers.
 - <PrivateLink url='https://github.com/PostHog/md-crm'>MD CRM</PrivateLink> - markdown CRM.

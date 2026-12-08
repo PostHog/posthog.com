@@ -17,7 +17,7 @@ With our senior leadership hiring, more so than normal, we are aiming for speed,
 
 Before we kick-off the hiring process for a role, we make sure to have everything we need for the role prepared: 
 
-*   James or Tim to write job description, Blitzscale team review
+*   James or Tim to write job description, <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam> review
 *   Post the role - share in our networks (we may not publicize this in all our usual channels as these types of roles can attract a very high volume of candidates who are not relevant)
 *   Ask investors for referrals
 *   Agree on salary benchmark and equity level - this usually doesn't fit in our compensation calculator

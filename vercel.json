@@ -7,7 +7,34 @@
     },
     "headers": [
         {
-            "source": "/docs/libraries/:sdk/:page(\\d+\\.x\\.x):ext(\\.md)?",
+            "source": "/docs/libraries/:sdk((?!js/)[^/]+)/:page(\\d+\\.x\\.x):ext(\\.md)?",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex"
+                }
+            ]
+        },
+        {
+            "source": "/forum/:path*",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex"
+                }
+            ]
+        },
+        {
+            "source": "/questions/:path*",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex"
+                }
+            ]
+        },
+        {
+            "source": "/community/:path*",
             "headers": [
                 {
                     "key": "X-Robots-Tag",
@@ -66,6 +93,23 @@
                 {
                     "key": "Content-Type",
                     "value": "text/plain; charset=utf-8"
+                },
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex"
+                }
+            ]
+        },
+        {
+            "source": "/auth.md",
+            "headers": [
+                {
+                    "key": "Content-Type",
+                    "value": "text/markdown; charset=utf-8"
+                },
+                {
+                    "key": "Access-Control-Allow-Origin",
+                    "value": "*"
                 }
             ]
         },
@@ -88,6 +132,23 @@
                 {
                     "key": "Content-Type",
                     "value": "text/plain; charset=utf-8"
+                }
+            ]
+        },
+        {
+            "source": "/.well-known/ai-catalog.json",
+            "headers": [
+                {
+                    "key": "Content-Type",
+                    "value": "application/ai-catalog+json"
+                },
+                {
+                    "key": "Access-Control-Allow-Origin",
+                    "value": "*"
+                },
+                {
+                    "key": "Cache-Control",
+                    "value": "public, max-age=3600"
                 }
             ]
         },
@@ -115,6 +176,14 @@
         }
     ],
     "rewrites": [
+        {
+            "source": "/install.sh",
+            "destination": "https://releases.posthog.com/hog/install.sh"
+        },
+        {
+            "source": "/install.ps1",
+            "destination": "https://releases.posthog.com/hog/install.ps1"
+        },
         {
             "source": "/docs/references/:slug(.*-\\d.*).md",
             "destination": "/docs/references/version-unavailable.md"
@@ -170,6 +239,11 @@
     ],
     "redirects": [
         {
+            "source": "/nothing-to-see-here",
+            "destination": "https://youtu.be/dQw4w9WgXcQ",
+            "statusCode": 302
+        },
+        {
             "source": "/vibe-check",
             "destination": "/sales",
             "statusCode": 301
@@ -180,8 +254,28 @@
             "statusCode": 301
         },
         {
+            "source": "/docs/libraries/js/snippet-versioning:ext(\\.md)?",
+            "destination": "/docs/libraries/js/config:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/js/types:ext(\\.md)?",
+            "destination": "/docs/libraries/js:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/js/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/js/1.x.x:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/docs/libraries/node/reference:ext(\\.md)?",
             "destination": "/docs/libraries/node:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/react-native/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
             "statusCode": 301
         },
         {
@@ -222,6 +316,26 @@
         {
             "source": "/docs/libraries/flutter/reference:ext(\\.md)?",
             "destination": "/docs/libraries/flutter:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-js:ext(\\.md)?",
+            "destination": "/docs/libraries/js/1.x.x:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-js/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/js/1.x.x:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-js-:version([^/]+?):ext(\\.md)?",
+            "destination": "/docs/libraries/js/1.x.x:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-js-:version/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/js/1.x.x:ext?",
             "statusCode": 301
         },
         {
@@ -305,6 +419,26 @@
             "statusCode": 301
         },
         {
+            "source": "/docs/libraries/react-native/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/ios/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/ios:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/android/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/android:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/flutter/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/flutter:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/docs/references/posthog-ios:ext(\\.md)?",
             "destination": "/docs/libraries/ios:ext?",
             "statusCode": 301
@@ -365,14 +499,39 @@
             "statusCode": 301
         },
         {
-            "source": "/docs/libraries/:sdk(node|python|go|rust|ios|android|flutter)/:major(\\d+):ext(\\.md)?",
+            "source": "/docs/libraries/:sdk(js|node|python|go|rust|ios|android|flutter|react-native)/:major(\\d+):ext(\\.md)?",
             "destination": "/docs/libraries/:sdk/:major.x.x:ext?",
             "statusCode": 301
+        },
+        {
+            "source": "/suh",
+            "destination": "/standard-unit-of-hedgehog",
+            "permanent": true
         },
         {
             "source": "/learn/ai-observability/pocket-guide/prompts-and-offline-evaluations",
             "destination": "/learn/ai-observability/pocket-guide/offline-evaluations",
             "permanent": true
+        },
+        {
+            "source": "/docs/references/posthog-react-native:ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-react-native/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-react-native-:version([^/]+?):ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-react-native-:version/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
+            "statusCode": 301
         },
         {
             "source": "/learn/ai-observability/pocket-guide/prompts-and-offline-evaluations.md",
@@ -881,6 +1040,10 @@
             "destination": "/compare/posthog-vs-amplitude"
         },
         {
+            "source": "/blog/posthog-vs-mixpanel",
+            "destination": "/compare/posthog-vs-mixpanel"
+        },
+        {
             "source": "/blog/best-braintrust-alternatives",
             "destination": "/compare/best-braintrust-alternatives"
         },
@@ -1125,6 +1288,10 @@
             "destination": "/compare/best-ai-evaluation-tools-for-production"
         },
         {
+            "source": "/blog/best-open-source-business-intelligence-tools",
+            "destination": "/compare/best-open-source-bi-tools"
+        },
+        {
             "source": "/blog/tags/comparisons",
             "destination": "/compare"
         },
@@ -1286,6 +1453,11 @@
             "statusCode": 301
         },
         {
+            "source": "/docs/libraries/laravel:ext(\\.md)?",
+            "destination": "/docs/libraries/laravel-php:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/docs/libraries/nuxt:ext(\\.md)?",
             "destination": "/docs/libraries/nuxt-js:ext?",
             "statusCode": 301
@@ -1306,8 +1478,213 @@
             "statusCode": 301
         },
         {
+            "source": "/docs/workflows/installation:ext(\\.md)?",
+            "destination": "/docs/workflows/installation/quick-start:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/docs/workflows/customerio-import:ext(\\.md)?",
-            "destination": "/docs/workflows/import-customerio-optouts:ext?",
+            "destination": "/docs/workflows/migrate/customer-io:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/ai-tasks:ext(\\.md)?",
+            "destination": "/docs/workflows/automations/ai-steps:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/best-practices:ext(\\.md)?",
+            "destination": "/docs/workflows/resources/best-practices:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/changelog:ext(\\.md)?",
+            "destination": "/docs/workflows/resources/changelog:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/configure-channels:ext(\\.md)?",
+            "destination": "/docs/workflows/domain:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/create-emails-ai:ext(\\.md)?",
+            "destination": "/docs/workflows/email-editor:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/editing-live-workflows:ext(\\.md)?",
+            "destination": "/docs/workflows/automations/editing-live:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/email-drip-campaign:ext(\\.md)?",
+            "destination": "/docs/workflows/automations/first-automation:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/engagement-events:ext(\\.md)?",
+            "destination": "/docs/workflows/email/engagement-events:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/frequency-cap:ext(\\.md)?",
+            "destination": "/docs/workflows/email/frequency-cap:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/import-customerio-optouts:ext(\\.md)?",
+            "destination": "/docs/workflows/migrate/customer-io:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/launch-workflow:ext(\\.md)?",
+            "destination": "/docs/workflows/automations/first-automation:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/library:ext(\\.md)?",
+            "destination": "/docs/workflows/email/library:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/opt-outs:ext(\\.md)?",
+            "destination": "/docs/workflows/email/opt-outs:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/replay-vision:ext(\\.md)?",
+            "destination": "/docs/workflows/automations/ai-steps:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/sending-reputation:ext(\\.md)?",
+            "destination": "/docs/workflows/email/deliverability:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/supabase-auth-emails:ext(\\.md)?",
+            "destination": "/docs/workflows/transactional/supabase:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/surfaces/api:ext(\\.md)?",
+            "destination": "/docs/workflows/api:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/surfaces/mcp:ext(\\.md)?",
+            "destination": "/docs/workflows/mcp:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/surfaces/web-app:ext(\\.md)?",
+            "destination": "/docs/workflows/web-app:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/transactional-emails/api:ext(\\.md)?",
+            "destination": "/docs/workflows/installation/api:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/transactional-emails/examples:ext(\\.md)?",
+            "destination": "/docs/workflows/transactional/examples:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/transactional-emails/react-email:ext(\\.md)?",
+            "destination": "/docs/workflows/transactional/send-from-code:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/transactional-emails:ext(\\.md)?",
+            "destination": "/docs/workflows/transactional:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/troubleshooting:ext(\\.md)?",
+            "destination": "/docs/workflows/resources/troubleshooting:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/workflow-builder:ext(\\.md)?",
+            "destination": "/docs/workflows/automations:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/push-notifications:ext(\\.md)?",
+            "destination": "/docs/workflows/push:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/push-notifications/android:ext(\\.md)?",
+            "destination": "/docs/workflows/push/android:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/push-notifications/flutter:ext(\\.md)?",
+            "destination": "/docs/workflows/push/flutter:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/push-notifications/import-device-tokens:ext(\\.md)?",
+            "destination": "/docs/workflows/push/import-device-tokens:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/push-notifications/ios:ext(\\.md)?",
+            "destination": "/docs/workflows/push/ios:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/push-notifications/push-step-options:ext(\\.md)?",
+            "destination": "/docs/workflows/push/push-step-options:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/push-notifications/react-native:ext(\\.md)?",
+            "destination": "/docs/workflows/push/react-native:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/transactional-emails/dotnet:ext(\\.md)?",
+            "destination": "/docs/workflows/installation/dotnet:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/transactional-emails/elixir:ext(\\.md)?",
+            "destination": "/docs/workflows/installation/elixir:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/transactional-emails/go:ext(\\.md)?",
+            "destination": "/docs/workflows/installation/go:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/transactional-emails/node:ext(\\.md)?",
+            "destination": "/docs/workflows/installation/node:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/transactional-emails/php:ext(\\.md)?",
+            "destination": "/docs/workflows/installation/php:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/transactional-emails/python:ext(\\.md)?",
+            "destination": "/docs/workflows/installation/python:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/transactional-emails/ruby:ext(\\.md)?",
+            "destination": "/docs/workflows/installation/ruby:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/workflows/transactional-emails/rust:ext(\\.md)?",
+            "destination": "/docs/workflows/installation/rust:ext?",
             "statusCode": 301
         },
         {
@@ -1338,6 +1715,11 @@
         {
             "source": "/docs/ai-observability/manual-capture:ext(\\.md)?",
             "destination": "/docs/ai-observability/installation/manual-capture:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/ai-engineering/wizard-signup:ext(\\.md)?",
+            "destination": "/docs/ai-engineering/ai-wizard",
             "statusCode": 301
         },
         {
@@ -1562,6 +1944,14 @@
             "destination": "/self-driving"
         },
         {
+            "source": "/teams/warehouse-sources",
+            "destination": "/teams/warehouse-pipelines"
+        },
+        {
+            "source": "/teams/warehouse-sources/:path*",
+            "destination": "/teams/warehouse-pipelines/:path*"
+        },
+        {
             "source": "/teams/product-analytics",
             "destination": "/teams/analytics"
         },
@@ -1666,8 +2056,8 @@
             "destination": "/desktop"
         },
         {
-            "source": "/slack-app",
-            "destination": "/slack"
+            "source": "/slack-app:ext(\\.md)?",
+            "destination": "/slack:ext?"
         },
         {
             "source": "/blog/autoresearch-query-bug",
@@ -1689,8 +2079,23 @@
             "statusCode": 301
         },
         {
+            "source": "/handbook/marketing/social-media:ext(\\.md)?",
+            "destination": "/handbook/content/social-media:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/handbook/marketing/how-we-position-and-sell",
             "destination": "/handbook/marketing/positioning",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/marketing/how-we-position-and-sell/error-tracking",
+            "destination": "/handbook/growth/sales/observability-positioning",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/marketing/how-we-position-and-sell/logs",
+            "destination": "/handbook/growth/sales/observability-positioning",
             "statusCode": 301
         },
         {
@@ -1851,6 +2256,56 @@
         {
             "source": "/docs/api/product-tours:ext(\\.md)?",
             "destination": "/docs/api:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/hog-flows:ext(\\.md)?",
+            "destination": "/docs/api/workflows:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/messaging:ext(\\.md)?",
+            "destination": "/docs/api/transactional-email:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/transactional-code-emails:ext(\\.md)?",
+            "destination": "/docs/api/transactional-email:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/messaging-templates:ext(\\.md)?",
+            "destination": "/docs/api/email-templates:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/messaging-categories:ext(\\.md)?",
+            "destination": "/docs/api/email-subscriptions:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/messaging-preferences:ext(\\.md)?",
+            "destination": "/docs/api/email-subscriptions:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/messaging-suppressions:ext(\\.md)?",
+            "destination": "/docs/api/email-subscriptions-2:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/transactional-email-log:ext(\\.md)?",
+            "destination": "/docs/api/email-logs:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/workflow-email-log:ext(\\.md)?",
+            "destination": "/docs/api/email-logs:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/hog-flows-:n(\\d+)",
+            "destination": "/docs/api/workflows-:n",
             "statusCode": 301
         },
         {
@@ -2050,8 +2505,18 @@
             "statusCode": 301
         },
         {
+            "source": "/docs/integrate/:side(client|server)/js:ext(\\.md)?",
+            "destination": "/docs/libraries/js:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/docs/integrate/:side(client|server)/flutter:ext(\\.md)?",
             "destination": "/docs/libraries/flutter:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/integrate/:side(client|server)/react-native:ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
             "statusCode": 301
         },
         {
@@ -2253,6 +2718,11 @@
         {
             "source": "/handbook/company/structure",
             "destination": "/handbook/people/team-structure/why-small-teams"
+        },
+        {
+            "source": "/handbook/company/fuzzy-ownership:ext(\\.md)?",
+            "destination": "/handbook/company/ownership:ext?",
+            "permanent": true
         },
         {
             "source": "/handbook/people/team",
@@ -2597,6 +3067,10 @@
         {
             "source": "/handbook/engineering/debugging",
             "destination": "/handbook/engineering/production-access"
+        },
+        {
+            "source": "/handbook/engineering/databases/async-migrations",
+            "destination": "/handbook/engineering/databases/schema-changes"
         },
         {
             "source": "/handbook/engineering/databases/event-ingestion",
@@ -3269,7 +3743,7 @@
         },
         {
             "source": "/docs/self-host/configure/async-migrations:ext(\\.md)?",
-            "destination": "/docs/runbook/async-migrations:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/tutorials/spa",
@@ -3277,19 +3751,19 @@
         },
         {
             "source": "/docs/self-host/configure/async-migrations/0001-events-sample-by:ext(\\.md)?",
-            "destination": "/docs/runbook/async-migrations/0001-events-sample-by:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/self-host/configure/async-migrations/0002-events-sample-by:ext(\\.md)?",
-            "destination": "/docs/runbook/async-migrations/0002-events-sample-by:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/self-host/configure/async-migrations/0003-fill-person-distinct-id2:ext(\\.md)?",
-            "destination": "/docs/runbook/async-migrations/0003-fill-person-distinct-id2:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/self-host/configure/async-migrations/overview:ext(\\.md)?",
-            "destination": "/docs/runbook/async-migrations:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/self-host/disaster-recovery:ext(\\.md)?",
@@ -3907,6 +4381,16 @@
         {
             "source": "/docs/sql/variables:ext(\\.md)?",
             "destination": "/docs/data-warehouse/sql/variables:ext?"
+        },
+        {
+            "source": "/docs/how-posthog-works/clickhouse:ext(\\.md)?",
+            "destination": "/docs/how-posthog-works/data-model:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/sql/clickhouse-functions:ext(\\.md)?",
+            "destination": "/docs/sql/functions:ext?",
+            "statusCode": 301
         },
         {
             "source": "/manual/toolbar",
@@ -5012,6 +5496,14 @@
             "destination": "/templates/in-app-feedback-survey"
         },
         {
+            "source": "/apps/notification-bar",
+            "destination": "/docs/js-snippets/notification-bar"
+        },
+        {
+            "source": "/apps/pineapple-mode",
+            "destination": "/docs/js-snippets/pineapple-mode"
+        },
+        {
             "source": "/apps/user-interviewer",
             "destination": "/templates/user-interview"
         },
@@ -5793,19 +6285,19 @@
         },
         {
             "source": "/docs/runbook/async-migrations:ext(\\.md)?",
-            "destination": "/docs/self-host:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/runbook/async-migrations/0001-events-sample-by:ext(\\.md)?",
-            "destination": "/docs/self-host:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/runbook/async-migrations/0002-events-sample-by:ext(\\.md)?",
-            "destination": "/docs/self-host:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/runbook/async-migrations/0003-fill-person-distinct-id2:ext(\\.md)?",
-            "destination": "/docs/self-host:ext?"
+            "destination": "/docs/self-host#async-migrations"
         },
         {
             "source": "/docs/runbook/services/clickhouse:ext(\\.md)?",
@@ -7076,7 +7568,11 @@
         },
         {
             "source": "/eu",
-            "destination": "/pricing"
+            "destination": "/blog/posthog-cloud-eu"
+        },
+        {
+            "source": "/gdpr",
+            "destination": "/blog/posthog-cloud-eu"
         },
         {
             "source": "/pricing/philosophy",
@@ -7120,7 +7616,8 @@
         },
         {
             "source": "/docs/libraries/js/features:ext(\\.md)?",
-            "destination": "/docs/libraries/js/usage:ext?"
+            "destination": "/docs/libraries/js/usage:ext?",
+            "statusCode": 301
         },
         {
             "source": "/handbook/engineering/on-call-rotation:ext(\\.md)?",
@@ -7272,16 +7769,47 @@
             "destination": "/product-engineer/what-is-a-product-engineer"
         },
         {
+            "source": "/blog/how-we-turned-clickhouse-into-our-eventmansion:ext(\\.md)?",
+            "destination": "/docs/how-posthog-works:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/blog/clickhouse-announcement:ext(\\.md)?",
+            "destination": "/docs/how-posthog-works:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/blog/clickhouse-materialized-columns:ext(\\.md)?",
+            "destination": "/docs/sql/optimizing-queries:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/blog/secrets-of-posthog-query-performance:ext(\\.md)?",
+            "destination": "/docs/sql/optimizing-queries:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/blog/introducing-housewatch:ext(\\.md)?",
+            "destination": "/blog",
+            "statusCode": 301
+        },
+        {
+            "source": "/blog/posthog-altinity-announce:ext(\\.md)?",
+            "destination": "/blog",
+            "statusCode": 301
+        },
+        {
+            "source": "/blog/why-we-rebuilt-our-data-warehouse:ext(\\.md)?",
+            "destination": "/blog/moving-off-duckdb:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/product-engineer",
             "destination": "/product-engineer/what-is-a-product-engineer"
         },
         {
             "source": "/professional-services",
             "destination": "/services"
-        },
-        {
-            "source": "/posthug",
-            "destination": "/"
         },
         {
             "source": "/docs/session-replay/start-here:ext(\\.md)?",
@@ -7310,6 +7838,16 @@
         {
             "source": "/handbook/brand/design-principles",
             "destination": "/handbook/brand/foundations"
+        },
+        {
+            "source": "/handbook/engineering/clickhouse:ext(\\.md)?",
+            "destination": "/teams/clickhouse",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/engineering/clickhouse/:path*:ext(\\.md)?",
+            "destination": "/teams/clickhouse",
+            "statusCode": 301
         },
         {
             "source": "/login",
@@ -7749,6 +8287,11 @@
             "statusCode": 301
         },
         {
+            "source": "/questions/topic/pricing",
+            "destination": "/pricing",
+            "statusCode": 301
+        },
+        {
             "source": "/questions/topic/:path*",
             "destination": "/forum",
             "statusCode": 301
@@ -7819,6 +8362,11 @@
             "statusCode": 301
         },
         {
+            "source": "/docs/api/taggers:ext(\\.md)?",
+            "destination": "/docs/api/evaluations:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/docs/ai-observability/user-feedback/use-thumb-survey",
             "destination": "/docs/ai-observability/collect-user-feedback#react-use-the-usethumbsurvey-hook",
             "statusCode": 301
@@ -7841,6 +8389,11 @@
         {
             "source": "/docs/ai-observability/playground:ext(\\.md)?",
             "destination": "/docs/experiments/playground:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/product-engineers/ai-observability-vs-ai-evals",
+            "destination": "/blog/ai-observability-vs-ai-evals",
             "statusCode": 301
         }
     ]

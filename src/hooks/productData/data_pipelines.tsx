@@ -16,10 +16,11 @@ import {
 } from '@posthog/icons'
 import { HedgehogConstruction } from '@posthog/brand/hoggies'
 import { getTool } from '../../data/tools'
-import { applications, GetStarted, PricingIntro, topFeatures } from './data_pipelines/slides'
+import { applications, GetStarted, PricingIntro, keyFeatures } from './data_pipelines/slides'
 import { dataWarehouse } from './data_warehouse'
 import { realtimeDestinations } from './realtime_destinations'
 import { PRODUCT_COLORS } from 'constants/productColors'
+import hedgehogConstruction1Png from 'hoggies/construction-1.png'
 
 // this data powers the data pipelines page. It reuses the CDP tool entry (whose aliases include "Data pipelines").
 
@@ -47,8 +48,9 @@ export const dataPipelines = {
     colorSecondary: 'blue',
     docsSlug: 'data-pipelines',
     forumTag: 'cdp-and-pipelines',
-    teamSlug: 'warehouse-sources',
+    teamSlug: 'warehouse-pipelines',
     wizardCommand: 'warehouse',
+    pocketGuideVolume: 'data-pipelines',
     seo: {
         title: 'Data pipelines – Move your data anywhere | PostHog',
         description:
@@ -96,11 +98,11 @@ export const dataPipelines = {
             props: { slides: applications },
         },
         {
-            slug: 'top-features',
-            name: 'Top features',
+            slug: 'key-features',
+            name: 'Key features',
             group: 'divided',
             icon: <IconSparkles className="size-4" />,
-            props: { slides: topFeatures },
+            props: { slides: keyFeatures },
         },
         { slug: 'ask-anything', name: 'AI prompts', group: 'divided', icon: <IconChat className="size-4" /> },
         { slug: 'pairs-with', name: 'Pairs with...', hideFromNav: true, icon: <IconConfetti className="size-4" /> },
@@ -168,13 +170,15 @@ export const dataPipelines = {
     ],
     // Shown in the "Still here?" box at the bottom of the Pricing page.
     hog: {
-        src: 'https://res.cloudinary.com/dmukukwp6/image/upload/construction_hog_80a362973d.png',
+        src: hedgehogConstruction1Png,
+        mirror: true,
         alt: 'A hedgehog in a hard hat building a pipeline',
         footerClasses: 'max-w-[220px]',
     },
     hogs: {
         default: {
-            src: 'https://res.cloudinary.com/dmukukwp6/image/upload/construction_hog_80a362973d.png',
+            src: hedgehogConstruction1Png,
+            mirror: true,
             alt: 'A hedgehog in a hard hat building a pipeline',
         },
         // `mobileHog` renders on the Overview hero screenshot.

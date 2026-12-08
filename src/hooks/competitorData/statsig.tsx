@@ -256,7 +256,7 @@ export const statsig = {
                 features: {
                     console_logs: true,
                     performance_monitoring: false,
-                    network_monitor: false,
+                    network_monitor: true,
                     dom_explorer: false,
                 },
             },

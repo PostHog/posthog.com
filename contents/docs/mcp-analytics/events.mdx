@@ -10,12 +10,13 @@ This page lists the events and properties the MCP Analytics SDKs send. Use it to
 
 | Event name                | When it fires                                                          | Notable extras                                                                                                                                       |
 | ------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `$mcp_tool_call`          | Every `tools/call` request                                             | `$mcp_tool_name`, `$mcp_parameters`, `$mcp_response`, `$mcp_duration_ms`, `$mcp_is_error`, and on errors `$mcp_error_type` and `$mcp_error_message` |
+| `$mcp_tool_call`          | Every `tools/call` request, unless the tool returns an `input_required` result | `$mcp_tool_name`, `$mcp_parameters`, `$mcp_response`, `$mcp_duration_ms`, `$mcp_is_error`, and on errors `$mcp_error_type` and `$mcp_error_message` |
 | `$mcp_tools_list`         | Every `tools/list` response                                            | `$mcp_listed_tool_names`                                                                                                                             |
 | `$mcp_resources_list`     | Every `resources/list` and `resources/templates/list` request          | `$mcp_response` (the listing as sent)                                                                                                                |
 | `$mcp_resource_read`      | Every `resources/read` request                                         | `$mcp_resource_name` (the URI, with credentials redacted). The resource body is never captured.                                                     |
 | `$mcp_initialize`         | Every `2025-11-25` handshake                                           | `$mcp_client_name`, `$mcp_client_version`, `$mcp_protocol_version`                                                                                   |
 | `$mcp_missing_capability` | The agent calls the `get_more_tools` virtual tool                      | The agent's reasoning, as `$mcp_intent`. See [missing capabilities](/docs/mcp-analytics/missing-capability).                                        |
+| `$mcp_input_required`    | A tool returns an `input_required` result, asking the client for more input | `$mcp_input_requests`, `$mcp_input_request_methods`. See [multi round-trip requests in tool calls](#multi-round-trip-requests-in-tool-calls). |
 | `$exception`              | A tool call or resource request fails                                  | See [exception properties](#exception-properties)                                                                                                    |
 | _(your event name)_       | You call `analytics.capture({ event, properties })`                    | Your `properties`. See [custom events](/docs/mcp-analytics/custom-events).                                                                           |
 
@@ -27,7 +28,7 @@ You can turn off `$mcp_tools_list`, `$mcp_initialize`, and `$exception` in the c
 | ------------------------ | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `$session_id`            | string                                 | The MCP session. See [session resolution](#session-resolution).                                                                                                                                   |
 | `$mcp_source`            | string                                 | Always `"posthog_mcp_analytics"`. Use it to filter MCP events in a project with other events.                                                                                                     |
-| `$mcp_tool_name`         | string                                 | The tool name. Only on tool calls.                                                                                                                                                                |
+| `$mcp_tool_name`         | string                                 | The tool name. On tool calls and `$mcp_input_required`.                                                                                                                                           |
 | `$mcp_resource_name`     | string                                 | The tool name, or on resource events the resource URI with credentials redacted.                                                                                                                  |
 | `$mcp_tool_description`  | string                                 | The tool's description at the time of the call.                                                                                                                                                   |
 | `$mcp_tool_category`     | string                                 | Your own grouping label for the tool, if you set one.                                                                                                                                             |
@@ -54,6 +55,56 @@ You can turn off `$mcp_tools_list`, `$mcp_initialize`, and `$exception` in the c
 | `$mcp_input_aliases_used` | string[]                              | Alternative argument names the agent used, when `resolveInputAliases` declares them.                                                                                                              |
 | `$mcp_conversation_id`   | string                                 | The conversation handle. See [conversation IDs](/docs/mcp-analytics/conversation-id).                                                                                                             |
 | `$mcp_interface`         | `"mcp" \| "webmcp"`                    | `"webmcp"` for [WebMCP](/docs/mcp-analytics/installation/webmcp) tools in the browser, otherwise `"mcp"`.                                                                                        |
+
+### Multi round-trip requests in tool calls
+
+A tool can ask for more input before it finishes, such as asking the user to confirm before it sends an invoice. On earlier protocol revisions, the server sends the client a request during the call. On revision `2026-07-28`, the tool returns a result that asks for the input instead. The spec calls this pattern multi round-trip requests (MRTR):
+
+1. The tool returns an `input_required` result instead of its final result. Its `inputRequests` say what it needs, usually an [elicitation](https://modelcontextprotocol.io/docs/2026-07-28/learn/client-concepts#elicitation): a message or form the client shows the user.
+2. The client collects the input, then retries the original request with the `inputResponses`. It also sends back any `requestState` the tool returned. The retry is a new request, with its own ID.
+3. The tool runs again with the input. It returns its final result, or another `input_required` result.
+
+The SDK sends `$mcp_input_required` for each `input_required` result, and `$mcp_tool_call` for the retry that completes the call. So a tool that asks for input still counts as one tool call. Both events carry `$mcp_parameters`, the tool's arguments.
+
+`prompts/get` and `resources/read` can return an `input_required` result too, but the SDKs don't record those yet.
+
+| Property | Type | On | Description |
+| --- | --- | --- | --- |
+| `$mcp_input_requests` | object | `$mcp_input_required` | The result's `inputRequests`, under their keys. An `elicitation/create` request keeps its `params`, such as `mode`, `message`, and `requestedSchema`. Any other input request, such as `sampling/createMessage` or `roots/list`, keeps only its `method`. |
+| `$mcp_input_request_methods` | string[] | `$mcp_input_required` | The `method` of each input request, such as `["elicitation/create"]`. |
+| `$mcp_input_responses` | object | The retry's `$mcp_tool_call`, or its `$mcp_input_required` if the tool asks for more input | The `action` of each elicitation response: `accept`, `decline`, or `cancel`. Never its `content`, which holds what the user entered. A response without one of these actions, such as a `roots/list` response, is `{}`. |
+
+For example, a `send_invoice` tool asks the user to confirm with a form mode elicitation, and the user accepts. The first request sends `$mcp_input_required`. The SDK redacts the email address in the message:
+
+```json
+{
+  "$mcp_tool_name": "send_invoice",
+  "$mcp_input_request_methods": ["elicitation/create"],
+  "$mcp_input_requests": {
+    "confirm": {
+      "method": "elicitation/create",
+      "params": {
+        "mode": "form",
+        "message": "Send the invoice to [redacted]?",
+        "requestedSchema": { "type": "object", "properties": { "note": { "type": "string" } } }
+      }
+    }
+  }
+}
+```
+
+The retry sends `$mcp_tool_call`. It keeps the user's action, but not the note they typed:
+
+```json
+{
+  "$mcp_tool_name": "send_invoice",
+  "$mcp_input_responses": { "confirm": { "action": "accept" } }
+}
+```
+
+A result with only a `requestState` records `{}` and `[]`. In Go with go-sdk, such a result is recorded only on go-sdk 1.9 or later, and only when its `Content` is `nil`. Otherwise it's a `$mcp_tool_call`. [Privacy](/docs/mcp-analytics/privacy#multi-round-trip-requests-in-tool-calls) lists everything the SDK leaves out.
+
+Clients on earlier protocol revisions can't receive an `input_required` result. Some MCP SDKs, such as the TypeScript SDK with its [legacy shim](https://ts.sdk.modelcontextprotocol.io/v2/servers/input-required.html), ask the client for the input within the same call. That call is one `$mcp_tool_call`. When the MCP SDK can't do that, the call is a failed `$mcp_tool_call` with `$mcp_error_type: "input_required"`.
 
 ### Session resolution
 
@@ -112,7 +163,6 @@ Sessions with no identity are sent with person processing off, so anonymous sess
 
 **Go**
 
-- Sends `$mcp_unknown_tool` and `$mcp_input_required` instead of `$mcp_tool_call` for unknown tools and `2026-07-28` input-required rounds. Both carry `$mcp_tool_name`, and `$mcp_input_required` also has `$mcp_input_request_methods`, the request methods without their contents.
 - `$mcp_unknown_tool`, `$mcp_input_required`, and `$mcp_missing_capability` don't carry `$mcp_source`.
 - Error types are package-qualified, such as `fs.PathError`.
 - Reads the client name only from `initialize`, so it's missing on stateless `2025-11-25` servers.
@@ -123,14 +173,13 @@ Sessions with no identity are sent with person processing off, so anonymous sess
 
 **Rust**
 
-- Sends `$mcp_unknown_tool` and `$mcp_input_required` instead of `$mcp_tool_call` for unknown tools and `2026-07-28` input-required rounds.
 - Only `$mcp_tool_call` carries `$mcp_source`.
 - `$exception` has no stack trace.
 - `$set` is on every event, including `$exception`.
 
 **Ruby**
 
-- Sends a separate `$identify` event when the identity changes, instead of putting it on every event.
+- `$set` is on every event, including `$exception`.
 - The only SDK that sends `$mcp_prompts_list` and `$mcp_prompt_get`.
 - Doesn't send `$mcp_interface`.
 
