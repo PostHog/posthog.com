@@ -96,7 +96,7 @@ We only pay the enhanced parental leave in one continuous block.
 
 Parental leave isn't supposed to be combined with our unlimited PTO policy here - we aren't prescriptive and will trust your judgement. If you need a longer break after childbirth or a staggered return, log it in the Ops platform or speak to your manager. But please note that we usually won't allow you do a combination of parental leave plus a long holiday in addition to that to extend your time off.
 
-Please log parental leave in the Ops platform as soon as you feel comfortable doing so, and in any case at least 4 months before it will begin. The <SmallTeam slug="people">People & Ops team</SmallTeam> will follow up on any logistical arrangements around salary etc. and any statutory paperwork that needs doing.
+Please log parental leave in the Ops platform as soon as you feel comfortable doing so, and in any case at least 4 months before it will begin. The <SmallTeam slug="people">People & Ops team</SmallTeam> will approve your request and follow up on any logistical arrangements around salary etc. and any statutory paperwork that needs doing. Once you've told your manager, you are responsible for announcing your leave.
 
 ### Maternity leave
 
