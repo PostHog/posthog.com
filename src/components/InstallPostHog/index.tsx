@@ -29,47 +29,58 @@ type InstallPostHogProps = {
 }
 
 /**
- * How to install PostHog in an app. People get tabs: the agent prompt, then `npx hog wizard`, then the manual steps.
+ * How to install PostHog in an app. People get the agent prompt, then `npx hog wizard`, then the manual steps: as tabs
+ * with `manual`, or as two blocks in order without it.
  * Agents (the page's Markdown export) get the agent prompt only.
  */
 export default function InstallPostHog({ framework, manual, flagCommand }: InstallPostHogProps): JSX.Element {
     const project = framework ? `your ${framework} project` : 'your project'
     const prompt = agentPrompt(flagCommand?.command.replace(/-/g, ' '))
+    // The labels say what to do, so the blocks need no paragraph above them.
+    const promptBlock = (
+        <SingleCodeBlock language="text" label="Paste into Claude Code, Codex, or Cursor" showAskAI={false}>
+            {prompt}
+        </SingleCodeBlock>
+    )
+    const wizardBlock = (lead: string) => (
+        <SingleCodeBlock
+            language="bash"
+            label={
+                <>
+                    {lead} <Link to="/cli">hog</Link>&apos;s wizard in the directory of {project}
+                </>
+            }
+            showAskAI={false}
+        >
+            {HOG_WIZARD_COMMAND}
+        </SingleCodeBlock>
+    )
     return (
         <Audience>
             <Audience.Humans>
                 <div className="not-prose">
-                    <Tab.Group>
-                        <Tab.List>
-                            <Tab>Prompt</Tab>
-                            <Tab>Wizard</Tab>
-                            {manual && <Tab>Manual</Tab>}
-                        </Tab.List>
-                        <Tab.Panels>
-                            <Tab.Panel>
-                                <p className="m-0 mb-2 text-[15px]">
-                                    Paste this prompt into Claude Code, Codex, Cursor, or another coding agent. The
-                                    agent installs <Link to="/cli">hog</Link> and sets up PostHog in {project}.
-                                </p>
-                                <SingleCodeBlock language="text" label="Prompt" showAskAI={false}>
-                                    {prompt}
-                                </SingleCodeBlock>
-                            </Tab.Panel>
-                            <Tab.Panel>
-                                <p className="m-0 mb-2 text-[15px]">
-                                    Run this command in the directory of {project}. The wizard sets up PostHog for you.
-                                </p>
-                                <SingleCodeBlock language="bash" label="Terminal" showAskAI={false}>
-                                    {HOG_WIZARD_COMMAND}
-                                </SingleCodeBlock>
-                            </Tab.Panel>
-                            {manual && (
+                    {manual ? (
+                        <Tab.Group>
+                            <Tab.List>
+                                <Tab>Prompt</Tab>
+                                <Tab>Wizard</Tab>
+                                <Tab>Manual</Tab>
+                            </Tab.List>
+                            <Tab.Panels>
+                                <Tab.Panel>{promptBlock}</Tab.Panel>
+                                <Tab.Panel>{wizardBlock('Run')}</Tab.Panel>
                                 <Tab.Panel>
                                     {typeof manual === 'string' ? <p className="m-0 text-[15px]">{manual}</p> : manual}
                                 </Tab.Panel>
-                            )}
-                        </Tab.Panels>
-                    </Tab.Group>
+                            </Tab.Panels>
+                        </Tab.Group>
+                    ) : (
+                        // Without a manual option, such as inside the getting-started tabs, two blocks in order.
+                        <>
+                            {promptBlock}
+                            {wizardBlock('Or run')}
+                        </>
+                    )}
                 </div>
             </Audience.Humans>
             <Audience.Agents>
