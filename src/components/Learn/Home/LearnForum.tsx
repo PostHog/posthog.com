@@ -47,9 +47,13 @@ function humanRepliers(post: ForumPost): Replier[] {
         .filter((replier): replier is Replier => !!replier && replier.id !== authorId && replier.id !== AI_PROFILE_ID)
 }
 
-function isWaitingOnHuman(post: ForumPost): boolean {
-    const { resolved, locked } = post.attributes
-    return !resolved && !locked && humanRepliers(post).length === 0
+function isUnanswered(post: ForumPost): boolean {
+    const { resolved, locked, profile, replies } = post.attributes
+    const authorId = profile?.data?.id
+    const hasReplyFromOthers = (replies?.data ?? []).some(
+        ({ attributes }) => attributes.profile?.data && attributes.profile.data.id !== authorId
+    )
+    return !resolved && !locked && !hasReplyFromOthers
 }
 
 function oldestFirst(posts: ForumPost[]): ForumPost[] {
@@ -161,8 +165,8 @@ export default function LearnForum(): JSX.Element {
     if (!isFirstLoad && !hasFailed && !hasSettled) setHasSettled(true)
 
     const posts = questions.data
-    const waitingPosts = oldestFirst(posts.filter(isWaitingOnHuman))
-    const recentPosts = posts.filter((post) => !isWaitingOnHuman(post)).slice(0, SHOWN_RECENT_THREAD_LIMIT)
+    const unansweredPosts = oldestFirst(posts.filter(isUnanswered))
+    const recentPosts = posts.filter((post) => !isUnanswered(post)).slice(0, SHOWN_RECENT_THREAD_LIMIT)
     const shownTagIds = selectedGuide ? [] : guideTagIds(posts)
     const questionsTopicId = topics.find((topic) => topic.attributes.slug === QUESTIONS_TOPIC_SLUG)?.id
     const guideIcon = (productHandle?: string) => {
@@ -225,23 +229,22 @@ export default function LearnForum(): JSX.Element {
                 <div className={`transition-opacity ${isSwitching ? 'opacity-60' : ''}`}>
                     <section className="mt-8">
                         <div className="flex items-baseline gap-3">
-                            <h3 className="m-0 text-lg font-bold">Waiting on a human</h3>
+                            <h3 className="m-0 text-lg font-bold">Unanswered</h3>
                             {hasSettled && (
                                 <span className="text-sm text-secondary">
                                     {hasMore && 'At least '}
-                                    {waitingPosts.length} {waitingPosts.length === 1 ? 'thread' : 'threads'}
+                                    {unansweredPosts.length} {unansweredPosts.length === 1 ? 'thread' : 'threads'}
                                 </span>
                             )}
                         </div>
-                        <p className="m-0 mt-1 text-secondary">A reply from PostHog AI does not count.</p>
                         <ThreadList
-                            posts={waitingPosts}
+                            posts={unansweredPosts}
                             hasSettled={hasSettled}
                             shownTagIds={shownTagIds}
                             emptyLine={
                                 hasMore
-                                    ? `Each of the ${THREAD_LIMIT} most recently active guide threads has a reply from a person.`
-                                    : 'Every recent guide thread has a reply from a person.'
+                                    ? `Each of the ${THREAD_LIMIT} most recently active guide threads has a reply.`
+                                    : 'Every recent guide thread has a reply.'
                             }
                         />
                     </section>

@@ -10,8 +10,8 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary` with every Learn TV video, grouped by product. Each card opens the video in its own window. See [`LearnTV`](../LearnTV/README.md) |
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
-| `/learn/friends` | `src/pages/learn/friends.tsx` | Community: three doors, This week, Last session, Shipped by friends, Conversations you could add to, Thank you, and In person |
-| `/learn/forum` | `src/pages/learn/forum.tsx` | Forum, with no hero: a guide filter, Ask about a guide, Waiting on a human, Recently active, and Thank you. It reads the forum and posts nothing |
+| `/learn/friends` | `src/pages/learn/friends.tsx` | Community: This week and In person, Shipped by friends, Conversations you could add to, Last session, and Thank you |
+| `/learn/forum` | `src/pages/learn/forum.tsx` | Forum, with no hero: a guide filter, Ask about a guide, Unanswered, Recently active, and Thank you. It reads the forum and posts nothing |
 | `/learn/discord` | `src/pages/learn/discord.tsx` | Discord, with no hero: live sessions (the next session, then 2 weeks), formats, recaps, server counts, and where to ask what |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
 
@@ -24,17 +24,17 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 | `index.tsx` | `LearnHome`: SEO, the `ReaderView` shell, the sidebar items, the hero, and the pocket guide collection |
 | `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
 | `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
-| `LearnWithFriends.tsx` | The Community section (`/learn/friends`): the heading, the three doors (Forum `/learn/forum`, Discord `/learn/discord`, Events `/events`), then the sections below in research order, in one column |
+| `LearnWithFriends.tsx` | The Community section (`/learn/friends`): the heading, then This week and In person side by side in a wide window, then the other sections in one column. The sidebar links Forum, Discord, and Events, so the page has no links to them of its own |
 | `LearnDiscord.tsx` | The Discord section. Live sessions starts with `NextLiveSession`, then reuses the `LiveSessions` ticket, one per start in this week and next week (Monday to Sunday, in the reader's time zone). The member and online counts, the format details, and the recaps are sample data, marked with a Sample data badge, until the feed has the fields. Never show member messages, attendee lists, usernames, or the Discord widget: Discord's developer policy allows staff events and counts only |
-| `LearnForum.tsx` | The Forum section. One `useQuestions` read of threads with any pocket guide's forum tag, from the last 180 days. Waiting on a human lists threads with no reply except from the author and PostHog AI (`GATSBY_AI_PROFILE_ID`). Past 100 threads, the count reads "At least" |
+| `LearnForum.tsx` | The Forum section. One `useQuestions` read of threads with any pocket guide's forum tag, from the last 180 days. Unanswered lists open threads with no reply from anyone but the author. Thank you leaves out PostHog AI (`GATSBY_AI_PROFILE_ID`). Past 100 threads, the count reads "At least" |
 | `OpenConversations.tsx` | Conversations you could add to: open forum threads, below Shipped by friends |
 | `YourLearning.tsx` | The Your learning section |
-| `ShippingAndLearning.tsx` | Shipped by friends: the `shipping-and-learning` pinboard, below Last session |
-| `LastSessionRecap.tsx` | Last session: a staff memo of the last Discord session. Its text is sample data until recaps have a source the team writes to. It never quotes member messages |
+| `ShippingAndLearning.tsx` | Shipped by friends: the `shipping-and-learning` pinboard, below This week and In person |
+| `LastSessionRecap.tsx` | Last session, below Conversations you could add to: a staff memo of the last Discord session. Its text is sample data until recaps have a source the team writes to. It never quotes member messages |
 | `InPersonEvents.tsx` | In person: up to 4 upcoming public, in-person events from the Strapi `/api/events`, through `useUpcomingEvents.ts` |
 | `useUpcomingEvents.ts` | One `useSWR` request for events from today on. It does not reuse `useEvents` from `src/pages/events.tsx`, which loads every event with photos and shows an error toast |
-| `Helpers.tsx` | Thank you, below Conversations you could add to |
-| `LiveSessions.tsx` | This week, below the doors: one admission ticket per Discord event that starts in the next 7 days |
+| `Helpers.tsx` | Thank you, below Last session |
+| `LiveSessions.tsx` | This week, at the top: one admission ticket per Discord event that starts in the next 7 days |
 | `NextLiveSession.tsx` | The "Next live session" strip in the hero, under the start links |
 | `useDiscordSessions.ts` | The shared `useSWR` hook for `/api/discord-sessions`, and the time labels in the reader's time zone |
 
