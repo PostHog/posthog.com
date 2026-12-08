@@ -329,7 +329,6 @@ Keep the renewal opportunity dates in line with the dates we actually invoice ag
 
 The renewal pipeline stages are below. [Renewal hygiene](/handbook/customer-success/renewals#renewal-hygiene) has the timing and exit criteria for each stage.
 
-0. Churn Risk (20%) - The customer is not engaged in the renewal conversation, and is actively at risk of churning.
 1. Upcoming (50%) - The opportunity exists and the renewal conversation hasn't started.
 2. Engaged (60%) - We've raised the renewal and the customer is getting the right people into the conversation.
 3. Sizing (70%) - We've discussed the renewal and shared a quote.
