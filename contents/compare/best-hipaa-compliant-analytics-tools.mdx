@@ -19,7 +19,7 @@ seo:
     metaDescription: 'Compare the best HIPAA-compliant analytics tools, including PostHog, Mixpanel, Amplitude, and more. See which tools offer BAAs and self-hosting options.'
 ---
 
-If you're building a healthcare app or handling protected health information (PHI), your analytics tool is more than just a product decision – it's a legal one too; using the wrong tool can expose you to serious HIPAA liability.
+If you're building a healthcare app or handling protected health information (PHI), your analytics tool is more than just a product decision – it's a legal one too. The wrong tool can expose you to serious HIPAA liability.
 
 The good news: there are solid options. This guide covers the best HIPAA-compliant analytics tools available right now, whether you need a Business Associate Agreement (BAA), a self-hosted deployment, or both.
 
@@ -53,11 +53,11 @@ The good news: there are solid options. This guide covers the best HIPAA-complia
 
 [PostHog](/) is your product's context layer. It combines [product analytics](/product-analytics), [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [user surveys](/surveys), and a lot more, all tied to the same users.
 
-It gives you every tool you need to understand user behavior and, unlike typical analytics tools that rely on third-party integrations, all these tools work together seamlessly.
+It gives you every tool you need to understand user behavior, and unlike typical analytics tools that rely on third-party integrations, they all work together.
 
 Having everything in one platform has two further benefits:
 
-1. PostHog can replace multiple products – e.g. [Mixpanel](/compare/best-mixpanel-alternatives) for product analytics, [LaunchDarkly](/compare/best-launchdarkly-alternatives) for feature management, [Sentry](/compare/best-sentry-alternatives) for error tracking, etc.
+1. PostHog can replace multiple products – e.g. [Mixpanel](/compare/best-mixpanel-alternatives) for product analytics, [LaunchDarkly](/compare/best-launchdarkly-alternatives) for feature management, [Sentry](/compare/best-sentry-alternatives) for error tracking.
 2. You only need to sign one BAA to get all these tools, reducing legal complexity and risk.
 
 ### What does PostHog include?
@@ -85,7 +85,7 @@ Health tech companies like [Juno](/customers/juno), an AI health assistant for p
 
 ### How much does PostHog cost?
 
-PostHog is free to start, with a free monthly allowance on every product, such as 1 million analytics events and 5,000 web session recordings. After that, [pricing is usage-based](/pricing), and you can set billing limits to avoid surprise bills.
+PostHog is free to start, with a free monthly allowance on every product, such as 1 million analytics events and 5,000 web session recordings. After that, [pricing is usage-based](/pricing), and you can [set billing limits](/docs/billing/limits-alerts) to avoid surprise bills.
 
 A BAA needs a [platform package](/platform-packages) on top of that. Boost costs $250 a month. Scale costs $750 a month and adds priority support and SAML SSO. Enterprise pricing is custom, and it's the package you need for a custom BAA.
 
@@ -185,7 +185,7 @@ Countly Lite is free to self-host. Flex starts at $175 per month, is priced by m
 
 **Freshpaint** is a privacy-first data platform for healthcare marketing. It started as an event tracker and customer data platform (CDP) for healthcare companies, and it now has its own web analytics, funnels, heatmaps, and session replay too.
 
-Freshpaint sits between your website or app and the advertising and analytics tools you send data to, and blocks data from reaching them unless you allow it. This means you can continue to use non-HIPAA compliant tools, such as [Google Analytics](/compare/best-ga4-alternatives), safe in the knowledge you're not accidentally passing PHI into them.
+Freshpaint sits between your website or app and the advertising and analytics tools you send data to, and blocks data from reaching them unless you allow it. This means you can continue to use non-HIPAA-compliant tools, such as [Google Analytics](/compare/best-ga4-alternatives), safe in the knowledge you're not accidentally passing PHI into them.
 
 ### What does Freshpaint include?
 
@@ -218,12 +218,12 @@ Freshpaint doesn't publish prices. Its three plans, Comply, Perform, and Scale, 
 
 ![piwik pro](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/ga4-alternatives/piwik-pro.png)
 
-**Piwik PRO** is a commercial analytics and customer data platform that shares its roots with the open-source analytics tool [Matomo](/compare/best-matomo-alternatives) (formerly Piwik), though the two went their separate ways in 2016. As such, it's more a web analytics tool than other options in this list, though you can use it on mobile and web apps. Because it's based in Europe, Piwik PRO is popular among companies also seeking GDPR compliance – it has a built-in consent manager to assist with this, too.
+**Piwik PRO** is a commercial analytics and customer data platform that shares its roots with the open-source analytics tool [Matomo](/compare/best-matomo-alternatives) (formerly Piwik), though the two went their separate ways in 2016. As such, it's more a web analytics tool than other options in this list, though you can use it on mobile and web apps. Because it's based in Europe, Piwik PRO is popular among companies also seeking [GDPR compliance](/compare/best-gdpr-compliant-analytics-tools) – it has a built-in consent manager to assist with this, too.
 
 ### What does Piwik PRO include?
 
 - **Analytics:** Web and mobile app analytics.
-- **Tag Manager and Customer Data Platform:** Both sit alongside analytics, and the Customer Data Platform comes with the Business and Enterprise plans.
+- **Tag Manager and Customer Data Platform:** Both sit alongside analytics, and the Customer Data Platform (now called Data Activation) comes with the Business and Enterprise plans.
 - **Consent management:** A consent manager for collecting and storing visitor consent.
 - **Hosting:** Public cloud, or private cloud on the top Enterprise tier.
 
@@ -283,11 +283,11 @@ Amplitude's Free plan covers 2 million events a month. Plus starts at $0, with t
 
 Five more options, if none of the six fit:
 
-- **Matomo**: Open source web analytics. Matomo doesn't sign a BAA and says its cloud service isn't HIPAA compliant, so the HIPAA route is to self-host Matomo On-Premise on infrastructure you control.
-- **Pendo**: Product analytics and in-app guides. Pendo says it supports HIPAA customers through a BAA.
+- **[Matomo](/compare/posthog-vs-matomo)**: Open source web analytics. Matomo doesn't sign a BAA and says its cloud service isn't HIPAA compliant, so the HIPAA route is to self-host Matomo On-Premise on infrastructure you control.
+- **[Pendo](/compare/posthog-vs-pendo)**: Product analytics and in-app guides. Pendo says it supports HIPAA customers through a BAA.
 - **Adobe Customer Journey Analytics**: On Adobe's list of HIPAA-ready services, for customers with the right license and a signed BAA. Adobe Analytics isn't on that list.
-- **Fullstory**: Session replay and behavioral analytics. It offers a BAA to customers on paid plans, but still prohibits them from using Fullstory to collect health data.
-- **Statsig**: Experimentation, feature flags, and product analytics. Its Enterprise plan lists HIPAA eligibility with a BAA, and Amplitude took on the Statsig brand and customers in May 2026.
+- **[Fullstory](/compare/posthog-vs-fullstory)**: Session replay and behavioral analytics. It offers a BAA to customers on paid plans, but still prohibits them from using Fullstory to collect health data.
+- **[Statsig](/compare/posthog-vs-statsig)**: Experimentation, feature flags, and product analytics. Its Enterprise plan lists HIPAA eligibility with a BAA, and Amplitude took on the Statsig brand and customers in May 2026.
 
 ## Which HIPAA-compliant analytics tool should you choose?
 
@@ -296,7 +296,7 @@ Five more options, if none of the six fit:
 - Want to run analytics on your own infrastructure, with or without a BAA? **Countly**
 - Already using non-HIPAA-compliant tools and need a PHI firewall in front of them? **Freshpaint**
 - Need web analytics, consent management, and a CDP with a BAA? **Piwik PRO**
-- Want retention-focused product analytics with a BAA that also covers AI features? **Amplitude**
+- Want product analytics with a BAA that also covers AI features? **Amplitude**
 
 ## Is PostHog right for you?
 
@@ -306,7 +306,7 @@ We're biased, obviously, but we think PostHog is the best choice for HIPAA-compl
 
 - You want one BAA to cover product analytics, session replay, feature flags, experiments, error tracking, and surveys, instead of signing agreements with several vendors. (PostHog AI and the managed reverse proxy are [excluded](/docs/privacy/hipaa-compliance).)
 - You want a published price: the BAA comes with the [Boost package](/platform-packages) at $250 a month, on top of usage-based pricing with a free tier
-- You want privacy controls that mask sensitive data in the browser or app, before it's sent
+- You want [privacy controls](/docs/session-replay/privacy) that mask sensitive data in the browser or app, before it's sent
 - You want your coding agent to query your product data through [the MCP](/mcp), with your AI provider under its own BAA if that data includes PHI
 
 It's completely free to get started – no credit card required. You can add a platform package and sign the BAA when you're ready to send PHI. Our [setup wizard](/docs/ai-engineering/ai-wizard) handles configuration in minutes, or you can check out our [HIPAA docs](/docs/privacy/hipaa-compliance) to do it yourself.
@@ -400,7 +400,7 @@ One caveat for HIPAA: PostHog AI and other AI features aren't [covered by the BA
 <details>
   <summary>Is self-hosting analytics better than signing a BAA?</summary>
 
-There's no objectively correct answer. In theory, self-hosting is preferable as it means you don't share any data with third-parties, and thus don't need to sign a BAA at all.
+Not necessarily. Self-hosting means you don't share any data with third parties, and thus don't need to sign a BAA with an analytics vendor at all.
 
 But self-hosting also presents additional risks. You're wholly liable for ensuring your analytics infrastructure is secure, which can be challenging without internal expertise. If that's the case, it may be better to rely on a HIPAA-compliant business associate who has experience hosting analytics at scale.
 
@@ -436,7 +436,7 @@ Based on our research, the best HIPAA-compliant analytics tools right now are:
 3. **Countly** – Best for teams that want to run analytics on their own infrastructure
 4. **Freshpaint** – Best for teams that need a PHI-safe layer in front of existing non-compliant tools
 5. **Piwik PRO** – Best for web analytics with consent management and a BAA
-6. **Amplitude** – Best for retention-focused analytics with a BAA that also covers AI features
+6. **Amplitude** – Best for product analytics with a BAA that also covers AI features
 
 </details>
 
