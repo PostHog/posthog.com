@@ -44,7 +44,14 @@ PostHog reads the issuer's discovery document and keys every 5 minutes, and when
 
 A custom issuer policy matches on `sub` and on at least one other claim of the token, each with an exact value. A token that doesn't carry a required claim never matches. Claims that hold `true`, `false`, or a whole number match their text, such as `"true"` or `"42"`. Claims that hold a list or an object never match.
 
-PostHog requires at least one claim besides `sub`, because many issuers build `sub` from names that someone else can take after a rename, such as a username or a project path. Prefer a claim that never changes, such as an ID. Self-managed GitLab puts the project path in `sub`, so PostHog requires a `project_id` claim for those subjects. GitHub Enterprise puts the repository name in `sub`, so PostHog requires a `repository_id` claim for subjects that contain `repo:`.
+PostHog requires at least one claim besides `sub`, because many issuers build `sub` from names that someone else can take after a rename, such as a username or a project path. Prefer a claim that never changes, such as an ID. Self-managed GitLab and GitHub Enterprise put a path in `sub`, so their policies follow the same rules as the [GitLab](/docs/api/oidc/gitlab) and [GitHub Actions](/docs/api/oidc/github-actions) providers:
+
+- For a subject that contains `project_path:`, add a `project_id` claim, and a `job_project_id` claim with the same ID. In a merge request pipeline, `project_id` names the merge request's source project, which can differ from the project the job runs in. A `ref` claim needs `ref_type` too, and an `environment` claim needs `environment_action`.
+- For a subject that contains `repo:`, add a `repository_id` claim. A branch or workflow claim, such as `ref` or `workflow_ref`, needs `event_name` or `environment` too, because pull request runs from forks carry the base branch's ref.
+
+Besides the ID claims, these policies need at least one claim that limits which runs match, such as `ref`, `environment` or `event_name`, as the built-in providers do. A claim written into `sub`, such as `ref:refs/heads/main`, counts for these rules.
+
+A project can have up to 20 enabled policies for the same issuer and subject.
 
 ## Set up a trusted workload
 
