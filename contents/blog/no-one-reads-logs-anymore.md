@@ -2,9 +2,11 @@
 title: "No one reads logs anymore (but your agents do)"
 date: 2026-12-08
 author:
-  - sara-verdi
-featuredImageType: 
-ogImage: https://res.cloudinary.com/dmukukwp6/image/upload/bad_logs_make_dumb_agents_dd38947b62.png
+  - sara-verdi 
+featuredImage: >-
+  https://res.cloudinary.com/dmukukwp6/image/upload/ai_observability_vs_evals_what_s_the_difference_d39feb55a4.png
+featuredImageType: full
+ogImage: generated
 tags:
   - Engineering
   - AI
