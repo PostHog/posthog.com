@@ -70,7 +70,20 @@ If an active flag [depends on this flag](/docs/feature-flags/dependencies), dire
 
 For a flag [change request](/docs/settings/approvals), PostHog checks the requester's property access when they submit the request. A later change to their access doesn't apply to it.
 
-A [scheduled flag change](/docs/feature-flags/scheduled-flag-changes) runs with the access of the member who made it, so the rules above apply to it. If that member is no longer in the organization, a scheduled change that turns on the flag or changes its targeting fails when its release conditions use person or group properties. PostHog doesn't retry a change that fails this way.
+For a [scheduled flag change](/docs/feature-flags/scheduled-flag-changes), PostHog checks the access of the member who creates or edits the schedule. You can't save a schedule that turns on a flag whose release conditions use a property you don't have access to. You also can't save a schedule that sets release conditions that use such a property, even if they match the flag's current conditions. If an active flag that depends on this flag uses such a property, you can't save either kind of schedule. When the schedule runs, PostHog applies the change as saved, even if the member's access changed or they left the organization.
+
+A release condition on a [cohort](/docs/data/cohorts) doesn't count the properties in the cohort's criteria. Those criteria have their own rules, which [Cohorts and actions](#cohorts-and-actions) describes. If [resource access control](/docs/settings/access-control) hides a cohort from you, you can't add a release condition on that cohort, but you can keep one that the flag already has.
+
+## Cohorts and actions
+
+A cohort's criteria can't filter on a person, group, or event property that you don't have access to. PostHog also checks each cohort and [action](/docs/data/actions) that the criteria include, at any depth. The steps of an action follow the same rule.
+
+If a cohort or action already uses a property that you don't have access to, you can still rename it, and you can remove every such property from its criteria or steps. You can't make other changes to its criteria or steps. You also can't restore the cohort if it's deleted, or change it from static to dynamic.
+
+If any property is hidden from you, you also can't:
+
+- Add a SQL expression filter, or another filter that can read any property, to a cohort's criteria or an action's steps
+- Create or restore a cohort that is built from a query
 
 ## Prevent a role from exporting your user base
 
