@@ -12,6 +12,7 @@ import {
 import { getChangelogDocsPath, stripPostHogOrigin } from '../src/components/Changelog/docsLinks'
 import { buildMcpBrief, BriefToolCategory } from '../src/components/MCPPage/agentBrief'
 import { buildSlackBrief } from '../src/components/SlackApp/agentBrief'
+import { buildCliBrief } from '../src/components/CLIPage/agentBrief'
 import { buildScaleBrief } from '../src/components/Scale/brief'
 import { calculatePrice, withCompanionAddons } from '../src/components/Pricing/PricingCalculator/calculatorLogic'
 import { freeAllowance, pluralUnit, tierRows } from '../src/components/Pricing/PricingCalculator/tierRows'
@@ -705,6 +706,13 @@ export const generateSlackMd = () => {
     console.log('Generated: slack.md')
 }
 
+// /cli is a React page, so its brief is written by hand. See components/AgentBrief.
+export const generateCliMd = () => {
+    const publicPath = path.resolve(__dirname, '../public')
+    fs.writeFileSync(path.join(publicPath, 'cli.md'), buildCliBrief(new Date().toISOString().slice(0, 10)), 'utf8')
+    console.log('Generated: cli.md')
+}
+
 export const generateScaleMd = () => {
     const publicPath = path.resolve(__dirname, '../public')
     const pageDataPath = path.join(publicPath, 'page-data/scale/page-data.json')
@@ -1242,6 +1250,7 @@ ${llmsTxtCompareSection(compareLlmsTxtPages, false)}
 - [FAQ](https://posthog.com/faq.md): short answers about PostHog, pricing and billing, privacy and compliance, self-hosting, and the company
 - [MCP brief](https://posthog.com/mcp.md): what the PostHog MCP server does, its limits, safety controls, and tools
 - [Slack app brief](https://posthog.com/slack.md): what the PostHog Slack app does, when it fits, setup, and pricing
+- [CLI brief](https://posthog.com/cli.md): how to install hog, the PostHog CLI, set up PostHog with \`hog setup\`, and use PostHog from a shell or CI
 - [Scale brief](https://posthog.com/scale.md): how much data PostHog Cloud handled in one recent day, and where to find live uptime
 - [OpenAPI spec](https://posthog.com/openapi.json): the PostHog REST API as one OpenAPI document
 

@@ -15,6 +15,7 @@ import {
     generateProductPagesMarkdown,
     generateMcpMd,
     generateSlackMd,
+    generateCliMd,
     generateScaleMd,
 } from './rawMarkdownUtils'
 import { MARKDOWN_CONTENT_PATHS } from '../src/constants'
@@ -173,6 +174,7 @@ const generateMarkdownArtifacts = async (graphql: any) => {
     generateProductPagesMarkdown(billingProducts)
     generateMcpMd()
     generateSlackMd()
+    generateCliMd()
     generateScaleMd()
 
     // Generate changelog.md (+ per-year archives) from build-time Roadmap nodes for LLMs/agents.
