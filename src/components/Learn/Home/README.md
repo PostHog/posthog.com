@@ -10,7 +10,7 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary` with every Learn TV video, grouped by product. Each card opens the video in its own window. See [`LearnTV`](../LearnTV/README.md) |
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
-| `/learn/friends` | `src/pages/learn/friends.tsx` | Learn with friends: three doors, This week, Last session, Shipped by friends, Conversations you could add to, Thank you, and In person |
+| `/learn/friends` | `src/pages/learn/friends.tsx` | Community: three doors, This week, Last session, Shipped by friends, Conversations you could add to, Thank you, and In person |
 | `/learn/forum` | `src/pages/learn/forum.tsx` | Forum, with no hero: a guide filter, Ask about a guide, Waiting on a human, Recently active, and Thank you. It reads the forum and posts nothing |
 | `/learn/discord` | `src/pages/learn/discord.tsx` | Discord, with no hero: live sessions (the next session, then 2 weeks), formats, recaps, server counts, and where to ask what |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
@@ -24,7 +24,7 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 | `index.tsx` | `LearnHome`: SEO, the `ReaderView` shell, the sidebar items, the hero, and the pocket guide collection |
 | `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
 | `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
-| `LearnWithFriends.tsx` | The Learn with friends section: the heading, the three doors (Forum `/learn/forum`, Discord `/learn/discord`, Events `/events`), then the sections below in research order, in one column |
+| `LearnWithFriends.tsx` | The Community section (`/learn/friends`): the heading, the three doors (Forum `/learn/forum`, Discord `/learn/discord`, Events `/events`), then the sections below in research order, in one column |
 | `LearnDiscord.tsx` | The Discord section. Live sessions starts with `NextLiveSession`, then reuses the `LiveSessions` ticket, one per start in this week and next week (Monday to Sunday, in the reader's time zone). The member and online counts, the format details, and the recaps are sample data, marked with a Sample data badge, until the feed has the fields. Never show member messages, attendee lists, usernames, or the Discord widget: Discord's developer policy allows staff events and counts only |
 | `LearnForum.tsx` | The Forum section. One `useQuestions` read of threads with any pocket guide's forum tag, from the last 180 days. Waiting on a human lists threads with no reply except from the author and PostHog AI (profile 28378) |
 | `OpenConversations.tsx` | Conversations you could add to: open forum threads, below Shipped by friends |

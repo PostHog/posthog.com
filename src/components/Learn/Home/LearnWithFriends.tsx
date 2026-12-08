@@ -55,7 +55,7 @@ function Door({ door }: { door: (typeof DOORS)[number] }): JSX.Element {
 export default function LearnWithFriends(): JSX.Element {
     return (
         <section className="@container leading-normal">
-            <h2 className="m-0 text-xl font-bold leading-7">Learn with friends</h2>
+            <h2 className="m-0 text-xl font-bold leading-7">Community</h2>
             <ul className="m-0 mt-5 grid list-none grid-cols-1 gap-4 p-0 @lg:grid-cols-3">
                 {DOORS.map((door) => (
                     <Door key={door.name} door={door} />

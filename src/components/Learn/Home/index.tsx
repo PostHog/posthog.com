@@ -68,7 +68,7 @@ const SECTIONS: Record<LearnHomeSection, { title: string; description: string }>
             'Twig is a demo vacation rental site with PostHog built in. Click around, then see the events behind it.',
     },
     friends: {
-        title: 'Learn with friends – Learn – PostHog',
+        title: 'Community – Learn with friends – Learn – PostHog',
         description:
             'See what other builders shipped with PostHog, join their conversations, and find them on Discord.',
     },
@@ -77,7 +77,7 @@ const SECTIONS: Record<LearnHomeSection, { title: string; description: string }>
         description: 'Forum threads about the pocket guides, and the questions that still wait on a human answer.',
     },
     discord: {
-        title: 'Discord – Learn – PostHog',
+        title: 'Discord – Learn with friends – Learn – PostHog',
         description: 'Live sessions with the PostHog team and other builders on Discord, and where to ask what.',
     },
     you: {
