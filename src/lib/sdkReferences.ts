@@ -1,6 +1,6 @@
 import sdkMarkdownReferences from '../../gatsby/sdkMarkdownReferences.js'
 
-/** SDKs whose reference is served at `/docs/libraries/<slug>` (or `/docs/libraries/<slug>/reference`) instead of `/docs/references/<id>`. */
+/** SDKs whose generated Markdown reference is served under `/docs/libraries/<slug>`. */
 export const LIBRARY_REFERENCE_SDK_IDS: readonly string[] = sdkMarkdownReferences.PUBLISHED_SDK_REFERENCES
 
 /** SDKs whose generated reference lives at `/docs/libraries/<slug>/<version>` because `/docs/libraries/<slug>` stays a human Setup page. */
@@ -8,7 +8,9 @@ export const VERSION_ONLY_REFERENCE_SDKS: Readonly<Record<string, string>> =
     sdkMarkdownReferences.VERSION_ONLY_REFERENCE_SDKS
 
 export const getSdkReferenceUrl = (sdkId: string): string => {
-    if (!LIBRARY_REFERENCE_SDK_IDS.includes(sdkId)) return `/docs/references/${sdkId}`
+    if (!LIBRARY_REFERENCE_SDK_IDS.includes(sdkId)) {
+        throw new Error(`Unknown published SDK reference ID: ${sdkId}`)
+    }
     const slug = sdkId.replace(/^posthog-/, '')
     const versionPage = VERSION_ONLY_REFERENCE_SDKS[sdkId]
     return versionPage ? `/docs/libraries/${slug}/${versionPage}` : `/docs/libraries/${slug}`

@@ -1,5 +1,5 @@
 /**
- * Versioned SDK reference path parsing, URL routing, and Vercel redirect invariants.
+ * SDK reference URL routing, metadata, anchor sanitization, and Vercel redirect invariants.
  *
  * Run: pnpm test:sdk-references
  */
@@ -98,8 +98,8 @@ describe('sdkReferenceSlug and getSdkReferenceUrl', () => {
         assert.equal(getSdkReferenceUrl('posthog-react-native'), '/docs/libraries/react-native')
     })
 
-    test('routes SDKs without a Markdown reference to /docs/references/<id>', () => {
-        assert.equal(getSdkReferenceUrl('posthog-php'), '/docs/references/posthog-php')
+    test('throws for an unpublished SDK ID', () => {
+        assert.throws(() => getSdkReferenceUrl('posthog-unknown'), /Unknown published SDK reference ID/)
     })
 
     test('PUBLISHED_SDK_METADATA matches PUBLISHED_SDK_REFERENCES and resolves known logos', () => {
