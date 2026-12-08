@@ -13,7 +13,6 @@ import {
     IconPeople,
     IconPlay,
     IconRocket,
-    IconSparkles,
     IconTrending,
     IconUser,
     IconVideoCamera,
@@ -38,6 +37,22 @@ import NextLiveSession from './NextLiveSession'
 import YourLearning from './YourLearning'
 import VideoLibrary from '../LearnTV/VideoLibrary'
 
+// Blank pages for sidebar items that do not have content yet. Each one shows only its heading and description.
+const PLACEHOLDER_SECTIONS = {
+    home: { heading: 'Home', description: 'Everything in Learn, in one place.' },
+    partners: { heading: 'Partners', description: 'Partners who build with PostHog.' },
+    newsletter: { heading: 'Newsletter', description: 'Product for Engineers, in your inbox.' },
+    'startup-credits': { heading: 'Startup credits', description: 'Credits and perks for early-stage startups.' },
+    events: { heading: 'Events', description: 'Meetups, hack nights, and hangouts.' },
+    hogpatch: { heading: 'Hogpatch', description: 'Hogpatch, for YC batches.' },
+    campus: { heading: 'PostHog on campus', description: 'PostHog for students.' },
+    profile: { heading: 'Profile', description: 'Your community profile.' },
+    activity: { heading: 'Activity', description: 'Everything you’ve done across posthog.com.' },
+    stats: { heading: 'Stats', description: 'What you’ve finished and the people you’ve helped.' },
+}
+
+type PlaceholderSection = keyof typeof PLACEHOLDER_SECTIONS
+
 export type LearnHomeSection =
     | 'pocket-guides'
     | 'videos'
@@ -47,8 +62,11 @@ export type LearnHomeSection =
     | 'forum'
     | 'discord'
     | 'you'
+    | PlaceholderSection
 
-const SECTIONS: Record<LearnHomeSection, { title: string; description: string }> = {
+const isPlaceholder = (section: LearnHomeSection): section is PlaceholderSection => section in PLACEHOLDER_SECTIONS
+
+const SECTIONS: Record<Exclude<LearnHomeSection, PlaceholderSection>, { title: string; description: string }> = {
     'pocket-guides': {
         title: 'Learn – PostHog',
         description:
@@ -90,7 +108,7 @@ const SECTIONS_WITHOUT_HERO: LearnHomeSection[] = ['friends', 'forum', 'discord'
 
 const NAV_ITEMS = [
     { name: 'Learn' },
-    { name: 'Home', disabled: true, icon: <IconHome />, badge: { title: 'Soon' } },
+    { name: 'Home', url: '/learn/home', icon: <IconHome className="text-green" /> },
     { name: 'Pocket guides', url: '/learn', icon: <IconBook className="text-brand-purple" /> },
     { name: 'Videos', url: '/learn/videos', icon: <IconVideoCamera className="text-brand-tangerine" /> },
     { name: 'Prompts', url: '/learn/prompts', icon: <IconCode className="text-brand-blue" /> },
@@ -104,18 +122,27 @@ const NAV_ITEMS = [
         // Stroke the filled brand path so it matches the outline icons around it (same as the taskbar menu)
         icon: <IconDiscord className="text-blue" fill="none" stroke="currentColor" strokeWidth={1.2} />,
     },
-    { name: 'Partners', url: '/partnerships', icon: <IconBuilding className="text-purple" /> },
-    { name: 'Newsletter', url: '/newsletter', icon: <IconNewspaper className="text-red" /> },
+    { name: 'Partners', url: '/learn/partners', icon: <IconBuilding className="text-purple" /> },
+    { name: 'Newsletter', url: '/learn/newsletter', icon: <IconNewspaper className="text-brand-tangerine" /> },
     { name: 'Founders and builders' },
-    { name: 'Startup credits', url: '/startups', icon: <IconRocket className="text-brand-tangerine" /> },
-    { name: 'Events', url: '/events', icon: <IconCalendar className="text-red" /> },
-    { name: 'Hogpatch', url: '/handbook/people/hogpatch', icon: <IconMapPin className="text-purple" /> },
-    { name: 'PostHog on campus', url: '/students', icon: <IconGraduationCap className="text-blue" /> },
+    { name: 'Startup credits', url: '/learn/startup-credits', icon: <IconRocket className="text-brand-tangerine" /> },
+    { name: 'Events', url: '/learn/events', icon: <IconCalendar className="text-red" /> },
+    { name: 'Hogpatch', url: '/learn/hogpatch', icon: <IconMapPin className="text-purple" /> },
+    { name: 'PostHog on campus', url: '/learn/campus', icon: <IconGraduationCap className="text-blue" /> },
     { name: 'For you' },
-    { name: 'Profile', url: '/community/profiles/me', icon: <IconUser className="text-green" /> },
-    { name: 'Activity', disabled: true, icon: <IconActivity />, badge: { title: 'Soon' } },
-    { name: 'Stats', disabled: true, icon: <IconTrending />, badge: { title: 'Soon' } },
-    { name: 'Learning path', url: '/learn/you', icon: <IconSparkles className="text-purple" /> },
+    { name: 'Profile', url: '/learn/profile', icon: <IconUser className="text-green" /> },
+    {
+        name: 'Activity',
+        url: '/learn/activity',
+        icon: <IconActivity className="text-blue" />,
+        badge: { title: 'Soon' },
+    },
+    {
+        name: 'Stats',
+        url: '/learn/stats',
+        icon: <IconTrending className="text-brand-tangerine" />,
+        badge: { title: 'Soon' },
+    },
 ]
 
 const START_LINKS = [
@@ -234,9 +261,25 @@ function PocketGuideCollection(): JSX.Element {
     )
 }
 
-/** The Learn home at `/learn`, `/learn/videos`, `/learn/prompts`, `/learn/playground`, `/learn/friends`, `/learn/forum`, `/learn/discord`, and `/learn/you`: a sidebar, the hero (not on `/learn/friends`, `/learn/forum`, `/learn/discord`, or `/learn/you`), then one section. */
+/** A blank page for a sidebar item: its heading and description, and space for the content to come. */
+function Placeholder({ section }: { section: PlaceholderSection }): JSX.Element {
+    const { heading, description } = PLACEHOLDER_SECTIONS[section]
+    return (
+        <section>
+            <h1 className="m-0 text-xl font-bold">{heading}</h1>
+            <p className="mb-0 mt-1 text-secondary">{description}</p>
+        </section>
+    )
+}
+
+/** The Learn home at `/learn` and its other `/learn/*` sections (see the README): a sidebar, the hero (not on `/learn/friends`, `/learn/forum`, `/learn/discord`, `/learn/you`, or a blank page), then one section. */
 export default function LearnHome({ section }: { section: LearnHomeSection }): JSX.Element {
-    const { title, description } = SECTIONS[section]
+    const { title, description } = isPlaceholder(section)
+        ? {
+              title: `${PLACEHOLDER_SECTIONS[section].heading} – Learn – PostHog`,
+              description: PLACEHOLDER_SECTIONS[section].description,
+          }
+        : SECTIONS[section]
     return (
         <>
             <SEO title={title} description={description} image="/images/og/default.png" />
@@ -251,7 +294,8 @@ export default function LearnHome({ section }: { section: LearnHomeSection }): J
                 leftSidebar={<TreeMenu items={NAV_ITEMS} appearance="sidebar" />}
             >
                 <div className="@container not-prose">
-                    {!SECTIONS_WITHOUT_HERO.includes(section) && <Hero />}
+                    {!SECTIONS_WITHOUT_HERO.includes(section) && !isPlaceholder(section) && <Hero />}
+                    {isPlaceholder(section) && <Placeholder section={section} />}
                     {section === 'pocket-guides' && <PocketGuideCollection />}
                     {section === 'videos' && <VideoLibrary />}
                     {section === 'prompts' && <PromptLibrary />}
