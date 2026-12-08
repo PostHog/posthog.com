@@ -12,8 +12,9 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
 | `/learn/friends` | `src/pages/learn/friends.tsx` | Learn with friends: a Discord card, then Shipping & learning, then open forum conversations, then Cracked contributors |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
+| `/learn/home`, `/learn/forum`, `/learn/discord`, `/learn/partners`, `/learn/newsletter`, `/learn/startup-credits`, `/learn/events`, `/learn/hogpatch`, `/learn/campus`, `/learn/profile`, `/learn/activity`, `/learn/stats` | `src/pages/learn/<slug>.tsx` | Blank pages: only a heading and a description, from `PLACEHOLDER_SECTIONS` in `index.tsx`. Add the content of a page there |
 
-Each page renders `<LearnHome section="..." />`. Every section shows the same sidebar. Every section except Your learning shows the hero.
+Each page renders `<LearnHome section="..." />`. Every section shows the same sidebar. The hero shows on every section except Your learning and the blank pages.
 
 ## Files
 
@@ -38,7 +39,7 @@ The sidebar is a `TreeMenu` with `appearance="sidebar"`.
 - **Videos** links to `/learn/videos`.
 - The groups follow the "Sidenav v2" frame in the Learn-platform Figma file (`2060:165`): Learn, Learn with friends, Founders and builders, and For you.
 - **Community** under Learn with friends links to `/learn/friends`.
-- Items without a page yet (Learn **Home**, **Activity**, **Stats**) are disabled with a **Soon** badge.
+- Every item links to a page under `/learn`. Items that do not have content yet link to a blank page (see [Pages](#pages)). **Activity** and **Stats** also show a **Soon** badge.
 
 ## Search
 
