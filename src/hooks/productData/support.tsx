@@ -251,7 +251,22 @@ export const support = {
     ai: {
         image: 'https://res.cloudinary.com/dmukukwp6/image/upload/posthog_ai_hogs_d4c45b4550.png',
         imageAlt: 'A support team of hedgehogs at their desks',
-        intro: 'Ask PostHog AI to triage tickets, investigate them, and draft replies. It reads the ticket, the replay, and the errors.',
+        // The intro lists the surfaces itself, because Support also works in Slack.
+        intro: (
+            <>
+                Ask PostHog AI to triage tickets, investigate them, and draft replies. It reads the ticket, the replay,
+                and the errors. Works in{' '}
+                <Link to="/ai" state={{ newWindow: true }} className="font-semibold underline">
+                    PostHog AI
+                </Link>{' '}
+                (in-app chat),{' '}
+                <Link to="/desktop" state={{ newWindow: true }} className="font-semibold underline">
+                    PostHog Desktop
+                </Link>{' '}
+                (our AI code editor), Slack, and in your product editor (using the MCP).
+            </>
+        ),
+        hideSurfaces: true,
         mcpFeatures: ['conversations'],
         groups: [
             {
