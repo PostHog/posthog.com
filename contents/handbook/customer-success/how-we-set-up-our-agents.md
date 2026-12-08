@@ -85,7 +85,34 @@ Your setup has four parts: the instructions file, your skills, your MCP servers,
 
 ## Keep your setup current
 
-Each new model changes what works, and instructions that you wrote for the last model can slow the next one down. When a new model ships, give your agent the provider's prompting guide. Ask it to audit your instructions file, skills, and hooks against the guide, and read the diff before you keep any change. To see each guide when it ships, add the [claude.dev feed](https://claude.dev/rss.xml) and the [OpenAI Developers feed](https://developers.openai.com/rss.xml) to a Slack channel with the [RSS app](https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack). To see what other people at PostHog learn about a new model, read the `#dev-ai` channel.
+Each new model changes what works. Instructions, skills, and guardrails that you wrote to patch an older model can raise cost or slow down the next one. Anthropic covers these patterns in [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/).
+
+### Run a prompt audit after model updates
+
+In Claude Code, update the CLI and run the built-in audit on your `CLAUDE.md` files and skills:
+
+```bash
+claude update
+claude
+> /doctor prompt-audit
+```
+
+If you maintain a custom harness or unattended workflow on the Claude API, run `/claude-api prompt-audit` and `/claude-api harness-audit` in that repo instead. For other providers, give your agent the new prompting guide and ask it to audit your instructions file, skills, and hooks. Read the diff before you keep any change.
+
+### What to trim and what to keep
+
+| Area | Trim | Keep |
+| --- | --- | --- |
+| Verification | Rituals like "double-check your work" and intermediate reviews after every tool call | One check on finished work against clear completion criteria |
+| Effort | ALL-CAPS boosters (`IMPORTANT`, `MUST`, `CRITICAL`) and scripted reasoning tags | `/effort` to control depth. Raise effort before adding more rules |
+| Process guidance | Rigid step-by-step scripts and blanket rules with no context | The goal, why it matters, and rules that state when and why they apply |
+| Tools | Overlapping single-purpose tools | General tools with simple interfaces, such as shell or SQL, plus narrow tools for hard safety boundaries |
+| Sub-agents | Mandatory delegation and fixed org-chart roles | One agent with skills by default, plus clear criteria for when delegation pays off |
+| Limits and feedback | Undersized token budgets and hidden timeouts that cause early stops | Visible time and token limits, hard approval backstops, and a way for unattended agents to log missing files, broken credentials, or silent tool failures |
+
+### Follow model updates
+
+To see each prompting guide when it ships, add the [claude.dev feed](https://claude.dev/rss.xml) and the [OpenAI Developers feed](https://developers.openai.com/rss.xml) to a Slack channel with the [RSS app](https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack). To see what other people at PostHog learn about a new model, read the `#dev-ai` channel.
 
 ## Daily use cases
 
