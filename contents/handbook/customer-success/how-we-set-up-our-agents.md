@@ -12,9 +12,7 @@ Two other pages cover the rest. [Analyzing customer issues](/handbook/customer-s
 
 - **Claude:** Request an invite to our team plan with the 1Password SaaS Manager app in Slack. SSO does not add you.
 - **ChatGPT and Codex:** Ask for a seat in <PrivateLink url="https://posthog.slack.com/archives/C08U0ERMESF">#chat-gpt-team</PrivateLink>. SSO does not add you here either.
-- **Other tools:** Sign up with your `@posthog.com` email, and pay with your Brex card. The full rules are in [Spending money](/handbook/people/spending-money#software).
-
-We do not have a company plan for Gemini. Ask in <PrivateLink url="https://posthog.slack.com/archives/C017WDX3BFZ">#team-people-and-ops</PrivateLink> before you buy a Gemini subscription.
+- **Gemini and other tools:** We do not have a company plan for these. Sign up with your `@posthog.com` email, and pay with your Brex card. The full rules are in [Spending money](/handbook/people/spending-money#software).
 
 ## The parts of a setup
 
@@ -22,7 +20,7 @@ A setup has more parts than the model. Most of us use one tool from each row:
 
 | Part | What it does | What the team uses |
 | --- | --- | --- |
-| Harness | Runs the model and gives it tools | Claude Code, Codex, PostHog Desktop, and the PostHog Slack app |
+| Harness | Runs the model and gives it tools | Claude Code, Codex, and the PostHog Slack app |
 | Agent workspace | Holds many agent sessions in one window | [Herdr](https://herdr.dev), [cmux](https://cmux.com), [Ghostty](https://ghostty.org), [iTerm2](https://iterm2.com), [Warp](https://www.warp.dev), and [T3 Code](https://t3.codes) |
 | Editor | Shows and edits the files that agents write | [VS Code](https://code.visualstudio.com), [Cursor](https://cursor.com), [Zed](https://zed.dev), and [Sublime Text](https://www.sublimetext.com) |
 | Notes | Keeps what you learn about each account | [Obsidian](https://obsidian.md) |
@@ -31,7 +29,7 @@ A setup has more parts than the model. Most of us use one tool from each row:
 
 Most of us run Claude Code with the PostHog plugin. The install steps are in [Sales & CS tools](/handbook/growth/sales/sales-and-cs-tools#ai-investigation-tools). We keep several sessions open in an agent workspace at the same time, usually one for each account or task.
 
-- In PostHog Desktop, run on your team plan subscription, not on API pricing. API pricing costs PostHog much more for the same work.
+- Sign in to Claude Code with your team plan account, not with an API key. API pricing costs PostHog much more for the same work.
 - To work in a customer's project through the MCP, use the PostHog plugin in Claude Code. The `claude.ai` connector always signs in as you, and you cannot pick a project. Follow the [rules for impersonating users](/handbook/company/security#impersonating-users).
 
 ## Herdr and PostHog's shared pieces
@@ -54,9 +52,9 @@ Run `./install.sh` again to get your teammates' changes. Start with these pieces
 
 The repo is public, so keep customer data, tokens, and internal URLs out of any piece that you add, including its screenshots.
 
-## Setups on the team
+## Building your own setup
 
-People shared these setups in <PrivateLink url="https://posthog.slack.com/archives/C08M011SBCM">#team-customer-success</PrivateLink>. Tools change fast, so ask the person what they use now.
+Over time, each CSM finds the best setup that works for them. The fastest way to build your own is to start from someone else's, and adapt it to what works for you. Setups are often shared in <PrivateLink url="https://posthog.slack.com/archives/C08M011SBCM">#team-customer-success</PrivateLink>. A few great examples are below. Tools change fast, so ask the person what they use now.
 
 - <TeamMember name="Ella Cullen" /> uses Herdr with a custom CS layout. The account cards show how long since Ella last touched each account. A to-do list starts a Claude helper for each new item. Call prep opens 10 minutes before each customer meeting.
 - <TeamMember name="Jake Sciotto" /> runs Claude Code in Herdr and iTerm2. Jake uses Sublime Text and VS Code for files, Obsidian for notes, Raycast for dictation, Granola for calls, and <a href="https://talyn.dev">Talyn</a> for agent sessions in the cloud.
