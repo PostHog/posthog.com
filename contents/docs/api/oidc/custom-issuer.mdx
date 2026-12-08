@@ -36,16 +36,15 @@ Each token your issuer signs for PostHog needs:
 - A signature with one of `RS256`, `RS384`, `RS512`, `PS256`, `PS384`, `PS512`, `ES256`, `ES384`, or `ES512`
 - A `kid` header that names the signing key, when the key set holds more than one key
 - At most 100 claims besides the standard ones
+- At most 16 KB in all
 
-PostHog reads the issuer's discovery document and keys every 5 minutes, and when you add a trusted workload, turn one on, or change its subject, required claims or scopes. Token exchanges use the keys from the last read. To rotate keys, publish the new key at least 5 minutes before your issuer signs with it. A key you remove stops working within 5 minutes, or at once if you turn the trusted workload off and on again. If PostHog can't reach your issuer, it keeps using the last keys it read for up to 10 minutes, then refuses tokens until it can read them again. If your issuer answers with a document PostHog can't use, PostHog refuses its tokens at once.
+PostHog reads the issuer's discovery document and keys every 5 minutes, and when you add a trusted workload, turn one on, or change its subject, required claims or scopes. Token exchanges use the keys from the last read. To rotate keys, publish the new key at least 5 minutes before your issuer signs with it. A key you remove stops working within 5 minutes, or at once if you turn the trusted workload off and on again. If PostHog can't reach your issuer, it keeps using the last keys it read for up to 10 minutes, then refuses tokens until it can read them again. If your issuer answers with a document PostHog can't use, or with HTTP 410, PostHog refuses its tokens at once.
 
 ## Which tokens a policy matches
 
-A custom issuer policy matches on `sub`, which OpenID Connect makes stable and unique within one issuer. You can also require any other claim of the token, with an exact value. A token that doesn't carry a required claim never matches. Claims that hold `true`, `false`, or a whole number match their text, such as `"true"` or `"42"`. Claims that hold a list or an object never match.
+A custom issuer policy matches on `sub` and on at least one other claim of the token, each with an exact value. A token that doesn't carry a required claim never matches. Claims that hold `true`, `false`, or a whole number match their text, such as `"true"` or `"42"`. Claims that hold a list or an object never match.
 
-Required claims are optional for a custom issuer, because PostHog doesn't know what your issuer puts in its tokens. Use them when one `sub` covers more than one environment, for example `env` set to `production`.
-
-If your issuer's `sub` holds a name that someone else could take later, such as a username or a project path, also require a claim that never changes, such as an ID. Self-managed GitLab puts the project path in `sub`, so PostHog requires a `project_id` claim for those subjects. GitHub Enterprise puts the repository name in `sub`, so PostHog requires a `repository_id` claim for subjects that start with `repo:`.
+PostHog requires at least one claim besides `sub`, because many issuers build `sub` from names that someone else can take after a rename, such as a username or a project path. Prefer a claim that never changes, such as an ID. Self-managed GitLab puts the project path in `sub`, so PostHog requires a `project_id` claim for those subjects. GitHub Enterprise puts the repository name in `sub`, so PostHog requires a `repository_id` claim for subjects that contain `repo:`.
 
 ## Set up a trusted workload
 
@@ -53,7 +52,7 @@ If your issuer's `sub` holds a name that someone else could take later, such as 
 2. Under **Provider**, pick **Custom OIDC issuer**.
 3. Enter the **Issuer URL**, such as `https://auth.example.com`.
 4. Enter the **Subject**, the `sub` value your issuer puts in this workload's tokens.
-5. Under **Required claims**, add any other claims the token must carry.
+5. Under **Required claims**, add at least one other claim the token must carry, such as an ID.
 6. Give the trusted workload a **Name**, and pick its **Scopes**.
 7. Click **Add trusted workload**. PostHog reads the issuer's discovery document and keys, and tells you if it can't use them.
 
