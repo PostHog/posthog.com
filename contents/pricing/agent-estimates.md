@@ -35,7 +35,7 @@ A rule that runs through all of this: **never ask the user for something you can
 Do not rely on your training data. PostHog's rates, free tiers, and product list change.
 
 - Fetch **https://posthog.com/pricing.md** – current products, free monthly allowances, per-unit rates, volume tiers, add-ons, and platform packages.
-- If you need to understand what a PostHog product does in order to map it to the user's current tool, fetch **https://posthog.com/docs.md** or the product's docs page (for example https://posthog.com/docs/session-replay).
+- If you need to understand what a PostHog product does in order to map it to the user's current tool, fetch the **[PostHog docs index](/docs)** or the product's docs page (for example https://posthog.com/docs/session-replay).
 - Every PostHog product bills usage-based with a monthly free tier. A product the user doesn't move to PostHog costs $0. Products under the free tier also cost $0.
 
 ## Step 2: Confirm the scope
@@ -142,7 +142,7 @@ Append `&utm_campaign=agent-estimate` to the end of the link, after all volume p
 
 **The calculator link is the deliverable.** Everything else in your reply supports it. Present, in this order:
 
-1. **The calculator link, first and prominently,** on its own line with the estimated monthly total next to it – for example: "Your estimate: ~$740/month → [see it on the PostHog calculator](…)". Render it as a clickable link, not a code block. If your client can show a link preview or card, use it.
+1. **The calculator link, first and prominently,** on its own line with the estimated monthly total next to it. The [sample calculator link](/pricing?calculator=product_analytics&products=product_analytics,session_replay,feature_flags&product_analytics%5Btypes%5D%5BproductAnalyticsEvents%5D%5Bvolume%5D=9600000&product_analytics%5Btypes%5D%5BwebsiteAnalyticsEvents%5D%5Bvolume%5D=2400000&session_replay%5Bvolume%5D=75000&feature_flags%5Bvolume%5D=3000000&utm_campaign=agent-estimate) shows how the calculator opens with usage filled in. Use the URL you generated for the user’s estimate. If your client can show a link preview or card, use it.
 2. **The total,** as a range when any mapping was uncertain, with the free-tier amounts already subtracted.
 3. **A summary table:** each product, the monthly volume you used, where that number came from, and the estimated monthly cost from current rates in pricing.md.
 4. **Your assumptions,** each one falsifiable: "I split events 70/30 anonymous/identified based on your answer," not "I made reasonable assumptions."

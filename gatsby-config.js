@@ -212,6 +212,8 @@ module.exports = {
                     const transformedPages = allPages
                         .filter(
                             ({ path }) =>
+                                // File system route templates (e.g. /startups/[...slug]) are not real pages
+                                !path.includes('[') &&
                                 !NOINDEX_APP_PAGE.test(path) &&
                                 !VERSIONED_SDK_REFERENCE.test(path) &&
                                 !isNoindexSdkReference(path) &&

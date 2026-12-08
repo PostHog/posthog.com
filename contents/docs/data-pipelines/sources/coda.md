@@ -32,13 +32,16 @@ Once the sync completes, you can start querying your Coda data in PostHog.
 
 Coda's data model is hierarchical: docs contain tables, and tables contain rows. PostHog injects parent linkage fields (`_doc_id`, `_table_id`) to form composite primary keys, since table and row IDs are only unique within their parent.
 
-| Table    | Description                                                                    | Primary keys                 |
-| -------- | ------------------------------------------------------------------------------ | ---------------------------- |
-| `docs`   | All documents in your workspace                                                | `id`                         |
-| `tables` | Tables within each document                                                    | `_doc_id`, `id`              |
-| `rows`   | Rows from every table of every document, with cell values keyed by column name | `_doc_id`, `_table_id`, `id` |
+| Table          | Description                                                                    | Primary keys                 |
+| -------------- | ------------------------------------------------------------------------------ | ---------------------------- |
+| `docs`         | All documents in your workspace                                                | `id`                         |
+| `tables`       | Tables within each document                                                    | `_doc_id`, `id`              |
+| `rows`         | Rows from every table of every document, with cell values keyed by column name | `_doc_id`, `_table_id`, `id` |
+| `pack_reviews` | Review submissions of each Coda Pack, with their review status                 | `packId`, `packReviewId`     |
 
 The `rows` table is a two-level fan-out endpoint — PostHog fetches all your docs, then all tables within each doc, then all rows within each table.
+
+The `pack_reviews` table fans out over Packs – PostHog fetches all your Packs, then the reviews of each Pack. Each review row carries its Pack ID from Coda's response, and the primary key pairs it with the review ID. Coda's Packs list also includes public Packs, but only Packs that your API token can manage return reviews. PostHog skips the Packs that it cannot read.
 
 ## Sync limitations
 

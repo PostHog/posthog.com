@@ -675,6 +675,134 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
         )
     }
 
+    const sourceForumContributors = async () => {
+        const host = process.env.GATSBY_SQUEAK_API_HOST
+        if (!host) {
+            console.warn('GATSBY_SQUEAK_API_HOST not set. Skipping forum contributors.')
+            return
+        }
+
+        const maxContributorsShown = 8
+        const aiProfileId = Number(process.env.GATSBY_AI_PROFILE_ID)
+        const now = new Date()
+        const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1))
+        const nextMonthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1))
+
+        type ContributorTopic = { label: string; slug: string; icon: string | null; sortOrder: number | null }
+        type ContributorTally = {
+            profileId: number
+            profile: any
+            replyCount: number
+            replyCountByTopicSlug: Map<string, { topic: ContributorTopic; replyCount: number }>
+        }
+        const tallyByProfileId = new Map<number, ContributorTally>()
+
+        const isCountedReply = (reply: any) => {
+            const profile = reply.attributes?.profile?.data
+            const question = reply.attributes?.question?.data
+            if (!profile || !question) return false
+            if (question.attributes.archived) return false
+            if (question.attributes.profile?.data?.id === profile.id) return false
+            if (question.attributes.forumTopic?.data?.attributes?.slug === 'introductions') return false
+            if (profile.attributes.startDate || profile.attributes.teams?.data?.length) return false
+            return profile.id !== aiProfileId
+        }
+
+        const tallyReply = (reply: any) => {
+            const profile = reply.attributes.profile.data
+            const topic: ContributorTopic | undefined =
+                reply.attributes.question.data.attributes.forumTopic?.data?.attributes
+            const tally = tallyByProfileId.get(profile.id) ?? {
+                profileId: profile.id,
+                profile: profile.attributes,
+                replyCount: 0,
+                replyCountByTopicSlug: new Map(),
+            }
+            tally.replyCount += 1
+            if (topic) {
+                const topicTally = tally.replyCountByTopicSlug.get(topic.slug) ?? { topic, replyCount: 0 }
+                topicTally.replyCount += 1
+                tally.replyCountByTopicSlug.set(topic.slug, topicTally)
+            }
+            tallyByProfileId.set(profile.id, tally)
+        }
+
+        const tallyRepliesFromPage = async (page: number): Promise<void> => {
+            const query = qs.stringify(
+                {
+                    filters: { createdAt: { $gte: monthStart.toISOString(), $lt: nextMonthStart.toISOString() } },
+                    sort: ['id:asc'],
+                    fields: ['id'],
+                    populate: {
+                        profile: {
+                            fields: ['firstName', 'lastName', 'color', 'gravatarURL', 'startDate'],
+                            populate: { teams: { fields: ['id'] }, avatar: { fields: ['url'] } },
+                        },
+                        question: {
+                            fields: ['archived'],
+                            populate: {
+                                profile: { fields: ['id'] },
+                                forumTopic: { fields: ['label', 'slug', 'icon', 'sortOrder'] },
+                            },
+                        },
+                    },
+                    pagination: { page, pageSize: 100 },
+                },
+                { encodeValuesOnly: true }
+            )
+            const response = await fetch(`${host}/api/replies?${query}`)
+            if (!response.ok) throw new Error(`replies page ${page} returned ${response.status}`)
+            const { data: replies, meta } = (await response.json()) as any
+            replies.filter(isCountedReply).forEach(tallyReply)
+            if (meta?.pagination?.pageCount > page) await tallyRepliesFromPage(page + 1)
+        }
+
+        try {
+            await tallyRepliesFromPage(1)
+        } catch (error) {
+            console.warn('Failed to fetch forum contributors:', error)
+            return
+        }
+
+        const topTopicOf = ({ replyCountByTopicSlug }: ContributorTally) => {
+            const [topTopicTally] = [...replyCountByTopicSlug.values()].sort(
+                (first, second) =>
+                    second.replyCount - first.replyCount ||
+                    (first.topic.sortOrder ?? Infinity) - (second.topic.sortOrder ?? Infinity)
+            )
+            if (!topTopicTally) return null
+            const { label, slug, icon } = topTopicTally.topic
+            return { label, slug, icon: icon ?? null }
+        }
+
+        const topContributors = [...tallyByProfileId.values()]
+            .sort((first, second) => second.replyCount - first.replyCount || first.profileId - second.profileId)
+            .slice(0, maxContributorsShown)
+
+        topContributors.forEach((tally) => {
+            const { firstName, lastName, color, gravatarURL, avatar } = tally.profile
+            const contributor = {
+                profileId: tally.profileId,
+                firstName: firstName ?? null,
+                lastName: lastName ?? null,
+                color: color ?? null,
+                gravatarURL: gravatarURL || null,
+                avatarUrl: avatar?.data?.attributes?.url ?? null,
+                topTopic: topTopicOf(tally),
+            }
+            createNode({
+                id: createNodeId(`forum-contributor-${tally.profileId}`),
+                parent: null,
+                children: [],
+                internal: {
+                    type: 'ForumContributor',
+                    contentDigest: createContentDigest(contributor),
+                },
+                ...contributor,
+            })
+        })
+    }
+
     const sourceShopifyNodes = async () => {
         const shopifyURL = process.env.GATSBY_MYSHOPIFY_URL
         const shopifyAdminAPIVersion = process.env.GATSBY_SHOPIFY_ADMIN_API_VERSION
@@ -1681,6 +1809,7 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
         sourceChangelogVideos(),
         sourcePostCategories(),
         sourceCommunityStats(),
+        sourceForumContributors(),
         sourceMCPLeaderboard(),
         sourceScaleData(),
         sourceAIAdoption(),
