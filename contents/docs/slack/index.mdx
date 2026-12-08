@@ -15,12 +15,13 @@ Mention `@PostHog` with a fix, an edit, or a feature idea and it plans the work 
 See [task environment detection](/docs/tasks/agent-environment) if your scripts or agent instructions need to detect a PostHog task in a cloud sandbox.
 
 <ProductScreenshot
-imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/Screenshot_2026_05_04_at_4_47_08_PM_b8ba794fdc.png"
-classes="rounded"
-alt="A PostHog Desktop task running in a Slack thread"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/Screenshot_2026_05_04_at_4_47_08_PM_b8ba794fdc.png"
+  classes="rounded"
+  alt="A PostHog Desktop task running in a Slack thread"
 />
 
 Before you can mention the bot you'll need to [connect the integrations](/docs/slack/setup):
+
 - A Slack workspace connection for each project.
 - GitHub, to ship code. A personal GitHub connection lets the agent open PRs as you. Without one, a task can fall back to your project's GitHub App installation and open the PR as the PostHog bot.
 
@@ -87,12 +88,12 @@ Teammates can send follow-ups too. Each message is forwarded to the running agen
 
 Who can join is up to whoever started the thread. Set it in the [App Home tab](#the-app-home-tab) under **Who can join your threads**:
 
-| Option | What happens |
-|---|---|
-| **Let anyone join** (default) | Anyone who mentions `@PostHog` in the thread is picked up |
-| **Ask once per thread** | The first time someone else joins, you get a prompt only you can see. Approve once and anyone can join that thread |
-| **Ask for each person** | You approve each new person separately |
-| **Ignore them** | Only you can talk to the agent in your threads |
+| Option                        | What happens                                                                                                       |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Let anyone join** (default) | Anyone who mentions `@PostHog` in the thread is picked up                                                          |
+| **Ask once per thread**       | The first time someone else joins, you get a prompt only you can see. Approve once and anyone can join that thread |
+| **Ask for each person**       | You approve each new person separately                                                                             |
+| **Ignore them**               | Only you can talk to the agent in your threads                                                                     |
 
 Follow-ups are multiplayer: each turn runs as the PostHog user who sent it. For GitHub, it depends on how the run started:
 
@@ -103,11 +104,11 @@ Follow-ups are multiplayer: each turn runs as the PostHog user who sent it. For 
 
 Once a task is running in a thread, the bot can also pick up replies that don't mention `@PostHog`. Whether it does is up to whoever started the thread. To set your preference, click **Configure** in the footer of any bot reply to open the [App Home tab](#the-app-home-tab). Then pick an option under **Reply settings > Thread follow-ups**:
 
-| Option | What happens |
-|---|---|
-| **Ask them first** (default) | If the bot thinks a reply is meant for it, it asks first with a prompt only the replier can see |
-| **Pick them up automatically** | If the bot thinks a reply is meant for it, it answers without asking |
-| **Leave them alone** | Untagged replies are ignored – mention `@PostHog` to reach the agent |
+| Option                         | What happens                                                                                    |
+| ------------------------------ | ----------------------------------------------------------------------------------------------- |
+| **Ask them first** (default)   | If the bot thinks a reply is meant for it, it asks first with a prompt only the replier can see |
+| **Pick them up automatically** | If the bot thinks a reply is meant for it, it answers without asking                            |
+| **Leave them alone**           | Untagged replies are ignored – mention `@PostHog` to reach the agent                            |
 
 The setting applies to every reply in threads you started, including your own. The bot is deliberately conservative about what counts as "meant for it" – teammates talking to each other are left alone.
 
@@ -145,7 +146,7 @@ Tasks run on **Claude Opus 5.5** by default. To use a different model, just ask 
 @PostHog investigate the checkout drop-off and use fable for it
 ```
 
-Any model available in [PostHog Desktop](/desktop) works, and you can request a reasoning effort the same way ("do this with max effort"). The bot reads the request out of your sentence, so shorthand is fine. "Sol", "codex sol", and "opus" all resolve to a model.
+You can name any model the Slack app supports, including older versions of a model that the App Home picker no longer lists, and you can request a reasoning effort the same way ("do this with max effort"). If you name a model you can't use, the task runs on the model it would otherwise use. The bot reads the request out of your sentence, so shorthand is fine. "Sol", "codex sol", and "opus" all resolve to a model.
 
 A model named as the subject of the work doesn't switch anything. "Add Fable to the model picker" is a task about Fable, not a request to run on it.
 
@@ -213,11 +214,13 @@ The bot reads your [agent instructions](/docs/tasks/agent-instructions) at the s
 
 ```markdown
 # Slack replies
+
 - Start with a one-line answer, then up to three bullets.
 - Link the insight you used.
 - Show money in USD and dates in UTC.
 
 # Customer context
+
 - For questions about a customer, search Business Knowledge first.
 ```
 
@@ -233,7 +236,7 @@ Open the PostHog app's **Home** tab in Slack (or click **Configure** in the foot
 
 - **Workspace activity** – tasks, PRs opened and merged, merge rate, median run time, models used, and most active teammates, over the last 7, 30, or 90 days. Visible to Slack workspace admins and owners only.
 - **Project routing** – your personal default project, plus the workspace-wide default (editable by Slack admins).
-- **AI model** – which model and reasoning effort your mentions run on, and where that comes from, plus the **Use auto model choice** option. Editing it here edits your PostHog task agent default, so the change also applies in the task composer and PostHog Desktop.
+- **AI model** – which model and reasoning effort your mentions run on, and where that comes from, plus the **Use auto model choice** option. The picker lists the two newest versions of each model family. Editing it here edits your PostHog task agent default, so the change also applies in the task composer and PostHog Desktop.
 - **Thread follow-ups** – how the bot treats [untagged replies](#reply-without-tagging-the-bot) in threads you started.
 - **Questions in channels** – whether the bot offers to answer [your untagged channel questions](#questions-in-channels).
 - **Who can join your threads** – who can [join threads you started](#follow-ups-in-a-thread).
@@ -245,12 +248,12 @@ Open the PostHog app's **Home** tab in Slack (or click **Configure** in the foot
 
 The bot reacts to your `@PostHog` message as it works through your request, so you can scan a busy channel and see what's still in flight without opening every thread:
 
-| Emoji | What it means |
-|---|---|
+| Emoji            | What it means                                                      |
+| ---------------- | ------------------------------------------------------------------ |
 | ⏳ `:hourglass:` | Your message is queued behind another one in the same conversation |
-| 🔍 `:mag:` | Picking which repo to run the task against |
-| 👀 `:eyes:` | The agent is working on your message |
-| ❌ `:x:` | Something went wrong |
+| 🔍 `:mag:`       | Picking which repo to run the task against                         |
+| 👀 `:eyes:`      | The agent is working on your message                               |
+| ❌ `:x:`         | Something went wrong                                               |
 
 ## Link unfurling
 
