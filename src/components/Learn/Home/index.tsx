@@ -84,7 +84,7 @@ const NAV_ITEMS = [
     { name: 'Playground', url: '/learn/playground', icon: <IconPlay className="text-brand-teal" /> },
     { name: 'Learn with friends' },
     { name: 'Community', url: '/learn/friends', icon: <IconPeople className="text-green" /> },
-    { name: 'Forum', url: '/forum', icon: <IconChat className="text-brand-purple" /> },
+    { name: 'Forum', url: '/learn/forum', icon: <IconChat className="text-brand-purple" /> },
     {
         name: 'Discord',
         url: 'https://discord.gg/posthog',
