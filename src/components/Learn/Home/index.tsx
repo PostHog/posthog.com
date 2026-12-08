@@ -1,20 +1,20 @@
 import React, { useState } from 'react'
 import {
-    IconBadge,
+    IconActivity,
     IconBook,
+    IconBuilding,
     IconCalendar,
     IconChat,
     IconCode,
-    IconGraph,
+    IconGraduationCap,
     IconHome,
-    IconMessage,
+    IconMapPin,
     IconNewspaper,
+    IconPeople,
     IconPlay,
-    IconPlaylist,
     IconRocket,
     IconSparkles,
-    IconStar,
-    IconStore,
+    IconTrending,
     IconUser,
     IconVideoCamera,
 } from '@posthog/icons'
@@ -68,15 +68,15 @@ const SECTIONS: Record<LearnHomeSection, { title: string; description: string }>
     },
 }
 
-// Founders hub is the existing /founders page.
 const NAV_ITEMS = [
     { name: 'Learn' },
+    { name: 'Home', disabled: true, icon: <IconHome />, badge: { title: 'Soon' } },
     { name: 'Pocket guides', url: '/learn', icon: <IconBook className="text-brand-purple" /> },
     { name: 'Videos', url: '/learn/videos', icon: <IconVideoCamera className="text-brand-tangerine" /> },
     { name: 'Prompts', url: '/learn/prompts', icon: <IconCode className="text-brand-blue" /> },
     { name: 'Playground', url: '/learn/playground', icon: <IconPlay className="text-brand-teal" /> },
     { name: 'Learn with friends' },
-    { name: 'Home', url: '/learn/friends', icon: <IconHome className="text-blue" /> },
+    { name: 'Community', url: '/learn/friends', icon: <IconPeople className="text-green" /> },
     { name: 'Forum', url: '/forum', icon: <IconChat className="text-brand-purple" /> },
     {
         name: 'Discord',
@@ -84,27 +84,18 @@ const NAV_ITEMS = [
         // Stroke the filled brand path so it matches the outline icons around it (same as the taskbar menu)
         icon: <IconDiscord className="text-blue" fill="none" stroke="currentColor" strokeWidth={1.2} />,
     },
-    { name: 'Events', url: '/events', icon: <IconCalendar className="text-brand-tangerine" /> },
-    { name: 'Newsletter + blog', url: '/newsletter', icon: <IconNewspaper className="text-brand-teal" /> },
-    {
-        name: 'Building a company',
-        url: '/founders',
-        icon: <IconRocket className="text-primary" />,
-        children: [
-            { name: 'Founders hub', url: '/founders' },
-            { name: 'Startups', url: '/startups' },
-            { name: 'Students', url: '/students' },
-        ],
-    },
-    { name: 'Merch', url: '/merch', icon: <IconStore className="text-brand-green" /> },
-    { name: 'You' },
-    { name: 'Your learning', url: '/learn/you', icon: <IconBadge className="text-brand-green" /> },
-    { name: 'Your profile', url: '/community/profiles/me', icon: <IconUser className="text-blue" /> },
-    { name: 'Your posts', disabled: true, icon: <IconMessage />, badge: { title: 'Soon' } },
-    { name: 'Your certificates', disabled: true, icon: <IconStar />, badge: { title: 'Soon' } },
-    { name: 'Your PostHog usage', disabled: true, icon: <IconGraph />, badge: { title: 'Soon' } },
-    { name: 'Picked for you', disabled: true, icon: <IconSparkles />, badge: { title: 'Soon' } },
-    { name: 'Shorts', disabled: true, icon: <IconPlaylist />, badge: { title: 'Soon' } },
+    { name: 'Partners', url: '/partnerships', icon: <IconBuilding className="text-purple" /> },
+    { name: 'Newsletter', url: '/newsletter', icon: <IconNewspaper className="text-red" /> },
+    { name: 'Founders and builders' },
+    { name: 'Startup credits', url: '/startups', icon: <IconRocket className="text-brand-tangerine" /> },
+    { name: 'Events', url: '/events', icon: <IconCalendar className="text-red" /> },
+    { name: 'Hogpatch', url: '/handbook/people/hogpatch', icon: <IconMapPin className="text-purple" /> },
+    { name: 'PostHog on campus', url: '/students', icon: <IconGraduationCap className="text-blue" /> },
+    { name: 'For you' },
+    { name: 'Profile', url: '/community/profiles/me', icon: <IconUser className="text-green" /> },
+    { name: 'Activity', disabled: true, icon: <IconActivity />, badge: { title: 'Soon' } },
+    { name: 'Stats', disabled: true, icon: <IconTrending />, badge: { title: 'Soon' } },
+    { name: 'Learning path', url: '/learn/you', icon: <IconSparkles className="text-purple" /> },
 ]
 
 const START_LINKS = [

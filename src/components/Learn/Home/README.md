@@ -36,9 +36,9 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 The sidebar is a `TreeMenu` with `appearance="sidebar"`.
 
 - **Videos** links to `/learn/videos`.
-- **Learn with friends** is a group. Its **Home** links to `/learn/friends`, and the community pages sit under it.
-- **You** items without a page yet are disabled with a **Soon** badge.
-- **Founders hub** links to the existing `/founders` page. Learn does not have its own Founders hub.
+- The groups follow the "Sidenav v2" frame in the Learn-platform Figma file (`2060:165`): Learn, Learn with friends, Founders and builders, and For you.
+- **Community** under Learn with friends links to `/learn/friends`.
+- Items without a page yet (Learn **Home**, **Activity**, **Stats**) are disabled with a **Soon** badge.
 
 ## Search
 
