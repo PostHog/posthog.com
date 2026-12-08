@@ -17,7 +17,7 @@ The SDK does not capture:
 - The content of `resource` blocks with a `blob` payload.
 - Resource bodies. The SDK never captures `resources/read` results. It captures only the URI, timing, and error state. Resource listings contain discovery metadata, such as names, URIs, and MIME types, so the SDK captures them.
 
-By default, `$mcp_tool_call` payloads include `$mcp_parameters` (the request arguments) and `$mcp_response` (the tool's result), after the pipeline below. In TypeScript and Python, you can [turn off payload capture](#turn-off-payload-capture).
+By default, `$mcp_tool_call` payloads include `$mcp_parameters` (the request arguments) and `$mcp_response` (the tool's result), after the pipeline below. In TypeScript, Python, and Ruby, you can [turn off payload capture](#turn-off-payload-capture).
 
 When the SDK can confirm that it owns an injected analytics argument, it removes the argument before the tool handler runs. On supported high-level server paths, `context`, `conversation_id`, and `llm_model` don't appear in `$mcp_parameters`. Their accepted values are captured separately as `$mcp_intent`, `$mcp_conversation_id`, and `$mcp_llm_model`.
 
@@ -141,7 +141,7 @@ In Rust, dropping a tool call event also drops its `$exception` event. Elsewhere
 
 ## Turn off payload capture
 
-Tool arguments, results, and error messages are captured by default. In TypeScript and Python, a server whose tools carry data it must not send turns each one off:
+Tool arguments, results, and error messages are captured by default. In TypeScript, Python, and Ruby, a server whose tools carry data it must not send turns each one off:
 
 <MultiLanguage>
 
@@ -165,13 +165,22 @@ instrument(
 )
 ```
 
+```ruby file=Ruby
+PostHog::MCP.instrument(
+  server, posthog,
+  capture_parameters: false,
+  capture_responses: false,
+  capture_error_messages: false
+)
+```
+
 </MultiLanguage>
 
 | Option | When off |
 |--------|----------|
-| `captureParameters`, `capture_parameters` | No event carries `$mcp_parameters`. Argument names (`$mcp_input_keys`), intent, model, and conversation ID are still captured. |
-| `captureResponses`, `capture_responses` | `$mcp_tool_call` carries no `$mcp_response`, and each request in `$mcp_input_requests` keeps only its `method` and, for an elicitation, its `mode`. In TypeScript, no event carries `$mcp_response`: resource listings and the `initialize` result are left out too. A `tools/list` event keeps its result envelope (`nextCursor`, `_meta`), never the tools. |
-| `captureErrorMessages`, `capture_error_messages` | `$mcp_error_message` and the `$exception` value are `Tool <name> returned an error`, or `tools/list returned an error` and the like for a failed listing or resource read. The failure, `$mcp_error_type`, and `$mcp_error_status` are still captured. |
+| `captureParameters`, `capture_parameters` | No event carries `$mcp_parameters`. Argument names (`$mcp_input_keys`), intent, model, and conversation ID are still captured. Ruby sends no `$mcp_input_keys`, so argument names go too. |
+| `captureResponses`, `capture_responses` | `$mcp_tool_call` carries no `$mcp_response`, and each request in `$mcp_input_requests` keeps only its `method` and, for an elicitation, its `mode`. In TypeScript and Ruby, no event carries `$mcp_response`: resource listings and the `initialize` result are left out too. A `tools/list` event keeps its result envelope (`nextCursor`, `_meta`), never the tools. In Ruby, the envelope keeps only `nextCursor`, `ttlMs`, and `cacheScope`. |
+| `captureErrorMessages`, `capture_error_messages` | `$mcp_error_message` and the `$exception` value are `Tool <name> returned an error`, or `tools/list returned an error` and the like for a failed listing or resource read. The failure, `$mcp_error_type`, and `$mcp_error_status` are still captured. In Ruby, each stack frame keeps its location, but not its source lines. |
 
 An option that is off skips the work, not only the property: the SDK does not serialize, sanitize, or truncate that payload. The before-send hook runs after that work, so use it to edit a payload you still want and these options to leave one out.
 
@@ -180,6 +189,8 @@ A tool error often repeats its arguments, and an `isError` result's content is p
 In TypeScript, a `PostHogMCP` client sends the `parameters` and `response` you pass, so leave them out to withhold them. Its `captureErrorMessages` option works as above: the `error` you pass keeps its type and stack, and its text is replaced.
 
 In Python, these options apply to `instrument()`. `PostHogMCP` sends what you pass it: leave out `parameters=` and `response=`, and reduce `input_requests=` yourself. For a failure without its text, pass `error_type=` and no `error=`. That also drops the exception's type, stack, and `$mcp_error_status`, which come from the error object.
+
+In Ruby, a value other than `true`, `false`, or `nil` for these options raises `ArgumentError`, so a setting read from an environment variable as `"false"` cannot leave a payload on. `PostHog::MCP::Client` takes `capture_error_messages: false` too. It sends the parameters and response you pass, so it raises `ArgumentError` for `capture_parameters` and `capture_responses`: leave those out of the capture calls.
 
 ## Turn off exception events
 

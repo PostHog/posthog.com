@@ -114,6 +114,9 @@ PostHog::MCP.instrument(
 | `report_missing` | `false` | Add the `get_more_tools` tool for [missing capabilities](/docs/mcp-analytics/missing-capability). |
 | `missing_capability_tool_name` | `"get_more_tools"` | Renames the `report_missing` tool. |
 | `enable_exception_autocapture` | `true` | Emit a `$exception` event for each failed tool call. |
+| `capture_parameters` | `true` | Capture the request as `$mcp_parameters`. See [Turn off payload capture](/docs/mcp-analytics/privacy#turn-off-payload-capture). |
+| `capture_responses` | `true` | Capture results as `$mcp_response`, and what an `input_required` round asks for as `$mcp_input_requests`. |
+| `capture_error_messages` | `true` | Capture the text of a failure as `$mcp_error_message` and the `$exception` value. |
 | `before_send` | – | `(payload) -> payload \| nil`. Change or drop each event before it's sent. |
 | `event_properties` | – | `(request, extra) -> Hash`. Adds properties to every event. |
 | `logger` | no-op | `->(message) { ... }`. A stdio-safe sink. Never writes to stdout. |
@@ -147,7 +150,7 @@ posthog = PostHog::MCP::Client.new(
 )
 ```
 
-It also takes `missing_capability_tool_name:`, `mcp_exception_autocapture:`, and `capture_model:`. This path doesn't add conversation IDs.
+It also takes `missing_capability_tool_name:`, `mcp_exception_autocapture:`, `capture_model:`, and `capture_error_messages:`. This path doesn't add conversation IDs.
 
 ### 1. Prepare the tool list
 
