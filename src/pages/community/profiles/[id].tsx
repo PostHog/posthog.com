@@ -1736,7 +1736,8 @@ export default function ProfilePage({ params }: PageProps) {
                                 profile.github ||
                                 profile.twitter ||
                                 profile.linkedin ||
-                                profile.website) && (
+                                profile.website ||
+                                (profile.discordId && profile.discord)) && (
                                 <Block title="Links">
                                     <Links
                                         errors={errors}
