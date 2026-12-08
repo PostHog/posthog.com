@@ -18,13 +18,19 @@ export type SupportedSdkId = keyof typeof SDK_LANGUAGE_BY_ID
 
 export const SUPPORTED_SDK_IDS = Object.keys(SDK_LANGUAGE_BY_ID) as SupportedSdkId[]
 
-/** SDKs whose reference is served at `/docs/libraries/<slug>` instead of `/docs/references/<id>`. */
+/** SDKs whose reference is served at `/docs/libraries/<slug>` (or `/docs/libraries/<slug>/reference`) instead of `/docs/references/<id>`. */
 export const LIBRARY_REFERENCE_SDK_IDS: readonly string[] = sdkMarkdownReferences.PUBLISHED_SDK_REFERENCES
 
-export const getSdkReferenceUrl = (sdkId: string): string =>
-    LIBRARY_REFERENCE_SDK_IDS.includes(sdkId)
-        ? `/docs/libraries/${sdkId.replace(/^posthog-/, '')}`
-        : `/docs/references/${sdkId}`
+/** SDKs whose generated reference lives at `/docs/libraries/<slug>/<version>` because `/docs/libraries/<slug>` stays a human Setup page. */
+export const VERSION_ONLY_REFERENCE_SDKS: Readonly<Record<string, string>> =
+    sdkMarkdownReferences.VERSION_ONLY_REFERENCE_SDKS
+
+export const getSdkReferenceUrl = (sdkId: string): string => {
+    if (!LIBRARY_REFERENCE_SDK_IDS.includes(sdkId)) return `/docs/references/${sdkId}`
+    const slug = sdkId.replace(/^posthog-/, '')
+    const versionPage = VERSION_ONLY_REFERENCE_SDKS[sdkId]
+    return versionPage ? `/docs/libraries/${slug}/${versionPage}` : `/docs/libraries/${slug}`
+}
 
 export const getLanguageFromSdkId = (sdkId: string): string =>
     (SDK_LANGUAGE_BY_ID as Record<string, string>)[sdkId] ?? 'ts'
@@ -67,6 +73,12 @@ const CLIENT_FEATURES: PublishedSdkFeatures = {
 
 /** Metadata for SDKs whose reference page is generated from Strapi and carries no MDX frontmatter. */
 export const PUBLISHED_SDK_METADATA: Record<string, PublishedSdkMeta> = {
+    'posthog-js': {
+        slug: 'js',
+        label: 'JavaScript web',
+        logoKey: 'javascript',
+        features: { ...CLIENT_FEATURES, surveys: true },
+    },
     'posthog-node': {
         slug: 'node',
         label: 'Node.js',
@@ -88,6 +100,12 @@ export const PUBLISHED_SDK_METADATA: Record<string, PublishedSdkMeta> = {
         label: 'Flutter',
         logoKey: 'flutter',
         features: { ...CLIENT_FEATURES, autoCapture: false, surveys: true },
+    },
+    'posthog-react-native': {
+        slug: 'react-native',
+        label: 'React Native',
+        logoKey: 'reactNative',
+        features: { ...CLIENT_FEATURES, surveys: true },
     },
 }
 
@@ -125,4 +143,18 @@ export const parseVersionedReferenceSlug = (slug: string): { sdk: string; versio
     if (!sdk) return null
     const version = trimmed.slice(sdk.length + 1).split('/')[0]
     return version ? { sdk, version } : null
+}
+
+// A browser makes each element ID a global when no script has defined it, so a heading with the ID
+// `posthog` replaces `window.posthog` when posthog-js doesn't load, and the site's calls to it crash.
+const RESERVED_ANCHOR_IDS = new Set(['posthog'])
+
+/** Guards an SDK reference element ID against global DOM clobbering. */
+export const safeReferenceAnchorId = (id: string): string => (RESERVED_ANCHOR_IDS.has(id) ? `${id}-heading` : id)
+
+/** Unwraps safe lowercase `user-content-<id>` attributes produced by rehype-sanitize for preserved bookmark anchors. */
+export const unwrapSanitizedAnchorId = (id: unknown): string | null => {
+    if (typeof id !== 'string' || !id.startsWith('user-content-')) return null
+    const raw = id.slice('user-content-'.length)
+    return /^[a-z0-9][a-z0-9_-]*$/.test(raw) ? safeReferenceAnchorId(raw) : null
 }

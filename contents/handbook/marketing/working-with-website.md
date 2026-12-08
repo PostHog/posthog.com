@@ -6,7 +6,7 @@ showTitle: true
 
 The website is owned by <TeamMember name="Eli Kinsey" /> and <TeamMember name="Ian Matson" />. For general questions or quick updates, the best place to start is the `#posthogdotcom` Slack channel.
 
-Before you make a change, read [Should I open an issue or a PR?](/handbook/engineering/posthog-com/issue-or-pr). It is the full guidance on which changes you can ship yourself and which ones the <SmallTeam slug="website">website team</SmallTeam> builds. In short: content changes go in a pull request, everything else goes in an issue.
+Before you make a change, read [Which website changes need approval?](/handbook/engineering/posthog-com/issue-or-pr). It is the full guidance on which changes you can ship yourself and which ones need approval from the <SmallTeam slug="website">website team</SmallTeam>. In short: content changes go through normal review, everything else needs a member of the website team to approve it before it's merged.
 
 For larger pieces of work — a new product page, a significant copy overhaul, a new landing page — there's a more structured process to follow.
 

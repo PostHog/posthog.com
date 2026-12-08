@@ -13,7 +13,7 @@ import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import SyncModes from "../\_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The HubSpot connector syncs your CRM data – contacts, companies, deals, tickets, quotes, emails, meetings, users, teams, forecasts, marketing campaigns, and conversation threads – into PostHog, so you can analyze your sales and marketing data alongside your product data.
+The HubSpot connector syncs your CRM data – contacts, companies, deals, tickets, quotes, emails, meetings, users, teams, forecasts, goal targets, marketing campaigns, marketing events, conversation threads, audit logs, and blog posts – into PostHog, so you can analyze your sales and marketing data alongside your product data.
 
 ## Prerequisites
 
@@ -34,6 +34,12 @@ You can optionally enable **Customize synced properties** to control which prope
 <SyncModes />
 
 HubSpot tables support both full refresh and incremental syncing. With incremental sync, the first sync performs a full import to establish a baseline, then subsequent syncs only fetch records modified since the last sync (using the `hs_lastmodifieddate` property, or `lastmodifieddate` for contacts). Incremental syncing is more efficient for large HubSpot portals, and interrupted syncs resume from where they left off.
+
+Some tables use a different cursor or do not support incremental sync:
+
+- `goal_targets` syncs incrementally on `hs_lastmodifieddate`, like the other CRM objects.
+- `audit_logs` syncs incrementally on `occurredAt`, and `blog_posts` syncs incrementally on `updated`. These two tables support incremental sync, but not append-only sync.
+- `marketing_events` supports full refresh only.
 
 ## Configuration
 
@@ -86,14 +92,18 @@ When you add columns to a schema, PostHog prompts you to choose:
 
 Some HubSpot tables require optional OAuth scopes that may not be present on your existing connection. These tables are deselected by default and may require specific HubSpot plans:
 
-| Table                  | Required scope               | HubSpot plan requirement           |
-| ---------------------- | ---------------------------- | ---------------------------------- |
-| `leads`                | `crm.objects.leads.read`     | Sales Hub Professional+            |
-| `forecasts`            | `crm.objects.forecasts.read` | Sales or Service Hub Professional+ |
-| `conversation_threads` | `conversations.read`         | —                                  |
-| `users`                | `crm.objects.users.read`     | —                                  |
-| `teams`                | `settings.users.teams.read`  | —                                  |
-| `marketing_campaigns`  | `marketing.campaigns.read`   | Marketing Hub Professional+        |
+| Table                  | Required scope                      | HubSpot plan requirement           |
+| ---------------------- | ----------------------------------- | ---------------------------------- |
+| `leads`                | `crm.objects.leads.read`            | Sales Hub Professional+            |
+| `forecasts`            | `crm.objects.forecasts.read`        | Sales or Service Hub Professional+ |
+| `conversation_threads` | `conversations.read`                | —                                  |
+| `users`                | `crm.objects.users.read`            | —                                  |
+| `teams`                | `settings.users.teams.read`         | —                                  |
+| `marketing_campaigns`  | `marketing.campaigns.read`          | Marketing Hub Professional+        |
+| `goal_targets`         | `crm.objects.goals.read`            | —                                  |
+| `marketing_events`     | `crm.objects.marketing_events.read` | —                                  |
+| `audit_logs`           | `account-info.security.read`        | Enterprise                         |
+| `blog_posts`           | `cms.blogs.blog_posts.read`         | —                                  |
 
 If you connected HubSpot before these tables were available, you need to reconnect your HubSpot account to grant the new scopes. Go to the [sources tab](https://app.posthog.com/data-management/sources), delete the existing HubSpot connection, and create a new one.
 

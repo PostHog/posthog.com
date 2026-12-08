@@ -96,7 +96,7 @@ const jobs: {
         copy: 'Sync revenue, CRM, and support data and analyze it all together.',
         tools: [
             { Icon: IconSparkles, name: 'PostHog AI', slug: 'ai' },
-            { Icon: IconDatabase, name: 'Data warehouse', slug: 'data-warehouse' },
+            { Icon: IconDatabase, name: 'Data warehouse', slug: 'warehouse' },
             { Icon: IconStack, name: 'Data pipelines', slug: 'data-pipelines' },
         ],
     },
