@@ -199,7 +199,7 @@ Build it in their project when it can't harm anything. An insight, dashboard, or
 
 ### Use dates they already care about
 
-Some dates matter to the customer whether or not they talk to you. Credits running out, a renewal coming up, a billing limit about to hit, or a product trial ending. Reach out a few weeks ahead with what will happen and what they can do about it.
+Some dates matter to the customer whether or not they talk to you. Credits running out, a renewal coming up, a billing limit about to hit, or a product trial ending. Reach out well ahead of time with what will happen and what they can do about it.
 
 ### Practice unreasonable hospitality
 
