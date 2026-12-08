@@ -45,7 +45,7 @@ A custom issuer policy matches on `sub`, which OpenID Connect makes stable and u
 
 Required claims are optional for a custom issuer, because PostHog doesn't know what your issuer puts in its tokens. Use them when one `sub` covers more than one environment, for example `env` set to `production`.
 
-If your issuer's `sub` holds a name that someone else could take later, such as a username or a project path, also require a claim that never changes, such as an ID. Self-managed GitLab puts the project path in `sub`, so PostHog requires a `project_id` claim for those subjects.
+If your issuer's `sub` holds a name that someone else could take later, such as a username or a project path, also require a claim that never changes, such as an ID. Self-managed GitLab puts the project path in `sub`, so PostHog requires a `project_id` claim for those subjects. GitHub Enterprise puts the repository name in `sub`, so PostHog requires a `repository_id` claim for subjects that start with `repo:`.
 
 ## Set up a trusted workload
 
