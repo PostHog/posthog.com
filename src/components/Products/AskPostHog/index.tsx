@@ -4,7 +4,7 @@ import { IconChat, IconChevronDown, IconSend } from '@posthog/icons'
 import Link from 'components/Link'
 import { ScrollArea } from 'components/UI/ScrollArea'
 import { Tooltip } from 'components/UI/Tooltip'
-import { colorEmphasis } from 'components/UI/colors'
+import { colorEmphasis, colorFill, colorText } from 'components/UI/colors'
 import type { ColorName } from 'components/UI/colors'
 import { SECTION_H2 } from 'components/Products/ReaderViewProduct/helpers'
 export interface AskPostHogChat {
@@ -15,8 +15,6 @@ export interface AskPostHogChat {
     feature?: { title: string; headline?: string; features?: { title: string; description?: React.ReactNode }[] }
     color: ColorName
     prompt: string
-    /** PostHog AI tool shown in the tool call, e.g. `query-funnel`. */
-    tool: string
     answer: string
     explanation: string
     docsUrl: string
@@ -79,17 +77,19 @@ function AssistantName() {
     )
 }
 
-function ToolCall({ chat }: { chat: AskPostHogChat }) {
+/** The feature behind the answer and why it helps, set off by a bar in the feature's color. */
+function FeatureNote({ chat }: { chat: AskPostHogChat }) {
     return (
-        <span
-            className={`flex w-fit items-center gap-1.5 rounded px-2 py-1 text-xs font-semibold ${
-                colorEmphasis[chat.color]
-            }`}
-        >
-            <span className="[&_svg]:size-3.5">{chat.icon}</span>
-            <span className="first-letter:uppercase">{featureName(chat)}</span>
-            <span className="font-normal opacity-70">· {chat.tool}</span>
-        </span>
+        <div className="flex gap-3">
+            <span className={`w-1 shrink-0 rounded-full ${colorFill[chat.color]}`} />
+            <div className="flex flex-col items-start gap-1">
+                <span className={`flex items-center gap-1.5 font-semibold ${colorText[chat.color]}`}>
+                    <span className="inline-flex [&_svg]:size-4">{chat.icon}</span>
+                    <span className="first-letter:uppercase">{featureName(chat)}</span>
+                </span>
+                <p className="m-0 font-medium">{chat.explanation}</p>
+            </div>
+        </div>
     )
 }
 
@@ -102,12 +102,11 @@ function Thread({ chat, asked, onAsk }: { chat: AskPostHogChat; asked: string[];
             <p className={USER_BUBBLE}>{chat.prompt}</p>
             <AssistantName />
             <div className="flex flex-col items-start gap-3 pl-8 text-sm">
-                <ToolCall chat={chat} />
                 <p className="m-0">{chat.answer}</p>
                 <div className="w-full overflow-hidden rounded-md border border-primary bg-primary">
                     <div className="p-4">{chat.visual}</div>
                 </div>
-                <p className="m-0 text-secondary">{chat.explanation}</p>
+                <FeatureNote chat={chat} />
                 {subFeatures.length === 0 && <DocsLink chat={chat} />}
             </div>
             {asked.map((title, index) => (
@@ -119,7 +118,7 @@ function Thread({ chat, asked, onAsk }: { chat: AskPostHogChat; asked: string[];
                             {asSentence(subFeatures.find((subFeature) => subFeature.title === title)?.description)}
                         </p>
                         {remaining.length === 0 && index === asked.length - 1 && (
-                            <p className="m-0 mt-1 w-full border-t border-primary pt-4 text-secondary">
+                            <p className="m-0 mt-1 text-secondary text-sm">
                                 Want to learn more? <DocsLink chat={chat} />
                             </p>
                         )}
@@ -127,15 +126,16 @@ function Thread({ chat, asked, onAsk }: { chat: AskPostHogChat; asked: string[];
                 </React.Fragment>
             ))}
             {remaining.length > 0 && (
-                <div className="ml-8 flex flex-wrap gap-1.5 border-t border-primary pt-4">
+                <div className="ml-8 flex flex-wrap items-center gap-1.5">
+                    <span className="mr-1 text-xs text-secondary">Ask about</span>
                     {remaining.map(({ title }) => (
                         <button
                             key={title}
                             type="button"
                             onClick={() => onAsk?.(title)}
-                            className="rounded-full border border-primary bg-primary px-2.5 py-1 text-xs hover:bg-[rgb(var(--text-primary)/0.04)]"
+                            className="rounded-full border border-primary bg-primary px-2.5 py-1 text-xs first-letter:uppercase hover:bg-[rgb(var(--text-primary)/0.04)]"
                         >
-                            {followUpPrompt(title)}
+                            {title}
                         </button>
                     ))}
                 </div>
@@ -243,7 +243,7 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                         <div className="shrink-0 px-4 pb-4 pt-2 @2xl:px-6 @2xl:pb-6">
                             <div
                                 aria-hidden
-                                className="flex items-center justify-between rounded-md border border-primary bg-primary px-3 py-2.5 text-sm text-muted"
+                                className="flex cursor-default select-none items-center justify-between rounded-md border border-primary bg-primary px-3 py-2.5 text-sm text-muted"
                             >
                                 Ask a follow-up…
                                 <IconSend className="size-5" />
