@@ -379,14 +379,14 @@ export function useMenuData(): MenuType[] {
                     link: '/handbook',
                     icon: getMenuIcon(companyMenu.children, '/handbook', 'IconBook', 'seagreen'),
                 },
-                { type: 'separator' },
-                { type: 'label', label: 'Meta' },
                 {
                     type: 'item',
                     label: 'About',
                     link: '/about',
                     icon: getMenuIcon(companyMenu.children, '/about', 'IconLogomark', 'gray'),
                 },
+                { type: 'separator' },
+                { type: 'label', label: 'Meta' },
                 {
                     type: 'item',
                     label: 'People',
@@ -411,7 +411,6 @@ export function useMenuData(): MenuType[] {
                     link: '/media',
                     icon: getMenuIcon(companyMenu.children, '/media', 'IconNewspaper', 'salmon'),
                 },
-                { type: 'separator' },
                 {
                     type: 'item',
                     label: 'Changelog',
