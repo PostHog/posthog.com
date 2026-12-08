@@ -19,7 +19,6 @@ This works like the [OIDC exchange for CI jobs](/docs/api/oidc): a trust policy 
 ## What you need
 
 - A Claude organization with workload authorization grants turned on. Anthropic gives it an issuer URL, `https://identity.anthropic.com/issuers/<issuer ID>`.
-- An Anthropic API key for that organization. Vault credentials for this grant are created through the Claude API.
 - Admin access to your PostHog organization. Only organization admins and owners can add a trusted workload.
 - A service account for the agent to act as, in your PostHog organization. You can create one while you add the trusted workload.
 
@@ -68,40 +67,7 @@ The service account's access rules apply on top of the scopes. If your project r
 
 ## Set up Claude
 
-Every Claude API call needs your `x-api-key`, `anthropic-version: 2023-06-01`, and the managed agents beta header. See Anthropic's docs for the current header value.
-
-### 1. Add the credential to a vault
-
-Add this credential to the vault your agent sessions use. Copy it from PostHog, or fill in your project:
-
-```http
-POST /v1/vaults/<vault ID>/credentials
-{
-  "auth": {
-    "type": "wag",
-    "mcp_server_url": "https://mcp.posthog.com/mcp",
-    "aud_tenant": "https://us.posthog.com/project/<project ID>"
-  }
-}
-```
-
-- `aud_tenant` tells PostHog which project the agent works in. It's your project URL: use `https://eu.posthog.com/project/<project ID>` for a project on EU Cloud.
-- `mcp_server_url` must be the same URL as the agent's PostHog MCP server.
-
-### 2. Give the agent the PostHog MCP server
-
-When you create the agent, add the PostHog MCP server and its tools:
-
-```json
-{
-  "mcp_servers": [{ "type": "url", "name": "posthog", "url": "https://mcp.posthog.com/mcp" }],
-  "tools": [{ "type": "mcp_toolset", "mcp_server_name": "posthog" }]
-}
-```
-
-### 3. Start a session with the vault
-
-Pass the vault's ID in `vault_ids` when you create a session. The agent can then call PostHog tools. Claude asks you to confirm each tool call unless you change the agent's permissions.
+This section is a work in progress. The Claude side of the setup will be documented here soon.
 
 ## Troubleshooting
 
