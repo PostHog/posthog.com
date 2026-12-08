@@ -19,6 +19,18 @@ const COOKIELESS_SENTINEL_VALUE = '$posthog_cookieless'
 // the sign-in page on an unbounded spinner with no way out.
 const RESOLVE_TIMEOUT_MS = 15000
 
+const DISCORD_CHANGE_UNCONFIRMED = 'Discord did not answer in time. Reload the page to see if the change went through.'
+
+const settleDiscordChangeWithinDeadline = (
+    change: Promise<{ ok: true } | { error: string }>
+): Promise<{ ok: true } | { error: string }> =>
+    Promise.race([
+        change,
+        new Promise<{ error: string }>((resolve) =>
+            setTimeout(() => resolve({ error: DISCORD_CHANGE_UNCONFIRMED }), RESOLVE_TIMEOUT_MS)
+        ),
+    ])
+
 // Shared POST + JSON-parse + Strapi error extraction for the /api/auth/<provider>/*
 // endpoints. Returns the parsed body plus a normalized `error` string; callers
 // handle the success shape (jwt vs ok). Throws only on network/JSON failure.
@@ -471,25 +483,41 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     }: {
         code: string
         state: string
+    }): Promise<{ ok: true } | { error: string }> =>
+        settleDiscordChangeWithinDeadline(requestDiscordLink({ code, state }))
+
+    const requestDiscordLink = async ({
+        code,
+        state,
+    }: {
+        code: string
+        state: string
     }): Promise<{ ok: true } | { error: string }> => {
         try {
             const token = await getJwt()
             if (!token) return { error: 'Sign in to connect Discord.' }
             const { ok, error } = await postSqueakAuth('discord', 'link-current', { code, state }, token)
             if (!ok) return { error: error || 'Could not connect Discord.' }
-            await fetchUser(token)
+            const refreshedUser = await fetchUser(token)
+            if (!refreshedUser)
+                return { error: 'Discord is connected, but your profile did not refresh. Reload the page.' }
             return { ok: true }
         } catch {
             return { error: 'Could not connect Discord. Please try again.' }
         }
     }
 
-    const unlinkDiscord = async (): Promise<{ ok: true } | { error: string }> => {
+    const unlinkDiscord = (): Promise<{ ok: true } | { error: string }> =>
+        settleDiscordChangeWithinDeadline(requestDiscordUnlink())
+
+    const requestDiscordUnlink = async (): Promise<{ ok: true } | { error: string }> => {
         try {
             const token = await getJwt()
             const { ok, error } = await postSqueakAuth('discord', 'unlink', {}, token)
             if (!ok) return { error: error || 'Could not disconnect Discord.' }
-            await fetchUser(token)
+            const refreshedUser = await fetchUser(token)
+            if (!refreshedUser)
+                return { error: 'Discord is disconnected, but your profile did not refresh. Reload the page.' }
             return { ok: true }
         } catch {
             return { error: 'Could not disconnect Discord. Please try again.' }

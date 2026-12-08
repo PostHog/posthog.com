@@ -5,6 +5,7 @@ import { saveReturnPath, takeReturnPath } from 'lib/posthogOAuth'
 export const DISCORD_CONNECT_PATH = '/connect/discord'
 const RETURN_PATH_KEY = 'discord_link_return_path'
 const DISCORD_ORIGIN = 'https://discord.com'
+const START_TIMEOUT_MS = 15000
 const GENERIC_LINK_ERROR = 'Could not connect Discord. Please try again.'
 
 export type DiscordLinkPhase = 'idle' | 'linking' | 'linked' | 'error'
@@ -31,6 +32,7 @@ export const startDiscordLink = async (jwt: string | null): Promise<{ error: str
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${jwt}` },
             body: '{}',
+            signal: AbortSignal.timeout(START_TIMEOUT_MS),
         })
     } catch {
         return { error: GENERIC_LINK_ERROR }

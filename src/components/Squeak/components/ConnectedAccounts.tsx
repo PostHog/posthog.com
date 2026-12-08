@@ -14,9 +14,10 @@ import { startDiscordLink } from 'lib/discordOAuth'
 //    disconnect disabled (the backend refuses to unlink a passwordless account).
 //  - Community accounts (provider 'local') can connect (additive, keeps password)
 //    and disconnect freely.
-const ConnectedAccounts: React.FC<{ hideHeading?: boolean; stacked?: boolean }> = ({
+const ConnectedAccounts: React.FC<{ hideHeading?: boolean; stacked?: boolean; onDiscordChange?: () => void }> = ({
     hideHeading = false,
     stacked = false,
+    onDiscordChange,
 }) => {
     const { user, unlinkProvider } = useUser()
     const { addToast } = useToast()
@@ -95,7 +96,7 @@ const ConnectedAccounts: React.FC<{ hideHeading?: boolean; stacked?: boolean }> 
                 </div>
             </div>
             {error && <p className="text-red text-sm font-bold m-0">{error}</p>}
-            <DiscordAccountRow stacked={stacked} />
+            <DiscordAccountRow stacked={stacked} onDiscordChange={onDiscordChange} />
         </div>
     )
 }
@@ -107,7 +108,10 @@ const ConnectedPill = () => (
     </span>
 )
 
-const DiscordAccountRow: React.FC<{ stacked: boolean }> = ({ stacked }) => {
+const DiscordAccountRow: React.FC<{ stacked: boolean; onDiscordChange?: () => void }> = ({
+    stacked,
+    onDiscordChange,
+}) => {
     const { user, getJwt, unlinkDiscord } = useUser()
     const { addToast } = useToast()
     const [isBusy, setIsBusy] = useState(false)
@@ -132,6 +136,7 @@ const DiscordAccountRow: React.FC<{ stacked: boolean }> = ({ stacked }) => {
             setError(result.error)
             return
         }
+        onDiscordChange?.()
         addToast({ title: 'Discord disconnected', description: 'You can reconnect anytime.' })
     }
 

@@ -1760,7 +1760,7 @@ export default function ProfilePage({ params }: PageProps) {
                             {isEditingProfile && <BackgroundImageField setFieldValue={setFieldValue} values={values} />}
                             {isEditingProfile && isCurrentUser && (
                                 <Block title="Connected accounts">
-                                    <ConnectedAccounts hideHeading stacked />
+                                    <ConnectedAccounts hideHeading stacked onDiscordChange={() => mutate()} />
                                 </Block>
                             )}
                             {isModerator && isEditingProfile && (
