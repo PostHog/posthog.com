@@ -89,26 +89,27 @@ Each new model changes what works. Instructions, skills, and guardrails that you
 
 ### Run a prompt audit after model updates
 
-In Claude Code, update the CLI and run the built-in audit on your `CLAUDE.md` files and skills:
+In Claude Code, update the CLI and start a session:
 
 ```bash
 claude update
 claude
-> /doctor prompt-audit
 ```
 
-If you maintain a custom harness or unattended workflow on the Claude API, run `/claude-api prompt-audit` and `/claude-api harness-audit` in that repo instead. For other providers, give your agent the new prompting guide and ask it to audit your instructions file, skills, and hooks. Read the diff before you keep any change.
+Inside the session, run `/doctor prompt-audit` to audit your `CLAUDE.md` files and skills. That command does not read settings files, so review your hooks yourself and trim any extra instructions or checks they inject.
+
+If you maintain a custom harness or unattended workflow on the Claude API, run `/claude-api prompt-audit` and `/claude-api harness-audit` in that repo instead. For other providers, give your agent the new prompting guide and ask it to audit your instructions file, skills, and hooks. Read the diff before you keep any change, then run one task you know well and compare the result before and after the trim.
 
 ### What to trim and what to keep
 
 | Area | Trim | Keep |
 | --- | --- | --- |
-| Verification | Rituals like "double-check your work" and intermediate reviews after every tool call | One check on finished work against clear completion criteria |
-| Effort | ALL-CAPS boosters (`IMPORTANT`, `MUST`, `CRITICAL`) and scripted reasoning tags | `/effort` to control depth. Raise effort before adding more rules |
+| Verification | Rituals like "double-check your work" and intermediate reviews after every tool call | One check on finished work against clear completion criteria, plus rules that check facts before they go to a customer |
+| Effort | ALL-CAPS boosters (`IMPORTANT`, `MUST`, `CRITICAL`) and scripted reasoning tags, which can cause Opus 5.5 to decline requests | `/effort` to control depth. Raise effort before adding more rules |
 | Process guidance | Rigid step-by-step scripts and blanket rules with no context | The goal, why it matters, and rules that state when and why they apply |
-| Tools | Overlapping single-purpose tools | General tools with simple interfaces, such as shell or SQL, plus narrow tools for hard safety boundaries |
 | Sub-agents | Mandatory delegation and fixed org-chart roles | One agent with skills by default, plus clear criteria for when delegation pays off |
-| Limits and feedback | Undersized token budgets and hidden timeouts that cause early stops | Visible time and token limits, hard approval backstops, and a way for unattended agents to log missing files, broken credentials, or silent tool failures |
+| Tools (custom harnesses) | Overlapping single-purpose tools | General tools with simple interfaces, such as shell or SQL, plus narrow tools for hard safety boundaries |
+| Limits and feedback (custom harnesses and scouts) | Undersized token budgets and hidden timeouts that cause early stops | Visible time and token limits, hard approval backstops, and a way for unattended agents to log missing files, broken credentials, or silent tool failures |
 
 ### Follow model updates
 
