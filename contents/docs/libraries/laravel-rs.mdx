@@ -16,7 +16,7 @@ The `laravel` feature needs Rust 1.99 or later, as Laravel Rust does. The rest o
 posthog = { version = "1", features = ["laravel"] }
 ```
 
-Cargo resolves the Laravel Rust copy that `posthog` uses to 0.3, the newest release it accepts. An application on an older release, such as 0.1, can then end up with two copies of Laravel and fail to build with errors such as `PostHogServiceProvider: ServiceProvider` not satisfied. Upgrade your application to Laravel Rust 0.3 where you can: newer releases carry fixes that older ones lack, such as the limits on JSON key and validation error sizes in 0.2.0. Until you can upgrade, pin the copy that `posthog` uses to your application's release:
+Cargo resolves the Laravel Rust copy that `posthog` uses to 0.3, the newest release it accepts. An application on an older release, such as 0.1, can then end up with two copies of Laravel and fail to build with errors such as `PostHogServiceProvider: ServiceProvider` not satisfied. Upgrade your application to Laravel Rust 0.3 where you can. Until you can upgrade, pin the copy that `posthog` uses to your application's release:
 
 ```bash
 cargo update -p laravel-rust@0.3 --precise 0.1.6
