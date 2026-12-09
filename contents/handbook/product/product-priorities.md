@@ -89,3 +89,15 @@ The tricky ones are the web UI, and therefore the mobile UI, as well as the mark
 ## Inbox
 
 The Inbox should be a place where anyone goes to find anything they need to know about their PostHog instance. It should list alerts about event schema deviations, notices about failed source syncs, suggestions to disable modeled tables that aren't used, and reports from the self-driving product. Importantly, using any one product (eg self-driving) shouldn't be a requirement for using the inbox.
+
+## AI products and features
+
+There have been a lot of questions in this area, so we should address what's specifically in and out of bounds for AI products and features.
+
+In-bounds: Features, processes, and more that make unique use of the data we collect.
+  - For example, models we own, trained on our data, that materially improve the user experience in a way that they couldn't get from a competitor. The replay model is an example.
+  - Processes like our replay vision pipeline, that does use tokens at the end, but whose cost isn't compared with the tokens used, because harder problems are also being solved.
+
+Out-of-bounds: Products or features that are primarily wrappers for 3rd party tokens; things that don't require us to own the data
+  - Chat apps like desktop or PostHog code are wrappers for 3rd party tokens and don't contribute to or necessarily use our data any more than a 3rd party app like Claude or Codex would.
+  - Wrappers are particularly difficult because of the cost structures - we pay more for tokens at our cost than a user would pay for them on a sub. In the future, if this landscape changes, we could maybe consider these again, but at the moment it's a losing proposition for us, and isn't necessary for us to succeed with our data products.
