@@ -69,6 +69,26 @@ const answerComponents: Partial<Components> = {
 const asSentence = (description: React.ReactNode) =>
     typeof description === 'string' ? description.replace(/\.?$/, '.') : description
 
+function StatusDot({ read }: { read: boolean }) {
+    const status = read ? 'Completed' : 'Unread'
+    return (
+        <Tooltip.Root>
+            <Tooltip.Trigger
+                render={
+                    <span
+                        className={`block size-2 shrink-0 rounded-full ${
+                            read ? 'border border-current opacity-60' : 'bg-red'
+                        }`}
+                    />
+                }
+            >
+                <span className="sr-only">{status}</span>
+            </Tooltip.Trigger>
+            <Tooltip.Popup>{status}</Tooltip.Popup>
+        </Tooltip.Root>
+    )
+}
+
 function DocsLink({ chat }: { chat: AskPostHogChat }) {
     return (
         <Link to={chat.docsUrl} state={{ newWindow: true }} className="font-semibold text-red dark:text-yellow">
@@ -209,30 +229,52 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
     const [activeIndex, setActiveIndex] = useState(0)
     /** Sub-feature titles picked from the follow-up chips, in order. */
     const [asked, setAsked] = useState<string[]>([])
-    /** Typed messages per chat, keyed `example-{index}`, or `user` for the visitor's new chat. Kept for this visit only. */
+    /** Typed messages per chat, keyed `example-{index}`, or `user-{id}` for the visitor's own chats. Kept for this visit only. */
     const [conversations, setConversations] = useState<Record<string, ChatMessage[]>>({})
+    /** The visitor's chat that opens when `activeIndex` is `NEW_CHAT`. */
+    const [userChatId, setUserChatId] = useState(0)
     const [draft, setDraft] = useState('')
-    const [pendingChat, setPendingChat] = useState<string | null>(null)
-    const [failedChat, setFailedChat] = useState<string | null>(null)
+    /** Chats waiting for an answer. Each chat can wait on its own while the visitor switches to another. */
+    const [pendingChats, setPendingChats] = useState<string[]>([])
+    const [failedChats, setFailedChats] = useState<string[]>([])
+    /** Chats the visitor has seen since their last activity. The first example opens on load. */
+    const [readChats, setReadChats] = useState<string[]>(['example-0'])
     const threadRef = useRef<HTMLDivElement>(null)
     const inputRef = useRef<HTMLInputElement>(null)
     const active = chats[activeIndex]
-    const openChat = active ? `example-${activeIndex}` : 'user'
+    const openChat = active ? `example-${activeIndex}` : `user-${userChatId}`
     const messages = conversations[openChat] ?? []
     const chatFull = messages.length >= MAX_MESSAGES - 1
-    const openError = failedChat === openChat ? "Couldn't get an answer. Try again." : undefined
+    const openPending = pendingChats.includes(openChat)
+    const openError = failedChats.includes(openChat) ? "Couldn't get an answer. Try again." : undefined
     const showStarter = !active && messages.length === 0
+    /** The visitor's chats with at least one question, newest first. */
+    const userChats = Object.keys(conversations)
+        .filter((key) => key.startsWith('user-') && conversations[key].length > 0)
+        .map((key) => Number(key.slice('user-'.length)))
+        .sort((a, b) => b - a)
 
     useEffect(() => {
         const thread = threadRef.current
         if (!thread) return
         const toBottom = asked.length > 0 || messages.length > 0
         thread.scrollTo({ top: toBottom ? thread.scrollHeight : 0, behavior: toBottom ? 'smooth' : 'auto' })
-    }, [activeIndex, asked.length, messages.length, pendingChat])
+    }, [activeIndex, userChatId, asked.length, messages.length, openPending])
 
     useEffect(() => {
         if (!active) inputRef.current?.focus({ preventScroll: true })
-    }, [activeIndex])
+    }, [activeIndex, userChatId])
+
+    const openChatRef = useRef(openChat)
+    openChatRef.current = openChat
+    useEffect(() => {
+        setReadChats((read) => (read.includes(openChat) ? read : [...read, openChat]))
+    }, [openChat])
+
+    /** An answer or error landed in `key`. It stays read only if the visitor is looking at it. */
+    const markActivity = (key: string) => {
+        if (key !== openChatRef.current) setReadChats((read) => read.filter((chat) => chat !== key))
+    }
 
     if (!chats.length) return null
 
@@ -241,13 +283,15 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
         setAsked([])
     }
 
-    /** Opens an empty new chat. The visitor's previous one is discarded. */
-    const startNewChat = () => {
+    const openUserChat = (id: number) => {
         selectChat(NEW_CHAT)
-        if (pendingChat !== 'user') {
-            setConversations((all) => Object.fromEntries(Object.entries(all).filter(([key]) => key !== 'user')))
-            if (failedChat === 'user') setFailedChat(null)
-        }
+        setUserChatId(id)
+    }
+
+    /** Opens an empty new chat. The visitor's other chats stay in the list. */
+    const startNewChat = () => {
+        const currentIsEmpty = !conversations[`user-${userChatId}`]?.length
+        openUserChat(currentIsEmpty ? userChatId : Math.max(userChatId, ...userChats) + 1)
     }
 
     const setChat = (key: string, thread: ChatMessage[]) => setConversations((all) => ({ ...all, [key]: thread }))
@@ -255,14 +299,14 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
     const ask = async (event: React.FormEvent) => {
         event.preventDefault()
         const question = draft.trim()
-        if (!question || pendingChat !== null || chatFull) return
+        if (!question || openPending || chatFull) return
         const key = openChat
         const thread: ChatMessage[] = [...messages, { role: 'user', content: question }]
         const example = active && `Question: ${active.prompt} Answer: ${active.answer} ${active.explanation}`
         setChat(key, thread)
         setDraft('')
-        setFailedChat(null)
-        setPendingChat(key)
+        setFailedChats((failed) => failed.filter((chat) => chat !== key))
+        setPendingChats((pending) => [...pending, key])
         try {
             const response = await fetch('/api/ask-posthog', {
                 method: 'POST',
@@ -272,11 +316,13 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
             if (!response.ok) throw new Error(`Ask PostHog returned ${response.status}`)
             const { answer } = await response.json()
             setChat(key, [...thread, { role: 'assistant', content: answer }])
+            markActivity(key)
         } catch (error) {
             console.error(error)
-            setFailedChat(key)
+            setFailedChats((failed) => [...failed, key])
+            markActivity(key)
         } finally {
-            setPendingChat(null)
+            setPendingChats((pending) => pending.filter((chat) => chat !== key))
         }
     }
 
@@ -318,6 +364,23 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                                 Recent
                             </div>
                             <ul className="m-0 list-none space-y-0.5 p-0">
+                                {userChats.map((id) => (
+                                    <li key={id}>
+                                        <button
+                                            type="button"
+                                            aria-pressed={!active && userChatId === id}
+                                            onClick={() => openUserChat(id)}
+                                            className="flex w-full items-start rounded px-2 py-2 text-left hover:bg-[rgb(var(--text-primary)/0.04)] aria-pressed:bg-[rgb(var(--text-primary)/0.08)]"
+                                        >
+                                            <span className="flex min-w-0 flex-1 items-center gap-1.5">
+                                                <StatusDot read={readChats.includes(`user-${id}`)} />
+                                                <span className="truncate text-sm leading-5">
+                                                    {conversations[`user-${id}`][0].content}
+                                                </span>
+                                            </span>
+                                        </button>
+                                    </li>
+                                ))}
                                 {chats.map((chat, index) => (
                                     <li key={chat.prompt}>
                                         <button
@@ -327,16 +390,19 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                                             className="flex w-full items-start rounded px-2 py-2 text-left hover:bg-[rgb(var(--text-primary)/0.04)] aria-pressed:bg-[rgb(var(--text-primary)/0.08)]"
                                         >
                                             <span className="flex min-w-0 flex-1 flex-col items-start">
-                                                <span
-                                                    className={`mb-1 inline-flex h-[18px] max-w-full items-center gap-1 rounded-sm px-1.5 text-[11px] font-bold leading-4 tracking-wide ${
-                                                        colorEmphasis[chat.color]
-                                                    }`}
-                                                >
-                                                    <span className="inline-flex shrink-0 [&_svg]:size-3">
-                                                        {chat.icon}
-                                                    </span>
-                                                    <span className="truncate first-letter:uppercase">
-                                                        {featureName(chat)}
+                                                <span className="mb-1 flex max-w-full items-center gap-1.5">
+                                                    <StatusDot read={readChats.includes(`example-${index}`)} />
+                                                    <span
+                                                        className={`inline-flex h-[18px] min-w-0 items-center gap-1 rounded-sm px-1.5 text-[11px] font-bold leading-4 tracking-wide ${
+                                                            colorEmphasis[chat.color]
+                                                        }`}
+                                                    >
+                                                        <span className="inline-flex shrink-0 [&_svg]:size-3">
+                                                            {chat.icon}
+                                                        </span>
+                                                        <span className="truncate first-letter:uppercase">
+                                                            {featureName(chat)}
+                                                        </span>
                                                     </span>
                                                 </span>
                                                 <span className="max-w-full truncate text-sm leading-5">
@@ -380,7 +446,7 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                                                     {messages.length > 0 && (
                                                         <Messages
                                                             messages={messages}
-                                                            loading={pendingChat === openChat}
+                                                            loading={openPending}
                                                             error={openError}
                                                         />
                                                     )}
@@ -389,7 +455,7 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                                                 <div className="flex flex-col gap-4 p-4 @2xl:px-6 @2xl:pt-6">
                                                     <Messages
                                                         messages={messages}
-                                                        loading={pendingChat === openChat}
+                                                        loading={openPending}
                                                         error={openError}
                                                     />
                                                 </div>
@@ -421,7 +487,7 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                                 />
                                 <button
                                     type="submit"
-                                    disabled={!draft.trim() || pendingChat !== null || chatFull}
+                                    disabled={!draft.trim() || openPending || chatFull}
                                     aria-label="Send"
                                     className="text-muted enabled:text-primary"
                                 >
