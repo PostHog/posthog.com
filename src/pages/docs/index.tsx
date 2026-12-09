@@ -179,7 +179,7 @@ export const DocsIndex = () => {
                     </div>
                 </header>
 
-                <div className="mb-4 mt-6 md:hidden">
+                <div className="mb-4 mt-6 @3xl/docs:hidden">
                     <Panel eyebrow="Reading on your phone?">
                         <div className="flex items-start justify-between gap-3">
                             <p className="m-0 text-sm leading-snug text-secondary">
