@@ -52,10 +52,10 @@ The best error tracking tools go further with:
 
 | Tool | License | Best for | Free plan |
 |---|---|---|---|
-| **PostHog** | MIT (open core) | Errors tied to session replays, feature flags, and product data | 100k exceptions a month, unlimited users |
-| **Sentry** | FSL (source-available) | Deep error and performance monitoring | 5k errors a month, 1 user |
-| **Rollbar** | Proprietary | Tying new errors to the deploy that caused them | 5k occurrences a month, unlimited users |
-| **BugSnag** | Proprietary | Mobile app stability | 7.5k events a month, 1 user |
+| **PostHog** | MIT (open core) | Errors tied to session replays, feature flags, and product data | 100k exceptions a month, unlimited users, 1-year retention |
+| **Sentry** | FSL (source-available) | Deep error and performance monitoring | 5k errors a month, 1 user, 30-day retention |
+| **Rollbar** | Proprietary | Tying new errors to the deploy that caused them | 5k occurrences a month, unlimited users, 30-day retention |
+| **BugSnag** | Proprietary | Mobile app stability | 7.5k events a month, 1 user, 7-day retention |
 | **GlitchTip** | MIT | Simple, self-hosted, Sentry-compatible tracking | 1k events a month (hosted) |
 | **SigNoz** | MIT (open core) | OpenTelemetry-based observability | None (30-day trial) |
 
@@ -107,7 +107,7 @@ PostHog [autocaptures unhandled exceptions](/docs/error-tracking/capture), lets 
 
 ### How much does PostHog cost?
 
-PostHog's free tier includes 100,000 exceptions every month, with unlimited users. After that, [pricing is usage-based](/docs/error-tracking/pricing), and the price per exception depends on your volume. You can set billing limits to avoid surprise bills, and no credit card is required to get started.
+PostHog's free tier includes 100,000 exceptions every month, with unlimited users and one year of data retention. Paid plans keep exceptions for two years by default, and up to seven years on Enterprise. After the free tier, [pricing is usage-based](/docs/error-tracking/pricing), and the price per exception depends on your volume. You can set billing limits to avoid surprise bills, and no credit card is required to get started.
 
 > #### Bottom line
 >
@@ -123,7 +123,7 @@ PostHog's free tier includes 100,000 exceptions every month, with unlimited user
 ## 2. Sentry
 
 - **Who it's for:** Established teams running large-scale web, mobile, or game applications that need deep error and performance monitoring.
-- **Who it isn't for:** Teams that want more than one user on the free plan, or a tool that also serves feature flags.
+- **Who it isn't for:** Teams that want more than one user on the free plan, error data kept for longer than 90 days, or a tool that also serves feature flags.
 - **License:** [FSL-1.1-Apache-2.0](https://github.com/getsentry/sentry) (source-available; each release becomes Apache 2.0 after two years)
 
 ![Sentry](https://res.cloudinary.com/dmukukwp6/image/upload/pasted_image_2026_10_30_T19_43_33_556_Z_9ed4bc3f07.png)
@@ -145,9 +145,11 @@ Sentry is a mature, battle-tested error and performance monitoring tool used acr
 
 Sentry's free Developer plan covers one user, with 5,000 errors, 50 session replays, 5 million tracing spans, and 5 GB of logs a month. The Team plan costs $29 per month ($26 billed annually) and Business costs $89 per month ($80 billed annually), each with 50,000 errors included. Extra volume is bought as reserved volume or through a pay-as-you-go budget. Enterprise pricing is custom.
 
+The plans also limit what you can do with that data. The Developer plan keeps data for 30 days and allows 10 custom dashboards. Team allows 20 dashboards and looks back 30 days in Insights, Sentry's performance views. To get unlimited dashboards and a 90-day Insights lookback, you need Business. On every self-serve plan, Sentry keeps data for no more than 90 days.
+
 > #### Bottom line
 >
-> Sentry is the proven choice for teams that need deep error and performance monitoring across many platforms, including game engines. Its free plan is limited to one user, and its AI debugging agent costs extra.
+> Sentry is the proven choice for teams that need deep error and performance monitoring across many platforms, including game engines. Its free plan is limited to one user and 30 days of data, its paid plans keep data for 90 days at most, and its AI debugging agent costs extra.
 
 ## 3. Rollbar
 
@@ -366,7 +368,7 @@ Yes. **PostHog** (MIT, open core), **GlitchTip** (MIT), and **SigNoz** (MIT, ope
 <details>
   <summary>Which is the cheapest error tracking tool?</summary>
 
-**PostHog** offers transparent, usage-based pricing with generous free tiers across all products, including 100,000 exceptions a month. Most small teams can use PostHog entirely for free, and its [billing limits](/docs/billing/limits-alerts) prevent surprise overages. For comparison, the free plans from Sentry and Rollbar include 5,000 errors a month, and BugSnag's includes 7,500 events. Open-source tools like GlitchTip are also cost-effective for teams comfortable managing their own hosting.
+**PostHog** offers transparent, usage-based pricing with generous free tiers across all products, including 100,000 exceptions a month. Most small teams can use PostHog entirely for free, and its [billing limits](/docs/billing/limits-alerts) prevent surprise overages. For comparison, the free plans from Sentry and Rollbar include 5,000 errors a month, and BugSnag's includes 7,500 events. The free plans also differ in what you get with those errors: PostHog keeps them for a year with unlimited users, while Sentry keeps them for 30 days for one user, Rollbar for 30 days, and BugSnag for 7 days for one user. Open-source tools like GlitchTip are also cost-effective for teams comfortable managing their own hosting.
 
 </details>
 
