@@ -122,6 +122,8 @@ const LIBRARIES = path.resolve(__dirname, '../contents/docs/libraries')
  * plain Markdown, never as MDX (see gatsby/sdkMarkdownReferences.js).
  * Strapi stores the default reference as `reference`, and gatsby/onCreateNode.ts maps it to `/docs/libraries/<sdk>`.
  * `gatsby build` fails when one of the published SDKs is missing rather than deploying 404s; `gatsby develop` only logs it.
+ * `sdk-references` is the Strapi collection these rows live in. It used to hold the HogRef JSON rows too, so the name
+ * predates Markdown, but squeak-strapi deletes those rows and only syncs Markdown now.
  */
 async function writeSdkMarkdownReferences(reporter: Reporter): Promise<void> {
     const host = process.env.GATSBY_SQUEAK_API_HOST
