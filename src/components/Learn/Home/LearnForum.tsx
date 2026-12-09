@@ -520,6 +520,71 @@ function AnswerOfTheMonth({ post }: { post?: ForumPost }): JSX.Element {
     )
 }
 
+const PODIUM_SIZE = 3
+const PODIUM_STEPS = [
+    { place: 2, height: 'h-16', color: 'bg-brand-teal' },
+    { place: 1, height: 'h-24', color: 'bg-brand-lemon' },
+    { place: 3, height: 'h-12', color: 'bg-brand-coral-lighter' },
+]
+
+type TopReplier = { replier: Replier; replyCount: number }
+
+function topRepliers(replies: ReplyOnThread[]): TopReplier[] {
+    const replyCountById = new Map<number, TopReplier>()
+    replies.filter(isCommunityReply).forEach(({ replier }) => {
+        const counted = replyCountById.get(replier.id) ?? { replier, replyCount: 0 }
+        replyCountById.set(replier.id, { replier, replyCount: counted.replyCount + 1 })
+    })
+    return Array.from(replyCountById.values())
+        .sort((first, second) => second.replyCount - first.replyCount)
+        .slice(0, PODIUM_SIZE)
+}
+
+function TopRepliers({ replies, isLoaded }: { replies: ReplyOnThread[]; isLoaded: boolean }): JSX.Element {
+    const ranked = topRepliers(replies)
+    return (
+        <section className="flex flex-col">
+            <h2 className="m-0 text-xl font-bold">Top repliers this month</h2>
+            <div className="mt-4 flex flex-1 flex-col justify-end rounded-md border border-primary bg-primary px-5 pt-5">
+                <ol className="m-0 grid list-none grid-cols-3 items-end gap-2 p-0">
+                    {PODIUM_STEPS.map(({ place, height, color }) => {
+                        const standing = isLoaded ? ranked[place - 1] : undefined
+                        return (
+                            <li key={place} className="flex flex-col items-center gap-1.5 text-center">
+                                {standing ? (
+                                    <Link
+                                        to={`/community/profiles/${standing.replier.id}`}
+                                        className="flex flex-col items-center gap-1.5 !text-primary !no-underline"
+                                    >
+                                        <Avatar replier={standing.replier} size="size-12" />
+                                        <span className="text-sm font-bold leading-tight">
+                                            {firstName(standing.replier)}
+                                        </span>
+                                        <span className="text-xs tabular-nums text-secondary">
+                                            {standing.replyCount} replies
+                                        </span>
+                                    </Link>
+                                ) : (
+                                    <span aria-hidden className="flex flex-col items-center gap-1.5">
+                                        <span className="size-12 rounded-full bg-accent" />
+                                        <span className="h-[1lh] text-sm" />
+                                        <span className="h-[1lh] text-xs" />
+                                    </span>
+                                )}
+                                <span
+                                    className={`mt-1 flex w-full items-start justify-center rounded-t-sm border border-b-0 border-primary pt-2 text-2xl font-bold text-black ${height} ${color}`}
+                                >
+                                    {place}
+                                </span>
+                            </li>
+                        )
+                    })}
+                </ol>
+            </div>
+        </section>
+    )
+}
+
 function hotThreadOf(replies: ReplyOnThread[]): { hotThread?: HotThread; windowLabel: string } {
     const lastDayThread = busiestThread(repliesSince(replies, dayjs().subtract(HOT_THREAD_HOURS, 'hour').toISOString()))
     if (lastDayThread) return { hotThread: lastDayThread, windowLabel: 'in the last day' }
@@ -629,8 +694,9 @@ export default function LearnForum(): JSX.Element {
                 </WithGuideProgress>
             )}
             <DebateOfTheMonth post={pickedThreadOf(forumPicks.debate.permalink)} />
-            <div className="mt-12 grid gap-4 @3xl:grid-cols-[3fr_2fr]">
+            <div className="mt-12 grid gap-x-4 gap-y-12 @3xl:grid-cols-[3fr_2fr]">
                 <AnswerOfTheMonth post={pickedThreadOf(forumPicks.answer.permalink)} />
+                {!hasLoadFailed && <TopRepliers replies={repliesSince(replies, activeSince)} isLoaded={hasSettled} />}
             </div>
         </section>
     )
