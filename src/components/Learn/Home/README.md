@@ -12,7 +12,7 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
 | `/learn/friends` | `src/pages/learn/friends.tsx` | Community: This week and In person, Shipped by friends, Conversations you could add to, Last session, and Thank you |
 | `/learn/forum` | `src/pages/learn/forum.tsx` | Forum, with no hero: a guide filter, Ask about a guide, Unanswered, Recently active, and Thank you. It reads the forum and posts nothing |
-| `/learn/discord` | `src/pages/learn/discord.tsx` | Discord, with no hero: live sessions (the next session, then 2 weeks), formats, recaps, server counts, and where to ask what |
+| `/learn/discord` | `src/pages/learn/discord.tsx` | Discord, with no hero: Live on Discord (or Up next when nobody is in voice), Discorder of the week, then Recent convos |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
 | `/learn/home`, `/learn/partners`, `/learn/newsletter`, `/learn/startup-credits`, `/learn/events`, `/learn/hogpatch`, `/learn/campus`, `/learn/profile`, `/learn/activity`, `/learn/stats` | `src/pages/learn/<slug>.tsx` | Blank pages: only a heading and a description, from `PLACEHOLDER_SECTIONS` in `index.tsx`. Add the content of a page there |
 
@@ -26,7 +26,10 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 | `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
 | `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
 | `LearnWithFriends.tsx` | The Community section (`/learn/friends`): the heading, then This week and In person side by side in a wide window, then the other sections in one column. The sidebar links Forum, Discord, and Events, so the page has no links to them of its own |
-| `LearnDiscord.tsx` | The Discord section. Live sessions starts with `NextLiveSession`, then reuses the `LiveSessions` ticket, one per start in this week and next week (Monday to Sunday, in the reader's time zone). The member and online counts, the format details, and the recaps are sample data, marked with a Sample data badge, until the feed has the fields. Never show member messages, attendee lists, usernames, or the Discord widget: Discord's developer policy allows staff events and counts only |
+| `LearnDiscord.tsx` | The Discord section: `LiveOnDiscord`, `MemberSpotlight`, then `RecentDiscordConvos`. Never show member messages, attendee lists, usernames, or the Discord widget: Discord's developer policy allows staff events and counts only |
+| `LiveOnDiscord.tsx` | Concept, on sample data. The server card (a looping clip of the server, online and member counts) and the virtual-coworking voice channel, with a Live and Empty preview toggle. When nobody is in voice, it lists the next 3 sessions from `useDiscordSessions` and the calendar subscribe link. People in voice show as anonymous hedgehogs, never names or avatars. The counts can come from the invite. Voice occupancy needs the bot |
+| `MemberSpotlight.tsx` | Concept, on sample data. Discorder of the week: one Discord member, the project they are building, and why the team picked them. Spotlights are opt in: get the member's OK, avatar, and project words before you publish one |
+| `RecentDiscordConvos.tsx` | Concept, on made-up threads. The newest threads, filtered by channel. It conflicts with the rule in `LearnDiscord.tsx` above: it cannot show real threads until the team decides what members agree to (for example, an opt-in channel) |
 | `LearnForum.tsx` | The Forum section. One `useQuestions` read of threads with any pocket guide's forum tag, from the last 180 days. Unanswered lists open threads with no reply from anyone but the author. Thank you leaves out PostHog AI (`GATSBY_AI_PROFILE_ID`). Past 100 threads, the count reads "At least" |
 | `OpenConversations.tsx` | Conversations you could add to: open forum threads, below Shipped by friends |
 | `YourLearning.tsx` | The Your learning section |
@@ -106,6 +109,15 @@ The page is private to the reader, and the hero is not shown on it. Progress is 
 A thank-you to community members who answered other members' forum questions in the current UTC month. `sourceForumContributors` in `gatsby/sourceNodes.ts` reads the month's replies from the public `GET /api/replies` at build time and creates one `ForumContributor` node per member, so the data is as fresh as the last build and the section has no loading state. It applies the same rule as squeak-strapi PR #286: it counts published replies on published questions that are not archived, and leaves out staff (a team or a `startDate`), the AI profile (`GATSBY_AI_PROFILE_ID`), replies to the member's own question, and #introductions. The public API cannot filter on a blocked user; blocking a user unpublishes their replies, so they do not count. The build keeps every member, with the thread of their latest counted reply. The section sorts them by first name and shows no counts, so no card reads as a rank or a score. Each card links to that one answered thread. The section is not rendered when the build made no nodes: no `GATSBY_SQUEAK_API_HOST`, a failed fetch, or a month with no replies yet.
 
 Members appear without opting in. An opt-out is not built yet.
+
+## Discord page: before launch
+
+The Discord page (`LiveOnDiscord`, `MemberSpotlight`, `RecentDiscordConvos`) runs on sample data. When real data replaces the sample:
+
+- Remove every "Sample data" badge.
+- Remove the Live and Empty preview toggle in `LiveOnDiscord.tsx`. The page then picks the state from who is in voice.
+- Remove the `SAMPLE_*` constants and `sampleSessions`.
+- Get each member's OK before they appear (the clip, the Discorder of the week, and recent convos), and move the clip and avatars to Cloudinary.
 
 ## Analytics
 
