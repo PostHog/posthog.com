@@ -108,8 +108,6 @@ When the setting is on:
 - People who belong to another organization can't join this one until they leave the other organization. This applies to invites, SSO, and SCIM provisioning.
 - Members who already belonged to other organizations keep those memberships. The setting lists these members, so you can follow up with them.
 
-A refused join tells the person why, but it never names an organization they don't belong to. If a join through SSO is refused, PostHog still signs the person in, so they can leave their other organization. SCIM provisioning returns `409 Conflict` for a refused user and changes nothing.
-
 > **Note:** Exclusive membership is part of Member governance, which is available on the Boost, Scale, and Enterprise add-ons.
 
 ### Personal API key access
