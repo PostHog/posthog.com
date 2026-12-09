@@ -59,7 +59,7 @@ Two things I find helpful to bear in mind:
 
 Usually this means investing in your onboarding flows as a way to educate users about existing features as well as new ones. I've written elsewhere about [what PostHog's email onboarding looks like](/blog/how-we-built-email-onboarding) and we're increasingly taking those lessons into other channels too, such as in-app messaging or [the Wizard](/wizard). It helps that onboarding at PostHog is unusually long — the flow sends a lot of emails over a long period of time, which gives us plenty of chances to introduce features a user hasn't touched yet.
 
-Existing users who are long past onboarding need different surfaces, though. For them we send a monthly announcement email rounding up everything we've shipped, and we cross-sell other products in-app when someone's usage suggests they'd benefit from one they aren't using yet.
+Existing users who are long past onboarding need different surfaces, though. For them we send a [monthly announcement email](/newsletter/every-product-needs-email#email-3-announcements) rounding up everything we've shipped, and we cross-sell other products in-app when someone's usage suggests they'd benefit from one they aren't using yet.
 
 ## "How can I communicate small improvements without creating spam?"
 
