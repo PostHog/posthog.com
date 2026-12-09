@@ -8,6 +8,7 @@ import buildProductMenuTabs from 'components/Products/ReaderViewProduct/buildPro
 import ProductSwitcher from 'components/Products/ReaderViewProduct/ProductSwitcher'
 import ProductHero from 'components/Products/ProductHero'
 import AskPostHog from 'components/Products/AskPostHog'
+import HowItWorks from 'components/Products/HowItWorks'
 import { ProductContext } from './context'
 
 export { useCurrentProduct } from './context'
@@ -78,6 +79,9 @@ export default function ProductRedesign({ productHandle }: ProductRedesignProps)
                                 <AskPostHog intro={examples.intro} chats={examples.chats} />
                             </section>
                         )}
+                        <section id="how-it-works" className="not-prose mt-12 scroll-mt-20">
+                            <HowItWorks />
+                        </section>
                     </ProductContext.Provider>
                 </div>
             </ReaderView>

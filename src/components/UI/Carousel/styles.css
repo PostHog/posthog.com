@@ -24,6 +24,30 @@
     );
 }
 
+.ui-carousel-track[data-peek-start] {
+    mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        rgb(0 0 0 / 0.55) calc(var(--carousel-peek) * 0.5),
+        rgb(0 0 0 / 0.85) var(--carousel-peek),
+        #000 calc(var(--carousel-peek) + var(--carousel-gap) * 2)
+    );
+}
+
+.ui-carousel-track[data-peek][data-peek-start] {
+    mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        rgb(0 0 0 / 0.55) calc(var(--carousel-peek) * 0.5),
+        rgb(0 0 0 / 0.85) var(--carousel-peek),
+        #000 calc(var(--carousel-peek) + var(--carousel-gap) * 2),
+        #000 calc(100% - var(--carousel-peek) - var(--carousel-gap) * 2),
+        rgb(0 0 0 / 0.85) calc(100% - var(--carousel-peek)),
+        rgb(0 0 0 / 0.55) calc(100% - var(--carousel-peek) * 0.5),
+        transparent 100%
+    );
+}
+
 @media (prefers-reduced-motion: reduce) {
     .ui-carousel-progress {
         animation: none;

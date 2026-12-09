@@ -90,6 +90,20 @@ export const doc: ComponentDoc = {
                         'Shows previous and next buttons on the left and right of the slides. They appear on hover and keyboard focus, and always on touch screens.',
                 },
                 {
+                    name: 'loop',
+                    type: 'boolean',
+                    defaultValue: 'true',
+                    description:
+                        'Wraps from the last slide to the first. When false, the slides stop at each end, the arrows hide at that end, and the peek fade shows on each edge that has more slides.',
+                },
+                {
+                    name: 'align',
+                    type: "'start' | 'center'",
+                    defaultValue: "'start'",
+                    description:
+                        'Sets where each slide stops. Center puts the current slide in the middle. Without loop, the first and last slides stop at the edges.',
+                },
+                {
                     name: 'onActiveIndexChange',
                     type: '(index: number) => void',
                     description: 'Receives the zero-based index at the active scroll stop.',

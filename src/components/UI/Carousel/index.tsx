@@ -16,6 +16,8 @@ export type CarouselProps = {
     autoplay?: number
     dots?: boolean
     arrows?: boolean
+    loop?: boolean
+    align?: 'start' | 'center'
     className?: string
     slideClassName?: string
     onActiveIndexChange?: (index: number) => void
@@ -63,6 +65,8 @@ export function Carousel({
     autoplay = 0,
     dots = true,
     arrows = false,
+    loop = true,
+    align = 'start',
     className,
     slideClassName,
     onActiveIndexChange,
@@ -83,6 +87,7 @@ export function Carousel({
     const [hovered, setHovered] = useState(false)
     const [focused, setFocused] = useState(false)
     const [visible, setVisible] = useState(false)
+    const [edges, setEdges] = useState({ start: true, end: false })
     const hidden = !usePageVisible()
     const reduced = usePrefersReducedMotion()
     const callback = useRef(onActiveIndexChange)
@@ -98,12 +103,17 @@ export function Carousel({
             const viewport = track.current
             const { start, step } = geometry.current
             if (!viewport || !step) return
+            if (!loop)
+                next = Math.max(
+                    0,
+                    Math.min(next, count - 1, Math.ceil((viewport.scrollWidth - viewport.clientWidth - start) / step))
+                )
             position.current = next
             viewport.style.scrollBehavior = smooth && !reduced ? 'smooth' : 'auto'
             viewport.scrollTo({ left: start + next * step })
             if (!smooth || reduced) viewport.style.scrollBehavior = ''
         },
-        [reduced]
+        [reduced, loop, count]
     )
 
     const measure = useCallback(() => {
@@ -112,9 +122,11 @@ export function Carousel({
         const items = viewport.children
         const first = items[0]?.getBoundingClientRect().left ?? 0
         const second = items[1]?.getBoundingClientRect().left ?? first
-        const middle = items[cloned ? count : 0]?.getBoundingClientRect().left ?? first
-        geometry.current = { start: middle - first, step: second - first }
-    }, [cloned, count, multiple])
+        const slide = items[cloned ? count : 0]?.getBoundingClientRect()
+        const middle = slide?.left ?? first
+        const offset = align === 'center' && slide ? (viewport.clientWidth - slide.width) / 2 : 0
+        geometry.current = { start: middle - first - offset, step: second - first }
+    }, [cloned, count, multiple, align])
 
     const recenter = useCallback(() => {
         const viewport = track.current
@@ -133,8 +145,8 @@ export function Carousel({
     }, [cloned, count])
 
     useEffect(() => {
-        setCloned(multiple)
-    }, [multiple])
+        setCloned(multiple && loop)
+    }, [multiple, loop])
 
     useIsomorphicLayoutEffect(() => {
         if (!cloned) {
@@ -147,12 +159,22 @@ export function Carousel({
         scrollToPosition(position.current, false)
     }, [cloned])
 
+    const updateEdges = () => {
+        const viewport = track.current
+        if (!viewport || loop) return
+        setEdges({
+            start: viewport.scrollLeft <= 1,
+            end: viewport.scrollLeft >= viewport.scrollWidth - viewport.clientWidth - 1,
+        })
+    }
+
     useEffect(() => {
         const viewport = track.current
-        if (!viewport || !cloned) return
+        if (!viewport || !multiple) return
         const observer = new ResizeObserver(() => {
             measure()
             scrollToPosition(position.current, false)
+            updateEdges()
         })
         observer.observe(viewport)
         viewport.addEventListener('scrollend', recenter)
@@ -160,7 +182,7 @@ export function Carousel({
             observer.disconnect()
             viewport.removeEventListener('scrollend', recenter)
         }
-    }, [cloned, measure, recenter, scrollToPosition, slidesPerView, peek])
+    }, [cloned, multiple, measure, recenter, scrollToPosition, slidesPerView, peek])
 
     useEffect(() => () => clearTimeout(settleTimer.current), [])
 
@@ -178,21 +200,49 @@ export function Carousel({
         const viewport = track.current
         const { start, step } = geometry.current
         if (!viewport || !step) return
-        setActive(wrapIndex(Math.round((viewport.scrollLeft - start) / step), count))
+        const raw = Math.round((viewport.scrollLeft - start) / step)
+        if (!loop) {
+            position.current = Math.max(0, Math.min(raw, count - 1))
+            updateEdges()
+        }
+        setActive(loop ? wrapIndex(raw, count) : position.current)
         clearTimeout(settleTimer.current)
         if (!('onscrollend' in window)) settleTimer.current = setTimeout(recenter, SETTLE_MS)
     }
 
     const advance = (delta: number) => scrollToPosition(position.current + delta, true)
 
+    const snapTargets = (): number[] => {
+        const viewport = track.current
+        if (!viewport) return []
+        const left = viewport.getBoundingClientRect().left
+        const max = viewport.scrollWidth - viewport.clientWidth
+        return Array.from(viewport.children, (slide) => {
+            const rect = slide.getBoundingClientRect()
+            const inset = align === 'center' ? (viewport.clientWidth - rect.width) / 2 : 0
+            return Math.round(Math.max(0, Math.min(max, viewport.scrollLeft + rect.left - left - inset)))
+        })
+    }
+
+    const scrollToTarget = (target: number | undefined) => {
+        if (target === undefined) return
+        track.current?.scrollTo({ left: target, behavior: reduced ? 'auto' : 'smooth' })
+    }
+
     const navigate = (delta: number) => {
         setRequested(false)
-        advance(delta)
+        if (loop) return advance(delta)
+        const current = track.current?.scrollLeft ?? 0
+        const targets = snapTargets()
+        scrollToTarget(
+            delta > 0 ? targets.find((t) => t > current + 1) : targets.reverse().find((t) => t < current - 1)
+        )
     }
 
     const goToSlide = (index: number) => {
         setRequested(false)
-        advance(index - wrapIndex(position.current, count))
+        if (loop) return advance(index - wrapIndex(position.current, count))
+        scrollToTarget(snapTargets()[index])
     }
 
     if (!count) return null
@@ -215,7 +265,7 @@ export function Carousel({
             aria-roledescription={copy === 'real' ? 'slide' : undefined}
             aria-label={copy === 'real' ? `${index + 1} of ${count}` : undefined}
             aria-hidden={copy === 'real' ? undefined : true}
-            className={cn('min-w-0 grow-0 shrink-0 snap-start', slideClassName)}
+            className={cn('min-w-0 grow-0 shrink-0', align === 'center' ? 'snap-center' : 'snap-start', slideClassName)}
             style={{ flexBasis: slideBasis }}
         >
             {slide}
@@ -248,7 +298,8 @@ export function Carousel({
                     role="group"
                     tabIndex={0}
                     aria-label="Slides. Use the arrow keys to scroll."
-                    data-peek={peeking || undefined}
+                    data-peek={(peeking && (loop || !edges.end)) || undefined}
+                    data-peek-start={(peeking && !loop && !edges.start) || undefined}
                     className={cn(
                         'ui-carousel-track peer flex snap-x snap-mandatory gap-[var(--carousel-gap)] overflow-x-auto overscroll-x-contain pb-1 outline-none [--carousel-n:1]',
                         scrollbarHidden,
@@ -293,7 +344,7 @@ export function Carousel({
                             aria-controls={id}
                             onClick={() => navigate(-1)}
                             icon={<IconArrowLeft />}
-                            className={cn(sideArrow, 'left-2')}
+                            className={cn(sideArrow, 'left-2', !loop && edges.start && 'hidden')}
                         />
                         <FloatingIconButton
                             type="button"
@@ -301,7 +352,7 @@ export function Carousel({
                             aria-controls={id}
                             onClick={() => navigate(1)}
                             icon={<IconArrowRight />}
-                            className={cn(sideArrow, 'right-2')}
+                            className={cn(sideArrow, 'right-2', !loop && edges.end && 'hidden')}
                         />
                     </>
                 )}
