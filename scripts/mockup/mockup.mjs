@@ -95,7 +95,13 @@ const importedSourceFiles = Object.keys(bundle.metafile.inputs)
     .map((input) => path.resolve(repoRoot, input))
 const tailwindConfig = {
     ...repoTailwindConfig,
-    content: [...importedSourceFiles, scriptPath, path.join(repoRoot, 'safelist.txt')],
+    content: [
+        ...importedSourceFiles,
+        scriptPath,
+        ...repoTailwindConfig.content
+            .filter((glob) => !/^\.\/(src|contents)\//.test(glob))
+            .map((glob) => path.join(repoRoot, glob)),
+    ],
 }
 const globalCssPath = path.join(repoRoot, 'src/styles/global.css')
 const { css: tailwindCss } = await postcss([tailwindNesting, tailwindcss(tailwindConfig)]).process(
@@ -107,7 +113,7 @@ const [script, componentCss] = ['.js', '.css'].map(
 )
 
 function pageHtml(theme) {
-    return `<!doctype html><html class="${theme}"><head><style>${tailwindCss}${componentCss}</style></head><body class="${theme}"><div data-scheme="primary" class="bg-primary text-primary min-h-screen"><div id="root"></div></div><script>${script}</script></body></html>`
+    return `<!doctype html><html class="${theme}"><head><style>${tailwindCss}${componentCss}</style></head><body class="${theme}"><div data-scheme="primary" class="@container bg-primary text-primary min-h-screen"><div id="root"></div></div><script>${script}</script></body></html>`
 }
 
 function respondFromStatic(request, theme) {
