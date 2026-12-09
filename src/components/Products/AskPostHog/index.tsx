@@ -1,7 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Logo } from '@posthog/brand/logo'
-import { IconChat, IconChevronDown, IconSend } from '@posthog/icons'
+import { IconChat, IconPlus, IconSend } from '@posthog/icons'
+import type { Components } from 'react-markdown'
+import type { ChatMessage } from 'api/ask-posthog'
 import Link from 'components/Link'
+import Markdown from 'components/Markdown'
 import { ScrollArea } from 'components/UI/ScrollArea'
 import { Tooltip } from 'components/UI/Tooltip'
 import { colorEmphasis, colorFill, colorText } from 'components/UI/colors'
@@ -33,30 +36,38 @@ const featureName = (chat: AskPostHogChat) => chat.feature?.title ?? chat.topic
 const USER_BUBBLE = 'm-0 ml-auto max-w-[85%] rounded-md bg-[rgb(var(--text-primary)/0.08)] px-3 py-2 text-sm'
 
 const followUpPrompt = (title: string) => `What about ${title.charAt(0).toLowerCase()}${title.slice(1)}?`
+/** Index of the "New chat" item, the visitor's own chat with Inkeep instead of an example. */
+const NEW_CHAT = -1
+const MAX_QUESTION_CHARS = 500
+/** Inkeep allows 30 messages per conversation. */
+const MAX_MESSAGES = 30
+/** This section is `not-prose`, so answers style their markdown themselves. */
+const ANSWER_MARKDOWN =
+    'min-w-0 pl-8 text-sm break-words [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&_p]:my-2 [&_strong]:font-semibold [&_a]:font-semibold [&_a]:text-red dark:[&_a]:text-yellow [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:my-1 [&_pre]:my-2 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:border [&_pre]:border-primary [&_pre]:bg-accent [&_pre]:p-3 [&_pre]:text-[13px]'
+
+const CITATION = /^\((\d+)\)$/
+
+/** Inkeep cites sources as `[(1)](url)` links. Show them as small numbered badges. */
+const answerComponents: Partial<Components> = {
+    a: ({ href = '', children }) => {
+        const citation = String(children).match(CITATION)
+        return citation ? (
+            <Link
+                to={href}
+                aria-label={`Source ${citation[1]}`}
+                className="ml-0.5 inline-flex size-4 items-center justify-center rounded-sm bg-accent align-text-top text-[10px] !text-secondary"
+            >
+                {citation[1]}
+            </Link>
+        ) : (
+            <Link to={href}>{children}</Link>
+        )
+    },
+}
 
 /** Ends text descriptions with a period. Descriptions can also be JSX, which is left as is. */
 const asSentence = (description: React.ReactNode) =>
     typeof description === 'string' ? description.replace(/\.?$/, '.') : description
-
-function StatusDot({ read }: { read: boolean }) {
-    const status = read ? 'Completed' : 'Unread'
-    return (
-        <Tooltip.Root>
-            <Tooltip.Trigger
-                render={
-                    <span
-                        className={`block size-2 shrink-0 rounded-full ${
-                            read ? 'border border-current opacity-60' : 'bg-red'
-                        }`}
-                    />
-                }
-            >
-                <span className="sr-only">{status}</span>
-            </Tooltip.Trigger>
-            <Tooltip.Popup>{status}</Tooltip.Popup>
-        </Tooltip.Root>
-    )
-}
 
 function DocsLink({ chat }: { chat: AskPostHogChat }) {
     return (
@@ -94,9 +105,20 @@ function FeatureNote({ chat }: { chat: AskPostHogChat }) {
 }
 
 /** Messages in a chat: the example answer, then any follow-ups, then chips for the sub-features not yet asked. */
-function Thread({ chat, asked, onAsk }: { chat: AskPostHogChat; asked: string[]; onAsk?: (title: string) => void }) {
+function Thread({
+    chat,
+    asked,
+    onAsk,
+    children,
+}: {
+    chat: AskPostHogChat
+    asked: string[]
+    onAsk?: (title: string) => void
+    /** Typed follow-ups. Once there are any, the chips are hidden. */
+    children?: React.ReactNode
+}) {
     const subFeatures = chat.feature?.features ?? []
-    const remaining = subFeatures.filter(({ title }) => !asked.includes(title))
+    const remaining = children ? [] : subFeatures.filter(({ title }) => !asked.includes(title))
     return (
         <div className="flex flex-col gap-4 p-4 @2xl:px-6 @2xl:pt-6">
             <p className={USER_BUBBLE}>{chat.prompt}</p>
@@ -140,35 +162,127 @@ function Thread({ chat, asked, onAsk }: { chat: AskPostHogChat; asked: string[];
                     ))}
                 </div>
             )}
+            {children}
         </div>
+    )
+}
+
+/** The visitor's questions and Inkeep's answers. */
+function Messages({ messages, loading, error }: { messages: ChatMessage[]; loading: boolean; error?: string }) {
+    return (
+        <>
+            {messages.map((message, index) =>
+                message.role === 'user' ? (
+                    <p key={index} className={USER_BUBBLE}>
+                        {message.content}
+                    </p>
+                ) : (
+                    <React.Fragment key={index}>
+                        <AssistantName />
+                        <Markdown className={ANSWER_MARKDOWN} components={answerComponents}>
+                            {message.content}
+                        </Markdown>
+                    </React.Fragment>
+                )
+            )}
+            {loading && (
+                <>
+                    <AssistantName />
+                    <span className="flex gap-1 pl-8">
+                        <span className="sr-only">PostHog AI is answering</span>
+                        {[0, 150, 300].map((delay) => (
+                            <span
+                                key={delay}
+                                className="size-1.5 rounded-full bg-[rgb(var(--text-primary)/0.4)] motion-safe:animate-pulse"
+                                style={{ animationDelay: `${delay}ms` }}
+                            />
+                        ))}
+                    </span>
+                </>
+            )}
+            {error && <p className="m-0 pl-8 text-sm text-secondary">{error}</p>}
+        </>
     )
 }
 
 export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Element | null {
     const [activeIndex, setActiveIndex] = useState(0)
-    const [readIndexes, setReadIndexes] = useState<number[]>([0])
     /** Sub-feature titles picked from the follow-up chips, in order. */
     const [asked, setAsked] = useState<string[]>([])
+    /** Typed messages per chat, keyed `example-{index}`, or `user` for the visitor's new chat. Kept for this visit only. */
+    const [conversations, setConversations] = useState<Record<string, ChatMessage[]>>({})
+    const [draft, setDraft] = useState('')
+    const [pendingChat, setPendingChat] = useState<string | null>(null)
+    const [failedChat, setFailedChat] = useState<string | null>(null)
     const threadRef = useRef<HTMLDivElement>(null)
+    const inputRef = useRef<HTMLInputElement>(null)
     const active = chats[activeIndex]
+    const openChat = active ? `example-${activeIndex}` : 'user'
+    const messages = conversations[openChat] ?? []
+    const chatFull = messages.length >= MAX_MESSAGES - 1
+    const openError = failedChat === openChat ? "Couldn't get an answer. Try again." : undefined
+    const showStarter = !active && messages.length === 0
 
     useEffect(() => {
         const thread = threadRef.current
         if (!thread) return
-        thread.scrollTo({ top: asked.length ? thread.scrollHeight : 0, behavior: asked.length ? 'smooth' : 'auto' })
-    }, [activeIndex, asked.length])
+        const toBottom = asked.length > 0 || messages.length > 0
+        thread.scrollTo({ top: toBottom ? thread.scrollHeight : 0, behavior: toBottom ? 'smooth' : 'auto' })
+    }, [activeIndex, asked.length, messages.length, pendingChat])
 
-    if (!active) return null
+    useEffect(() => {
+        if (!active) inputRef.current?.focus({ preventScroll: true })
+    }, [activeIndex])
+
+    if (!chats.length) return null
 
     const selectChat = (index: number) => {
         setActiveIndex(index)
         setAsked([])
-        setReadIndexes((read) => (read.includes(index) ? read : [...read, index]))
+    }
+
+    /** Opens an empty new chat. The visitor's previous one is discarded. */
+    const startNewChat = () => {
+        selectChat(NEW_CHAT)
+        if (pendingChat !== 'user') {
+            setConversations((all) => Object.fromEntries(Object.entries(all).filter(([key]) => key !== 'user')))
+            if (failedChat === 'user') setFailedChat(null)
+        }
+    }
+
+    const setChat = (key: string, thread: ChatMessage[]) => setConversations((all) => ({ ...all, [key]: thread }))
+
+    const ask = async (event: React.FormEvent) => {
+        event.preventDefault()
+        const question = draft.trim()
+        if (!question || pendingChat !== null || chatFull) return
+        const key = openChat
+        const thread: ChatMessage[] = [...messages, { role: 'user', content: question }]
+        const example = active && `Question: ${active.prompt} Answer: ${active.answer} ${active.explanation}`
+        setChat(key, thread)
+        setDraft('')
+        setFailedChat(null)
+        setPendingChat(key)
+        try {
+            const response = await fetch('/api/ask-posthog', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ messages: thread, example }),
+            })
+            if (!response.ok) throw new Error(`Ask PostHog returned ${response.status}`)
+            const { answer } = await response.json()
+            setChat(key, [...thread, { role: 'assistant', content: answer }])
+        } catch (error) {
+            console.error(error)
+            setFailedChat(key)
+        } finally {
+            setPendingChat(null)
+        }
     }
 
     return (
         <div className="@container rounded-2xl bg-primary p-4 shadow-[0_-6px_20px_-6px_rgb(0_0_0/0.1),0_20px_25px_-5px_rgb(0_0_0/0.1),0_8px_10px_-6px_rgb(0_0_0/0.1)] @2xl:p-6">
-            <h2 className={`${SECTION_H2} !mb-1 flex flex-wrap items-center gap-x-[0.3em]`}>
+            <h2 className={`${SECTION_H2} !mb-1 flex flex-wrap items-center gap-x-2`}>
                 Ask
                 <span className="inline-flex shrink-0 [&_svg]:!h-auto [&_svg]:!w-[1.3em]">
                     <Logo layout="logomark" />
@@ -180,13 +294,28 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
             <div className="overflow-hidden rounded-md border border-primary bg-[rgb(var(--text-primary)/0.03)]">
                 <div className="grid @2xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
                     <div className="border-b border-primary @2xl:border-b-0 @2xl:border-r">
-                        <div className="flex items-center gap-2 border-b border-primary px-4 py-3 text-sm font-semibold">
+                        <div className="flex items-center gap-2 border-b border-primary py-3 pl-4 pr-2.5 text-sm font-semibold">
                             <IconChat className="size-4" />
                             Chats
+                            <Tooltip.Root>
+                                <Tooltip.Trigger
+                                    render={
+                                        <button
+                                            type="button"
+                                            aria-label="New chat"
+                                            onClick={startNewChat}
+                                            className="-my-1 ml-auto inline-flex size-7 items-center justify-center rounded hover:bg-[rgb(var(--text-primary)/0.04)] [&_svg]:size-4"
+                                        />
+                                    }
+                                >
+                                    <IconPlus />
+                                </Tooltip.Trigger>
+                                <Tooltip.Popup>New chat</Tooltip.Popup>
+                            </Tooltip.Root>
                         </div>
                         <div className="p-2">
                             <div className="flex items-center gap-1 px-2 py-1.5 text-xs font-semibold uppercase text-muted">
-                                Recent <IconChevronDown className="size-4" />
+                                Recent
                             </div>
                             <ul className="m-0 list-none space-y-0.5 p-0">
                                 {chats.map((chat, index) => (
@@ -195,22 +324,23 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                                             type="button"
                                             aria-pressed={index === activeIndex}
                                             onClick={() => selectChat(index)}
-                                            className="flex w-full items-center gap-3 rounded px-2 py-2 text-left hover:bg-[rgb(var(--text-primary)/0.04)] aria-pressed:bg-[rgb(var(--text-primary)/0.08)]"
+                                            className="flex w-full items-start rounded px-2 py-2 text-left hover:bg-[rgb(var(--text-primary)/0.04)] aria-pressed:bg-[rgb(var(--text-primary)/0.08)]"
                                         >
-                                            <span
-                                                className={`inline-flex size-8 shrink-0 items-center justify-center rounded [&_svg]:size-4 ${
-                                                    colorEmphasis[chat.color]
-                                                }`}
-                                            >
-                                                {chat.icon}
-                                            </span>
-                                            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                                                <span className="flex items-center gap-1.5 text-sm font-semibold">
-                                                    <StatusDot read={readIndexes.includes(index)} />
-                                                    <span className="first-letter:uppercase">{featureName(chat)}</span>
+                                            <span className="flex min-w-0 flex-1 flex-col items-start">
+                                                <span
+                                                    className={`mb-1 inline-flex h-[18px] max-w-full items-center gap-1 rounded-sm px-1.5 text-[11px] font-bold leading-4 tracking-wide ${
+                                                        colorEmphasis[chat.color]
+                                                    }`}
+                                                >
+                                                    <span className="inline-flex shrink-0 [&_svg]:size-3">
+                                                        {chat.icon}
+                                                    </span>
+                                                    <span className="truncate first-letter:uppercase">
+                                                        {featureName(chat)}
+                                                    </span>
                                                 </span>
-                                                <span className="truncate text-xs text-secondary">
-                                                    {chat.feature?.headline ?? chat.prompt}
+                                                <span className="max-w-full truncate text-sm leading-5">
+                                                    {chat.prompt}
                                                 </span>
                                             </span>
                                         </button>
@@ -225,29 +355,79 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                             <div aria-hidden className="invisible">
                                 <Thread chat={chats[0]} asked={[]} />
                             </div>
-                            <ScrollArea.Root className="!absolute inset-0">
-                                <ScrollArea.Viewport ref={threadRef} edgeFades>
-                                    <ScrollArea.Content aria-live="polite">
-                                        <Thread
-                                            chat={active}
-                                            asked={asked}
-                                            onAsk={(title) => setAsked([...asked, title])}
-                                        />
-                                    </ScrollArea.Content>
-                                </ScrollArea.Viewport>
-                                <ScrollArea.Scrollbar orientation="vertical">
-                                    <ScrollArea.Thumb />
-                                </ScrollArea.Scrollbar>
-                            </ScrollArea.Root>
+                            {showStarter ? (
+                                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 overflow-y-auto p-4 text-center @2xl:p-6">
+                                    <span className="inline-flex [&_svg]:!h-auto [&_svg]:!w-10">
+                                        <Logo layout="logomark" />
+                                    </span>
+                                    <div>
+                                        <h3 className="m-0 text-2xl font-bold leading-tight">Ask us anything</h3>
+                                        <p className="m-0 mt-1 text-balance text-sm text-secondary">
+                                            Answers come from the PostHog docs.
+                                        </p>
+                                    </div>
+                                </div>
+                            ) : (
+                                <ScrollArea.Root className="!absolute inset-0">
+                                    <ScrollArea.Viewport ref={threadRef} edgeFades>
+                                        <ScrollArea.Content aria-live="polite">
+                                            {active ? (
+                                                <Thread
+                                                    chat={active}
+                                                    asked={asked}
+                                                    onAsk={(title) => setAsked([...asked, title])}
+                                                >
+                                                    {messages.length > 0 && (
+                                                        <Messages
+                                                            messages={messages}
+                                                            loading={pendingChat === openChat}
+                                                            error={openError}
+                                                        />
+                                                    )}
+                                                </Thread>
+                                            ) : (
+                                                <div className="flex flex-col gap-4 p-4 @2xl:px-6 @2xl:pt-6">
+                                                    <Messages
+                                                        messages={messages}
+                                                        loading={pendingChat === openChat}
+                                                        error={openError}
+                                                    />
+                                                </div>
+                                            )}
+                                        </ScrollArea.Content>
+                                    </ScrollArea.Viewport>
+                                    <ScrollArea.Scrollbar orientation="vertical">
+                                        <ScrollArea.Thumb />
+                                    </ScrollArea.Scrollbar>
+                                </ScrollArea.Root>
+                            )}
                         </div>
                         <div className="shrink-0 px-4 pb-4 pt-2 @2xl:px-6 @2xl:pb-6">
-                            <div
-                                aria-hidden
-                                className="flex cursor-default select-none items-center justify-between rounded-md border border-primary bg-primary px-3 py-2.5 text-sm text-muted"
+                            <form
+                                onSubmit={ask}
+                                className="flex items-center gap-2 rounded-md border border-primary bg-primary px-3 py-1.5 text-sm focus-within:border-[rgb(var(--text-primary)/0.4)]"
                             >
-                                Ask a follow-up…
-                                <IconSend className="size-5" />
-                            </div>
+                                <input
+                                    ref={inputRef}
+                                    value={draft}
+                                    onChange={(event) => setDraft(event.target.value)}
+                                    maxLength={MAX_QUESTION_CHARS}
+                                    disabled={chatFull}
+                                    placeholder={
+                                        chatFull ? 'This chat is full' : active ? 'Ask a follow-up…' : 'Ask a question…'
+                                    }
+                                    aria-label="Ask PostHog AI a question"
+                                    className="min-w-0 flex-1 border-0 bg-transparent p-0 py-1 text-sm text-primary outline-none placeholder:text-muted focus:ring-0"
+                                />
+                                <button
+                                    type="submit"
+                                    disabled={!draft.trim() || pendingChat !== null || chatFull}
+                                    aria-label="Send"
+                                    className="text-muted enabled:text-primary"
+                                >
+                                    <IconSend className="size-5" />
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </div>
