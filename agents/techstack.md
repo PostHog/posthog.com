@@ -60,7 +60,7 @@ gatsby/
 api/                            # Vercel serverless functions
 ```
 
-Docs are also pulled from the [PostHog monorepo](https://github.com/PostHog/posthog) (`docs/published/` and `docs/onboarding/`) into `.cache/gatsby-source-git/` at build time via `gatsby-source-git`.
+Docs are also pulled from the [PostHog monorepo](https://github.com/PostHog/posthog) (`docs/published/`) into `.cache/gatsby-source-git/` at build time via `gatsby-source-git`.
 
 ### Where docs content lives
 
