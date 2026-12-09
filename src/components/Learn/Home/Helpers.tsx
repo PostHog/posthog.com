@@ -23,21 +23,41 @@ function sortByFirstName(contributors: ForumContributor[]): ForumContributor[] {
     )
 }
 
-function ContributorCard({ contributor }: { contributor: ForumContributor }): JSX.Element {
-    const { profileId, color, gravatarURL, avatarUrl, answer } = contributor
-    const avatarProfile = { id: profileId, gravatarURL, avatar: { url: avatarUrl }, attributes: { color } }
+const POSTCARD_TILTS = ['-rotate-1', 'rotate-[0.75deg]', '-rotate-[0.5deg]', 'rotate-1']
+
+function ThankYouPostcard({
+    name,
+    profile,
+    subject,
+    permalink,
+    position,
+}: {
+    name: string
+    profile: unknown
+    subject: string
+    permalink: string
+    position: number
+}): JSX.Element {
     return (
-        <li className="relative flex items-center gap-3 rounded-md border border-primary bg-primary p-4 hover:bg-accent">
-            <ProfileAvatar profile={avatarProfile} className="size-10" />
-            <div className="flex min-w-0 flex-col gap-0.5">
+        <li
+            className={`relative rounded-sm border border-primary bg-primary p-4 pr-20 shadow-sm transition-transform hover:rotate-0 ${
+                POSTCARD_TILTS[position % POSTCARD_TILTS.length]
+            }`}
+        >
+            <span className="absolute right-3 top-3 rotate-3 rounded-sm border-2 border-dashed border-primary bg-accent p-1">
+                <ProfileAvatar profile={profile} className="size-10" />
+            </span>
+            <span className="block text-sm text-secondary">Thank you,</span>
+            <span className="block truncate text-lg font-bold leading-tight">{name}</span>
+            <span className="mt-3 block border-t border-dashed border-primary pt-2 text-sm text-secondary">
+                for answering{' '}
                 <Link
-                    to={`/forum/p/${answer.permalink}`}
-                    className="block truncate text-base font-bold leading-6 !text-primary after:absolute after:inset-0"
+                    to={`/forum/p/${permalink}`}
+                    className="font-semibold !text-primary after:absolute after:inset-0 hover:underline"
                 >
-                    {displayName(contributor)}
+                    {subject || 'Untitled thread'}
                 </Link>
-                <span className="truncate text-sm leading-5 text-secondary">{answer.subject || 'Untitled thread'}</span>
-            </div>
+            </span>
         </li>
     )
 }
@@ -65,19 +85,22 @@ export default function ThankYou(): JSX.Element | null {
     if (contributors.length === 0) return null
     return (
         <section className="mt-12">
-            <div className="flex items-baseline justify-between gap-4">
-                <h2 className="m-0 text-xl font-bold">Thank you</h2>
-                <Link
-                    to="/learn/forum"
-                    className="shrink-0 whitespace-nowrap text-sm font-semibold text-primary hover:underline"
-                >
-                    Forum &rarr;
-                </Link>
-            </div>
-            <p className="mb-0 mt-1 text-secondary">For answering another member's question in the forum this month.</p>
-            <ul className="m-0 mt-5 grid list-none grid-cols-1 gap-4 p-0 @md:grid-cols-2 @3xl:grid-cols-4">
-                {contributors.map((contributor) => (
-                    <ContributorCard key={contributor.profileId} contributor={contributor} />
+            <h2 className="m-0 text-xl font-bold">Thank you</h2>
+            <ul className="m-0 mt-5 grid list-none grid-cols-1 gap-5 p-0 @md:grid-cols-2 @3xl:grid-cols-3">
+                {contributors.map((contributor, position) => (
+                    <ThankYouPostcard
+                        key={contributor.profileId}
+                        name={displayName(contributor)}
+                        profile={{
+                            id: contributor.profileId,
+                            gravatarURL: contributor.gravatarURL,
+                            avatar: { url: contributor.avatarUrl },
+                            attributes: { color: contributor.color },
+                        }}
+                        subject={contributor.answer.subject}
+                        permalink={contributor.answer.permalink}
+                        position={position}
+                    />
                 ))}
             </ul>
         </section>

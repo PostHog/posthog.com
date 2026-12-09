@@ -1,5 +1,6 @@
 import React from 'react'
 import { IconDiscord } from 'components/OSIcons'
+import Link from 'components/Link'
 import { Skeleton } from 'components/UI/Skeleton'
 import type { DiscordSession } from '../../../api/discord-sessions'
 import {
@@ -135,7 +136,7 @@ function TicketStub({ content, isLoading }: { content: TicketContent; isLoading:
     )
 }
 
-export function Ticket({ content, isLoading }: { content: TicketContent; isLoading: boolean }): JSX.Element {
+function Ticket({ content, isLoading }: { content: TicketContent; isLoading: boolean }): JSX.Element {
     return (
         <div className={`flex h-40 ${shadow}`}>
             <TicketBody content={content} isLoading={isLoading} />
@@ -144,7 +145,7 @@ export function Ticket({ content, isLoading }: { content: TicketContent; isLoadi
     )
 }
 
-export function sessionTicket(session: DiscordSession, isLoading: boolean): TicketContent {
+function sessionTicket(session: DiscordSession, isLoading: boolean): TicketContent {
     const labels = isLoading ? PLACEHOLDER_TIME_LABELS : labelSessionTime(session)
     return {
         dateBlock: <DateBlock labels={labels} isLoading={isLoading} />,
@@ -195,7 +196,15 @@ export default function LiveSessions(): JSX.Element {
               }))
     return (
         <section className="@container not-prose mt-12" aria-busy={isLoading}>
-            <h2 className="m-0 text-xl font-bold">This week</h2>
+            <div className="flex items-baseline justify-between gap-4">
+                <h2 className="m-0 text-xl font-bold">This week</h2>
+                <Link
+                    to="/learn/discord"
+                    className="shrink-0 whitespace-nowrap text-sm font-semibold text-primary hover:underline"
+                >
+                    All sessions &rarr;
+                </Link>
+            </div>
             <ul className="m-0 mt-4 grid list-none snap-x snap-mandatory auto-cols-[92%] grid-flow-col gap-4 overflow-x-auto p-1 pb-2 [scrollbar-width:none] @2xl:auto-cols-[78%]">
                 {tickets.map(({ key, content }) => (
                     <li key={key} className="snap-start">

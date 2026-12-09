@@ -52,9 +52,6 @@ export default function LastSessionRecap(): JSX.Element {
                 </Link>
             </div>
             <article className="relative mt-4 rounded-md border border-primary bg-white p-6 dark:bg-dark @xl:p-8">
-                <span className="absolute right-4 top-4 rounded-sm border border-dashed border-primary px-1.5 text-xs font-bold uppercase tracking-wider text-secondary">
-                    Sample
-                </span>
                 <p className="m-0 font-mono text-xs font-bold uppercase tracking-widest text-secondary">Recap</p>
                 <dl className="m-0 mt-3 max-w-xl">
                     <MemoField label="Re">

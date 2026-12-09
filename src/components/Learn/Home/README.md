@@ -10,7 +10,7 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary` with every Learn TV video, grouped by product. Each card opens the video in its own window. See [`LearnTV`](../LearnTV/README.md) |
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
-| `/learn/friends` | `src/pages/learn/friends.tsx` | Community: This week and In person, Shipped by friends, Conversations you could add to, Last session, and Thank you |
+| `/learn/friends` | `src/pages/learn/friends.tsx` | Community: Shipped by friends, This week and In person, Waiting for a community reply, Last session, and Thank you |
 | `/learn/forum` | `src/pages/learn/forum.tsx` | Forum: a guide filter, Ask about a guide, Unanswered, Recently active, and Thank you. It reads the forum and posts nothing |
 | `/learn/discord` | `src/pages/learn/discord.tsx` | Discord: Live on Discord (or Up next when nobody is in voice), Discorder of the week, then Recent convos |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
@@ -25,20 +25,21 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 | `index.tsx` | `LearnHome`: SEO, the `ReaderView` shell, the sidebar items, and the pocket guide collection |
 | `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
 | `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
-| `LearnWithFriends.tsx` | The Community section (`/learn/friends`): the heading, then This week and In person side by side in a wide window, then the other sections in one column. The sidebar links Forum, Discord, and Events, so the page has no links to them of its own |
+| `LearnWithFriends.tsx` | The Community section (`/learn/friends`): the heading, then Shipped by friends, then This week and In person side by side in a wide window, then the other sections in one column. |
 | `LearnDiscord.tsx` | The Discord section: `LiveOnDiscord`, `MemberSpotlight`, then `RecentDiscordConvos`. Never show usernames, avatars, attendee lists, or the Discord widget. Counts and conversation titles from the chosen public channels are fine: members were told in the server and in the terms |
 | `LiveOnDiscord.tsx` | The server card (a looping clip of the server, online and member counts) and the coworking voice channel, from `useDiscordLive`. The room card always lists the next 3 session dates from `useDiscordSessions` and the calendar subscribe link. When someone is in voice, a live banner (the headcount, a blinking "On air" sign, and a join button) sits on top. People in voice show only as a number, never names or avatars |
 | `MemberSpotlight.tsx` | Discorder of the week, from `contents/learn/discorder-of-the-week.json`: one Discord member, the project they are building, and why the team picked them. Spotlights are opt in: get the member's OK, avatar, and project words before you publish one |
 | `RecentDiscordConvos.tsx` | Up to 10 recent conversation titles from the bot's chosen public channels (`useDiscordLive`), filtered by channel. Titles only: the first line of a message or a forum post title, with mentions hidden. No names or avatars |
 | `LearnForum.tsx` | The Forum section. One `useQuestions` read of threads with any pocket guide's forum tag, from the last 180 days. Unanswered lists open threads with no reply from anyone but the author. Thank you leaves out PostHog AI (`GATSBY_AI_PROFILE_ID`). Past 100 threads, the count reads "At least" |
-| `OpenConversations.tsx` | Conversations you could add to: open forum threads, below Shipped by friends |
+| `OpenConversations.tsx` | Waiting for a community reply on `/learn/friends`: up to 4 open forum threads |
 | `YourLearning.tsx` | The Your learning section |
-| `ShippingAndLearning.tsx` | Shipped by friends: the `shipping-and-learning` pinboard, below This week and In person |
-| `LastSessionRecap.tsx` | Last session, below Conversations you could add to: a staff memo of the last Discord session. Its text is sample data until recaps have a source the team writes to. It never quotes member messages |
+| `ShippingAndLearning.tsx` | Shipped by friends: the `shipping-and-learning` pinboard, at the top of `/learn/friends` |
+| `WaitingThreads.tsx` | `WaitingCard`: a thread with no reply yet, drawn as the asker's speech bubble with how long they have waited. `OpenConversations` uses it |
+| `LastSessionRecap.tsx` | Last session, below Waiting for a community reply: a staff memo of the last Discord session. Its text is sample data until recaps have a source the team writes to. It never quotes member messages |
 | `InPersonEvents.tsx` | In person: up to 4 upcoming public, in-person events from the Strapi `/api/events`, through `useUpcomingEvents.ts` |
 | `useUpcomingEvents.ts` | One `useSWR` request for events from today on. It does not reuse `useEvents` from `src/pages/events.tsx`, which loads every event with photos and shows an error toast |
-| `Helpers.tsx` | Thank you, below Last session |
-| `LiveSessions.tsx` | This week, at the top: one admission ticket per Discord event that starts in the next 7 days |
+| `Helpers.tsx` | Thank you, below Last session: one `ThankYouPostcard` per member |
+| `LiveSessions.tsx` | This week: one admission ticket per Discord event that starts in the next 7 days, and a link to the Discord page |
 | `useDiscordSessions.ts` | The shared `useSWR` hook for `/api/discord-sessions`, and the time labels in the reader's time zone |
 
 ## Sidebar
@@ -58,16 +59,16 @@ Each section has its own search on the page, so a reader searches only that sect
 
 The search matches each volume's title and description. The collection is one grid. When there are more volumes, group them into shelves by topic.
 
-## Conversations you could add to
+## Waiting for a community reply
 
-Up to five open forum threads where one more reply still helps, as forum feed rows (`Forum/PostRow`) with the topic shown. A thread shows when all of these are true:
+Up to four open forum threads where one more reply still helps, as `WaitingCard` speech bubbles. A card says "No replies yet" only when the thread has none; otherwise it gives the count and says none is from the community. A thread shows when all of these are true:
 
 - It is from the last 30 days, is not resolved, archived, or locked, and has 3 replies or fewer.
 - It is not in #introductions or #shipping-and-learning.
 - Staff did not start it. Staff is a profile with a team or a `startDate`.
 - No profile other than the author's has replied, except staff.
 
-`useQuestions` applies every rule except the last one, because a Strapi filter cannot compare a reply's profile with the thread's author. The query gets the 20 threads with the fewest replies, newest first, and the section removes the threads with a community reply. While it loads, the section shows 5 placeholder rows with the same geometry as the rows, so nothing moves when the threads arrive. When no thread qualifies or the request fails, the section keeps that geometry and shows one line in place of the rows.
+`useQuestions` applies every rule except the last one, because a Strapi filter cannot compare a reply's profile with the thread's author. The query gets the 20 threads with the fewest replies, newest first, and the section removes the threads with a community reply. While it loads, the section shows 4 placeholder cards with the same geometry as the cards, so nothing moves when the threads arrive. When no thread qualifies or the request fails, the section keeps that geometry and shows one line in place of the rows.
 
 ## Shipped by friends
 

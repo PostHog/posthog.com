@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
 import dayjs from 'dayjs'
 import { feedFields, feedPopulate } from 'components/Forum/hooks'
-import PostRow from 'components/Forum/PostRow'
 import Link from 'components/Link'
 import { useQuestions } from 'hooks/useQuestions'
 import { QuestionData, StrapiRecord } from 'lib/strapi'
 import { notArchivedOrResolved } from './YourLearning'
+import { WaitingCard, WaitingCardPlaceholder, waitingGridClassName } from './WaitingThreads'
 
-const SHOWN_CONVERSATION_LIMIT = 5
+const SHOWN_CONVERSATION_LIMIT = 4
 // Fewest replies sort first, so the threads the community reply check keeps come early. 15 matched on 2026-12-03.
 const CANDIDATE_LIMIT = 20
 const MAX_AGE_DAYS = 30
@@ -78,7 +78,7 @@ export default function OpenConversations(): JSX.Element {
     return (
         <section className="mt-12">
             <div className="flex items-baseline justify-between gap-4">
-                <h2 className="m-0 text-xl font-bold">Conversations you could add to</h2>
+                <h2 className="m-0 text-xl font-bold">Waiting for a community reply</h2>
                 <Link
                     to="/learn/forum"
                     className="shrink-0 whitespace-nowrap text-sm font-semibold text-primary hover:underline"
@@ -88,16 +88,16 @@ export default function OpenConversations(): JSX.Element {
             </div>
             <div className="relative mt-4">
                 <ul
-                    className={`m-0 list-none overflow-hidden rounded-md border border-primary bg-primary p-0 leading-normal [&>li:last-child]:border-b-0 [&_a.group]:truncate ${
+                    className={`${waitingGridClassName} !mt-0 leading-normal ${
                         isUnavailable ? '[&>li]:invisible' : ''
                     }`}
                 >
                     {hasNoConversations &&
                         Array.from({ length: SHOWN_CONVERSATION_LIMIT }, (_, position) => (
-                            <ConversationRowPlaceholder key={position} />
+                            <WaitingCardPlaceholder key={position} />
                         ))}
                     {conversations.map((post) => (
-                        <PostRow key={post.id} post={post} showTopic showPin={false} />
+                        <WaitingCard key={post.id} post={post} nowMs={Date.now()} />
                     ))}
                 </ul>
                 {isUnavailable && (
