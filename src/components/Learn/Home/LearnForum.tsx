@@ -1,34 +1,43 @@
 import React, { useState } from 'react'
 import dayjs from 'dayjs'
-import { navigate } from 'gatsby'
+import removeMarkdown from 'remove-markdown'
 import { IconPlus } from '@posthog/icons'
-import { AI_PROFILE_ID, feedFields, feedPopulate, useForumTopics } from 'components/Forum/hooks'
-import PostRow, { ProfileAvatar } from 'components/Forum/PostRow'
-import { QUESTIONS_TOPIC_SLUG, questionsTagFeedPath, questionsTagFilter } from 'components/Forum/questionTags'
+import { AI_PROFILE_ID, feedFields, feedPopulate } from 'components/Forum/hooks'
+import { ProfileAvatar } from 'components/Forum/PostRow'
 import Link from 'components/Link'
 import OSButton from 'components/OSButton'
-import { Select } from 'components/RadixUI/Select'
-import useProduct from 'hooks/useProduct'
 import { useQuestions } from 'hooks/useQuestions'
 import { QuestionData, StrapiRecord } from 'lib/strapi'
-import { PUBLISHED_POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
-import { ConversationRowPlaceholder, isStaff, StaffMarkers, staffMarkerPopulate } from './OpenConversations'
-import { volumesWithForumTags } from './YourLearning'
+import { isStaff, StaffMarkers, staffMarkerPopulate } from './OpenConversations'
+import { timeAgo } from './RecentDiscordConvos'
 
 type ForumPost = StrapiRecord<QuestionData>
-type Replier = StrapiRecord<StaffMarkers & { firstName?: string | null; lastName?: string | null }>
-type ThankedHelper = { replier: Replier; post: ForumPost }
+type Replier = StrapiRecord<
+    StaffMarkers & {
+        firstName?: string | null
+        lastName?: string | null
+        gravatarURL?: string | null
+        avatar?: { data?: unknown }
+    }
+>
+type ReplyOnThread = { replyId: number; createdAt: string; body: string; replier: Replier; post: ForumPost }
 
 const THREAD_LIMIT = 100
-const MAX_AGE_DAYS = 180
-const SHOWN_RECENT_THREAD_LIMIT = 10
-const PLACEHOLDER_ROW_COUNT = 3
-const ALL_GUIDES = 'all'
-const GUIDE_TAGS = volumesWithForumTags(PUBLISHED_POCKET_GUIDE_VOLUMES)
-const GUIDE_TAG_SLUGS = GUIDE_TAGS.map(({ forumTag }) => forumTag)
+const WINDOW_DAYS = 30
+const WEEK_DAYS = 7
+const HOT_THREAD_HOURS = 24
+const HOT_REPLY_LIMIT = 3
+const TICKER_REPLY_LIMIT = 12
+const FACE_LIMIT = 8
+const QUOTE_LENGTH = 220
+const QUOTE_SOURCE_LENGTH = 2000
+
+const MENTION_ID = /@([\w-]+)\/\d+/g
+
+const TICKER_KEYFRAMES = '@keyframes learn-forum-ticker { to { transform: translateX(-50%) } }'
 
 const replyPopulate = {
-    fields: ['id'],
+    fields: ['createdAt', 'body'],
     populate: {
         profile: {
             fields: ['firstName', 'lastName', 'color', 'gravatarURL', ...staffMarkerPopulate.fields],
@@ -37,233 +46,288 @@ const replyPopulate = {
     },
 }
 
-const listClassName =
-    'm-0 mt-3 list-none overflow-hidden rounded-md border border-primary bg-primary p-0 leading-normal [&>li:last-child]:border-b-0'
-
-function humanRepliers(post: ForumPost): Replier[] {
-    const authorId = post.attributes.profile?.data?.id
-    return (post.attributes.replies?.data ?? [])
-        .map(({ attributes }) => attributes.profile?.data as Replier | undefined)
-        .filter((replier): replier is Replier => !!replier && replier.id !== authorId && replier.id !== AI_PROFILE_ID)
+function threadUrl(post: ForumPost): string {
+    return `/forum/p/${post.attributes.permalink}`
 }
 
-function isUnanswered(post: ForumPost): boolean {
-    const { resolved, locked, profile, replies } = post.attributes
-    const authorId = profile?.data?.id
-    const hasReplyFromOthers = (replies?.data ?? []).some(
-        ({ attributes }) => attributes.profile?.data && attributes.profile.data.id !== authorId
-    )
-    return !resolved && !locked && !hasReplyFromOthers
+function firstName(replier: Replier): string {
+    return replier.attributes.firstName || 'Anonymous'
 }
 
-function oldestFirst(posts: ForumPost[]): ForumPost[] {
-    return [...posts].sort((first, second) => first.attributes.createdAt.localeCompare(second.attributes.createdAt))
+function hasPhoto(replier: Replier): boolean {
+    return !!replier.attributes.gravatarURL || !!replier.attributes.avatar?.data
 }
 
-function displayName(replier: Replier): string {
-    return [replier.attributes.firstName, replier.attributes.lastName].filter(Boolean).join(' ') || 'Anonymous'
+function quoteOf(body: string): string {
+    const plainText = removeMarkdown(body.slice(0, QUOTE_SOURCE_LENGTH), { useImgAltText: false })
+        .replace(MENTION_ID, '@$1')
+        .replace(/\s+/g, ' ')
+        .trim()
+    if (plainText.length <= QUOTE_LENGTH) return plainText
+    return `${plainText.slice(0, QUOTE_LENGTH).replace(/\s+\S*$/, '')}…`
 }
 
-function thankedHelpers(postsByLatestActivity: ForumPost[]): ThankedHelper[] {
-    const helperByProfileId = new Map<number, ThankedHelper>()
-    postsByLatestActivity.forEach((post) =>
-        humanRepliers(post).forEach((replier) => {
-            if (helperByProfileId.has(replier.id) || isStaff(replier.attributes)) return
-            helperByProfileId.set(replier.id, { replier, post })
-        })
-    )
-    return Array.from(helperByProfileId.values()).sort((first, second) =>
-        displayName(first.replier).localeCompare(displayName(second.replier), 'en', { sensitivity: 'accent' })
-    )
-}
-
-function guideTagIds(posts: ForumPost[]): number[] {
+function humanReplies(posts: ForumPost[]): ReplyOnThread[] {
     return posts
-        .flatMap((post) => post.attributes.forumTags?.data ?? [])
-        .filter((tag) => GUIDE_TAG_SLUGS.includes(tag.attributes.slug))
-        .map((tag) => tag.id)
+        .flatMap((post) =>
+            (post.attributes.replies?.data ?? []).map(({ id, attributes }) => ({
+                replyId: id,
+                createdAt: attributes.createdAt,
+                body: attributes.body ?? '',
+                replier: attributes.profile?.data as Replier | undefined,
+                post,
+            }))
+        )
+        .filter((reply): reply is ReplyOnThread => !!reply.replier && reply.replier.id !== AI_PROFILE_ID)
+        .sort((first, second) => second.createdAt.localeCompare(first.createdAt))
 }
 
-function ThreadList({
-    posts,
-    hasSettled,
-    shownTagIds,
-    emptyLine,
-}: {
-    posts: ForumPost[]
-    hasSettled: boolean
-    shownTagIds: number[]
-    emptyLine: string
-}): JSX.Element {
-    if (hasSettled && posts.length === 0) {
-        return (
-            <p className="m-0 mt-3 rounded-md border border-dashed border-primary p-6 text-center text-secondary">
-                {emptyLine}
-            </p>
-        )
+function isCommunityReply({ replier, post }: ReplyOnThread): boolean {
+    return !isStaff(replier.attributes) && replier.id !== post.attributes.profile?.data?.id
+}
+
+function repliesSince(replies: ReplyOnThread[], sinceIso: string): ReplyOnThread[] {
+    return replies.filter(({ createdAt }) => createdAt >= sinceIso)
+}
+
+function uniqueRepliers(replies: ReplyOnThread[]): Replier[] {
+    const replierById = new Map<number, Replier>()
+    replies.forEach(({ replier }) => replierById.set(replier.id, replier))
+    return Array.from(replierById.values())
+}
+
+type HotThread = { post: ForumPost; replyCount: number; latestReplies: ReplyOnThread[] }
+
+function busiestThread(recentReplies: ReplyOnThread[]): HotThread | undefined {
+    const repliesByPostId = new Map<number, ReplyOnThread[]>()
+    recentReplies.forEach((reply) =>
+        repliesByPostId.set(reply.post.id, [...(repliesByPostId.get(reply.post.id) ?? []), reply])
+    )
+    const [busiestReplies] = Array.from(repliesByPostId.values()).sort((first, second) => second.length - first.length)
+    if (!busiestReplies) return undefined
+    return {
+        post: busiestReplies[0].post,
+        replyCount: busiestReplies.length,
+        latestReplies: busiestReplies.slice(0, HOT_REPLY_LIMIT),
     }
+}
+
+function Avatar({ replier, size = 'size-6' }: { replier: Replier; size?: string }): JSX.Element {
+    return <ProfileAvatar profile={replier} className={size} photoOnly />
+}
+
+function FaceStack({ builders }: { builders: Replier[] }): JSX.Element {
+    const shownBuilders = [...builders].sort((first, second) => Number(hasPhoto(second)) - Number(hasPhoto(first)))
     return (
-        <ul className={listClassName}>
-            {!hasSettled &&
-                Array.from({ length: PLACEHOLDER_ROW_COUNT }, (_, position) => (
-                    <ConversationRowPlaceholder key={position} />
-                ))}
-            {posts.map((post) => (
-                <PostRow key={post.id} post={post} showTopic={false} showPin={false} filterTagIds={shownTagIds} />
+        <ul className="m-0 flex list-none -space-x-1.5 p-0">
+            {shownBuilders.slice(0, FACE_LIMIT).map((builder) => (
+                <li key={builder.id} title={firstName(builder)}>
+                    <Avatar replier={builder} />
+                </li>
             ))}
         </ul>
     )
 }
 
-function Thanks({ helpers }: { helpers: ThankedHelper[] }): JSX.Element | null {
-    if (helpers.length === 0) return null
+function WeekStrip({ weekReplies, isLoaded }: { weekReplies: ReplyOnThread[]; isLoaded: boolean }): JSX.Element {
+    const threadCount = new Set(weekReplies.map(({ post }) => post.id)).size
+    const builders = uniqueRepliers(weekReplies.filter(isCommunityReply))
     return (
-        <section className="mt-10">
-            <h3 className="m-0 text-lg font-bold">Thank you</h3>
-            <ul className="m-0 mt-3 grid list-none grid-cols-1 gap-3 p-0 @md:grid-cols-2 @3xl:grid-cols-3">
-                {helpers.map(({ replier, post }) => (
-                    <li key={replier.id}>
-                        <Link
-                            to={`/forum/p/${post.attributes.permalink}`}
-                            className="flex items-center gap-3 rounded-md border border-primary bg-primary p-3 !no-underline hover:bg-accent"
-                        >
-                            <ProfileAvatar profile={replier} className="size-8" />
-                            <span className="flex min-w-0 flex-col">
-                                <span className="truncate text-sm font-bold text-primary">{displayName(replier)}</span>
-                                <span className="truncate text-[13px] text-secondary">{post.attributes.subject}</span>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-primary px-6 py-3 text-sm">
+            <span className="text-xs font-bold uppercase tracking-widest text-secondary">This week</span>
+            {!isLoaded && <span className="h-[1lh] w-48 rounded-sm bg-accent @2xl:h-6 @2xl:w-80" aria-hidden />}
+            {isLoaded && (
+                <>
+                    <span>
+                        <strong className="tabular-nums">{weekReplies.length}</strong>{' '}
+                        {weekReplies.length === 1 ? 'reply' : 'replies'}
+                    </span>
+                    <span>
+                        <strong className="tabular-nums">{threadCount}</strong>{' '}
+                        {threadCount === 1 ? 'thread' : 'threads'}
+                    </span>
+                    {builders.length > 0 && (
+                        <span className="flex items-center gap-2">
+                            <span className="hidden h-6 items-center @2xl:flex">
+                                <FaceStack builders={builders} />
                             </span>
-                        </Link>
-                    </li>
+                            <span>
+                                <strong className="tabular-nums">{builders.length}</strong>{' '}
+                                {builders.length === 1 ? 'builder' : 'builders'}
+                            </span>
+                        </span>
+                    )}
+                </>
+            )}
+        </div>
+    )
+}
+
+function ReplyCard({ reply }: { reply: ReplyOnThread }): JSX.Element {
+    return (
+        <li className="flex">
+            <Link
+                to={threadUrl(reply.post)}
+                className="flex w-full flex-col gap-3 rounded-md border border-transparent bg-accent p-4 !text-primary !no-underline hover:border-primary"
+            >
+                <span className="line-clamp-3 min-h-[3lh] text-[15px] leading-snug">
+                    &ldquo;{quoteOf(reply.body)}&rdquo;
+                </span>
+                <span className="mt-auto flex h-7 items-center gap-2 text-sm">
+                    <Avatar replier={reply.replier} />
+                    <strong>{firstName(reply.replier)}</strong>
+                    <span className="text-xs text-secondary">{timeAgo(reply.createdAt)}</span>
+                </span>
+            </Link>
+        </li>
+    )
+}
+
+function HotThreadBlock({ hotThread, windowLabel }: { hotThread: HotThread; windowLabel: string }): JSX.Element {
+    return (
+        <div className="px-6 py-8 text-center">
+            <p className="m-0 text-xs font-bold uppercase tracking-widest text-secondary">
+                Busiest thread · {hotThread.replyCount} {hotThread.replyCount === 1 ? 'reply' : 'replies'} {windowLabel}
+            </p>
+            <h3 className="m-0 mt-1 truncate text-2xl font-bold @3xl:text-4xl">
+                <Link to={threadUrl(hotThread.post)} className="!text-primary hover:underline">
+                    {hotThread.post.attributes.subject}
+                </Link>
+            </h3>
+            <ul className="m-0 mt-6 grid list-none gap-3 p-0 text-left @3xl:grid-cols-3">
+                {hotThread.latestReplies.map((reply) => (
+                    <ReplyCard key={reply.replyId} reply={reply} />
                 ))}
             </ul>
-        </section>
+        </div>
+    )
+}
+
+function HotThreadPlaceholder(): JSX.Element {
+    return (
+        <div className="px-6 py-8" aria-hidden>
+            <div className="mx-auto h-4 w-56 rounded-sm bg-accent" />
+            <div className="mx-auto mt-1 h-8 w-2/3 rounded-sm bg-accent @3xl:h-10" />
+            <div className="mt-6 grid gap-3 @3xl:grid-cols-3">
+                {Array.from({ length: HOT_REPLY_LIMIT }, (_, position) => (
+                    <div key={position} className="flex flex-col gap-3 rounded-md border border-transparent bg-accent p-4">
+                        <span className="block min-h-[3lh] text-[15px] leading-snug" />
+                        <span className="block h-7" />
+                    </div>
+                ))}
+            </div>
+        </div>
+    )
+}
+
+function TickerItems({ replies, isCopy = false }: { replies: ReplyOnThread[]; isCopy?: boolean }): JSX.Element {
+    return (
+        <ul className="m-0 flex shrink-0 list-none items-center p-0" aria-hidden={isCopy || undefined}>
+            {replies.map((reply) => (
+                <li key={reply.replyId} className="border-r border-primary px-5 text-sm">
+                    <Link
+                        to={threadUrl(reply.post)}
+                        tabIndex={isCopy ? -1 : undefined}
+                        className="flex items-center gap-2 whitespace-nowrap !text-primary !no-underline [&:hover_.thread]:underline"
+                    >
+                        <Avatar replier={reply.replier} />
+                        <strong>{firstName(reply.replier)}</strong>
+                        <span className="text-secondary">replied to</span>
+                        <span className="thread font-semibold">{reply.post.attributes.subject}</span>
+                        <span className="text-xs tabular-nums text-secondary">{timeAgo(reply.createdAt)}</span>
+                    </Link>
+                </li>
+            ))}
+        </ul>
+    )
+}
+
+function Ticker({ replies }: { replies: ReplyOnThread[] }): JSX.Element {
+    return (
+        <div className="flex h-12 items-center border-t border-primary bg-accent">
+            {replies.length > 0 && (
+                <div className="group w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+                    <style>{TICKER_KEYFRAMES}</style>
+                    <div className="flex w-max [animation:learn-forum-ticker_60s_linear_infinite] group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] motion-reduce:[animation:none]">
+                        <TickerItems replies={replies} />
+                        <TickerItems replies={replies} isCopy />
+                    </div>
+                </div>
+            )}
+        </div>
+    )
+}
+
+function Briefing({
+    replies,
+    isLoaded,
+    hasFailed,
+}: {
+    replies: ReplyOnThread[]
+    isLoaded: boolean
+    hasFailed: boolean
+}): JSX.Element {
+    if (hasFailed) {
+        return (
+            <p className="m-0 rounded-md border border-dashed border-primary p-6 text-center text-secondary">
+                The latest replies didn't load. They are all in the{' '}
+                <Link to="/forum" className="font-semibold text-red dark:text-yellow">
+                    forum
+                </Link>
+                .
+            </p>
+        )
+    }
+    const weekReplies = repliesSince(replies, dayjs().subtract(WEEK_DAYS, 'day').toISOString())
+    const lastDayThread = busiestThread(repliesSince(replies, dayjs().subtract(HOT_THREAD_HOURS, 'hour').toISOString()))
+    const weekThread = busiestThread(weekReplies)
+    const hotThread = lastDayThread ?? weekThread
+    return (
+        <div className="overflow-hidden rounded-md border border-primary bg-primary">
+            <WeekStrip weekReplies={weekReplies} isLoaded={isLoaded} />
+            {!isLoaded && <HotThreadPlaceholder />}
+            {isLoaded && hotThread && (
+                <HotThreadBlock hotThread={hotThread} windowLabel={lastDayThread ? 'in the last day' : 'this week'} />
+            )}
+            {isLoaded && !hotThread && (
+                <p className="m-0 px-6 py-8 text-center text-secondary">No replies this week yet.</p>
+            )}
+            <Ticker replies={replies.slice(0, TICKER_REPLY_LIMIT)} />
+        </div>
     )
 }
 
 export default function LearnForum(): JSX.Element {
-    const products = useProduct() as any[]
-    const { topics } = useForumTopics()
-    const [selectedGuideId, setSelectedGuideId] = useState(ALL_GUIDES)
-    const selectedGuide = GUIDE_TAGS.find(({ volume }) => volume.id === selectedGuideId)
-    const shownGuideTags = selectedGuide ? [selectedGuide] : GUIDE_TAGS
-    const createdSince = dayjs().subtract(MAX_AGE_DAYS, 'day').startOf('day').toISOString()
-    const { questions, hasMore, isFirstLoad, isSwitching, hasFailed } = useQuestions({
+    const activeSince = dayjs().subtract(WINDOW_DAYS, 'day').startOf('day').toISOString()
+    const { questions, isFirstLoad, hasFailed } = useQuestions({
         limit: THREAD_LIMIT,
         sort: ['activeAt:desc', 'id:desc'],
         fields: feedFields,
         populate: { ...feedPopulate, replies: replyPopulate },
-        keepPreviousData: true,
-        filters: {
-            $and: [
-                { $or: shownGuideTags.map(({ forumTag }) => questionsTagFilter(forumTag)) },
-                { createdAt: { $gte: createdSince } },
-            ],
-        },
+        filters: { activeAt: { $gte: activeSince } },
     })
     // SWR retries a failed request with isLoading true again, so the first settle decides the state.
     const [hasSettled, setHasSettled] = useState(false)
     if (!isFirstLoad && !hasFailed && !hasSettled) setHasSettled(true)
 
-    const posts = questions.data
-    const unansweredPosts = oldestFirst(posts.filter(isUnanswered))
-    const recentPosts = posts.filter((post) => !isUnanswered(post)).slice(0, SHOWN_RECENT_THREAD_LIMIT)
-    const shownTagIds = selectedGuide ? [] : guideTagIds(posts)
-    const questionsTopicId = topics.find((topic) => topic.attributes.slug === QUESTIONS_TOPIC_SLUG)?.id
-    const guideIcon = (productHandle?: string) => {
-        const product = products.find(({ handle }) => handle === productHandle)
-        return product?.Icon ? <product.Icon className={`size-4 shrink-0 text-${product.color}`} /> : null
-    }
+    const replies = humanReplies(questions.data)
 
     return (
         <section className="leading-normal">
-            <div className="flex items-baseline justify-between gap-4">
-                <h2 className="m-0 text-xl font-bold leading-7">Forum</h2>
-                <Link
-                    to={questionsTagFeedPath(selectedGuide?.forumTag)}
-                    className="shrink-0 whitespace-nowrap text-sm font-semibold text-primary hover:underline"
-                >
-                    Forum &rarr;
-                </Link>
-            </div>
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-                <Select
-                    groups={[
-                        {
-                            label: '',
-                            items: [
-                                { value: ALL_GUIDES, label: 'All guides' },
-                                ...GUIDE_TAGS.map(({ volume }) => ({
-                                    value: volume.id,
-                                    label: volume.title,
-                                    icon: guideIcon(volume.productHandle),
-                                })),
-                            ],
-                        },
-                    ]}
-                    placeholder="Guide"
-                    ariaLabel="Filter by guide"
-                    className="w-48"
-                    value={selectedGuideId}
-                    onValueChange={setSelectedGuideId}
-                    dataScheme="primary"
-                />
-                <OSButton
-                    variant="primary"
-                    size="md"
-                    icon={<IconPlus />}
-                    className="ml-auto"
-                    onClick={() => navigate('/forum/new', { state: { topicId: questionsTopicId } })}
-                >
-                    Ask about a guide
-                </OSButton>
-            </div>
-            {hasFailed ? (
-                <p className="m-0 mt-8 rounded-md border border-dashed border-primary p-6 text-center text-secondary">
-                    The guide threads didn't load. They are all in the{' '}
-                    <Link to="/forum" className="font-semibold text-red dark:text-yellow">
-                        forum
+            <div className="flex flex-wrap items-center justify-between gap-4">
+                <h2 className="m-0 text-xl font-bold leading-7">Live on the forum</h2>
+                <div className="flex items-center gap-3">
+                    <Link to="/forum" className="text-sm font-semibold text-primary hover:underline">
+                        Open the forum &rarr;
                     </Link>
-                    .
-                </p>
-            ) : (
-                <div className={`transition-opacity ${isSwitching ? 'opacity-60' : ''}`}>
-                    <section className="mt-8">
-                        <div className="flex items-baseline gap-3">
-                            <h3 className="m-0 text-lg font-bold">Unanswered</h3>
-                            {hasSettled && (
-                                <span className="text-sm text-secondary">
-                                    {hasMore && 'At least '}
-                                    {unansweredPosts.length} {unansweredPosts.length === 1 ? 'thread' : 'threads'}
-                                </span>
-                            )}
-                        </div>
-                        <ThreadList
-                            posts={unansweredPosts}
-                            hasSettled={hasSettled}
-                            shownTagIds={shownTagIds}
-                            emptyLine={
-                                hasMore
-                                    ? `Each of the ${THREAD_LIMIT} most recently active guide threads has a reply.`
-                                    : 'Every recent guide thread has a reply.'
-                            }
-                        />
-                    </section>
-                    {hasSettled && (
-                        <>
-                            <section className="mt-10">
-                                <h3 className="m-0 text-lg font-bold">Recently active</h3>
-                                <ThreadList
-                                    posts={recentPosts}
-                                    hasSettled={hasSettled}
-                                    shownTagIds={shownTagIds}
-                                    emptyLine="No threads about this guide yet."
-                                />
-                            </section>
-                            <Thanks helpers={thankedHelpers(posts)} />
-                        </>
-                    )}
+                    <OSButton variant="primary" size="md" icon={<IconPlus />} to="/forum/new">
+                        Start a thread
+                    </OSButton>
                 </div>
-            )}
+            </div>
+            <div className="mt-4">
+                <Briefing replies={replies} isLoaded={hasSettled} hasFailed={hasFailed && !hasSettled} />
+            </div>
         </section>
     )
 }

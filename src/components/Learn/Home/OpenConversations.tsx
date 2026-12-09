@@ -32,24 +32,6 @@ function hasCommunityReply(post: StrapiRecord<QuestionData>): boolean {
     })
 }
 
-// Same boxes as a PostRow with a one-line title (the list truncates titles), so the rows do not move when the threads arrive.
-export function ConversationRowPlaceholder(): JSX.Element {
-    return (
-        <li aria-hidden="true" className="border-b border-primary px-4 py-3 @xl:px-5">
-            <span className="flex h-[24.5px] items-center">
-                <span className="h-3 w-2/3 rounded-sm bg-accent" />
-            </span>
-            <span className="mt-0.5 flex h-5 items-center">
-                <span className="h-2.5 w-11/12 rounded-sm bg-accent" />
-            </span>
-            <span className="mt-1.5 flex h-5 items-center gap-1.5">
-                <span className="size-4 rounded-full bg-accent" />
-                <span className="h-2.5 w-40 rounded-sm bg-accent" />
-            </span>
-        </li>
-    )
-}
-
 export default function OpenConversations(): JSX.Element {
     const createdSince = dayjs().subtract(MAX_AGE_DAYS, 'day').startOf('day').toISOString()
     const { questions, isFirstLoad } = useQuestions({

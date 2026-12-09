@@ -10,7 +10,7 @@ const ALL = 'all'
 
 const MINUTE_MS = 60 * 1000
 
-function timeAgo(createdAt: string): string {
+export function timeAgo(createdAt: string): string {
     const minutes = Math.max(0, Math.floor((Date.now() - Date.parse(createdAt)) / MINUTE_MS))
     if (minutes < 60) return `${minutes}m ago`
     if (minutes < 24 * 60) return `${Math.floor(minutes / 60)}h ago`
