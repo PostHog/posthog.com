@@ -3,7 +3,7 @@ title: Laravel (Rust)
 platformLogo: laravel
 ---
 
-The PostHog [Rust SDK](/docs/libraries/rust) integrates with [Laravel Rust](https://laravel.com/rust) 0.1.4 to 0.3 through its optional `laravel` feature. The integration configures a shared client from `POSTHOG_*` variables, adds request context to events, captures exceptions, reads Laravel features from PostHog feature flags, and flushes queued events on shutdown.
+The PostHog [Rust SDK](/docs/libraries/rust) integrates with any [Laravel Rust](https://laravel.com/rust) 0.x release from 0.1.4 through its optional `laravel` feature. The integration configures a shared client from `POSTHOG_*` variables, adds request context to events, captures exceptions, reads Laravel features from PostHog feature flags, and flushes queued events on shutdown.
 
 > **Beta:** Laravel Rust is in beta. The `laravel` and `laravel-opentelemetry` features follow Laravel Rust's beta. Their API is made of Laravel Rust types, so a minor release of `posthog` may change them, or drop older Laravel Rust releases, without a major release.
 
@@ -16,7 +16,7 @@ The `laravel` feature needs Rust 1.99 or later, as Laravel Rust does. The rest o
 posthog = { version = "1", features = ["laravel"] }
 ```
 
-Cargo resolves the Laravel Rust copy that `posthog` uses to 0.3, the newest release it accepts. An application on an older release, such as 0.1, can then end up with two copies of Laravel and fail to build with errors such as `PostHogServiceProvider: ServiceProvider` not satisfied. Upgrade your application to Laravel Rust 0.3 where you can. Until you can upgrade, pin the copy that `posthog` uses to your application's release:
+Cargo resolves the Laravel Rust copy that `posthog` uses to the newest 0.x release, so `posthog` picks up a new Laravel Rust minor without a new release, as long as that minor stays compatible. An application on an older 0.x release, such as 0.1, can then end up with two copies of Laravel and fail to build with errors such as `PostHogServiceProvider: ServiceProvider` not satisfied. Upgrade your application to the newest Laravel Rust 0.x release where you can. Until you can upgrade, pin the copy that `posthog` uses to your application's release. Name that copy by the newer minor in your `Cargo.lock`, 0.3 in this example:
 
 ```bash
 cargo update -p laravel-rust@0.3 --precise 0.1.6
