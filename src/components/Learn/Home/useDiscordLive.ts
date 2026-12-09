@@ -3,8 +3,8 @@ import type { DiscordLiveFeed } from '../../../api/discord-live'
 
 const FEED_URL = '/api/discord-live'
 const FETCH_TIMEOUT_MS = 8000
-// The edge caches the feed for a minute, so polling faster gets nothing new.
-const FEED_REFRESH_MS = 60 * 1000
+// The edge caches the feed for 30 seconds, so polling faster gets nothing new.
+const FEED_REFRESH_MS = 30 * 1000
 
 const fetchFeed = async (url: string): Promise<DiscordLiveFeed> => {
     const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
