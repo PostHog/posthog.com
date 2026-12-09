@@ -77,7 +77,7 @@ export class PosthogService {
     this.ngZone.runOutsideAngular(() => {
       posthog.init(environment.posthogKey, {
         api_host: environment.posthogHost,
-        defaults: '2026-08-30',
+        defaults: '<ph_posthog_js_defaults>',
       });
     });
   }
@@ -125,7 +125,7 @@ import { environment } from "./environments/environment";
 import posthog from 'posthog-js'
 posthog.init(environment.posthogKey, {
   api_host: environment.posthogHost,
-  defaults: '2026-08-30'
+  defaults: '<ph_posthog_js_defaults>'
 })
 bootstrapApplication(AppComponent, appConfig)
   .catch((err) => console.error(err));

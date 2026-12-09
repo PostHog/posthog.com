@@ -72,7 +72,7 @@ import posthog from 'posthog-js'
 
 posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN!, {
     api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
-    defaults: '2026-08-30'
+    defaults: '<ph_posthog_js_defaults>'
 })
 ```
 
@@ -95,7 +95,7 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN as string, {
       api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
-      defaults: '2026-08-30'
+      defaults: '<ph_posthog_js_defaults>'
     })
   }, [])
 
@@ -144,7 +144,7 @@ export default function App({ Component, pageProps }: AppProps) {
   useEffect(() => {
     posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN as string, {
       api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
-      defaults: '2026-08-30',
+      defaults: '<ph_posthog_js_defaults>',
       loaded: (posthog) => {
         if (process.env.NODE_ENV === 'development') posthog.debug()
       }
