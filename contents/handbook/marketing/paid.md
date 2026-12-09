@@ -6,7 +6,7 @@ showTitle: true
 
 Paid ads sit with the <SmallTeam slug="demand-gen" />. They have two jobs: capture demand that already exists and introduce PostHog to people our brand and content do not reach on their own.
 
-We're putting more weight behind awareness: getting useful and interesting content in front of our ICP who don't already know us. Search still matters because it helps people who are already looking for a tool find us, but not as much as brand awareness. 
+We're putting more weight behind awareness: getting useful and interesting content in front of our ICP who don't already know us. Search still matters because it helps people who are already looking for a tool to find us, but not as much as brand awareness. 
 
 Ads are expensive, so we typically only advertise individual tools once they are generally available, have pricing, and have a feature set broadly on par with the main competitors.
 
