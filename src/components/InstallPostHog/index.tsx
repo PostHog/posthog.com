@@ -7,8 +7,6 @@ import { AGENT_PROMPT } from 'components/CLIPage/install'
 import type { FlagCommand } from 'components/WizardCommand'
 import { HOG_WIZARD_COMMAND } from 'components/PlatformInstall/buildCommand'
 
-/** Runs hog's wizard once, without installing hog. People get the wizard. Agents get the prompt, which runs `hog setup`. */
-
 /**
  * The agent prompt. With a product, it names the product, e.g. "Set up PostHog with error tracking:
  * https://posthog.com/install.sh", so the agent sets up that product too.
