@@ -17,7 +17,6 @@ import {
     IconUser,
     IconVideoCamera,
 } from '@posthog/icons'
-import { Logo } from '@posthog/brand/logo'
 import { IconDiscord } from 'components/OSIcons'
 import Link from 'components/Link'
 import ReaderView from 'components/ReaderView'
@@ -33,7 +32,6 @@ import PromptLibrary from './PromptLibrary'
 import LearnDiscord from './LearnDiscord'
 import LearnWithFriends from './LearnWithFriends'
 import LearnForum from './LearnForum'
-import NextLiveSession from './NextLiveSession'
 import YourLearning from './YourLearning'
 import VideoLibrary from '../LearnTV/VideoLibrary'
 
@@ -104,8 +102,6 @@ const SECTIONS: Record<Exclude<LearnHomeSection, PlaceholderSection>, { title: s
     },
 }
 
-const SECTIONS_WITHOUT_HERO: LearnHomeSection[] = ['friends', 'forum', 'discord', 'you']
-
 const NAV_ITEMS = [
     { name: 'Learn' },
     { name: 'Home', url: '/learn/home', icon: <IconHome className="text-green" /> },
@@ -144,69 +140,6 @@ const NAV_ITEMS = [
         badge: { title: 'Soon' },
     },
 ]
-
-const START_LINKS = [
-    {
-        label: 'Read: Product Analytics',
-        to: '/learn/product-analytics/pocket-guide',
-        icon: <IconBook className="size-4 shrink-0 text-brand-purple" />,
-    },
-    {
-        label: 'Prompt: Start with your product',
-        to: '/learn/product-analytics/agent-prompts-and-mcp',
-        icon: <IconCode className="size-4 shrink-0 text-brand-blue" />,
-    },
-]
-
-/**
- * The "PostHog Learn" lockup: the hedgehog logomark from `@posthog/brand`, then "PostHog Learn" in RoundHog.
- * The sizes follow the brand's landscape lockup: the mark is 1.48x the cap height, the gap is 0.64x, and the mark's
- * bottom sits 0.27x below the baseline. At 22px RoundHog (16px caps) that is a 44px mark and a 10px gap.
- * Dark mode uses the mono white mark, the same as the homepage, because the hedgehog's head is black.
- */
-function LearnLogo(): JSX.Element {
-    return (
-        <p className="m-0 mb-6 flex items-end gap-2.5 text-primary">
-            <Logo.Logomark size={44} aria-hidden="true" className="dark:hidden" />
-            <Logo.Logomark variant="mono" color="white" size={44} aria-hidden="true" className="hidden dark:block" />
-            <span className="mb-[1.5px] font-rounded text-[22px] font-bold leading-none">PostHog Learn</span>
-        </p>
-    )
-}
-
-function Hero(): JSX.Element {
-    return (
-        <section className="@container mb-8 flex gap-8 rounded-md border border-primary bg-white p-6 dark:bg-dark @xl:p-8">
-            <div className="min-w-0 max-w-xl flex-1">
-                <LearnLogo />
-                <h1 className="m-0 text-3xl font-bold leading-tight @xl:text-4xl">
-                    Build better products with {/* The same highlight as the homepage headline (`Home/HeroCopy`). */}
-                    <span className="rounded-md bg-blue/10 px-1 text-blue dark:bg-blue/20">data and agents</span>
-                </h1>
-                <p className="mb-0 mt-4 text-lg leading-relaxed text-secondary">
-                    Guides, videos, agent prompts, and real apps to tinker with. Learn PostHog however works best for
-                    you.
-                </p>
-                <div className="mt-6 border-t border-primary pt-5">
-                    <p className="m-0 text-sm font-bold text-secondary">New here? Start with one of these.</p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                        {START_LINKS.map(({ label, to, icon }) => (
-                            <Link
-                                key={to}
-                                to={to}
-                                className="inline-flex items-center gap-2 rounded border border-primary bg-primary px-3 py-1.5 text-sm font-bold !text-primary !no-underline hover:bg-accent"
-                            >
-                                {icon}
-                                {label}
-                            </Link>
-                        ))}
-                    </div>
-                </div>
-                <NextLiveSession />
-            </div>
-        </section>
-    )
-}
 
 function PocketGuideCollection(): JSX.Element {
     const counts = usePocketGuideCounts()
@@ -272,7 +205,7 @@ function Placeholder({ section }: { section: PlaceholderSection }): JSX.Element 
     )
 }
 
-/** The Learn home at `/learn` and its other `/learn/*` sections (see the README): a sidebar, the hero (not on `/learn/friends`, `/learn/forum`, `/learn/discord`, `/learn/you`, or a blank page), then one section. */
+/** The Learn home at `/learn` and its other `/learn/*` sections (see the README): a sidebar, then one section. */
 export default function LearnHome({ section }: { section: LearnHomeSection }): JSX.Element {
     const { title, description } = isPlaceholder(section)
         ? {
@@ -294,7 +227,6 @@ export default function LearnHome({ section }: { section: LearnHomeSection }): J
                 leftSidebar={<TreeMenu items={NAV_ITEMS} appearance="sidebar" />}
             >
                 <div className="@container not-prose">
-                    {!SECTIONS_WITHOUT_HERO.includes(section) && !isPlaceholder(section) && <Hero />}
                     {isPlaceholder(section) && <Placeholder section={section} />}
                     {section === 'pocket-guides' && <PocketGuideCollection />}
                     {section === 'videos' && <VideoLibrary />}

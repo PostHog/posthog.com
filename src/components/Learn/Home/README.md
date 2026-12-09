@@ -11,18 +11,18 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
 | `/learn/friends` | `src/pages/learn/friends.tsx` | Community: This week and In person, Shipped by friends, Conversations you could add to, Last session, and Thank you |
-| `/learn/forum` | `src/pages/learn/forum.tsx` | Forum, with no hero: a guide filter, Ask about a guide, Unanswered, Recently active, and Thank you. It reads the forum and posts nothing |
-| `/learn/discord` | `src/pages/learn/discord.tsx` | Discord, with no hero: Live on Discord (or Up next when nobody is in voice), Discorder of the week, then Recent convos |
+| `/learn/forum` | `src/pages/learn/forum.tsx` | Forum: a guide filter, Ask about a guide, Unanswered, Recently active, and Thank you. It reads the forum and posts nothing |
+| `/learn/discord` | `src/pages/learn/discord.tsx` | Discord: Live on Discord (or Up next when nobody is in voice), Discorder of the week, then Recent convos |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
 | `/learn/home`, `/learn/partners`, `/learn/newsletter`, `/learn/startup-credits`, `/learn/events`, `/learn/hogpatch`, `/learn/campus`, `/learn/profile`, `/learn/activity`, `/learn/stats` | `src/pages/learn/<slug>.tsx` | Blank pages: only a heading and a description, from `PLACEHOLDER_SECTIONS` in `index.tsx`. Add the content of a page there |
 
-Each page renders `<LearnHome section="..." />`. Every section shows the same sidebar. The hero shows on every section except Community, Forum, Discord, Your learning, and the blank pages.
+Each page renders `<LearnHome section="..." />`. Every section shows the same sidebar.
 
 ## Files
 
 | File | Contents |
 | --- | --- |
-| `index.tsx` | `LearnHome`: SEO, the `ReaderView` shell, the sidebar items, the hero, and the pocket guide collection |
+| `index.tsx` | `LearnHome`: SEO, the `ReaderView` shell, the sidebar items, and the pocket guide collection |
 | `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
 | `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
 | `LearnWithFriends.tsx` | The Community section (`/learn/friends`): the heading, then This week and In person side by side in a wide window, then the other sections in one column. The sidebar links Forum, Discord, and Events, so the page has no links to them of its own |
@@ -39,7 +39,6 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 | `useUpcomingEvents.ts` | One `useSWR` request for events from today on. It does not reuse `useEvents` from `src/pages/events.tsx`, which loads every event with photos and shows an error toast |
 | `Helpers.tsx` | Thank you, below Last session |
 | `LiveSessions.tsx` | This week, at the top: one admission ticket per Discord event that starts in the next 7 days |
-| `NextLiveSession.tsx` | The "Next live session" strip in the hero, under the start links |
 | `useDiscordSessions.ts` | The shared `useSWR` hook for `/api/discord-sessions`, and the time labels in the reader's time zone |
 
 ## Sidebar
@@ -90,16 +89,9 @@ Discord scheduled events that start in the next 7 days, from the `discord_upcomi
 - **Empty or failed feed.** The section never collapses. It shows one ticket at the same geometry: "Nothing scheduled right now" for an empty feed, or "Sessions didn't load" for a failed one. Its stub links to the Discord invite (accessible name "Join the PostHog Discord"). A failed feed never says that nothing is scheduled.
 - **Ticket.** The tear-off stub is the only link: label "Join", accessible name "Join <event> on Discord", new tab. Hover and focus tear it 3px without a transition, and it eases back on leave. With reduced motion, the perforation darkens instead. An active event has a blue "Live" stamp.
 
-## Hero
-
-- `LearnLogo` is the "PostHog Learn" lockup: the hedgehog logomark from `@posthog/brand/logo`, then "PostHog Learn" in RoundHog (`font-rounded`). The mark size, gap, and baseline follow the brand's landscape lockup. Dark mode uses the mono white mark, the same as the homepage.
-- "data and agents" uses the same highlight classes as the homepage headline (`Home/HeroCopy`).
-- The start links open the Product Analytics pocket guide and the Product Analytics starter prompt.
-- `NextLiveSession` shows the Discord session that is live now, or else the soonest one, from the same feed as This week. It has "Join on Discord" and "Add to calendar" (a Google Calendar template with a one-hour length). It keeps its height in every state. When the feed is empty or fails, it shows the same copy as the fallback ticket, "Join on Discord" opens the Discord invite, and "Add to calendar" stays in place but is disabled.
-
 ## Your learning
 
-The page is private to the reader, and the hero is not shown on it. Progress is the chapter progress saved in this browser together with the `learnProgress` of the signed-in profile. A chapter counts when it is a numbered page of `useBookPages`. Below the heading the page is empty during the server render and hydration, because the browser progress cannot be read yet. After hydration the covers show from the progress known so far, and the profile progress joins it when `useUser` finishes. The covers do not wait for `useUser`, because `isValidating` stays `true` when the profile request fails. The no-guides line, the sign-in line, and the questions wait until `isValidating` is `false`, so a returning reader never sees the no-guides line before their covers. The questions are last, so nothing moves when they arrive.
+The page is private to the reader. Progress is the chapter progress saved in this browser together with the `learnProgress` of the signed-in profile. A chapter counts when it is a numbered page of `useBookPages`. Below the heading the page is empty during the server render and hydration, because the browser progress cannot be read yet. After hydration the covers show from the progress known so far, and the profile progress joins it when `useUser` finishes. The covers do not wait for `useUser`, because `isValidating` stays `true` when the profile request fails. The no-guides line, the sign-in line, and the questions wait until `isValidating` is `false`, so a returning reader never sees the no-guides line before their covers. The questions are last, so nothing moves when they arrive.
 
 - **Covers.** One `Cover` per guide in progress, with a progress bar and the chapter count under each. The bar uses the volume's `token`, the product color of the cover's spine, so the two always match. The `your_learning` placement hides the guide count on the cover, because the chapter count under it is the number that matters here. The grid fills each row with covers at least `9.5rem` wide, so all seven guides fit in two rows in a wide window. A cover opens the next unread chapter. Guides the reader has not started are left out, because the shelf at `/learn` lists them. A fully read guide keeps its cover, with a "Mark as completed" button in place of the chapter count. The button plays the site confetti, stamps the cover "Completed", and the cover flies off while the other covers slide into its place (`framer-motion` exit and layout animations, reduced to fades when the reader asks for reduced motion). It saves the volume id under the `_completed` key of the chapter progress, so it syncs to the profile with the chapters. A completed guide is left out of the grid only while it has no unread chapter, so a chapter added later brings its cover back. Only a click plays the stamp and the fly-off; a completion that arrives with the profile from another device removes the cover at once. Completed guides still count as started for the questions. With no guide left in the grid, one line links to the shelf, and it says whether the reader completed every guide they started or has not started one.
 - **Questions you can help with.** Up to three open forum questions that have the forum tag of a product whose guide the reader started, as forum feed rows (`Forum/PostRow`). Signed-in readers only. The group is absent when there are no questions. A signed-out reader sees one sign-in line in its place.
