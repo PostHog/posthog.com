@@ -21,6 +21,10 @@ Some changes must be approved by a member of the website team before they are me
 - A change to site behavior, such as buttons, menus, dropdowns, windows, forms, search, or navigation
 - A bug fix
 - The removal of a feature that is live
+- A new developer tool, script, or `package.json` command, even if it does not change the site
+- A new dependency
+- A change to build, config, or CI files, such as `gatsby-*.ts`, `gatsby/`, `vercel.json` (other than redirects), or `.github/`
+- A change to `AGENTS.md` or the guides in `agents/`
 
 Content changes (a blog post, doc, handbook page, tutorial, customer story, or newsletter, the copy on an existing page, page details, a sidebar entry, or a redirect for a page that you move) do not need website team approval.
 
