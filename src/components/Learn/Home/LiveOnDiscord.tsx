@@ -6,6 +6,7 @@ import { Logo } from '@posthog/brand/logo'
 import OSButton from 'components/OSButton'
 import { Button } from 'components/UI/Button'
 import { FALLBACK_COPY, POSTHOG_DISCORD_INVITE_URL, labelSessionTime, useDiscordSessions } from './useDiscordSessions'
+import type { DiscordSession } from '../../../api/discord-sessions'
 import { useDiscordLive } from './useDiscordLive'
 
 // Counts and the voice headcount come from the Discord bot (`useDiscordLive`). People in voice show as
@@ -121,7 +122,7 @@ function HogSeats({ hogs }: { hogs: number }): JSX.Element {
     )
 }
 
-/** How many scheduled sessions to list when nobody is in voice. */
+/** How many upcoming dates to list when nobody is in voice. */
 const UP_NEXT_COUNT = 3
 
 /** A sticker icon for a session: a coffee for coworking, a rocket for anything else (demo days and the like). */
@@ -135,6 +136,23 @@ function SessionSticker({ name }: { name: string }): JSX.Element {
             <Icon className="size-5" />
         </span>
     )
+}
+
+/**
+ * One entry per date, soonest first. A weekly session comes from the feed as one session with several start
+ * times, so without this a single recurring session would fill only one row.
+ */
+function nextDates(sessions: DiscordSession[]): DiscordSession[] {
+    return sessions
+        .flatMap((session) =>
+            session.startTimes.map((startTime) => ({
+                ...session,
+                id: `${session.id}-${startTime}`,
+                startTimes: [startTime],
+            }))
+        )
+        .sort((a, b) => Date.parse(a.startTimes[0]) - Date.parse(b.startTimes[0]))
+        .slice(0, UP_NEXT_COUNT)
 }
 
 /** The next few sessions as rows: date and time, the name, and a sticker icon. */
@@ -151,7 +169,7 @@ function UpNext(): JSX.Element {
     }
     return (
         <ol className="m-0 flex list-none flex-col gap-2 p-0">
-            {sessions.slice(0, UP_NEXT_COUNT).map((session) => {
+            {nextDates(sessions).map((session) => {
                 const { weekday, month, day, time } = labelSessionTime(session)
                 return (
                     <li

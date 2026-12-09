@@ -66,7 +66,9 @@ function toFeed(body: Record<string, unknown>): DiscordLiveFeed {
 /** Live numbers and recent conversation titles from the PostHog Discord, for /learn/discord. No member names. */
 const handler = async (_req: GatsbyFunctionRequest, res: GatsbyFunctionResponse) => {
     try {
-        const response = await fetch(`${BOT_URL}/public/discord-live`, {
+        // A Request object, not a URL string: the dev server's fetch cache (gatsby/devFetchCache.ts) only caches
+        // string and URL inputs for 24 hours, and this feed is live. In production it makes no difference.
+        const response = await fetch(new Request(`${BOT_URL}/public/discord-live`), {
             signal: AbortSignal.timeout(BOT_TIMEOUT_MS),
         })
         if (!response.ok) throw new Error(`discord-live returned ${response.status}`)
