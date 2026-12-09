@@ -1,0 +1,53 @@
+name: Review gate
+
+# nosemgrep: github-actions-pull-request-target
+on:
+    pull_request_target:
+        types: [opened, reopened, synchronize, ready_for_review, edited]
+    workflow_run:
+        workflows: ['Review gate trigger']
+        types: [requested]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+    checks: write
+    statuses: write
+    pull-requests: write
+
+concurrency:
+    group: review-gate-${{ github.event.pull_request.number || github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.head_sha || github.run_id }}
+
+jobs:
+    evaluate:
+        name: Evaluate
+        if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'pull_request_review' && github.event.workflow_run.path == '.github/workflows/review-gate-trigger.yml') }}
+        runs-on: ubuntu-latest
+        timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 60 || 5 }}
+        environment:
+            name: review-gate
+            deployment: false
+        steps:
+            - name: Check out the gate from the default branch
+              uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+              with:
+                  ref: ${{ github.event.repository.default_branch }}
+                  sparse-checkout: scripts/review-gate
+                  persist-credentials: false
+
+            - name: Set up pnpm
+              uses: pnpm/action-setup@c5ba7f7862a0f64c1b1a05fbac13e0b8e86ba08c # v4
+
+            - name: Set up Node.js
+              uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+              with:
+                  node-version: '24'
+
+            - name: Install the gate
+              run: pnpm install --dir scripts/review-gate --ignore-workspace --no-lockfile
+
+            - name: Evaluate the pull request
+              run: node scripts/review-gate/main.mjs
+              env:
+                  GITHUB_TOKEN: ${{ github.token }}
+                  AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}

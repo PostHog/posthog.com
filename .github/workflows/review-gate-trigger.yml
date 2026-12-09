@@ -1,0 +1,15 @@
+name: Review gate trigger
+
+on:
+    pull_request_review:
+        types: [submitted, dismissed]
+
+permissions: {}
+
+jobs:
+    record:
+        name: Record review
+        runs-on: ubuntu-latest
+        timeout-minutes: 1
+        steps:
+            - run: echo "A review changed. Review gate evaluates the pull request again."
