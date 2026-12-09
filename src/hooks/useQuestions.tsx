@@ -23,6 +23,8 @@ type UseQuestionsOptions = {
     // Keeps the current results on screen while a changed query loads, so a list can fade and reorder instead of
     // emptying.
     keepPreviousData?: boolean
+    // Loads up to this many pages at once, stopping at the first short page, for lists that must be complete.
+    initialPages?: number
 }
 
 const query = (offset: number, options?: UseQuestionsOptions, isModerator?: boolean) => {
@@ -197,7 +199,10 @@ export const useQuestions = (options?: UseQuestionsOptions) => {
     const { data, size, setSize, isLoading, error, mutate, isValidating } = useSWRInfinite<
         StrapiResult<QuestionData[]>
     >(
-        (offset) => `${process.env.GATSBY_SQUEAK_API_HOST}/api/questions?${query(offset, options, isModerator)}`,
+        (offset, previousPage: StrapiResult<QuestionData[]> | null) => {
+            if (previousPage && (previousPage.data?.length ?? 0) < (options?.limit ?? 20)) return null
+            return `${process.env.GATSBY_SQUEAK_API_HOST}/api/questions?${query(offset, options, isModerator)}`
+        },
         async (url: string) => {
             const jwt = await getJwt()
             const response = await fetch(url, user && jwt ? { headers: { Authorization: `Bearer ${jwt}` } } : undefined)
@@ -207,6 +212,7 @@ export const useQuestions = (options?: UseQuestionsOptions) => {
         {
             revalidateOnFocus: false,
             keepPreviousData: options?.keepPreviousData,
+            initialSize: options?.initialPages,
         }
     )
 

@@ -23,7 +23,7 @@ import {
 } from './YourLearning'
 
 type ForumPost = StrapiRecord<QuestionData>
-type Replier = StrapiRecord<
+export type Replier = StrapiRecord<
     StaffMarkers & {
         firstName?: string | null
         lastName?: string | null
@@ -31,7 +31,7 @@ type Replier = StrapiRecord<
         avatar?: { data?: unknown }
     }
 >
-type ReplyOnThread = { replyId: number; createdAt: string; body: string; replier: Replier; post: ForumPost }
+export type ReplyOnThread = { replyId: number; createdAt: string; body: string; replier: Replier; post: ForumPost }
 
 const THREAD_LIMIT = 100
 const WINDOW_DAYS = 30
@@ -59,7 +59,7 @@ const MENTION_ID = /@([\w-]+)\/\d+/g
 
 const TICKER_KEYFRAMES = '@keyframes learn-forum-ticker { to { transform: translateX(-50%) } }'
 
-const replyPopulate = {
+export const replyPopulate = {
     fields: ['createdAt', 'body'],
     populate: {
         profile: {
@@ -81,7 +81,7 @@ function hasPhoto(replier: Replier): boolean {
     return !!replier.attributes.gravatarURL || !!replier.attributes.avatar?.data
 }
 
-function quoteOf(body: string): string {
+export function quoteOf(body: string): string {
     const plainText = removeMarkdown(body.slice(0, QUOTE_SOURCE_LENGTH), { useImgAltText: false })
         .replace(MENTION_ID, '@$1')
         .replace(/\s+/g, ' ')
@@ -90,7 +90,7 @@ function quoteOf(body: string): string {
     return `${plainText.slice(0, QUOTE_LENGTH).replace(/\s+\S*$/, '')}…`
 }
 
-function humanReplies(posts: ForumPost[]): ReplyOnThread[] {
+export function humanReplies(posts: ForumPost[]): ReplyOnThread[] {
     return posts
         .flatMap((post) =>
             (post.attributes.replies?.data ?? []).map(({ id, attributes }) => ({
@@ -105,7 +105,7 @@ function humanReplies(posts: ForumPost[]): ReplyOnThread[] {
         .sort((first, second) => second.createdAt.localeCompare(first.createdAt))
 }
 
-function isCommunityReply({ replier, post }: ReplyOnThread): boolean {
+export function isCommunityReply({ replier, post }: ReplyOnThread): boolean {
     return !isStaff(replier.attributes) && replier.id !== post.attributes.profile?.data?.id
 }
 
@@ -529,13 +529,19 @@ const PODIUM_STEPS = [
 
 type TopReplier = { replier: Replier; replyCount: number }
 
+export function communityRepliesByReplier(replies: ReplyOnThread[]): ReplyOnThread[][] {
+    const repliesByReplierId = new Map<number, ReplyOnThread[]>()
+    replies
+        .filter(isCommunityReply)
+        .forEach((reply) =>
+            repliesByReplierId.set(reply.replier.id, [...(repliesByReplierId.get(reply.replier.id) ?? []), reply])
+        )
+    return Array.from(repliesByReplierId.values())
+}
+
 function topRepliers(replies: ReplyOnThread[]): TopReplier[] {
-    const replyCountById = new Map<number, TopReplier>()
-    replies.filter(isCommunityReply).forEach(({ replier }) => {
-        const counted = replyCountById.get(replier.id) ?? { replier, replyCount: 0 }
-        replyCountById.set(replier.id, { replier, replyCount: counted.replyCount + 1 })
-    })
-    return Array.from(replyCountById.values())
+    return communityRepliesByReplier(replies)
+        .map((replierReplies) => ({ replier: replierReplies[0].replier, replyCount: replierReplies.length }))
         .sort((first, second) => second.replyCount - first.replyCount)
         .slice(0, PODIUM_SIZE)
 }

@@ -10,7 +10,7 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary` with every Learn TV video, grouped by product. Each card opens the video in its own window. See [`LearnTV`](../LearnTV/README.md) |
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
-| `/learn/friends` | `src/pages/learn/friends.tsx` | Community: Shipped by friends, This week and In person, Waiting for a community reply, Last session, and Thank you |
+| `/learn/friends` | `src/pages/learn/friends.tsx` | Community: Shipped by friends, Waiting for a community reply, Last session, and Thank you |
 | `/learn/forum` | `src/pages/learn/forum.tsx` | Forum: Live on the forum (this week, the busiest thread, a ticker of the latest replies), Trending for you, Debate of the month, Answer of the month, and Top repliers this month. It reads the forum and posts nothing |
 | `/learn/discord` | `src/pages/learn/discord.tsx` | Discord: Live on Discord (or Up next when nobody is in voice), Discorder of the week, then Recent convos |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
@@ -25,7 +25,7 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 | `index.tsx` | `LearnHome`: SEO, the `ReaderView` shell, the sidebar items, and the pocket guide collection |
 | `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
 | `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
-| `LearnWithFriends.tsx` | The Community section (`/learn/friends`): the heading, then Shipped by friends, then This week and In person side by side in a wide window, then the other sections in one column. |
+| `LearnWithFriends.tsx` | The Community section (`/learn/friends`): the heading, then Shipped by friends, Waiting for a community reply, Last session, and Thank you in one column. |
 | `LearnDiscord.tsx` | The Discord section: `LiveOnDiscord`, `MemberSpotlight`, then `RecentDiscordConvos`. Never show usernames, avatars, attendee lists, or the Discord widget. Counts and conversation titles from the chosen public channels are fine: members were told in the server and in the terms |
 | `LiveOnDiscord.tsx` | The server card (a looping clip of the server, online and member counts) and the coworking voice channel, from `useDiscordLive`. The room card always lists the next 3 session dates from `useDiscordSessions` and the calendar subscribe link. When someone is in voice, a live banner (the headcount, a blinking "On air" sign, and a join button) sits on top. People in voice show only as a number, never names or avatars |
 | `MemberSpotlight.tsx` | Discorder of the week, from `contents/learn/discorder-of-the-week.json`: one Discord member, the project they are building, and why the team picked them. Spotlights are opt in: get the member's OK, avatar, and project words before you publish one |
@@ -36,10 +36,7 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 | `ShippingAndLearning.tsx` | Shipped by friends: the `shipping-and-learning` pinboard, at the top of `/learn/friends` |
 | `WaitingThreads.tsx` | `WaitingCard`: a thread with no reply yet, drawn as the asker's speech bubble with how long they have waited. `OpenConversations` uses it |
 | `LastSessionRecap.tsx` | Last session, below Waiting for a community reply: a staff memo of the last Discord session. Its text comes from `contents/learn/session-recap.json`, so a new recap is a content change. It never quotes member messages |
-| `InPersonEvents.tsx` | In person: up to 4 upcoming public, in-person events from the Strapi `/api/events`, through `useUpcomingEvents.ts` |
-| `useUpcomingEvents.ts` | One `useSWR` request for events from today on. It does not reuse `useEvents` from `src/pages/events.tsx`, which loads every event with photos and shows an error toast |
 | `Helpers.tsx` | Thank you, below Last session: one `ThankYouPostcard` per member |
-| `LiveSessions.tsx` | This week: one admission ticket per Discord event that starts in the next 7 days, and a link to the Discord page |
 | `useDiscordSessions.ts` | The shared `useSWR` hook for `/api/discord-sessions`, and the time labels in the reader's time zone |
 
 ## Sidebar
@@ -80,15 +77,12 @@ The newest 6 posts of the `shipping-and-learning` forum topic, newest published 
 
 Both forum sections decide their state at the first settle of their request. SWR retries a failed request with `isLoading` set again, so a section that followed `isFirstLoad` would bring its placeholders back on every retry and remove them again.
 
-## This week
+## Discord sessions feed
 
 Discord scheduled events that start in the next 7 days, from the `discord_upcoming_sessions` PostHog Endpoint (project 2) through the Gatsby function `src/api/discord-sessions.ts`. The function groups the rows by event id, so a weekly series is one session with its next start times. The edge caches the feed for 15 minutes and can serve it stale for one more hour, so the hook drops each start time one hour after it starts, sorts the sessions again by their next start, and removes the Live stamp from an event whose next start is still ahead. A clock store, read with `useSyncExternalStore`, ticks once a minute, so this also happens while the page stays open. The hook fetches the feed again every 5 minutes, so a session that a host starts after the page loads gets its Live stamp.
 
 - **Calendar.** `?format=ics` returns the same feed as an iCalendar file, one event per start, for the Subscribe link on `/learn/discord`. The text escapes `\`, `;`, `,`, and line breaks, so an event name cannot add calendar lines. The session length and timestamp format come from `src/lib/discordCalendar.ts`, which the Add to calendar link also uses.
 - **Untrusted text.** The function treats the event text as untrusted. It normalizes each `url` and keeps a row only when the url is a PostHog Discord event link (`https://discord.com/events/1465397904901673123/<event id>`), and drops an occurrence id from the end of the url, so Join opens the event for every start, the name, channel, and location are each 100 characters or fewer (Discord's own limits), and the start time is valid. One bad row does not hide the other sessions. When a column is missing from the Endpoint, or when no row passes these checks, the function returns a 502. The components render all text as plain text and link only to `url`. Keep these rules.
-- **Loading.** The server render has no reader time zone, so the skeleton prints fixed placeholder text (`PLACEHOLDER_TIME_LABELS`) in place of a formatted date. The skeleton has the final geometry, so nothing moves when the feed arrives.
-- **Empty or failed feed.** The section never collapses. It shows one ticket at the same geometry: "Nothing scheduled right now" for an empty feed, or "Sessions didn't load" for a failed one. Its stub links to the Discord invite (accessible name "Join the PostHog Discord"). A failed feed never says that nothing is scheduled.
-- **Ticket.** The tear-off stub is the only link: label "Join", accessible name "Join <event> on Discord", new tab. Hover and focus tear it 3px without a transition, and it eases back on leave. With reduced motion, the perforation darkens instead. An active event has a blue "Live" stamp.
 
 ## Your learning
 
@@ -99,7 +93,7 @@ The page is private to the reader. Progress is the chapter progress saved in thi
 
 ## Thank you
 
-A thank-you to community members who answered other members' forum questions in the current UTC month. `sourceForumContributors` in `gatsby/sourceNodes.ts` reads the month's replies from the public `GET /api/replies` at build time and creates one `ForumContributor` node per member, so the data is as fresh as the last build and the section has no loading state. It applies the same rule as squeak-strapi PR #286: it counts published replies on published questions that are not archived, and leaves out staff (a team or a `startDate`), the AI profile (`GATSBY_AI_PROFILE_ID`), replies to the member's own question, and #introductions. The public API cannot filter on a blocked user; blocking a user unpublishes their replies, so they do not count. The build keeps every member, with the thread of their latest counted reply. The section sorts them by first name and shows no counts, so no card reads as a rank or a score. Each card links to that one answered thread. The section is not rendered when the build made no nodes: no `GATSBY_SQUEAK_API_HOST`, a failed fetch, or a month with no replies yet.
+A thank-you to community members who answered other members' forum questions in the current UTC month. `ThankYou` reads the threads active since the month start with `useQuestions`, with only this month's replies populated, and groups them with `communityRepliesByReplier` from `LearnForum.tsx`. It counts the same replies as squeak-strapi PR #286: published replies on threads that are not archived, leaving out staff (a team or a `startDate`), PostHog AI (`GATSBY_AI_PROFILE_ID`), replies to the member's own thread, and #introductions. Each postcard names up to two members the person helped, quotes their reply that resolved a thread (with a Solved it stamp) or else their latest reply, and links to that thread. The cards sort by name and show no counts, so no card reads as a rank or a score. The section renders nothing until the read settles, when it fails, or in a month with no counted replies; it is the last section, so nothing shifts. The read loads up to ten pages of 100 threads and stops at the first short page, since November 2026 already had 108 active threads. `sourceForumContributors` in `gatsby/sourceNodes.ts` still creates `ForumContributor` nodes that nothing reads now; removing it is a `gatsby/` change that needs a maintainer's OK.
 
 Members appear without opting in. An opt-out is not built yet.
 
