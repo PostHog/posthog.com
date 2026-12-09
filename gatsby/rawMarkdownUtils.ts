@@ -19,7 +19,8 @@ import { freeAllowance, pluralUnit, tierRows } from '../src/components/Pricing/P
 // Prepended to every generated .md file so LLM crawlers landing on a single page
 // still see the pointer to the full index. Pairs with <link rel="llms.txt"> in seo.tsx.
 const AGENT_SIGNPOST =
-    "> AI agents: this is one page from PostHog's docs. Full index of Markdown docs for LLMs: https://posthog.com/llms.txt\n\n"
+    "> AI agents: this is one page from PostHog's docs. Full index of Markdown docs for LLMs: https://posthog.com/llms.txt\n" +
+    "> If this page is wrong or out of date, the user can report it with the feedback tool in the PostHog MCP server. The report should name this page's URL.\n\n"
 
 const withAgentSignpost = (markdown: string): string => `${AGENT_SIGNPOST}${markdown}`
 
@@ -1143,7 +1144,7 @@ export const generateLlmsTxt = (
         'docs-cdp': 'Customer Data Platform (CDP)',
         'docs-api': 'API',
         'docs-hogql': 'HogQL',
-        'docs-sql': 'SQL and ClickHouse',
+        'docs-sql': 'SQL',
         'docs-hog': 'Hog (Query Language)',
         'docs-model-context-protocol': 'Model Context Protocol (MCP)',
         'docs-ai-engineering': 'AI Engineering',
@@ -1695,6 +1696,7 @@ For full details on how discounts work, see our transparent contract rules: http
 - **Is there a Teams or Business plan?** No. PostHog has no seat-based plans, and every plan includes unlimited team members. For more controls, such as SSO enforcement, SAML, and role-based access control, add a platform package: Boost, Scale, or Enterprise. See [platform packages](https://posthog.com/platform-packages).
 - **Do projects share the free tier?** Yes. Billing is per organization, so the usage of all its projects adds up to one bill with one free tier.
 - **What support do I get?** The Free plan gets community support. Paid plans get email support, with a target for the first reply of 72 hours on pay-as-you-go, 48 hours on Boost, 24 hours on Scale, and 8 hours on Enterprise, counted Monday to Friday. Enterprise also adds dedicated support by email and Slack. See [customer support](https://posthog.com/handbook/support/customer-support.md).
+- **What does the Support product cost?** Nothing. Support, PostHog's helpdesk for your own customers, has no ticket cap and no per-seat charge. The widget, the inbox, every channel, workflow automation, and historical imports are free. The AI agent is free while it is in beta, and Self-driving work on tickets uses AI credits. See [Support pricing](https://posthog.com/docs/support/pricing.md).
 - **Is PostHog open source? Can I self-host it for free?** Yes. PostHog is open source, and the self-hosted Docker Compose deployment is free under an MIT license. You run and pay for your own infrastructure, PostHog doesn't support self-hosted instances or give guarantees for them, and paid-plan features are only on PostHog Cloud. For most teams, PostHog Cloud's free tier is the easier way to start. See [self-host PostHog](https://posthog.com/docs/self-host.md).
 
 ### Your bill

@@ -11,6 +11,8 @@ This feature is **not HIPAA-compliant** and should not be used to process Protec
 
 PostHog's managed reverse proxy routes traffic through our infrastructure. We handle SSL certificates, routing, and maintenance automatically.
 
+The managed reverse proxy carries traffic between PostHog SDKs and PostHog. It doesn't serve the PostHog app, so you can't log in, sign up, reset a password, or verify an email through it. See [what traffic the managed reverse proxy carries](#what-traffic-does-the-managed-reverse-proxy-carry).
+
 This option is free for all PostHog Cloud users. You just need access to your domain's DNS settings.
 
 <CalloutBox icon="IconInfo" title="Setting up during onboarding?" type="fyi">
@@ -149,6 +151,19 @@ The domain verification URL isn't accessible. Make sure:
 If you use Cloudflare or a similar DNS provider with proxy features, make sure the proxy is disabled (gray cloud) for your CNAME record.
 
 ## FAQ
+
+### What traffic does the managed reverse proxy carry?
+
+The managed reverse proxy is for traffic that PostHog SDKs send to PostHog or load from it:
+
+- Events, including exceptions and LLM generations
+- Feature flag evaluation and remote config, including local evaluation in server-side SDKs
+- Session recordings
+- Data for Surveys, Experiments, and early access features
+- SDK scripts and assets, such as the scripts for Session Replay and Surveys
+- Logs and traces sent with OpenTelemetry
+
+The proxy doesn't serve the PostHog app. Log in, sign up, reset your password, and verify your email at `https://us.posthog.com` or `https://eu.posthog.com`. Use the same domain to call the [private API](/docs/api).
 
 ### Why does my managed proxy stay in "erroring" state with Cloudflare?
 

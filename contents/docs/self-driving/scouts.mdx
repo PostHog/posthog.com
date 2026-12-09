@@ -65,7 +65,7 @@ To stop a scout from filing reports at all, turn off **Write signals to the inbo
 
 ### Instructions for all scouts
 
-A scout's settings and brief apply to that scout only. To give the same guidance to every scout in the project, open [**Self-driving > Settings**](https://app.posthog.com/inbox/settings), find **Steering**, and write instructions in the **Scouts** tab. The same section has separate tabs for **Research** and **Implementation** agents.
+A scout's settings and brief apply to that scout only. To give the same guidance to every scout in the project, open [**Settings > Self-driving**](https://app.posthog.com/settings/environment-self-driving#self-driving-steering), find **Steering**, and write instructions in the **Scouts** tab. The same section has separate tabs for **Research** and **Implementation** agents.
 
 These instructions supplement your shared project instructions and each scout's brief. New and resumed runs receive them. See [steer Self-driving agents](/docs/self-driving/steering) for details and examples.
 
@@ -171,7 +171,11 @@ To set it up, [connect your Slack workspace](/docs/self-driving/setup) once. The
 - **Channel** – pick the channel to post in. Only the first page of channels is listed, so type to search for a specific one. PostHog has to be in the channel, so invite it with `/invite @PostHog` first.
 - **Direct message** – pick up to five members of the connected workspace. Each person gets their own message from the PostHog app.
 
-With a channel selected, you can also turn on **Post reports as a thread**. PostHog then posts a short lead message in the channel and splits the rest of the report by its headings into replies, so the channel stays readable and a long summary isn't cut off. To stop sending a scout's output to Slack, click the trash button next to the channel or member picker.
+With a channel selected, you can also turn on **Post reports as a thread**. PostHog then posts a short lead message in the channel and splits the rest of the report by its headings into replies, so the channel stays readable and a long summary isn't cut off.
+
+A scout can also write a one-line summary for its report. When it does, Slack shows that summary line in plain text under the report title, and Slack notifications show it too. In a threaded post, the channel message then carries the title, the summary line, any charts, and the **View report in PostHog** button, and every section of the report goes into the thread. Without threading, the summary line sits above the report. When a scout edits the content of a report, PostHog updates the Slack message and its replies in place instead of posting the report again.
+
+To stop sending a scout's output to Slack, click the trash button next to the channel or member picker.
 
 ## Letting a scout maintain things
 

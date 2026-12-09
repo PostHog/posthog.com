@@ -14,15 +14,19 @@ tags:
 crosspost:
   - Founders
   - Blog
+seo:
+  metaTitle: 'What is the AARRR framework? Pirate metrics explained'
+  metaDescription: >-
+    The AARRR framework, or pirate metrics, is a five-stage customer funnel: acquisition, activation, retention, revenue, and referral. Here's how to use it.
 ---
-
-> **Want to build an AARRR funnel in PostHog?** Use our [AARRR dashboard template](/templates/aarrr-dashboard) to set one up quickly and easily.
 
 ## What is the AARRR framework?
 
 The AARRR framework, also known as "pirate metrics" or the AARRR funnel, is a classic framework for understanding customer behavior. It was originally [devised](https://www.slideshare.net/dmc500hats/startup-metrics-for-pirates-nov-2010) by startup guru Dave McClure in 2007. 
 
 It's useful for marketers, product managers, and growth hackers at startups, and applicable to any kind of online business, such as a B2B SaaS product, e-commerce website, or direct-to-consumer product.
+
+> **Want to build an AARRR funnel in PostHog?** Use our [AARRR dashboard template](/templates/aarrr-dashboard) to set one up quickly and easily.
 
 In this guide, you'll learn:
 

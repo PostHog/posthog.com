@@ -128,6 +128,12 @@ For example, with tables, you can add conditional formatting rules. These enable
   classes="rounded"
 />
 
+### Show the last point as incomplete
+
+For line and area charts, turn on **Show last point as incomplete** in the **Lines** tab of the display options to dash each line into its last point. This works like trends insights, which dash a period that's still in progress.
+
+PostHog doesn't check dates, so only turn this on when your query's last row covers a period that hasn't ended yet, such as today. The setting is saved with the insight and also applies on dashboards. Moving averages still include the last point.
+
 ## Querying multiple sources together
 
 Much of the power of the data warehouse comes from combining multiple sources, like your Stripe or Hubspot data with your product analytics data. Two of the easiest ways of doing this are `WHERE IN` and `JOIN` SQL commands.
@@ -143,7 +149,7 @@ After running a query, execution details can help you understand the resource us
 - **Memory usage**: Total memory consumed by the query
 - **Data read**: Total amount of data read by the query
 - **CPU time**: Processing time used by the CPU
-- **Duration**: Duration of query execution in ClickHouse
+- **Duration**: Duration of query execution in the warehouse
 
 Hover over **Execution details** to see additional information about how the query was executed.
 
