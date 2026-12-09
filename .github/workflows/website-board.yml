@@ -1,0 +1,70 @@
+name: Add to website board
+
+# Adds new issues and PRs in this repo to the website project board
+# (https://github.com/orgs/PostHog/projects/131) and sets their Status column:
+#
+#   issues  opened                       -> "New"
+#   PRs     opened (not draft) or ready  -> "Awaiting review"
+#
+# Docs PRs (inkeep[bot] or a `docs:`/`docs(scope):` title) are skipped, to match
+# the board's `-label:docs` exclusion (see auto-label.yml).
+#
+# Status options are looked up by name at run time, so renaming a column means
+# updating ISSUE_STATUS / PR_STATUS below. The match is case-insensitive.
+#
+# GITHUB_TOKEN can't write to org projects, so this needs the
+# WEBSITE_BOARD_TOKEN secret: a GitHub App token or PAT with read/write access to
+# organization projects.
+#
+# `pull_request_target` gives fork PRs access to the secret. Safe: no checkout of
+# PR code, and PR-controlled strings (title, author) are only read in workflow
+# expressions, never in the shell.
+# nosemgrep: github-actions-pull-request-target
+on:
+    issues:
+        types: [opened]
+    pull_request_target:
+        types: [opened, ready_for_review]
+
+permissions: {}
+
+jobs:
+    add-to-board:
+        if: >-
+            github.event_name == 'issues' ||
+            (!github.event.pull_request.draft &&
+             github.event.pull_request.user.login != 'inkeep[bot]' &&
+             !startsWith(github.event.pull_request.title, 'docs:') &&
+             !startsWith(github.event.pull_request.title, 'docs('))
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - name: Add item and set status
+              env:
+                  GH_TOKEN: ${{ secrets.WEBSITE_BOARD_TOKEN }}
+                  OWNER: PostHog
+                  PROJECT_NUMBER: 131
+                  ISSUE_STATUS: New
+                  PR_STATUS: Awaiting review
+                  ITEM_URL: ${{ github.event.issue.html_url || github.event.pull_request.html_url }}
+                  IS_ISSUE: ${{ github.event_name == 'issues' }}
+              run: |
+                  set -euo pipefail
+                  if [ "$IS_ISSUE" = "true" ]; then status="$ISSUE_STATUS"; else status="$PR_STATUS"; fi
+
+                  project_id=$(gh project view "$PROJECT_NUMBER" --owner "$OWNER" --format json --jq '.id')
+                  read -r field_id option_id < <(
+                    gh project field-list "$PROJECT_NUMBER" --owner "$OWNER" --format json \
+                      | jq -r --arg s "$status" '.fields[] | select(.name == "Status")
+                          | [.id, (.options[] | select((.name | ascii_downcase) == ($s | ascii_downcase)) | .id)] | @tsv'
+                  ) || true
+                  if [ -z "${option_id:-}" ]; then
+                    echo "::error::No Status option named \"$status\" on project $PROJECT_NUMBER"
+                    exit 1
+                  fi
+
+                  # item-add returns the existing item if it's already on the board
+                  item_id=$(gh project item-add "$PROJECT_NUMBER" --owner "$OWNER" --url "$ITEM_URL" --format json --jq '.id')
+                  gh project item-edit --id "$item_id" --project-id "$project_id" \
+                    --field-id "$field_id" --single-select-option-id "$option_id"
+                  echo "Set $ITEM_URL to \"$status\""
