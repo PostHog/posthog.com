@@ -1,7 +1,5 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { IconCalendar, IconCoffee, IconMicrophone, IconRocket } from '@posthog/icons'
-// Named imports only: a namespace import pulls every hedgehog into the bundle (see Hogpedia/hogs.ts).
-import { HedgehogRemoteWork } from '@posthog/brand/hoggies'
 import { Logo } from '@posthog/brand/logo'
 import OSButton from 'components/OSButton'
 import { Button } from 'components/UI/Button'
@@ -9,24 +7,14 @@ import { FALLBACK_COPY, POSTHOG_DISCORD_INVITE_URL, labelSessionTime, useDiscord
 import type { DiscordSession } from '../../../api/discord-sessions'
 import { useDiscordLive } from './useDiscordLive'
 
-// Counts and the voice headcount come from the Discord bot (`useDiscordLive`). People in voice show as
-// anonymous hogs, never names or avatars.
+// Counts and the voice headcount come from the Discord bot (`useDiscordLive`). People in voice show only
+// as a number, never names or avatars.
 const SERVER = { name: 'PostHog Builders', established: 'Jan 2026' }
 
-// Brand colors for the anonymous hogs, so a full room looks like a crowd and not a list of grey dots.
-const HOG_COLORS = [
-    'bg-brand-blue-lighter',
-    'bg-brand-tangerine-lighter',
-    'bg-brand-purple-lighter',
-    'bg-brand-teal-lighter',
-    'bg-brand-yellow-lighter',
-]
-// The pixel hog from Hedgehog mode. Every seat is the same hog in a different color, so nobody is identifiable.
-const HOG_IMAGE = 'https://res.cloudinary.com/dmukukwp6/image/upload/w_64/hedgehog_mode_eaf3d50472.png'
 // TODO: Move the clip to Cloudinary like the site's other videos. It is 30% faster than the original recording.
 const ACTIVITY_VIDEO = '/videos/learn-discord-activity'
 const CALENDAR_PATH = '/api/discord-sessions?format=ics'
-const MAX_HOGS_SHOWN = 5
+const BLINK_MS = 700
 
 function LiveDot({ className = 'bg-brand-green' }: { className?: string }): JSX.Element {
     return (
@@ -45,10 +33,30 @@ function OnAirSign({ isLive }: { isLive: boolean }): JSX.Element {
             </span>
         )
     }
+    return <BlinkingOnAir />
+}
+
+/**
+ * "On air" with a blinking coral light, like a studio sign. The text is coral only in dark mode: brand coral is
+ * 3.3:1 on the light card, under the 4.5:1 small text needs, so light mode uses the primary text color.
+ * With a slow grow and shrink, a live room is obvious at a glance. Only the light blinks. A timer, not a CSS
+ * animation, so no new Tailwind keyframes are needed. Stays still when the visitor asks for reduced motion.
+ */
+function BlinkingOnAir(): JSX.Element {
+    const [isLit, setIsLit] = useState(true)
+    useEffect(() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        const id = window.setInterval(() => setIsLit((lit) => !lit), BLINK_MS)
+        return () => window.clearInterval(id)
+    }, [])
     return (
-        // A slow grow and shrink, so "on air" reads as live at a glance. Still for reduced motion.
-        <span className="inline-flex animate-grow-sm items-center gap-1.5 rounded-sm bg-brand-coral px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-widest text-white motion-reduce:animate-none">
-            <span className="size-1.5 animate-pulse rounded-full bg-white" aria-hidden="true" />
+        <span className="inline-flex animate-grow-sm items-center gap-1.5 rounded-sm border border-primary px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-widest text-primary motion-reduce:animate-none dark:text-brand-coral">
+            <span
+                className={`size-2 rounded-full bg-brand-coral transition-opacity ${
+                    isLit ? 'opacity-100' : 'opacity-0'
+                }`}
+                aria-hidden="true"
+            />
             On air
         </span>
     )
@@ -98,29 +106,6 @@ function SevenSegment({ value }: { value: number }): JSX.Element {
 // Brand lemon and dark stripes, the "live, step in" tape across the top of the room card.
 const HAZARD_TAPE =
     'h-2.5 [background-image:repeating-linear-gradient(135deg,theme(colors.brand.lemon.DEFAULT)_0_10px,theme(colors.dark)_10px_20px)]'
-
-function HogSeats({ hogs }: { hogs: number }): JSX.Element {
-    const shown = Math.min(hogs, MAX_HOGS_SHOWN)
-    return (
-        <ul className="m-0 flex list-none items-center p-0 pl-1.5" aria-label={`${hogs} people in this channel`}>
-            {Array.from({ length: shown }, (_, i) => (
-                <li
-                    key={i}
-                    className={`-ml-1.5 flex size-9 items-end justify-center overflow-hidden rounded-full border-2 border-white dark:border-dark ${
-                        HOG_COLORS[i % HOG_COLORS.length]
-                    }`}
-                >
-                    <img src={HOG_IMAGE} alt="" className="size-7 object-contain" />
-                </li>
-            ))}
-            {hogs > MAX_HOGS_SHOWN && (
-                <li className="-ml-1.5 flex size-9 items-center justify-center rounded-full border-2 border-white bg-accent text-xs font-bold dark:border-dark">
-                    +{hogs - MAX_HOGS_SHOWN}
-                </li>
-            )}
-        </ul>
-    )
-}
 
 /** How many upcoming dates to list when nobody is in voice. */
 const UP_NEXT_COUNT = 3
@@ -194,71 +179,71 @@ function subscribeToCalendar(): void {
     window.location.href = `webcal://${window.location.host}${CALENDAR_PATH}`
 }
 
+/**
+ * The voice room and the schedule in one card. When someone is in voice, a live banner sits on top (the count,
+ * the channel, and a join button) and the schedule stays below it. Otherwise the card is just the schedule.
+ */
 function Room({ hogs, channelName }: { hogs: number; channelName: string | null }): JSX.Element {
     const isLive = hogs > 0
-    if (isLive) {
-        return (
-            <div className="flex flex-col overflow-hidden rounded-md border border-primary bg-primary">
-                <div className={HAZARD_TAPE} aria-hidden="true" />
-                <div className="flex items-center gap-3 border-b border-primary p-4">
-                    <SevenSegment value={hogs} />
-                    <div className="min-w-0 flex-1">
-                        <p className="m-0 text-lg font-bold leading-tight">{hogs === 1 ? 'hog' : 'hogs'} coworking</p>
-                        <p className="m-0 inline-flex items-center gap-1.5 text-sm text-secondary">
-                            <IconCoffee className="size-4" />#{channelName ?? 'virtual-office'}
-                        </p>
-                    </div>
-                    <OnAirSign isLive />
-                </div>
-                {/* Seats sit under the header and the hedgehog in the bottom corner, so extra height opens up between them. */}
-                <div className="flex flex-1 items-start justify-between gap-3 px-4 pt-4 pb-3">
-                    <div>
-                        <p className="m-0 mb-2 text-xs font-semibold uppercase tracking-wide text-secondary">
-                            In the room
-                        </p>
-                        <HogSeats hogs={hogs} />
-                    </div>
-                    <HedgehogRemoteWork size={72} className="shrink-0 self-end" />
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-primary px-4 py-2.5">
-                    <span className="text-sm font-bold">Come hang with other builders</span>
-                    <OSButton
-                        asLink
-                        external
-                        to={POSTHOG_DISCORD_INVITE_URL}
-                        variant="primary"
-                        size="sm"
-                        icon={<IconMicrophone />}
-                    >
-                        Pull up a chair
-                    </OSButton>
-                </div>
-            </div>
-        )
-    }
     return (
-        <div className="flex flex-col gap-3 rounded-md border border-primary bg-primary p-4">
-            <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex min-w-0 items-center gap-2 font-bold">
-                    <IconCalendar className="size-5" />
-                    Up next
-                </span>
-                <OnAirSign isLive={false} />
-            </div>
-            <p className="m-0 text-sm text-secondary">Nobody is in voice right now. Here's what's on the schedule.</p>
-            <UpNext />
-            <div className="mt-auto flex flex-wrap items-center justify-end gap-3 pt-1">
-                <a href={CALENDAR_PATH} className="text-sm font-semibold text-primary hover:underline">
-                    .ics file
-                </a>
-                <Button
-                    size="sm"
-                    appearance="outline"
-                    icon={<IconCalendar className="size-4" />}
-                    onClick={subscribeToCalendar}
-                >
-                    Subscribe
-                </Button>
+        <div className="flex flex-col overflow-hidden rounded-md border border-primary bg-primary">
+            {isLive && (
+                <div className="border-b border-primary">
+                    <div className={HAZARD_TAPE} aria-hidden="true" />
+                    <div className="flex items-center gap-3 p-4">
+                        <SevenSegment value={hogs} />
+                        <div className="min-w-0 flex-1">
+                            <p className="m-0 text-lg font-bold leading-tight">
+                                {hogs === 1 ? 'hog' : 'hogs'} coworking
+                            </p>
+                            <p className="m-0 inline-flex items-center gap-1.5 text-sm text-secondary">
+                                <IconCoffee className="size-4" />#{channelName ?? 'virtual-office'}
+                            </p>
+                        </div>
+                        <OnAirSign isLive />
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-4">
+                        <span className="text-sm font-bold">Come hang with other builders</span>
+                        <OSButton
+                            asLink
+                            external
+                            to={POSTHOG_DISCORD_INVITE_URL}
+                            variant="primary"
+                            size="sm"
+                            icon={<IconMicrophone />}
+                        >
+                            Pull up a chair
+                        </OSButton>
+                    </div>
+                </div>
+            )}
+            <div className="flex flex-1 flex-col gap-3 p-4">
+                <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex min-w-0 items-center gap-2 font-bold">
+                        <IconCalendar className="size-5" />
+                        Up next
+                    </span>
+                    {!isLive && <OnAirSign isLive={false} />}
+                </div>
+                {!isLive && (
+                    <p className="m-0 text-sm text-secondary">
+                        Nobody is in voice right now. Here's what's on the schedule.
+                    </p>
+                )}
+                <UpNext />
+                <div className="mt-auto flex flex-wrap items-center justify-end gap-3 pt-1">
+                    <a href={CALENDAR_PATH} className="text-sm font-semibold text-primary hover:underline">
+                        .ics file
+                    </a>
+                    <Button
+                        size="sm"
+                        appearance="outline"
+                        icon={<IconCalendar className="size-4" />}
+                        onClick={subscribeToCalendar}
+                    >
+                        Subscribe
+                    </Button>
+                </div>
             </div>
         </div>
     )
