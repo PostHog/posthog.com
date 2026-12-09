@@ -3,32 +3,37 @@ import { Logo } from '@posthog/brand/logo'
 import { Badge } from 'components/UI/Badge'
 import { POSTHOG_DISCORD_INVITE_URL } from './useDiscordSessions'
 
-// TODO: Concept only. Before Karlo shows up on posthog.com, get his OK (spotlights are opt in), his avatar
-// from him rather than a Discord screenshot, and his own words for the project. Move the image to Cloudinary.
-// Copy in [brackets] is a placeholder.
-const SPOTLIGHT = {
-    displayName: 'Karlo',
-    username: 'karloaldrete',
-    avatar: '/images/learn/spotlight-karlo.png',
-    // Server roles, shown as Discord shows them: a colored dot and the role name. Brand palette colors only.
-    roles: [
-        { name: 'Arakun', dot: 'bg-brand-teal' },
-        { name: 'Champion', dot: 'bg-brand-tangerine' },
-        { name: 'Booster', dot: 'bg-brand-violet' },
-    ],
-    project: {
-        name: 'Arakun',
-        // TODO: Arakun's real URL from Karlo. Until then the link goes to the Discord, where you can ask him about it.
-        url: null as string | null,
-    },
-    why: '[Why we picked Karlo this week, in one or two lines from the team]',
-    // TODO: Real reactions from the announcement post in Discord, if we post one.
-    reactions: [
-        { emoji: '🦔', count: 24 },
-        { emoji: '🔥', count: 12 },
-        { emoji: '🎉', count: 9 },
-    ],
+// The member and the copy live in contents/learn/discorder-of-the-week.json, so a weekly swap is a content
+// change. Only publish a member after they say yes, and use their own avatar and words.
+import spotlight from '../../../../contents/learn/discorder-of-the-week.json'
+
+// Role dot colors. The content file names a key, because Tailwind does not scan JSON for class names.
+// Brand palette colors only.
+const ROLE_DOT: Record<string, string> = {
+    teal: 'bg-brand-teal',
+    tangerine: 'bg-brand-tangerine',
+    violet: 'bg-brand-violet',
+    blue: 'bg-brand-blue',
+    yellow: 'bg-brand-yellow',
+    green: 'bg-brand-green',
+    coral: 'bg-brand-coral',
 }
+
+interface Spotlight {
+    /** True while the file holds placeholder copy. Shows the "Sample data" badge. */
+    sample: boolean
+    /** The Monday of the spotlight week (YYYY-MM-DD). Not shown; it tells editors which week the file is for. */
+    week: string
+    displayName: string
+    username: string
+    avatar: string
+    roles: { name: string; color: string }[]
+    project: { name: string; url: string | null }
+    why: string
+    reactions: { emoji: string; count: number }[]
+}
+
+const SPOTLIGHT: Spotlight = spotlight
 
 /** A small uppercase label, like the section labels in a Discord profile. */
 function SectionLabel({ children }: { children: React.ReactNode }): JSX.Element {
@@ -70,7 +75,7 @@ function TeamMessage(): JSX.Element {
 }
 
 /**
- * Concept, on sample data: one Discord member each week, shaped like a Discord full profile.
+ * One Discord member each week, shaped like a Discord full profile.
  * Who they are and what they are building on the left; why we picked them on the right.
  */
 export default function MemberSpotlight(): JSX.Element {
@@ -78,10 +83,11 @@ export default function MemberSpotlight(): JSX.Element {
         <section className="@container mb-12">
             <div className="flex flex-wrap items-center gap-2">
                 <h2 className="m-0 text-xl font-bold">Discorder of the week</h2>
-                {/* TODO: Remove this badge when real data replaces the sample (see README, "Discord page: before launch"). */}
-                <Badge color="lemon" appearance="soft">
-                    Sample data
-                </Badge>
+                {SPOTLIGHT.sample && (
+                    <Badge color="lemon" appearance="soft">
+                        Sample data
+                    </Badge>
+                )}
             </div>
 
             {/* No banner: the avatar sits half over the card's top edge, so the card starts lower to make room. */}
@@ -107,7 +113,10 @@ export default function MemberSpotlight(): JSX.Element {
                                     key={role.name}
                                     className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-2 py-0.5 text-sm"
                                 >
-                                    <span className={`size-3 rounded-full ${role.dot}`} aria-hidden="true" />
+                                    <span
+                                        className={`size-3 rounded-full ${ROLE_DOT[role.color] ?? 'bg-brand-teal'}`}
+                                        aria-hidden="true"
+                                    />
                                     {role.name}
                                 </li>
                             ))}

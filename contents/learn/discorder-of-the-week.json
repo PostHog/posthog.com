@@ -1,0 +1,19 @@
+{
+    "sample": true,
+    "week": "2026-12-07",
+    "displayName": "Karlo",
+    "username": "karloaldrete",
+    "avatar": "/images/learn/spotlight-karlo.png",
+    "roles": [
+        { "name": "Arakun", "color": "teal" },
+        { "name": "Champion", "color": "tangerine" },
+        { "name": "Booster", "color": "violet" }
+    ],
+    "project": { "name": "Arakun", "url": null },
+    "why": "[Why we picked Karlo this week, in one or two lines from the team]",
+    "reactions": [
+        { "emoji": "🦔", "count": 24 },
+        { "emoji": "🔥", "count": 12 },
+        { "emoji": "🎉", "count": 9 }
+    ]
+}
