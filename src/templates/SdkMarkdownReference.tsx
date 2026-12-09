@@ -14,7 +14,7 @@ import { SingleCodeBlock } from 'components/CodeBlock'
 import { Heading } from 'components/Heading'
 import { InlineCode } from 'components/InlineCode'
 import { OverflowXSection } from 'components/OverflowXSection'
-import { safeReferenceAnchorId, unwrapSanitizedAnchorId } from 'components/SdkReferences/utils'
+import { safeReferenceAnchorId, unwrapSanitizedAnchorId } from 'lib/sdkReferences'
 
 // An SDK reference that the SDK repo generates and Strapi stores as Markdown. It renders as plain
 // Markdown, never as MDX, so a page can't run code. Its raw HTML, such as <details>, is sanitized.

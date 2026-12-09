@@ -2,7 +2,7 @@ import React from 'react'
 import { graphql, useStaticQuery } from 'gatsby'
 import List from 'components/List'
 import { getLogo } from '../../constants/logos'
-import { PUBLISHED_SDK_LIST } from '../SdkReferences/utils'
+import { PUBLISHED_SDK_LIST } from 'lib/sdkReferences'
 
 type LibraryNode = {
     fields: {
