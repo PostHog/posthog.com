@@ -4,12 +4,21 @@ import removeMarkdown from 'remove-markdown'
 import { IconPlus } from '@posthog/icons'
 import { AI_PROFILE_ID, feedFields, feedPopulate } from 'components/Forum/hooks'
 import { ProfileAvatar } from 'components/Forum/PostRow'
+import { hasQuestionsTag, questionsTagPopulate } from 'components/Forum/questionTags'
 import Link from 'components/Link'
 import OSButton from 'components/OSButton'
 import { useQuestions } from 'hooks/useQuestions'
 import { QuestionData, StrapiRecord } from 'lib/strapi'
 import { isStaff, StaffMarkers, staffMarkerPopulate } from './OpenConversations'
 import { timeAgo } from './RecentDiscordConvos'
+import { PUBLISHED_POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
+import {
+    GuideProgress,
+    useIsHydrated,
+    VolumeWithForumTag,
+    volumesWithForumTags,
+    WithGuideProgress,
+} from './YourLearning'
 
 type ForumPost = StrapiRecord<QuestionData>
 type Replier = StrapiRecord<
@@ -31,6 +40,15 @@ const TICKER_REPLY_LIMIT = 12
 const FACE_LIMIT = 8
 const QUOTE_LENGTH = 220
 const QUOTE_SOURCE_LENGTH = 2000
+const TRENDING_LIMIT = 4
+const TRENDING_GUIDE_DAYS = 14
+const TRENDING_VOICE_LIMIT = 3
+const TAPES = [
+    'bg-brand-lemon -rotate-2',
+    'bg-brand-teal rotate-1',
+    'bg-brand-coral -rotate-1',
+    'bg-brand-purple rotate-2',
+]
 
 const MENTION_ID = /@([\w-]+)\/\d+/g
 
@@ -99,17 +117,66 @@ function uniqueRepliers(replies: ReplyOnThread[]): Replier[] {
 type HotThread = { post: ForumPost; replyCount: number; latestReplies: ReplyOnThread[] }
 
 function busiestThread(recentReplies: ReplyOnThread[]): HotThread | undefined {
-    const repliesByPostId = new Map<number, ReplyOnThread[]>()
-    recentReplies.forEach((reply) =>
-        repliesByPostId.set(reply.post.id, [...(repliesByPostId.get(reply.post.id) ?? []), reply])
+    const [busiestReplies] = Array.from(repliesByPostId(recentReplies).values()).sort(
+        (first, second) => second.length - first.length
     )
-    const [busiestReplies] = Array.from(repliesByPostId.values()).sort((first, second) => second.length - first.length)
     if (!busiestReplies) return undefined
     return {
         post: busiestReplies[0].post,
         replyCount: busiestReplies.length,
         latestReplies: busiestReplies.slice(0, HOT_REPLY_LIMIT),
     }
+}
+
+type TrendingThread = { post: ForumPost; reason: string; replies: ReplyOnThread[] }
+
+function repliesByPostId(replies: ReplyOnThread[]): Map<number, ReplyOnThread[]> {
+    const groupedReplies = new Map<number, ReplyOnThread[]>()
+    replies.forEach((reply) => groupedReplies.set(reply.post.id, [...(groupedReplies.get(reply.post.id) ?? []), reply]))
+    return groupedReplies
+}
+
+function startedGuideTags(guides: GuideProgress[]): VolumeWithForumTag[] {
+    return volumesWithForumTags(
+        guides.filter(({ readChapterCount }) => readChapterCount > 0).map(({ volume }) => volume)
+    )
+}
+
+function trendingForYou(
+    posts: ForumPost[],
+    replies: ReplyOnThread[],
+    guideTags: VolumeWithForumTag[],
+    hiddenPostId?: number
+): TrendingThread[] {
+    const allRepliesByPostId = repliesByPostId(replies)
+    const weekCommunityRepliesByPostId = repliesByPostId(
+        repliesSince(replies, dayjs().subtract(WEEK_DAYS, 'day').toISOString()).filter(isCommunityReply)
+    )
+    const guideSince = dayjs().subtract(TRENDING_GUIDE_DAYS, 'day').toISOString()
+    const shownPosts = posts.filter(
+        (post) => post.id !== hiddenPostId && !!post.attributes.subject?.trim() && allRepliesByPostId.has(post.id)
+    )
+    const byReplyCount = (countByPost: Map<number, ReplyOnThread[]>) => (first: ForumPost, second: ForumPost) =>
+        (countByPost.get(second.id)?.length ?? 0) - (countByPost.get(first.id)?.length ?? 0)
+
+    const guidePicks = shownPosts
+        .filter((post) => post.attributes.activeAt >= guideSince)
+        .flatMap((post) => {
+            const guideTag = guideTags.find(({ forumTag }) =>
+                hasQuestionsTag(post.attributes.forumTags?.data as Parameters<typeof hasQuestionsTag>[0], forumTag)
+            )
+            return guideTag ? [{ post, reason: guideTag.volume.title }] : []
+        })
+        .sort((first, second) => byReplyCount(allRepliesByPostId)(first.post, second.post))
+    const pickedPostIds = new Set(guidePicks.map(({ post }) => post.id))
+    const busyPicks = shownPosts
+        .filter((post) => !pickedPostIds.has(post.id) && weekCommunityRepliesByPostId.has(post.id))
+        .sort(byReplyCount(weekCommunityRepliesByPostId))
+        .map((post) => ({ post, reason: 'Builders are talking' }))
+
+    return [...guidePicks, ...busyPicks]
+        .slice(0, TRENDING_LIMIT)
+        .map((pick) => ({ ...pick, replies: allRepliesByPostId.get(pick.post.id) ?? [] }))
 }
 
 function Avatar({ replier, size = 'size-6' }: { replier: Replier; size?: string }): JSX.Element {
@@ -210,7 +277,10 @@ function HotThreadPlaceholder(): JSX.Element {
             <div className="mx-auto mt-1 h-8 w-2/3 rounded-sm bg-accent @3xl:h-10" />
             <div className="mt-6 grid gap-3 @3xl:grid-cols-3">
                 {Array.from({ length: HOT_REPLY_LIMIT }, (_, position) => (
-                    <div key={position} className="flex flex-col gap-3 rounded-md border border-transparent bg-accent p-4">
+                    <div
+                        key={position}
+                        className="flex flex-col gap-3 rounded-md border border-transparent bg-accent p-4"
+                    >
                         <span className="block min-h-[3lh] text-[15px] leading-snug" />
                         <span className="block h-7" />
                     </div>
@@ -258,12 +328,94 @@ function Ticker({ replies }: { replies: ReplyOnThread[] }): JSX.Element {
     )
 }
 
+function TrendingCard({ thread, tape }: { thread: TrendingThread; tape: string }): JSX.Element {
+    const voices = uniqueRepliers(thread.replies).slice(0, TRENDING_VOICE_LIMIT)
+    return (
+        <li className="flex">
+            <Link
+                to={threadUrl(thread.post)}
+                className="relative flex w-full flex-col rounded-md border border-primary bg-primary p-4 pt-5 !text-primary !no-underline hover:border-secondary"
+            >
+                <span
+                    className={`absolute -top-3 left-3 max-w-[calc(100%-1.5rem)] truncate px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-black shadow-sm ${tape}`}
+                >
+                    {thread.reason}
+                </span>
+                <span className="line-clamp-2 min-h-[2lh] text-[15px] font-bold leading-snug">
+                    {thread.post.attributes.subject}
+                </span>
+                <span className="mt-auto flex h-10 items-end justify-between gap-2">
+                    <span className="flex -space-x-1.5">
+                        {voices.map((voice) => (
+                            <Avatar key={voice.id} replier={voice} />
+                        ))}
+                    </span>
+                    <span className="text-xs tabular-nums text-secondary">
+                        {thread.replies.length} {thread.replies.length === 1 ? 'reply' : 'replies'}
+                    </span>
+                </span>
+            </Link>
+        </li>
+    )
+}
+
+const trendingGridClassName =
+    'm-0 mt-6 grid list-none grid-cols-1 gap-x-4 gap-y-7 p-0 @2xl:grid-cols-2 @4xl:grid-cols-4'
+
+function TrendingForYou({
+    posts,
+    replies,
+    guides,
+    hiddenPostId,
+    isLoaded,
+}: {
+    posts: ForumPost[]
+    replies: ReplyOnThread[]
+    guides: GuideProgress[]
+    hiddenPostId?: number
+    isLoaded: boolean
+}): JSX.Element | null {
+    const threads = trendingForYou(posts, replies, startedGuideTags(guides), hiddenPostId)
+    if (isLoaded && threads.length === 0) return null
+    return (
+        <section className="mt-12">
+            <h2 className="m-0 text-xl font-bold">Trending for you</h2>
+            <ul className={trendingGridClassName}>
+                {!isLoaded &&
+                    TAPES.map((tape) => (
+                        <li key={tape} aria-hidden className="flex flex-col rounded-md border border-primary p-4 pt-5">
+                            <span className="block min-h-[2lh] text-[15px] leading-snug" />
+                            <span className="block h-10" />
+                        </li>
+                    ))}
+                {isLoaded &&
+                    threads.map((thread, position) => (
+                        <TrendingCard key={thread.post.id} thread={thread} tape={TAPES[position]} />
+                    ))}
+            </ul>
+        </section>
+    )
+}
+
+function hotThreadOf(replies: ReplyOnThread[]): { hotThread?: HotThread; windowLabel: string } {
+    const lastDayThread = busiestThread(repliesSince(replies, dayjs().subtract(HOT_THREAD_HOURS, 'hour').toISOString()))
+    if (lastDayThread) return { hotThread: lastDayThread, windowLabel: 'in the last day' }
+    return {
+        hotThread: busiestThread(repliesSince(replies, dayjs().subtract(WEEK_DAYS, 'day').toISOString())),
+        windowLabel: 'this week',
+    }
+}
+
 function Briefing({
     replies,
+    hotThread,
+    windowLabel,
     isLoaded,
     hasFailed,
 }: {
     replies: ReplyOnThread[]
+    hotThread?: HotThread
+    windowLabel: string
     isLoaded: boolean
     hasFailed: boolean
 }): JSX.Element {
@@ -279,16 +431,11 @@ function Briefing({
         )
     }
     const weekReplies = repliesSince(replies, dayjs().subtract(WEEK_DAYS, 'day').toISOString())
-    const lastDayThread = busiestThread(repliesSince(replies, dayjs().subtract(HOT_THREAD_HOURS, 'hour').toISOString()))
-    const weekThread = busiestThread(weekReplies)
-    const hotThread = lastDayThread ?? weekThread
     return (
         <div className="overflow-hidden rounded-md border border-primary bg-primary">
             <WeekStrip weekReplies={weekReplies} isLoaded={isLoaded} />
             {!isLoaded && <HotThreadPlaceholder />}
-            {isLoaded && hotThread && (
-                <HotThreadBlock hotThread={hotThread} windowLabel={lastDayThread ? 'in the last day' : 'this week'} />
-            )}
+            {isLoaded && hotThread && <HotThreadBlock hotThread={hotThread} windowLabel={windowLabel} />}
             {isLoaded && !hotThread && (
                 <p className="m-0 px-6 py-8 text-center text-secondary">No replies this week yet.</p>
             )}
@@ -303,14 +450,17 @@ export default function LearnForum(): JSX.Element {
         limit: THREAD_LIMIT,
         sort: ['activeAt:desc', 'id:desc'],
         fields: feedFields,
-        populate: { ...feedPopulate, replies: replyPopulate },
+        populate: { ...feedPopulate, forumTags: questionsTagPopulate, replies: replyPopulate },
         filters: { activeAt: { $gte: activeSince } },
     })
     // SWR retries a failed request with isLoading true again, so the first settle decides the state.
     const [hasSettled, setHasSettled] = useState(false)
     if (!isFirstLoad && !hasFailed && !hasSettled) setHasSettled(true)
 
+    const isHydrated = useIsHydrated()
     const replies = humanReplies(questions.data)
+    const { hotThread, windowLabel } = hotThreadOf(replies)
+    const hasLoadFailed = hasFailed && !hasSettled
 
     return (
         <section className="leading-normal">
@@ -326,8 +476,27 @@ export default function LearnForum(): JSX.Element {
                 </div>
             </div>
             <div className="mt-4">
-                <Briefing replies={replies} isLoaded={hasSettled} hasFailed={hasFailed && !hasSettled} />
+                <Briefing
+                    replies={replies}
+                    hotThread={hotThread}
+                    windowLabel={windowLabel}
+                    isLoaded={hasSettled}
+                    hasFailed={hasLoadFailed}
+                />
             </div>
+            {isHydrated && !hasLoadFailed && (
+                <WithGuideProgress volumes={PUBLISHED_POCKET_GUIDE_VOLUMES}>
+                    {(guides) => (
+                        <TrendingForYou
+                            posts={questions.data}
+                            replies={replies}
+                            guides={guides}
+                            hiddenPostId={hotThread?.post.id}
+                            isLoaded={hasSettled}
+                        />
+                    )}
+                </WithGuideProgress>
+            )}
         </section>
     )
 }

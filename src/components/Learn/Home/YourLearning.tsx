@@ -24,7 +24,7 @@ import {
 
 const HELP_QUESTION_LIMIT = 3
 
-type GuideProgress = {
+export type GuideProgress = {
     volume: PocketGuideVolume
     chapterCount: number
     readChapterCount: number
@@ -45,7 +45,7 @@ function nextChapterPath({ volume, nextChapter }: GuideProgress): string {
 }
 
 // useBookPages reads one volume per call, so each volume gets its own component instead of a hook in a loop.
-function WithGuideProgress({
+export function WithGuideProgress({
     volumes,
     guidesSoFar = [],
     children,
@@ -342,7 +342,7 @@ function subscribeToNothing(): () => void {
 }
 
 // The server snapshot is false, so a hydrating render cannot read this browser's stored progress yet.
-function useIsHydrated(): boolean {
+export function useIsHydrated(): boolean {
     return useSyncExternalStore(
         subscribeToNothing,
         () => true,
