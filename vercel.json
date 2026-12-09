@@ -1470,6 +1470,11 @@
             "statusCode": 301
         },
         {
+            "source": "/docs/error-tracking/installation/rails:ext(\\.md)?",
+            "destination": "/docs/error-tracking/installation/ruby-on-rails:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/docs/workflows/installation:ext(\\.md)?",
             "destination": "/docs/workflows/installation/quick-start:ext?",
             "statusCode": 301
