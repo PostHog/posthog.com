@@ -34,7 +34,7 @@ PostHog then works through these steps, and shows each one as it goes:
 1. **Saving your site as your brand** – Answers that name or link to this site count as yours.
 2. **Reading your site to find your category and competitors** – The competitors it finds are saved as suggestions for you to confirm.
 3. **Writing prompts** – PostHog writes 20 questions your buyers might ask an AI assistant, each with a topic.
-4. **Queuing the first checks** – Claude and ChatGPT answer every prompt once.
+4. **Queuing the first checks** – The Anthropic API and OpenAI API engines answer every prompt once.
 5. **Picking keywords** – PostHog picks 20 keywords to count in prompts, searches, and answers.
 
 You can leave the page while it runs. What PostHog saves stays saved, even if you cancel.
@@ -47,7 +47,7 @@ If the project already has an own brand, 10 or more prompts, 10 or more keywords
 
 While the first check runs, review what PostHog set up:
 
-- **Engines** – Setup turns on Claude and ChatGPT. Choose how often each one checks your prompts: daily, every 72 hours, or weekly. You can change this later in [Settings](#change-engines-later).
+- **Engines** – Setup turns on the Anthropic API and OpenAI API engines. Choose how often each one checks your prompts: daily, every 72 hours, or weekly. You can change this later in [Settings](#change-engines-later).
 - **Prompts** – Turn off any prompt you don't want to track. A prompt that's off isn't checked. You can add your own prompts once setup and its first check finish.
 - **Keywords** – Turn off any keyword you don't want, or type one in **Add a keyword** to add it. A keyword can be up to 100 characters. Keywords don't add checks, they only change what the Keywords tab counts.
 

@@ -4,7 +4,7 @@ sidebar: Docs
 showTitle: true
 ---
 
-<!-- DRAFT for launch. Written against PostHog/posthog master. Engine list: the four engines on master since PostHog/posthog#147648. -->
+<!-- DRAFT for launch. Written against PostHog/posthog master. Engine list: the two direct engines on master since PostHog/posthog#145055, with their labels from #148701. Closed-alpha engines behind a feature flag (ChatGPT App, Gemini App, Google AI Mode, Google AI Overview, Perplexity API, Gemini API (No Search)) are left out until they launch; #148701 shows them as Proxy engines answered by a third-party data provider. -->
 
 A **check** is one prompt answered by one engine in one run.
 Every number in AI visibility is counted from checks, so it helps to know how they're collected.
@@ -28,18 +28,21 @@ Each project chooses its engines in **Settings**, under **Engines**.
 
 | Engine | What answers |
 | --- | --- |
-| **Claude** | Anthropic's API with its web search tool, up to 3 searches per answer |
-| **ChatGPT** | OpenAI's Responses API with its web search tool, asked to stop at 3 searches per answer |
+| **Anthropic API** | Claude through Anthropic's API, with its web search tool, up to 3 searches per answer |
+| **OpenAI API** | OpenAI's model through its Responses API, with its web search tool, asked to stop at 3 searches per answer |
 
 <!-- Models today: claude-sonnet-5 (AEO_ANTHROPIC_MODEL) and gpt-6-luna (AEO_OPENAI_MODEL). Decide whether the docs name models. -->
 
+The **Access** column shows **Direct** for both: PostHog calls the provider's API itself.
+Each engine that's on gets the full text of your prompts, so don't put personal data in them. AI data processing must be approved for your organization to use any engine.
+
 An engine that isn't available on your PostHog instance shows "This engine isn't set up for this project yet" and doesn't run, whatever its setting says.
 
-Setup turns on both engines. A project that ran ChatGPT (no search) before keeps it in Settings until it's turned off. See [Checks from older engines](#checks-from-older-engines).
+Setup turns on both engines. A project that ran OpenAI's model without search before keeps that engine in Settings, as **OpenAI API (No Search)**, until it's turned off. See [Checks from older engines](#checks-from-older-engines).
 
 ### Checks from older engines
 
-Projects that tried AI visibility early could also run Claude (no search), ChatGPT (no search), Perplexity, and Exa. Their past checks stay in your history with their engine labels.
+Projects that tried AI visibility early could also run Claude and OpenAI models without search, Perplexity, and Exa. Their past checks stay in your history with their engine labels.
 The no-search engines answered from the model's training data alone and never cited a page. Their checks are left out of the Overview, Rankings, and the prompt page totals, so they never lower your citation rate.
 
 ### How each engine is collected
@@ -51,7 +54,7 @@ This is a different thing from a person typing into the ChatGPT or Claude app:
 - The apps personalize answers with memory, history, and location. The API calls have none of these.
 - The apps decide for themselves whether to search the web. Both engines here always have search available.
 
-So treat **ChatGPT** in AI visibility as "OpenAI's model with web search, asked through the API", and compare trends rather than single answers with what you see in the app.
+So **OpenAI API** in AI visibility measures OpenAI's model with web search, asked through the API, not the ChatGPT app. Compare trends rather than single answers with what you see in the app.
 
 ## What models know vs what they search
 
