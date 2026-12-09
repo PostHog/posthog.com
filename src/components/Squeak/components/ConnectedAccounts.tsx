@@ -51,12 +51,13 @@ const ConnectedAccounts: React.FC<{ hideHeading?: boolean; stacked?: boolean; on
     }
 
     return (
-        <div data-scheme="primary" className="space-y-2">
+        <div data-scheme="primary" className="space-y-2 text-primary">
             {!hideHeading && <h2>Connected accounts</h2>}
             <div className={`flex gap-3 @container ${stacked ? 'flex-col' : 'items-center justify-between'}`}>
                 <div className="flex items-center gap-3 min-w-0">
                     <div className="flex items-center justify-center size-10 shrink-0 rounded border border-primary bg-primary">
-                        <Logo layout="logomark" className="h-5 w-auto" />
+                        <Logo layout="logomark" className="w-6 h-auto dark:hidden" />
+                        <Logo layout="logomark" variant="mono" className="hidden w-6 h-auto dark:block" />
                     </div>
                     <div className="min-w-0">
                         <p className="m-0 font-semibold leading-tight">PostHog</p>
