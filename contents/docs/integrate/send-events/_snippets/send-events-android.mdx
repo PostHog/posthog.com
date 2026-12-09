@@ -49,7 +49,7 @@ Rage and dead tap detection is disabled by default. Set the options before you c
 
 ```kotlin
 val config = PostHogAndroidConfig(
-    projectToken = POSTHOG_PROJECT_TOKEN,
+    POSTHOG_PROJECT_TOKEN,
     host = POSTHOG_HOST
 ).apply {
     captureRageClicks = true
