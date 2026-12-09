@@ -22,13 +22,13 @@ seo:
 
 When I joined PostHog's [Forward Deployed Engineering](/blog/forward-deployed-engineer) team four months ago, a well-meaning friend told me: "Are you sure? The FDE model doesn't scale."
 
-I could see where he was coming from. The traditional FDE model delivers value through completed projects, and to complete more projects, people assume you need more FDEs.
+I could see where he was coming from. The traditional FDE model delivers value through completed projects, so people assume more projects need more FDEs.
 
 He's partly right. If you had 10x more projects, you'd still need more FDEs. But with AI, each FDE can take on far more than before, so headcount is a much smaller bottleneck than it used to be. FDE teams that still treat it as the main bottleneck are making at least one of these mistakes:
 
 - **Mistake #1: Starting every FDE engagement from scratch.** When a new project comes in, most FDE teams scope it from zero, so lessons from previous ones never build on each other.
 
-- **Mistake #2: Tribal knowledge and scattered context.** People don't record the details of what actually happened. All of the questions, answers, lessons, and decisions get lost across Google Drive, Notion, Slack, and email. Or worse, it all sits on someone's local machine (or in their head).
+- **Mistake #2: Tribal knowledge and scattered context.** Nobody records what actually happened. The questions, answers, lessons, and decisions get lost across Google Drive, Notion, Slack, and email. Or worse, it all sits on someone's local machine (or in their head).
 
 Both are solvable when you work at an AI-native company. Our fix is the FDE brain: a shared knowledge base that both people and agents can read and write. It turns every engagement into references, playbooks, and agent skills that the next engagement starts from. Here's how.
 
@@ -46,7 +46,7 @@ The keyword here is "compounding." Each piece of information climbs a five-step 
 
 ![The compounding ladder](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/compounding_ladder_42349d4523.png)
 
-1. Knowledge starts as a customer **question**, such as "Why does a logged-in user on our iOS app see the wrong [feature flag](/feature-flags) until they restart?" The first FDE who encounters that question has to dig through the customer's app code, the SDK's flag loading, and the [identify flow](/docs/product-analytics/identify).
+1. Knowledge starts as a customer **question**, such as "Why does a logged-in user on our iOS app see the wrong [feature flag](/feature-flags) until they restart?" The first FDE to hit it has to dig through the customer's app code, the SDK's flag loading, and the [identify flow](/docs/product-analytics/identify).
 
 2. Once we find the answer, we generalize it into a **reference** for similar questions. Here, the customer's app read the flag once at startup before the SDK had loaded flags for the logged-in user, and kept the stale value.
 
@@ -196,7 +196,7 @@ We make the brain get better every time we use it, without relying on someone to
 
 Every deliverable now has a required `improvements` field that lists any gaps found in the deliverable itself, a skill, a standard, or the product (or stays empty if there were none). Each gap becomes a fix to the brain, the docs, or the product.
 
-For example, one engagement found that our [semantic layer](/docs/semantic-layer) docs didn't match how the product behaved, which led to a [docs fix PR](https://github.com/PostHog/posthog.com/pull/21639), which was merged soon after.
+For example, one engagement found that our [semantic layer](/docs/semantic-layer) docs didn't match how the product behaved. This led to a [docs fix PR](https://github.com/PostHog/posthog.com/pull/21639), which was merged soon after.
 
 ## The takeaway for FDE teams
 
