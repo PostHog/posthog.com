@@ -1353,7 +1353,7 @@ export const handbookSidebar = [
         ],
     },
     {
-        name: 'Sales, CS & Onboarding',
+        name: 'Sales & Customer Success',
         url: '',
         children: [
             {
@@ -1522,6 +1522,10 @@ export const handbookSidebar = [
                     },
                     {
                         name: 'Automation & AI',
+                    },
+                    {
+                        name: 'How we set up our agents',
+                        url: '/handbook/customer-success/how-we-set-up-our-agents',
                     },
                     {
                         name: 'How we use automation',
@@ -3555,6 +3559,14 @@ export const docsMenu = {
                                 {
                                     name: 'Depot CI',
                                     url: '/docs/api/oidc/depot',
+                                },
+                                {
+                                    name: 'Claude Managed Agents',
+                                    url: '/docs/api/oidc/claude-managed-agents',
+                                },
+                                {
+                                    name: 'Custom OIDC issuer',
+                                    url: '/docs/api/oidc/custom-issuer',
                                 },
                             ],
                         },

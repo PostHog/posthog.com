@@ -194,7 +194,11 @@ module.exports = {
                     const NOINDEX_APP_PAGE = /^\/(forum|questions|community)(\/|$)/
 
                     const transformedPages = allPages
-                        .filter(({ path }) => !NOINDEX_APP_PAGE.test(path) && !isNoindexSdkReference(path))
+                        .filter(
+                            ({ path }) =>
+                                // File system route templates (e.g. /startups/[...slug]) are not real pages
+                                !path.includes('[') && !NOINDEX_APP_PAGE.test(path) && !isNoindexSdkReference(path)
+                        )
                         .map(({ path }) => {
                             return {
                                 path: `${site.siteMetadata.siteUrl}${path}`,

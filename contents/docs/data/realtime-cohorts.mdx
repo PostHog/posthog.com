@@ -35,6 +35,8 @@ Real-time cohorts are evaluated on PostHog's servers. A server-side SDK can't ev
 
 Feature previews usually change PostHog for you alone. This one works per project. When you opt in, the project you're in joins the beta, and so does each project you open while you stay opted in. Once a project joins, every member sees real-time cohorts, whether or not they opted in themselves. Any member who can view the project's cohorts can opt the project in.
 
+You can also join a project [through MCP](#manage-real-time-cohorts-with-mcp), or through the [API](#can-i-turn-real-time-on-through-the-api) with a personal API key or OAuth token that has the `cohort:write` scope. This needs edit access to cohorts, and it joins only that project. It doesn't turn on the feature preview, so your other projects don't join.
+
 If you joined the waitlist before the beta opened, you're already opted in. Your projects join the next time you open them in PostHog.
 
 Joining doesn't turn real-time on for any cohort. Every cohort in the project starts with real-time off, so your flags, cohorts, and insights work as before until you [turn real-time on for a cohort](#turn-real-time-on-for-a-cohort).
@@ -85,7 +87,7 @@ In a project that has joined the beta, each cohort with event criteria that qual
 
 A cohort with only person property criteria doesn't need the switch, and its page usually doesn't show one. Feature flags can always target it.
 
-To turn it on, open the cohort and click **Turn on realtime** next to **Flag targeting**. When you create a cohort with event criteria, you can check **Turn on realtime** before you save it instead.
+To turn it on, open the cohort and click **Turn on realtime** next to **Flag targeting**. When you create a cohort with event criteria, you can check **Turn on realtime** before you save it instead. Your AI agent can also turn it on [through MCP](#manage-real-time-cohorts-with-mcp).
 
 PostHog then works through the cohort's past events to find out who is in it now. The app calls this preparing the cohort. However small the cohort, it takes about 20 minutes at the earliest, and longer for cohorts that look a long way back or match a lot of events. The **Flag targeting** row on the cohort page shows the progress, and reads **Available** once flags can target the cohort.
 
@@ -93,16 +95,16 @@ Turning real-time on for a cohort also turns it on for the real-time cohorts it 
 
 ### What the cohort page and the tags tell you
 
-The **Flag targeting** row on the cohort page, and the tag next to the cohort in the cohort list and the feature flag cohort picker, say whether a flag can target the cohort now:
+The **Flag targeting** row on the cohort page, and the tag next to the cohort in the cohort list and the feature flag cohort picker, say whether a flag can target the cohort now. Through MCP or the API, `realtime.state` says the same thing:
 
-| Flag targeting row | Tag | What it means |
-| --- | --- | --- |
-| **Available**, with a lightning bolt | **Realtime** | Real-time is on and the cohort is ready. Flags can target it. |
-| **Preparing** | **Realtime · preparing** | PostHog is working through the cohort's past events. Flags can target it once this finishes. |
-| **Off** | **Realtime off** | The cohort qualifies, but real-time is off. Click **Turn on realtime**. |
-| **Unavailable** | **Realtime · unavailable** | Real-time is on, but nothing is preparing the cohort. Hover the info icon for the reason, and [contact support](https://app.posthog.com/#panel=support). |
-| **Unavailable** | **No flag targeting** | The cohort doesn't [qualify](#which-cohorts-qualify), so only the standard calculation runs for it. |
-| **Available**, without a bolt | No tag | The cohort has only person property criteria. Flags read those from the person as they evaluate, so they can always target it. |
+| Flag targeting row | Tag | `realtime.state` | What it means |
+| --- | --- | --- | --- |
+| **Available**, with a lightning bolt | **Realtime** | `ready` | Real-time is on and the cohort is ready. Flags can target it. |
+| **Preparing** | **Realtime · preparing** | `building` or `rebuilding` | PostHog is working through the cohort's past events. Flags can target it once this finishes. |
+| **Off** | **Realtime off** | `off` | The cohort qualifies, but real-time is off. Click **Turn on realtime**. |
+| **Unavailable** | **Realtime · unavailable** | `needs_attention` | Real-time is on, but nothing is preparing the cohort. Hover the info icon for the reason, and [contact support](https://app.posthog.com/#panel=support). |
+| **Unavailable** | **No flag targeting** | `daily` | The cohort doesn't [qualify](#which-cohorts-qualify), so only the standard calculation runs for it. |
+| **Available**, without a bolt | No tag | `person_properties` | The cohort has only person property criteria. Flags read those from the person as they evaluate, so they can always target it. |
 
 ### Turn real-time off
 
@@ -138,6 +140,28 @@ This is on purpose. New criteria make the existing record wrong, and PostHog has
 
 The same error blocks a rename from the cohort page, because saving there sends the criteria too. To rename a cohort a flag is using, PATCH only the `name` field through the [cohorts API](/docs/api/cohorts).
 
+## Manage real-time cohorts with MCP
+
+With the [PostHog MCP server](/docs/model-context-protocol), your AI agent can join the project to the beta, turn real-time on and off, check whether a cohort is ready, and add the cohort to a feature flag. For example:
+
+- "Join this project to the real-time cohorts beta."
+- "Turn on real-time for the Power users cohort."
+- "Is the Power users cohort ready for feature flags? If it is, add it to the `new-onboarding` flag."
+- "Which of my cohorts can't be used in feature flags, and why?"
+
+The agent uses these [MCP tools](/docs/model-context-protocol/tools):
+
+| Tool | What it does |
+| --- | --- |
+| `cohorts-realtime-join-prepare`, then `cohorts-realtime-join-execute` | Joins the project to the beta. The agent calls the second tool only after you reply "confirm". |
+| `cohorts-set-realtime` | Turns real-time on or off for a cohort. |
+| `cohorts-retrieve` | Reads a cohort, including `realtime_enabled` and `realtime.state`. |
+| `cohorts-list` | Lists cohorts with their `realtime_enabled`, `realtime.state`, and `realtime.reason`, and finds a cohort by name. |
+
+A join can't be undone, and it gives every member of the project real-time cohorts. The agent shows you this first, and joins only after you reply "confirm". You need edit access to cohorts. Setup takes about a minute, as it does in the app. If the project doesn't join, the agent tells you why. The reasons are the [same as in the app](#join-the-beta).
+
+Everything else on this page still applies. Preparing a cohort takes just as long, so the agent can't hand you a ready cohort in one go. Ask it to check again later. The [table above](#what-the-cohort-page-and-the-tags-tell-you) explains each `realtime.state` it reports. PostHog refuses to turn real-time off while a flag, a workflow, or another real-time cohort reads the cohort, and the error names which one.
+
 ## How up to date is it?
 
 - People join and leave as their events arrive. Expect the change to reach feature flags in a minute or two.
@@ -158,13 +182,13 @@ Before general availability, plans will get limits on how many cohorts can have 
 
 Open the cohort and read the **Flag targeting** row, or check its tag in the cohort list. The [table above](#what-the-cohort-page-and-the-tags-tell-you) explains each one.
 
-Through the [cohorts API](/docs/api/cohorts), read `realtime.state`. It is `ready` when flags can target the cohort. `realtime_enabled` says whether real-time is on, and `cohort_type` reads `"realtime"` when the criteria qualify. `realtime` is `null` in a project that hasn't joined the beta, and for a cohort with neither event nor person property criteria, such as one that only includes another cohort.
+Through the [cohorts API](/docs/api/cohorts) or [MCP](#manage-real-time-cohorts-with-mcp), read `realtime.state`. It is `ready` when flags can target the cohort. `realtime_enabled` says whether real-time is on, and `cohort_type` reads `"realtime"` when the criteria qualify. `realtime` is `null` in a project that hasn't joined the beta, and for a cohort with neither event nor person property criteria, such as one that only includes another cohort.
 
 ### Can I turn real-time on through the API?
 
 Yes, for a project that has joined. Send `"realtime_enabled": true` when you create a cohort. If PostHog can't turn real-time on for it, the cohort still saves, and `realtime_enabled` comes back `false`. For an existing cohort, `POST` `{"enabled": true}` to `/api/projects/:project_id/cohorts/:id/realtime/`, or `{"enabled": false}` to turn it off. A refused turn-on or turn-off returns an error that says why.
 
-To join the beta, opt in from the PostHog app. API keys can't join a project.
+To join the beta through the API, `POST` to `/api/projects/:project_id/realtime_cohorts/join/` with a personal API key or OAuth token that has the `cohort:write` scope. The response's `state` is `setting_up` while PostHog sets up the project, and `serving` once it has joined. `not_open`, `refused`, and `failed` match the three reasons in [Join the beta](#join-the-beta) for a project that doesn't join.
 
 ### Do I still need the static cohort workaround?
 
