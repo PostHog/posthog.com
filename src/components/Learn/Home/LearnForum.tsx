@@ -12,6 +12,8 @@ import { QuestionData, StrapiRecord } from 'lib/strapi'
 import { isStaff, StaffMarkers, staffMarkerPopulate } from './OpenConversations'
 import { timeAgo } from './RecentDiscordConvos'
 import { PUBLISHED_POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
+// The monthly picks live in contents/learn/forum-picks.json, so a swap is a content change.
+import forumPicks from '../../../../contents/learn/forum-picks.json'
 import {
     GuideProgress,
     useIsHydrated,
@@ -41,6 +43,9 @@ const FACE_LIMIT = 8
 const QUOTE_LENGTH = 220
 const QUOTE_SOURCE_LENGTH = 2000
 const TRENDING_LIMIT = 4
+const WEIGHED_IN_LIMIT = 6
+const DEBATE_SIDE_COLORS = ['bg-brand-coral-lighter', 'bg-brand-teal-lighter']
+const PICK_PERMALINKS = [forumPicks.debate.permalink, forumPicks.answer.permalink]
 const TRENDING_GUIDE_DAYS = 14
 const TRENDING_VOICE_LIMIT = 3
 const TAPES = [
@@ -331,10 +336,10 @@ function Ticker({ replies }: { replies: ReplyOnThread[] }): JSX.Element {
 function TrendingCard({ thread, tape }: { thread: TrendingThread; tape: string }): JSX.Element {
     const voices = uniqueRepliers(thread.replies).slice(0, TRENDING_VOICE_LIMIT)
     return (
-        <li className="flex">
+        <li className="grid">
             <Link
                 to={threadUrl(thread.post)}
-                className="relative flex w-full flex-col rounded-md border border-primary bg-primary p-4 pt-5 !text-primary !no-underline hover:border-secondary"
+                className="relative flex h-full flex-col rounded-md border border-primary bg-primary p-4 pt-5 !text-primary !no-underline hover:border-secondary"
             >
                 <span
                     className={`absolute -top-3 left-3 max-w-[calc(100%-1.5rem)] truncate px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-black shadow-sm ${tape}`}
@@ -393,6 +398,124 @@ function TrendingForYou({
                         <TrendingCard key={thread.post.id} thread={thread} tape={TAPES[position]} />
                     ))}
             </ul>
+        </section>
+    )
+}
+
+type PickedReply = { replier?: Replier; quote: string }
+
+function pickedReply(post: ForumPost | undefined, replyId: number, quote: string): PickedReply {
+    const reply = post?.attributes.replies?.data?.find(({ id }) => id === replyId)
+    return { replier: reply?.attributes.profile?.data as Replier | undefined, quote }
+}
+
+function listOfNames(names: string[]): string {
+    if (names.length < 2) return names.join('')
+    return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+}
+
+function Byline({ replier, size = 'size-6' }: { replier?: Replier; size?: string }): JSX.Element {
+    return (
+        <span className="flex h-7 items-center gap-2 text-sm font-semibold">
+            {replier && (
+                <>
+                    <Avatar replier={replier} size={size} />
+                    {firstName(replier)}
+                </>
+            )}
+        </span>
+    )
+}
+
+function DebateOfTheMonth({ post }: { post?: ForumPost }): JSX.Element {
+    const { debate } = forumPicks
+    const sides = debate.sides.map((side) => ({ ...side, ...pickedReply(post, side.replyId, side.quote) }))
+    const threadReplies = post ? humanReplies([post]) : []
+    const sideReplierIds = new Set(sides.map(({ replier }) => replier?.id))
+    const otherNames = uniqueRepliers(threadReplies)
+        .filter(({ id }) => !sideReplierIds.has(id))
+        .map(firstName)
+        .slice(0, WEIGHED_IN_LIMIT)
+    const voiceCount = uniqueRepliers(threadReplies).length
+    const threadPath = `/forum/p/${debate.permalink}`
+    return (
+        <section className="mt-12">
+            <div className="flex items-baseline justify-between gap-3">
+                <h2 className="m-0 text-xl font-bold">Debate of the month</h2>
+                <span className="text-sm tabular-nums text-secondary">
+                    {post && `${voiceCount} voices · ${threadReplies.length} replies`}
+                </span>
+            </div>
+            <div className="mt-4 overflow-hidden rounded-md border-2 border-primary">
+                <p className="m-0 bg-dark py-3 text-center text-2xl font-bold uppercase tracking-wide text-white">
+                    {debate.title}
+                </p>
+                <div className="relative grid @2xl:grid-cols-2">
+                    {sides.map(({ label, quote, replier }, position) => (
+                        <Link
+                            key={label}
+                            to={threadPath}
+                            className={`flex h-full flex-col gap-3 p-5 !text-black !no-underline @2xl:px-10 ${DEBATE_SIDE_COLORS[position]}`}
+                        >
+                            <span className="text-xs font-bold uppercase tracking-widest">{label}</span>
+                            <span className="text-lg font-bold leading-snug">&ldquo;{quote}&rdquo;</span>
+                            <span className="mt-auto">
+                                <Byline replier={replier} />
+                            </span>
+                        </Link>
+                    ))}
+                    <span className="absolute left-1/2 top-1/2 hidden size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-white bg-dark text-sm font-bold text-white @2xl:flex">
+                        VS
+                    </span>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-primary bg-primary px-5 py-3">
+                    <span className="min-h-[1lh] text-sm text-secondary">
+                        {otherNames.length > 0 && `${listOfNames(otherNames)} weighed in`}
+                    </span>
+                    <OSButton variant="secondary" size="sm" to={threadPath}>
+                        Pick a side
+                    </OSButton>
+                </div>
+            </div>
+        </section>
+    )
+}
+
+function AnswerOfTheMonth({ post }: { post?: ForumPost }): JSX.Element {
+    const { answer } = forumPicks
+    const { replier, quote } = pickedReply(post, answer.replyId, answer.quote)
+    const askerName = post?.attributes.profile?.data?.attributes?.firstName
+    return (
+        <section className="flex flex-col">
+            <h2 className="m-0 text-xl font-bold">Answer of the month</h2>
+            <Link
+                to={`/forum/p/${answer.permalink}`}
+                className="relative mt-4 flex flex-1 flex-col rounded-md border border-primary bg-primary p-5 !text-primary !no-underline hover:border-secondary"
+            >
+                {post?.attributes.resolved && (
+                    <span className="absolute right-4 top-4 rotate-[8deg] rounded-sm border-[3px] border-green px-2 py-0.5 text-sm font-bold uppercase tracking-widest text-green">
+                        Solved
+                    </span>
+                )}
+                <span className="line-clamp-2 min-h-[2lh] pr-24 text-xs text-secondary">
+                    {post && (
+                        <>
+                            {askerName ? `${askerName} asked: ` : 'Asked: '}
+                            <strong className="text-primary">{post.attributes.subject}</strong>
+                        </>
+                    )}
+                </span>
+                <span className="mt-4 flex items-start gap-3">
+                    <span className="size-9 shrink-0">{replier && <Avatar replier={replier} size="size-9" />}</span>
+                    <span className="min-w-0">
+                        <span className="block min-h-[1lh] text-sm font-bold">
+                            {replier &&
+                                [replier.attributes.firstName, replier.attributes.lastName].filter(Boolean).join(' ')}
+                        </span>
+                        <span className="mt-1 block leading-snug">{quote}</span>
+                    </span>
+                </span>
+            </Link>
         </section>
     )
 }
@@ -457,6 +580,14 @@ export default function LearnForum(): JSX.Element {
     const [hasSettled, setHasSettled] = useState(false)
     if (!isFirstLoad && !hasFailed && !hasSettled) setHasSettled(true)
 
+    const { questions: pickedThreads } = useQuestions({
+        limit: PICK_PERMALINKS.length,
+        fields: ['subject', 'permalink', 'resolved'],
+        populate: { profile: { fields: ['firstName'] }, replies: replyPopulate },
+        filters: { permalink: { $in: PICK_PERMALINKS } },
+    })
+    const pickedThreadOf = (permalink: string) =>
+        pickedThreads.data.find((post) => post.attributes.permalink === permalink)
     const isHydrated = useIsHydrated()
     const replies = humanReplies(questions.data)
     const { hotThread, windowLabel } = hotThreadOf(replies)
@@ -497,6 +628,10 @@ export default function LearnForum(): JSX.Element {
                     )}
                 </WithGuideProgress>
             )}
+            <DebateOfTheMonth post={pickedThreadOf(forumPicks.debate.permalink)} />
+            <div className="mt-12 grid gap-4 @3xl:grid-cols-[3fr_2fr]">
+                <AnswerOfTheMonth post={pickedThreadOf(forumPicks.answer.permalink)} />
+            </div>
         </section>
     )
 }
