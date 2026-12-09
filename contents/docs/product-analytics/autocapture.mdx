@@ -41,7 +41,7 @@ Autocapture is available in the following SDKs, each with a different set of cap
 
 - [JavaScript Web](/docs/libraries/js) – enabled by default
 - [React](/docs/libraries/react) – enabled by default
-- [Android](/docs/libraries/android) – navigation, lifecycle, and deep-link autocapture enabled by default; interaction autocapture is not supported
+- [Android](/docs/libraries/android) – navigation, lifecycle, and deep-link autocapture enabled by default (element interactions, rage taps, and dead taps disabled by default)
 - [iOS](/docs/libraries/ios) – enabled by default (element interactions – `$autocapture` events disabled by default)
 - [React Native](/docs/libraries/react-native) – disabled by default
 - [Flutter](/docs/libraries/flutter) – lifecycle autocapture enabled by default; interaction autocapture is not supported on iOS or Android, and on [Flutter Web via posthog-js](/docs/product-analytics/autocapture#web-interaction-autocapture) it is disabled by default
@@ -54,10 +54,11 @@ You can also autocapture session and exception events. See [session replay](/doc
 
 ## Interaction autocapture
 
-<Tab.Group tabs={['Web', 'iOS', 'React Native']}>
+<Tab.Group tabs={['Web', 'iOS', 'Android', 'React Native']}>
 <Tab.List>
 <Tab>Web</Tab>
 <Tab>iOS</Tab>
+<Tab>Android</Tab>
 <Tab>React Native</Tab>
 </Tab.List>
 <Tab.Panels>
@@ -253,6 +254,19 @@ See the [iOS autocapture documentation](/docs/libraries/ios#posthogconfig) for s
 </Tab.Panel>
 <Tab.Panel>
 
+### Android interaction autocapture
+
+The PostHog [Android SDK](/docs/libraries/android) (3.68.0 or later) can capture taps on Android Views and Jetpack Compose elements. Each option is disabled by default:
+
+- `captureElementInteractions` captures `$autocapture` events for taps on actionable elements.
+- `captureRageClicks` captures `$rageclick` events when the user taps the same element four times in one second.
+- `captureDeadClicks` captures `$dead_click` events when a tap gets no UI response for three seconds.
+
+See [capturing rage and dead taps on Android](/docs/product-analytics/capture-events#capturing-rage-and-dead-taps) for configuration and privacy controls.
+
+</Tab.Panel>
+<Tab.Panel>
+
 ### React Native interaction autocapture
 
 The PostHog [React Native SDK](/docs/libraries/react-native) can automatically capture touch events when the user interacts with the screen.
@@ -359,7 +373,7 @@ PostHogSDK.shared.setup(config)
 
 Android lifecycle, screen, and deep-link autocapture options are documented in the [Android SDK configuration reference](/docs/libraries/android#posthogandroidconfig).
 
-Android does not currently support interaction autocapture for arbitrary taps or gestures.
+For tap autocapture, see [Android interaction autocapture](#interaction-autocapture).
 
 </Tab.Panel>
 <Tab.Panel>

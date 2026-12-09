@@ -37,6 +37,35 @@ PostHog autocapture automatically tracks the following events for you:
 -   **Application Updated** - when the app is updated.
 -   **$screen** - when the user navigates. (if using `android.app.Activity`)
 -   **$exception** - when uncaught exception autocapture is enabled. To use this, enable [Android error tracking](/docs/error-tracking/installation/android) and exception autocapture in the SDK config.
+-   **$autocapture** - when the user taps an actionable View or Compose element and `captureElementInteractions` is enabled.
+-   **$rageclick** - when the user taps rapidly on the same element and `captureRageClicks` is enabled.
+-   **$dead_click** - when a tap gets no visible UI response and `captureDeadClicks` is enabled.
+
+### Capturing rage and dead taps
+
+> **Note:** Requires `posthog-android` 3.68.0 or later.
+
+Rage and dead tap detection is disabled by default. Set the options before you call `PostHogAndroid.setup()`:
+
+```kotlin
+val config = PostHogAndroidConfig(
+    projectToken = POSTHOG_PROJECT_TOKEN,
+    host = POSTHOG_HOST
+).apply {
+    captureRageClicks = true
+    captureDeadClicks = true
+}
+PostHogAndroid.setup(this, config)
+```
+
+-   A `$rageclick` event is captured when the user taps the same element four times in one second, with all taps within 50 dp of each other. The SDK captures one event for each burst of taps.
+-   A `$dead_click` event is captured when the app shows no meaningful UI change for three seconds after a tap on a supported element.
+
+Both options work with Android Views and Jetpack Compose. They do not need session replay or `captureElementInteractions`. The events contain the element type, the resource ID or Compose test tag, and the tap position. They never contain text or input values.
+
+The SDK does not capture rage taps on text fields, sliders, pickers, or scrollable lists. It also ignores taps in windows that set `FLAG_SECURE`.
+
+To exclude a View subtree, set the `com.posthog.android.R.id.posthog_autocapture_no_capture` tag to `true`. In Compose, use the `Modifier.postHogAutocaptureNoCapture()` modifier.
 
 ### Capturing screen views
 
