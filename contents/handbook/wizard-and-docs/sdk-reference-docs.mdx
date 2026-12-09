@@ -8,34 +8,44 @@ SDK references document class, method signatures, and type interfaces for each S
 
 ### Which SDKs have reference docs
 
-| SDK | Reference |
-|-----|-----------|
-| JavaScript Web SDK | [/docs/libraries/js/1.x.x](/docs/libraries/js/1.x.x) |
-| Python SDK | [/docs/libraries/python](/docs/libraries/python) |
-| Node.js SDK | [/docs/libraries/node](/docs/libraries/node) |
-| React Native SDK | [/docs/libraries/react-native](/docs/libraries/react-native) |
-| iOS SDK | [/docs/libraries/ios](/docs/libraries/ios) |
-| Android SDK | [/docs/libraries/android](/docs/libraries/android) |
-| Flutter SDK | [/docs/libraries/flutter](/docs/libraries/flutter) |
-| Go SDK | [/docs/libraries/go](/docs/libraries/go) |
-| Rust SDK | [/docs/libraries/rust](/docs/libraries/rust) |
+It's an ongoing effort to create SDK reference docs for all our SDKs, starting with popular SDKs. Here's the current status:
 
-Java, PHP, Ruby, .NET, and the other SDKs don't have a generated reference yet.
+| SDK | Status |
+|-----|--------|
+| JavaScript Web SDK | ✅ Completed |
+| Python SDK | ✅ Completed |
+| Node.js SDK | ✅ Completed |
+| React Native SDK | ✅ Completed |
+| iOS SDK | ✅ Completed |
+| Flutter SDK | ✅ Completed |
+| Android SDK | ✅ Completed |
+| Go SDK | ✅ Completed |
+| Java SDK | ⏳ Not started |
+| Rust SDK | ✅ Completed |
+| PHP SDK | ⏳ Not started |
+| .NET SDK | ⏳ Not started |
 
 ### How the SDK reference docs work
 
-1. Each SDK repository generates its reference as Markdown from the SDK's source and doc comments. The files go in the repository's `references` directory, and their names follow `<sdk-id>-<page>.md`, where `<page>` is `reference` (the newest version), a major version number such as `5`, or `migration`. For example, the React Native files are [stored here](https://github.com/PostHog/posthog-js/tree/main/packages/react-native/references). In `posthog-js`, `scripts/generate-sdk-reference.mjs` writes them.
-2. When an SDK releases a new version, its release workflow regenerates the files. Here's the [`posthog-js` release workflow](https://github.com/PostHog/posthog-js/blob/main/.github/workflows/release.yml).
-3. A cron job in the Strapi instance behind the website reads these files from each SDK repository's main branch at 10:00 and 22:00 UTC, and stores each file as one row. See `sdkMarkdownReferences` in <PrivateLink url="https://github.com/PostHog/squeak-strapi/blob/main/config/cron-tasks.ts"><code>cron-tasks.ts</code></PrivateLink>.
-4. At build time, the website writes the rows for the SDKs in `PUBLISHED_SDK_REFERENCES` (in `gatsby/sdkMarkdownReferences.js`) to `contents/docs/libraries/<sdk>/`, and renders them as plain Markdown, never as MDX. The newest version is served at `/docs/libraries/<sdk>`, each major version at `/docs/libraries/<sdk>/<major>.x.x`, and the migration guide at `/docs/libraries/<sdk>/migration`. A production build fails if a published SDK has no rows.
+1. SDKs are parsed for basic information like class names, method names, and type interfaces.
+2. Descriptions, parameters, return types, and examples are extracted from the SDKs or SDK doc comments.
+3. The information is written as Markdown: a reference for the latest version, one page per major version, and a migration guide. They're stored in each SDK's repository under a `references` directory. For example, the JavaScript Web SDK reference is [stored here](https://github.com/PostHog/posthog-js/tree/main/packages/browser/references).
+4. When an SDK releases a new version, the reference docs are generated automatically. Here's an [example workflow](https://github.com/PostHog/posthog-js/blob/main/.github/workflows/release.yml).
+5. The Strapi instance behind the website is configured to <PrivateLink url="https://github.com/PostHog/squeak-strapi/blob/main/config/cron-tasks.ts">fetch the Markdown files</PrivateLink> from the SDK's repository via a cron job.
+6. The website renders the Markdown files as the SDK reference pages under `/docs/libraries/<sdk>`.
 
-A change to an SDK's reference reaches the website at the first Strapi sync after it merges, followed by a website build.
+Each language works slightly differently, but the general process is the same.
 
 ### How to create new SDK reference docs
 
-To add a reference for another SDK:
+To contribute a new SDK reference doc:
 
-1. Write a generator in the SDK's repository that writes `<sdk-id>-reference.md`, one `<sdk-id>-<major>.md` per supported major version, and `<sdk-id>-migration.md` when a major version has breaking changes, to its `references` directory. Use the generators in existing SDK repositories, such as [`posthog-js`](https://github.com/PostHog/posthog-js/blob/main/scripts/generate-sdk-reference.mjs), as examples.
-2. Run the generator in the SDK's release workflow, so the files match each release.
-3. Add the SDK and its `references` folder to `sdkMarkdownReferences` in <PrivateLink url="https://github.com/PostHog/squeak-strapi/blob/main/config/cron-tasks.ts"><code>cron-tasks.ts</code></PrivateLink>.
-4. After the next Strapi sync, add the SDK to `PUBLISHED_SDK_REFERENCES` in `gatsby/sdkMarkdownReferences.js` and to `PUBLISHED_SDK_METADATA` in `src/lib/sdkReferences.ts`, and link the reference from the docs navigation. If the SDK has a hand-written `contents/docs/libraries/<sdk>/index.mdx`, delete that page. Move anything only it covers into the SDK repository, and add `vercel.json` redirects for its old `/docs/libraries/<sdk>/*` pages.
+1. Create a script to parse the SDK's documentation and generate the Markdown reference. The script should:
+   - Parse for class names, method names, and type interfaces
+   - Extract descriptions, parameters, return types, and examples from the SDK or SDK doc comments
+   - Write `<sdk-id>-reference.md`, one `<sdk-id>-<major>.md` per major version, and `<sdk-id>-migration.md` to a `references` directory in the SDK's repository
+   - See existing SDK repositories for examples, such as the [JavaScript Web SDK generator](https://github.com/PostHog/posthog-js/blob/main/scripts/generate-sdk-reference.mjs)
+2. Run the script when a new version of the SDK is released. See an [example workflow](https://github.com/PostHog/posthog-js/blob/main/.github/workflows/release.yml).
+3. Update the <PrivateLink url="https://github.com/PostHog/squeak-strapi/blob/main/config/cron-tasks.ts"><code>cron-tasks.ts</code></PrivateLink> file to fetch the Markdown files from the SDK's repository.
+4. Once the Strapi instance ingests the files via the cron job, add the SDK to `PUBLISHED_SDK_REFERENCES` in `gatsby/sdkMarkdownReferences.js` and `PUBLISHED_SDK_METADATA` in `src/lib/sdkReferences.ts`. The website will then render the reference at `/docs/libraries/<sdk>`. If the SDK has a hand-written `contents/docs/libraries/<sdk>/index.mdx`, delete it and add redirects for its old pages to `vercel.json`.
+5. Find existing links to the SDK's GitHub repository source code and point them to the new reference instead.

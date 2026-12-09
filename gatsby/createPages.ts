@@ -1021,7 +1021,7 @@ async function createSdkMarkdownReferencePages({
         }
     `)) as any
     if (result.errors) throw result.errors
-    const component = path.resolve(`src/templates/sdk/SdkMarkdownReference.tsx`)
+    const component = path.resolve(`src/templates/SdkMarkdownReference.tsx`)
     result.data.allSdkMarkdownReference.nodes.forEach(({ id, slug }) => {
         createPage({ path: slug, component, context: { id } })
     })

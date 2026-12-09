@@ -129,7 +129,10 @@ describe('vercel.json SDK reference redirects', () => {
         assert.ok(totalRoutes <= 2048, `Route count ${totalRoutes} exceeds Vercel limit of 2,048`)
     })
 
-    test('redirects /reference, legacy HogRef, prerelease subpaths, bare majors, and /docs/integrate in one hop for every published SDK', () => {
+    // The /docs/references/<sdk> redirects stay on purpose. The HogRef pages that lived there are gone, but old
+    // links, bookmarks, search results, and agents still request those URLs, so vercel.json sends them to the
+    // Markdown reference in one hop.
+    test('redirects /reference, old /docs/references URLs, prerelease subpaths, bare majors, and /docs/integrate in one hop for every published SDK', () => {
         const integrateCatchAllIndex = vercelConfig.redirects.findIndex(
             (r) => r.source === '/docs/integrate/(client|server)/:path*'
         )
