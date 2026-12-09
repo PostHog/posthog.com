@@ -24,7 +24,7 @@ When I joined PostHog's [Forward Deployed Engineering](/blog/forward-deployed-en
 
 I could see where he was coming from. The traditional FDE model delivers value through completed projects, and to complete more projects, people assume you need more FDEs.
 
-But that's not true anymore. FDE teams that still believe headcount is the bottleneck are making at least one of these mistakes:
+He's partly right. If you had 10x more projects, you'd still need more FDEs. But with AI, each FDE can take on far more than before, so headcount is a much smaller bottleneck than it used to be. FDE teams that still treat it as the main bottleneck are making at least one of these mistakes:
 
 - **Mistake #1: Starting every FDE engagement from scratch.** When a new project comes in, most FDE teams scope it from zero, so lessons from previous ones never build on each other.
 
@@ -60,7 +60,7 @@ The keyword here is "compounding." Each piece of information climbs a five-step 
 
 The idea is to start each engagement further up the ladder than the last. For example, in October, a customer asked us to audit their PostHog data. We didn't have anything for this in the FDE brain yet, so we built it from scratch and turned it into an agent skill.
 
-A month later, a second customer asked for a similar audit. I ran the same skill against their 12 projects and got a full plan back in one go. It also caught five minor edge cases the original skill missed, and we updated the skill in the FDE brain for future engagements.
+A month later, a second customer asked for a similar audit. I ran the same skill against their 12 projects and got a full plan back in one go, 3x faster than the first audit. It also caught five minor edge cases the original skill missed, and we updated the skill in the FDE brain for future engagements.
 
 ## Turning project learnings into product value
 
@@ -68,7 +68,7 @@ In the old view, an FDE team's value was typically tied to individual customer p
 
 Several FDE engagements have turned into product changes, including new features, bug fixes, docs, and feedback to other teams:
 
-- **[Feature flag creation intents](https://github.com/PostHog/posthog/pull/49586):** Users declare how they plan to evaluate a flag, such as [local evaluation](/docs/feature-flags/local-evaluation) or [preventing flicker](/docs/feature-flags/bootstrapping). The form then warns them about settings that would silently break it.
+- **[Feature flag creation intents](https://github.com/PostHog/posthog/pull/49586) (currently in beta):** Users declare how they plan to evaluate a flag, such as [local evaluation](/docs/feature-flags/local-evaluation) or [preventing flicker](/docs/feature-flags/bootstrapping). The form then warns them about settings that would silently break it.
 - **[iOS SDK flag reload race fix](https://github.com/PostHog/posthog-ios/pull/501):** Calling `identify()` right after `init` could leave users with flags for the anonymous user instead of the identified one.
 - **[Wizard audit subcommands](/docs/ai-engineering/ai-wizard#audit-subcommands):** Once a skill is hardened in production, we ship it in the PostHog Wizard. The audit subcommands let any customer run an automated health check on their PostHog setup.
 - **[Bot detection fix for server and mobile events](https://github.com/PostHog/posthog/pull/119634):** We stopped counting a missing user agent string as a bot on server and mobile SDK events. Our "Papercuts Candidate" [Scout](/blog/what-is-a-scout) found this one.
@@ -188,7 +188,7 @@ The other benefit is that two FDEs asking the same question get the same answer 
 
 > "When my colleague Joshua went on PTO, I was able to take care of his clients easily. I knew exactly what was discussed prior and could ask any open questions on who made what decision previously."
 >
-> – TODO: name, role
+> – Leonard, Forward Deployed Engineer
 
 ### 5. Let it improve itself
 
@@ -200,6 +200,6 @@ For example, one engagement found that our [semantic layer](/docs/semantic-layer
 
 ## The takeaway for FDE teams
 
-Headcount isn't the bottleneck for FDE teams when you can use AI to make knowledge compound and scale. Make every engagement record what you learned and put it all in one place that agents can query.
+Headcount is still a bottleneck for FDE teams, but a much smaller one when you use AI to make knowledge compound and scale. Make every engagement record what you learned and put it all in one place that agents can query.
 
 For more on how our FDE team works day to day, read [how we work](/handbook/forward-deployed-engineering/how-we-work) in our handbook, or run the same audits yourself with the [Wizard's audit subcommands](/docs/ai-engineering/ai-wizard#audit-subcommands).
