@@ -16,7 +16,7 @@ jobs:
         #   - https://gh.io/supported-runners-and-hardware-resources
         #   - https://gh.io/using-larger-runners (GitHub.com only)
         # Consider using larger runners or machines with greater resources for possible analysis time improvements.
-        runs-on: ${{ (matrix.language == 'swift' && 'macos-latest') || 'ubuntu-latest' }}
+        runs-on: ${{ (matrix.language == 'swift' && 'macos-latest') || (github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest') || 'depot-ubuntu-latest' }}
         # Disable CodeQL overlay analysis. Its per-commit overlay-base database caches (~272 MB
         # each) were pushing the repo's Actions cache over GitHub's 10 GB limit and risked evicting
         # the Gatsby build cache. Overlay only speeds up CodeQL PR analysis, not our build job.

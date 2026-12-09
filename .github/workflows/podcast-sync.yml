@@ -28,7 +28,7 @@ on:
 jobs:
     sync:
         name: Sync S3 to Podbean
-        runs-on: ubuntu-latest
+        runs-on: depot-ubuntu-latest
 
         steps:
             - name: Checkout repository

@@ -48,7 +48,7 @@ concurrency:
 
 jobs:
     auto-label:
-        runs-on: ubuntu-latest
+        runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || 'depot-ubuntu-latest' }}
         timeout-minutes: 5
         steps:
             - name: Compute and apply labels

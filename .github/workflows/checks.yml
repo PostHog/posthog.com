@@ -6,7 +6,7 @@ on:
 jobs:
     standard_checks:
         name: Spelling
-        runs-on: ubuntu-latest
+        runs-on: depot-ubuntu-latest
         if: github.event.pull_request.head.repo.full_name == github.repository
         permissions:
             contents: write
@@ -59,7 +59,7 @@ jobs:
 
     md_redirects:
         name: Docs .md redirects
-        runs-on: ubuntu-latest
+        runs-on: depot-ubuntu-latest
         if: github.event.pull_request.head.repo.full_name == github.repository
         permissions:
             contents: write

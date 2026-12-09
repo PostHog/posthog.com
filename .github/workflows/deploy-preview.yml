@@ -16,7 +16,7 @@ jobs:
         name: Build & deploy preview
         runs-on: depot-ubuntu-latest-8
         timeout-minutes: 45
-        if: ${{ !github.event.pull_request.head.repo.fork }}
+        if: github.event.pull_request.head.repo.full_name == github.repository
         permissions:
             contents: read
             pull-requests: write
@@ -302,7 +302,7 @@ jobs:
     check-links:
         name: Check new broken links
         needs: build-and-deploy
-        runs-on: ubuntu-latest
+        runs-on: depot-ubuntu-latest
         timeout-minutes: 10
         permissions:
             contents: read

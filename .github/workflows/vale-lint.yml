@@ -20,7 +20,7 @@ permissions:
 jobs:
     vale:
         name: Lint prose with Vale
-        runs-on: ubuntu-latest
+        runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || 'depot-ubuntu-latest' }}
 
         steps:
             - name: Get PR info

@@ -13,7 +13,7 @@ jobs:
     collect-feedback:
         # Only run if PR was merged, not closed
         if: github.event.pull_request.merged == true
-        runs-on: ubuntu-latest
+        runs-on: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || 'depot-ubuntu-latest' }}
 
         steps:
             - name: Check for Inkeep interactions

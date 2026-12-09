@@ -19,7 +19,7 @@ jobs:
             (github.event.deployment_status.state == 'success' &&
              (github.event.deployment.environment == 'Production' ||
               github.event.deployment.environment == 'production'))
-        runs-on: ubuntu-latest
+        runs-on: depot-ubuntu-latest
         timeout-minutes: 30
 
         steps:
