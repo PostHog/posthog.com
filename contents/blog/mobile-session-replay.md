@@ -13,6 +13,8 @@ tags:
  - Guides
 ---
 
+> **Updated December 9, 2026:** Version 4.0 of `posthog-android` and `posthog-ios` removes wireframe mode. Mobile replay now records masked screenshots on all platforms. See the [mobile session replay docs](/docs/session-replay/mobile) for details.
+
 Web session replay has been a core part of PostHog since our first hackathon way back in 2020, but we only released our first betas for mobile apps in April 2024.
 
 Why the long wait? 
