@@ -1,8 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
+import { Kbd } from 'components/UI/Kbd'
 
 const LINE_PX = 24
 const TOAST_MS = 2400
+
+const HELP = (
+    <span className="flex items-center gap-1.5">
+        <Kbd size="sm">j</Kbd>
+        <Kbd size="sm">k</Kbd> scroll · <Kbd size="sm">g</Kbd>
+        <Kbd size="sm">G</Kbd> top and bottom · <Kbd size="sm">q</Kbd> to try to quit
+    </span>
+)
 
 // The `less` status bar at the bottom of the window, and its keys (j/k, g/G, q, h).
 // A window on posthog.com scrolls inside ReaderView's ScrollArea, not the browser, so the bar sticks to
@@ -12,7 +21,7 @@ export default function Pager({ rootRef }: { rootRef: React.RefObject<HTMLElemen
     const [line, setLine] = useState(1)
     const [atEnd, setAtEnd] = useState(false)
     const [section, setSection] = useState('NAME')
-    const [toast, setToast] = useState<string | null>(null)
+    const [toast, setToast] = useState<React.ReactNode>(null)
     const toastTimer = useRef<ReturnType<typeof setTimeout>>()
 
     useEffect(() => {
@@ -20,7 +29,7 @@ export default function Pager({ rootRef }: { rootRef: React.RefObject<HTMLElemen
         const viewport = root?.closest<HTMLElement>('[data-radix-scroll-area-viewport]')
         if (!root || !viewport) return
 
-        const say = (message: string) => {
+        const say = (message: React.ReactNode) => {
             setToast(message)
             clearTimeout(toastTimer.current)
             toastTimer.current = setTimeout(() => setToast(null), TOAST_MS)
@@ -29,8 +38,9 @@ export default function Pager({ rootRef }: { rootRef: React.RefObject<HTMLElemen
         const update = () => {
             const { scrollTop, scrollHeight, clientHeight } = viewport
             setLine(Math.max(1, Math.round(scrollTop / LINE_PX) + 1))
-            setAtEnd(scrollTop >= scrollHeight - clientHeight - 2)
-            const fold = viewport.getBoundingClientRect().top + clientHeight * 0.35
+            const end = scrollTop >= scrollHeight - clientHeight - 2
+            setAtEnd(end)
+            const fold = end ? Infinity : viewport.getBoundingClientRect().top + clientHeight * 0.35
             let current = 'NAME'
             root.querySelectorAll<HTMLElement>('[data-section]').forEach((element) => {
                 if (element.getBoundingClientRect().top < fold) current = element.dataset.section || current
@@ -59,7 +69,7 @@ export default function Pager({ rootRef }: { rootRef: React.RefObject<HTMLElemen
                     say("This is a browser. You're free to leave whenever.")
                     break
                 case 'h':
-                    say('j/k scroll, g/G top and bottom, q to try to quit')
+                    say(HELP)
                     break
                 default:
                     return
@@ -96,7 +106,7 @@ export default function Pager({ rootRef }: { rootRef: React.RefObject<HTMLElemen
                 <span className="truncate">
                     {atEnd ? '(END)' : `Manual page hog(1) line ${line} (press h for help or q to quit)`}
                 </span>
-                <span className="hidden shrink-0 @lg/reader-content:inline">{atEnd ? 'BUGS' : section}</span>
+                <span className="hidden shrink-0 @lg/reader-content:inline">{section}</span>
             </div>
         </div>
     )

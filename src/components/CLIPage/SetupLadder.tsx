@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
+import { Button } from 'components/UI/Button'
+import './box-drawing.css'
 
 type Actor = 'agent' | 'you' | 'hog'
 type StepState = 'todo' | 'run' | 'wait' | 'done'
@@ -53,16 +55,101 @@ export const ACTOR_COLOR: Record<Actor, string> = {
     you: 'text-red dark:text-yellow',
     hog: 'text-green',
 }
-const GLYPH: Record<StepState, string> = { todo: '·', run: '●', wait: '◐', done: '✓' }
+type Text = { text: string; className?: string }
+type Cell = { width: number; lines: Text[] }
+
+const GLYPH: Record<StepState, Text> = {
+    todo: { text: '·', className: 'text-muted' },
+    run: { text: '>', className: 'text-primary animate-pulse' },
+    wait: { text: '?', className: 'text-red dark:text-yellow' },
+    done: { text: '✓', className: 'text-green' },
+}
 const STEP_MS = 550
 const LOGIN_MS = 1800
 const GAP_MS = 120
 
-// Plays `hog setup` once when it scrolls into view. It waits on the login step, and `onLogin` fires
-// when the person approves, so the page can stamp the hoggie in the margin.
-export default function SetupLadder({ onLogin }: { onLogin?: (approved: boolean) => void }): JSX.Element {
+const MAX_TABLE_COLUMNS = 104
+const NARROW_TABLE_COLUMNS = 72
+const RULER_CHARACTERS = 100
+const STEP_WIDTH = Math.max(...STEPS.map(({ name }) => name.length), 'Step'.length)
+const WHO_WIDTH = Math.max(...STEPS.map(({ actor }) => actor.length), 'Who'.length)
+const CONNECTED_MESSAGE = "12 events arrived in the last 30 seconds. You're connected."
+
+function wrapWords(text: string, width: number): string[] {
+    const lines: string[] = []
+    let line = ''
+    for (const word of text.split(' ')) {
+        if (line && line.length + 1 + word.length > width) {
+            lines.push(line)
+            line = word
+        } else {
+            line = line ? `${line} ${word}` : word
+        }
+    }
+    return [...lines, line]
+}
+
+const sum = (values: number[]) => values.reduce((total, value) => total + value, 0)
+
+function useTableColumns(rulerRef: React.RefObject<HTMLElement>, containerRef: React.RefObject<HTMLElement>) {
+    const [columns, setColumns] = useState(NARROW_TABLE_COLUMNS)
+    useEffect(() => {
+        const ruler = rulerRef.current
+        const container = containerRef.current
+        if (!ruler || !container) return
+        const measure = () => {
+            const characterWidth = ruler.getBoundingClientRect().width / RULER_CHARACTERS
+            if (!characterWidth) return
+            setColumns(Math.min(MAX_TABLE_COLUMNS, Math.floor(container.clientWidth / characterWidth)))
+        }
+        const observer = new ResizeObserver(measure)
+        observer.observe(container)
+        measure()
+        return () => observer.disconnect()
+    }, [rulerRef, containerRef])
+    return columns
+}
+
+function Border({ children }: { children: React.ReactNode }) {
+    return <span className="font-normal text-muted">{children}</span>
+}
+
+function Rule({ widths, left, middle, right }: { widths: number[]; left: string; middle: string; right: string }) {
+    return (
+        <div>
+            <Border>{left + widths.map((width) => '─'.repeat(width + 2)).join(middle) + right}</Border>
+        </div>
+    )
+}
+
+function Row({ cells, className = '' }: { cells: Cell[]; className?: string }) {
+    const height = Math.max(...cells.map(({ lines }) => lines.length))
+    return (
+        <>
+            {Array.from({ length: height }, (_, lineIndex) => (
+                <div key={lineIndex} className={className}>
+                    <Border>│</Border>
+                    {cells.map(({ width, lines }, cellIndex) => {
+                        const { text = '', className: textClassName } = lines[lineIndex] ?? {}
+                        return (
+                            <React.Fragment key={cellIndex}>
+                                {' '}
+                                <span className={textClassName}>{text.padEnd(width)}</span> <Border>│</Border>
+                            </React.Fragment>
+                        )
+                    })}
+                </div>
+            ))}
+        </>
+    )
+}
+
+// Plays `hog setup` once when it scrolls into view. It waits on the login step.
+export default function SetupLadder(): JSX.Element {
     const reducedMotion = useReducedMotion()
-    const listRef = useRef<HTMLOListElement>(null)
+    const listRef = useRef<HTMLPreElement>(null)
+    const rulerRef = useRef<HTMLSpanElement>(null)
+    const containerRef = useRef<HTMLDivElement>(null)
     const timers = useRef<ReturnType<typeof setTimeout>[]>([])
     const [states, setStates] = useState<StepState[]>(() => STEPS.map(() => 'todo'))
     const [connected, setConnected] = useState(false)
@@ -74,11 +161,9 @@ export default function SetupLadder({ onLogin }: { onLogin?: (approved: boolean)
         timers.current.forEach(clearTimeout)
         timers.current = []
         setConnected(false)
-        onLogin?.(false)
         if (reducedMotion) {
             setStates(STEPS.map(() => 'done'))
             setConnected(true)
-            onLogin?.(true)
             return
         }
         setStates(STEPS.map(() => 'todo'))
@@ -87,12 +172,11 @@ export default function SetupLadder({ onLogin }: { onLogin?: (approved: boolean)
             const isLogin = actor === 'you'
             timers.current.push(setTimeout(() => setStep(index, isLogin ? 'wait' : 'run'), at))
             at += isLogin ? LOGIN_MS : STEP_MS
-            if (isLogin) timers.current.push(setTimeout(() => onLogin?.(true), at - 350))
             timers.current.push(setTimeout(() => setStep(index, 'done'), at))
             at += GAP_MS
         })
         timers.current.push(setTimeout(() => setConnected(true), at + 200))
-    }, [reducedMotion, onLogin])
+    }, [reducedMotion])
 
     useEffect(() => {
         const list = listRef.current
@@ -112,79 +196,89 @@ export default function SetupLadder({ onLogin }: { onLogin?: (approved: boolean)
         }
     }, [play])
 
+    const columns = useTableColumns(rulerRef, containerRef)
+    const narrow = columns < NARROW_TABLE_COLUMNS
+    const fixedWidths = narrow ? [1, STEP_WIDTH] : [1, STEP_WIDTH, WHO_WIDTH]
+    const separators = 3 * fixedWidths.length
+    const descriptionWidth = Math.max(12, columns - 4 - separators - sum(fixedWidths))
+    const widths = [...fixedWidths, descriptionWidth]
+    const fullWidth = sum(widths) + separators
+
+    const headerCells: Cell[] = [
+        { width: 1, lines: [] },
+        { width: STEP_WIDTH, lines: [{ text: 'Step' }] },
+        ...(narrow ? [] : [{ width: WHO_WIDTH, lines: [{ text: 'Who' }] }]),
+        { width: descriptionWidth, lines: [{ text: 'What it does' }] },
+    ]
+
     return (
-        <div className="mt-5 overflow-hidden rounded border border-primary bg-primary">
-            <div className="flex items-center justify-between gap-3 border-b border-primary bg-accent px-3 py-2 font-code text-xs text-secondary">
-                <span>
+        <div className="mt-6">
+            <div className="flex items-center justify-between gap-3">
+                <span className="min-w-0 text-primary [overflow-wrap:anywhere]">
                     <span className="text-muted">$</span> hog setup --products product_analytics,session_replay
                 </span>
-                <button
-                    type="button"
-                    onClick={play}
-                    className="shrink-0 rounded border border-primary bg-primary px-2 py-0.5 hover:text-primary"
-                >
+                <Button appearance="flat" size="sm" onClick={play} className="shrink-0 font-code">
                     replay
-                </button>
+                </Button>
             </div>
-            <ol ref={listRef} className="m-0 list-none p-0 font-code text-sm">
-                {STEPS.map(({ name, actor, description }, index) => {
-                    const state = states[index]
-                    const todo = state === 'todo'
-                    return (
-                        <li
-                            key={name}
-                            className={`m-0 grid grid-cols-[1.5ch_minmax(0,1fr)] gap-x-3 border-b border-primary px-3 py-2 last:border-b-0 @2xl/reader-content:grid-cols-[1.5ch_10ch_6ch_minmax(0,1fr)] ${
-                                todo ? 'text-muted' : ''
-                            } ${state === 'wait' ? 'bg-yellow/10' : ''}`}
-                        >
-                            <span
-                                className={`inline-block w-[1.5ch] text-center ${
-                                    state === 'done'
-                                        ? 'text-green'
-                                        : state === 'wait'
-                                        ? 'text-red dark:text-yellow'
-                                        : ''
-                                } ${state === 'run' ? 'animate-pulse' : ''}`}
-                                aria-hidden="true"
-                            >
-                                {GLYPH[state]}
-                            </span>
-                            <span className="font-bold">
-                                {name}{' '}
-                                <span
-                                    className={`font-normal ${ACTOR_COLOR[actor]} @2xl/reader-content:hidden ${
-                                        todo ? 'opacity-60' : ''
-                                    }`}
-                                >
-                                    ({actor})
-                                </span>
-                            </span>
-                            <span
-                                className={`hidden ${ACTOR_COLOR[actor]} @2xl/reader-content:inline ${
-                                    todo ? 'opacity-60' : ''
-                                }`}
-                            >
-                                {actor}
-                            </span>
-                            <span
-                                className={`col-start-2 font-sans text-secondary @2xl/reader-content:col-start-auto ${
-                                    todo ? 'opacity-60' : ''
-                                }`}
-                            >
-                                {description}
-                            </span>
+            <div ref={containerRef} className="relative mt-2 overflow-x-auto">
+                <span aria-hidden="true" className="invisible absolute w-0 overflow-hidden">
+                    <span ref={rulerRef} className="whitespace-pre text-13">
+                        {'x'.repeat(RULER_CHARACTERS)}
+                    </span>
+                </span>
+                <ol className="sr-only">
+                    {STEPS.map(({ name, actor, description }) => (
+                        <li key={name}>
+                            {name}, by {actor}: {description}
                         </li>
-                    )
-                })}
-            </ol>
-            <p
-                className={`m-0 border-t border-primary px-3 py-2 font-code text-sm text-green transition-opacity ${
-                    connected ? 'opacity-100' : 'opacity-0'
-                }`}
-                aria-hidden={!connected}
-            >
-                ✓ 12 events arrived in the last 30 seconds. You&apos;re connected.
-            </p>
+                    ))}
+                </ol>
+                <p role="status" className="sr-only">
+                    {connected ? CONNECTED_MESSAGE : ''}
+                </p>
+                <pre
+                    ref={listRef}
+                    aria-hidden="true"
+                    className="m-0 w-max bg-transparent p-0 font-['Source_Code_Pro','Source_Code_Pro_Box',Menlo,Consolas,monaco,monospace] text-13 leading-[1.2] text-secondary"
+                >
+                    <Rule widths={widths} left="┌" middle="┬" right="┐" />
+                    <Row cells={headerCells} className="font-bold text-primary" />
+                    <Rule widths={widths} left="├" middle="┼" right="┤" />
+                    {STEPS.map(({ name, actor, description }, index) => {
+                        const state = states[index]
+                        const dim = state === 'todo' ? 'opacity-50' : ''
+                        const nameLine = { text: name, className: `font-bold text-primary ${dim}` }
+                        const actorLine = { text: actor, className: `${ACTOR_COLOR[actor]} ${dim}` }
+                        const cells: Cell[] = [
+                            { width: 1, lines: [GLYPH[state]] },
+                            { width: STEP_WIDTH, lines: narrow ? [nameLine, actorLine] : [nameLine] },
+                            ...(narrow ? [] : [{ width: WHO_WIDTH, lines: [actorLine] }]),
+                            {
+                                width: descriptionWidth,
+                                lines: wrapWords(description, descriptionWidth).map((text) => ({
+                                    text,
+                                    className: dim,
+                                })),
+                            },
+                        ]
+                        return <Row key={name} cells={cells} className={state === 'wait' ? 'bg-yellow/15' : ''} />
+                    })}
+                    <Rule widths={widths} left="├" middle="┴" right="┤" />
+                    <Row
+                        cells={[
+                            {
+                                width: fullWidth,
+                                lines: wrapWords(CONNECTED_MESSAGE, fullWidth - 2).map((line, lineIndex) => ({
+                                    text: `${lineIndex === 0 ? '✓' : ' '} ${line}`,
+                                    className: connected ? 'text-green' : 'opacity-0',
+                                })),
+                            },
+                        ]}
+                    />
+                    <Rule widths={[fullWidth]} left="└" middle="" right="┘" />
+                </pre>
+            </div>
         </div>
     )
 }
