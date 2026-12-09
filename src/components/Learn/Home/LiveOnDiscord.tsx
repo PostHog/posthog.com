@@ -1,34 +1,17 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { IconCalendar, IconCoffee, IconMicrophone, IconRocket } from '@posthog/icons'
 // Named imports only: a namespace import pulls every hedgehog into the bundle (see Hogpedia/hogs.ts).
 import { HedgehogRemoteWork } from '@posthog/brand/hoggies'
 import { Logo } from '@posthog/brand/logo'
 import OSButton from 'components/OSButton'
 import { Button } from 'components/UI/Button'
-import { ToggleGroup } from 'components/RadixUI/ToggleGroup'
-import { Badge } from 'components/UI/Badge'
-import type { DiscordSession } from '../../../api/discord-sessions'
-import { POSTHOG_DISCORD_INVITE_URL, labelSessionTime, useDiscordSessions } from './useDiscordSessions'
+import { FALLBACK_COPY, POSTHOG_DISCORD_INVITE_URL, labelSessionTime, useDiscordSessions } from './useDiscordSessions'
+import { useDiscordLive } from './useDiscordLive'
 
-// TODO: Concept only. Replace the sample data with the Discord widget or the bot once the design is agreed.
-// The counts can come from the invite (approximate_presence_count). Voice channel occupancy needs the bot.
-// We show anonymous hogs, not member names or avatars, because members never agreed to show up on posthog.com.
-const SAMPLE_SERVER = { name: 'PostHog Builders', online: 214, members: 1430, established: 'Jan 2026' }
-
-// Only the coworking channel for now. It is the one people drop into without an event.
-const SAMPLE_ROOM = {
-    name: 'virtual-coworking',
-    blurb: 'Heads down, mics mostly muted. Say hi, then get to work.',
-    hogs: 4,
-}
-
-type PreviewState = 'live' | 'empty'
-
-// TODO: Remove this toggle when real data replaces the sample. It lets reviewers see both states.
-const PREVIEW_OPTIONS = [
-    { label: 'Live', value: 'live', default: true },
-    { label: 'Empty', value: 'empty' },
-]
+// Counts and the voice headcount come from the Discord bot (`useDiscordLive`). People in voice show as
+// anonymous hogs, never names or avatars.
+const SERVER = { name: 'PostHog Builders', established: 'Jan 2026' }
+const ROOM_BLURB = 'Heads down, mics mostly muted. Say hi, then get to work.'
 
 // Brand colors for the anonymous hogs, so a full room looks like a crowd and not a list of grey dots.
 const HOG_COLORS = [
@@ -40,41 +23,10 @@ const HOG_COLORS = [
 ]
 // The pixel hog from Hedgehog mode. Every seat is the same hog in a different color, so nobody is identifiable.
 const HOG_IMAGE = 'https://res.cloudinary.com/dmukukwp6/image/upload/w_64/hedgehog_mode_eaf3d50472.png'
-// TODO: The clip shows real members' names, avatars, and messages. Before it ships, get their OK or blur them,
-// and move the file to Cloudinary like the site's other videos. It is 30% faster than the original recording.
+// TODO: Move the clip to Cloudinary like the site's other videos. It is 30% faster than the original recording.
 const ACTIVITY_VIDEO = '/videos/learn-discord-activity'
 const CALENDAR_PATH = '/api/discord-sessions?format=ics'
-const HOUR_MS = 60 * 60 * 1000
-
-// Sample sessions for when the feed does not load (it does not on a local dev server).
-const sampleSessions = (nowMs: number): DiscordSession[] =>
-    [
-        { name: 'Virtual coworking', hours: 20, channelName: 'virtual-coworking' },
-        { name: 'Demo day', hours: 50, channelName: 'demo-day-stage' },
-        { name: 'Virtual coworking', hours: 92, channelName: 'virtual-coworking' },
-    ].map(({ name, hours, channelName }, index) => ({
-        id: `sample-${index}`,
-        name,
-        isLive: false,
-        startTimes: [new Date(Math.ceil(nowMs / HOUR_MS) * HOUR_MS + hours * HOUR_MS).toISOString()],
-        channelName,
-        location: null,
-        url: POSTHOG_DISCORD_INVITE_URL,
-        isRecurring: false,
-    }))
 const MAX_HOGS_SHOWN = 5
-const TICK_MS = 3500
-const ONLINE_WOBBLE = [0, 2, 3, 1, -1, -2, 0, 4, 2]
-
-/** Moves the sample numbers a little on a timer, so the concept shows what "real time" would feel like. */
-function useSampleTick(): number {
-    const [tick, setTick] = useState(0)
-    useEffect(() => {
-        const id = window.setInterval(() => setTick((t) => t + 1), TICK_MS)
-        return () => window.clearInterval(id)
-    }, [])
-    return tick
-}
 
 function LiveDot({ className = 'bg-brand-green' }: { className?: string }): JSX.Element {
     return (
@@ -146,23 +98,20 @@ function SevenSegment({ value }: { value: number }): JSX.Element {
 const HAZARD_TAPE =
     'h-2.5 [background-image:repeating-linear-gradient(135deg,theme(colors.brand.lemon.DEFAULT)_0_10px,theme(colors.dark)_10px_20px)]'
 
-function HogSeats({ hogs, speaker }: { hogs: number; speaker: number }): JSX.Element {
+function HogSeats({ hogs }: { hogs: number }): JSX.Element {
     const shown = Math.min(hogs, MAX_HOGS_SHOWN)
     return (
         <ul className="m-0 flex list-none items-center p-0 pl-1.5" aria-label={`${hogs} people in this channel`}>
-            {Array.from({ length: shown }, (_, i) => {
-                const isSpeaking = i === speaker % shown
-                return (
-                    <li
-                        key={i}
-                        className={`-ml-1.5 flex size-9 items-end justify-center overflow-hidden rounded-full border-2 border-white transition-shadow dark:border-dark ${
-                            HOG_COLORS[i % HOG_COLORS.length]
-                        } ${isSpeaking ? 'z-10 ring-2 ring-brand-green ring-offset-1' : ''}`}
-                    >
-                        <img src={HOG_IMAGE} alt="" className="size-7 object-contain" />
-                    </li>
-                )
-            })}
+            {Array.from({ length: shown }, (_, i) => (
+                <li
+                    key={i}
+                    className={`-ml-1.5 flex size-9 items-end justify-center overflow-hidden rounded-full border-2 border-white dark:border-dark ${
+                        HOG_COLORS[i % HOG_COLORS.length]
+                    }`}
+                >
+                    <img src={HOG_IMAGE} alt="" className="size-7 object-contain" />
+                </li>
+            ))}
             {hogs > MAX_HOGS_SHOWN && (
                 <li className="-ml-1.5 flex size-9 items-center justify-center rounded-full border-2 border-white bg-accent text-xs font-bold dark:border-dark">
                     +{hogs - MAX_HOGS_SHOWN}
@@ -172,7 +121,7 @@ function HogSeats({ hogs, speaker }: { hogs: number; speaker: number }): JSX.Ele
     )
 }
 
-/** The next few scheduled sessions, for when nobody is in voice. Uses the real feed, and sample sessions when it fails. */
+/** How many scheduled sessions to list when nobody is in voice. */
 const UP_NEXT_COUNT = 3
 
 /** A sticker icon for a session: a coffee for coworking, a rocket for anything else (demo days and the like). */
@@ -191,11 +140,18 @@ function SessionSticker({ name }: { name: string }): JSX.Element {
 /** The next few sessions as rows: date and time, the name, and a sticker icon. */
 function UpNext(): JSX.Element {
     const { sessions, status } = useDiscordSessions()
-    const [nowMs] = useState(() => Date.now())
-    const upNext = (status === 'loaded' ? sessions : sampleSessions(nowMs)).slice(0, UP_NEXT_COUNT)
+    if (status === 'loading') return <p className="m-0 text-sm text-secondary">Loading the schedule…</p>
+    if (status !== 'loaded') {
+        const { title, detail } = FALLBACK_COPY[status]
+        return (
+            <p className="m-0 text-sm">
+                <strong>{title}.</strong> <span className="text-secondary">{detail}.</span>
+            </p>
+        )
+    }
     return (
         <ol className="m-0 flex list-none flex-col gap-2 p-0">
-            {upNext.map((session) => {
+            {sessions.slice(0, UP_NEXT_COUNT).map((session) => {
                 const { weekday, month, day, time } = labelSessionTime(session)
                 return (
                     <li
@@ -220,7 +176,7 @@ function subscribeToCalendar(): void {
     window.location.href = `webcal://${window.location.host}${CALENDAR_PATH}`
 }
 
-function Room({ hogs, tick }: { hogs: number; tick: number }): JSX.Element {
+function Room({ hogs, channelName }: { hogs: number; channelName: string | null }): JSX.Element {
     const isLive = hogs > 0
     if (isLive) {
         return (
@@ -231,16 +187,16 @@ function Room({ hogs, tick }: { hogs: number; tick: number }): JSX.Element {
                     <div className="min-w-0 flex-1">
                         <p className="m-0 text-lg font-bold leading-tight">{hogs === 1 ? 'hog' : 'hogs'} coworking</p>
                         <p className="m-0 inline-flex items-center gap-1.5 text-sm text-secondary">
-                            <IconCoffee className="size-4" />#{SAMPLE_ROOM.name}
+                            <IconCoffee className="size-4" />#{channelName ?? 'virtual-office'}
                         </p>
                     </div>
                     <OnAirSign isLive />
                 </div>
                 <div className="flex flex-1 items-center gap-3 p-4">
                     <div className="min-w-0 flex-1">
-                        <p className="m-0 text-sm font-semibold">{SAMPLE_ROOM.blurb}</p>
+                        <p className="m-0 text-sm font-semibold">{ROOM_BLURB}</p>
                         <div className="mt-3">
-                            <HogSeats hogs={hogs} speaker={tick} />
+                            <HogSeats hogs={hogs} />
                         </div>
                     </div>
                     <HedgehogRemoteWork size={72} className="shrink-0" />
@@ -289,7 +245,10 @@ function Room({ hogs, tick }: { hogs: number; tick: number }): JSX.Element {
     )
 }
 
-function ServerCard({ online }: { online: number }): JSX.Element {
+const formatCount = (count: number | null | undefined): string =>
+    typeof count === 'number' ? count.toLocaleString('en-US') : '–'
+
+function ServerCard({ online, members }: { online?: number | null; members?: number | null }): JSX.Element {
     return (
         <div className="flex flex-col overflow-hidden rounded-md border border-primary bg-primary">
             {/* The clip grows to fill any extra height, so the card never has empty space under the button. */}
@@ -310,21 +269,21 @@ function ServerCard({ online }: { online: number }): JSX.Element {
                 <div className="relative z-10 flex aspect-square size-14 shrink-0 items-center justify-center self-start rounded-full border-4 border-white bg-white shadow-lg dark:border-dark">
                     <Logo layout="logomark" size={30} title="PostHog" />
                 </div>
-                <p className="m-0 mt-1 text-xs text-secondary">Discord server · Est. {SAMPLE_SERVER.established}</p>
+                <p className="m-0 mt-1 text-xs text-secondary">Discord server · Est. {SERVER.established}</p>
                 <h3 className="m-0 text-xl font-bold">
                     <span className="-mx-1 rounded-sm bg-brand-lemon/50 px-1 [box-decoration-break:clone]">
-                        {SAMPLE_SERVER.name}
+                        {SERVER.name}
                     </span>
                 </h3>
                 <dl className="m-0 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
                     <div className="flex items-center gap-1.5">
                         <LiveDot />
-                        <dd className="m-0 font-bold tabular-nums">{online.toLocaleString('en-US')}</dd>
+                        <dd className="m-0 font-bold tabular-nums">{formatCount(online)}</dd>
                         <dt className="text-secondary">online</dt>
                     </div>
                     <div className="flex items-center gap-1.5">
                         <span className="size-2.5 rounded-full bg-current opacity-40" aria-hidden="true" />
-                        <dd className="m-0 font-bold tabular-nums">{SAMPLE_SERVER.members.toLocaleString('en-US')}</dd>
+                        <dd className="m-0 font-bold tabular-nums">{formatCount(members)}</dd>
                         <dt className="text-secondary">members</dt>
                     </div>
                 </dl>
@@ -348,47 +307,28 @@ function ServerCard({ online }: { online: number }): JSX.Element {
     )
 }
 
-/** Concept: a live view of the Discord server (online count and the coworking voice channel), on sample data. */
+/** A live view of the Discord server: online and member counts, and who is in the coworking voice channel. */
 export default function LiveOnDiscord(): JSX.Element {
-    const tick = useSampleTick()
-    const [preview, setPreview] = useState<PreviewState>('live')
-    // A small, repeatable wobble so the count moves like a live number would.
-    const online = SAMPLE_SERVER.online + ONLINE_WOBBLE[tick % ONLINE_WOBBLE.length]
-    const hogs = preview === 'live' ? SAMPLE_ROOM.hogs : 0
+    const { feed } = useDiscordLive()
+    const hogs = feed?.voice.count ?? 0
 
     return (
         <section className="@container mb-12">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
-                    <h2 className="m-0 text-xl font-bold">Live on Discord</h2>
-                    {/* TODO: Remove this badge when real data replaces the sample (see README, "Discord page: before launch"). */}
-                    <Badge color="lemon" appearance="soft">
-                        Sample data
-                    </Badge>
-                </div>
-                <div className="flex items-center gap-2 text-sm text-secondary">
-                    Preview
-                    <ToggleGroup
-                        title="Preview"
-                        hideTitle
-                        size="sm"
-                        options={PREVIEW_OPTIONS}
-                        value={preview}
-                        onValueChange={(value) => setPreview(value as PreviewState)}
-                    />
-                </div>
-            </div>
+            <h2 className="m-0 text-xl font-bold">Live on Discord</h2>
             {hogs > 0 && (
                 <p className="m-0 mt-2 flex items-center gap-2 text-secondary">
                     <LiveDot className="bg-brand-coral" />
                     <span>
-                        <strong className="text-primary">{hogs} hogs</strong> are in voice right now. Come say hi.
+                        <strong className="text-primary">
+                            {hogs} {hogs === 1 ? 'hog is' : 'hogs are'}
+                        </strong>{' '}
+                        in voice right now. Come say hi.
                     </span>
                 </p>
             )}
             <div className="mt-4 grid gap-4 @3xl:grid-cols-[3fr_2fr]">
-                <ServerCard online={online} />
-                <Room hogs={hogs} tick={tick} />
+                <ServerCard online={feed?.online} members={feed?.members} />
+                <Room hogs={hogs} channelName={feed?.voice.channelName ?? null} />
             </div>
         </section>
     )
