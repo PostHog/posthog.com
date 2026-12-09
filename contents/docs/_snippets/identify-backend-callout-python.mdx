@@ -2,18 +2,4 @@
 >
 > In Python, you can do this through a context. All event captures in the same context will be tagged automatically with the correct `distinct_id`. Typically, you would set a fresh context and identify at the top of each route.
 >
-> ```python
-> from flask import session
-> from posthog import new_context, identify_context, capture
->
-> @app.get("/foo")
-> def foo():
->     with new_context(): # Set context at the top of a route
->         user_id = session.get("user_id")
->         if user_id:
->             identify_context(str(user_id))
->         capture("foo_viewed")
->     return {"status": "ok"}
-> ```
->
 > When possible, write a small piece of **middleware** that resolves your authenticated user, wrap a context around the request, and identifies it. Every `capture()` downstream is then attributed _automatically_. The SDK's Django middleware does this automatically and you can replicate it when using the plain Python SDK.
