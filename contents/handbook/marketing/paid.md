@@ -6,11 +6,11 @@ showTitle: true
 
 Paid ads sit with the <SmallTeam slug="demand-gen" />. They have two jobs: capture demand that already exists and introduce PostHog to people our brand and content do not reach on their own.
 
-We're putting more weight behind awareness: getting useful, distinctive work in front of more product engineers who don't already know us. Search still matters because it helps people who are already looking for a tool find us.
+We're putting more weight behind awareness: getting useful, distinctive work in front of our ICP who don't already know us. Search still matters because it helps people who are already looking for a tool find us, but not as much as brand awareness. 
 
 Ads are expensive, so we typically only advertise individual tools once they are generally available, have pricing, and have a feature set broadly on par with the main competitors.
 
-Unlike most demand gen teams, we do not optimize for demo bookings. PostHog is self-serve, so our ads should help someone understand the product and start using it without talking to sales. We're very much a PLG company and are proud of it. However, we may add some ABM ad efforts in the future.
+> Unlike most demand gen teams, we do not optimize for demo bookings. PostHog is self-serve, so our ads should help someone understand the product and start using it without talking to sales. We're very much a PLG company and are proud of it. However, we may add some ABM ads in the future to support outbound sales. 
 
 ## How we run paid campaigns
 
@@ -23,11 +23,7 @@ Every meaningful campaign should move through the same loop:
 
 We run experiments on a rolling basis to improve performance, but we work hard to avoid testing paralysis. If something works, we go for it; if it does not, we try something new. We do not fix what is not broken, but no campaign should go more than 30 days without a touch from the <SmallTeam slug="demand-gen">demand gen team</SmallTeam>, and we do not spend budget just because it is available.
 
-## How and when we use LLMs for paid ads
-
 Demand gen is a small team, so using AI to extend our capacity is critical, but we limit it to optimization with a human in the loop. We use a [Scout](/docs/self-driving/scouts) to keep tabs on current campaign and creative performance via messages in Slack, and the Windsor.ai and PostHog MCPs to investigate the data.
-
-All campaign ideation, creative work, strategy, media plans, and monthly Growth Reviews are designed and written by humans.
 
 ## How we allocate budget
 
@@ -45,7 +41,15 @@ We label each campaign in the media plan and review it against its own objective
 
 Ad platforms deliver the ads and help us diagnose delivery via CTRs and impressions. Because we do not use their third-party pixels, we're somewhat limited in how effectively we can use their algorithms. The [PostHog CDP](/data-pipelines) sends conversion signals such as click IDs and hashed user emails to support conversion bidding. We still use UTMs to understand the traffic we do get. Neither is how we judge whether awareness worked.
 
-PostHog's [Context Warehouse](/warehouse) is the data backend. The <PrivateLink url="https://us.posthog.com/project/2/dashboard/2104209">paid marketing dashboard</PrivateLink> is the live view, the <PrivateLink url="https://docs.google.com/spreadsheets/d/1ArZG48QUZ81y1RMCJ0PrA50DnAqoIyvo2cWmc4l-cYU">media plan</PrivateLink> is where we keep budget and pacing, and the monthly <PrivateLink url="https://docs.google.com/document/d/1H20mB0gWrISKZMOBlJ12avlyNC5yGRD3e97BVuABtys/edit?tab=t.p28mbb7wkucv#heading=h.97gmbiax4fyn">Growth Review</PrivateLink> is where we make and record decisions.
+PostHog's [warehouse](/warehouse) is the data backend. The <PrivateLink url="https://us.posthog.com/project/2/dashboard/2104209">paid marketing dashboard</PrivateLink> is the live view, the <PrivateLink url="https://docs.google.com/spreadsheets/d/1ArZG48QUZ81y1RMCJ0PrA50DnAqoIyvo2cWmc4l-cYU">media plan</PrivateLink> is where we keep budget and pacing, and the monthly <PrivateLink url="https://docs.google.com/document/d/1H20mB0gWrISKZMOBlJ12avlyNC5yGRD3e97BVuABtys/edit?tab=t.p28mbb7wkucv#heading=h.97gmbiax4fyn">Growth Review</PrivateLink> is where we make and record decisions.
+
+### Awareness campaigns
+
+Did we reach more of the right engineers? Start with reach in the intended audience and frequency where the channel can report them. Impressions are useful for checking delivery, but they're not unique reach. Don't add up reach across platforms and call it a count of people.
+
+Video completion and Engaged Visits can tell us if the creative held someone's attention. They're useful diagnostics alongside reach, not a requirement to click through. We don't use signups or cost per signup to decide if an awareness campaign worked.
+
+An <PrivateLink url="https://us.posthog.com/project/2/insights/c3lAMFxb">Engaged Visit</PrivateLink> has at least two pageviews, an autocaptured interaction, or 10 seconds on the site. Its purpose is to indicate whether the audience and creative lead someone to engage with PostHog in a way that suggests they are interested in our offering and want to learn more.
 
 ### Conversion campaigns
 
@@ -57,14 +61,6 @@ For campaigns whose job is demand capture, we use the following sequence:
 - **Revenue** is a lagging result and needs roughly three months to mature, so we use it to validate long-term effectiveness, not to judge or pivot ad campaigns month to month.
 
 See the <PrivateLink url="https://us.posthog.com/project/2/insights/EyekVfx2">Google Ads report for non-freemail org signups by product over the last 12 weeks</PrivateLink>.
-
-### Awareness campaigns
-
-Did we reach more of the right engineers? Start with reach in the intended audience and frequency where the channel can report them. Impressions are useful for checking delivery, but they're not unique reach. Don't add up reach across platforms and call it a count of people.
-
-Video completion and Engaged Visits can tell us if the creative held someone's attention. They're useful diagnostics alongside reach, not a requirement to click through. We don't use signups or cost per signup to decide if an awareness campaign worked.
-
-An <PrivateLink url="https://us.posthog.com/project/2/insights/c3lAMFxb">Engaged Visit</PrivateLink> has at least two pageviews, an autocaptured interaction, or 10 seconds on the site. Its purpose is to indicate whether the audience and creative lead someone to engage with PostHog in a way that suggests they are interested in our offering and want to learn more.
 
 ### What we cannot measure perfectly
 
@@ -88,9 +84,8 @@ We currently run ads on:
 - LinkedIn – _awareness_ (impressions and Engaged Visits)
 - X – _awareness_ (impressions and Engaged Visits)
 - YouTube – _awareness_ (video views and completion rate)
-- Connected TV – _awareness_ (video views and completion rate, experimental)
 
-We have previously tried and no longer use ChatGPT ads, Bing, Product Hunt, Carbon Ads, and Google Display because they did not help us meet our goals and distracted us from honing in on our best-performing ad platforms. We may try them again in the future as capacity allows.
+We have previously tried and no longer use Connected TV, ChatGPT ads, Bing, Product Hunt, Carbon Ads, and Google Display because they did not help us meet our goals and distracted us from honing in on our best-performing ad platforms. We may try them again in the future as capacity allows.
 
 Where a channel allows it, we focus on the US, Canada, UK, Germany, and France. We prefer targeting desktop users when the goal is conversion because PostHog is mainly used on desktop.
 
@@ -132,6 +127,6 @@ The <SmallTeam slug="demand-gen" /> owns the relationship with Hey Digital, ad p
 
 ## Growth review
 
-<TeamMember name="Cory Slater" /> runs a monthly Growth Review with the <SmallTeam slug="demand-gen" /> and <TeamMember name="Charles Cook" />. It is shared in <PrivateLink url="https://posthog.slack.com/archives/C0ALU3889A6">#group-marketing-content-brand</PrivateLink> and <PrivateLink url="https://posthog.slack.com/archives/C06LMMS3YP4">#team-blitzscale</PrivateLink>. We use it to reflect on the previous month's performance and plan the next one using leading indicators, while also checking longer-term performance through lagging results. It covers our broader marketing funnel, including organic, paid ads, and influencer spend. We review awareness and demand capture separately so a single cost-per-signup number doesn't decide both.
+<TeamMember name="Cory Slater" /> runs a monthly Growth Review with the <SmallTeam slug="demand-gen" /> and <TeamMember name="Charles Cook" />. It is shared in <PrivateLink url="https://posthog.slack.com/archives/C0ALU3889A6">#group-marketing-content-brand</PrivateLink> and <PrivateLink url="https://posthog.slack.com/archives/C06LMMS3YP4">#team-blitzscale</PrivateLink>. We use it to reflect on the previous month's performance and plan the next one using leading indicators, while also checking longer-term performance through lagging results. It covers our broader marketing funnel, including organic, paid ads, and influencer spend.
 
 See the <PrivateLink url="https://docs.google.com/spreadsheets/d/1ne0JMRKb_okluvrDiNV1H6h7EybRjMF2pg8JjrX6ZFU/edit?usp=sharing">Growth Review source sheet</PrivateLink> and <PrivateLink url="https://docs.google.com/document/d/1H20mB0gWrISKZMOBlJ12avlyNC5yGRD3e97BVuABtys/edit?tab=t.p28mbb7wkucv#heading=h.97gmbiax4fyn">monthly commentary</PrivateLink>.
