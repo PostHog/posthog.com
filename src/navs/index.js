@@ -1353,7 +1353,7 @@ export const handbookSidebar = [
         ],
     },
     {
-        name: 'Sales, CS & Onboarding',
+        name: 'Sales & Customer Success',
         url: '',
         children: [
             {
@@ -3563,6 +3563,10 @@ export const docsMenu = {
                                 {
                                     name: 'Claude Managed Agents',
                                     url: '/docs/api/oidc/claude-managed-agents',
+                                },
+                                {
+                                    name: 'Custom OIDC issuer',
+                                    url: '/docs/api/oidc/custom-issuer',
                                 },
                             ],
                         },

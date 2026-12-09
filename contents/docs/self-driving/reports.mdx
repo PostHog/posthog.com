@@ -24,6 +24,8 @@ A report is enriched and ranked:
 - **Charts** – where a finding is about something that moved, the report can carry the chart that shows it, so you can see the shape of the problem without rebuilding the query yourself.
 - **Tags** – a few short labels for the product area, feature, or entity the report is about, such as `session-replay`, `billing`, or `ingestion`. The investigating agent sets them and reuses your project's existing tags before it makes new ones, so related reports share a label. Read them through the [PostHog MCP](/docs/model-context-protocol) or the API.
 
+If research needs GitHub and PostHog can't access it – GitHub isn't connected, needs reconnecting, has no repository access, or is temporarily unavailable – research pauses instead of asking you which repository to use. It resumes automatically after you [reconnect GitHub](/docs/libraries/github) or grant repository access, or within about 15 minutes after a temporary GitHub outage clears. Reports paused for more than 48 hours aren't resumed automatically.
+
 A report also accumulates a history as work happens on it: the commits and pull requests opened against it, the code the investigating agent referenced, CI status and review comments on its PR, related reports, and any notes people left while triaging. You're reading the whole trail, not just the original finding.
 
 ## Ask AI about a report
