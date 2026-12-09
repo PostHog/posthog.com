@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react'
 import { IconCalendar, IconCoffee, IconMicrophone, IconRocket } from '@posthog/icons'
 import { Logo } from '@posthog/brand/logo'
 import OSButton from 'components/OSButton'
-import { Button } from 'components/UI/Button'
+import { IconButton } from 'components/UI/Button'
+import { Menu } from 'components/UI/Menu'
 import { FALLBACK_COPY, POSTHOG_DISCORD_INVITE_URL, labelSessionTime, useDiscordSessions } from './useDiscordSessions'
 import type { DiscordSession } from '../../../api/discord-sessions'
 import { useDiscordLive } from './useDiscordLive'
@@ -238,21 +239,26 @@ function Room({ hogs, channelName }: { hogs: number; channelName: string | null 
                     </p>
                 )}
                 <UpNext />
-                <div className="mt-auto flex flex-wrap items-center justify-end gap-3 pt-1">
-                    <a href={CALENDAR_PATH} className="text-sm font-semibold text-primary hover:underline">
-                        .ics file
-                    </a>
-                    <Button
-                        size="sm"
-                        appearance="outline"
-                        icon={<IconCalendar className="size-4" />}
-                        onClick={subscribeToCalendar}
-                    >
-                        Subscribe
-                    </Button>
-                    <Button size="sm" appearance="outline" onClick={subscribeInGoogleCalendar}>
-                        Google Calendar
-                    </Button>
+                <div className="mt-auto flex justify-end pt-1">
+                    <Menu.Root>
+                        <Menu.Trigger
+                            render={
+                                <IconButton
+                                    size="sm"
+                                    appearance="outline"
+                                    icon={<IconCalendar className="size-4" />}
+                                    aria-label="Add the schedule to your calendar"
+                                />
+                            }
+                        />
+                        <Menu.Popup align="end">
+                            <Menu.Item onClick={subscribeInGoogleCalendar}>Google Calendar</Menu.Item>
+                            <Menu.Item onClick={subscribeToCalendar}>Apple or Outlook calendar</Menu.Item>
+                            <Menu.LinkItem href={CALENDAR_PATH} download="posthog-discord.ics">
+                                Download .ics file
+                            </Menu.LinkItem>
+                        </Menu.Popup>
+                    </Menu.Root>
                 </div>
             </div>
         </div>
