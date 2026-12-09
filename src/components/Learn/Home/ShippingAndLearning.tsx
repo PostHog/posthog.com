@@ -128,7 +128,7 @@ function Meta({ post }: { post?: ShippedPost }): JSX.Element {
     return (
         <span className="flex h-5 items-center justify-between gap-3 text-[13px] leading-5 text-black/60">
             <span className="flex min-w-0 items-center gap-1.5">
-                <ProfileAvatar profile={post.author} />
+                <ProfileAvatar profile={post.author} photoOnly />
                 <span className="truncate font-semibold">{post.author?.attributes?.firstName || 'Anonymous'}</span>
             </span>
             <span className="shrink-0 tabular-nums">{post.replyLabel}</span>

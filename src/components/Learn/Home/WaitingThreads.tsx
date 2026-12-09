@@ -3,7 +3,6 @@ import removeMarkdown from 'remove-markdown'
 import { IconClock } from '@posthog/icons'
 import { ProfileAvatar } from 'components/Forum/PostRow'
 import Link from 'components/Link'
-import OSButton from 'components/OSButton'
 import { QuestionData, StrapiRecord } from 'lib/strapi'
 
 type ForumPost = StrapiRecord<QuestionData>
@@ -43,7 +42,7 @@ export function WaitingCard({ post, nowMs }: { post: ForumPost; nowMs: number })
     return (
         <li className="flex items-start gap-2.5">
             <span className="mt-6">
-                <ProfileAvatar profile={author} className="size-8" />
+                <ProfileAvatar profile={author} className="size-8" photoOnly />
             </span>
             <div className="min-w-0 flex-1">
                 <div className="flex h-6 items-center justify-between gap-2 px-1 text-xs text-secondary">
@@ -68,12 +67,7 @@ export function WaitingCard({ post, nowMs }: { post: ForumPost; nowMs: number })
                         {post.attributes.subject}
                     </Link>
                     <p className="m-0 mt-1 line-clamp-2 min-h-[2lh] text-sm leading-snug text-secondary">{excerpt}</p>
-                    <div className="mt-3 flex items-center justify-between gap-3">
-                        <span className="text-xs text-secondary">{replyStatus(post.attributes.numReplies ?? 0)}</span>
-                        <OSButton asLink to={threadUrl} size="sm" variant="primary" className="relative z-10">
-                            Reply
-                        </OSButton>
-                    </div>
+                    <p className="m-0 mt-3 text-xs text-secondary">{replyStatus(post.attributes.numReplies ?? 0)}</p>
                 </div>
             </div>
         </li>
@@ -96,7 +90,7 @@ export function WaitingCardPlaceholder(): JSX.Element {
                     <span className="mt-1 block min-h-[2lh] text-sm leading-snug">
                         <span className="block h-2.5 w-11/12 rounded-sm bg-accent" />
                     </span>
-                    <span className="mt-3 flex h-7 items-center">
+                    <span className="mt-3 flex h-4 items-center">
                         <span className="h-2.5 w-20 rounded-sm bg-accent" />
                     </span>
                 </div>

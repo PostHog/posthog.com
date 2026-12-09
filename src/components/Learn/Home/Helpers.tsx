@@ -45,7 +45,7 @@ function ThankYouPostcard({
             }`}
         >
             <span className="absolute right-3 top-3 rotate-3 rounded-sm border-2 border-dashed border-primary bg-accent p-1">
-                <ProfileAvatar profile={profile} className="size-10" />
+                <ProfileAvatar profile={profile} className="size-10" photoOnly />
             </span>
             <span className="block text-sm text-secondary">Thank you,</span>
             <span className="block truncate text-lg font-bold leading-tight">{name}</span>

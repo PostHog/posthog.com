@@ -1,33 +1,7 @@
 import React from 'react'
 import Link from 'components/Link'
-
-interface SessionRecap {
-    sessionName: string
-    heldOn: string
-    attendeeCount: number
-    covered: string[]
-    links: { label: string; to: string }[]
-}
-
-// Sample until recaps have a source the team writes to; never quote member messages here.
-const SAMPLE_RECAP: SessionRecap = {
-    sessionName: 'CoWorking Hangout Sesh',
-    heldOn: 'Wed, Dec 2',
-    attendeeCount: 12,
-    covered: [
-        'Two people wired up their first funnel and found the step where most signups drop off.',
-        'We walked through sending feature flag payloads to a mobile app without a release.',
-        'Someone asked how to keep test users out of insights, so we set up a filter together.',
-    ],
-    links: [
-        { label: 'Funnels', to: '/docs/product-analytics/funnels' },
-        { label: 'Feature flag payloads', to: '/docs/feature-flags/creating-feature-flags#payloads' },
-        {
-            label: 'Filter internal users',
-            to: '/docs/product-analytics/trends/filters#filtering-internal-and-test-users',
-        },
-    ],
-}
+// Never quote member messages in this file; the team writes each recap.
+import recap from '../../../../contents/learn/session-recap.json'
 
 function MemoField({ label, children }: { label: string; children: React.ReactNode }): JSX.Element {
     return (
@@ -39,7 +13,6 @@ function MemoField({ label, children }: { label: string; children: React.ReactNo
 }
 
 export default function LastSessionRecap(): JSX.Element {
-    const recap = SAMPLE_RECAP
     return (
         <section className="mt-12">
             <div className="flex items-baseline justify-between gap-4">

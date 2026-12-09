@@ -35,7 +35,7 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 | `YourLearning.tsx` | The Your learning section |
 | `ShippingAndLearning.tsx` | Shipped by friends: the `shipping-and-learning` pinboard, at the top of `/learn/friends` |
 | `WaitingThreads.tsx` | `WaitingCard`: a thread with no reply yet, drawn as the asker's speech bubble with how long they have waited. `OpenConversations` uses it |
-| `LastSessionRecap.tsx` | Last session, below Waiting for a community reply: a staff memo of the last Discord session. Its text is sample data until recaps have a source the team writes to. It never quotes member messages |
+| `LastSessionRecap.tsx` | Last session, below Waiting for a community reply: a staff memo of the last Discord session. Its text comes from `contents/learn/session-recap.json`, so a new recap is a content change. It never quotes member messages |
 | `InPersonEvents.tsx` | In person: up to 4 upcoming public, in-person events from the Strapi `/api/events`, through `useUpcomingEvents.ts` |
 | `useUpcomingEvents.ts` | One `useSWR` request for events from today on. It does not reuse `useEvents` from `src/pages/events.tsx`, which loads every event with photos and shows an error toast |
 | `Helpers.tsx` | Thank you, below Last session: one `ThankYouPostcard` per member |
