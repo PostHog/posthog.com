@@ -11,8 +11,6 @@ sourceId: Hail
 
 The Hail connector pulls the call, SMS, and email events of your Hail workspace into the PostHog data warehouse. Use it to analyze call and delivery outcomes next to your product events.
 
-The Hail source is currently in beta.
-
 ## Adding a data source
 
 1. Go to the [sources tab](https://app.posthog.com/data-management/sources) of the data pipeline section in PostHog.
