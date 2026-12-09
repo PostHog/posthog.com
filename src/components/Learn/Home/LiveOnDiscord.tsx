@@ -11,7 +11,6 @@ import { useDiscordLive } from './useDiscordLive'
 // Counts and the voice headcount come from the Discord bot (`useDiscordLive`). People in voice show as
 // anonymous hogs, never names or avatars.
 const SERVER = { name: 'PostHog Builders', established: 'Jan 2026' }
-const ROOM_BLURB = 'Heads down, mics mostly muted. Say hi, then get to work.'
 
 // Brand colors for the anonymous hogs, so a full room looks like a crowd and not a list of grey dots.
 const HOG_COLORS = [
@@ -46,7 +45,8 @@ function OnAirSign({ isLive }: { isLive: boolean }): JSX.Element {
         )
     }
     return (
-        <span className="inline-flex items-center gap-1.5 rounded-sm bg-brand-coral px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-widest text-white">
+        // A slow grow and shrink, so "on air" reads as live at a glance. Still for reduced motion.
+        <span className="inline-flex animate-grow-sm items-center gap-1.5 rounded-sm bg-brand-coral px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-widest text-white motion-reduce:animate-none">
             <span className="size-1.5 animate-pulse rounded-full bg-white" aria-hidden="true" />
             On air
         </span>
@@ -192,17 +192,18 @@ function Room({ hogs, channelName }: { hogs: number; channelName: string | null 
                     </div>
                     <OnAirSign isLive />
                 </div>
-                <div className="flex flex-1 items-center gap-3 p-4">
-                    <div className="min-w-0 flex-1">
-                        <p className="m-0 text-sm font-semibold">{ROOM_BLURB}</p>
-                        <div className="mt-3">
-                            <HogSeats hogs={hogs} />
-                        </div>
+                {/* Seats sit under the header and the hedgehog in the bottom corner, so extra height opens up between them. */}
+                <div className="flex flex-1 items-start justify-between gap-3 px-4 pt-4 pb-3">
+                    <div>
+                        <p className="m-0 mb-2 text-xs font-semibold uppercase tracking-wide text-secondary">
+                            In the room
+                        </p>
+                        <HogSeats hogs={hogs} />
                     </div>
-                    <HedgehogRemoteWork size={72} className="shrink-0" />
+                    <HedgehogRemoteWork size={72} className="shrink-0 self-end" />
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-primary px-4 py-2.5">
-                    <span className="text-sm font-bold">Drop in anytime. No invite needed.</span>
+                    <span className="text-sm font-bold">Come hang with other builders</span>
                     <OSButton
                         asLink
                         external
