@@ -29,7 +29,7 @@ PostHog can automatically capture these types of data without specific tracking 
 | [Navigation](/docs/product-analytics/autocapture#navigation-and-lifecycle-event-autocapture) | Captures pageviews, pageleaves, and screen views                                                                                |
 | [Clipboard](/docs/product-analytics/autocapture#clipboard-autocapture)                       | Captures copy and paste actions                                                                                                 |
 | [Heatmap](/docs/product-analytics/autocapture#heatmap-autocapture)                           | Shows where users interact with your product the most                                                                           |
-| [Dead clicks](/docs/product-analytics/autocapture#dead-clicks-autocapture)                   | Captures clicks that don't trigger a change to the page                                                                         |
+| [Dead clicks](/docs/product-analytics/autocapture#dead-clicks-autocapture)                   | Captures clicks and taps that don't trigger a change to the page or screen                                                      |
 | [Exception](/docs/error-tracking/start-here)                                                 | Captures errors and crashes. See the [error tracking](/docs/error-tracking/start-here) docs for more information.               |
 | [Session](/docs/session-replay/installation)                                                 | Records real user behavior for playback. See the [session replay](/docs/session-replay/installation) docs for more information. |
 | [Web vitals](/docs/web-analytics/web-vitals)                                                 | Captures largest contentful paint, first input delay, cumulative layout shift, and first contentful paint                       |
@@ -454,6 +454,12 @@ posthog.init('<ph_project_token>', {
 Providing a custom ignore list replaces the defaults, so include `.ph-no-capture` if you still want it to suppress dead click capture.
 
 > **Note:** The PostHog heatmap captures dead clicks for free, collecting only the coordinates of dead clicks to display in heatmaps. Enabling the autocapture of dead clicks here allows for deeper analysis and is priced as a standard product analytics event.
+
+### Dead taps on Android
+
+The [Android SDK](/docs/libraries/android) (3.68.0 or later) can capture dead taps on Android Views and Jetpack Compose elements. A `$dead_click` event is captured when the app shows no meaningful UI change for three seconds after a tap. This option is disabled by default. To enable it, set `captureDeadClicks = true` in your `PostHogAndroidConfig`. The project setting above does not control Android dead taps.
+
+See [capturing rage and dead taps on Android](/docs/product-analytics/capture-events#capturing-rage-and-dead-taps) for configuration and privacy controls.
 
 ## Analyzing autocaptured events and properties
 
