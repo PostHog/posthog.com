@@ -1,12 +1,155 @@
-<!--
-This snippet imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/ai-observability/_snippets/trace-event.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
+A trace is a group that contains multiple spans, generations, and embeddings. Traces can be manually sent as events or appear as pseudo-events automatically created from child events.
 
-import { OnboardingContentWrapper } from "components/Docs/OnboardingContentWrapper"
-import { TraceEvent } from "onboarding/ai-observability/_snippets/trace-event.tsx"
+**Event name**: `$ai_trace`
 
-<OnboardingContentWrapper>
-    <TraceEvent />
-</OnboardingContentWrapper>
+### Core properties
+
+<table className="my-4">
+<thead>
+<tr>
+<th style={{"minWidth":"150px"}}>
+
+Property
+
+</th>
+<th>
+
+Description
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style={{"minWidth":"150px"}}>
+
+`$ai_trace_id`
+
+</td>
+<td>
+
+The trace ID (a UUID to group related AI events together)<br />Must contain only letters, numbers, and special characters: `-`, `_`, `~`, `.`, `@`, `(`, `)`, `!`, `'`, `:`, `|`<br />Example: `d9222e05-8708-41b8-98ea-d4a21849e761`
+
+</td>
+</tr>
+<tr>
+<td style={{"minWidth":"150px"}}>
+
+`$ai_session_id`
+
+</td>
+<td>
+
+*(Optional)* Groups related traces into a session, which is what the Sessions tab reads. Set it if your product has multi-turn conversations. A workload that finishes in a single trace does not need it. Send it as null to say so explicitly, which tells the instrumentation checklist the workload is complete rather than missing a session id.<br />Must contain only letters, numbers, and special characters: `-`, `_`, `~`, `.`, `@`, `(`, `)`, `!`, `'`, `:`, `|`<br />Example: `session-abc-123`, `conv-user-456`
+
+</td>
+</tr>
+<tr>
+<td style={{"minWidth":"150px"}}>
+
+`$ai_input_state`
+
+</td>
+<td>
+
+The input of the whole trace<br />Example:
+
+```json
+[
+  {
+    "role": "user",
+    "content": "What's the weather in SF?"
+  }
+]
+```
+
+or any JSON-serializable state
+
+</td>
+</tr>
+<tr>
+<td style={{"minWidth":"150px"}}>
+
+`$ai_output_state`
+
+</td>
+<td>
+
+The output of the whole trace<br />Example:
+
+```json
+[
+  {
+    "role": "assistant",
+    "content": "The weather in San Francisco is..."
+  }
+]
+```
+
+or any JSON-serializable state
+
+</td>
+</tr>
+<tr>
+<td style={{"minWidth":"150px"}}>
+
+`$ai_latency`
+
+</td>
+<td>
+
+*(Optional)* The latency of the trace in seconds
+
+</td>
+</tr>
+<tr>
+<td style={{"minWidth":"150px"}}>
+
+`$ai_span_name`
+
+</td>
+<td>
+
+*(Optional)* The name of the trace<br />Example: `chat_completion`, `rag_pipeline`
+
+</td>
+</tr>
+<tr>
+<td style={{"minWidth":"150px"}}>
+
+`$ai_is_error`
+
+</td>
+<td>
+
+*(Optional)* Boolean to indicate if the trace encountered an error
+
+</td>
+</tr>
+<tr>
+<td style={{"minWidth":"150px"}}>
+
+`$ai_error`
+
+</td>
+<td>
+
+*(Optional)* The error message or object if the trace failed
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Pseudo-trace Events
+
+When you send generation (`$ai_generation`), span (`$ai_span`), or embedding (`$ai_embedding`) events with a `$ai_trace_id`, PostHog automatically creates a pseudo-trace event that appears in the dashboard as a parent grouping. These pseudo-traces:
+
+- Are not actual events in your data
+- Automatically aggregate metrics from child events (latency, tokens, costs)
+- Provide a hierarchical view of your AI operations
+- Do not require sending an explicit `$ai_trace` event
+
+This means you can either:
+1. Send explicit `$ai_trace` events to control the trace metadata
+2. Let PostHog automatically create pseudo-traces from your generation/span events

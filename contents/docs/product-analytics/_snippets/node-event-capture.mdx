@@ -1,14 +1,23 @@
-<!--
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/product-analytics/_snippets/node-event-capture.tsx
--->
+Capture custom events by calling the `capture` method:
 
-import { OnboardingContentWrapper } from "components/Docs/OnboardingContentWrapper"
-import { NodeEventCapture } from "onboarding/product-analytics/_snippets/node-event-capture.tsx"
+```javascript file=Node.js
+client.capture({
+    distinctId: 'user_123',
+    event: 'user_signed_up',
+    properties: {
+        plan: 'pro',
+        source: 'organic'
+    }
+})
 
-export const Snippet = () => (
-    <OnboardingContentWrapper>
-        <NodeEventCapture />
-    </OnboardingContentWrapper>
-)
+// Send queued events immediately. Use for example in a serverless environment
+// where the program may terminate before everything is sent.
+// Use `client.flush()` instead if you still need to send more events or fetch feature flags.
+client.shutdown()
+```
 
-<Snippet />
+<CalloutBox type="fyi" title="Serverless environments">
+
+In serverless environments like AWS Lambda or Vercel Edge Functions, call `client.shutdown()` before the function returns to ensure all events are sent.
+
+</CalloutBox>

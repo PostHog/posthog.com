@@ -4,12 +4,115 @@ platformLogo: hono
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/error-tracking/hono.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
+<Steps>
 
-import { ErrorTrackingHonoInstallationWrapper } from './_snippets/et-installation-wrapper.tsx'
+<Step title="Install the package" badge="required">
 
-<ErrorTrackingHonoInstallationWrapper />
+Install the PostHog Node.js library using your package manager:
+
+<MultiLanguage>
+
+```bash file=npm
+npm install posthog-node@6
+```
+
+```bash file=yarn
+yarn add posthog-node@6
+```
+
+```bash file=pnpm
+pnpm add posthog-node@6
+```
+
+```bash file=bun
+bun add posthog-node@6
+```
+
+</MultiLanguage>
+
+</Step>
+
+<Step title="Initialize PostHog" badge="required">
+
+Initialize the PostHog client with your project token:
+
+```javascript file=Node.js
+import { PostHog } from 'posthog-node'
+
+const client = new PostHog(
+    '<ph_project_token>',
+    {
+        host: '<ph_client_api_host>'
+    }
+)
+```
+
+</Step>
+
+<Step title="Send an event" badge="recommended">
+
+Once installed, you can manually send events to test your integration:
+
+```javascript file=Node.js
+client.capture({
+    distinctId: 'distinct_id_of_the_user',
+    event: 'event_name',
+    properties: {
+        property1: 'value',
+        property2: 'value',
+    },
+})
+
+// The client sends events in batches. Call shutdown() before the process
+// exits so that queued events are sent. In a long-running server, call it
+// once when the server stops.
+await client.shutdown()
+```
+
+</Step>
+
+<Step title="Exception handling example" badge="required">
+
+Hono uses [`app.onError`](https://hono.dev/docs/api/exception#handling-httpexception) to handle uncaught exceptions. You can take advantage of this for error tracking.
+
+Remember to **export** your [project token](https://app.posthog.com/settings/project#variables) as an environment variable.
+
+```typescript file=index.ts
+import { PostHog } from 'posthog-node'
+const posthog = new PostHog(process.env.POSTHOG_TOKEN!, { host: 'https://us.i.posthog.com' })
+app.onError(async (err, c) => {
+  posthog.captureException(err, {
+    distinctId: 'user_distinct_id_with_err_rethrow',
+    properties: {
+      path: c.req.path,
+      method: c.req.method,
+      url: c.req.url,
+      headers: c.req.header(),
+      // ... other properties
+    },
+  })
+  await posthog.flush()
+  // other error handling logic
+  return c.text('Internal Server Error', 500)
+})
+```
+
+</Step>
+
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
+
+Before proceeding, let's make sure exception events are being captured and sent to PostHog. You should see events appear in the activity feed.<br /><ProductScreenshot imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/SCR_20250729_ouxl_f788dd8cd2.png" imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/SCR_20250729_owae_7c3490822c.png" alt="Activity feed with events" classes="rounded" className="mt-10" padding={false} /><OSButton asLink size="sm" variant="secondary" to="https://app.posthog.com/activity/explore" external>Check for exceptions in PostHog</OSButton>
+
+</Step>
+
+<Step title="Upload source maps" badge="required">
+
+Great, you're capturing exceptions! If you serve minified bundles, the next step is to upload source maps to generate accurate stack traces.
+
+Let's continue to the next section.
+
+<CallToAction className="my-2" size="sm" to="/docs/error-tracking/upload-source-maps" external>Upload source maps</CallToAction>
+
+</Step>
+
+</Steps>

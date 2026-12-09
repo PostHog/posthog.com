@@ -32,17 +32,130 @@ tableOfContents: [
 ]
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/ai-observability/autogen.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { AutoGenInstallation } from 'onboarding/ai-observability/autogen.tsx'
-import { OnboardingContentWrapper } from 'components/Docs/OnboardingContentWrapper'
 import NotableGenerationProperties from '../_snippets/notable-generation-properties.mdx'
-import { addNextStepsStep } from './_snippets/shared-helpers.tsx'
+import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
+import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
-<OnboardingContentWrapper snippets={{ NotableGenerationProperties }}>
-    <AutoGenInstallation modifySteps={addNextStepsStep} />
-</OnboardingContentWrapper>
+<Steps>
+
+<Step title="Install dependencies" badge="required">
+
+<CalloutBox type="info" icon="IconInfo" title="Full working examples">
+
+See the complete [Python example](https://github.com/PostHog/posthog-python/tree/master/examples/example-ai-autogen) on GitHub. If you use the PostHog SDK wrapper instead of OpenTelemetry, see this example instead: [Python wrapper example](https://github.com/PostHog/posthog-python/tree/7223c52/examples/example-ai-autogen).
+
+</CalloutBox>
+
+Install the OpenTelemetry SDK, the OpenAI instrumentation, and AutoGen.
+
+```bash
+pip install autogen-agentchat "autogen-ext[openai]" openai opentelemetry-sdk "posthog[otel]~=8.0" opentelemetry-instrumentation-openai-v2
+```
+
+</Step>
+
+<Step title="Set up OpenTelemetry tracing" badge="required">
+
+Configure OpenTelemetry to auto-instrument OpenAI SDK calls and export traces to PostHog. PostHog converts `gen_ai.*` spans into `$ai_generation` events automatically.
+
+```python
+from opentelemetry import trace
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.resources import Resource, SERVICE_NAME
+from posthog.ai.otel import PostHogSpanProcessor
+from opentelemetry.instrumentation.openai_v2 import OpenAIInstrumentor
+
+resource = Resource(attributes={
+    SERVICE_NAME: "my-app",
+    "posthog.distinct_id": "user_123", # optional: identifies the user in PostHog
+    "foo": "bar", # custom properties are passed through
+})
+
+provider = TracerProvider(resource=resource)
+provider.add_span_processor(
+    PostHogSpanProcessor(
+        api_key="<ph_project_token>",
+        host="<ph_client_api_host>",
+    )
+)
+trace.set_tracer_provider(provider)
+
+OpenAIInstrumentor().instrument()
+```
+
+</Step>
+
+<Step title="Run your agents" badge="required">
+
+Use AutoGen as normal. PostHog automatically captures an `$ai_generation` event for each LLM call made through the OpenAI SDK that AutoGen uses internally.
+
+```python
+import asyncio
+from autogen_agentchat.agents import AssistantAgent
+from autogen_ext.models.openai import OpenAIChatCompletionClient
+
+model_client = OpenAIChatCompletionClient(
+    model="gpt-4o",
+    api_key="your_openai_api_key",
+)
+agent = AssistantAgent("assistant", model_client=model_client)
+
+async def main():
+    result = await agent.run(task="Say 'Hello World!'")
+    print(result)
+    await model_client.close()
+
+asyncio.run(main())
+```
+
+> **Note:** To capture LLM events anonymously, omit the `posthog.distinct_id` resource attribute and don't set a distinct ID in the PostHog context. See our docs on [anonymous vs identified events](/docs/data/anonymous-vs-identified-events) to learn more.
+
+You can expect captured `$ai_generation` events to have the following properties:
+
+<NotableGenerationProperties />
+
+</Step>
+
+<Step title="Users and sessions" badge="recommended">
+
+A server usually handles requests for many users, so a resource attribute can't say who
+each trace belongs to. Wrap each request in a PostHog context instead. The PostHog span
+processor adds the context's distinct ID and properties to every AI span started inside it.
+Other span processors and exporters on the same provider don't see them.
+
+Set `$ai_session_id` if your product has multi-turn conversations, so the Sessions tab can
+group their traces. Workloads that finish in a single trace, like batch jobs or one-shot
+generation, don't need it.
+
+```python file=Python
+# Requires posthog 7.70.0 or later
+import posthog
+
+with posthog.new_context():
+    posthog.identify_context(user_id)
+    posthog.tag("$ai_session_id", conversation_id)
+    posthog.tag("plan", "pro")  # custom properties work too
+
+    reply = handle_turn(user_message)
+```
+
+A distinct ID set this way takes priority over a `posthog.distinct_id` resource attribute,
+so you can keep the resource attribute as the fallback for work outside a request. If your
+instrumentation already sets the `gen_ai.conversation.id` attribute, PostHog uses it as
+the session ID, and an explicit `$ai_session_id` takes priority over it.
+
+</Step>
+
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
+
+<VerifyLlmEventsStep />
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<LlmaNextSteps />
+
+</Step>
+
+</Steps>

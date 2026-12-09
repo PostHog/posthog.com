@@ -5,22 +5,13 @@ platformIconName: IconAnthropic
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Sources: anthropic.tsx and claude-platform.tsx in
-https://github.com/PostHog/posthog/tree/master/docs/onboarding/ai-observability
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { AnthropicInstallation } from 'onboarding/ai-observability/anthropic.tsx'
-import { ClaudePlatformInstallation } from 'onboarding/ai-observability/claude-platform.tsx'
-import { OnboardingContentWrapper } from 'components/Docs/OnboardingContentWrapper'
 import AIObservabilityWizardHint from 'components/AIObservabilityWizardHint'
 import Tab from 'components/Tab'
 import NotableGenerationProperties from '../_snippets/notable-generation-properties.mdx'
-import { addNextStepsStep } from './_snippets/shared-helpers.tsx'
-import { ClaudePlatformBanner, ProjectToken, addClaudePlatformNextSteps } from './_snippets/claude-platform.tsx'
+import { ClaudePlatformBanner, NextStepsCards, ProjectToken } from './_snippets/claude-platform.tsx'
 import TouristInfoCallout from 'components/TouristInfoCallout'
+import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
+import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
 <Tab.Group tabs={['Claude Platform', 'Claude SDK']}>
 <Tab.List>
@@ -32,18 +23,641 @@ import TouristInfoCallout from 'components/TouristInfoCallout'
 
 <ClaudePlatformBanner />
 
-<OnboardingContentWrapper snippets={{ ProjectToken }}>
-    <ClaudePlatformInstallation modifySteps={addClaudePlatformNextSteps} />
-</OnboardingContentWrapper>
+<Steps>
+
+<Step title="Copy your project token" badge="required">
+
+<ProjectToken />
+
+A personal API key (`phx_...`) won't work here.
+
+</Step>
+
+<Step title="Choose how to send traces" badge="required">
+
+The Claude Platform can send traces from two places. Pick one for each PostHog project. If you use both, each request reaches PostHog twice.
+
+- **SDK tracing:** you set it up in your code with the Claude SDK. It covers the calls your app makes and the tools it runs itself. You can link traces to your users and add custom properties.
+- **Console destination:** you add PostHog in the Claude Console, with no code changes. It covers your Messages API requests, server tools such as web search, and Managed Agents sessions.
+
+<Tab.Group tabs={["SDK tracing","Console destination"]}>
+
+<Tab.List>
+<Tab>SDK tracing</Tab>
+<Tab>Console destination</Tab>
+</Tab.List>
+
+<Tab.Panels>
+
+<Tab.Panel>
+
+Install the Claude SDK with the steps in Anthropic's [OpenTelemetry guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk#install-the-sdk). Then install the OpenTelemetry packages. PostHog has a span processor for Python, Node, and Go. Java and Ruby use the standard OTLP exporter.
+
+<MultiLanguage>
+
+```bash file=Python
+pip install "posthog[otel]~=8.0"
+```
+
+```bash file=Node
+npm install @posthog/ai@8 @opentelemetry/sdk-trace-node @opentelemetry/resources @opentelemetry/exporter-trace-otlp-http
+```
+
+```bash file=Go
+go get github.com/posthog/posthog-go/otel/v2 go.opentelemetry.io/otel go.opentelemetry.io/otel/sdk
+```
+
+```kotlin file=Java
+dependencies {
+    implementation(platform("io.opentelemetry:opentelemetry-bom:1.57.0"))
+    implementation("io.opentelemetry:opentelemetry-sdk")
+    implementation("io.opentelemetry:opentelemetry-exporter-otlp")
+}
+```
+
+```bash file=Ruby
+bundle add opentelemetry-sdk opentelemetry-exporter-otlp
+```
+
+</MultiLanguage>
+
+Register a tracer provider before your first Claude call. Set the content mode to see prompts and responses, because the SDK sends metadata only by default:
+
+<MultiLanguage>
+
+```python file=Python
+from anthropic import Anthropic
+from opentelemetry import trace
+from opentelemetry.sdk.resources import SERVICE_NAME, Resource
+from opentelemetry.sdk.trace import TracerProvider
+from posthog.ai.otel import PostHogSpanProcessor
+
+resource = Resource(attributes={
+    SERVICE_NAME: "my-app",
+    "posthog.distinct_id": "user_123", # optional: identifies the user in PostHog
+    "foo": "bar", # custom properties are passed through
+})
+
+provider = TracerProvider(resource=resource)
+provider.add_span_processor(
+    PostHogSpanProcessor(
+        api_key="<ph_project_token>",
+        host="<ph_client_api_host>",
+    )
+)
+trace.set_tracer_provider(provider)
+
+client = Anthropic(open_telemetry={"traces": {"content_mode": "content"}})
+
+message = client.messages.create(
+    model="claude-opus-5",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "Tell me about hedgehogs"}],
+)
+
+# Flush the batched spans before a script exits.
+provider.shutdown()
+```
+
+```typescript file=Node
+import Anthropic from '@anthropic-ai/sdk'
+import { resourceFromAttributes } from '@opentelemetry/resources'
+import { NodeTracerProvider } from '@opentelemetry/sdk-trace-node'
+import { PostHogSpanProcessor } from '@posthog/ai/otel'
+
+const provider = new NodeTracerProvider({
+  resource: resourceFromAttributes({
+    'service.name': 'my-app',
+    'posthog.distinct_id': 'user_123', // optional: identifies the user in PostHog
+    foo: 'bar', // custom properties are passed through
+  }),
+  spanProcessors: [
+    new PostHogSpanProcessor({
+      projectToken: '<ph_project_token>',
+      host: '<ph_client_api_host>',
+    }),
+  ],
+})
+provider.register()
+
+const client = new Anthropic({ openTelemetry: { traces: { contentMode: 'content' } } })
+
+const message = await client.messages.create({
+  model: 'claude-opus-5',
+  max_tokens: 1024,
+  messages: [{ role: 'user', content: 'Tell me about hedgehogs' }],
+})
+
+// Flush the batched spans before a script exits.
+await provider.shutdown()
+```
+
+```go file=Go
+package main
+
+import (
+    "context"
+    "fmt"
+
+    "github.com/anthropics/anthropic-sdk-go"
+    "github.com/anthropics/anthropic-sdk-go/option"
+    posthogotel "github.com/posthog/posthog-go/otel/v2"
+    "go.opentelemetry.io/otel"
+    "go.opentelemetry.io/otel/attribute"
+    "go.opentelemetry.io/otel/propagation"
+    sdkresource "go.opentelemetry.io/otel/sdk/resource"
+    sdktrace "go.opentelemetry.io/otel/sdk/trace"
+)
+
+func main() {
+    ctx := context.Background()
+
+    processor, err := posthogotel.NewSpanProcessor(ctx, "<ph_project_token>",
+        posthogotel.WithHost("<ph_client_api_host>"),
+    )
+    if err != nil {
+        panic(err)
+    }
+
+    resource := sdkresource.NewWithAttributes("",
+        attribute.String("service.name", "my-app"),
+        attribute.String("posthog.distinct_id", "user_123"), // optional: identifies the user in PostHog
+        attribute.String("foo", "bar"), // custom properties are passed through
+    )
+    provider := sdktrace.NewTracerProvider(
+        sdktrace.WithResource(resource),
+        sdktrace.WithSpanProcessor(processor),
+    )
+    // Flush the batched spans before the program exits.
+    defer provider.Shutdown(ctx)
+    otel.SetTracerProvider(provider)
+    otel.SetTextMapPropagator(propagation.TraceContext{})
+
+    client := anthropic.NewClient(
+        option.WithOpenTelemetryTracesContentMode(option.OpenTelemetryContentModeContent),
+    )
+
+    message, err := client.Messages.New(ctx, anthropic.MessageNewParams{
+        Model:     anthropic.ModelClaudeOpus5,
+        MaxTokens: 1024,
+        Messages: []anthropic.MessageParam{
+            anthropic.NewUserMessage(anthropic.NewTextBlock("Tell me about hedgehogs")),
+        },
+    })
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(message.StopReason)
+}
+```
+
+```java file=Java
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.core.opentelemetry.OpenTelemetryContentMode;
+import com.anthropic.core.opentelemetry.OpenTelemetryOptions;
+import com.anthropic.models.messages.MessageCreateParams;
+import com.anthropic.models.messages.Model;
+import io.opentelemetry.api.common.AttributeKey;
+import io.opentelemetry.api.common.Attributes;
+import io.opentelemetry.api.trace.propagation.W3CTraceContextPropagator;
+import io.opentelemetry.context.propagation.ContextPropagators;
+import io.opentelemetry.exporter.otlp.http.trace.OtlpHttpSpanExporter;
+import io.opentelemetry.sdk.OpenTelemetrySdk;
+import io.opentelemetry.sdk.resources.Resource;
+import io.opentelemetry.sdk.trace.SdkTracerProvider;
+import io.opentelemetry.sdk.trace.export.BatchSpanProcessor;
+
+public class Main {
+    public static void main(String[] args) {
+        var exporter = OtlpHttpSpanExporter.builder()
+            .setEndpoint("<ph_client_api_host>/i/v0/ai/otel")
+            .addHeader("Authorization", "Bearer <ph_project_token>")
+            .build();
+
+        var resource = Resource.getDefault().merge(Resource.create(Attributes.of(
+            AttributeKey.stringKey("service.name"), "my-app",
+            AttributeKey.stringKey("posthog.distinct_id"), "user_123", // optional: identifies the user in PostHog
+            AttributeKey.stringKey("foo"), "bar"))); // custom properties are passed through
+
+        var tracerProvider = SdkTracerProvider.builder()
+            .setResource(resource)
+            .addSpanProcessor(BatchSpanProcessor.builder(exporter).build())
+            .build();
+        OpenTelemetrySdk.builder()
+            .setTracerProvider(tracerProvider)
+            .setPropagators(ContextPropagators.create(W3CTraceContextPropagator.getInstance()))
+            .buildAndRegisterGlobal();
+
+        var envOptions = OpenTelemetryOptions.fromEnv();
+        var client = AnthropicOkHttpClient.builder()
+            .fromEnv()
+            .openTelemetry(envOptions.toBuilder()
+                .traces(envOptions.traces().toBuilder()
+                    .contentMode(OpenTelemetryContentMode.CONTENT)
+                    .build())
+                .build())
+            .build();
+
+        var message = client.messages().create(MessageCreateParams.builder()
+            .model(Model.CLAUDE_OPUS_5)
+            .maxTokens(1024)
+            .addUserMessage("Tell me about hedgehogs")
+            .build());
+
+        // Flush the batched spans before the program exits.
+        tracerProvider.close();
+    }
+}
+```
+
+```ruby file=Ruby
+require "anthropic"
+require "opentelemetry/sdk"
+require "opentelemetry/exporter/otlp"
+
+OpenTelemetry::SDK.configure do |config|
+  config.resource = OpenTelemetry::SDK::Resources::Resource.create(
+    "service.name" => "my-app",
+    "posthog.distinct_id" => "user_123", # optional: identifies the user in PostHog
+    "foo" => "bar" # custom properties are passed through
+  )
+  config.add_span_processor(
+    OpenTelemetry::SDK::Trace::Export::BatchSpanProcessor.new(
+      OpenTelemetry::Exporter::OTLP::Exporter.new(
+        endpoint: "<ph_client_api_host>/i/v0/ai/otel",
+        headers: {"Authorization" => "Bearer <ph_project_token>"}
+      )
+    )
+  )
+end
+
+client = Anthropic::Client.new(open_telemetry: {traces: {content_mode: :content}})
+
+message = client.messages.create(
+  model: Anthropic::Model::CLAUDE_OPUS_5,
+  max_tokens: 1024,
+  messages: [{role: "user", content: "Tell me about hedgehogs"}]
+)
+
+# Flush the batched spans before a script exits.
+OpenTelemetry.tracer_provider.shutdown
+```
+
+</MultiLanguage>
+
+You can also set the content mode with the `ANTHROPIC_OPEN_TELEMETRY_TRACES_CONTENT_MODE=content` environment variable.
+
+To group several calls into one session, set a conversation ID on the client or the request, as described in [Configure the SDK](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk#configure-the-sdk). PostHog uses it as the session ID.
+
+</Tab.Panel>
+
+<Tab.Panel>
+
+<CalloutBox type="fyi" icon="IconInfo">
+
+API tracing does not yet support person identification or custom properties. Anthropic is exploring ways to support this in the future.
+
+</CalloutBox>
+
+In the Claude Console, open the [OpenTelemetry settings](https://platform.claude.com/settings/telemetry-destinations) of your organization and click **Add destination**. You need an admin role.
+
+1. **Provider:** PostHog.
+2. **Region:** US if you log in at `us.posthog.com`, EU if you log in at `eu.posthog.com`.
+3. **Project token:** paste your `phc_` token.
+4. **Content mode:** pick **Full content** to see every prompt and response in PostHog. **Metadata only** sends tokens, costs, and timing without the messages.
+5. **Workspaces:** choose which workspaces send their traces to PostHog: **All**, **Selected**, or **All except**.
+
+<ProductScreenshot imageLight="/images/docs/ai-observability/claude-platform-add-destination.png" imageDark="/images/docs/ai-observability/claude-platform-add-destination.png" alt="The Add destination form in the Claude Console with PostHog selected as the provider" classes="rounded" />
+
+Click **Add destination**. Your code doesn't change.
+
+Anthropic's [OpenTelemetry guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry) covers workspaces, delivery health, and every span and attribute.
+
+</Tab.Panel>
+
+</Tab.Panels>
+
+</Tab.Group>
+
+</Step>
+
+<Step title="Call Claude and see the trace" badge="required">
+
+Call Claude the way you already do, then open [AI Observability](https://app.posthog.com/ai-observability/traces). Each request shows up as an `anthropic.messages.create` trace, with its cost, tokens, and messages.
+
+- **SDK tracing:** if you use the tool runner, each tool it runs gets its own span.
+- **Console destination:** the trace holds an `anthropic.model_request` span for each model request. A request can have more than one, for example when the model uses web search.
+
+**Using Managed Agents?** A Console destination also sends your sessions, with a span for each turn, model request, and tool use:
+
+<ProductScreenshot imageLight="/images/docs/ai-observability/claude-platform-managed-agents-trace.png" imageDark="/images/docs/ai-observability/claude-platform-managed-agents-trace.png" alt="A Managed Agents trace in PostHog: session turns with model requests and bash tool uses on a timeline, and the turn input and output" classes="rounded" />
+
+The turn holds the agent's input and output, each model request holds its tokens and cost, and each tool use holds its arguments and result. A session can span several traces. To follow one session, filter by `anthropic.session.id`.
+
+</Step>
+
+<Step title="Users and sessions" badge="recommended">
+
+This step applies to SDK tracing in Python, Node, and Go.
+
+A server usually handles requests for many users, so a resource attribute can't say who
+each trace belongs to. Wrap each request in a PostHog context instead. The PostHog span
+processor adds the context's distinct ID and properties to every AI span started inside it.
+Other span processors and exporters on the same provider don't see them.
+
+Set `$ai_session_id` if your product has multi-turn conversations, so the Sessions tab can
+group their traces. Workloads that finish in a single trace, like batch jobs or one-shot
+generation, don't need it.
+
+<MultiLanguage>
+
+```python file=Python
+# Requires posthog 7.70.0 or later
+import posthog
+
+with posthog.new_context():
+    posthog.identify_context(user_id)
+    posthog.tag("$ai_session_id", conversation_id)
+    posthog.tag("plan", "pro")  # custom properties work too
+
+    reply = handle_turn(user_message)
+```
+
+```typescript file=Node
+// Requires @posthog/ai 8.14.0 and posthog-node 5.15.0 or later
+import { PostHog } from 'posthog-node'
+
+const posthog = new PostHog('<ph_project_token>', { host: '<ph_client_api_host>' })
+
+const provider = new NodeTracerProvider({
+  // ...the rest of your setup from the earlier step
+  spanProcessors: [
+    new PostHogSpanProcessor({
+      projectToken: '<ph_project_token>',
+      host: '<ph_client_api_host>',
+      client: posthog,
+    }),
+  ],
+})
+
+const reply = await posthog.withContext(
+  {
+    distinctId: userId,
+    properties: {
+      $ai_session_id: conversationId,
+      plan: 'pro', // custom properties work too
+    },
+  },
+  () => handleTurn(userMessage)
+)
+```
+
+```go file=Go
+// Requires github.com/posthog/posthog-go/otel/v2
+import "github.com/posthog/posthog-go/v2"
+
+ctx = posthog.WithRequestContext(ctx, posthog.RequestContext{
+    DistinctId: userID,
+    Properties: posthog.Properties{
+        "$ai_session_id": conversationID,
+        "plan":           "pro", // custom properties work too
+    },
+})
+
+reply := handleTurn(ctx, userMessage)
+```
+
+</MultiLanguage>
+
+On Node, install `posthog-node` and pass the client as the `client` option of your
+`PostHogSpanProcessor`. Without it, the processor doesn't read the context.
+
+In Go, `posthog.NewRequestContextMiddleware` fills the context for each HTTP request
+from the `X-PostHog-Distinct-Id` and `X-PostHog-Session-Id` headers. The session
+header sets the web session ID (`$session_id`), not `$ai_session_id`, so set
+`$ai_session_id` in `Properties` to group traces in the Sessions tab.
+
+A distinct ID set this way takes priority over a `posthog.distinct_id` resource attribute,
+so you can keep the resource attribute as the fallback for work outside a request. If your
+instrumentation already sets the `gen_ai.conversation.id` attribute, PostHog uses it as
+the session ID, and an explicit `$ai_session_id` takes priority over it.
+
+</Step>
+
+<Step title="Keep an eye on your agent" badge="recommended">
+
+<NextStepsCards />
+
+</Step>
+
+<Step title="Troubleshooting" badge="optional">
+
+- **Delivery shows Failing with a 401:** the token in the Claude Console is a personal API key. Use your project token.
+- **Delivery shows Healthy, but PostHog is empty:** check that the token comes from this project and that the region matches your PostHog cloud.
+- **No traces from a Console destination:** check that the destination's **Workspaces** setting covers the workspace of your API key. Traces can take up to a minute to arrive.
+- **No traces from the Claude SDK:** register the tracer provider before the first Claude call. `ANTHROPIC_OPEN_TELEMETRY=false` turns the spans off.
+- **Traces stop at the end of a script:** shut down the tracer provider before the script exits, as the samples do, so the last batch is sent.
+- **No prompts or responses:** in the Claude Console, the destination uses **Metadata only**. Organizations with a data-handling restriction, such as HIPAA, always export metadata only. With the Claude SDK, set the content mode to `content` on the client.
+- **Each request appears twice:** a Claude Console destination and the Claude SDK both send this project the same requests. Remove one of the two.
+
+For other questions, see [AI Observability troubleshooting](/docs/ai-observability/troubleshooting).
+
+</Step>
+
+</Steps>
 
 </Tab.Panel>
 <Tab.Panel>
 
 <AIObservabilityWizardHint className="mb-8" />
 
-<OnboardingContentWrapper snippets={{ NotableGenerationProperties }}>
-    <AnthropicInstallation modifySteps={addNextStepsStep} />
-</OnboardingContentWrapper>
+<Steps>
+
+<Step title="Install dependencies" badge="required">
+
+<CalloutBox type="info" icon="IconInfo" title="Full working examples">
+
+See the complete [Node.js](https://github.com/PostHog/posthog-js/tree/main/examples/example-ai-anthropic) and [Python](https://github.com/PostHog/posthog-python/tree/master/examples/example-ai-anthropic) examples on GitHub.
+
+</CalloutBox>
+
+Install the PostHog SDK and the Anthropic SDK.
+
+<MultiLanguage>
+
+```bash file=Python
+pip install posthog~=8.0 anthropic
+```
+
+```bash file=Node
+npm install @posthog/ai@8 posthog-node@6 @anthropic-ai/sdk
+```
+
+```prose file=Go
+PostHog doesn't have a Go wrapper for this SDK yet. Use the [OpenTelemetry integration](https://posthog.com/docs/ai-observability/installation/opentelemetry) instead.
+```
+
+</MultiLanguage>
+
+</Step>
+
+<Step title="Configure PostHog" badge="required">
+
+Create a PostHog client, then swap in PostHog's Anthropic wrapper.
+
+<MultiLanguage>
+
+```python file=Python
+from posthog import Posthog
+from posthog.ai.anthropic import Anthropic
+import time, uuid
+
+posthog = Posthog("<ph_project_token>", host="<ph_client_api_host>")
+
+client = Anthropic(
+    api_key="sk-ant-api...",
+    posthog_client=posthog,
+)
+```
+
+```typescript file=Node
+import { Anthropic } from '@posthog/ai/anthropic'
+import { PostHog } from 'posthog-node'
+
+const posthog = new PostHog('<ph_project_token>', { host: '<ph_client_api_host>' })
+
+const client = new Anthropic({
+  apiKey: 'sk-ant-api...',
+  posthog,
+})
+```
+
+</MultiLanguage>
+
+</Step>
+
+<Step title="Call Anthropic" badge="required">
+
+When you use the wrapped client to call Anthropic, PostHog automatically captures an
+`$ai_generation` event.
+
+<MultiLanguage>
+
+```python file=Python
+trace_id = str(uuid.uuid4())
+
+response = client.messages.create(
+    model="claude-sonnet-4-5",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "What's the weather in Paris?"}],
+    tools=tools,
+    posthog_distinct_id="user_123",
+    posthog_trace_id=trace_id,
+    posthog_properties={
+        "$ai_session_id": "conversation-abc",
+    },
+)
+```
+
+```typescript file=Node
+const traceId = crypto.randomUUID()
+
+const response = await client.messages.create({
+  model: 'claude-sonnet-4-5',
+  max_tokens: 1024,
+  messages: [{ role: 'user', content: "What's the weather in Paris?" }],
+  tools,
+  posthogDistinctId: 'user_123',
+  posthogTraceId: traceId,
+  posthogProperties: {
+    $ai_session_id: 'conversation-abc',
+  },
+})
+```
+
+</MultiLanguage>
+
+> **Note:** If you want to capture LLM events anonymously, omit `posthog_distinct_id` from the call. See our docs on [anonymous vs identified events](/docs/data/anonymous-vs-identified-events) to learn more.
+
+You can expect captured `$ai_generation` events to have the following properties:
+
+<NotableGenerationProperties />
+
+</Step>
+
+<Step title="Capture tool calls as spans" badge="optional">
+
+For standard responses, the posthog client captures it as a generation. For all tool
+calls, you must manually capture them as `$ai_span` events.
+
+<MultiLanguage>
+
+```python file=Python
+for block in response.content:
+    if block.type != "tool_use":
+        continue
+
+    start = time.time()
+    result = run_tool(block.name, block.input)
+
+    posthog.capture_ai(
+        distinct_id="user_123",
+        event="$ai_span",
+        properties={
+            "$ai_trace_id": trace_id,
+            "$ai_session_id": "conversation-abc",
+            "$ai_span_id": str(uuid.uuid4()),
+            "$ai_span_name": block.name,
+            "$ai_input_state": block.input,
+            "$ai_output_state": result,
+            "$ai_latency": time.time() - start,
+        },
+    )
+```
+
+```typescript file=Node
+for (const block of response.content) {
+  if (block.type !== 'tool_use') continue
+
+  const start = Date.now()
+  const result = await runTool(block.name, block.input)
+
+  posthog.captureAi({
+    distinctId: 'user_123',
+    event: '$ai_span',
+    properties: {
+      $ai_trace_id: traceId,
+      $ai_session_id: 'conversation-abc',
+      $ai_span_id: crypto.randomUUID(),
+      $ai_span_name: block.name,
+      $ai_input_state: block.input,
+      $ai_output_state: result,
+      $ai_latency: (Date.now() - start) / 1000,
+    },
+  })
+}
+```
+
+</MultiLanguage>
+
+See [spans](/docs/ai-observability/spans) for the full list of span
+properties.
+
+</Step>
+
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
+
+<VerifyLlmEventsStep />
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<LlmaNextSteps />
+
+</Step>
+
+</Steps>
 
 </Tab.Panel>
 </Tab.Panels>

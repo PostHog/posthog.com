@@ -4,19 +4,150 @@ platformLogo: react
 tableOfContents: []
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/surveys/react-native.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { ReactNativeSurveysInstallationWrapper } from "./_snippets/surveys-installation-wrapper.tsx";
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 
 <AgentIntegrationSection framework="React Native" />
 
-<ReactNativeSurveysInstallationWrapper />
+<Steps>
+
+<Step title="Install the package" badge="required">
+
+Install the PostHog React Native library and its dependencies:
+
+<MultiLanguage>
+
+```bash file=Expo
+npx expo install posthog-react-native@5 expo-file-system expo-application expo-device expo-localization
+```
+
+```bash file=yarn
+yarn add posthog-react-native@5 @react-native-async-storage/async-storage react-native-device-info react-native-localize
+
+# for iOS
+cd ios && pod install
+```
+
+```bash file=npm
+npm i -s posthog-react-native@5 @react-native-async-storage/async-storage react-native-device-info react-native-localize
+
+# for iOS
+cd ios && pod install
+```
+
+</MultiLanguage>
+
+</Step>
+
+<Step title="Configure PostHog" badge="required">
+
+PostHog is most easily used via the `PostHogProvider` component. Wrap your app with the provider:
+
+```tsx file=App.tsx
+import { PostHogProvider } from 'posthog-react-native'
+
+export function MyApp() {
+    return (
+        <PostHogProvider
+            projectToken="<ph_project_token>"
+            options={{
+                host: "<ph_client_api_host>",
+            }}
+        >
+            <RestOfApp />
+        </PostHogProvider>
+    )
+}
+```
+
+</Step>
+
+<Step title="Send events" badge="recommended">
+
+Once installed, PostHog will automatically start capturing events. You can also manually send events using the `usePostHog` hook:
+
+```tsx file=Component.tsx
+import { usePostHog } from 'posthog-react-native'
+
+function MyComponent() {
+    const posthog = usePostHog()
+
+    const handlePress = () => {
+        posthog.capture('button_pressed', {
+            button_name: 'signup'
+        })
+    }
+
+    return <Button onPress={handlePress} title="Sign Up" />
+}
+```
+
+</Step>
+
+<Step title="Install surveys dependencies" badge="required">
+
+Other than the PostHog SDK, Surveys requires a few additional dependencies to be installed.
+
+<MultiLanguage>
+
+```bash file=yarn
+yarn add react-native-safe-area-context react-native-svg
+```
+
+```bash file=npm
+npm i -s react-native-safe-area-context react-native-svg
+```
+
+</MultiLanguage>
+
+</Step>
+
+<Step title="Add the surveys provider" badge="required">
+
+Add `PostHogSurveyProvider` to your app anywhere inside `PostHogProvider`. This component fetches surveys. It also acts as the root for where popover surveys are rendered.
+
+```typescript file=App.tsx
+<PostHogProvider /*... your config ...*/>
+  <PostHogSurveyProvider>{children}</PostHogSurveyProvider>
+</PostHogProvider>
+```
+
+If you're not using the `PostHogProvider`, add `PostHogSurveyProvider` to your app anywhere inside your app root component.
+
+```typescript file=App.tsx
+<YourAppRoot>
+  <PostHogSurveyProvider>{children}</PostHogSurveyProvider>
+</YourAppRoot>
+```
+
+You can also pass your `client` instance to the `PostHogSurveyProvider`.
+
+```typescript file=App.tsx
+<PostHogSurveyProvider client={posthog}>
+    {children}
+</PostHogSurveyProvider>
+```
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+After installing the PostHog SDK, you can create your first survey.
+
+| Resource | Description |
+|----------|-------------|
+| [Creating surveys](/docs/surveys/creating-surveys) | Learn how to build and customize your surveys |
+| [Targeting surveys](/docs/surveys/targeting) | Show surveys to specific users based on properties, events, or feature flags |
+| [How to create custom surveys](/tutorials/survey) | Build advanced survey experiences with custom code |
+| [Framework guides](/docs/surveys/tutorials#framework-guides) | Setup guides for React, Next.js, Vue, and other frameworks |
+| [More tutorials](/docs/surveys/tutorials) | Other real-world examples and use cases |
+
+You should also [identify](/docs/product-analytics/identify) users and [capture events](/docs/product-analytics/capture-events) with PostHog to control who and when to show surveys to your users.
+
+Not all survey features are available on every SDK. See the [SDK feature support matrix](/docs/surveys/sdk-feature-support) for a full comparison.
+
+</Step>
+
+</Steps>
 
 ## Supported features
 

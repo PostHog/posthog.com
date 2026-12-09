@@ -4,20 +4,210 @@ platformLogo: flutter
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/session-replay/flutter.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { SRFlutterInstallationWrapper } from './_snippets/sr-installation-wrapper.tsx'
 import FlutterCocoaPodsNotice from "../../_snippets/flutter-cocoapods-notice.mdx"
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 
 <AgentIntegrationSection framework="Flutter" />
 
-<SRFlutterInstallationWrapper />
+<Steps>
+
+<Step title="Install the package" badge="required">
+
+Add the PostHog Flutter SDK to your `pubspec.yaml`:
+
+```yaml file=pubspec.yaml
+posthog_flutter: ^6.0.0
+```
+
+`posthog_flutter 6.0` requires Flutter 3.41 or later on every platform.
+
+If you embed Flutter in an iOS app as a module (`flutter create -t module`), use Flutter 3.50 or later and build it with `flutter build swift-package`. Earlier Flutter versions install module plugins with CocoaPods, and `posthog_flutter` 6.0 has no podspec, so stay on `posthog_flutter` 5.x there.
+
+<CalloutBox type="fyi" title="SDK version">
+
+Session replay requires PostHog Flutter SDK version 4.7.0 or higher. We recommend always using the latest version.
+
+</CalloutBox>
+
+</Step>
+
+<Step title="Disable auto-init for Android" badge="required">
+
+For session replay, you need to use manual initialization. Add this to your `AndroidManifest.xml` to disable auto-init:
+
+```xml file=android/app/src/main/AndroidManifest.xml
+<application>
+    <activity>
+        [...]
+    </activity>
+    <meta-data android:name="com.posthog.posthog.AUTO_INIT" android:value="false" />
+</application>
+```
+
+posthog_flutter needs a minimum Android SDK version of **23** or higher. New Flutter projects default to 24, so change `android/app/build.gradle` only if your app sets a lower value:
+
+```groovy file=android/app/build.gradle
+defaultConfig {
+    minSdkVersion 23
+    // rest of your config
+}
+```
+
+</Step>
+
+<Step title="Disable auto-init for iOS" badge="required">
+
+Add this to your `Info.plist` to disable auto-init:
+
+```xml file=ios/Runner/Info.plist
+<dict>
+    [...]
+    <key>com.posthog.posthog.AUTO_INIT</key>
+    <false/>
+    [...]
+</dict>
+```
+
+iOS and macOS builds require Xcode 26 or later. Set the minimum deployment target to iOS 15.0, or macOS 12.0 for a macOS app, in Xcode (**Runner > General > Minimum Deployments**). PostHog installs through Swift Package Manager, which is on by default from Flutter 3.44. On Flutter 3.41 to 3.43, or if you turned it off, run `flutter config --enable-swift-package-manager`. If you keep a `Podfile` for other plugins, set `platform :ios, '15.0'` there too (`platform :osx, '12.0'` in `macos/Podfile`), then run `flutter build ios --config-only` (or `flutter build macos --config-only`).
+
+</Step>
+
+<Step title="Enable session recordings in project settings" badge="required">
+
+Go to your PostHog [Project Settings](https://us.posthog.com/settings/project-replay) and enable **Record user sessions**. Session recordings will not work without this setting enabled.
+
+If you're using Flutter Web, also enable the **Canvas capture** setting. This is required as Flutter renders your app using a browser canvas element.
+
+</Step>
+
+<Step title="Initialize PostHog with session replay" badge="required">
+
+Initialize PostHog in your `main.dart` with session replay enabled. Here are all the available options:
+
+```dart file=main.dart
+import 'package:flutter/material.dart';
+import 'package:posthog_flutter/posthog_flutter.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final config = PostHogConfig('<ph_project_token>');
+  config.host = '<ph_client_api_host>';
+  config.debug = true;
+  config.captureApplicationLifecycleEvents = true;
+
+  // Enable session recording. Requires enabling in your project settings as well.
+  // Default is false.
+  config.sessionReplay = true;
+
+  // Enable masking of all text and text input fields. Default is true.
+  config.sessionReplayConfig.maskAllTexts = false;
+
+  // Enable masking of all images. Default is true.
+  config.sessionReplayConfig.maskAllImages = false;
+
+  // Throttling delay used to reduce the number of snapshots captured. Default is 1s.
+  config.sessionReplayConfig.throttleDelay = const Duration(milliseconds: 1000);
+
+  await Posthog().setup(config);
+  runApp(MyApp());
+}
+```
+
+For more configuration options, see the [Flutter session replay docs](/docs/session-replay/installation?tab=Flutter).
+
+</Step>
+
+<Step title="Wrap your app with PostHogWidget" badge="required">
+
+For Session Replay to work, wrap your app with `PostHogWidget` and add the `PosthogObserver`:
+
+<Tab.Group tabs={["MaterialApp","go_router"]}>
+
+<Tab.List>
+<Tab>MaterialApp</Tab>
+<Tab>go_router</Tab>
+</Tab.List>
+
+<Tab.Panels>
+
+<Tab.Panel>
+
+```dart file=MyApp.dart
+import 'package:flutter/material.dart';
+import 'package:posthog_flutter/posthog_flutter.dart';
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return PostHogWidget(
+      child: MaterialApp(
+        navigatorObservers: [PosthogObserver()],
+        title: 'My App',
+        home: const HomeScreen(),
+      ),
+    );
+  }
+}
+```
+
+</Tab.Panel>
+
+<Tab.Panel>
+
+```dart file=MyApp.dart
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:posthog_flutter/posthog_flutter.dart';
+
+final GoRouter _router = GoRouter(
+  observers: [PosthogObserver()],
+  routes: [
+    GoRoute(
+      name: 'home',  // Name your routes for proper screen tracking
+      path: '/',
+      builder: (context, state) => const HomeScreen(),
+    ),
+  ],
+);
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return PostHogWidget(
+      child: MaterialApp.router(
+        routerConfig: _router,
+        title: 'My App',
+      ),
+    );
+  }
+}
+```
+
+</Tab.Panel>
+
+</Tab.Panels>
+
+</Tab.Group>
+
+</Step>
+
+<Step title="Watch session recordings" badge="recommended">
+
+Visit your site or app and interact with it for at least 10 seconds to generate a recording. Navigate between pages, click buttons, and fill out forms to capture meaningful interactions.
+
+[Watch your first recording →](https://app.posthog.com/replay/home)
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<SrNextSteps />
+
+</Step>
+
+</Steps>
 
 ## iOS and macOS dependency resolution
 
@@ -28,5 +218,7 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 ## Control recording programmatically
 
 import FlutterManualReplayControl from "../_snippets/flutter-manual-replay-control.mdx"
+import Tab from 'components/Tab'
+import SrNextSteps from './_snippets/sr-next-steps.mdx'
 
 <FlutterManualReplayControl />

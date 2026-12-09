@@ -4,16 +4,116 @@ platformLogo: reactNative
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/web-analytics/react-native.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { WAReactNativeInstallationWrapper } from './_snippets/wa-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import WebNextSteps from './_snippets/web-next-steps.mdx'
 
 <AgentIntegrationSection framework="React Native" />
 
-<WAReactNativeInstallationWrapper />
+<Steps>
+
+<Step title="Install the package" badge="required">
+
+Install the PostHog React Native library and its dependencies:
+
+<MultiLanguage>
+
+```bash file=Expo
+npx expo install posthog-react-native@5 expo-file-system expo-application expo-device expo-localization
+```
+
+```bash file=yarn
+yarn add posthog-react-native@5 @react-native-async-storage/async-storage react-native-device-info react-native-localize
+
+# for iOS
+cd ios && pod install
+```
+
+```bash file=npm
+npm i -s posthog-react-native@5 @react-native-async-storage/async-storage react-native-device-info react-native-localize
+
+# for iOS
+cd ios && pod install
+```
+
+</MultiLanguage>
+
+</Step>
+
+<Step title="Configure PostHog" badge="required">
+
+PostHog is most easily used via the `PostHogProvider` component. Wrap your app with the provider:
+
+```tsx file=App.tsx
+import { PostHogProvider } from 'posthog-react-native'
+
+export function MyApp() {
+    return (
+        <PostHogProvider
+            projectToken="<ph_project_token>"
+            options={{
+                host: "<ph_client_api_host>",
+            }}
+        >
+            <RestOfApp />
+        </PostHogProvider>
+    )
+}
+```
+
+</Step>
+
+<Step title="Track screen views" badge="recommended">
+
+Despite the name, the web analytics dashboard can be used to track screen views in mobile apps, too. Open your app and view some screens to generate some events.
+
+To capture screen views with React Navigation, set `autocapture={{ captureScreens: false }}` on
+`PostHogProvider` and call `posthog.screen()` when the route changes. Get the client with the
+`usePostHog` hook, and render this component inside `PostHogProvider`:
+
+```tsx file=App.tsx
+import { useRef } from 'react'
+import { usePostHog } from 'posthog-react-native'
+import { NavigationContainer, type NavigationContainerRef } from '@react-navigation/native'
+
+function App() {
+    const routeNameRef = useRef<string | undefined>(undefined)
+    const navigationRef = useRef<NavigationContainerRef<any>>(null)
+    const posthog = usePostHog()
+
+    return (
+        <NavigationContainer
+            ref={navigationRef}
+            onReady={() => {
+                const initialRouteName = navigationRef.current?.getCurrentRoute()?.name
+                if (initialRouteName) {
+                    posthog.screen(initialRouteName)
+                }
+                routeNameRef.current = initialRouteName
+            }}
+            onStateChange={async () => {
+                const previousRouteName = routeNameRef.current
+                const currentRouteName = navigationRef.current?.getCurrentRoute()?.name
+
+                if (previousRouteName !== currentRouteName) {
+                    if (currentRouteName) {
+                        posthog.screen(currentRouteName)
+                    }
+                }
+                routeNameRef.current = currentRouteName
+            }}
+        >
+            {/* App content */}
+        </NavigationContainer>
+    )
+}
+```
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<WebNextSteps />
+
+</Step>
+
+</Steps>

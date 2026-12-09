@@ -4,16 +4,202 @@ platformLogo: nodejs
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/feature-flags/nodejs.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { FFNodeJSInstallationWrapper } from './_snippets/ff-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import Tab from 'components/Tab'
+import FfNextSteps from './_snippets/ff-next-steps.mdx'
 
 <AgentIntegrationSection framework="Node.js" />
 
-<FFNodeJSInstallationWrapper />
+<Steps>
+
+<Step title="Install the package" badge="required">
+
+Install the PostHog Node.js library using your package manager:
+
+<MultiLanguage>
+
+```bash file=npm
+npm install posthog-node@6
+```
+
+```bash file=yarn
+yarn add posthog-node@6
+```
+
+```bash file=pnpm
+pnpm add posthog-node@6
+```
+
+```bash file=bun
+bun add posthog-node@6
+```
+
+</MultiLanguage>
+
+</Step>
+
+<Step title="Initialize PostHog" badge="required">
+
+Initialize the PostHog client with your project token:
+
+```javascript file=Node.js
+import { PostHog } from 'posthog-node'
+
+const client = new PostHog(
+    '<ph_project_token>',
+    {
+        host: '<ph_client_api_host>'
+    }
+)
+```
+
+</Step>
+
+<Step title="Send an event" badge="recommended">
+
+Once installed, you can manually send events to test your integration:
+
+```javascript file=Node.js
+client.capture({
+    distinctId: 'distinct_id_of_the_user',
+    event: 'event_name',
+    properties: {
+        property1: 'value',
+        property2: 'value',
+    },
+})
+
+// The client sends events in batches. Call shutdown() before the process
+// exits so that queued events are sent. In a long-running server, call it
+// once when the server stops.
+await client.shutdown()
+```
+
+</Step>
+
+<Step title="Evaluate boolean feature flags" badge="required">
+
+Check if a feature flag is enabled:
+
+```javascript
+const flags = await client.evaluateFlags('distinct_id_of_your_user', { flagKeys: ['flag-key'] })
+if (flags.isEnabled('flag-key')) {
+    // Your code if the flag is enabled
+    // Optional: fetch the payload
+    const matchedFlagPayload = flags.getFlagPayload('flag-key')
+}
+```
+
+</Step>
+
+<Step title="Evaluate multivariate feature flags" badge="optional">
+
+For multivariate flags, check which variant the user has been assigned:
+
+```javascript
+const flags = await client.evaluateFlags('distinct_id_of_your_user', { flagKeys: ['flag-key'] })
+const enabledVariant = flags.getFlag('flag-key')
+if (enabledVariant === 'variant-key') {  // replace 'variant-key' with the key of your variant
+    // Do something differently for this user
+    // Optional: fetch the payload
+    const matchedFlagPayload = flags.getFlagPayload('flag-key')
+}
+```
+
+</Step>
+
+<Step title="Include feature flag information in events" badge="required">
+
+If you want to use your feature flag to breakdown or filter events in your insights, you'll need to include feature flag information in those events. This ensures that the feature flag value is attributed correctly to the event.
+
+**Note:** This step is only required for events captured using our server-side SDKs or API.
+
+<Tab.Group tabs={["Set sendFeatureFlags (recommended)","Include $feature property"]}>
+
+<Tab.List>
+<Tab>Set sendFeatureFlags (recommended)</Tab>
+<Tab>Include $feature property</Tab>
+</Tab.List>
+
+<Tab.Panels>
+
+<Tab.Panel>
+
+Set `sendFeatureFlags` to `true` in your capture call:
+
+```javascript file=Node.js
+client.capture({
+    distinctId: 'distinct_id_of_your_user',
+    event: 'event_name',
+    sendFeatureFlags: true,
+})
+```
+
+</Tab.Panel>
+
+<Tab.Panel>
+
+Include the `$feature/feature_flag_name` property in your event properties:
+
+```javascript file=Node.js
+client.capture({
+    distinctId: 'distinct_id_of_your_user',
+    event: 'event_name',
+    properties: {
+        '$feature/feature-flag-key': 'variant-key' // replace feature-flag-key with your flag key. Replace 'variant-key' with the key of your variant
+    },
+})
+```
+
+</Tab.Panel>
+
+</Tab.Panels>
+
+</Tab.Group>
+
+</Step>
+
+<Step title="Override server properties" badge="optional">
+
+Sometimes, you may want to evaluate feature flags using properties that haven't been ingested yet, or were set incorrectly earlier. You can provide properties to evaluate the flag with:
+
+```javascript
+const flags = await client.evaluateFlags(
+    'distinct_id_of_the_user',
+    {
+        personProperties: {
+            'property_name': 'value'
+        },
+        groups: {
+            "your_group_type": "your_group_id",
+            "another_group_type": "your_group_id",
+        },
+        groupProperties: {
+            'your_group_type': {
+                'group_property_name': 'value'
+            },
+            'another_group_type': {
+                'group_property_name': 'value'
+            },
+        },
+        flagKeys: ['flag-key'],
+    }
+)
+const flagValue = flags.getFlag('flag-key')
+```
+
+</Step>
+
+<Step title="Running experiments" badge="optional">
+
+Experiments run on top of our feature flags. Once you've implemented the flag in your code, you run an experiment by creating a new experiment in the PostHog dashboard.
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<FfNextSteps />
+
+</Step>
+
+</Steps>

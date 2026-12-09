@@ -4,16 +4,198 @@ platformLogo: go
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/feature-flags/go.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { FFGoInstallationWrapper } from './_snippets/ff-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import Tab from 'components/Tab'
+import FfNextSteps from './_snippets/ff-next-steps.mdx'
 
 <AgentIntegrationSection framework="Go" />
 
-<FFGoInstallationWrapper />
+<Steps>
+
+<Step title="Install the package" badge="required">
+
+Install the PostHog Go library:
+
+```bash file=Terminal
+go get github.com/posthog/posthog-go/v2
+```
+
+</Step>
+
+<Step title="Configure PostHog" badge="required">
+
+Initialize the PostHog client with your project token and host:
+
+```go file=main.go
+package main
+
+import (
+    "github.com/posthog/posthog-go/v2"
+)
+
+func main() {
+    client, _ := posthog.NewWithConfig("<ph_project_token>", posthog.Config{Endpoint: "<ph_client_api_host>"})
+    defer client.Close()
+}
+```
+
+</Step>
+
+<Step title="Send events" badge="recommended">
+
+Once installed, you can manually send events to test your integration:
+
+```go file=Go
+client.Enqueue(posthog.Capture{
+    DistinctId: "user_123",
+    Event: "button_clicked",
+    Properties: posthog.NewProperties().
+        Set("button_name", "signup"),
+})
+```
+
+</Step>
+
+<Step title="Evaluate boolean feature flags" badge="required">
+
+Check if a feature flag is enabled:
+
+```go
+flags, err := client.EvaluateFlags(posthog.EvaluateFlagsPayload{
+    DistinctId: "distinct_id_of_your_user",
+    FlagKeys:   []string{"flag-key"},
+})
+if err != nil {
+    // Handle error (e.g. capture error and fallback to default behaviour)
+}
+if flags != nil && flags.IsEnabled("flag-key") {
+    // Do something differently for this user
+    // Optional: fetch the payload
+    matchedFlagPayload := flags.GetFlagPayload("flag-key")
+    _ = matchedFlagPayload
+}
+```
+
+</Step>
+
+<Step title="Evaluate multivariate feature flags" badge="optional">
+
+For multivariate flags, check which variant the user has been assigned:
+
+```go
+flags, err := client.EvaluateFlags(posthog.EvaluateFlagsPayload{
+    DistinctId: "distinct_id_of_your_user",
+    FlagKeys:   []string{"flag-key"},
+})
+if err != nil {
+    // Handle error (e.g. capture error and fallback to default behaviour)
+}
+var enabledVariant interface{}
+if flags != nil {
+    enabledVariant = flags.GetFlag("flag-key")
+}
+if enabledVariant == "variant-key" { // replace 'variant-key' with the key of your variant
+    // Do something differently for this user
+    // Optional: fetch the payload
+    matchedFlagPayload := flags.GetFlagPayload("flag-key")
+    _ = matchedFlagPayload
+}
+```
+
+</Step>
+
+<Step title="Include feature flag information in events" badge="required">
+
+If you want to use your feature flag to breakdown or filter events in your insights, you'll need to include feature flag information in those events. This ensures that the feature flag value is attributed correctly to the event.
+
+**Note:** This step is only required for events captured using our server-side SDKs or API.
+
+<Tab.Group tabs={["Set SendFeatureFlags (recommended)","Include $feature property"]}>
+
+<Tab.List>
+<Tab>Set SendFeatureFlags (recommended)</Tab>
+<Tab>Include $feature property</Tab>
+</Tab.List>
+
+<Tab.Panels>
+
+<Tab.Panel>
+
+Set `SendFeatureFlags` to `true` in your capture call:
+
+```go file=Go
+client.Enqueue(posthog.Capture{
+    DistinctId: "distinct_id_of_your_user",
+    Event:      "event_name",
+    SendFeatureFlags: posthog.SendFeatureFlags(true),
+})
+```
+
+</Tab.Panel>
+
+<Tab.Panel>
+
+Include the `$feature/feature_flag_name` property in your event properties:
+
+```go file=Go
+client.Enqueue(posthog.Capture{
+    DistinctId: "distinct_id_of_your_user",
+    Event:      "event_name",
+    Properties: posthog.NewProperties().
+        Set("$feature/feature-flag-key", "variant-key"), // replace feature-flag-key with your flag key. Replace 'variant-key' with the key of your variant
+})
+```
+
+</Tab.Panel>
+
+</Tab.Panels>
+
+</Tab.Group>
+
+</Step>
+
+<Step title="Override server properties" badge="optional">
+
+Sometimes, you may want to evaluate feature flags using properties that haven't been ingested yet, or were set incorrectly earlier. You can provide properties to evaluate the flag with:
+
+```go
+flags, err := client.EvaluateFlags(
+    posthog.EvaluateFlagsPayload{
+        DistinctId: "distinct_id_of_the_user",
+        Groups: posthog.NewGroups().
+            Set("your_group_type", "your_group_id").
+            Set("another_group_type", "your_group_id"),
+        PersonProperties: posthog.NewProperties().
+            Set("property_name", "value"),
+        GroupProperties: map[string]posthog.Properties{
+            "your_group_type": {
+                "group_property_name": "value",
+            },
+            "another_group_type": {
+                "group_property_name": "value",
+            },
+        },
+        FlagKeys: []string{"flag-key"},
+    },
+)
+if err == nil && flags != nil {
+    enabledVariant := flags.GetFlag("flag-key")
+    _ = enabledVariant
+}
+```
+
+</Step>
+
+<Step title="Running experiments" badge="optional">
+
+Experiments run on top of our feature flags. Once you've implemented the flag in your code, you run an experiment by creating a new experiment in the PostHog dashboard.
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<FfNextSteps />
+
+</Step>
+
+</Steps>

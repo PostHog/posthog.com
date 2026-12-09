@@ -42,16 +42,163 @@ tableOfContents: [
 ]
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/ai-observability/claude-code.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
+import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
+import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
-import { ClaudeCodeInstallation } from 'onboarding/ai-observability/claude-code.tsx'
-import { OnboardingContentWrapper } from 'components/Docs/OnboardingContentWrapper'
-import { addNextStepsStep } from './_snippets/shared-helpers.tsx'
+<Steps>
 
-<OnboardingContentWrapper>
-    <ClaudeCodeInstallation modifySteps={addNextStepsStep} />
-</OnboardingContentWrapper>
+<Step title="Prerequisites" badge="required">
+
+[Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) is Anthropic's agentic coding tool that runs in your terminal. The [PostHog plugin](https://github.com/PostHog/ai-plugin) captures every Claude Code session as structured AI Observability events: generations, tool executions, and traces. You can install the full plugin, or a second plugin that only captures sessions.
+
+This is useful for:
+
+- **Transparency and auditability:** See what Claude did in each session, including every tool call and LLM invocation.
+- **Cost tracking:** Monitor token usage and costs across your team.
+- **Team sharing:** Give your team visibility into coding sessions without sharing terminal access.
+- **Debugging:** Trace through multi-step agent runs to understand what happened.
+
+You need:
+
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) installed
+- A [PostHog account](https://app.posthog.com/signup) with a project token
+
+</Step>
+
+<Step title="Install the PostHog plugin" badge="required">
+
+Install the PostHog plugin for Claude Code:
+
+```bash
+claude plugin install posthog
+```
+
+This adds a `SessionEnd` hook that parses your session logs and sends events to PostHog when each session finishes. The plugin also loads PostHog skills, slash commands, and the PostHog MCP server into every session.
+
+### Install session capture on its own
+
+To capture sessions without the skills, slash commands, and MCP server, install PostHog session capture instead of the full plugin. It registers the `SessionEnd` hook and nothing else, so it adds nothing to what Claude reads at the start of each session.
+
+```bash
+claude plugin marketplace add PostHog/ai-plugin
+claude plugin install posthog-telemetry@posthog
+```
+
+Both plugins send the same `$ai_generation`, `$ai_span`, and `$ai_trace` events, and they read the same environment variables. PostHog session capture needs the Python standard library only.
+
+> **Note:** Install one or the other. Both register the same hook, so both upload every session. PostHog keeps one copy of each event, but the upload happens twice. To switch, remove the one you no longer want with `claude plugin uninstall`.
+
+</Step>
+
+<Step title="Configure PostHog" badge="required">
+
+Set environment variables with your PostHog project token and enable the integration. You can find your project token in your [PostHog project settings](https://app.posthog.com/settings/project).
+
+```bash
+export POSTHOG_API_KEY="<ph_project_token>"
+export POSTHOG_LLMA_CC_ENABLED="true"
+```
+
+> **Tip:** Add these variables to your shell profile, such as `~/.zshrc` or `~/.bashrc`, so they persist across sessions.
+
+Alternatively, configure them in your Claude Code settings file (`~/.claude/settings.json` or `.claude/settings.local.json`):
+
+```json
+{
+  "env": {
+    "POSTHOG_API_KEY": "<ph_project_token>",
+    "POSTHOG_LLMA_CC_ENABLED": "true"
+  }
+}
+```
+
+If you use PostHog EU, set the host as well:
+
+```bash
+export POSTHOG_HOST="https://eu.i.posthog.com"
+```
+
+</Step>
+
+<Step title="Run a session" badge="required">
+
+Start Claude Code as normal and use it for a task:
+
+```bash
+claude
+```
+
+When the session ends, the hook parses the session log file and sends events to PostHog. No changes to your workflow are needed.
+
+With the full plugin installed, check the status of the last send from within Claude Code:
+
+```text
+/posthog:llma-cc-status
+```
+
+Either plugin writes the status to `~/.claude/posthog-llma-status.json`.
+
+</Step>
+
+<Step title="Configuration options" badge="optional">
+
+All configuration is done with environment variables:
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `POSTHOG_API_KEY` | _(required)_ | Your PostHog project token |
+| `POSTHOG_LLMA_CC_ENABLED` | `false` | Set to `true` to enable the integration |
+| `POSTHOG_HOST` | `https://us.i.posthog.com` | PostHog ingestion host |
+| `POSTHOG_LLMA_PRIVACY_MODE` | `false` | When `true`, LLM input and output content is not sent to PostHog. Token counts, costs, latency, and model metadata are still captured. |
+| `POSTHOG_LLMA_DISTINCT_ID` | git user email | Distinct ID for events. Falls back to `claude-code:{session_id}` if no git email is found. |
+| `POSTHOG_LLMA_TRACE_GROUPING` | `session` | `session`: one trace per Claude Code session. `message`: one trace per user prompt. |
+| `POSTHOG_LLMA_MAX_ATTRIBUTE_LENGTH` | `12000` | Maximum character length for serialized tool input and output attributes |
+
+### Trace grouping modes
+
+- **`session` (default):** All generations and tool executions within a Claude Code session are grouped into one trace. Use this to understand complete coding sessions.
+- **`message`:** Each user prompt creates a separate trace. Multiple LLM turns within one prompt, including tool-use loops, are grouped under the same trace. Use this to analyze individual interactions.
+
+### Privacy mode
+
+When `POSTHOG_LLMA_PRIVACY_MODE=true`, all LLM input and output content, user prompts, tool inputs, and tool outputs are redacted. Token counts, costs, latency, and model metadata are still captured without exposing code or conversations.
+
+### Ingest past sessions
+
+To send data from Claude Code sessions that happened before you set up capture, use the ingestion command below. It ships with the full plugin.
+
+```text
+/posthog:llma-cc-ingest
+```
+
+PostHog session capture ships no slash commands. To backfill with it, clone the repository and run the ingestion script. List the recent sessions first, then send one:
+
+```bash
+git clone --depth 1 https://github.com/PostHog/ai-plugin.git
+python3 ai-plugin/telemetry/scripts/llma_cc_ingest.py --list
+python3 ai-plugin/telemetry/scripts/llma_cc_ingest.py <session-id>
+```
+
+### What gets captured
+
+Both plugins capture three types of events:
+
+- **`$ai_generation`:** Each LLM call, including model, provider, token usage (input, output, cache read, and cache creation), stop reason, and input and output messages in [OpenAI chat format](/docs/ai-observability/generations).
+- **`$ai_span`:** Each tool execution (Bash, Read, Write, Edit, Grep, Glob, MCP tools, and others), including tool name, input parameters, output result, duration, and error information. [Learn more about spans](/docs/ai-observability/spans).
+- **`$ai_trace`:** Completed sessions or prompts, depending on grouping mode, with aggregated token totals and latency. [Learn more about traces](/docs/ai-observability/traces).
+
+</Step>
+
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
+
+<VerifyLlmEventsStep />
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<LlmaNextSteps />
+
+</Step>
+
+</Steps>

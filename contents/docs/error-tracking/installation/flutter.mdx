@@ -4,20 +4,304 @@ platformLogo: flutter
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/error-tracking/flutter.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { ErrorTrackingFlutterInstallationWrapper } from './_snippets/et-installation-wrapper.tsx'
 import FlutterCocoaPodsNotice from "../../_snippets/flutter-cocoapods-notice.mdx"
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import Tab from 'components/Tab'
 
 <AgentIntegrationSection framework="Flutter" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
-<ErrorTrackingFlutterInstallationWrapper />
+<Steps>
+
+<Step title="Install the package" badge="required">
+
+Add the PostHog Flutter SDK to your `pubspec.yaml`:
+
+```yaml file=pubspec.yaml
+posthog_flutter: ^6.0.0
+```
+
+`posthog_flutter 6.0` requires Flutter 3.41 or later on every platform.
+
+If you embed Flutter in an iOS app as a module (`flutter create -t module`), use Flutter 3.50 or later and build it with `flutter build swift-package`. Earlier Flutter versions install module plugins with CocoaPods, and `posthog_flutter` 6.0 has no podspec, so stay on `posthog_flutter` 5.x there.
+
+</Step>
+
+<Step title="Platform setup" badge="required">
+
+<Tab.Group tabs={["Android","iOS/macOS","Web"]}>
+
+<Tab.Panels>
+
+<Tab.Panel>
+
+Add these values to your `AndroidManifest.xml`:
+
+```xml file=android/app/src/main/AndroidManifest.xml
+<application>
+  <activity>
+    [...]
+  </activity>
+  <meta-data android:name="com.posthog.posthog.PROJECT_TOKEN" android:value="<ph_project_token>" />
+  <meta-data android:name="com.posthog.posthog.POSTHOG_HOST" android:value="<ph_client_api_host>" />
+  <meta-data android:name="com.posthog.posthog.CAPTURE_APPLICATION_LIFECYCLE_EVENTS" android:value="true" />
+  <meta-data android:name="com.posthog.posthog.DEBUG" android:value="true" />
+</application>
+```
+
+posthog_flutter needs a minimum Android SDK version of **23** or higher. New Flutter projects default to 24, so change `android/app/build.gradle` only if your app sets a lower value:
+
+```groovy file=android/app/build.gradle
+defaultConfig {
+  minSdkVersion 23
+  // rest of your config
+}
+```
+
+</Tab.Panel>
+
+<Tab.Panel>
+
+Add these values to your `Info.plist`:
+
+```xml file=ios/Runner/Info.plist
+<dict>
+  [...]
+  <key>com.posthog.posthog.PROJECT_TOKEN</key>
+  <string><ph_project_token></string>
+  <key>com.posthog.posthog.POSTHOG_HOST</key>
+  <string><ph_client_api_host></string>
+  <key>com.posthog.posthog.CAPTURE_APPLICATION_LIFECYCLE_EVENTS</key>
+  <true/>
+  <key>com.posthog.posthog.DEBUG</key>
+  <true/>
+</dict>
+```
+
+iOS and macOS builds require Xcode 26 or later. Set the minimum deployment target to iOS 15.0, or macOS 12.0 for a macOS app, in Xcode (**Runner > General > Minimum Deployments**). PostHog installs through Swift Package Manager, which is on by default from Flutter 3.44. On Flutter 3.41 to 3.43, or if you turned it off, run `flutter config --enable-swift-package-manager`. If you keep a `Podfile` for other plugins, set `platform :ios, '15.0'` there too (`platform :osx, '12.0'` in `macos/Podfile`), then run `flutter build ios --config-only` (or `flutter build macos --config-only`).
+
+</Tab.Panel>
+
+<Tab.Panel>
+
+Add these values in `index.html`:
+
+```html file=web/index.html
+<!DOCTYPE html>
+<html>
+  <head>
+    ...
+    <script>
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group identify setPersonProperties setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags resetGroups onFeatureFlags addFeatureFlagsHandler onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init('<ph_project_token>', {
+          api_host: '<ph_client_api_host>',
+          defaults: '2026-08-30',
+      })
+    </script>
+  </head>
+  <body>
+    ...
+  </body>
+</html>
+```
+
+</Tab.Panel>
+
+</Tab.Panels>
+
+</Tab.Group>
+
+</Step>
+
+<Step title="Send events" badge="recommended">
+
+Once installed, PostHog will automatically start capturing events. You can also manually send events to test your integration:
+
+```dart file=Dart
+import 'package:posthog_flutter/posthog_flutter.dart';
+
+await Posthog().capture(
+    eventName: 'button_clicked',
+    properties: {
+      'button_name': 'signup'
+    }
+);
+```
+
+</Step>
+
+<Step title="Set up exception autocapture" badge="recommended">
+
+<CalloutBox type="fyi" title="Client-side configuration only">
+
+This configuration is client-side only. Support for remote configuration in the [error tracking settings](https://app.posthog.com/settings/project-error-tracking#exception-autocapture) will be added in a future release.
+
+</CalloutBox>
+
+You can autocapture exceptions by configuring the `errorTrackingConfig` when setting up PostHog:
+
+```dart file=Dart
+final config = PostHogConfig('<ph_project_token>');
+// Enable exception autocapture
+config.errorTrackingConfig.captureFlutterErrors = true;
+config.errorTrackingConfig.capturePlatformDispatcherErrors = true;
+config.errorTrackingConfig.captureIsolateErrors = true;
+// Requires SDK version 5.22.0 or higher
+config.errorTrackingConfig.captureNativeExceptions = true;
+config.errorTrackingConfig.captureSilentFlutterErrors = false;
+await Posthog().setup(config);
+```
+
+**Configuration options:**
+
+| Option | Description |
+| --- | --- |
+| `captureFlutterErrors` | Captures Flutter framework errors (`FlutterError.onError`) |
+| `capturePlatformDispatcherErrors` | Captures Dart runtime errors (`PlatformDispatcher.onError`). Web not supported. |
+| `captureIsolateErrors` | Captures errors from the isolate where PostHog is set up. Spawn background isolates paused and call `isolate.addPostHogErrorListener()` before resuming them to capture their errors. Web not supported. |
+| `captureNativeExceptions` | Captures native exceptions. Android (Java/Kotlin) and Apple platforms (iOS, macOS, tvOS). |
+| `captureSilentFlutterErrors` | Captures Flutter errors that are marked as silent. Default: false. |
+
+</Step>
+
+<Step title="Manually capture exceptions" badge="optional">
+
+### Basic usage
+
+You can manually capture exceptions using the `captureException` method:
+
+```dart file=Dart
+try {
+  // Your awesome code that may throw
+  await someRiskyOperation();
+} catch (exception, stackTrace) {
+  // Capture the exception with PostHog
+  await Posthog().captureException(
+    error: exception,
+    stackTrace: stackTrace,
+    properties: {
+      'user_action': 'button_press',
+      'feature_name': 'data_sync',
+    },
+  );
+}
+```
+
+This is helpful if you've built your own error handling logic or want to capture exceptions that are handled by your application code.
+
+### Error tracking configuration
+
+You can configure error tracking behavior when setting up PostHog:
+
+<CalloutBox type="fyi" title="Flutter web apps use minified stack trace frames">
+
+Flutter web apps generate minified stack trace frames by default, which may cause the configurations below to behave differently or not work as expected.
+
+</CalloutBox>
+
+```dart file=Dart
+final config = PostHogConfig('<ph_project_token>');
+// Configure error tracking
+config.errorTrackingConfig.inAppIncludes.add('package:your_app');
+config.errorTrackingConfig.inAppExcludes.add('package:third_party_lib');
+config.errorTrackingConfig.inAppByDefault = true;
+await Posthog().setup(config);
+```
+
+**Configuration options:**
+
+| Option | Description |
+| --- | --- |
+| `inAppIncludes` | List of package names to be considered inApp frames (takes precedence over excludes) |
+| `inAppExcludes` | List of package names to be excluded from inApp frames |
+| `inAppByDefault` | Whether frames are considered inApp by default when their origin cannot be determined |
+
+`inApp` frames are stack trace frames that belong to your application code (as opposed to third-party libraries or system code). These are highlighted in the PostHog error tracking interface to help you focus on the relevant parts of the stack trace.
+
+</Step>
+
+<Step title="Upload Dart debug symbols" badge="optional">
+
+Flutter writes Dart debug symbols for release builds when you pass `--split-debug-info`. Upload the symbols for each build you ship so PostHog can show Dart function names and line numbers for Android and iOS exceptions. Add `--obfuscate` to the build command if you obfuscate your app.
+
+<MultiLanguage>
+
+```bash file=Android
+flutter build apk --release \
+  --split-debug-info=build/posthog-symbols/android
+```
+
+```bash file=iOS
+flutter build ipa --release \
+  --split-debug-info=build/posthog-symbols/ios
+```
+
+</MultiLanguage>
+
+Upload each build's `.symbols` files with [hog](/docs/cli), PostHog's CLI. Run these commands from your app's root directory, and keep each build's symbols in its own directory.
+
+On your machine, log in with `hog auth login`. In GitHub Actions, GitLab.com, and Depot CI, run `hog ci setup --scope error_tracking:write` once in your repository, and the job uploads with its OIDC token. In other CI providers, set `HOG_PERSONAL_API_KEY` to a personal API key with the `error_tracking:write` scope, and `HOG_PROJECT_ID` to your project ID.
+
+<MultiLanguage>
+
+```bash file=Android
+hog error-tracking upload build/posthog-symbols/android
+```
+
+```bash file=iOS
+hog error-tracking upload build/posthog-symbols/ios
+```
+
+</MultiLanguage>
+
+To show [source code context](/docs/error-tracking/stack-traces), use this command instead of the symbol-only upload. It uploads source files with the symbols:
+
+<MultiLanguage>
+
+```bash file=Android
+hog error-tracking upload build/posthog-symbols/android \
+  --include-source
+```
+
+```bash file=iOS
+hog error-tracking upload build/posthog-symbols/ios \
+  --include-source
+```
+
+</MultiLanguage>
+
+`--include-source` bundles every source file the debug info names. Run the upload on the build machine while your app source is available. Review your source files before uploading them. See [hog's error tracking guide](https://github.com/PostHog/posthog/blob/master/hog/README.md#error-tracking) for more options.
+
+</Step>
+
+<Step title="Future features" badge="optional">
+
+We currently don't support the following features:
+
+- Restoring obfuscated Dart exception class names
+- Capturing native C/C++ exceptions on Android (Java/Kotlin only)
+
+For symbolicated native Android and iOS stack traces, see the [Flutter debug symbols guide](/docs/error-tracking/upload-source-maps/flutter). `posthog_flutter` 6.x uses posthog-ios 4.x through Swift Package Manager, and its upload script uses hog from posthog-ios 4.2.4. If Xcode resolved an older 4.x version, update the posthog-ios package.
+
+</Step>
+
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
+
+Before proceeding, let's make sure exception events are being captured and sent to PostHog. You should see events appear in the activity feed.<br /><ProductScreenshot imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/SCR_20250729_ouxl_f788dd8cd2.png" imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/SCR_20250729_owae_7c3490822c.png" alt="Activity feed with events" classes="rounded" className="mt-10" padding={false} /><OSButton asLink size="sm" variant="secondary" to="https://app.posthog.com/activity/explore" external>Check for exceptions in PostHog</OSButton>
+
+</Step>
+
+<Step title="Upload source maps" badge="required">
+
+Great, you're capturing exceptions! If you serve minified bundles, the next step is to upload source maps to generate accurate stack traces.
+
+Let's continue to the next section.
+
+<CallToAction className="my-2" size="sm" to="/docs/error-tracking/upload-source-maps/flutter" external>Upload source maps</CallToAction>
+
+</Step>
+
+</Steps>
 
 ## iOS and macOS dependency resolution
 

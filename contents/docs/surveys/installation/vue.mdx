@@ -4,16 +4,123 @@ platformLogo: vue
 tableOfContents: []
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/surveys/vue.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { SurveysVueInstallationWrapper } from "./_snippets/surveys-installation-wrapper.tsx";
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 
 <AgentIntegrationSection framework="Vue" />
 
-<SurveysVueInstallationWrapper />
+<Steps>
+
+<Step title="Install the package" badge="required">
+
+Install the PostHog JavaScript library using your package manager:
+
+<MultiLanguage>
+
+```bash file=npm
+npm install posthog-js@1
+```
+
+```bash file=yarn
+yarn add posthog-js@1
+```
+
+```bash file=pnpm
+pnpm add posthog-js@1
+```
+
+```bash file=bun
+bun add posthog-js@1
+```
+
+</MultiLanguage>
+
+<CalloutBox type="fyi" title="Vue version">
+
+This guide is for Vue 3 and above. For Vue 2.x, see our [Vue docs](/docs/libraries/vue-js).
+
+</CalloutBox>
+
+</Step>
+
+<Step title="Create a composable" badge="required">
+
+Create a new file `src/composables/usePostHog.js`:
+
+```javascript file=src/composables/usePostHog.js
+import posthog from 'posthog-js'
+
+export function usePostHog() {
+  posthog.init('<ph_project_token>', {
+    api_host: '<ph_client_api_host>',
+    defaults: '2026-08-30'
+  })
+
+  return { posthog }
+}
+```
+
+</Step>
+
+<Step title="Import in your router" badge="required">
+
+In `router/index.js`, import the `usePostHog` composable and call it:
+
+```javascript file=router/index.js
+import { createRouter, createWebHistory } from 'vue-router'
+import HomeView from '../views/HomeView.vue'
+import { usePostHog } from '@/composables/usePostHog'
+
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes: [
+    {
+      path: '/',
+      name: 'home',
+      component: HomeView,
+    },
+    {
+      path: '/about',
+      name: 'about',
+      component: () => import('../views/AboutView.vue'),
+    },
+  ],
+})
+
+const { posthog } = usePostHog()
+
+export default router
+```
+
+</Step>
+
+<Step title="Send events">
+
+Click around and view a couple pages to generate some events. PostHog automatically captures pageviews, clicks, and other interactions for you.
+
+If you'd like, you can also manually capture custom events:
+
+```javascript file=JavaScript
+posthog.capture('my_custom_event', { property: 'value' })
+```
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+After installing the PostHog SDK, you can create your first survey.
+
+| Resource | Description |
+|----------|-------------|
+| [Creating surveys](/docs/surveys/creating-surveys) | Learn how to build and customize your surveys |
+| [Targeting surveys](/docs/surveys/targeting) | Show surveys to specific users based on properties, events, or feature flags |
+| [How to create custom surveys](/tutorials/survey) | Build advanced survey experiences with custom code |
+| [Framework guides](/docs/surveys/tutorials#framework-guides) | Setup guides for React, Next.js, Vue, and other frameworks |
+| [More tutorials](/docs/surveys/tutorials) | Other real-world examples and use cases |
+
+You should also [identify](/docs/product-analytics/identify) users and [capture events](/docs/product-analytics/capture-events) with PostHog to control who and when to show surveys to your users.
+
+Not all survey features are available on every SDK. See the [SDK feature support matrix](/docs/surveys/sdk-feature-support) for a full comparison.
+
+</Step>
+
+</Steps>

@@ -4,16 +4,10 @@ platformLogo: flutter
 tableOfContents: []
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/product-analytics/flutter.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { FlutterInstallationWrapper } from "./_snippets/pa-installation-wrapper.tsx";
-
 import FlutterCocoaPodsNotice from "../../_snippets/flutter-cocoapods-notice.mdx"
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import Tab from 'components/Tab'
+import PaNextSteps from './_snippets/pa-next-steps.mdx'
 
 <AgentIntegrationSection framework="Flutter" />
 
@@ -21,4 +15,129 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 
 </FlutterCocoaPodsNotice>
 
-<FlutterInstallationWrapper />
+<Steps>
+
+<Step title="Install the package" badge="required">
+
+Add the PostHog Flutter SDK to your `pubspec.yaml`:
+
+```yaml file=pubspec.yaml
+posthog_flutter: ^6.0.0
+```
+
+`posthog_flutter 6.0` requires Flutter 3.41 or later on every platform.
+
+If you embed Flutter in an iOS app as a module (`flutter create -t module`), use Flutter 3.50 or later and build it with `flutter build swift-package`. Earlier Flutter versions install module plugins with CocoaPods, and `posthog_flutter` 6.0 has no podspec, so stay on `posthog_flutter` 5.x there.
+
+</Step>
+
+<Step title="Platform setup" badge="required">
+
+<Tab.Group tabs={["Android","iOS/macOS","Web"]}>
+
+<Tab.Panels>
+
+<Tab.Panel>
+
+Add these values to your `AndroidManifest.xml`:
+
+```xml file=android/app/src/main/AndroidManifest.xml
+<application>
+  <activity>
+    [...]
+  </activity>
+  <meta-data android:name="com.posthog.posthog.PROJECT_TOKEN" android:value="<ph_project_token>" />
+  <meta-data android:name="com.posthog.posthog.POSTHOG_HOST" android:value="<ph_client_api_host>" />
+  <meta-data android:name="com.posthog.posthog.CAPTURE_APPLICATION_LIFECYCLE_EVENTS" android:value="true" />
+  <meta-data android:name="com.posthog.posthog.DEBUG" android:value="true" />
+</application>
+```
+
+posthog_flutter needs a minimum Android SDK version of **23** or higher. New Flutter projects default to 24, so change `android/app/build.gradle` only if your app sets a lower value:
+
+```groovy file=android/app/build.gradle
+defaultConfig {
+  minSdkVersion 23
+  // rest of your config
+}
+```
+
+</Tab.Panel>
+
+<Tab.Panel>
+
+Add these values to your `Info.plist`:
+
+```xml file=ios/Runner/Info.plist
+<dict>
+  [...]
+  <key>com.posthog.posthog.PROJECT_TOKEN</key>
+  <string><ph_project_token></string>
+  <key>com.posthog.posthog.POSTHOG_HOST</key>
+  <string><ph_client_api_host></string>
+  <key>com.posthog.posthog.CAPTURE_APPLICATION_LIFECYCLE_EVENTS</key>
+  <true/>
+  <key>com.posthog.posthog.DEBUG</key>
+  <true/>
+</dict>
+```
+
+iOS and macOS builds require Xcode 26 or later. Set the minimum deployment target to iOS 15.0, or macOS 12.0 for a macOS app, in Xcode (**Runner > General > Minimum Deployments**). PostHog installs through Swift Package Manager, which is on by default from Flutter 3.44. On Flutter 3.41 to 3.43, or if you turned it off, run `flutter config --enable-swift-package-manager`. If you keep a `Podfile` for other plugins, set `platform :ios, '15.0'` there too (`platform :osx, '12.0'` in `macos/Podfile`), then run `flutter build ios --config-only` (or `flutter build macos --config-only`).
+
+</Tab.Panel>
+
+<Tab.Panel>
+
+Add these values in `index.html`:
+
+```html file=web/index.html
+<!DOCTYPE html>
+<html>
+  <head>
+    ...
+    <script>
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group identify setPersonProperties setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags resetGroups onFeatureFlags addFeatureFlagsHandler onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init('<ph_project_token>', {
+          api_host: '<ph_client_api_host>',
+          defaults: '2026-08-30',
+      })
+    </script>
+  </head>
+  <body>
+    ...
+  </body>
+</html>
+```
+
+</Tab.Panel>
+
+</Tab.Panels>
+
+</Tab.Group>
+
+</Step>
+
+<Step title="Send events" badge="recommended">
+
+Once installed, PostHog will automatically start capturing events. You can also manually send events to test your integration:
+
+```dart file=Dart
+import 'package:posthog_flutter/posthog_flutter.dart';
+
+await Posthog().capture(
+    eventName: 'button_clicked',
+    properties: {
+      'button_name': 'signup'
+    }
+);
+```
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<PaNextSteps />
+
+</Step>
+
+</Steps>

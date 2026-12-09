@@ -4,12 +4,151 @@ platformLogo: remix
 tableOfContents: []
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/product-analytics/remix.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
+import PaNextSteps from './_snippets/pa-next-steps.mdx'
 
-import { PARemixInstallationWrapper } from "./_snippets/pa-installation-wrapper.tsx";
+<Steps>
 
-<PARemixInstallationWrapper />
+<Step title="Install the package" badge="required">
+
+<CalloutBox type="fyi" title="Remix version">
+
+This guide is for Remix v2. For Remix v3, see our [React Router v7 docs](/docs/libraries/react-router).
+
+</CalloutBox>
+
+Install the PostHog JavaScript library using your package manager:
+
+<MultiLanguage>
+
+```bash file=npm
+npm install posthog-js@1
+```
+
+```bash file=yarn
+yarn add posthog-js@1
+```
+
+```bash file=pnpm
+pnpm add posthog-js@1
+```
+
+```bash file=bun
+bun add posthog-js@1
+```
+
+</MultiLanguage>
+
+</Step>
+
+<Step title="Configure Vite" badge="required">
+
+Add `posthog-js` and `@posthog/react` to `ssr.noExternal` in your `vite.config.ts` so they get bundled for SSR:
+
+```typescript file=vite.config.ts
+// ... imports and rest of config
+
+export default defineConfig({
+  plugins: [
+    remix({
+      future: {
+        v3_fetcherPersist: true,
+        v3_relativeSplatPath: true,
+        v3_throwAbortReason: true,
+        v3_singleFetch: true,
+        v3_lazyRouteDiscovery: true,
+      },
+    }),
+    tsconfigPaths(),
+  ],
+  ssr: {
+    noExternal: ["posthog-js", "@posthog/react"],
+  },
+});
+```
+
+</Step>
+
+<Step title="Create a provider" badge="required">
+
+Create a `provider.tsx` file in the app folder. Set up the PostHog provider to initialize after hydration:
+
+```typescript file=app/provider.tsx
+import { useEffect, useState } from "react";
+import posthog from "posthog-js";
+import { PostHogProvider } from "@posthog/react";
+
+export function PHProvider({ children }: { children: React.ReactNode }) {
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    posthog.init("<ph_project_token>", {
+      api_host: "<ph_client_api_host>",
+      defaults: "2026-08-30"
+    });
+
+    setHydrated(true);
+  }, []);
+
+  if (!hydrated) return <>{children}</>;
+  return <PostHogProvider client={posthog}>{children}</PostHogProvider>;
+}
+```
+
+</Step>
+
+<Step title="Wrap your app" badge="required">
+
+Import the `PHProvider` component in your `app/root.tsx` file and use it to wrap your app:
+
+```typescript file=app/root.tsx
+// ... imports
+import { PHProvider } from "./provider";
+
+// ... links, meta, etc.
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <Meta />
+        <Links />
+      </head>
+      <body>
+        <PHProvider>
+          {children}
+          <ScrollRestoration />
+          <Scripts />
+        </PHProvider>
+      </body>
+    </html>
+  );
+}
+
+export default function App() {
+  return <Outlet />;
+}
+```
+
+</Step>
+
+<Step title="Send events">
+
+Click around and view a couple pages to generate some events. PostHog automatically captures pageviews, clicks, and other interactions for you.
+
+If you'd like, you can also manually capture custom events:
+
+```javascript file=JavaScript
+posthog.capture('my_custom_event', { property: 'value' })
+```
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<PaNextSteps />
+
+</Step>
+
+</Steps>

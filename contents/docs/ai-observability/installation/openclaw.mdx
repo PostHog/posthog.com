@@ -42,16 +42,110 @@ tableOfContents: [
 ]
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/ai-observability/openclaw.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
+import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
+import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
-import { OpenClawInstallation } from 'onboarding/ai-observability/openclaw.tsx'
-import { OnboardingContentWrapper } from 'components/Docs/OnboardingContentWrapper'
-import { addNextStepsStep } from './_snippets/shared-helpers.tsx'
+<Steps>
 
-<OnboardingContentWrapper>
-    <OpenClawInstallation modifySteps={addNextStepsStep} />
-</OnboardingContentWrapper>
+<Step title="Prerequisites" badge="required">
+
+[OpenClaw](https://github.com/openclaw/openclaw) is a self-hosted AI assistant gateway that connects messaging platforms such as Telegram, Slack, Discord, and WebChat to AI models. The [`@posthog/openclaw`](https://github.com/PostHog/posthog-openclaw) plugin captures LLM generations, tool executions, and conversation traces as `$ai_generation`, `$ai_span`, and `$ai_trace` events.
+
+You need:
+
+- A running [OpenClaw](https://github.com/openclaw/openclaw) gateway. The PostHog plugin supports Node.js 20 or later.
+- A [PostHog account](https://app.posthog.com/signup) with a project token.
+
+</Step>
+
+<Step title="Install the PostHog plugin" badge="required">
+
+Install the [`@posthog/openclaw`](https://github.com/PostHog/posthog-openclaw) plugin with the OpenClaw CLI:
+
+```bash
+openclaw plugins install @posthog/openclaw
+```
+
+</Step>
+
+<Step title="Configure the plugin" badge="required">
+
+Add the PostHog plugin to your OpenClaw config file (`~/.openclaw/openclaw.json` or `openclaw.yaml`):
+
+```json
+{
+  "plugins": {
+    "entries": {
+      "posthog": {
+        "enabled": true,
+        "config": {
+          "apiKey": "<ph_project_token>",
+          "host": "<ph_client_api_host>"
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "enabled": true
+  }
+}
+```
+
+You can find your project token and host in your [PostHog project settings](https://app.posthog.com/settings/project).
+
+> **Note:** `diagnostics.enabled` must be `true` to capture trace-level (`$ai_trace`) events. Generation and span events work without it.
+
+</Step>
+
+<Step title="Start the gateway" badge="required">
+
+Start or restart the OpenClaw gateway for the plugin to take effect:
+
+```bash
+node openclaw.mjs gateway
+```
+
+The PostHog plugin initializes on startup. When users send messages through a connected channel, AI Observability events are captured and sent to PostHog.
+
+</Step>
+
+<Step title="Configuration options" badge="optional">
+
+All options go under the `config` key inside the `posthog` plugin entry:
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `apiKey` | `string` | _(required)_ | Your PostHog project token |
+| `host` | `string` | `https://us.i.posthog.com` | PostHog ingestion host |
+| `privacyMode` | `boolean` | `false` | When enabled, message content is not sent to PostHog. Token counts, latency, model information, and errors are still captured. |
+| `traceGrouping` | `"message"` or `"session"` | `"message"` | `"message"`: one trace per LLM call cycle. `"session"`: groups all generations in a conversation into one trace. |
+| `sessionWindowMinutes` | `number` | `60` | Minutes of inactivity before starting a new session window. Applies in both trace grouping modes. |
+
+### Trace grouping modes
+
+- **`"message"` (default):** Each agent invocation gets its own trace. Tool-use iterations within one invocation share the same trace.
+- **`"session"`:** All generations within a conversation window are grouped into one trace. A new trace starts after `sessionWindowMinutes` of inactivity. Use this for chat channels where per-message traces fragment conversation flow.
+
+### What gets captured
+
+The plugin captures three types of events:
+
+- **`$ai_generation`:** Each LLM call, including model, provider, token usage, cost, latency, and input and output messages in [OpenAI chat format](/docs/ai-observability/generations).
+- **`$ai_span`:** Each tool execution, including tool name, input parameters, output result, duration, and parent generation. [Learn more about spans](/docs/ai-observability/spans).
+- **`$ai_trace`:** Completed message cycles with aggregated token totals and latency. [Learn more about traces](/docs/ai-observability/traces).
+
+</Step>
+
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
+
+<VerifyLlmEventsStep />
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<LlmaNextSteps />
+
+</Step>
+
+</Steps>

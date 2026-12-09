@@ -4,16 +4,185 @@ platformLogo: svelte
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/error-tracking/svelte.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { ErrorTrackingSvelteInstallationWrapper } from './_snippets/et-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 
 <AgentIntegrationSection framework="SvelteKit" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
-<ErrorTrackingSvelteInstallationWrapper /> 
+<Steps>
+
+<Step title="Install the package" badge="required">
+
+Install the PostHog JavaScript library using your package manager:
+
+<MultiLanguage>
+
+```bash file=npm
+npm install posthog-js@1
+```
+
+```bash file=yarn
+yarn add posthog-js@1
+```
+
+```bash file=pnpm
+pnpm add posthog-js@1
+```
+
+```bash file=bun
+bun add posthog-js@1
+```
+
+</MultiLanguage>
+
+</Step>
+
+<Step title="Initialize PostHog" badge="required">
+
+If you haven't created a root layout already, create a new file called `+layout.js` in your `src/routes` folder. Check the environment is the browser, and initialize PostHog if so:
+
+```javascript file=src/routes/+layout.js
+import posthog from 'posthog-js'
+import { browser } from '$app/environment';
+import { onMount } from 'svelte';
+
+export const load = async () => {
+  if (browser) {
+    posthog.init(
+      '<ph_project_token>',
+      {
+        api_host: '<ph_client_api_host>',
+        defaults: '2026-08-30'
+      }
+    )
+  }
+
+  return
+};
+```
+
+<CalloutBox type="fyi" title="SvelteKit layout">
+
+Learn more about [SvelteKit layouts](https://kit.svelte.dev/docs/routing#layout) in the official documentation.
+
+</CalloutBox>
+
+</Step>
+
+<Step title="Server-side setup" badge="optional">
+
+Install `posthog-node` using your package manager:
+
+<MultiLanguage>
+
+```bash file=npm
+npm install posthog-node@6 --save
+```
+
+```bash file=yarn
+yarn add posthog-node@6
+```
+
+```bash file=pnpm
+pnpm add posthog-node@6
+```
+
+```bash file=bun
+bun add posthog-node@6
+```
+
+</MultiLanguage>
+
+Then, initialize the PostHog Node client where you'd like to use it on the server side. For example, in a load function:
+
+```javascript file=routes/+page.server.js
+import { PostHog } from 'posthog-node';
+
+export async function load() {
+  const posthog = new PostHog('<ph_project_token>', { host: '<ph_client_api_host>' });
+
+  posthog.capture({
+    distinctId: 'distinct_id_of_the_user',
+    event: 'event_name',
+  })
+
+  await posthog.shutdown()
+}
+```
+
+<CalloutBox type="fyi" title="Note">
+
+Make sure to always call `posthog.shutdown()` after capturing events from the server-side. PostHog queues events into larger batches, and this call forces all batched events to be flushed immediately.
+
+</CalloutBox>
+
+</Step>
+
+<Step title="Send events">
+
+Click around and view a couple pages to generate some events. PostHog automatically captures pageviews, clicks, and other interactions for you.
+
+If you'd like, you can also manually capture custom events:
+
+```javascript file=JavaScript
+posthog.capture('my_custom_event', { property: 'value' })
+```
+
+</Step>
+
+<Step title="Set up client-side exception capture" badge="required">
+
+[SvelteKit Hooks](https://svelte.dev/docs/kit/hooks) can be used to capture exceptions in the client and server-side.
+
+Capture exceptions in the `handleError` callback in your client-side hooks file:
+
+```javascript file=src/hooks.client.js
+import posthog from 'posthog-js';
+import type { HandleClientError } from '@sveltejs/kit';
+export const handleError = ({ error, status }: HandleClientError) => {
+  // SvelteKit 2.0 offers a reliable way to check for a 404 error:
+  if (status !== 404) {
+      posthog.captureException(error);
+  }
+};
+```
+
+</Step>
+
+<Step title="Set up server-side exception capture" badge="required">
+
+To capture exceptions on the server-side, you will also need to implement the `handleError` callback:
+
+```javascript file=src/hooks.server.ts
+import type { HandleServerError } from '@sveltejs/kit';
+import { PostHog } from 'posthog-node';
+const client = new PostHog(
+  '<ph_project_token>',
+  { host: 'https://us.i.posthog.com' }
+)
+export const handleError = async ({ error, status }: HandleServerError) => {
+  if (status !== 404) {
+      client.captureException(error);
+      await client.shutdown();
+  }
+};
+```
+
+</Step>
+
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
+
+Before proceeding, let's make sure exception events are being captured and sent to PostHog. You should see events appear in the activity feed.<br /><ProductScreenshot imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/SCR_20250729_ouxl_f788dd8cd2.png" imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/SCR_20250729_owae_7c3490822c.png" alt="Activity feed with events" classes="rounded" className="mt-10" padding={false} /><OSButton asLink size="sm" variant="secondary" to="https://app.posthog.com/activity/explore" external>Check for exceptions in PostHog</OSButton>
+
+</Step>
+
+<Step title="Upload source maps" badge="required">
+
+Great, you're capturing exceptions! If you serve minified bundles, the next step is to upload source maps to generate accurate stack traces.
+
+Let's continue to the next section.
+
+<CallToAction className="my-2" size="sm" to="/docs/error-tracking/upload-source-maps/web" external>Upload source maps</CallToAction>
+
+</Step>
+
+</Steps>

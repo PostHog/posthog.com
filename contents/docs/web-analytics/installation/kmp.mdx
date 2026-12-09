@@ -4,16 +4,170 @@ platformLogo: kmp
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/web-analytics/kmp.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { WAKMPInstallationWrapper } from './_snippets/wa-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import Tab from 'components/Tab'
+import WebNextSteps from './_snippets/web-next-steps.mdx'
 
 <AgentIntegrationSection framework="Kotlin Multiplatform" />
 
-<WAKMPInstallationWrapper />
+<Steps>
+
+<Step title="Install the dependency" badge="required">
+
+Add the PostHog KMP SDK to your shared module's `commonMain` source set:
+
+```kotlin file=shared/build.gradle.kts
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation("com.posthog:posthog-kmp:1.+")
+        }
+    }
+}
+```
+
+`1.+` resolves to the latest `1.x` release. Pin an exact version from [Maven Central](https://central.sonatype.com/artifact/com.posthog/posthog-kmp) if you would rather upgrade deliberately.
+
+</Step>
+
+<Step title="Configure PostHog" badge="required">
+
+Call `PostHog.setup()` once, early in your app's lifecycle. The config is shared across every target – only the `PostHogContext` differs per platform.
+
+<Tab.Group tabs={["Android","iOS","Web","JVM"]}>
+
+<Tab.Panels>
+
+<Tab.Panel>
+
+Android needs the `Application` instance, so set PostHog up from your `Application` class – not from an Activity, whose `onCreate` re-runs on every recreation (for example, on rotation):
+
+```kotlin file=MyApplication.kt
+import android.app.Application
+import com.posthog.kmp.PostHog
+import com.posthog.kmp.PostHogConfig
+import com.posthog.kmp.PostHogContext
+
+class MyApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+
+        PostHog.setup(
+            config = PostHogConfig("<ph_project_token>") {
+                host = "<ph_client_api_host>"
+            },
+            context = PostHogContext(this),
+        )
+    }
+}
+```
+
+Register the class in your `AndroidManifest.xml`:
+
+```xml file=android/src/main/AndroidManifest.xml
+<application android:name=".MyApplication" ...>
+```
+
+</Tab.Panel>
+
+<Tab.Panel>
+
+On iOS, use the no-argument `PostHogContext()`:
+
+```kotlin file=MainViewController.kt
+import com.posthog.kmp.PostHog
+import com.posthog.kmp.PostHogConfig
+import com.posthog.kmp.PostHogContext
+
+fun MainViewController() = ComposeUIViewController {
+    LaunchedEffect(Unit) {
+        PostHog.setup(
+            config = PostHogConfig("<ph_project_token>") {
+                host = "<ph_client_api_host>"
+            },
+            context = PostHogContext(),
+        )
+    }
+    App()
+}
+```
+
+</Tab.Panel>
+
+<Tab.Panel>
+
+On the web (Kotlin/JS and Kotlin/Wasm), use the no-argument `PostHogContext()`:
+
+```kotlin file=main.kt
+import com.posthog.kmp.PostHog
+import com.posthog.kmp.PostHogConfig
+import com.posthog.kmp.PostHogContext
+
+fun main() {
+    PostHog.setup(
+        config = PostHogConfig("<ph_project_token>") {
+            host = "<ph_client_api_host>"
+        },
+        context = PostHogContext(),
+    )
+}
+```
+
+</Tab.Panel>
+
+<Tab.Panel>
+
+On the JVM – for example, a Compose Multiplatform desktop app – use the no-argument `PostHogContext()`:
+
+```kotlin file=main.kt
+import com.posthog.kmp.PostHog
+import com.posthog.kmp.PostHogConfig
+import com.posthog.kmp.PostHogContext
+
+fun main() = application {
+    PostHog.setup(
+        config = PostHogConfig("<ph_project_token>") {
+            host = "<ph_client_api_host>"
+        },
+        context = PostHogContext(),
+    )
+    // ...
+}
+```
+
+</Tab.Panel>
+
+</Tab.Panels>
+
+</Tab.Group>
+
+</Step>
+
+<Step title="Track screen views" badge="recommended">
+
+Despite the name, the web analytics dashboard can be used to track screen views in mobile apps, too. Open your app and view some screens to generate some events.
+
+Screen views are captured automatically – screen views on Android and iOS, pageviews on the web (not on JVM or macOS). A Compose Multiplatform app usually has one activity or view controller, so capture each Compose screen yourself from shared code:
+
+```kotlin file=Kotlin
+import com.posthog.kmp.PostHog
+
+PostHog.screen(
+    screenName = "Dashboard",
+    properties = mapOf(
+        "background" to "blue"
+    )
+)
+```
+
+To send only the screen views you capture yourself, set `captureScreenViews = false` in your `PostHogConfig`.
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<WebNextSteps />
+
+</Step>
+
+</Steps>

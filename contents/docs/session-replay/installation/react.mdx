@@ -4,16 +4,125 @@ platformLogo: react
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/session-replay/react.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { SRReactInstallationWrapper } from './_snippets/sr-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import SrNextSteps from './_snippets/sr-next-steps.mdx'
 
 <AgentIntegrationSection framework="React" />
 
-<SRReactInstallationWrapper />
+<Steps>
+
+<Step title="Install the package" badge="required">
+
+Install [`posthog-js`](https://github.com/posthog/posthog-js) and `@posthog/react` using your package manager:
+
+<MultiLanguage>
+
+```bash file=npm
+npm install posthog-js@1 @posthog/react@1
+```
+
+```bash file=yarn
+yarn add posthog-js@1 @posthog/react@1
+```
+
+```bash file=pnpm
+pnpm add posthog-js@1 @posthog/react@1
+```
+
+```bash file=bun
+bun add posthog-js@1 @posthog/react@1
+```
+
+</MultiLanguage>
+
+</Step>
+
+<Step title="Add environment variables" badge="required">
+
+Add your PostHog project token and host to your environment variables. For Vite-based React apps, use the `VITE_` prefix to expose them to the client:
+
+```bash file=.env
+VITE_POSTHOG_PROJECT_TOKEN=<ph_project_token>
+VITE_POSTHOG_HOST=<ph_client_api_host>
+```
+
+</Step>
+
+<Step title="Initialize PostHog" badge="required">
+
+Wrap your app with the `PostHogProvider` component at the root of your application (such as `main.tsx` if you're using Vite):
+
+```tsx file=main.tsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+import { PostHogProvider } from '@posthog/react'
+
+const options = {
+  api_host: import.meta.env.VITE_POSTHOG_HOST,
+  defaults: '2026-08-30',
+} as const
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <PostHogProvider apiKey={import.meta.env.VITE_POSTHOG_PROJECT_TOKEN} options={options}>
+      <App />
+    </PostHogProvider>
+  </StrictMode>
+)
+```
+
+<CalloutBox type="fyi" title="defaults option">
+
+The `defaults` option automatically configures PostHog with recommended settings for new projects. See [SDK defaults](/docs/libraries/js#sdk-defaults) for details.
+
+</CalloutBox>
+
+</Step>
+
+<Step title="Accessing PostHog in your code" badge="recommended">
+
+Use the `usePostHog` hook to access the PostHog instance in any component wrapped by `PostHogProvider`:
+
+```tsx file=MyComponent.tsx
+import { usePostHog } from '@posthog/react'
+
+function MyComponent() {
+    const posthog = usePostHog()
+
+    function handleClick() {
+        posthog.capture('button_clicked', { button_name: 'signup' })
+    }
+
+    return <button onClick={handleClick}>Sign up</button>
+}
+```
+
+You can also import `posthog` directly for non-React code or utility functions:
+
+```tsx file=utils/analytics.ts
+import posthog from 'posthog-js'
+
+export function trackPurchase(amount: number) {
+    posthog.capture('purchase_completed', { amount })
+}
+```
+
+</Step>
+
+<Step title="Watch session recordings" badge="recommended">
+
+Visit your site or app and interact with it for at least 10 seconds to generate a recording. Navigate between pages, click buttons, and fill out forms to capture meaningful interactions.
+
+[Watch your first recording →](https://app.posthog.com/replay/home)
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<SrNextSteps />
+
+</Step>
+
+</Steps>

@@ -4,16 +4,78 @@ platformLogo: laravel
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/experiments/laravel.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { ExperimentsLaravelInstallationWrapper } from './_snippets/experiments-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
 
 <AgentIntegrationSection framework="Laravel" />
 
-<ExperimentsLaravelInstallationWrapper />
+<Steps>
+
+<Step title="Install the package" badge="required">
+
+Install the PostHog PHP library using Composer:
+
+```bash file=Terminal
+composer require "posthog/posthog-php:^4.0"
+```
+
+</Step>
+
+<Step title="Configure PostHog" badge="required">
+
+Initialize PostHog in the `boot` method of `app/Providers/AppServiceProvider.php`:
+
+```php file=app/Providers/AppServiceProvider.php
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Support\ServiceProvider;
+use PostHog\PostHog;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function boot(): void
+    {
+        PostHog::init(
+            '<ph_project_token>',
+            [
+                'host' => '<ph_client_api_host>'
+            ]
+        );
+    }
+}
+```
+
+</Step>
+
+<Step title="Implement your experiment" badge="required">
+
+Experiments run on top of our feature flags. You can define which version of your code runs based on the return value of the feature flag:
+
+**Note:** Server-side experiment metrics require you to manually send the feature flag information. See [this tutorial](/docs/experiments/adding-experiment-code) for more information.
+
+```php
+if (PostHog::getFeatureFlag('your-experiment-feature-flag', 'user distinct id') == 'test') {
+    // Do something differently for this user
+} else {
+    // It's a good idea to let control variant always be the default behaviour,
+    // so if something goes wrong with flag evaluation, you don't break your app.
+}
+```
+
+</Step>
+
+<Step title="Run your experiment" badge="required">
+
+Once you've implemented the feature flag in your code, you'll enable it for a target audience by creating a new experiment in the PostHog dashboard.
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<ExperimentsNextSteps />
+
+</Step>
+
+</Steps>

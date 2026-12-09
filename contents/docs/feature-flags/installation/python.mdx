@@ -4,16 +4,170 @@ platformLogo: python
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/feature-flags/python.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { FFPythonInstallationWrapper } from './_snippets/ff-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import Tab from 'components/Tab'
+import FfNextSteps from './_snippets/ff-next-steps.mdx'
 
 <AgentIntegrationSection framework="Python" />
 
-<FFPythonInstallationWrapper />
+<Steps>
+
+<Step title="Install the package" badge="required">
+
+Install the PostHog Python library using pip:
+
+```bash file=Terminal
+pip install posthog~=8.0
+```
+
+</Step>
+
+<Step title="Initialize PostHog" badge="required">
+
+Initialize the PostHog client with your project token and host from your project settings:
+
+```python file=Python
+from posthog import Posthog
+
+posthog = Posthog(
+    project_api_key='<ph_project_token>',
+    host='<ph_client_api_host>'
+)
+```
+
+<CalloutBox type="fyi" title="Django integration">
+
+If you're using Django, check out our [Django integration](/docs/libraries/django) for automatic request tracking.
+
+</CalloutBox>
+
+</Step>
+
+<Step title="Send events" badge="recommended">
+
+Once installed, PostHog will automatically start capturing events. You can also manually send events to test your integration:
+
+Capture custom events by calling the `capture` method with an event name and properties:
+
+```python file=Python
+import posthog
+posthog.capture('user_signed_up', distinct_id='user_123', properties={'example_property': 'example_value'})
+```
+
+</Step>
+
+<Step title="Evaluate boolean feature flags" badge="required">
+
+Check if a feature flag is enabled:
+
+```python
+flags = posthog.evaluate_flags('distinct_id_of_your_user', flag_keys=['flag-key'])
+if flags.is_enabled('flag-key'):
+    # Do something differently for this user
+    # Optional: fetch the payload
+    matched_flag_payload = flags.get_flag_payload('flag-key')
+```
+
+</Step>
+
+<Step title="Evaluate multivariate feature flags" badge="optional">
+
+For multivariate flags, check which variant the user has been assigned:
+
+```python
+flags = posthog.evaluate_flags('distinct_id_of_your_user', flag_keys=['flag-key'])
+enabled_variant = flags.get_flag('flag-key')
+if enabled_variant == 'variant-key': # replace 'variant-key' with the key of your variant
+    # Do something differently for this user
+    # Optional: fetch the payload
+    matched_flag_payload = flags.get_flag_payload('flag-key')
+```
+
+</Step>
+
+<Step title="Include feature flag information in events" badge="required">
+
+If you want to use your feature flag to breakdown or filter events in your insights, you'll need to include feature flag information in those events. This ensures that the feature flag value is attributed correctly to the event.
+
+**Note:** This step is only required for events captured using our server-side SDKs or API.
+
+<Tab.Group tabs={["Set send_feature_flags (recommended)","Include $feature property"]}>
+
+<Tab.List>
+<Tab>Set send_feature_flags (recommended)</Tab>
+<Tab>Include $feature property</Tab>
+</Tab.List>
+
+<Tab.Panels>
+
+<Tab.Panel>
+
+Set `send_feature_flags` to `True` in your capture call:
+
+```python file=Python
+posthog.capture(
+    distinct_id="distinct_id_of_the_user",
+    event='event_name',
+    send_feature_flags=True
+)
+```
+
+</Tab.Panel>
+
+<Tab.Panel>
+
+Include the `$feature/feature_flag_name` property in your event properties:
+
+```python file=Python
+posthog.capture(
+    "event_name",
+    distinct_id="distinct_id_of_the_user",
+    properties={
+        "$feature/feature-flag-key": "variant-key"  # replace feature-flag-key with your flag key. Replace 'variant-key' with the key of your variant
+    },
+)
+```
+
+</Tab.Panel>
+
+</Tab.Panels>
+
+</Tab.Group>
+
+</Step>
+
+<Step title="Override server properties" badge="optional">
+
+Sometimes, you may want to evaluate feature flags using properties that haven't been ingested yet, or were set incorrectly earlier. You can provide properties to evaluate the flag with:
+
+```python
+flags = posthog.evaluate_flags(
+    'distinct_id_of_the_user',
+    person_properties={'property_name': 'value'},
+    groups={
+        'your_group_type': 'your_group_id',
+        'another_group_type': 'your_group_id'},
+    group_properties={
+        'your_group_type': {'group_property_name': 'value'},
+        'another_group_type': {'group_property_name': 'value'}
+    },
+    flag_keys=['flag-key'],
+)
+flag_value = flags.get_flag('flag-key')
+```
+
+</Step>
+
+<Step title="Running experiments" badge="optional">
+
+Experiments run on top of our feature flags. Once you've implemented the flag in your code, you run an experiment by creating a new experiment in the PostHog dashboard.
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<FfNextSteps />
+
+</Step>
+
+</Steps>

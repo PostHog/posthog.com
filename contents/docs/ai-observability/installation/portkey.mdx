@@ -37,17 +37,190 @@ tableOfContents: [
 ]
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/ai-observability/portkey.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { PortkeyInstallation } from 'onboarding/ai-observability/portkey.tsx'
-import { OnboardingContentWrapper } from 'components/Docs/OnboardingContentWrapper'
 import NotableGenerationProperties from '../_snippets/notable-generation-properties.mdx'
-import { addNextStepsStep } from './_snippets/shared-helpers.tsx'
+import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
+import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
-<OnboardingContentWrapper snippets={{ NotableGenerationProperties }}>
-    <PortkeyInstallation modifySteps={addNextStepsStep} />
-</OnboardingContentWrapper>
+<Steps>
+
+<Step title="Install dependencies" badge="required">
+
+<CalloutBox type="info" icon="IconInfo" title="Full working examples">
+
+See the complete [Node.js](https://github.com/PostHog/posthog-js/tree/e08ff1be/examples/example-ai-portkey) and [Python](https://github.com/PostHog/posthog-python/tree/7223c52/examples/example-ai-portkey) examples on GitHub.
+
+</CalloutBox>
+
+Install the PostHog SDK, the OpenAI SDK, and the Portkey SDK.
+
+<MultiLanguage>
+
+```bash file=Python
+pip install posthog~=8.0 openai portkey-ai
+```
+
+```bash file=Node
+npm install @posthog/ai@8 posthog-node@6 openai portkey-ai
+```
+
+</MultiLanguage>
+
+</Step>
+
+<Step title="Configure PostHog" badge="required">
+
+Create a PostHog client, then swap in PostHog's OpenAI wrapper, pointed at Portkey's
+gateway URL.
+
+<MultiLanguage>
+
+```python file=Python
+from posthog import Posthog
+from posthog.ai.openai import OpenAI
+from portkey_ai import PORTKEY_GATEWAY_URL
+import time, uuid, json
+
+posthog = Posthog("<ph_project_token>", host="<ph_client_api_host>")
+
+client = OpenAI(
+    base_url=PORTKEY_GATEWAY_URL,
+    api_key="<portkey_api_key>",
+    posthog_client=posthog,
+)
+```
+
+```typescript file=Node
+import { OpenAI } from '@posthog/ai/openai'
+import { PostHog } from 'posthog-node'
+import { PORTKEY_GATEWAY_URL } from 'portkey-ai'
+
+const posthog = new PostHog('<ph_project_token>', { host: '<ph_client_api_host>' })
+
+const client = new OpenAI({
+  baseURL: PORTKEY_GATEWAY_URL,
+  apiKey: '<portkey_api_key>',
+  posthog,
+})
+```
+
+</MultiLanguage>
+
+</Step>
+
+<Step title="Call Portkey" badge="required">
+
+When you use the wrapped client to call Portkey, PostHog automatically captures an
+`$ai_generation` event.
+
+<MultiLanguage>
+
+```python file=Python
+trace_id = str(uuid.uuid4())
+
+response = client.chat.completions.create(
+    model="@<integration-slug>/gpt-5-mini",
+    messages=[{"role": "user", "content": "What's the weather in Paris?"}],
+    tools=tools,
+    posthog_distinct_id="user_123",
+    posthog_trace_id=trace_id,
+    posthog_properties={
+        "$ai_session_id": "conversation-abc",
+        "$ai_provider": "portkey",
+    },
+)
+```
+
+```typescript file=Node
+const traceId = crypto.randomUUID()
+
+const response = await client.chat.completions.create({
+  model: '@<integration-slug>/gpt-5-mini',
+  messages: [{ role: 'user', content: "What's the weather in Paris?" }],
+  tools,
+  posthogDistinctId: 'user_123',
+  posthogTraceId: traceId,
+  posthogProperties: {
+    $ai_session_id: 'conversation-abc',
+    $ai_provider: 'portkey',
+  },
+})
+```
+
+</MultiLanguage>
+
+> **Note:** If you want to capture LLM events anonymously, omit `posthog_distinct_id` from the call. See our docs on [anonymous vs identified events](/docs/data/anonymous-vs-identified-events) to learn more.
+
+You can expect captured `$ai_generation` events to have the following properties:
+
+<NotableGenerationProperties />
+
+</Step>
+
+<Step title="Capture tool calls as spans" badge="optional">
+
+For standard responses, the posthog client captures it as a generation. For all tool
+calls, you must manually capture them as `$ai_span` events.
+
+<MultiLanguage>
+
+```python file=Python
+for call in response.choices[0].message.tool_calls or []:
+    start = time.time()
+    result = run_tool(call.function.name, json.loads(call.function.arguments))
+
+    posthog.capture_ai(
+        distinct_id="user_123",
+        event="$ai_span",
+        properties={
+            "$ai_trace_id": trace_id,
+            "$ai_session_id": "conversation-abc",
+            "$ai_span_id": str(uuid.uuid4()),
+            "$ai_span_name": call.function.name,
+            "$ai_input_state": call.function.arguments,
+            "$ai_output_state": result,
+            "$ai_latency": time.time() - start,
+        },
+    )
+```
+
+```typescript file=Node
+for (const call of response.choices[0].message.tool_calls ?? []) {
+  const start = Date.now()
+  const result = await runTool(call.function.name, JSON.parse(call.function.arguments))
+
+  posthog.captureAi({
+    distinctId: 'user_123',
+    event: '$ai_span',
+    properties: {
+      $ai_trace_id: traceId,
+      $ai_session_id: 'conversation-abc',
+      $ai_span_id: crypto.randomUUID(),
+      $ai_span_name: call.function.name,
+      $ai_input_state: call.function.arguments,
+      $ai_output_state: result,
+      $ai_latency: (Date.now() - start) / 1000,
+    },
+  })
+}
+```
+
+</MultiLanguage>
+
+See [spans](/docs/ai-observability/spans) for the full list of span
+properties.
+
+</Step>
+
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
+
+<VerifyLlmEventsStep />
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<LlmaNextSteps />
+
+</Step>
+
+</Steps>

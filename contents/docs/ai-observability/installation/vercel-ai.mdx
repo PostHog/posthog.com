@@ -32,17 +32,171 @@ tableOfContents: [
 ]
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/ai-observability/vercel-ai.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { VercelAIInstallation } from 'onboarding/ai-observability/vercel-ai.tsx'
-import { OnboardingContentWrapper } from 'components/Docs/OnboardingContentWrapper'
 import NotableGenerationProperties from '../_snippets/notable-generation-properties.mdx'
-import { addNextStepsStep } from './_snippets/shared-helpers.tsx'
+import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
+import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
-<OnboardingContentWrapper snippets={{ NotableGenerationProperties }}>
-    <VercelAIInstallation modifySteps={addNextStepsStep} />
-</OnboardingContentWrapper>
+<Steps>
+
+<Step title="Install dependencies" badge="required">
+
+Use Node.js 22.22 or later. Install the PostHog AI package, the Vercel AI SDK, its OpenTelemetry integration, the OpenTelemetry SDK, and Zod for defining tool schemas.
+
+```bash
+npm install @posthog/ai@8 @ai-sdk/openai @ai-sdk/otel ai @opentelemetry/sdk-node @opentelemetry/resources zod
+```
+
+</Step>
+
+<Step title="Set up the OpenTelemetry exporter" badge="required">
+
+Create `instrumentation.ts`. Initialize the OpenTelemetry SDK with PostHog's `PostHogSpanProcessor`, then register the Vercel AI SDK integration. Both setup calls must finish before the first AI SDK call. Their relative order does not matter because the integration obtains a lazy OpenTelemetry tracer.
+
+```typescript
+import { OpenTelemetry } from '@ai-sdk/otel'
+import { NodeSDK } from '@opentelemetry/sdk-node'
+import { resourceFromAttributes } from '@opentelemetry/resources'
+import { PostHogSpanProcessor } from '@posthog/ai/otel'
+import { registerTelemetry } from 'ai'
+
+export const posthogSpanProcessor = new PostHogSpanProcessor({
+  projectToken: '<ph_project_token>',
+  host: '<ph_client_api_host>',
+})
+
+const sdk = new NodeSDK({
+  resource: resourceFromAttributes({
+    'service.name': 'my-app',
+  }),
+  spanProcessors: [posthogSpanProcessor],
+})
+
+sdk.start()
+
+registerTelemetry(
+  new OpenTelemetry({
+    enrichSpan: ({ runtimeContext }) => ({
+      environment:
+        typeof runtimeContext?.properties === 'object' &&
+        runtimeContext.properties !== null &&
+        'environment' in runtimeContext.properties &&
+        typeof runtimeContext.properties.environment === 'string'
+          ? runtimeContext.properties.environment
+          : undefined,
+      'posthog.distinct_id':
+        typeof runtimeContext?.distinctId === 'string'
+          ? runtimeContext.distinctId
+          : undefined,
+      '$ai_session_id':
+        typeof runtimeContext?.sessionId === 'string'
+          ? runtimeContext.sessionId
+          : undefined,
+      '$ai_trace_name':
+        typeof runtimeContext?.traceName === 'string'
+          ? runtimeContext.traceName
+          : undefined,
+      '$groups':
+        typeof runtimeContext?.groups === 'object' &&
+        runtimeContext.groups !== null &&
+        !Array.isArray(runtimeContext.groups)
+          ? JSON.stringify(runtimeContext.groups)
+          : undefined,
+    }),
+  })
+)
+```
+
+> **Request-scoped runtimes:** Keep the processor reference and await `posthogSpanProcessor.forceFlush()` before the request lifecycle ends, or attach the promise to a supported lifecycle hook such as `waitUntil`. Long-running services can flush during graceful shutdown instead.
+
+> **Vercel AI SDK versions:** This OpenTelemetry integration is the supported path for Vercel AI SDK v7. The legacy PostHog `withTracing` wrapper supports the v5 and v6 provider interfaces and rejects v7 models.
+
+</Step>
+
+<Step title="Call Vercel AI with telemetry enabled" badge="required">
+
+Pass request data through `runtimeContext`, then select the fields that the telemetry
+integration can receive with `telemetry.includeRuntimeContext`. Define `tools` the same
+way you normally would, with an `execute` function, as `get_weather` does below.
+
+```typescript
+import { generateText, tool, stepCountIs } from 'ai'
+import { openai } from '@ai-sdk/openai'
+import { z } from 'zod'
+import { posthogSpanProcessor } from './instrumentation'
+
+async function runWeatherAgent(): Promise<string> {
+  const result = await generateText({
+    model: openai('gpt-5-mini'),
+    prompt: "What's the weather in Paris?",
+    tools: {
+      get_weather: tool({
+        description: 'Get the weather for a city',
+        inputSchema: z.object({ city: z.string() }),
+        execute: async ({ city }) => `It's always sunny in ${city}!`,
+      }),
+    },
+    stopWhen: stepCountIs(5), // let the model see the tool result and respond
+    runtimeContext: {
+      distinctId: 'user_123',
+      sessionId: 'conversation-abc',
+      traceName: 'weather-agent',
+      groups: {
+        company: 'company_123',
+      },
+      properties: {
+        environment: 'production',
+      },
+    },
+    telemetry: {
+      functionId: 'my-ai-function',
+      includeRuntimeContext: {
+        distinctId: true,
+        sessionId: true,
+        traceName: true,
+        groups: true,
+        properties: true,
+      },
+    },
+  })
+
+  return result.text
+}
+
+try {
+  console.log(await runWeatherAgent())
+} finally {
+  // Spans are still queued in the batch processor when this script exits,
+  // so without this flush they never reach PostHog.
+  await posthogSpanProcessor.forceFlush()
+}
+```
+
+> **Identity:** Provide `distinctId` for stable user attribution. Omitting it does not make capture anonymous. PostHog assigns fallback IDs when no distinct ID is present.
+
+> **Groups and custom properties:** PostHog ingestion converts the JSON-string `$groups` attribute into native group associations. Other scalar attributes returned by `enrichSpan`, such as `environment`, remain filterable custom properties.
+
+> **Trace and session names:** `$ai_session_id` groups calls in AI observability. Trace names are not configurable on the v7 OpenTelemetry path yet. PostHog derives the displayed trace name from the OpenTelemetry span name, which takes precedence over `$ai_trace_name`. `functionId` is emitted as `gen_ai.agent.name` and does not set the trace name either.
+
+> **Runtime context support:** Current `@ai-sdk/otel` releases pass `runtimeContext` to `enrichSpan` for `generateText` and `streamText`. Object generation, embeddings, and reranking do not pass runtime context yet.
+
+> **Privacy:** Vercel AI SDK v7 records prompts and outputs by default. Set `recordInputs: false` or `recordOutputs: false` in `telemetry` to disable either field. The OpenTelemetry path does not have a separate PostHog privacy switch for text content, so these flags are the control for prompt and output recording.
+
+You can expect captured `$ai_generation` events to have the following properties:
+
+<NotableGenerationProperties />
+
+</Step>
+
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
+
+<VerifyLlmEventsStep />
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<LlmaNextSteps />
+
+</Step>
+
+</Steps>

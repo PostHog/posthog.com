@@ -32,17 +32,107 @@ tableOfContents: [
 ]
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/ai-observability/mastra.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { MastraInstallation } from 'onboarding/ai-observability/mastra.tsx'
-import { OnboardingContentWrapper } from 'components/Docs/OnboardingContentWrapper'
 import NotableGenerationProperties from '../_snippets/notable-generation-properties.mdx'
-import { addNextStepsStep } from './_snippets/shared-helpers.tsx'
+import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
+import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
-<OnboardingContentWrapper snippets={{ NotableGenerationProperties }}>
-    <MastraInstallation modifySteps={addNextStepsStep} />
-</OnboardingContentWrapper>
+<Steps>
+
+<Step title="Install dependencies" badge="required">
+
+<CalloutBox type="info" icon="IconInfo" title="Full working examples">
+
+See the complete [Node.js example](https://github.com/PostHog/posthog-js/tree/main/examples/example-ai-mastra) on GitHub. If you're using the PostHog SDK wrapper instead, see the [Node.js wrapper example](https://github.com/PostHog/posthog-js/tree/e08ff1be/examples/example-ai-mastra).
+
+</CalloutBox>
+
+Install Mastra with the official `@mastra/posthog` exporter. Mastra's observability system sends traces to PostHog as `$ai_generation` events automatically.
+
+```bash
+npm install @mastra/core @mastra/observability @mastra/posthog
+```
+
+</Step>
+
+<Step title="Configure Mastra with the PostHog exporter" badge="required">
+
+Initialize Mastra with an `Observability` config that uses the `PosthogExporter`. Pass your PostHog project token and host from [your project settings](https://app.posthog.com/settings/project).
+
+```typescript
+import { Mastra } from '@mastra/core'
+import { Agent } from '@mastra/core/agent'
+import { Observability } from '@mastra/observability'
+import { PosthogExporter } from '@mastra/posthog'
+
+const weatherAgent = new Agent({
+  id: 'weather-agent',
+  name: 'Weather Agent',
+  instructions: 'You are a helpful assistant with access to weather data.',
+  model: { id: 'openai/gpt-4o-mini' },
+})
+
+const mastra = new Mastra({
+  agents: { weatherAgent },
+  observability: new Observability({
+    configs: {
+      posthog: {
+        serviceName: 'my-app',
+        exporters: [
+          new PosthogExporter({
+            apiKey: '<ph_project_token>',
+            host: '<ph_client_api_host>',
+            defaultDistinctId: 'user_123', // fallback if no userId in metadata
+          }),
+        ],
+      },
+    },
+  }),
+})
+```
+
+</Step>
+
+<Step title="Run your agent" badge="required">
+
+Use Mastra as normal. The `PosthogExporter` automatically captures `$ai_generation` events for each LLM call, including token usage, cost, latency, and the full conversation.
+
+Pass `tracingOptions.metadata` to `generate()` to attach per-request metadata. The `userId` field maps to PostHog's distinct ID, `sessionId` maps to `$ai_session_id`, `$groups` attaches every event in the run to [groups](/docs/product-analytics/group-analytics), and any other keys are passed through as custom event properties. `$groups` needs `@mastra/posthog` 1.0.28 or later.
+
+```typescript
+const agent = mastra.getAgent('weatherAgent')
+
+const result = await agent.generate("What's the weather in Dublin?", {
+  tracingOptions: {
+    metadata: {
+      userId: 'user_123', // becomes distinct_id
+      sessionId: 'session_abc', // becomes $ai_session_id
+      $groups: { company: 'company_id_in_your_db' }, // attaches every event to this group
+      conversation_id: 'abc-123', // custom property
+    },
+  },
+})
+
+console.log(result.text)
+```
+
+> **Note:** If you want to capture LLM events anonymously, omit `userId` from `tracingOptions.metadata` and don't set `defaultDistinctId`. See our docs on [anonymous vs identified events](/docs/data/anonymous-vs-identified-events) to learn more.
+
+You can expect captured `$ai_generation` events to have the following properties:
+
+<NotableGenerationProperties />
+
+</Step>
+
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
+
+<VerifyLlmEventsStep />
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<LlmaNextSteps />
+
+</Step>
+
+</Steps>
