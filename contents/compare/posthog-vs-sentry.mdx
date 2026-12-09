@@ -288,7 +288,7 @@ Both PostHog and Sentry work with other tools, but PostHog can act more as a sin
  
 Both companies are building on the idea that an agent, not a person, should do the first pass on an error.
  
-- **Sentry** has Seer, a paid add-on ($40 per active contributor per month, not available on the free plan) that scans issues, finds root causes, and can open fix PRs, and a hosted MCP server that lets Claude, Cursor, and other clients query your Sentry data.
+- **Sentry** has Seer, a usage-based add-on (billed per action, with $5 of credit each billing cycle on paid plans, not available on the free plan) that scans issues, finds root causes, and can open fix PRs, and a hosted MCP server that lets Claude, Cursor, and other clients query your Sentry data.
 - **PostHog** has [PostHog AI](/ai) for asking questions and generating fixes, [Scouts](/blog/what-is-a-scout) that watch your product data and send reports to an [Inbox](/docs/self-driving/inbox) where agents pick them up and open PRs, a free [MCP server](/mcp) with a read-only mode, and a [Slack app](/slack) you can tag in a thread to ask a question or ship a fix.
 
 The difference is scope. Seer works from the error outward. PostHog's agents work from everything the product knows about the user, the session, the flags they saw, and the error, which is the same context argument that runs through this whole comparison.
@@ -390,7 +390,7 @@ Sentry has four tiers:
 3. Business: $89/month ($80 billed annually), 50k errors, unlimited users
 4. Enterprise: custom pricing
 
-Each self-serve tier includes unlimited projects, 5M spans, 50 replays, 5 GB of logs, 5 GB of application metrics, 1 GB of attachments, 1 cron monitor, and 1 uptime monitor. More errors, spans, replays, logs, and attachments cost more. Profiling and Seer, Sentry's AI debugging agent ($40 per active contributor per month), are paid extras that aren't available on the Developer plan.
+Each self-serve tier includes unlimited projects, 5M spans, 50 replays, 5 GB of logs, 5 GB of application metrics, 1 GB of attachments, 1 cron monitor, and 1 uptime monitor. More errors, spans, replays, logs, and attachments cost more. Profiling is a paid extra. Seer, Sentry's AI debugging agent, is billed per action, and paid plans include $5 of Seer credit each billing cycle. Neither is available on the Developer plan.
 
 </details>
 
