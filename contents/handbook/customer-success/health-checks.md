@@ -119,51 +119,6 @@ They will not be capturing anything for customers who visit their website and op
 
 Cookieless mode can help them have more accurate tracking totals because when using cookieless tracking, the PostHog SDK will generate a privacy-preserving hash, calculated on our servers.
 
-### Sending data through Segment
-
-Some customers send events to PostHog through Segment instead of, or alongside, our SDK. A few Segment pitfalls look like PostHog problems at first glance: a strange identified-events ratio, events or recordings missing from sessions, or people located in a data center.
-
-#### Segment health checks
-
-Work through these before you diagnose anything. Most start with their events broken down by `$lib` and a look at a raw event payload.
-
-- **Check which library sent each event.**
-    - Break events down by `$lib`: posthog-js sends `web`, and our classic [Segment destination](https://www.twilio.com/docs/segment/connections/destinations/catalog/posthog) sends `Segment`. If that doesn't separate them, look at a raw payload.
-    - The destination sends events from Segment's servers, so web events have no `$browser`, `$os`, `$device_type` or `$window_id` unless posthog-js adds them. Mobile events through the classic destination keep `$os` and `$device_type`.
-    - The classic destination adds Segment's context with a `segment_` prefix: `segment_userAgent` means a browser sent the event, `segment_library` names the Segment library, and `segment_ip` means Segment passed an IP.
-    - It doesn't set `$process_person_profile`, so its events are [identified events](/docs/data/anonymous-vs-identified-events#how-to-capture-anonymous-events) unless the customer adds `$process_person_profile: false`, or our `segment: window.analytics` setup adds it for anonymous visitors. That alone can explain a high identified-events share.
-- **Check where person locations come from.**
-    - GeoIP uses the event's IP. Segment [fills in the visitor's IP](https://www.twilio.com/docs/segment/connections/spec/common#context-fields-automatically-collected) for browser sources, but server-side sources only send one if the customer sets `context.ip`. Without it, PostHog uses the IP of the server that sent the event, which places people in a data center (and sets their initial location, if it's their first event).
-    - For server-side events with no user behind them, like email or webhook events, send [`$geoip_disable: true`](/docs/privacy/data-collection#location-data-when-ips-are-discarded). Alias calls and cloud sources like email tools can't carry it, so for those, [filter](/docs/data-pipelines/transformations#filtering) the project's GeoIP transformation to skip Segment events with no `segment_ip`. Don't filter on `segment_ip` alone, or posthog-js events lose GeoIP too.
-    - If they [proxy](/docs/advanced/proxy) Segment through their own domain, check that browser events don't all share the proxy's IP.
-- **Check that events carry a PostHog session ID.**
-    - Events without a `$session_id` don't belong to any [session](/docs/data/sessions#how-does-posthog-define-a-session), so session analysis and [replay links](/docs/session-replay/troubleshooting#filtering-cant-find-my-custom-events) miss them. Segment doesn't add one.
-    - The fix is in our Segment docs: [load posthog-js next to Segment](/docs/libraries/segment#enabling-all-of-posthogs-features-via-segment) and pass `segment: window.analytics` to `posthog.init`. posthog-js then adds `$session_id`, `$window_id`, `$browser` and `$os` to Segment events sent after it starts. Some customers copy the session ID with their own middleware instead.
-    - Measure the share of browser events (with `segment_userAgent`) that have no `$session_id`. Server-side events usually have none, so counting them overstates the gap.
-    - `$session_id` without `$browser` usually means custom middleware, unless they strip `$browser` with [`filterProperties`](/docs/libraries/segment#filter-posthog-properties-sent-to-segment) or [`property_denylist`](/docs/libraries/js/config). Flag properties without a `$session_id` mean posthog-js state was available but the session ID didn't come with the event.
-    - On `$identify` events, middleware can write the session ID into the identify traits, which arrive as `$set`. Look for `$set.$session_id`.
-- **Check that pageviews arrive as `$pageview`.**
-    - Our destination turns Segment [`page()` calls into `$pageview`](/docs/libraries/segment#sending-events-to-posthog). Some customers send a custom `track('page')` event instead, and [web analytics](/docs/web-analytics/start-here), paths and [bounce rate](/docs/web-analytics/dashboard#bounce-rate) only use `$pageview`, so they look nearly empty.
-    - If they switch, replace the custom event rather than sending both, and make sure the new `$pageview` events get a session ID.
-- **Check where the `identify()` and `$set` volume comes from.**
-    - Break `$identify` and `$set` down by library and by whether they have a session before you blame Segment or posthog-js.
-    - Segment: every identify call with a user ID becomes an `$identify` event (without one, a `$set`), from the browser and from server-side libraries alike. Nothing skips repeats.
-    - posthog-js: a repeat `identify()` with the same properties is skipped only until the page reloads, so calling it with properties on every page load sends a `$set` each time. You only need to [call identify once per session](/docs/product-analytics/identify#1-call-identify-as-soon-as-youre-able-to). With the `segment: window.analytics` setup, posthog-js also calls `identify()` when Segment's user ID doesn't match PostHog's distinct ID. See [Calling identify too often](#calling-identify-too-often) above.
-- **Check that posthog-js actually starts, and when.**
-    - Our Segment docs call `posthog.init` inside [`analytics.ready()`](https://www.twilio.com/docs/segment/connections/sources/catalog/libraries/website/javascript#ready). If one of their device-mode Segment destinations fails to load (an ad blocker, for example), `ready()` can fail to fire, and PostHog doesn't start on that page load. Load their site a few times, with and without an ad blocker.
-    - Some sites hold all analytics until the visitor's first scroll or click. Visitors who leave before that never reach PostHog, and the events sent at that moment can arrive without a session.
-    - Both tools are often proxied through the customer's domain and bundled into their code. Search the network log for `/array/` (posthog-js) and `/v1/b`, `/v1/t`, `/v1/p` or `/v1/i` (Segment), or check local storage for a `ph_<token>_posthog` key. Searching for "posthog" or "segment" won't find them.
-- **Check whether the project token changed.**
-    - The destination authenticates with the [project token](/docs/settings/projects). If the customer regenerates it, the old one is revoked at once and the destination stops silently: our capture endpoint still returns success, so Segment doesn't retry. Everything sent between the change and the fix is lost unless they use [Segment Replay](https://www.twilio.com/docs/segment/guides/what-is-replay) (Business plan).
-    - If all Segment events stop at once, check for a token change first.
-- **Check the destination settings and middleware.**
-    - Customers can turn PostHog off per event with the [`integrations` object](https://www.twilio.com/docs/segment/connections/sources/catalog/libraries/website/javascript#managing-data-flow-with-the-integrations-object) (`integrations: { PostHog: false }`), or limit events with [destination filters](https://www.twilio.com/docs/segment/connections/destinations/destination-filters) (Business plan) or the mappings on an Actions destination.
-    - [Source middleware](https://www.twilio.com/docs/segment/connections/sources/catalog/libraries/website/javascript/middleware#using-source-middlewares) can rewrite `integrations`, and Segment only skips a destination when its value is falsy, so a line like `PostHog || {}` turns PostHog back on. If events are missing or duplicated, read their Segment config and middleware.
-
-The fastest way through this is to have your agent use the customer's product in a browser (if you have a login), capture the network calls and page source, and compare what it saw with their event data.
-
-For a proper setup, point the customer to the relevant parts of our [Segment docs](/docs/libraries/segment), Segment's [PostHog destination docs](https://www.twilio.com/docs/segment/connections/destinations/catalog/posthog) and our [CDP integration guide](/docs/advanced/cdp).
-
 ## Are feature flags resilient?
 
 ### Falling back to working code
@@ -179,6 +134,8 @@ As a note, server side local evaluation is [billed differently](/docs/feature-fl
 Some customers build layers in between their app and PostHog, oftentimes as a precautionary measure or to accommodate a highly specific use case. While these custom configurations are mostly innocuous, sometimes they outlive the problem they were solving or create net new reliability issues. From the customer's POV, it can be difficult to discern the root cause of those issues, and it's on us to create clarity for them (even if those issues are self-inflicted). The last thing we want is for them to doubt PostHog's reliability when their custom implementation is the culprit. 
 
 In this process of creating clarity for them, we should never cast blame or get defensive. Our goal is to diagnose the root cause of recently reported issues with a clear intention to help them understand what went wrong and how they can fix it. The evidence of self-inflicted issues is enough to push them towards a fix. More importantly, however, our respectful presentation of that evidence shows a good faith effort to help without the need to be right. 
+
+If the customer sends data through Segment, start with [Debugging a Segment implementation](/handbook/customer-success/shareable-guides/segment-implementation-debugging).
 
 ### Creating a reliability audit
 

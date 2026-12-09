@@ -1634,6 +1634,10 @@ export const handbookSidebar = [
                 url: '',
                 children: [
                     {
+                        name: 'Debugging a Segment implementation',
+                        url: '/handbook/customer-success/shareable-guides/segment-implementation-debugging',
+                    },
+                    {
                         name: 'Designing events for per-entity metrics',
                         url: '/handbook/customer-success/shareable-guides/designing-events-for-per-entity-metrics',
                     },
