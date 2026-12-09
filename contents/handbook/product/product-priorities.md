@@ -70,7 +70,9 @@ The tricky ones are the web UI, and therefore the mobile UI, as well as the mark
 
 ### Principles for UI & navigation priority of products
 
-- **<SmallTeam slug="platform-ux" /> owns the homepage, product grouping, and navigation of the app.** These are things that require dedicated user research to see what lands best, and shouldn't necessarily be decided by this document. The rest of the principles below will help them make these decisions.
+- **<SmallTeam slug="platform-ux" /> owns the homepage, product grouping, and navigation of the app.** These are things that require dedicated user research to see what lands best, and shouldn't necessarily be decided by this document. Navigation is defined as any wayfinding experience a user expects to be stable across product pages.
+
+The rest of the principles below will help them make these decisions.
 - **Navigation should be consistent.** Buttons should not move, things should not be pushed to the top to get more clicks.
 - **Navigation should reflect the entry-point for jobs that users are trying to do.**
   - For example, Collect -> Manage -> Monitor -> Analyze/Understand -> Action. These names can be changed, but the concept of defined groups of actions is what we should aim for.
