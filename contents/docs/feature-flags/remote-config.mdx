@@ -70,7 +70,8 @@ config, err := client.GetRemoteConfigPayload("landing-page-config")
 
 ```ruby
 config = posthog.get_remote_config_payload('landing-page-config')
-# config is returned as a parsed object.
+# config is a JSON encoded string. It will need to be parsed as a JSON object.
+# It is nil when the flag is off. Check that config is a String before you parse it.
 ```
 
 ```csharp
