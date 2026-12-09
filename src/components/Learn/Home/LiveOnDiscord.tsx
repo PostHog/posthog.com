@@ -179,6 +179,13 @@ function subscribeToCalendar(): void {
     window.location.href = `webcal://${window.location.host}${CALENDAR_PATH}`
 }
 
+// Google Calendar on the web ignores webcal:// links, so it gets its own "add by URL" link.
+// Google fetches the feed from its servers, so this does not work on localhost.
+function subscribeInGoogleCalendar(): void {
+    const feed = encodeURIComponent(`webcal://${window.location.host}${CALENDAR_PATH}`)
+    window.open(`https://calendar.google.com/calendar/render?cid=${feed}`, '_blank', 'noopener,noreferrer')
+}
+
 /**
  * The voice room and the schedule in one card. When someone is in voice, a live banner sits on top (the count,
  * the channel, and a join button) and the schedule stays below it. Otherwise the card is just the schedule.
@@ -242,6 +249,9 @@ function Room({ hogs, channelName }: { hogs: number; channelName: string | null 
                         onClick={subscribeToCalendar}
                     >
                         Subscribe
+                    </Button>
+                    <Button size="sm" appearance="outline" onClick={subscribeInGoogleCalendar}>
+                        Google Calendar
                     </Button>
                 </div>
             </div>
