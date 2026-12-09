@@ -18,7 +18,7 @@ Heatmap data is free to ingest, so it doesn't contribute to your bill. The click
 
 <CalloutBox icon="IconInfo" title="Heatmaps on the free plan are limited" type="fyi">
 
-On the free plan, PostHog collects heatmap data for up to 3 pages that you [choose](#choosing-which-pages-to-capture). You can view these pages in the in-app Heatmaps tool. To collect data for more pages and to view heatmaps in the toolbar, add a card in your [billing settings](https://app.posthog.com/organization/billing) to start pay-as-you-go. See our [pricing page](/pricing) for details.
+On the free plan, PostHog collects heatmap data for up to 3 pages that you [choose](#choosing-which-pages-to-capture) by full URL. You can view these pages in the in-app Heatmaps tool. To collect data for more pages and to view heatmaps in the toolbar, add a card in your [billing settings](https://app.posthog.com/organization/billing) to start pay-as-you-go. See our [pricing page](/pricing) for details.
 
 </CalloutBox>
 
@@ -29,12 +29,14 @@ You can view heatmaps in the PostHog toolbar or in the in-app Heatmaps tool.
 You choose which pages send heatmap data in the **Heatmap capture URLs** section of your [heatmap settings](https://app.posthog.com/settings/environment-heatmaps#heatmaps-capture):
 
 1. Under **Pages to capture**, select **Only listed URLs**. On a pay-as-you-go plan, you can select **Allow all URLs** instead.
-2. Under **Allowed URLs**, enter the full URL of each page, such as `https://example.com/pricing`. Use `*` to match any characters, such as `https://example.com/docs/*`.
+2. Under **Allowed URLs**, enter the full URL of each page, such as `https://example.com/pricing`. On a pay-as-you-go plan, you can use `*` to match any characters, such as `https://example.com/docs/*`.
 3. Click **Save capture URLs**.
 
 Before you save, the settings show the pages from the last 30 days that your list does not cover. PostHog does not collect heatmap data from these pages.
 
-On the free plan, you can list up to 3 URLs. If you don't choose any, PostHog uses the URLs of your 3 oldest saved heatmaps. You can change your list at any time. Data that PostHog already collected for a page stays available after you remove the page from the list.
+On the free plan, you can list up to 3 URLs, and each must be a full page URL without `*`. If you don't choose any, PostHog uses the URLs of your 3 oldest saved heatmaps. You can change your list at any time. Data that PostHog already collected for a page stays available after you remove the page from the list.
+
+If your list includes URLs with `*` that you saved earlier or while on a paid plan, PostHog stops capturing heatmap data for them on the free plan. The Heatmaps page also hides data those wildcard URLs matched after URL enforcement began. Replace them with full page URLs to keep capturing.
 
 ## Viewing heatmaps using the toolbar
 
