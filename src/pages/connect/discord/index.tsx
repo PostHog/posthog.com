@@ -28,7 +28,7 @@ export default function ConnectDiscord(): JSX.Element {
     const [isStarting, setIsStarting] = useState(false)
 
     const linkDiscordAndReturn = useCallback(
-        async (callback: { code: string; state: string }) => {
+        async (callback: { code: string; state: string; nonce: string }) => {
             const result = await linkDiscord(callback)
             if ('error' in result) return result
             addToast({ title: 'Discord connected', description: 'Your Discord account is now on your profile.' })

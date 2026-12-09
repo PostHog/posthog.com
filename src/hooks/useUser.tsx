@@ -115,7 +115,7 @@ type UserContextValue = {
     }) => Promise<User | null | { error: string }>
     linkCurrent: (args: { accessToken: string }) => Promise<{ ok: true } | { error: string }>
     unlinkProvider: () => Promise<{ ok: true } | { error: string }>
-    linkDiscord: (args: { code: string; state: string }) => Promise<{ ok: true } | { error: string }>
+    linkDiscord: (args: { code: string; state: string; nonce: string }) => Promise<{ ok: true } | { error: string }>
     unlinkDiscord: () => Promise<{ ok: true } | { error: string }>
     logout: () => Promise<void>
     signUp: (args: {
@@ -478,26 +478,25 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         }
     }
 
-    const linkDiscord = async ({
-        code,
-        state,
-    }: {
+    const linkDiscord = async (args: {
         code: string
         state: string
-    }): Promise<{ ok: true } | { error: string }> =>
-        settleDiscordChangeWithinDeadline(requestDiscordLink({ code, state }))
+        nonce: string
+    }): Promise<{ ok: true } | { error: string }> => settleDiscordChangeWithinDeadline(requestDiscordLink(args))
 
     const requestDiscordLink = async ({
         code,
         state,
+        nonce,
     }: {
         code: string
         state: string
+        nonce: string
     }): Promise<{ ok: true } | { error: string }> => {
         try {
             const token = await getJwt()
             if (!token) return { error: 'Sign in to connect Discord.' }
-            const { ok, error } = await postSqueakAuth('discord', 'link-current', { code, state }, token)
+            const { ok, error } = await postSqueakAuth('discord', 'link-current', { code, state, nonce }, token)
             if (!ok) return { error: error || 'Could not connect Discord.' }
             const refreshedUser = await fetchUser(token)
             if (!refreshedUser)

@@ -4,13 +4,20 @@ import { saveReturnPath, takeReturnPath } from 'lib/posthogOAuth'
 
 export const DISCORD_CONNECT_PATH = '/connect/discord'
 const RETURN_PATH_KEY = 'discord_link_return_path'
+const NONCE_KEY = 'discord_link_nonce'
 const DISCORD_ORIGIN = 'https://discord.com'
 const START_TIMEOUT_MS = 15000
 const GENERIC_LINK_ERROR = 'Could not connect Discord. Please try again.'
+const STORAGE_LINK_ERROR =
+    'Could not connect Discord. Allow site data for posthog.com and connect from one browser tab.'
 
 export type DiscordLinkPhase = 'idle' | 'linking' | 'linked' | 'error'
 export type DiscordLinkStatus = { phase: DiscordLinkPhase; message?: string }
-export type LinkDiscordWithCode = (args: { code: string; state: string }) => Promise<{ ok: true } | { error: string }>
+export type LinkDiscordWithCode = (args: {
+    code: string
+    state: string
+    nonce: string
+}) => Promise<{ ok: true } | { error: string }>
 
 const isSafeReturnPath = (path: string | null): path is string =>
     isSafeInternalPath(path) && !path.startsWith(DISCORD_CONNECT_PATH)
@@ -24,14 +31,31 @@ const readErrorMessage = async (response: Response): Promise<string | null> => {
     }
 }
 
+const isStoredNonce = (nonce: string): boolean => {
+    try {
+        return sessionStorage.getItem(NONCE_KEY) === nonce
+    } catch {
+        return false
+    }
+}
+
+const createLinkNonce = (): string => {
+    const bytes = crypto.getRandomValues(new Uint8Array(32))
+    return btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(''))
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_')
+        .replace(/=+$/, '')
+}
+
 export const startDiscordLink = async (jwt: string | null): Promise<{ error: string } | void> => {
     if (!jwt) return { error: 'Sign in to connect Discord.' }
+    const nonce = createLinkNonce()
     let response: Response
     try {
         response = await fetch(`${SQUEAK_HOST}/api/auth/discord/start`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${jwt}` },
-            body: '{}',
+            body: JSON.stringify({ nonce }),
             signal: AbortSignal.timeout(START_TIMEOUT_MS),
         })
     } catch {
@@ -44,6 +68,8 @@ export const startDiscordLink = async (jwt: string | null): Promise<{ error: str
     const { pathname, search, hash } = window.location
     const currentPath = `${pathname}${search}${hash}`
     if (isSafeReturnPath(currentPath)) saveReturnPath(RETURN_PATH_KEY, currentPath)
+    saveReturnPath(NONCE_KEY, nonce)
+    if (!isStoredNonce(nonce)) return { error: STORAGE_LINK_ERROR }
     window.location.assign(url)
 }
 
@@ -85,6 +111,7 @@ const readCallbackFromUrl = (): { code: string | null; state: string | null; err
 const completeDiscordLink = async (linkDiscordWithCode: LinkDiscordWithCode) => {
     const callback = readCallbackFromUrl()
     if (!callback) return
+    const nonce = takeReturnPath(NONCE_KEY)
     if (callback.error) {
         takeReturnPath(RETURN_PATH_KEY)
         publishStatus({ phase: 'error', message: 'Discord connection was cancelled.' })
@@ -94,8 +121,13 @@ const completeDiscordLink = async (linkDiscordWithCode: LinkDiscordWithCode) => 
         publishStatus({ phase: 'error', message: GENERIC_LINK_ERROR })
         return
     }
+    if (!nonce) {
+        takeReturnPath(RETURN_PATH_KEY)
+        publishStatus({ phase: 'error', message: STORAGE_LINK_ERROR })
+        return
+    }
     publishStatus({ phase: 'linking' })
-    const result = await linkDiscordWithCode({ code: callback.code, state: callback.state })
+    const result = await linkDiscordWithCode({ code: callback.code, state: callback.state, nonce })
     if ('error' in result) {
         takeReturnPath(RETURN_PATH_KEY)
         publishStatus({ phase: 'error', message: result.error })
