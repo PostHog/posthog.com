@@ -4,33 +4,38 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 
 ## Pages
 
-| Route | Page file | Section |
-| --- | --- | --- |
-| `/learn` | `src/pages/learn/index.tsx` | Pocket guides: one collection of every published volume |
-| `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary` with every Learn TV video, grouped by product. Each card opens the video in its own window. See [`LearnTV`](../LearnTV/README.md) |
-| `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
-| `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
-| `/learn/friends` | `src/pages/learn/friends.tsx` | Learn with friends: a Discord card, then Shipping & learning, then open forum conversations, then Cracked contributors |
-| `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
-| `/learn/home`, `/learn/forum`, `/learn/discord`, `/learn/partners`, `/learn/newsletter`, `/learn/startup-credits`, `/learn/events`, `/learn/hogpatch`, `/learn/campus`, `/learn/profile`, `/learn/activity`, `/learn/stats` | `src/pages/learn/<slug>.tsx` | Blank pages: only a heading and a description, from `PLACEHOLDER_SECTIONS` in `index.tsx`. Add the content of a page there |
+| Route                                                                                                                                                                                                        | Page file                           | Section                                                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/learn`                                                                                                                                                                                                     | `src/pages/learn/index.tsx`         | Home: the hero with the TV that plays the Learn sting, Read / Watch / Prompt / Play, and the Learn with friends corkboard. See [Home](#home)                     |
+| `/learn/pocket-guides`                                                                                                                                                                                       | `src/pages/learn/pocket-guides.tsx` | Pocket guides: one collection of every published volume. Each volume keeps its own URL, such as `/learn/product-analytics`                                       |
+| `/learn/videos`                                                                                                                                                                                              | `src/pages/learn/videos/index.tsx`  | Videos: `LearnTV/VideoLibrary` with every Learn TV video, grouped by product. Each card opens the video in its own window. See [`LearnTV`](../LearnTV/README.md) |
+| `/learn/prompts`                                                                                                                                                                                             | `src/pages/learn/prompts.tsx`       | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter                                                                            |
+| `/learn/playground`                                                                                                                                                                                          | `src/pages/learn/playground.tsx`    | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel                                                                              |
+| `/learn/friends`                                                                                                                                                                                             | `src/pages/learn/friends.tsx`       | Learn with friends: a Discord card, then Shipping & learning, then open forum conversations, then Cracked contributors                                           |
+| `/learn/you`                                                                                                                                                                                                 | `src/pages/learn/you.tsx`           | Your learning: the reader's guide progress and forum questions they can answer                                                                                   |
+| `/learn/forum`, `/learn/discord`, `/learn/partners`, `/learn/newsletter`, `/learn/startup-credits`, `/learn/events`, `/learn/hogpatch`, `/learn/campus`, `/learn/profile`, `/learn/activity`, `/learn/stats` | `src/pages/learn/<slug>.tsx`        | Blank pages: only a heading and a description, from `PLACEHOLDER_SECTIONS` in `index.tsx`. Add the content of a page there                                       |
 
 Each page renders `<LearnHome section="..." />`. Every section shows the same sidebar.
 
 ## Files
 
-| File | Contents |
-| --- | --- |
-| `index.tsx` | `LearnHome`: SEO, the `ReaderView` shell, the sidebar items, and the pocket guide collection |
-| `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
-| `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
-| `LearnWithFriends.tsx` | The Learn with friends section: the heading, the Discord card, Shipping & learning, open forum conversations, and Cracked contributors, in one column |
-| `OpenConversations.tsx` | Open forum conversations, below Shipping & learning on `/learn/friends` |
-| `YourLearning.tsx` | The Your learning section |
-| `ShippingAndLearning.tsx` | The Shipping & learning section below the Discord card on `/learn/friends` |
-| `Helpers.tsx` | The Cracked contributors section, below open forum conversations on `/learn/friends` |
-| `LiveSessions.tsx` | The Live sessions section on `/learn/friends`, between the Discord card and Shipping & learning: one admission ticket per upcoming Discord event |
-| `NextLiveSession.tsx` | The "Next live session" strip. No page on this branch uses it. The Discord page in the stacked PR uses it |
-| `useDiscordSessions.ts` | The shared `useSWR` hook for `/api/discord-sessions`, and the time labels in the reader's time zone |
+| File                      | Contents                                                                                                                                                                                                                                                                         |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.tsx`               | `LearnHome`: SEO, the `ReaderView` shell, the sidebar items, and the pocket guide collection                                                                                                                                                                                     |
+| `HomeLanding.tsx`         | The Home section at `/learn`: the hero and the home sections, each easing in as it scrolls into view                                                                                                                                                                             |
+| `WaysIn.tsx`              | Read, Watch, Prompt, Play: the four ways into Learn's content on the Learn home                                                                                                                                                                                                  |
+| `Corkboard.tsx`           | The Learn with friends corkboard on the Learn home                                                                                                                                                                                                                               |
+| `Show/`                   | The Learn sting: `index.tsx` draws the show, `showFrame.ts` works out every frame from the time, `HeroTv.tsx` is the hero's TV with the play button, `WaveStatic.tsx` its static, `show.css` has the Permanent Marker font and the reveal styles, `art/` has the TV and the font |
+| `PromptLibrary.tsx`       | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
+| `PlaygroundPreview.tsx`   | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes                                                                                                   |
+| `LearnWithFriends.tsx`    | The Learn with friends section: the heading, the Discord card, Shipping & learning, open forum conversations, and Cracked contributors, in one column                                                                                                                            |
+| `OpenConversations.tsx`   | Open forum conversations, below Shipping & learning on `/learn/friends`                                                                                                                                                                                                          |
+| `YourLearning.tsx`        | The Your learning section                                                                                                                                                                                                                                                        |
+| `ShippingAndLearning.tsx` | The Shipping & learning section below the Discord card on `/learn/friends`                                                                                                                                                                                                       |
+| `Helpers.tsx`             | The Cracked contributors section, below open forum conversations on `/learn/friends`                                                                                                                                                                                             |
+| `LiveSessions.tsx`        | The Live sessions section on `/learn/friends`, between the Discord card and Shipping & learning: one admission ticket per upcoming Discord event                                                                                                                                 |
+| `NextLiveSession.tsx`     | The "Next live session" strip. No page on this branch uses it. The Discord page in the stacked PR uses it                                                                                                                                                                        |
+| `useDiscordSessions.ts`   | The shared `useSWR` hook for `/api/discord-sessions`, and the time labels in the reader's time zone                                                                                                                                                                              |
 
 ## Sidebar
 
@@ -39,6 +44,7 @@ The sidebar is a `TreeMenu` with `appearance="sidebar"`.
 - **Videos** links to `/learn/videos`.
 - The groups follow the "Sidenav v2" frame in the Learn-platform Figma file (`2060:165`): Learn, Learn with friends, Founders and builders, and For you.
 - **Community** under Learn with friends links to `/learn/friends`.
+- **Home** sits above the groups, with no heading.
 - Every item links to a page under `/learn`. Items that do not have content yet link to a blank page (see [Pages](#pages)). **Activity** and **Stats** also show a **Soon** badge.
 
 ## Search
@@ -97,3 +103,46 @@ Members appear without opting in. An opt-out is not built yet.
 - A copy in the prompt library sends `learn_prompt_copied` with `surface: 'prompt_library'`, the volume, and the prompt's `resource`.
 - The Your learning link next to the Pocket guides heading sends `pocket_guide_interaction` with `kind: 'your_learning_link_click'` and `placement: 'learn_home'`, the same event as the shelf link on `/docs`.
 - Explore Twig sends `learn_resource_selected` with `surface: 'learn_home'`, then hands off to Twig with `handOffToTwig`.
+
+## Home
+
+`/learn` loads straight into the home. The hero's TV plays the Learn sting when someone presses play.
+
+### The Learn sting
+
+The hero's TV (`Show/HeroTv.tsx`) shows analog static (`Show/WaveStatic.tsx`): wavy bands in brand colours with noise and scanlines, drawn on a 96×72 canvas at about 24 fps and scaled up with hard pixels. A big yellow play button (brand yellow, `#FFA81C`) sits on the screen. Pressing it starts the show (`Show/index.tsx`), over the whole Reader view, sidebar included:
+
+1. The page dims and the camera pushes into the TV's screen until the static fills the window. As it does, the "How to PostHog" tape loads into the slot and the door shuts behind it.
+2. The Learn sting plays full window, with sound (`Show/art/learn-sting.mp4`, 11 s, a placeholder for the intro video). The click starts and stops the video at once, so the browser lets it play with sound a moment later.
+3. The camera pulls back to the whole TV in the page's own colour, and the "How to PostHog" tape ejects again.
+4. The TV glides back to its spot in the hero: quick off the mark, then a glide to a stop, on a slight arc, with a small lean. The hero's own TV hides while the show runs and takes over when it lands, drawn exactly the same, so neither hand-over shows. It can be played again.
+
+Timing, in `Show/showFrame.ts`: push-in 0.9 s, static 0.3 s, video 11.1 s (`VIDEO_MS`, the sting's own length), pull-back 1.2 s, eject 0.8 s, a 0.3 s beat, landing 0.8 s. To swap in another video, replace `Show/art/learn-sting.mp4` (compressed: 1280 wide, H.264, AAC, faststart) and set `VIDEO_MS` to its length in ms.
+
+- **Over the window.** The show is portaled into the Reader view it's in (`[data-app="ReaderView"]`) and stays hidden there until play is pressed. Outside a Reader view it covers the page.
+- **Colour.** The room around the TV is the page's own background (the first ancestor with an opaque background colour).
+- **Camera moves.** The push-in, the pull-back, and the landing move the screen's centre and change the scale evenly in log space, so each reads as one camera move. The push-in and pull-back use smootherstep. The landing uses `cubic-bezier(0.3, 0, 0.1, 1)`, adds an arc of 8% of the distance and a lean of up to 5°, and never overshoots. The show measures the hero TV when play is pressed, and again as the TV heads home.
+- **Motion rules.** The TV, the tape, and the flap are rigid: they never squash, stretch, or bounce. Everything eases out.
+- **Skip** jumps to the end of the video; the camera still pulls back and the TV still lands. With reduced motion the static is still, and the sting plays without the camera moves.
+- **Art.** `Show/art/`, imported by the component so the bundler serves it. `tv.png` has the screen and the slot cut out, so the screen and the slot can be drawn behind them. The tape's label is Permanent Marker (`PermanentMarker-latin.woff2`, Apache License 2.0). Move the art to Cloudinary before merging.
+
+### The home sections
+
+Each section eases in as it scrolls into view (`.learn-reveal` in `Show/show.css`).
+
+- **The hero:** "Learn to build better products", with "build better" in the same highlight as the homepage headline, and the TV on its right.
+- **Read, Watch, Prompt, Play** (`WaysIn.tsx`): the four ways into Learn's content, in one compact row. Each is a word with the same icon and colour as its sidebar item and one line, and links to its section.
+- **Learn with friends** (`Corkboard.tsx`): a corkboard drawn to the Hoglitos illustration guide (the Hoglitos Figma file, "illustration guide" page), like the TV:
+    - One monoline: every outline is black and 1.5px, which matches the TV's lines at the size the hero shows it.
+    - Flat colours and no highlights. Shadows are black at 24% opacity, drawn as flat shapes.
+    - No CTAs on the pieces: each whole piece is the link, and lifts on hover.
+    - Builder events, as a pinned roll ticket: admit one, a serial number, and a perforated stub with a notch cut at each end. The ticket's paper is an SVG path, so the notches are real holes in every browser. It links to `/learn/friends`.
+    - There's one of each piece: each is a way into its section of the site, not a list of what's in it.
+    - The forum, advertised on a square sticky note (lemon paper, the layout of the `/learn/friends` notes) with its bottom right corner curled. It links to `/questions`.
+    - Build mode, the newsletter, as a tear-off flyer in Build mode's brand (the real Build mode logo from `BuildMode/Masthead.tsx`, grid paper `#DBEFF4`, and the orange `#F2490C` on the peach highlight `#FFE1D2`, from the Newsletter Graphics Figma file), with the far right tab already gone. Clicking it tears off another tab, then opens `/newsletter`.
+    - The startup program, as a clipped coupon on teal paper: $50,000 of PostHog for 12 months, with the real eligibility from `/startups` as its fine print, and a barcode. Pinned, and it links to `/startups`.
+    - The Discord, as a personals ad ("Lonely hog seeks builders") clipped from a newspaper's classifieds: newsprint, serif type, scissor-cut edges, the Discord logo (`IconDiscord` from `OSIcons`), and taped up. It links to the Discord invite.
+    - PostHog on campus, as a felt college pennant: one colour of cobalt felt, "POSTHOG STUDENTS" in big white lettering, a white binding along the wide end, and ribbon ties. It links to `/learn/campus`.
+    - Hogpatch, as a map clipping (`HogpatchMap`): the streets around it drawn as city blocks, so the roads are the white gaps, plus the bay, a park, and one pin labelled HOGPATCH, with no street names or landmarks. A coral scribble circles the pin, fixed rather than animated, in the handwriting style of the site's `RoughAnnotation`. It's drawn inside the map's SVG, not with rough-notation, because rough-notation measures the page and the board is scaled. Pinned, and it links to `/learn/hogpatch`.
+    - Layout: one fixed arrangement (`PLACES`, in px at an 820 × 495 design size), as Sarah arranged it in arrange mode, scaled to the board's full width, so zooming or resizing scales everything together and nothing moves. Top: the pennant with the map on it, the flyer, and the Discord ad. Bottom: the sticky note, the coupon, and the ticket on the coupon's edge. Nothing covers what another piece says. On a board narrower than 480px (`STACK_BELOW`), the pieces stack instead.
+    - Arrange mode (development only): add `?arrange` to the URL, for example `/learn?arrange`, to drag the pieces around the real board. It shows the layout as `PLACES`, with a button to copy it; paste it over `PLACES` in `Corkboard.tsx`.

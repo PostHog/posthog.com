@@ -39,7 +39,7 @@ const STICKY_NOTE_PAPERS = [
 
 type BodyImage = { url: string; alt: string }
 
-type ShippedPost = {
+export type ShippedPost = {
     id: number
     subject: string
     threadUrl: string
@@ -137,9 +137,21 @@ function Meta({ post }: { post?: ShippedPost }): JSX.Element {
     )
 }
 
-function PinboardItem({ post, position }: { post?: ShippedPost; position: number }): JSX.Element {
+/**
+ * A forum post as a sticky note, or a polaroid when its body has an image. `look` is the paper's edge and shadow:
+ * a soft shadow here, and the illustration style's black outline and hard shadow on the Learn home corkboard.
+ */
+export function PinboardItem({
+    post,
+    position,
+    look = 'shadow-lg',
+}: {
+    post?: ShippedPost
+    position: number
+    look?: string
+}): JSX.Element {
     const [hasImageFailed, setHasImageFailed] = useState(false)
-    const image = hasImageFailed ? null : post?.image ?? null
+    const image = hasImageFailed ? null : (post?.image ?? null)
     const tilt = PINBOARD_TILTS[position % PINBOARD_TILTS.length]
     const paper = image ? 'bg-white' : STICKY_NOTE_PAPERS[(post?.id ?? 0) % STICKY_NOTE_PAPERS.length]
     const slot = image ? (
@@ -159,7 +171,7 @@ function PinboardItem({ post, position }: { post?: ShippedPost; position: number
     )
     return (
         <li className={`relative ${tilt}`}>
-            <article className={`relative flex flex-col gap-3 p-3 pb-4 text-black shadow-lg ${paper}`}>
+            <article className={`relative flex flex-col gap-3 p-3 pb-4 text-black ${look} ${paper}`}>
                 {image && slot}
                 <Title post={post} />
                 {!image && slot}
@@ -169,9 +181,14 @@ function PinboardItem({ post, position }: { post?: ShippedPost; position: number
     )
 }
 
-export default function ShippingAndLearning(): JSX.Element {
+/** The newest posts of the Shipping & learning topic, with a placeholder for each while they load. */
+export function useShippedPosts(limit = POST_LIMIT): {
+    shippedPosts: (ShippedPost | undefined)[]
+    topic: NonNullable<QuestionData['forumTopic']>['data'] | undefined
+    isUnavailable: boolean
+} {
     const { questions, isFirstLoad } = useQuestions({
-        limit: POST_LIMIT,
+        limit,
         sort: ['publishedAt:desc', 'id:desc'],
         fields: feedFields,
         populate: feedPopulate,
@@ -186,7 +203,12 @@ export default function ShippingAndLearning(): JSX.Element {
 
     const shippedPosts: (ShippedPost | undefined)[] = topic
         ? posts.map(toShippedPost)
-        : Array.from({ length: POST_LIMIT }, () => undefined)
+        : Array.from({ length: limit }, () => undefined)
+    return { shippedPosts, topic, isUnavailable }
+}
+
+export default function ShippingAndLearning(): JSX.Element {
+    const { shippedPosts, topic, isUnavailable } = useShippedPosts()
 
     return (
         <section className="mt-12 leading-normal">

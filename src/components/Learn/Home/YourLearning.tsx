@@ -214,7 +214,7 @@ function NoGuidesLine({ hasCompletedGuides }: { hasCompletedGuides: boolean }): 
     return (
         <p className="m-0 mt-6 text-secondary peer-[:not(:empty)]:hidden">
             {hasCompletedGuides ? "You've completed every guide you started." : "You haven't started a guide yet."}{' '}
-            <Link to="/learn" className="font-semibold text-red dark:text-yellow">
+            <Link to="/learn/pocket-guides" className="font-semibold text-red dark:text-yellow">
                 Browse pocket guides
             </Link>
         </p>

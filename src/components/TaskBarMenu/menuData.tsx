@@ -183,7 +183,7 @@ const docsMenuItems: MenuItemType[] = [
     {
         type: 'item',
         label: 'Pocket guides',
-        link: '/learn',
+        link: '/learn/pocket-guides',
         icon: <Icons.IconCompass className="size-4 text-blue" />,
     },
     {
