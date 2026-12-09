@@ -63,6 +63,7 @@ export const consumeDiscordLinkReturnPath = (): string | null => {
 
 const IDLE_STATUS: DiscordLinkStatus = { phase: 'idle' }
 let currentStatus: DiscordLinkStatus = IDLE_STATUS
+// Subscribers change every render; this flag runs the callback once per page load so a spent code is never sent twice.
 let hasReadCallbackFromUrl = false
 const statusListeners = new Set<() => void>()
 

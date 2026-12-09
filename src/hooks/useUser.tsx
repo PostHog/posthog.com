@@ -19,17 +19,18 @@ const COOKIELESS_SENTINEL_VALUE = '$posthog_cookieless'
 // the sign-in page on an unbounded spinner with no way out.
 const RESOLVE_TIMEOUT_MS = 15000
 
-const DISCORD_CHANGE_UNCONFIRMED = 'Discord did not answer in time. Reload the page to see if the change went through.'
+const DISCORD_CHANGE_UNCONFIRMED =
+    'The connection did not finish in time. Reload the page to see if the change went through.'
 
 const settleDiscordChangeWithinDeadline = (
     change: Promise<{ ok: true } | { error: string }>
-): Promise<{ ok: true } | { error: string }> =>
-    Promise.race([
-        change,
-        new Promise<{ error: string }>((resolve) =>
-            setTimeout(() => resolve({ error: DISCORD_CHANGE_UNCONFIRMED }), RESOLVE_TIMEOUT_MS)
-        ),
-    ])
+): Promise<{ ok: true } | { error: string }> => {
+    let deadlineTimer: ReturnType<typeof setTimeout> | undefined
+    const deadline = new Promise<{ error: string }>((resolve) => {
+        deadlineTimer = setTimeout(() => resolve({ error: DISCORD_CHANGE_UNCONFIRMED }), RESOLVE_TIMEOUT_MS)
+    })
+    return Promise.race([change, deadline]).finally(() => clearTimeout(deadlineTimer))
+}
 
 // Shared POST + JSON-parse + Strapi error extraction for the /api/auth/<provider>/*
 // endpoints. Returns the parsed body plus a normalized `error` string; callers
