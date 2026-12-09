@@ -346,7 +346,7 @@ export const Customers = ({ tableClassName = '' }: { tableClassName?: string }) 
 
     return (
         <div id="customers">
-            <h2 className="mb-3">Your logo here?</h2>
+            <h2 className="mb-3">Hall of Fame</h2>
             <div className="@container">
                 <div className="relative grid grid-cols-2 gap-x-2 @lg:gap-x-4">
                     {groups.map((group, index) => (
