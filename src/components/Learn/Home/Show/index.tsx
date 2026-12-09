@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom'
 import { END_MS, LandingTarget, PUSH_MS, RGB, SCREEN, TV_ART, VIDEO_END, VIDEO_START, showFrame } from './showFrame'
 import { EjectedTape, SCREEN_BACKING, SlotFlap, SlotOpening, TV_SRC, TvShadow, onTv } from './HeroTv'
 import WaveStatic from './WaveStatic'
-import STING_SRC from './art/learn-sting.mp4'
 import './show.css'
 
 /** The page's own background behind `node`: the first ancestor with a colour that isn't see-through. */
@@ -18,6 +17,14 @@ function pageColor(node: HTMLElement | null): RGB | undefined {
     }
     return undefined
 }
+
+/**
+ * The Learn sting, hosted on Wistia (media `k2y6pm6xtg`): its 720p mp4, played straight in a video element, so the
+ * show controls it frame by frame. A placeholder for the intro video. The address changes if the video is replaced
+ * in Wistia: take the new one from https://fast.wistia.com/embed/medias/k2y6pm6xtg.json (the 720p `hd_mp4_video`
+ * asset, with `.bin` swapped for `/file.mp4`). Its length is `VIDEO_MS` in `showFrame.ts`.
+ */
+const STING_SRC = 'https://embed-ssl.wistia.com/deliveries/0df1679a6e435882494473d0ed8f5a770fbd05d9/file.mp4'
 
 /** What the hero's play button calls. */
 export interface LearnShowHandle {

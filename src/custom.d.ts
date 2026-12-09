@@ -8,10 +8,6 @@ declare module '*.png' {
     const content: React.HTMLImageElement
     export default content
 }
-declare module '*.mp4' {
-    const src: string
-    export default src
-}
 
 declare global {
     interface Window {
