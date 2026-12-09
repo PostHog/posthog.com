@@ -22,8 +22,9 @@ PostHog trusts an issuer only through its public [OpenID Connect discovery docum
 - PostHog fetches `<issuer>/.well-known/openid-configuration` from the public internet. The address must answer with HTTP 200 and no redirect, and the document must be uncompressed JSON of at most 64 KB.
 - The document's `issuer` is the issuer URL itself. A trailing slash doesn't matter.
 - The document's `jwks_uri` is an HTTPS URL that serves the issuer's public keys: at most 10 keys and 16 KB, RSA or EC only. RSA keys must be at least 2048 bits long.
+- Keys are published for signing: `use` is `sig` or left out, and `key_ops`, when present, includes `verify`. PostHog ignores keys published only for encryption, and refuses an issuer that publishes no signing key.
 
-PostHog checks the discovery document and the keys when you save the policy, so a broken issuer shows up then, not when a workload first asks for a token. An organization can trust up to 10 issuers across its enabled trusted workloads.
+PostHog checks the discovery document and the keys when you save the policy, so a broken issuer shows up then, not when a workload first asks for a token. A save fails while the issuer publishes an RSA key shorter than 2048 bits. A short key or an encryption-only key the issuer adds later is ignored, so it never verifies a token. An organization can trust up to 10 issuers across its enabled trusted workloads.
 
 ## What a token needs
 
@@ -38,7 +39,7 @@ Each token your issuer signs for PostHog needs:
 - At most 100 claims besides the standard ones
 - At most 16 KB in all
 
-PostHog reads the issuer's discovery document and keys every 5 minutes, and when you add a trusted workload, turn one on, or change its subject, required claims or scopes. Token exchanges use the keys from the last read. To rotate keys, publish the new key at least 5 minutes before your issuer signs with it. A key you remove stops working within 5 minutes, or at once if you turn the trusted workload off and on again. If PostHog can't reach your issuer, it keeps using the last keys it read for up to 10 minutes, then refuses tokens until it can read them again. If your issuer answers with a document PostHog can't use, or with HTTP 410, PostHog refuses its tokens at once.
+PostHog reads the issuer's discovery document and keys every 5 minutes, and when you add a trusted workload, turn one on, change its issuer, subject or required claims, or add a scope. Removing scopes doesn't read the issuer, so you can narrow a trusted workload while your issuer is down. Token exchanges use the keys from the last read. To rotate keys, publish the new key at least 5 minutes before your issuer signs with it. A key you remove stops working within 5 minutes, or at once if you turn the trusted workload off and on again. If your issuer doesn't answer, times out, or answers with HTTP 408, 429 or a 5xx error, PostHog keeps using the last keys it read for up to 10 minutes, then refuses tokens until it can read them again. Any other answer PostHog can't use, such as a redirect, HTTP 404 or 410, or a document that breaks the rules above, makes PostHog refuse the issuer's tokens at once. So does a discovery document that moves `jwks_uri` to a URL that doesn't answer.
 
 ## Which tokens a policy matches
 
@@ -72,16 +73,14 @@ curl -X POST "https://us.posthog.com/oauth/token/" \
 
 The response has the PostHog token in `access_token`. Send it as `Authorization: Bearer <access_token>`. It works for at most 10 minutes and never outlives the token it came from. When it expires, get a new token from your issuer and exchange it again.
 
-Workload tokens act as the oldest owner of the project's organization, limited to the project and to the scopes in the policy. The activity log names the workload by its `sub`.
+Workload tokens act as the oldest owner of the project's organization, limited to the project and to the scopes in the policy. The activity log names the workload by the trusted workload's name, not by its `sub`, because a `sub` can hold personal data such as an email address.
 
 ## Troubleshooting
 
 | Problem | Likely cause | What to do |
 | --- | --- | --- |
 | Saving the policy fails | PostHog can't read the discovery document or the keys | The error says which. Check that both URLs answer from the public internet without a redirect, and that the document's `issuer` is the issuer URL. |
-| [`workload_issuer_not_allowed`](/docs/api/oidc#workload_issuer_not_allowed) | No enabled policy in the project names the token's `iss` and `sub`, the token isn't signed by one of the issuer's keys, the signing key is an RSA key shorter than 2048 bits or was published less than 5 minutes ago, or PostHog can't read the issuer's discovery document or keys | Check that the policy's issuer is the token's `iss`, and that the token's `kid` names a key in the issuer's key set. A new key works after PostHog's next read, within 5 minutes. |
-| [`workload_audience_mismatch`](/docs/api/oidc#workload_audience_mismatch) | The token's `aud` isn't the PostHog address the token is sent to | Ask your issuer for a token whose audience is the address you open PostHog at. |
-| [`workload_token_invalid`](/docs/api/oidc#workload_token_invalid) | The token expired, lacks `sub`, `iat`, or `exp`, lives longer than an hour, or carries more than 100 claims | The error says which. Change what your issuer puts in the token. |
+| [`workload_issuer_not_allowed`](/docs/api/oidc#workload_issuer_not_allowed) | PostHog refused the token. A custom issuer's token gets this one error for every refusal, so the exchange can't tell anyone which projects trust which subjects. | Check each item in [what a token needs](#what-a-token-needs): the token's `iss` is the policy's issuer, `aud` is the address you send it to, and it hasn't expired. Check that the token's `kid` names a signing key in the issuer's key set. A new key works after PostHog's next read, within 5 minutes. Check that a policy names the token's `sub`. |
 | [`workload_no_matching_policy`](/docs/api/oidc#workload_no_matching_policy) | A policy names the token's `sub`, but a required claim doesn't match it | Compare the claims your issuer puts in the token with the policy's required claims. The error doesn't list them, because a custom issuer's token can carry personal data. |
 
 See [errors](/docs/api/oidc#errors) in the overview for every error code.

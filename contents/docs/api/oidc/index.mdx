@@ -196,7 +196,7 @@ The request is missing `subject_token`, uses an unsupported `subject_token_type`
 
 The OIDC token comes from an issuer PostHog doesn't trust. Only the [supported providers](#supported-ci-providers) are trusted, plus any [custom OIDC issuer](/docs/api/oidc/custom-issuer) an enabled policy in the project names.
 
-For a custom issuer, the same error covers a token that isn't signed by one of the issuer's keys, and an issuer whose discovery document or keys PostHog can't read. The exchange can't be used to find out which projects trust an issuer.
+For a custom issuer, the same error covers every token PostHog refuses before it looks for a matching policy: a token that isn't signed by one of the issuer's signing keys, has expired, has another audience, or lacks a claim PostHog needs, and an issuer whose discovery document or keys PostHog can't read. A custom issuer's tokens never get `workload_token_invalid` or `workload_audience_mismatch`. The exchange can't be used to find out which projects trust an issuer, or which subjects their policies name.
 
 <h3 id="workload_token_invalid">workload_token_invalid</h3>
 
