@@ -187,7 +187,7 @@ This only samples the events you name. You can also [sample by distinct ID, sess
 
 Hopefully, these options helped you get your event data ingestion and costs in control. From that, you can increase the amount you are capturing again. Here are some recommendations to help you out:
 
-- Want more ways to lower your bill? See our docs on [cutting product analytics costs](/docs/product-analytics/cutting-costs).
+- Want more ways to lower your bill? See our docs on cutting [product analytics](/docs/product-analytics/cutting-costs), [feature flag](/docs/feature-flags/cutting-costs), and [data warehouse](/docs/data-warehouse/cutting-costs) costs, [controlling which sessions you record](/docs/session-replay/how-to-control-which-sessions-you-record), and [rate limiting exceptions](/docs/error-tracking/rate-limiting).
 - Worried about a surprise bill? Set [billing limits and alerts](/docs/billing/limits-alerts).
 - Not getting enough events? Check out our [event tracking guide](/tutorials/event-tracking-guide).
 - Trouble with pageview captures on your single-page app? Check out our [tutorial on how to set it up](/tutorials/single-page-app-pageviews).
