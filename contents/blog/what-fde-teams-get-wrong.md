@@ -54,7 +54,7 @@ The keyword here is "compounding." Each piece of information climbs a five-step 
 
 4. Eventually, related lessons become a written **standard or playbook** for the team. For example, we turned our method for evaluating flags on the server at login into a playbook.
 
-5. Once we've run a playbook across enough engagements, we turn it into an agent **skill**. We also sync curated FDE skills from the brain into the PostHog [skills store](/docs/skills) so that Customer Success and Technical Account Managers can use the same tooling with their own customers.
+5. Once we've run a playbook across enough engagements, we turn it into an agent **skill**. We also sync curated FDE skills from the brain into the PostHog [skills store](/docs/skills) so that [Customer Success](/blog/customer-success-at-posthog) and [Technical Account Managers](/blog/technical-account-manager) can use the same tooling with their own customers.
 
 ![FDE audit skills in the PostHog skills store](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/skill_store_fde_audit_skills_c720f6984d.png)
 
