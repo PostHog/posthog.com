@@ -1724,6 +1724,10 @@ export const handbookSidebar = [
                         url: '/handbook/customer-success/handling-customer-issues',
                     },
                     {
+                        name: 'How to create a strong champion',
+                        url: '/handbook/account-management/how-to-create-a-strong-champion',
+                    },
+                    {
                         name: 'Getting people to talk to you',
                         url: '/handbook/account-management/getting-people-to-talk-to-you',
                     },
