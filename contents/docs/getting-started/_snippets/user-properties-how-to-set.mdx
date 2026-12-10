@@ -27,8 +27,8 @@ client.setPersonProperties({
 
 ```python
 posthog.capture(
-    'distinct_id',
-    event='$set',
+    '$set',
+    distinct_id='distinct_id',
     properties={
         '$set': {'name': 'Max Hedgehog'},
         '$set_once': {'initial_url': '/blog'}

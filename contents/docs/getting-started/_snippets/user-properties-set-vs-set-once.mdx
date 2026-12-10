@@ -55,16 +55,16 @@ client.capture({
 
 ```python
 posthog.capture(
-    'distinct_id',
-    event='event_name',
+    'event_name',
+    distinct_id='distinct_id',
     properties={
         '$set': {'name': 'Max Hedgehog'},
         '$set_once': {'initial_url': '/blog'}
     }
 )
 posthog.capture(
-    'distinct_id',
-    event='event_name',
+    'event_name',
+    distinct_id='distinct_id',
     properties={
         '$set': {'name': 'Mr. Fox'},
         '$set_once': {'initial_url': '/pricing'}
