@@ -58,7 +58,7 @@ We may add more providers later. Workloads outside CI, such as internal services
 
 A workload token acts as the policy's [service account](#act-as-a-service-account). If the policy has no service account, the token acts as the oldest owner of the project's organization. In both cases, the token works only on that project and only with the policy's scopes.
 
-The activity log shows changes that a workload token makes under the workload. The entry names the workload with the claims its provider records, such as the repository, workflow and run. The entry links to the trust policy. On GitHub Actions and GitLab.com, it also links to the run.
+The activity log shows changes that a workload token makes under the workload. The entry names the workload with the claims its provider records, such as the repository, workflow, and run. The entry links to the trust policy. On GitHub Actions and GitLab.com, it also links to the run.
 
 ## Act as a service account
 
@@ -70,7 +70,7 @@ A trust policy can name a [service account](/docs/api/service-accounts). Its tok
 
 The service account needs access to the project. If the project uses [access control](/docs/settings/access-control) to keep members out, the policy's tokens can't reach it.
 
-The policy's tokens stop working when its service account is disabled, deleted or removed from the organization. New exchanges fail with [`workload_service_account_unavailable`](#workload_service_account_unavailable) until an admin selects another account for the policy.
+The policy's tokens stop working when its service account is disabled, deleted, or removed from the organization. New exchanges fail with [`workload_service_account_unavailable`](#workload_service_account_unavailable) until an admin selects another account for the policy.
 
 A policy without a service account continues to act as the organization's oldest owner. To move it to a service account, edit the policy and select one.
 
@@ -270,7 +270,7 @@ PostHog couldn't get the provider's signing keys. Try again in a minute.
 
 <h3 id="workload_no_matching_policy">workload_no_matching_policy</h3>
 
-No enabled trust policy in the project matches the token's subject, name and conditions. A project or environment ID that doesn't exist gets the same error. This stops the exchange from showing which projects exist.
+No enabled trust policy in the project matches the token's subject, name, and conditions. A project or environment ID that doesn't exist gets the same error. This stops the exchange from showing which projects exist.
 
 The error lists the claims the job sent, so you can compare them with the policy. To ask for a policy that matches, run `hog ci setup` in the repository.
 
@@ -288,7 +288,7 @@ The exchange went over a rate limit. The trust policy used its 300 exchanges, wh
 
 <h3 id="workload_service_account_unavailable">workload_service_account_unavailable</h3>
 
-The matching policy's service account is disabled, deleted or not in the organization. The response has a `403` status. Ask an admin to enable the account, or to edit the policy and select another one.
+The matching policy's service account is disabled, deleted, or not in the organization. The response has a `403` status. Ask an admin to enable the account, or to edit the policy and select another one.
 
 <h3 id="workload_no_owner">workload_no_owner</h3>
 
