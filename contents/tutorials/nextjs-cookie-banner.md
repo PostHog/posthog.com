@@ -1,6 +1,9 @@
 ---
 title: Building a Next.js cookie consent banner
-date: 2026-12-03
+date: 2026-12-10
+seo:
+  metaTitle: How to build a GDPR cookie consent banner in Next.js
+  metaDescription: Build a cookie consent banner in Next.js with PostHog. Let users opt in or out of tracking cookies and keep counting visitors with cookieless tracking.
 author:
   - ian-vanagas
   - robbie-coomber
