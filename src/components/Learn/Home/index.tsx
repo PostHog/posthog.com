@@ -77,7 +77,7 @@ const SECTIONS: Record<Exclude<LearnHomeSection, PlaceholderSection>, { title: s
     },
     videos: {
         title: 'Videos – Learn – PostHog',
-        description: 'Short lessons about PostHog products. For your viewing pleasure.',
+        description: 'Short videos, one concept each. Grab a tape and press play. Be kind, rewind.',
     },
     prompts: {
         title: 'Prompts for your agent – Learn – PostHog',
