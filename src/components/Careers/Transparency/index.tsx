@@ -26,7 +26,7 @@ const tiles = [
     },
 ]
 
-const FOCUS_BUFFER_RATIO = 0.03
+const FOCUS_BUFFER_RATIO = 0.06
 const FADE_RANGE_RATIO = 0.15
 
 const FadingCards = () => {
