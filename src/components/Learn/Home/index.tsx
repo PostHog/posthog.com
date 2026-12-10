@@ -33,11 +33,11 @@ import LearnDiscord from './LearnDiscord'
 import LearnWithFriends from './LearnWithFriends'
 import LearnForum from './LearnForum'
 import YourLearning from './YourLearning'
+import HomeLanding from './HomeLanding'
 import VideoLibrary from '../LearnTV/VideoLibrary'
 
 // Blank pages for sidebar items that do not have content yet. Each one shows only its heading and description.
 const PLACEHOLDER_SECTIONS = {
-    home: { heading: 'Home', description: 'Everything in Learn, in one place.' },
     partners: { heading: 'Partners', description: 'Partners who build with PostHog.' },
     newsletter: { heading: 'Newsletter', description: 'Product for Engineers, in your inbox.' },
     'startup-credits': { heading: 'Startup credits', description: 'Credits and perks for early-stage startups.' },
@@ -52,6 +52,7 @@ const PLACEHOLDER_SECTIONS = {
 type PlaceholderSection = keyof typeof PLACEHOLDER_SECTIONS
 
 export type LearnHomeSection =
+    | 'home'
     | 'pocket-guides'
     | 'videos'
     | 'prompts'
@@ -65,6 +66,10 @@ export type LearnHomeSection =
 const isPlaceholder = (section: LearnHomeSection): section is PlaceholderSection => section in PLACEHOLDER_SECTIONS
 
 const SECTIONS: Record<Exclude<LearnHomeSection, PlaceholderSection>, { title: string; description: string }> = {
+    home: {
+        title: 'Home – Learn – PostHog',
+        description: 'Find out which PostHog products fit what you’re building, and how to use them.',
+    },
     'pocket-guides': {
         title: 'Learn – PostHog',
         description:
@@ -103,9 +108,9 @@ const SECTIONS: Record<Exclude<LearnHomeSection, PlaceholderSection>, { title: s
 }
 
 const NAV_ITEMS = [
+    { name: 'Home', url: '/learn', icon: <IconHome className="text-primary" /> },
     { name: 'Learn' },
-    { name: 'Home', url: '/learn/home', icon: <IconHome className="text-green" /> },
-    { name: 'Pocket guides', url: '/learn', icon: <IconBook className="text-brand-purple" /> },
+    { name: 'Pocket guides', url: '/learn/pocket-guides', icon: <IconBook className="text-brand-purple" /> },
     { name: 'Videos', url: '/learn/videos', icon: <IconVideoCamera className="text-brand-tangerine" /> },
     { name: 'Prompts', url: '/learn/prompts', icon: <IconCode className="text-brand-blue" /> },
     { name: 'Playground', url: '/learn/playground', icon: <IconPlay className="text-brand-teal" /> },
@@ -228,6 +233,7 @@ export default function LearnHome({ section }: { section: LearnHomeSection }): J
             >
                 <div className="@container not-prose">
                     {isPlaceholder(section) && <Placeholder section={section} />}
+                    {section === 'home' && <HomeLanding />}
                     {section === 'pocket-guides' && <PocketGuideCollection />}
                     {section === 'videos' && <VideoLibrary />}
                     {section === 'prompts' && <PromptLibrary />}

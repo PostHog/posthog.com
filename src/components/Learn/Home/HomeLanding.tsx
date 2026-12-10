@@ -1,0 +1,82 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import LearnShow, { LearnShowHandle } from './Show'
+import HeroTv from './Show/HeroTv'
+import WaysIn from './WaysIn'
+import Corkboard from './Corkboard'
+
+/** Fades a section in as it scrolls into view, once. See `.learn-reveal` in `Show/show.css`. */
+function Reveal({ children, className = '' }: { children: React.ReactNode; className?: string }): JSX.Element {
+    const ref = useRef<HTMLDivElement>(null)
+    const [shown, setShown] = useState(false)
+    useEffect(() => {
+        const node = ref.current
+        if (!node || typeof IntersectionObserver === 'undefined') {
+            setShown(true)
+            return
+        }
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    setShown(true)
+                    observer.disconnect()
+                }
+            },
+            { threshold: 0.15 }
+        )
+        observer.observe(node)
+        return () => observer.disconnect()
+    }, [])
+    return (
+        <div ref={ref} className={`learn-reveal ${shown ? 'is-revealed' : ''} ${className}`}>
+            {children}
+        </div>
+    )
+}
+
+/**
+ * The Learn home at `/learn`: the hero with the TV, then the four ways into Learn's content (Read, Watch, Prompt,
+ * Play), then the Learn with friends corkboard. Pressing play on the TV plays the Learn sting. See the README.
+ */
+export default function HomeLanding(): JSX.Element {
+    // While the sting plays, the show's TV stands in for the hero's, then lands back on it.
+    const [showing, setShowing] = useState(false)
+    const heroTvRef = useRef<HTMLDivElement>(null)
+    const showRef = useRef<LearnShowHandle>(null)
+    const play = useCallback(() => showRef.current?.play(), [])
+    const onStart = useCallback(() => setShowing(true), [])
+    const onLanded = useCallback(() => setShowing(false), [])
+
+    return (
+        <div className="flex flex-col gap-14 pb-16">
+            <LearnShow ref={showRef} onStart={onStart} onLanded={onLanded} landingRef={heroTvRef} />
+
+            {/* The hero TV stays out of the easing sections: the show measures it to start from and land on it. */}
+            <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
+                <Reveal className="flex min-w-[280px] flex-1 flex-col gap-3">
+                    <h1 className="m-0 text-3xl font-bold leading-tight @xl:text-4xl">
+                        Learn to {/* The same highlight as the homepage headline (`Home/HeroCopy`). */}
+                        <span className="rounded-md bg-blue/10 px-1 text-blue dark:bg-blue/20">build better</span>{' '}
+                        products
+                    </h1>
+                    <p className="m-0 max-w-md text-[17px] text-secondary">
+                        Find out which PostHog products fit what you’re building, and how to use them.
+                    </p>
+                </Reveal>
+                <div ref={heroTvRef} className="shrink-0">
+                    <HeroTv width={340} hidden={showing} onPlay={play} />
+                </div>
+            </div>
+
+            <Reveal>
+                <WaysIn />
+            </Reveal>
+
+            <Reveal>
+                {/* Learn with friends: the community, on a corkboard. */}
+                <section aria-label="Learn with friends">
+                    <Corkboard />
+                </section>
+            </Reveal>
+        </div>
+    )
+}
