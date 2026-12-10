@@ -5,7 +5,10 @@ showTitle: true
 author:
   - ian-vanagas
   - yakko-majuri
-date: 2026-12-03
+date: 2026-12-10
+seo:
+  metaTitle: How to track SPA pageviews in Next.js, React, Vue, and more
+  metaDescription: Capture every pageview in your single-page app with PostHog. Setup steps for Next.js, React Router, Vue, Svelte, and Angular.
 tags:
   - configuration
   - events
