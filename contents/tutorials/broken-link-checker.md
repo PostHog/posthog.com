@@ -1,6 +1,6 @@
 ---
 title: How to create a broken link (404) checker
-date: 2026-12-03
+date: 2026-12-10
 author:
   - ian-vanagas
 seo:
