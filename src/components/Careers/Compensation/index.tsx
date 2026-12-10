@@ -123,7 +123,7 @@ const SlipCombobox = ({
     <Combobox.Root items={options} value={value} onValueChange={(next: string | null) => next && onChange(next)}>
         <Combobox.InputGroup
             appearance="line"
-            className={`h-10 w-full min-w-0 rounded-none border-0 bg-transparent px-4 shadow-none hover:bg-accent ${slipLine}`}
+            className={`h-10 w-full min-w-0 rounded-none border-0 bg-transparent px-4 shadow-none hover:bg-accent has-[:focus-visible]:border-[rgb(var(--text-primary)/0.75)] has-[:focus-visible]:bg-accent has-[:focus-visible]:shadow-none ${slipLine}`}
         >
             <Combobox.Input aria-label={label} className="text-[15px]" />
         </Combobox.InputGroup>
@@ -151,8 +151,7 @@ const PaySlip = () => {
         <Card.Root appearance="solid" padding="none" className="ph-no-capture p-5 shadow-2xl @xl:p-7">
             <div className="flex items-start justify-between gap-4">
                 <h3 className="m-0 text-2xl font-bold leading-tight @xl:text-3xl">
-                    <span className="block text-secondary">Calculate your</span>
-                    pay slip
+                    <span className="text-secondary">Calculate your</span> pay slip
                 </h3>
                 <Logo layout="logomark" variant="mono" className="h-8 w-auto shrink-0" />
             </div>
@@ -208,7 +207,7 @@ const PaySlip = () => {
                 </SlipRow>
                 <SlipHeader>Add ons</SlipHeader>
                 <SlipRow>
-                    <p className="m-0 px-4 pb-4 pt-2 text-[15px]">Significant equity</p>
+                    <p className="m-0 px-4 py-2 text-[15px]">Significant equity</p>
                 </SlipRow>
                 <SlipRow>
                     <p className="m-0 flex items-center bg-accent px-4 py-2 text-xs font-bold uppercase tracking-wide">
