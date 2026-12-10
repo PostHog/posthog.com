@@ -49,7 +49,7 @@ const CheckedBox = () => (
 
 const BenefitsForm = () => (
     <div className="relative mx-auto w-full max-w-2xl -rotate-1 overflow-hidden rounded-sm bg-white text-black shadow-lg ring-1 ring-black/10 dark:bg-accent-dark dark:text-primary dark:ring-white/10">
-        <div className="flex items-baseline justify-between gap-4 border-b-2 border-current px-5 py-2">
+        <div className="flex items-baseline justify-between gap-4 border-b border-black/15 px-5 py-2 dark:border-white/15">
             <span className={printed}>Form HR-401(b)</span>
             <span className={`${printed} hidden @lg:inline`}>Rev. 03/1998 · Human Resources</span>
         </div>
