@@ -6,7 +6,7 @@ showTitle: true
 
 The deal desk plugin is a Claude plugin that Finance and RevOps use to review deals. It shows the margin on the deal, what happens to that margin at other discounts and event sizes, and which existing accounts cost the most to serve.
 
-Quoting from the contract rules page doesn't require using the plugin. If a deal needs an exception, the rep asks Finance, and Finance runs the plugin.
+Quoting from the [contract rules](/handbook/growth/sales/contract-rules) page doesn't require using the plugin. If a deal needs an exception, the rep asks Ben and Finance for approval, and Finance runs the plugin to check the margin.
 
 ## Getting it
 
@@ -31,7 +31,7 @@ You can also ask it to review a list of existing accounts. It ranks them by marg
 ### Limits
 
 - Costs are averages across all customers, so a very large or unusual account can cost more or less than the plugin shows.
-- Logs has no cost yet, so any margin that includes logs revenue is too high.
+- Logs has no cost yet, so any margin that includes Logs revenue is too high.
 
 The plugin's README and its output list the rest.
 
