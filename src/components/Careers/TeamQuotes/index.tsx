@@ -216,7 +216,7 @@ const TeamQuotes: React.FC = () => {
     const { profiles, teams } = useQuoteReferences()
 
     return (
-        <section id="team-quotes" className="not-prose @container mt-24">
+        <section id="team-quotes" className="not-prose @container">
             <div className="grid items-center gap-x-10 gap-y-12 @3xl:grid-cols-[minmax(0,34rem)_1fr]">
                 <div>
                     <h2 className="m-0 text-4xl font-bold leading-tight">

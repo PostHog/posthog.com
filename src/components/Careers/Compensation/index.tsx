@@ -226,7 +226,7 @@ const PaySlip = () => {
 }
 
 const Compensation: React.FC = () => (
-    <section id="compensation" className="not-prose @container mt-24">
+    <section id="compensation" className="not-prose @container">
         <div className="grid items-center gap-x-10 gap-y-10 @4xl:grid-cols-[1.25fr_1fr]">
             <div>
                 <h2 className="m-0 text-4xl font-bold leading-tight">

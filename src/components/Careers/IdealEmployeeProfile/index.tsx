@@ -297,7 +297,7 @@ const IdealEmployeeProfile: React.FC = () => {
     const [active, setActive] = useState(0)
 
     return (
-        <section id="iep" className="not-prose @container mt-24">
+        <section id="iep" className="not-prose @container">
             <div className="grid items-center gap-y-12 @3xl:grid-cols-[minmax(0,50rem)_auto]">
                 <div>
                     <h2 className="m-0 text-4xl font-bold leading-tight">Our ideal employee is...</h2>

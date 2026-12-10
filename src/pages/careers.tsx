@@ -111,7 +111,7 @@ const IndexPage = () => {
                     <div id="hero">
                         <CareersHero />
                     </div>
-                    <div className="max-w-7xl mx-auto px-4 @xl:px-8 pt-20 pb-4">
+                    <div className="max-w-7xl mx-auto px-4 @xl:px-8 pt-20 pb-4 flex flex-col gap-16 @3xl:gap-24">
                         <JobListings />
                         <div id="small-teams">
                             <SmallTeams />

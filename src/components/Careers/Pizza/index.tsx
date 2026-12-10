@@ -67,7 +67,7 @@ export const Pizza = () => {
     const orderHolds = disagreeNow >= 50
 
     return (
-        <section id="pizza" className="@container mt-16">
+        <section id="pizza" className="@container">
             <h2 className="text-4xl font-bold mt-0 mb-2 flex items-center gap-2 flex-wrap leading-tight">
                 <StickerPineapple className="inline-block size-10" />
                 Pineapple on pizza:{' '}

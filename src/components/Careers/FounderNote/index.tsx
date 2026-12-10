@@ -89,7 +89,7 @@ const Stats = ({ stats: [replies, reposts, likes, views] }: Pick<Post, 'stats'>)
 
 export const FounderNote = () => {
     return (
-        <section className="not-prose @container mb-16 mt-24">
+        <section className="not-prose @container">
             <h2 className="m-0 text-center text-4xl font-bold leading-tight">
                 This message brought to you by our co-founder
             </h2>

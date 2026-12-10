@@ -115,7 +115,7 @@ const FunStuff: React.FC = () => {
     if (!recent.length) return null
 
     return (
-        <section id="fun-stuff" className="not-prose @container mt-24">
+        <section id="fun-stuff" className="not-prose @container">
             <h2 className="m-0 text-4xl font-bold leading-tight">
                 Live, Laugh, LEquip every developer to build successful products
             </h2>

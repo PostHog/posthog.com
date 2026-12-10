@@ -241,9 +241,9 @@ export const InterviewProcessOverview = () => {
     }
 
     return (
-        <section id="interview-process" className="not-prose @container mt-24 @4xl:mt-0">
+        <section id="interview-process" className="not-prose @container">
             <div className="grid items-start gap-x-10 gap-y-10 @4xl:grid-cols-[1.1fr_1fr] @4xl:items-center">
-                <div className="@4xl:mt-36">
+                <div>
                     <h2 className="m-0 text-4xl font-bold leading-tight">
                         Your new job could be closer than you think
                     </h2>

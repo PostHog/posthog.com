@@ -28,7 +28,7 @@ const tiles = [
 
 const Cards = () => {
     return (
-        <div className="mb-16 mt-4 grid gap-6 text-left @2xl:grid-cols-3">
+        <div className="mt-4 grid gap-6 text-left @2xl:grid-cols-3">
             {tiles.map(({ title, hog, body }) => (
                 <div key={title} className="pt-24">
                     <div className="relative h-full">
@@ -57,7 +57,7 @@ const Cards = () => {
 export const Transparency = () => {
     return (
         <section id="transparency" className="@container careers-transparency">
-            <div className="mt-12 pt-12 @4xl:pt-0">
+            <div className="pt-12 @4xl:pt-0">
                 <h2 className="mb-3 mt-0 flex items-end gap-2 pr-24 text-2xl @3xl:text-4xl @4xl:pr-0">
                     <span className="min-w-0">
                         Even more <Emphasis color="corn-blue">transparent</Emphasis> than this image

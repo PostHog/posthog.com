@@ -227,7 +227,7 @@ export const SmallTeams = () => {
     const teams = [...allTeams.nodes].sort((a: Team, b: Team) => a.name.localeCompare(b.name))
 
     return (
-        <section className="@container mt-12">
+        <section className="@container">
             <div className="grid @3xl:grid-cols-2 items-center gap-x-16 gap-y-8">
                 <div>
                     <h2 className="text-3xl font-bold mt-0 mb-4">
