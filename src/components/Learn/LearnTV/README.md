@@ -14,9 +14,9 @@ The video plays from Wistia in the site's `MediaPlayer`. Its captions and the tr
 | `LearnTVPage.tsx` | `LearnTVPage`: the page for one video, by `slug`. It sets the SEO tags and the window title ("Learn TV") |
 | `videos.ts` | `LEARN_VIDEOS`, the list of videos, and the `learnVideoUrl` and `learnVideoBySlug` helpers |
 | `VideoLibrary.tsx` | The `/learn/videos` section: "Video lessons", a product filter, and the VHS tapes in groups |
-| `tapes.ts` | `TAPE_GROUPS`, the tapes on `/learn/videos`. **Placeholder content**: only "Traces and generations" is a real video |
+| `tapes.ts` | `TAPE_GROUPS`, the tapes on `/learn/videos`: one tape for each video in `LEARN_VIDEOS`. Today that is "Traces and generations" |
 | `VhsTape.tsx` | One VHS tape and its preview card. See [VHS tapes](#vhs-tapes) |
-| `PlaceholderPlayer.tsx` | **Placeholder.** The player modal for a tape that has no video yet |
+| `PlaceholderPlayer.tsx` | The player modal for a tape that has no video. No tape uses it now |
 | `art/` | The tape and TV SVGs from Figma. See [`art/README.md`](art/README.md) |
 | `VideoCard.tsx` | A poster card that opens the Learn TV window. Product hub pages and hub overviews use it. Pass `to` to link somewhere else |
 
@@ -31,7 +31,7 @@ The video plays from Wistia in the site's `MediaPlayer`. Its captions and the tr
 - **Copy link.** A real video copies its Learn TV URL. A placeholder copies `/learn/videos#<slug>`. Each tape has its slug as its `id`.
 - **Analytics.** Play sends `learn_resource_selected` with `resource: 'video'`, the tape's slug, `surface: 'learn_home'`, and `placeholder`.
 
-To replace a placeholder with a real video, add the video to `LEARN_VIDEOS` (see [Add a video](#add-a-video)), then change its `placeholder(...)` entry in `tapes.ts` to `videoTape('<slug>', '<PRODUCT>', '<m:ss>')`.
+To show a new video on `/learn/videos`, add it to `LEARN_VIDEOS` (see [Add a video](#add-a-video)), then add `videoTape('<slug>', '<PRODUCT>', '<m:ss>')` to its group in `tapes.ts`.
 
 ## Add a video
 
