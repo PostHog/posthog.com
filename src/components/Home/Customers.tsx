@@ -206,7 +206,6 @@ export const companyAttributes: Record<string, string[]> = {
         'legora',
     ],
     devTool: [
-        'ycombinator',
         'elevenlabs',
         'convex',
         'supabase',
@@ -227,7 +226,7 @@ export const companyAttributes: Record<string, string[]> = {
 
 export const Customers = ({ tableClassName = '' }: { tableClassName?: string }) => {
     const { getCustomers, hasCaseStudy } = useCustomers()
-    const [currentBreakdown, setCurrentBreakdown] = useState('colorful')
+    const [currentBreakdown, setCurrentBreakdown] = useState('devTool')
     const [isAnimating, setIsAnimating] = useState(false)
     const logoRefs = React.useRef<Record<string, HTMLElement>>({})
 
@@ -347,10 +346,7 @@ export const Customers = ({ tableClassName = '' }: { tableClassName?: string }) 
 
     return (
         <div id="customers">
-            <h2 className="mb-2">Social proof</h2>
-            <p className="mt-0">
-                Yes they actually use us, no it's not just some random engineer who tried us out 2+ years ago.
-            </p>
+            <h2 className="mb-3">Hall of Fame</h2>
             <div className="@container">
                 <div className="relative grid grid-cols-2 gap-x-2 @lg:gap-x-4">
                     {groups.map((group, index) => (

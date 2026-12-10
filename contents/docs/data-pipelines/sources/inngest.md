@@ -37,7 +37,20 @@ You'll be asked for:
 
 <SyncModes />
 
-All Inngest tables are full refresh. Each sync replaces the contents of the table.
+Four Inngest tables sync only new rows. PostHog sends the last synced value as a time filter to the Inngest API:
+
+| Table           | Sync mode   | Incremental field   |
+| --------------- | ----------- | ------------------- |
+| `events`        | Append only | `received_at`       |
+| `function_runs` | Incremental | `event_received_at` |
+| `runs`          | Incremental | `queuedAt`          |
+| `run_traces`    | Incremental | `run_queued_at`     |
+
+Events do not change after Inngest receives them, so `events` uses append-only sync. The status and output of a run can change after PostHog reads it. Thus `function_runs`, `runs`, and `run_traces` use incremental sync, and each sync re-reads the last hour of runs. A run that is still in progress after that hour gets its final status only on a full refresh.
+
+`function_runs` finds runs from the events that triggered them, so it does not include cron or invoke runs. `runs` includes all runs. `run_traces` sends one request for each run, so this table is off by default. Turn it on in the source's schema settings.
+
+The other tables (`apps`, `functions`, `cancellations`, `environments`, `webhooks`, `event_keys`, `signing_keys`, `session_keys`, `sessions`, `session_runs`, `experiments`, and `experiment_variants`) use full refresh, because their Inngest endpoints don't have a time filter. Each sync replaces the contents of these tables. `session_runs` sends one request for each session, so this table is also off by default.
 
 ## Configuration
 

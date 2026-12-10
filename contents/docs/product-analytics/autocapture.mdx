@@ -29,7 +29,7 @@ PostHog can automatically capture these types of data without specific tracking 
 | [Navigation](/docs/product-analytics/autocapture#navigation-and-lifecycle-event-autocapture) | Captures pageviews, pageleaves, and screen views                                                                                |
 | [Clipboard](/docs/product-analytics/autocapture#clipboard-autocapture)                       | Captures copy and paste actions                                                                                                 |
 | [Heatmap](/docs/product-analytics/autocapture#heatmap-autocapture)                           | Shows where users interact with your product the most                                                                           |
-| [Dead clicks](/docs/product-analytics/autocapture#dead-clicks-autocapture)                   | Captures clicks that don't trigger a change to the page                                                                         |
+| [Dead clicks](/docs/product-analytics/autocapture#dead-clicks-autocapture)                   | Captures clicks and taps that don't trigger a change to the page or screen                                                      |
 | [Exception](/docs/error-tracking/start-here)                                                 | Captures errors and crashes. See the [error tracking](/docs/error-tracking/start-here) docs for more information.               |
 | [Session](/docs/session-replay/installation)                                                 | Records real user behavior for playback. See the [session replay](/docs/session-replay/installation) docs for more information. |
 | [Web vitals](/docs/web-analytics/web-vitals)                                                 | Captures largest contentful paint, first input delay, cumulative layout shift, and first contentful paint                       |
@@ -41,7 +41,7 @@ Autocapture is available in the following SDKs, each with a different set of cap
 
 - [JavaScript Web](/docs/libraries/js) – enabled by default
 - [React](/docs/libraries/react) – enabled by default
-- [Android](/docs/libraries/android) – navigation, lifecycle, and deep-link autocapture enabled by default; interaction autocapture is not supported
+- [Android](/docs/libraries/android) – navigation, lifecycle, and deep-link autocapture enabled by default (element interactions, rage taps, and dead taps disabled by default)
 - [iOS](/docs/libraries/ios) – enabled by default (element interactions – `$autocapture` events disabled by default)
 - [React Native](/docs/libraries/react-native) – disabled by default
 - [Flutter](/docs/libraries/flutter) – lifecycle autocapture enabled by default; interaction autocapture is not supported on iOS or Android, and on [Flutter Web via posthog-js](/docs/product-analytics/autocapture#web-interaction-autocapture) it is disabled by default
@@ -54,10 +54,11 @@ You can also autocapture session and exception events. See [session replay](/doc
 
 ## Interaction autocapture
 
-<Tab.Group tabs={['Web', 'iOS', 'React Native']}>
+<Tab.Group tabs={['Web', 'iOS', 'Android', 'React Native']}>
 <Tab.List>
 <Tab>Web</Tab>
 <Tab>iOS</Tab>
+<Tab>Android</Tab>
 <Tab>React Native</Tab>
 </Tab.List>
 <Tab.Panels>
@@ -253,6 +254,19 @@ See the [iOS autocapture documentation](/docs/libraries/ios#posthogconfig) for s
 </Tab.Panel>
 <Tab.Panel>
 
+### Android interaction autocapture
+
+The PostHog [Android SDK](/docs/libraries/android) (3.68.0 or later) can capture taps on Android Views and Jetpack Compose elements. Each option is disabled by default:
+
+- `captureElementInteractions` captures `$autocapture` events for taps on actionable elements.
+- `captureRageClicks` captures `$rageclick` events when the user taps the same element four times in one second.
+- `captureDeadClicks` captures `$dead_click` events when a tap gets no UI response for three seconds.
+
+See [capturing rage and dead taps on Android](/docs/product-analytics/capture-events?tab=Android#capturing-rage-and-dead-taps) for configuration and privacy controls.
+
+</Tab.Panel>
+<Tab.Panel>
+
 ### React Native interaction autocapture
 
 The PostHog [React Native SDK](/docs/libraries/react-native) can automatically capture touch events when the user interacts with the screen.
@@ -359,7 +373,7 @@ PostHogSDK.shared.setup(config)
 
 Android lifecycle, screen, and deep-link autocapture options are documented in the [Android SDK configuration reference](/docs/libraries/android#posthogandroidconfig).
 
-Android does not currently support interaction autocapture for arbitrary taps or gestures.
+For tap autocapture, see [Android interaction autocapture](#interaction-autocapture).
 
 </Tab.Panel>
 <Tab.Panel>
@@ -441,6 +455,12 @@ Providing a custom ignore list replaces the defaults, so include `.ph-no-capture
 
 > **Note:** The PostHog heatmap captures dead clicks for free, collecting only the coordinates of dead clicks to display in heatmaps. Enabling the autocapture of dead clicks here allows for deeper analysis and is priced as a standard product analytics event.
 
+### Dead taps on Android
+
+The [Android SDK](/docs/libraries/android) (3.68.0 or later) can capture dead taps on Android Views and Jetpack Compose elements. A `$dead_click` event is captured when the app shows no meaningful UI change for three seconds after a tap. This option is disabled by default. To enable it, set `captureDeadClicks = true` in your `PostHogAndroidConfig`. The project setting above does not control Android dead taps.
+
+See [capturing rage and dead taps on Android](/docs/product-analytics/capture-events?tab=Android#capturing-rage-and-dead-taps) for configuration and privacy controls.
+
 ## Analyzing autocaptured events and properties
 
 Autocapture events and properties can be used like any other [event type](/docs/data/events). You can use them in trends, funnels, cohorts, surveys, and more. Beyond this, they come with some special features:
@@ -490,7 +510,7 @@ Autocaptured events can also be filtered by its CSS selector. For example, you c
 <Tab.Panels>
 <Tab.Panel>
 
-Autocaptured events (and client-side custom events) have many default properties. These are distinguished by `$` prefix in their name, the PostHog logo next to them in the activity tab, and the verified event logo. You can find them in [PostHog](https://app.posthog.com/data-management/properties) or in [the references](/docs/references/posthog-js).
+Autocaptured events (and client-side custom events) have many default properties. These are distinguished by `$` prefix in their name, the PostHog logo next to them in the activity tab, and the verified event logo. You can find them in [PostHog](https://app.posthog.com/data-management/properties) or in [the references](/docs/libraries/js/1.x.x).
 
 | Name                        | Key                     | Example value              |
 | --------------------------- | ----------------------- | -------------------------- |

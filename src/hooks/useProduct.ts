@@ -28,7 +28,6 @@ import {
 import useProducts from './useProducts'
 import { mcpAnalytics } from './productData/mcp_analytics'
 import { traces } from './productData/traces'
-import { support } from './productData/support'
 import { groupAnalytics } from './productData/group_analytics'
 import { dataPipelines } from './productData/data_pipelines'
 import { getTool } from '../data/tools'
@@ -69,7 +68,6 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
             color: 'green',
             colorSecondary: 'green',
         },
-        support,
         {
             ...getTool('posthog_code'),
             Icon: IconCoffee,
@@ -1162,7 +1160,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
             comparison: {
                 comparison_companies: {
                     'Google Tag Manager': true,
-                    FullStory: 'Inspector',
+                    Fullstory: 'Inspector',
                     Heap: 'Visual Labeling',
                     Pendo: 'Visual Design Studio',
                 },
@@ -1171,7 +1169,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
                         feature: 'No-code action creation',
                         companies: {
                             'Google Tag Manager': true,
-                            FullStory: true,
+                            Fullstory: true,
                             Heap: true,
                             Pendo: true,
                             PostHog: true,
@@ -1181,7 +1179,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
                         feature: 'Feature flag testing',
                         companies: {
                             'Google Tag Manager': false,
-                            FullStory: false,
+                            Fullstory: false,
                             Heap: false,
                             Pendo: false,
                             PostHog: true,
@@ -1191,7 +1189,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
                         feature: 'Heatmap overlay',
                         companies: {
                             'Google Tag Manager': false,
-                            FullStory: false,
+                            Fullstory: false,
                             Heap: false,
                             Pendo: true,
                             PostHog: true,
@@ -1201,7 +1199,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
                         feature: 'CSS selector editing',
                         companies: {
                             'Google Tag Manager': true,
-                            FullStory: true,
+                            Fullstory: true,
                             Heap: true,
                             Pendo: true,
                             PostHog: true,
@@ -1211,7 +1209,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
                         feature: 'Works in production',
                         companies: {
                             'Google Tag Manager': true,
-                            FullStory: true,
+                            Fullstory: true,
                             Heap: true,
                             Pendo: true,
                             PostHog: true,
@@ -1221,7 +1219,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
                         feature: 'Free to use',
                         companies: {
                             'Google Tag Manager': true,
-                            FullStory: false,
+                            Fullstory: false,
                             Heap: false,
                             Pendo: false,
                             PostHog: true,
@@ -2087,7 +2085,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
             comparison: {
                 comparison_companies: {
                     Hotjar: true,
-                    FullStory: 'Heatmaps',
+                    Fullstory: 'Heatmaps',
                     'Microsoft Clarity': true,
                     CrazyEgg: true,
                 },
@@ -2096,7 +2094,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
                         feature: 'Click heatmaps',
                         companies: {
                             Hotjar: true,
-                            FullStory: true,
+                            Fullstory: true,
                             'Microsoft Clarity': true,
                             CrazyEgg: true,
                             PostHog: true,
@@ -2106,7 +2104,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
                         feature: 'Scroll heatmaps',
                         companies: {
                             Hotjar: true,
-                            FullStory: true,
+                            Fullstory: true,
                             'Microsoft Clarity': true,
                             CrazyEgg: true,
                             PostHog: true,
@@ -2116,7 +2114,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
                         feature: 'Rageclick detection',
                         companies: {
                             Hotjar: true,
-                            FullStory: true,
+                            Fullstory: true,
                             'Microsoft Clarity': true,
                             CrazyEgg: false,
                             PostHog: true,
@@ -2126,7 +2124,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
                         feature: 'Session replay integration',
                         companies: {
                             Hotjar: true,
-                            FullStory: true,
+                            Fullstory: true,
                             'Microsoft Clarity': true,
                             CrazyEgg: false,
                             PostHog: true,
@@ -2136,7 +2134,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
                         feature: 'Create events from clicks',
                         companies: {
                             Hotjar: false,
-                            FullStory: false,
+                            Fullstory: false,
                             'Microsoft Clarity': false,
                             CrazyEgg: false,
                             PostHog: true,
@@ -2146,7 +2144,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
                         feature: 'Free tier',
                         companies: {
                             Hotjar: 'Limited',
-                            FullStory: false,
+                            Fullstory: false,
                             'Microsoft Clarity': true,
                             CrazyEgg: false,
                             PostHog: 'Limited',

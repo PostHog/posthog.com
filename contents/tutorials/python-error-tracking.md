@@ -75,6 +75,7 @@ Next, create an `app.py` file with the following basic setup:
 
 ```python
 from flask import Flask, jsonify
+from werkzeug.exceptions import HTTPException
 
 app = Flask(__name__)
 
@@ -88,7 +89,12 @@ def trigger_error():
 
 @app.errorhandler(Exception)
 def handle_exception(e):
-    response = jsonify({'message': str(e)})
+    # Pass HTTP errors such as 404s through unchanged
+    if isinstance(e, HTTPException):
+        return e
+
+    # Return a generic message, so exception details stay out of the response
+    response = jsonify({'message': 'Something went wrong'})
     response.status_code = 500
     return response
 
@@ -105,6 +111,7 @@ Because we already installed PostHog, all we need to do now is initialize it wit
 ```python
 from flask import Flask, jsonify
 from posthog import Posthog
+from werkzeug.exceptions import HTTPException
 
 app = Flask(__name__)
 
@@ -120,8 +127,13 @@ def trigger_error():
 
 @app.errorhandler(Exception)
 def handle_exception(e):
+    # Pass HTTP errors such as 404s through without capturing them
+    if isinstance(e, HTTPException):
+        return e
+
     posthog.capture_exception(e)
-    response = jsonify({'message': str(e)})
+    # Return a generic message, so exception details stay out of the response
+    response = jsonify({'message': 'Something went wrong'})
     response.status_code = 500
     return response
 
