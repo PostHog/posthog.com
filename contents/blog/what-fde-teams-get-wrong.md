@@ -188,7 +188,7 @@ The other benefit is that two FDEs asking the same question get the same answer 
 
 > "When my colleague Joshua went on PTO, I was able to take care of his clients easily. I knew exactly what was discussed prior and could ask any open questions on who made what decision previously."
 >
-> – Leonard, Forward Deployed Engineer
+> – <TeamMember name="Leonard Scheidemantel" photo />, Forward Deployed Engineer
 
 ### 5. Let it improve itself
 
