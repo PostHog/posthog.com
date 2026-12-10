@@ -20,7 +20,7 @@ const Viewport = React.forwardRef<HTMLDivElement, ScrollAreaViewportProps>(funct
         <BaseScrollArea.Viewport
             ref={ref}
             className={mergeClassName(
-                `size-full overscroll-contain rounded-[inherit] ${insetFocusRing} ${edgeFades ? edgeFadeMask : ''}`,
+                `size-full rounded-[inherit] ${insetFocusRing} ${edgeFades ? edgeFadeMask : ''}`,
                 className
             )}
             {...props}

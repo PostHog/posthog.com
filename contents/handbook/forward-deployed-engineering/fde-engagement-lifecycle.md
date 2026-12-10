@@ -15,15 +15,15 @@ Three principles apply at every stage:
 
 ## Stages
 
-1. Opportunity
+1. Opportunity: inbound or outbound
 2. Scoping
 3. Pending acceptance
 4. Active engagement
-5. Closed: completed, partial delivery, canceled, assisted, or lost
+5. Closed: completed, partial delivery, canceled, assisted, lost, or disqualified
 
 ```mermaid
 flowchart LR
-    O["1. Opportunity"] --> S["2. Scoping"] --> P["3. Pending acceptance"] --> A["4. Active engagement"] --> C["5. Closed<br>Completed · Partial delivery · Canceled<br>Assisted · Lost"]
+    O["1. Opportunity<br>Inbound · Outbound"] --> S["2. Scoping"] --> P["3. Pending acceptance"] --> A["4. Active engagement"] --> C["5. Closed<br>Completed · Partial delivery · Canceled<br>Assisted · Lost · Disqualified"]
     O -. "Standard package" .-> P
     A -. "Paused or stalled" .-> A
     O -. "Didn't go ahead" .-> C
@@ -49,6 +49,12 @@ At this stage, we qualify the opportunity. Answer these questions:
 - **Does the customer want our help?** FDE work needs a clear owner on the customer side. When an FDE finds the opportunity (outbound), or a CSM or TAM raises it instead of the customer, first ask whether the customer wants help to fix it.
 
 Once the customer agrees to a scoping call, or asks an FDE for a formal proposal, the opportunity moves to **scoping**.
+
+#### Stale opportunities
+
+To keep our opportunity pipeline view realistic, we leave out any opportunity that hasn't had an update in 30 days. If something hasn't moved in that time, it's probably not a priority for the customer.
+
+Leaving an opportunity out of the view isn't the same as closing it. It remains in our vault, and it comes back into view as soon as it gets a new update. If we know an opportunity won't go ahead, [close it](#5-closed) as [lost](#lost) or [disqualified](#disqualified) instead.
 
 ### 2. Scoping
 
@@ -101,7 +107,7 @@ Once the customer re-engages, the engagement moves back to **active engagement**
 
 ### 5. Closed
 
-An engagement closes in one of five ways. For every closed engagement, record the stage it closed from, so we can see where in the pipeline engagements stall or drop out.
+An engagement closes in one of six ways. For every closed engagement, record the stage it closed from, so we can see where in the pipeline engagements stall or drop out.
 
 #### Completed
 
@@ -160,4 +166,11 @@ The formal engagement didn't go ahead, and we didn't deliver any work.
 
 A [retro](#retro) on a lost engagement is optional. Consider one when the reason it was lost could teach us something, for example if pricing, scoping, legal, or a product gap blocked the engagement.
 
-At the end of each quarter, we may also run a wider retro across all closed engagements from that quarter (completed, partial delivery, canceled, assisted, and lost), to help set objectives and improvements for the next one.
+#### Disqualified
+
+We decided not to pursue the opportunity, and we didn't deliver any work. Lost means the customer said no. Disqualified means we said no. For example, the work isn't FDE-shaped, or the customer isn't a fit. The account owner may also have parked it, or an automated alert flagged an account that didn't need FDE help.
+
+- Record why we disqualified it, so we can improve how we qualify opportunities.
+- Tell the account owner, if they raised the opportunity.
+
+At the end of each quarter, we may also run a wider retro across all closed engagements from that quarter (completed, partial delivery, canceled, assisted, lost, and disqualified), to help set objectives and improvements for the next one.

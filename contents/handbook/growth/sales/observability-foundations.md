@@ -22,7 +22,7 @@ When something breaks, each product holds a different clue. Most teams keep each
 | Logs<br />(witness statements) | A diary of everything the app did | Mostly backend | Datadog, Grafana, New Relic |
 | Metrics<br />(vital signs) | Numbers over time, like response time | Mostly backend | Datadog, Grafana |
 | Traces<br />(CCTV footage) | One request's path through every service | Mostly backend | Datadog, New Relic |
-| Session replay<br />(the eyewitness) | What the user saw and did | Frontend | FullStory, LogRocket, Hotjar |
+| Session replay<br />(the eyewitness) | What the user saw and did | Frontend | Fullstory, LogRocket, Hotjar |
 
 **The result:** each tool has its own bill and its own idea of who the user is. Debugging one bug means a ticket, a check in Sentry, guessing the user from timestamps and emails, finding the replay if it was recorded, then digging through Datadog for the backend.
 
@@ -59,7 +59,7 @@ The point to land: in most stacks this is four products and four tabs. In PostHo
 | Product | What it does | Status | What it usually replaces |
 | --- | --- | --- | --- |
 | Error tracking | Catches frontend and backend exceptions and groups them into issues. Each issue has the user's replay, events and properties. Alerts on new issues. | Mature | Sentry, Bugsnag, Rollbar |
-| Session replay | Records what users saw and did, with console and network logs | Mature | FullStory, LogRocket, Hotjar |
+| Session replay | Records what users saw and did, with console and network logs | Mature | Fullstory, LogRocket, Hotjar |
 | Logs | Search, patterns, alerts, drop rules, sampling and PII scrubbing. Log lines link to the replay, person and error. | Newer (GA) | Datadog logs, Better Stack, Grafana Loki |
 | Distributed tracing | OpenTelemetry traces from backend services. A slow span links to the replay of the user who waited. | Newer (GA) | Datadog APM, New Relic, Honeycomb for teams who only need request traces |
 | Metrics | Time series, including metrics built from logs (10 rules per project) | Alpha | Grafana, Datadog metrics. Best sold as part of the package with logs and tracing, not on its own, since it's still alpha. |
