@@ -7,13 +7,13 @@ showTitle: true
 PostHog overall does two things, and in this order:
 
 1. We collect customer data.
-2. We put that data to use.
+2. We help them put that data to use.
 
-Our primary emphasis should be making sure we collect every type of data for our customers: user data, application data, business data, and agent data.
+Customers see nearly all the value in PostHog when they put the data to use, whether that's querying from their agent, using our insights UI, getting alerts and reports for deviations, and whatever else. 
 
-Our secondary emphasis should be on putting that data to use.
+But, in order to help customers put their data to good use, we need to collect that data. So, this should be the first step for any customer, and shouldn't be considered totally "complete" until all data types (explained below) are being collected. 
 
-Putting the data to use is where customers see the value, so those products should probably get more attention from a marketing standpoint. But when it comes to our product strategy, we can't do anything with data unless we are collecting the data. So collecting is higher on our internal list of product priorities.
+> Aiming to get all data types collected for every customer is an ambitious goal. However, it's what we should attempt to do. Collecting all the data types means we can get better answers for the customer from their data. 
 
 ## The types of data we collect
 
@@ -31,17 +31,25 @@ Putting the data to use is where customers see the value, so those products shou
   - AI Observability events
   - MCP analytics events
 
-> Yes, agent data can be thought of as user data or application data or some mix of the two. But, it's an important category of data that we need to make sure we collect, so it's a pillar of its own. Some data types can also fit more than one category - for example, you can get errors, logs, and metrics from the browser, and events from backend SDKs.
+> Yes, agent data can be thought of as user data or application data or some mix of the two. But, it's an important category of data that we need to make sure we collect, so it's a pillar of its own. 
 
 > These categories are somewhat distinct from the actual data structures we use. The data structures we use are limited to events, replays, persons, logs, metrics, and warehouse sources. Everything we build should be built on top of one of these data structures. Any new data type that isn't built on top of these needs to be a conscious decision that involves the <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam>.
 
-## Everything else
+### Ownership of collecting data
 
-Everything else we do falls into three categories: puts data to use, is "data-adjacent," or doesn't use data.
+Collecting each of these data types should be seen as our initial goal by showing them and their status (whether or not they are being collected already) very visibly in the UI, recommending it via MCP, suggesting via email, etc.
 
-**Puts data to use:** user-defined queries, product analytics queries like trends, funnels, and paths, SQL, dashboards, web analytics, replay vision, feature flags, experiments, customer analytics, scouts, reports, endpoints, marketing analytics, surveys, heatmaps, workflows, destinations, batch exports, notebooks, etc.
+Ownership of making sure data types get recommended:
 
-> Letting people use agents to analyze that data is an imperative; expecting people to use our agents to analyze that data is not. If someone wants to bring their own agents or set up their own system, we should be okay with that. Agents that analyze fall into the "puts data to use" category.
+- **UI** - <SmallTeam slug="growth" />, with guidance from <SmallTeam slug="platform-ux" />
+- **MCP responses** - <SmallTeam slug="growth" />, with help from <SmallTeam slug="context-and-mcp" /> for structural things if needed
+- **Email** - <SmallTeam slug="developer-marketing" />
+
+## How we should think about our products, features, and tools
+
+Everything else we do falls into one of three categories: puts data to use, is "data-adjacent," or doesn't use data.
+
+**Puts data to use:** user-defined queries, product analytics queries like trends, funnels, and paths, SQL, dashboards, web analytics, replay vision, feature flags, experiments, customer analytics, scouts, reports, endpoints, marketing analytics, surveys, heatmaps, workflows, destinations, batch exports, notebooks, etc. These are the most valuable products, features, and tools, and thus will get the most consideration for staffing, marketing, and sales.
 
 **Data-adjacent:** ELT, AEO/GEO tool, email, warehouse-native experiments. Data-adjacent things are okay to offer if it completes a product category, but they won't receive marketing or sales attention, and the team's primary focus should be on the things that bring data in or that use data directly.
 
@@ -60,19 +68,9 @@ There are four places where people come across our products:
 
 The tricky ones are the web UI, and therefore the mobile UI, as well as the marketing website, because everyone wants their product to be the most visible for the best reach. So, we need some principles that help us know how to do this in a way that's best for our customers and best for PostHog.
 
-## Product priorities in relation to platform UX
+## Product priority in relation to platform UX
 
 **<SmallTeam slug="platform-ux" /> owns the homepage, product grouping, and navigation of the app.** These are things that require dedicated user research to see what lands best, and shouldn't necessarily be decided by this document. Navigation is defined as any wayfinding experience a user expects to be stable across product pages. The principles below will help them make these decisions.
-
-### Collecting data
-
-Collecting each of these data types should be seen as our primary emphasis by showing them and their status (whether or not they are being collected already) very visibly in the UI, recommending it via MCP, suggesting via email, etc.
-
-Ownership of making sure data types get recommended:
-
-- **UI** - <SmallTeam slug="growth" />, with guidance from <SmallTeam slug="platform-ux" />
-- **MCP responses** - <SmallTeam slug="growth" />, with help from <SmallTeam slug="context-and-mcp" /> for structural things if needed
-- **Email** - <SmallTeam slug="developer-marketing" />
 
 ### Navigation
 
