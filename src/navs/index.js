@@ -1438,7 +1438,7 @@ export const handbookSidebar = [
                     },
                     {
                         name: 'How to be an expansion TAM',
-                        url: '/handbook/growth/sales/tam-excellence',
+                        url: '/handbook/growth/sales/how-to-be-an-expansion-tam',
                     },
                     {
                         name: 'Expansion, cross-sell & retention',
