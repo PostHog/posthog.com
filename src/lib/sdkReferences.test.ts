@@ -1,5 +1,5 @@
 /**
- * Versioned SDK reference path parsing, URL routing, and Vercel redirect invariants.
+ * SDK reference URL routing, metadata, anchor sanitization, and Vercel redirect invariants.
  *
  * Run: pnpm test:sdk-references
  */
@@ -8,26 +8,19 @@ import { readFileSync } from 'node:fs'
 import { describe, test } from 'node:test'
 import { compile, pathToRegexp } from 'path-to-regexp'
 
-import sdkMarkdownReferences from '../../../gatsby/sdkMarkdownReferences.js'
-import { LOGOS } from '../../constants/logos.ts'
+import sdkMarkdownReferences from '../../gatsby/sdkMarkdownReferences.js'
+import { LOGOS } from '../constants/logos.ts'
 import {
     LIBRARY_REFERENCE_SDK_IDS,
     PUBLISHED_SDK_METADATA,
-    SUPPORTED_SDK_IDS,
     VERSION_ONLY_REFERENCE_SDKS,
     getSdkReferenceUrl,
-    parseVersionedReferenceSlug,
     safeReferenceAnchorId,
     unwrapSanitizedAnchorId,
-} from './utils.ts'
+} from './sdkReferences.ts'
 
-const {
-    PUBLISHED_SDK_REFERENCES,
-    getLegacyHogRefSdkIds,
-    isNoindexSdkReference,
-    sdkReferenceSlug,
-    shouldBuildSdkReferenceNode,
-} = sdkMarkdownReferences
+const { PUBLISHED_SDK_REFERENCES, isNoindexSdkReference, sdkReferenceSlug, shouldBuildSdkReferenceNode } =
+    sdkMarkdownReferences
 
 type VercelHeaderRule = {
     source: string
@@ -43,7 +36,7 @@ type VercelRedirect = {
     missing?: unknown[]
 }
 
-const vercelConfig = JSON.parse(readFileSync(new URL('../../../vercel.json', import.meta.url), 'utf8')) as {
+const vercelConfig = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8')) as {
     headers: VercelHeaderRule[]
     redirects: VercelRedirect[]
     rewrites: unknown[]
@@ -74,55 +67,7 @@ function resolveFirstRedirect(pathname: string): { destination: string; statusCo
     return null
 }
 
-describe('parseVersionedReferenceSlug', () => {
-    test('splits an SDK id from its version', () => {
-        assert.deepEqual(parseVersionedReferenceSlug('posthog-python-7.26.0'), {
-            sdk: 'posthog-python',
-            version: '7.26.0',
-        })
-    })
-
-    test('prefers the longest SDK id', () => {
-        assert.deepEqual(parseVersionedReferenceSlug('posthog-react-native-1.2.3'), {
-            sdk: 'posthog-react-native',
-            version: '1.2.3',
-        })
-    })
-
-    test('parses every migrated SDK including posthog-rust and resolves its library URL', () => {
-        for (const sdkId of LIBRARY_REFERENCE_SDK_IDS) {
-            const parsed = parseVersionedReferenceSlug(`${sdkId}-1.2.3`)
-            assert.deepEqual(parsed, { sdk: sdkId, version: '1.2.3' })
-            const slug = sdkId.replace(/^posthog-/, '')
-            const versionPage = VERSION_ONLY_REFERENCE_SDKS[sdkId]
-            const expected = versionPage ? `/docs/libraries/${slug}/${versionPage}` : `/docs/libraries/${slug}`
-            assert.equal(getSdkReferenceUrl(parsed!.sdk), expected)
-        }
-    })
-
-    test('ignores a .md suffix and a types subpath', () => {
-        assert.deepEqual(parseVersionedReferenceSlug('posthog-node-4.0.1.md'), {
-            sdk: 'posthog-node',
-            version: '4.0.1',
-        })
-        assert.deepEqual(parseVersionedReferenceSlug('posthog-js-1.0.0/types/Survey'), {
-            sdk: 'posthog-js',
-            version: '1.0.0',
-        })
-    })
-
-    test('returns null when no version was asked for', () => {
-        assert.equal(parseVersionedReferenceSlug('posthog-python'), null)
-        assert.equal(parseVersionedReferenceSlug('posthog-python.md'), null)
-        assert.equal(parseVersionedReferenceSlug('version-unavailable'), null)
-    })
-
-    test('returns null for an unknown SDK', () => {
-        assert.equal(parseVersionedReferenceSlug('posthog-jsx-1.0.0'), null)
-    })
-})
-
-describe('sdkReferenceSlug, getSdkReferenceUrl, and getLegacyHogRefSdkIds', () => {
+describe('sdkReferenceSlug and getSdkReferenceUrl', () => {
     test('LIBRARY_REFERENCE_SDK_IDS shares PUBLISHED_SDK_REFERENCES directly', () => {
         assert.equal(LIBRARY_REFERENCE_SDK_IDS, PUBLISHED_SDK_REFERENCES)
     })
@@ -153,18 +98,8 @@ describe('sdkReferenceSlug, getSdkReferenceUrl, and getLegacyHogRefSdkIds', () =
         assert.equal(getSdkReferenceUrl('posthog-react-native'), '/docs/libraries/react-native')
     })
 
-    test('routes remaining HogRef SDKs to /docs/references/<id>', () => {
-        assert.equal(getSdkReferenceUrl('posthog-php'), '/docs/references/posthog-php')
-    })
-
-    test('skips migrated SDKs when computing legacy HogRef SDK IDs', () => {
-        const legacyIds = getLegacyHogRefSdkIds(SUPPORTED_SDK_IDS)
-        for (const migratedId of PUBLISHED_SDK_REFERENCES) {
-            assert.equal(legacyIds.includes(migratedId), false, `${migratedId} must not be sourced from HogRef`)
-        }
-        assert.equal(legacyIds.includes('posthog-js'), false)
-        assert.equal(legacyIds.includes('posthog-react-native'), false)
-        assert.ok(legacyIds.includes('posthog-php'))
+    test('throws for an unpublished SDK ID', () => {
+        assert.throws(() => getSdkReferenceUrl('posthog-unknown'), /Unknown published SDK reference ID/)
     })
 
     test('PUBLISHED_SDK_METADATA matches PUBLISHED_SDK_REFERENCES and resolves known logos', () => {
@@ -194,7 +129,10 @@ describe('vercel.json SDK reference redirects', () => {
         assert.ok(totalRoutes <= 2048, `Route count ${totalRoutes} exceeds Vercel limit of 2,048`)
     })
 
-    test('redirects /reference, legacy HogRef, prerelease subpaths, bare majors, and /docs/integrate in one hop for every published SDK', () => {
+    // The /docs/references/<sdk> redirects stay on purpose. The HogRef pages that lived there are gone, but old
+    // links, bookmarks, search results, and agents still request those URLs, so vercel.json sends them to the
+    // Markdown reference in one hop.
+    test('redirects /reference, old /docs/references URLs, prerelease subpaths, bare majors, and /docs/integrate in one hop for every published SDK', () => {
         const integrateCatchAllIndex = vercelConfig.redirects.findIndex(
             (r) => r.source === '/docs/integrate/(client|server)/:path*'
         )

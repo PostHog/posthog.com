@@ -1,11 +1,11 @@
 // Strapi stores each SDK reference as Markdown, and gatsby/onPreBootstrap.ts writes it to
 // contents/docs/libraries/<sdk>/<page>.md. A row must never run code in the build, so these
 // pages are never MDX: gatsby-config.js blocks them from MDX, gatsby/onCreateNode.ts turns them
-// into SdkMarkdownReference nodes, and src/templates/sdk/SdkMarkdownReference.tsx renders them.
+// into SdkMarkdownReference nodes, and src/templates/SdkMarkdownReference.tsx renders them.
 
 /**
- * The SDKs whose rows become pages. Strapi also syncs the web and remaining mobile SDKs, but their pages aren't ready,
- * so the build skips them. Add an SDK here to publish it.
+ * The SDKs whose rows become pages. Strapi syncs every SDK in the sdkMarkdownReferences cron task in
+ * squeak-strapi's config/cron-tasks.ts, and the build skips any that aren't listed here. Add an SDK here to publish it.
  */
 const PUBLISHED_SDK_REFERENCES = [
     'posthog-js',
@@ -60,10 +60,6 @@ const sdkReferenceSlug = (relativePath) => {
     return base.replace(/\/reference$/, '')
 }
 
-/** HogRef SDK IDs that still need legacy sourcing (everything not migrated to Markdown references). */
-const getLegacyHogRefSdkIds = (supportedSdkIds) =>
-    supportedSdkIds.filter((id) => !PUBLISHED_SDK_REFERENCES.includes(id))
-
 module.exports = {
     PUBLISHED_SDK_REFERENCES,
     VERSION_ONLY_REFERENCE_SDKS,
@@ -72,5 +68,4 @@ module.exports = {
     isSdkReferenceFile,
     shouldBuildSdkReferenceNode,
     sdkReferenceSlug,
-    getLegacyHogRefSdkIds,
 }
