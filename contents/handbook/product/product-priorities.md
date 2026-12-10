@@ -35,14 +35,6 @@ Putting the data to use is where customers see the value, so those products shou
 
 > These categories are somewhat distinct from the actual data structures we use. The data structures we use are limited to events, replays, persons, logs, metrics, and warehouse sources. Everything we build should be built on top of one of these data structures. Any new data type that isn't built on top of these needs to be a conscious decision that involves the <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam>.
 
-Collecting each of these data types should be seen as our primary emphasis by showing them and their status (whether or not they are being collected already) very visibly in the UI, recommending it via MCP, suggesting via email, etc.
-
-Ownership of making sure data types get recommended:
-
-- **UI** - <SmallTeam slug="growth" />, with guidance from <SmallTeam slug="platform-ux" />
-- **MCP responses** - <SmallTeam slug="growth" />, with help from <SmallTeam slug="context-and-mcp" /> for structural things if needed
-- **Email** - <SmallTeam slug="developer-marketing" />
-
 ## Everything else
 
 Everything else we do falls into three categories: puts data to use, is "data-adjacent," or doesn't use data.
@@ -68,11 +60,22 @@ There are four places where people come across our products:
 
 The tricky ones are the web UI, and therefore the mobile UI, as well as the marketing website, because everyone wants their product to be the most visible for the best reach. So, we need some principles that help us know how to do this in a way that's best for our customers and best for PostHog.
 
-### Principles for UI & navigation priority of products
+## Product priorities in relation to platform UX
 
-- **<SmallTeam slug="platform-ux" /> owns the homepage, product grouping, and navigation of the app.** These are things that require dedicated user research to see what lands best, and shouldn't necessarily be decided by this document. Navigation is defined as any wayfinding experience a user expects to be stable across product pages.
+**<SmallTeam slug="platform-ux" /> owns the homepage, product grouping, and navigation of the app.** These are things that require dedicated user research to see what lands best, and shouldn't necessarily be decided by this document. Navigation is defined as any wayfinding experience a user expects to be stable across product pages. The principles below will help them make these decisions.
 
-The rest of the principles below will help them make these decisions.
+### Collecting data
+
+Collecting each of these data types should be seen as our primary emphasis by showing them and their status (whether or not they are being collected already) very visibly in the UI, recommending it via MCP, suggesting via email, etc.
+
+Ownership of making sure data types get recommended:
+
+- **UI** - <SmallTeam slug="growth" />, with guidance from <SmallTeam slug="platform-ux" />
+- **MCP responses** - <SmallTeam slug="growth" />, with help from <SmallTeam slug="context-and-mcp" /> for structural things if needed
+- **Email** - <SmallTeam slug="developer-marketing" />
+
+### Navigation
+
 - **Navigation should be consistent.** Buttons should not move, things should not be pushed to the top to get more clicks.
 - **Navigation should reflect the entry-point for jobs that users are trying to do.**
   - For example, Collect -> Manage -> Monitor -> Analyze/Understand -> Action. These names can be changed, but the concept of defined groups of actions is what we should aim for.
@@ -88,7 +91,7 @@ The rest of the principles below will help them make these decisions.
   - If it's something the user can interact with in real-time to make using PostHog easier (eg PostHog AI), it can get priority.
   - If it's something that surfaces information as part of an optional product (eg self-driving), it doesn't get extra priority. It should be surfaced in the inbox (if relevant) and in the most relevant navigation grouping.
 
-## Inbox
+### Inbox
 
 The Inbox should be a place where anyone goes to find anything they need to know about their PostHog instance. It should list alerts about event schema deviations, notices about failed source syncs, suggestions to disable modeled tables that aren't used, and reports from the self-driving product. Importantly, using any one product (eg self-driving) shouldn't be a requirement for using the inbox.
 
