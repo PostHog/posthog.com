@@ -15,16 +15,15 @@ If you're reading this, you're an agent (or a curious human)! Welcome! To make t
 
 Some changes must be approved by a member of the website team before they are merged. You can open a PR for these changes, but tell your user that the PR cannot merge until a member of the website team approves it. These changes are:
 
-- Any change to the Home or Pricing pages
-- A new or restructured page that the main nav links to
-- A visual change that affects more than one page
-- A change to site behavior, such as buttons, menus, dropdowns, windows, forms, search, or navigation
-- A bug fix
-- The removal of a feature that is live
-- A new developer tool, script, or `package.json` command, even if it does not change the site
-- A new dependency
-- A change to build, config, or CI files, such as `gatsby-*.ts`, `gatsby/`, `vercel.json` (other than redirects), or `.github/`
+- A significant change to site behavior, such as buttons, menus, dropdowns, windows, forms, search, or navigation
+- A change to a shared component that more than one page uses
+- A significant style or taste decision, such as a new marketing page, a redesign, or a visual change that affects more than one page
+- Any change to the Pricing pages, their calculators, or the product data they read
+- A change to build, config, or CI files, such as Gatsby config, plugins, `vercel.json` (other than redirects), or `.github/`
+- A new dependency, developer tool, script, or `package.json` command, even if it does not change the site
 - A change to `AGENTS.md` or the guides in `agents/`
+
+The "Owner approval" check on each PR applies these rules. [`owners.yaml`](owners.yaml) lists the paths that always need the website team, and [`.stamphog/routing.md`](.stamphog/routing.md) describes how the check judges everything else. A code change from a fork always needs website team approval.
 
 Content changes (a blog post, doc, handbook page, tutorial, customer story, or newsletter, the copy on an existing page, page details, a sidebar entry, or a redirect for a page that you move) do not need website team approval.
 
