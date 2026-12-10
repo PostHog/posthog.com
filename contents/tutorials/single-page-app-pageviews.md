@@ -21,6 +21,7 @@ PostHog's JavaScript Web SDK automatically captures pageview events on page load
 
 Luckily, you can opt in to tracking this behavior by setting the `defaults` config option when initializing PostHog. Any `defaults` date from `2025-05-24` onward sets `capture_pageview: 'history_change'`, which captures SPA navigation using the browser [history API](https://developer.mozilla.org/en-US/docs/Web/API/History_API).
 
+> **Note:** `history_change` captures a pageview when the URL path changes. It doesn't capture a pageview when only the query string or hash changes, such as `/products?page=2` or `/docs#install`. If your router navigates like this, set `capture_pageview: { path: true, search: true, hash: true }` instead.
 
 This tutorial shows you how to automatically capture pageviews following the recommended approach with the updated defaults for the most popular SPA frameworks like [Next.js](#tracking-pageviews-in-nextjs-app-router), [React Router](#tracking-pageviews-in-react-router-v7-and-later), [Vue](#tracking-pageviews-in-vue), [Svelte](#tracking-pageviews-in-svelte), and [Angular](#tracking-pageviews-in-angular). 
 
@@ -184,6 +185,8 @@ bootstrapApplication(App, appConfig)
 ```
 
 If your app is on Angular 19 or earlier, the root component is `AppComponent` in `./app/app.component` instead.
+
+> **Note:** If you already set up PostHog with the `PosthogService` from the [Angular docs](/docs/libraries/angular), don't add this code to `main.ts` too. PostHog ignores a second `posthog.init()` call. Instead, set `defaults` in the `posthog.init()` call in your service.
 
 ## Further reading
 
