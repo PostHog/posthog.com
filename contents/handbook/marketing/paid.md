@@ -10,7 +10,7 @@ We're putting more weight behind awareness: getting useful and interesting conte
 
 Ads are expensive, so we typically only advertise individual tools once they are generally available, have pricing, and have a feature set broadly on par with the main competitors.
 
-> We don't optimize for demo bookings. Someone should be able to understand PostHog, sign up, and start using it without talking to sales, and our ads should help them do that. We may also run account-based ads to support outbound sales in the future.
+> We don't optimize for demo bookings, as our PLG approach means someone should be able to understand PostHog, sign up, and start using it without talking to sales. We may run account-based ads to support outbound sales in the future though.
 
 ## How we run paid campaigns
 
