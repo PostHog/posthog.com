@@ -1,3 +1,4 @@
+import { Video } from 'components/UI/Video'
 import React, { useEffect, useState } from 'react'
 import { IconCalendar, IconCoffee, IconMicrophone, IconRocket } from '@posthog/icons'
 import { Logo } from '@posthog/brand/logo'
@@ -273,17 +274,16 @@ function ServerCard({ online, members }: { online?: number | null; members?: num
         <div className="flex flex-col overflow-hidden rounded-md border border-primary bg-primary">
             {/* The clip grows to fill any extra height, so the card never has empty space under the button. */}
             <div className="relative min-h-64 flex-1 overflow-hidden bg-dark">
-                <video
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    aria-label="Messages scrolling by in the PostHog Builders Discord"
-                    className="absolute inset-0 size-full object-cover object-left-top"
-                >
-                    <source src={`${ACTIVITY_VIDEO}.mp4`} type="video/mp4" />
-                    <source src={`${ACTIVITY_VIDEO}.webm`} type="video/webm" />
-                </video>
+                <Video
+                    src={`${ACTIVITY_VIDEO}.mp4`}
+                    poster={`${ACTIVITY_VIDEO}.jpg`}
+                    label="Messages scrolling by in the PostHog Builders Discord"
+                    frame={false}
+                    loading="eager"
+                    preload="auto"
+                    wrapperClassName="absolute inset-0 [&>div]:size-full [&>div]:rounded-none"
+                    className="aspect-auto size-full object-cover object-left-top"
+                />
             </div>
             <div className="-mt-7 flex flex-col gap-1.5 px-4 pb-4">
                 <div className="relative z-10 flex aspect-square size-14 shrink-0 items-center justify-center self-start rounded-full border-4 border-white bg-white shadow-lg dark:border-dark">

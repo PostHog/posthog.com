@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import dayjs from 'dayjs'
 import removeMarkdown from 'remove-markdown'
-import { IconPlus } from '@posthog/icons'
+import { IconArrowRight, IconPlus } from '@posthog/icons'
 import { AI_PROFILE_ID, feedFields, feedPopulate } from 'components/Forum/hooks'
 import { ProfileAvatar } from 'components/Forum/PostRow'
 import { hasQuestionsTag, questionsTagPopulate } from 'components/Forum/questionTags'
@@ -40,11 +40,11 @@ const HOT_THREAD_HOURS = 24
 const HOT_REPLY_LIMIT = 3
 const TICKER_REPLY_LIMIT = 12
 const FACE_LIMIT = 8
+const NAMED_BUILDER_LIMIT = 3
 const QUOTE_LENGTH = 220
 const QUOTE_SOURCE_LENGTH = 2000
 const TRENDING_LIMIT = 4
-const WEIGHED_IN_LIMIT = 6
-const DEBATE_SIDE_COLORS = ['bg-brand-coral-lighter', 'bg-brand-teal-lighter']
+const DEBATE_SIDE_TAPES = ['bg-brand-coral -rotate-2', 'bg-brand-teal rotate-1']
 const PICK_PERMALINKS = [forumPicks.debate.permalink, forumPicks.answer.permalink]
 const TRENDING_GUIDE_DAYS = 14
 const TRENDING_VOICE_LIMIT = 3
@@ -202,34 +202,26 @@ function FaceStack({ builders }: { builders: Replier[] }): JSX.Element {
 }
 
 function WeekStrip({ weekReplies, isLoaded }: { weekReplies: ReplyOnThread[]; isLoaded: boolean }): JSX.Element {
-    const threadCount = new Set(weekReplies.map(({ post }) => post.id)).size
     const builders = uniqueRepliers(weekReplies.filter(isCommunityReply))
+    const namedBuilders = builders.slice(0, NAMED_BUILDER_LIMIT).map(firstName)
+    const otherBuilderCount = builders.length - namedBuilders.length
     return (
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-primary px-6 py-3 text-sm">
+        <div className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-2 border-b border-primary px-6 py-3 text-sm">
             <span className="text-xs font-bold uppercase tracking-widest text-secondary">This week</span>
-            {!isLoaded && <span className="h-[1lh] w-48 rounded-sm bg-accent @2xl:h-6 @2xl:w-80" aria-hidden />}
-            {isLoaded && (
-                <>
-                    <span>
-                        <strong className="tabular-nums">{weekReplies.length}</strong>{' '}
-                        {weekReplies.length === 1 ? 'reply' : 'replies'}
+            {!isLoaded && <span className="h-6 w-64 rounded-sm bg-accent" aria-hidden />}
+            {isLoaded && builders.length === 0 && (
+                <span className="text-secondary">No member replies yet. Be the first.</span>
+            )}
+            {isLoaded && builders.length > 0 && (
+                <span className="flex min-w-0 items-center gap-2">
+                    <span className="hidden h-6 items-center @2xl:flex">
+                        <FaceStack builders={builders} />
                     </span>
                     <span>
-                        <strong className="tabular-nums">{threadCount}</strong>{' '}
-                        {threadCount === 1 ? 'thread' : 'threads'}
+                        <strong>{listOfNames(namedBuilders)}</strong>
+                        {otherBuilderCount > 0 && ` and ${otherBuilderCount} more`} helped other builders
                     </span>
-                    {builders.length > 0 && (
-                        <span className="flex items-center gap-2">
-                            <span className="hidden h-6 items-center @2xl:flex">
-                                <FaceStack builders={builders} />
-                            </span>
-                            <span>
-                                <strong className="tabular-nums">{builders.length}</strong>{' '}
-                                {builders.length === 1 ? 'builder' : 'builders'}
-                            </span>
-                        </span>
-                    )}
-                </>
+                </span>
             )}
         </div>
     )
@@ -237,10 +229,10 @@ function WeekStrip({ weekReplies, isLoaded }: { weekReplies: ReplyOnThread[]; is
 
 function ReplyCard({ reply }: { reply: ReplyOnThread }): JSX.Element {
     return (
-        <li className="flex">
+        <li className="grid">
             <Link
                 to={threadUrl(reply.post)}
-                className="flex w-full flex-col gap-3 rounded-md border border-transparent bg-accent p-4 !text-primary !no-underline hover:border-primary"
+                className="flex h-full flex-col gap-3 rounded-md border border-transparent bg-accent p-4 !text-primary !no-underline hover:border-primary"
             >
                 <span className="line-clamp-3 min-h-[3lh] text-[15px] leading-snug">
                     &ldquo;{quoteOf(reply.body)}&rdquo;
@@ -259,14 +251,14 @@ function HotThreadBlock({ hotThread, windowLabel }: { hotThread: HotThread; wind
     return (
         <div className="px-6 py-8 text-center">
             <p className="m-0 text-xs font-bold uppercase tracking-widest text-secondary">
-                Busiest thread · {hotThread.replyCount} {hotThread.replyCount === 1 ? 'reply' : 'replies'} {windowLabel}
+                Busiest thread {windowLabel}
             </p>
             <h3 className="m-0 mt-1 truncate text-2xl font-bold @3xl:text-4xl">
                 <Link to={threadUrl(hotThread.post)} className="!text-primary hover:underline">
                     {hotThread.post.attributes.subject}
                 </Link>
             </h3>
-            <ul className="m-0 mt-6 grid list-none gap-3 p-0 text-left @3xl:grid-cols-3">
+            <ul className="m-0 mt-6 grid list-none gap-3 p-0 text-left @3xl:auto-cols-fr @3xl:grid-flow-col">
                 {hotThread.latestReplies.map((reply) => (
                     <ReplyCard key={reply.replyId} reply={reply} />
                 ))}
@@ -280,7 +272,7 @@ function HotThreadPlaceholder(): JSX.Element {
         <div className="px-6 py-8" aria-hidden>
             <div className="mx-auto h-4 w-56 rounded-sm bg-accent" />
             <div className="mx-auto mt-1 h-8 w-2/3 rounded-sm bg-accent @3xl:h-10" />
-            <div className="mt-6 grid gap-3 @3xl:grid-cols-3">
+            <div className="mt-6 grid gap-3 @3xl:auto-cols-fr @3xl:grid-flow-col">
                 {Array.from({ length: HOT_REPLY_LIMIT }, (_, position) => (
                     <div
                         key={position}
@@ -335,6 +327,7 @@ function Ticker({ replies }: { replies: ReplyOnThread[] }): JSX.Element {
 
 function TrendingCard({ thread, tape }: { thread: TrendingThread; tape: string }): JSX.Element {
     const voices = uniqueRepliers(thread.replies).slice(0, TRENDING_VOICE_LIMIT)
+    const [latestReply] = thread.replies
     return (
         <li className="grid">
             <Link
@@ -349,15 +342,21 @@ function TrendingCard({ thread, tape }: { thread: TrendingThread; tape: string }
                 <span className="line-clamp-2 min-h-[2lh] text-[15px] font-bold leading-snug">
                     {thread.post.attributes.subject}
                 </span>
-                <span className="mt-auto flex h-10 items-end justify-between gap-2">
-                    <span className="flex -space-x-1.5">
+                <span className="mt-1 line-clamp-2 min-h-[2lh] text-sm leading-snug text-secondary">
+                    {quoteOf(thread.post.attributes.body ?? '')}
+                </span>
+                <span className="mt-auto flex h-10 items-end gap-2 text-xs">
+                    <span className="flex shrink-0 -space-x-1.5">
                         {voices.map((voice) => (
                             <Avatar key={voice.id} replier={voice} />
                         ))}
                     </span>
-                    <span className="text-xs tabular-nums text-secondary">
-                        {thread.replies.length} {thread.replies.length === 1 ? 'reply' : 'replies'}
-                    </span>
+                    {latestReply && (
+                        <span className="min-w-0 truncate pb-0.5 text-secondary">
+                            <strong className="text-primary">{firstName(latestReply.replier)}</strong> replied{' '}
+                            {timeAgo(latestReply.createdAt)}
+                        </span>
+                    )}
                 </span>
             </Link>
         </li>
@@ -390,6 +389,7 @@ function TrendingForYou({
                     TAPES.map((tape) => (
                         <li key={tape} aria-hidden className="flex flex-col rounded-md border border-primary p-4 pt-5">
                             <span className="block min-h-[2lh] text-[15px] leading-snug" />
+                            <span className="mt-1 block min-h-[2lh] text-sm leading-snug" />
                             <span className="block h-10" />
                         </li>
                     ))}
@@ -430,51 +430,37 @@ function Byline({ replier, size = 'size-6' }: { replier?: Replier; size?: string
 function DebateOfTheMonth({ post }: { post?: ForumPost }): JSX.Element {
     const { debate } = forumPicks
     const sides = debate.sides.map((side) => ({ ...side, ...pickedReply(post, side.replyId, side.quote) }))
-    const threadReplies = post ? humanReplies([post]) : []
-    const sideReplierIds = new Set(sides.map(({ replier }) => replier?.id))
-    const otherNames = uniqueRepliers(threadReplies)
-        .filter(({ id }) => !sideReplierIds.has(id))
-        .map(firstName)
-        .slice(0, WEIGHED_IN_LIMIT)
-    const voiceCount = uniqueRepliers(threadReplies).length
     const threadPath = `/forum/p/${debate.permalink}`
     return (
         <section className="mt-12">
-            <div className="flex items-baseline justify-between gap-3">
-                <h2 className="m-0 text-xl font-bold">Debate of the month</h2>
-                <span className="text-sm tabular-nums text-secondary">
-                    {post && `${voiceCount} voices · ${threadReplies.length} replies`}
-                </span>
-            </div>
-            <div className="mt-4 overflow-hidden rounded-md border-2 border-primary">
-                <p className="m-0 bg-dark py-3 text-center text-2xl font-bold uppercase tracking-wide text-white">
-                    {debate.title}
-                </p>
-                <div className="relative grid @2xl:grid-cols-2">
+            <h2 className="m-0 text-xl font-bold">Debate of the month</h2>
+            <div className="mt-4 overflow-hidden rounded-md border border-primary bg-primary">
+                <p className="m-0 border-b border-primary px-5 py-3 text-center text-xl font-bold">{debate.title}</p>
+                <div className="group/debate relative grid divide-y divide-primary @2xl:grid-cols-2 @2xl:divide-x @2xl:divide-y-0">
                     {sides.map(({ label, quote, replier }, position) => (
                         <Link
                             key={label}
                             to={threadPath}
-                            className={`flex h-full flex-col gap-3 p-5 !text-black !no-underline @2xl:px-10 ${DEBATE_SIDE_COLORS[position]}`}
+                            className="group/side flex h-full flex-col gap-4 p-5 !text-primary !no-underline transition-opacity duration-200 ease-out group-hover/debate:opacity-60 hover:!opacity-100 motion-reduce:transition-none @2xl:px-10 @2xl:py-6"
                         >
-                            <span className="text-xs font-bold uppercase tracking-widest">{label}</span>
+                            <span
+                                className={`self-start px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-black shadow-sm ${DEBATE_SIDE_TAPES[position]}`}
+                            >
+                                {label}
+                            </span>
                             <span className="text-lg font-bold leading-snug">&ldquo;{quote}&rdquo;</span>
-                            <span className="mt-auto">
+                            <span className="mt-auto flex items-center justify-between gap-3">
                                 <Byline replier={replier} />
+                                <IconArrowRight
+                                    className="size-5 shrink-0 -translate-x-2 text-secondary opacity-0 transition duration-200 ease-out group-hover/side:translate-x-0 group-hover/side:opacity-100 group-focus-visible/side:translate-x-0 group-focus-visible/side:opacity-100 motion-reduce:transition-none"
+                                    aria-hidden
+                                />
                             </span>
                         </Link>
                     ))}
-                    <span className="absolute left-1/2 top-1/2 hidden size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-white bg-dark text-sm font-bold text-white @2xl:flex">
-                        VS
+                    <span className="absolute left-1/2 top-1/2 hidden size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-primary bg-primary text-sm font-semibold text-secondary @2xl:flex">
+                        or
                     </span>
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-primary bg-primary px-5 py-3">
-                    <span className="min-h-[1lh] text-sm text-secondary">
-                        {otherNames.length > 0 && `${listOfNames(otherNames)} weighed in`}
-                    </span>
-                    <OSButton variant="secondary" size="sm" to={threadPath}>
-                        Pick a side
-                    </OSButton>
                 </div>
             </div>
         </section>
@@ -486,11 +472,11 @@ function AnswerOfTheMonth({ post }: { post?: ForumPost }): JSX.Element {
     const { replier, quote } = pickedReply(post, answer.replyId, answer.quote)
     const askerName = post?.attributes.profile?.data?.attributes?.firstName
     return (
-        <section className="flex flex-col">
+        <section className="grid grid-rows-[auto_1fr]">
             <h2 className="m-0 text-xl font-bold">Answer of the month</h2>
             <Link
                 to={`/forum/p/${answer.permalink}`}
-                className="relative mt-4 flex flex-1 flex-col rounded-md border border-primary bg-primary p-5 !text-primary !no-underline hover:border-secondary"
+                className="relative mt-4 flex h-[calc(100%-1rem)] flex-col rounded-md border border-primary bg-primary p-5 !text-primary !no-underline hover:border-secondary"
             >
                 {post?.attributes.resolved && (
                     <span className="absolute right-4 top-4 rotate-[8deg] rounded-sm border-[3px] border-green px-2 py-0.5 text-sm font-bold uppercase tracking-widest text-green">
@@ -672,7 +658,7 @@ export default function LearnForum(): JSX.Element {
                     <Link to="/forum" className="text-sm font-semibold text-primary hover:underline">
                         Open the forum &rarr;
                     </Link>
-                    <OSButton variant="primary" size="md" icon={<IconPlus />} to="/forum/new">
+                    <OSButton variant="primary" size="md" icon={<IconPlus />} asLink to="/forum/new">
                         Start a thread
                     </OSButton>
                 </div>
@@ -685,6 +671,11 @@ export default function LearnForum(): JSX.Element {
                     isLoaded={hasSettled}
                     hasFailed={hasLoadFailed}
                 />
+            </div>
+            <DebateOfTheMonth post={pickedThreadOf(forumPicks.debate.permalink)} />
+            <div className="mt-12 grid gap-x-4 gap-y-12 @3xl:grid-cols-[3fr_2fr]">
+                <AnswerOfTheMonth post={pickedThreadOf(forumPicks.answer.permalink)} />
+                {!hasLoadFailed && <TopRepliers replies={repliesSince(replies, activeSince)} isLoaded={hasSettled} />}
             </div>
             {isHydrated && !hasLoadFailed && (
                 <WithGuideProgress volumes={PUBLISHED_POCKET_GUIDE_VOLUMES}>
@@ -699,11 +690,6 @@ export default function LearnForum(): JSX.Element {
                     )}
                 </WithGuideProgress>
             )}
-            <DebateOfTheMonth post={pickedThreadOf(forumPicks.debate.permalink)} />
-            <div className="mt-12 grid gap-x-4 gap-y-12 @3xl:grid-cols-[3fr_2fr]">
-                <AnswerOfTheMonth post={pickedThreadOf(forumPicks.answer.permalink)} />
-                {!hasLoadFailed && <TopRepliers replies={repliesSince(replies, activeSince)} isLoaded={hasSettled} />}
-            </div>
         </section>
     )
 }

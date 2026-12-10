@@ -1,13 +1,10 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import dayjs from 'dayjs'
 import { feedFields, feedPopulate } from 'components/Forum/hooks'
-import Link from 'components/Link'
 import { useQuestions } from 'hooks/useQuestions'
 import { QuestionData, StrapiRecord } from 'lib/strapi'
 import { notArchivedOrResolved } from './YourLearning'
-import { WaitingCard, WaitingCardPlaceholder, waitingGridClassName } from './WaitingThreads'
 
-const SHOWN_CONVERSATION_LIMIT = 4
 // Fewest replies sort first, so the threads the community reply check keeps come early. 15 matched on 2026-12-03.
 const CANDIDATE_LIMIT = 20
 const MAX_AGE_DAYS = 30
@@ -32,7 +29,8 @@ function hasCommunityReply(post: StrapiRecord<QuestionData>): boolean {
     })
 }
 
-export default function OpenConversations(): JSX.Element {
+/** Recent community threads that still have no community reply, for the Forum card on the Community page. */
+export function useWaitingConversations(): { conversations: StrapiRecord<QuestionData>[]; hasSettled: boolean } {
     const createdSince = dayjs().subtract(MAX_AGE_DAYS, 'day').startOf('day').toISOString()
     const { questions, isFirstLoad } = useQuestions({
         limit: CANDIDATE_LIMIT,
@@ -53,41 +51,5 @@ export default function OpenConversations(): JSX.Element {
     // SWR retries a failed request with isLoading true again, so the first settle decides the state.
     const [hasSettled, setHasSettled] = useState(false)
     if (!isFirstLoad && !hasSettled) setHasSettled(true)
-    const conversations = questions.data.filter((post) => !hasCommunityReply(post)).slice(0, SHOWN_CONVERSATION_LIMIT)
-    const hasNoConversations = conversations.length === 0
-    const isUnavailable = hasSettled && hasNoConversations
-
-    return (
-        <section className="mt-12">
-            <div className="flex items-baseline justify-between gap-4">
-                <h2 className="m-0 text-xl font-bold">Waiting for a community reply</h2>
-                <Link
-                    to="/learn/forum"
-                    className="shrink-0 whitespace-nowrap text-sm font-semibold text-primary hover:underline"
-                >
-                    Forum &rarr;
-                </Link>
-            </div>
-            <div className="relative mt-4">
-                <ul
-                    className={`${waitingGridClassName} !mt-0 leading-normal ${
-                        isUnavailable ? '[&>li]:invisible' : ''
-                    }`}
-                >
-                    {hasNoConversations &&
-                        Array.from({ length: SHOWN_CONVERSATION_LIMIT }, (_, position) => (
-                            <WaitingCardPlaceholder key={position} />
-                        ))}
-                    {conversations.map((post) => (
-                        <WaitingCard key={post.id} post={post} nowMs={Date.now()} />
-                    ))}
-                </ul>
-                {isUnavailable && (
-                    <p className="absolute inset-0 m-0 flex items-center justify-center p-6 text-center text-secondary">
-                        No open conversations to show right now.
-                    </p>
-                )}
-            </div>
-        </section>
-    )
+    return { conversations: questions.data.filter((post) => !hasCommunityReply(post)), hasSettled }
 }
