@@ -97,7 +97,7 @@ requires SDK version 4.35.0 or higher.
 
 You can autocapture exceptions by configuring the `errorTracking` when setting up PostHog:
 
-```jsx file=React Native
+```jsx file=React Native
 export const posthog = new PostHog('<ph_project_token>', {
   errorTracking: {
     autocapture: {
@@ -135,7 +135,7 @@ export const posthog = new PostHog('<ph_project_token>', {
 
 You can use the `PostHogErrorBoundary` component to capture rendering errors thrown by components:
 
-```jsx file=React Native
+```jsx file=React Native
 import { PostHogProvider, PostHogErrorBoundary } from 'posthog-react-native'
 import { View, Text } from 'react-native'
 
@@ -180,7 +180,7 @@ In development mode, React propagates all errors to the global error handler eve
 
 You can manually capture exceptions using the `captureException` method:
 
-```jsx file=React Native
+```jsx file=React Native
 try {
   // Your awesome code that may throw
   someRiskyOperation();
