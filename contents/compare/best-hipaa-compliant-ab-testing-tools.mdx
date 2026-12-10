@@ -73,7 +73,7 @@ These are the broad principles, but **please consult an expert** before making a
 
 [PostHog](/) is an all-in-one developer platform that combines [experiments](/experiments) with [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [error tracking](/error-tracking), [user surveys](/surveys), and a lot more – everything you need to understand user behavior.
 
-All these tools are seamlessly integrated and, because you get everything in one, you only need to sign one BAA for all your analytics needs.
+All these tools are seamlessly integrated and, because you get everything in one, you only need to sign one BAA to cover them. [PostHog AI and other AI features](/docs/privacy/hipaa-compliance) that send data to third-party LLM providers, and the [managed reverse proxy](/docs/advanced/proxy), are not covered by the BAA, so keep AI data analysis disabled in organizations that process PHI.
 
 PostHog offers a BAA on its [platform packages](/platform-packages), which start at $250 and include [generous monthly free allowances](/pricing), such as 1 million feature flag requests (bundled with experiments) and analytics events every month. You can also self-host the open-source edition for free, though this isn't recommended as it's provided without support or guarantee.
 
@@ -109,7 +109,7 @@ As a tool designed for engineers, [LaunchDarkly](/compare/best-launchdarkly-alte
 
 ## Which HIPAA-compliant A/B testing tool should you choose?
 
-- Need an all-in-one platform covering A/B testing, feature flags, analytics, session replay, error tracking, surveys, and more – with a single BAA covering everything? **PostHog** is the most complete option.
+- Need an all-in-one platform covering A/B testing, feature flags, analytics, session replay, error tracking, surveys, and more – with a single BAA covering all of them? **PostHog** is the most complete option.
 - Running an enterprise ecommerce or marketing program and need A/B testing with personalization and HIPAA compliance without needing deeper analytics? **Kameleoon** is built for that, though it's expensive.
 - Want behavioral analytics (heatmaps, session replay, surveys) alongside A/B testing under one BAA? **VWO** covers that, though pricing is opaque and it requires a sales conversation.
 - Engineering team that needs enterprise-grade feature flag governance and experimentation with HIPAA support? **LaunchDarkly** is the strongest option.
@@ -120,7 +120,7 @@ Here's the (short) sales pitch.
 
 We're biased, obviously, but we think PostHog is the perfect HIPAA-compliant A/B testing tool if:
 
-- You want one BAA to cover everything – feature flags, experiments, analytics, session replay, error tracking, surveys, and more – instead of signing multiple agreements with multiple vendors.
+- You want one BAA to cover feature flags, experiments, analytics, session replay, error tracking, surveys, and more – instead of signing multiple agreements with multiple vendors. (PostHog AI and the managed reverse proxy are [excluded](/docs/privacy/hipaa-compliance).)
 - You want transparent, usage-based pricing with a generous free tier and no surprise bills.
 - You value open source.
 
@@ -138,6 +138,8 @@ It starts with context. A full suite of developer tools – [AI observability](/
 From there, [Scouts](/blog/what-is-a-scout) read across all of it and sort what's worth knowing from what's just noise. What clears the bar becomes a report in your inbox: an agent picks it up, roots out the cause, and opens a PR. You review and merge.
 
 You can steer it from [Slack](/slack), the [web app](/ai), or your own editor via [the MCP](/mcp) or [CLI](/docs/cli).
+
+Note that PostHog AI and other AI features that send data to third-party LLM providers are [not covered by our BAA](/docs/privacy/hipaa-compliance). Keep them disabled in organizations that process PHI.
 
 </details>
 

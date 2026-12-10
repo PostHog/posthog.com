@@ -261,7 +261,7 @@ export const TAXONOMY: InstallCategory[] = [
             {
                 slug: 'laravel',
                 name: 'Laravel',
-                librarySlug: 'laravel',
+                librarySlug: 'laravel-php',
                 wizard: true,
                 wizardOrder: 7,
             },

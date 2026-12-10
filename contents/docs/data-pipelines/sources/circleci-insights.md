@@ -36,7 +36,14 @@ You'll be asked for:
 
 <SyncModes />
 
-All CircleCI Insights tables are full refresh. Each sync replaces the contents of the table.
+Two CircleCI Insights tables support incremental and append-only sync. PostHog sends the last synced value as the `start-date` filter of the CircleCI API, so each sync fetches only new rows:
+
+| Table            | Incremental field |
+| ---------------- | ----------------- |
+| `workflow_runs`  | `created_at`      |
+| `job_timeseries` | `timestamp`       |
+
+The other tables (`workflow_metrics`, `workflow_summary`, `job_metrics`, `flaky_tests`, `workflow_test_metrics`, `branches`, `project_summary`, and `org_summary_metrics`) use full refresh, because they are summaries for a time window and do not have a timestamp for each row. Each sync replaces the contents of these tables.
 
 ## Configuration
 

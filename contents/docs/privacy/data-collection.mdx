@@ -60,7 +60,7 @@ Opting out status is persisted automatically using:
 - **local storage** or **cookies** for browsers
 - **shared preferences** for Android 
 - **`posthog.optOut`** file in your app's support directory for iOS
-- **`.posthog-rn.json`** for React Native
+- **`.posthog-rn-<token>.json`** for React Native, one per project token (`.posthog-rn.json` before 5.0)
 
 Set `opt_out_capturing_persistence_type` to `localStorage` or `cookie` to choose where the browser stores the opt out state.
 
