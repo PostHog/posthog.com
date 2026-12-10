@@ -16,11 +16,7 @@ import StepVerifySymbolSetsUpload from '../_snippets/StepVerifySymbolSetsUpload'
 
 <HogInstall />
 
-<CalloutBox icon="IconInfo" title="Builds without hog" type="fyi">
-
-When hog isn't installed, the Gradle plugin uploads with posthog-cli and warns that posthog-cli is deprecated. Earlier plugin versions only run posthog-cli, version 0.7.4 or later. To keep posthog-cli while hog is installed, set `postHogExecutable = "posthog-cli"`. See [Migrate from posthog-cli to hog](/docs/cli/migrating).
-
-</CalloutBox>
+If your builds upload with PostHog's previous CLI (`posthog-cli`), follow the [migration guide](/docs/cli/migrating).
 
 </Step>
 
@@ -47,7 +43,7 @@ plugins {
 }
 ```
 
-If you are running this in CI/CD, you can configure hog directly on the Gradle task instead of relying on the `HOG_HOST`, `HOG_PROJECT_ID`, and `HOG_PERSONAL_API_KEY` environment variables:
+The upload tasks use hog's login from the **Authenticate** step: `hog auth login` on your machine, or the job's OIDC token after `hog ci setup` in CI. To set the host and project on the Gradle task instead of with the `HOG_HOST` and `HOG_PROJECT_ID` environment variables:
 
 ```kotlin
 import com.posthog.android.PostHogCliExecTask
@@ -55,19 +51,18 @@ import com.posthog.android.PostHogCliExecTask
 tasks.withType<PostHogCliExecTask> {
     postHogHost = "https://eu.posthog.com"
     postHogProjectId = "my-project-id"
-    postHogApiKey = "my-personal-api-key"
 }
 ```
 
-`postHogApiKey` is optional. Without it, hog uses the job's OIDC login from `hog ci setup`, or the machine's `hog auth login`.
+In a CI provider that `hog ci setup` doesn't support, set `postHogApiKey` on the task to a personal API key with the `error_tracking:write` scope, or set `HOG_PERSONAL_API_KEY` in the job.
 
-You can also set `postHogExecutable` to a custom CLI path. The plugin runs it as hog when the file is named `hog`, and as posthog-cli otherwise.
+To run a hog that isn't on your `PATH`, set `postHogExecutable` to its path. The file must be named `hog`.
 
 </Step>
 
 <Step title="Upload native debug symbols (NDK)" badge="optional">
 
-> Requires [PostHog Android SDK 3.60.0](https://github.com/PostHog/posthog-android/releases/tag/android-v3.60.0) or later with `errorTrackingConfig.captureNativeCrashes` enabled, [Gradle plugin 1.5.0](https://github.com/PostHog/posthog-android/releases/tag/androidPlugin-v1.5.0) or later. Uploads with posthog-cli need [CLI 0.7.32](https://github.com/PostHog/posthog/releases/tag/posthog-cli%2Fv0.7.32) or later.
+> Requires [PostHog Android SDK 3.60.0](https://github.com/PostHog/posthog-android/releases/tag/android-v3.60.0) or later with `errorTrackingConfig.captureNativeCrashes` enabled, and [Gradle plugin 1.9.0](https://github.com/PostHog/posthog-android/releases/tag/androidPlugin-v1.9.0) or later.
 
 If your app includes native C or C++ code built with the NDK, upload the `.so` debug symbols so native crash stack traces resolve to function names, files, and line numbers.
 

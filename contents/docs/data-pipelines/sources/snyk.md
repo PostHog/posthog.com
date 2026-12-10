@@ -13,7 +13,7 @@ import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import SyncModes from "../\_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The Snyk connector pulls your organizations, projects, targets, vulnerability issues, memberships, collections, container images, and audit logs into the PostHog Data warehouse, so you can track your security backlog, severity mix, and remediation trends alongside your product data.
+The Snyk connector pulls your organizations, projects, targets, vulnerability issues, memberships, collections, container images, policies, and audit logs into the PostHog Data warehouse, so you can track your security backlog, severity mix, and remediation trends alongside your product data.
 
 ## Prerequisites
 
@@ -23,6 +23,7 @@ Some tables need more access:
 
 - **Group memberships and group organizations:** The token must be able to view the Snyk group.
 - **Organization and group audit logs:** Your Snyk account must be on an Enterprise plan, and the token must be able to view audit logs.
+- **Policies:** The organization must have Snyk Code Consistent Ignores turned on. The `policies` table skips an organization that returns a 403 or 404 error for its policies, so these organizations have no rows in the table.
 
 ## Adding a data source
 
@@ -50,7 +51,7 @@ Snyk keeps audit logs for 90 days, so the audit log tables sync at most the last
 
 <SourceTables />
 
-Tables scoped to an organization (such as projects, targets, issues, container images, and organization audit logs) include an `organization_id` column, so you can join them back to the organizations table. Tables scoped to a group (group memberships, group organizations, and group audit logs) include a `group_id` column.
+Tables scoped to an organization (such as projects, targets, issues, container images, policies, and organization audit logs) include an `organization_id` column, so you can join them back to the organizations table. Tables scoped to a group (group memberships, group organizations, and group audit logs) include a `group_id` column.
 
 ## Troubleshooting
 

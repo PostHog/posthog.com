@@ -2,7 +2,7 @@
 title: Clusters
 ---
 
-Clusters group similar [traces](/docs/ai-observability/traces), [generations](/docs/ai-observability/generations), or [evaluation results](/docs/ai-evals) so you can find recurring topics and problems.
+Clusters group similar [traces](/docs/ai-observability/traces) and [generations](/docs/ai-observability/generations) so you can find recurring topics and problems.
 
 ## Why use clusters?
 
@@ -15,7 +15,7 @@ Clusters group similar [traces](/docs/ai-observability/traces), [generations](/d
 
 Before you start, [capture LLM events](/docs/ai-observability/installation) and enable AI data processing for your organization, as required for [trace summarization](/docs/ai-observability/summarization).
 
-Go to **AI Observability** > **Clusters** and enable clustering for your project. PostHog creates default clustering jobs. Each job defines which data to group, such as traces from a specific model or results from one evaluator. Open **Manage jobs** to customize them.
+Go to **AI Observability** > **Clusters** and enable clustering for your project. PostHog creates default clustering jobs for traces and generations. Each job defines which data to group, such as traces from a specific model or generations from one feature. Open **Manage jobs** to customize them.
 
 Jobs run daily, so results don't appear immediately. Keep sending events after enabling clustering. PostHog doesn't automatically process your older traces when you enable it.
 
@@ -28,13 +28,12 @@ Jobs run daily, so results don't appear immediately. Keep sending events after e
 
 ### Minimum data per job
 
-| Analysis level | Minimum | Analysis window |
-| --- | --- | --- |
-| Traces | 10 traces | Last 7 days |
-| Generations | 10 generations from different traces | Last 7 days |
-| Evaluations | 10 evaluation results | Last 3 days |
+| Analysis level | Minimum                              | Analysis window |
+| -------------- | ------------------------------------ | --------------- |
+| Traces         | 10 traces                            | Last 7 days     |
+| Generations    | 10 generations from different traces | Last 7 days     |
 
-These minimums apply after filtering. Evaluation jobs exclude numeric and categorical scores.
+These minimums apply after filtering.
 Enough data alone doesn't guarantee a cluster: the items must also be similar enough to form groups.
 
 ### Before clusters appear
@@ -54,7 +53,7 @@ Click **Jobs** in the Clusters view, or **Manage jobs** before your first cluste
 Each job has the following settings:
 
 - **Name** – A label to identify the job (e.g. "Production GPT-4o")
-- **Analysis level** – Whether to cluster traces (entire conversations), generations (individual LLM calls), or evaluation results
+- **Analysis level** – Whether to cluster traces (entire conversations) or generations (individual LLM calls)
 - **Event filters** – Property filters that select the data to include (leave empty to include all eligible data)
 - **Enabled** – Toggle a job on or off without deleting it
 
@@ -67,7 +66,8 @@ Choose one analysis level for each job:
 
 - **Traces** – Cluster entire conversations, giving you a high-level view of what users are doing.
 - **Generations** – Cluster individual LLM calls, useful for analyzing specific model interactions.
-- **Evaluations** – Group related evaluation results to find recurring patterns in the verdicts and reasoning.
+
+PostHog no longer runs clustering on evaluation results. Results from earlier evaluation clustering runs still open from existing links.
 
 The analysis level is configured per job in the [jobs panel](#managing-clustering-jobs). You can also use the level toggle at the top of the Clusters page to filter which runs are displayed.
 
@@ -77,14 +77,14 @@ Click **Map** to show the interactive scatter plot beside the cluster table. Hov
 
 Nearby dots represent items with similar content. The axes don't represent metrics such as cost or latency.
 
-| Feature | Description |
-|---------|-------------|
-| Dots | Each dot represents one trace, generation, or evaluation result, color-coded by cluster |
-| Centroids | Larger dots marking the center of each cluster |
-| Click dot | Open the item in a drawer without leaving the cluster view |
-| Click centroid | Navigate to the cluster detail page |
-| Drag to zoom | Zoom into a region of the plot |
-| Double-click | Reset zoom |
+| Feature        | Description                                                         |
+| -------------- | ------------------------------------------------------------------- |
+| Dots           | Each dot represents one trace or generation, color-coded by cluster |
+| Centroids      | Larger dots marking the center of each cluster                      |
+| Click dot      | Open the item in a drawer without leaving the cluster view          |
+| Click centroid | Navigate to the cluster detail page                                 |
+| Drag to zoom   | Zoom into a region of the plot                                      |
+| Double-click   | Reset zoom                                                          |
 
 ### Cluster table
 
@@ -92,7 +92,7 @@ The table shows each cluster with:
 
 - **AI-generated title and description** summarizing the cluster's content
 - **Size** – Item count and percentage of total
-- **Metrics** – Average cost, average latency, and error rate (pass rate for evaluation clusters)
+- **Metrics** – Average cost, average latency, and error rate
 
 Expand a row to preview its items. Click an item to inspect it in a drawer, or click the cluster title for the detail page.
 

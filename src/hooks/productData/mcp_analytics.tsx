@@ -266,7 +266,7 @@ export const mcpAnalytics = {
             description: 'Pin tool-call volume, error rate, latency, and intent samples to a dashboard.',
         },
         {
-            slug: 'data-warehouse',
+            slug: 'warehouse',
             description: 'Query raw MCP events with HogQL in the SQL editor when you need more detail.',
         },
     ],

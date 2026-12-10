@@ -52,7 +52,7 @@ That’s the PostHog-shaped belief: autonomous coding only becomes trustworthy w
 
 ### Message 2: From flag to experiment to decision in one platform
 
-**Problem:** Running an experiment can require a flag in LaunchDarkly, analytics in Amplitude, and a session tool in FullStory. Alternatively, you rely on a dedicated tool like Optimizely or VWO with a more limited feature set.
+**Problem:** Running an experiment can require a flag in LaunchDarkly, analytics in Amplitude, and a session tool in Fullstory. Alternatively, you rely on a dedicated tool like Optimizely or VWO with a more limited feature set.
 
 **Solution:** PostHog Experiments are built on Feature Flags. Every experiment starts as a flag variant. Every result is visible in PostHog Analytics. Every variant's sessions are watchable in PostHog Replay. Everything is in one place, with one data model - and all available to the PostHog MCP and PostHog Desktop to facilitate agentic workflows.
 

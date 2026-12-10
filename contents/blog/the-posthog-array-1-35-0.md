@@ -35,7 +35,7 @@ We've also recently launched a new newsletter, which we send once every two week
 **Release highlights:**
 - [Activity log](#new-activity-log)
 - [World map](#new-world-map)
-- [Multi-tenant SAML](#new-multitenant-saml)
+- [Multi-tenant SAML](#new-multi-tenant-saml)
 - [Project homepage updates](#improvement-project-homepage-updates)
 - [New Avo plugin](#new-avo-plugin)
 

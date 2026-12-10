@@ -7,7 +7,7 @@
     },
     "headers": [
         {
-            "source": "/docs/libraries/:sdk/:page(\\d+\\.x\\.x):ext(\\.md)?",
+            "source": "/docs/libraries/:sdk((?!js/)[^/]+)/:page(\\d+\\.x\\.x):ext(\\.md)?",
             "headers": [
                 {
                     "key": "X-Robots-Tag",
@@ -185,14 +185,6 @@
             "destination": "https://releases.posthog.com/hog/install.ps1"
         },
         {
-            "source": "/docs/references/:slug(.*-\\d.*).md",
-            "destination": "/docs/references/version-unavailable.md"
-        },
-        {
-            "source": "/docs/references/:slug(.*-\\d.*)",
-            "destination": "/docs/references/version-unavailable/index.html"
-        },
-        {
             "source": "/community/profiles/:path*",
             "destination": "/community/profiles/[id]/index.html"
         },
@@ -239,6 +231,11 @@
     ],
     "redirects": [
         {
+            "source": "/nothing-to-see-here",
+            "destination": "https://youtu.be/dQw4w9WgXcQ",
+            "statusCode": 302
+        },
+        {
             "source": "/vibe-check",
             "destination": "/sales",
             "statusCode": 301
@@ -249,8 +246,28 @@
             "statusCode": 301
         },
         {
+            "source": "/docs/libraries/js/snippet-versioning:ext(\\.md)?",
+            "destination": "/docs/libraries/js/config:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/js/types:ext(\\.md)?",
+            "destination": "/docs/libraries/js:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/js/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/js/1.x.x:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/docs/libraries/node/reference:ext(\\.md)?",
             "destination": "/docs/libraries/node:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/react-native/reference:ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
             "statusCode": 301
         },
         {
@@ -291,6 +308,26 @@
         {
             "source": "/docs/libraries/flutter/reference:ext(\\.md)?",
             "destination": "/docs/libraries/flutter:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-js:ext(\\.md)?",
+            "destination": "/docs/libraries/js/1.x.x:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-js/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/js/1.x.x:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-js-:version([^/]+?):ext(\\.md)?",
+            "destination": "/docs/libraries/js/1.x.x:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-js-:version/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/js/1.x.x:ext?",
             "statusCode": 301
         },
         {
@@ -374,13 +411,8 @@
             "statusCode": 301
         },
         {
-            "source": "/docs/libraries/js/reference:ext(\\.md)?",
-            "destination": "/docs/references/posthog-js:ext?",
-            "statusCode": 301
-        },
-        {
             "source": "/docs/libraries/react-native/reference:ext(\\.md)?",
-            "destination": "/docs/references/posthog-react-native:ext?",
+            "destination": "/docs/libraries/react-native:ext?",
             "statusCode": 301
         },
         {
@@ -459,14 +491,39 @@
             "statusCode": 301
         },
         {
-            "source": "/docs/libraries/:sdk(node|python|go|rust|ios|android|flutter)/:major(\\d+):ext(\\.md)?",
+            "source": "/docs/libraries/:sdk(js|node|python|go|rust|ios|android|flutter|react-native)/:major(\\d+):ext(\\.md)?",
             "destination": "/docs/libraries/:sdk/:major.x.x:ext?",
             "statusCode": 301
+        },
+        {
+            "source": "/suh",
+            "destination": "/standard-unit-of-hedgehog",
+            "permanent": true
         },
         {
             "source": "/learn/ai-observability/pocket-guide/prompts-and-offline-evaluations",
             "destination": "/learn/ai-observability/pocket-guide/offline-evaluations",
             "permanent": true
+        },
+        {
+            "source": "/docs/references/posthog-react-native:ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-react-native/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-react-native-:version([^/]+?):ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/references/posthog-react-native-:version/:path*:ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
+            "statusCode": 301
         },
         {
             "source": "/learn/ai-observability/pocket-guide/prompts-and-offline-evaluations.md",
@@ -1223,6 +1280,10 @@
             "destination": "/compare/best-ai-evaluation-tools-for-production"
         },
         {
+            "source": "/blog/best-open-source-business-intelligence-tools",
+            "destination": "/compare/best-open-source-bi-tools"
+        },
+        {
             "source": "/blog/tags/comparisons",
             "destination": "/compare"
         },
@@ -1381,6 +1442,11 @@
         {
             "source": "/docs/libraries/rails:ext(\\.md)?",
             "destination": "/docs/libraries/ruby-on-rails:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/libraries/laravel:ext(\\.md)?",
+            "destination": "/docs/libraries/laravel-php:ext?",
             "statusCode": 301
         },
         {
@@ -1868,6 +1934,14 @@
         {
             "source": "/inbox",
             "destination": "/self-driving"
+        },
+        {
+            "source": "/teams/warehouse-sources",
+            "destination": "/teams/warehouse-pipelines"
+        },
+        {
+            "source": "/teams/warehouse-sources/:path*",
+            "destination": "/teams/warehouse-pipelines/:path*"
         },
         {
             "source": "/teams/product-analytics",
@@ -2423,8 +2497,18 @@
             "statusCode": 301
         },
         {
+            "source": "/docs/integrate/:side(client|server)/js:ext(\\.md)?",
+            "destination": "/docs/libraries/js:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/docs/integrate/:side(client|server)/flutter:ext(\\.md)?",
             "destination": "/docs/libraries/flutter:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/integrate/:side(client|server)/react-native:ext(\\.md)?",
+            "destination": "/docs/libraries/react-native:ext?",
             "statusCode": 301
         },
         {
@@ -4291,6 +4375,16 @@
             "destination": "/docs/data-warehouse/sql/variables:ext?"
         },
         {
+            "source": "/docs/how-posthog-works/clickhouse:ext(\\.md)?",
+            "destination": "/docs/how-posthog-works/data-model:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/sql/clickhouse-functions:ext(\\.md)?",
+            "destination": "/docs/sql/functions:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/manual/toolbar",
             "destination": "/docs/toolbar"
         },
@@ -4637,6 +4731,10 @@
             "destination": "/docs/data-pipelines/transformations/drop-events"
         },
         {
+            "source": "/apps/first-event-today",
+            "destination": "/data-pipelines"
+        },
+        {
             "source": "/apps/first-time-event-tracker",
             "destination": "/cdp/first-time-event-tracker"
         },
@@ -4683,6 +4781,10 @@
         {
             "source": "/apps/memphis-exporter",
             "destination": "/cdp/memphis-exporter"
+        },
+        {
+            "source": "/apps/migrator-3000-\\(beta\\)",
+            "destination": "/docs/migrate/migrate-to-cloud"
         },
         {
             "source": "/apps/n8n",
@@ -7466,7 +7568,11 @@
         },
         {
             "source": "/eu",
-            "destination": "/pricing"
+            "destination": "/blog/posthog-cloud-eu"
+        },
+        {
+            "source": "/gdpr",
+            "destination": "/blog/posthog-cloud-eu"
         },
         {
             "source": "/pricing/philosophy",
@@ -7510,7 +7616,8 @@
         },
         {
             "source": "/docs/libraries/js/features:ext(\\.md)?",
-            "destination": "/docs/libraries/js/usage:ext?"
+            "destination": "/docs/libraries/js/usage:ext?",
+            "statusCode": 301
         },
         {
             "source": "/handbook/engineering/on-call-rotation:ext(\\.md)?",
@@ -8282,6 +8389,11 @@
         {
             "source": "/docs/ai-observability/playground:ext(\\.md)?",
             "destination": "/docs/experiments/playground:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/product-engineers/ai-observability-vs-ai-evals",
+            "destination": "/blog/ai-observability-vs-ai-evals",
             "statusCode": 301
         }
     ]

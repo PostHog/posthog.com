@@ -29,8 +29,8 @@ There are two kinds of endpoint:
 
 | Sending endpoint | What it does |
 | --- | --- |
-| `POST /api/messaging/send/email/` | Send one email. |
-| `POST /api/messaging/send/email_batch/` | Send one email to up to 100 recipients, each with their own copy. |
+| `POST /api/messaging/send/email/` | Send one email, now or [at a set time](/docs/workflows/transactional/scheduling). |
+| `POST /api/messaging/send/email_batch/` | Send one email to up to 100 recipients, each with their own copy. See [send to many recipients](/docs/workflows/transactional/batch). |
 | `POST /api/messaging/attachments/uploads/` | Get upload URLs for files to attach to an email. |
 | `GET /api/messaging/emails/:message_id/` | Get the status of one send, such as delivered or bounced. |
 | `POST /api/messaging/preferences/` | Update a person's opt-outs from your own preferences page. |

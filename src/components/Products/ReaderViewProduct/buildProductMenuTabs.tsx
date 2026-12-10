@@ -11,14 +11,8 @@ import {
 } from '@posthog/icons'
 import { Check } from 'lucide-react'
 import { TreeMenu } from 'components/TreeMenu'
-import {
-    learnChapterPath,
-    learnChapterSlug,
-    normalizeUrl,
-    sectionPages,
-    useBookPages,
-} from 'components/Learn/PocketGuides/bookModel'
-import { useMarkChapterReadOnMove, useReadChapterSlugs } from 'components/Learn/PocketGuides/chapterProgress'
+import { learnChapterPath, learnChapterSlug, sectionPages, useBookPages } from 'components/Learn/PocketGuides/bookModel'
+import { useReadChapterSlugs } from 'components/Learn/PocketGuides/chapterProgress'
 import {
     hasLearnTab,
     isSelfDrivingPage,
@@ -129,7 +123,6 @@ const LearnNav = ({
 }) => {
     const pages = sectionPages(useBookPages(volumeId ?? ''), section)
     const posthog = usePostHog()
-    const markChapterReadOnMove = useMarkChapterReadOnMove()
     const readChapterSlugs = useReadChapterSlugs(volumeId ?? '')
     const volume = volumeId ? volumeById(volumeId) : undefined
     const guideBasePath = volume ? pocketGuideUrl(volume) : basePath
@@ -199,11 +192,7 @@ const LearnNav = ({
             page.isFrontMatter ? 'introduction' : learnChapterSlug(page),
         ])
     )
-    const currentSlug = currentPath ? chapterByUrl.get(normalizeUrl(currentPath)) : undefined
     const trackClick = ({ url }: { url?: string }) => {
-        if (url && currentSlug && volumeId) {
-            markChapterReadOnMove({ volumeId, pages, basePath: guideBasePath, currentSlug, targetHref: url })
-        }
         const chapter = url && chapterByUrl.get(url)
         if (chapter) {
             posthog?.capture('learn_chapter_selected', { volume: trackingVolume, chapter, placement: 'sidebar' })

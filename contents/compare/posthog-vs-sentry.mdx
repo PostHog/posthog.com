@@ -21,7 +21,7 @@ PostHog and [Sentry](/compare/best-sentry-alternatives) are multi-product platfo
 
 1. **Sentry** is an application monitoring tool with error and performance monitoring, session replay, logs, metrics, uptime and cron monitoring, and Seer, a paid AI debugging agent. It's built for engineers and devops teams.
 
-2. **PostHog** is your product's context layer. On top of [error tracking](/error-tracking), it includes [product analytics](/product-analytics), [experiments](/experiments), [session replays](/session-replay), [feature flags](/feature-flags), [distributed tracing](/docs/distributed-tracing), [AI observability](/ai-observability), [logs](/logs), [metrics](/docs/metrics) (alpha), an [AI assistant](/ai), and more; a [data warehouse](/warehouse) and [CDP](/data-pipelines) tie it all together, unifying that context into one source agents can read across. You can work with all of it from [Slack](/slack), the [CLI](/docs/cli), or your own editor via [the MCP](/mcp). It's built for engineers, AI builders, and product teams.
+2. **PostHog** is your product's context layer. On top of [error tracking](/error-tracking), it includes [product analytics](/product-analytics), [experiments](/experiments), [session replays](/session-replay), [feature flags](/feature-flags), [distributed tracing](/docs/distributed-tracing), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [logs](/logs), [metrics](/docs/metrics) (alpha), an [AI assistant](/ai), and more; a [data warehouse](/warehouse) and [CDP](/data-pipelines) tie it all together, unifying that context into one source agents can read across. You can work with all of it from [Slack](/slack), the [CLI](/docs/cli), or your own editor via [the MCP](/mcp). It's built for engineers, AI builders, and product teams.
 
 ## How is PostHog different?
 
@@ -141,7 +141,7 @@ Replays enable you to watch how users experience your app, diagnose issues, impr
 
 Where PostHog goes further is in not making you watch. [Replay Vision](/replay-vision) runs AI scanners over your recordings: point one at sessions that hit a particular error and it reviews each session's video and events, flags dead ends and frustration, summarizes what the user was trying to do, and cites the exact moment in the recording so you can check its work. 
 
-Each observation is logged as an event, so you can chart how often a problem shows up or alert on it like any other metric. The first 2,500 credits a month are free.
+Each observation is logged as an event, so you can chart how often a problem shows up or alert on it like any other metric. The first 1,000 credits a month are free.
 
 Sentry's replays are a debugging aid attached to an issue: useful for seeing what happened right before an error, but something you watch one at a time.
 
@@ -288,7 +288,7 @@ Both PostHog and Sentry work with other tools, but PostHog can act more as a sin
  
 Both companies are building on the idea that an agent, not a person, should do the first pass on an error.
  
-- **Sentry** has Seer, a paid add-on ($40 per active contributor per month, not available on the free plan) that scans issues, finds root causes, and can open fix PRs, and a hosted MCP server that lets Claude, Cursor, and other clients query your Sentry data.
+- **Sentry** has Seer (billed per action, with $5 of credit each month on paid plans) that scans issues, finds root causes, and can open fix PRs, and a hosted MCP server that lets Claude, Cursor, and other clients query your Sentry data.
 - **PostHog** has [PostHog AI](/ai) for asking questions and generating fixes, [Scouts](/blog/what-is-a-scout) that watch your product data and send reports to an [Inbox](/docs/self-driving/inbox) where agents pick them up and open PRs, a free [MCP server](/mcp) with a read-only mode, and a [Slack app](/slack) you can tag in a thread to ask a question or ship a fix.
 
 The difference is scope. Seer works from the error outward. PostHog's agents work from everything the product knows about the user, the session, the flags they saw, and the error, which is the same context argument that runs through this whole comparison.
@@ -297,7 +297,7 @@ The difference is scope. Seer works from the error outward. PostHog's agents wor
 
 Choosing the right error tracking tool depends on what problem you're solving. Here's a quick guide:
 
-- Want one platform where every error arrives with the [session replay](/session-replay), [feature flags](/feature-flags), [logs](/logs), and user context behind it, feeds [analytics](/product-analytics), [experiments](/experiments), and a [data warehouse](/warehouse) you can query with SQL, and works from [Slack](/slack), the [CLI](/docs/cli), or your editor via [the MCP](/mcp), all on a free tier most teams never outgrow? Go with **PostHog**.
+- Want one platform where errors arrive with the [session replay](/session-replay), [feature flags](/feature-flags), [logs](/logs), and user context behind it, feeds [analytics](/product-analytics), [experiments](/experiments), and a [data warehouse](/warehouse) you can query with SQL, and works from [Slack](/slack), the [CLI](/docs/cli), or your editor via [the MCP](/mcp), all on a free tier most teams never outgrow? Go with **PostHog**.
 
 - Need deep stack traces, distributed tracing, and mature error triage workflows? **Sentry** is probably the right choice.
 
@@ -351,7 +351,7 @@ And you don't have to be in PostHog to use it. Ask a question or hand off a fix 
 
 It means PostHog digs through your product data, finds what's worth fixing, and has agents do the work.
 
-It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
+It starts with context. A full suite of developer tools – [error tracking](/error-tracking), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
 
 From there, [Scouts](/blog/what-is-a-scout) read across all of it and sort what's worth knowing from what's just noise. What clears the bar becomes a report in your inbox: an agent picks it up, roots out the cause, and opens a PR. You review and merge.
 
@@ -390,7 +390,7 @@ Sentry has four tiers:
 3. Business: $89/month ($80 billed annually), 50k errors, unlimited users
 4. Enterprise: custom pricing
 
-Each self-serve tier includes unlimited projects, 5M spans, 50 replays, 5 GB of logs, 5 GB of application metrics, 1 GB of attachments, 1 cron monitor, and 1 uptime monitor. More errors, spans, replays, logs, and attachments cost more. Profiling and Seer, Sentry's AI debugging agent ($40 per active contributor per month), are paid extras that aren't available on the Developer plan.
+Each self-serve tier includes unlimited projects, 5M spans, 50 replays, 5 GB of logs, 5 GB of application metrics, 1 GB of attachments, 1 cron monitor, and 1 uptime monitor. More errors, spans, replays, logs, and attachments cost more. Profiling is a paid extra that isn't available on the Developer plan. Seer, Sentry's AI debugging agent, is billed per action, with $5 of credit each month on paid plans.
 
 </details>
 

@@ -28,6 +28,7 @@ import { endpoints } from './productData/endpoints'
 import { inbox } from './productData/inbox'
 import { posthogDesktop } from './productData/posthog_desktop'
 import { replayVision } from './productData/replay_vision'
+import { support } from './productData/support'
 
 const initialProducts = [
     productAnalytics,
@@ -52,6 +53,7 @@ const initialProducts = [
     posthogDesktop,
     endpoints,
     replayVision,
+    support,
 ]
 
 export default function useProducts() {

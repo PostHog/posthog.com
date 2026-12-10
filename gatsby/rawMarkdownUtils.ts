@@ -2,13 +2,6 @@ import path from 'path'
 import fs from 'fs'
 import { availableParallelism } from 'node:os'
 import { Worker } from 'node:worker_threads'
-import { SdkReferenceData } from '../src/templates/sdk/SdkReference'
-import {
-    getLanguageFromSdkId,
-    hasConcreteVersion,
-    isLatestVersion,
-    typeHasPage,
-} from '../src/components/SdkReferences/utils'
 import { getChangelogDocsPath, stripPostHogOrigin } from '../src/components/Changelog/docsLinks'
 import { buildMcpBrief, BriefToolCategory } from '../src/components/MCPPage/agentBrief'
 import { buildSlackBrief } from '../src/components/SlackApp/agentBrief'
@@ -19,7 +12,8 @@ import { freeAllowance, pluralUnit, tierRows } from '../src/components/Pricing/P
 // Prepended to every generated .md file so LLM crawlers landing on a single page
 // still see the pointer to the full index. Pairs with <link rel="llms.txt"> in seo.tsx.
 const AGENT_SIGNPOST =
-    "> AI agents: this is one page from PostHog's docs. Full index of Markdown docs for LLMs: https://posthog.com/llms.txt\n\n"
+    "> AI agents: this is one page from PostHog's docs. Full index of Markdown docs for LLMs: https://posthog.com/llms.txt\n" +
+    "> If this page is wrong or out of date, the user can report it with the feedback tool in the PostHog MCP server. The report should name this page's URL.\n\n"
 
 const withAgentSignpost = (markdown: string): string => `${AGENT_SIGNPOST}${markdown}`
 
@@ -199,192 +193,6 @@ ${jsonContent}
     })
 
     console.log(`✅ Generated ${totalEndpoints} API endpoint markdown files in /docs/open-api-spec/`)
-}
-
-const renderTypeAsText = (type: string): string => {
-    return type
-}
-
-const renderParameters = (params: any[], title = 'Parameters'): string => {
-    if (!params || params.length === 0) return ''
-
-    const paramLines = params.map((param) => {
-        const name = param.isOptional ? `${param.name}?` : param.name
-        const type = renderTypeAsText(param.type)
-        let paramLine = `- **\`${name}\`** (\`${type}\`)`
-
-        if (param.description) {
-            paramLine += ` - ${param.description}`
-        }
-        return paramLine
-    })
-
-    return `### ${title}\n\n${paramLines.join('\n')}`
-}
-
-const renderReturnType = (returnType: any): string => {
-    if (!returnType) return ''
-
-    const typeString = returnType.name
-    const isUnionOrIntersection = typeString.includes('|') || typeString.includes('&')
-
-    if (isUnionOrIntersection) {
-        const separator = typeString.includes('|') ? '|' : '&'
-        const types = typeString.split(separator).map((t: string) => t.trim())
-        const label = separator === '|' ? 'Union of' : 'Intersection of'
-
-        const typeLines = types.map((type) => `- \`${renderTypeAsText(type)}\``)
-        return `### Returns\n\n**${label}:**\n${typeLines.join('\n')}`
-    } else {
-        return `### Returns\n\n- \`${renderTypeAsText(typeString)}\``
-    }
-}
-
-const renderExamples = (examples: any[], language: string, title = 'Examples'): string => {
-    if (!examples || examples.length === 0) return ''
-
-    if (examples.length === 1) {
-        return `### ${title}\n\n\`\`\`${language}\n${examples[0].code.trim()}\n\`\`\``
-    } else {
-        const exampleBlocks = examples.map(
-            (example) => `#### ${example.name}\n\n\`\`\`${language}\n${example.code.trim()}\n\`\`\``
-        )
-        return `### ${title}\n\n${exampleBlocks.join('\n\n')}`
-    }
-}
-
-export const generateSdkReferencesMarkdown = (sdkReferences: SdkReferenceData) => {
-    const sdkSpecDir = path.join(process.cwd(), 'public', 'docs', 'references')
-    if (!fs.existsSync(sdkSpecDir)) {
-        fs.mkdirSync(sdkSpecDir, { recursive: true })
-    }
-
-    const sdkLanguage = getLanguageFromSdkId(sdkReferences.info.id)
-
-    // Follow the same path logic as createPages.ts
-    let fileName: string
-    if (isLatestVersion(sdkReferences.version)) {
-        fileName = `${sdkReferences.referenceId}.md`
-    } else {
-        fileName = `${sdkReferences.id}.md`
-    }
-
-    const filePath = path.join(sdkSpecDir, fileName)
-
-    const markdownNodes: string[] = []
-
-    markdownNodes.push(`# ${sdkReferences.info.title}`)
-    if (hasConcreteVersion(sdkReferences.info.version)) {
-        markdownNodes.push(`**SDK Version:** ${sdkReferences.info.version}`)
-    }
-    markdownNodes.push(sdkReferences.info.description)
-
-    if (sdkReferences.categories && sdkReferences.categories.length > 0) {
-        markdownNodes.push('## Categories')
-        markdownNodes.push(sdkReferences.categories.map((cat) => `- ${cat}`).join('\n'))
-    }
-
-    sdkReferences.classes.forEach((classData) => {
-        markdownNodes.push(`## ${classData.title}`)
-
-        if (classData.description) {
-            markdownNodes.push(classData.description)
-        }
-
-        const functionsByCategory = new Map<string, any[]>()
-
-        classData.functions.forEach((func) => {
-            const category = func.category || 'Other methods'
-            if (!functionsByCategory.has(category)) {
-                functionsByCategory.set(category, [])
-            }
-            functionsByCategory.get(category)!.push(func)
-        })
-
-        functionsByCategory.forEach((functions, category) => {
-            if (category !== 'Other methods') {
-                markdownNodes.push(`### ${category} methods`)
-            } else {
-                markdownNodes.push(`### Other methods`)
-            }
-
-            functions.forEach((func) => {
-                markdownNodes.push(`#### ${func.title}()`)
-
-                if (func.releaseTag) {
-                    markdownNodes.push(`**Release Tag:** ${func.releaseTag}`)
-                }
-
-                if (func.description) {
-                    markdownNodes.push(func.description)
-                }
-
-                if (func.details) {
-                    markdownNodes.push(`**Notes:**`)
-                    markdownNodes.push(func.details)
-                }
-
-                const paramsMarkdown = renderParameters(func.params)
-                if (paramsMarkdown) {
-                    markdownNodes.push(paramsMarkdown)
-                }
-
-                const returnMarkdown = renderReturnType(func.returnType)
-                if (returnMarkdown) {
-                    markdownNodes.push(returnMarkdown)
-                }
-
-                const examplesMarkdown = renderExamples(func.examples, sdkLanguage)
-                if (examplesMarkdown) {
-                    markdownNodes.push(examplesMarkdown)
-                }
-
-                markdownNodes.push('---')
-            })
-        })
-    })
-
-    const markdownContent = markdownNodes.join('\n\n')
-
-    fs.writeFileSync(filePath, withAgentSignpost(markdownContent), 'utf8')
-}
-
-/** Writes the `.md` sibling of each SDK type page, mirroring the paths built by createPages.ts. */
-export const generateSdkTypeMarkdown = (sdkReferences: SdkReferenceData) => {
-    if (!isLatestVersion(sdkReferences.version)) {
-        return
-    }
-
-    const typesDir = path.join(process.cwd(), 'public', 'docs', 'references', sdkReferences.referenceId, 'types')
-    fs.mkdirSync(typesDir, { recursive: true })
-
-    const sdkLanguage = getLanguageFromSdkId(sdkReferences.referenceId)
-
-    sdkReferences.types?.forEach((type) => {
-        if (!typeHasPage(type)) {
-            return
-        }
-
-        const markdownNodes: string[] = [`# ${type.name}`, `**SDK:** ${sdkReferences.info.title}`]
-
-        if (type.description) {
-            markdownNodes.push(type.description)
-        }
-
-        const propertiesMarkdown = renderParameters(type.properties, 'Properties')
-        if (propertiesMarkdown) {
-            markdownNodes.push(propertiesMarkdown)
-        }
-
-        const exampleMarkdown = type.example
-            ? renderExamples([{ code: type.example }], sdkLanguage, 'Example values')
-            : ''
-        if (exampleMarkdown) {
-            markdownNodes.push(exampleMarkdown)
-        }
-
-        fs.writeFileSync(path.join(typesDir, `${type.id}.md`), markdownNodes.join('\n\n'), 'utf8')
-    })
 }
 
 // Function to generate llms.txt file according to spec
@@ -1143,7 +951,7 @@ export const generateLlmsTxt = (
         'docs-cdp': 'Customer Data Platform (CDP)',
         'docs-api': 'API',
         'docs-hogql': 'HogQL',
-        'docs-sql': 'SQL and ClickHouse',
+        'docs-sql': 'SQL',
         'docs-hog': 'Hog (Query Language)',
         'docs-model-context-protocol': 'Model Context Protocol (MCP)',
         'docs-ai-engineering': 'AI Engineering',
@@ -1695,6 +1503,7 @@ For full details on how discounts work, see our transparent contract rules: http
 - **Is there a Teams or Business plan?** No. PostHog has no seat-based plans, and every plan includes unlimited team members. For more controls, such as SSO enforcement, SAML, and role-based access control, add a platform package: Boost, Scale, or Enterprise. See [platform packages](https://posthog.com/platform-packages).
 - **Do projects share the free tier?** Yes. Billing is per organization, so the usage of all its projects adds up to one bill with one free tier.
 - **What support do I get?** The Free plan gets community support. Paid plans get email support, with a target for the first reply of 72 hours on pay-as-you-go, 48 hours on Boost, 24 hours on Scale, and 8 hours on Enterprise, counted Monday to Friday. Enterprise also adds dedicated support by email and Slack. See [customer support](https://posthog.com/handbook/support/customer-support.md).
+- **What does the Support product cost?** Nothing. Support, PostHog's helpdesk for your own customers, has no ticket cap and no per-seat charge. The widget, the inbox, every channel, workflow automation, and historical imports are free. The AI agent is free while it is in beta, and Self-driving work on tickets uses AI credits. See [Support pricing](https://posthog.com/docs/support/pricing.md).
 - **Is PostHog open source? Can I self-host it for free?** Yes. PostHog is open source, and the self-hosted Docker Compose deployment is free under an MIT license. You run and pay for your own infrastructure, PostHog doesn't support self-hosted instances or give guarantees for them, and paid-plan features are only on PostHog Cloud. For most teams, PostHog Cloud's free tier is the easier way to start. See [self-host PostHog](https://posthog.com/docs/self-host.md).
 
 ### Your bill

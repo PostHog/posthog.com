@@ -2,7 +2,7 @@
 title: PostHog's architecture
 ---
 
-This section covers PostHog's [data model](/docs/how-posthog-works/data-model), [ingestion pipeline](/docs/how-posthog-works/ingestion-pipeline), [ClickHouse setup](/docs/how-posthog-works/clickhouse) and [data querying](/docs/how-posthog-works/queries). This page provides an overview of how PostHog is structured.
+This section covers PostHog's [data model](/docs/how-posthog-works/data-model), [ingestion pipeline](/docs/how-posthog-works/ingestion-pipeline), and [data querying](/docs/how-posthog-works/queries). This page provides an overview of how PostHog is structured.
 
 ## Broad overview
 
@@ -25,7 +25,7 @@ graph LR
     cdp[CDP<br/>Node.js]
     workers[Background workers<br/>Celery · Temporal · Dagster]
     kafka{{Kafka}}
-    ds[(Data stores<br/>ClickHouse · PostgreSQL · Redis · Blob storage)]
+    ds[(Data stores<br/>Warehouse · PostgreSQL · Redis · Blob storage)]
 
     sdk -->|events & recordings| capture
     sdk -->|feature flags| capture
@@ -64,7 +64,7 @@ graph TD
     cdp -->|processed events| kafka
     cdp --> ex[Export destinations]
 
-    web <--> ch[(ClickHouse)]
+    web <--> ch[(Warehouse)]
     workers <--> ch
     kafka --> ch
 
@@ -100,7 +100,7 @@ flowchart TD
     Workers --read path--> CH
     Kafka --write path--> CH
 
-    subgraph CH ["ClickHouse cluster (self-managed EC2)"]
+    subgraph CH ["Warehouse cluster (self-managed EC2)"]
         direction LR
         S1["Shard 1<br/>(Replica A · Replica B)"] ~~~ SN["... Shard N<br/>(Replica A · Replica B)"]
     end

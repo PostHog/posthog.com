@@ -14,9 +14,24 @@
     animation-fill-mode: both;
 }
 
-.ui-carousel-track[data-peek] {
+.ui-carousel-track[data-peek='end'] {
     mask-image: linear-gradient(
         to right,
+        #000 calc(100% - var(--carousel-peek) - var(--carousel-gap) * 2),
+        rgb(0 0 0 / 0.85) calc(100% - var(--carousel-peek)),
+        rgb(0 0 0 / 0.55) calc(100% - var(--carousel-peek) * 0.5),
+        transparent 100%
+    );
+}
+
+.ui-carousel-track[data-peek='both'] {
+    scroll-padding-inline: calc(var(--carousel-peek) + var(--carousel-gap));
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        rgb(0 0 0 / 0.55) calc(var(--carousel-peek) * 0.5),
+        rgb(0 0 0 / 0.85) var(--carousel-peek),
+        #000 calc(var(--carousel-peek) + var(--carousel-gap) * 2),
         #000 calc(100% - var(--carousel-peek) - var(--carousel-gap) * 2),
         rgb(0 0 0 / 0.85) calc(100% - var(--carousel-peek)),
         rgb(0 0 0 / 0.55) calc(100% - var(--carousel-peek) * 0.5),
