@@ -20,26 +20,59 @@ import './Show/show.css'
 const LINE = 1.5
 const INK = 'border-[1.5px] border-black'
 const SHADOW = 'rgba(0,0,0,0.24)'
-const CORK = '#C9925A'
-const WOOD = '#A8743F'
+/** The board's wood and cork, from the corkboard in the illustration guide's examples ("2025 looking back"). */
+/**
+ * The board's and pins' outline. The guide's board is drawn heavier than the pieces on it: 5.74px on a 1920px board,
+ * which is 3px at the size the page shows the board.
+ */
+const BOARD_LINE = 3
+const BOARD_INK = `border-[3px] border-black`
+const WOOD = '#C58645'
+const CORK = '#E39F5C'
+/**
+ * The cork's grain: the guide's board has Figma's monotone noise on it, in brown (#6D3C00) at up to 25%. Here it's an
+ * SVG turbulence tile, so it costs one small background image.
+ */
+const CORK_GRAIN = `url("data:image/svg+xml,${encodeURIComponent(
+    "<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .43 0 0 0 0 .24 0 0 0 0 0 1.3 0 0 0 -.42'/></filter><rect width='100%' height='100%' filter='url(#g)'/></svg>"
+)}")`
 
-/** A cartoon pushpin: a coloured head, outlined, with its shadow drawn on its lower half. */
+/**
+ * The guide's pushpins: two outlined circles, the lighter one on top and the darker one behind it, down and to the
+ * left, so the head reads as a cylinder, and a grey needle going into the cork. Colours from the guide's board.
+ */
+const PIN_COLORS = {
+    blue: { top: '#4BA2FF', side: '#3B90F8' },
+    red: { top: '#E4490E', side: '#C54210' },
+    orange: { top: '#F2A444', side: '#E78625' },
+}
+
+/** A pushpin, 47 by 45 in the guide's drawing, shown 20px wide: the head is the size of the old 16px pins. */
+const PIN_WIDTH = 20
+/** The guide's own outline, 5.74 in its drawing: the pins' lines match the board's. */
+const PIN_STROKE = 5.74
+
 function Pin({
     color,
     position = '-top-2 left-1/2 -translate-x-1/2',
 }: {
-    color: string
+    color: keyof typeof PIN_COLORS
     /** Where the pin goes in, as Tailwind position classes. By default, the middle of the top edge. */
     position?: string
 }): JSX.Element {
+    const { top, side } = PIN_COLORS[color]
     return (
-        <span
+        <svg
             aria-hidden="true"
-            className={`absolute z-10 size-4 overflow-hidden rounded-full ${INK} ${color} ${position}`}
-            style={{ boxShadow: `0 3px 0 ${SHADOW}` }}
+            className={`absolute z-10 overflow-visible ${position}`}
+            width={PIN_WIDTH}
+            height={(PIN_WIDTH * 45) / 47}
+            viewBox="0 0 47 45"
         >
-            <span className="absolute inset-x-0 bottom-0 h-[40%]" style={{ backgroundColor: SHADOW }} />
-        </span>
+            <path d="M10.5 31 L0 38" stroke="#C4C4C4" strokeWidth={PIN_STROKE} strokeLinecap="round" />
+            <circle cx={19.5} cy={26.5} r={18.5} fill={side} stroke="#000" strokeWidth={PIN_STROKE} />
+            <circle cx={28.5} cy={18.5} r={18.5} fill={top} stroke="#000" strokeWidth={PIN_STROKE} />
+        </svg>
     )
 }
 
@@ -174,7 +207,7 @@ function EventTicket(): JSX.Element {
                     <span className="rotate-90 whitespace-nowrap font-squeak text-base uppercase">Admit one</span>
                 </span>
                 {/* Pinned at the top middle. */}
-                <Pin color="bg-brand-blue" />
+                <Pin color="blue" />
             </Link>
         </div>
     )
@@ -492,7 +525,7 @@ function StartupCoupon(): JSX.Element {
                     </span>
                 </span>
             </span>
-            <Pin color="bg-brand-coral" />
+            <Pin color="red" />
         </Link>
     )
 }
@@ -802,7 +835,7 @@ function HogpatchMap(): JSX.Element {
                 </g>
                 <rect x={0} y={0} width={w} height={h} fill="none" stroke="#000" strokeWidth={MAP_LINE} />
             </svg>
-            <Pin color="bg-brand-blue" />
+            <Pin color="blue" />
         </Link>
     )
 }
@@ -828,17 +861,15 @@ const PLACES = {
 const DESIGN_HEIGHT = 495
 
 /**
- * The frame around the arrangement, in px on each axis: the wood (12px and a 1.5px outline each side) and the cork
- * (24px and a 1.5px outline each side).
+ * The frame around the arrangement, in px on each axis: the wood (16px and its outline each side) and the cork (24px
+ * and its outline each side).
  */
-const FRAME_CHROME = 2 * (1.5 + 12 + 1.5 + 24)
+const FRAME_CHROME = 2 * (BOARD_LINE + 16 + BOARD_LINE + 24)
 /**
- * The frame's corners, in px. The cork's corners share their centre with the frame's, as nested shapes do in the
- * illustrations (the TV's screen inside its bezel): the cork's radius is the frame's minus the wood between them,
- * 12px of wood and its 1.5px outline.
+ * The frame, like the guide's board: square outside, the cork inside it slightly rounded, with the wood about 1.5%
+ * of the board's width. In px, at the size the page shows it.
  */
-const FRAME_RADIUS = 18
-const WOOD_WIDTH = 12 + 1.5
+const CORK_RADIUS = 5
 
 /** Boards narrower than this, in px, stack the pieces instead of scaling the arrangement down. */
 const STACK_BELOW = 480
@@ -906,24 +937,14 @@ export default function Corkboard(): JSX.Element {
 
     return (
         <div ref={wrapRef}>
-            {/* The frame: wood, outlined inside and out, then cork. */}
-            <div
-                className={`mx-auto ${INK} p-3`}
-                style={{
-                    backgroundColor: WOOD,
-                    boxShadow: `0 4px 0 ${SHADOW}`,
-                    borderRadius: FRAME_RADIUS,
-                }}
-            >
+            {/* The frame: wood, outlined, then cork, outlined, with its grain. No shadow, like the guide's board. */}
+            <div className={`mx-auto ${BOARD_INK} p-4`} style={{ backgroundColor: WOOD }}>
                 <div
-                    className={`relative ${INK} p-6`}
+                    className={`relative ${BOARD_INK} p-6`}
                     style={{
                         backgroundColor: CORK,
-                        borderRadius: FRAME_RADIUS - WOOD_WIDTH,
-                        backgroundImage:
-                            'radial-gradient(rgba(110,62,20,.45) 1px, transparent 1.6px), radial-gradient(rgba(255,228,180,.35) 1px, transparent 1.6px)',
-                        backgroundSize: '13px 11px, 17px 19px',
-                        backgroundPosition: '0 0, 6px 7px',
+                        borderRadius: CORK_RADIUS,
+                        backgroundImage: CORK_GRAIN,
                     }}
                 >
                     {isArranging && (

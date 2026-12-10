@@ -130,6 +130,7 @@ Each section eases in as it scrolls into view (`.learn-reveal` in `Show/show.css
 - **Learn with friends** (`Corkboard.tsx`): a corkboard drawn to the Hoglitos illustration guide (the Hoglitos Figma file, "illustration guide" page), like the TV:
     - One monoline: every outline is black and 1.5px, which matches the TV's lines at the size the hero shows it.
     - Flat colours and no highlights. Shadows are black at 24% opacity, drawn as flat shapes.
+    - The board and pins are the guide's own, from the corkboard in its examples ("2025 looking back"): a square wood frame (`#C58645`) around rounded cork (`#E39F5C`) with a fine brown grain and no shadow, and pushpins drawn as two outlined circles, the lighter on top and the darker behind, with a grey needle. The pins come in the guide's blue, red, and orange. The board and pins keep the guide's heavier line, 3px at the size the page shows the board; the pieces keep the 1.5px monoline.
     - No CTAs on the pieces: each whole piece is the link, and lifts on hover.
     - Builder events, as a pinned roll ticket: admit one, a serial number, and a perforated stub with a notch cut at each end. The ticket's paper is an SVG path, so the notches are real holes in every browser. It links to `/learn/friends`.
     - There's one of each piece: each is a way into its section of the site, not a list of what's in it.
