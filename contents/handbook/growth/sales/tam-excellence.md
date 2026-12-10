@@ -50,9 +50,9 @@ Thrash is going to be your biggest enemy. With 100 accounts, it will be tempting
 
 Not all engagement is going to be proactive. We know this, and it is OK. The key is going to be determining when to be proactive and when to be reactive. Being proactive with high-touch accounts makes sense, and waiting for silent accounts to wake up also makes sense. Time is our scarcest resource here, so spending it wisely may mean ignoring reactive accounts, or trying to convert an account through proactive outreach.
 
-### SFDC oops – cross-sell, upsell, and annuals
+### SFDC opportunities – cross-sell, upsell, and annuals
 
-The way we track oops won't change in this new system. You will open oops for stuff you are concretely working on. If you are trying to tackle an annual, log it. If you are working with a customer on adopting a new product, get it in. If you are expanding to a new business unit, make sure the SFDC overlords know. These oops will be less about tracking revenue coming into the business and more about looking at the _timing_ of activity so we can get to a point where we can predict more accurately. More on [forecasting](#how-to-forecast) below.
+The way we track opportunities won't change in this new system. You will open opportunities for stuff you are concretely working on. If you are trying to tackle an annual, log it. If you are working with a customer on adopting a new product, get it in. If you are expanding to a new business unit, make sure the SFDC overlords know. These opportunities will be less about tracking revenue coming into the business and more about looking at the _timing_ of activity so we can get to a point where we can predict more accurately. More on [forecasting](#how-to-forecast) below.
 
 ## Spotting growth opportunities
 
