@@ -39,10 +39,10 @@ export default function FreeTierDeal(): JSX.Element | null {
                                     <Icon className="size-5 text-secondary" />
                                 </Card.Root>
                                 <div>
-                                    <strong className="block text-base font-semibold leading-tight text-secondary">
-                                        {name}
-                                    </strong>
-                                    <span className="mt-0.5 block text-xs leading-snug text-muted">{description}</span>
+                                    <strong className="block text-base font-semibold leading-tight">{name}</strong>
+                                    <span className="mt-0.5 block text-xs leading-snug text-secondary">
+                                        {description}
+                                    </span>
                                 </div>
                             </li>
                         ))}

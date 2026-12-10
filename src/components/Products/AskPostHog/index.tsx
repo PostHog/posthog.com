@@ -10,6 +10,8 @@ import { Tooltip } from 'components/UI/Tooltip'
 import { colorEmphasis, colorFill, colorText } from 'components/UI/colors'
 import type { ColorName } from 'components/UI/colors'
 import { SectionHeading } from 'components/Products/ReaderViewProduct/helpers'
+import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
+import { Emphasis } from 'components/UI/Emphasis'
 export interface AskPostHogChat {
     /** Name shown when there's no `feature`, e.g. `correlation`. */
     topic: string
@@ -226,6 +228,7 @@ function Messages({ messages, loading, error }: { messages: ChatMessage[]; loadi
 }
 
 export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Element | null {
+    const { name } = useCurrentProduct() ?? {}
     const [activeIndex, setActiveIndex] = useState(0)
     /** Sub-feature titles picked from the follow-up chips, in order. */
     const [asked, setAsked] = useState<string[]>([])
@@ -327,7 +330,7 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
     }
 
     return (
-        <div className="@container rounded-2xl bg-primary p-4 shadow-[0_-6px_20px_-6px_rgb(0_0_0/0.1),0_20px_25px_-5px_rgb(0_0_0/0.1),0_8px_10px_-6px_rgb(0_0_0/0.1)] @2xl:p-6">
+        <div className="@container rounded-2xl bg-primary p-4 text-primary shadow-[0_-6px_20px_-6px_rgb(0_0_0/0.1),0_20px_25px_-5px_rgb(0_0_0/0.1),0_8px_10px_-6px_rgb(0_0_0/0.1)] @2xl:p-6">
             <SectionHeading lede={intro}>
                 <span className="flex flex-wrap items-center gap-x-2">
                     Ask
@@ -428,7 +431,15 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                                         <Logo layout="logomark" />
                                     </span>
                                     <div>
-                                        <h3 className="m-0 text-2xl font-bold leading-tight">Ask us anything</h3>
+                                        <h3 className="m-0 text-2xl font-bold leading-tight">
+                                            Ask us anything
+                                            {name && (
+                                                <>
+                                                    {' '}
+                                                    about <Emphasis color="blue">{name}</Emphasis>
+                                                </>
+                                            )}
+                                        </h3>
                                         <p className="m-0 mt-1 text-balance text-sm text-secondary">
                                             Answers come from the PostHog docs.
                                         </p>
