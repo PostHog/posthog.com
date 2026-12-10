@@ -1,6 +1,6 @@
 ---
 title: What most FDE teams get wrong (and how we're fixing it)
-date: 2026-12-03
+date: 2026-12-10
 author:
   - jon-su
 rootPage: /blog
