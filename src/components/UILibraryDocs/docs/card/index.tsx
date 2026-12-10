@@ -32,7 +32,7 @@ export const doc: ComponentDoc = {
             id: 'variants',
             title: 'Appearances',
             description:
-                'Use glass (the default) for most cards. Use solid when the wallpaper must not show through, such as behind dense data. Use dashed for a later or optional step, and say so in the text.',
+                'Use solid (the default) for most cards. Use glass when the wallpaper should show through. Use dashed for a later or optional step, and say so in the text.',
             Component: Variants,
             source: variantsSource,
         },
@@ -84,7 +84,7 @@ export const doc: ComponentDoc = {
                 {
                     name: 'appearance',
                     type: "'glass' | 'solid' | 'dashed'",
-                    defaultValue: "'glass'; 'solid' inside solid cards",
+                    defaultValue: "'solid'; 'glass' inside glass cards",
                     description: 'Selects the material independently of level. A child can select its own appearance.',
                 },
                 {

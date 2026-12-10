@@ -2,7 +2,8 @@ import React from 'react'
 import { SEO } from 'components/seo'
 import Link from 'components/Link'
 import * as Icons from '@posthog/icons'
-import { HedgehogToilet } from '@posthog/brand/hoggies'
+import HoggieImage from 'components/HoggieImage'
+import hedgehogToilet2Png from 'hoggies/toilet-2.png'
 import ReaderView from 'components/ReaderView'
 import OSButton from 'components/OSButton'
 import { AppsList } from 'components/Docs/AppsList'
@@ -19,14 +20,20 @@ const Panel = ({
     description,
     children,
 }: {
-    eyebrow: string
+    eyebrow?: string
     description?: string
     children: React.ReactNode
 }): JSX.Element => (
     <section className="@container flex h-full flex-col rounded border border-primary bg-primary p-4 @xl:p-5">
-        <h2 className={`m-0 text-sm font-bold uppercase tracking-wide text-primary ${description ? 'mb-1' : 'mb-3'}`}>
-            {eyebrow}
-        </h2>
+        {eyebrow && (
+            <h2
+                className={`m-0 text-sm font-bold uppercase tracking-wide text-primary ${
+                    description ? 'mb-1' : 'mb-3'
+                }`}
+            >
+                {eyebrow}
+            </h2>
+        )}
         {description && <p className="m-0 mb-3 text-sm leading-snug text-secondary">{description}</p>}
         {children}
     </section>
@@ -179,16 +186,26 @@ export const DocsIndex = () => {
                     </div>
                 </header>
 
-                <div className="mb-4 mt-6 @3xl/docs:hidden">
-                    <Panel eyebrow="Reading on your phone?">
-                        <div className="flex items-start justify-between gap-3">
-                            <p className="m-0 text-sm leading-snug text-secondary">
-                                Docs are for robots. Try short pocket guides built for phones.
-                            </p>
-                            <HedgehogToilet
-                                variant="2"
-                                title="A hedgehog in glasses sitting on a toilet reading on a phone"
-                                className="-mt-12 w-24 shrink-0"
+                <div className="mb-4 @3xl/docs:hidden">
+                    <Panel>
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+                            <div className="min-w-[min(8.5rem,100%)] flex-1">
+                                <h2 className="m-0 mb-3 text-sm font-bold uppercase tracking-wide text-primary">
+                                    Reading on your phone?
+                                </h2>
+                                <p className="m-0 text-sm leading-snug text-secondary">
+                                    Docs are for robots. Try short pocket guides built for phones.
+                                </p>
+                            </div>
+                            <HoggieImage
+                                src={hedgehogToilet2Png}
+                                alt="A hedgehog in glasses sitting on a toilet reading on a phone"
+                                width={1000}
+                                height={1000}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-[96px] shrink-0"
+                                imgClassName="block h-auto w-full"
                             />
                         </div>
                         <div className="mt-3">
