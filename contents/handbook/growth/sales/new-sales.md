@@ -340,6 +340,7 @@ Now it's time to set up an onboarding plan. We will templatize this, but for now
   - $60k+ - every 1-2 weeks for the first 6 months, then every month
   - $20-60k - every month for the first 3 months, then quarterly
 - Schedule training for the champion and/or additional people as needed - the more people you get successfully using PostHog, the more likely they are to retain
+- Offer a [complimentary implementation audit](/handbook/forward-deployed-engineering/working-with-sales-and-cs#fde-implementation-audit-for-sales-assisted-deals) from the <SmallTeam slug="forward-deployed-engineering">FDE team</SmallTeam>
 
 Here is minimum checklist of things that we find customers should know how to do:
 - [Actions](/docs/data/actions)
