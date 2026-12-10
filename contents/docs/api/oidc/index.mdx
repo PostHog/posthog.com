@@ -56,9 +56,23 @@ We may add more providers later. Workloads outside CI, such as internal services
 4. PostHog checks the token's signature, issuer, audience and expiry. It finds the project's trust policy that matches the token's claims, and returns a PostHog access token.
 5. The workload calls the PostHog API with that token. When the token expires, the workload exchanges a new OIDC token.
 
-A workload token acts as the oldest owner of the project's organization. It works only on that project and only with the policy's scopes.
+A workload token acts as the policy's [service account](#act-as-a-service-account). If the policy has no service account, the token acts as the oldest owner of the project's organization. In both cases, the token works only on that project and only with the policy's scopes.
 
 The activity log shows changes that a workload token makes under the workload. The entry names the workload with the claims its provider records, such as the repository, workflow and run. The entry links to the trust policy. On GitHub Actions and GitLab.com, it also links to the run.
+
+## Act as a service account
+
+A trust policy can name a [service account](/docs/api/service-accounts). Its tokens then act as that service account, not as the organization's oldest owner. We recommend a service account for every policy:
+
+- **Least privilege**: an owner can reach every project and do anything in the organization. A token that acts as an owner is limited only by the policy's scopes. A service account is a member. It reaches only the projects that members can reach. It can't do anything that needs admin access, even with a scope that allows it.
+- **Attribution**: insights, dashboards and other objects that the workload creates show the service account as their creator, not the organization owner.
+- **Independence from people**: tokens that act as an owner stop working when that person leaves the organization or stops being an owner. A service account stays when people join or leave.
+
+The service account needs access to the project. If the project uses [access control](/docs/settings/access-control) to keep members out, the policy's tokens can't reach it.
+
+The policy's tokens stop working when its service account is disabled, deleted or removed from the organization. New exchanges fail with [`workload_service_account_unavailable`](#workload_service_account_unavailable) until an admin selects another account for the policy.
+
+A policy without a service account continues to act as the organization's oldest owner. To move it to a service account, edit the policy and select one.
 
 ## Trusted workloads
 
@@ -70,6 +84,7 @@ Each trust policy has:
 - **Subject** and **name**: the ID and the readable name of the repository or project. For GitHub Actions and Depot CI, these are the `repository_id` and `repository` claims. For GitLab.com, they're `project_id` and `project_path`. Both must match. The ID never changes, so a new repository with the name of a deleted one doesn't match.
 - **Conditions**: claims the token must have, each with an exact value, such as a branch or an environment.
 - **Scopes**: every token from the policy gets all of these scopes, and no others.
+- **Service account**: the [service account](#act-as-a-service-account) that the policy's tokens act as. Without one, they act as the organization's oldest owner.
 
 How conditions match:
 
@@ -89,7 +104,8 @@ When you turn a policy off, edit it or delete it, its tokens stop working within
 3. Enter the repository or project name and click **Look up**. PostHog fills in its ID. If PostHog can't find it, enter the ID yourself. Each provider page says where to find it.
 4. Under **Which runs can get a token**, select a common choice. Or select a claim of the token and enter its value. To add more, click **Add condition**. A token must meet every condition.
 5. Enter a **Name** and select the **Scopes**.
-6. Click **Add trusted workload**. PostHog shows the `posthog.json` keys and the snippet for your CI job, with your PostHog address and project ID. You can copy them.
+6. Under **Service account**, select the account that the workload acts as. To make a new one, select **Create a service account**, enter a name and click **Create**.
+7. Click **Add trusted workload**. PostHog shows the `posthog.json` keys and the snippet for your CI job, with your PostHog address and project ID. You can copy them.
 
 ### Scopes that need care
 
@@ -99,18 +115,18 @@ A workload can never get privileged and hidden scopes, such as `llm_gateway`. A 
 
 - `workload_trust_policy` and `workload_trust_policy_request`.
 - `project:write`, which can rotate the project's secret token.
-- `user:write`, which changes the account of the organization owner the token acts as.
+- `user:write`, which changes the account of the service account or organization owner that the token acts as.
 - `task:write`, `conversation:write`, `signal_scout:write`, `business_knowledge:write`, `autoresearch:write` and `hog_flow:write`. These start agent runs with their own tokens, which last longer. A workflow can create a task.
 - `streamlit_app`, which gives out a one-hour token for a running app.
 - `webhook:write`, `batch_export:write` and `subscription:write`. These set up data feeds or emails that continue after the token expires.
 - `sharing_configuration`, because a public sharing link continues to work after the token expires.
-- `conversation:read` and `task:read`. A workload token acts as an organization owner, and these scopes read that person's private PostHog AI conversations and tasks.
+- `conversation:read` and `task:read`. A workload token without a service account acts as an organization owner, and these scopes read that person's private PostHog AI conversations and tasks.
 
 ## Asking an admin for a trusted workload
 
 Any project member can ask for a trusted workload. A request grants nothing. It gives you an approval link to send to an organization admin or owner.
 
-The admin opens the link and reviews the policy and who asked for it. For a request made with an OAuth token, the page also shows the app. The admin then approves or rejects the request. Approval creates the trust policy.
+The admin opens the link and reviews the policy and who asked for it. For a request made with an OAuth token, the page also shows the app. The admin then approves or rejects the request. Approval creates the trust policy without a service account. To make its tokens act as a [service account](#act-as-a-service-account), edit the policy in settings and select one.
 
 - A request expires after 24 hours.
 - You can't edit a request.
@@ -270,9 +286,13 @@ The matching policy grants only scopes that a workload token can't use. Ask an a
 
 The exchange went over a rate limit. The trust policy used its 300 exchanges, which refill at one each second, or too many attempts came from one IP address. The response has a `429` status and a `Retry-After` header with the seconds to wait. hog tries again while its total wait stays within 60 seconds. If not, run the job again later.
 
+<h3 id="workload_service_account_unavailable">workload_service_account_unavailable</h3>
+
+The matching policy's service account is disabled, deleted or not in the organization. The response has a `403` status. Ask an admin to enable the account, or to edit the policy and select another one.
+
 <h3 id="workload_no_owner">workload_no_owner</h3>
 
-The project's organization has no active owner for workload tokens to act as.
+The matching policy has no service account, and the project's organization has no active owner for workload tokens to act as. Ask an admin to edit the policy and select a service account.
 
 <h3 id="workload_not_configured">workload_not_configured</h3>
 
