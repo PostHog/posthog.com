@@ -158,7 +158,7 @@ Feature flags work well as “kill switches” in situations where you want fewe
 
 PostHog has [transformations](/docs/data-pipelines/transformations) that modify events before they are ingested. Although it is better not to capture events in the first place, you can use a transformation to drop events you don't want. Dropped events don't count toward your bill.
 
-The first transformation is [Drop events](/docs/data-pipelines/transformations/drop-events). It drops events that match the event names and property filters you choose, such as events from `localhost` or a staging domain.
+The transformation to use is [Drop events](/docs/data-pipelines/transformations/drop-events). It drops events that match the event names and property filters you choose, such as events from `localhost` or a staging domain.
 
 To set it up, go to [Transformations](https://us.posthog.com/data-management/transformations) in PostHog. Search for **Drop events** and click **+ Create**. Choose the events you want to drop under **Match events**, add property filters to narrow them down, and press **Create & enable**.
 
@@ -181,21 +181,7 @@ posthog.init("<ph_project_token>", {
 });
 ```
 
-Unlike the downsampling transformation below, this only samples the events you name. You can also [sample by distinct ID, session ID, or a custom function](/docs/libraries/js/usage#sampling-events-using-our-provided-customization).
-
-## Downsampling transformation (not recommended)
-
-The second transformation you can use to keep fewer events is [Downsampling](/docs/data-pipelines/transformations/downsampling-plugin). It reduces the number of events your project ingests by a percentage.
-
-To configure it, search for **Downsampling** in **Transformations**, click **+ Create**, set the percentage of events you want to keep, and press **Create & enable**.
-
-![Downsampling transformation configuration](https://res.cloudinary.com/dmukukwp6/image/upload/s5_downsampling_config_light_b6dc79f33d.png)
-
-The problem with downsampling (compared to the other methods covered) is that you have less control over event ingestion. By default, it keeps or drops all the events for each user based on their distinct ID. This keeps each user's funnels intact, but you lose whole users, so your user and event counts no longer match reality.
-
-If you turn on random sampling, it drops a random selection of all events instead. For example, if you have a funnel that goes from pageview to signup to paid, it could drop the signup event breaking a funnel, or worse, it could drop a paid subscription making your customer data inaccurate.
-
-On top of this, you must guess what percentage you need. A percentage of a large number can still be a large number, which might not solve your problem. On the other hand, you could also be downsampling when you don’t need to. Downsampling is an option, but we'd recommend trying the others first.
+This only samples the events you name. You can also [sample by distinct ID, session ID, or a custom function](/docs/libraries/js/usage#sampling-events-using-our-provided-customization).
 
 ## Further reading
 
