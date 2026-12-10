@@ -34,9 +34,11 @@ const FadingCards = () => {
 
     useEffect(() => {
         const update = () => {
-            const viewportCenter = window.innerHeight / 2
-            const buffer = window.innerHeight * FOCUS_BUFFER_RATIO
-            const range = window.innerHeight * FADE_RANGE_RATIO
+            const viewport = cards.current[0]?.closest('[data-radix-scroll-area-viewport]')
+            const { top, height } = viewport?.getBoundingClientRect() ?? { top: 0, height: window.innerHeight }
+            const viewportCenter = top + height / 2
+            const buffer = height * FOCUS_BUFFER_RATIO
+            const range = height * FADE_RANGE_RATIO
             cards.current.forEach((card) => {
                 if (!card) return
                 const rect = card.getBoundingClientRect()

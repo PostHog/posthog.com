@@ -8,11 +8,14 @@ import { Carousel } from 'components/UI/Carousel'
 import { SwipeDeck } from '../SwipeDeck'
 import { PersonPreview, PreviewLink, TeamPreview } from '../ProfilePreviews'
 
-const dylanAnnaPhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/dylan_anna_ac2f929527.jpg'
-const ianPhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/ian_9219226d7e.jpg'
-const lottiePhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/lottie_5b2c76b7be.jpg'
-const charlesPhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/charles_0a95e35806.jpg'
-const andyPhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/andy_5102ff2fbf.jpg'
+const dylanAnnaPhoto =
+    'https://res.cloudinary.com/dmukukwp6/image/upload/c_limit,w_1200,q_auto,f_auto/dylan_anna_ac2f929527.jpg'
+const ianPhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/c_limit,w_1200,q_auto,f_auto/ian_9219226d7e.jpg'
+const lottiePhoto =
+    'https://res.cloudinary.com/dmukukwp6/image/upload/c_limit,w_1200,q_auto,f_auto/lottie_5b2c76b7be.jpg'
+const charlesPhoto =
+    'https://res.cloudinary.com/dmukukwp6/image/upload/c_limit,w_1200,q_auto,f_auto/charles_0a95e35806.jpg'
+const andyPhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/c_limit,w_1200,q_auto,f_auto/andy_5102ff2fbf.jpg'
 
 const AUTOPLAY_MS = 8000
 
@@ -116,6 +119,7 @@ const Photo = ({ index }: { index: number }) => {
             <img
                 src={photo}
                 alt=""
+                loading="lazy"
                 draggable={false}
                 className="pointer-events-none size-full object-cover shadow-xl"
             />

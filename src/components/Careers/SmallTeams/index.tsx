@@ -5,7 +5,7 @@ import { GatsbyImage, getImage } from 'gatsby-plugin-image'
 import Link from 'components/Link'
 import CloudinaryImage from 'components/CloudinaryImage'
 import { Card } from 'components/UI/Card'
-import { usePageVisible, usePrefersReducedMotion } from 'components/UI/utils'
+import { usePageVisible } from 'components/UI/utils'
 import { useInView } from 'react-intersection-observer'
 
 const ROW_HEIGHT = 44
@@ -82,8 +82,7 @@ const TeamWheel = ({ teams }: { teams: Team[] }) => {
     const [paused, setPaused] = useState(false)
     const [ref, inView] = useInView()
     const pageVisible = usePageVisible()
-    const reducedMotion = usePrefersReducedMotion()
-    const running = !paused && inView && pageVisible && !reducedMotion
+    const running = !paused && inView && pageVisible
 
     useEffect(() => {
         setActive(Math.floor(Math.random() * teams.length))
@@ -123,7 +122,8 @@ const TeamWheel = ({ teams }: { teams: Team[] }) => {
                         to={`/teams/${slug}`}
                         state={{ newWindow: true }}
                         tabIndex={distance > VISIBLE_RADIUS ? -1 : undefined}
-                        className="group absolute inset-x-0 top-1/2 px-4 text-primary no-underline transition-[transform,opacity] duration-500 ease-out hover:!opacity-100"
+                        onFocus={() => setActive(index)}
+                        className="group absolute inset-x-0 top-1/2 px-4 text-primary no-underline transition-[transform,opacity] duration-500 ease-out hover:!opacity-100 motion-reduce:transition-none"
                         style={{ transform: `translateY(${rowTop(offset)}px)`, opacity: rowOpacity[distance] }}
                     >
                         <span className="flex items-center gap-3 text-base font-medium" style={{ height: ROW_HEIGHT }}>
