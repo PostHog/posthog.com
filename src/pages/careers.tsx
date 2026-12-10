@@ -58,7 +58,49 @@ const IndexPage = () => {
                 }}
             >
                 <div className="overflow-x-clip">
-                    <div ref={ref} className="fixed bottom-4 right-4 z-20">
+                    <div id="hero">
+                        <CareersHero />
+                    </div>
+                    <div className="max-w-7xl mx-auto px-4 @xl:px-8 pt-20 pb-4 flex flex-col gap-16 @3xl:gap-24">
+                        <JobListings />
+                        <div id="small-teams">
+                            <SmallTeams />
+                        </div>
+                        <div id="compensation">
+                            <Compensation />
+                        </div>
+                        <div id="pizza">
+                            <Pizza />
+                        </div>
+                        <div id="interview-process">
+                            <InterviewProcessOverview />
+                        </div>
+                        <div id="note">
+                            <FounderNote />
+                        </div>
+                        <div id="iep">
+                            <IdealEmployeeProfile />
+                        </div>
+                        <div id="unexpected-benefits">
+                            <BenefitsUnexpected />
+                        </div>
+                        <div>
+                            <BenefitsUsual />
+                        </div>
+                        <div id="transparency">
+                            <Transparency />
+                        </div>
+                        <div id="team-quotes">
+                            <TeamQuotes />
+                        </div>
+                        <div id="fun-stuff">
+                            <FunStuff />
+                        </div>
+                        <div id="handbook">
+                            <CompanyHandbook />
+                        </div>
+                    </div>
+                    <div ref={ref} className="sticky bottom-4 z-20 flex h-0 items-end justify-end pr-4">
                         <Popover
                             trigger={
                                 <span className="[&>span>div]:rounded-full">
@@ -107,48 +149,6 @@ const IndexPage = () => {
                                 ))}
                             </ul>
                         </Popover>
-                    </div>
-                    <div id="hero">
-                        <CareersHero />
-                    </div>
-                    <div className="max-w-7xl mx-auto px-4 @xl:px-8 pt-20 pb-4 flex flex-col gap-16 @3xl:gap-24">
-                        <JobListings />
-                        <div id="small-teams">
-                            <SmallTeams />
-                        </div>
-                        <div id="compensation">
-                            <Compensation />
-                        </div>
-                        <div id="pizza">
-                            <Pizza />
-                        </div>
-                        <div id="interview-process">
-                            <InterviewProcessOverview />
-                        </div>
-                        <div id="note">
-                            <FounderNote />
-                        </div>
-                        <div id="iep">
-                            <IdealEmployeeProfile />
-                        </div>
-                        <div id="unexpected-benefits">
-                            <BenefitsUnexpected />
-                        </div>
-                        <div>
-                            <BenefitsUsual />
-                        </div>
-                        <div id="transparency">
-                            <Transparency />
-                        </div>
-                        <div id="team-quotes">
-                            <TeamQuotes />
-                        </div>
-                        <div id="fun-stuff">
-                            <FunStuff />
-                        </div>
-                        <div id="handbook">
-                            <CompanyHandbook />
-                        </div>
                     </div>
                 </div>
             </Editor>
