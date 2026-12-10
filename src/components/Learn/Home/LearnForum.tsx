@@ -232,15 +232,7 @@ function FaceStack({ builders }: { builders: Replier[] }): JSX.Element {
     )
 }
 
-function ThreadRow({
-    thread,
-    weekReplyCount,
-    isLead,
-}: {
-    thread: ActiveThread
-    weekReplyCount: number
-    isLead: boolean
-}): JSX.Element {
+function ThreadRow({ thread, isLead }: { thread: ActiveThread; isLead: boolean }): JSX.Element {
     const replyCount = thread.replies.length
     const quotedReply = quotedReplyOf(thread)
     return (
@@ -267,12 +259,6 @@ function ThreadRow({
                             <strong>{replyCount}</strong> {replyCount === 1 ? 'reply' : 'replies'}
                         </span>
                     </span>
-                    <span className="block h-1.5 w-full max-w-48 overflow-hidden rounded-full bg-accent">
-                        <span
-                            className="block h-full rounded-full bg-brand-teal"
-                            style={{ width: `${(replyCount / weekReplyCount) * 100}%` }}
-                        />
-                    </span>
                     <span className="text-xs text-secondary">Last reply {timeAgo(thread.replies[0].createdAt)}</span>
                 </span>
             </Link>
@@ -297,7 +283,6 @@ function WeekPlaceholder(): JSX.Element {
                     </span>
                     <span className="flex flex-col gap-2 @2xl:items-end">
                         <span className="h-6 w-28 rounded-sm bg-accent" />
-                        <span className="block h-1.5 w-full max-w-48 rounded-full bg-accent" />
                         <span className="h-4 w-24 rounded-sm bg-accent" />
                     </span>
                 </div>
@@ -337,12 +322,7 @@ function ThisWeek({ weekReplies }: { weekReplies: ReplyOnThread[] }): JSX.Elemen
             </div>
             <ol className="m-0 list-none p-0">
                 {threads.slice(0, ACTIVE_THREAD_LIMIT).map((thread, position) => (
-                    <ThreadRow
-                        key={thread.post.id}
-                        thread={thread}
-                        weekReplyCount={rankedReplies.length}
-                        isLead={position === 0}
-                    />
+                    <ThreadRow key={thread.post.id} thread={thread} isLead={position === 0} />
                 ))}
             </ol>
         </>
