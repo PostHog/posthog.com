@@ -32,7 +32,15 @@ type Team = {
 
 const avatarThumbnail = (url?: string) => url?.replace('/upload/', '/upload/w_64,h_64,c_fill,q_auto,f_auto/')
 
-const stripHtml = (html: string) => html.replace(/<[^>]*>/g, '')
+const stripHtml = (html: string) => {
+    let text = html
+    let previous
+    do {
+        previous = text
+        text = text.replace(/<[^>]*>/g, '')
+    } while (text !== previous)
+    return text
+}
 
 const wrappedOffset = (index: number, active: number, count: number) => {
     const offset = (((index - active) % count) + count) % count
