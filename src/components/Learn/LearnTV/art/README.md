@@ -7,7 +7,7 @@ SVG art for `/learn/videos`, exported from the Learn platform file in Figma (`yI
 | `vhs-tape-body.svg` | "Learn home / VHS tape (Hoglitos)", Cobalt, Default (`1749:1967`): the layers under the label accent | `VhsTape` |
 | `vhs-tape-accent.svg` | The same component: only the label accent shapes (the header bar and the reel dots) | `VhsTape`, as a CSS mask |
 | `vhs-tape-label.svg` | The same component: the layers over the accent (the PostHog logo, "HOME VIDEO", and the edge shading) | `VhsTape` |
-| `learn-tv-crt.svg` | "Learn home / Learn TV (CRT)" (`1748:2016`), with the blue "What's new this week" screen | The Videos hero in `Home/index.tsx` |
+| `learn-tv-crt.svg` | "Learn home / Learn TV (CRT)" (`1748:2016`), with the blue "What's new this week" screen | Nothing yet: Learn pages have no hero, so the Videos page does not show the TV |
 
 ## Why the tape is three files
 
