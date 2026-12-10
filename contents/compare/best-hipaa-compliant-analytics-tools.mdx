@@ -49,7 +49,7 @@ This guide covers the best HIPAA-compliant analytics tools right now, whether yo
 
 ![PostHog Screenshot](https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2026_10_20_at_3_51_03_PM_2x_8730609a1c.png)
 
-[PostHog](/) is your product's context layer. It combines [product analytics](/product-analytics), [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [user surveys](/surveys), and a lot more, all tied to the same users.
+[PostHog](/) is your product's context layer. It combines [product analytics](/product-analytics), [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [user surveys](/surveys), and a lot more, all tied to the same users.
 
 Unlike typical analytics tools that rely on third-party integrations, its tools all work together, giving you everything you need to understand user behavior.
 
@@ -374,7 +374,7 @@ This includes medical records, laboratory results, billing information, and any 
 <details>
 <summary>What does it mean for PostHog to be your product's context layer?</summary>
 
-It means everything you know about a user sits in one place. [Product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), and [surveys](/surveys) all write to the same place and share one model of users and sessions. For any drop in a funnel, you can see who was affected, watch their session, and check which flag or release caused it.
+It means everything you know about a user sits in one place. [Product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and [surveys](/surveys) all write to the same place and share one model of users and sessions. For any drop in a funnel, you can see who was affected, watch their session, and check which flag or release caused it.
 
 The [data warehouse](/warehouse) and [data pipelines](/data-pipelines) extend it to the business data that lives elsewhere, like Stripe, HubSpot, and Postgres. For HIPAA, it also means fewer vendors holding PHI: one platform and one BAA, instead of several.
 
@@ -385,7 +385,7 @@ The [data warehouse](/warehouse) and [data pipelines](/data-pipelines) extend it
 
 It means PostHog digs through your product data, finds what's worth fixing, and has agents do the work.
 
-It starts with context. A full suite of developer tools – [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
+It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
 
 From there, [Scouts](/blog/what-is-a-scout) read across all of it and sort what's worth knowing from what's just noise. What clears the bar becomes a report in your inbox: an agent picks it up, roots out the cause, and opens a PR. You review and merge.
 

@@ -25,7 +25,7 @@ PostHog and [Amplitude](/compare/best-amplitude-alternatives) are both multi-pro
 
 1. **Amplitude** is a product analytics platform that has grown into a marketing and growth suite with session replay, feature flags and experiments, guides and surveys, a CDP (Activation), multi-touch attribution and forecasting, and a growing set of AI agents. It's built for product, growth, and marketing teams.
 
-2. **PostHog** is your product's context layer. On top of [product analytics](/product-analytics), it includes [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [surveys](/surveys), an [AI assistant](/ai), and more. A [data warehouse](/warehouse) and [CDP](/cdp) tie it all together and unify that context into one source agents can read across. You can work with all of it from [Slack](/slack), the [CLI](/docs/cli), or your own editor via [the MCP](/mcp). It's built for engineers, AI builders, and product teams.
+2. **PostHog** is your product's context layer. On top of [product analytics](/product-analytics), it includes [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [surveys](/surveys), an [AI assistant](/ai), and more. A [data warehouse](/warehouse) and [CDP](/cdp) tie it all together and unify that context into one source agents can read across. You can work with all of it from [Slack](/slack), the [CLI](/docs/cli), or your own editor via [the MCP](/mcp). It's built for engineers, AI builders, and product teams.
 
 In this post, we'll cover these differences in more detail, comparing features, pricing, reporting, integrations, and the best fit for different use cases.
 
@@ -41,9 +41,10 @@ PostHog is the ultimate developer platform because it puts all your customer dat
 -   [Feature flags](/feature-flags) to test safely in production and ship new features with confidence
 -   [Experiments](/experiments) to validate product and website improvements
 -   [Error tracking](/error-tracking) for monitoring exceptions and problems in your code
--   [Surveys](/surveys) to capture user feedback, track NPS, and book interviews
 -   [Logs](/logs) for searching what your servers wrote, next to the replay and error they relate to
 -   [AI observability](/ai-observability) for tracing LLM generations with their cost, latency, and errors
+-   [MCP analytics](/mcp-analytics) for seeing which tools AI agents call on your MCP server and where they fail
+-   [Surveys](/surveys) to capture user feedback, track NPS, and book interviews
 -   A [data warehouse](/warehouse) and [CDP](/cdp) to sync in your external data ([Stripe](/docs/data-pipelines/sources/stripe), [HubSpot](/docs/data-pipelines/sources/hubspot), or [Postgres](/docs/data-pipelines/sources/postgres), for example) and push it back out
 
 In other words, it's everything you need in one app with a single login and contract. A _genuine_ single source of truth for your product and customer data.
@@ -433,7 +434,7 @@ The [data warehouse](/warehouse) and [CDP](/cdp) extends that power to all your 
 
 It means PostHog digs through your product data, finds what's worth fixing, and has agents do the work.
 
-It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
+It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
 
 From there, [Scouts](/blog/what-is-a-scout) read across all of it and sort what's worth knowing from what's just noise. What clears the bar becomes a report in your inbox: an agent picks it up, roots out the cause, and opens a PR. You review and merge.
 

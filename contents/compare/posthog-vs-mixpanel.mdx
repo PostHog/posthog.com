@@ -25,7 +25,7 @@ PostHog and [Mixpanel](/compare/best-mixpanel-alternatives) are both product ana
 
 1. **Mixpanel** is a product analytics platform with web analytics, session replay, heatmaps, experiments, feature flags, and Metric Trees, plus a built-in AI agent and an MCP server. It's built for product managers and growth teams who want deep behavioral insights.
 
-2. **PostHog** is your product's context layer. On top of [product analytics](/product-analytics), it includes [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [surveys](/surveys), an [AI assistant](/ai), and more. A [data warehouse](/warehouse) and [data pipelines](/data-pipelines) tie it all together and unify that context into one source agents can read across. You can work with all of it from [Slack](/slack), the [CLI](/docs/cli), or your own editor via [the MCP](/mcp). It's built for engineers, AI builders, and product teams.
+2. **PostHog** is your product's context layer. On top of [product analytics](/product-analytics), it includes [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [surveys](/surveys), an [AI assistant](/ai), and more. A [data warehouse](/warehouse) and [data pipelines](/data-pipelines) tie it all together and unify that context into one source agents can read across. You can work with all of it from [Slack](/slack), the [CLI](/docs/cli), or your own editor via [the MCP](/mcp). It's built for engineers, AI builders, and product teams.
 
 In this post, we compare features, pricing, AI and MCP access, and the best fit for different teams.
 
@@ -42,8 +42,9 @@ PostHog puts all your data in one place and combines it with every tool you need
 - **[Experiments](/experiments)** for verifying improvements to your product and website
 - **[Error tracking](/error-tracking)** for monitoring exceptions and problems in your code
 - **[Logs](/logs)** for searching what your servers wrote, next to the replay and error they relate to
-- **[Surveys](/surveys)** for capturing user feedback, tracking NPS, and booking interviews
 - **[AI observability](/ai-observability)** for understanding how users interact with AI features
+- **[MCP analytics](/mcp-analytics)** for seeing which tools AI agents call on your MCP server and where they fail
+- **[Surveys](/surveys)** for capturing user feedback, tracking NPS, and booking interviews
 - **A built-in [data warehouse](/warehouse)** for analyzing your business and event data together
 
 In other words, it's [everything you need in one app](/products) with a single login and contract. A _genuine_ single source of truth for your product and customer data.
@@ -68,7 +69,7 @@ Want to know how much we'll charge? See our [pricing calculator](/pricing).
 <summary>PostHog vs Mixpanel: the short version</summary>
 
 - **Choose Mixpanel** if product managers and analysts own your analytics and want a polished, self-serve interface. It has experiments and feature flags on every plan, a built-in AI agent, and Metric Trees for tying metrics to goals (an Enterprise add-on). If you commit to yearly billing, its event pricing is lower than its month-to-month rate.
-- **Choose PostHog** if engineers need the context around the analytics too. Product analytics sits next to [session replay](/session-replay), [error tracking](/error-tracking), [logs](/logs), and [surveys](/surveys) on the same users, and Mixpanel has no equivalent for the last three. A built-in [data warehouse](/warehouse) brings in sources like Stripe and Zendesk. Anonymous events cost up to 80% less, and you can pay as you go without committing to a year.
+- **Choose PostHog** if engineers need the context around the analytics too. Product analytics sits next to [session replay](/session-replay), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and [surveys](/surveys) on the same users, and Mixpanel has no equivalent for the last three. A built-in [data warehouse](/warehouse) brings in sources like Stripe and Zendesk. Anonymous events cost up to 80% less, and you can pay as you go without committing to a year.
 
 Both include 1 million free events a month, session replay, heatmaps, experiments, feature flags, and a hosted MCP server for your agents.
  
@@ -459,7 +460,7 @@ A Business Associate Agreement for HIPAA compliance is available for customers w
 
 Choosing the right product analytics platform depends on your team's needs and technical depth. Here's a quick guide:
 
-- Want one platform that goes beyond analytics with [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), and [surveys](/surveys), plus a [data warehouse](/warehouse) for your business data and agents that work from [Slack](/slack) or [the MCP](/mcp), with transparent pricing and a generous free tier? Go with **PostHog**.
+- Want one platform that goes beyond analytics with [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and [surveys](/surveys), plus a [data warehouse](/warehouse) for your business data and agents that work from [Slack](/slack) or [the MCP](/mcp), with transparent pricing and a generous free tier? Go with **PostHog**.
 
 - Prefer a polished UI optimized for product managers and growth teams, with Metric Trees and connectors that sync data in from your warehouse? **Mixpanel** is a solid choice.
 
@@ -506,7 +507,7 @@ Choosing the right product analytics platform depends on your team's needs and t
 <details>
 <summary>What does it mean for PostHog to be your product's context layer?</summary>
 
-Mixpanel can tell you what your users did and what they saw; PostHog knows that too, as well as what broke, what your servers logged, and what they told you in a survey. That's because [product analytics](/product-analytics), [session replay](/session-replay), [error tracking](/error-tracking), [feature flags](/feature-flags), [logs](/logs), [surveys](/surveys), and [AI observability](/ai-observability) all share one model of users and sessions.
+Mixpanel can tell you what your users did and what they saw; PostHog knows that too, as well as what broke, what your servers logged, and what they told you in a survey. That's because [product analytics](/product-analytics), [session replay](/session-replay), [error tracking](/error-tracking), [feature flags](/feature-flags), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and [surveys](/surveys) all share one model of users and sessions.
  
 The [data warehouse](/warehouse) and [data pipelines](/data-pipelines) bring in the business data that lives elsewhere, like Stripe, HubSpot, or Postgres, and push data back out, so your agents can read across all of it. They can work from [Slack](/slack), the [web app](/ai), or your editor via [the MCP](/mcp), and they see your whole product, not just your events.
  
@@ -517,7 +518,7 @@ The [data warehouse](/warehouse) and [data pipelines](/data-pipelines) bring in 
 
 It means PostHog digs through your product data, finds what's worth fixing, and has agents do the work.
 
-It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
+It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
 
 From there, [Scouts](/blog/what-is-a-scout) read across all of it and sort what's worth knowing from what's just noise. What clears the bar becomes a report in your inbox: an agent picks it up, roots out the cause, and opens a PR. You review and merge.
 
