@@ -72,7 +72,7 @@ describe('eval file paths', () => {
     test('a changed snippet selects the pages that import it', () => {
         const { files } = loadEvalFiles(shared)
         const keys = changedSelection(files, [
-            'contents/docs/product-analytics/installation/_snippets/pa-installation-wrapper.tsx',
+            'contents/docs/product-analytics/installation/_snippets/pa-next-steps.mdx',
         ])
         assert.ok(keys.has('contents/docs/product-analytics/installation/go.eval.yaml#install'))
         assert.equal(changedSelection(files, ['contents/docs/product-analytics/_snippets/nothing.mdx']).size, 0)
