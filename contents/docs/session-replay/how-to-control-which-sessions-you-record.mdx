@@ -225,7 +225,7 @@ You can select a [feature flag](/docs/feature-flags) to control whether to recor
 2. Go to the [replay ingestion settings page](https://app.posthog.com/replay/settings#selectedSetting=replay-triggers).
 3. Link your newly created flag in the trigger group's **Feature flag** condition.
 
-When the SDK evaluates a trigger group's feature flag, it captures a `$feature_flag_called` event like any other flag check, so an event trigger on `$feature_flag_called` matches it. The SDK sends this event only once for each flag value, so in later sessions with the same flag value, the event trigger doesn't match.
+When the SDK evaluates a trigger group's feature flag, it captures a `$feature_flag_called` event like any other flag check, so an event trigger on `$feature_flag_called` matches it. By default, the SDK sends this event only once for each flag value, so in later sessions with the same flag value, the event trigger doesn't match. In the web SDK, if you set [`advanced_feature_flags_dedup_per_session`](/docs/libraries/js/config#advanced-configuration) to `true`, the SDK sends it again in each new session.
 
 ### Minimum duration
 
