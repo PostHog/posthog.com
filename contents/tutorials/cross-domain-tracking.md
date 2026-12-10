@@ -1,6 +1,9 @@
 ---
 title: How to set up cross-domain tracking in PostHog
-date: 2026-12-03
+date: 2026-12-10
+seo:
+  metaTitle: How to track users across domains and subdomains
+  metaDescription: Track the same user across your subdomains and separate domains with PostHog. Covers first-party cookies, bootstrapping IDs, and common setup problems.
 author:
 - ian-vanagas
 tags:
