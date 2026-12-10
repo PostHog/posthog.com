@@ -1,6 +1,5 @@
 import React from 'react'
 import ThankYou from './Helpers'
-import LastSessionRecap from './LastSessionRecap'
 import OpenConversations from './OpenConversations'
 import ShippingAndLearning from './ShippingAndLearning'
 
@@ -12,7 +11,6 @@ export default function LearnWithFriends(): JSX.Element {
                 <ShippingAndLearning />
             </div>
             <OpenConversations />
-            <LastSessionRecap />
             <ThankYou />
         </section>
     )

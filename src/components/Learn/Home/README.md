@@ -10,7 +10,7 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary` with every Learn TV video, grouped by product. Each card opens the video in its own window. See [`LearnTV`](../LearnTV/README.md) |
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
-| `/learn/friends` | `src/pages/learn/friends.tsx` | Community: Shipped by friends, Waiting for a community reply, Last session, and Thank you |
+| `/learn/friends` | `src/pages/learn/friends.tsx` | Community: Shipped by friends, Waiting for a community reply, and Thank you |
 | `/learn/forum` | `src/pages/learn/forum.tsx` | Forum: Live on the forum (this week, the busiest thread, a ticker of the latest replies), Trending for you, Debate of the month, Answer of the month, and Top repliers this month. It reads the forum and posts nothing |
 | `/learn/discord` | `src/pages/learn/discord.tsx` | Discord: Live on Discord (or Up next when nobody is in voice), Discorder of the week, then Recent convos |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
@@ -25,7 +25,7 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 | `index.tsx` | `LearnHome`: SEO, the `ReaderView` shell, the sidebar items, and the pocket guide collection |
 | `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
 | `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
-| `LearnWithFriends.tsx` | The Community section (`/learn/friends`): the heading, then Shipped by friends, Waiting for a community reply, Last session, and Thank you in one column. |
+| `LearnWithFriends.tsx` | The Community section (`/learn/friends`): the heading, then Shipped by friends, Waiting for a community reply, and Thank you in one column. |
 | `LearnDiscord.tsx` | The Discord section: `LiveOnDiscord`, `MemberSpotlight`, then `RecentDiscordConvos`. Never show usernames, avatars, attendee lists, or the Discord widget. Counts and conversation titles from the chosen public channels are fine: members were told in the server and in the terms |
 | `LiveOnDiscord.tsx` | The server card (a looping clip of the server, online and member counts) and the coworking voice channel, from `useDiscordLive`. The room card always lists the next 3 session dates from `useDiscordSessions` and the calendar subscribe link. When someone is in voice, a live banner (the headcount, a blinking "On air" sign, and a join button) sits on top. People in voice show only as a number, never names or avatars |
 | `MemberSpotlight.tsx` | Discorder of the week, from `contents/learn/discorder-of-the-week.json`: one Discord member, the project they are building, and why the team picked them. Spotlights are opt in: get the member's OK, avatar, and project words before you publish one |
@@ -35,8 +35,7 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 | `YourLearning.tsx` | The Your learning section |
 | `ShippingAndLearning.tsx` | Shipped by friends: the `shipping-and-learning` pinboard, at the top of `/learn/friends` |
 | `WaitingThreads.tsx` | `WaitingCard`: a thread with no reply yet, drawn as the asker's speech bubble with how long they have waited. `OpenConversations` uses it |
-| `LastSessionRecap.tsx` | Last session, below Waiting for a community reply: a staff memo of the last Discord session. Its text comes from `contents/learn/session-recap.json`, so a new recap is a content change. It never quotes member messages |
-| `Helpers.tsx` | Thank you, below Last session: one `ThankYouPostcard` per member |
+| `Helpers.tsx` | Thank you, below Waiting for a community reply: one `ThankYouPostcard` per member |
 | `useDiscordSessions.ts` | The shared `useSWR` hook for `/api/discord-sessions`, and the time labels in the reader's time zone |
 
 ## Sidebar
