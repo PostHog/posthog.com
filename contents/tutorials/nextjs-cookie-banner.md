@@ -35,7 +35,7 @@ Next, install PostHog's JavaScript Web SDK:
 npm install posthog-js@1
 ```
 
-To set up PostHog, create an `instrumentation-client.js` file in the root of your project. In it, initialize PostHog with your project token and API host from your [project settings](https://us.posthog.com/settings/project) like this:
+To set up PostHog, create an `instrumentation-client.js` file in the root of your project. In it, initialize PostHog with your project token and API host from your [project settings](https://app.posthog.com/settings/project) like this:
 
 ```js
 // instrumentation-client.js
@@ -70,7 +70,7 @@ posthog.init("<ph_project_token>", {
 
 This means PostHog doesn't set any cookies or capture any events until the user accepts or declines. If they decline, PostHog uses [cookieless tracking](/docs/privacy/data-collection#cookieless-tracking), which uses a privacy-preserving hash instead of a cookie.
 
-For PostHog to accept those cookieless events, go to **Settings** > **Project** > **Web analytics** in [PostHog](https://us.posthog.com/settings/project), turn on **Enable cookieless tracking**, and click **Save**. If this is off, PostHog discards events from users who decline.
+For PostHog to accept those cookieless events, go to **Settings** > **Project** > **Web analytics** in [PostHog](https://app.posthog.com/settings/project), turn on **Enable cookieless tracking**, and click **Save**. If this is off, PostHog discards events from users who decline.
 
 ## Creating a cookie banner
 
