@@ -48,6 +48,11 @@ export const doc: ComponentDoc = {
             Add a <Snippet.Inline>{'ScrollArea.Scrollbar'}</Snippet.Inline> for each direction that scrolls. Add{' '}
             <Snippet.Inline>{'ScrollArea.Corner'}</Snippet.Inline> when both directions scroll.
         </>,
+        <>
+            Scrolling passes on to the page at the edges of the area, and when the content fits. Add{' '}
+            <Snippet.Inline>{'overscroll-contain'}</Snippet.Inline> to the viewport only in an overlay, such as a dialog
+            or a drawer, where the page behind must not scroll.
+        </>,
     ],
     props: [
         {

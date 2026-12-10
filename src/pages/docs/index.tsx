@@ -2,6 +2,7 @@ import React from 'react'
 import { SEO } from 'components/seo'
 import Link from 'components/Link'
 import * as Icons from '@posthog/icons'
+import { HedgehogToilet } from '@posthog/brand/hoggies'
 import ReaderView from 'components/ReaderView'
 import OSButton from 'components/OSButton'
 import { AppsList } from 'components/Docs/AppsList'
@@ -177,6 +178,39 @@ export const DocsIndex = () => {
                         </div>
                     </div>
                 </header>
+
+                <div className="mb-4 mt-6 @3xl/docs:hidden">
+                    <Panel eyebrow="Reading on your phone?">
+                        <div className="flex items-start justify-between gap-3">
+                            <p className="m-0 text-sm leading-snug text-secondary">
+                                Docs are for robots. Try short pocket guides built for phones.
+                            </p>
+                            <HedgehogToilet
+                                variant="2"
+                                title="A hedgehog in glasses sitting on a toilet reading on a phone"
+                                className="-mt-12 w-24 shrink-0"
+                            />
+                        </div>
+                        <div className="mt-3">
+                            <OSButton
+                                asLink
+                                to="/learn"
+                                variant="primary"
+                                size="md"
+                                width="full"
+                                state={{ newWindow: true }}
+                                onClick={() =>
+                                    posthog?.capture('pocket_guide_interaction', {
+                                        kind: 'mobile_learn_callout_click',
+                                        placement: 'docs_index',
+                                    })
+                                }
+                            >
+                                Open PostHog Learn
+                            </OSButton>
+                        </div>
+                    </Panel>
+                </div>
 
                 <div className="flex flex-col gap-4 @3xl/docs:flex-row @3xl/docs:gap-6">
                     <div className="flex flex-1 flex-col gap-4 @3xl/docs:w-2/3">

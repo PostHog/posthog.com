@@ -66,9 +66,10 @@ export const doc: ComponentDoc = {
                 },
                 {
                     name: 'peek',
-                    type: 'boolean',
+                    type: "boolean | 'both'",
                     defaultValue: 'false',
-                    description: 'Shows 10% of the next slide, from 32px to 80px, with a soft edge fade.',
+                    description:
+                        "Shows 10% of the next slide, from 32px to 80px, with a soft edge fade. Use 'both' to also show the previous slide and center the active slide.",
                 },
                 {
                     name: 'autoplay',
@@ -88,6 +89,12 @@ export const doc: ComponentDoc = {
                     defaultValue: 'false',
                     description:
                         'Shows previous and next buttons on the left and right of the slides. They appear on hover and keyboard focus, and always on touch screens.',
+                },
+                {
+                    name: 'index',
+                    type: 'number',
+                    description:
+                        'Scrolls to this zero-based slide when it changes, by the shortest way around. Use it with onActiveIndexChange to keep the carousel in step with other controls.',
                 },
                 {
                     name: 'onActiveIndexChange',

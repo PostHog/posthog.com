@@ -149,6 +149,83 @@ Replace `URL_TO_PRICING_ANNOUNCEMENT` with the URL of the competitor’s pricing
 
 **Source:** <PrivateLink url="https://posthog.slack.com/archives/C093XHYMGBE/p1777914846235949?thread_ts=1777914846.235949&amp;cid=C093XHYMGBE">Slack discussion</PrivateLink>
 
+### Time outreach to their news with Bookwatch
+
+A message about something they shipped yesterday gets read. A message about nothing in particular does not.
+
+Bookwatch watches the public web for every account in your book (product launches, pricing changes, funding, hiring, news, and changelogs) and sends you a daily digest in Slack. To set it up, ask your PostHog agent in project 2 to run the `cs-bookwatch-setup` skill.
+
+**Suggested wording:**
+
+> Congrats on launching [feature] this week. If you want to see how people are using it, here's a funnel from first use to [outcome] built on the events you already send. [link]
+
+### Point out what their tracking is missing with Blindspot
+
+Customers already tell us what they care about through the insights, funnels, and dashboards they build. Blindspot crawls a customer's public site, checks which events their PostHog setup actually sends, and compares that with what their funnels need. It lists the steps they can't measure today, the exact event that would fill each one, and a link to the funnel they could have once it lands.
+
+Run the `blindspot` skill in Claude Code for a scan. Set up `cs-blindspot-watch-setup` to get notified when they add new insights or events, so you can follow up when their tracking changes.
+
+**Suggested wording:**
+
+> Your signup funnel goes from landing page to account created, but there's no event for the pricing page or plan selected, so you can't see where people drop before checkout. Adding `plan_selected` with the plan name would fill that gap. Here's the funnel you'd get once it's in. [link]
+
+### Lead with something that is broken
+
+Broken things get the fastest replies. Beyond outdated SDKs and query failures (both covered above), check for:
+
+- Batch exports or data warehouse syncs that are failing.
+- Billing limits that are about to cut off data mid-month.
+- Deprecations and migrations that affect them, with the date and what they need to do.
+
+Lead with the problem and the fix, not with a request to meet.
+
+### Reach the person who cares about the bill
+
+Engineers who chose PostHog may not care what it costs. Someone in finance, procurement, or operations usually does, and they may not use PostHog at all.
+
+Find them through the billing contact on the account, whoever signed the last order form, or LinkedIn. Send them a short note with a real number, for example how much they could save each month by cleaning up unused events, or what a prepaid credit discount would come to at their current spend. Then ask them to introduce you to the people who run PostHog day to day.
+
+Keep it additive. The message is "here is money you could keep", never "your engineers set this up wrong."
+
+### Reach the people who read the data
+
+The engineers who installed PostHog are often not the people who use it most. PMs, marketers, founders, and analysts who open dashboards every week are better contacts, and they are more likely to want help.
+
+Look at who views dashboards and insights most often, then send one of them a specific improvement to a dashboard they already use, like a breakdown that would answer the question it is built around, or a filter that removes internal traffic.
+
+### Send the work, not the offer
+
+"Want to hop on a call?" asks them for time. A finished piece of work gives them something, like an insight or funnel built on their data, a short Loom walking through something you found, or a savings breakdown by product with the change behind each number.
+
+Build it in their project when it can't harm anything. An insight, dashboard, or notebook changes nothing for the customer and takes one click to delete, and a finished insight they can open beats instructions for building it. Anything that changes their data, tracking, billing, or what their users see still needs their go-ahead.
+
+### Use dates they already care about
+
+Some dates matter to the customer whether or not they talk to you. Credits running out, a renewal coming up, a billing limit about to hit, or a product trial ending. Reach out well ahead of time with what will happen and what they can do about it.
+
+### Practice unreasonable hospitality
+
+The tactics above are useful. This one is memorable. Unreasonable hospitality means doing something for a customer that no reasonable person would expect from their account manager, because you noticed something about them as a person.
+
+One of our account managers had been working on an annual deal for months. On a call she noticed her champion had three books from the same series on the shelf behind him, so she ordered him the fourth. Nobody expects their account manager to buy them a book, much less notice which one they need next. That kind of gesture gets six-figure deals over the line.
+
+It works because it is specific to them. A generic gift is marketing. A gift that shows you were paying attention is a relationship. Some ideas to get you started:
+
+- **Notice what's around them.** Books on a shelf, a team jersey, a dog that walks through every call, a guitar on the wall. Send the next book, a toy for the dog, or tickets to the game.
+- **Feed the office.** Send cakes, donuts, or lunch to their office on launch day, after a big release, or for no reason at all.
+- **Bribe them, openly.** Offer a [merch code](/handbook/company/merch-store#customers) in exchange for a 15-minute chat, and say it like the joke it is. People reply to a message that makes them smile.
+- **Celebrate their wins.** A funding round, a launch, a big hire, or a year on PostHog is a reason to send something, a handwritten card, or a shout-out on social.
+- **Welcome their new people.** When someone new joins their team, send them merch in their first week.
+- **Be their customer.** Sign up for their product, give real feedback, upvote their launch, or leave them a review.
+- **Make introductions.** Connect them with someone who could become their customer, partner, or hire.
+- **Show up.** If you are in their city, offer coffee, or invite them to a [cohort dinner](/handbook/customer-success/cohort-dinners).
+
+Keep gifts modest and personal, follow our [spending money](/handbook/people/spending-money) guidance, and check whether the customer's company has gift rules (public sector and some large companies do). Creativity counts for more than cost.
+
+### Last resort, ask for help from higher up
+
+At PostHog, the person closest to the customer drives the relationship. Only bring in someone senior when everything above has failed on a large account. A short note from a PostHog exec to theirs can sometimes open a door you can't. Keep it to one or two lines about their business, and make sure you are copied so you can take it from there.
+
 ## Meta-tactics
 
 Cross-cutting patterns that apply to any outreach above, regardless of which trigger you use.
@@ -179,6 +256,18 @@ Don't push when they push back. Close the loop publicly with a clean "let's put 
 ### Strike while energy is high
 
 Same-day follow-ups after calls beat polished follow-ups sent a week later. Small unexpected perks (custom merch codes, personalized touches) sent in the momentum window punch above their weight.
+
+### Don't mention changes you saw them make
+
+Don't name specific settings, flags, or pages you saw them change or view in their account unless you've already discussed it with them. It can feel like we are watching them. Lead with usage numbers and an open question instead.
+
+### Log what you sent
+
+Never send the same finding twice. Blindspot keeps a log of its scans for this, and a note on the account in Customer Analytics works for everything else.
+
+### It's fine if they never reply
+
+If usage is healthy and they keep getting value, a quiet account is not a failing account. Keep Bookwatch and Blindspot watching, and reach out when something real comes up.
 
 ## Investigating further with MCP
 

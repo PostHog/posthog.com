@@ -23,7 +23,7 @@ const LARGE_IMAGE_BYTES = 1000000
 const CHECKED_URL_PREFIX =
     /^\/(docs|blog|tutorials|handbook|product-engineers|founders|newsletter|customers|spotlight)\//
 // Pages that gatsby/createPages.ts builds from API data, with no file under contents/.
-const GENERATED_URL_PATTERN = /\/(api|references|tags|categories)(\/|$)|^\/docs\/data-pipelines\/\w+s\//
+const GENERATED_URL_PATTERN = /\/(api|tags|categories)(\/|$)|^\/docs\/data-pipelines\/\w+s\//
 const POCKET_GUIDES_PATH = 'src/constants/pocketGuides.ts'
 const PRODUCTION_ORIGIN = 'https://posthog.com'
 const MAX_PRODUCTION_CHECKS = 50

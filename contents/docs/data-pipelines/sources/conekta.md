@@ -33,7 +33,9 @@ You'll be asked for:
 
 <SyncModes />
 
-All Conekta tables are full refresh. Each sync replaces the contents of the table.
+The `orders` table supports incremental sync on `updated_at` or `created_at`. Conekta filters orders by time on the server, so each sync fetches only the orders that changed or were created since the last sync. The filter includes the last synced value, so PostHog merges the rows on `id` to remove duplicates. Append-only sync is not available for `orders`.
+
+The other tables (`antifraud_blacklists`, `antifraud_whitelists`, `balance`, `charges`, `checkouts`, `companies`, `customers`, `events`, `payment_sources`, `payout_orders`, `plans`, `subscriptions`, `transactions`, and `transfers`) use full refresh, because their Conekta endpoints don't have a time filter. Each sync replaces the contents of these tables.
 
 ## Configuration
 

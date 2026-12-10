@@ -1353,7 +1353,7 @@ export const handbookSidebar = [
         ],
     },
     {
-        name: 'Sales, CS & Onboarding',
+        name: 'Sales & Customer Success',
         url: '',
         children: [
             {
@@ -1367,6 +1367,10 @@ export const handbookSidebar = [
                     {
                         name: 'Overview',
                         url: '/handbook/growth/sales/overview',
+                    },
+                    {
+                        name: 'Customer journey and coverage model',
+                        url: '/handbook/growth/sales/customer-journey',
                     },
                     {
                         name: 'CSM and TAM dual coverage',
@@ -1411,10 +1415,6 @@ export const handbookSidebar = [
                         url: '/handbook/growth/sales/running-trials',
                     },
                     {
-                        name: 'Selling and procuring via AWS Marketplace',
-                        url: '/handbook/growth/sales/selling-via-aws',
-                    },
-                    {
                         name: 'Utilization by business type',
                         url: '/handbook/growth/sales/utilization-by-business-type',
                     },
@@ -1437,36 +1437,20 @@ export const handbookSidebar = [
                         url: '/handbook/growth/sales/how-we-work',
                     },
                     {
-                        name: 'Product-led sales',
-                        url: '/handbook/growth/sales/product-led-sales',
-                    },
-                    {
-                        name: 'PLG lead qualification',
-                        url: '/handbook/growth/sales/product-led-lead-qualification',
-                    },
-                    {
-                        name: 'How to pitch self-driving',
-                        url: '/handbook/growth/sales/how-to-pitch-self-driving',
-                    },
-                    {
-                        name: 'Reverse demo calls',
-                        url: '/handbook/growth/sales/reverse-demo-calls',
+                        name: 'TAM Excellence',
+                        url: '/handbook/growth/sales/tam-excellence',
                     },
                     {
                         name: 'Expansion, cross-sell & retention',
                         url: '/handbook/growth/sales/expansion-and-retention',
                     },
                     {
-                        name: 'Expansion strategies',
-                        url: '/handbook/growth/sales/expansion-strategies',
+                        name: 'Product-led sales',
+                        url: '/handbook/growth/sales/product-led-sales',
                     },
                     {
-                        name: "Evaluating an account's growth potential",
-                        url: '/handbook/growth/sales/evaluating-growth-potential',
-                    },
-                    {
-                        name: 'TAM Excellence',
-                        url: '/handbook/growth/sales/tam-excellence',
+                        name: 'PLG lead qualification',
+                        url: '/handbook/growth/sales/product-led-lead-qualification',
                     },
                     {
                         name: 'Getting people to talk to you',
@@ -1522,6 +1506,10 @@ export const handbookSidebar = [
                     },
                     {
                         name: 'Automation & AI',
+                    },
+                    {
+                        name: 'How we set up our agents',
+                        url: '/handbook/customer-success/how-we-set-up-our-agents',
                     },
                     {
                         name: 'How we use automation',
@@ -1630,91 +1618,87 @@ export const handbookSidebar = [
                 ],
             },
             {
-                name: 'Shareable guides',
+                name: 'How we sell (shared)',
                 url: '',
                 children: [
                     {
-                        name: 'Designing events for per-entity metrics',
-                        url: '/handbook/customer-success/shareable-guides/designing-events-for-per-entity-metrics',
+                        name: 'Reverse demo calls',
+                        url: '/handbook/growth/sales/reverse-demo-calls',
                     },
                     {
-                        name: 'Instrumenting PostHog in the development process',
-                        url: '/handbook/customer-success/shareable-guides/instrumenting-posthog-in-the-development-process',
+                        name: 'Expansion strategies',
+                        url: '/handbook/growth/sales/expansion-strategies',
                     },
                     {
-                        name: 'LLM cost optimization',
-                        url: '/handbook/customer-success/shareable-guides/llm-cost-optimization',
+                        name: "Evaluating an account's growth potential",
+                        url: '/handbook/growth/sales/evaluating-growth-potential',
                     },
                     {
-                        name: 'Setting up Replay Vision scanners',
-                        url: '/handbook/customer-success/shareable-guides/replay-vision-scanners',
+                        name: 'Playbook for growing an account',
+                        url: '/handbook/growth/sales/grow-an-account',
+                    },
+                    {
+                        name: 'Use-case selling',
+                        url: '/handbook/growth/use-case-selling/use-case-selling',
+                        children: [
+                            {
+                                name: 'Product Intelligence',
+                                url: '/handbook/growth/use-case-selling/product-intelligence',
+                            },
+                            {
+                                name: 'Release Engineering',
+                                url: '/handbook/growth/use-case-selling/release-engineering',
+                            },
+                            {
+                                name: 'Observability',
+                                url: '/handbook/growth/use-case-selling/observability',
+                            },
+                            {
+                                name: 'Growth & Marketing',
+                                url: '/handbook/growth/use-case-selling/growth-and-marketing',
+                            },
+                            {
+                                name: 'AI/LLM Observability',
+                                url: '/handbook/growth/use-case-selling/ai-llm-observability',
+                            },
+                            {
+                                name: 'Data Infrastructure',
+                                url: '/handbook/growth/use-case-selling/data-infrastructure',
+                            },
+                            {
+                                name: 'Customer Experience',
+                                url: '/handbook/growth/use-case-selling/customer-experience',
+                            },
+                        ],
+                    },
+                    {
+                        name: 'Cross-selling',
+                        url: '',
+                        children: [
+                            {
+                                name: 'How we upsell and cross-sell',
+                                url: '/handbook/growth/cross-selling/how-we-upsell-and-cross-sell',
+                            },
+                            {
+                                name: 'Tracking cross sells',
+                                url: '/handbook/growth/cross-selling/tracking-cross-sells',
+                            },
+                            {
+                                name: 'Cross sell motions',
+                                url: '/handbook/growth/cross-selling/cross-sell-motions',
+                            },
+                            {
+                                name: 'Error Tracking cross-sell',
+                                url: '/handbook/growth/cross-selling/error-tracking-cross-sell',
+                            },
+                        ],
                     },
                 ],
             },
             {
-                name: 'Use-case selling',
-                url: '/handbook/growth/use-case-selling/use-case-selling',
-                children: [
-                    {
-                        name: 'Product Intelligence',
-                        url: '/handbook/growth/use-case-selling/product-intelligence',
-                    },
-                    {
-                        name: 'Release Engineering',
-                        url: '/handbook/growth/use-case-selling/release-engineering',
-                    },
-                    {
-                        name: 'Observability',
-                        url: '/handbook/growth/use-case-selling/observability',
-                    },
-                    {
-                        name: 'Growth & Marketing',
-                        url: '/handbook/growth/use-case-selling/growth-and-marketing',
-                    },
-                    {
-                        name: 'AI/LLM Observability',
-                        url: '/handbook/growth/use-case-selling/ai-llm-observability',
-                    },
-                    {
-                        name: 'Data Infrastructure',
-                        url: '/handbook/growth/use-case-selling/data-infrastructure',
-                    },
-                    {
-                        name: 'Customer Experience',
-                        url: '/handbook/growth/use-case-selling/customer-experience',
-                    },
-                ],
-            },
-            {
-                name: 'Cross-selling',
+                name: 'Managing customers (shared)',
                 url: '',
                 children: [
-                    {
-                        name: 'How we upsell and cross-sell',
-                        url: '/handbook/growth/cross-selling/how-we-upsell-and-cross-sell',
-                    },
-                    {
-                        name: 'Tracking cross sells',
-                        url: '/handbook/growth/cross-selling/tracking-cross-sells',
-                    },
-                    {
-                        name: 'Cross sell motions',
-                        url: '/handbook/growth/cross-selling/cross-sell-motions',
-                    },
-                    {
-                        name: 'Error Tracking cross-sell',
-                        url: '/handbook/growth/cross-selling/error-tracking-cross-sell',
-                    },
-                ],
-            },
-            {
-                name: 'Account management',
-                url: '',
-                children: [
-                    {
-                        name: 'Customer journey and coverage model',
-                        url: '/handbook/growth/sales/customer-journey',
-                    },
                     {
                         name: 'Allocating accounts',
                         url: '/handbook/growth/sales/account-allocation',
@@ -1744,9 +1728,15 @@ export const handbookSidebar = [
                         url: '/handbook/account-management/getting-people-to-talk-to-you',
                     },
                     {
-                        name: 'Health tracking',
-                        url: '/handbook/customer-success/health-tracking',
+                        name: 'Tracking feature requests',
+                        url: '/handbook/customer-success/feature-requests',
                     },
+                ],
+            },
+            {
+                name: 'Churn and retention (shared)',
+                url: '',
+                children: [
                     {
                         name: 'Customer health checks',
                         url: '/handbook/customer-success/health-checks',
@@ -1756,24 +1746,20 @@ export const handbookSidebar = [
                         url: '/handbook/growth/sales/risk-mitigation-and-churn-prevention',
                     },
                     {
-                        name: 'Learn from churn',
-                        url: '/handbook/customer-success/customer-churn-retros',
+                        name: 'When a champion leaves',
+                        url: '/handbook/customer-success/champion-leaves',
+                    },
+                    {
+                        name: 'Health tracking',
+                        url: '/handbook/customer-success/health-tracking',
                     },
                     {
                         name: 'Common churn reasons',
                         url: '/handbook/customer-success/churn-reasons',
                     },
                     {
-                        name: 'When a champion leaves',
-                        url: '/handbook/customer-success/champion-leaves',
-                    },
-                    {
-                        name: 'Tracking feature requests',
-                        url: '/handbook/customer-success/feature-requests',
-                    },
-                    {
-                        name: 'Playbook for growing an account',
-                        url: '/handbook/growth/sales/grow-an-account',
+                        name: 'Learn from churn',
+                        url: '/handbook/customer-success/customer-churn-retros',
                     },
                 ],
             },
@@ -1784,6 +1770,10 @@ export const handbookSidebar = [
                     {
                         name: 'Contract rules',
                         url: '/handbook/growth/sales/contract-rules',
+                    },
+                    {
+                        name: 'Selling and procuring via AWS Marketplace',
+                        url: '/handbook/growth/sales/selling-via-aws',
                     },
                     {
                         name: 'Creating contracts',
@@ -1832,10 +1822,6 @@ export const handbookSidebar = [
                         url: '/handbook/growth/sales/automations',
                     },
                     {
-                        name: 'User event streams',
-                        url: '/handbook/growth/sales/user-event-streams',
-                    },
-                    {
                         name: 'Historical imports',
                         url: '/handbook/growth/sales/historical-import',
                     },
@@ -1843,16 +1829,34 @@ export const handbookSidebar = [
                         name: 'Metabase account analysis',
                         url: '/handbook/onboarding/metabase-account-analysis',
                     },
-                    {
-                        name: 'Creating sandboxes',
-                        url: '/handbook/growth/sales/sandboxes',
-                    },
                 ],
             },
             {
-                name: 'Enablement & resources',
+                name: 'Enablement & resources (shared)',
                 url: '',
                 children: [
+                    {
+                        name: 'Shareable guides',
+                        url: '',
+                        children: [
+                            {
+                                name: 'Designing events for per-entity metrics',
+                                url: '/handbook/customer-success/shareable-guides/designing-events-for-per-entity-metrics',
+                            },
+                            {
+                                name: 'Instrumenting PostHog in the development process',
+                                url: '/handbook/customer-success/shareable-guides/instrumenting-posthog-in-the-development-process',
+                            },
+                            {
+                                name: 'LLM cost optimization',
+                                url: '/handbook/customer-success/shareable-guides/llm-cost-optimization',
+                            },
+                            {
+                                name: 'Setting up Replay Vision scanners',
+                                url: '/handbook/customer-success/shareable-guides/replay-vision-scanners',
+                            },
+                        ],
+                    },
                     {
                         name: 'Product enablement',
                         url: '/handbook/growth/sales/product-enablement',
@@ -1864,6 +1868,10 @@ export const handbookSidebar = [
                     {
                         name: 'Matching PostHog to a business type',
                         url: '/handbook/growth/sales/utilization-by-business-type',
+                    },
+                    {
+                        name: 'Creating sandboxes',
+                        url: '/handbook/growth/sales/sandboxes',
                     },
                     {
                         name: 'Customer industry segments',
@@ -1888,6 +1896,10 @@ export const handbookSidebar = [
                     {
                         name: 'Chrome extension billing case study',
                         url: '/handbook/onboarding/chrome-extension-billing-case-study-wildfire',
+                    },
+                    {
+                        name: 'How to pitch self-driving',
+                        url: '/handbook/growth/sales/how-to-pitch-self-driving',
                     },
                     {
                         name: 'Workflows enablement',
@@ -1930,16 +1942,6 @@ export const handbookSidebar = [
                                 url: '/handbook/growth/sales/observability-positioning',
                             },
                         ],
-                    },
-                ],
-            },
-            {
-                name: 'GTM engineering',
-                url: '/teams/gtm-engineering',
-                children: [
-                    {
-                        name: 'Overview',
-                        url: '/teams/gtm-engineering',
                     },
                 ],
             },
@@ -2878,10 +2880,6 @@ export const docsMenu = {
                                     url: '/docs/libraries/js/config',
                                 },
                                 {
-                                    name: 'Snippet versioning',
-                                    url: '/docs/libraries/js/snippet-versioning',
-                                },
-                                {
                                     name: 'Security',
                                     url: '/docs/libraries/js/security',
                                 },
@@ -2890,12 +2888,8 @@ export const docsMenu = {
                                     url: '/docs/libraries/js/persistence',
                                 },
                                 {
-                                    name: 'Types',
-                                    url: '/docs/libraries/js/types',
-                                },
-                                {
-                                    name: 'Reference',
-                                    url: '/docs/references/posthog-js',
+                                    name: 'Version 1.x.x',
+                                    url: '/docs/libraries/js/1.x.x',
                                 },
                             ],
                         },
@@ -3563,6 +3557,14 @@ export const docsMenu = {
                                 {
                                     name: 'Depot CI',
                                     url: '/docs/api/oidc/depot',
+                                },
+                                {
+                                    name: 'Claude Managed Agents',
+                                    url: '/docs/api/oidc/claude-managed-agents',
+                                },
+                                {
+                                    name: 'Custom OIDC issuer',
+                                    url: '/docs/api/oidc/custom-issuer',
                                 },
                             ],
                         },
@@ -6466,7 +6468,7 @@ export const docsMenu = {
                     children: [
                         {
                             name: 'JavaScript web SDK',
-                            url: '/docs/references/posthog-js?filter=error-tracking',
+                            url: '/docs/libraries/js/1.x.x#error-tracking',
                         },
                         {
                             name: 'Node.js SDK',
@@ -7387,6 +7389,11 @@ export const docsMenu = {
                             name: 'Ollama',
                             url: '/docs/ai-observability/installation/ollama',
                             platformLogo: 'ollama',
+                        },
+                        {
+                            name: 'Apple Foundation Models',
+                            url: '/docs/ai-observability/installation/apple-foundation-models',
+                            platformLogo: 'ios',
                         },
                         {
                             name: 'AWS Bedrock',

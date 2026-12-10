@@ -212,6 +212,9 @@ We decide case by case whether to restore access or let the customer subscribe a
 - GST: India-based customers are required to provide their GSTIN when signing up. The customer is liable to manage all GST under the Reverse Charge Mechanism.
 - 3DS payment failures: Indian banks require 3DS (one time password) for international card payments. The customer is responsible for completing the 3DS step (our billing system sends a couple of reminders) without which the payment will fail.
 
+### Sales tax on invoices
+
+We collect tax on usage invoices. We do not collect tax on prepaid credit invoices. When the customer spends their credits, the usage invoice includes tax, if tax applies.
 
 ### Withholding taxes
 PostHog Inc is a US incorporated company and a US tax resident and we do not claim benefits under any Double Taxation Avoidance Agreements (DTAA). To support this, we provide:
