@@ -91,7 +91,7 @@ If self-hosting matters more to you than mobile specifically, our guide to the [
 
 ### What is PostHog?
 
-[PostHog](/) (that's us 👋) is your product's context layer. It includes product analytics and a whole bunch more, such as [A/B testing](/experiments), [feature flags](/feature-flags), [error tracking](/error-tracking), [AI observability](/ai-observability), [web analytics](/web-analytics), [surveys](/surveys), [logs](/logs), and [session replays](/session-replay), all writing to the same database and tied to the same users, so a crash arrives with the replay and the flags behind it. 
+[PostHog](/) (that's us 👋) is your product's context layer. It includes product analytics and a whole bunch more, such as [A/B testing](/experiments), [feature flags](/feature-flags), [error tracking](/error-tracking), [web analytics](/web-analytics), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [surveys](/surveys), [logs](/logs), and [session replays](/session-replay), all writing to the same database and tied to the same users, so a crash arrives with the replay and the flags behind it. 
 
 A [data warehouse](/warehouse) syncs in your external data alongside, and you can work with all of it from [Slack](/slack), the [CLI](/docs/cli), or your editor via [the MCP](/mcp).
 
@@ -423,7 +423,7 @@ The [data warehouse](/warehouse) and [CDP](/cdp) extend that to the business dat
 
 It means PostHog digs through your product data, finds what's worth fixing, and has agents do the work.
 
-It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
+It starts with context. A full suite of developer tools – [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
 
 From there, [Scouts](/blog/what-is-a-scout) read across all of it and sort what's worth knowing from what's just noise. What clears the bar becomes a report in your inbox: an agent picks it up, roots out the cause, and opens a PR. You review and merge.
 
@@ -543,7 +543,7 @@ For a detailed comparison, see our guide to the [best mobile app session replay 
 
 **PostHog** is more than a mobile analytics tool. It's your product's context layer: every tool you need to build a successful product, in one platform, from a single SDK for mobile.
  
-- **All-in-one toolkit:** [Product analytics](/product-analytics), [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [surveys](/surveys), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [workflows](/workflows), and more.
+- **All-in-one toolkit:** [Product analytics](/product-analytics), [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [surveys](/surveys), [error tracking](/error-tracking), [logs](/logs), [workflows](/workflows), and more.
 - **Built for mobile:** Native iOS and Android SDKs plus React Native, Flutter, Kotlin Multiplatform, and Unity, with offline event queuing, mobile session replay with masking, and rage-tap detection on iOS
 - **Agent-ready:** A free [MCP server](/mcp), a [Slack app](/slack), and a [CLI](/docs/cli), so your coding agent sees your product data without leaving the editor
 - **Developer-first:** Transparent APIs, [SQL query builder](/docs/data-warehouse/sql), open source, and a [public roadmap](/roadmap)

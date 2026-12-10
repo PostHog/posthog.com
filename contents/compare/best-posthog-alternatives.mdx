@@ -22,7 +22,7 @@ seo:
 
 import ProductComparisonTable from 'components/ProductComparisonTable'
 
-PostHog is your product's context layer. It combines [product analytics](/product-analytics), [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [surveys](/surveys), and more. 
+PostHog is your product's context layer. It combines [product analytics](/product-analytics), [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [surveys](/surveys), and more. 
 
 All your data lives in one place, tied to the same users and sessions. A [data warehouse](/context-warehouse) pulls in the business data that lives elsewhere – [Stripe](/docs/data-pipelines/sources/stripe), [HubSpot](/docs/data-pipelines/sources/hubspot), [Postgres](/docs/data-pipelines/sources/postgres), and [dozens more](/docs/data-pipelines/sources) – and a [CDP](/data-pipelines) pushes it back out to the tools you already use. You can query all of it with SQL, or hand it to an agent from [Slack](/slack) or your editor via [the MCP](/mcp).
 
@@ -52,6 +52,7 @@ PostHog is a product development platform that includes:
 - **[CDP](/data-pipelines):** Send data to and from PostHog with a library of integrations and transformations.
 - **[Logs](/logs):** Capture and search log data alongside your analytics and session replays.
 - **[Workflows](/workflows):** Automate actions and notifications based on product events.
+- **[MCP analytics](/mcp-analytics):** See which tools AI agents call on your MCP server, where they fail, and what they ask for that you don't support yet.
 - **[Surveys](/surveys):** Targeted, multi-step surveys with NPS, CSAT, and PMF templates.
 - **[PostHog AI](/ai):** Built-in AI tools including an MCP server, natural language querying, AI-powered session summaries, and more.
 - **[MCP](/mcp), [Slack](/slack), and [CLI](/docs/cli):** Use everything below from your editor, a Slack thread, or your terminal, so your coding agent can query product data and ship a fix without you copying anything between tabs.
@@ -692,7 +693,7 @@ The [data warehouse](/warehouse) and [CDP](/cdp) extends that power to all your 
 
 It means PostHog can dig through your product data, find what's worth fixing, and have agents do the work for you.
 
-It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
+It starts with context. A full suite of developer tools – [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
 
 From there, [Scouts](/blog/what-is-a-scout) read across all of it and sort what's worth knowing from what's just noise. What clears the bar becomes a report in your inbox: an agent picks it up, roots out the cause, and opens a PR. You review and merge.
 

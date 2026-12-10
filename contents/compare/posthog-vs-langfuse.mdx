@@ -13,7 +13,7 @@ tags:
     - Comparisons
 seo:
     metaTitle: 'PostHog vs Langfuse in-depth tool comparison'
-    metaDescription: "PostHog is an all-in-one developer platform with AI observability. Langfuse is a dedicated AI engineering platform. Here's how they compare on features and pricing."
+    metaDescription: "PostHog is your product's context layer, with AI observability built in. Langfuse is a dedicated AI engineering platform. Here's how they compare on features and pricing."
 sidebar: Compare
 ---
 
@@ -27,7 +27,7 @@ But they take different roads to get there, and which road you want depends on w
 
 1. **Langfuse** is a dedicated [AI observability](/blog/what-is-ai-observability) platform with deep tracing, prompt management, evaluation pipelines, and dataset experiments. It's open source (MIT licensed), self-hostable, and built for teams that want to own every layer of their AI stack. It was acquired by ClickHouse in January 2026.
 
-2. **PostHog** is a developer platform for building self-driving products. [AI observability](/ai-observability) is one of many tools alongside [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [surveys](/surveys), and more. It's built for AI-pilled teams who want to discover issues wherever they exist, make improvements fast, and evaluate that they actually work. 
+2. **PostHog** is your product's context layer. [AI observability](/ai-observability) is one of many tools alongside [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [MCP analytics](/mcp-analytics), [surveys](/surveys), and more. It's built for AI-pilled teams who want to discover issues wherever they exist, make improvements fast, and evaluate that they actually work. 
 
 ## How is PostHog different?
 
@@ -243,7 +243,7 @@ The platform you choose for LLM or AI observability will depend on your current 
 
 It means PostHog digs through your product data, finds what's worth fixing, and has agents do the work.
 
-It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
+It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
 
 From there, [Scouts](/blog/what-is-a-scout) read across all of it and sort what's worth knowing from what's just noise. What clears the bar becomes a report in your inbox: an agent picks it up, roots out the cause, and opens a PR. You review and merge.
 
@@ -254,7 +254,7 @@ You can steer it from [Slack](/slack), the [web app](/ai), or your own editor vi
 <details>
 <summary>What's the main difference between PostHog and Langfuse?</summary>
 
-**Langfuse** is a dedicated LLM observability tool that provides tracing, prompt management, evaluation, and annotation queues. **PostHog** is an all-in-one platform for self-driving products where AI observability is one tool alongside [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), and more. 
+**Langfuse** is a dedicated LLM observability tool that provides tracing, prompt management, evaluation, and annotation queues. **PostHog** is your product's context layer, where AI observability is one tool alongside [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [MCP analytics](/mcp-analytics), and more. 
 
 The difference comes down to depth versus breadth. While Langfuse goes deeper on LLM-specific workflows, PostHog connects your LLM data to everything else happening in your product.
 
