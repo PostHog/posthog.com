@@ -27,8 +27,6 @@ import daddAi from 'hoggies/dadd-ai-2.png'
 import deskWizard from 'hoggies/desk-wizard.png'
 import construction from 'hoggies/construction-1.png'
 
-const AUTOPLAY_MS = 5000
-
 type StoryPerson = {
     firstName: string
     lastName: string
@@ -300,7 +298,7 @@ const IdealEmployeeProfile: React.FC = () => {
 
     return (
         <section id="iep" className="not-prose @container mt-24">
-            <div className="grid items-center gap-x-10 gap-y-12 @3xl:grid-cols-[minmax(0,34rem)_1fr]">
+            <div className="grid items-center gap-y-12 @3xl:grid-cols-[minmax(0,50rem)_auto]">
                 <div>
                     <h2 className="m-0 text-4xl font-bold leading-tight">Our ideal employee is...</h2>
                     <p className="mb-0 mt-3 text-base text-secondary">
@@ -311,10 +309,11 @@ const IdealEmployeeProfile: React.FC = () => {
                     <Carousel
                         label="Ideal employee profile"
                         arrows
-                        autoplay={AUTOPLAY_MS}
+                        dots={false}
                         index={active}
                         onActiveIndexChange={setActive}
                         peek="both"
+                        peekWidth="clamp(3rem, 15%, 7rem)"
                         className="mt-8"
                     >
                         {profiles.map(({ article, subject, color, description, story }) => (
