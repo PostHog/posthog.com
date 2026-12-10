@@ -4,7 +4,10 @@ sidebar: Docs
 showTitle: true
 author:
   - ian-vanagas
-date: 2026-12-03
+date: 2026-12-10
+seo:
+  metaTitle: How to reduce event volume and lower costs in PostHog
+  metaDescription: Capture fewer unwanted events in PostHog. Configure autocapture, skip development traffic, gate events with feature flags, and drop or sample events.
 tags:
   - events
   - apps
