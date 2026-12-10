@@ -163,20 +163,6 @@ GROUP BY tool
 ORDER BY input_requests DESC
 ```
 
-## Tool calls from clients that declared form elicitation
-
-Compares tool calls from clients that declared form elicitation with the calls from clients that reported their capabilities at all. Calls without `$mcp_client_capabilities` come from clients that did not report, so the query counts them apart instead of as unsupported.
-
-```sql
-SELECT
-  countIf(properties.$mcp_client_capabilities IS NOT NULL) AS reported_calls,
-  countIf(has(JSONExtract(coalesce(toString(properties.$mcp_client_capabilities), '[]'), 'Array(String)'), 'elicitation.form')) AS form_calls,
-  count() - reported_calls AS unreported_calls
-FROM events
-WHERE event = '$mcp_tool_call'
-  AND timestamp > now() - INTERVAL 30 DAY
-```
-
 ## Tool call volume by client and tool, daily
 
 Use this query to show daily call volume on a dashboard.
