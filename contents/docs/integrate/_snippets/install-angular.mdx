@@ -20,9 +20,9 @@ Generate environment files for your project with `ng g environments`. Configure 
 <Tab.Panels>
   <Tab.Panel>
 
-  For Angular v17 and above, you can set up PostHog as a singleton service. To do this, start by creating and injecting a `PosthogService` instance.
+  For Angular v17 and above, you can set up PostHog as a singleton service. To do this, start by creating and injecting a `Posthog` service instance.
 
-  Create a service by running `ng g service services/posthog`. This creates `src/app/services/posthog.ts` (or `posthog.service.ts` on Angular 17 to 19). The service should look like this:
+  Create a service by running `ng g service services/posthog`. This creates `src/app/services/posthog.ts` with a `Posthog` class (or `posthog.service.ts` with a `PosthogService` class on Angular 17 to 19). Keep the generated class name so the generated test still passes. The service should look like this:
 
   ```ts file=posthog.ts
   // src/app/services/posthog.ts
@@ -31,7 +31,7 @@ Generate environment files for your project with `ng g environments`. Configure 
   import { environment } from "../../environments/environment";
 
   @Injectable({ providedIn: "root" })
-  export class PosthogService {
+  export class Posthog {
     constructor(
       private ngZone: NgZone,
     ) {
@@ -50,24 +50,23 @@ Generate environment files for your project with `ng g environments`. Configure 
 
   The service is initialized [outside of the Angular zone](https://angular.dev/api/core/NgZone#runOutsideAngular) to reduce change detection cycles. This is important to avoid performance issues with session recording.
 
-  Then, inject the service in your app's root component in `src/app/app.ts`. This will make sure PostHog is initialized before any other component is rendered. On Angular 17 to 19, this component is `AppComponent` in `src/app/app.component.ts`, and you import the service from `./services/posthog.service`.
+  Then, inject the service in your app's root component in `src/app/app.ts`. This will make sure PostHog is initialized before any other component is rendered. Add the import and the injected field to your existing component, and leave the rest of the generated code as is. On Angular 17 to 19, this component is `AppComponent` in `src/app/app.component.ts`, and you import `PosthogService` from `./services/posthog.service`.
 
   ```ts file=app.ts
   // src/app/app.ts
-  import { Component, signal } from "@angular/core";
+  import { Component, inject, signal } from "@angular/core"; // +
   import { RouterOutlet } from "@angular/router";
-  import { PosthogService } from "./services/posthog";
+  import { Posthog } from "./services/posthog"; // +
 
   @Component({
-    selector: "app-root",
-    templateUrl: "./app.html",
-    styleUrl: "./app.css",
     imports: [RouterOutlet],
+    selector: "app-root",
+    styleUrl: "./app.css",
+    templateUrl: "./app.html",
   })
   export class App {
-    protected readonly title = signal("angular-app");
-
-    constructor(posthogService: PosthogService) {}
+    protected readonly title = signal("your-app-name");
+    private readonly posthog = inject(Posthog); // +
   }
   ```
 
