@@ -64,7 +64,7 @@ LLMs make complex, domain-specific tools more accessible. Seemingly every tool h
 
 Non-technical people can learn how to use the powerful tools once exclusive to engineers faster and easier. With them, they can:
 
-- Generate apps and prototypes with tools like [Lovable](https://lovable.dev/), [v0](/blog/vercel-integration), and [Claude Code](/newsletter/ai-coding-mistakes).
+- Generate apps and prototypes with tools like [Lovable](/customers/lovable), [v0](/blog/vercel-integration), and [Claude Code](/newsletter/ai-coding-mistakes).
 
 - Automate and optimize go-to-market with tools like Clay, Pocus, Vitally, and Lemlist.
 
