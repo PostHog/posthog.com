@@ -3,6 +3,9 @@ title: How to create a broken link (404) checker
 date: 2026-12-03
 author:
   - ian-vanagas
+seo:
+  metaTitle: How to build a broken link (404) checker in Next.js
+  metaDescription: Capture 404s in your Next.js app with PostHog, then use a scout to check them every day and send only the broken links worth fixing to Slack.
 showTitle: true
 sidebar: Docs
 tags:
