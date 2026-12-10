@@ -241,18 +241,18 @@ export const CareersHero = () => {
                             className="-rotate-3"
                         />
                     </div>
-                    <div className="col-span-2 @3xl:col-span-1 order-last @3xl:order-none text-center text-white">
+                    <div className="col-span-2 @3xl:col-span-1 order-last @3xl:order-none text-center text-black">
                         <h1 className="m-0 text-3xl @5xl:text-4xl font-bold leading-tight">
                             <Logo
                                 layout="logomark"
                                 variant="mono"
-                                color="#fff"
+                                color="#000"
                                 title="PostHog"
-                                className="opacity-60 inline-block h-[0.8em] w-auto align-[-0.05em]"
+                                className="inline-block h-[0.8em] w-auto align-[-0.05em]"
                             />{' '}
                             Most Wanted
                         </h1>
-                        <p className="m-0 text-2xl @5xl:text-3xl font-bold opacity-50">(Careers)</p>
+                        <p className="m-0 text-xl @5xl:text-2xl font-bold opacity-50">(Careers)</p>
                     </div>
                     <div className="flex justify-center items-start">
                         <Poster
