@@ -3543,10 +3543,6 @@ export const docsMenu = {
                             url: '/docs/api/project-secret-api-keys',
                         },
                         {
-                            name: 'Service accounts',
-                            url: '/docs/api/service-accounts',
-                        },
-                        {
                             name: 'OAuth integration',
                             url: '/docs/api/oauth',
                         },
