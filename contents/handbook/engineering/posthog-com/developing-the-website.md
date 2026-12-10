@@ -10,7 +10,7 @@ You can contribute to the PostHog documentation, handbook, and blog in two ways:
 
 2. Run the posthog.com website in development and make changes there by creating a branch of the master codebase, committing changes to that branch and raising a pull request to merge those changes. This is the recommended method as it allows you to quickly preview your changes, as well as perform more complex changes easily.
 
-Below, we'll explain the two options for option two.
+The rest of this guide covers two ways to run the website in development.
 
 ## Option 1: Running with Codespaces
 
