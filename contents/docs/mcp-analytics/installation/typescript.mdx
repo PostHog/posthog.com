@@ -21,6 +21,8 @@ You need:
 - `posthog-node` 6
 - A PostHog [project token](/docs/feature-flags/installation#where-to-find-your-project-api-key)
 
+Releases before `@modelcontextprotocol/sdk` 1.32.0 and `@modelcontextprotocol/server` 2.3.0 have known security advisories, so upgrade to those versions or later. When `instrument()` sees a high-level `McpServer` from an older release, it logs one warning per process and keeps instrumenting the server. The warning goes to your `logger`, or to stderr if you don't set one. A low-level `Server` can't be checked, so it never gets the warning.
+
 Using a dispatcher with no MCP SDK server object? See [Custom dispatchers](#custom-dispatchers).
 
 <WizardCommand command="mcp-analytics" />
