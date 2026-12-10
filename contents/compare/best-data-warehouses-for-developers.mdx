@@ -161,7 +161,7 @@ Google Analytics 4 can export events straight to BigQuery, and the Data Transfer
 <details>
 <summary>How is PostHog different from a general-purpose data warehouse?</summary>
 
-A general-purpose warehouse stores data for varied reporting, engineering, and ML work. PostHog frames its [Context Warehouse](/blog/what-is-a-context-warehouse) around product work: warehouse data sits with [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [error tracking](/error-tracking), [logs](/logs), and more, so a query result connects straight to the user session or error behind it.
+A general-purpose warehouse stores data for varied reporting, engineering, and ML work. PostHog frames its [Context Warehouse](/blog/what-is-a-context-warehouse) around product work: warehouse data sits with [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and more, so a query result connects straight to the user session or error behind it.
 
 It's also the direction PostHog is built around: a **self-driving product** that acts on its own data. [Scouts](/blog/what-is-a-scout) read across your warehouse, product data, and errors, sort signal from noise, and an agent picks up what's worth fixing and opens a PR for you to review and merge.
 
