@@ -6,7 +6,7 @@ availability:
   free: full
   selfServe: full
   enterprise: full
-sourceId: Fullstory
+sourceId: FullStory
 ---
 
 The Fullstory connector syncs your Fullstory users, segments, sessions, events, and datasets into the PostHog data warehouse.
