@@ -188,7 +188,7 @@ def customize_properties(properties):
 POSTHOG_MW_PROPERTIES_MAP = customize_properties
 ```
 
-The middleware sends the user agent in two properties, `$user_agent` and `$raw_user_agent`. To stop sending it, remove both. [Bot detection](/docs/web-analytics/bot-detection) reads `$raw_user_agent`, so events without it are classified as having no user agent.
+The middleware sends the user agent in two properties, `$user_agent` and `$raw_user_agent`. To stop sending it, remove both. PostHog’s [built-in traffic classification properties](/docs/web-analytics/bot-detection#virtual-properties) read `$raw_user_agent`. If it’s missing, they classify the event as `no_user_agent`.
 
 ### Complete configuration example
 
