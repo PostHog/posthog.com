@@ -96,9 +96,12 @@ Go to [**Self-driving > Scouts**](https://app.posthog.com/inbox/scouts), click *
 Create a scout that checks my not_found events every day. Ignore one-off hits,
 typos, bots, and probes like /wp-admin. Report a broken URL when real visitors
 keep hitting it, or when my own site links to it. To find the linking page, use
-the $pageview before the 404 page's own $pageview in the same session. Group 404s
-that share a cause, like a moved section, into one report, and suggest the fix:
-update the link or add a redirect.
+the $pageview before the 404 page's own $pageview with the same $session_id and
+$window_id. If there is none, for example because the link opened in a new tab,
+use the 404 page's $referrer. Before you suggest a link edit, check that the
+linking page actually links to the broken URL. Group 404s that share a cause,
+like a moved section, into one report, and suggest the fix: update the link or
+add a redirect.
 ```
 
 Once it’s created, send its reports to Slack:
@@ -113,7 +116,7 @@ To test it, click **Run now**. The scout treats visits from your own testing, li
 
 <CalloutBox type="info" title="Catching 404s from crawlers and AI agents">
 
-Visitors who don’t run JavaScript, like crawlers and AI agents, never trigger `not_found`. To have your scout see their 404s too, [send your server or CDN logs](/docs/web-analytics/sending-http-logs) to PostHog as `$http_log` events with their `status_code`.
+Visitors who don’t run JavaScript, like crawlers and AI agents, never trigger `not_found`. To have your scout see their 404s too, [send your server or CDN logs](/docs/web-analytics/sending-http-logs) to PostHog as `$http_log` events with their `status_code`. Then update your scout’s prompt to also check `$http_log` events where `status_code` is 404.
 
 </CalloutBox>
 
