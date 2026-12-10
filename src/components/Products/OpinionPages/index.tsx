@@ -58,7 +58,7 @@ export default function OpinionPages(): JSX.Element {
                 loop={false}
                 align="center"
                 dots={false}
-                slideClassName="!basis-96 max-w-full"
+                slideClassName="!basis-80 max-w-full"
             >
                 {PAPERS.map(({ masthead, topic, color, headline, body }, index) => (
                     <div key={masthead} className={`relative h-full p-4 ${index % 2 ? 'rotate-1' : '-rotate-1'}`}>
@@ -71,7 +71,7 @@ export default function OpinionPages(): JSX.Element {
                         ))}
                         <Card.Root
                             appearance="solid"
-                            className="relative h-full gap-0 rounded-none border-black bg-primary px-5 pt-3 pb-5 shadow-lg dark:border-primary"
+                            className="relative h-full min-h-96 gap-0 rounded-none border-black bg-primary px-5 pt-3 pb-5 shadow-lg dark:border-primary"
                         >
                             <h3 className="m-0 text-center font-serif text-3xl font-normal leading-tight">
                                 {masthead}
@@ -82,7 +82,7 @@ export default function OpinionPages(): JSX.Element {
                                 <span className={colorText[color]}>{topic}</span>
                                 <span>Free</span>
                             </div>
-                            <p className="m-0 mt-4 text-4xl font-black uppercase leading-none tracking-tight">
+                            <p className="m-0 mt-4 text-3xl font-black uppercase leading-none tracking-tight">
                                 {headline}
                             </p>
                             <p className="m-0 mt-4 font-serif text-base leading-snug first-letter:float-left first-letter:mr-1 first-letter:text-[2.7rem] first-letter:leading-none">
