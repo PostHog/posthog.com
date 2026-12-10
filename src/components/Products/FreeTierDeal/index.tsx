@@ -48,10 +48,10 @@ export default function FreeTierDeal(): JSX.Element | null {
                         ))}
                     </ul>
                 </div>
-                <div className="flex @4xl:items-end gap-6 self-end relative flex-shrink-0 @4xl:max-w-md @5xl:max-w-lg w-full @4xl:mt-0 @4xl:flex-row flex-col">
+                <div className="flex @4xl:items-end gap-6 self-end relative flex-shrink-0 @4xl:max-w-lg @5xl:max-w-xl w-full @4xl:mt-0 @4xl:flex-row flex-col">
                     <DealSign
                         allowance={`${long.format(freeLimit)} ${unit}s`}
-                        className="w-full max-w-2xl @4xl:absolute relative -bottom-4 @4xl:mt-0 -mt-4"
+                        className="w-full max-w-3xl @4xl:absolute relative -bottom-4 @4xl:mt-0 -mt-4"
                     />
                     <div className="w-full [&>div>div]:justify-end @4xl:relative absolute bottom-0 right-0">
                         <ProductCTAs wizardCommand={wizardCommand} links={[]} />
