@@ -47,10 +47,10 @@ const wrappedOffset = (index: number, active: number, count: number) => {
     return offset > count / 2 ? offset - count : offset
 }
 
-const rowTop = (offset: number) => {
-    if (offset === 0) return -CARD_HEIGHT / 2 + CARD_INSET
-    if (offset > 0) return CARD_HEIGHT / 2 + (offset - 1) * ROW_HEIGHT
-    return -CARD_HEIGHT / 2 + offset * ROW_HEIGHT
+const rowPosition = (offset: number) => {
+    if (offset === 0) return { top: 0, transform: `translateY(${CARD_INSET}px)` }
+    if (offset > 0) return { top: '100%', transform: `translateY(${(offset - 1) * ROW_HEIGHT}px)` }
+    return { top: 0, transform: `translateY(${offset * ROW_HEIGHT}px)` }
 }
 
 const MemberAvatars = ({ profiles }: { profiles: Profile[] }) => {
@@ -77,6 +77,19 @@ const MemberAvatars = ({ profiles }: { profiles: Profile[] }) => {
     )
 }
 
+type TeamDetailsProps = { team: Team; showAvatars: boolean; className?: string }
+
+const TeamDetails = ({ team: { description, tagline, profiles }, showAvatars, className = '' }: TeamDetailsProps) => (
+    <span className={`grid gap-3 pb-3 pl-11 ${className}`}>
+        {(description || tagline) && (
+            <span className="line-clamp-2 text-sm text-secondary">
+                {description ? stripHtml(description) : tagline}
+            </span>
+        )}
+        {showAvatars && <MemberAvatars profiles={profiles?.data ?? []} />}
+    </span>
+)
+
 const TeamWheel = ({ teams }: { teams: Team[] }) => {
     const [active, setActive] = useState(0)
     const [paused, setPaused] = useState(false)
@@ -97,63 +110,75 @@ const TeamWheel = ({ teams }: { teams: Team[] }) => {
     return (
         <div
             ref={ref}
-            className="not-prose relative overflow-hidden"
+            className="not-prose relative flex items-center overflow-hidden"
             style={{ height: CARD_HEIGHT + ROW_HEIGHT * VISIBLE_RADIUS * 2 }}
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
             onFocus={() => setPaused(true)}
             onBlur={() => setPaused(false)}
         >
-            <Card.Root
-                appearance="solid"
-                padding="none"
-                className="absolute inset-x-0 top-1/2 -translate-y-1/2"
-                style={{ height: CARD_HEIGHT }}
-            />
-            {teams.map(({ id, name, slug, tagline, description, miniCrest, profiles }, index) => {
-                const offset = wrappedOffset(index, active, teams.length)
-                const distance = Math.abs(offset)
-                if (distance > VISIBLE_RADIUS + 1) return null
-                const crest = getImage(miniCrest)
-                const isActive = offset === 0
-                return (
-                    <Link
-                        key={id}
-                        to={`/teams/${slug}`}
-                        state={{ newWindow: true }}
-                        tabIndex={distance > VISIBLE_RADIUS ? -1 : undefined}
-                        onFocus={() => setActive(index)}
-                        className="group absolute inset-x-0 top-1/2 px-4 text-primary no-underline transition-[transform,opacity] duration-500 ease-out hover:!opacity-100 motion-reduce:transition-none"
-                        style={{ transform: `translateY(${rowTop(offset)}px)`, opacity: rowOpacity[distance] }}
-                    >
-                        <span className="flex items-center gap-3 text-base font-medium" style={{ height: ROW_HEIGHT }}>
-                            {crest ? (
-                                <GatsbyImage image={crest} alt="" className="size-8 shrink-0" />
-                            ) : (
-                                <CloudinaryImage
-                                    alt=""
-                                    className="size-8 shrink-0"
-                                    src="https://res.cloudinary.com/dmukukwp6/image/upload/crest_mini_default_def12aa14a.png"
-                                />
-                            )}
-                            <span className="group-hover:underline">{name}</span>
-                        </span>
-                        <span
-                            aria-hidden={!isActive}
-                            className={`grid gap-3 pl-11 transition-opacity duration-300 ${
-                                isActive ? 'opacity-100 delay-200' : 'pointer-events-none opacity-0'
+            <div className="relative w-full" style={{ paddingBlock: CARD_INSET }}>
+                <Card.Root appearance="solid" padding="none" className="absolute inset-0" />
+                {teams.map((team, index) => {
+                    const offset = wrappedOffset(index, active, teams.length)
+                    if (Math.abs(offset) > 1) return null
+                    return (
+                        <div
+                            key={team.id}
+                            aria-hidden
+                            className={`invisible grid px-4 transition-[grid-template-rows] duration-500 ease-out motion-reduce:transition-none ${
+                                offset === 0 ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
                             }`}
                         >
-                            {(description || tagline) && (
-                                <span className="line-clamp-2 text-sm text-secondary">
-                                    {description ? stripHtml(description) : tagline}
-                                </span>
-                            )}
-                            {isActive && <MemberAvatars profiles={profiles?.data ?? []} />}
-                        </span>
-                    </Link>
-                )
-            })}
+                            <div className="min-h-0 overflow-hidden">
+                                <div style={{ height: ROW_HEIGHT }} />
+                                <TeamDetails team={team} showAvatars />
+                            </div>
+                        </div>
+                    )
+                })}
+                {teams.map((team, index) => {
+                    const offset = wrappedOffset(index, active, teams.length)
+                    const distance = Math.abs(offset)
+                    if (distance > VISIBLE_RADIUS + 1) return null
+                    const crest = getImage(team.miniCrest)
+                    const isActive = offset === 0
+                    return (
+                        <Link
+                            key={team.id}
+                            to={`/teams/${team.slug}`}
+                            state={{ newWindow: true }}
+                            tabIndex={distance > VISIBLE_RADIUS ? -1 : undefined}
+                            onFocus={() => setActive(index)}
+                            className="group absolute inset-x-0 px-4 text-primary no-underline transition-[top,transform,opacity] duration-500 ease-out hover:!opacity-100 motion-reduce:transition-none"
+                            style={{ ...rowPosition(offset), opacity: rowOpacity[distance] }}
+                        >
+                            <span
+                                className="flex items-center gap-3 text-base font-medium"
+                                style={{ height: ROW_HEIGHT }}
+                            >
+                                {crest ? (
+                                    <GatsbyImage image={crest} alt="" className="size-8 shrink-0" />
+                                ) : (
+                                    <CloudinaryImage
+                                        alt=""
+                                        className="size-8 shrink-0"
+                                        src="https://res.cloudinary.com/dmukukwp6/image/upload/crest_mini_default_def12aa14a.png"
+                                    />
+                                )}
+                                <span className="group-hover:underline">{team.name}</span>
+                            </span>
+                            <TeamDetails
+                                team={team}
+                                showAvatars={isActive}
+                                className={`transition-opacity duration-300 ${
+                                    isActive ? 'opacity-100 delay-200' : 'pointer-events-none opacity-0'
+                                }`}
+                            />
+                        </Link>
+                    )
+                })}
+            </div>
         </div>
     )
 }
