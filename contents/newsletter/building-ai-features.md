@@ -43,7 +43,7 @@ First is the classic “chat with your docs/data/PDF.” AI is great at search a
 
 <Caption>Intercom’s Fin, or Mintlify’s docs chat, are great examples of using AI to search and summarize data.</Caption>
 
-Second are generators of various kinds: titles, code, documents, SQL, images, and filters. [App builders](/newsletter/vibe-designing) like [Lovable](/customers/lovable) and Bolt.new are the most notable examples, but numerous companies, such as Figma, Rippling, and Notion, have integrated generation features into their products.
+Second are generators of various kinds: titles, code, documents, SQL, images, and filters. [App builders](/newsletter/vibe-designing) like [Lovable](https://lovable.dev/) and Bolt.new are the most notable examples, but numerous companies, such as Figma, Rippling, and Notion, have integrated generation features into their products.
 
 ![Lovable's app builder](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/lovable_cac0926e58.png)
 
