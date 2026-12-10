@@ -39,6 +39,23 @@ const exampleRule = (example: string) => `
 </rule>
 `
 
+const MAX_PRODUCT_CHARS = 100
+
+/** Context for the product page the chat is on. */
+const productRule = (product: string) => `
+<rule>
+    <name>Product page</name>
+    <conditions>
+        <condition>At all times</condition>
+    </conditions>
+    <actions>
+        <action>
+            The user is on the PostHog ${product} product page. Assume questions are about ${product} unless the user names another product.
+        </action>
+    </actions>
+</rule>
+`
+
 export interface ChatMessage {
     role: 'user' | 'assistant'
     content: string
@@ -81,6 +98,11 @@ const handler = async (req: GatsbyFunctionRequest, res: GatsbyFunctionResponse) 
         return res.status(400).json({ error: 'Invalid example' })
     }
 
+    const product: unknown = req.body?.product
+    if (product !== undefined && (typeof product !== 'string' || product.length > MAX_PRODUCT_CHARS)) {
+        return res.status(400).json({ error: 'Invalid product' })
+    }
+
     try {
         const response = await fetch(INKEEP_URL, {
             method: 'POST',
@@ -89,6 +111,7 @@ const handler = async (req: GatsbyFunctionRequest, res: GatsbyFunctionResponse) 
                 model: INKEEP_MODEL,
                 messages: [
                     { role: 'system', content: BREVITY_RULE },
+                    ...(product ? [{ role: 'system', content: productRule(product) }] : []),
                     ...(example ? [{ role: 'system', content: exampleRule(example) }] : []),
                     ...messages.map(({ role, content }) => ({ role, content })),
                 ],

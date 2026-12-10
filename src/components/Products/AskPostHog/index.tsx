@@ -314,7 +314,7 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
             const response = await fetch('/api/ask-posthog', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ messages: thread, example }),
+                body: JSON.stringify({ messages: thread, example, product: name }),
             })
             if (!response.ok) throw new Error(`Ask PostHog returned ${response.status}`)
             const { answer } = await response.json()
