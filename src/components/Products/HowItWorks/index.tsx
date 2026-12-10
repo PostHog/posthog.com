@@ -3,7 +3,7 @@ import CloudinaryImage from 'components/CloudinaryImage'
 import Link from 'components/Link'
 import { Card } from 'components/UI/Card'
 import { Carousel } from 'components/UI/Carousel'
-import { SECTION_H2 } from 'components/Products/ReaderViewProduct/helpers'
+import { SectionHeading } from 'components/Products/ReaderViewProduct/helpers'
 import { SOURCES_URL, useSourceCountLabel } from 'components/Home/DataStory/sourceCount'
 
 const StepLink = ({ to, children }: { to: string; children: React.ReactNode }): JSX.Element => (
@@ -57,7 +57,7 @@ const STEPS: { title: string; description: React.ReactNode; image: `https://res.
 export default function HowItWorks(): JSX.Element {
     return (
         <>
-            <h2 className={SECTION_H2}>How it works</h2>
+            <SectionHeading>How it works</SectionHeading>
             <Carousel
                 label="How it works"
                 peek
