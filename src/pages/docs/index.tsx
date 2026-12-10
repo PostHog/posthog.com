@@ -188,8 +188,8 @@ export const DocsIndex = () => {
 
                 <div className="mb-4 @3xl/docs:hidden">
                     <Panel>
-                        <div className="flex items-start justify-between gap-3">
-                            <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+                            <div className="min-w-[min(8.5rem,100%)] flex-1">
                                 <h2 className="m-0 mb-3 text-sm font-bold uppercase tracking-wide text-primary">
                                     Reading on your phone?
                                 </h2>
@@ -204,7 +204,7 @@ export const DocsIndex = () => {
                                 height={1000}
                                 loading="lazy"
                                 decoding="async"
-                                className="w-24 shrink-0"
+                                className="w-[96px] shrink-0"
                                 imgClassName="block h-auto w-full"
                             />
                         </div>
