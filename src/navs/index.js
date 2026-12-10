@@ -3535,12 +3535,12 @@ export const docsMenu = {
                             url: '/docs/api/personal-api-keys',
                         },
                         {
-                            name: 'Project secret API keys',
-                            url: '/docs/api/project-secret-api-keys',
-                        },
-                        {
                             name: 'Service accounts',
                             url: '/docs/api/service-accounts',
+                        },
+                        {
+                            name: 'Project secret API keys',
+                            url: '/docs/api/project-secret-api-keys',
                         },
                         {
                             name: 'OAuth integration',
