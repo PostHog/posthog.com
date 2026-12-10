@@ -2,6 +2,7 @@ import React from 'react'
 import { IconChat, IconHeart, IconRefresh, IconTrends } from '@posthog/icons'
 import { Avatar } from 'components/UI/Avatar'
 import Link from 'components/Link'
+import { scrollToElement } from 'components/ScrollToElement'
 import { Card } from 'components/UI/Card'
 
 const AVATAR =
@@ -103,6 +104,10 @@ export const FounderNote = () => {
                             <JamesAvatar className="size-[72px] ring-4 ring-[rgb(var(--bg))]" />
                             <Link
                                 to="#roles"
+                                onClick={(event) => {
+                                    event.preventDefault()
+                                    scrollToElement('roles')
+                                }}
                                 className="rounded-full bg-[rgb(var(--text-primary))] px-4 py-1.5 text-sm font-bold text-[rgb(var(--bg))] hover:text-[rgb(var(--bg))]"
                             >
                                 Apply
