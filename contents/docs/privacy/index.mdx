@@ -48,6 +48,12 @@ import ExposedApiKeys from "../_snippets/exposed-api-keys.mdx"
 
 <ExposedApiKeys />
 
+### Can I send API keys, passwords, or other secrets to PostHog?
+
+No. Keep API keys, passwords, tokens, and other credentials out of everything you send to PostHog. This includes event properties, [logs](/docs/logs/best-practices#what-not-to-log), [session recordings](/docs/session-replay/privacy), and messages to [PostHog AI](/docs/posthog-ai/faq#can-i-share-api-keys-or-other-secrets-with-posthog-ai) or the [Slack app](/docs/slack). PostHog AI features send your messages and attachments to third-party AI providers.
+
+If you send a secret by mistake, revoke it and create a new one.
+
 ### What is and isn't considered personal data?
 
 It's hard to have a single legal definition of personal data because every legal privacy framework has different ideas, and even names, for it. The GDPR calls it 'personal data' but the US uses the term 'personally identifiable information' (PII) and others refer to it as 'personal information'.
