@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { motionEasing, prefersReducedMotion } from 'components/UI/utils'
+import { motionEasing, prefersReducedMotion, useIsomorphicLayoutEffect } from 'components/UI/utils'
 import { cn } from '../../utils'
 
 export type SwipeDirection = -1 | 1
@@ -37,11 +37,22 @@ export const SwipeDeck = ({
     const exitCard = useRef<HTMLDivElement>(null)
     const wrap = (index: number) => (index + count) % count
 
-    const fly = (direction: SwipeDirection, from = 0, next = wrap(active - direction)) => {
-        setDragX(0)
-        onActiveChange(next)
+    const pendingFly = useRef<{ direction: SwipeDirection; from: number } | null>(null)
+    const previous = useRef(active)
+    const exitAnimation = useRef<Animation>()
+
+    useIsomorphicLayoutEffect(() => {
+        const leaving = previous.current
+        previous.current = active
+        if (leaving === active) return
+        const { direction, from } = pendingFly.current ?? {
+            direction: wrap(active - leaving) === 1 ? -1 : 1,
+            from: 0,
+        }
+        pendingFly.current = null
         if (prefersReducedMotion()) return
-        setExiting(active)
+        exitAnimation.current?.cancel()
+        setExiting(leaving)
         requestAnimationFrame(() => {
             const animation = exitCard.current?.animate(
                 stack
@@ -55,8 +66,16 @@ export const SwipeDeck = ({
                       ],
                 { duration: FLY_MS, easing: motionEasing, fill: 'forwards' }
             )
-            if (animation) animation.onfinish = () => setExiting(null)
+            if (!animation) return
+            exitAnimation.current = animation
+            animation.onfinish = () => setExiting(null)
         })
+    }, [active])
+
+    const fly = (direction: SwipeDirection, from = 0, next = wrap(active - direction)) => {
+        setDragX(0)
+        pendingFly.current = { direction, from }
+        onActiveChange(next)
     }
 
     const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {

@@ -26,107 +26,54 @@ const tiles = [
     },
 ]
 
-const REVEAL_EASING = 0.08
-const HIDDEN = -1e5
-const FADE_START_RATIO = 0.5
-const FADE_FULL_RATIO = 0.2
+const FOCUS_BUFFER_RATIO = 0.03
+const FADE_RANGE_RATIO = 0.15
 
-const TileContent = ({ title, body }: Pick<(typeof tiles)[number], 'title' | 'body'>) => (
-    <>
-        <h3 className="mb-2 mt-0 text-xl">{title}</h3>
-        <p className="m-0 text-base">{body}</p>
-    </>
-)
-
-const RevealCards = () => {
-    const grid = useRef<HTMLDivElement>(null)
-    const layers = useRef<(HTMLDivElement | null)[]>([])
-    const target = useRef({ x: HIDDEN, y: HIDDEN })
-    const current = useRef({ x: HIDDEN, y: HIDDEN })
-    const frame = useRef<number>()
-
-    const paint = () => {
-        const { x: tx, y: ty } = target.current
-        const point = current.current
-        if (point.x === HIDDEN) Object.assign(point, target.current)
-        point.x += (tx - point.x) * REVEAL_EASING
-        point.y += (ty - point.y) * REVEAL_EASING
-        const visible = layers.current.filter((layer): layer is HTMLDivElement => !!layer)
-        const rects = visible.map((layer) => layer.getBoundingClientRect())
-        visible.forEach((layer, index) => {
-            layer.style.setProperty('--x', `${point.x - rects[index].left}px`)
-            layer.style.setProperty('--y', `${point.y - rects[index].top}px`)
-        })
-        frame.current = Math.abs(tx - point.x) + Math.abs(ty - point.y) > 0.5 ? requestAnimationFrame(paint) : undefined
-    }
-
-    const follow = (x: number, y: number) => {
-        target.current = { x, y }
-        if (frame.current === undefined) frame.current = requestAnimationFrame(paint)
-    }
+const FadingCards = () => {
+    const cards = useRef<(HTMLDivElement | null)[]>([])
 
     useEffect(() => {
-        const setNearness = (nearness: number) => grid.current?.style.setProperty('--nearness', nearness.toFixed(3))
-        const onPointerMove = (event: PointerEvent) => {
-            if (event.pointerType !== 'mouse' || (!event.movementX && !event.movementY) || !grid.current) return
-            const rect = grid.current.getBoundingClientRect()
-            const dx = Math.max(rect.left - event.clientX, 0, event.clientX - rect.right)
-            const dy = Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom)
-            const start = window.innerHeight * FADE_START_RATIO
-            const full = window.innerHeight * FADE_FULL_RATIO
-            const nearness = Math.min(1, Math.max(0, (start - Math.hypot(dx, dy)) / (start - full)))
-            setNearness(nearness)
-            if (nearness > 0) follow(event.clientX, event.clientY)
+        const update = () => {
+            const viewportCenter = window.innerHeight / 2
+            const buffer = window.innerHeight * FOCUS_BUFFER_RATIO
+            const range = window.innerHeight * FADE_RANGE_RATIO
+            cards.current.forEach((card) => {
+                if (!card) return
+                const rect = card.getBoundingClientRect()
+                const offset = Math.abs(rect.top + rect.height / 2 - viewportCenter)
+                const nearness = Math.min(1, Math.max(0, (offset - buffer) / range))
+                card.style.setProperty('--nearness', nearness.toFixed(3))
+            })
         }
-        const onScroll = (event: Event) => {
-            if ((event.target as Node).contains(grid.current)) setNearness(0)
-        }
-        window.addEventListener('pointermove', onPointerMove, { passive: true })
-        window.addEventListener('scroll', onScroll, { capture: true, passive: true })
+        update()
+        window.addEventListener('scroll', update, { capture: true, passive: true })
+        window.addEventListener('resize', update)
         return () => {
-            window.removeEventListener('pointermove', onPointerMove)
-            window.removeEventListener('scroll', onScroll, { capture: true })
-            cancelAnimationFrame(frame.current ?? 0)
+            window.removeEventListener('scroll', update, { capture: true })
+            window.removeEventListener('resize', update)
         }
     }, [])
 
     return (
-        <div ref={grid} className="careers-reveal-cards mb-16 mt-4 grid gap-6 text-left @2xl:grid-cols-3">
+        <div className="careers-fading-cards mb-16 mt-4 grid gap-6 text-left @2xl:grid-cols-3">
             {tiles.map(({ title, hog, body }, index) => (
                 <div key={title} className="pt-24">
-                    <div className="relative h-full">
-                        <div className="pointer-events-none absolute bottom-full left-1/2 z-10 h-36 -translate-x-1/2 translate-y-10 select-none">
-                            <div
-                                ref={(element) => (layers.current[index * 3 + 1] = element)}
-                                className="careers-revealed h-full"
-                            >
-                                <img src={hog} alt="" draggable={false} className="h-full w-auto" />
-                            </div>
-                            <div aria-hidden="true" className="careers-ghost absolute inset-0">
-                                <img src={hog} alt="" draggable={false} className="h-full w-auto" />
-                            </div>
-                        </div>
+                    <div ref={(element) => (cards.current[index] = element)} className="relative h-full">
+                        <img
+                            src={hog}
+                            alt=""
+                            draggable={false}
+                            className="pointer-events-none absolute bottom-full left-1/2 z-10 h-36 w-auto -translate-x-1/2 translate-y-10 select-none careers-ghost"
+                        />
                         <Card.Root
                             appearance="glass"
                             padding="lg"
                             className="careers-hog-cutout h-full"
                             style={{ '--hog': `url(${hog})` } as React.CSSProperties}
                         >
-                            <div
-                                ref={(element) => (layers.current[index * 3 + 2] = element)}
-                                aria-hidden="true"
-                                className="careers-revealed careers-card-surface"
-                            />
-                            <div className="relative">
-                                <div
-                                    ref={(element) => (layers.current[index * 3] = element)}
-                                    className="careers-revealed"
-                                >
-                                    <TileContent title={title} body={body} />
-                                </div>
-                                <div aria-hidden="true" className="careers-ghost absolute inset-0">
-                                    <TileContent title={title} body={body} />
-                                </div>
+                            <div className="careers-ghost">
+                                <h3 className="mb-2 mt-0 text-xl">{title}</h3>
+                                <p className="m-0 text-base">{body}</p>
                             </div>
                         </Card.Root>
                     </div>
@@ -174,7 +121,7 @@ export const Transparency = () => {
                 />
             </div>
 
-            <RevealCards />
+            <FadingCards />
         </section>
     )
 }

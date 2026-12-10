@@ -77,11 +77,16 @@ export const Pizza = () => {
             </h2>
             <p className="max-w-2xl">
                 Everyone at PostHog has an opinion about whether pineapple belongs on pizza (no matter how wrong they
-                may be.) Here's how the team has split as it has grown.
+                may be.) If you join, we'll fully expect you to take a stance.
             </p>
             <div className="not-prose mt-4 grid @4xl:grid-cols-[auto_1fr] gap-x-10 gap-y-6 items-center">
                 <div>
-                    <h3 className="m-0 mb-4 text-lg font-bold">As of today:</h3>
+                    <h3 className="m-0 mb-4 max-w-xs text-lg font-bold">
+                        As of today, PostHog{' '}
+                        {agreeNow > disagreeNow
+                            ? '(sadly) LOVES to defile pizza with fruit.'
+                            : 'believes in the true, historical purity of pizza.'}
+                    </h3>
                     <div className="flex flex-wrap @4xl:flex-col gap-x-10 gap-y-4">
                         <div className="flex items-center gap-2">
                             <StickerPineappleYes className="size-12" />

@@ -11,7 +11,11 @@ import { Select } from 'components/UI/Select'
 import { Combobox } from 'components/UI/Combobox'
 import { Emphasis } from 'components/UI/Emphasis'
 import { hiringRestrictionLabels, hiringRestrictions } from '../../../data/hiringRestrictions'
-import type { HiringRestriction } from '../../../data/hiringRestrictions'
+import { allCountries } from '../../../data/countries'
+
+type OptionNote = { label: string; disabled: boolean }
+
+const NO_PAY_DATA = 'No pay data yet'
 
 const equityTerms = [
     {
@@ -84,18 +88,37 @@ const SlipSelect = ({
     </Select.Root>
 )
 
+const countryNotes = (countriesWithPayData: string[]): { [country: string]: OptionNote } =>
+    Object.fromEntries(
+        allCountries.flatMap((country) => {
+            const restriction = hiringRestrictions[country]
+            if (restriction) {
+                return [
+                    [
+                        country,
+                        {
+                            label: hiringRestrictionLabels[restriction.reason],
+                            disabled: restriction.reason !== 'contractors' || !countriesWithPayData.includes(country),
+                        },
+                    ],
+                ]
+            }
+            return countriesWithPayData.includes(country) ? [] : [[country, { label: NO_PAY_DATA, disabled: true }]]
+        })
+    )
+
 const SlipCombobox = ({
     label,
     value,
     options,
     onChange,
-    restrictions = {},
+    notes = {},
 }: {
     label: string
     value: string | null
     options: string[]
     onChange: (value: string | null) => void
-    restrictions?: { [option: string]: HiringRestriction }
+    notes?: { [option: string]: OptionNote }
 }) => (
     <Combobox.Root items={options} value={value} onValueChange={(next: string | null) => next && onChange(next)}>
         <Combobox.InputGroup
@@ -108,19 +131,11 @@ const SlipCombobox = ({
             <Combobox.Empty>No matches</Combobox.Empty>
             <Combobox.List>
                 {(option: string) => {
-                    const restriction = restrictions[option]
+                    const note = notes[option]
                     return (
-                        <Combobox.Item
-                            key={option}
-                            value={option}
-                            disabled={!!restriction && restriction.reason !== 'contractors'}
-                        >
+                        <Combobox.Item key={option} value={option} disabled={note?.disabled}>
                             {option}
-                            {restriction && (
-                                <span className="ml-2 text-xs text-secondary">
-                                    {hiringRestrictionLabels[restriction.reason]}
-                                </span>
-                            )}
+                            {note && <span className="ml-2 text-xs text-secondary">{note.label}</span>}
                         </Combobox.Item>
                     )
                 }}
@@ -163,9 +178,9 @@ const PaySlip = () => {
                     <SlipCombobox
                         label="Country"
                         value={country}
-                        options={countries}
+                        options={allCountries}
                         onChange={setItem('country')}
-                        restrictions={hiringRestrictions}
+                        notes={countryNotes(countries)}
                     />
                     <SlipCombobox
                         label="Region"

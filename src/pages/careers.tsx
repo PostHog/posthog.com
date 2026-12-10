@@ -15,7 +15,6 @@ import { Pizza } from 'components/Careers/Pizza'
 import FunStuff from 'components/Careers/FunStuff'
 import { JobListings } from 'components/Careers/JobListings'
 import Editor from 'components/Editor'
-import ScrollArea from 'components/RadixUI/ScrollArea'
 import OSButton from 'components/OSButton'
 import { IconList } from '@posthog/icons'
 import { Popover } from 'components/RadixUI/Popover'
@@ -58,7 +57,7 @@ const IndexPage = () => {
                     description: 'Join the PostHog team',
                 }}
             >
-                <ScrollArea className="h-full [&>div>div]:overflow-x-clip">
+                <div className="overflow-x-clip">
                     <div ref={ref} className="fixed bottom-4 right-4 z-20">
                         <Popover
                             trigger={
@@ -91,9 +90,9 @@ const IndexPage = () => {
                                             className="font-semibold text-sm hover:underline block p-1"
                                             onClick={() => {
                                                 setShowTableOfContents(false)
-                                                const container = ref.current
-                                                    ?.closest('[data-radix-scroll-area-viewport]')
-                                                    ?.parentElement?.closest('[data-radix-scroll-area-viewport]')
+                                                const container = ref.current?.closest(
+                                                    '[data-radix-scroll-area-viewport]'
+                                                )
                                                 const el = container?.querySelector(item.url)
                                                 if (!el) return
                                                 container?.scrollTo({
@@ -151,7 +150,7 @@ const IndexPage = () => {
                             <CompanyHandbook />
                         </div>
                     </div>
-                </ScrollArea>
+                </div>
             </Editor>
         </>
     )

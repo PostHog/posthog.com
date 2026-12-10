@@ -14,6 +14,8 @@ const lottiePhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_
 const charlesPhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/charles_0a95e35806.jpg'
 const andyPhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/andy_5102ff2fbf.jpg'
 
+const AUTOPLAY_MS = 8000
+
 type PhotoTag = { name: string; x: number; y: number }
 
 type TeamQuote = { name: string; photo: string; tags: PhotoTag[]; quote?: string }
@@ -216,7 +218,13 @@ const TeamQuotes: React.FC = () => {
                         Things our employees actually said about us
                     </h2>
                     <p className="mb-0 mt-3 text-base text-secondary">(We do pay them, but didn't pay them to this.)</p>
-                    <Carousel label="Employee quotes" index={active} onActiveIndexChange={setActive} className="mt-8">
+                    <Carousel
+                        label="Employee quotes"
+                        autoplay={AUTOPLAY_MS}
+                        index={active}
+                        onActiveIndexChange={setActive}
+                        className="mt-8"
+                    >
                         {teamQuotes.map(({ name, quote }) => {
                             const profile = profiles.find(
                                 ({ firstName, lastName }) => `${firstName} ${lastName}` === name

@@ -15,7 +15,10 @@ import { graphql, useStaticQuery } from 'gatsby'
 import { getImage } from 'gatsby-plugin-image'
 import { Card } from 'components/UI/Card'
 import { Carousel } from 'components/UI/Carousel'
+import { Emphasis } from 'components/UI/Emphasis'
+import type { EmphasisColor } from 'components/UI/Emphasis'
 import { Chip } from 'components/UI/Chip'
+import type { ChipColor } from 'components/UI/Chip'
 import { FloatingIconButton } from 'components/UI/FloatingButton'
 import { cn } from '../../../utils'
 import { SwipeDeck } from '../SwipeDeck'
@@ -23,6 +26,8 @@ import { PersonPreview, TeamPreview } from '../ProfilePreviews'
 import daddAi from 'hoggies/dadd-ai-2.png'
 import deskWizard from 'hoggies/desk-wizard.png'
 import construction from 'hoggies/construction-1.png'
+
+const AUTOPLAY_MS = 5000
 
 type StoryPerson = {
     firstName: string
@@ -82,7 +87,7 @@ const useStoryReferences = (): { people: StoryPerson[]; teams: StoryTeam[] } => 
     return { people: people.nodes, teams: teams.nodes }
 }
 
-const PersonChip = ({ name }: { name: string }) => {
+const PersonChip = ({ name, color }: { name: string; color: ChipColor }) => {
     const person = useStoryReferences().people.find(
         ({ firstName, lastName }) => `${firstName} ${lastName}`.toLowerCase() === name.toLowerCase()
     )
@@ -91,6 +96,9 @@ const PersonChip = ({ name }: { name: string }) => {
     return (
         <Chip
             size="inline"
+            color={color}
+            appearance="soft"
+            className="[&>img]:bg-white"
             href={`/community/profiles/${person.squeakId}`}
             state={{ newWindow: true }}
             image={avatar}
@@ -101,13 +109,16 @@ const PersonChip = ({ name }: { name: string }) => {
     )
 }
 
-const TeamChip = ({ slug }: { slug: string }) => {
+const TeamChip = ({ slug, color }: { slug: string; color: ChipColor }) => {
     const team = useStoryReferences().teams.find((node) => node.slug === slug)
     if (!team) return <>{slug}</>
     const crest = team.crest?.data?.attributes?.url
     return (
         <Chip
             size="inline"
+            color={color}
+            appearance="soft"
+            className="[&>img]:bg-white"
             href={`/teams/${team.slug}`}
             state={{ newWindow: true }}
             image={getImage(team.miniCrest)?.images.fallback?.src}
@@ -119,7 +130,9 @@ const TeamChip = ({ slug }: { slug: string }) => {
 }
 
 type Profile = {
-    title: string
+    article?: string
+    subject: string
+    color: EmphasisColor
     name: string
     tags: string[]
     hog: string
@@ -131,7 +144,9 @@ type Profile = {
 
 const profiles: Profile[] = [
     {
-        title: 'A weirdo',
+        article: 'A',
+        subject: 'weirdo',
+        color: 'tangerine',
         name: 'Weirdo',
         tags: ['San Francisco', 'Looking to spice things up'],
         hog: daddAi,
@@ -141,13 +156,16 @@ const profiles: Profile[] = [
             "We're here to take a small(ish) company to IPO, and beyond. We will only get there if we think differently to everyone else. We're not a fit if you want a predictable career.",
         story: (
             <>
-                <PersonChip name="Joe Black" /> worked as a clown, a morgue cleaner, and a chainsaw salesman before
-                joining the <TeamChip slug="developer-marketing" />, which he now leads.
+                <PersonChip name="Joe Black" color="tangerine" /> worked as a clown, a morgue cleaner, and a chainsaw
+                salesman before joining the <TeamChip slug="developer-marketing" color="tangerine" />, which he now
+                leads.
             </>
         ),
     },
     {
-        title: 'An individual contributor',
+        article: 'An',
+        subject: 'individual contributor',
+        color: 'teal',
         name: 'Individual contributor',
         tags: ['London', 'No direct reports'],
         hog: deskWizard,
@@ -157,13 +175,15 @@ const profiles: Profile[] = [
             "We think it's more important to hire exceptional people, then give them autonomy and plenty of context. We're not a fit if management responsibility is what motivates you.",
         story: (
             <>
-                <PersonChip name="Thomas Obermüller" /> was CTO for his previous company of 120 people before joining
-                PostHog as a software engineer on the product analytics team, which he – surprise! – went on to lead.
+                <PersonChip name="Thomas Obermüller" color="teal" /> was CTO for his previous company of 120 people
+                before joining PostHog as a software engineer on the product analytics team, which he – surprise! – went
+                on to lead.
             </>
         ),
     },
     {
-        title: 'Low-ego',
+        subject: 'Low-ego',
+        color: 'violet',
         name: 'Low ego',
         tags: ['Remote', 'Happy to do the dishes'],
         hog: construction,
@@ -173,8 +193,8 @@ const profiles: Profile[] = [
             "Fast, scrappy people thrive here. We're informal, we use clear language and get a broad variety of work done fast. We're not a fit if you want process.",
         story: (
             <>
-                <PersonChip name="Cameron DeLeone" /> worked for an $11 billion startup, then was Vice President of a
-                poultry farm before joining PostHog as a CSM.
+                <PersonChip name="Cameron DeLeone" color="violet" /> worked for an $11 billion startup, then was Vice
+                President of a poultry farm before joining PostHog as a CSM.
             </>
         ),
     },
@@ -248,14 +268,14 @@ const Phone = ({ active, onActiveChange }: { active: number; onActiveChange: (in
                             aria-label="Next profile"
                             onClick={() => fly(-1)}
                             icon={<IconX />}
-                            className="absolute bottom-3 left-3"
+                            className="absolute bottom-3 left-3 text-white dark:text-white"
                         />
                         <FloatingIconButton
                             type="button"
                             aria-label="Previous profile"
                             onClick={() => fly(1)}
                             icon={<IconHeartFilled />}
-                            className="absolute bottom-3 right-3"
+                            className="absolute bottom-3 right-3 text-white dark:text-white"
                         />
                     </>
                 )}
@@ -291,14 +311,18 @@ const IdealEmployeeProfile: React.FC = () => {
                     <Carousel
                         label="Ideal employee profile"
                         arrows
+                        autoplay={AUTOPLAY_MS}
                         index={active}
                         onActiveIndexChange={setActive}
                         peek="both"
                         className="mt-8"
                     >
-                        {profiles.map(({ title, description, story }) => (
-                            <Card.Root key={title} appearance="glass" padding="lg" className="h-full">
-                                <h3 className="m-0 text-lg font-bold">{title}</h3>
+                        {profiles.map(({ article, subject, color, description, story }) => (
+                            <Card.Root key={subject} appearance="glass" padding="lg" className="h-full">
+                                <h3 className="m-0 text-lg font-bold">
+                                    {article && `${article} `}
+                                    <Emphasis color={color}>{subject}</Emphasis>
+                                </h3>
                                 <p className="m-0 text-base">{description}</p>
                                 <div className="border-l-3 border-primary pl-4 dark:border-[rgb(var(--text-primary)/0.3)] text-[15px] text-secondary">
                                     {story}

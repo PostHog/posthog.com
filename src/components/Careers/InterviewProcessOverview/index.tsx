@@ -1,7 +1,8 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { useInView } from 'react-intersection-observer'
 import { defaultInterviewProcess } from 'components/Job/InterviewProcess'
 import { Accordion } from 'components/UI/Accordion'
+import { fireCopyConfetti, useCopyConfettiZIndex } from 'components/PlatformInstall/confetti'
 import fingerGunsHog from 'hoggies/finger-guns.png'
 import { pinBlue, pinLemon, pinTangerine } from '../pins'
 
@@ -225,37 +226,56 @@ const Calendar = () => (
     </div>
 )
 
-export const InterviewProcessOverview = () => (
-    <section id="interview-process" className="not-prose @container mt-24 @4xl:mt-0">
-        <div className="grid items-start gap-x-10 gap-y-10 @4xl:grid-cols-[1.1fr_1fr] @4xl:items-center">
-            <div className="@4xl:mt-36">
-                <h2 className="m-0 text-4xl font-bold leading-tight">Your new job could be closer than you think</h2>
-                <p className="mb-6 mt-3 text-base text-secondary">
-                    We do 2-3 short interviews, then pay you to do some real-life (or close to real-life) work. The
-                    whole process is shown here.
-                </p>
-                <Accordion.Root defaultValue={[steps[0].value]}>
-                    {steps.map((step, index) => (
-                        <Accordion.Item key={step.value} value={step.value}>
-                            <Accordion.Header>
-                                <Accordion.Trigger>
-                                    Step {index + 1} - {step.label}
-                                </Accordion.Trigger>
-                            </Accordion.Header>
-                            <Accordion.Panel>
-                                {step.intro && <p className="text-[15px] text-secondary">{step.intro}</p>}
-                                <p className="text-[15px] text-secondary">
-                                    <strong className="font-semibold text-primary">{step.badge},</strong>{' '}
-                                    {step.description.charAt(0).toLowerCase() + step.description.slice(1)}
-                                </p>
-                            </Accordion.Panel>
-                        </Accordion.Item>
-                    ))}
-                </Accordion.Root>
+const CELEBRATION_STEP = steps[steps.length - 1].value
+
+export const InterviewProcessOverview = () => {
+    const celebrationTrigger = useRef<HTMLButtonElement>(null)
+    const confettiZIndex = useCopyConfettiZIndex()
+    const openSteps = useRef<unknown[]>([steps[0].value])
+
+    const onStepsChange = (value: unknown[]) => {
+        if (value.includes(CELEBRATION_STEP) && !openSteps.current.includes(CELEBRATION_STEP)) {
+            fireCopyConfetti(celebrationTrigger.current, confettiZIndex)
+        }
+        openSteps.current = value
+    }
+
+    return (
+        <section id="interview-process" className="not-prose @container mt-24 @4xl:mt-0">
+            <div className="grid items-start gap-x-10 gap-y-10 @4xl:grid-cols-[1.1fr_1fr] @4xl:items-center">
+                <div className="@4xl:mt-36">
+                    <h2 className="m-0 text-4xl font-bold leading-tight">
+                        Your new job could be closer than you think
+                    </h2>
+                    <p className="mb-6 mt-3 text-base text-secondary">
+                        We do 2-3 short interviews, then pay you to do some real-life (or close to real-life) work. The
+                        whole process is shown here.
+                    </p>
+                    <Accordion.Root defaultValue={[steps[0].value]} onValueChange={onStepsChange}>
+                        {steps.map((step, index) => (
+                            <Accordion.Item key={step.value} value={step.value}>
+                                <Accordion.Header>
+                                    <Accordion.Trigger
+                                        ref={step.value === CELEBRATION_STEP ? celebrationTrigger : undefined}
+                                    >
+                                        Step {index + 1} - {step.label}
+                                    </Accordion.Trigger>
+                                </Accordion.Header>
+                                <Accordion.Panel>
+                                    {step.intro && <p className="text-[15px] text-secondary">{step.intro}</p>}
+                                    <p className="text-[15px] text-secondary">
+                                        <strong className="font-semibold text-primary">{step.badge},</strong>{' '}
+                                        {step.description.charAt(0).toLowerCase() + step.description.slice(1)}
+                                    </p>
+                                </Accordion.Panel>
+                            </Accordion.Item>
+                        ))}
+                    </Accordion.Root>
+                </div>
+                <div className="mt-36 w-full max-w-xl justify-self-center @4xl:order-first @4xl:-ml-16 @4xl:max-w-none @4xl:justify-self-start">
+                    <Calendar />
+                </div>
             </div>
-            <div className="mt-36 w-full max-w-xl justify-self-center @4xl:order-first @4xl:-ml-16 @4xl:max-w-none @4xl:justify-self-start">
-                <Calendar />
-            </div>
-        </div>
-    </section>
-)
+        </section>
+    )
+}
