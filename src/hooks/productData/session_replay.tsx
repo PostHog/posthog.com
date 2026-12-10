@@ -444,7 +444,7 @@ export const sessionReplay = {
         },
         companies: [
             {
-                name: 'FullStory',
+                name: 'Fullstory',
                 key: 'fullstory',
                 link: '/compare/posthog-vs-fullstory',
             },

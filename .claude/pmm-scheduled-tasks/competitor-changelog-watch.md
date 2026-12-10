@@ -25,7 +25,7 @@
 **Session replay**
 
 - Microsoft Clarity — https://learn.microsoft.com/en-us/clarity/mobile-sdk/sdk-changelog and https://clarity.microsoft.com/blog/
-- FullStory — https://help.fullstory.com/hc/en-us/articles/4410282600343-Fullstory-Release-Notes
+- Fullstory — https://help.fullstory.com/hc/en-us/articles/4410282600343-Fullstory-Release-Notes
 - LogRocket — https://blog.logrocket.com/
 - Hotjar — https://www.hotjar.com/blog/
 

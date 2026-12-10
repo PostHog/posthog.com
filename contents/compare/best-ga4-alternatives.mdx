@@ -95,7 +95,7 @@ This video was made for an earlier version of this guide, so some details have c
 
 ![PostHog](https://res.cloudinary.com/dmukukwp6/image/upload/Posthog_web_analytics_679d394b35.png)
 
-[PostHog](/) (that's us 👋) is your product's context layer. It combines [web analytics](/web-analytics) with [product analytics](/product-analytics), [session replay](/session-replay), [error tracking](/error-tracking), [experiments](/experiments), [user surveys](/surveys), and [other developer tools](/products), all built on the same events, users, and sessions. 
+[PostHog](/) (that's us 👋) is your product's context layer. It combines [web analytics](/web-analytics) with [product analytics](/product-analytics), [session replay](/session-replay), [error tracking](/error-tracking), [experiments](/experiments), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [user surveys](/surveys), and [other developer tools](/products), all built on the same events, users, and sessions. 
 
 A [data warehouse](/warehouse) and [data pipelines](/data-pipelines) connect it all to the business data you keep elsewhere, like Stripe, HubSpot, or your GA4 reports. You can query everything with [SQL](/docs/sql), or hand it to an agent from [Slack](/slack), the [CLI](/docs/cli), or your editor via [the MCP](/mcp).
 
@@ -114,7 +114,7 @@ A [data warehouse](/warehouse) and [data pipelines](/data-pipelines) connect it 
 
 PostHog covers the core [web analytics](/docs/web-analytics) most teams use in GA4 – traffic sources, pageviews, sessions, bounce rate, UTMs, [conversions](/docs/web-analytics/conversion-goals), and [web vitals](/docs/web-analytics/web-vitals) – and adds far more on top. It doesn't yet match GA4's advanced attribution or its built-in Google Ads reporting, though [marketing analytics](/docs/web-analytics/marketing-analytics) is in beta.
 
-Where GA4 is a marketing analytics tool, PostHog is a full product development platform. This means that, in addition to tracking user behavior, you can also use PostHog to run [A/B tests](/docs/experiments), set up [feature flags](/docs/feature-flags), [record user sessions](/docs/session-replay), and a lot more.
+Where GA4 is a marketing analytics tool, PostHog is your product's context layer. This means that, in addition to tracking user behavior, you can also use PostHog to run [A/B tests](/docs/experiments), set up [feature flags](/docs/feature-flags), [record user sessions](/docs/session-replay), trace LLM calls with [AI observability](/ai-observability), see how agents use your MCP server with [MCP analytics](/mcp-analytics), and a lot more.
 
 GA4 doesn't have any of these features built-in, so you'd need to integrate with other tools to get the same functionality.
 
@@ -901,7 +901,7 @@ It's completely free to get started – no credit card required. Our [AI setup w
 <details>
 <summary>What does it mean for PostHog to be your product's context layer?</summary>
 
-It means your web analytics sits next to everything else you know about the user. [Web analytics](/web-analytics), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), and [logs](/logs) all share one model of users and sessions. From a traffic source, you can follow visitors into funnels, session replays, and the errors they hit for example.
+It means your web analytics sits next to everything else you know about the user. [Web analytics](/web-analytics), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), and [MCP analytics](/mcp-analytics) all share one model of users and sessions. From a traffic source, you can follow visitors into funnels, session replays, and the errors they hit for example.
  
 The [data warehouse](/warehouse) and [CDP](/data-pipelines) extend it to the business data that lives elsewhere, like Stripe, HubSpot, and Postgres, and an agent working from [Slack](/slack), the [CLI](/docs/cli), or your editor via [the MCP](/mcp) can work across all of it without stitching tools together.
  
@@ -912,7 +912,7 @@ The [data warehouse](/warehouse) and [CDP](/data-pipelines) extend it to the bus
 
 It means PostHog digs through your product data, finds what's worth fixing, and has agents do the work.
 
-It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
+It starts with context. A full suite of developer tools – [web analytics](/web-analytics), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
 
 From there, [Scouts](/blog/what-is-a-scout) read across all of it and sort what's worth knowing from what's just noise. What clears the bar becomes a report in your inbox: an agent picks it up, roots out the cause, and opens a PR. You review and merge.
 
