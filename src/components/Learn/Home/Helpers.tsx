@@ -6,7 +6,9 @@ import { useQuestions } from 'hooks/useQuestions'
 import {
     communityRepliesByReplier,
     humanReplies,
+    isAnswerOf,
     isCommunityReply,
+    isSubstantive,
     quoteOf,
     replyPopulate,
     Replier,
@@ -18,17 +20,9 @@ const MAX_THREAD_PAGES = 10
 const NAMED_HELPED_LIMIT = 2
 const WINDOW_DAYS = 30
 const THANKS_LIMIT = 4
-const MIN_REPLY_LENGTH = 80
 const EXCLUDED_TOPIC_SLUG = 'introductions'
 
-// lib/strapi leaves resolvedBy out of QuestionData; the API returns it when populated.
-type ResolverMarker = { resolvedBy?: { data?: { id: number } | null } }
-
 type Thanks = { replier: Replier; helpedNames: string[]; quotedReply: ReplyOnThread; isAnswer: boolean }
-
-function isAnswerOf(reply: ReplyOnThread): boolean {
-    return (reply.post.attributes as ResolverMarker).resolvedBy?.data?.id === reply.replyId
-}
 
 function thanksFor(replierReplies: ReplyOnThread[]): Thanks {
     const namedAskers = replierReplies.map(({ post }) => post.attributes.profile?.data?.attributes.firstName ?? '')
@@ -45,10 +39,6 @@ function thanksFor(replierReplies: ReplyOnThread[]): Thanks {
 function helpedLine(helpedNames: string[]): string {
     if (helpedNames.length <= NAMED_HELPED_LIMIT) return helpedNames.join(' and ')
     return `${helpedNames.slice(0, NAMED_HELPED_LIMIT).join(', ')}, and ${helpedNames.length - NAMED_HELPED_LIMIT} more`
-}
-
-function isSubstantive({ body }: ReplyOnThread): boolean {
-    return quoteOf(body).length >= MIN_REPLY_LENGTH
 }
 
 function isOutsideIntroductions({ post }: ReplyOnThread): boolean {

@@ -1,9 +1,13 @@
 import React from 'react'
 import { IconChat, IconRocket } from '@posthog/icons'
 import { IconDiscord } from 'components/OSIcons'
+import { feedFields } from 'components/Forum/hooks'
+import { useQuestions } from 'hooks/useQuestions'
 import ThankYou from './Helpers'
 import { useWaitingConversations } from './OpenConversations'
 import { useDiscordLive } from './useDiscordLive'
+import { labelSessionTime, useDiscordSessions } from './useDiscordSessions'
+import type { DiscordSession } from '../../../api/discord-sessions'
 import WaysIn from './WaysIn'
 
 const NAMED_ASKER_LIMIT = 2
@@ -27,10 +31,37 @@ function ForumLine(): JSX.Element {
     )
 }
 
+function nextSessionLine(session: DiscordSession | undefined): string | undefined {
+    if (!session) return undefined
+    if (session.isLive) return `Live now: ${session.name}.`
+    const { weekday, time } = labelSessionTime(session)
+    return `Next: ${session.name}, ${weekday} ${time}.`
+}
+
 function DiscordLine(): JSX.Element {
     const { feed } = useDiscordLive()
-    if (typeof feed?.online !== 'number') return <>Live sessions and coworking on the Discord.</>
-    return <>{feed.online.toLocaleString('en-US')} builders online now, plus live sessions.</>
+    const { sessions } = useDiscordSessions()
+    const sessionLine = nextSessionLine(sessions[0])
+    if (typeof feed?.online !== 'number') return <>{sessionLine ?? 'Live sessions and coworking on the Discord.'}</>
+    const onlineLine = `${feed.online.toLocaleString('en-US')} builders online now`
+    if (!sessionLine) return <>{onlineLine}, plus live sessions.</>
+    return (
+        <>
+            {onlineLine}. {sessionLine}
+        </>
+    )
+}
+
+function ShareLine(): JSX.Element {
+    const { questions } = useQuestions({
+        limit: 1,
+        sort: ['createdAt:desc', 'id:desc'],
+        fields: feedFields,
+        filters: { forumTopic: { slug: { $eq: SHIPPING_TOPIC_SLUG } } },
+    })
+    const newestSubject = questions.data[0]?.attributes.subject
+    if (!newestSubject) return <>Post what you built and what you learned.</>
+    return <>Latest: {newestSubject}</>
 }
 
 export default function LearnWithFriends(): JSX.Element {
@@ -63,7 +94,7 @@ export default function LearnWithFriends(): JSX.Element {
                             word: 'Share',
                             to: `/forum/t/${SHIPPING_TOPIC_SLUG}`,
                             icon: <IconRocket className="text-brand-tangerine" />,
-                            line: 'Post what you built and what you learned.',
+                            line: <ShareLine />,
                         },
                     ]}
                 />
