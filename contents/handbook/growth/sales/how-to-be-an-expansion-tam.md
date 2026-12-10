@@ -52,7 +52,7 @@ Not all engagement is going to be proactive. We know this, and it is OK. The key
 
 ### SFDC ops - cross sell, upsell, and annuals
 
-The way we track ops wont change in this new system. You will open Ops for stuff you are concretely working on. If you are trying to tackle an annual, log it. If you are working with a customer on adopting a new product, get it in. If you are expanding to a new business unit, make sure the SFDC overlords know. These ops will be less about tracking revenue coming into the business and more about looking at the *timing* of activity so we can get to a point where we can predict more accurately. More on forecasting below.
+The way we track ops won't change in this new system. You will open Ops for stuff you are concretely working on. If you are trying to tackle an annual, log it. If you are working with a customer on adopting a new product, get it in. If you are expanding to a new business unit, make sure the SFDC overlords know. These ops will be less about tracking revenue coming into the business and more about looking at the *timing* of activity so we can get to a point where we can predict more accurately. More on forecasting below.
 
 ## Spotting growth opportunities
 
