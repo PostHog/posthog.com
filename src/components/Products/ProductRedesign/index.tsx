@@ -10,6 +10,7 @@ import ProductHero from 'components/Products/ProductHero'
 import AskPostHog from 'components/Products/AskPostHog'
 import HowItWorks from 'components/Products/HowItWorks'
 import FreeTierDeal from 'components/Products/FreeTierDeal'
+import OpinionPages from 'components/Products/OpinionPages'
 import { ProductContext } from './context'
 
 export { useCurrentProduct } from './context'
@@ -80,11 +81,14 @@ export default function ProductRedesign({ productHandle }: ProductRedesignProps)
                                 <AskPostHog intro={examples.intro} chats={examples.chats} />
                             </section>
                         )}
-                        <section id="how-it-works" className="not-prose mt-12 scroll-mt-20">
+                        <section id="how-it-works" className="not-prose mt-20 scroll-mt-20">
                             <HowItWorks />
                         </section>
-                        <section id="free-tier" className="not-prose mt-12 scroll-mt-20">
+                        <section id="free-tier" className="not-prose mt-20 scroll-mt-20">
                             <FreeTierDeal />
+                        </section>
+                        <section id="opinions" className="not-prose mt-20 scroll-mt-20">
+                            <OpinionPages />
                         </section>
                     </ProductContext.Provider>
                 </div>
