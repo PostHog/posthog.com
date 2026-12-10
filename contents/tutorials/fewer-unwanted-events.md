@@ -139,7 +139,18 @@ if (!posthog.isFeatureEnabled("disable-event-capture")) {
 }
 ```
 
-Flags load asynchronously, and `isFeatureEnabled()` returns `undefined` until they do. This means a check that runs straight after `posthog.init()` still captures the event. For events that fire on page load, put the check inside `posthog.onFeatureFlags()`.
+Flags load asynchronously, and `isFeatureEnabled()` returns `undefined` until they do. This means a check that runs straight after `posthog.init()` still captures the event. For events that fire on page load, put the check inside `posthog.onFeatureFlags()`. This callback runs again each time flags reload, for example after `identify()`, so add a guard to capture the event only once:
+
+```js
+let captured = false;
+posthog.onFeatureFlags(() => {
+  if (captured) return;
+  captured = true;
+  if (!posthog.isFeatureEnabled("disable-event-capture")) {
+    posthog.capture("event");
+  }
+});
+```
 
 Feature flags work well as “kill switches” in situations where you want fewer events. You can collect events from a specific area and then turn the event capture off when you’ve got the data and insights you’re looking for.
 
