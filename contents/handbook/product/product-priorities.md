@@ -35,9 +35,9 @@ Putting the data to use is where customers see the value, so those products shou
 
 > These categories are somewhat distinct from the actual data structures we use. The data structures we use are limited to events, replays, persons, logs, metrics, and warehouse sources. Everything we build should be built on top of one of these data structures. Any new data type that isn't built on top of these needs to be a conscious decision that involves the <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam>.
 
-Collecting each of these data types should be seen as our primary emphasis by showing them and their status very visibly in the UI, recommending it via MCP, suggesting via email, etc.
+Collecting each of these data types should be seen as our primary emphasis by showing them and their status (whether or not they are being collected already) very visibly in the UI, recommending it via MCP, suggesting via email, etc.
 
-Ownership of making sure data types get collected:
+Ownership of making sure data types get recommended:
 
 - **UI** - <SmallTeam slug="growth" />, with guidance from <SmallTeam slug="platform-ux" />
 - **MCP responses** - <SmallTeam slug="growth" />, with help from <SmallTeam slug="context-and-mcp" /> for structural things if needed
@@ -98,7 +98,7 @@ There have been a lot of questions in this area, so we should address what's spe
 
 In-bounds: Features, processes, and more that make unique use of the data we collect.
   - For example, models we own, trained on our data, that materially improve the user experience in a way that they couldn't get from a competitor. The replay model is an example.
-  - Processes like our replay vision pipeline, that does use tokens at the end, but whose cost isn't compared with the tokens used, because harder problems are also being solved.
+- Processes like our replay vision pipeline, which solve harder problems than running an agent in a loop. Tokens are used (and charged) at the end, but price should be compared to value, not raw token costs.
 
 Out-of-bounds: Products or features that are primarily wrappers for 3rd party tokens; things that don't require us to own the data
   - Chat apps like desktop or PostHog code are wrappers for 3rd party tokens and don't contribute to or necessarily use our data any more than a 3rd party app like Claude or Codex would.
