@@ -1,134 +1,15 @@
 import React, { useLayoutEffect, useEffect, useRef, useState } from 'react'
-type ExclusionReason = 'sanctions' | 'high-cost' | 'contractors' | 'timezone'
+import { hiringRestrictions, hiringRestrictionLabels } from '../../../data/hiringRestrictions'
+import type { HiringRestriction, HiringRestrictionReason } from '../../../data/hiringRestrictions'
 
-interface CountryRestriction {
-    code: string
-    reason: ExclusionReason
-    reasonLabel?: string
-}
-
-// Map of country names to ISO2 codes and exclusion reasons
-const countryRestrictions: { [key: string]: CountryRestriction } = {
-    // US sanctions
-    Cuba: { code: 'CU', reason: 'sanctions' },
-    Iran: { code: 'IR', reason: 'sanctions' },
-    'North Korea': { code: 'KP', reason: 'sanctions' },
-    Russia: { code: 'RU', reason: 'sanctions' },
-    Syria: { code: 'SY', reason: 'sanctions' },
-
-    // High employer costs (EOR not available)
-    Belgium: { code: 'BE', reason: 'high-cost' },
-    Bolivia: { code: 'BO', reason: 'high-cost' },
-    Denmark: { code: 'DK', reason: 'high-cost' },
-    France: { code: 'FR', reason: 'high-cost' },
-    Iceland: { code: 'IS', reason: 'high-cost' },
-    Italy: { code: 'IT', reason: 'high-cost' },
-    Luxembourg: { code: 'LU', reason: 'high-cost' },
-    Sweden: { code: 'SE', reason: 'high-cost' },
-    Switzerland: { code: 'CH', reason: 'high-cost' },
-
-    // Contractors only
-    Brazil: { code: 'BR', reason: 'contractors' },
-    Uruguay: { code: 'UY', reason: 'contractors' },
-
-    // Outside timezone rage (Antarctica as special case)
-    Antarctica: {
-        code: 'AQ',
-        reason: 'timezone',
-        reasonLabel: 'We don’t currently hire in Antarctica. Sorry penguins we’re a hedgehog company 🦔.',
-    },
-
-    // Outside timezone range (UTC+3 and beyond, or UTC-9 and beyond)
-    Afghanistan: { code: 'AF', reason: 'timezone' },
-    Armenia: { code: 'AM', reason: 'timezone' },
-    Australia: { code: 'AU', reason: 'timezone' },
-    Azerbaijan: { code: 'AZ', reason: 'timezone' },
-    Bahrain: { code: 'BH', reason: 'timezone' },
-    Bangladesh: { code: 'BD', reason: 'timezone' },
-    Belarus: { code: 'BY', reason: 'timezone' },
-    Bhutan: { code: 'BT', reason: 'timezone' },
-    Brunei: { code: 'BN', reason: 'timezone' },
-    Cambodia: { code: 'KH', reason: 'timezone' },
-    China: { code: 'CN', reason: 'timezone' },
-    Comoros: { code: 'KM', reason: 'timezone' },
-    Djibouti: { code: 'DJ', reason: 'timezone' },
-    Eritrea: { code: 'ER', reason: 'timezone' },
-    Ethiopia: { code: 'ET', reason: 'timezone' },
-    Fiji: { code: 'FJ', reason: 'timezone' },
-    'French Polynesia': { code: 'PF', reason: 'timezone' },
-    Georgia: { code: 'GE', reason: 'timezone' },
-    India: { code: 'IN', reason: 'timezone' },
-    Indonesia: { code: 'ID', reason: 'timezone' },
-    Iraq: { code: 'IQ', reason: 'timezone' },
-    Japan: { code: 'JP', reason: 'timezone' },
-    Jordan: { code: 'JO', reason: 'timezone' },
-    Kenya: { code: 'KE', reason: 'timezone' },
-    Kazakhstan: { code: 'KZ', reason: 'timezone' },
-    Kiribati: { code: 'KI', reason: 'timezone' },
-    Kuwait: { code: 'KW', reason: 'timezone' },
-    Kyrgyzstan: { code: 'KG', reason: 'timezone' },
-    Laos: { code: 'LA', reason: 'timezone' },
-    Madagascar: { code: 'MG', reason: 'timezone' },
-    Malaysia: { code: 'MY', reason: 'timezone' },
-    Maldives: { code: 'MV', reason: 'timezone' },
-    Mauritius: { code: 'MU', reason: 'timezone' },
-    Mongolia: { code: 'MN', reason: 'timezone' },
-    Myanmar: { code: 'MM', reason: 'timezone' },
-    Nauru: { code: 'NR', reason: 'timezone' },
-    Nepal: { code: 'NP', reason: 'timezone' },
-    'New Caledonia': { code: 'NC', reason: 'timezone' },
-    'New Zealand': { code: 'NZ', reason: 'timezone' },
-    Oman: { code: 'OM', reason: 'timezone' },
-    Pakistan: { code: 'PK', reason: 'timezone' },
-    'Papua New Guinea': { code: 'PG', reason: 'timezone' },
-    Philippines: { code: 'PH', reason: 'timezone' },
-    Qatar: { code: 'QA', reason: 'timezone' },
-    Samoa: { code: 'WS', reason: 'timezone' },
-    'Saudi Arabia': { code: 'SA', reason: 'timezone' },
-    Seychelles: { code: 'SC', reason: 'timezone' },
-    Singapore: { code: 'SG', reason: 'timezone' },
-    'Solomon Islands': { code: 'SB', reason: 'timezone' },
-    Somalia: { code: 'SO', reason: 'timezone' },
-    'South Korea': { code: 'KR', reason: 'timezone' },
-    'Sri Lanka': { code: 'LK', reason: 'timezone' },
-    Taiwan: { code: 'TW', reason: 'timezone' },
-    Tajikistan: { code: 'TJ', reason: 'timezone' },
-    Tanzania: { code: 'TZ', reason: 'timezone' },
-    Thailand: { code: 'TH', reason: 'timezone' },
-    'Timor-Leste': { code: 'TL', reason: 'timezone' },
-    Tonga: { code: 'TO', reason: 'timezone' },
-    Turkey: { code: 'TR', reason: 'timezone' },
-    Turkmenistan: { code: 'TM', reason: 'timezone' },
-    Tuvalu: { code: 'TV', reason: 'timezone' },
-    Uganda: { code: 'UG', reason: 'timezone' },
-    'United Arab Emirates': { code: 'AE', reason: 'timezone' },
-    Uzbekistan: { code: 'UZ', reason: 'timezone' },
-    Vanuatu: { code: 'VU', reason: 'timezone' },
-    Vietnam: { code: 'VN', reason: 'timezone' },
-    Yemen: { code: 'YE', reason: 'timezone' },
-}
-
-const reasonColors: { [key in ExclusionReason]: number } = {
+const reasonColors: { [key in HiringRestrictionReason]: number } = {
     sanctions: 0xf35454, // Red
     'high-cost': 0xb62ad9, // Purple
     contractors: 0xf7a501, // Orange (will have pattern)
     timezone: 0xaaaaaa, // Light gray
 }
 
-const reasonLabels: { [key in ExclusionReason]: string } = {
-    sanctions: 'Restricted due to US sanctions',
-    'high-cost': 'High employer costs',
-    contractors: 'Hired as contractors',
-    timezone: 'Outside of timezones we currently hire in',
-}
-
-export default function CountriesWeHireIn({
-    excludedCountries = [],
-    children,
-}: {
-    excludedCountries?: string[]
-    children?: JSX.Element
-}): JSX.Element {
+export default function CountriesWeHireIn({ children }: { children?: JSX.Element }): JSX.Element {
     const chartRef = useRef<HTMLDivElement>(null)
     // amCharts5 is ~1 MiB; load it on demand so it stays out of the always-loaded bundle.
     const [amcharts, setAmcharts] = useState<any>(null)
@@ -212,13 +93,9 @@ export default function CountriesWeHireIn({
         )
 
         // Build a map of country codes to restrictions
-        const restrictionMap = new Map<string, CountryRestriction>()
-        excludedCountries.forEach((country) => {
-            const restriction = countryRestrictions[country]
-            if (restriction) {
-                restrictionMap.set(restriction.code, restriction)
-            }
-        })
+        const restrictionMap = new Map<string, HiringRestriction>(
+            Object.values(hiringRestrictions).map((restriction) => [restriction.code, restriction])
+        )
 
         polygonSeries.mapPolygons.template.setAll({
             toggleKey: 'active',
@@ -269,7 +146,7 @@ export default function CountriesWeHireIn({
                 const icon = restriction.reason === 'contractors' ? '' : xIcon
                 const marginStyle = restriction.reason === 'contractors' ? '' : 'margin-left: 28px;'
                 return `<div class="not-prose" style="color: #000;">${icon}<strong>${name}</strong><br/><span style="${marginStyle}">${
-                    restriction.reasonLabel ?? reasonLabels[restriction.reason]
+                    restriction.reasonLabel ?? hiringRestrictionLabels[restriction.reason]
                 }</span></div>`
             }
             return `<div class="not-prose" style="color: #000;">${checkIcon} We hire from ${name}!</div>`
@@ -282,7 +159,7 @@ export default function CountriesWeHireIn({
         return () => {
             root.dispose()
         }
-    }, [excludedCountries, amcharts])
+    }, [amcharts])
 
     return (
         <div>

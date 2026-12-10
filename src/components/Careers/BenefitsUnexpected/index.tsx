@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'components/Link'
+import { Emphasis } from 'components/UI/Emphasis'
 import CloudinaryImage from 'components/CloudinaryImage'
 import HoggieImage from 'components/HoggieImage'
 import hedgehogFloatPng from 'hoggies/float.png'
@@ -9,7 +10,7 @@ const BenefitsUnexpected: React.FC = () => {
         <section className="max-w-7xl mx-auto px-4 pt-8 pb-12 grid gap-12 xl:gap-16">
             <div className="-mb-4">
                 <h2 className="text-center text-2xl @3xl:text-5xl mb-2">
-                    <em className="text-red dark:text-yellow">Unexpected</em> benefits
+                    <Emphasis color="violet">Unexpected</Emphasis> benefits
                 </h2>
                 <p className="text-center font-semibold opacity-75 mb-0">Perks you'll only find here</p>
             </div>
@@ -44,7 +45,7 @@ const BenefitsUnexpected: React.FC = () => {
                 </aside>
                 <div className="order-1 md:order-2 relative">
                     <h3 className="text-2xl mt-0 mb-2">
-                        <span className="text-red dark:text-yellow">Two meeting-free days</span> per week
+                        <Emphasis color="blue">Two meeting-free days</Emphasis> per week
                     </h3>
                     <p className="max-w-lg mb-3">
                         After extensive research, we've found the best way to ship fast is to have fewer meetings.
@@ -74,7 +75,7 @@ const BenefitsUnexpected: React.FC = () => {
             <div className="grid md:grid-cols-2 items-start lg:items-center gap-4 md:gap-8 lg:gap-12">
                 <div className="relative">
                     <h3 className="text-2xl mt-0 mb-2">
-                        Company off-sites <span className="text-red dark:text-yellow">in exotic locations</span>
+                        Company off-sites <Emphasis color="teal">in exotic locations</Emphasis>
                     </h3>
                     <p className="max-w-lg mb-3">
                         Each year we organize fully paid company off-sites. The highlight is the hackathon where we team
@@ -106,7 +107,7 @@ const BenefitsUnexpected: React.FC = () => {
                     </div>
                 </div>
                 <aside>
-                    <div className="border-8 border-white shadow-xl rounded relative rotate-1 leading-[0]">
+                    <div className="overflow-hidden shadow-xl rounded relative rotate-1 leading-[0]">
                         <CloudinaryImage
                             src="https://res.cloudinary.com/dmukukwp6/image/upload/mykonos_46df79172b.png"
                             alt=""
@@ -120,7 +121,7 @@ const BenefitsUnexpected: React.FC = () => {
 
             <div className="grid md:grid-cols-2 md:items-center gap-4 md:gap-8 lg:gap-12">
                 <aside className="order-2 md:order-1 relative">
-                    <div className="border-8 border-white shadow-xl rounded relative -rotate-1 leading-[0]">
+                    <div className="overflow-hidden shadow-xl rounded relative -rotate-1 leading-[0]">
                         <CloudinaryImage
                             src="https://res.cloudinary.com/dmukukwp6/image/upload/dope_4aa60cc563.png"
                             alt=""
@@ -149,7 +150,7 @@ const BenefitsUnexpected: React.FC = () => {
             <div className="grid md:grid-cols-2 items-start lg:items-center md:gap-8 lg:gap-12">
                 <div className="relative">
                     <h3 className="text-2xl mt-0 mb-2">
-                        <span className="text-red dark:text-yellow">Small team</span> off-sites
+                        <Emphasis color="coral">Small team</Emphasis> off-sites
                     </h3>
                     <p className="max-w-lg mb-3">
                         You'll meet up with your small team somewhere fun periodically. Sometimes multiple small teams
@@ -161,7 +162,7 @@ const BenefitsUnexpected: React.FC = () => {
                     </p>
                 </div>
                 <aside>
-                    <div className="border-8 border-white shadow-xl rounded relative rotate-1 leading-[0]">
+                    <div className="overflow-hidden shadow-xl rounded relative rotate-1 leading-[0]">
                         <CloudinaryImage
                             src="https://res.cloudinary.com/dmukukwp6/image/upload/austin_64d134c725.png"
                             alt=""
@@ -175,7 +176,7 @@ const BenefitsUnexpected: React.FC = () => {
 
             <div className="grid md:grid-cols-2 items-start md:items-center gap-4 md:gap-8 lg:gap-12">
                 <aside className="order-2 md:order-1">
-                    <div className="border-8 border-white shadow-xl rounded relative -rotate-1 leading-[0]">
+                    <div className="overflow-hidden shadow-xl rounded relative -rotate-1 leading-[0]">
                         <CloudinaryImage
                             src="https://res.cloudinary.com/dmukukwp6/image/upload/hedgehouse_b2405009b0.png"
                             alt=""
@@ -187,7 +188,7 @@ const BenefitsUnexpected: React.FC = () => {
                 </aside>
                 <div className="relative order-1 md:order-2">
                     <h3 className="text-2xl mt-0 mb-2">
-                        Access to the <span className="text-red dark:text-yellow">Hedge Houses</span>
+                        Access to the <Emphasis color="green">Hedge Houses</Emphasis>
                     </h3>
                     <p className="max-w-lg mb-3">
                         We have a dedicated <Link to="/handbook/people/hogpatch">coworking space</Link> in San Francisco

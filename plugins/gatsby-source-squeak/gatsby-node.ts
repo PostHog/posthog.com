@@ -98,6 +98,32 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async (
         page++
     }
 
+    let sideProjectPage = 1
+    while (true) {
+        const sideProjects = await fetch(
+            `${apiHost}/api/side-projects?pagination[page]=${sideProjectPage}&pagination[pageSize]=100`
+        ).then((res) => res.json())
+
+        for (const project of sideProjects.data) {
+            const { tags, ...projectData } = project.attributes
+            createNode({
+                id: createNodeId(`squeak-side-project-${project.id}`),
+                squeakId: project.id,
+                sortDate: projectData.date || projectData.createdAt,
+                internal: {
+                    contentDigest: createContentDigest(project.attributes),
+                    type: `SqueakSideProject`,
+                },
+                ...projectData,
+            })
+        }
+
+        if (sideProjects.meta.pagination.page >= sideProjects.meta.pagination.pageCount) {
+            break
+        }
+        sideProjectPage++
+    }
+
     const FORUM_POST_TEXT_LIMIT = 2000
     const plainText = (markdown?: string | null) =>
         (markdown || '').replace(/\s+/g, ' ').trim().slice(0, FORUM_POST_TEXT_LIMIT)
@@ -221,6 +247,7 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async (
                     },
                 },
                 tagline: true,
+                spiritAnimal: true,
             },
         },
         {
@@ -488,6 +515,18 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
             avatar: SqueakProfileAvatar
         }
 
+        type SqueakSideProject implements Node {
+            squeakId: Int!
+            title: String!
+            description: String
+            sortDate: String
+            projectThumbnail: String
+            projectAuthor: String
+            authorGitHub: String
+            githubUrl: String
+            liveUrl: String
+        }
+
         type SqueakForumPost implements Node {
             id: ID!
             squeakId: Int!
@@ -653,6 +692,12 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
             miniCrest: SqueakTeamMiniCrest
             teamImage: SqueakTeamImage
             profiles: SqueakTeamProfiles
+            spiritAnimal: SqueakTeamSpiritAnimal
+        }
+
+        type SqueakTeamSpiritAnimal {
+            animal: String
+            description: String
         }
 
         type SqueakRoadmapMediaDataAttributes {

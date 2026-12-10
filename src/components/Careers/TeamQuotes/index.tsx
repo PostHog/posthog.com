@@ -1,85 +1,71 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { graphql, useStaticQuery } from 'gatsby'
-import { StaticImage } from 'gatsby-plugin-image'
-import Stickers from 'components/ProfileStickers'
-import slugify from 'slugify'
-import Link from 'components/Link'
-import Masonry from 'react-masonry-css'
-import hogProfile from '../../../images/hog-profile.png'
+import { IconChevronLeft, IconChevronRight } from '@posthog/icons'
+import { FloatingIconButton } from 'components/UI/FloatingButton'
+import { cn } from '../../../utils'
+import { Avatar } from 'components/UI/Avatar'
+import { Carousel } from 'components/UI/Carousel'
+import { SwipeDeck } from '../SwipeDeck'
+import { PersonPreview, PreviewLink, TeamPreview } from '../ProfilePreviews'
 
-const TeamMemberLink = (person) => {
-    const {
-        firstName,
-        lastName,
-        country,
-        startDate,
-        pineappleOnPizza,
-        squeakId,
-        avatar,
-        teams,
-        leadTeams,
-        quotes,
-        color,
-    } = person ?? {}
+const dylanAnnaPhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/dylan_anna_ac2f929527.jpg'
+const ianPhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/ian_9219226d7e.jpg'
+const lottiePhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/lottie_5b2c76b7be.jpg'
+const charlesPhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/charles_0a95e35806.jpg'
+const andyPhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/andy_5102ff2fbf.jpg'
 
-    const teamName = teams?.data?.[0]?.attributes?.name
-    const isTeamLead = leadTeams.data.length > 0
-    const teamURL = teamName ? `/teams/${slugify(teamName, { lower: true })}` : undefined
+type PhotoTag = { name: string; x: number; y: number }
 
-    return (
-        <div className="flex flex-col items-center mb-8 xl:mb-12">
-            <div className="bg-accent @3xl:bg-white dark:bg-accent dark:border dark:border-primary rounded-md px-6 py-4 mb-4 shadow-lg">
-                {quotes.map((quote) => (
-                    <div key={quote.id}>
-                        <p dangerouslySetInnerHTML={{ __html: quote.quote }} className="mb-0 text-center" />
-                    </div>
-                ))}
-            </div>
+type TeamQuote = { name: string; photo: string; tags: PhotoTag[]; quote?: string }
 
-            <div
-                className={`p-0.5 leading-[0] bg-white dark:bg-accent-dark rounded-full border-2 border-light relative dark:border-dark hover:border-${
-                    color ? color : 'red'
-                } dark:hover:border-${
-                    color ? color : 'yellow'
-                } scale-100 hover:scale-[1.03] active:scale-[.99] active:top-[2px] transition-transform duration-200`}
-            >
-                <Link
-                    href={`/community/profiles/${squeakId}`}
-                    className="bg-red inline-block size-20 rounded-full overflow-hidden"
-                >
-                    {person ? (
-                        <img
-                            src={avatar?.formats?.thumbnail?.url}
-                            alt={`${firstName} ${lastName}`}
-                            className={`size-20 ${color ? `bg-${color}` : 'bg-orange'}`}
-                        />
-                    ) : (
-                        <img src={hogProfile} alt="" className="size-20 bg-orange" />
-                    )}
-                </Link>
-            </div>
-
-            <div className="leading-tight text-center mt-1">
-                <Link
-                    href={`/community/profiles/${squeakId}`}
-                    className="text-red dark:text-yellow font-semibold inline-block"
-                >
-                    {person ? [firstName, lastName].filter(Boolean).join(' ') : name}
-                </Link>
-                <br />
-                <span className="text-sm opacity-75">{person.companyRole && `${person.companyRole}`}</span>
-            </div>
-        </div>
-    )
+type QuoteProfile = {
+    firstName: string
+    lastName: string
+    squeakId: number
+    companyRole?: string
+    location?: string
+    avatar?: { formats?: { thumbnail?: { url: string } } }
+    teams?: { data?: { attributes: { name: string; slug: string } }[] }
+    quotes?: { quote: string }[]
 }
 
-const TeamMember: React.FC<{ name: string }> = ({ name }) => {
-    const {
-        profiles: { nodes },
-    } = useStaticQuery(graphql`
+type QuoteTeam = { name: string; slug: string; tagline?: string; crest?: { data?: { attributes?: { url: string } } } }
+
+const teamQuotes: TeamQuote[] = [
+    {
+        name: 'Dylan Martin',
+        photo: dylanAnnaPhoto,
+        tags: [
+            { name: 'Dylan Martin', x: 43, y: 52 },
+            { name: 'Anna Szell', x: 70, y: 56 },
+        ],
+        quote: "At PostHog I'm given the trust to work on things that I think matter for the business and our customers. There are no politics, no micromanaging, and pretty extreme amounts of autonomy for every employee. I've never worked at a company that can ship so well and so fast. The people here are of incredible caliber, and management just gets out of the way (while also being helpful) so everyone can just do their job in the best way possible. Basically everything you hate about your job is the exact opposite here at PostHog. It's the weirdest, coolest place I've ever worked.",
+    },
+    { name: 'Ian Vanagas', photo: ianPhoto, tags: [{ name: 'Ian Vanagas', x: 50, y: 60 }] },
+    { name: 'Lottie Coxon', photo: lottiePhoto, tags: [{ name: 'Lottie Coxon', x: 51, y: 39 }] },
+    { name: 'Charles Cook', photo: charlesPhoto, tags: [{ name: 'Charles Cook', x: 46, y: 42 }] },
+    {
+        name: 'Andy Vandervell',
+        photo: andyPhoto,
+        tags: [{ name: 'Andy Vandervell', x: 62, y: 55 }],
+        quote: "It's not an exaggeration to say working at PostHog is the most fun and rewarding job I've ever had.",
+    },
+]
+
+const PHOTO_ANGLES = [-1.5, 2.5, -3.5, 1, -2.5]
+
+const useQuoteReferences = (): { profiles: QuoteProfile[]; teams: QuoteTeam[] } => {
+    const { profiles, teams } = useStaticQuery(graphql`
         {
-            profiles: allSqueakProfile {
+            profiles: allSqueakProfile(
+                filter: { lastName: { in: ["Martin", "Vanagas", "Coxon", "Cook", "Vandervell"] } }
+            ) {
                 nodes {
+                    firstName
+                    lastName
+                    squeakId
+                    companyRole
+                    location
                     avatar {
                         formats {
                             thumbnail {
@@ -87,64 +73,192 @@ const TeamMember: React.FC<{ name: string }> = ({ name }) => {
                             }
                         }
                     }
-                    firstName
-                    lastName
-                    squeakId
-                    companyRole
-                    location
-                    country
-                    startDate
-                    leadTeams {
-                        data {
-                            id
-                        }
-                    }
                     teams {
                         data {
                             attributes {
                                 name
+                                slug
                             }
                         }
                     }
                     quotes {
-                        id
                         quote
                     }
-                    color
+                }
+            }
+            teams: allSqueakTeam(
+                filter: { slug: { in: ["self-driving", "editorial", "graphics", "blitzscale", "youtube"] } }
+            ) {
+                nodes {
+                    name
+                    slug
+                    tagline
+                    crest {
+                        data {
+                            attributes {
+                                url
+                            }
+                        }
+                    }
                 }
             }
         }
     `)
+    return { profiles: profiles.nodes, teams: teams.nodes }
+}
 
-    const person = nodes.find(
-        ({ firstName, lastName }) => `${firstName} ${lastName}`.toLowerCase() === name.toLowerCase()
+const Photo = ({ index }: { index: number }) => {
+    const { photo, tags } = teamQuotes[index]
+    return (
+        <div className="absolute inset-0 select-none" style={{ transform: `rotate(${PHOTO_ANGLES[index]}deg)` }}>
+            <img
+                src={photo}
+                alt=""
+                draggable={false}
+                className="pointer-events-none size-full object-cover shadow-xl"
+            />
+            {tags.map(({ name, x, y }) => (
+                <span
+                    key={name}
+                    className="absolute -translate-x-1/2 whitespace-nowrap rounded-md bg-black/60 px-2 py-1 text-xs font-semibold text-white backdrop-blur-sm"
+                    style={{ left: `${x}%`, top: `${y}%` }}
+                >
+                    {name}
+                </span>
+            ))}
+        </div>
     )
+}
 
-    return person ? <TeamMemberLink {...person} /> : null
+const QuoteSlide = ({
+    name,
+    quote,
+    profile,
+    team,
+}: {
+    name: string
+    quote?: string
+    profile?: QuoteProfile
+    team?: QuoteTeam
+}) => {
+    const text = quote ?? profile?.quotes?.[0]?.quote ?? ''
+    const avatar = profile?.avatar?.formats?.thumbnail?.url
+    const initials = name
+        .split(' ')
+        .map((part) => part[0])
+        .join('')
+    const profileUrl = profile && `/community/profiles/${profile.squeakId}`
+    const personPreview = (
+        <PersonPreview name={name} avatar={avatar} role={profile?.companyRole} location={profile?.location} />
+    )
+    return (
+        <div>
+            <div className="flex items-center gap-3">
+                {profileUrl && (
+                    <PreviewLink to={profileUrl} preview={personPreview} tabIndex={-1} className="shrink-0">
+                        <Avatar.Root size="lg" className="m-0.5">
+                            <Avatar.Image src={avatar} alt="" />
+                            <Avatar.Fallback>{initials}</Avatar.Fallback>
+                        </Avatar.Root>
+                    </PreviewLink>
+                )}
+                <div className="min-w-0">
+                    <h3 className="m-0 text-lg font-semibold">
+                        {profileUrl ? (
+                            <PreviewLink
+                                to={profileUrl}
+                                preview={personPreview}
+                                className="text-primary hover:underline"
+                            >
+                                {name}
+                            </PreviewLink>
+                        ) : (
+                            name
+                        )}
+                    </h3>
+                    <p className="m-0 text-sm text-secondary">
+                        {profile?.companyRole}
+                        {team && (
+                            <>
+                                <span className="mx-2">•</span>
+                                <PreviewLink
+                                    to={`/teams/${team.slug}`}
+                                    preview={
+                                        <TeamPreview
+                                            name={team.name}
+                                            tagline={team.tagline}
+                                            crest={team.crest?.data?.attributes?.url}
+                                        />
+                                    }
+                                    className="text-secondary underline"
+                                >
+                                    {team.name} Team
+                                </PreviewLink>
+                            </>
+                        )}
+                    </p>
+                </div>
+            </div>
+            <p className="m-0 mt-4 text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: `“${text}”` }} />
+        </div>
+    )
 }
 
 const TeamQuotes: React.FC = () => {
-    const breakpointColumnsObj = {
-        default: 3,
-        1024: 2,
-        640: 1,
-    }
+    const [active, setActive] = useState(0)
+    const { profiles, teams } = useQuoteReferences()
 
     return (
-        <section id="team-quotes" className="@container">
-            <h2 className="text-center text-2xl @3xl:text-4xl mb-8">Nice things we didn't coerce anyone into saying</h2>
-
-            <Masonry
-                breakpointCols={breakpointColumnsObj}
-                className="not-prose @3xl:bg-accent rounded @3xl:p-4 flex w-auto"
-                columnClassName="@3xl:pl-8 bg-clip-padding"
-            >
-                <TeamMember name="Lottie Coxon" />
-                <TeamMember name="Paul D'Ambra" />
-                <TeamMember name="Raquel Smith" />
-                <TeamMember name="Charles Cook" />
-                <TeamMember name="Ian Vanagas" />
-            </Masonry>
+        <section id="team-quotes" className="not-prose @container mt-24">
+            <div className="grid items-center gap-x-10 gap-y-12 @3xl:grid-cols-[minmax(0,34rem)_1fr]">
+                <div>
+                    <h2 className="m-0 text-4xl font-bold leading-tight">
+                        Things our employees actually said about us
+                    </h2>
+                    <p className="mb-0 mt-3 text-base text-secondary">(We do pay them, but didn't pay them to this.)</p>
+                    <Carousel label="Employee quotes" index={active} onActiveIndexChange={setActive} className="mt-8">
+                        {teamQuotes.map(({ name, quote }) => {
+                            const profile = profiles.find(
+                                ({ firstName, lastName }) => `${firstName} ${lastName}` === name
+                            )
+                            const slug = profile?.teams?.data?.[0]?.attributes.slug
+                            return (
+                                <QuoteSlide
+                                    key={name}
+                                    name={name}
+                                    quote={quote}
+                                    profile={profile}
+                                    team={teams.find((team) => team.slug === slug)}
+                                />
+                            )
+                        })}
+                    </Carousel>
+                </div>
+                <SwipeDeck
+                    count={teamQuotes.length}
+                    active={active}
+                    onActiveChange={setActive}
+                    renderCard={(index) => <Photo index={index} />}
+                    stack
+                    className="mx-auto aspect-[3/2] w-[85%]"
+                >
+                    {(fly) =>
+                        ([1, -1] as const).map((direction) => (
+                            <FloatingIconButton
+                                key={direction}
+                                type="button"
+                                aria-label={direction > 0 ? 'Previous quote' : 'Next quote'}
+                                onClick={() => fly(direction)}
+                                icon={direction > 0 ? <IconChevronLeft /> : <IconChevronRight />}
+                                className={cn(
+                                    'absolute top-1/2 z-10 -translate-y-1/2',
+                                    direction > 0 ? '-left-12' : '-right-12'
+                                )}
+                            />
+                        ))
+                    }
+                </SwipeDeck>
+            </div>
         </section>
     )
 }

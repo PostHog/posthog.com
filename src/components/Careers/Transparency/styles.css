@@ -1,0 +1,75 @@
+.careers-hog-cutout {
+    mask-image: var(--hog), linear-gradient(#000, #000);
+    mask-size: auto 144px, 100% 100%;
+    mask-position: center -104px, 0 0;
+    mask-repeat: no-repeat;
+    mask-composite: exclude;
+    -webkit-mask-image: var(--hog), linear-gradient(#000, #000);
+    -webkit-mask-size: auto 144px, 100% 100%;
+    -webkit-mask-position: center -104px, 0 0;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-composite: xor;
+}
+
+.careers-reveal-cards .careers-hog-cutout {
+    --surface: calc(1 - 0.85 * var(--nearness, 0));
+    background-color: rgb(255 255 255 / calc(0.6 * var(--surface)));
+    border-color: rgb(var(--text-primary) / calc(0.2 * var(--surface)));
+    box-shadow: 0 1px 0 rgb(0 0 0 / calc(0.25 * var(--surface))),
+        0 1px 2px -1px rgb(0 0 0 / calc(0.08 * var(--surface)));
+    transition: background-color 300ms ease-out, border-color 300ms ease-out, box-shadow 300ms ease-out;
+}
+
+.dark .careers-reveal-cards .careers-hog-cutout {
+    background-color: rgb(255 255 255 / calc(0.06 * var(--surface)));
+    border-color: rgb(var(--text-primary) / calc(0.12 * var(--surface)));
+    box-shadow: 0 1px 0 rgb(0 0 0 / calc(0.3 * var(--surface)));
+}
+
+.careers-reveal-cards .careers-hog-cutout::after {
+    opacity: calc(0.15 * var(--surface));
+    transition: opacity 300ms ease-out;
+}
+
+.dark .careers-reveal-cards .careers-hog-cutout::after {
+    opacity: calc(0.12 * var(--surface));
+}
+
+.careers-ghost {
+    opacity: calc(1 - 0.9 * var(--nearness, 0));
+    filter: blur(calc(var(--nearness, 0) * 1px));
+    transition: opacity 300ms ease-out, filter 300ms ease-out;
+}
+
+.careers-revealed {
+    opacity: var(--nearness, 0);
+    mask-image: radial-gradient(circle 420px at var(--x, -100000px) var(--y, -100000px), #000 25%, transparent 100%);
+    transition: opacity 300ms ease-out;
+}
+
+.careers-card-surface {
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    pointer-events: none;
+    border: 1px solid rgb(var(--text-primary) / 0.2);
+    border-radius: inherit;
+    background-color: rgb(255 255 255 / 0.6);
+}
+
+.dark .careers-card-surface {
+    border-color: rgb(var(--text-primary) / 0.12);
+    background-color: rgb(255 255 255 / 0.06);
+}
+
+@media (hover: none) {
+    .careers-revealed {
+        opacity: 1;
+        mask-image: none;
+    }
+
+    .careers-ghost,
+    .careers-card-surface {
+        display: none;
+    }
+}

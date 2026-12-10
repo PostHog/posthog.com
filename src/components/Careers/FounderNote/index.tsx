@@ -1,115 +1,155 @@
-import React, { useState, useRef } from 'react'
-import { StaticImage } from 'gatsby-plugin-image'
-import { James, Plus, Tim } from 'components/Signatures'
-import { Link } from 'gatsby'
+import React from 'react'
+import { IconChat, IconHeart, IconRefresh, IconTrends } from '@posthog/icons'
+import { Avatar } from 'components/UI/Avatar'
+import Link from 'components/Link'
+import { Card } from 'components/UI/Card'
 
-import jamesQuote1 from './Audio/quote-1.mp3'
-import jamesQuote2 from './Audio/quote-2.mp3'
-import jamesQuote3 from './Audio/quote-3.mp3'
-import jamesQuote4 from './Audio/quote-4.mp3'
-import jamesQuote5 from './Audio/quote-5.mp3'
-import jamesQuote6 from './Audio/quote-6.mp3'
-import jamesQuote7 from './Audio/quote-7.mp3'
-import jamesQuote8 from './Audio/quote-8.mp3'
-import jamesQuote9 from './Audio/quote-9.mp3'
-import jamesQuote10 from './Audio/quote-10.mp3'
-import { Tweet } from 'components/Tweet'
-import CloudinaryImage from 'components/CloudinaryImage'
+const AVATAR = 'https://res.cloudinary.com/dmukukwp6/image/upload/v1683655764/james_b841adce96.png'
 
-const P = ({ children }) => {
-    return <p className="text-base leading-normal mb-3 max-w-xl">{children}</p>
-}
+type Post = { lines: string[]; list?: string[]; stats: [number, number, string, string] }
+
+const posts: Post[] = [
+    {
+        lines: ['yo, i’m james, one of the two co-founders, and there are a lot of things i can’t offer you…'],
+        list: [
+            'we don’t offer career progression frameworks',
+            'we don’t offer mentorship',
+            'we don’t offer lots of meetings',
+            'we don’t hold back if we think something is wrong',
+            'i don’t offer many capital letters',
+        ],
+        stats: [48, 112, '1.4K', '210K'],
+    },
+    {
+        lines: [
+            'if you join, my job is to provide an environment where we coach you to build the best products you can.',
+        ],
+        stats: [12, 64, '902', '188K'],
+    },
+    {
+        lines: ['it looks like:'],
+        list: [
+            'high expectations – you decide what to ship, ship fast, then iterate with users',
+            'coaching for your team in the early days of a new product',
+            'growth reviews when your product is popular enough to scale or split',
+            'lots of deep work time',
+            'constructive feedback, and encouragement for crazy ideas',
+            'lots of weird inside jokes',
+        ],
+        stats: [31, 97, '1.1K', '176K'],
+    },
+    {
+        lines: [
+            'shipping products and learning from them is how you progress your career. anything else is a means to this end.',
+        ],
+        stats: [9, 58, '840', '161K'],
+    },
+    {
+        lines: [
+            'outside engineering, it’s exactly the same.',
+            'come work with people that are truly great at, and focused on, what they do.',
+        ],
+        stats: [22, 133, '2.3K', '158K'],
+    },
+]
+
+const JamesAvatar = ({ className }: { className?: string }) => (
+    <Avatar.Root size="lg" className={className}>
+        <Avatar.Image src={AVATAR} alt="" />
+        <Avatar.Fallback>JH</Avatar.Fallback>
+    </Avatar.Root>
+)
+
+const APPLY_NUDGE = 'yo, just apply already!'
+
+const Stats = ({ stats: [replies, reposts, likes, views] }: Pick<Post, 'stats'>) => (
+    <div className="mt-3 flex max-w-sm justify-between text-[13px] text-secondary">
+        {[
+            { Icon: IconChat, value: replies, label: 'Reply' },
+            { Icon: IconRefresh, value: reposts, label: 'Repost' },
+            { Icon: IconHeart, value: likes, label: 'Like' },
+            { Icon: IconTrends, value: views, label: 'Views' },
+        ].map(({ Icon, value, label }) => (
+            <button
+                key={label}
+                type="button"
+                aria-label={`${label} (${value})`}
+                onClick={() => alert(APPLY_NUDGE)}
+                className="flex items-center gap-1.5 hover:text-primary"
+            >
+                <Icon className="size-[18px]" />
+                {value}
+            </button>
+        ))}
+    </div>
+)
 
 export const FounderNote = () => {
-    const audioRef = useRef<HTMLAudioElement>(null)
-    const mp3Files = [
-        jamesQuote1,
-        jamesQuote2,
-        jamesQuote3,
-        jamesQuote4,
-        jamesQuote5,
-        jamesQuote6,
-        jamesQuote7,
-        jamesQuote8,
-        jamesQuote9,
-        jamesQuote10,
-    ]
-
-    const playRandomJamesAudio = () => {
-        try {
-            const randomIndex = Math.floor(Math.random() * mp3Files.length)
-            const randomMp3 = mp3Files[randomIndex]
-            if (audioRef.current) {
-                audioRef.current.src = randomMp3
-                audioRef.current.play().then(() => {
-                    console.log('Audio played successfully')
-                })
-            }
-        } catch (error) {
-            console.error('Error in playRandomSound:', error)
-        }
-    }
-
     return (
-        <section id="note" className="@container max-w-7xl mx-auto mb-16">
-            <h2 className="text-center text-2xl @3xl:text-4xl mb-8">This message brought to you by our co-founder</h2>
-            <div className="grid justify-center">
-                <div className="col-span-3">
-                    <Tweet alertMessage="yo, just apply already!">
-                        <p className="mb-2">
-                            yo, i’m james, one of the two co-founders, and there are a lot of things i can’t offer you…
+        <section className="not-prose @container mb-16 mt-24">
+            <h2 className="m-0 text-center text-4xl font-bold leading-tight">
+                This message brought to you by our co-founder
+            </h2>
+            <div className="mt-8 grid items-start justify-center gap-6 @3xl:grid-cols-[17rem_minmax(0,38rem)]">
+                <Card.Root padding="none" className="overflow-hidden @3xl:sticky @3xl:top-8">
+                    <div className="h-20 border-b border-primary bg-accent" />
+                    <div className="px-4 pb-4">
+                        <div className="-mt-9 flex items-end justify-between">
+                            <JamesAvatar className="size-[72px] ring-4 ring-[rgb(var(--bg))]" />
+                            <Link
+                                to="#roles"
+                                className="rounded-full bg-[rgb(var(--text-primary))] px-4 py-1.5 text-sm font-bold text-[rgb(var(--bg))] hover:text-[rgb(var(--bg))]"
+                            >
+                                Apply
+                            </Link>
+                        </div>
+                        <p className="m-0 mt-3 text-lg font-bold leading-tight">James Hawkins</p>
+                        <p className="m-0 text-sm text-secondary">@james406</p>
+                        <p className="m-0 mt-3 text-[15px] leading-snug">
+                            co-founder @posthog. building uber for dogs, where dogs are the drivers.
                         </p>
-                        <ul>
-                            <li>we don’t offer career progression frameworks</li>
-                            <li>we don’t offer mentorship</li>
-                            <li>we don’t offer lots of meetings</li>
-                            <li>we don’t hold back if we think something is wrong</li>
-                            <li>i don’t offer many capital letters</li>
-                        </ul>
-                    </Tweet>
-                    <Tweet alertMessage="yo, just apply already!">
-                        <p>
-                            if you join, my job is to provide an environment where we coach you to build the best
-                            products you can.
+                        <p className="m-0 mt-3 text-sm text-secondary">remote · joined january 2020</p>
+                        <p className="m-0 mt-2 text-sm">
+                            <strong>0</strong> <span className="text-secondary">middle managers</span>
+                            <strong className="ml-3">∞</strong> <span className="text-secondary">inside jokes</span>
                         </p>
-                    </Tweet>
-                    <Tweet alertMessage="yo, just apply already!">
-                        <p className="mb-2">it looks like:</p>
-                        <ul>
-                            <li>
-                                high expectations - i expect you to decide what to ship, for you to ship fast and for
-                                you to then iterate with users. you don’t have to do this alone, there are lots of
-                                friendly, deeply skilled and helpful people here - you just need to make sure you go get
-                                help instead of assuming it will come to you
-                            </li>
-                            <li>coaching for your team in the early days of a new product</li>
-                            <li>
-                                growth reviews of your product when it is popular to scale it or split it into more
-                                products
-                            </li>
-                            <li>lots of deep work time</li>
-                            <li>we will raise feedback constructively and will encourage crazy ideas</li>
-                            <li>lots of weird inside jokes</li>
-                        </ul>
-                    </Tweet>
-
-                    <Tweet alertMessage="yo, just apply already!">
-                        <p>
-                            i believe you focusing on shipping products and learning from this is how you progress your
-                            career. anything else is a means to this end.
-                        </p>
-                    </Tweet>
-                    <Tweet alertMessage="yo, just apply already!">
-                        <p>
-                            if you are joining a role outside of engineering, the concepts are exactly the same. that’s
-                            why we’re well known for a very different approach to marketing, sales, ops, recruitment and
-                            design.
-                        </p>
-                    </Tweet>
-                    <Tweet alertMessage="yo, just apply already!">
-                        <p>come work with people that are truly great at, and focused on, what they do.</p>
-                    </Tweet>
-                </div>
+                    </div>
+                </Card.Root>
+                <ol className="m-0 list-none space-y-3 p-0">
+                    {posts.map(({ lines, list, stats }, index) => (
+                        <li key={index}>
+                            <Card.Root appearance="glass" className="flex-row gap-3">
+                                <div className="flex flex-col items-center">
+                                    <JamesAvatar className="shrink-0" />
+                                </div>
+                                <div className="min-w-0 flex-1 text-[15px] leading-[1.4]">
+                                    <p className="m-0 flex items-baseline gap-1 text-[15px]">
+                                        <span className="font-bold">James Hawkins</span>
+                                        <span className="truncate text-secondary">
+                                            @james406 · {index + 1}/{posts.length}
+                                        </span>
+                                    </p>
+                                    {lines.map((line) => (
+                                        <p key={line} className="m-0 mt-0.5">
+                                            {line}
+                                        </p>
+                                    ))}
+                                    {list && (
+                                        <ul className="m-0 mt-2 list-none space-y-1 p-0">
+                                            {list.map((item) => (
+                                                <li key={item} className="flex gap-2">
+                                                    <span className="text-secondary">–</span>
+                                                    <span>{item}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                    <Stats stats={stats} />
+                                </div>
+                            </Card.Root>
+                        </li>
+                    ))}
+                </ol>
             </div>
         </section>
     )
