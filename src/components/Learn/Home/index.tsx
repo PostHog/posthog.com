@@ -107,6 +107,8 @@ const SECTIONS: Record<Exclude<LearnHomeSection, PlaceholderSection>, { title: s
     },
 }
 
+const SOON_BADGE = { title: 'Soon' }
+
 const NAV_ITEMS = [
     { name: 'Home', url: '/learn', icon: <IconHome className="text-primary" /> },
     { name: 'Learn' },
@@ -132,19 +134,13 @@ const NAV_ITEMS = [
     { name: 'PostHog on campus', url: '/learn/campus', icon: <IconGraduationCap className="text-blue" /> },
     { name: 'For you' },
     { name: 'Profile', url: '/learn/profile', icon: <IconUser className="text-green" /> },
-    {
-        name: 'Activity',
-        url: '/learn/activity',
-        icon: <IconActivity className="text-blue" />,
-        badge: { title: 'Soon' },
-    },
-    {
-        name: 'Stats',
-        url: '/learn/stats',
-        icon: <IconTrending className="text-brand-tangerine" />,
-        badge: { title: 'Soon' },
-    },
-]
+    { name: 'Activity', url: '/learn/activity', icon: <IconActivity className="text-blue" /> },
+    { name: 'Stats', url: '/learn/stats', icon: <IconTrending className="text-brand-tangerine" /> },
+].map((item) => {
+    const slug = item.url?.replace('/learn/', '') ?? ''
+    if (!(slug in PLACEHOLDER_SECTIONS)) return item
+    return { ...item, badge: SOON_BADGE }
+})
 
 function PocketGuideCollection(): JSX.Element {
     const counts = usePocketGuideCounts()
