@@ -17,8 +17,6 @@ const charlesPhoto =
     'https://res.cloudinary.com/dmukukwp6/image/upload/c_limit,w_1200,q_auto,f_auto/charles_0a95e35806.jpg'
 const andyPhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/c_limit,w_1200,q_auto,f_auto/andy_5102ff2fbf.jpg'
 
-const AUTOPLAY_MS = 8000
-
 type PhotoTag = { name: string; x: number; y: number }
 
 type TeamQuote = { name: string; photo: string; tags: PhotoTag[]; quote?: string }
@@ -205,7 +203,10 @@ const QuoteSlide = ({
                     </p>
                 </div>
             </div>
-            <p className="m-0 mt-4 text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: `“${text}”` }} />
+            <p
+                className="m-0 mt-4 border-l-3 border-primary pl-4 text-base leading-relaxed dark:border-[rgb(var(--text-primary)/0.3)]"
+                dangerouslySetInnerHTML={{ __html: `“${text}”` }}
+            />
         </div>
     )
 }
@@ -224,7 +225,7 @@ const TeamQuotes: React.FC = () => {
                     <p className="mb-0 mt-3 text-base text-secondary">(We do pay them, but didn't pay them to this.)</p>
                     <Carousel
                         label="Employee quotes"
-                        autoplay={AUTOPLAY_MS}
+                        dots={false}
                         index={active}
                         onActiveIndexChange={setActive}
                         className="mt-8"
