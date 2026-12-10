@@ -55,7 +55,7 @@ If a customer is a logo we’d proudly show on the site, represents [who we buil
 
 Examples:
 - [PostHog + Supabase](/customers/supabase)
-- [PostHog + Lovable](/customers/lovable)
+- [PostHog + Exa](/customers/exa)
 
 Social media co-marketing for case studies naturally follows since most companies are excited to have their story featured. It's usually worth raising an [art request](/handbook/brand/art-requests) for these opportunities.
 
