@@ -8395,6 +8395,11 @@
             "source": "/product-engineers/ai-observability-vs-ai-evals",
             "destination": "/blog/ai-observability-vs-ai-evals",
             "statusCode": 301
+        },
+        {
+            "source": "/handbook/growth/sales/product-led-sales:ext(\\.md)?",
+            "destination": "/handbook/growth/sales/how-we-work:ext?",
+            "statusCode": 301
         }
     ]
 }
