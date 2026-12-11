@@ -164,11 +164,11 @@ const BenefitsUnexpected: React.FC = () => {
                 <aside>
                     <div className="overflow-hidden shadow-xl rounded relative rotate-1 leading-[0]">
                         <CloudinaryImage
-                            src="https://res.cloudinary.com/dmukukwp6/image/upload/austin_64d134c725.png"
+                            src="https://res.cloudinary.com/dmukukwp6/image/upload/offsite_cartagena_1dbe8516c2.jpg"
                             alt=""
                         />
                         <div className="absolute bottom-0 left-0 w-full text-white bg-gradient-to-b from-black/0 to-black/50 p-2 pt-8 text-sm">
-                            The Website &amp; Docs + Marketing teams floating down Lake Austin
+                            The Feature Flags team at their off-site in Cartagena, Colombia
                         </div>
                     </div>
                 </aside>
@@ -178,24 +178,23 @@ const BenefitsUnexpected: React.FC = () => {
                 <aside className="order-2 md:order-1">
                     <div className="overflow-hidden shadow-xl rounded relative -rotate-1 leading-[0]">
                         <CloudinaryImage
-                            src="https://res.cloudinary.com/dmukukwp6/image/upload/hedgehouse_b2405009b0.png"
+                            src="https://res.cloudinary.com/dmukukwp6/image/upload/hogpatch_lounge_9c044f822a.jpg"
                             alt=""
                         />
                         <div className="absolute bottom-0 left-0 w-full text-white bg-gradient-to-b from-black/0 to-black/50 p-2 pt-8 text-sm">
-                            Where the walls are <em>definitely</em> not YC Pantone orange...
+                            Demo day at Hogpatch, our coworking space in San Francisco
                         </div>
                     </div>
                 </aside>
                 <div className="relative order-1 md:order-2">
                     <h3 className="text-2xl mt-0 mb-2">
-                        Access to the <Emphasis color="green">Hedge Houses</Emphasis>
+                        Access to <Emphasis color="green">Hogpatch and the Hedgehouse</Emphasis>
                     </h3>
                     <p className="max-w-lg mb-3">
-                        We have a dedicated <Link to="/handbook/people/hogpatch">coworking space</Link> in San Francisco
-                        (SF) where you'll often find YC founders/members and some of our team working together. In
-                        London, we have a house where you can both work and relax, giving you options for collaborative
-                        or solo work in the city. There's also a house in Cambridge, UK available for employees to work
-                        from or stay at.
+                        In San Francisco, <Link to="/handbook/people/hogpatch">Hogpatch</Link> is our coworking space,
+                        where you'll often find YC founders and some of our team working together. In London, the
+                        Hedgehouse is a house where you can both work and relax, giving you options for collaborative or
+                        solo work in the city.
                     </p>
                 </div>
             </div>

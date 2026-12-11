@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react'
+import React, { useState, useEffect, useMemo, useRef } from 'react'
 import { useStaticQuery, graphql } from 'gatsby'
 import { Location, Timezone } from 'components/NotProductIcons'
 import { formatTeamName } from 'lib/utils'
@@ -10,6 +10,17 @@ import CloudinaryImage from 'components/CloudinaryImage'
 import { ScrollArea } from 'components/UI/ScrollArea'
 import { Button, ButtonLink } from 'components/UI/Button'
 import { PreviewLink, startedMembers, TeamMemberAvatars, TeamPreview } from '../ProfilePreviews'
+import type { TeamMemberProfile } from '../ProfilePreviews'
+import { prefersReducedMotion } from 'components/UI/utils'
+
+export const SELECT_TEAM_ROLE_EVENT = 'careers:select-team-role'
+
+export type JobCustomFields = { parent: { customFields: { title: string; value: string }[] } }
+
+export const jobTeamNames = (job: JobCustomFields): string[] => {
+    const teamsField = job.parent.customFields.find((field) => field.title === 'Teams')
+    return teamsField ? JSON.parse(teamsField.value) : []
+}
 
 const query = graphql`
     query JobListings {
@@ -125,7 +136,7 @@ const parseSpiritAnimal = (animal?: string | null) => {
 
 const TeamSummary = ({ team, teamPicker }: { team: any; teamPicker?: React.ReactNode }) => {
     const spiritAnimal = parseSpiritAnimal(team.spiritAnimal?.animal)
-    const members = startedMembers(team.profiles?.data ?? [])
+    const members = startedMembers<TeamMemberProfile>(team.profiles?.data ?? [])
     const pineapplePercentage = members.length
         ? Math.round(
               (members.filter((profile: any) => profile.attributes.pineappleOnPizza).length / members.length) * 100
@@ -302,6 +313,7 @@ export const JobListings = ({ embedded = false }: { embedded?: boolean }) => {
           )
         : []
     const [selectedTeamName, setSelectedTeamName] = useState('')
+    const pendingTeamName = useRef('')
 
     // Compute the current team name - either the selected one or default to first team
     const currentTeamName = selectedTeamName || teams[0] || ''
@@ -340,7 +352,8 @@ export const JobListings = ({ embedded = false }: { embedded?: boolean }) => {
             .replace('<p>#LI-DNI</p>', '')
 
         setProcessedHtml(content)
-        setSelectedTeamName('')
+        setSelectedTeamName(pendingTeamName.current)
+        pendingTeamName.current = ''
 
         const websiteDescField = selectedJob.parent.customFields.find(
             (field: { title: string }) => field.title === 'Website description'
@@ -349,6 +362,24 @@ export const JobListings = ({ embedded = false }: { embedded?: boolean }) => {
 
         setIsLoading(false)
     }, [selectedJob])
+
+    useEffect(() => {
+        const selectTeamRole = (event: Event) => {
+            const teamName = (event as CustomEvent<string>).detail
+            const job = allJobs.find((job) =>
+                jobTeamNames(job).some((name) => name.toLowerCase() === teamName.toLowerCase())
+            )
+            if (!job) return
+            pendingTeamName.current = teamName
+            setSelectedTeamName(teamName)
+            setSelectedJob(job)
+            document
+                .getElementById('roles')
+                ?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' })
+        }
+        window.addEventListener(SELECT_TEAM_ROLE_EVENT, selectTeamRole)
+        return () => window.removeEventListener(SELECT_TEAM_ROLE_EVENT, selectTeamRole)
+    }, [allJobs])
 
     const selectedTeams = teams
         .map((teamName: string) => allTeams.find((team: any) => team.name.toLowerCase() === teamName.toLowerCase()))

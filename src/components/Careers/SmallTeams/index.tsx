@@ -5,7 +5,10 @@ import { GatsbyImage, getImage } from 'gatsby-plugin-image'
 import Link from 'components/Link'
 import { PreviewLink, startedMembers, TeamMemberAvatars, TeamPreview } from '../ProfilePreviews'
 import type { TeamMemberProfile } from '../ProfilePreviews'
+import { jobTeamNames, SELECT_TEAM_ROLE_EVENT } from '../JobListings'
+import type { JobCustomFields } from '../JobListings'
 import CloudinaryImage from 'components/CloudinaryImage'
+import { Badge } from 'components/UI/Badge'
 import { Card } from 'components/UI/Card'
 import { usePageVisible } from 'components/UI/utils'
 import { useInView } from 'react-intersection-observer'
@@ -24,6 +27,25 @@ const STOP_VELOCITY = 0.02
 const MIN_FLING_VELOCITY = 0.4
 const RELEASE_WINDOW_MS = 80
 const rowOpacity = [1, 0.6, 0.35, 0.15, 0]
+const tickWidths = ['w-5', 'w-3.5', 'w-2.5', 'w-1.5']
+const tickOpacities = ['opacity-100', 'opacity-70', 'opacity-50', 'opacity-40']
+
+const TeamScale = ({ teams, active, spinning }: { teams: Team[]; active: number; spinning: boolean }) => (
+    <div aria-hidden className="relative w-6 shrink-0 self-stretch text-primary" style={{ marginBlock: ROW_HEIGHT }}>
+        {teams.map((team, index) => {
+            const step = Math.min(Math.abs(index - active), tickWidths.length - 1)
+            return (
+                <span
+                    key={team.id}
+                    className={`absolute left-0 h-0.5 -translate-y-1/2 rounded-full transition-[width,opacity] ease-out motion-reduce:transition-none ${
+                        team.openRoles > 0 ? 'bg-orange' : `bg-current ${tickOpacities[step]}`
+                    } ${tickWidths[step]} ${spinning ? 'duration-100' : 'duration-500'}`}
+                    style={{ top: `${((index + 0.5) / teams.length) * 100}%` }}
+                />
+            )
+        })}
+    </div>
+)
 
 type Team = {
     id: string
@@ -34,6 +56,15 @@ type Team = {
     miniCrest: any
     crest: { data: { attributes: { url: string } } | null } | null
     profiles: { data: TeamMemberProfile[] }
+    openRoles: number
+}
+
+const openRolesByTeam = (jobs: JobCustomFields[]) => {
+    const counts = new Map<string, number>()
+    jobs.forEach((job) => {
+        jobTeamNames(job).forEach((name) => counts.set(name.toLowerCase(), (counts.get(name.toLowerCase()) ?? 0) + 1))
+    })
+    return counts
 }
 
 const stripHtml = (html: string) => {
@@ -226,6 +257,7 @@ const TeamWheel = ({ teams }: { teams: Team[] }) => {
             onClickCapture={onClickCapture}
             onDragStart={(event) => event.preventDefault()}
         >
+            <TeamScale teams={teams} active={active} spinning={spinning} />
             <div
                 className="relative w-full"
                 style={{ paddingBlock: CARD_INSET, minHeight: ROW_HEIGHT + CARD_INSET * 2 }}
@@ -265,30 +297,49 @@ const TeamWheel = ({ teams }: { teams: Team[] }) => {
                             }`}
                             style={{ ...rowPosition(offset), opacity: rowOpacity[distance] }}
                         >
-                            {isActive ? (
-                                <PreviewLink
-                                    to={`/teams/${team.slug}`}
-                                    className="flex items-center gap-3 text-base font-medium text-primary no-underline"
-                                    preview={
-                                        <TeamPreview
-                                            name={team.name}
-                                            crest={team.crest?.data?.attributes?.url}
-                                            tagline={team.tagline ?? undefined}
-                                        />
-                                    }
-                                >
-                                    <TeamLabel team={team} />
-                                </PreviewLink>
-                            ) : (
-                                <button
-                                    type="button"
-                                    tabIndex={distance > VISIBLE_RADIUS ? -1 : undefined}
-                                    onClick={() => spinTo(index)}
-                                    className="flex w-full items-center gap-3 text-left text-base font-medium text-primary"
-                                >
-                                    <TeamLabel team={team} />
-                                </button>
-                            )}
+                            <div className="flex items-center justify-between gap-2">
+                                {isActive ? (
+                                    <PreviewLink
+                                        to={`/teams/${team.slug}`}
+                                        className="flex items-center gap-3 text-base font-medium text-primary no-underline"
+                                        preview={
+                                            <TeamPreview
+                                                name={team.name}
+                                                crest={team.crest?.data?.attributes?.url}
+                                                tagline={team.tagline ?? undefined}
+                                            />
+                                        }
+                                    >
+                                        <TeamLabel team={team} />
+                                    </PreviewLink>
+                                ) : (
+                                    <button
+                                        type="button"
+                                        tabIndex={distance > VISIBLE_RADIUS ? -1 : undefined}
+                                        onClick={() => spinTo(index)}
+                                        className="flex w-full items-center gap-3 text-left text-base font-medium text-primary"
+                                    >
+                                        <TeamLabel team={team} />
+                                    </button>
+                                )}
+                                {team.openRoles > 0 && (
+                                    <Badge
+                                        href="#roles"
+                                        color="tangerine"
+                                        appearance="soft"
+                                        className="shrink-0"
+                                        aria-label={`See open roles on the ${team.name} team`}
+                                        onClick={(event) => {
+                                            event.preventDefault()
+                                            window.dispatchEvent(
+                                                new CustomEvent(SELECT_TEAM_ROLE_EVENT, { detail: team.name })
+                                            )
+                                        }}
+                                    >
+                                        {team.openRoles} {team.openRoles === 1 ? 'bounty' : 'bounties'} out
+                                    </Badge>
+                                )}
+                            </div>
                             <TeamDetails
                                 team={team}
                                 showAvatars={isActive && !spinning}
@@ -310,6 +361,7 @@ export const SmallTeams = () => {
     const {
         allTeams,
         profiles: { totalCount: profilesTotalCount },
+        jobs,
     } = useStaticQuery(graphql`
         {
             allTeams: allSqueakTeam(filter: { name: { ne: "Hedgehogs" }, crest: { publicId: { ne: null } } }) {
@@ -353,12 +405,27 @@ export const SmallTeams = () => {
             profiles: allSqueakProfile(filter: { teams: { data: { elemMatch: { id: { ne: null } } } } }) {
                 totalCount
             }
+            jobs: allAshbyJobPosting(filter: { isListed: { eq: true } }) {
+                nodes {
+                    parent {
+                        ... on AshbyJob {
+                            customFields {
+                                title
+                                value
+                            }
+                        }
+                    }
+                }
+            }
         }
     `)
 
     // NOTE: Eventually we should round to the hundreds, but this is fine for now, we're not there yet :)
     const roundedProfilesTotalCount = Math.floor(profilesTotalCount / 10) * 10
-    const teams = [...allTeams.nodes].sort((a: Team, b: Team) => a.name.localeCompare(b.name))
+    const openRoles = openRolesByTeam(jobs.nodes)
+    const teams: Team[] = allTeams.nodes
+        .map((team: Omit<Team, 'openRoles'>) => ({ ...team, openRoles: openRoles.get(team.name.toLowerCase()) ?? 0 }))
+        .sort((a: Team, b: Team) => a.name.localeCompare(b.name))
 
     return (
         <section className="@container">
@@ -376,9 +443,9 @@ export const SmallTeams = () => {
                         as possible.
                     </p>
                     <p className="mb-0">
-                        Many of our team members are former founders. Here they can focus on building great products
-                        without the distraction of running payroll, fundraising, etc - while still enjoying huge upside
-                        potential.
+                        Many of our team members are former founders. At PostHog, they can focus on building great
+                        products without the distraction of running payroll, fundraising, and so on, while still
+                        enjoying huge upside potential.
                     </p>
                 </div>
                 <TeamWheel teams={teams} />

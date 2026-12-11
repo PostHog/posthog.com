@@ -66,8 +66,8 @@ export const benefits = [
         image: 'https://res.cloudinary.com/dmukukwp6/image/upload/training_budget_8204ae2beb.svg',
     },
     {
-        title: 'Access to our Hedge House',
-        details: 'Work with co-workers (or by yourself) in Cambridge, UK and stay for free whenever you want.',
+        title: 'Access to Hogpatch and the Hedgehouse',
+        details: 'Work with coworkers (or by yourself) at Hogpatch in San Francisco or the Hedgehouse in London.',
         image: 'https://res.cloudinary.com/dmukukwp6/image/upload/hacker_house_e8a9eda3cb.svg',
     },
     {
