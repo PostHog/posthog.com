@@ -338,11 +338,13 @@ Call the capture methods from your dispatcher. They build the same `$mcp_*` even
 const tools = posthog.prepareToolList(myTools, { reportMissing: true })
 
 // When you answer tools/call, before the tool runs:
-const prepared = posthog.prepareToolCall(name, request.params.arguments)
+const requestMeta = request.params._meta // on MCP SDK v2: { ...ctx.mcpReq._meta, ...ctx.mcpReq.envelope }
+const prepared = posthog.prepareToolCall(name, request.params.arguments, { requestMeta })
 if (prepared.isMissingCapability) {
   const reply = posthog.prepareToolResult(getMoreToolsResult(), prepared)
   posthog.captureMissingCapability({
     context: prepared.intent,
+    requestMeta,
     sessionId: reply.sessionId,
     conversationId: reply.conversationId,
     distinctId: user.id,
@@ -358,6 +360,7 @@ const preparedResult = posthog.prepareToolResult(result, prepared)
 
 posthog.captureToolCall({
   toolName: name,
+  requestMeta,
   intent: prepared.intent,
   intentSource: prepared.intentSource,
   llmModel: prepared.llmModel,
@@ -384,6 +387,8 @@ posthog.captureInitialize({
 })
 ```
 
+Pass the request's `_meta` as `requestMeta` to `prepareToolCall()` and to every capture method, as the client sent it, with the `io.modelcontextprotocol/` keys. The SDK reads the [client capabilities](/docs/mcp-analytics/events#client-capabilities) from it. MCP TypeScript SDK v2 moves those keys from `_meta` to `ctx.mcpReq.envelope` before your handler runs, so there pass `{ ...ctx.mcpReq._meta, ...ctx.mcpReq.envelope }`.
+
 Pass `errorType` to `captureToolCall` to set `$mcp_error_type` to your own label, such as `validation`.
 
 When the tool returns an `input_required` result, `prepareToolResult()` returns its `inputRequests`. Capture it with `captureInputRequired()` instead of `captureToolCall()`. On a retry, pass the request's `inputResponses` to either method, as you received them. The SDK keeps only the `action` of each response:
@@ -398,6 +403,7 @@ if (preparedResult.inputRequests) {
     parameters: prepared.args,
     inputRequests: preparedResult.inputRequests,
     inputResponses,
+    requestMeta,
     durationMs: Date.now() - start,
     sessionId: preparedResult.sessionId,
     conversationId: preparedResult.conversationId,

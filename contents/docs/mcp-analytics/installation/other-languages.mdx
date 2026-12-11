@@ -134,6 +134,7 @@ Send these properties whenever you have the value:
 | `$mcp_intent`, `$mcp_intent_source` | The `context` value, [redacted](#redact-free-text) and cut to 2,048 characters, with source `"context_parameter"`. Leave both out when the agent sent no context. |
 | `$mcp_client_name`, `$mcp_client_version` | The client's `clientInfo` from the request's `_meta` (`io.modelcontextprotocol/clientInfo`), or else from the `initialize` handshake of the same session. |
 | `$mcp_protocol_version` | The MCP revision of the request, such as `"2025-11-25"`, from `_meta` (`io.modelcontextprotocol/protocolVersion`), the `MCP-Protocol-Version` header, or the `initialize` handshake. |
+| `$mcp_client_capabilities` | The capabilities the request declares in `_meta` (`io.modelcontextprotocol/clientCapabilities`), as a sorted JSON array of strings. A key counts only when it is a non-empty string and its value is an object. Add `<key>.<child>` for each such child key of that object. Build the array with the sorting and limits in [client capabilities](/docs/mcp-analytics/events#client-capabilities). Leave it out when the request's `_meta` has no such object. |
 | `$mcp_client_user_agent`, `$mcp_vendor_client` | The `User-Agent` and `X-Anthropic-Client` headers on HTTP. PostHog uses them to tell clients apart, such as Claude Code from Claude.ai. |
 | `$mcp_server_version` | Your server's version. |
 | `$mcp_tool_description` | The tool's description, at most 2,048 characters. |
@@ -141,7 +142,7 @@ Send these properties whenever you have the value:
 
 Cut names, versions, and header values to 256 characters. The [event reference](/docs/mcp-analytics/events) lists every property.
 
-The only nested JSON values are `$mcp_parameters` and `$mcp_response` (see [the payload step](#capture-arguments-and-results)). Keep every other property a string, number, or boolean.
+The only nested JSON values are `$mcp_parameters` and `$mcp_response` (see [the payload step](#capture-arguments-and-results)), and the `$mcp_client_capabilities` array. Keep every other property a string, number, or boolean.
 
 </Step>
 

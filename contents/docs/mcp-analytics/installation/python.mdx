@@ -190,16 +190,17 @@ posthog = PostHogMCP(os.environ["POSTHOG_PROJECT_TOKEN"], host="https://us.i.pos
 # When you answer tools/list:
 tools = posthog.prepare_tool_list(my_tools, report_missing=True)
 
-def handle_tools_call(request, name, arguments):
+def handle_tools_call(request, name, arguments, meta):
     common = dict(
         distinct_id=user_id,
         client_user_agent=request.headers.get("user-agent"),
         vendor_client=request.headers.get("x-anthropic-client"),
         groups={"organization": org_id},
+        request_meta=meta,  # the request's params["_meta"], as the client sent it
     )
 
     # Before the tool runs: reads intent and the model, and removes the SDK's arguments.
-    prepared = posthog.prepare_tool_call(name, arguments)
+    prepared = posthog.prepare_tool_call(name, arguments, request_meta=meta)
     if prepared.is_missing_capability:
         posthog.capture_missing_capability(context=prepared.intent, **common)
         return get_more_tools_result()
@@ -236,7 +237,7 @@ def handle_tools_call(request, name, arguments):
     return prepared_result.result
 ```
 
-Capture the handshake and the tool listing the same way. Only send `capture_initialize` for a `2025-11-25` handshake, because `2026-07-28` has none:
+Capture the handshake and the tool listing the same way, with `request_meta` from that request's own `_meta`. Only send `capture_initialize` for a `2025-11-25` handshake, because `2026-07-28` has none:
 
 ```python
 posthog.capture_initialize(client_name="claude-code", client_version="1.2.3", **common)
@@ -267,6 +268,8 @@ else:
 ```
 
 Pass only the tool's arguments as `parameters`, never the whole request `params`: on a retry, they also hold the `inputResponses`. An `input_required` result passed to `capture_tool_call()` logs a warning once and sends nothing. With `is_error=True`, it sends the failed call without that result.
+
+Pass the request's `_meta` as `request_meta`, as the client sent it, with the `io.modelcontextprotocol/` keys. The SDK reads the [client capabilities](/docs/mcp-analytics/events#client-capabilities) from it. Every `capture_*` method takes `request_meta`.
 
 Pass `client_user_agent` and `vendor_client` from the request headers on HTTP. They tell apart clients that report the same name. Leave them unset on stdio.
 
