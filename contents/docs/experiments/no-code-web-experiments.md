@@ -63,6 +63,8 @@ Once on your site with the toolbar active:
 
 For security reasons, certain HTML tags and patterns are not allowed in the **Text** and **HTML** fields. Using them will result in a validation error. Restricted content includes `<script>`, `<iframe>`, `<object>`, and `<embed>` tags, as well as `javascript:` protocols and `data:text/html` content.
 
+On your site, `posthog-js` also sanitizes text and HTML changes before applying them, using a separate script it loads on demand (`/static/web-experiments.js`). If you load `posthog-js` with a `no-external` build or `disable_external_dependency_loading: true`, use a `.full` build or add `import 'posthog-js/dist/web-experiments'`. Otherwise only CSS changes are applied.
+
 </CalloutBox>
 
 7. If you'd like to change multiple parts of the page for this version of the experiment, click **Add element** to modify a second, third, or fourth element.
