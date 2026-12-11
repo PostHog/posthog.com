@@ -360,7 +360,7 @@ export const JobListings = ({ embedded = false }: { embedded?: boolean }) => {
         <section id={embedded ? undefined : 'roles'}>
             <div className="flex flex-col @2xl:flex-row gap-6">
                 <div className="flex flex-col w-full @2xl:w-2/5 @6xl:w-1/3">
-                    <h2 className="mt-0 mb-6">Open roles</h2>
+                    <h2 className="mt-0 mb-6">Still at large</h2>
                     <div className="mb-14 @xl:mb-16 @2xl:hidden">
                         <Select.Root
                             items={allJobs.map((job: any) => ({ value: job.fields.title, label: job.fields.title }))}
