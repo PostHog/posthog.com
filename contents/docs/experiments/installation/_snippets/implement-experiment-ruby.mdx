@@ -1,6 +1,6 @@
-Experiments run on top of our feature flags. You can define which version of your code runs based on the return value of the feature flag:
+import ImplementExperimentServerIntro from './implement-experiment-server-intro.mdx'
 
-**Note:** Server-side experiment metrics require you to manually send the feature flag information. See [this tutorial](/docs/experiments/adding-experiment-code) for more information.
+<ImplementExperimentServerIntro />
 
 ```ruby
 experimentFlagValue = posthog.get_feature_flag('your-experiment-feature-flag', 'user distinct id')

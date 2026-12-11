@@ -7,6 +7,7 @@ showStepsToc: true
 import Tab from 'components/Tab'
 import FfNextSteps from './_snippets/ff-next-steps.mdx'
 import IncludeFlagInEventsIntro from './_snippets/include-flag-in-events-intro.mdx'
+import OverrideServerPropertiesIntro from './_snippets/override-server-properties-intro.mdx'
 import RunningExperimentsStep from './_snippets/running-experiments-step.mdx'
 import InstallPhpSdk from '../../integrate/_snippets/install-php-sdk.mdx'
 import PhpConfigurePosthog from '../../integrate/_snippets/php-configure-posthog.mdx'
@@ -84,7 +85,7 @@ PostHog::capture(array(
 </Step>
 <Step title="Override server properties" badge="optional">
 
-Sometimes, you may want to evaluate feature flags using properties that haven't been ingested yet, or were set incorrectly earlier. You can provide properties to evaluate the flag with:
+<OverrideServerPropertiesIntro />
 
 ```php
 PostHog::getFeatureFlag(

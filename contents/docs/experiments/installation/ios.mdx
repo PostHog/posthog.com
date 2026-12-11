@@ -6,6 +6,7 @@ showStepsToc: true
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import ImplementExperimentIntro from './_snippets/implement-experiment-intro.mdx'
 import RunExperimentStep from './_snippets/run-experiment-step.mdx'
 import InstallIosSdk from '../../integrate/_snippets/install-ios-sdk.mdx'
 import IosConfigurePosthog from '../../integrate/_snippets/ios-configure-posthog.mdx'
@@ -17,7 +18,7 @@ import IosConfigurePosthog from '../../integrate/_snippets/ios-configure-posthog
 <Step title="Configure PostHog" badge="required"><IosConfigurePosthog /></Step>
 <Step title="Implement your experiment" badge="required">
 
-Experiments run on top of our feature flags. You can define which version of your code runs based on the return value of the feature flag:
+<ImplementExperimentIntro />
 
 ```swift
 if (PostHogSDK.shared.getFeatureFlag("your-experiment-feature-flag") as? String == "test") {

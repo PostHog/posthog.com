@@ -7,6 +7,7 @@ showStepsToc: true
 import FlutterCocoaPodsNotice from "../../_snippets/flutter-cocoapods-notice.mdx"
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import ImplementExperimentIntro from './_snippets/implement-experiment-intro.mdx'
 import RunExperimentStep from './_snippets/run-experiment-step.mdx'
 import FlutterPlatformSetup from '../../integrate/_snippets/flutter-platform-setup.mdx'
 import InstallFlutterSdk from '../../integrate/_snippets/install-flutter-sdk.mdx'
@@ -20,7 +21,7 @@ import InstallFlutterSdk from '../../integrate/_snippets/install-flutter-sdk.mdx
 <Step title="Platform setup" badge="required"><FlutterPlatformSetup /></Step>
 <Step title="Implement your experiment" badge="required">
 
-Experiments run on top of our feature flags. You can define which version of your code runs based on the return value of the feature flag:
+<ImplementExperimentIntro />
 
 ```dart
 if (await Posthog().getFeatureFlag('your-experiment-feature-flag') == 'test') {

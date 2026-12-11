@@ -5,6 +5,7 @@ showStepsToc: true
 ---
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import TrackScreenViewsIntro from './_snippets/track-screen-views-intro.mdx'
 import WebNextSteps from './_snippets/web-next-steps.mdx'
 import InstallIosSdk from '../../integrate/_snippets/install-ios-sdk.mdx'
 import IosConfigurePosthog from '../../integrate/_snippets/ios-configure-posthog.mdx'
@@ -16,7 +17,7 @@ import IosConfigurePosthog from '../../integrate/_snippets/ios-configure-posthog
 <Step title="Configure PostHog" badge="required"><IosConfigurePosthog /></Step>
 <Step title="Track screen views" badge="recommended">
 
-Despite the name, the web analytics dashboard can be used to track screen views in mobile apps, too. Open your app and view some screens to generate some events.
+<TrackScreenViewsIntro />
 
 To automatically track screen views, configure PostHog to capture screen views:
 

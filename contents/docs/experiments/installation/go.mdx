@@ -6,6 +6,7 @@ showStepsToc: true
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import ImplementExperimentServerIntro from './_snippets/implement-experiment-server-intro.mdx'
 import RunExperimentStep from './_snippets/run-experiment-step.mdx'
 import GoConfigurePosthog from '../../integrate/_snippets/go-configure-posthog.mdx'
 import InstallGoSdk from '../../integrate/_snippets/install-go-sdk.mdx'
@@ -17,9 +18,7 @@ import InstallGoSdk from '../../integrate/_snippets/install-go-sdk.mdx'
 <Step title="Configure PostHog" badge="required"><GoConfigurePosthog /></Step>
 <Step title="Implement your experiment" badge="required">
 
-Experiments run on top of our feature flags. You can define which version of your code runs based on the return value of the feature flag:
-
-**Note:** Server-side experiment metrics require you to manually send the feature flag information. See [this tutorial](/docs/experiments/adding-experiment-code) for more information.
+<ImplementExperimentServerIntro />
 
 ```go
 experimentFlagValue, err := client.GetFeatureFlag(posthog.FeatureFlagPayload{

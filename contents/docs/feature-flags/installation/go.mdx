@@ -8,6 +8,7 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 import Tab from 'components/Tab'
 import FfNextSteps from './_snippets/ff-next-steps.mdx'
 import IncludeFlagInEventsIntro from './_snippets/include-flag-in-events-intro.mdx'
+import OverrideServerPropertiesIntro from './_snippets/override-server-properties-intro.mdx'
 import RunningExperimentsStep from './_snippets/running-experiments-step.mdx'
 import GoConfigurePosthog from '../../integrate/_snippets/go-configure-posthog.mdx'
 import GoSendEvents from '../../integrate/_snippets/go-send-events.mdx'
@@ -108,7 +109,7 @@ client.Enqueue(posthog.Capture{
 </Step>
 <Step title="Override server properties" badge="optional">
 
-Sometimes, you may want to evaluate feature flags using properties that haven't been ingested yet, or were set incorrectly earlier. You can provide properties to evaluate the flag with:
+<OverrideServerPropertiesIntro />
 
 ```go
 flags, err := client.EvaluateFlags(

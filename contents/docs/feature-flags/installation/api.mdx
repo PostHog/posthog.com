@@ -5,6 +5,7 @@ showStepsToc: true
 ---
 
 import FfNextSteps from './_snippets/ff-next-steps.mdx'
+import IncludeFlagInEventsIntro from './_snippets/include-flag-in-events-intro.mdx'
 import RunningExperimentsStep from './_snippets/running-experiments-step.mdx'
 
 <Steps>
@@ -68,9 +69,7 @@ console.log(data);
 </Step>
 <Step title="Include feature flag information when capturing events" badge="required">
 
-If you want to use your feature flag to breakdown or filter events in your insights, you'll need to include feature flag information in those events. This ensures that the feature flag value is attributed correctly to the event.
-
-**Note:** This step is only required for events captured using our server-side SDKs or API.
+<IncludeFlagInEventsIntro />
 
 <MultiLanguage>
 

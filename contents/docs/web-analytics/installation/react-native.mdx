@@ -5,6 +5,7 @@ showStepsToc: true
 ---
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import TrackScreenViewsIntro from './_snippets/track-screen-views-intro.mdx'
 import WebNextSteps from './_snippets/web-next-steps.mdx'
 import InstallReactNativeSdk from '../../integrate/_snippets/install-react-native-sdk.mdx'
 import ReactNativeConfigurePosthog from '../../integrate/_snippets/react-native-configure-posthog.mdx'
@@ -16,7 +17,7 @@ import ReactNativeConfigurePosthog from '../../integrate/_snippets/react-native-
 <Step title="Configure PostHog" badge="required"><ReactNativeConfigurePosthog /></Step>
 <Step title="Track screen views" badge="recommended">
 
-Despite the name, the web analytics dashboard can be used to track screen views in mobile apps, too. Open your app and view some screens to generate some events.
+<TrackScreenViewsIntro />
 
 To capture screen views with React Navigation, set `autocapture={{ captureScreens: false }}` on
 `PostHogProvider` and call `posthog.screen()` when the route changes. Get the client with the

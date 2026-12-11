@@ -6,6 +6,7 @@ showStepsToc: true
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import ImplementExperimentIntro from './_snippets/implement-experiment-intro.mdx'
 import RunExperimentStep from './_snippets/run-experiment-step.mdx'
 import InstallReactNativeSdk from '../../integrate/_snippets/install-react-native-sdk.mdx'
 import ReactNativeConfigurePosthog from '../../integrate/_snippets/react-native-configure-posthog.mdx'
@@ -17,7 +18,7 @@ import ReactNativeConfigurePosthog from '../../integrate/_snippets/react-native-
 <Step title="Configure PostHog" badge="required"><ReactNativeConfigurePosthog /></Step>
 <Step title="Implement your experiment" badge="required">
 
-Experiments run on top of our feature flags. You can define which version of your code runs based on the return value of the feature flag:
+<ImplementExperimentIntro />
 
 ```javascript
 if (posthog.getFeatureFlag('your-experiment-feature-flag') === 'test') {

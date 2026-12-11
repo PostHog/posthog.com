@@ -41,6 +41,7 @@ import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 import GenerationPropertiesNote from './_snippets/generation-properties-note.mdx'
 import FullWorkingExamples from './_snippets/full-working-examples.mdx'
+import CaptureOpenaiToolCalls from './_snippets/capture-openai-tool-calls.mdx'
 
 <Steps>
 <Step title="Install dependencies" badge="required">
@@ -151,60 +152,7 @@ const response = await client.chat.completions.create({
 <GenerationPropertiesNote />
 
 </Step>
-<Step title="Capture tool calls as spans" badge="optional">
-
-For standard responses, the posthog client captures it as a generation. For all tool
-calls, you must manually capture them as `$ai_span` events.
-
-<MultiLanguage>
-
-```python file=Python
-for call in response.choices[0].message.tool_calls or []:
-    start = time.time()
-    result = run_tool(call.function.name, json.loads(call.function.arguments))
-
-    posthog.capture_ai(
-        distinct_id="user_123",
-        event="$ai_span",
-        properties={
-            "$ai_trace_id": trace_id,
-            "$ai_session_id": "conversation-abc",
-            "$ai_span_id": str(uuid.uuid4()),
-            "$ai_span_name": call.function.name,
-            "$ai_input_state": call.function.arguments,
-            "$ai_output_state": result,
-            "$ai_latency": time.time() - start,
-        },
-    )
-```
-
-```typescript file=Node
-for (const call of response.choices[0].message.tool_calls ?? []) {
-  const start = Date.now()
-  const result = await runTool(call.function.name, JSON.parse(call.function.arguments))
-
-  posthog.captureAi({
-    distinctId,
-    event: '$ai_span',
-    properties: {
-      $ai_trace_id: traceId,
-      $ai_session_id: sessionId,
-      $ai_span_id: crypto.randomUUID(),
-      $ai_span_name: call.function.name,
-      $ai_input_state: call.function.arguments,
-      $ai_output_state: result,
-      $ai_latency: (Date.now() - start) / 1000,
-    },
-  })
-}
-```
-
-</MultiLanguage>
-
-See [spans](/docs/ai-observability/spans) for the full list of span
-properties.
-
-</Step>
+<Step title="Capture tool calls as spans" badge="optional"><CaptureOpenaiToolCalls /></Step>
 <Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
 <Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

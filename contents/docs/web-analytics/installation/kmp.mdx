@@ -5,6 +5,7 @@ showStepsToc: true
 ---
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import TrackScreenViewsIntro from './_snippets/track-screen-views-intro.mdx'
 import WebNextSteps from './_snippets/web-next-steps.mdx'
 import InstallKmpSdk from '../../integrate/_snippets/install-kmp-sdk.mdx'
 import KmpConfigurePosthog from '../../integrate/_snippets/kmp-configure-posthog.mdx'
@@ -16,7 +17,7 @@ import KmpConfigurePosthog from '../../integrate/_snippets/kmp-configure-posthog
 <Step title="Configure PostHog" badge="required"><KmpConfigurePosthog /></Step>
 <Step title="Track screen views" badge="recommended">
 
-Despite the name, the web analytics dashboard can be used to track screen views in mobile apps, too. Open your app and view some screens to generate some events.
+<TrackScreenViewsIntro />
 
 Screen views are captured automatically – screen views on Android and iOS, pageviews on the web (not on JVM or macOS). A Compose Multiplatform app usually has one activity or view controller, so capture each Compose screen yourself from shared code:
 

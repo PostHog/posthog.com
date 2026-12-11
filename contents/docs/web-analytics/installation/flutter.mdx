@@ -5,6 +5,7 @@ showStepsToc: true
 ---
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import TrackScreenViewsIntro from './_snippets/track-screen-views-intro.mdx'
 import WebNextSteps from './_snippets/web-next-steps.mdx'
 import FlutterPlatformSetup from '../../integrate/_snippets/flutter-platform-setup.mdx'
 import InstallFlutterSdk from '../../integrate/_snippets/install-flutter-sdk.mdx'
@@ -16,7 +17,7 @@ import InstallFlutterSdk from '../../integrate/_snippets/install-flutter-sdk.mdx
 <Step title="Platform setup" badge="required"><FlutterPlatformSetup /></Step>
 <Step title="Track screen views" badge="recommended">
 
-Despite the name, the web analytics dashboard can be used to track screen views in mobile apps, too. Open your app and view some screens to generate some events.
+<TrackScreenViewsIntro />
 
 To automatically capture screen views, you can use the `PostHogObserver` with your navigation:
 
