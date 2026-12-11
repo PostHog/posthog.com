@@ -126,7 +126,7 @@ We emailed the people who must take action:
 
 We rotated our own secrets. We're rotating passwords and keys for our internal systems. Where possible we've removed long-lived passwords and changed to short-lived tokens.
 
-We temporarily disabled some features, such as the ability to trigger test emails from PostHog Workflows, while we hardened systems. We're in the process of restoring these.
+We temporarily disabled some features, such as the ability to trigger test emails from PostHog Workflows, while we hardened systems. We restored them on December 11, 12:10 UTC.
 
 ## What's next
 
