@@ -79,7 +79,7 @@ Because every request shares the same headers, we start by writing a small `capt
 now() { date -u +%Y-%m-%dT%H:%M:%S.000Z; }
 
 capture() {
-  curl -s -X POST "<ph_client_api_host>/i/v1/analytics/events" \
+  curl -sS -w "\n" -X POST "<ph_client_api_host>/i/v1/analytics/events" \
     -H "Authorization: Bearer <ph_project_token>" \
     -H "Content-Type: application/json" \
     -H "User-Agent: my-backend/1.0.0" \
@@ -88,7 +88,6 @@ capture() {
     -H "PostHog-Attempt: 1" \
     -H "PostHog-Request-Timestamp: $(now)" \
     -d "{\"created_at\": \"$(now)\", \"batch\": $1}"
-  echo
 }
 
 capture '[
@@ -311,7 +310,7 @@ capture([
 
 ## Identifying and aliasing users
 
-You can also send `$identify` events to add more details about those users. The API has no concept of state so the user information is not added as properties unless you send it in a request. It is not automatically created or included in the request like it is in the [JavaScript](/docs/libraries/js) library. The `$identify` event only updates person properties. Unlike `identify()` in the JavaScript library, it doesn't link an anonymous distinct ID to a known one.
+You can also send `$identify` events to add more details about those users. The API has no concept of state so the user information is not added as properties unless you send it in a request. It is not automatically created or included in the request like it is in the [JavaScript](/docs/libraries/js) library. The `$identify` event below only updates person properties. To also link an anonymous distinct ID to the user, like `identify()` in the JavaScript library does, add a `$anon_distinct_id` property with the anonymous ID. PostHog then merges the anonymous user into the identified one, so their earlier events belong to the same person.
 
 Use `$set` in `properties` to set the person properties you want.
 
