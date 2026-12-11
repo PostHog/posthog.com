@@ -27,6 +27,16 @@ export interface TapeGroup {
     tapes: VhsTape[]
 }
 
+/** The Tailwind class for each tape color. Full class names, so Tailwind keeps them. */
+export const TAPE_COLOR_CLASSES: Record<TapeColor, string> = {
+    yellow: 'bg-brand-yellow',
+    cobalt: 'bg-brand-cobalt',
+    tangerine: 'bg-brand-tangerine',
+    'corn-blue': 'bg-brand-corn-blue',
+    purple: 'bg-brand-purple',
+    lime: 'bg-brand-lime',
+}
+
 /** A tape for a real Learn TV video. The title and description come from `LEARN_VIDEOS`. */
 const videoTape = (videoSlug: string, product: string, duration: string): VhsTape => {
     const video = LEARN_VIDEOS.find((v) => v.slug === videoSlug)
@@ -41,3 +51,9 @@ export const TAPE_GROUPS: TapeGroup[] = [
         tapes: [videoTape('aio-traces', 'AI OBSERVABILITY', '4:24')],
     },
 ]
+
+/** "4:24" → 264 */
+export const durationSeconds = (duration: string): number => {
+    const [minutes, seconds] = duration.split(':').map(Number)
+    return minutes * 60 + seconds
+}
