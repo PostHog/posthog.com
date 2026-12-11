@@ -47,9 +47,9 @@ The keys that the attacker took came from three sources:
 
 -   Our own AI features. When they summarize or group a customer's traces, they record that work in PostHog's internal project. If a trace contained a key, our copy contained it too.
 
-When you use certain PostHog features, such as PostHog AI or AI Observability, we store the full text of prompts and responses. If you paste a key into a prompt as plain text or a product sends a trace that contains a plain text key, that key is in the data. For this reason all major AI providers (and PostHog) do not recommend sharing keys with agents in this way.
+When you use certain PostHog features, such as PostHog AI or AI Observability, we store the full text of prompts and responses. If you paste a key into a prompt as plain text or a product sends a trace that contains a plain text key, that key is in the data.
 
-AI providers tell users to keep their API keys secret and never to share them for this reason, but we're now adding new protections to scan plain text for keys and remove them.
+All major AI providers (and PostHog) tell users to keep their API keys secret and never to share them for this reason, but we're now adding new protections to scan plain text for keys and remove them.
 
 ## How the attack worked
 
