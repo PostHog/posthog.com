@@ -147,7 +147,7 @@ That's why feature discovery strategically tied to intent works better than anno
 
 Relying on external channels for discovery is brittle. As Andrew Chen argues in [Every marketing channel sucks right now](https://andrewchen.substack.com/p/every-marketing-channel-sucks-right), most channels are noisy and saturated. And despite the internet clout you may think it awards, focusing your efforts on Product Hunt, G2, or Hacker News probably isn't [worth the investment](https://news.ycombinator.com/item?id=29864157).
 
-Your owned channels can easily make things worse. You've no doubt been a victim of generic product emails without meaningful [segmentation](https://www.reforge.com/blog/what-is-user-segmentation) ("why did I receive this?") or a disruptive in-app experience full of tooltips, banners and popups.
+Your owned channels can easily make things worse. You've no doubt been a victim of [generic product emails](/newsletter/every-product-needs-email) without meaningful [segmentation](https://www.reforge.com/blog/what-is-user-segmentation) ("why did I receive this?") or a disruptive in-app experience full of tooltips, banners and popups.
 
 Worst of all are launch videos or press releases that promise "revolutionary" outcomes but don't clearly explain what changed in the product. [Marketing features over benefits](/newsletter/marketing-for-devs) is a good pattern breaker, but be warned: too much focus on "what" rather than "now what" makes product adoption someone else's problem.
 
