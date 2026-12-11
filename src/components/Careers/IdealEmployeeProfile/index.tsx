@@ -313,7 +313,7 @@ const IdealEmployeeProfile: React.FC = () => {
                         index={active}
                         onActiveIndexChange={setActive}
                         peek="both"
-                        peekWidth="clamp(3rem, 15%, 7rem)"
+                        peekWidth="clamp(1rem, 25% - 4rem, 7rem)"
                         className="mt-8"
                     >
                         {profiles.map(({ article, subject, color, description, story }) => (
