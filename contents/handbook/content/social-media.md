@@ -44,6 +44,11 @@ There are three places to check a few times a day for opportunities to interact 
 
 On weekends at 11am PT, `#weekend-brand-mentions` has a summary of the 10 most relevant mentions we've received in the past 24 hours posted by a friendly bot.
 
+On all platforms:
+
+- Like or react to any post that speaks even remotely positively about PostHog
+- Repost product, hiring, or dev culture-related posts from staff
+
 To schedule posts in advance where we can, we use [Typefully](https://typefully.com). Ask <TeamMember name="Liam Graham" photo /> for a link to the team account.
 
 ### Posting on X
@@ -63,6 +68,34 @@ We will often repurpose articles, breaking their main takeaways down into thread
 For "everything else", we follow the guidance above to optimize for mobile. Informative posts with a design or graphic will almost always outperform posts that do not have one. Copy should always be slightly unhinged.
 
 We "like" all posts which are complimentary of PostHog to reinforce that behavior from users. We rarely retweet or quote tweet: only doing so for examples of helpful use cases that users share.
+
+### Posting on LinkedIn
+
+LinkedIn is a platform that rewards individual contributions over amplifying company pages. As a result, we lean heavily on reposting content that employees and users tag us in, as it will achieve more reach.
+
+The audience which sees our posts on LinkedIn is less interested in technical content than X, so what we share reflects that. Insight into the business of PostHog and testimonies of building from PostHog employees are what performs well.
+
+Articles or posts are shared with a 4:5 graphic or photo and with the outbound link included at the foot of each post, only if required. This is an inexact science, as traditional advice is to never include outbound links or to bury it in the comments. However, LinkedIn-native articles have not performed especially well for us, so this is the logical best practice.
+
+For specific LinkedIn posting advice on personal channels, see the [LinkedIn posting page](/handbook/content/linkedin).
+
+### Posting on YouTube
+
+See the [video](/handbook/marketing/video) page.
+
+### Posting on Threads & Bluesky
+
+Yeah, we're on 'em.
+
+On these Twitter clones, our content consists of X posts, duplicated. In the case of articles, we duplicate our LinkedIn posts (4:5 image, short summary, link at bottom if necessary).
+
+Because our offering is thinner on these two platforms, we can take more liberties with reposting use cases or mentions. Have fun with it.
+
+### Posting on Instagram
+
+Instagram's a platform we are actively trying to mature on. Our goal is to set a cadence of posting articles in carousel format, interspersed with short-form video content.
+
+Like Threads and Bluesky, we can take more liberties with the mentions and interactions we have, especially if someone tags us in an IG story when they're at a conference or event.
 
 ### How we manage negative posts
 
@@ -94,34 +127,6 @@ Feel free to reply linking them to [side project insurance](/side-project-insura
 > - use the [PostHog Wizard](/docs/ai-engineering/ai-wizard) to check you're not wasting money - it can instrument PostHog up front for you, or audit your existing setup
 >
 > please help us help you spend less money on PostHog
-
-### Posting on LinkedIn
-
-LinkedIn is a platform that rewards individual contributions over amplifying company pages. As a result, we lean heavily on reposting content that employees and users tag us in, as it will achieve more reach.
-
-The audience which sees our posts on LinkedIn is less interested in technical content than X, so what we share reflects that. Insight into the business of PostHog and testimonies of building from PostHog employees are what performs well.
-
-Articles or posts are shared with a 4:5 graphic or photo and with the outbound link included at the foot of each post, only if required. This is an inexact science, as traditional advice is to never include outbound links or to bury it in the comments. However, LinkedIn-native articles have not performed especially well for us, so this is the logical best practice.
-
-For specific LinkedIn posting advice on personal channels, see the [LinkedIn posting page](/handbook/content/linkedin).
-
-### Posting on YouTube
-
-See the [video](/handbook/marketing/video) page.
-
-### Posting on Threads & Bluesky
-
-Yeah, we're on 'em.
-
-On these Twitter clones, our content consists of X posts, duplicated. In the case of articles, we duplicate our LinkedIn posts (4:5 image, short summary, link at bottom if necessary).
-
-Because our offering is thinner on these two platforms, we can take more liberties with reposting use cases or mentions. Have fun with it.
-
-### Posting on Instagram
-
-Instagram's a platform we are actively trying to mature on. Our goal is to set a cadence of posting articles in carousel format, interspersed with short-form video content.
-
-Like Threads and Bluesky, we can take more liberties with the mentions and interactions we have, especially if someone tags us in an IG story when they're at a conference or event.
 
 ## Getting your launch promoted on social
 
