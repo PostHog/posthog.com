@@ -35,7 +35,7 @@ For Enterprise customers, we've also added the ability to set granular permissio
 
 -   [Experimentation](#new-experimentation)
 -   [Dashboard permissions](#new-dashboard-permissions)
--   [Altinity Cloud support](#new-altitiny-cloud-support)
+-   [Altinity Cloud support](#new-altinity-cloud-support)
 -   [Instance configuration UI](#new-instance-configuration-ui)
 
 ### New: Experimentation

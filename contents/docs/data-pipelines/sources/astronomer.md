@@ -13,7 +13,7 @@ import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import SyncModes from "../\_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The Astronomer connector syncs platform inventory and deploy history from [Astronomer (Astro)](https://www.astronomer.io/) into the PostHog data warehouse: deployments, deploys, workspaces, and clusters.
+The Astronomer connector syncs platform inventory and deploy history from [Astronomer (Astro)](https://www.astronomer.io/) into the PostHog data warehouse: deployments, deploys, workspaces, clusters, users, teams, and team members.
 This lets you join your Airflow infrastructure data with the rest of your product analytics.
 
 ## Prerequisites
@@ -26,14 +26,17 @@ To create an API token:
 2. Navigate to **Organization Settings** > **Access Management** > **API Tokens**.
 3. Create a token and grant the permissions for the tables you need:
 
-| Table         | Required permission                                         |
-| ------------- | ----------------------------------------------------------- |
-| `deployments` | `organization.deployments.get`                              |
-| `deploys`     | `deployment.deploys.get` and `organization.deployments.get` |
-| `workspaces`  | `organization.workspaces.get`                               |
-| `clusters`    | `organization.clusters.get`                                 |
+| Table          | Required permission                                         |
+| -------------- | ----------------------------------------------------------- |
+| `deployments`  | `organization.deployments.get`                              |
+| `deploys`      | `deployment.deploys.get` and `organization.deployments.get` |
+| `workspaces`   | `organization.workspaces.get`                               |
+| `clusters`     | `organization.clusters.get`                                 |
+| `users`        | `organization.users.get`                                    |
+| `teams`        | `organization.teams.get`                                    |
+| `team_members` | `organization.teams.get`                                    |
 
-The `deploys` table also requires permission to list deployments because deploy history is fetched per deployment.
+The `deploys` table also requires permission to list deployments because deploy history is fetched per deployment. The `team_members` table lists teams first because team members are fetched per team.
 
 ## Adding a data source
 
@@ -58,12 +61,15 @@ All Astronomer tables are full refresh. Each sync replaces the contents of the t
 
 <SourceTables />
 
-| Table         | Description                                     | Sync method  |
-| ------------- | ----------------------------------------------- | ------------ |
-| `deployments` | Airflow environments in your Astro organization | Full refresh |
-| `deploys`     | Code and image deploys for each deployment      | Full refresh |
-| `workspaces`  | Groups of deployments in your organization      | Full refresh |
-| `clusters`    | Kubernetes clusters that host Astro deployments | Full refresh |
+| Table          | Description                                            | Sync method  |
+| -------------- | ------------------------------------------------------ | ------------ |
+| `deployments`  | Airflow environments in your Astro organization        | Full refresh |
+| `deploys`      | Code and image deploys for each deployment             | Full refresh |
+| `workspaces`   | Groups of deployments in your organization             | Full refresh |
+| `clusters`     | Kubernetes clusters that host Astro deployments        | Full refresh |
+| `users`        | Users in your organization, with their roles           | Full refresh |
+| `teams`        | Groups of users in your organization, with their roles | Full refresh |
+| `team_members` | The users that belong to each team                     | Full refresh |
 
 ## Troubleshooting
 

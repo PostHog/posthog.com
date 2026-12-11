@@ -77,7 +77,7 @@ Here's how the most popular open-source feature flag tools compare:
 
 ### What is PostHog?
 
-[PostHog](/) is your product's context layer, and [feature flags](/feature-flags) are one of the things writing to it. They sit alongside [product analytics](/product-analytics), [session replay](/session-replay), [A/B testing](/experiments), [user surveys](/surveys), [error tracking](/error-tracking), [AI observability](/ai-observability), and a lot more, all tied to the same users. A [data warehouse](/warehouse) and [data pipelines](/data-pipelines) connect it to the business data you keep elsewhere.
+[PostHog](/) is your product's context layer, and [feature flags](/feature-flags) are one of the things writing to it. They sit alongside [product analytics](/product-analytics), [session replay](/session-replay), [A/B testing](/experiments), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [user surveys](/surveys), [error tracking](/error-tracking), and a lot more, all tied to the same users. A [data warehouse](/warehouse) and [data pipelines](/data-pipelines) connect it to the business data you keep elsewhere.
 
 It's a [popular alternative to LaunchDarkly](/compare/best-launchdarkly-alternatives) and analytics tools like [Amplitude](/compare/best-amplitude-alternatives).
 
@@ -407,7 +407,7 @@ It's completely free to get started – no credit card required. Our [setup wiza
 <details>
 <summary>What does it mean for PostHog to be your product's context layer?</summary>
 
-It means your feature flags sit next to everything else you know about the user. [Feature flags](/feature-flags), [experiments](/experiments), [product analytics](/product-analytics), [session replay](/session-replay), [error tracking](/error-tracking), and [logs](/logs) all write to the same place and share one model of users and sessions. For any flag, you can see what the users who got it did next, watch their sessions, and check whether it caused more errors.
+It means your feature flags sit next to everything else you know about the user. [Feature flags](/feature-flags), [experiments](/experiments), [product analytics](/product-analytics), [session replay](/session-replay), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), and [MCP analytics](/mcp-analytics) all write to the same place and share one model of users and sessions. For any flag, you can see what the users who got it did next, watch their sessions, and check whether it caused more errors.
 
 The [data warehouse](/warehouse) and [data pipelines](/data-pipelines) extend it to the business data that lives elsewhere, like Stripe, HubSpot, and Postgres. So you can measure a rollout against revenue or churn, and an agent working from [Slack](/slack), the [CLI](/docs/cli), or your editor via [the MCP](/mcp) can answer questions about it without stitching tools together.
 
@@ -418,7 +418,7 @@ The [data warehouse](/warehouse) and [data pipelines](/data-pipelines) extend it
 
 It means PostHog digs through your product data, finds what's worth fixing, and has agents do the work.
 
-It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
+It starts with context. A full suite of developer tools – [feature flags](/feature-flags), [experiments](/experiments), [product analytics](/product-analytics), [session replay](/session-replay), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
 
 From there, [Scouts](/blog/what-is-a-scout) read across all of it and sort what's worth knowing from what's just noise. What clears the bar becomes a report in your inbox: an agent picks it up, roots out the cause, and opens a PR. You review and merge.
 
@@ -488,7 +488,7 @@ Self-hosting gives you complete control over your data, which is particularly im
 
 [Local evaluation](/docs/feature-flags/local-evaluation) means feature flags are checked locally within your application rather than making a network request to a remote server for every check. 
 
-This reduces latency and means your feature flags keep working even if the flag service goes down. All eight tools on this list support local evaluation in at least some of their SDKs. For **FeatureHub**, it depends on the type of API key you use. Local evaluation is especially important for performance-sensitive applications and high-traffic services.
+This reduces latency. It can also keep flags working during an outage if the SDK has cached flag definitions and the properties it needs to evaluate them. All eight tools on this list support local evaluation in at least some of their SDKs. For **FeatureHub**, it depends on the type of API key you use. Local evaluation is especially important for performance-sensitive applications and high-traffic services.
 
 </details>
 

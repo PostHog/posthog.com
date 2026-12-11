@@ -20,7 +20,6 @@ const impactColors: Record<string, ColorName> = {
     degraded_performance: 'yellow',
     partial_outage: 'tangerine',
     full_outage: 'coral',
-    under_maintenance: 'blue',
 }
 
 function useScaleStatus(): { status: ScaleStatus | null; failed: boolean } {
@@ -62,17 +61,30 @@ function StatusBadge({ status, failed }: { status: ScaleStatus | null; failed: b
     }
     const fresh = !failed && Date.now() - Date.parse(status.generatedAt) < FRESH_MS
     const live = fresh
-        ? ' · live'
-        : ` · as of ${new Date(status.generatedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`
-    if (status.active.length === 0) {
+        ? ' · Live'
+        : ` · As of ${new Date(status.generatedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`
+    const incidents = status.active.filter((notice) => notice.impact !== 'under_maintenance')
+    if (incidents.length === 0 && status.active.length > 0) {
+        return (
+            <Badge
+                href={status.active.length === 1 ? status.active[0].url : STATUS_SITE}
+                size="md"
+                color="blue"
+                appearance="soft"
+            >
+                Maintenance in progress{live}
+            </Badge>
+        )
+    }
+    if (incidents.length === 0) {
         return (
             <Badge href={STATUS_SITE} size="md" color="lime" appearance="solid">
                 All systems operational{live}
             </Badge>
         )
     }
-    const worst = status.active[0]
-    const single = status.active.length === 1
+    const worst = incidents[0]
+    const single = incidents.length === 1
     return (
         <Badge
             href={single ? worst.url : STATUS_SITE}
@@ -80,7 +92,7 @@ function StatusBadge({ status, failed }: { status: ScaleStatus | null; failed: b
             color={impactColors[worst.impact] ?? 'yellow'}
             appearance="solid"
         >
-            {single ? worst.name : `${status.active.length} active notices`}
+            {single ? worst.name : `${incidents.length} active incidents`}
             {live}
         </Badge>
     )

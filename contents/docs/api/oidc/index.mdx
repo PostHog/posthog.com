@@ -4,15 +4,22 @@ sidebar: Docs
 showTitle: true
 ---
 
-A CI job can call PostHog without an API key. The job proves who it is with the OIDC token that its CI provider issues for each run, and PostHog exchanges that token for a PostHog token that works on one project for about 10 minutes. You store no secret in your CI provider, so there is no long-lived key to leak or rotate.
+A CI job can call PostHog without an API key. For each run, the CI provider issues an OIDC token that proves who the job is. PostHog exchanges that token for a PostHog token that works on one project for about 10 minutes. You store no secret in your CI provider, so you have no long-lived key to leak or rotate.
 
-The general name for this is workload identity federation. Other platforms have the same idea under different names. Azure calls it a federated identity credential, AWS a role trust policy, Google Cloud a workload identity provider, and PyPI and npm call it trusted publishing. PostHog's trust policies follow the same OIDC model: an issuer, a subject, and conditions on the token's claims. In PostHog settings, this feature is called **Trusted workloads**.
+The general name for this is workload identity federation. Other platforms use other names for it:
+
+- Azure: federated identity credential
+- AWS: role trust policy
+- Google Cloud: workload identity provider
+- PyPI and npm: trusted publishing
+
+PostHog's trust policies use the same OIDC model: an issuer, a subject, and conditions on the token's claims. In PostHog settings, this feature is **Trusted workloads**.
 
 ## Use it with hog
 
-[`hog`](https://github.com/PostHog/posthog/tree/master/hog) is PostHog's command line. In a CI job, hog gets the OIDC token from the provider, exchanges it, and renews it when it's close to expiring, so a job only runs hog commands. On your computer, `hog ci setup` asks PostHog to trust your repository and prints the job config.
+[`hog`](https://github.com/PostHog/posthog/tree/master/hog) is PostHog's command line. In a CI job, hog gets the OIDC token from the provider, exchanges it, and renews it before it expires. The job only runs hog commands. On your computer, `hog ci setup` asks PostHog to trust your repository and prints the job config.
 
-Install hog with one of these:
+Install hog with one of these commands:
 
 ```bash
 curl -fsSL https://posthog.com/install.sh | sh   # macOS, Linux and WSL, into ~/.local/bin
@@ -27,11 +34,11 @@ In GitHub Actions and Depot CI, add the [`PostHog/setup-hog`](https://github.com
 - uses: PostHog/setup-hog@v1
 ```
 
-In other CI providers, use the install script. A Node.js project that has hog in its `package.json` already has hog in the job. Without hog, your job can do the exchange itself, as [How the token exchange works](#how-the-token-exchange-works) describes.
+In other CI providers, use the install script. A Node.js project that has hog in its `package.json` already has hog in the job. Without hog, your job can do the exchange itself. See [How the token exchange works](#how-the-token-exchange-works).
 
 ## Supported CI providers
 
-Each provider page explains what the job needs, which claims a policy matches, the presets PostHog offers, and how to configure the job.
+Each provider page explains what the job needs, which claims a policy matches, the presets, and the job config.
 
 | Provider | Issuer | Guide |
 | --- | --- | --- |
@@ -39,64 +46,95 @@ Each provider page explains what the job needs, which claims a policy matches, t
 | GitLab.com | `https://gitlab.com` | [OIDC for GitLab.com](/docs/api/oidc/gitlab) |
 | Depot CI | `https://identity.depot.dev` | [OIDC for Depot CI](/docs/api/oidc/depot) |
 
-More providers may follow later.
+We may add more providers later. Workloads outside CI, such as internal services, can use your own identity provider as a [custom OIDC issuer](/docs/api/oidc/custom-issuer). Custom issuers aren't available to everyone yet.
 
 ## How it works
 
-1. An organization admin adds a **trusted workload** to a project. This creates a trust policy that names the provider, the workload's subject, and the conditions a token must meet, such as a branch or an environment, plus the scopes those tokens carry.
-2. The workload asks its provider for an OIDC token whose audience is your PostHog instance.
-3. The workload sends that token to PostHog's token endpoint, naming the project.
-4. PostHog checks the token's signature, issuer, audience, and expiry, finds the project's trust policy that matches the token's claims, and returns a PostHog access token.
-5. The workload calls the PostHog API with that token until it expires, then exchanges a new OIDC token.
+1. An organization admin adds a **trusted workload** to a project. This creates a trust policy. The policy names the provider, the workload's subject, the conditions a token must meet, and the scopes the tokens get. A condition can be a branch or an environment.
+2. The workload gets an OIDC token from its provider. The token's audience is your PostHog instance.
+3. The workload sends that token and the project to PostHog's token endpoint.
+4. PostHog checks the token's signature, issuer, audience and expiry. It finds the project's trust policy that matches the token's claims, and returns a PostHog access token.
+5. The workload calls the PostHog API with that token. When the token expires, the workload exchanges a new OIDC token.
 
-Workload tokens act as the oldest owner of the project's organization, limited to the project and to the scopes in the policy. Changes they make show up in the activity log under the workload, named with the claims its provider records, for example the repository, workflow, and run. The entry links to the trust policy, and to the run on GitHub Actions and GitLab.com.
+A workload token acts as the policy's [service account](#act-as-a-service-account). If the policy has no service account, the token acts as the oldest owner of the project's organization. In both cases, the token works only on that project and only with the policy's scopes.
+
+The activity log shows changes that a workload token makes under the workload. The entry names the workload with the claims its provider records, such as the repository, workflow, and run. The entry links to the trust policy. On GitHub Actions and GitLab.com, it also links to the run.
+
+## Act as a service account
+
+A trust policy can name a [service account](/docs/api/service-accounts). Its tokens then act as that service account, not as the organization's oldest owner. We recommend a service account for every policy:
+
+- **Least privilege**: an owner can reach every project and do anything in the organization. A token that acts as an owner is limited only by the policy's scopes. A service account is a member. It reaches only the projects that members can reach. It can't do anything that needs admin access, even with a scope that allows it.
+- **Attribution**: insights, dashboards and other objects that the workload creates show the service account as their creator, not the organization owner.
+- **Independence from people**: tokens that act as an owner stop working when that person leaves the organization or stops being an owner. A service account stays when people join or leave.
+
+The service account needs access to the project. If the project uses [access control](/docs/settings/access-control) to keep members out, the policy's tokens can't reach it.
+
+The policy's tokens stop working when its service account is disabled, deleted, or removed from the organization. New exchanges fail with [`workload_service_account_unavailable`](#workload_service_account_unavailable) until an admin selects another account for the policy.
+
+A policy without a service account continues to act as the organization's oldest owner. To move it to a service account, edit the policy and select one.
 
 ## Trusted workloads
 
-Find trusted workloads in your project settings, under **Trusted workloads**. Only organization admins and owners can see them. If you haven't logged in recently, PostHog asks you to log in again before it shows the section.
+Trusted workloads are in your project settings, under **Trusted workloads**. Only organization admins and owners can see them. If you didn't log in recently, PostHog asks you to log in again first.
 
 Each trust policy has:
 
-- **Provider** - the issuer PostHog trusts for this policy.
-- **Subject** and **name** - the repository or project's ID and its readable name, from the claims the provider names. For GitHub Actions and Depot CI these are `repository_id` and `repository`, and for GitLab.com they're `project_id` and `project_path`. Both must match. The ID never changes, so a repository that is deleted and created again with the same name doesn't match.
-- **Conditions** - claims the token must carry with an exact value, such as a branch or an environment. Each provider lists the claims a policy can use, and when it lists any, a policy must set at least one. A condition you leave empty matches any value. A token that doesn't carry a condition's claim never matches. Values are matched exactly, without wildcards.
-- **Scopes** - every token from the policy gets all of these scopes, and no others.
+- **Provider**: the issuer PostHog trusts for this policy.
+- **Subject** and **name**: the ID and the readable name of the repository or project. For GitHub Actions and Depot CI, these are the `repository_id` and `repository` claims. For GitLab.com, they're `project_id` and `project_path`. Both must match. The ID never changes, so a new repository with the name of a deleted one doesn't match.
+- **Conditions**: claims the token must have, each with an exact value, such as a branch or an environment.
+- **Scopes**: every token from the policy gets all of these scopes, and no others.
+- **Service account**: the [service account](#act-as-a-service-account) that the policy's tokens act as. Without one, they act as the organization's oldest owner.
 
-When more than one policy matches a token, the most specific one wins: a policy with more conditions beats one with fewer. If two are equally specific, the older one wins.
+How conditions match:
 
-Turning a policy off, editing it, or deleting it stops its tokens from working within about 10 seconds. Every change emails the organization's admins and owners and appears in the activity log.
+- Each provider lists the claims a policy can use. If the list isn't empty, a policy must set at least one condition.
+- An empty condition matches any value.
+- A token without a condition's claim never matches.
+- Values must match exactly. There are no wildcards.
+
+When more than one policy matches a token, the policy with more conditions wins. If two policies have the same number of conditions, the older one wins.
+
+When you turn a policy off, edit it or delete it, its tokens stop working within about 10 seconds. Each change sends an email to the organization's admins and owners, and shows in the activity log.
 
 ### Add a trusted workload in settings
 
 1. In your project settings, go to **Trusted workloads** and click **Add trusted workload**.
-2. Under **Provider**, pick your CI provider.
+2. Under **Provider**, select your CI provider.
 3. Enter the repository or project name and click **Look up**. PostHog fills in its ID. If PostHog can't find it, enter the ID yourself. Each provider page says where to find it.
-4. Under **Which runs can get a token**, pick one of the common choices, or pick one claim of the token and enter its value. Click **Add condition** to add more. A token must meet every condition.
-5. Give the trusted workload a **Name**, and pick its **Scopes**.
-6. Click **Add trusted workload**. PostHog shows the `posthog.json` keys and the snippet for your CI job, with your PostHog address and project ID filled in, and buttons to copy them.
+4. Under **Which runs can get a token**, select a common choice. Or select a claim of the token and enter its value. To add more, click **Add condition**. A token must meet every condition.
+5. Enter a **Name** and select the **Scopes**.
+6. Under **Service account**, select the account that the workload acts as. To make a new one, select **Create a service account**, enter a name and click **Create**.
+7. Click **Add trusted workload**. PostHog shows the `posthog.json` keys and the snippet for your CI job, with your PostHog address and project ID. You can copy them.
 
 ### Scopes that need care
 
-A policy can grant almost any scope. Some scopes let a token do things that reach beyond the project, last longer than the token, or touch credentials. PostHog shows a warning next to these scopes when you pick them for a trusted workload or a personal API key, and on the approval page. Add them only when the workload needs them.
+A policy can grant almost any scope. Some scopes let a token reach beyond the project, last longer than the token, or change credentials. PostHog shows a warning next to these scopes on the approval page. It also shows the warning when you select them for a trusted workload or a personal API key. Add them only when the workload needs them.
 
-Privileged and hidden scopes, such as `llm_gateway`, are never available to a workload. A few more scopes can never be granted to a workload either, because they would let a token outlive itself, change its own policy, or read one person's private data:
+A workload can never get privileged and hidden scopes, such as `llm_gateway`. A workload can't get these scopes either, because they let a token outlive itself, change its own policy, or read one person's private data:
 
-- `workload_trust_policy` and `workload_trust_policy_request`
-- `project:write`, which can rotate the project's secret token
-- `user:write`, which changes the account of the organization owner the token acts as
-- `task:write`, `conversation:write`, `signal_scout:write`, `business_knowledge:write`, `autoresearch:write`, and `hog_flow:write`, which start agent runs with their own longer-lived tokens (a workflow can create a task)
-- `streamlit_app`, which hands out a one-hour token for a running app
-- `webhook:write`, `batch_export:write`, and `subscription:write`, which set up data feeds or emails that keep sending after the token expires
-- `sharing_configuration`, because a public sharing link keeps working after the token expires
-- `conversation:read` and `task:read`, because a workload token acts as an organization owner, and these read that person's private PostHog AI conversations and tasks
+- `workload_trust_policy` and `workload_trust_policy_request`.
+- `project:write`, which can rotate the project's secret token.
+- `user:write`, which changes the account of the service account or organization owner that the token acts as.
+- `task:write`, `conversation:write`, `signal_scout:write`, `business_knowledge:write`, `autoresearch:write` and `hog_flow:write`. These start agent runs with their own tokens, which last longer. A workflow can create a task.
+- `streamlit_app`, which gives out a one-hour token for a running app.
+- `webhook:write`, `batch_export:write` and `subscription:write`. These set up data feeds or emails that continue after the token expires.
+- `sharing_configuration`, because a public sharing link continues to work after the token expires.
+- `conversation:read` and `task:read`. A workload token without a service account acts as an organization owner, and these scopes read that person's private PostHog AI conversations and tasks.
 
 ## Asking an admin for a trusted workload
 
-Any project member can ask for a trusted workload. A request grants nothing on its own. It gives you an approval link to send to an organization admin or owner. They open the link, review the policy, who asked for it and, for an OAuth token, through which app, and approve or reject it. Approving creates the trust policy. Requests expire after 24 hours and can't be edited. Each person can create 10 requests an hour and 30 a day in a project.
+Any project member can ask for a trusted workload. A request grants nothing. It gives you an approval link to send to an organization admin or owner.
+
+The admin opens the link and reviews the policy and who asked for it. For a request made with an OAuth token, the page also shows the app. The admin then approves or rejects the request. Approval creates the trust policy without a service account. To make its tokens act as a [service account](#act-as-a-service-account), edit the policy in settings and select one.
+
+- A request expires after 24 hours.
+- You can't edit a request.
+- Each person can create 10 requests an hour and 30 a day in a project.
 
 ### Ask with `hog ci setup`
 
-Log in with `hog auth login` and run `hog ci setup` in your repository:
+Log in with `hog auth login`. Then run `hog ci setup` in your repository:
 
 ```bash
 hog ci setup --preset branch_push=main --scope error_tracking:write
@@ -104,14 +142,14 @@ hog ci setup --preset branch_push=main --scope error_tracking:write
 
 The command:
 
-1. Detects the provider from the CI config in the repository: `.github/workflows`, `.gitlab-ci.yml`, or `.depot/workflows`. It reads `owner/repo` or the GitLab project path from your `origin` remote.
-2. Reads the provider's presets, questions, and job snippet from PostHog, so it works the same way for every provider.
-3. Applies the presets you pass with `--preset`, plus any the provider requires. It asks for anything still missing, such as which runs may get a token. When no person can answer, such as when an agent runs it, it returns `status: input_required` with the presets and values it still needs, and PostHog's explanation of each.
-4. Asks PostHog to look up the repository or project's ID. If PostHog can't, pass the ID with `--subject-id`.
-5. Creates a policy request named `<repository> on <provider>`. If you're an admin, hog opens the approval page and waits. Otherwise it names the admins and prints the link to send them.
+1. Finds the provider from the CI config in the repository: `.github/workflows`, `.gitlab-ci.yml` or `.depot/workflows`. It reads `owner/repo` or the GitLab project path from your `origin` remote.
+2. Reads the provider's presets, questions and job snippet from PostHog. This makes it work the same way for every provider.
+3. Applies the presets you pass with `--preset`, and any presets the provider requires. It asks for any missing value, such as which runs can get a token. When no person can answer, such as when an agent runs it, it returns `status: input_required`. The response lists the missing presets and values, with PostHog's explanation of each.
+4. Asks PostHog to look up the ID of the repository or project. If PostHog can't, pass the ID with `--subject-id`.
+5. Creates a policy request named `<repository> on <provider>`. If you're an admin, hog opens the approval page and waits. If not, it names the admins and prints the link to send them.
 6. Prints the `posthog.json` keys and the snippet for your CI job.
 
-Each provider has its own preset keys. A preset that takes a value is passed as `--preset <key>=<value>`.
+Each provider has its own preset keys. Pass a preset with a value as `--preset <key>=<value>`.
 
 | Provider | Presets | Required | A new policy in settings starts with |
 | --- | --- | --- | --- |
@@ -122,15 +160,15 @@ Each provider has its own preset keys. A preset that takes a value is passed as 
 | Flag | What it does |
 | --- | --- |
 | `--preset <key>=<value>` | Applies one of the provider's presets, such as `branch_push=main`. Repeat it for each preset. |
-| `--scope <scopes>` | Sets the scopes the job gets, separated by commas, such as `error_tracking:write,query:read`. Repeating the flag works too. At least one scope is required. |
-| `--provider <key>` | Names the provider: `github_actions`, `gitlab`, or `depot_ci`. Pass it when hog can't tell, or when the repository has config for more than one provider. |
-| `--repository <name>` | Names the repository or project when it isn't your `origin` remote |
-| `--subject-id <id>` | Sets the immutable ID when PostHog can't look it up. Pass `--repository` with the exact name too, because PostHog matches both. |
-| `--wait` | Waits for a request an earlier run started. It stops after 10 minutes and keeps the request, so you can run it again. |
+| `--scope <scopes>` | Sets the scopes the job gets, separated by commas, such as `error_tracking:write,query:read`. You can also repeat the flag. At least one scope is required. |
+| `--provider <key>` | Names the provider: `github_actions`, `gitlab` or `depot_ci`. Use it when hog can't find the provider, or when the repository has config for more than one provider. |
+| `--repository <name>` | Names the repository or project, when it isn't your `origin` remote. |
+| `--subject-id <id>` | Sets the ID that never changes, when PostHog can't look it up. Also pass `--repository` with the exact name, because PostHog matches both. |
+| `--wait` | Waits for a request that an earlier run started. It stops after 10 minutes and keeps the request, so you can run it again. |
 
 ### Ask through the API
 
-Send a request with an OAuth token or a personal API key that has the `workload_trust_policy_request:write` scope. This example asks to trust pushes to `main` from a GitHub Actions repository:
+Send a request with an OAuth token or a personal API key that has the `workload_trust_policy_request:write` scope. This example asks PostHog to trust pushes to `main` from a GitHub Actions repository:
 
 ```bash
 curl -X POST "https://us.posthog.com/api/projects/<project_id>/workload_trust_policy_requests/" \
@@ -146,13 +184,15 @@ curl -X POST "https://us.posthog.com/api/projects/<project_id>/workload_trust_po
   }'
 ```
 
-The keys in `conditions` are claim names from the provider's OIDC token, and only the claims the provider lists are allowed. On GitHub Actions, a `ref`, `ref_protected`, `workflow_ref`, `job_workflow_ref`, or `runner_environment` condition also needs `event_name` or `environment`, so a `pull_request_target` run from a fork can't match. The response includes an `approval_url` to send to an admin.
+The keys in `conditions` are claim names from the provider's OIDC token. You can use only the claims the provider lists. The response has an `approval_url` to send to an admin.
+
+On GitHub Actions, these conditions also need `event_name` or `environment`: `ref`, `ref_protected`, `workflow_ref`, `job_workflow_ref` and `runner_environment`. This stops a `pull_request_target` run from a fork from matching.
 
 ## How the token exchange works
 
-The job sends its OIDC token to PostHog's token endpoint, `/oauth/token/`, as an [RFC 8693](https://datatracker.ietf.org/doc/html/rfc8693) token exchange that names the project. PostHog verifies the token, finds the matching trust policy, and returns a PostHog access token with the policy's scopes. The token works for at most 10 minutes. hog does all of this for you, as [How hog exchanges tokens](#how-hog-exchanges-tokens) describes.
+The job sends its OIDC token and the project to PostHog's token endpoint, `/oauth/token/`. This is an [RFC 8693](https://datatracker.ietf.org/doc/html/rfc8693) token exchange. PostHog checks the token, finds the matching trust policy, and returns a PostHog access token with the policy's scopes. The token works for at most 10 minutes. hog does all of this for you. See [How hog exchanges tokens](#how-hog-exchanges-tokens).
 
-Without hog, send the exchange yourself. No client credentials are needed:
+Without hog, send the exchange yourself. You don't need client credentials:
 
 ```bash
 curl -X POST "https://us.posthog.com/oauth/token/" \
@@ -162,73 +202,97 @@ curl -X POST "https://us.posthog.com/oauth/token/" \
   -d "resource=https://us.posthog.com/api/projects/<project_id>"
 ```
 
-The response has the PostHog token in `access_token`, with `token_type`, `expires_in`, and `scope`. Send it as `Authorization: Bearer <access_token>`. The OIDC token's audience must be the same PostHog address, here `https://us.posthog.com`.
+The response has the PostHog token in `access_token`, and also `token_type`, `expires_in` and `scope`. Send the token as `Authorization: Bearer <access_token>`. The OIDC token's audience must be the same PostHog address. In this example, that's `https://us.posthog.com`.
 
-The token never outlives the OIDC token it came from, and there is no refresh token. When a call needs a scope the policy doesn't have, the API answers with a `403`, a `WWW-Authenticate` header that names the scopes the call needs, and `missing_scopes` in the body. Ask an admin to add them to the policy. When the call needs a scope that no trust policy can grant, the `403` says so, and the call needs a personal API key instead.
+The PostHog token never expires after the OIDC token it came from. There is no refresh token.
 
-The exchange has two rate limits. Past either one, PostHog answers with a `429`, a `Retry-After` header, and the [`workload_rate_limited`](#workload_rate_limited) error.
+When a call needs a scope the policy doesn't have, the API returns a `403`. The `WWW-Authenticate` header names the scopes the call needs, and the body has `missing_scopes`. Ask an admin to add them to the policy. If no trust policy can grant that scope, the `403` says so. Use a personal API key for that call.
 
-- **Per policy** - each trust policy can make 300 exchanges at once, and gets one more each second. Runs that another policy covers don't use up this budget.
-- **Per IP address** - before PostHog verifies a token, it limits the exchange attempts from one IP address to 600 a minute and 7,200 an hour. CI runners often share an IP address, so these limits are twice one policy's budget.
+The exchange has two rate limits. When you go over either one, PostHog returns a `429`, a `Retry-After` header, and the [`workload_rate_limited`](#workload_rate_limited) error.
+
+- **Per policy**: each trust policy can make 300 exchanges at once, and gets one more each second. Runs that another policy covers don't use this budget.
+- **Per IP address**: before PostHog checks a token, it allows 600 exchange attempts a minute and 7,200 an hour from one IP address. CI runners often share an IP address, so these limits are twice the budget of one policy.
 
 ### How hog exchanges tokens
 
 hog does the exchange for you:
 
-- It reads the project ID from `projectId` in `posthog.json`, or from `HOG_PROJECT_ID`. The environment variable wins when both are set.
-- On GitHub Actions and Depot CI, it asks the provider for an OIDC token whose audience is the PostHog host it sends the token to. On GitLab.com, it reads the ID token from `HOG_ID_TOKEN`, whose audience you set in the job. That host is `HOG_HOST`, or else a PostHog Cloud host in `posthog.json`, or else `https://us.posthog.com`.
-- It reads a host from `posthog.json` only when it's PostHog Cloud, so a change to the file can't send the job's token elsewhere. A self-hosted PostHog needs `HOG_HOST`. When `posthog.json` names another host and `HOG_HOST` isn't set, hog stops with a `workload_host_not_allowed` error.
-- It sends the RFC 8693 exchange to `/oauth/token/` and keeps the PostHog token in memory only. It never writes the token to disk. If PostHog answers with a redirect, hog stops with `workload_exchange_redirected` and doesn't send the OIDC token to the new address.
-- It exchanges again when the token is close to expiring, or after the API answers with a `401`.
-- When the exchange is rate limited, it waits for the time PostHog gives, plus up to the same time again at random, and tries again up to three times, as long as the total wait stays within 60 seconds.
-- It picks credentials in this order: `HOG_PERSONAL_API_KEY`, then a key from `HOG_DOTENV_FILE`, then the workload token, then a stored login. Remove `HOG_PERSONAL_API_KEY` from the job's environment, or hog uses that instead of the workload token. Never put it in `posthog.json`.
-- Its usage analytics from a job that uses a workload token carry an ID hashed from the provider and the repository, the provider's name, and your organization. They aren't tied to a person. Turn them off with `HOG_NO_TELEMETRY=1`.
+- It reads the project ID from `projectId` in `posthog.json`, or from `HOG_PROJECT_ID`. If both are set, it uses the environment variable.
+- It sends the token to one PostHog host: `HOG_HOST`, or a PostHog Cloud host in `posthog.json`, or `https://us.posthog.com`.
+- On GitHub Actions and Depot CI, it gets an OIDC token from the provider, with that host as the audience. On GitLab.com, it reads the ID token from `HOG_ID_TOKEN`. You set its audience in the job.
+- It reads a host from `posthog.json` only when the host is PostHog Cloud. This stops a change to the file from sending the job's token to another host. A self-hosted PostHog needs `HOG_HOST`. If `posthog.json` names another host and `HOG_HOST` isn't set, hog stops with a `workload_host_not_allowed` error.
+- It sends the RFC 8693 exchange to `/oauth/token/`. It keeps the PostHog token in memory and never writes it to disk.
+- If PostHog returns a redirect, hog stops with `workload_exchange_redirected`. It doesn't send the OIDC token to the new address.
+- It exchanges again when the token is close to its expiry, or when the API returns a `401`.
+- When the exchange is rate limited, it waits for the time PostHog gives, plus a random time up to the same length. It tries again up to three times, while the total wait stays within 60 seconds.
+- It selects credentials in this order: `HOG_PERSONAL_API_KEY`, then a key from `HOG_DOTENV_FILE`, then the workload token, then a stored login. Delete `HOG_PERSONAL_API_KEY` from the job's environment, or hog uses it instead of the workload token. Never put the key in `posthog.json`.
+- Its usage analytics from a job with a workload token have an ID made from a hash of the provider and the repository. They also have the provider's name and your organization. They aren't linked to a person. To turn them off, set `HOG_NO_TELEMETRY=1`.
 
 ## Errors
 
-A refused exchange returns an OAuth error body with an `error_code` and an `error_uri` that links to the matching entry below. When PostHog itself has a temporary problem, the exchange returns a `503` with `temporarily_unavailable` and no `error_code`. Try again later.
+A refused exchange returns an OAuth error body. The body has an `error_code`, and an `error_uri` that links to the matching entry below. When PostHog has a temporary problem, the exchange returns a `503` with `temporarily_unavailable` and no `error_code`. Try again later.
 
 <h3 id="workload_invalid_request">workload_invalid_request</h3>
 
-The request is missing `subject_token`, uses an unsupported `subject_token_type`, or `resource` isn't a project URL on this PostHog instance.
+The request has a problem. It has no `subject_token`, it uses an unsupported `subject_token_type`, or `resource` isn't a project URL on this PostHog instance.
 
 <h3 id="workload_issuer_not_allowed">workload_issuer_not_allowed</h3>
 
-The OIDC token comes from an issuer PostHog doesn't trust. Only the [supported providers](#supported-ci-providers) are trusted.
+PostHog doesn't trust the issuer of the OIDC token. PostHog trusts only the [supported providers](#supported-ci-providers), and any [custom OIDC issuer](/docs/api/oidc/custom-issuer) that an enabled policy in the project names.
+
+A custom issuer's token gets this error for every refusal before PostHog looks for a matching policy. This includes a token that:
+
+- Isn't signed by one of the issuer's signing keys.
+- Is expired.
+- Has another audience.
+- Doesn't have a claim PostHog needs.
+
+It also includes an issuer whose discovery document or keys PostHog can't read. A custom issuer's token never gets `workload_token_invalid` or `workload_audience_mismatch`. This stops the exchange from showing which projects trust an issuer, or which subjects their policies name.
 
 <h3 id="workload_token_invalid">workload_token_invalid</h3>
 
-PostHog couldn't verify the OIDC token: it isn't a readable JWT, it expired, its signature doesn't verify, or it lacks a claim PostHog needs, such as the subject or the name. On GitLab.com, PostHog also refuses a token from a job that runs in another project than the one the token names, where `job_project_id` differs from `project_id`.
+PostHog can't check the OIDC token. One of these is true:
+
+- The token isn't a readable JWT.
+- The token is expired.
+- The signature isn't valid.
+- The token doesn't have a claim PostHog needs, such as the subject or the name.
+
+On GitLab.com, PostHog also refuses a token from a job in a different project than the project the token names. In this case, `job_project_id` and `project_id` are different.
 
 <h3 id="workload_audience_mismatch">workload_audience_mismatch</h3>
 
-The token's `aud` isn't this PostHog instance's site URL. The error names the audience PostHog expects. Ask your provider for a token with that audience. With hog, put the address you open PostHog at in `posthog.json` as `host`, or set `HOG_HOST`.
+The token's `aud` isn't the site URL of this PostHog instance. The error names the audience PostHog expects. Get a token with that audience from your provider. With hog, put the address you open PostHog at in `posthog.json` as `host`, or set `HOG_HOST`.
 
 <h3 id="workload_provider_unavailable">workload_provider_unavailable</h3>
 
-PostHog couldn't fetch the provider's signing keys. Try again in a minute.
+PostHog couldn't get the provider's signing keys. Try again in a minute.
 
 <h3 id="workload_no_matching_policy">workload_no_matching_policy</h3>
 
-No enabled trust policy in the project matches the token's subject, name, and conditions. The same error covers a project or environment ID that doesn't exist, so the exchange can't be used to find out which projects exist.
+No enabled trust policy in the project matches the token's subject, name, and conditions. A project or environment ID that doesn't exist gets the same error. This stops the exchange from showing which projects exist.
 
 The error lists the claims the job sent, so you can compare them with the policy. To ask for a policy that matches, run `hog ci setup` in the repository.
 
 <h3 id="workload_policy_request_pending">workload_policy_request_pending</h3>
 
-No policy matches yet, but a request for one is waiting for an admin. The error includes the request's approval link.
+No policy matches yet, but a request for one is waiting for an admin. The error has the request's approval link.
 
 <h3 id="workload_no_usable_scopes">workload_no_usable_scopes</h3>
 
-The matching policy only grants scopes a workload token can't use. Ask an admin to edit the policy.
+The matching policy grants only scopes that a workload token can't use. Ask an admin to edit the policy.
 
 <h3 id="workload_rate_limited">workload_rate_limited</h3>
 
-Either the trust policy used up its 300 exchanges, which refill at one each second, or too many exchange attempts came from one IP address before verification. The response has a `429` status and a `Retry-After` header with the seconds to wait. hog retries while its total wait stays within 60 seconds. Otherwise, run the job again later.
+The exchange went over a rate limit. The trust policy used its 300 exchanges, which refill at one each second, or too many attempts came from one IP address. The response has a `429` status and a `Retry-After` header with the seconds to wait. hog tries again while its total wait stays within 60 seconds. If not, run the job again later.
+
+<h3 id="workload_service_account_unavailable">workload_service_account_unavailable</h3>
+
+The matching policy's service account is disabled, deleted, or not in the organization. The response has a `403` status. Ask an admin to enable the account, or to edit the policy and select another one.
 
 <h3 id="workload_no_owner">workload_no_owner</h3>
 
-The project's organization has no active owner for workload tokens to act as.
+The matching policy has no service account, and the project's organization has no active owner for workload tokens to act as. Ask an admin to edit the policy and select a service account.
 
 <h3 id="workload_not_configured">workload_not_configured</h3>
 

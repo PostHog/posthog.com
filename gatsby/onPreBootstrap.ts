@@ -10,7 +10,7 @@ import { fetchAndProcessMCPTools, writeMCPToolsToFile } from './utils/fetchMCPTo
 import { fetchScoutSkills, writeScoutSkillsToFile } from './utils/fetchScoutSkills'
 import { enrichVideos } from './enrichVideos'
 import { cacheFetchResponsesInDevelopment } from './devFetchCache'
-import { PUBLISHED_SDK_REFERENCES, isSdkReferencePage } from './sdkMarkdownReferences'
+import { PUBLISHED_SDK_REFERENCES, VERSION_ONLY_REFERENCE_SDKS, isSdkReferencePage } from './sdkMarkdownReferences'
 
 export const PAGEVIEW_CACHE_KEY = 'onPreBootstrap@@posthog-pageviews'
 export const MCP_TOOLS_CACHE_KEY = 'onPreBootstrap@@mcp-tools'
@@ -122,6 +122,8 @@ const LIBRARIES = path.resolve(__dirname, '../contents/docs/libraries')
  * plain Markdown, never as MDX (see gatsby/sdkMarkdownReferences.js).
  * Strapi stores the default reference as `reference`, and gatsby/onCreateNode.ts maps it to `/docs/libraries/<sdk>`.
  * `gatsby build` fails when one of the published SDKs is missing rather than deploying 404s; `gatsby develop` only logs it.
+ * `sdk-references` is the Strapi collection these rows live in. It used to hold the HogRef JSON rows too, so the name
+ * predates Markdown, but squeak-strapi deletes those rows and only syncs Markdown now.
  */
 async function writeSdkMarkdownReferences(reporter: Reporter): Promise<void> {
     const host = process.env.GATSBY_SQUEAK_API_HOST
@@ -170,12 +172,13 @@ async function writeSdkMarkdownReferences(reporter: Reporter): Promise<void> {
         fs.mkdirSync(dir, { recursive: true })
         fs.writeFileSync(path.join(dir, `${page}.md`), attributes.markdown)
     }
-    const missing = PUBLISHED_SDK_REFERENCES.filter(
-        (id) => !fs.existsSync(path.join(LIBRARIES, id.replace(/^posthog-/, ''), 'reference.md'))
-    )
+    const missing = PUBLISHED_SDK_REFERENCES.filter((id) => {
+        const expectedFile = VERSION_ONLY_REFERENCE_SDKS[id] ? `${VERSION_ONLY_REFERENCE_SDKS[id]}.md` : 'reference.md'
+        return !fs.existsSync(path.join(LIBRARIES, id.replace(/^posthog-/, ''), expectedFile))
+    })
     if (missing.length) {
         reporter.panicOnBuild(
-            `Strapi has no reference page for ${missing.join(', ')}, which serves their /docs/libraries/<sdk> pages.`
+            `Strapi has no reference page for ${missing.join(', ')}, which serves their SDK reference pages.`
         )
     }
 }

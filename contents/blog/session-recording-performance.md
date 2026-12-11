@@ -42,7 +42,7 @@ Prior to the Mutation API, modern browsers had MutationEvents. When a button cha
 
 The [MutationObserver API](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver) has a different approach. It batches node changes and dispatches a joint notification whenever it has capacity to. 
 
-After Chrome 18 was released, commercial products such as [FullStory](https://fullstory.com) (2014), [Heap](https://heap.io) (2013), and [Hotjar](https://hotjar.com) (2014) flooded the market, offering a solution that boasted crisper granularity over old analytics software like Google Analytics. 
+After Chrome 18 was released, commercial products such as [Fullstory](https://fullstory.com) (2014), [Heap](https://heap.io) (2013), and [Hotjar](https://hotjar.com) (2014) flooded the market, offering a solution that boasted crisper granularity over old analytics software like Google Analytics. 
 
 Platforms like [PostHog](https://posthog.com), which champion open-source, community driven software, are the latest evolution in this vertical. 
 

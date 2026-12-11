@@ -2,37 +2,54 @@
 title: Migrate from posthog-cli to hog
 sidebar: Docs
 showTitle: true
-tableOfContents: [
-    { url: 'the-goal', value: 'The goal', depth: 0 },
-    { url: 'find-where-posthog-cli-runs', value: 'Find where posthog-cli runs', depth: 0 },
-    { url: 'install-hog', value: 'Install hog', depth: 0 },
-    { url: 'in-github-actions', value: 'In GitHub Actions', depth: 1 },
-    { url: 'log-in-on-the-machine', value: 'Log in on the machine', depth: 0 },
-    { url: 'log-in-from-ci', value: 'Log in from CI', depth: 0 },
-    { url: 'github-actions-gitlabcom-and-depot-ci', value: 'GitHub Actions, GitLab.com and Depot CI', depth: 1 },
-    { url: 'every-other-ci-provider', value: 'Every other CI provider', depth: 1 },
-    { url: 'posthogresolve-release', value: 'PostHog/resolve-release', depth: 1 },
-    { url: 'rewrite-the-commands', value: 'Rewrite the commands', depth: 0 },
-    { url: 'update-build-plugins', value: 'Update build plugins', depth: 0 },
-    { url: 'check-the-result', value: 'Check the result', depth: 0 },
-    { url: 'steps-for-a-person', value: 'Steps for a person', depth: 0 },
-    { url: 'projects-that-cant-move-to-hog-yet', value: "Projects that can't move to hog yet", depth: 0 },
-    { url: 'ios-apps-on-cocoapods-posthog-ios-3x', value: 'iOS apps on CocoaPods (posthog-ios 3.x)', depth: 1 },
-    { url: 'react-native-apps-on-posthogreact-native-plugin-2x', value: 'React Native apps on @posthog/react-native-plugin 2.x', depth: 1 },
-    { url: 'reference', value: 'Reference', depth: 0 },
-    { url: 'what-stays-the-same', value: 'What stays the same', depth: 1 },
-    { url: 'environment-variables', value: 'Environment variables', depth: 1 },
-    { url: 'commands', value: 'Commands', depth: 1 },
-    { url: 'flags-that-changed', value: 'Flags that changed', depth: 1 },
-    { url: 'dry-runs', value: 'Dry runs', depth: 1 },
-    { url: 'output', value: 'Output', depth: 1 },
-    { url: 'exit-codes', value: 'Exit codes', depth: 1 },
-    { url: 'posthogjson', value: 'posthog.json', depth: 1 },
-    { url: 'where-hog-writes', value: 'Where hog writes', depth: 1 },
-]
+tableOfContents:
+  [
+    { url: "the-goal", value: "The goal", depth: 0 },
+    { url: "find-where-posthog-cli-runs", value: "Find where posthog-cli runs", depth: 0 },
+    { url: "install-hog", value: "Install hog", depth: 0 },
+    { url: "in-github-actions", value: "In GitHub Actions", depth: 1 },
+    { url: "log-in-on-the-machine", value: "Log in on the machine", depth: 0 },
+    { url: "log-in-from-ci", value: "Log in from CI", depth: 0 },
+    {
+      url: "github-actions-gitlabcom-and-depot-ci",
+      value: "GitHub Actions, GitLab.com and Depot CI",
+      depth: 1,
+    },
+    { url: "every-other-ci-provider", value: "Every other CI provider", depth: 1 },
+    { url: "posthogresolve-release", value: "PostHog/resolve-release", depth: 1 },
+    { url: "rewrite-the-commands", value: "Rewrite the commands", depth: 0 },
+    { url: "update-build-plugins", value: "Update build plugins", depth: 0 },
+    { url: "check-the-result", value: "Check the result", depth: 0 },
+    { url: "steps-for-a-person", value: "Steps for a person", depth: 0 },
+    {
+      url: "projects-that-cant-move-to-hog-yet",
+      value: "Projects that can't move to hog yet",
+      depth: 0,
+    },
+    {
+      url: "ios-apps-on-cocoapods-posthog-ios-3x",
+      value: "iOS apps on CocoaPods (posthog-ios 3.x)",
+      depth: 1,
+    },
+    {
+      url: "react-native-apps-on-posthogreact-native-plugin-2x",
+      value: "React Native apps on @posthog/react-native-plugin 2.x",
+      depth: 1,
+    },
+    { url: "reference", value: "Reference", depth: 0 },
+    { url: "what-stays-the-same", value: "What stays the same", depth: 1 },
+    { url: "environment-variables", value: "Environment variables", depth: 1 },
+    { url: "commands", value: "Commands", depth: 1 },
+    { url: "flags-that-changed", value: "Flags that changed", depth: 1 },
+    { url: "dry-runs", value: "Dry runs", depth: 1 },
+    { url: "output", value: "Output", depth: 1 },
+    { url: "exit-codes", value: "Exit codes", depth: 1 },
+    { url: "posthogjson", value: "posthog.json", depth: 1 },
+    { url: "where-hog-writes", value: "Where hog writes", depth: 1 },
+  ]
 ---
 
-import Audience from "components/Docs/Audience"
+import Audience from "components/Docs/Audience";
 
 [hog](/docs/cli) is the successor to posthog-cli. It does what posthog-cli does, with new command names, `HOG_` environment variables, and output that agents can read.
 
@@ -180,6 +197,7 @@ To control when hog changes, pin the version, and the checksum of each archive y
     version: 1.0.0
     sha256: <checksum of hog-linux-x64.tar.gz>
 ```
+
 A workflow that installs hog with the project's package manager doesn't need setup-hog.
 
 </Step>
@@ -269,16 +287,16 @@ A script that reads hog's output passes `-o text` or `-o json`, as [Output](#out
 When a PostHog build plugin is the only thing that runs posthog-cli, update the plugin to a version that runs hog itself.
 The plugin config stays the same.
 
-| Plugin                                                  | First version that runs hog |
-| ------------------------------------------------------- | --------------------------- |
-| `@posthog/nextjs-config`                                | 1.13.0                      |
-| `@posthog/webpack-plugin`                               | 1.9.0                       |
-| `@posthog/rollup-plugin`                                | 1.7.0                       |
-| `@posthog/nuxt`                                         | 1.10.0                      |
-| `com.posthog.android` (Android Gradle plugin)           | 1.9.0                       |
-| `upload-symbols.sh` (posthog-ios)                       | 4.2.4                       |
-| `posthog-react-native` (JavaScript source map scripts)  | 4.90.0                      |
-| `@posthog/react-native-plugin` (iOS dSYMs)              | 3.0.0                       |
+| Plugin                                                 | First version that runs hog |
+| ------------------------------------------------------ | --------------------------- |
+| `@posthog/nextjs-config`                               | 1.13.0                      |
+| `@posthog/webpack-plugin`                              | 1.9.0                       |
+| `@posthog/rollup-plugin`                               | 1.7.0                       |
+| `@posthog/nuxt`                                        | 1.10.0                      |
+| `com.posthog.android` (Android Gradle plugin)          | 1.9.0                       |
+| `upload-symbols.sh` (posthog-ios)                      | 4.2.4                       |
+| `posthog-react-native` (JavaScript source map scripts) | 4.90.0                      |
+| `@posthog/react-native-plugin` (iOS dSYMs)             | 3.0.0                       |
 
 Older versions run posthog-cli and need `personalApiKey`, so keep the key until the plugin is on one of these versions.
 In GitHub Actions, GitLab.com and Depot CI, the plugin can then use the job's OIDC token too:
@@ -366,11 +384,11 @@ posthog-cli login
 
 In CI, set these environment variables instead:
 
-| Environment variable | Description |
-| --- | --- |
-| `POSTHOG_CLI_HOST` | The PostHog host to connect to [default: https://us.posthog.com] |
-| `POSTHOG_CLI_PROJECT_ID` | PostHog project ID |
-| `POSTHOG_CLI_API_KEY` | **Personal API key** with `error tracking write` and `organization read` scopes |
+| Environment variable     | Description                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------- |
+| `POSTHOG_CLI_HOST`       | The PostHog host to connect to [default: https://us.posthog.com]                |
+| `POSTHOG_CLI_PROJECT_ID` | PostHog project ID                                                              |
+| `POSTHOG_CLI_API_KEY`    | **Personal API key** with `error tracking write` and `organization read` scopes |
 
 3. Follow the [iOS dSYM upload guide](/docs/error-tracking/upload-source-maps/ios) from **Configure build settings**, but use the CocoaPods script path in the Run Script phase:
 
@@ -477,7 +495,7 @@ These posthog-cli commands don't come to hog. Remove them from scripts and CI, a
 - **`--skip-release-on-fail` is gone.** hog always retries without the release when PostHog says a chunk belongs to another release, as posthog-cli did.
 - **`--main-dsym` is gone.** hog takes the release from `--release-name`, `--release-version`, `--info-plist`, `posthog.json` or git.
 - **`dsym upload --no-release-bind` is gone.** hog has no such flag, so remove it from a script that passes it.
-- **`symbol-sets upload --source-root` is gone**, with no replacement.
+- **`--source-root` needs `--include-source`.** `hog error-tracking upload` and `process` take `--source-root <folder>` to bundle only the source files inside that folder, such as a Flutter app's `lib` folder. Without `--include-source`, hog exits with code 2. A source root that doesn't exist or isn't a folder also exits with code 2, where posthog-cli exited with 1.
 - **`endpoints run` takes `-o`.** `--json` and `--format json` become `-o json`, `--format table` becomes `-o text`, and `-q` is gone.
 - **`endpoints diff -v` becomes `--verbose`.** hog's `diff` has no short form for it.
 - **`--debug` and `--raw` are global.** `--debug` prints each request to stderr for every command, and `--raw` prints PostHog's whole response, as `exp query check --raw` did.
