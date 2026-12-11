@@ -2542,6 +2542,10 @@ const posthogMcpNav = [
                 name: 'Claude',
                 url: '/docs/model-context-protocol/claude-managed-authorization',
             },
+            {
+                name: 'For client developers',
+                url: '/docs/model-context-protocol/enterprise-managed-authorization-for-clients',
+            },
         ],
     },
     {
