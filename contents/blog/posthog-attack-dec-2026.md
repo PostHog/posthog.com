@@ -1,5 +1,5 @@
 ---
-title: "PostHog got attacked. Here's what we're doing about it."
+title: "PostHog got attacked. Here's what we're doing about it"
 date: 2026-12-11
 rootPage: /blog
 sidebar: Blog
