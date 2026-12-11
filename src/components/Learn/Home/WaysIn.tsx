@@ -26,7 +26,7 @@ const LEARN_WAYS: Way[] = [
         word: 'Prompt',
         to: '/learn/prompts',
         icon: <IconCode className="text-brand-blue" />,
-        line: 'Paste into your coding agent and learn PostHog alongside AI.',
+        line: 'Paste into your coding agent and learn PostHog with AI.',
     },
     {
         word: 'Play',
@@ -37,7 +37,7 @@ const LEARN_WAYS: Way[] = [
 ]
 
 /**
- * A row of ways into a section: the Learn home's Read, Watch, Prompt, and Play by default, or the Community page's own. Each is a
+ * A row of ways into a section: the Learn home's Read, Watch, Prompt, and Play by default, or a list passed in. Each is a
  * word with the same icon and colour as its sidebar item and one line, and the whole thing links to that page.
  */
 export default function WaysIn({ ways = LEARN_WAYS }: { ways?: Way[] }): JSX.Element {

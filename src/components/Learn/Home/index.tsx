@@ -10,7 +10,6 @@ import {
     IconHome,
     IconMapPin,
     IconNewspaper,
-    IconPeople,
     IconCursorClick,
     IconRocket,
     IconTrending,
@@ -30,7 +29,6 @@ import { PUBLISHED_POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
 import PlaygroundPreview from './PlaygroundPreview'
 import PromptLibrary from './PromptLibrary'
 import LearnDiscord from './LearnDiscord'
-import LearnWithFriends from './LearnWithFriends'
 import LearnForum from './LearnForum'
 import YourLearning from './YourLearning'
 import HomeLanding from './HomeLanding'
@@ -57,7 +55,6 @@ export type LearnHomeSection =
     | 'videos'
     | 'prompts'
     | 'playground'
-    | 'friends'
     | 'forum'
     | 'discord'
     | 'you'
@@ -88,11 +85,6 @@ const SECTIONS: Record<Exclude<LearnHomeSection, PlaceholderSection>, { title: s
         description:
             'Twig is a demo vacation rental site with PostHog built in. Click around, then see the events behind it.',
     },
-    friends: {
-        title: 'Community – Learn with friends – Learn – PostHog',
-        description:
-            'See what other builders shipped with PostHog, join their conversations, and find them on Discord.',
-    },
     forum: {
         title: 'Forum – Learn with friends – Learn – PostHog',
         description: 'Forum threads about the pocket guides, and the questions that still wait on a human answer.',
@@ -117,7 +109,6 @@ const NAV_ITEMS = [
     { name: 'Prompts', url: '/learn/prompts', icon: <IconCode className="text-brand-blue" /> },
     { name: 'Playground', url: '/learn/playground', icon: <IconCursorClick className="text-brand-green-darker" /> },
     { name: 'Learn with friends' },
-    { name: 'Community', url: '/learn/friends', icon: <IconPeople className="text-green" /> },
     { name: 'Forum', url: '/learn/forum', icon: <IconChat className="text-brand-purple" /> },
     {
         name: 'Discord',
@@ -234,7 +225,6 @@ export default function LearnHome({ section }: { section: LearnHomeSection }): J
                     {section === 'videos' && <VideoLibrary />}
                     {section === 'prompts' && <PromptLibrary />}
                     {section === 'playground' && <PlaygroundPreview />}
-                    {section === 'friends' && <LearnWithFriends />}
                     {section === 'forum' && <LearnForum />}
                     {section === 'discord' && <LearnDiscord />}
                     {section === 'you' && <YourLearning />}

@@ -6,12 +6,11 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 
 | Route | Page file | Section |
 | --- | --- | --- |
-| `/learn` | `src/pages/learn/index.tsx` | Home: the hero with the TV that plays the Learn sting, Read / Watch / Prompt / Play, and the Learn with friends corkboard. See [Home](#home) |
+| `/learn` | `src/pages/learn/index.tsx` | Home: the hero with the TV that plays the Learn sting, Read / Watch / Prompt / Play, the Learn with friends corkboard, and Thank you. See [Home](#home) |
 | `/learn/pocket-guides` | `src/pages/learn/pocket-guides.tsx` | Pocket guides: one collection of every published volume. Each volume keeps its own URL, such as `/learn/product-analytics` |
 | `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary`, VHS tapes in groups with a preview on hover. Most tapes are placeholders. See [`LearnTV`](../LearnTV/README.md#vhs-tapes) |
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
-| `/learn/friends` | `src/pages/learn/friends.tsx` | Community: Ask, Hang out, and Share (`WaysIn`), then Thank you |
 | `/learn/forum` | `src/pages/learn/forum.tsx` | Forum: Live on the forum (this week's replies and its 3 busiest threads), Debate of the month, Top repliers this month (with the leader's answer of the month), and Trending for you. It reads the forum and posts nothing |
 | `/learn/discord` | `src/pages/learn/discord.tsx` | Discord: Live on Discord (or Up next when nobody is in voice), Discorder of the week, then Recent convos |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
@@ -29,7 +28,6 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 | `Show/` | The Learn sting: `index.tsx` draws the show, `showFrame.ts` works out every frame from the time, `HeroTv.tsx` is the hero's TV with the play button, `WaveStatic.tsx` its static, `show.css` has the Permanent Marker font and the reveal styles, `art/` has the TV and the font |
 | `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
 | `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
-| `LearnWithFriends.tsx` | The Community section (`/learn/friends`): `WaysIn` with Ask (Forum), Hang out (Discord), and Share (#shipping-and-learning), then Thank you. Partners and Newsletter get a card once their pages have content |
 | `LearnDiscord.tsx` | The Discord section: `LiveOnDiscord`, `MemberSpotlight`, then `RecentDiscordConvos`. Never show usernames, avatars, attendee lists, or the Discord widget. Counts and conversation titles from the chosen public channels are fine: members were told in the server and in the terms |
 | `LiveOnDiscord.tsx` | The server card (a looping clip of the server, online and member counts) and the coworking voice channel, from `useDiscordLive`. The room card always lists the next 3 session dates from `useDiscordSessions` and the calendar subscribe link. When someone is in voice, a live banner (the headcount, a blinking "On air" sign, and a join button) sits on top. People in voice show only as a number, never names or avatars |
 | `MemberSpotlight.tsx` | Discorder of the week, from `contents/learn/discorder-of-the-week.json`: one Discord member, the project they are building, and why the team picked them. Spotlights are opt in: get the member's OK, avatar, and project words before you publish one |
@@ -38,7 +36,7 @@ Each page renders `<LearnHome section="..." />`. Every section shows the same si
 | `OpenConversations.tsx` | `useWaitingConversations`: recent threads with no community reply yet, for the Forum card's "waiting for a reply" line |
 | `YourLearning.tsx` | The Your learning section |
 | `WaysIn.tsx` | A row of ways into a section: an icon and word that match the sidebar, and one line. Defaults to the Learn home's Read, Watch, Prompt, and Play; the Community page passes its own `ways` |
-| `Helpers.tsx` | Thank you, the last Community section: up to four `ThankYouCard`s for the newest community answers |
+| `Helpers.tsx` | Thank you, the last section of the Learn home, under the corkboard: up to four `ThankYouCard`s for the newest community answers |
 | `useDiscordSessions.ts` | The shared `useSWR` hook for `/api/discord-sessions`, and the time labels in the reader's time zone |
 
 ## Sidebar
@@ -47,7 +45,6 @@ The sidebar is a `TreeMenu` with `appearance="sidebar"`.
 
 - **Videos** links to `/learn/videos`.
 - The groups follow the "Sidenav v2" frame in the Learn-platform Figma file (`2060:165`): Learn, Learn with friends, Founders and builders, and For you.
-- **Community** under Learn with friends links to `/learn/friends`.
 - **Home** sits above the groups, with no heading.
 - Every item links to a page under `/learn`. Items that do not have content yet link to a blank page (see [Pages](#pages)) and show a **Soon** badge. The badge comes from `PLACEHOLDER_SECTIONS`, so it goes away when a page gets content.
 
@@ -83,7 +80,7 @@ The page is private to the reader. Progress is the chapter progress saved in thi
 
 ## Thank you
 
-Up to four thank-yous to community members who recently answered other members' forum questions. `ThankYou` reads the threads active in the last 30 days with `useQuestions`, with only those days' replies populated, and groups them with `communityRepliesByReplier` from `LearnForum.tsx`. It counts the same replies as squeak-strapi PR #286: published replies on threads that are not archived, leaving out staff (a team or a `startDate`), PostHog AI (`GATSBY_AI_PROFILE_ID`), replies to the member's own thread, and #introductions. It keeps replies of 80 characters or more, so a one-line follow-up does not earn a card; when no reply is that long, it keeps them all, so the section still shows the latest members. Each card names up to two members the person helped, quotes their reply that resolved a thread (with a Solved it stamp) or else their latest reply, and links to that thread. The four cards whose quoted reply is newest show, newest first, with no counts, so no card reads as a score. The section renders nothing until the read settles, when it fails, or when 30 days have no counted replies; it is the last section, so nothing shifts. The read loads up to ten pages of 100 threads and stops at the first short page. `sourceForumContributors` in `gatsby/sourceNodes.ts` still creates `ForumContributor` nodes that nothing reads now; removing it is a `gatsby/` change that needs a maintainer's OK.
+Up to four thank-yous to community members who recently answered other members' forum questions. `ThankYou` reads the threads active in the last 30 days with `useQuestions`, with only those days' replies populated, and groups them with `communityRepliesByReplier` from `LearnForum.tsx`. It counts the same replies as squeak-strapi PR #286: published replies on threads that are not archived, leaving out staff (a team or a `startDate`), PostHog AI (`GATSBY_AI_PROFILE_ID`), replies to the member's own thread, and #introductions. It keeps replies of 80 characters or more, so a one-line follow-up does not earn a card; when no reply is that long, it keeps them all, so the section still shows the latest members. Each card names up to two members the person helped, quotes their reply that resolved a thread (with a Solved it stamp) or else their latest reply, and links to that thread. The four cards whose quoted reply is newest show, newest first, with no counts, so no card reads as a score. The section renders nothing until the read settles, when it fails, or when 30 days have no counted replies; it is the last section of the Learn home, under the corkboard, so nothing shifts. The read loads up to ten pages of 100 threads and stops at the first short page. `sourceForumContributors` in `gatsby/sourceNodes.ts` still creates `ForumContributor` nodes that nothing reads now; removing it is a `gatsby/` change that needs a maintainer's OK.
 
 Members appear without opting in. An opt-out is not built yet.
 
@@ -132,11 +129,11 @@ Each section eases in as it scrolls into view (`.learn-reveal` in `Show/show.css
     - Flat colours and no highlights. Shadows are black at 24% opacity, drawn as flat shapes.
     - The board and pins are the guide's own, from the corkboard in its examples ("2025 looking back"): a square wood frame (`#C58645`) around rounded cork (`#E39F5C`) with a fine brown grain and no shadow, and pushpins drawn as two outlined circles, the lighter on top and the darker behind, with a grey needle. The pins come in the guide's blue, red, and orange, plus a yellow one for the sign. The board and pins keep the guide's heavier line, 3px at the size the page shows the board; the pieces keep the 1.5px monoline.
     - No CTAs on the pieces: each whole piece is the link, and lifts on hover.
-    - Builder events, as a pinned roll ticket: admit one, a serial number, and a perforated stub with a notch cut at each end. The ticket's paper is an SVG path, so the notches are real holes in every browser. It links to `/learn/friends`.
+    - Builder events, as a pinned roll ticket: admit one, a serial number, and a perforated stub with a notch cut at each end. The ticket's paper is an SVG path, so the notches are real holes in every browser. It links to `/learn/events`.
     - There's one of each piece: each is a way into its section of the site, not a list of what's in it.
     - The title: "Community", handwritten in Permanent Marker on a hand-cut strip of white paper (`CommunitySign`), pinned at the top of the cork with the yellow pin. It's the board's `h2`.
     - The community checklist (`CommunityChecklist`): a to-do list on a corn blue notepad (`#ABE1F2`, with the next sheet peeking out behind), pinned at the bottom of the cork and hanging off the frame. It reads the signed-in profile from `useUser`. "Visit PostHog.com" is always ticked. "Create community profile" is ticked once someone is signed in, and under it the board says hi by first name. "Post in the forum" is ticked once the profile has a forum post or reply (`useHasForumActivity`: a one-row `/api/questions` count, fetched only when signed in). "Connect Discord" is ticked once a Discord account is connected to the profile (`profile.discordId`, the same check as Connected accounts). The ticks and the hello are red marker (coral `darker`, `#F00008`). Until it's done, "Create community profile" is a button that opens sign in. The forum and Discord steps aren't links, because the sticky note and the personals ad already are.
-    - The forum, advertised on a square sticky note (lemon paper, the layout of the `/learn/friends` notes) with its bottom right corner curled, and two short paragraphs. It links to `/questions`.
+    - The forum, advertised on a square sticky note (lemon paper) with its bottom right corner curled, and two short paragraphs. It links to `/questions`.
     - Build mode, the newsletter, as a tear-off flyer in Build mode's brand (the real Build mode logo from `BuildMode/Masthead.tsx`, grid paper `#DBEFF4`, and the orange `#F2490C` on the peach highlight `#FFE1D2`, from the Newsletter Graphics Figma file), with the far right tab already gone. Clicking it tears off another tab, then opens `/newsletter`.
     - The startup program, as a clipped coupon on teal paper: $50,000 of PostHog for 12 months, with the real eligibility from `/startups` as its fine print, and a barcode. Pinned, and it links to `/startups`.
     - The Discord, as a personals ad ("Lonely hog seeks builders") clipped from a newspaper's classifieds: newsprint, serif type, scissor-cut edges, the Discord logo (`IconDiscord` from `OSIcons`), and taped up. It links to the Discord invite.

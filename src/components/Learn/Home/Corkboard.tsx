@@ -138,7 +138,7 @@ const TICKET_SERIAL = '318808'
 /**
  * Builder events, as a roll ticket like the ones torn off at a raffle or a fair: "Admit one", a serial number, a
  * perforated stub, and a notch cut out at each end of the perforation. Like every piece on the board, it's a way
- * into its section: the whole ticket links to the community page.
+ * into its section: the whole ticket links to the events page.
  */
 function EventTicket(): JSX.Element {
     const [ref, width] = useWidth<HTMLDivElement>(TICKET_MAX_WIDTH)
@@ -150,7 +150,7 @@ function EventTicket(): JSX.Element {
         // The wrapper is measured: the ticket's outline is drawn to its width.
         <div ref={ref} className="w-full" style={{ maxWidth: TICKET_MAX_WIDTH }}>
             <Link
-                to="/learn/friends"
+                to="/learn/events"
                 aria-label="Builder events"
                 className="relative flex w-full rotate-[2deg] !text-black !no-underline transition-transform duration-200 ease-out hover:-translate-y-1"
                 style={{ height: TICKET_HEIGHT }}
@@ -240,7 +240,7 @@ function useSize<T extends HTMLElement>(fallback: { width: number; height: numbe
 }
 
 /**
- * The forum, advertised on a sticky note, with the layout of the Shipping & learning sticky notes on /learn/friends:
+ * The forum, advertised on a sticky note, with the layout of the Shipping & learning sticky notes:
  * a bold title and a short blurb, on square paper. Its bottom right corner curls up, so it reads as a sticky note. The paper is an
  * SVG path drawn to the note's size, like the ticket. Sticky notes stick on their own, so there's no pin.
  */
@@ -1035,8 +1035,11 @@ const PIECE_SCALE = 1.1
 const SCALED_PIECES: PieceId[] = ['pennant', 'map', 'sticky', 'coupon', 'flyer', 'ad']
 /** The arrangement's height, in px at DESIGN_WIDTH, without the checklist hanging below it. */
 const DESIGN_HEIGHT = 628
-/** How far the checklist hangs below the board when signed in (its tallest, with the hello), in px at DESIGN_WIDTH. The page leaves room for it. */
-const CHECKLIST_OVERHANG = 140
+/**
+ * How far the checklist hangs below the board, in px at DESIGN_WIDTH: taller when signed in, with the hello under
+ * the profile step. The page leaves exactly that much room under the board.
+ */
+const CHECKLIST_OVERHANG = { signedOut: 105, withHello: 140 }
 
 /**
  * The frame around the arrangement, in px on each axis: the wood (16px and its outline each side) and the cork (24px
@@ -1068,6 +1071,9 @@ function useArrangeMode(): boolean {
 }
 
 export default function Corkboard(): JSX.Element {
+    // The checklist says hi by first name when signed in, which makes it a line taller.
+    const { user } = useUser()
+    const overhang = user?.profile?.firstName ? CHECKLIST_OVERHANG.withHello : CHECKLIST_OVERHANG.signedOut
     const designHeight = DESIGN_HEIGHT
     // The board is one fixed arrangement, laid out at DESIGN_WIDTH and scaled to the board's full width, so zooming
     // or resizing scales everything together and nothing moves. Narrower than STACK_BELOW, the pieces stack instead.
@@ -1122,7 +1128,7 @@ export default function Corkboard(): JSX.Element {
 
     return (
         // Room under the board for the checklist that hangs off it.
-        <div ref={wrapRef} style={isScaled ? { paddingBottom: CHECKLIST_OVERHANG * scale } : undefined}>
+        <div ref={wrapRef} style={isScaled ? { paddingBottom: overhang * scale } : undefined}>
             {/* The frame: wood, outlined, then cork, outlined, with its grain. No shadow, like the guide's board. */}
             <div className={`mx-auto ${BOARD_INK} p-4`} style={{ backgroundColor: WOOD }}>
                 <div

@@ -3,6 +3,7 @@ import LearnShow, { LearnShowHandle } from './Show'
 import HeroTv from './Show/HeroTv'
 import WaysIn from './WaysIn'
 import Corkboard from './Corkboard'
+import ThankYou from './Helpers'
 
 /** Fades a section in as it scrolls into view, once. See `.learn-reveal` in `Show/show.css`. */
 function Reveal({ children, className = '' }: { children: React.ReactNode; className?: string }): JSX.Element {
@@ -52,15 +53,15 @@ export default function HomeLanding(): JSX.Element {
 
             {/* The hero TV stays out of the easing sections: the show measures it to start from and land on it. */}
             <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
-                {/* Side by side with the TV, the text drops 40px (half its top padding) to center on the TV body, below the antennas. */}
-                <Reveal className="flex min-w-[280px] flex-1 flex-col gap-3 @2xl:pt-20">
+                {/* Side by side with the TV, the text drops 24px (half its top padding) to center on the TV body, below the antennas. */}
+                <Reveal className="flex min-w-[280px] flex-1 flex-col gap-3 @2xl:pt-12">
                     <h1 className="m-0 text-3xl font-bold leading-tight @xl:text-4xl">
                         Learn to {/* The same highlight as the homepage headline (`Home/HeroCopy`). */}
                         <span className="rounded-md bg-blue/10 px-1 text-blue dark:bg-blue/20">build better</span>{' '}
                         products
                     </h1>
                     <p className="m-0 max-w-md text-[17px] text-secondary">
-                        Find out which PostHog products fit what you’re building, and how to use them.
+                        Lessons on product engineering and a community to build with.
                     </p>
                 </Reveal>
                 <div ref={heroTvRef} className="mx-auto shrink-0">
@@ -77,6 +78,11 @@ export default function HomeLanding(): JSX.Element {
                 <section aria-label="Learn with friends">
                     <Corkboard />
                 </section>
+            </Reveal>
+
+            {/* Thank you: community members who helped others, under the board, a little closer than other sections. */}
+            <Reveal className="-mt-6">
+                <ThankYou />
             </Reveal>
         </div>
     )
