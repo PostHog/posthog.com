@@ -162,4 +162,4 @@ Even if you didn't get an email, everyone should also:
 
 We're very sorry this happened. Protecting your data is our responsibility, and we're continuing to improve security and harden our systems with that in mind. All engineers are currently invested in actively hardening our infrastructure and their product surface areas. We're determined to learn from this attack and measurably improve our security.
 
-If you have questions, please email [security@posthog.com](mailto:security@posthog.com) or reach out through your PostHog Slack channel if you have a managed account. Our security team is very busy continuing to harden these systems, but will reply.
+> If you have questions, please email [security@posthog.com](mailto:security@posthog.com) or reach out through your PostHog Slack channel if you have a managed account. Our security team is very busy continuing to harden these systems, but will reply.
