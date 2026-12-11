@@ -48,6 +48,7 @@ import 'posthog-js/dist/surveys' // For surveys
 import 'posthog-js/dist/exception-autocapture' // For error tracking
 import 'posthog-js/dist/tracing-headers' // For tracking across client and server
 import 'posthog-js/dist/web-vitals' // For web vitals tracking
+import 'posthog-js/dist/web-experiments' // For text and HTML changes in no-code web experiments
 ```
 
 You can also use `import 'posthog-js/dist/array.no-external.js'` as the core import to get an instantiated object instead, but if you're using TypeScript you won't get types, so we're going to use `posthog-js/dist/module.no-external` throughout this document.
