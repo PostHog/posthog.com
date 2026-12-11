@@ -10,7 +10,7 @@ import type { JobCustomFields } from '../JobListings'
 import CloudinaryImage from 'components/CloudinaryImage'
 import { Badge } from 'components/UI/Badge'
 import { Card } from 'components/UI/Card'
-import { usePageVisible } from 'components/UI/utils'
+import { prefersReducedMotion, usePageVisible } from 'components/UI/utils'
 import { useInView } from 'react-intersection-observer'
 
 const ROW_HEIGHT = 44
@@ -26,26 +26,78 @@ const MOMENTUM_SCALE = 0.5
 const STOP_VELOCITY = 0.02
 const MIN_FLING_VELOCITY = 0.4
 const RELEASE_WINDOW_MS = 80
+const SPIN_BASE_MS = 200
+const SPIN_STEP_MS = 40
+const SPIN_MAX_MS = 1000
 const rowOpacity = [1, 0.6, 0.35, 0.15, 0]
-const tickWidths = ['w-5', 'w-3.5', 'w-2.5', 'w-1.5']
-const tickOpacities = ['opacity-100', 'opacity-70', 'opacity-50', 'opacity-40']
+const TICK_SPACING = 7
+const TICK_MIN_WIDTH = 6
+const TICK_MAX_WIDTH = 20
+const TICK_CURVE_SPREAD = 2.5
+const BOUNTY_DOT_GAP = 3
+const TICK_RANGE = 32
 
-const TeamScale = ({ teams, active, spinning }: { teams: Team[]; active: number; spinning: boolean }) => (
-    <div aria-hidden className="relative w-6 shrink-0 self-stretch text-primary" style={{ marginBlock: ROW_HEIGHT }}>
-        {teams.map((team, index) => {
-            const step = Math.min(Math.abs(index - active), tickWidths.length - 1)
-            return (
-                <span
-                    key={team.id}
-                    className={`absolute left-0 h-0.5 -translate-y-1/2 rounded-full transition-[width,opacity] ease-out motion-reduce:transition-none ${
-                        team.openRoles > 0 ? 'bg-orange' : `bg-current ${tickOpacities[step]}`
-                    } ${tickWidths[step]} ${spinning ? 'duration-100' : 'duration-500'}`}
-                    style={{ top: `${((index + 0.5) / teams.length) * 100}%` }}
-                />
-            )
-        })}
-    </div>
-)
+const tickBulge = (distance: number) => Math.exp(-((distance / TICK_CURVE_SPREAD) ** 2))
+
+type TeamScaleProps = {
+    teams: Pick<Team, 'id' | 'openRoles'>[]
+    active: number
+    spinning: boolean
+    onSpin: (steps: number) => void
+}
+
+const TeamScale = ({ teams, active, spinning, onSpin }: TeamScaleProps) => {
+    const track = useRef({ active, position: active })
+    if (track.current.active !== active) {
+        const shift = wrappedOffset(active, track.current.active, teams.length)
+        track.current = { active, position: track.current.position + shift }
+    }
+    const { position } = track.current
+    const motion = `transition-[top,width,right,opacity] ease-out motion-reduce:transition-none ${
+        spinning ? 'duration-100' : 'duration-500'
+    }`
+
+    const selectAt = (event: React.MouseEvent<HTMLDivElement>) => {
+        const { top, height } = event.currentTarget.getBoundingClientRect()
+        onSpin(Math.round((event.clientY - top - height / 2) / TICK_SPACING))
+    }
+
+    return (
+        <div
+            aria-hidden
+            onClick={selectAt}
+            className="relative mr-2 w-16 shrink-0 cursor-pointer self-stretch text-primary"
+        >
+            <span className="absolute left-0 top-1/2 -translate-y-1/2 font-mono text-[10px] leading-none tabular-nums text-secondary">
+                {active + 1}/{teams.length}
+            </span>
+            <div className="absolute inset-y-0 right-0 w-8 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)]">
+                {Array.from({ length: TICK_RANGE * 2 + 1 }, (_, index) => {
+                    const offset = index - TICK_RANGE
+                    const slot = position + offset
+                    const team = teams[((slot % teams.length) + teams.length) % teams.length]
+                    const bulge = tickBulge(Math.abs(offset))
+                    const width = TICK_MIN_WIDTH + (TICK_MAX_WIDTH - TICK_MIN_WIDTH) * bulge
+                    const top = `calc(50% + ${offset * TICK_SPACING}px)`
+                    return (
+                        <React.Fragment key={slot}>
+                            <span
+                                className={`absolute right-0 h-0.5 -translate-y-1/2 rounded-full bg-current ${motion}`}
+                                style={{ top, width, opacity: 0.4 + 0.6 * bulge }}
+                            />
+                            {team.openRoles > 0 && (
+                                <span
+                                    className={`absolute size-1 -translate-y-1/2 rounded-full bg-brand-blue dark:bg-brand-blue-lighter ${motion}`}
+                                    style={{ top, right: width + BOUNTY_DOT_GAP }}
+                                />
+                            )}
+                        </React.Fragment>
+                    )
+                })}
+            </div>
+        </div>
+    )
+}
 
 type Team = {
     id: string
@@ -57,15 +109,45 @@ type Team = {
     crest: { data: { attributes: { url: string } } | null } | null
     profiles: { data: TeamMemberProfile[] }
     openRoles: number
+    roles: Role[]
 }
 
-const openRolesByTeam = (jobs: JobCustomFields[]) => {
-    const counts = new Map<string, number>()
+type Role = JobCustomFields & { fields: { title: string; html: string } }
+
+const rolesByTeam = (jobs: Role[]) => {
+    const roles = new Map<string, Role[]>()
     jobs.forEach((job) => {
-        jobTeamNames(job).forEach((name) => counts.set(name.toLowerCase(), (counts.get(name.toLowerCase()) ?? 0) + 1))
+        jobTeamNames(job).forEach((name) => {
+            const key = name.toLowerCase()
+            roles.set(key, [...(roles.get(key) ?? []), job])
+        })
     })
-    return counts
+    return roles
 }
+
+const INTRO_SECTIONS = ['about-posthog', 'things-we-care-about']
+
+const roleSummary = (html: string) => {
+    const doc = new DOMParser().parseFromString(html, 'text/html')
+    const section = Array.from(doc.querySelectorAll('details')).find(
+        (details) => !INTRO_SECTIONS.includes(details.querySelector('h2')?.id ?? '')
+    )
+    return Array.from(section?.querySelectorAll('p, li') ?? [])
+        .map((element) => element.textContent?.trim())
+        .filter(Boolean)
+        .join(' ')
+}
+
+const RolesPreview = ({ roles }: { roles: Role[] }) => (
+    <div className="grid gap-3">
+        {roles.map((role) => (
+            <div key={role.fields.title}>
+                <div className="text-15 font-semibold leading-snug text-primary">{role.fields.title.trim()}</div>
+                <p className="m-0 mt-1 line-clamp-3 text-13 text-secondary">{roleSummary(role.fields.html)}</p>
+            </div>
+        ))}
+    </div>
+)
 
 const stripHtml = (html: string) => {
     let text = html
@@ -121,7 +203,8 @@ const TeamDetails = ({ team: { description, tagline, profiles }, showAvatars, cl
 
 const TeamWheel = ({ teams }: { teams: Team[] }) => {
     const [active, setActive] = useState(0)
-    const [paused, setPaused] = useState(false)
+    const [hovered, setHovered] = useState(false)
+    const [focused, setFocused] = useState(false)
     const [spinning, setSpinning] = useState(false)
     const drag = useRef<{
         pointerId: number
@@ -138,7 +221,7 @@ const TeamWheel = ({ teams }: { teams: Team[] }) => {
     const container = useRef<HTMLDivElement | null>(null)
     const [inViewRef, inView] = useInView()
     const pageVisible = usePageVisible()
-    const running = !paused && !spinning && inView && pageVisible
+    const running = !hovered && !focused && !spinning && inView && pageVisible
     const wrap = (index: number) => ((index % teams.length) + teams.length) % teams.length
 
     useEffect(() => {
@@ -162,6 +245,29 @@ const TeamWheel = ({ teams }: { teams: Team[] }) => {
     const spinTo = (index: number) => {
         focusActiveRow.current = true
         setActive(index)
+    }
+
+    const spinBy = (steps: number) => {
+        cancelAnimationFrame(momentum.current ?? 0)
+        if (prefersReducedMotion()) {
+            setActive(wrap(active + steps))
+            return
+        }
+        const start = active
+        const duration = Math.min(SPIN_MAX_MS, SPIN_BASE_MS + Math.abs(steps) * SPIN_STEP_MS)
+        const startTime = performance.now()
+        setSpinning(true)
+        const step = (now: number) => {
+            const progress = Math.min(1, (now - startTime) / duration)
+            setActive(wrap(start + Math.round(steps * (1 - (1 - progress) ** 3))))
+            if (progress < 1) {
+                momentum.current = requestAnimationFrame(step)
+                return
+            }
+            momentum.current = undefined
+            setSpinning(false)
+        }
+        momentum.current = requestAnimationFrame(step)
     }
 
     const coast = (startIndex: number, startDistance: number, startVelocity: number) => {
@@ -246,10 +352,10 @@ const TeamWheel = ({ teams }: { teams: Team[] }) => {
             }}
             className="not-prose relative flex touch-pan-x select-none items-center overflow-hidden"
             style={{ height: CARD_HEIGHT + ROW_HEIGHT * VISIBLE_RADIUS * 2 }}
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-            onFocus={() => setPaused(true)}
-            onBlur={() => setPaused(false)}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+            onFocus={() => setFocused(true)}
+            onBlur={(event) => setFocused(event.currentTarget.contains(event.relatedTarget))}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
@@ -257,7 +363,7 @@ const TeamWheel = ({ teams }: { teams: Team[] }) => {
             onClickCapture={onClickCapture}
             onDragStart={(event) => event.preventDefault()}
         >
-            <TeamScale teams={teams} active={active} spinning={spinning} />
+            <TeamScale teams={teams} active={active} spinning={spinning} onSpin={spinBy} />
             <div
                 className="relative w-full"
                 style={{ paddingBlock: CARD_INSET, minHeight: ROW_HEIGHT + CARD_INSET * 2 }}
@@ -317,7 +423,7 @@ const TeamWheel = ({ teams }: { teams: Team[] }) => {
                                         type="button"
                                         tabIndex={distance > VISIBLE_RADIUS ? -1 : undefined}
                                         onClick={() => spinTo(index)}
-                                        className="flex w-full items-center gap-3 text-left text-base font-medium text-primary"
+                                        className="flex min-w-0 flex-1 items-center gap-3 text-left text-base font-medium text-primary"
                                     >
                                         <TeamLabel team={team} />
                                     </button>
@@ -325,10 +431,11 @@ const TeamWheel = ({ teams }: { teams: Team[] }) => {
                                 {team.openRoles > 0 && (
                                     <Badge
                                         href="#roles"
-                                        color="tangerine"
+                                        color="blue"
                                         appearance="soft"
                                         className="shrink-0"
                                         aria-label={`See open roles on the ${team.name} team`}
+                                        preview={<RolesPreview roles={team.roles} />}
                                         onClick={(event) => {
                                             event.preventDefault()
                                             window.dispatchEvent(
@@ -407,6 +514,10 @@ export const SmallTeams = () => {
             }
             jobs: allAshbyJobPosting(filter: { isListed: { eq: true } }) {
                 nodes {
+                    fields {
+                        title
+                        html
+                    }
                     parent {
                         ... on AshbyJob {
                             customFields {
@@ -422,9 +533,12 @@ export const SmallTeams = () => {
 
     // NOTE: Eventually we should round to the hundreds, but this is fine for now, we're not there yet :)
     const roundedProfilesTotalCount = Math.floor(profilesTotalCount / 10) * 10
-    const openRoles = openRolesByTeam(jobs.nodes)
+    const roles = rolesByTeam(jobs.nodes)
     const teams: Team[] = allTeams.nodes
-        .map((team: Omit<Team, 'openRoles'>) => ({ ...team, openRoles: openRoles.get(team.name.toLowerCase()) ?? 0 }))
+        .map((team: Omit<Team, 'openRoles' | 'roles'>) => {
+            const teamRoles = roles.get(team.name.toLowerCase()) ?? []
+            return { ...team, roles: teamRoles, openRoles: teamRoles.length }
+        })
         .sort((a: Team, b: Team) => a.name.localeCompare(b.name))
 
     return (
@@ -432,7 +546,7 @@ export const SmallTeams = () => {
             <div className="grid @3xl:grid-cols-2 items-center gap-x-16 gap-y-8">
                 <div>
                     <h2 className="text-3xl font-bold mt-0 mb-4">
-                        Join a startup <Emphasis color="tangerine">within a startup</Emphasis>
+                        Join a startup <Emphasis color="blue">within a startup</Emphasis>
                     </h2>
                     <p className="mt-0">
                         Starting a job at a company of {roundedProfilesTotalCount}+ people can be intimidating!
