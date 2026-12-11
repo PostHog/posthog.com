@@ -59,7 +59,7 @@ Many software teams are seeing attacks like this right now. PostHog is more vuln
 
 Even so, we think it's important to remain transparent. Below you can see a full timeline of the attack and responses. All times are UTC.
 
-We notified affected users and parties before disclosing this attack publicly so they could secure their accounts and keys. We felt it was safer to disclose the attack only after we had closed every vector we'd been attacked on. In this way we're able to minimize further disruption and work with affected users more directly.
+> We notified affected users and parties before disclosing this attack publicly so they could secure their accounts and keys. We felt it was safer to disclose the attack only after we had closed every vector we'd been attacked on. In this way we're able to minimize further disruption and work with affected users more directly.
 
 ## Timeline of events
 
