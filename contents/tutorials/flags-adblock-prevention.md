@@ -60,7 +60,7 @@ With this configuration:
 - All other requests (events, session recordings, remote config, and SDK scripts) use `api_host`
 - Both proxies forward their requests to PostHog Cloud
 
-If you install `posthog-js` as a package and an ad blocker blocks `api_host` but not `flags_api_host`, your flags still evaluate. PostHog doesn't receive events from that user, though. This includes the `$feature_flag_called` events that [experiments use to count exposures](/docs/experiments/exposures). The [HTML snippet](/docs/integrate/snippet) loads the SDK itself from `api_host`, so if `api_host` is blocked, the SDK doesn't load and flags don't evaluate.
+If you install `posthog-js` as a package and an ad blocker blocks `api_host` but not `flags_api_host`, your flags still evaluate. PostHog doesn't receive events from that user, though. This includes the `$feature_flag_called` events that [experiments use to count exposures](/docs/experiments/exposures). The [HTML snippet](/docs/getting-started/install?tab=snippet) loads the SDK itself from `api_host`, so if `api_host` is blocked, the SDK doesn't load and flags don't evaluate.
 
 ### Verifying your setup
 
