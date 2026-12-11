@@ -154,10 +154,11 @@ const SlipCombobox = ({
 }
 
 const PaySlip = () => {
-    const { job, country, region, level, step, setItem, countries, salaryRange } = useCompensation('Product Engineer')
+    const { job, country, region, level, step, setItem, countries, salaryRange, compactSalaryRange } =
+        useCompensation('Product Engineer')
 
     return (
-        <Card.Root appearance="solid" padding="none" className="ph-no-capture p-5 shadow-2xl @xl:p-7">
+        <Card.Root appearance="solid" padding="none" className="ph-no-capture @container p-5 shadow-2xl @xl:p-7">
             <div className="flex items-start justify-between gap-4">
                 <h3 className="m-0 text-2xl font-bold leading-tight @xl:text-3xl">
                     <span className="text-secondary">Calculate your</span> pay slip
@@ -223,7 +224,8 @@ const PaySlip = () => {
                         Total salary estimate
                     </p>
                     <p className="m-0 flex items-center justify-end whitespace-nowrap px-4 py-2 text-right text-base font-bold">
-                        {salaryRange?.join('–')}
+                        <span className="hidden @md:inline">{salaryRange?.join('–')}</span>
+                        <span className="@md:hidden">{compactSalaryRange?.join('–')}</span>
                     </p>
                 </SlipRow>
             </div>

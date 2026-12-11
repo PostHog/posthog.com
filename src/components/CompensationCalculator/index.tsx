@@ -10,11 +10,12 @@ import { currencyData } from './compensation_data/currency'
 import { IconInfo, IconMultiply } from '@posthog/icons'
 import Tooltip from 'components/RadixUI/Tooltip'
 
-const formatCur = (val: number, currency = 'USD') => {
+const formatCur = (val: number, currency = 'USD', notation: Intl.NumberFormatOptions['notation'] = 'standard') => {
     currency = currencyData[currency] ? currency : 'USD'
     const formatter = new Intl.NumberFormat('en-US', {
         style: 'currency',
         currency,
+        notation,
     })
 
     return formatter.format(Math.round(val * (currencyData[currency] || 1))).replace('.00', '')
@@ -162,17 +163,20 @@ export const useCompensation = (initialJob?: string | null) => {
 
     const currentLocation = findLocation(country, region)
     const countries = Array.from(new Set(locationFactor.map((l) => l.country))).sort()
-    const salaryRange =
+    const formatSalaryRange = (notation?: Intl.NumberFormatOptions['notation']) =>
         job && currentLocation && level && step
             ? stepModifier[step].map((modifier: number) =>
                   formatCur(
                       sfBenchmark[job] * currentLocation.locationFactor * levelModifier[level] * modifier,
-                      currentLocation.currency
+                      currentLocation.currency,
+                      notation
                   )
               )
             : null
+    const salaryRange = formatSalaryRange()
+    const compactSalaryRange = formatSalaryRange('compact')
 
-    return { job, country, region, level, step, setItem, currentLocation, countries, salaryRange }
+    return { job, country, region, level, step, setItem, currentLocation, countries, salaryRange, compactSalaryRange }
 }
 
 export const CompensationCalculator = ({

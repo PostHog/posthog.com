@@ -12,11 +12,9 @@ const MAX_HOLE_SIZE = 48
 type BulletHole = { id: number; x: number; y: number; rotation: number; size: number }
 
 const initialBulletHoles: BulletHole[] = [
-    { id: 0, x: 27, y: 48, rotation: 10, size: 30 },
-    { id: 1, x: 31, y: 63, rotation: 40, size: 40 },
-    { id: 2, x: 61, y: 27, rotation: -15, size: 26 },
-    { id: 3, x: 66, y: 34, rotation: 25, size: 34 },
-    { id: 4, x: 88, y: 76, rotation: 5, size: 28 },
+    { id: 0, x: 31, y: 63, rotation: 40, size: 40 },
+    { id: 1, x: 66, y: 34, rotation: 25, size: 34 },
+    { id: 2, x: 88, y: 76, rotation: 5, size: 28 },
 ]
 
 const impact = (el: SVGSVGElement | null) => {
@@ -143,7 +141,7 @@ const stroll = (el: SVGSVGElement | null) => {
 }
 
 const Silhouette = () => (
-    <div className="pointer-events-none absolute bottom-0 left-[20%] w-56 @2xl:w-72 @5xl:w-80">
+    <div className="pointer-events-none absolute bottom-0 left-[20%] hidden @3xl:block w-72 @5xl:w-80">
         <svg
             ref={stroll}
             viewBox="0 0 285 243"
@@ -201,7 +199,7 @@ const Poster = ({ src, title, width, height, className = '' }: PosterProps) => (
         width={width}
         height={height}
         draggable={false}
-        className={`pointer-events-none h-auto w-32 @md:w-36 @3xl:w-44 @5xl:w-48 ${className}`}
+        className={`pointer-events-none h-auto w-24 @lg:w-28 @2xl:w-36 @3xl:w-44 @5xl:w-48 ${className}`}
     />
 )
 
@@ -231,8 +229,8 @@ export const CareersHero = () => {
         >
             <BoardBackground />
             <div className="relative max-w-7xl mx-auto px-4 @xl:px-8">
-                <div className="relative grid grid-cols-2 @3xl:grid-cols-[1fr_auto_1fr] items-center gap-y-4 pt-4 pb-6 @3xl:py-6">
-                    <div className="flex justify-center items-start">
+                <div className="relative grid grid-cols-[1fr_auto_1fr] items-center gap-x-2 py-4 @3xl:py-6">
+                    <div className="flex justify-start @3xl:justify-center items-start -ml-10 @2xl:-ml-4 @3xl:ml-0">
                         <Poster
                             src={`${POSTER_URL}/poster_cracked_engineers_7f6143b896.png`}
                             title="Cracked engineers"
@@ -241,8 +239,8 @@ export const CareersHero = () => {
                             className="-rotate-3"
                         />
                     </div>
-                    <div className="col-span-2 @3xl:col-span-1 order-last @3xl:order-none text-center text-black">
-                        <h1 className="m-0 text-3xl @5xl:text-4xl font-bold leading-tight">
+                    <div className="text-center text-black">
+                        <h1 className="m-0 text-2xl @lg:text-3xl @5xl:text-4xl font-bold leading-tight">
                             <Logo
                                 layout="logomark"
                                 variant="mono"
@@ -252,9 +250,9 @@ export const CareersHero = () => {
                             />{' '}
                             Most Wanted
                         </h1>
-                        <p className="m-0 text-xl @5xl:text-2xl font-bold opacity-50">(Careers)</p>
+                        <p className="m-0 text-base @lg:text-xl @5xl:text-2xl font-bold opacity-50">(Careers)</p>
                     </div>
-                    <div className="flex justify-center items-start">
+                    <div className="flex justify-end @3xl:justify-center items-start -mr-10 @2xl:-mr-4 @3xl:mr-0">
                         <Poster
                             src={`${POSTER_URL}/poster_ex_founders_fa1b0c215b.png`}
                             title="Ex-founders"
