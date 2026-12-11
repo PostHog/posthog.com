@@ -40,7 +40,7 @@ All subsequent releases only support blob storage-backed recordings.
 
 For **older self-hosted hobby versions that still store recordings in ClickHouse**:
 
-- You can control the retention period using the `RECORDINGS_TTL_WEEKS` configuration on your instance settings page.
+- In that release, you can control the retention period with the `RECORDINGS_TTL_WEEKS` setting on the `/instance/settings` page. Newer releases do not use this setting.
 - Make sure you manage available disk capacity carefully:
   - Increase volume capacity **before** changing `RECORDINGS_TTL_WEEKS` (even if you are decreasing the value).
   - ClickHouse requires abundant free disk space to manage the `session_recording_events` table.

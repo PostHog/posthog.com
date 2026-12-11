@@ -15,7 +15,7 @@ To prevent spam, most email providers have very complex systems in place that va
 
 ## General configuration
 
-To configure a remote email server, set the following [environment variables](/docs/self-host/configure/environment-variables). Email settings are no longer managed on the Instance settings page. On a hobby deploy, add them to your `.env` file and run `docker-compose up -d` to restart PostHog with the new values.
+To configure a remote email server, set the following [environment variables](/docs/self-host/configure/environment-variables). On a hobby deploy, add them to your `.env` file and run `docker-compose up -d` to restart PostHog with the new values.
 
 - `EMAIL_HOST`: Defaults to empty. Hostname to connect to for establishing SMTP connections. Email is off until this is set.
 - `EMAIL_PORT`: Defaults to `25`. Port that should be used to connect to the host.
@@ -55,7 +55,7 @@ email:
   use_ssl: true
 ```
 
-> **Upgrading:** Email settings saved on the Instance settings page are no longer read. When upgrading a hobby deploy, `bin/upgrade-hobby` copies them into your `.env` file and stops if a saved value conflicts with an existing `.env` entry. Otherwise, set them as environment variables yourself. The Instance settings page lists any saved settings that your environment variables don't match.
+> **Upgrading:** Email settings saved on the Instance settings page are no longer read. When upgrading a hobby deploy, `bin/upgrade-hobby` copies them into your `.env` file and stops if a saved value conflicts with an existing `.env` entry. Otherwise, set them as environment variables yourself.
 
 Below you will find details on how to configure the most common email providers (not in any particular order).
 
