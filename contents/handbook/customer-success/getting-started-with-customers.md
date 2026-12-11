@@ -174,7 +174,7 @@ Metabase has more detail, including cross-sell and upsell signals.
 
 ### News alerts
 
-We use [Watch Tower](https://gotwatchtower.com/) to track news about companies in your book of business.
+We use [Watch Tower](https://watchtowerwatch.com/) to track news about companies in your book of business.
 
 To set up:
 
