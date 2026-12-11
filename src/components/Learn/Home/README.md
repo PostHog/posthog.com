@@ -108,11 +108,11 @@ Members appear without opting in. An opt-out is not built yet.
 The hero's TV (`Show/HeroTv.tsx`) shows analog static (`Show/WaveStatic.tsx`): wavy bands in brand colours with noise and scanlines, drawn on a 96×72 canvas at about 24 fps and scaled up with hard pixels. A big yellow play button (brand yellow, `#FFA81C`) sits on the screen. Pressing it starts the show (`Show/index.tsx`), over the whole Reader view, sidebar included:
 
 1. The page dims and the camera pushes into the TV's screen until the static fills the window. As it does, the "How to PostHog" tape loads into the slot and the door shuts behind it.
-2. The Learn sting plays full window, with sound (hosted on Wistia, media `k2y6pm6xtg`, `STING_SRC` in `Show/index.tsx`, 11.2 s, a placeholder for the intro video). The click starts and stops the video at once, so the browser lets it play with sound a moment later.
+2. The Learn sting plays full window, with sound (hosted on Wistia, media `t6qxxy32st`, `STING_SRC` in `Show/index.tsx`, 11.2 s, a placeholder for the intro video). The click starts and stops the video at once, so the browser lets it play with sound a moment later.
 3. The camera pulls back to the whole TV in the page's own colour, and the "How to PostHog" tape ejects again.
 4. The TV glides back to its spot in the hero: quick off the mark, then a glide to a stop, on a slight arc, with a small lean. The hero's own TV hides while the show runs and takes over when it lands, drawn exactly the same, so neither hand-over shows. It can be played again.
 
-Timing, in `Show/showFrame.ts`: push-in 0.9 s, static 0.3 s, video 11.2 s (`VIDEO_MS`, the sting's own length), pull-back 1.2 s, eject 0.8 s, a 0.3 s beat, landing 0.8 s. To swap in another video, upload it to Wistia, set `STING_SRC` to its 720p mp4 address (see the comment on `STING_SRC`), and set `VIDEO_MS` to its length in ms.
+Timing, in `Show/showFrame.ts`: push-in 0.9 s, static 0.3 s, video 11.2 s (`VIDEO_MS`, the sting's own length), pull-back 1.2 s, eject 0.8 s, a 0.3 s beat, landing 0.8 s. To swap in another video, upload it to Wistia, set `STING_SRC` to its 1080p mp4 address (see the comment on `STING_SRC`), and set `VIDEO_MS` to its length in ms.
 
 - **Over the window.** The show is portaled into the Reader view it's in (`[data-app="ReaderView"]`) and stays hidden there until play is pressed. Outside a Reader view it covers the page.
 - **Colour.** The room around the TV is the page's own background (the first ancestor with an opaque background colour).

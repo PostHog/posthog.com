@@ -62,7 +62,7 @@ export default function HomeLanding(): JSX.Element {
                         Find out which PostHog products fit what you’re building, and how to use them.
                     </p>
                 </Reveal>
-                <div ref={heroTvRef} className="shrink-0">
+                <div ref={heroTvRef} className="mx-auto shrink-0">
                     <HeroTv width={340} hidden={showing} onPlay={play} />
                 </div>
             </div>

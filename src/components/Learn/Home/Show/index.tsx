@@ -19,12 +19,12 @@ function pageColor(node: HTMLElement | null): RGB | undefined {
 }
 
 /**
- * The Learn sting, hosted on Wistia (media `k2y6pm6xtg`): its 720p mp4, played straight in a video element, so the
+ * The Learn sting, hosted on Wistia (media `t6qxxy32st`): its 1080p mp4, played straight in a video element, so the
  * show controls it frame by frame. A placeholder for the intro video. The address changes if the video is replaced
- * in Wistia: take the new one from https://fast.wistia.com/embed/medias/k2y6pm6xtg.json (the 720p `hd_mp4_video`
+ * in Wistia: take the new one from https://fast.wistia.com/embed/medias/t6qxxy32st.json (the 1080p `hd_mp4_video`
  * asset, with `.bin` swapped for `/file.mp4`). Its length is `VIDEO_MS` in `showFrame.ts`.
  */
-const STING_SRC = 'https://embed-ssl.wistia.com/deliveries/0df1679a6e435882494473d0ed8f5a770fbd05d9/file.mp4'
+const STING_SRC = 'https://embed-ssl.wistia.com/deliveries/8f0386381f045291d3b69fc52f61b7e118606f96/file.mp4'
 
 /** What the hero's play button calls. */
 export interface LearnShowHandle {
@@ -161,7 +161,6 @@ const LearnShow = forwardRef<
         if (!f.revealed || !playing) return
         const spot = measureHero()
         if (spot) setTarget(spot)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [f.revealed])
 
     // At the end, hand over to the hero's own TV, and wait for the next press.
@@ -171,7 +170,6 @@ const LearnShow = forwardRef<
         setPlaying(false)
         setElapsed(0)
         onLanded()
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [f.done])
 
     // Skip to the end of the sting: the camera still pulls back and the TV still lands.
