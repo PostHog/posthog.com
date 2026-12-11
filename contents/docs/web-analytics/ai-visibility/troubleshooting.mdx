@@ -1,0 +1,72 @@
+---
+title: AI visibility troubleshooting and FAQ
+sidebar: Docs
+showTitle: true
+---
+
+<!-- DRAFT for launch. Written against PostHog/posthog master. -->
+
+Have a question not covered here? [Let us know](https://app.posthog.com/home#supportModal).
+
+## No checks yet
+
+Checks run only when all of these are true. Check them in order:
+
+1. **You have access** – If the Prompts tab says "Prompt tracking is not turned on", checks aren't enabled for your organization yet. Ask PostHog support to turn them on.
+2. **AI data processing is approved** – An organization admin can approve it in [organization settings](https://app.posthog.com/settings/organization).
+3. **The project has an own brand** – Without one, PostHog can't tell which answers are yours, so it records no checks. Add your site in **Settings**, under **Brands**. See [Brands and competitors](/docs/web-analytics/ai-visibility/brands-and-competitors#your-own-brand).
+4. **At least one prompt is on** – Setup started from an agent or the API can save prompts paused. Turn them on from the Prompts tab, or choose **Turn on and run once** on the Overview.
+5. **At least one engine is on** in **Settings**, under **Engines**.
+
+Then wait for the next run. The day's run starts at about 07:30 UTC. See [When checks run](/docs/web-analytics/ai-visibility/how-checks-work#when-checks-run).
+
+## An engine says it isn't set up for this project yet
+
+That engine isn't available on your PostHog instance yet, so it doesn't run, whatever its setting says.
+
+## Some checks failed
+
+A check fails when the engine returns an error or an empty answer. Failed checks are left out of every rate, and the Overview says how many there were.
+A few failures are normal. If one engine fails every check for a day or more, [let us know](https://app.posthog.com/home#supportModal).
+
+## I can't add or turn on more prompts
+
+A project can have at most 100 active prompts. Turn off or archive prompts you no longer need, or contact support to raise the limit.
+An import that would take you past the limit is refused whole, and nothing is saved.
+
+## My numbers changed after I edited my brand
+
+Adding, relabeling, or ignoring one of your own domains recalculates your history about a minute later, so past answers are counted against your brand as it is now. Sentiment for those answers is scored again too.
+
+## Why does one answer say something different from the trend?
+
+Engines answer the same question differently from one run to the next, and a single answer can name you one day and not the next.
+Read shares over a date range, and compare them with the period before, rather than single answers.
+
+## Why is my visibility higher than my citation rate?
+
+Visibility counts answers that name you or link to you. Citation rate counts only the answers that link to you. A link counts as a mention, so visibility is always at least the citation rate.
+
+## Why do some older checks show no citations?
+
+Checks from the older no-search engines answered from what the model already knew, without searching the web, so they never cite a page. Compare their mention rate instead. See [Checks from older engines](/docs/web-analytics/ai-visibility/how-checks-work#checks-from-older-engines).
+
+## Why are my answers different from what I see in ChatGPT?
+
+PostHog asks each engine through its provider's API, with a new request each time. The ChatGPT and Claude apps can use a different model and personalize answers with your history and location. See [How each engine is collected](/docs/web-analytics/ai-visibility/how-checks-work#how-each-engine-is-collected).
+
+## Results take a while to show up
+
+- The Overview and Rankings update as a run's answers come in, and as soon as you make a change. The **Updated** label in the filter bar shows when the latest run finished.
+- Sentiment is scored after each run, so positive sentiment can be blank for a few minutes after new answers come in.
+- A prompt you add is checked at the next scheduled run, unless setup runs it straight away.
+
+## A competitor I don't care about shows in Rankings
+
+Until you confirm competitors, Rankings fall back to the competitors setup suggested, then to the sites the engines cite most. Confirm the competitors you want in **Settings**, under **Brands**, or choose **Edit competitors** from Rankings, and ignore the ones you don't.
+
+## The searches table is empty
+
+Only the Anthropic API and OpenAI API engines search the web. If the engine filter is set to an older no-search engine, the table has nothing to show.
+
+<!-- Pricing FAQ left out until pricing is settled. See the PR description. -->

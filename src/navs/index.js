@@ -5035,6 +5035,70 @@ export const docsMenu = {
                     ],
                 },
                 {
+                    name: 'AI assistants',
+                },
+                {
+                    name: 'AI visibility',
+                    url: '/docs/web-analytics/ai-visibility',
+                    icon: 'IconSparkles',
+                    color: 'purple',
+                    featured: true,
+                    badge: {
+                        title: 'Beta',
+                        className: 'uppercase !bg-blue/10 !text-blue !dark:text-white !dark:bg-blue/50',
+                    },
+                    children: [
+                        {
+                            name: 'Overview',
+                            url: '/docs/web-analytics/ai-visibility',
+                        },
+                        {
+                            name: 'Set up AI visibility',
+                            url: '/docs/web-analytics/ai-visibility/start-here',
+                        },
+                        {
+                            name: 'How checks run',
+                            url: '/docs/web-analytics/ai-visibility/how-checks-work',
+                        },
+                        {
+                            name: 'Prompts and topics',
+                            url: '/docs/web-analytics/ai-visibility/prompts',
+                        },
+                        {
+                            name: 'Read the Overview and Rankings',
+                            url: '/docs/web-analytics/ai-visibility/overview-and-rankings',
+                        },
+                        {
+                            name: 'Brands and competitors',
+                            url: '/docs/web-analytics/ai-visibility/brands-and-competitors',
+                        },
+                        {
+                            name: 'Sentiment',
+                            url: '/docs/web-analytics/ai-visibility/sentiment',
+                        },
+                        {
+                            name: 'Keywords and engine searches',
+                            url: '/docs/web-analytics/ai-visibility/keywords-and-searches',
+                        },
+                        {
+                            name: 'Metrics reference',
+                            url: '/docs/web-analytics/ai-visibility/metrics',
+                        },
+                        {
+                            name: 'Query with SQL and AI traffic',
+                            url: '/docs/web-analytics/ai-visibility/sql-and-traffic',
+                        },
+                        {
+                            name: 'Use with MCP',
+                            url: '/docs/web-analytics/ai-visibility/surfaces/mcp',
+                        },
+                        {
+                            name: 'Troubleshooting',
+                            url: '/docs/web-analytics/ai-visibility/troubleshooting',
+                        },
+                    ],
+                },
+                {
                     name: 'Resources',
                 },
                 {
