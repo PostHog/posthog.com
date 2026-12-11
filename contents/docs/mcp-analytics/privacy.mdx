@@ -197,7 +197,7 @@ let options = McpOptionsBuilder::default()
 
 | Option | When off |
 |--------|----------|
-| `captureParameters`, `capture_parameters` | No event carries `$mcp_parameters`. Argument names (`$mcp_input_keys`), intent, model, and conversation ID are still captured. Ruby sends no `$mcp_input_keys`, so argument names go too. |
+| `captureParameters`, `capture_parameters` | No event carries `$mcp_parameters`. Argument names (`$mcp_input_keys`), intent, model, and conversation ID are still captured. Ruby and Rust send no `$mcp_input_keys`, so argument names go too. |
 | `captureResponses`, `capture_responses` | `$mcp_tool_call` carries no `$mcp_response`, and each request in `$mcp_input_requests` keeps only its `method` and, for an elicitation, its `mode`. In TypeScript and Ruby, no event carries `$mcp_response`: resource listings and the `initialize` result are left out too. A `tools/list` event keeps its result envelope (`nextCursor`, `_meta`), never the tools. In Ruby, the envelope keeps only `nextCursor`, `ttlMs`, and `cacheScope`. |
 | `captureErrorMessages`, `capture_error_messages` | `$mcp_error_message` and the `$exception` value are `Tool <name> returned an error`, or `tools/list returned an error` and the like for a failed listing or resource read. The failure, `$mcp_error_type`, and `$mcp_error_status` are still captured. In Ruby, each stack frame keeps its location, but not its source lines. |
 
