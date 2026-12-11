@@ -7,94 +7,12 @@ import menu from '../src/navs/index'
 import type { GatsbyContentResponse, MetaobjectsCollection } from '../src/templates/merch/types'
 import { flattenMenu, replacePath } from './utils'
 import { HOGPEDIA_RESERVED } from '../src/components/Hogpedia/categories'
-import { isLatestVersion, typeHasPage } from '../src/components/SdkReferences/utils'
 import { POCKET_GUIDE_SOURCE, pocketGuidePageContext } from '../src/constants/pocketGuides'
 import { catalog, docUrl, libraryRootUrl } from '../src/components/UILibraryDocs/catalog'
 const Slugger = require('github-slugger')
 const markdownLinkExtractor = require('markdown-link-extractor')
 
 const isMinimalBuild = process.env.GATSBY_MINIMAL === 'true'
-
-// GraphQL selection shared by the full and minimal builds so the fields
-// createSdkReferencePages() reads stay in sync across both query sites. Interpolated into the
-// runtime graphql() template literals below (not a statically extracted page query).
-const SDK_REFERENCE_QUERY_FIELDS = `
-    allSdkReferences {
-        nodes {
-            info {
-                description
-                id
-                specUrl
-                slugPrefix
-                title
-                version
-            }
-            referenceId
-            hogRef
-            id
-            categories
-            classes {
-                description
-                functions {
-                    category
-                    description
-                    details
-                    examples {
-                        code
-                        name
-                        id
-                    }
-                    id
-                    params {
-                        description
-                        isOptional
-                        name
-                        type
-                    }
-                    path
-                    releaseTag
-                    showDocs
-                    returnType {
-                        id
-                        name
-                    }
-                    title
-                }
-                id
-                title
-            }
-            version
-        }
-    }
-    allSdkTypes: allSdkReferences {
-        nodes {
-            id
-            version
-            referenceId
-            info {
-                description
-                id
-                slugPrefix
-                specUrl
-                title
-                version
-            }
-            hogRef
-            categories
-            types {
-                example
-                id
-                name
-                path
-                properties {
-                    description
-                    name
-                    type
-                }
-            }
-        }
-    }
-`
 
 // The "From our inbox" examples and curator scout are data files for one docs page, not pages.
 // They have no title, and the docs query's `title: { ne: "" }` filter can still match a node with no title.
@@ -545,7 +463,6 @@ export const createPages: GatsbyNode['createPages'] = async ({ actions: { create
                     slug
                 }
             }
-            ${SDK_REFERENCE_QUERY_FIELDS}
         }
     `)) as GatsbyContentResponse
 
@@ -1083,94 +1000,6 @@ export const createPages: GatsbyNode['createPages'] = async ({ actions: { create
             context: { id: node.id, ignoreWrapper: true },
         })
     })
-
-    // Build every SDK reference page (latest + versioned) from the sourced nodes.
-    createSdkReferencePages({
-        createPage,
-        referenceNodes: result.data.allSdkReferences.nodes,
-        typeNodes: result.data.allSdkTypes.nodes,
-    })
-}
-
-// Create SDK reference pages and their type sub-pages from already-sourced `SdkReferences`
-// nodes. Shared by the full build and the minimal (preview) build. `latestOnly` restricts
-// output to the `latest` rows, keeping the minimal preview deploy small (Cloudflare Pages caps
-// deployments at 20k files) while still rendering /docs/references/* for review.
-function createSdkReferencePages({
-    createPage,
-    referenceNodes,
-    typeNodes,
-    latestOnly = false,
-}: {
-    createPage: Parameters<GatsbyNode['createPages']>[0]['actions']['createPage']
-    referenceNodes: any[]
-    typeNodes: any[]
-    latestOnly?: boolean
-}) {
-    const SdkReferenceTemplate = path.resolve(`src/templates/sdk/SdkReference.tsx`)
-    const SdkTypeTemplate = path.resolve(`src/templates/sdk/SdkType.tsx`)
-
-    // The `latest` row is served unversioned; every other row keeps its `<sdk>-<version>` id.
-    const slugPrefixFor = (node: { version: string; referenceId: string; id: string }) =>
-        isLatestVersion(node.version) ? node.referenceId : node.id
-
-    // Each row crosslinks against its own types, so a versioned page describes that version.
-    const typesByRow = typeNodes.reduce((acc, node) => {
-        acc[node.id] = (node.types ?? [])
-            .filter(typeHasPage)
-            .map(({ name }: { name: string }) => name)
-            // A type with no usable name can't be linked to, so keep it out of the allowlist.
-            .filter((name: string) => name && name !== 'null')
-        return acc
-    }, {} as Record<string, string[]>)
-
-    // Latest-only builds leave the version picker pointing at pages that don't exist — see the
-    // note above `sdkVersions` in src/templates/sdk/SdkReference.tsx.
-    referenceNodes.forEach((node) => {
-        if (latestOnly && !isLatestVersion(node.version)) {
-            return
-        }
-        const slugPrefix = slugPrefixFor(node)
-        const pagePath = `/docs/references/${slugPrefix}`
-
-        createPage({
-            path: pagePath,
-            component: SdkReferenceTemplate,
-            context: {
-                name: node.info.title,
-                description: node.info.description,
-                fullReference: node,
-                regex: pagePath,
-                // Must match the type page paths created below.
-                slugPrefix,
-                // Null checks, only affects type crosslinking, won't break build
-                types: typesByRow[node.id] ?? [],
-            },
-        })
-    })
-
-    typeNodes.forEach((node) => {
-        if (latestOnly && !isLatestVersion(node.version)) {
-            return
-        }
-        const slugPrefix = slugPrefixFor(node)
-
-        node.types?.forEach((type: any) => {
-            if (typeHasPage(type)) {
-                createPage({
-                    path: `/docs/references/${slugPrefix}/types/${type.id}`,
-                    component: SdkTypeTemplate,
-                    context: {
-                        typeData: type,
-                        version: node.version,
-                        referenceId: node.referenceId,
-                        slugPrefix,
-                        types: typesByRow[node.id] ?? [],
-                    },
-                })
-            }
-        })
-    })
 }
 
 /** SDK references from Strapi render as plain Markdown, never as MDX (gatsby/sdkMarkdownReferences.js). */
@@ -1192,7 +1021,7 @@ async function createSdkMarkdownReferencePages({
         }
     `)) as any
     if (result.errors) throw result.errors
-    const component = path.resolve(`src/templates/sdk/SdkMarkdownReference.tsx`)
+    const component = path.resolve(`src/templates/SdkMarkdownReference.tsx`)
     result.data.allSdkMarkdownReference.nodes.forEach(({ id, slug }) => {
         createPage({ path: slug, component, context: { id } })
     })
@@ -1273,7 +1102,6 @@ async function createMinimalPages({
                     }
                 }
             }
-            ${SDK_REFERENCE_QUERY_FIELDS}
             ${POCKET_GUIDE_QUERY_FIELDS}
             hogpedia: allMdx(
                 filter: { fields: { slug: { regex: "/^/hogpedia//" } }, frontmatter: { title: { ne: "" } } }
@@ -1377,8 +1205,6 @@ async function createMinimalPages({
         handbook: { nodes: any[] }
         productEngineerHandbook: { nodes: any[] }
         posts: { nodes: any[] }
-        allSdkReferences: { nodes: any[] }
-        allSdkTypes: { nodes: any[] }
         pocketGuides: { nodes: any[] }
         hogpedia: { nodes: any[] }
     }
@@ -1426,13 +1252,4 @@ async function createMinimalPages({
         url: '/product-engineer',
     })
     createBlogPreviewPosts(data.posts.nodes)
-
-    // Render SDK reference pages (latest only) so /docs/references/* is reviewable in previews
-    // without the full site's file count exceeding Cloudflare Pages' 20k-file deploy limit.
-    createSdkReferencePages({
-        createPage,
-        referenceNodes: data.allSdkReferences.nodes,
-        typeNodes: data.allSdkTypes.nodes,
-        latestOnly: true,
-    })
 }

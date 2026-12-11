@@ -7,6 +7,8 @@ const {
     pageUrlsFromTree,
     contentPathToUrl,
     pocketGuidePathsFromSource,
+    sampleUrls,
+    lostUrls,
     redirectFor,
     addedH1s,
 } = require('./check')
@@ -163,6 +165,16 @@ test('ignores known false alarms', () => {
         [{ source: '/slack-app:ext(\\.md)?', destination: '/slack:ext?' }]
     )
     assert.equal(widened.filter((f) => f.title.includes('removed')).length, 0)
+    const widenedPattern = analyzeRedirects(
+        [{ source: '/docs/libraries/:sdk(node|go)/:major(\\d+):ext(\\.md)?', destination: '/docs/libraries/:sdk' }],
+        [{ source: '/docs/libraries/:sdk(node|go|rust)/:major(\\d+):ext(\\.md)?', destination: '/docs/libraries/:sdk' }]
+    )
+    assert.equal(widenedPattern.filter((f) => f.title.includes('removed')).length, 0)
+    const narrowedPattern = analyzeRedirects(
+        [{ source: '/docs/libraries/:sdk(node|go)/:major(\\d+)', destination: '/docs/libraries/:sdk' }],
+        [{ source: '/docs/libraries/:sdk(node)/:major(\\d+)', destination: '/docs/libraries/:sdk' }]
+    )
+    assert.equal(narrowedPattern.filter((f) => f.title.includes('removed')).length, 1)
     const matcherOnly = analyzeFiles(
         [
             {
@@ -230,4 +242,37 @@ export const POCKET_GUIDE_VOLUMES: PocketGuideVolume[] = [
         { filename: 'contents/learn/error-tracking/pocket-guide/hosts/SKILL.md', status: 'added', patch: '' },
     ]
     assert.deepEqual(analyzeFiles(files, [], { pageUrls, pocketGuides }), [])
+})
+
+test('samples the URLs of a redirect source', () => {
+    assert.deepEqual(sampleUrls('/a'), ['/a'])
+    assert.deepEqual(sampleUrls('/a/:sdk(node|go)/:major(\\d+):ext(\\.md)?'), [
+        '/a/node/1.md',
+        '/a/node/1',
+        '/a/go/1.md',
+        '/a/go/1',
+    ])
+    assert.deepEqual(sampleUrls('/a/:path*'), ['/a/sample/sub', '/a'])
+    assert.deepEqual(sampleUrls('/a/(.*)'), [])
+})
+
+test('asks the preview about deleted pages and removed redirects that nothing else serves', () => {
+    const files = [
+        { filename: 'contents/docs/libraries/react-native/index.mdx', status: 'removed', patch: '' },
+        { filename: 'contents/docs/kept.mdx', status: 'removed', patch: '' },
+    ]
+    const baseRedirects = [
+        { source: '/old/:sdk(node|go)', destination: '/new/:sdk' },
+        { source: '/gone', destination: '/docs/kept' },
+    ]
+    const headRedirects = [{ source: '/old/:sdk(node)', destination: '/new/:sdk' }]
+    assert.deepEqual(lostUrls(files, baseRedirects, headRedirects, new Set(['/docs/kept'])), [
+        '/docs/libraries/react-native',
+        '/old/go',
+        '/gone',
+    ])
+
+    // A page that the preview serves, such as an SDK reference from Strapi, is not deleted.
+    const pageUrls = new Set(['/docs/libraries/react-native'])
+    assert.deepEqual(analyzeFiles(files.slice(0, 1), [], { pageUrls }), [])
 })

@@ -35,11 +35,11 @@ PostHog 1.34.0 focuses on supporting collaboration and helping you to find and s
 
 **Release highlights:**
 
--   [Project homepages](#new-homepage)
+-   [Project homepages](#new-project-homepages)
 -   [Data Management](#new-data-management)
 -   [Property group filtering](#new-property-group-filtering)
 -   [Smart insight naming](#improvement-smart-insight-naming)
--   [Staff user controls](#new-staff-users)
+-   [Staff user controls](#new-staff-user-controls)
 -   [Sharding and replication support for the warehouse](#new-sharding-and-replication-support-for-the-warehouse)
 
 ### New: Project homepages

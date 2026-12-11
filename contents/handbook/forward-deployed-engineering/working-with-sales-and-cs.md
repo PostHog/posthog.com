@@ -26,6 +26,12 @@ FDE engagements usually begin where pre-sales ends. If a prospect needs deep, on
 - **Pre-sale:** helping a prospect prove PostHog will work for them through advisory reviews, proofs-of-concept, and architecture assessments, often alongside [trials](/handbook/growth/sales/running-trials). Some deals can include FDE work through our [standard packages](/handbook/forward-deployed-engineering/how-to-get-fde-involved#self-serve-and-price-our-standard-packages), such as Managed Migrations. For enterprise deals, we also do wider pre-sales work; see [how the FDE motion works for enterprise](/handbook/forward-deployed-engineering/enterprise-motion).
 - **Post-sale:** implementation, migration, and expansion work for existing customers.
 
+### FDE implementation audit for sales-assisted deals
+
+Every sales-assisted deal closed is eligible for a complimentary implementation audit from the <SmallTeam slug="forward-deployed-engineering">FDE team</SmallTeam>. There's no minimum contract value. An FDE reviews what the customer set up during their trial and gives them a prioritized remediation plan that their engineers can work through, or hand to an AI agent to fix. This catches implementation issues early, not months down the line. The goal is to ensure a customer's PostHog setup is production-ready and set up for long-term growth and success.
+
+To request one, post in <PrivateLink url="https://posthog.slack.com/archives/C0ADE38DEFN">#team-fde</PrivateLink> once the deal is closed won.
+
 ## Handoffs
 
 Clean handoffs in both directions:

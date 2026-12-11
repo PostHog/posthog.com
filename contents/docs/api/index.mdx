@@ -17,10 +17,11 @@ The API is available for all users and instances. It contains two types of endpo
 
 ## Authentication
 
-Private endpoints require authentication. There are three ways to authenticate, and which one you should use depends on who the integration is for:
+Private endpoints require authentication. There are four ways to authenticate, and which one you should use depends on who the integration is for:
 
 - **[Personal API keys](/docs/api/personal-api-keys)** – Use these when you're using PostHog from your own scripts, automations, or any integration tied to your own account.
 - **[Project secret API keys](/docs/api/project-secret-api-keys)** (beta) – Use these for server-to-server access that isn't tied to a user, such as executing [Endpoints](/docs/endpoints) or running [offline evaluations](/docs/ai-evals/offline-evals). They're scoped to a single project and only have the scopes you grant them. They're rolling out gradually, so they may not be available in your organization yet.
+- **[Service accounts](/docs/api/service-accounts)** - Use these for integrations your organization owns, such as Terraform, CI jobs, or agents. A service account has its own API keys and access, so the integration keeps working when a teammate leaves, and its changes show up under its own name.
 - **[OAuth](/docs/api/oauth)** – Use this when you're building an app that other PostHog users will install or connect to. OAuth lets users grant your app scoped access without sharing their personal API key.
 
 ## Rate limiting
