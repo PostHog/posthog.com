@@ -18,8 +18,23 @@ Until December 2026, the website rendered the in-app components through a shared
 - The `posthog` monorepo is moving to delayed open source. The public repo will lag behind the private repo, so the website must not build from it.
 - Most users now install PostHog with an agent, such as the [wizard](/docs/ai-engineering/ai-wizard). The maintenance cost of two copies is smaller than the cost of the shared build.
 
+## Find the step you want to change
+
+An installation page holds its `<Steps>` and `<Step>` tags. Most step bodies live in snippets, so one edit updates every page that shows the step:
+
+| Snippet folder | Holds |
+|----------------|-------|
+| `contents/docs/integrate/_snippets/` | Steps that more than one product shows, like installing an SDK or initializing PostHog |
+| `contents/docs/<product>/installation/_snippets/` | Steps that only one product shows, like the product's next steps |
+
+To find every page that shows a step, search for the snippet's file name. Some snippets are also used outside installation pages, for example in `start-here.mdx` pages, blog posts, and API docs.
+
+Keep each `<Step>` tag in the page file. The `Steps` component numbers its direct children, so a `<Step>` inside a snippet is not counted.
+
 ## Update installation steps
 
-To change an installation page, edit its MDX file in `contents/docs/<product>/installation/`. Use the components in [`components/Docs/Steps`](https://github.com/PostHog/posthog.com/tree/master/src/components/Docs) for steps, and standard code blocks for code.
+To change an installation page, edit the snippet that holds the step, or the page file for a step that only that page shows. Use the components in [`components/Docs/Steps`](https://github.com/PostHog/posthog.com/tree/master/src/components/Docs) for steps, and standard code blocks for code.
+
+One exception is not MDX. `contents/docs/ai-observability/installation/_snippets/claude-platform.tsx` reads cookies that the PostHog app sets for logged-in users, to show the reader's own project token and region on the Anthropic page.
 
 If the in-app onboarding must show the same change, open a second PR in `PostHog/posthog` for `docs/onboarding/`. The two copies do not sync automatically.
