@@ -41,7 +41,7 @@ To start, you need both a Supabase and PostHog account. Once you have those, hea
 
 Once it completes, you can then query the data in PostHog. Each table is named `supabase.<schema>__<table>`, so the `newsletters` table in the `public` schema becomes `supabase.public__newsletters`, and `auth.users` becomes `supabase.auth__users`. If you set a table prefix or filled in the **Schema** field, the names differ, so check them in the left column of the [SQL editor](https://app.posthog.com/sql).
 
-> **Note:** If you connect with a dedicated read-only role instead of the `postgres` user, that role can't read the `auth` schema, because Supabase doesn't let you grant access to it. To sync user data with such a role, create a view of `auth.users` in a schema that isn't exposed through Supabase's API, and grant the role `SELECT` on that view. The view syncs under its own name, like `supabase.analytics__users`, so use that name in the queries below. The role also needs `BYPASSRLS` or a matching policy to read tables with [row-level security](/docs/data-pipelines/sources/supabase) turned on.
+> **Note:** If you connect with a dedicated read-only role instead of the `postgres` user, that role can't read the `auth` schema, because Supabase doesn't let you grant access to it. To sync user data with such a role, create a view of `auth.users` in a schema that isn't exposed through Supabase's API, then grant the role `USAGE` on that schema and `SELECT` on the view. The view syncs under its own name, like `supabase.analytics__users`, so use that name in the queries below. The role also needs `BYPASSRLS` or a matching policy to read tables with [row-level security](/docs/data-pipelines/sources/supabase) turned on.
 
 ## Querying Supabase data in PostHog
 
