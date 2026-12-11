@@ -1,8 +1,24 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { motionEasing, prefersReducedMotion } from 'components/UI/utils'
 import { Logo } from '@posthog/brand/logo'
 
 const POSTER_URL = 'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto,w_480'
+const CURSOR_URL = 'https://res.cloudinary.com/dmukukwp6/image/upload'
+const REVOLVER_IMAGES = {
+    rest: ['revolver_rest_32_1d579c0872.png', 'revolver_rest_64_8326a018b2.png'],
+    kick: ['revolver_kick_32_d98eaabc64.png', 'revolver_kick_64_e2c3ad5ad0.png'],
+}
+const MUZZLE_X = 2
+const MUZZLE_Y = 3
+const revolverCursor = ([small, large]: string[]) =>
+    `image-set(url("${CURSOR_URL}/${small}") 1x, url("${CURSOR_URL}/${large}") 2x) ${MUZZLE_X} ${MUZZLE_Y}, crosshair`
+const REVOLVER_CURSORS = {
+    rest: revolverCursor(REVOLVER_IMAGES.rest),
+    kick: revolverCursor(REVOLVER_IMAGES.kick),
+}
+const KICK_MS = 90
+const CYLINDER_OFFSET_X = 10
+const CYLINDER_OFFSET_Y = 11
 
 const MAX_BULLET_HOLES = 40
 
@@ -38,15 +54,9 @@ const particleColors = ['bg-[#9A9E85] dark:bg-black/40', 'bg-black', 'bg-[#B9BDA
 const GRAVITY = 1400
 const FRAME_SAMPLES = 16
 
-const spray = (el: HTMLSpanElement | null) => {
-    if (!el || prefersReducedMotion()) return
-    const size = `${MIN_PARTICLE_SIZE + Math.random() * (MAX_PARTICLE_SIZE - MIN_PARTICLE_SIZE)}px`
-    el.style.width = size
-    el.style.height = size
-    const duration = 0.6 + Math.random() * 0.3
-    const velocityX = (Math.random() - 0.5) * 260
-    const velocityY = -(120 + Math.random() * 220)
-    const spin = (Math.random() - 0.5) * 900
+type Throw = { duration: number; velocityX: number; velocityY: number; spin: number }
+
+const toss = (el: HTMLSpanElement, { duration, velocityX, velocityY, spin }: Throw) => {
     const frames = Array.from({ length: FRAME_SAMPLES + 1 }, (_, index) => {
         const progress = index / FRAME_SAMPLES
         const time = progress * duration
@@ -59,6 +69,29 @@ const spray = (el: HTMLSpanElement | null) => {
         }
     })
     el.animate(frames, { duration: duration * 1000, easing: 'linear', fill: 'forwards' })
+}
+
+const spray = (el: HTMLSpanElement | null) => {
+    if (!el || prefersReducedMotion()) return
+    const size = `${MIN_PARTICLE_SIZE + Math.random() * (MAX_PARTICLE_SIZE - MIN_PARTICLE_SIZE)}px`
+    el.style.width = size
+    el.style.height = size
+    toss(el, {
+        duration: 0.6 + Math.random() * 0.3,
+        velocityX: (Math.random() - 0.5) * 260,
+        velocityY: -(120 + Math.random() * 220),
+        spin: (Math.random() - 0.5) * 900,
+    })
+}
+
+const eject = (el: HTMLSpanElement | null) => {
+    if (!el || prefersReducedMotion()) return
+    toss(el, {
+        duration: 0.7,
+        velocityX: 90 + Math.random() * 60,
+        velocityY: -(220 + Math.random() * 80),
+        spin: 700 + Math.random() * 400,
+    })
 }
 
 const BoardBackground = () => (
@@ -187,6 +220,13 @@ const BulletHoleMark = ({ hole, animate }: { hole: BulletHole; animate: boolean 
                     className={`absolute left-1/2 top-1/2 opacity-0 ${particleColors[index % particleColors.length]}`}
                 />
             ))}
+        {animate && (
+            <span
+                ref={eject}
+                className="absolute left-1/2 top-1/2 h-2 w-1 rounded-[1px] border border-[#3B1A0F] bg-[#D9A441] opacity-0"
+                style={{ marginLeft: CYLINDER_OFFSET_X, marginTop: CYLINDER_OFFSET_Y }}
+            />
+        )}
     </span>
 )
 
@@ -206,10 +246,26 @@ const Poster = ({ src, title, width, height, className = '' }: PosterProps) => (
 export const CareersHero = () => {
     const boardRef = useRef<HTMLElement>(null)
     const [bulletHoles, setBulletHoles] = useState(initialBulletHoles)
+    const [kicking, setKicking] = useState(false)
+    const kickTimer = useRef<ReturnType<typeof setTimeout>>()
+
+    useEffect(() => {
+        REVOLVER_IMAGES.kick.forEach((file) => {
+            new Image().src = `${CURSOR_URL}/${file}`
+        })
+    }, [])
+
+    const kick = () => {
+        if (prefersReducedMotion()) return
+        clearTimeout(kickTimer.current)
+        setKicking(true)
+        kickTimer.current = setTimeout(() => setKicking(false), KICK_MS)
+    }
 
     const shoot = (event: React.MouseEvent) => {
         const board = boardRef.current
         if (!board) return
+        kick()
         const rect = board.getBoundingClientRect()
         const hole = {
             id: Date.now(),
@@ -225,6 +281,7 @@ export const CareersHero = () => {
         <section
             ref={boardRef}
             onClick={shoot}
+            style={{ cursor: REVOLVER_CURSORS[kicking ? 'kick' : 'rest'] }}
             className="@container not-prose relative overflow-hidden cursor-crosshair select-none border-b border-primary"
         >
             <BoardBackground />
