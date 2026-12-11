@@ -1816,7 +1816,7 @@ function ReaderViewContent({
                                     }`}
                                 >
                                     {body?.featuredImage && !body?.featuredVideo && (
-                                        <div className="not-prose mb-6 relative">
+                                        <div className={`not-prose mb-6 relative transition-all ${contentWidthClass}`}>
                                             <div className="text-center">
                                                 <GatsbyImage
                                                     image={getImage(body.featuredImage)}
