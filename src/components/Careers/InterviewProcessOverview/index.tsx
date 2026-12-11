@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useRef, useState } from 'react'
 import { useInView } from 'react-intersection-observer'
 import { defaultInterviewProcess } from 'components/Job/InterviewProcess'
 import { Accordion } from 'components/UI/Accordion'
@@ -49,33 +49,42 @@ const calendarCells = [
 ]
 
 const ink = 'text-[#083a5e]'
+
+const markClass = (focus: number, step: number) =>
+    `cursor-pointer transition-[opacity,transform] duration-300 ${focus === step ? 'z-10 scale-110' : 'opacity-30'}`
 const marker = 'absolute flex items-center justify-center text-center font-squeak uppercase leading-[0.9]'
 
 const Marker = ({
+    step,
     style,
     size,
     className,
     children,
 }: {
+    step: number
     style: React.CSSProperties
     size: number
     className: string
     children: React.ReactNode
 }) => (
-    <p className={`m-0 ${marker} ${className}`} style={{ ...style, fontSize: cqw(size) }}>
+    <p data-step={step} className={`m-0 ${marker} ${className}`} style={{ ...style, fontSize: cqw(size) }}>
         {children}
     </p>
 )
 
 const StickyNote = ({
+    step,
     left,
     top,
     rotate,
     color,
     pin,
     textSize,
+    className = '',
     children,
 }: {
+    step: number
+    className?: string
     left: number
     top: number
     rotate: number
@@ -85,7 +94,8 @@ const StickyNote = ({
     children: React.ReactNode
 }) => (
     <div
-        className={`absolute rounded-[3px] border-[1.6px] border-black shadow-[0_6px_10px_rgb(0_0_0/0.12),0_2px_3px_rgb(0_0_0/0.08)] ${color}`}
+        data-step={step}
+        className={`absolute rounded-[3px] border-[1.6px] border-black shadow-[0_6px_10px_rgb(0_0_0/0.12),0_2px_3px_rgb(0_0_0/0.08)] ${color} ${className}`}
         style={box(left + 4.47, top + 4.47, 70.45, 70.45, rotate)}
     >
         <img src={pin} alt="" className="absolute" style={box(27.08, -5.08, 16.6, 19.88)} />
@@ -118,8 +128,12 @@ const PeekingHog = () => {
     )
 }
 
-const Calendar = () => (
+const Calendar = ({ focus, onSelect }: { focus: number; onSelect: (step: number) => void }) => (
     <div
+        onClick={(event) => {
+            const mark = (event.target as HTMLElement).closest<HTMLElement>('[data-step]')
+            if (mark) onSelect(Number(mark.dataset.step))
+        }}
         className="@container relative -rotate-3 rounded-[5px] bg-white shadow-[0_80px_32px_rgb(0_0_0/0.07),0_33px_13px_rgb(0_0_0/0.05),0_18px_7px_rgb(0_0_0/0.04),0_10px_4px_rgb(0_0_0/0.04),0_5px_2px_rgb(0_0_0/0.03)]"
         style={{ aspectRatio: `${FRAME_WIDTH} / ${FRAME_HEIGHT}` }}
     >
@@ -169,33 +183,63 @@ const Calendar = () => (
                     </div>
                 ))}
             </div>
-            <img src={ellipse} alt="" className="absolute" style={box(95.73, 213.57, 89.4, 59.79, -14.86)} />
-            <Marker style={centeredBox(137.97, 223.85, 85.12, 37.81, -2.63)} size={18.38} className={ink}>
+            <img
+                src={ellipse}
+                alt=""
+                data-step={0}
+                className={`absolute ${markClass(focus, 0)}`}
+                style={box(95.73, 213.57, 89.4, 59.79, -14.86)}
+            />
+            <Marker
+                style={centeredBox(137.97, 223.85, 85.12, 37.81, -2.63)}
+                size={18.38}
+                step={0}
+                className={`${ink} ${markClass(focus, 0)}`}
+            >
                 Apply
                 <br />
                 to job
             </Marker>
-            <img src={horns} alt="" className="absolute" style={box(233.46, 275.64, 65.4, 21.35, 3.57)} />
+            <img
+                src={horns}
+                alt=""
+                data-step={3}
+                className={`absolute ${markClass(focus, 3)}`}
+                style={box(233.46, 275.64, 65.4, 21.35, 3.57)}
+            />
             <Marker
                 style={centeredBox(264.86, 296.03, 85.12, 37.81, -2.63)}
                 size={18.38}
-                className="text-brand-coral-darker"
+                step={3}
+                className={`text-brand-coral-darker ${markClass(focus, 3)}`}
             >
                 Final
                 <br />
                 boss!!
             </Marker>
-            <img src={starburst} alt="" className="absolute" style={box(26.18, 413.97, 95.86, 69.69, 14.65)} />
+            <img
+                src={starburst}
+                alt=""
+                data-step={4}
+                className={`absolute ${markClass(focus, 4)}`}
+                style={box(26.18, 413.97, 95.86, 69.69, 14.65)}
+            />
             <Marker
                 style={centeredBox(72.56, 419.83, 82.75, 60.43, 22.64)}
                 size={18.45}
-                className="px-[1%] text-brand-tangerine"
+                step={4}
+                className={`px-[1%] text-brand-tangerine ${markClass(focus, 4)}`}
             >
                 Super
                 <br />
                 day
             </Marker>
-            <Marker style={centeredBox(328.85, 428.21, 85.96, 48.05, 11.91)} size={17.82} className={ink}>
+            <Marker
+                style={centeredBox(328.85, 428.21, 85.96, 48.05, 11.91)}
+                size={17.82}
+                step={5}
+                className={`${ink} ${markClass(focus, 5)}`}
+            >
                 Hand in
                 <br />
                 notice
@@ -207,17 +251,37 @@ const Calendar = () => (
                 color="bg-brand-lemon-lighter"
                 pin={pinBlue}
                 textSize={12.67}
+                step={1}
+                className={markClass(focus, 1)}
             >
                 first
                 <br />
                 intro call
             </StickyNote>
-            <StickyNote left={35.87} top={270.2} rotate={-8.25} color="bg-white" pin={pinTangerine} textSize={12.67}>
+            <StickyNote
+                left={35.87}
+                top={270.2}
+                rotate={-8.25}
+                color="bg-white"
+                pin={pinTangerine}
+                textSize={12.67}
+                step={2}
+                className={markClass(focus, 2)}
+            >
                 Technical
                 <br />
                 call
             </StickyNote>
-            <StickyNote left={361.02} top={405.34} rotate={-8.25} color="bg-[#fbe4f0]" pin={pinLemon} textSize={15.29}>
+            <StickyNote
+                left={361.02}
+                top={405.34}
+                rotate={-8.25}
+                color="bg-[#fbe4f0]"
+                pin={pinLemon}
+                textSize={15.29}
+                step={5}
+                className={markClass(focus, 5)}
+            >
                 Party
                 <br />
                 Time!!!
@@ -228,16 +292,32 @@ const Calendar = () => (
 
 const CELEBRATION_STEP = steps[steps.length - 1].value
 
+const stepNotes = [
+    'bg-brand-blue-lighter',
+    'bg-brand-lemon-lighter',
+    'bg-brand-blue-lighter',
+    'bg-brand-coral-lighter',
+    'bg-brand-tangerine-lighter',
+    'bg-[#fbe4f0]',
+]
+
 export const InterviewProcessOverview = () => {
     const celebrationTrigger = useRef<HTMLButtonElement>(null)
     const confettiZIndex = useCopyConfettiZIndex()
-    const openSteps = useRef<unknown[]>([steps[0].value])
+    const [openValues, setOpenValues] = useState<unknown[]>([steps[0].value])
+    const openIndex = steps.findIndex((step) => step.value === openValues[0])
 
     const onStepsChange = (value: unknown[]) => {
-        if (value.includes(CELEBRATION_STEP) && !openSteps.current.includes(CELEBRATION_STEP)) {
+        if (!value.length) return
+        if (value.includes(CELEBRATION_STEP) && !openValues.includes(CELEBRATION_STEP)) {
             fireCopyConfetti(celebrationTrigger.current, confettiZIndex)
         }
-        openSteps.current = value
+        setOpenValues(value)
+    }
+
+    const openStep = (index: number) => {
+        const { value } = steps[index]
+        if (!openValues.includes(value)) onStepsChange([value])
     }
 
     return (
@@ -251,17 +331,31 @@ export const InterviewProcessOverview = () => {
                         We do 2-3 short interviews, then pay you to do some real-life (or close to real-life) work. The
                         whole process is shown here.
                     </p>
-                    <Accordion.Root defaultValue={[steps[0].value]} onValueChange={onStepsChange}>
+                    <Accordion.Root value={openValues} onValueChange={onStepsChange}>
                         {steps.map((step, index) => (
-                            <Accordion.Item key={step.value} value={step.value}>
+                            <Accordion.Item key={step.value} value={step.value} className="relative border-t-0">
+                                {index < steps.length - 1 && (
+                                    <span
+                                        aria-hidden
+                                        className="absolute -bottom-3 left-[13px] top-10 w-0.5 bg-[rgb(var(--text-primary)/0.2)]"
+                                    />
+                                )}
                                 <Accordion.Header>
                                     <Accordion.Trigger
                                         ref={step.value === CELEBRATION_STEP ? celebrationTrigger : undefined}
+                                        className="cursor-pointer data-[panel-open]:cursor-default [&>svg]:hidden [&:not([data-panel-open]):hover_.step-label]:underline"
                                     >
-                                        Step {index + 1} - {step.label}
+                                        <span
+                                            className={`mr-2 inline-flex size-7 shrink-0 items-center justify-center rounded-full border-[1.5px] border-black font-squeak text-base leading-none text-black shadow-sm transition-[background-color,transform] group-[:not([data-panel-open])]:group-hover:scale-110 group-[:not([data-panel-open])]:group-active:scale-95 motion-reduce:transition-none ${
+                                                index === openIndex ? stepNotes[index] : 'bg-white'
+                                            }`}
+                                        >
+                                            {index + 1}
+                                        </span>
+                                        <span className="step-label">{step.label}</span>
                                     </Accordion.Trigger>
                                 </Accordion.Header>
-                                <Accordion.Panel>
+                                <Accordion.Panel className="[&>div]:pl-10">
                                     {step.intro && <p className="text-[15px] text-secondary">{step.intro}</p>}
                                     <p className="text-[15px] text-secondary">
                                         <strong className="font-semibold text-primary">{step.badge},</strong>{' '}
@@ -273,7 +367,7 @@ export const InterviewProcessOverview = () => {
                     </Accordion.Root>
                 </div>
                 <div className="mt-36 w-full max-w-xl justify-self-center @4xl:order-first @4xl:-ml-16 @4xl:max-w-none @4xl:justify-self-start">
-                    <Calendar />
+                    <Calendar focus={openIndex} onSelect={openStep} />
                 </div>
             </div>
         </section>
