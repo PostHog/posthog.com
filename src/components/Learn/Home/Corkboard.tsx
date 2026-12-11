@@ -1,9 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { navigate } from 'gatsby'
+import qs from 'qs'
+import useSWR from 'swr'
 import Link from 'components/Link'
 import { LOGO_SRC } from 'components/BuildMode/Masthead'
 import Tape from 'components/PostsIndex/Tape'
 import { IconDiscord } from 'components/OSIcons'
+import { useUser } from 'hooks/useUser'
+import { SQUEAK_HOST } from 'lib/strapi'
+import { useApp } from '../../../context/App'
 import { POSTHOG_DISCORD_INVITE_URL } from './useDiscordSessions'
 import './Show/show.css'
 
@@ -45,6 +50,7 @@ const PIN_COLORS = {
     blue: { top: '#4BA2FF', side: '#3B90F8' },
     red: { top: '#E4490E', side: '#C54210' },
     orange: { top: '#F2A444', side: '#E78625' },
+    yellow: { top: '#FFD54A', side: '#F0B900' },
 }
 
 /** A pushpin, 47 by 45 in the guide's drawing, shown 20px wide: the head is the size of the old 16px pins. */
@@ -78,7 +84,7 @@ function Pin({
 
 /** A ticket's size, in px. Its lines are truncated, so the height is fixed. */
 const TICKET_HEIGHT = 120
-const TICKET_MAX_WIDTH = 448
+const TICKET_MAX_WIDTH = 364
 const STUB_WIDTH = 72
 const NOTCH_RADIUS = 9
 const CORNER = 5
@@ -239,7 +245,7 @@ function useSize<T extends HTMLElement>(fallback: { width: number; height: numbe
  * SVG path drawn to the note's size, like the ticket. Sticky notes stick on their own, so there's no pin.
  */
 function ForumStickyNote(): JSX.Element {
-    const [ref, { width: w, height: h }] = useSize<HTMLSpanElement>({ width: 192, height: 192 })
+    const [ref, { width: w, height: h }] = useSize<HTMLSpanElement>({ width: 173, height: 173 })
     const c = CURL
     // The paper, with the corner folded away along a diagonal.
     const paper = `M 0 0 H ${w} V ${h - c} L ${w - c} ${h} H 0 Z`
@@ -250,7 +256,7 @@ function ForumStickyNote(): JSX.Element {
     return (
         <Link
             to="/questions"
-            className="relative flex aspect-square w-48 shrink-0 rotate-[2deg] flex-col gap-2 p-3.5 !text-black !no-underline transition-transform duration-200 ease-out hover:-translate-y-1"
+            className="relative flex aspect-square w-[173px] shrink-0 rotate-[2deg] flex-col gap-2 p-3.5 !text-black !no-underline transition-transform duration-200 ease-out hover:-translate-y-1"
         >
             <span ref={ref} aria-hidden="true" className="absolute inset-0">
                 <svg className="absolute inset-0 overflow-visible" width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
@@ -264,9 +270,9 @@ function ForumStickyNote(): JSX.Element {
             <span className="relative text-lg leading-6" style={{ fontFamily: "'Permanent Marker', sans-serif" }}>
                 Ask the forum
             </span>
-            <span className="relative text-[13px] leading-[18px] text-black/70">
-                Questions about PostHog, your product, or what to build next. Chat with other builders and the PostHog
-                team.
+            <span className="relative flex flex-col gap-[18px] text-[13px] leading-[18px] text-black/70">
+                <span>Post questions about PostHog, your product, or what to build next.</span>
+                <span>Talk with other users and the PostHog team.</span>
             </span>
         </Link>
     )
@@ -429,8 +435,8 @@ function BuildModeFlyer(): JSX.Element {
             <Tape className="absolute -right-5 top-1 z-10 w-16 rotate-[40deg]" />
             <span className="relative flex flex-col items-start gap-3 p-4" style={{ height: FLYER_BODY }}>
                 {/* The real Build mode logo, as on /newsletter. The link is labelled, so the image has no alt. */}
-                <img src={LOGO_SRC} alt="" className="h-auto w-20" />
-                <span className="text-xl font-bold leading-[1.15] tracking-tight">
+                <img src={LOGO_SRC} alt="" className="h-auto w-24" />
+                <span className="text-[22px] font-bold leading-[1.15] tracking-tight">
                     {/* The tagline from /newsletter, with the same highlight. */}
                     Tools, tactics, and taste for{' '}
                     <span
@@ -582,9 +588,7 @@ function HelpWantedAd(): JSX.Element {
             <span className="relative mt-2 block text-center text-[1.35rem] font-black uppercase leading-[1.05] tracking-tight">
                 Lonely hog seeks builders
             </span>
-            <span className="relative mt-3 block text-[13px] leading-snug">
-                Must be locked in, hold strong opinions, and have peak vibes.
-            </span>
+            <span className="relative mt-3 block text-[13px] leading-snug">Must be locked in and bring vibes.</span>
             {/* Where to find them: the Discord logo, the site's own icon, inked like the rest of the board. */}
             <span className="relative mt-3 flex items-center gap-1.5 text-[13px] font-bold">
                 <IconDiscord className="size-5 shrink-0" fill="none" stroke="#000" strokeWidth={1.5} />
@@ -682,6 +686,14 @@ const HOGPATCH = { x: 144, y: 150 }
 const MAP_LABEL_WIDTH = 92
 /** The monoline, in map grid units, so it draws at LINE px once the map is scaled to MAP_WIDTH. */
 const MAP_LINE = (LINE * MAP_GRID.w) / MAP_WIDTH
+/**
+ * The pin, its label, and the scribble are drawn 15% bigger than the map around them, grown from their shared
+ * middle (MARKER_CENTER, in map grid units) so the label stays on land. Their lines are divided by the same amount,
+ * so they keep the monoline.
+ */
+const MARKER_SCALE = 1.15
+const MARKER_CENTER = { x: 191, y: 133 }
+const MARKER_LINE = MAP_LINE / MARKER_SCALE
 
 /** The blocks between streets, as [start, end] spans along one axis, in map grid units. */
 function blockSpans(streets: { at: number; width: number }[], end: number): [number, number][] {
@@ -786,52 +798,58 @@ function HogpatchMap(): JSX.Element {
                         strokeWidth={MAP_LINE}
                     />
                     <path d={shore} fill="none" stroke={SHADOW} strokeWidth={5} transform="translate(4 0)" />
-                    <ellipse cx={px} cy={py + 1} rx={7} ry={2.5} fill={SHADOW} />
-                    <path d={pin} fill={MAP.pin} />
-                    <rect
-                        x={px + 2}
-                        y={py - 34}
-                        width={12}
-                        height={36}
-                        fill={SHADOW}
-                        clipPath="url(#hogpatch-map-pin)"
-                    />
-                    <path d={pin} fill="none" stroke="#000" strokeWidth={MAP_LINE} strokeLinejoin="round" />
-                    <circle cx={px} cy={py - 21} r={4} fill="#fff" stroke="#000" strokeWidth={MAP_LINE} />
-                    <g transform={`translate(${px + 14} ${py - 34})`}>
-                        <rect y={3} width={MAP_LABEL_WIDTH} height={20} rx={3} fill={SHADOW} />
+                    <g
+                        transform={`translate(${MARKER_CENTER.x} ${
+                            MARKER_CENTER.y
+                        }) scale(${MARKER_SCALE}) translate(${-MARKER_CENTER.x} ${-MARKER_CENTER.y})`}
+                    >
+                        <ellipse cx={px} cy={py + 1} rx={7} ry={2.5} fill={SHADOW} />
+                        <path d={pin} fill={MAP.pin} />
                         <rect
-                            width={MAP_LABEL_WIDTH}
-                            height={20}
-                            rx={3}
-                            fill="#fff"
-                            stroke="#000"
-                            strokeWidth={MAP_LINE}
+                            x={px + 2}
+                            y={py - 34}
+                            width={12}
+                            height={36}
+                            fill={SHADOW}
+                            clipPath="url(#hogpatch-map-pin)"
                         />
-                        <text
-                            x={MAP_LABEL_WIDTH / 2}
-                            y={14.5}
-                            textAnchor="middle"
-                            fontFamily="Squeak, sans-serif"
-                            fontWeight={700}
-                            fontSize={13}
-                            fill="#000"
-                        >
-                            HOGPATCH
-                        </text>
+                        <path d={pin} fill="none" stroke="#000" strokeWidth={MARKER_LINE} strokeLinejoin="round" />
+                        <circle cx={px} cy={py - 21} r={4} fill="#fff" stroke="#000" strokeWidth={MARKER_LINE} />
+                        <g transform={`translate(${px + 14} ${py - 34})`}>
+                            <rect y={3} width={MAP_LABEL_WIDTH} height={20} rx={3} fill={SHADOW} />
+                            <rect
+                                width={MAP_LABEL_WIDTH}
+                                height={20}
+                                rx={3}
+                                fill="#fff"
+                                stroke="#000"
+                                strokeWidth={MARKER_LINE}
+                            />
+                            <text
+                                x={MAP_LABEL_WIDTH / 2}
+                                y={14.5}
+                                textAnchor="middle"
+                                fontFamily="Squeak, sans-serif"
+                                fontWeight={700}
+                                fontSize={13}
+                                fill="#000"
+                            >
+                                HOGPATCH
+                            </text>
+                        </g>
+                        {/* The scribble, drawn by hand around the pin and its label. */}
+                        {loops.map((d, index) => (
+                            <path
+                                key={index}
+                                d={d}
+                                fill="none"
+                                stroke={MAP.scribble}
+                                strokeWidth={(2 * MAP_GRID.w) / MAP_WIDTH / MARKER_SCALE}
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                        ))}
                     </g>
-                    {/* The scribble, drawn by hand around the pin and its label. */}
-                    {loops.map((d, index) => (
-                        <path
-                            key={index}
-                            d={d}
-                            fill="none"
-                            stroke={MAP.scribble}
-                            strokeWidth={(2 * MAP_GRID.w) / MAP_WIDTH}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    ))}
                 </g>
                 <rect x={0} y={0} width={w} height={h} fill="none" stroke="#000" strokeWidth={MAP_LINE} />
             </svg>
@@ -840,25 +858,185 @@ function HogpatchMap(): JSX.Element {
     )
 }
 
+/** The sign's size, in px: a strip of paper cut by hand, so its edges wander a little. */
+const SIGN = { w: 236, h: 58 }
+const SIGN_PATH = `M 2 3 L ${SIGN.w * 0.3} 0 L ${SIGN.w * 0.62} 2 L ${SIGN.w - 2} 0 L ${SIGN.w} ${SIGN.h * 0.45} L ${
+    SIGN.w - 2
+} ${SIGN.h} L ${SIGN.w * 0.55} ${SIGN.h - 2} L ${SIGN.w * 0.2} ${SIGN.h} L 0 ${SIGN.h - 1} L 2 ${SIGN.h * 0.5} Z`
+
+/** The board's title, handwritten on a strip of white paper with a yellow pin, like a sign on a real community board. */
+function CommunitySign(): JSX.Element {
+    return (
+        <h2 className="relative m-0 -rotate-[1.5deg]" style={{ width: SIGN.w, height: SIGN.h }}>
+            <svg aria-hidden="true" className="absolute inset-0 overflow-visible" width={SIGN.w} height={SIGN.h}>
+                <path d={SIGN_PATH} fill={SHADOW} transform="translate(0 4)" />
+                <path d={SIGN_PATH} fill="#fff" stroke="#000" strokeWidth={LINE} strokeLinejoin="round" />
+            </svg>
+            <span
+                className="relative flex h-full items-center justify-center pt-0.5 text-[34px] font-normal leading-none !text-black"
+                style={{ fontFamily: "'Permanent Marker', sans-serif" }}
+            >
+                Community
+            </span>
+            <Pin color="yellow" />
+        </h2>
+    )
+}
+
+/** Corn blue from @posthog/brand, `lighter`: the checklist's paper. The pad under it is the same paper, 8% darker. */
+const CHECKLIST_PAPER = '#ABE1F2'
+const CHECKLIST_PAD = '#9DCFDE'
+/** Coral from @posthog/brand, `darker`: the red marker that ticks the boxes and says hello. */
+const MARKER_RED = '#F00008'
+const CHECKLIST_WIDTH = 305
+
+/**
+ * Whether a profile has posted or replied in the forum. One row is enough: the count comes back with it. Nothing is
+ * fetched until there's a profile to ask about.
+ */
+function useHasForumActivity(profileId?: number): boolean {
+    const query = qs.stringify(
+        {
+            pagination: { limit: 1 },
+            fields: ['id'],
+            filters: {
+                $or: [{ profile: { id: { $eq: profileId } } }, { replies: { profile: { id: { $eq: profileId } } } }],
+            },
+        },
+        { encodeValuesOnly: true }
+    )
+    const { data } = useSWR<{ meta?: { pagination?: { total?: number } } }>(
+        profileId ? `${SQUEAK_HOST}/api/questions?${query}` : null,
+        (url: string) => fetch(url).then((response) => response.json()),
+        { revalidateOnFocus: false }
+    )
+    return (data?.meta?.pagination?.total ?? 0) > 0
+}
+
+/** A checkbox, ticked in red marker when the step is done. */
+function Checkbox({ isDone }: { isDone: boolean }): JSX.Element {
+    return (
+        <svg aria-hidden="true" className="mt-1 shrink-0 overflow-visible" width={16} height={16} viewBox="0 0 16 16">
+            <rect x="1.25" y="2.25" width="12.5" height="12.5" rx="1" fill="none" stroke="#000" strokeWidth={LINE} />
+            {isDone && (
+                <path
+                    d="M3 8.6 L6.8 12.6 L15.6 1"
+                    fill="none"
+                    stroke={MARKER_RED}
+                    strokeWidth={3}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                />
+            )}
+        </svg>
+    )
+}
+
+/**
+ * The steps into the community, as a to-do list on a notepad hanging off the bottom of the board. It reads the
+ * signed-in profile: visiting PostHog.com is always done, the profile is done once someone is signed in, the forum
+ * once they've posted or replied there, and Discord once it's connected to their profile. Signed in, it says
+ * hi by first name in red marker. Until it's done, creating a profile is a button that opens sign in. The forum and
+ * the Discord steps aren't links: the sticky note and the personals ad on the board already are.
+ */
+function CommunityChecklist(): JSX.Element {
+    const { user } = useUser()
+    const { openSignIn } = useApp()
+    const profile = user?.profile
+    const hasPosted = useHasForumActivity(profile?.id)
+    const steps: { label: string; isDone: boolean; onClick?: () => void; hello?: string }[] = [
+        { label: 'Visit PostHog.com', isDone: true },
+        {
+            label: 'Create community profile',
+            isDone: !!user,
+            onClick: () => openSignIn(),
+            hello: profile?.firstName ? `Hi ${profile.firstName}!` : undefined,
+        },
+        { label: 'Post in the forum', isDone: hasPosted },
+        { label: 'Connect Discord', isDone: !!profile?.discordId },
+    ]
+    const marker = { fontFamily: "'Permanent Marker', sans-serif" }
+    return (
+        <div className="relative -rotate-[0.5deg] !text-black" style={{ width: CHECKLIST_WIDTH + 4 }}>
+            {/* The pad: the next sheet, peeking out behind. */}
+            <div
+                aria-hidden="true"
+                className={`absolute inset-0 left-1 top-1 ${INK}`}
+                style={{ backgroundColor: CHECKLIST_PAD, boxShadow: `0 4px 0 ${SHADOW}` }}
+            />
+            <ul
+                aria-label="Join the PostHog community"
+                className={`relative m-0 flex list-none flex-col gap-1.5 px-[22px] py-[26px] ${INK}`}
+                style={{ width: CHECKLIST_WIDTH, backgroundColor: CHECKLIST_PAPER }}
+            >
+                {steps.map(({ label, isDone, onClick, hello }) => {
+                    const row = (
+                        <>
+                            <Checkbox isDone={isDone} />
+                            <span className="flex min-w-0 flex-col gap-0.5" style={marker}>
+                                <span className="text-[18px] leading-6 group-hover:underline">{label}</span>
+                                {isDone && hello && (
+                                    <span
+                                        className="rotate-[-3deg] self-start text-[18.5px] leading-[27px]"
+                                        style={{ color: MARKER_RED }}
+                                    >
+                                        {hello}
+                                    </span>
+                                )}
+                            </span>
+                            <span className="sr-only">{isDone ? '(done)' : '(to do)'}</span>
+                        </>
+                    )
+                    return (
+                        <li key={label} className="m-0 border-b border-black/45 pb-[3px] pt-2">
+                            {/* A step to do is one button, checkbox and words, so the whole step takes the pointer. */}
+                            {!isDone && onClick ? (
+                                <button
+                                    type="button"
+                                    onClick={onClick}
+                                    className="group flex w-full cursor-pointer gap-2.5 text-left !text-black"
+                                >
+                                    {row}
+                                </button>
+                            ) : (
+                                <span className="flex gap-2.5">{row}</span>
+                            )}
+                        </li>
+                    )
+                })}
+            </ul>
+            <Pin color="orange" />
+        </div>
+    )
+}
+
 /** The width the board's arrangement is laid out at, in px, before it's scaled to the board. */
 const DESIGN_WIDTH = 820
 /**
- * Where each piece goes in the arrangement, in px at DESIGN_WIDTH: x and y of its top left corner, as Sarah arranged
- * them in arrange mode. Pieces later on the board sit on top: the map on the pennant, the sticky note on the map's
- * edge, and the ticket on the coupon's edge. Nothing covers what another piece says. There's one of each piece: each is a
- * way into its section of the site.
+ * Where each piece goes in the arrangement, in px at DESIGN_WIDTH: x and y of its top left corner, from the
+ * "Corkboard – Community" design in the Learn platform Figma file. The sign sits at the top. Pieces later on the
+ * board sit on top: the map on the pennant, the sticky note on the map's edge, and the ticket on the coupon's edge.
+ * Nothing covers what another piece says. There's one of each piece: each is a way into its section of the site. The
+ * checklist hangs off the bottom of the board, so its place is below the arrangement.
  */
 const PLACES = {
-    pennant: { x: 3, y: 20 },
-    map: { x: 171, y: 86 },
-    sticky: { x: 0, y: 169 },
-    coupon: { x: 126, y: 321 },
-    ticket: { x: 398, y: 342 },
-    flyer: { x: 402, y: 43 },
-    ad: { x: 609, y: 53 },
+    sign: { x: 261, y: -3 },
+    pennant: { x: 8, y: 58 },
+    map: { x: 149, y: 140 },
+    sticky: { x: 1, y: 238 },
+    coupon: { x: 146, y: 397 },
+    ticket: { x: 452, y: 412 },
+    flyer: { x: 391, y: 82 },
+    ad: { x: 604, y: 93 },
+    checklist: { x: 272, y: 578 },
 }
-/** The arrangement's height, in px at DESIGN_WIDTH, with one ticket. */
-const DESIGN_HEIGHT = 495
+/** Pieces drawn 10% bigger than their own size: everything but the sign, the ticket, and the checklist. */
+const PIECE_SCALE = 1.1
+const SCALED_PIECES: PieceId[] = ['pennant', 'map', 'sticky', 'coupon', 'flyer', 'ad']
+/** The arrangement's height, in px at DESIGN_WIDTH, without the checklist hanging below it. */
+const DESIGN_HEIGHT = 628
+/** How far the checklist hangs below the board, in px at DESIGN_WIDTH. The page leaves room for it. */
+const CHECKLIST_OVERHANG = 130
 
 /**
  * The frame around the arrangement, in px on each axis: the wood (16px and its outline each side) and the cork (24px
@@ -903,7 +1081,14 @@ export default function Corkboard(): JSX.Element {
     const isArranging = useArrangeMode() && isScaled
     const [places, setPlaces] = useState(PLACES)
     const place = (id: PieceId, extra = 0): React.CSSProperties | undefined =>
-        isScaled ? { position: 'absolute', left: places[id].x, top: places[id].y + extra } : undefined
+        isScaled
+            ? {
+                  position: 'absolute',
+                  left: places[id].x,
+                  top: places[id].y + extra,
+                  ...(SCALED_PIECES.includes(id) && { transform: `scale(${PIECE_SCALE})`, transformOrigin: '0 0' }),
+              }
+            : undefined
     /** In arrange mode, a cover over a piece that drags it, in design px, instead of letting it be clicked. */
     const dragCover = (id: PieceId) =>
         isArranging ? (
@@ -936,7 +1121,8 @@ export default function Corkboard(): JSX.Element {
     ].join('\n')
 
     return (
-        <div ref={wrapRef}>
+        // Room under the board for the checklist that hangs off it.
+        <div ref={wrapRef} style={isScaled ? { paddingBottom: CHECKLIST_OVERHANG * scale } : undefined}>
             {/* The frame: wood, outlined, then cork, outlined, with its grain. No shadow, like the guide's board. */}
             <div className={`mx-auto ${BOARD_INK} p-4`} style={{ backgroundColor: WOOD }}>
                 <div
@@ -976,6 +1162,10 @@ export default function Corkboard(): JSX.Element {
                                     : undefined
                             }
                         >
+                            <div className="relative" style={place('sign')}>
+                                <CommunitySign />
+                                {dragCover('sign')}
+                            </div>
                             <div className="relative" style={place('pennant')}>
                                 <CampusPennant />
                                 {dragCover('pennant')}
@@ -992,7 +1182,7 @@ export default function Corkboard(): JSX.Element {
                                 <ForumStickyNote />
                                 {dragCover('sticky')}
                             </div>
-                            <div className="relative w-full max-w-[26.25rem]" style={place('ticket')}>
+                            <div className="relative w-full" style={{ maxWidth: TICKET_MAX_WIDTH, ...place('ticket') }}>
                                 {dragCover('ticket')}
                                 <EventTicket />
                             </div>
@@ -1004,6 +1194,11 @@ export default function Corkboard(): JSX.Element {
                             <div className="relative z-10" style={place('flyer')}>
                                 <BuildModeFlyer />
                                 {dragCover('flyer')}
+                            </div>
+                            {/* Hangs off the bottom of the board, in front of the frame. */}
+                            <div className="relative z-10" style={place('checklist')}>
+                                <CommunityChecklist />
+                                {dragCover('checklist')}
                             </div>
                         </div>
                     </div>
