@@ -292,15 +292,6 @@ const Calendar = ({ focus, onSelect }: { focus: number; onSelect: (step: number)
 
 const CELEBRATION_STEP = steps[steps.length - 1].value
 
-const stepNotes = [
-    'bg-brand-blue-lighter',
-    'bg-brand-lemon-lighter',
-    'bg-brand-blue-lighter',
-    'bg-brand-coral-lighter',
-    'bg-brand-tangerine-lighter',
-    'bg-[#fbe4f0]',
-]
-
 export const InterviewProcessOverview = () => {
     const celebrationTrigger = useRef<HTMLButtonElement>(null)
     const confettiZIndex = useCopyConfettiZIndex()
@@ -346,8 +337,10 @@ export const InterviewProcessOverview = () => {
                                         className="cursor-pointer data-[panel-open]:cursor-default [&>svg]:hidden [&:not([data-panel-open]):hover_.step-label]:underline"
                                     >
                                         <span
-                                            className={`mr-2 inline-flex size-7 shrink-0 items-center justify-center rounded-full border-[1.5px] border-black font-squeak text-base leading-none text-black shadow-sm transition-[background-color,transform] group-[:not([data-panel-open])]:group-hover:scale-110 group-[:not([data-panel-open])]:group-active:scale-95 motion-reduce:transition-none ${
-                                                index === openIndex ? stepNotes[index] : 'bg-white'
+                                            className={`mr-2 inline-flex size-7 shrink-0 items-center justify-center rounded-full border-[1.5px] border-[rgb(var(--text-primary))] font-squeak text-base leading-none shadow-sm transition-[background-color,color,transform] group-[:not([data-panel-open])]:group-hover:scale-110 group-[:not([data-panel-open])]:group-active:scale-95 motion-reduce:transition-none ${
+                                                index === openIndex
+                                                    ? 'bg-[rgb(var(--text-primary))] text-[rgb(var(--bg))]'
+                                                    : 'bg-primary text-primary'
                                             }`}
                                         >
                                             {index + 1}
