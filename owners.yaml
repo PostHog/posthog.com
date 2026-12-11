@@ -2,6 +2,9 @@ version: 1
 github_org: PostHog
 # The website team owns the site. In scope kept_owners the owner approval check asks the model, per pull request,
 # whether a change needs them. .stamphog/routing.md (the team's own guidance) steers that judgement.
+teams:
+  website:
+    slack: '#team-website'
 owners: [website]
 rules:
   # Docs, blog, handbook and other content: every team writes it.
@@ -18,18 +21,23 @@ rules:
       - /src/context/App.tsx
       - /src/components/AppWindow/
       - /api/
-      - /src/components/Pricing/
-      - /src/components/PricingCTA/
-      - /src/components/PostHogDesktopPricing/
-      - /src/components/ReplayVision/Pricing*.tsx
-      - /src/components/Products/ReaderViewProduct/templates/Pricing*.tsx
-      - /src/components/Products/ReaderViewProduct/templates/BilledWithPricing.tsx
-      - /src/components/Products/ReaderViewProduct/templates/Plans.tsx
-      - /src/pages/pricing/
-      - /src/pages/**/pricing.tsx
-      - /src/pages-content/pricing-data.js
-      - /src/hooks/productData/
-      - /src/lib/posthogDesktopPricing.ts
-      - /functions/api/posthog-desktop-pricing.ts
       - /.github/CODEOWNERS
-    required: true
+      - /gatsby-*
+      - /package.json
+      - /pnpm-lock.yaml
+      - /pnpm-workspace.yaml
+      - /patches/
+      - /src/components/OS*/
+      - /src/components/UI/
+      - /src/components/RadixUI/
+      - /src/components/Layout/
+      - /src/components/TaskBarMenu/
+      - /src/components/Desktop/
+      - /.github/
+      - /.stamphog/
+      - /owners.yaml
+      - /AGENTS.md
+      - /agents/
+    sensitive: true
+  - match: /src/components/TaskBarMenu/menuData.tsx
+    sensitive: false

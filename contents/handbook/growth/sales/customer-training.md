@@ -10,7 +10,75 @@ showTitle: true
 
 This document tells you what to cover in a training session and why it matters. It's not a script or the only way to approach training. Consider this a good baseline but you will want to always run it in your own voice, in whatever order fits the customer's needs. Product training is a separate and optional activity you can run with an account if you believe it will increase usage and help them derive more value from PostHog. 
 
-PostHog AI and MCP should be woven into every demo and practical. Don't teach them as standalone features. Use them as the way you build things in front of the room. The goal is for everyone to leave thinking AI-assisted analytics is the normal way to work.
+PostHog AI and MCP should be woven into every demo and practical. Don't teach them as standalone features. Use them as the way you build things in front of the room. The goal is for everyone to leave thinking AI-assisted analytics is the normal way to work. [Teach the person and enrich their agentic workflow](#teach-the-person-and-enrich-their-agentic-workflow) covers how.
+
+## Teach the person and enrich their agentic workflow
+
+A large number of our customers do their day-to-day work in PostHog through an agent. So we should ensure our training sessions serve that style of working.
+
+Customers using agents have a goal we can help them with by equipping them with context on what to ask for and how to sense check their agents' output. So training sessions are a great forum to explain the concept, show it in the UI, and pair every part with its MCP equivalent. The UI is how you build their mental model of PostHog, while our MCP is how they'll most likely end up using it. By the end, they should know how to point their agent at PostHog, and have a rough understanding of the context behind its output.
+
+### Show the UI for customers, then show what agents can do
+
+1. **Explain the product and show it in the UI, grounded in their use case.** This is to enrich the customer's mental model.
+2. **Show what your agent can do.** Bring your own agent, connected to [our MCP](/docs/model-context-protocol), to demonstrate the minimum viable output for the product(s) you're demoing.
+3. **Review the agent's output live and map it to their mental model.** Compare the agent's result with what you see in the UI.
+
+Below are a few examples of training session topics tailored for a human-agent training:
+
+| Topic                      | Show in the UI                             | Then prompt your agent                                                                | What you should sense check                                      |
+| -------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Events and properties      | Open an event on the Activity page         | "What are our most common events, and what properties does `signup_completed` carry?" | The events are the ones they'd expect, not autocapture noise     |
+| Persons and `identify()`   | A person profile, anonymous vs identified  | "How many identified users signed up last week?"                                      | Whether the count includes anonymous users                       |
+| Funnels                    | Build the onboarding funnel                | "Build a funnel from signup to first project created, last 30 days"                   | The step order, conversion window and date range                 |
+| Session replay             | Filter replays to people who dropped off   | "Find recordings of users who dropped off at step 2 of that funnel"                   | Watch one – does it show what the funnel says?                   |
+| Dashboards                 | Save insights to a dashboard and subscribe | "Add that funnel to our onboarding dashboard"                                         | That it landed on the right dashboard, with the right filters    |
+| Feature flags              | Create a flag for a real segment           | "Create a flag called `new-checkout-flow` at 20%, US users only"                      | The rollout and the targeting in the UI before anyone enables it |
+| Experiments                | Draft an experiment from a hypothesis      | "Draft an experiment for the new checkout with conversion as the primary metric"      | The primary metric is the one they meant                         |
+
+To ensure you maximize time with the customer, have a few agent sessions already open with your prompts sent so you don't spend the call waiting for the agent to respond. Run each prompt once beforehand to make sure your agent can actually do it.
+
+### Pick examples from how they already work
+
+Before the session, build an understanding of how customers actually use PostHog:
+- **Project 2 telemetry.** The <PrivateLink url="https://us.posthog.com/project/2/dashboard/557459">Engagement metrics dashboard</PrivateLink> shows each person's activity across products, in the UI and through the MCP. It tells you who works through an agent, and which products they lean on.
+- **MCP Analytics.** <PrivateLink url="https://us.posthog.com/project/2/mcp-analytics/sessions">MCP Analytics</PrivateLink> shows the intent behind their tool calls: what they're trying to get done through their agent.
+
+Whenever possible, build your session's examples from these: their events, their funnels, and the questions they already send to their agent.
+
+### Going deeper: make their agents' answers consistent
+
+Once people can steer their agents, the next problem can show up at the level of their organization. Two folks can ask their agents the same question and get different numbers. For example, each agent guessed what "active user" means, or what's their true MRR. Closing that gap lifts the quality of every agent's output across the customer's team.
+
+So how do we help customers with this? Our semantic layer!
+
+This deserves its own session for specific users: data engineers, analytics engineers, and engineering teams. These are the folks on your customer's team who own the definitions and tables everyone else's agents query, and engineering leads who want their team's agents working from the same numbers.
+
+| What their agents would otherwise guess                                    | Where it lives in PostHog                                                                                                                             |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| What their numbers mean ("activation", "MRR", "weekly active teams")       | [Metrics](/docs/semantic-layer/metrics) in the semantic layer. Agents connected to the PostHog MCP check here first for metric questions.              |
+| Which tables to trust and how they join                                    | [Certifications and relationships](/docs/semantic-layer/certifications-and-relationships) (data warehouse tables and views)                            |
+| What each event and property means                                         | Event and property descriptions in data management, which PostHog AI and MCP agents both read                                                         |
+| How the team works: naming, conventions, where things live                 | Project [agent instructions](/docs/tasks/agent-instructions) for PostHog's cloud agents, and the team's own `AGENTS.md` or `CLAUDE.md` for local ones |
+| Workflows they repeat ("write the weekly growth update", "check a launch") | Team [skills](/docs/skills)                                                                                                                           |
+| Facts about the business: pricing, plans, policies                         | [Business Knowledge](/docs/business-knowledge) (private beta)                                                                                         |
+
+The [semantic layer](/docs/semantic-layer) works by ensuring humans own agents' generations. Anything an agent proposes stays `proposed` until a person approves it, which gives your audience for this session a clear action item.
+
+**Before the session, get them 80% of the way there:**
+- Check their agents can reach the semantic layer. The `data-catalog-*` tools only show up in the PostHog MCP when their key has the `data_catalog` scope, and whoever approves metrics also needs `data_catalog_approval`.
+- Find the questions the team asks most. Use their MCP Analytics intents, PostHog AI queries.
+- Draft the kit:
+  - metrics proposed from their most-used insights (the `setting-up-data-catalog` skill does this for you)
+  - descriptions for the events and properties those metrics depend on
+  - one team skill for their most repeated workflow
+  - the first draft of their project agent instructions (a project admin on their side has to save them)
+- Jot down every assumption you made, so they can correct you or confirm accuracy.
+- See if anyone from the data modeling team wants to join! The semantic layer is still new, so it could be useful to learn more from customers.
+
+**During the session:**
+1. Discover what their current problems are with agentic output, and the workload of sense checking their teams' work.
+2. Demo your initial working solution and edit it together or answer questions live. Up to you on how to run this, but the meat of it is doing the prework of discovery and unblocking them so they can fill in the remaining 20%.
 
 ## Pre-session work
 
@@ -318,6 +386,18 @@ Build on what they learned in Session 1, applied to marketing use cases.
 - Follow up on any unanswered questions. Share docs to anything that piqued their interest.
 
 - Reach out to anyone that was invited but didn't join. Share some of the most interesting learning / Q&A topics.
+
+---
+
+## If there's time, show how we use PostHog at PostHog
+
+Real examples from our own work make PostHog use cases more concrete for customers. If there's time, spend a few minutes on how we use PostHog ourselves. Pick the example closest to the customer's use case, and show how they could copy it and adapt it to their own workflow. The goal is a starting point they take and own from there.
+
+- **Team skills.** Our customer-facing teams keep their repeatable workflows as [skills](/docs/skills) in PostHog. Every teammate's agent loads them through the MCP. One prompt like "Set up the flag friction watch for me" runs the same steps for everyone. *For them:* turn the workflow the team repeats most, like a weekly metrics update, into a team skill.
+- **Scouts.** [Scouts](/docs/self-driving/scouts) watch every customer account we manage. When something needs a human, like a struggle on the billing page, an unexplained usage drop, or a new admin, they create a task for the account owner. Every scout is a skill, so its instructions are readable and editable. *For them:* pick one thing they check by hand today and make it a scout. [Scout examples](/docs/self-driving/scout-examples) has patterns that work across industries.
+- **Notebooks.** Our onboarding team runs an [account audit prompt](/handbook/scaled-customer-success/conversations-playbook#checking-in) on a customer's account. The agent writes its findings as a notebook in that customer's own project, so everyone on their team can read it. *For them:* have their agent write recurring analysis, like a weekly review of a key funnel, to a notebook the whole team can open.
+
+And I know it's obvious, but don't show other customers' data during this portion. All these examples should work without needing to drill down into specific customers.
 
 ---
 

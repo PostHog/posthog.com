@@ -68,7 +68,7 @@ This guide covers the best open source analytics tools available today, from ful
 - **Created:** 2020
 - **License:** MIT
 
-[PostHog](/) is an all-in-one platform that combines product analytics with several other developer-focused tools, such as [web analytics](/web-analytics), [AI observability](/ai-observability), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [surveys](/surveys), [logs](/logs), and more.
+[PostHog](/) is your product's context layer. It combines product analytics with several other developer-focused tools, such as [web analytics](/web-analytics), [AI observability](/ai-observability), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [MCP analytics](/mcp-analytics), [surveys](/surveys), [logs](/logs), and more.
 
 What sets it apart from the other tools here is that all of that data lands in one place. PostHog's [data warehouse](/warehouse) stores everything it collects alongside data you sync in from Stripe, HubSpot, Salesforce, Postgres, and [dozens of other sources](/data-pipelines), with no pipelines to maintain, and it can query Snowflake, Redshift, and others in place. You then [query all of it with standard SQL](/docs/sql), joining a Stripe revenue column to a signup event for example, or ask [PostHog AI](/ai) to write the query for you. 
 
@@ -108,7 +108,7 @@ The practical result is that a question like "did users who hit this error last 
 
 It means PostHog digs through your product data, finds what's worth fixing, and has agents do the work.
 
-It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
+It starts with context. A full suite of developer tools – [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
 
 From there, [Scouts](/blog/what-is-a-scout) read across all of it and sort what's worth knowing from what's just noise. What clears the bar becomes a report in your inbox: an agent picks it up, roots out the cause, and opens a PR. You review and merge.
 
@@ -755,7 +755,7 @@ For deeper product analytics beyond website traffic, **PostHog** is the stronges
 
 Most tools in this guide do one thing well. PostHog is built so that everything about your product ends up in one place you can query, and so that people and agents can act on it from there:
 
-- **All-in-one toolkit:** [Product analytics](/product-analytics), [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [surveys](/surveys), [error tracking](/error-tracking), [logs](/logs), and [AI observability](/ai-observability), sharing one model of your users and sessions
+- **All-in-one toolkit:** [Product analytics](/product-analytics), [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [surveys](/surveys), [error tracking](/error-tracking), and [logs](/logs), sharing one model of your users and sessions
 - **One place for all your data:** A built-in [data warehouse](/warehouse) syncs Stripe, HubSpot, Salesforce, Postgres, and dozens of other sources next to your product data, and you can [query it all with SQL](/docs/sql)
 - **Built for agents as much as people:** The [MCP](/mcp) and [Slack app](/slack) let Claude Code, Codex, Grok Build, or a Slack thread query your project and make changes, and [self-driving](/self-driving) features flag what's worth fixing
 - **Open source:** MIT-licensed and [actively maintained](https://github.com/PostHog/posthog) in public

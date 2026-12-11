@@ -12,12 +12,13 @@ export type CarouselProps = {
     children: ReactNode
     label: string
     slidesPerView?: 1 | 2 | 3 | 4
-    peek?: boolean
+    peek?: boolean | 'both'
     autoplay?: number
     dots?: boolean
     arrows?: boolean
     className?: string
     slideClassName?: string
+    index?: number
     onActiveIndexChange?: (index: number) => void
 }
 
@@ -34,7 +35,7 @@ const slidesPerViewClasses = {
 }
 
 const slideBasis =
-    'calc((100% - var(--carousel-peek) - (var(--carousel-n) - 1 + var(--carousel-peek-gaps)) * var(--carousel-gap)) / var(--carousel-n))'
+    'calc((100% - (var(--carousel-peek) + var(--carousel-gap)) * var(--carousel-peeks) - (var(--carousel-n) - 1) * var(--carousel-gap)) / var(--carousel-n))'
 
 const sideArrow =
     'absolute top-1/2 z-[1] -translate-y-1/2 motion-safe:scale-90 opacity-0 transition-[opacity,transform,background-color] duration-300 ease-out motion-reduce:transition-none motion-safe:group-hover/carousel:scale-100 group-hover/carousel:opacity-100 motion-safe:group-focus-within/carousel:scale-100 group-focus-within/carousel:opacity-100 motion-safe:[@media(hover:none)]:scale-100 [@media(hover:none)]:opacity-100'
@@ -51,6 +52,13 @@ const wrapIndex = (value: number, count: number): number => ((value % count) + c
 
 const focusableSelector = 'a[href], button, input, select, textarea, summary, [tabindex]'
 
+const leadingPeek = (viewport: HTMLElement, step: number): number => {
+    if (viewport.dataset.peek !== 'both') return 0
+    const perView = Number(getComputedStyle(viewport).getPropertyValue('--carousel-n')) || 1
+    const slideWidth = viewport.children[0]?.getBoundingClientRect().width ?? step
+    return (viewport.clientWidth - perView * step + (step - slideWidth)) / 2
+}
+
 const removeFromTabOrder = (element: HTMLElement | null): void => {
     element?.querySelectorAll(focusableSelector).forEach((node) => node.setAttribute('tabindex', '-1'))
 }
@@ -65,6 +73,7 @@ export function Carousel({
     arrows = false,
     className,
     slideClassName,
+    index,
     onActiveIndexChange,
 }: CarouselProps): JSX.Element | null {
     const slides = Children.toArray(children)
@@ -85,10 +94,13 @@ export function Carousel({
     const [visible, setVisible] = useState(false)
     const hidden = !usePageVisible()
     const reduced = usePrefersReducedMotion()
+    const reported = useRef<number>()
+    const following = useRef(false)
+    const scrolling = useRef(false)
     const callback = useRef(onActiveIndexChange)
     callback.current = onActiveIndexChange
     const interval = Number.isFinite(autoplay) && autoplay > 0 ? Math.max(MIN_AUTOPLAY_MS, autoplay) : 0
-    const peeking = peek && multiple
+    const peeks = !multiple || !peek ? 0 : peek === 'both' ? 2 : 1
     const canAutoplay = interval > 0 && !reduced && multiple
     const autoplayOn = canAutoplay && requested
     const running = autoplayOn && !hovered && !focused && visible && !hidden
@@ -99,6 +111,7 @@ export function Carousel({
             const { start, step } = geometry.current
             if (!viewport || !step) return
             position.current = next
+            scrolling.current = smooth && !reduced
             viewport.style.scrollBehavior = smooth && !reduced ? 'smooth' : 'auto'
             viewport.scrollTo({ left: start + next * step })
             if (!smooth || reduced) viewport.style.scrollBehavior = ''
@@ -113,7 +126,8 @@ export function Carousel({
         const first = items[0]?.getBoundingClientRect().left ?? 0
         const second = items[1]?.getBoundingClientRect().left ?? first
         const middle = items[cloned ? count : 0]?.getBoundingClientRect().left ?? first
-        geometry.current = { start: middle - first, step: second - first }
+        const step = second - first
+        geometry.current = { start: middle - first - leadingPeek(viewport, step), step }
     }, [cloned, count, multiple])
 
     const recenter = useCallback(() => {
@@ -121,6 +135,7 @@ export function Carousel({
         const { start, step } = geometry.current
         if (!viewport || !step || !cloned) return
         const raw = Math.round((viewport.scrollLeft - start) / step)
+        if ((following.current || scrolling.current) && raw !== position.current) return
         if (raw < 0 || raw >= count) {
             const shifted = wrapIndex(raw, count)
             viewport.style.scrollBehavior = 'auto'
@@ -129,6 +144,13 @@ export function Carousel({
             position.current = shifted
         } else {
             position.current = raw
+        }
+        scrolling.current = false
+        following.current = false
+        const settled = wrapIndex(position.current, count)
+        if (settled !== reported.current) {
+            reported.current = settled
+            callback.current?.(settled)
         }
     }, [cloned, count])
 
@@ -172,7 +194,27 @@ export function Carousel({
         return () => observer.disconnect()
     }, [count > 0])
 
-    useEffect(() => callback.current?.(active), [active])
+    useEffect(() => {
+        if (following.current || active === reported.current) return
+        reported.current = active
+        callback.current?.(active)
+    }, [active])
+
+    useEffect(() => {
+        if (index === undefined || (!following.current && index === reported.current) || !geometry.current.step) return
+        const viewport = track.current
+        if (!viewport) return
+        const { start, step } = geometry.current
+        const current = (viewport.scrollLeft - start) / step
+        const target = wrapIndex(index, count)
+        let next = target + count * Math.round((current - target) / count)
+        if (next >= 2 * count) next -= count
+        if (next < -count) next += count
+        if (!following.current && next === Math.round(current)) return
+        following.current = true
+        setRequested(false)
+        scrollToPosition(next, true)
+    }, [index])
 
     const onScroll = () => {
         const viewport = track.current
@@ -183,7 +225,16 @@ export function Carousel({
         if (!('onscrollend' in window)) settleTimer.current = setTimeout(recenter, SETTLE_MS)
     }
 
-    const advance = (delta: number) => scrollToPosition(position.current + delta, true)
+    const advance = (delta: number) => {
+        const viewport = track.current
+        const shift = position.current >= count ? -count : position.current < 0 ? count : 0
+        if (viewport && shift) {
+            viewport.style.scrollBehavior = 'auto'
+            viewport.scrollLeft += shift * geometry.current.step
+            position.current += shift
+        }
+        scrollToPosition(position.current + delta, true)
+    }
 
     const navigate = (delta: number) => {
         setRequested(false)
@@ -248,7 +299,7 @@ export function Carousel({
                     role="group"
                     tabIndex={0}
                     aria-label="Slides. Use the arrow keys to scroll."
-                    data-peek={peeking || undefined}
+                    data-peek={peeks ? (peeks === 2 ? 'both' : 'end') : undefined}
                     className={cn(
                         'ui-carousel-track peer flex snap-x snap-mandatory gap-[var(--carousel-gap)] overflow-x-auto overscroll-x-contain pb-1 outline-none [--carousel-n:1]',
                         scrollbarHidden,
@@ -257,14 +308,21 @@ export function Carousel({
                     style={
                         {
                             '--carousel-gap': SLIDE_GAP,
-                            '--carousel-peek': peeking ? PEEK_WIDTH : '0px',
-                            '--carousel-peek-gaps': peeking ? 1 : 0,
+                            '--carousel-peek': PEEK_WIDTH,
+                            '--carousel-peeks': peeks,
                         } as CSSProperties
                     }
                     onScroll={onScroll}
-                    onPointerDown={() => setRequested(false)}
+                    onPointerDown={() => {
+                        following.current = false
+                        scrolling.current = false
+                        setRequested(false)
+                    }}
                     onWheel={(event) => {
-                        if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) setRequested(false)
+                        if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return
+                        following.current = false
+                        scrolling.current = false
+                        setRequested(false)
                     }}
                     onKeyDown={(event) => {
                         if (event.target !== event.currentTarget) return
