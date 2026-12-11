@@ -52,7 +52,8 @@ export default function HomeLanding(): JSX.Element {
 
             {/* The hero TV stays out of the easing sections: the show measures it to start from and land on it. */}
             <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
-                <Reveal className="flex min-w-[280px] flex-1 flex-col gap-3">
+                {/* Side by side with the TV, the text drops 40px (half its top padding) to center on the TV body, below the antennas. */}
+                <Reveal className="flex min-w-[280px] flex-1 flex-col gap-3 @2xl:pt-20">
                     <h1 className="m-0 text-3xl font-bold leading-tight @xl:text-4xl">
                         Learn to {/* The same highlight as the homepage headline (`Home/HeroCopy`). */}
                         <span className="rounded-md bg-blue/10 px-1 text-blue dark:bg-blue/20">build better</span>{' '}
