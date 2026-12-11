@@ -12,8 +12,8 @@ export const benefits = [
             'Pick up new skills on the job with an annual training budget, plus free books and an Audible subscription.',
     },
     {
-        title: '401k matching or pension plan',
-        details: 'Up to 4% matching for U.S. employees',
+        title: 'Retirement matching or pension plan',
+        details: 'Up to 4% matching through a 401k in the U.S. or an RRSP in Canada',
     },
     {
         title: 'Carbon offsetting',

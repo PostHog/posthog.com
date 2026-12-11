@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Link from 'components/Link'
 import { Logo } from '@posthog/brand/logo'
 import { regionsFor, useCompensation } from 'components/CompensationCalculator'
@@ -119,30 +119,39 @@ const SlipCombobox = ({
     options: string[]
     onChange: (value: string | null) => void
     notes?: { [option: string]: OptionNote }
-}) => (
-    <Combobox.Root items={options} value={value} onValueChange={(next: string | null) => next && onChange(next)}>
-        <Combobox.InputGroup
-            appearance="line"
-            className={`h-10 w-full min-w-0 rounded-none border-0 bg-transparent px-4 shadow-none hover:bg-accent has-[:focus-visible]:border-[rgb(var(--text-primary)/0.75)] has-[:focus-visible]:bg-accent has-[:focus-visible]:shadow-none ${slipLine}`}
+}) => {
+    const [searching, setSearching] = useState(false)
+    const items = searching ? options : options.filter((option) => !notes[option]?.disabled)
+    return (
+        <Combobox.Root
+            items={items}
+            value={value}
+            onValueChange={(next: string | null) => next && onChange(next)}
+            onInputValueChange={(_, { reason }) => setSearching(reason === 'input-change')}
         >
-            <Combobox.Input aria-label={label} className="text-[15px]" />
-        </Combobox.InputGroup>
-        <Combobox.Popup>
-            <Combobox.Empty>No matches</Combobox.Empty>
-            <Combobox.List>
-                {(option: string) => {
-                    const note = notes[option]
-                    return (
-                        <Combobox.Item key={option} value={option} disabled={note?.disabled}>
-                            {option}
-                            {note && <span className="ml-2 text-xs text-secondary">{note.label}</span>}
-                        </Combobox.Item>
-                    )
-                }}
-            </Combobox.List>
-        </Combobox.Popup>
-    </Combobox.Root>
-)
+            <Combobox.InputGroup
+                appearance="line"
+                className={`h-10 w-full min-w-0 rounded-none border-0 bg-transparent px-4 shadow-none hover:bg-accent has-[:focus-visible]:border-[rgb(var(--text-primary)/0.75)] has-[:focus-visible]:bg-accent has-[:focus-visible]:shadow-none ${slipLine}`}
+            >
+                <Combobox.Input aria-label={label} className="text-[15px]" />
+            </Combobox.InputGroup>
+            <Combobox.Popup>
+                <Combobox.Empty>No matches</Combobox.Empty>
+                <Combobox.List>
+                    {(option: string) => {
+                        const note = notes[option]
+                        return (
+                            <Combobox.Item key={option} value={option} disabled={note?.disabled}>
+                                {option}
+                                {note && <span className="ml-2 text-xs text-secondary">{note.label}</span>}
+                            </Combobox.Item>
+                        )
+                    }}
+                </Combobox.List>
+            </Combobox.Popup>
+        </Combobox.Root>
+    )
+}
 
 const PaySlip = () => {
     const { job, country, region, level, step, setItem, countries, salaryRange } = useCompensation('Product Engineer')

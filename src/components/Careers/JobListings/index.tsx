@@ -1,16 +1,15 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { useStaticQuery, graphql } from 'gatsby'
-import Link from 'components/Link'
 import { Location, Timezone } from 'components/NotProductIcons'
 import { formatTeamName } from 'lib/utils'
-import OSButton from 'components/OSButton'
 import { Card } from 'components/UI/Card'
 import { Emphasis } from 'components/UI/Emphasis'
 import { Select } from 'components/UI/Select'
 import { StickerPineapple, StickerPineappleNo, StickerPineappleYes } from 'components/Stickers/Stickers'
 import CloudinaryImage from 'components/CloudinaryImage'
 import { ScrollArea } from 'components/UI/ScrollArea'
-import { Button } from 'components/UI/Button'
+import { Button, ButtonLink } from 'components/UI/Button'
+import { PreviewLink, TeamMemberAvatars, TeamPreview } from '../ProfilePreviews'
 
 const query = graphql`
     query JobListings {
@@ -59,6 +58,17 @@ const query = graphql`
                         id
                         attributes {
                             pineappleOnPizza
+                            firstName
+                            lastName
+                            companyRole
+                            location
+                            avatar {
+                                data {
+                                    attributes {
+                                        url
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -133,9 +143,18 @@ const TeamSummary = ({ team, teamPicker }: { team: any; teamPicker?: React.React
                 {teamPicker}
                 <div>
                     <h3 className="m-0 text-lg">
-                        <Link to={`/teams/${team.slug}`} state={{ newWindow: true }}>
+                        <PreviewLink
+                            to={`/teams/${team.slug}`}
+                            preview={
+                                <TeamPreview
+                                    name={team.name}
+                                    crest={team.crest?.data?.attributes?.url}
+                                    tagline={team.tagline}
+                                />
+                            }
+                        >
                             {team.name} Team
-                        </Link>
+                        </PreviewLink>
                     </h3>
                     {team.tagline && <p className="m-0 mt-1 text-[15px] italic text-secondary">{team.tagline}</p>}
                 </div>
@@ -158,6 +177,7 @@ const TeamSummary = ({ team, teamPicker }: { team: any; teamPicker?: React.React
                         </div>
                     </div>
                 )}
+                {members.length > 0 && <TeamMemberAvatars profiles={members} />}
             </div>
             {team.teamImage?.publicId && (
                 <figure className="relative m-0 flex aspect-[4/3] rotate-2 overflow-hidden rounded-sm shadow-xl @md:-mt-20">
@@ -517,16 +537,14 @@ export const JobListings = ({ embedded = false }: { embedded?: boolean }) => {
                                 </>
                             )}
                         </div>
-                        <div className="shrink-0 mt-4">
-                            <OSButton
-                                asLink
+                        <div className="not-prose shrink-0 mt-4">
+                            <ButtonLink
+                                variant="primary"
                                 to={`${selectedJob.fields.slug}${queryString}`}
-                                size="md"
-                                variant="secondary"
                                 state={{ newWindow: true }}
                             >
                                 Read more
-                            </OSButton>
+                            </ButtonLink>
                         </div>
                     </Card.Root>
                     <div

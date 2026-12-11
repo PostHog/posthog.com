@@ -1,8 +1,10 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Emphasis } from 'components/UI/Emphasis'
 import { graphql, useStaticQuery } from 'gatsby'
 import { GatsbyImage, getImage } from 'gatsby-plugin-image'
 import Link from 'components/Link'
+import { PreviewLink, TeamMemberAvatars, TeamPreview } from '../ProfilePreviews'
+import type { TeamMemberProfile } from '../ProfilePreviews'
 import CloudinaryImage from 'components/CloudinaryImage'
 import { Card } from 'components/UI/Card'
 import { usePageVisible } from 'components/UI/utils'
@@ -14,12 +16,15 @@ const CARD_INSET = 12
 const VISIBLE_RADIUS = 3
 const MAX_AVATARS = 7
 const TICK_MS = 3000
+const DRAG_STEP_PX = 16
+const DRAG_THRESHOLD_PX = 4
+const MOMENTUM_FRICTION = 0.94
+const MOMENTUM_SCALE = 0.5
+const STOP_VELOCITY = 0.02
+const MIN_FLING_VELOCITY = 0.4
+const RELEASE_WINDOW_MS = 80
 const rowOpacity = [1, 0.6, 0.35, 0.15, 0]
 
-type Profile = {
-    id: string
-    attributes: { firstName: string; avatar: { data: { attributes: { url: string } } | null } }
-}
 type Team = {
     id: string
     name: string
@@ -27,10 +32,9 @@ type Team = {
     tagline: string | null
     description: string | null
     miniCrest: any
-    profiles: { data: Profile[] }
+    crest: { data: { attributes: { url: string } } | null } | null
+    profiles: { data: TeamMemberProfile[] }
 }
-
-const avatarThumbnail = (url?: string) => url?.replace('/upload/', '/upload/w_64,h_64,c_fill,q_auto,f_auto/')
 
 const stripHtml = (html: string) => {
     let text = html
@@ -53,27 +57,21 @@ const rowPosition = (offset: number) => {
     return { top: 0, transform: `translateY(${offset * ROW_HEIGHT}px)` }
 }
 
-const MemberAvatars = ({ profiles }: { profiles: Profile[] }) => {
-    if (!profiles.length) return null
-    const extra = profiles.length - MAX_AVATARS
+const TeamLabel = ({ team: { miniCrest, name } }: { team: Team }) => {
+    const crest = getImage(miniCrest)
     return (
-        <div className="flex items-center gap-2">
-            <div className="flex -space-x-2">
-                {profiles.slice(0, MAX_AVATARS).map(({ id, attributes: { firstName, avatar } }) => (
-                    <img
-                        key={id}
-                        src={avatarThumbnail(avatar?.data?.attributes?.url)}
-                        alt={firstName}
-                        title={firstName}
-                        loading="lazy"
-                        className="size-8 rounded-full border-2 border-primary bg-accent object-cover"
-                    />
-                ))}
-            </div>
-            <span className="text-sm text-secondary">
-                {extra > 0 ? `+${extra} more` : `${profiles.length} ${profiles.length === 1 ? 'member' : 'members'}`}
-            </span>
-        </div>
+        <span className="flex items-center gap-3" style={{ height: ROW_HEIGHT }}>
+            {crest ? (
+                <GatsbyImage image={crest} alt="" className="size-8 shrink-0" />
+            ) : (
+                <CloudinaryImage
+                    alt=""
+                    className="size-8 shrink-0"
+                    src="https://res.cloudinary.com/dmukukwp6/image/upload/crest_mini_default_def12aa14a.png"
+                />
+            )}
+            <span className="group-hover:underline">{name}</span>
+        </span>
     )
 }
 
@@ -86,16 +84,31 @@ const TeamDetails = ({ team: { description, tagline, profiles }, showAvatars, cl
                 {description ? stripHtml(description) : tagline}
             </span>
         )}
-        {showAvatars && <MemberAvatars profiles={profiles?.data ?? []} />}
+        {showAvatars && <TeamMemberAvatars profiles={profiles?.data ?? []} max={MAX_AVATARS} />}
     </span>
 )
 
 const TeamWheel = ({ teams }: { teams: Team[] }) => {
     const [active, setActive] = useState(0)
     const [paused, setPaused] = useState(false)
-    const [ref, inView] = useInView()
+    const [spinning, setSpinning] = useState(false)
+    const drag = useRef<{
+        pointerId: number
+        startIndex: number
+        lastY: number
+        lastTime: number
+        distance: number
+        velocity: number
+        moved: boolean
+    } | null>(null)
+    const momentum = useRef<number>()
+    const suppressClick = useRef(false)
+    const focusActiveRow = useRef(false)
+    const container = useRef<HTMLDivElement | null>(null)
+    const [inViewRef, inView] = useInView()
     const pageVisible = usePageVisible()
-    const running = !paused && inView && pageVisible
+    const running = !paused && !spinning && inView && pageVisible
+    const wrap = (index: number) => ((index % teams.length) + teams.length) % teams.length
 
     useEffect(() => {
         setActive(Math.floor(Math.random() * teams.length))
@@ -107,17 +120,116 @@ const TeamWheel = ({ teams }: { teams: Team[] }) => {
         return () => window.clearInterval(timer)
     }, [running, teams.length])
 
+    useEffect(() => {
+        if (!focusActiveRow.current) return
+        focusActiveRow.current = false
+        container.current?.querySelector<HTMLElement>(`[data-team-index="${active}"] a`)?.focus({ preventScroll: true })
+    }, [active])
+
+    useEffect(() => () => cancelAnimationFrame(momentum.current ?? 0), [])
+
+    const spinTo = (index: number) => {
+        focusActiveRow.current = true
+        setActive(index)
+    }
+
+    const coast = (startIndex: number, startDistance: number, startVelocity: number) => {
+        let distance = startDistance
+        let velocity = startVelocity
+        let last = performance.now()
+        const step = (now: number) => {
+            const elapsed = now - last
+            last = now
+            distance += velocity * elapsed
+            velocity *= Math.pow(MOMENTUM_FRICTION, elapsed / 16)
+            setActive(wrap(startIndex - Math.round(distance / DRAG_STEP_PX)))
+            if (Math.abs(velocity) > STOP_VELOCITY) {
+                momentum.current = requestAnimationFrame(step)
+                return
+            }
+            momentum.current = undefined
+            setSpinning(false)
+        }
+        momentum.current = requestAnimationFrame(step)
+    }
+
+    const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+        if (event.button !== 0) return
+        cancelAnimationFrame(momentum.current ?? 0)
+        momentum.current = undefined
+        drag.current = {
+            pointerId: event.pointerId,
+            startIndex: active,
+            lastY: event.clientY,
+            lastTime: event.timeStamp,
+            distance: 0,
+            velocity: 0,
+            moved: false,
+        }
+    }
+
+    const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+        const current = drag.current
+        if (!current || current.pointerId !== event.pointerId) return
+        const delta = event.clientY - current.lastY
+        const elapsed = Math.max(event.timeStamp - current.lastTime, 1)
+        current.distance += delta
+        current.velocity = current.velocity * 0.2 + (delta / elapsed) * 0.8
+        current.lastY = event.clientY
+        current.lastTime = event.timeStamp
+        if (!current.moved) {
+            if (Math.abs(current.distance) < DRAG_THRESHOLD_PX) return
+            current.moved = true
+            setSpinning(true)
+            event.currentTarget.setPointerCapture(event.pointerId)
+        }
+        setActive(wrap(current.startIndex - Math.round(current.distance / DRAG_STEP_PX)))
+    }
+
+    const onPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+        const current = drag.current
+        if (!current || current.pointerId !== event.pointerId) return
+        drag.current = null
+        suppressClick.current = current.moved
+        if (!current.moved) return
+        const releasedRecently = event.timeStamp - current.lastTime < RELEASE_WINDOW_MS
+        if (releasedRecently && Math.abs(current.velocity) > MIN_FLING_VELOCITY) {
+            coast(current.startIndex, current.distance, current.velocity * MOMENTUM_SCALE)
+            return
+        }
+        setSpinning(false)
+    }
+
+    const onClickCapture = (event: React.MouseEvent<HTMLDivElement>) => {
+        if (!suppressClick.current) return
+        suppressClick.current = false
+        event.preventDefault()
+        event.stopPropagation()
+    }
+
     return (
         <div
-            ref={ref}
-            className="not-prose relative flex items-center overflow-hidden"
+            ref={(element) => {
+                inViewRef(element)
+                container.current = element
+            }}
+            className="not-prose relative flex touch-pan-x select-none items-center overflow-hidden"
             style={{ height: CARD_HEIGHT + ROW_HEIGHT * VISIBLE_RADIUS * 2 }}
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
             onFocus={() => setPaused(true)}
             onBlur={() => setPaused(false)}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerUp}
+            onClickCapture={onClickCapture}
+            onDragStart={(event) => event.preventDefault()}
         >
-            <div className="relative w-full" style={{ paddingBlock: CARD_INSET }}>
+            <div
+                className="relative w-full"
+                style={{ paddingBlock: CARD_INSET, minHeight: ROW_HEIGHT + CARD_INSET * 2 }}
+            >
                 <Card.Root appearance="solid" padding="none" className="absolute inset-0" />
                 {teams.map((team, index) => {
                     const offset = wrappedOffset(index, active, teams.length)
@@ -126,9 +238,9 @@ const TeamWheel = ({ teams }: { teams: Team[] }) => {
                         <div
                             key={team.id}
                             aria-hidden
-                            className={`invisible grid px-4 transition-[grid-template-rows] duration-500 ease-out motion-reduce:transition-none ${
-                                offset === 0 ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-                            }`}
+                            className={`invisible grid px-4 transition-[grid-template-rows] ease-out motion-reduce:transition-none ${
+                                offset === 0 && !spinning ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                            } ${spinning ? 'duration-150' : 'duration-500'}`}
                         >
                             <div className="min-h-0 overflow-hidden">
                                 <div style={{ height: ROW_HEIGHT }} />
@@ -141,41 +253,52 @@ const TeamWheel = ({ teams }: { teams: Team[] }) => {
                     const offset = wrappedOffset(index, active, teams.length)
                     const distance = Math.abs(offset)
                     if (distance > VISIBLE_RADIUS + 1) return null
-                    const crest = getImage(team.miniCrest)
                     const isActive = offset === 0
                     return (
-                        <Link
+                        <div
                             key={team.id}
-                            to={`/teams/${team.slug}`}
-                            state={{ newWindow: true }}
-                            tabIndex={distance > VISIBLE_RADIUS ? -1 : undefined}
-                            onFocus={() => setActive(index)}
-                            className="group absolute inset-x-0 px-4 text-primary no-underline transition-[top,transform,opacity] duration-500 ease-out hover:!opacity-100 motion-reduce:transition-none"
+                            data-team-index={index}
+                            className={`group absolute inset-x-0 px-4 text-primary ease-out hover:!opacity-100 motion-reduce:transition-none ${
+                                spinning
+                                    ? 'transition-[top,transform,opacity] duration-150'
+                                    : 'transition-[top,transform,opacity] duration-500'
+                            }`}
                             style={{ ...rowPosition(offset), opacity: rowOpacity[distance] }}
                         >
-                            <span
-                                className="flex items-center gap-3 text-base font-medium"
-                                style={{ height: ROW_HEIGHT }}
-                            >
-                                {crest ? (
-                                    <GatsbyImage image={crest} alt="" className="size-8 shrink-0" />
-                                ) : (
-                                    <CloudinaryImage
-                                        alt=""
-                                        className="size-8 shrink-0"
-                                        src="https://res.cloudinary.com/dmukukwp6/image/upload/crest_mini_default_def12aa14a.png"
-                                    />
-                                )}
-                                <span className="group-hover:underline">{team.name}</span>
-                            </span>
+                            {isActive ? (
+                                <PreviewLink
+                                    to={`/teams/${team.slug}`}
+                                    className="flex items-center gap-3 text-base font-medium text-primary no-underline"
+                                    preview={
+                                        <TeamPreview
+                                            name={team.name}
+                                            crest={team.crest?.data?.attributes?.url}
+                                            tagline={team.tagline ?? undefined}
+                                        />
+                                    }
+                                >
+                                    <TeamLabel team={team} />
+                                </PreviewLink>
+                            ) : (
+                                <button
+                                    type="button"
+                                    tabIndex={distance > VISIBLE_RADIUS ? -1 : undefined}
+                                    onClick={() => spinTo(index)}
+                                    className="flex w-full items-center gap-3 text-left text-base font-medium text-primary"
+                                >
+                                    <TeamLabel team={team} />
+                                </button>
+                            )}
                             <TeamDetails
                                 team={team}
-                                showAvatars={isActive}
-                                className={`transition-opacity duration-300 ${
-                                    isActive ? 'opacity-100 delay-200' : 'pointer-events-none opacity-0'
+                                showAvatars={isActive && !spinning}
+                                className={`transition-opacity ${
+                                    isActive && !spinning
+                                        ? 'opacity-100 delay-200 duration-300'
+                                        : 'pointer-events-none opacity-0 duration-100'
                                 }`}
                             />
-                        </Link>
+                        </div>
                     )
                 })}
             </div>
@@ -201,6 +324,9 @@ export const SmallTeams = () => {
                             id
                             attributes {
                                 firstName
+                                lastName
+                                companyRole
+                                location
                                 avatar {
                                     data {
                                         attributes {
@@ -213,6 +339,13 @@ export const SmallTeams = () => {
                     }
                     miniCrest {
                         gatsbyImageData(width: 64, height: 64)
+                    }
+                    crest {
+                        data {
+                            attributes {
+                                url
+                            }
+                        }
                     }
                 }
             }
