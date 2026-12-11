@@ -34,6 +34,7 @@ export const config = {
         '/faq',
         '/mcp',
         '/mcp.md',
+        '/cli',
         '/scale',
         '/slack',
         '/pricing',
