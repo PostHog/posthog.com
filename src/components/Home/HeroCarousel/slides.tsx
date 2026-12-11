@@ -223,7 +223,7 @@ export const OnePlaceSlide = () => {
                     </div>
                     <div className="@lg:text-center mt-auto leading-tight">
                         <Link
-                            to="/context-warehouse/integrations-library?type=destination"
+                            to="/docs/data-pipelines/destinations"
                             state={{ newWindow: true }}
                             className="text-sm font-semibold"
                         >
@@ -246,8 +246,8 @@ export const OnePlaceSlide = () => {
                         )}
                     </div>
                     <div className="@lg:text-center mt-auto leading-tight">
-                        <Link to="/context-warehouse" state={{ newWindow: true }} className="text-sm font-semibold">
-                            Data stack README
+                        <Link to="/warehouse" state={{ newWindow: true }} className="text-sm font-semibold">
+                            Explore the data warehouse
                         </Link>
                     </div>
                 </div>
