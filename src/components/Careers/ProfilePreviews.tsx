@@ -58,8 +58,14 @@ export type TeamMemberProfile = {
         lastName?: string | null
         companyRole?: string | null
         location?: string | null
+        startDate?: string | null
         avatar?: { data: { attributes: { url: string } } | null } | null
     }
+}
+
+export const startedMembers = <T extends { attributes: { startDate?: string | null } }>(profiles: T[]) => {
+    const today = new Date().toISOString().slice(0, 10)
+    return profiles.filter(({ attributes: { startDate } }) => !!startDate && startDate.slice(0, 10) <= today)
 }
 
 const avatarThumbnail = (url?: string) => url?.replace('/upload/', '/upload/w_80,h_80,c_fill,q_auto,f_auto/')

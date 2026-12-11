@@ -3,7 +3,7 @@ import { Emphasis } from 'components/UI/Emphasis'
 import { graphql, useStaticQuery } from 'gatsby'
 import { GatsbyImage, getImage } from 'gatsby-plugin-image'
 import Link from 'components/Link'
-import { PreviewLink, TeamMemberAvatars, TeamPreview } from '../ProfilePreviews'
+import { PreviewLink, startedMembers, TeamMemberAvatars, TeamPreview } from '../ProfilePreviews'
 import type { TeamMemberProfile } from '../ProfilePreviews'
 import CloudinaryImage from 'components/CloudinaryImage'
 import { Card } from 'components/UI/Card'
@@ -84,7 +84,7 @@ const TeamDetails = ({ team: { description, tagline, profiles }, showAvatars, cl
                 {description ? stripHtml(description) : tagline}
             </span>
         )}
-        {showAvatars && <TeamMemberAvatars profiles={profiles?.data ?? []} max={MAX_AVATARS} />}
+        {showAvatars && <TeamMemberAvatars profiles={startedMembers(profiles?.data ?? [])} max={MAX_AVATARS} />}
     </span>
 )
 
@@ -327,6 +327,7 @@ export const SmallTeams = () => {
                                 lastName
                                 companyRole
                                 location
+                                startDate
                                 avatar {
                                     data {
                                         attributes {

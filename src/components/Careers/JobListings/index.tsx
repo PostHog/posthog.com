@@ -9,7 +9,7 @@ import { StickerPineapple, StickerPineappleNo, StickerPineappleYes } from 'compo
 import CloudinaryImage from 'components/CloudinaryImage'
 import { ScrollArea } from 'components/UI/ScrollArea'
 import { Button, ButtonLink } from 'components/UI/Button'
-import { PreviewLink, TeamMemberAvatars, TeamPreview } from '../ProfilePreviews'
+import { PreviewLink, startedMembers, TeamMemberAvatars, TeamPreview } from '../ProfilePreviews'
 
 const query = graphql`
     query JobListings {
@@ -62,6 +62,7 @@ const query = graphql`
                             lastName
                             companyRole
                             location
+                            startDate
                             avatar {
                                 data {
                                     attributes {
@@ -124,7 +125,7 @@ const parseSpiritAnimal = (animal?: string | null) => {
 
 const TeamSummary = ({ team, teamPicker }: { team: any; teamPicker?: React.ReactNode }) => {
     const spiritAnimal = parseSpiritAnimal(team.spiritAnimal?.animal)
-    const members = team.profiles?.data ?? []
+    const members = startedMembers(team.profiles?.data ?? [])
     const pineapplePercentage = members.length
         ? Math.round(
               (members.filter((profile: any) => profile.attributes.pineappleOnPizza).length / members.length) * 100
