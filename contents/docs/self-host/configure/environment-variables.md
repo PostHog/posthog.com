@@ -11,7 +11,7 @@ import Sunset from "../\_snippets/sunset-disclaimer.mdx"
 
 As of [PostHog 1.33.0](/blog/the-posthog-array-1-33-0) some settings can now be managed directly in the app, without having to connect to your cluster and/or redeploy. If you are on version 1.33.0 or newer, please review [Instance settings](/docs/self-host/configure/instance-settings) first.
 
-For settings that can be managed with Instance Settings, you can either set the values via environment variables or through the Instance Settings page in your instance. However, it is strongly **recommended to use Instance settings.** Environment variables are only loaded when there are no values in Instance settings, which means that environment variables could reflect outdated values.
+For settings that can be managed with Instance Settings, you can either set the values via environment variables or through the Instance Settings page in your instance. However, it is strongly **recommended to use Instance settings.** Environment variables are only loaded when there are no values in Instance settings, which means that environment variables could reflect outdated values. Email and Slack app settings are the exception: they are now set only with environment variables and are no longer managed on the Instance settings page.
 
 For other settings, there are various environment variables you can set to configure your instance. Below is a comprehensive list of all of them. However, for general use, you most likely do not have to worry about the vast majority of these.
 
@@ -95,23 +95,25 @@ Some variables here are default Django variables. This [Django Docs page](https:
 | `OPENAI_MODEL`                                                                                           | Model name to use for OpenAI completions. Useful when pointing `OPENAI_BASE_URL` at a gateway that doesn't support the default model.                                                                                                               | `gpt-4.1-mini`                                                                                                |
 | `WAREHOUSE_PERSON_PROPERTIES_ENABLED_SELF_HOSTED`                                                        | Enables [warehouse-backed person and group properties](/docs/data-warehouse/warehouse-properties) on self-hosted instances. Set to `False` to disable this feature.                                                                                 | `True`                                                                                                        |
 
-## Instance settings
+## Email and Slack
 
-The following settings should mainly be managed with [Instance settings](/docs/self-host/configure/instance-settings). However, if you can still set them via environment variables if you prefer. Please be mindful that if these settings are overridden in the settings page, the overridden values will prevail.
+These settings are read only from environment variables. On hobby deployments, set them in your `.env` file; values saved on the Instance settings page are no longer read.
 
-| Variable                   | Description                                 | Default Value                               | Managed with Instance Settings |
-| :------------------------- | :------------------------------------------ | :------------------------------------------ | :----------------------------- |
-| `EMAIL_DEFAULT_FROM`       | Please see [configuring email] for details. | Please see [configuring email] for details. | ✅ Yes                         |
-| `EMAIL_ENABLED`            | Please see [configuring email] for details. | Please see [configuring email] for details. | ✅ Yes                         |
-| `EMAIL_HOST_PASSWORD`      | Please see [configuring email] for details. | Please see [configuring email] for details. | ✅ Yes                         |
-| `EMAIL_HOST_USER`          | Please see [configuring email] for details. | Please see [configuring email] for details. | ✅ Yes                         |
-| `EMAIL_HOST`               | Please see [configuring email] for details. | Please see [configuring email] for details. | ✅ Yes                         |
-| `EMAIL_PORT`               | Please see [configuring email] for details. | Please see [configuring email] for details. | ✅ Yes                         |
-| `EMAIL_USE_TLS`            | Please see [configuring email] for details. | Please see [configuring email] for details. | ✅ Yes                         |
-| `EMAIL_USE_SSL`            | Please see [configuring email] for details. | Please see [configuring email] for details. | ✅ Yes                         |
-| `SLACK_APP_CLIENT_ID`      | Please see [configuring slack] for details. | Please see [configuring slack] for details. | ✅ Yes                         |
-| `SLACK_APP_CLIENT_SECRET`  | Please see [configuring slack] for details. | Please see [configuring slack] for details. | ✅ Yes                         |
-| `SLACK_APP_SIGNING_SECRET` | Please see [configuring slack] for details. | Please see [configuring slack] for details. | ✅ Yes                         |
+| Variable                   | Description                                 | Default Value                               |
+| :------------------------- | :------------------------------------------ | :------------------------------------------ |
+| `EMAIL_ENABLED`            | Please see [configuring email] for details. | Please see [configuring email] for details. |
+| `EMAIL_HOST`               | Please see [configuring email] for details. | Please see [configuring email] for details. |
+| `EMAIL_PORT`               | Please see [configuring email] for details. | Please see [configuring email] for details. |
+| `EMAIL_HOST_USER`          | Please see [configuring email] for details. | Please see [configuring email] for details. |
+| `EMAIL_HOST_PASSWORD`      | Please see [configuring email] for details. | Please see [configuring email] for details. |
+| `EMAIL_USE_TLS`            | Please see [configuring email] for details. | Please see [configuring email] for details. |
+| `EMAIL_USE_SSL`            | Please see [configuring email] for details. | Please see [configuring email] for details. |
+| `EMAIL_DEFAULT_FROM`       | Please see [configuring email] for details. | Please see [configuring email] for details. |
+| `EMAIL_REPLY_TO`           | Please see [configuring email] for details. | Please see [configuring email] for details. |
+| `EMAIL_TIMEOUT`            | Please see [configuring email] for details. | Please see [configuring email] for details. |
+| `SLACK_APP_CLIENT_ID`      | Please see [configuring slack] for details. | Please see [configuring slack] for details. |
+| `SLACK_APP_CLIENT_SECRET`  | Please see [configuring slack] for details. | Please see [configuring slack] for details. |
+| `SLACK_APP_SIGNING_SECRET` | Please see [configuring slack] for details. | Please see [configuring slack] for details. |
 
 [configuring email]: /docs/self-host/configure/email#general-configuration
 [configuring slack]: /docs/self-host/configure/slack

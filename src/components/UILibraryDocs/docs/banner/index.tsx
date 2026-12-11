@@ -66,7 +66,7 @@ export const doc: ComponentDoc = {
                 {
                     name: 'color',
                     type: "ColorName | 'neutral' | 'info' | 'success' | 'warning' | 'error' | 'brand'",
-                    defaultValue: "'brand'",
+                    defaultValue: "'neutral'",
                     description:
                         'A brand color, or a status alias for one. Sets the title strip tint, title color, and icon.',
                 },

@@ -1259,6 +1259,10 @@ export const handbookSidebar = [
                 url: '/handbook/product/per-product-cost-margin-analysis',
             },
             {
+                name: 'Product priorities',
+                url: '/handbook/product/product-priorities',
+            },
+            {
                 name: 'Prioritizing work for mature products',
                 url: '/handbook/product/prioritizing-work-for-mature-products',
             },
@@ -1724,6 +1728,10 @@ export const handbookSidebar = [
                         url: '/handbook/customer-success/handling-customer-issues',
                     },
                     {
+                        name: 'How to create a strong champion',
+                        url: '/handbook/account-management/how-to-create-a-strong-champion',
+                    },
+                    {
                         name: 'Getting people to talk to you',
                         url: '/handbook/account-management/getting-people-to-talk-to-you',
                     },
@@ -1839,6 +1847,10 @@ export const handbookSidebar = [
                         name: 'Shareable guides',
                         url: '',
                         children: [
+                            {
+                                name: 'Debugging a Segment implementation',
+                                url: '/handbook/customer-success/shareable-guides/segment-implementation-debugging',
+                            },
                             {
                                 name: 'Designing events for per-entity metrics',
                                 url: '/handbook/customer-success/shareable-guides/designing-events-for-per-entity-metrics',
@@ -3529,6 +3541,10 @@ export const docsMenu = {
                         {
                             name: 'Personal API keys',
                             url: '/docs/api/personal-api-keys',
+                        },
+                        {
+                            name: 'Service accounts',
+                            url: '/docs/api/service-accounts',
                         },
                         {
                             name: 'Project secret API keys',

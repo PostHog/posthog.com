@@ -60,7 +60,7 @@ export const contentsquare = {
             features: {
                 canvas_recording: false,
                 crash_reports: true,
-                console_logs: true,
+                console_logs: false,
                 conditional_recording: true,
                 network_monitor: true,
             },
