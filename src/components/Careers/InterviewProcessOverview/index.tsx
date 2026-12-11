@@ -51,7 +51,9 @@ const calendarCells = [
 const ink = 'text-[#083a5e]'
 
 const markClass = (focus: number, step: number) =>
-    `cursor-pointer transition-[opacity,transform] duration-300 ${focus === step ? 'z-10 scale-110' : 'opacity-30'}`
+    `@4xl/interview:cursor-pointer transition-[opacity,transform] duration-300 ${
+        focus === step ? '@4xl/interview:z-10 @4xl/interview:scale-110' : '@4xl/interview:opacity-30'
+    }`
 const marker = 'absolute flex items-center justify-center text-center font-squeak uppercase leading-[0.9]'
 
 const Marker = ({
@@ -109,7 +111,7 @@ const StickyNote = ({
 )
 
 const PeekingHog = () => {
-    const [ref, inView] = useInView({ threshold: 0.5, rootMargin: '0px 0px -30% 0px' })
+    const [ref, inView] = useInView({ threshold: 0.5, rootMargin: '0px 0px -30% 0px', triggerOnce: true })
     return (
         <div
             ref={ref}
@@ -312,7 +314,7 @@ export const InterviewProcessOverview = () => {
     }
 
     return (
-        <section id="interview-process" className="not-prose @container">
+        <section id="interview-process" className="not-prose @container/interview">
             <div className="grid items-start gap-x-10 gap-y-10 @4xl:grid-cols-[1.1fr_1fr] @4xl:items-center">
                 <div>
                     <h2 className="m-0 text-4xl font-bold leading-tight">
@@ -359,7 +361,7 @@ export const InterviewProcessOverview = () => {
                         ))}
                     </Accordion.Root>
                 </div>
-                <div className="mt-36 w-full max-w-xl justify-self-center @4xl:order-first @4xl:-ml-16 @4xl:max-w-none @4xl:justify-self-start">
+                <div className="pointer-events-none mt-[min(17cqw,6rem)] w-full max-w-xl justify-self-center @4xl:pointer-events-auto @4xl:order-first @4xl:mt-36 @4xl:-ml-16 @4xl:max-w-none @4xl:justify-self-start">
                     <Calendar focus={openIndex} onSelect={openStep} />
                 </div>
             </div>
