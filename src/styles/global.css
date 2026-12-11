@@ -2440,10 +2440,6 @@ li.squeak-left-border {
         auto;
 }
 
-.pizza-swiper {
-    @apply py-5 relative;
-}
-
 .swiper-wrapper {
     @apply pb-12;
 }

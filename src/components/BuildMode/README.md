@@ -29,10 +29,6 @@ These components live under `src/components/` rather than beside the page becaus
 | `wordmarkFire.ts` | `igniteWordmark` — six clicks in quick succession and the wordmark catches fire, ignoring further clicks until it's out (see below). |
 | `tokenColors.ts` | `resolveTokenColors` — reads colors off project token classes, shared by the burst and the fire. |
 | `Hero.tsx` | `HeroHeader` — wordmark, plus an optional subscribe row when given `placement` (used as the footer). `SubscribeForm` fires `newsletter_subscribed` with a per-instance `placement`, and carries the same "we'll share your email with Substack" disclosure as `NewsletterForm`, since that event is what subscribes the reader. `Hero` is the statement headline (static `bg-highlight` on "product builders") with the pitch as its deck and subscribe below. |
-| `RecentPosts.tsx` | The scrollable pinboard row of swinging `PinnedPostCard`s. Currently unused by the page. |
-| `PinnedPostCard.tsx` | One pinned card — pushpin, square thumbnail, resting angle, caption. Currently unused by the page. |
-| `usePinnedCardSwing.ts` | The swing physics (see below). Currently unused by the page. |
-| `useScrollEdges.ts` | Tracks whether a scroller has content off either edge; also exposes `scrollByPage`. Currently unused by the page. |
 
 ## The wordmark's hammer burst
 
@@ -160,23 +156,6 @@ respect, so the guardrails are that it only ever plays from a real click and is 
 `prefers-reduced-motion` along with the rest of the burst. `GAIN` is the single volume dial. If it
 ever needs more character than a synthesized knock can give, a real sample in `static/sounds/` played
 through `Audio` would be the way.
-
-## How the swing works
-
-Each pinned card is a pendulum hanging inside an accelerating frame (the scroll container). Torque
-comes mostly from scroll _acceleration_ — cards lean back as the row speeds up and swing forward as a
-smooth scroll brakes — plus a small velocity term so steady scrolling gives a slight lean. Measured
-velocity is low-passed so discrete wheel steps read as one continuous motion. Constants are derived
-per index from `rand`, so cards drift out of phase; moving the cursor onto a card adds a small kick.
-
-`usePinnedCardSwing` writes the resulting angles to the **container** as `--tilt-{index}` custom
-properties, and each card composes its own into a `rotate(calc(...))`. Nothing re-renders while the
-row is in motion, and because the angles are derived from a deterministic `rand`, SSR and hydration
-agree. The rAF loop stops once every pendulum settles and input has been quiet for 200ms.
-
-The motion is decorative, so `usePinnedCardSwing` gates it on `usePrefersReducedMotion` and never
-starts the loop when the preference is set. It has to be gated in JS: the angles are written as inline
-custom properties rather than a CSS animation, so `motion-reduce:` can't reach them.
 
 ## Conventions
 

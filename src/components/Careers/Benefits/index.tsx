@@ -2,18 +2,6 @@ import React from 'react'
 
 import { Structure } from '../../Structure'
 import { mergeClassList } from '../../../lib/utils'
-import compensationImg from './images/compensation.svg'
-import hackerHouseImg from './images/hacker-house.svg'
-import ptoImg from './images/pto.svg'
-import meetingFreeDaysImg from './images/meeting-free-days.svg'
-import insuranceImg from './images/insurance.svg'
-import trainingBudgetImg from './images/training-budget.svg'
-import coworkingCreditImg from './images/coworking-credit.svg'
-import homeOfficeImg from './images/home-office.svg'
-import carbonOffsettingImg from './images/carbon-offsetting.svg'
-import retirementImg from './images/retirement.svg'
-import spillMentalHealthImg from './images/spill-mental-health.svg'
-import companyOffsitesImg from './images/company-offsites.svg'
 
 interface BenefitProps {
     image: string
@@ -78,8 +66,8 @@ export const benefits = [
         image: 'https://res.cloudinary.com/dmukukwp6/image/upload/training_budget_8204ae2beb.svg',
     },
     {
-        title: 'Access to our Hedge House',
-        details: 'Work with co-workers (or by yourself) in Cambridge, UK and stay for free whenever you want.',
+        title: 'Access to Hogpatch and the Hedgehouse',
+        details: 'Work with coworkers (or by yourself) at Hogpatch in San Francisco or the Hedgehouse in London.',
         image: 'https://res.cloudinary.com/dmukukwp6/image/upload/hacker_house_e8a9eda3cb.svg',
     },
     {

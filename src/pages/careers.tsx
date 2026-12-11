@@ -2,7 +2,6 @@ import React, { useRef, useState } from 'react'
 import { CareersHero } from '../components/Careers/CareersHero'
 import { Transparency } from '../components/Careers/Transparency'
 import { SEO } from '../components/seo'
-import MegaQuote from 'components/Careers/MegaQuote'
 import CompanyHandbook from 'components/Careers/Handbook'
 import IdealEmployeeProfile from 'components/Careers/IdealEmployeeProfile'
 import BenefitsUnexpected from 'components/Careers/BenefitsUnexpected'
@@ -16,7 +15,6 @@ import { Pizza } from 'components/Careers/Pizza'
 import FunStuff from 'components/Careers/FunStuff'
 import { JobListings } from 'components/Careers/JobListings'
 import Editor from 'components/Editor'
-import ScrollArea from 'components/RadixUI/ScrollArea'
 import OSButton from 'components/OSButton'
 import { IconList } from '@posthog/icons'
 import { Popover } from 'components/RadixUI/Popover'
@@ -25,18 +23,17 @@ import Tooltip from 'components/RadixUI/Tooltip'
 const careersTableOfContents = [
     { url: '#hero', value: 'Open roles', depth: 0 },
     { url: '#small-teams', value: 'Small teams', depth: 0 },
-    { url: '#pizza', value: 'Does pineapple belong on pizza?', depth: 0 },
     { url: '#compensation', value: 'Compensation', depth: 0 },
+    { url: '#pizza', value: 'Does pineapple belong on pizza?', depth: 0 },
     { url: '#interview-process', value: 'Interview process', depth: 0 },
     { url: '#note', value: 'Founder note', depth: 0 },
-    { url: '#quote', value: 'A really long quote', depth: 0 },
-    { url: '#handbook', value: 'Company handbook', depth: 0 },
     { url: '#iep', value: 'IEP (Ideal employee profile)', depth: 0 },
     { url: '#unexpected-benefits', value: 'Unexpected benefits', depth: 0 },
     { url: '#benefits', value: 'The boring benefits', depth: 0 },
     { url: '#transparency', value: 'Transparency', depth: 0 },
     { url: '#fun-stuff', value: 'Fun stuff', depth: 0 },
     { url: '#team-quotes', value: 'Team quotes', depth: 0 },
+    { url: '#handbook', value: 'Company handbook', depth: 0 },
 ]
 
 const IndexPage = () => {
@@ -54,13 +51,56 @@ const IndexPage = () => {
                 type="careers"
                 maxWidth="100%"
                 proseSize="base"
+                hasPadding={false}
                 bookmark={{
                     title: 'Careers',
                     description: 'Join the PostHog team',
                 }}
             >
-                <ScrollArea className="h-full max-w-screen-xl mx-auto">
-                    <div ref={ref} className="fixed bottom-4 right-4 z-20">
+                <div className="overflow-x-clip">
+                    <div id="hero">
+                        <CareersHero />
+                    </div>
+                    <div className="max-w-7xl mx-auto px-4 @xl:px-8 pt-20 pb-4 flex flex-col gap-16 @3xl:gap-24 text-primary">
+                        <JobListings />
+                        <div id="small-teams">
+                            <SmallTeams />
+                        </div>
+                        <div id="compensation">
+                            <Compensation />
+                        </div>
+                        <div id="pizza">
+                            <Pizza />
+                        </div>
+                        <div id="interview-process">
+                            <InterviewProcessOverview />
+                        </div>
+                        <div id="note">
+                            <FounderNote />
+                        </div>
+                        <div id="iep">
+                            <IdealEmployeeProfile />
+                        </div>
+                        <div id="unexpected-benefits">
+                            <BenefitsUnexpected />
+                        </div>
+                        <div>
+                            <BenefitsUsual />
+                        </div>
+                        <div id="transparency">
+                            <Transparency />
+                        </div>
+                        <div id="team-quotes">
+                            <TeamQuotes />
+                        </div>
+                        <div id="fun-stuff">
+                            <FunStuff />
+                        </div>
+                        <div id="handbook">
+                            <CompanyHandbook />
+                        </div>
+                    </div>
+                    <div ref={ref} className="sticky bottom-4 z-20 flex h-0 items-end justify-end pr-4">
                         <Popover
                             trigger={
                                 <span className="[&>span>div]:rounded-full">
@@ -92,9 +132,9 @@ const IndexPage = () => {
                                             className="font-semibold text-sm hover:underline block p-1"
                                             onClick={() => {
                                                 setShowTableOfContents(false)
-                                                const container = ref.current
-                                                    ?.closest('[data-radix-scroll-area-viewport]')
-                                                    ?.parentElement?.closest('[data-radix-scroll-area-viewport]')
+                                                const container = ref.current?.closest(
+                                                    '[data-radix-scroll-area-viewport]'
+                                                )
                                                 const el = container?.querySelector(item.url)
                                                 if (!el) return
                                                 container?.scrollTo({
@@ -110,52 +150,7 @@ const IndexPage = () => {
                             </ul>
                         </Popover>
                     </div>
-                    <div className="max-w-7xl mx-auto pt-8">
-                        <div id="hero">
-                            <CareersHero />
-                            <JobListings />
-                        </div>
-                        <div id="small-teams">
-                            <SmallTeams />
-                        </div>
-                        <div id="pizza">
-                            <Pizza />
-                        </div>
-                        <div id="compensation">
-                            <Compensation />
-                        </div>
-                        <div id="interview-process">
-                            <InterviewProcessOverview />
-                        </div>
-                        <div id="note">
-                            <FounderNote />
-                        </div>
-                        <div id="quote">
-                            <MegaQuote />
-                        </div>
-                        <div id="handbook">
-                            <CompanyHandbook />
-                        </div>
-                        <div id="iep">
-                            <IdealEmployeeProfile />
-                        </div>
-                        <div id="unexpected-benefits">
-                            <BenefitsUnexpected />
-                        </div>
-                        <div>
-                            <BenefitsUsual />
-                        </div>
-                        <div id="transparency">
-                            <Transparency />
-                        </div>
-                        <div id="fun-stuff">
-                            <FunStuff />
-                        </div>
-                        <div id="team-quotes">
-                            <TeamQuotes />
-                        </div>
-                    </div>
-                </ScrollArea>
+                </div>
             </Editor>
         </>
     )

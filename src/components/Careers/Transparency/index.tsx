@@ -1,148 +1,98 @@
 import React from 'react'
+import { Emphasis } from 'components/UI/Emphasis'
+import { Card } from 'components/UI/Card'
+import chartHog from 'hoggies/chart.png'
+import moneyHog from 'hoggies/money.png'
+import surveyHog from 'hoggies/survey.png'
+import './styles.css'
 
-import { Structure } from '../../Structure'
-import { mergeClassList } from '../../../lib/utils'
-import { BoardMeetings, Compensation, Feedback, Finances } from 'components/Careers/Images'
-import boardMeetingsImg from './images/board-meetings.svg'
-import financesImg from './images/finances.svg'
-import feedbackImg from './images/feedback.svg'
-import { Logo } from '@posthog/brand/logo'
-import { StaticImage } from 'gatsby-plugin-image'
-import { CallToAction } from 'components/CallToAction'
-import HoggieImage from 'components/HoggieImage'
-import hedgehogCommuterPng from 'hoggies/commuter.png'
+const nothing = 'https://res.cloudinary.com/dmukukwp6/image/upload/nothing_febf783c7d.svg'
 
-interface TransparencyFeatureProps {
-    Image: any
-    title: string
-    children: any
-    className?: string
-}
+const tiles = [
+    {
+        title: 'Board meetings',
+        hog: chartHog,
+        body: "We share slides from each board meeting internally. When everyone knows the direction we're headed and the obstacles we face, they can decide where their time is best spent.",
+    },
+    {
+        title: 'Fundraising & finances',
+        hog: moneyHog,
+        body: "We keep our team informed about fundraising during the process and share a monthly report covering revenue, runway, and more. It's nice when you can see your hard work paying off (literally).",
+    },
+    {
+        title: 'Constructive feedback',
+        hog: surveyHog,
+        body: 'Transparency is a two-way street. We encourage individual feedback and run regular 360-degree group sessions during small team off-sites, so everyone can improve.',
+    },
+]
 
-interface TransparencyMattersProps {
-    title: string
-    description: string
-    className?: string
-}
-
-const TransparencyMattersItem = ({ title, description, className = '' }: TransparencyMattersProps) => {
-    const classList = mergeClassList('text-left', className)
-
+const Cards = () => {
     return (
-        <div className={classList}>
-            <div className="text-left">
-                <h5 className="mb-2">{title}</h5>
-                <p className="">{description}</p>
-            </div>
-        </div>
-    )
-}
-
-const TransparencyFeature = ({ Image, title, children, className = '' }: TransparencyFeatureProps) => {
-    const classList = mergeClassList('flex flex-col w-full justify-between items-start', className)
-
-    return (
-        <div className={classList}>
-            <div className="flex-shrink-0 flex justify-center items-start w-auto">
-                <Image className="size-16 lg:size-24" />
-            </div>
-            <div className="flex-grow text-left pt-2">
-                <h3 className="my-2 text-xl">{title}</h3>
-
-                {children}
-            </div>
+        <div className="mt-4 grid gap-6 text-left @2xl:grid-cols-3">
+            {tiles.map(({ title, hog, body }) => (
+                <div key={title} className="pt-24">
+                    <div className="relative h-full">
+                        <img
+                            src={hog}
+                            alt=""
+                            draggable={false}
+                            className="pointer-events-none absolute bottom-full left-1/2 z-10 h-36 w-auto -translate-x-1/2 translate-y-10 select-none"
+                        />
+                        <Card.Root
+                            appearance="glass"
+                            padding="lg"
+                            className="careers-hog-cutout h-full"
+                            style={{ '--hog': `url(${hog})` } as React.CSSProperties}
+                        >
+                            <h3 className="mb-2 mt-0 text-xl">{title}</h3>
+                            <p className="m-0 text-base">{body}</p>
+                        </Card.Root>
+                    </div>
+                </div>
+            ))}
         </div>
     )
 }
 
 export const Transparency = () => {
-    const getPreviousMonth = () => {
-        const now = new Date()
-        now.setMonth(now.getMonth() - 1)
-        return now.toLocaleString('default', { month: 'long', year: 'numeric' })
-    }
-
-    const handleOpenReport = () => {
-        alert("Nice try... you'll have to join us first!")
-    }
-
     return (
         <section id="transparency" className="@container careers-transparency">
-            <div className="w-11/12 max-w-4xl mx-auto @2xl:text-center">
-                <h2 className="text-2xl @3xl:text-4xl">
-                    The most transparent company, <em className="text-red dark:text-yellow">ever</em>
+            <div className="pt-12 @4xl:pt-0">
+                <h2 className="mb-3 mt-0 flex items-end gap-2 pr-24 text-2xl @3xl:text-4xl @4xl:pr-0">
+                    <span className="min-w-0">
+                        Even more <Emphasis color="corn-blue">transparent</Emphasis> than this image
+                    </span>
+                    <span className="relative shrink-0 self-start @4xl:self-auto">
+                        <svg
+                            viewBox="0 0 120 60"
+                            className="w-12 -scale-y-100 text-secondary @4xl:w-20 @4xl:translate-y-2 @4xl:scale-y-100"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M4 14C30 2 62 4 80 22S102 46 112 48" />
+                            <path d="M97 49L113 48L106 34" />
+                        </svg>
+                        <img
+                            src={nothing}
+                            alt=""
+                            width={37}
+                            height={37}
+                            draggable={false}
+                            className="absolute bottom-full left-full z-20 mb-2 size-20 max-w-none @4xl:bottom-auto @4xl:top-full @4xl:mb-0 @4xl:mt-11 @4xl:size-24 select-none opacity-0 transition-opacity duration-300 hover:opacity-100"
+                        />
+                    </span>
                 </h2>
-                <h4 className="lg:text-center opacity-70 font-medium max-w-2xl mx-auto leading-tight text-lg">
+                <h4 className="mb-0 mt-0 max-w-xl text-lg font-medium leading-tight opacity-70">
                     We're open-source and fully remote. In order to enable teams to make great decisions, we share as
                     much information as we can. This includes:
                 </h4>
             </div>
 
-            <div className="w-full max-w-screen-xl @2xl:mx-auto mt-8 mb-16 text-left grid @2xl:grid-cols-3 gap-4">
-                <div className="bg-accent mx-4 @2xl:mx-0 px-4 py-8 rounded">
-                    <TransparencyFeature title="Board meetings" Image={BoardMeetings} className="max-w-md mx-auto">
-                        <p className="mb-0 text-base">
-                            We share slides from each board meeting internally. When everyone knows the direction we're
-                            headed and the obstacles we face, they can decide where their time is best spent.
-                        </p>
-                    </TransparencyFeature>
-                </div>
-
-                <div className="bg-accent mx-4 @2xl:mx-0 px-4 py-8 rounded">
-                    <TransparencyFeature title="Fundraising & finances" Image={Finances} className="max-w-md mx-auto">
-                        <p className="mb-0 text-base">
-                            We keep our team informed about fundraising during the process and share a monthly report
-                            covering revenue, runway, and more. It's nice when you can see your hard work paying off
-                            (literally).
-                        </p>
-                    </TransparencyFeature>
-                </div>
-
-                <div className="bg-accent mx-4 @2xl:mx-0 px-4 py-8 rounded">
-                    <TransparencyFeature title="Constructive feedback" Image={Feedback} className="max-w-md mx-auto">
-                        <p className="mb-0 text-base">
-                            Transparency is a two-way street. We encourage individual feedback and run regular
-                            360-degree group sessions during small team off-sites, so everyone can improve.
-                        </p>
-                    </TransparencyFeature>
-                </div>
-            </div>
-
-            <h3 className="text-3xl lg:text-4xl mb-4 text-center">Latest monthly financial report</h3>
-
-            <div className="flex justify-center max-w-5xl mx-auto">
-                <div className="bg-white aspect-video dark:bg-accent-dark rounded-md p-4 xs:px-6 xl:py-6 xl:px-8 mx-4 xl:mx-8 border border-primary relative w-full">
-                    <div className="absolute left-0 top-0 w-full h-full bg-black/40 z-10 rounded-md"></div>
-                    <Logo className="h-6 xs:h-8 sm:h-12 -ml-3 xs:ml-0 mb-4 sm:mb-8 @2xl:mb-10" width="auto" />
-                    <div className="text-2xl xs:text-[1.5rem] sm:text-[2rem] @2xl:text-[3rem] lg:text-[4rem] font-extrabold font-['Helvetica','Arial'] mb-1 xs:mb-2 @2xl:mb-4 lg:mb-8">
-                        Management report
-                    </div>
-                    <div className="text-lg xs:text-xl sm:text-2xl lg:text-4xl font-semibold font-['Helvetica','Arial']">
-                        {getPreviousMonth()}
-                    </div>
-                    <div className="absolute top-4 right-4">
-                        <span className="bg-black/60 rounded text-white px-2 py-1 text-sm font-semibold">1 of 8</span>
-                    </div>
-                    <div className="absolute bottom-2 right-2">
-                        <HoggieImage
-                            width={260}
-                            src={hedgehogCommuterPng}
-                            alt="This hog's presenting in a suit and tie"
-                            className="w-32 xs:w-32 sm:w-48 @2xl:w-64"
-                        />
-                    </div>
-                    <div className="absolute bottom-3 left-3 xs:bottom-6 xs:left-6">
-                        <span className="text-red uppercase border border-red rounded-sm text-xs @2xl:text-sm p-1 font-bold font-['Helvetica','Arial']">
-                            Confidential
-                        </span>
-                    </div>
-                    <div className="absolute z-20 left-0 top-0 w-full h-full flex justify-center items-center">
-                        <CallToAction type="secondary" onClick={handleOpenReport}>
-                            Open report
-                        </CallToAction>
-                    </div>
-                </div>
-            </div>
+            <Cards />
         </section>
     )
 }

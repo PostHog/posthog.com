@@ -1,87 +1,33 @@
 import HoggieImage from 'components/HoggieImage'
 import React from 'react'
-import Link from 'components/Link'
-import { CallToAction } from 'components/CallToAction'
-import chapters from '../../../navs/handbook.json'
-import { StaticImage } from 'gatsby-plugin-image'
+import { ButtonLink } from 'components/UI/Button'
+import { Emphasis } from 'components/UI/Emphasis'
 import hedgehogReadingIsMagicPng from 'hoggies/reading-is-magic.png'
 
-const CompanyHandbook: React.FC = () => {
-    return (
-        <section id="handbook" className="@container mb-12">
-            <div className="relative mb-12">
-                <h2>Get to know us in our company handbook</h2>
-
-                <div className="@xl:float-right @xl:ml-4 @xl:-mt-8 @4xl:-mt-14 @5xl:-mt-20">
-                    <HoggieImage
-                        src={hedgehogReadingIsMagicPng}
-                        alt="This hog has an answer"
-                        height={250}
-                        width={330}
-                        imgClassName="w-48 @xl:w-64 @2xl:w-80"
-                    />
-                </div>
-
-                <p className="mb-2">
-                    Almost any question you'll have about working here is answered in our public handbook. But here are
-                    some highlights you might be interested to know:
+const CompanyHandbook: React.FC = () => (
+    <section id="handbook" className="@container not-prose mb-16">
+        <div className="grid items-center gap-x-12 gap-y-6 @3xl:grid-cols-[minmax(0,1fr)_auto]">
+            <div className="flex flex-col items-start gap-4">
+                <h2 className="m-0 text-4xl font-bold leading-tight">
+                    Hungry for <Emphasis color="lemon">more?</Emphasis>
+                </h2>
+                <p className="m-0 max-w-xl text-lg text-secondary">
+                    You can find nearly anything about working here in our company handbook.
                 </p>
-                <ul className="mb-4">
-                    <li>Our revenue is over $50 million a year</li>
-                    <li>
-                        We're{' '}
-                        <Link href="/handbook/finance" state={{ newWindow: true }}>
-                            default alive
-                        </Link>
-                    </li>
-                    <li>If you join us, you will be expected to take a stance on if pineapple belongs on pizza</li>
-                </ul>
-                {/* Flex wrapper so the block-level CTA sizes to its label instead of spanning the full width */}
-                <div className="flex">
-                    <CallToAction
-                        href="/handbook"
-                        type="secondary"
-                        size="sm"
-                        state={{ newWindow: true }}
-                        className="mx-px"
-                    >
-                        Visit the handbook
-                    </CallToAction>
-                </div>
+                <ButtonLink to="/handbook" state={{ newWindow: true }}>
+                    Read the handbook
+                </ButtonLink>
             </div>
-            <aside>
-                <div className="not-prose bg-white dark:bg-dark rounded p-4 @3xl:px-6 xl:py-6 xl:px-8 @3xl:w-auto border border-primary">
-                    <h4 className="mb-3">Handbook chapters</h4>
-                    {chapters.map((category) => {
-                        return (
-                            <div key={category.name} className="">
-                                <ol className="p-0 -ml-4 -mr-4">
-                                    {category.links.map((link) => {
-                                        return (
-                                            <li key={link.to} className="list-none px-1">
-                                                <Link
-                                                    to={link.to}
-                                                    className="group flex justify-between baseline relative bg-bullet-light dark:bg-bullet-dark bg-repeat-x bg-center bg-[length:8px_8px] text-primary rounded border border-transparent hover:border-primary hover:translate-y-[-1px] active:translate-y-[1px] active:transition-all min-h-[28px] py-1 text-sm font-medium no-underline"
-                                                    state={{ newWindow: true }}
-                                                >
-                                                    <span className="relative inline-block pl-3 pr-2 bg-white -ml-px group-hover:ml-0 dark:bg-dark truncate no-underline">
-                                                        {link.name}
-                                                    </span>
-                                                    <span className="relative pr-2 bg-white dark:bg-dark w-10 -mr-px group-hover:mr-0 text-center text-sm no-underline">
-                                                        {link.order}
-                                                    </span>
-                                                </Link>
-                                            </li>
-                                        )
-                                    })}
-                                </ol>
-                            </div>
-                        )
-                    })}
-                </div>
-            </aside>
-        </section>
-    )
-}
+            <HoggieImage
+                src={hedgehogReadingIsMagicPng}
+                alt="A hedgehog reading the handbook"
+                height={250}
+                width={330}
+                className="justify-self-center @3xl:justify-self-end"
+                imgClassName="w-48 @3xl:w-60"
+            />
+        </div>
+    </section>
+)
 
 export default CompanyHandbook

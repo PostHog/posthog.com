@@ -1,0 +1,12 @@
+.careers-hog-cutout {
+    mask-image: var(--hog), linear-gradient(#000, #000);
+    mask-size: auto 144px, 100% 100%;
+    mask-position: center -104px, 0 0;
+    mask-repeat: no-repeat;
+    mask-composite: exclude;
+    -webkit-mask-image: var(--hog), linear-gradient(#000, #000);
+    -webkit-mask-size: auto 144px, 100% 100%;
+    -webkit-mask-position: center -104px, 0 0;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-composite: xor;
+}

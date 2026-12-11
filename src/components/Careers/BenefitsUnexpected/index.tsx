@@ -1,80 +1,63 @@
 import React from 'react'
 import Link from 'components/Link'
+import { Emphasis } from 'components/UI/Emphasis'
 import CloudinaryImage from 'components/CloudinaryImage'
-import HoggieImage from 'components/HoggieImage'
-import hedgehogFloatPng from 'hoggies/float.png'
+import { useMixtapes } from 'hooks/useMixtapes'
+
+const RecentMixtapes = () => {
+    const { mixtapes } = useMixtapes({ limit: 3 })
+    if (!mixtapes.length) return null
+    return (
+        <ul className="not-prose m-0 grid max-w-lg list-none gap-1.5 p-0">
+            {mixtapes.map(({ id, attributes }) => (
+                <li key={id} className="flex items-center gap-2">
+                    <span aria-hidden className="text-lg leading-none">
+                        💿
+                    </span>
+                    <Link to={`/fm?mixtape=${id}`} className="truncate font-semibold">
+                        {attributes.title || 'Untitled mixtape'}
+                    </Link>
+                </li>
+            ))}
+        </ul>
+    )
+}
 
 const BenefitsUnexpected: React.FC = () => {
     return (
-        <section className="max-w-7xl mx-auto px-4 pt-8 pb-12 grid gap-12 xl:gap-16">
+        <section className="max-w-7xl mx-auto px-4 grid gap-12 xl:gap-16">
             <div className="-mb-4">
-                <h2 className="text-center text-2xl @3xl:text-5xl mb-2">
-                    <em className="text-red dark:text-yellow">Unexpected</em> benefits
+                <h2 className="text-center text-2xl @3xl:text-5xl mt-0 mb-2">
+                    <Emphasis color="violet">Unexpected</Emphasis> benefits
                 </h2>
                 <p className="text-center font-semibold opacity-75 mb-0">Perks you'll only find here</p>
             </div>
 
-            <div className="grid md:grid-cols-2 md:items-center md:gap-8 lg:gap-12">
-                <aside className="order-2 md:order-1 relative pb-8 md:pb-0">
-                    <div className="dark:hidden">
+            <div className="grid md:grid-cols-2 md:items-center gap-4 md:gap-8 lg:gap-12">
+                <aside className="order-2 md:order-1">
+                    <div className="overflow-hidden shadow-xl rounded relative -rotate-1 leading-[0]">
                         <CloudinaryImage
-                            src="https://res.cloudinary.com/dmukukwp6/image/upload/meeting_free_days_c52171b6a2.png"
-                            alt="Calendar with two glorious days of no meetings"
-                        />
-                    </div>
-                    <div className="hidden dark:block">
-                        <CloudinaryImage
-                            src="https://res.cloudinary.com/dmukukwp6/image/upload/meeting_free_days_dark_6b6fb3a25d.png"
-                            alt="Calendar with two glorious days of no meetings"
-                        />
-                    </div>
-                    <div className="lg:hidden absolute left-0 bottom-0 z-10">
-                        <CloudinaryImage
-                            src="https://res.cloudinary.com/dmukukwp6/image/upload/police_hog_quote_1db93f2a05.png"
-                            alt="Look at all those empty time slots!"
-                            className="w-[194px] absolute ml-24 -mt-8"
-                        />
-                        <HoggieImage
-                            src={hedgehogFloatPng}
-                            mirror
-                            alt="Police hog sez..."
-                            className="w-[106px] -scale-x-1"
+                            src="https://res.cloudinary.com/dmukukwp6/image/upload/flow_state_633b6584ca.jpg"
+                            alt="A PostHog team member in a hoodie and headphones throwing up peace signs at their laptop"
                         />
                     </div>
                 </aside>
                 <div className="order-1 md:order-2 relative">
                     <h3 className="text-2xl mt-0 mb-2">
-                        <span className="text-red dark:text-yellow">Two meeting-free days</span> per week
+                        <Emphasis color="blue">Two meeting-free days</Emphasis> per week
                     </h3>
                     <p className="max-w-lg mb-3">
-                        After extensive research, we've found the best way to ship fast is to have fewer meetings.
+                        After extensive research, we've found the best way to ship fast is to have fewer meetings. Pop
+                        in one of our <Link to="/fm">curated playlists</Link> and immerse yourself in the flow state.
                     </p>
-
-                    <p className="text-sm opacity-75 max-w-lg mb-3">
-                        *Illustration is not indicative of a product engineer’s calendar at PostHog. We actually have
-                        relatively few meetings.
-                    </p>
-
-                    <div className="hidden lg:block scale-100 hover:scale-[1.2] transition-all duration-200 relative left-0 hover:left-4 rotate-0 hover:rotate-3">
-                        <CloudinaryImage
-                            src="https://res.cloudinary.com/dmukukwp6/image/upload/police_hog_quote_1db93f2a05.png"
-                            alt="Look at all those empty time slots!"
-                            className="w-[194px] -mb-4 -ml-2 absolute left-24"
-                        />
-                        <HoggieImage
-                            src={hedgehogFloatPng}
-                            mirror
-                            alt="Police hog sez..."
-                            className="w-[106px] mt-12"
-                        />
-                    </div>
+                    <RecentMixtapes />
                 </div>
             </div>
 
             <div className="grid md:grid-cols-2 items-start lg:items-center gap-4 md:gap-8 lg:gap-12">
                 <div className="relative">
                     <h3 className="text-2xl mt-0 mb-2">
-                        Company off-sites <span className="text-red dark:text-yellow">in exotic locations</span>
+                        Company off-sites <Emphasis color="teal">in exotic locations</Emphasis>
                     </h3>
                     <p className="max-w-lg mb-3">
                         Each year we organize fully paid company off-sites. The highlight is the hackathon where we team
@@ -106,7 +89,7 @@ const BenefitsUnexpected: React.FC = () => {
                     </div>
                 </div>
                 <aside>
-                    <div className="border-8 border-white shadow-xl rounded relative rotate-1 leading-[0]">
+                    <div className="overflow-hidden shadow-xl rounded relative rotate-1 leading-[0]">
                         <CloudinaryImage
                             src="https://res.cloudinary.com/dmukukwp6/image/upload/mykonos_46df79172b.png"
                             alt=""
@@ -120,7 +103,7 @@ const BenefitsUnexpected: React.FC = () => {
 
             <div className="grid md:grid-cols-2 md:items-center gap-4 md:gap-8 lg:gap-12">
                 <aside className="order-2 md:order-1 relative">
-                    <div className="border-8 border-white shadow-xl rounded relative -rotate-1 leading-[0]">
+                    <div className="overflow-hidden shadow-xl rounded relative -rotate-1 leading-[0]">
                         <CloudinaryImage
                             src="https://res.cloudinary.com/dmukukwp6/image/upload/dope_4aa60cc563.png"
                             alt=""
@@ -149,7 +132,7 @@ const BenefitsUnexpected: React.FC = () => {
             <div className="grid md:grid-cols-2 items-start lg:items-center md:gap-8 lg:gap-12">
                 <div className="relative">
                     <h3 className="text-2xl mt-0 mb-2">
-                        <span className="text-red dark:text-yellow">Small team</span> off-sites
+                        <Emphasis color="coral">Small team</Emphasis> off-sites
                     </h3>
                     <p className="max-w-lg mb-3">
                         You'll meet up with your small team somewhere fun periodically. Sometimes multiple small teams
@@ -161,13 +144,13 @@ const BenefitsUnexpected: React.FC = () => {
                     </p>
                 </div>
                 <aside>
-                    <div className="border-8 border-white shadow-xl rounded relative rotate-1 leading-[0]">
+                    <div className="overflow-hidden shadow-xl rounded relative rotate-1 leading-[0]">
                         <CloudinaryImage
-                            src="https://res.cloudinary.com/dmukukwp6/image/upload/austin_64d134c725.png"
+                            src="https://res.cloudinary.com/dmukukwp6/image/upload/offsite_cartagena_1dbe8516c2.jpg"
                             alt=""
                         />
                         <div className="absolute bottom-0 left-0 w-full text-white bg-gradient-to-b from-black/0 to-black/50 p-2 pt-8 text-sm">
-                            The Website &amp; Docs + Marketing teams floating down Lake Austin
+                            The Feature Flags team at their off-site in Cartagena, Colombia
                         </div>
                     </div>
                 </aside>
@@ -175,26 +158,25 @@ const BenefitsUnexpected: React.FC = () => {
 
             <div className="grid md:grid-cols-2 items-start md:items-center gap-4 md:gap-8 lg:gap-12">
                 <aside className="order-2 md:order-1">
-                    <div className="border-8 border-white shadow-xl rounded relative -rotate-1 leading-[0]">
+                    <div className="overflow-hidden shadow-xl rounded relative -rotate-1 leading-[0]">
                         <CloudinaryImage
-                            src="https://res.cloudinary.com/dmukukwp6/image/upload/hedgehouse_b2405009b0.png"
+                            src="https://res.cloudinary.com/dmukukwp6/image/upload/hogpatch_lounge_9c044f822a.jpg"
                             alt=""
                         />
                         <div className="absolute bottom-0 left-0 w-full text-white bg-gradient-to-b from-black/0 to-black/50 p-2 pt-8 text-sm">
-                            Where the walls are <em>definitely</em> not YC Pantone orange...
+                            Demo day at Hogpatch, our coworking space in San Francisco
                         </div>
                     </div>
                 </aside>
                 <div className="relative order-1 md:order-2">
                     <h3 className="text-2xl mt-0 mb-2">
-                        Access to the <span className="text-red dark:text-yellow">Hedge Houses</span>
+                        Access to <Emphasis color="green">Hogpatch and the Hedgehouse</Emphasis>
                     </h3>
                     <p className="max-w-lg mb-3">
-                        We have a dedicated <Link to="/handbook/people/hogpatch">coworking space</Link> in San Francisco
-                        (SF) where you'll often find YC founders/members and some of our team working together. In
-                        London, we have a house where you can both work and relax, giving you options for collaborative
-                        or solo work in the city. There's also a house in Cambridge, UK available for employees to work
-                        from or stay at.
+                        In San Francisco, <Link to="/handbook/people/hogpatch">Hogpatch</Link> is our coworking space,
+                        where you'll often find YC founders and some of our team working together. In London, the
+                        Hedgehouse is a house where you can both work and relax, giving you options for collaborative or
+                        solo work in the city.
                     </p>
                 </div>
             </div>
