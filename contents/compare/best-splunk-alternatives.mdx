@@ -43,7 +43,7 @@ This post covers the log management observability, application performance monit
 
 ### What is PostHog?
 
-PostHog (that's us 👋) is an all-in-one developer platform for building self-driving products. It brings [centralized log monitoring](/logs) and [distributed traces](/docs/distributed-tracing) to the same workspace as your [error tracking](/error-tracking), [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), and more, so you can debug user-facing issues without switching between multiple tools.
+PostHog (that's us 👋) is your product's context layer. It brings [centralized log monitoring](/logs) and [distributed traces](/docs/distributed-tracing) to the same workspace as your [error tracking](/error-tracking), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), and more, so you can debug user-facing issues without switching between multiple tools.
 
 
 [Looking at an exception](/error-tracking), the surrounding logs are right there. Watching a [session replay](/session-replay), you see what the backend was doing during that exact interaction. You move from a log line to the user's session to the [feature flag](/feature-flags) they were on without switching tools or rebuilding the timeframe by hand.
@@ -669,7 +669,7 @@ If you need SIEM, enterprise compliance, or petabyte-scale security analytics, t
 
 We're biased, obviously, but we think PostHog is the perfect Splunk replacement if:
 
-- Your problem is debugging, not security, and you want [logs](/logs) next to [error tracking](/error-tracking), [session replay](/session-replay), [product analytics](/product-analytics), and a lot more.
+- Your problem is debugging, not security, and you want [logs](/logs) next to [error tracking](/error-tracking), [session replay](/session-replay), [product analytics](/product-analytics), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and a lot more.
 - You're already on OpenTelemetry, so adopting Logs is a config change, not a migration.
 - You value transparency: we're open source, and pricing is usage-based and public.
 
@@ -716,7 +716,7 @@ Among managed tools, **PostHog** and **Better Stack** are far more predictable t
 
 Several. **Grafana Loki** for log aggregation, **SigNoz** for OpenTelemetry-native logs, metrics, and traces, **Elastic** for full-text search and SIEM, and **OpenSearch**. 
 
-**PostHog** is also open source, with [Logs](/logs) part of its broader developer platform for those interested in building self-driving products.
+**PostHog** is also open source, with [Logs](/logs) as one part of your product's context layer.
 
 </details>
 
@@ -760,7 +760,7 @@ Migration is easiest with an OpenTelemetry-native tool, since **PostHog**, **Sig
 <details>
 <summary>Is there a Splunk alternative with built-in product analytics?</summary>
 
-**PostHog**. Beyond [logs](/logs), it includes [product analytics](/product-analytics), [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [surveys](/surveys), and more, so you can connect a log line to which users were affected and what they were doing. No traditional log tool ties logs to product analytics this way.
+**PostHog**. Beyond [logs](/logs), it includes [product analytics](/product-analytics), [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [surveys](/surveys), and more, so you can connect a log line to which users were affected and what they were doing. No traditional log tool ties logs to product analytics this way.
 
 </details>
 

@@ -120,7 +120,7 @@ concat(
 
 ## Bin events
 
-SQL provides more options for putting events into bins or groups. You can use `if` or `multiIf`expressions to do so.
+SQL provides more options for putting events into bins or groups. You can use `if` or `multiIf` expressions to do so.
 
 For example, you can group events into mobile and desktop by checking the `$os` property for Android and iOS:
 
@@ -132,7 +132,7 @@ multiIf(
 )
 ```
 
-You could also do this by checking screen height and width and using the ternary operator the ternary operator `? :` like this:
+You could also do this by checking screen height and width and using the ternary operator `? :` like this:
 
 ```
 properties.$screen_width < properties.$screen_height and properties.$screen_width < 500 ? 'mobile' : 'desktop'
@@ -140,18 +140,34 @@ properties.$screen_width < properties.$screen_height and properties.$screen_widt
 
 ## Analyzing dates
 
-There are endless ways to analyze dates and times, and SQL enables more of them. The `timestamp` variable provides easy access to the time events happen. With it, you can breakdown by:
+There are endless ways to analyze dates and times, and SQL enables more of them. The `timestamp` variable provides easy access to the time events happen. With it, you can break down by:
 
-- Value of week with `toDayOfWeek(timestamp)`
+- Day of the week with `toDayOfWeek(timestamp)` (1 = Monday, 7 = Sunday)
 - Start date of week events happened with `toStartOfWeek(timestamp)`
 - The gap to now in weeks with `dateDiff('week', timestamp, now())`. `today()` or `yesterday()` could also replace `now()`.
 - Name of month with `dateName('month', timestamp)`
 
-You can also replace `week` in all of these with `second`, `minute`, `hour`, `day`, `month`, `quarter`, and `year`.
+When using `toStartOfWeek` or `dateDiff`, you can replace `week` with `second`, `minute`, `hour`, `day`, `month`, `quarter`, or `year`.
+
+Breaking down by `toDayOfWeek` shows numbers, not day names. To show day names, use this `multiIf` expression:
+
+```
+multiIf(
+	toDayOfWeek(timestamp) = 1, 'Monday',
+	toDayOfWeek(timestamp) = 2, 'Tuesday',
+	toDayOfWeek(timestamp) = 3, 'Wednesday',
+	toDayOfWeek(timestamp) = 4, 'Thursday',
+	toDayOfWeek(timestamp) = 5, 'Friday',
+	toDayOfWeek(timestamp) = 6, 'Saturday',
+	'Sunday'
+)
+```
+
+`toDayOfWeek` uses your project's timezone, not UTC, so timestamps near midnight can count toward a different day than expected. You can check or change the timezone in your [project settings](https://app.posthog.com/settings/environment-customization#date-and-time).
 
 ## JSON arrays
 
-SQL can provides access to JSON properties, which can then be used to [breakdown by arrays](/tutorials/array-filter-breakdown) within that JSON. We can use the `JSONExtractArrayRaw` function to extract an array from JSON. For example, we can break down by active feature flags with the following expression:
+SQL provides access to JSON properties, which can then be used to [breakdown by arrays](/tutorials/array-filter-breakdown) within that JSON. We can use the `JSONExtractArrayRaw` function to extract an array from JSON. For example, we can break down by active feature flags with the following expression:
 
 ```
 arrayJoin(
