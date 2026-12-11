@@ -2,8 +2,26 @@ import React from 'react'
 import Link from 'components/Link'
 import { Emphasis } from 'components/UI/Emphasis'
 import CloudinaryImage from 'components/CloudinaryImage'
-import HoggieImage from 'components/HoggieImage'
-import hedgehogFloatPng from 'hoggies/float.png'
+import { useMixtapes } from 'hooks/useMixtapes'
+
+const RecentMixtapes = () => {
+    const { mixtapes } = useMixtapes({ limit: 3 })
+    if (!mixtapes.length) return null
+    return (
+        <ul className="not-prose m-0 grid max-w-lg list-none gap-1.5 p-0">
+            {mixtapes.map(({ id, attributes }) => (
+                <li key={id} className="flex items-center gap-2">
+                    <span aria-hidden className="text-lg leading-none">
+                        💿
+                    </span>
+                    <Link to={`/fm?mixtape=${id}`} className="truncate font-semibold">
+                        {attributes.title || 'Untitled mixtape'}
+                    </Link>
+                </li>
+            ))}
+        </ul>
+    )
+}
 
 const BenefitsUnexpected: React.FC = () => {
     return (
@@ -15,31 +33,12 @@ const BenefitsUnexpected: React.FC = () => {
                 <p className="text-center font-semibold opacity-75 mb-0">Perks you'll only find here</p>
             </div>
 
-            <div className="grid md:grid-cols-2 md:items-center md:gap-8 lg:gap-12">
-                <aside className="order-2 md:order-1 relative pb-8 md:pb-0">
-                    <div className="dark:hidden">
+            <div className="grid md:grid-cols-2 md:items-center gap-4 md:gap-8 lg:gap-12">
+                <aside className="order-2 md:order-1">
+                    <div className="overflow-hidden shadow-xl rounded relative -rotate-1 leading-[0]">
                         <CloudinaryImage
-                            src="https://res.cloudinary.com/dmukukwp6/image/upload/meeting_free_days_c52171b6a2.png"
-                            alt="Calendar with two glorious days of no meetings"
-                        />
-                    </div>
-                    <div className="hidden dark:block">
-                        <CloudinaryImage
-                            src="https://res.cloudinary.com/dmukukwp6/image/upload/meeting_free_days_dark_6b6fb3a25d.png"
-                            alt="Calendar with two glorious days of no meetings"
-                        />
-                    </div>
-                    <div className="lg:hidden absolute left-0 bottom-0 z-10">
-                        <CloudinaryImage
-                            src="https://res.cloudinary.com/dmukukwp6/image/upload/police_hog_quote_1db93f2a05.png"
-                            alt="Look at all those empty time slots!"
-                            className="w-[194px] absolute ml-24 -mt-8"
-                        />
-                        <HoggieImage
-                            src={hedgehogFloatPng}
-                            mirror
-                            alt="Police hog sez..."
-                            className="w-[106px] -scale-x-1"
+                            src="https://res.cloudinary.com/dmukukwp6/image/upload/flow_state_633b6584ca.jpg"
+                            alt="A PostHog team member in a hoodie and headphones throwing up peace signs at their laptop"
                         />
                     </div>
                 </aside>
@@ -48,27 +47,10 @@ const BenefitsUnexpected: React.FC = () => {
                         <Emphasis color="blue">Two meeting-free days</Emphasis> per week
                     </h3>
                     <p className="max-w-lg mb-3">
-                        After extensive research, we've found the best way to ship fast is to have fewer meetings.
+                        After extensive research, we've found the best way to ship fast is to have fewer meetings. Pop
+                        in one of our <Link to="/fm">curated playlists</Link> and immerse yourself in the flow state.
                     </p>
-
-                    <p className="text-sm opacity-75 max-w-lg mb-3">
-                        *Illustration is not indicative of a product engineer’s calendar at PostHog. We actually have
-                        relatively few meetings.
-                    </p>
-
-                    <div className="hidden lg:block scale-100 hover:scale-[1.2] transition-all duration-200 relative left-0 hover:left-4 rotate-0 hover:rotate-3">
-                        <CloudinaryImage
-                            src="https://res.cloudinary.com/dmukukwp6/image/upload/police_hog_quote_1db93f2a05.png"
-                            alt="Look at all those empty time slots!"
-                            className="w-[194px] -mb-4 -ml-2 absolute left-24"
-                        />
-                        <HoggieImage
-                            src={hedgehogFloatPng}
-                            mirror
-                            alt="Police hog sez..."
-                            className="w-[106px] mt-12"
-                        />
-                    </div>
+                    <RecentMixtapes />
                 </div>
             </div>
 
