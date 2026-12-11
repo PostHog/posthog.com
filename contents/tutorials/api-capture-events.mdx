@@ -1,6 +1,9 @@
 ---
 title: Using the PostHog API to capture events
-date: 2025-10-22T00:00:00.000Z
+date: 2026-12-10
+seo:
+  metaTitle: How to capture events with the PostHog API
+  metaDescription: Send events to PostHog with the capture API using curl, Python, and Node. Add properties, batch events, identify and alias users, and capture errors.
 author:
   - ian-vanagas
 showTitle: true
@@ -11,8 +14,7 @@ tags:
   - product analytics
   - product os
 ---
-export const apiEventsLight = "https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/view_event_light_30a37c70a8.png"
-export const apiEventsDark = "https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/view_event_dark_97fe1d29d5.png"
+export const apiEventsLight = "https://res.cloudinary.com/dmukukwp6/image/upload/api_capture_events_s_basic_activity_3ec710eb95.png"
 
 
 PostHog provides [libraries](/docs/getting-started/install?tab=sdks) that make it easy to capture events in popular languages. These libraries are basically wrappers around the API. They handle and automate common tasks like capturing pageviews.
@@ -37,654 +39,554 @@ https://eu.i.posthog.com
 
 ## Capture endpoint
 
-PostHog captures events through `/i/v0/e/` endpoint of your project region.
+PostHog captures events through the `/i/v1/analytics/events` endpoint of your project region. Every request sends a batch of one or more events, and PostHog returns a result for each event.
 
-For your PostHog project (if you're authenticated on [PostHog](https://app.posthog.com/)), the fill URL is:
-
-```bash
-<ph_client_api_host>/i/v0/e/
-```
-
-You can also use the `/batch` endpoint to capture multiple events in one request. We cover this in the [batching events section](#adding-properties-and-batching).
+For your PostHog project (if you're authenticated on [PostHog](https://app.posthog.com/)), the full URL is:
 
 ```bash
-<ph_client_api_host>/batch/
+<ph_client_api_host>/i/v1/analytics/events
 ```
+
+> **Note:** This is [capture v1](/docs/api/capture-v1), PostHog's current capture API. The [legacy `/i/v0/e/` and `/batch/` endpoints](/docs/api/capture) still work and stay supported, but we plan to retire them in the future.
 
 ## Authenticating with the project token
 
-The first thing needed, like the [basic GET request tutorial](/tutorials/api-get-insights-persons), is to authenticate ourselves in the API. Unlike in the GET request tutorial, we can use the project token (the same key you use to initialize a PostHog library). This can be found in your project settings. 
+The first thing needed, like the [basic GET request tutorial](/tutorials/api-get-insights-persons), is to authenticate ourselves in the API. Unlike in the GET request tutorial, we can use the project token (the same key you use to initialize a PostHog library). This can be found in your [project settings](https://app.posthog.com/project/settings).
 
-The project token is a write-only key, which works perfectly for the POST-only endpoints we want to access.
+The project token is a write-only key, which works perfectly for the POST-only endpoints we want to access. Send it in the `Authorization` header as `Bearer` followed by your project token. A personal API key doesn't work here.
 
 ## Basic event capture request
 
-To capture events, all we need is the project token, the data we want to send, and a way to send a request. To capture a new event, you need to send a `POST` request to `<ph_client_api_host>/i/v0/e/` (or the `/i/v0/e` endpoint for your instance) with the project token, event name, and distinct ID.
+To capture events, all we need is the project token, the data we want to send, and a way to send a request. Every request needs these headers:
+
+| Header | Value |
+|--------|-------|
+| `Authorization` | `Bearer` followed by your project token |
+| `Content-Type` | `application/json` |
+| `User-Agent` and `PostHog-Sdk-Info` | A name and version for your client, like `my-backend/1.0.0`. PostHog uses `PostHog-Sdk-Info` to set the `$lib` and `$lib_version` properties. |
+| `PostHog-Request-Id` | A new UUID for each request. Reuse it if you retry the request. |
+| `PostHog-Attempt` | `1`, or the retry number if you retry |
+| `PostHog-Request-Timestamp` | The time you send the request, in [RFC 3339 format](https://datatracker.ietf.org/doc/html/rfc3339). PostHog uses it to correct for a wrong client clock. |
+
+The body has a `created_at` time and a `batch` of events. Each event needs an `event` name, a `uuid`, a `distinct_id`, and a `timestamp`. A [UUIDv7](/docs/api/capture-v1#event-uuids) works best for the `uuid`, but any UUID works, so the examples use the UUIDv4 functions built into each language.
+
+Because every request shares the same headers, we start by writing a small `capture` function, then use it to send a `request` event:
 
 <MultiLanguage>
 
 ```bash
 # curl
-curl -v -L --header "Content-Type: application/json" -d '{
-    "token": "<ph_project_token>",
+now() { date -u +%Y-%m-%dT%H:%M:%S.000Z; }
+
+capture() {
+  curl -s -X POST "<ph_client_api_host>/i/v1/analytics/events" \
+    -H "Authorization: Bearer <ph_project_token>" \
+    -H "Content-Type: application/json" \
+    -H "User-Agent: my-backend/1.0.0" \
+    -H "PostHog-Sdk-Info: my-backend/1.0.0" \
+    -H "PostHog-Request-Id: $(uuidgen)" \
+    -H "PostHog-Attempt: 1" \
+    -H "PostHog-Request-Timestamp: $(now)" \
+    -d "{\"created_at\": \"$(now)\", \"batch\": $1}"
+  echo
+}
+
+capture '[
+  {
     "event": "request",
-    "distinct_id": "ian@posthog.com"
-}' <ph_client_api_host>/i/v0/e/
+    "uuid": "'$(uuidgen)'",
+    "distinct_id": "ian@posthog.com",
+    "timestamp": "'$(now)'"
+  }
+]'
 ```
 
 ```python
+import uuid
+from datetime import datetime, timezone
+
 import requests
-headers = {
-    "Content-Type": "application/json",
-}
 
-body = {
-    "api_key": '<ph_project_token>',
-    "event": "request",
-    "properties": {
-        "distinct_id": "ian@posthog.com"
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
+def capture(events):
+    for event in events:
+        event.setdefault("uuid", str(uuid.uuid4()))
+        event.setdefault("timestamp", now())
+
+    response = requests.post(
+        "<ph_client_api_host>/i/v1/analytics/events",
+        headers={
+            "Authorization": "Bearer <ph_project_token>",
+            "User-Agent": "my-backend/1.0.0",
+            "PostHog-Sdk-Info": "my-backend/1.0.0",
+            "PostHog-Request-Id": str(uuid.uuid4()),
+            "PostHog-Attempt": "1",
+            "PostHog-Request-Timestamp": now(),
+        },
+        json={"created_at": now(), "batch": events},
+    )
+    response.raise_for_status()
+    print(response.json()["results"])
+
+capture([
+    {
+        "event": "request",
+        "distinct_id": "ian@posthog.com",
     }
-}
-
-url = "<ph_client_api_host>/i/v0/e/"
-
-response = requests.post(url, headers=headers, json=body)
-
-print(response.json())
+])
 ```
 
 ```js file=NodeJS
-require('dotenv').config();
+const now = () => new Date().toISOString();
 
-const headers = {
-    "Content-Type": "application/json",
-};
+async function capture(events) {
+    const response = await fetch("<ph_client_api_host>/i/v1/analytics/events", {
+        method: "POST",
+        headers: {
+            "Authorization": "Bearer <ph_project_token>",
+            "Content-Type": "application/json",
+            "User-Agent": "my-backend/1.0.0",
+            "PostHog-Sdk-Info": "my-backend/1.0.0",
+            "PostHog-Request-Id": crypto.randomUUID(),
+            "PostHog-Attempt": "1",
+            "PostHog-Request-Timestamp": now(),
+        },
+        body: JSON.stringify({
+            created_at: now(),
+            batch: events.map((event) => ({ uuid: crypto.randomUUID(), timestamp: now(), ...event })),
+        }),
+    });
+    if (!response.ok) throw new Error(`${response.status} ${await response.text()}`);
+    const { results } = await response.json();
+    console.log(results);
+}
 
-const body = {
-    "api_key": "<ph_project_token>",
-    "event": "request", 
-    "properties": {
-        "distinct_id": "ian@posthog.com"
-    }
-};
-
-const url = "<ph_client_api_host>/i/v0/e/";
-
-fetch(url, {
-    method: 'POST',
-    headers: headers,
-    body: JSON.stringify(body)
-})
-.then(response => response.json())
-.then(data => console.log(data))
-.catch(error => console.error('Error:', error));
+capture([
+    {
+        "event": "request",
+        "distinct_id": "ian@posthog.com",
+    },
+]);
 ```
 
 </MultiLanguage>
+
+In the curl version, `'$(uuidgen)'` and `'$(now)'` close the single quotes, so the shell fills in a new UUID and the current time. The Python and Node versions add a `uuid` and `timestamp` to each event that doesn't have one.
+
+PostHog responds with a result for each event, keyed by its UUID:
+
+```json
+{"results":{"0b8e3f1a-5c2d-4f6e-9a7b-1c2d3e4f5a6b":{"result":"ok"}}}
+```
+
+`ok` means PostHog stored the event. If the result is `drop`, the `details` field says why. See [per-event results](/docs/api/capture-v1#per-event-results) for every result and when to retry.
 
 Once you've done that, you should see the event in your PostHog project's [activity tab](https://app.posthog.com/activity/explore).
 
 <ProductScreenshot
-    imageLight = {apiEventsLight} 
-    imageDark = {apiEventsDark}
+    imageLight = {apiEventsLight}
     classes="rounded"
-    alt="Events"
+    alt="PostHog activity table showing the request and big_request events captured through the API"
 />
 
 ### Adding properties and batching
 
-You can also add arbitrary properties and a timestamp in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601) to this request. If you don't add a timestamp, we automatically set it to the current time. 
+You can also add arbitrary properties to an event, and set its `timestamp` to when the event happened, in RFC 3339 format with milliseconds. PostHog stores the event at the timestamp you send, so an old timestamp won't show in the activity tab's recent events.
 
 <MultiLanguage>
 
 ```bash
-curl -v -L --header "Content-Type: application/json" -d '{
-    "api_key": "<ph_project_token>",
-    "properties": {
-			"request_size": "big",
-			"api_request": true
-		},
-    "timestamp": "2022-09-21 09:03:11.913767",
-    "distinct_id": "ian@posthog.com",
-    "event": "big_request"
-}' <ph_client_api_host>/i/v0/e/
-```
-    
-```python
-import requests
-headers = {
-    "Content-Type": "application/json",
-}
-
-body = {
-    "api_key": '<ph_project_token>',
+capture '[
+  {
     "event": "big_request",
-		"timestamp": "2022-10-21 09:03:11.913767",
+    "uuid": "'$(uuidgen)'",
+    "distinct_id": "ian@posthog.com",
+    "timestamp": "2026-12-10T09:03:11.913Z",
     "properties": {
-        "distinct_id": "ian@posthog.com",
-				"request_size": "big",
-				"api_request": True
+      "request_size": "big",
+      "api_request": true
     }
-}
+  }
+]'
+```
 
-url = "<ph_client_api_host>/i/v0/e/"
-
-response = requests.post(url, headers=headers, json=body)
-
-print(response.json())
+```python
+capture([
+    {
+        "event": "big_request",
+        "distinct_id": "ian@posthog.com",
+        "timestamp": "2026-12-10T09:03:11.913Z",
+        "properties": {
+            "request_size": "big",
+            "api_request": True
+        }
+    }
+])
 ```
 
 ```js file=NodeJS
-
-const headers = {
-    "Content-Type": "application/json",
-};
-
-const body = {
-    "api_key": "<ph_project_token>",
-    "event": "big_request",
-    "timestamp": "2022-10-21 09:03:11.913767",
-    "properties": {
+capture([
+    {
+        "event": "big_request",
         "distinct_id": "ian@posthog.com",
-        "request_size": "big",
-        "api_request": true
-    }
-};
-
-const url = "<ph_client_api_host>/i/v0/e/";
-
-fetch(url, {
-    method: 'POST',
-    headers: headers,
-    body: JSON.stringify(body)
-})
-.then(response => response.json())
-.then(data => console.log(data))
-.catch(error => console.error('Error:', error));
+        "timestamp": "2026-12-10T09:03:11.913Z",
+        "properties": {
+            "request_size": "big",
+            "api_request": true
+        }
+    },
+]);
 ```
 
 </MultiLanguage>
 
-You can also batch these requests together by sending a list of events to the `/batch/` endpoint. This is useful for limiting the number of requests you make. Events can be held, then sent as a batch. PostHog SDKs do this automatically, and we use batching to process events.
+You can also batch events together by adding more of them to the `batch` list. This is useful for limiting the number of requests you make. Events can be held, then sent as a batch. PostHog SDKs do this automatically. The whole request body must be under 10MB.
 
 <MultiLanguage>
 
 ```bash
-curl -v -L --header "Content-Type: application/json" -d '{
-    "api_key": "<ph_project_token>",
-    "batch": [
-        {
-            "event": "batched_event",
-            "properties" : {
-								"distinct_id": "ian@posthog.com",
-                "number_in_batch": 1
-            }
-        },
-        {
-            "event": "batched_event",
-            "properties" : {
-								"distinct_id": "ian@posthog.com",
-                "number_in_batch": 2
-            }
-        }
-    ]
-}' <ph_client_api_host>/batch/
+capture '[
+  {
+    "event": "batched_event",
+    "uuid": "'$(uuidgen)'",
+    "distinct_id": "ian@posthog.com",
+    "timestamp": "'$(now)'",
+    "properties": {
+      "number_in_batch": 1
+    }
+  },
+  {
+    "event": "batched_event",
+    "uuid": "'$(uuidgen)'",
+    "distinct_id": "ian@posthog.com",
+    "timestamp": "'$(now)'",
+    "properties": {
+      "number_in_batch": 2
+    }
+  }
+]'
 ```
 
 ```python
-import requests
-url = "<ph_client_api_host>/batch/"
-
-headers = {
-    "Content-Type": "application/json",
-}
-
-body = {
-    "api_key": "<ph_project_token>",
-    "batch": [
-        {
-            "event": "batched_event",
-            "properties" : {
-                "distinct_id": "ian@posthog.com",
-                "number_in_batch": 1
-            }
-        },
-        {
-            "event": "batched_event",
-            "properties" : {
-                "distinct_id": "ian@posthog.com",
-                "number_in_batch": 2
-            }
+capture([
+    {
+        "event": "batched_event",
+        "distinct_id": "ian@posthog.com",
+        "properties": {
+            "number_in_batch": 1
         }
-    ]
-}
-
-response = requests.post(url, headers=headers, json=body)
-
-print(response.json())
+    },
+    {
+        "event": "batched_event",
+        "distinct_id": "ian@posthog.com",
+        "properties": {
+            "number_in_batch": 2
+        }
+    }
+])
 ```
 
 ```js file=NodeJS
-const headers = {
-    "Content-Type": "application/json",
-};
-
-const body = {
-    "api_key": "<ph_project_token>",
-    "batch": [
-        {
-            "event": "batched_event",
-            "properties" : {
-                "distinct_id": "ian@posthog.com",
-                "number_in_batch": 1
-            }
-        },
-        {
-            "event": "batched_event",
-            "properties" : {
-                "distinct_id": "ian@posthog.com",
-                "number_in_batch": 2
-            }
+capture([
+    {
+        "event": "batched_event",
+        "distinct_id": "ian@posthog.com",
+        "properties": {
+            "number_in_batch": 1
         }
-    ]
-};
-
-const url = `<ph_client_api_host>/batch/`;
-
-fetch(url, {
-    method: 'POST',
-    headers: headers,
-    body: JSON.stringify(body)
-})
-.then(response => response.json())
-.then(data => console.log(data))
-.catch(error => console.error('Error:', error));
+    },
+    {
+        "event": "batched_event",
+        "distinct_id": "ian@posthog.com",
+        "properties": {
+            "number_in_batch": 2
+        }
+    },
+]);
 ```
 
 </MultiLanguage>
 
 ## Identifying and aliasing users
 
-You can also `POST` `$identify` events to add more details about those users. The API has no concept of state so the user information is not added as properties unless you send it in a request. It is not automatically created or included in the request like it is in the [JavaScript](/docs/libraries/js) library.
+You can also send `$identify` events to add more details about those users. The API has no concept of state so the user information is not added as properties unless you send it in a request. It is not automatically created or included in the request like it is in the [JavaScript](/docs/libraries/js) library. The `$identify` event only updates person properties. Unlike `identify()` in the JavaScript library, it doesn't link an anonymous distinct ID to a known one.
 
-You still send identify events to the `/i/v0/e/` endpoint. Use `$set` to set the person properties you want.
+Use `$set` in `properties` to set the person properties you want.
 
 <MultiLanguage>
 
 ```bash
-curl -v -L --header "Content-Type: application/json" -d '{
-    "api_key": "<ph_project_token>",
+capture '[
+  {
+    "event": "$identify",
+    "uuid": "'$(uuidgen)'",
     "distinct_id": "ian@posthog.com",
-    "$set": {
-			"email": "ian@posthog.com",
-			"is_cool": true
-		},
-    "event": "$identify"
-}' <ph_client_api_host>/i/v0/e/
-```
-```python
-import requests
-url = '<ph_client_api_host>/i/v0/e/'
-
-headers = {
-    "Content-Type": "application/json",
-}
-
-body = {
-    "api_key": "<ph_project_token>",
-    "distinct_id": "ian@posthog.com",
-    "$set": {
-			"email": "ian@posthog.com",
-			"is_cool": False
-		},
-    "event": "$identify"
-}
-
-response = requests.post(url, headers=headers, json=body)
-
-print(response.json())
-```
-```js file=NodeJS
-const headers = {
-    "Content-Type": "application/json",
-};
-
-const body = {
-    "api_key": "<ph_project_token>",
-    "distinct_id": "ian@posthog.com",
-    "$set": {
+    "timestamp": "'$(now)'",
+    "properties": {
+      "$set": {
         "email": "ian@posthog.com",
         "is_cool": true
+      }
+    }
+  }
+]'
+```
+
+```python
+capture([
+    {
+        "event": "$identify",
+        "distinct_id": "ian@posthog.com",
+        "properties": {
+            "$set": {
+                "email": "ian@posthog.com",
+                "is_cool": True
+            }
+        }
+    }
+])
+```
+
+```js file=NodeJS
+capture([
+    {
+        "event": "$identify",
+        "distinct_id": "ian@posthog.com",
+        "properties": {
+            "$set": {
+                "email": "ian@posthog.com",
+                "is_cool": true
+            }
+        }
     },
-    "event": "$identify"
-};
-
-const url = "<ph_client_api_host>/i/v0/e/";
-
-fetch(url, {
-    method: 'POST',
-    headers: headers,
-    body: JSON.stringify(body)
-})
-.then(response => response.json())
-.then(data => console.log(data))
-.catch(error => console.error('Error:', error));
+]);
 ```
 
 </MultiLanguage>
 
 ### Aliasing users
 
-If you have two users you'd like to combine together, you can use a `$create_alias` event. See more about this in our [identifying users documentation](/docs/integrate/identifying-users).
+If you want to link another distinct ID to the same user, you can use a `$create_alias` event. See more about this in our [identifying users documentation](/docs/product-analytics/identify).
 
 <MultiLanguage>
 
 ```bash
-curl -v -L --header "Content-Type: application/json" -d '{
-    "api_key": "<ph_project_token>",
+capture '[
+  {
+    "event": "$create_alias",
+    "uuid": "'$(uuidgen)'",
+    "distinct_id": "ian@posthog.com",
+    "timestamp": "'$(now)'",
     "properties": {
-        "distinct_id": "ian@posthog.com",
-        "alias": "ian2@posthog.com"
-    },
-    "event": "$create_alias"
-}' <ph_client_api_host>/i/v0/e/
+      "alias": "ian2@posthog.com"
+    }
+  }
+]'
 ```
 
 ```python
-import requests
-url = '<ph_client_api_host>/i/v0/e/'
-
-headers = {
-    "Content-Type": "application/json",
-}
-
-body = {
-    "api_key": "<ph_project_token>",
-    "properties": {
+capture([
+    {
+        "event": "$create_alias",
         "distinct_id": "ian@posthog.com",
-        "alias": "ian2@posthog.com"
-    },
-    "event": "$create_alias"
-}
-
-response = requests.post(url, headers=headers, json=body)
-
-print(response.json())
+        "properties": {
+            "alias": "ian2@posthog.com"
+        }
+    }
+])
 ```
+
 ```js file=NodeJS
-const headers = {
-    "Content-Type": "application/json",
-};
-
-const body = {
-    "api_key": "<ph_project_token>",
-    "properties": {
+capture([
+    {
+        "event": "$create_alias",
         "distinct_id": "ian@posthog.com",
-        "alias": "ian2@posthog.com"
+        "properties": {
+            "alias": "ian2@posthog.com"
+        }
     },
-    "event": "$create_alias"
-};
-
-const url = "<ph_client_api_host>/i/v0/e/";
-
-fetch(url, {
-    method: 'POST',
-    headers: headers,
-    body: JSON.stringify(body)
-})
-.then(response => response.json())
-.then(data => console.log(data))
-.catch(error => console.error('Error:', error));
+]);
 ```
+
 </MultiLanguage>
+
+PostHog doesn't merge an alias that already belongs to another identified user, for example one your frontend passed to `identify()`. To combine two users like that, send a `$merge_dangerously` event instead. It can't be undone, so read [how to merge users](/docs/product-analytics/identify#how-to-merge-users) first.
 
 ## Capturing errors
 
-Everything is an event in PostHog. [Error tracking](/docs/error-tracking) is no different. You can manually capture errors by sending an `$exception` event with the following properties:
+Everything is an event in PostHog. [Error Tracking](/docs/error-tracking) is no different. You can manually capture errors by sending an `$exception` event with the following properties:
 
 | Property | Description |
 |----------|-------------|
-| `$exception_list` | A list of exception objects with detailed information about each error. Each exception can include a `type`, `value`, `mechanism`, `module`, and a `stacktrace` with `frames` and `type`. You can find the expected schema as types for both [exception](https://github.com/PostHog/posthog/blob/master/rust/cymbal/src/types/mod.rs#L39) and [stack frames](https://github.com/PostHog/posthog/blob/master/rust/cymbal/src/langs/custom.rs#L12) in our Rust repo |
+| `$exception_list` | A list of exception objects with detailed information about each error. Each exception can include a `type`, `value`, `mechanism`, `module`, and a `stacktrace` with `frames` and `type`. You can find the expected schema as types for both [exception](https://github.com/PostHog/posthog/blob/master/rust/cymbal/src/core/types/exception.rs) and [stack frames](https://github.com/PostHog/posthog/blob/master/rust/cymbal/src/core/types/langs/custom.rs) in our Rust code |
 | `$exception_fingerprint` | (Optional) The identifier used to group issues. If not set, a unique hash based on the exception pattern will be generated during ingestion |
+
+The examples below leave out `$exception_fingerprint`, so PostHog groups the errors into issues for you.
 
 Here's an example of how to capture an error:
 
 <MultiLanguage>
 
 ```bash
-curl -X POST "<ph_client_api_host>/i/v0/e/" \
-     -H "Content-Type: application/json" \
-     -d '{
-         "api_key": "<ph_project_token>",
-         "event": "$exception",
-         "properties": {
-             "distinct_id": "ian@posthog.com",
-             "$exception_list": [{
-                 "type": "ScriptError",
-                 "value": "Command not found: fake_command",
-                 "mechanism": {
-                     "handled": true,
-                     "synthetic": false
-                 },
-                 "stacktrace": {
-                     "type": "raw",
-                     "frames": [
-                         {
-                             "platform": "custom",
-                             "lang": "bash",
-                             "function": "main",
-                             "filename": "basic-exception.sh",
-                             "lineno": 15,
-                             "colno": 1,
-                             "module": "script_execution",
-                             "resolved": true,
-                             "in_app": true
-                         },
-                         {
-                             "platform": "custom",
-                             "lang": "bash",
-                             "function": "execute_command",
-                             "filename": "utils.sh",
-                             "lineno": 42,
-                             "colno": 5,
-                             "module": "command_handler",
-                             "resolved": true,
-                             "in_app": true
-                         },
-                         {
-                             "platform": "custom",
-                             "lang": "bash",
-                             "function": "error_event_bash",
-                             "filename": "error_handler.sh",
-                             "lineno": 8,
-                             "colno": 12,
-                             "module": "error_tracking",
-                             "resolved": false,
-                             "in_app": false
-                         }
-                     ]
-                 }
-             }],
-             "$exception_fingerprint": <MD5_HASH_OF_EXCEPTION_MESSAGE>
-         }
-     }'
+capture '[
+  {
+    "event": "$exception",
+    "uuid": "'$(uuidgen)'",
+    "distinct_id": "ian@posthog.com",
+    "timestamp": "'$(now)'",
+    "properties": {
+      "$exception_list": [{
+        "type": "ScriptError",
+        "value": "Command not found: fake_command",
+        "mechanism": {
+          "handled": true,
+          "synthetic": false
+        },
+        "stacktrace": {
+          "type": "raw",
+          "frames": [
+            {
+              "platform": "custom",
+              "lang": "bash",
+              "function": "main",
+              "filename": "basic-exception.sh",
+              "lineno": 15,
+              "colno": 1,
+              "module": "script_execution",
+              "resolved": true,
+              "in_app": true
+            },
+            {
+              "platform": "custom",
+              "lang": "bash",
+              "function": "execute_command",
+              "filename": "utils.sh",
+              "lineno": 42,
+              "colno": 5,
+              "module": "command_handler",
+              "resolved": true,
+              "in_app": true
+            }
+          ]
+        }
+      }]
+    }
+  }
+]'
 ```
 
 ```python
-import requests
-import os
-import traceback
-import hashlib
-import time
-
-url = "<ph_client_api_host>/i/v0/e/"
-
-headers = {
-    "Content-Type": "application/json",
-}
-
 # Create a fake exception for demonstration
 try:
-    # Simulate an error_event_python
     raise ValueError("error_event_python: This is a simulated error for testing")
 except Exception as e:
-    # Get the current traceback
-    tb = traceback.format_exc()
-    
-    # Create exception fingerprint
-    fingerprint = hashlib.md5(str(e).encode()).hexdigest()
-    
-    body = {
-        "api_key": "<ph_project_token>",
-        "event": "$exception",
-        "properties": {
+    capture([
+        {
+            "event": "$exception",
             "distinct_id": "ian@posthog.com",
-            "$exception_list": [{
-                "type": type(e).__name__,
-                "value": str(e),
-                "mechanism": {
-                    "handled": True,
-                    "synthetic": False
-                },
-                "stacktrace": {
-                    "type": "raw",
-                    "frames": [
-                        {
-                            "platform": "custom",
-                            "lang": "python",
-                            "function": "error_event_python",
-                            "filename": "basic-exception.py",
-                            "lineno": 15,
-                            "colno": 1,
-                            "module": "exception_handler",
-                            "resolved": True,
-                            "in_app": True
-                        },
-                        {
-                            "platform": "custom",
-                            "lang": "python",
-                            "function": "simulate_error",
-                            "filename": "error_simulator.py",
-                            "lineno": 8,
-                            "colno": 5,
-                            "module": "testing",
-                            "resolved": True,
-                            "in_app": True
-                        },
-                        {
-                            "platform": "custom",
-                            "lang": "python",
-                            "function": "main",
-                            "filename": "app.py",
-                            "lineno": 42,
-                            "colno": 12,
-                            "module": "application",
-                            "resolved": False,
-                            "in_app": False
-                        }
-                    ]
-                }
-            }],
-            "$exception_fingerprint": fingerprint
+            "properties": {
+                "$exception_list": [{
+                    "type": type(e).__name__,
+                    "value": str(e),
+                    "mechanism": {
+                        "handled": True,
+                        "synthetic": False
+                    },
+                    "stacktrace": {
+                        "type": "raw",
+                        "frames": [
+                            {
+                                "platform": "custom",
+                                "lang": "python",
+                                "function": "error_event_python",
+                                "filename": "basic-exception.py",
+                                "lineno": 15,
+                                "colno": 1,
+                                "module": "exception_handler",
+                                "resolved": True,
+                                "in_app": True
+                            },
+                            {
+                                "platform": "custom",
+                                "lang": "python",
+                                "function": "main",
+                                "filename": "app.py",
+                                "lineno": 42,
+                                "colno": 12,
+                                "module": "application",
+                                "resolved": False,
+                                "in_app": False
+                            }
+                        ]
+                    }
+                }]
+            }
         }
-    }
-
-response = requests.post(url, headers=headers, json=body)
-
-print(response.json())
+    ])
 ```
 
 ```js file=NodeJS
-const crypto = require('crypto');
-
-const headers = {
-    "Content-Type": "application/json",
-};
-
 // Create a fake exception for demonstration
 try {
-    // Simulate an error_event_javascript
-    throw new Error('error_event_javascript: This is a simulated error for testing');
+    throw new Error("error_event_javascript: This is a simulated error for testing");
 } catch (error) {
-    // Create exception fingerprint
-    const fingerprint = crypto.createHash('md5').update(error.message).digest('hex');
-    
-    const body = {
-        "api_key": "<ph_project_token>",
-        "event": "$exception",
-        "properties": {
+    capture([
+        {
+            "event": "$exception",
             "distinct_id": "ian@posthog.com",
-            "$exception_list": [{
-                "type": error.name,
-                "value": error.message,
-                "mechanism": {
-                    "handled": true,
-                    "synthetic": false
-                },
-                "stacktrace": {
-                    "type": "raw",
-                    "frames": [
-                        {
-                            "platform": "custom",
-                            "lang": "javascript",
-                            "function": "error_event_javascript",
-                            "filename": "basic-exception.js",
-                            "lineno": 8,
-                            "colno": 1,
-                            "module": "exception_handler",
-                            "resolved": true,
-                            "in_app": true
-                        },
-                        {
-                            "platform": "custom",
-                            "lang": "javascript",
-                            "function": "simulateError",
-                            "filename": "error-simulator.js",
-                            "lineno": 15,
-                            "colno": 5,
-                            "module": "testing",
-                            "resolved": true,
-                            "in_app": true
-                        },
-                        {
-                            "platform": "custom",
-                            "lang": "javascript",
-                            "function": "main",
-                            "filename": "app.js",
-                            "lineno": 42,
-                            "colno": 12,
-                            "module": "application",
-                            "resolved": false,
-                            "in_app": false
-                        }
-                    ]
-                }
-            }],
-            "$exception_fingerprint": fingerprint
-        }
-    };
-
-    const url = "<ph_client_api_host>/i/v0/e/";
-
-    fetch(url, {
-        method: 'POST',
-        headers: headers,
-        body: JSON.stringify(body)
-    })
-    .then(response => response.json())
-    .then(data => console.log(data))
-    .catch(err => console.error('Error:', err));
+            "properties": {
+                "$exception_list": [{
+                    "type": error.name,
+                    "value": error.message,
+                    "mechanism": {
+                        "handled": true,
+                        "synthetic": false
+                    },
+                    "stacktrace": {
+                        "type": "raw",
+                        "frames": [
+                            {
+                                "platform": "custom",
+                                "lang": "javascript",
+                                "function": "error_event_javascript",
+                                "filename": "basic-exception.js",
+                                "lineno": 8,
+                                "colno": 1,
+                                "module": "exception_handler",
+                                "resolved": true,
+                                "in_app": true
+                            },
+                            {
+                                "platform": "custom",
+                                "lang": "javascript",
+                                "function": "main",
+                                "filename": "app.js",
+                                "lineno": 42,
+                                "colno": 12,
+                                "module": "application",
+                                "resolved": false,
+                                "in_app": false
+                            }
+                        ]
+                    }
+                }]
+            }
+        },
+    ]);
 }
 ```
+
 </MultiLanguage>
 
-While possible, we strongly recommend you stick to using our [error tracking](/docs/error-tracking/installation) SDKs instead of manually capturing errors for features like accurate fingerprinting, source-map support, release tracking, and more.
+While possible, we strongly recommend you stick to using our [Error Tracking](/docs/error-tracking/installation) SDKs instead of manually capturing errors for features like accurate fingerprinting, source-map support, release tracking, and more.
 
 ## Capturing AI Observability events
 
 It's also possible to capture AI Observability events using the API. If you're using a language without [SDK support for AI Observability](/docs/ai-observability/installation), you can use the API to capture events.
 
-To capture AI Observability, you need to capture 4 types of events:
+AI Observability uses 4 types of events:
 
 | Event type   | Event name         | Documentation                          |
 |--------------|-------------------|---------------------------------------------|
@@ -693,12 +595,12 @@ To capture AI Observability, you need to capture 4 types of events:
 | Traces       | `$ai_trace`       | [What are traces?](/docs/ai-observability/traces)            |
 | Embeddings   | `$ai_embedding`   | [What are embeddings?](/docs/ai-observability/embeddings)    |
 
-You can find more information in our [manual capture guide](/docs/ai-observability/installation/manual-capture).
+You can find more information in our [manual capture guide](/docs/ai-observability/installation/manual-capture). Send AI events to `/i/v1/ai/events` instead of `/i/v1/analytics/events`, with the same headers and body. This endpoint accepts larger events, up to 8MB each, and drops any event whose name doesn't start with `$ai_`. See [capturing large AI events](/docs/ai-observability/large-events).
 
 ## Further reading
 
 - [How to use the PostHog API to get insights and persons](/tutorials/api-get-insights-persons)
-- [Documentation on our event capture API endpoint](/docs/api/capture)
+- [Documentation on our capture API (v1)](/docs/api/capture-v1)
 - [How to evaluate and update feature flags with the PostHog API](/tutorials/api-feature-flags)
 - [Manual error tracking capture](/docs/error-tracking/installation/manual)
 - [Manual AI Observability capture](/docs/ai-observability/installation/manual-capture)
