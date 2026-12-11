@@ -296,12 +296,11 @@ export const CareersHero = () => {
                             className="-rotate-3"
                         />
                     </div>
-                    <div className="text-center text-black">
+                    <div className="text-center text-black dark:text-white">
                         <h1 className="m-0 text-2xl @lg:text-3xl @5xl:text-4xl font-bold leading-tight">
                             <Logo
                                 layout="logomark"
                                 variant="mono"
-                                color="#000"
                                 title="PostHog"
                                 className="inline-block h-[0.8em] w-auto align-[-0.05em]"
                             />{' '}
