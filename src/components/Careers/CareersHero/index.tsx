@@ -201,7 +201,7 @@ const Poster = ({ src, title, width, height, className = '' }: PosterProps) => (
         width={width}
         height={height}
         draggable={false}
-        className={`pointer-events-none h-auto w-28 @md:w-32 @3xl:w-36 @5xl:w-40 drop-shadow-md ${className}`}
+        className={`pointer-events-none h-auto w-32 @md:w-36 @3xl:w-44 @5xl:w-48 ${className}`}
     />
 )
 
@@ -234,10 +234,10 @@ export const CareersHero = () => {
                 <div className="relative grid grid-cols-2 @3xl:grid-cols-[1fr_auto_1fr] items-center gap-y-4 pt-4 pb-6 @3xl:py-6">
                     <div className="flex justify-center items-start">
                         <Poster
-                            src={`${POSTER_URL}/poster_cracked_engineers_4974867e9c.png`}
+                            src={`${POSTER_URL}/poster_cracked_engineers_7f6143b896.png`}
                             title="Cracked engineers"
-                            width={579}
-                            height={780}
+                            width={607}
+                            height={811}
                             className="-rotate-3"
                         />
                     </div>
@@ -256,17 +256,17 @@ export const CareersHero = () => {
                     </div>
                     <div className="flex justify-center items-start">
                         <Poster
-                            src={`${POSTER_URL}/poster_ex_founders_026afa7af2.png`}
+                            src={`${POSTER_URL}/poster_ex_founders_fa1b0c215b.png`}
                             title="Ex-founders"
-                            width={600}
-                            height={792}
+                            width={625}
+                            height={825}
                             className="rotate-3"
                         />
                         <Poster
-                            src={`${POSTER_URL}/poster_weird_and_wonderful_dc4ccdf495.png`}
+                            src={`${POSTER_URL}/poster_weird_and_wonderful_19838e72dc.png`}
                             title="Weird and wonderful"
-                            width={498}
-                            height={693}
+                            width={571}
+                            height={789}
                             className="hidden @6xl:block ml-2 mt-8 -rotate-2"
                         />
                     </div>
