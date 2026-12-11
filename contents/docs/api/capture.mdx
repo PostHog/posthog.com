@@ -574,4 +574,7 @@ PostHog returns a `400` error and doesn't ingest the event when:
 
 The response body says which check failed, for example `event submitted without a distinct_id`. On the `/batch` endpoint, one invalid event rejects the whole request, so PostHog ingests none of the events in it.
 
-[Capture v1](/docs/api/capture-v1#per-event-results) checks each event on its own instead: it drops only the invalid event and returns a result for every event in the batch.
+[Capture v1](/docs/api/capture-v1#per-event-results) handles these cases differently:
+
+- An event with an empty name or an empty `distinct_id` is dropped on its own. PostHog stores the other events and returns a result for every event in the batch.
+- An event with no `event` or `distinct_id` field rejects the whole request with a `400` `request_parsing_error`, and PostHog stores none of the events. See [field types](/docs/api/capture-v1#field-types).
