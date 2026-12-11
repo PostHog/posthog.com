@@ -1,0 +1,25 @@
+Initialize PostHog and wrap your app with the `PostHogProvider` in your `app/entry.client.tsx` file:
+
+```typescript file=app/entry.client.tsx
+import { startTransition, StrictMode } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { HydratedRouter } from "react-router/dom";
+import posthog from "posthog-js";
+import { PostHogProvider } from "@posthog/react";
+
+posthog.init("<ph_project_token>", {
+  api_host: "<ph_client_api_host>",
+  defaults: "<ph_posthog_js_defaults>",
+});
+
+startTransition(() => {
+  hydrateRoot(
+    document,
+    <PostHogProvider client={posthog}>
+      <StrictMode>
+        <HydratedRouter />
+      </StrictMode>
+    </PostHogProvider>,
+  );
+});
+```

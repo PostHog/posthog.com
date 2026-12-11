@@ -6,6 +6,9 @@ showStepsToc: true
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import RunExperimentStep from './_snippets/run-experiment-step.mdx'
+import GoConfigurePosthog from '../../integrate/_snippets/go-configure-posthog.mdx'
+import InstallGoSdk from '../../integrate/_snippets/install-go-sdk.mdx'
 
 <AgentIntegrationSection framework="Go" />
 
@@ -13,30 +16,13 @@ import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog Go library:
-
-```bash file=Terminal
-go get github.com/posthog/posthog-go/v2
-```
+<InstallGoSdk />
 
 </Step>
 
 <Step title="Configure PostHog" badge="required">
 
-Initialize the PostHog client with your project token and host:
-
-```go file=main.go
-package main
-
-import (
-    "github.com/posthog/posthog-go/v2"
-)
-
-func main() {
-    client, _ := posthog.NewWithConfig("<ph_project_token>", posthog.Config{Endpoint: "<ph_client_api_host>"})
-    defer client.Close()
-}
-```
+<GoConfigurePosthog />
 
 </Step>
 
@@ -66,7 +52,7 @@ if experimentFlagValue == "test" {
 
 <Step title="Run your experiment" badge="required">
 
-Once you've implemented the feature flag in your code, you'll enable it for a target audience by creating a new experiment in the PostHog dashboard.
+<RunExperimentStep />
 
 </Step>
 

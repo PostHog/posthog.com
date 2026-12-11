@@ -5,42 +5,27 @@ tableOfContents: []
 ---
 
 import PaNextSteps from './_snippets/pa-next-steps.mdx'
+import InstallPhpSdk from '../../integrate/_snippets/install-php-sdk.mdx'
+import PhpConfigurePosthog from '../../integrate/_snippets/php-configure-posthog.mdx'
+import PhpSendEvents from '../../integrate/_snippets/php-send-events.mdx'
 
 <Steps>
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog PHP library using Composer:
-
-```bash file=Terminal
-composer require "posthog/posthog-php:^4.0"
-```
+<InstallPhpSdk />
 
 </Step>
 
 <Step title="Configure PostHog" badge="required">
 
-Initialize the PostHog client with your project token and host:
-
-```php file=PHP
-PostHog\PostHog::init(
-    '<ph_project_token>',
-    ['host' => '<ph_client_api_host>']
-);
-```
+<PhpConfigurePosthog />
 
 </Step>
 
 <Step title="Send events" badge="recommended">
 
-Once installed, you can manually send events to test your integration:
-
-```php file=PHP
-PostHog::capture([
-    'distinctId' => 'test-user',
-    'event' => 'test-event',
-]);
-```
+<PhpSendEvents />
 
 </Step>
 

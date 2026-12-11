@@ -37,9 +37,11 @@ tableOfContents: [
 ]
 ---
 
-import NotableGenerationProperties from '../_snippets/notable-generation-properties.mdx'
 import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
+import OtelGenerationPropertiesNote from './_snippets/otel-generation-properties-note.mdx'
+import OtelPythonOpenaiTracing from './_snippets/otel-python-openai-tracing.mdx'
+import OtelPythonUsersAndSessions from './_snippets/otel-python-users-and-sessions.mdx'
 
 <Steps>
 
@@ -61,32 +63,7 @@ pip install semantic-kernel openai opentelemetry-sdk "posthog[otel]~=8.0" opente
 
 <Step title="Set up OpenTelemetry tracing" badge="required">
 
-Configure OpenTelemetry to auto-instrument OpenAI SDK calls and export traces to PostHog. PostHog converts `gen_ai.*` spans into `$ai_generation` events automatically.
-
-```python
-from opentelemetry import trace
-from opentelemetry.sdk.trace import TracerProvider
-from opentelemetry.sdk.resources import Resource, SERVICE_NAME
-from posthog.ai.otel import PostHogSpanProcessor
-from opentelemetry.instrumentation.openai_v2 import OpenAIInstrumentor
-
-resource = Resource(attributes={
-    SERVICE_NAME: "my-app",
-    "posthog.distinct_id": "user_123", # optional: identifies the user in PostHog
-    "foo": "bar", # custom properties are passed through
-})
-
-provider = TracerProvider(resource=resource)
-provider.add_span_processor(
-    PostHogSpanProcessor(
-        api_key="<ph_project_token>",
-        host="<ph_client_api_host>",
-    )
-)
-trace.set_tracer_provider(provider)
-
-OpenAIInstrumentor().instrument()
-```
+<OtelPythonOpenaiTracing />
 
 </Step>
 
@@ -113,41 +90,13 @@ async def main():
 asyncio.run(main())
 ```
 
-> **Note:** To capture LLM events anonymously, omit the `posthog.distinct_id` resource attribute and don't set a distinct ID in the PostHog context. See our docs on [anonymous vs identified events](/docs/data/anonymous-vs-identified-events) to learn more.
-
-You can expect captured `$ai_generation` events to have the following properties:
-
-<NotableGenerationProperties />
+<OtelGenerationPropertiesNote />
 
 </Step>
 
 <Step title="Users and sessions" badge="recommended">
 
-A server usually handles requests for many users, so a resource attribute can't say who
-each trace belongs to. Wrap each request in a PostHog context instead. The PostHog span
-processor adds the context's distinct ID and properties to every AI span started inside it.
-Other span processors and exporters on the same provider don't see them.
-
-Set `$ai_session_id` if your product has multi-turn conversations, so the Sessions tab can
-group their traces. Workloads that finish in a single trace, like batch jobs or one-shot
-generation, don't need it.
-
-```python file=Python
-# Requires posthog 7.70.0 or later
-import posthog
-
-with posthog.new_context():
-    posthog.identify_context(user_id)
-    posthog.tag("$ai_session_id", conversation_id)
-    posthog.tag("plan", "pro")  # custom properties work too
-
-    reply = handle_turn(user_message)
-```
-
-A distinct ID set this way takes priority over a `posthog.distinct_id` resource attribute,
-so you can keep the resource attribute as the fallback for work outside a request. If your
-instrumentation already sets the `gen_ai.conversation.id` attribute, PostHog uses it as
-the session ID, and an explicit `$ai_session_id` takes priority over it.
+<OtelPythonUsersAndSessions />
 
 </Step>
 

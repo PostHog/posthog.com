@@ -1,0 +1,15 @@
+```javascript file=server/api/example.js
+const runtimeConfig = useRuntimeConfig()
+const posthog = new PostHog(
+  runtimeConfig.public.posthogPublicKey,
+  {
+    host: runtimeConfig.public.posthogHost,
+  }
+);
+try {
+  const results = await DB.query.users.findMany()
+  return results
+} catch (error) {
+  posthog.captureException(error)
+}
+```

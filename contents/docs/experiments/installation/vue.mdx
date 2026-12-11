@@ -6,6 +6,11 @@ showStepsToc: true
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import ImplementExperimentJs from './_snippets/implement-experiment-js.mdx'
+import RunExperimentStep from './_snippets/run-experiment-step.mdx'
+import InstallVueSdk from '../../integrate/_snippets/install-vue-sdk.mdx'
+import VueCreateComposable from '../../integrate/_snippets/vue-create-composable.mdx'
+import VueRouterSetup from '../../integrate/_snippets/vue-router-setup.mdx'
 
 <AgentIntegrationSection framework="Vue" />
 
@@ -13,108 +18,31 @@ import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog JavaScript library using your package manager:
-
-<MultiLanguage>
-
-```bash file=npm
-npm install posthog-js@1
-```
-
-```bash file=yarn
-yarn add posthog-js@1
-```
-
-```bash file=pnpm
-pnpm add posthog-js@1
-```
-
-```bash file=bun
-bun add posthog-js@1
-```
-
-</MultiLanguage>
-
-<CalloutBox type="fyi" title="Vue version">
-
-This guide is for Vue 3 and above. For Vue 2.x, see our [Vue docs](/docs/libraries/vue-js).
-
-</CalloutBox>
+<InstallVueSdk />
 
 </Step>
 
 <Step title="Create a composable" badge="required">
 
-Create a new file `src/composables/usePostHog.js`:
-
-```javascript file=src/composables/usePostHog.js
-import posthog from 'posthog-js'
-
-export function usePostHog() {
-  posthog.init('<ph_project_token>', {
-    api_host: '<ph_client_api_host>',
-    defaults: '<ph_posthog_js_defaults>'
-  })
-
-  return { posthog }
-}
-```
+<VueCreateComposable />
 
 </Step>
 
 <Step title="Import in your router" badge="required">
 
-In `router/index.js`, import the `usePostHog` composable and call it:
-
-```javascript file=router/index.js
-import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
-import { usePostHog } from '@/composables/usePostHog'
-
-const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [
-    {
-      path: '/',
-      name: 'home',
-      component: HomeView,
-    },
-    {
-      path: '/about',
-      name: 'about',
-      component: () => import('../views/AboutView.vue'),
-    },
-  ],
-})
-
-const { posthog } = usePostHog()
-
-export default router
-```
+<VueRouterSetup />
 
 </Step>
 
 <Step title="Implement your experiment" badge="required">
 
-Experiments run on top of our feature flags. You can define which version of your code runs based on the return value of the feature flag:
-
-```javascript
-if (posthog.getFeatureFlag('your-experiment-feature-flag') === 'test') {
-    // Do something differently for this user
-} else {
-    // It's a good idea to let control variant always be the default behaviour,
-    // so if something goes wrong with flag evaluation, you don't break your app.
-}
-
-// Test that it works
-posthog.featureFlags.overrideFeatureFlags({ flags: {'your-experiment-feature-flag': 'test'} })
-```
+<ImplementExperimentJs />
 
 </Step>
 
 <Step title="Run your experiment" badge="required">
 
-Once you've implemented the feature flag in your code, you'll enable it for a target audience by creating a new experiment in the PostHog dashboard.
+<RunExperimentStep />
 
 </Step>
 

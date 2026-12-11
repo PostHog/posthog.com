@@ -45,16 +45,14 @@ tableOfContents: [
 import NotableGenerationProperties from '../_snippets/notable-generation-properties.mdx'
 import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
+import AgentProxyCallout from './_snippets/agent-proxy-callout.mdx'
+import InstallPythonPosthogSdk from './_snippets/install-python-posthog-sdk.mdx'
 
 <Steps>
 
 <Step title="Install the PostHog SDK" badge="required">
 
-Setting up analytics starts with installing the PostHog Python SDK.
-
-```bash
-pip install posthog~=8.0
-```
+<InstallPythonPosthogSdk />
 
 </Step>
 
@@ -66,11 +64,7 @@ Install the OpenAI Agents SDK. PostHog instruments your agent runs by registerin
 pip install openai-agents
 ```
 
-<CalloutBox type="fyi" icon="IconInfo" title="Proxy note">
-
-These SDKs **do not** proxy your calls. They only fire off an async call to PostHog in the background to send the data. You can also use AI observability with other SDKs or our API, but you will need to capture the data in the right format. See the schema in the [manual capture section](/docs/ai-observability/installation/manual-capture) for more details.
-
-</CalloutBox>
+<AgentProxyCallout />
 
 </Step>
 

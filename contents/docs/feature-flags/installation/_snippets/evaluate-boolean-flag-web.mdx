@@ -1,0 +1,7 @@
+```javascript
+if (posthog.isFeatureEnabled('flag-key')) {
+    // Do something differently for this user
+    // Optional: fetch the payload
+    const matchedFlagPayload = posthog.getFeatureFlagResult('flag-key')?.payload
+}
+```

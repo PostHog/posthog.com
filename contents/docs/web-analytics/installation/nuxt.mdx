@@ -6,6 +6,11 @@ showStepsToc: true
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import WebNextSteps from './_snippets/web-next-steps.mdx'
+import InstallNuxtSdk from '../../integrate/_snippets/install-nuxt-sdk.mdx'
+import NuxtCreatePlugin from '../../integrate/_snippets/nuxt-create-plugin.mdx'
+import NuxtEnvVars from '../../integrate/_snippets/nuxt-env-vars.mdx'
+import NuxtServerSetup from '../../integrate/_snippets/nuxt-server-setup.mdx'
+import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocapture.mdx'
 
 <AgentIntegrationSection framework="Nuxt" />
 
@@ -13,137 +18,31 @@ import WebNextSteps from './_snippets/web-next-steps.mdx'
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog JavaScript library using your package manager:
-
-<MultiLanguage>
-
-```bash file=npm
-npm install posthog-js@1
-```
-
-```bash file=yarn
-yarn add posthog-js@1
-```
-
-```bash file=pnpm
-pnpm add posthog-js@1
-```
-
-```bash file=bun
-bun add posthog-js@1
-```
-
-</MultiLanguage>
-
-<CalloutBox type="fyi" title="Nuxt version">
-
-This guide is for Nuxt v3.0 and above. For Nuxt v2.16 and below, see our [Nuxt docs](/docs/libraries/nuxt-js#nuxt-v216-and-below).
-
-</CalloutBox>
+<InstallNuxtSdk />
 
 </Step>
 
 <Step title="Add environment variables" badge="required">
 
-Add your PostHog project token and host to your `nuxt.config.js` file:
-
-```javascript file=nuxt.config.js
-export default defineNuxtConfig({
-  runtimeConfig: {
-    public: {
-      posthogPublicKey: '<ph_project_token>',
-      posthogHost: '<ph_client_api_host>',
-      posthogDefaults: '<ph_posthog_js_defaults>'
-    }
-  }
-})
-```
+<NuxtEnvVars />
 
 </Step>
 
 <Step title="Create a plugin" badge="required">
 
-Create a new plugin by creating a new file `posthog.client.js` in your plugins directory:
-
-```javascript file=plugins/posthog.client.js
-import { defineNuxtPlugin } from '#app'
-import posthog from 'posthog-js'
-
-export default defineNuxtPlugin(nuxtApp => {
-  const runtimeConfig = useRuntimeConfig();
-  const posthogClient = posthog.init(runtimeConfig.public.posthogPublicKey, {
-    api_host: runtimeConfig.public.posthogHost,
-    defaults: runtimeConfig.public.posthogDefaults,
-    loaded: (posthog) => {
-      if (import.meta.env.MODE === 'development') posthog.debug();
-    }
-  })
-
-  return {
-    provide: {
-      posthog: () => posthogClient
-    }
-  }
-})
-```
+<NuxtCreatePlugin />
 
 </Step>
 
 <Step title="Server-side setup" badge="optional">
 
-To capture events from server routes, install `posthog-node` and instantiate it directly. You can also use it to evaluate feature flags on the server:
-
-<MultiLanguage>
-
-```bash file=npm
-npm install posthog-node@6
-```
-
-```bash file=yarn
-yarn add posthog-node@6
-```
-
-```bash file=pnpm
-pnpm add posthog-node@6
-```
-
-```bash file=bun
-bun add posthog-node@6
-```
-
-</MultiLanguage>
-
-```javascript file=server/api/example.js
-import { PostHog } from 'posthog-node'
-
-export default defineEventHandler(async (event) => {
-    const runtimeConfig = useRuntimeConfig()
-
-    const posthog = new PostHog(
-        runtimeConfig.public.posthogPublicKey,
-        { host: runtimeConfig.public.posthogHost }
-    )
-
-    posthog.capture({
-        distinctId: 'distinct_id_of_the_user',
-        event: 'event_name'
-    })
-
-    await posthog.shutdown()
-})
-```
+<NuxtServerSetup />
 
 </Step>
 
 <Step title="Send events">
 
-Click around and view a couple pages to generate some events. PostHog automatically captures pageviews, clicks, and other interactions for you.
-
-If you'd like, you can also manually capture custom events:
-
-```javascript file=JavaScript
-posthog.capture('my_custom_event', { property: 'value' })
-```
+<SendEventsAutocapture />
 
 </Step>
 

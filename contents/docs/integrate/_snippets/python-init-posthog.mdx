@@ -1,0 +1,16 @@
+Initialize the PostHog client with your project token and host from your project settings:
+
+```python file=Python
+from posthog import Posthog
+
+posthog = Posthog(
+    project_api_key='<ph_project_token>',
+    host='<ph_client_api_host>'
+)
+```
+
+<CalloutBox type="fyi" title="Django integration">
+
+If you're using Django, check out our [Django integration](/docs/libraries/django) for automatic request tracking.
+
+</CalloutBox>

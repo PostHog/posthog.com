@@ -5,8 +5,12 @@ showStepsToc: true
 ---
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
-import Tab from 'components/Tab'
 import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import ImplementExperimentSsr from './_snippets/implement-experiment-ssr.mdx'
+import RunExperimentStep from './_snippets/run-experiment-step.mdx'
+import InstallReactRouterSdk from '../../integrate/_snippets/install-react-router-sdk.mdx'
+import ReactRouterAddProvider from '../../integrate/_snippets/react-router-add-provider.mdx'
+import ReactRouterConfigureVite from '../../integrate/_snippets/react-router-configure-vite.mdx'
 
 <AgentIntegrationSection framework="React Router" />
 
@@ -14,142 +18,31 @@ import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog JavaScript library and React SDK using your package manager:
-
-<MultiLanguage>
-
-```bash file=npm
-npm install --save posthog-js@1 @posthog/react@1
-```
-
-```bash file=yarn
-yarn add posthog-js@1 @posthog/react@1
-```
-
-```bash file=pnpm
-pnpm add posthog-js@1 @posthog/react@1
-```
-
-```bash file=bun
-bun add posthog-js@1 @posthog/react@1
-```
-
-</MultiLanguage>
+<InstallReactRouterSdk />
 
 </Step>
 
 <Step title="Configure Vite" badge="required">
 
-Add `posthog-js` and `@posthog/react` to `ssr.noExternal` in your `vite.config.ts` to avoid SSR errors:
-
-```typescript file=vite.config.ts
-// ... imports
-
-export default defineConfig({
-  plugins: [tailwindcss(), reactRouter(), tsconfigPaths()],
-  ssr: {
-    noExternal: ['posthog-js', '@posthog/react'],
-  },
-});
-```
+<ReactRouterConfigureVite />
 
 </Step>
 
 <Step title="Add the PostHogProvider" badge="required">
 
-Initialize PostHog and wrap your app with the `PostHogProvider` in your `app/entry.client.tsx` file:
-
-```typescript file=app/entry.client.tsx
-import { startTransition, StrictMode } from "react";
-import { hydrateRoot } from "react-dom/client";
-import { HydratedRouter } from "react-router/dom";
-import posthog from "posthog-js";
-import { PostHogProvider } from "@posthog/react";
-
-posthog.init("<ph_project_token>", {
-  api_host: "<ph_client_api_host>",
-  defaults: "<ph_posthog_js_defaults>",
-});
-
-startTransition(() => {
-  hydrateRoot(
-    document,
-    <PostHogProvider client={posthog}>
-      <StrictMode>
-        <HydratedRouter />
-      </StrictMode>
-    </PostHogProvider>,
-  );
-});
-```
+<ReactRouterAddProvider />
 
 </Step>
 
 <Step title="Implement your experiment" badge="required">
 
-Experiments run on top of our feature flags. You can define which version of your code runs based on the return value of the feature flag:
-
-<Tab.Group tabs={["Client-side","Server-side"]}>
-
-<Tab.List>
-<Tab>Client-side</Tab>
-<Tab>Server-side</Tab>
-</Tab.List>
-
-<Tab.Panels>
-
-<Tab.Panel>
-
-For client-side experiments, use `posthog-js`:
-
-```javascript
-if (posthog.getFeatureFlag('your-experiment-feature-flag') === 'test') {
-    // Do something differently for this user
-} else {
-    // It's a good idea to let control variant always be the default behaviour,
-    // so if something goes wrong with flag evaluation, you don't break your app.
-}
-
-// Test that it works
-posthog.featureFlags.overrideFeatureFlags({ flags: {'your-experiment-feature-flag': 'test'} })
-```
-
-</Tab.Panel>
-
-<Tab.Panel>
-
-For server-side experiments, install and use `posthog-node`:
-
-```javascript
-import { PostHog } from 'posthog-node'
-
-const client = new PostHog('<ph_project_token>', { host: '<ph_client_api_host>' })
-
-const experimentFlagValue = await client.getFeatureFlag('your-experiment-feature-flag', 'user distinct id')
-
-if (experimentFlagValue === 'test' ) {
-    // Do something differently for this user
-} else {
-    // It's a good idea to let control variant always be the default behaviour,
-    // so if something goes wrong with flag evaluation, you don't break your app.
-}
-
-// Flush before the handler returns, so the exposure event is not lost.
-// In serverless environments, also set flushAt: 1 and flushInterval: 0 on the client.
-await client.shutdown()
-```
-
-</Tab.Panel>
-
-</Tab.Panels>
-
-</Tab.Group>
+<ImplementExperimentSsr />
 
 </Step>
 
 <Step title="Run your experiment" badge="required">
 
-Once you've implemented the feature flag in your code, you'll enable it for a target audience by creating a new experiment in the PostHog dashboard.
+<RunExperimentStep />
 
 </Step>
 

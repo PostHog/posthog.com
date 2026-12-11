@@ -7,6 +7,9 @@ showStepsToc: true
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import Tab from 'components/Tab'
 import SrNextSteps from './_snippets/sr-next-steps.mdx'
+import InstallKmpSdk from '../../integrate/_snippets/install-kmp-sdk.mdx'
+import EnableSessionRecordingsStep from './_snippets/enable-session-recordings-step.mdx'
+import WatchSessionRecordings from './_snippets/watch-session-recordings.mdx'
 
 <AgentIntegrationSection framework="Kotlin Multiplatform" />
 
@@ -14,19 +17,7 @@ import SrNextSteps from './_snippets/sr-next-steps.mdx'
 
 <Step title="Install the dependency" badge="required">
 
-Add the PostHog KMP SDK to your shared module's `commonMain` source set:
-
-```kotlin file=shared/build.gradle.kts
-kotlin {
-    sourceSets {
-        commonMain.dependencies {
-            implementation("com.posthog:posthog-kmp:1.+")
-        }
-    }
-}
-```
-
-`1.+` resolves to the latest `1.x` release. Pin an exact version from [Maven Central](https://central.sonatype.com/artifact/com.posthog/posthog-kmp) if you would rather upgrade deliberately.
+<InstallKmpSdk />
 
 <CalloutBox type="fyi" title="Supported targets">
 
@@ -38,7 +29,7 @@ Session replay is captured on Android, iOS and the web. It is ignored on the JVM
 
 <Step title="Enable session recordings in project settings" badge="required">
 
-Go to your PostHog [Project Settings](https://us.posthog.com/settings/project-replay) and enable **Record user sessions**. Session recordings will not work without this setting enabled.
+<EnableSessionRecordingsStep />
 
 </Step>
 
@@ -133,9 +124,7 @@ For more configuration options, see the [Kotlin Multiplatform session replay doc
 
 <Step title="Watch session recordings" badge="recommended">
 
-Visit your site or app and interact with it for at least 10 seconds to generate a recording. Navigate between pages, click buttons, and fill out forms to capture meaningful interactions.
-
-[Watch your first recording →](https://app.posthog.com/replay/home)
+<WatchSessionRecordings />
 
 </Step>
 

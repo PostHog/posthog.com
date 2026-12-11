@@ -1,0 +1,13 @@
+Add the PostHog KMP SDK to your shared module's `commonMain` source set:
+
+```kotlin file=shared/build.gradle.kts
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation("com.posthog:posthog-kmp:1.+")
+        }
+    }
+}
+```
+
+`1.+` resolves to the latest `1.x` release. Pin an exact version from [Maven Central](https://central.sonatype.com/artifact/com.posthog/posthog-kmp) if you would rather upgrade deliberately.

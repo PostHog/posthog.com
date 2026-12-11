@@ -7,6 +7,10 @@ showStepsToc: true
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import Tab from 'components/Tab'
 import FfNextSteps from './_snippets/ff-next-steps.mdx'
+import RunningExperimentsStep from './_snippets/running-experiments-step.mdx'
+import GoConfigurePosthog from '../../integrate/_snippets/go-configure-posthog.mdx'
+import GoSendEvents from '../../integrate/_snippets/go-send-events.mdx'
+import InstallGoSdk from '../../integrate/_snippets/install-go-sdk.mdx'
 
 <AgentIntegrationSection framework="Go" />
 
@@ -14,45 +18,19 @@ import FfNextSteps from './_snippets/ff-next-steps.mdx'
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog Go library:
-
-```bash file=Terminal
-go get github.com/posthog/posthog-go/v2
-```
+<InstallGoSdk />
 
 </Step>
 
 <Step title="Configure PostHog" badge="required">
 
-Initialize the PostHog client with your project token and host:
-
-```go file=main.go
-package main
-
-import (
-    "github.com/posthog/posthog-go/v2"
-)
-
-func main() {
-    client, _ := posthog.NewWithConfig("<ph_project_token>", posthog.Config{Endpoint: "<ph_client_api_host>"})
-    defer client.Close()
-}
-```
+<GoConfigurePosthog />
 
 </Step>
 
 <Step title="Send events" badge="recommended">
 
-Once installed, you can manually send events to test your integration:
-
-```go file=Go
-client.Enqueue(posthog.Capture{
-    DistinctId: "user_123",
-    Event: "button_clicked",
-    Properties: posthog.NewProperties().
-        Set("button_name", "signup"),
-})
-```
+<GoSendEvents />
 
 </Step>
 
@@ -188,7 +166,7 @@ if err == nil && flags != nil {
 
 <Step title="Running experiments" badge="optional">
 
-Experiments run on top of our feature flags. Once you've implemented the flag in your code, you run an experiment by creating a new experiment in the PostHog dashboard.
+<RunningExperimentsStep />
 
 </Step>
 

@@ -5,6 +5,7 @@ showStepsToc: true
 ---
 
 import WebNextSteps from './_snippets/web-next-steps.mdx'
+import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocapture.mdx'
 
 <Steps>
 
@@ -49,13 +50,7 @@ See the [Docusaurus integration docs](/docs/libraries/docusaurus) for more confi
 
 Start your Docusaurus site and visit a few pages. PostHog will automatically capture pageviews and other events.
 
-Click around and view a couple pages to generate some events. PostHog automatically captures pageviews, clicks, and other interactions for you.
-
-If you'd like, you can also manually capture custom events:
-
-```javascript file=JavaScript
-posthog.capture('my_custom_event', { property: 'value' })
-```
+<SendEventsAutocapture />
 
 </Step>
 

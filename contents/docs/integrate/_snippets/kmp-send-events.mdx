@@ -1,0 +1,12 @@
+Once installed, PostHog automatically captures app lifecycle events on Android and iOS. Send an event manually from shared code to test your integration:
+
+```kotlin file=Kotlin
+import com.posthog.kmp.PostHog
+
+PostHog.capture(
+    event = "button_clicked",
+    properties = mapOf(
+        "button_name" to "signup"
+    )
+)
+```

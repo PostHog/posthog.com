@@ -47,10 +47,10 @@ tableOfContents: [
 ]
 ---
 
-import NotableGenerationProperties from '../_snippets/notable-generation-properties.mdx'
 import CalloutBox from 'components/Docs/CalloutBox'
 import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
+import OtelGenerationPropertiesNote from './_snippets/otel-generation-properties-note.mdx'
 
 <CalloutBox icon="IconWarning" title="Large traces have size limits" type="fyi">
 
@@ -262,11 +262,7 @@ span.End()
 
 </MultiLanguage>
 
-> **Note:** To capture LLM events anonymously, omit the `posthog.distinct_id` resource attribute and don't set a distinct ID in the PostHog context. See our docs on [anonymous vs identified events](/docs/data/anonymous-vs-identified-events) to learn more.
-
-You can expect captured `$ai_generation` events to have the following properties:
-
-<NotableGenerationProperties />
+<OtelGenerationPropertiesNote />
 
 </Step>
 

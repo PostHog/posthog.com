@@ -6,6 +6,10 @@ showStepsToc: true
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import ImplementExperimentKotlin from './_snippets/implement-experiment-kotlin.mdx'
+import RunExperimentStep from './_snippets/run-experiment-step.mdx'
+import AndroidConfigurePosthog from '../../integrate/_snippets/android-configure-posthog.mdx'
+import InstallAndroidSdk from '../../integrate/_snippets/install-android-sdk.mdx'
 
 <AgentIntegrationSection framework="Android" />
 
@@ -13,63 +17,25 @@ import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
 
 <Step title="Install the dependency" badge="required">
 
-Add the PostHog Android SDK to your `build.gradle` dependencies:
-
-```kotlin file=build.gradle
-dependencies {
-    implementation("com.posthog:posthog-android:4.+")
-}
-```
+<InstallAndroidSdk />
 
 </Step>
 
 <Step title="Configure PostHog" badge="required">
 
-Initialize PostHog in your Application class:
-
-```kotlin file=SampleApp.kt
-class SampleApp : Application() {
-
-    companion object {
-        const val POSTHOG_PROJECT_TOKEN = "<ph_project_token>"
-        const val POSTHOG_HOST = "<ph_client_api_host>"
-    }
-
-    override fun onCreate() {
-        super.onCreate()
-
-        // Create a PostHog Config with the given project token and host
-        val config = PostHogAndroidConfig(
-            projectToken = POSTHOG_PROJECT_TOKEN,
-            host = POSTHOG_HOST
-        )
-
-        // Setup PostHog with the given Context and Config
-        PostHogAndroid.setup(this, config)
-    }
-}
-```
+<AndroidConfigurePosthog />
 
 </Step>
 
 <Step title="Implement your experiment" badge="required">
 
-Experiments run on top of our feature flags. You can define which version of your code runs based on the return value of the feature flag:
-
-```kotlin
-if (PostHog.getFeatureFlag("your-experiment-feature-flag") == "test") {
-    // do something
-} else {
-    // It's a good idea to let control variant always be the default behaviour,
-    // so if something goes wrong with flag evaluation, you don't break your app.
-}
-```
+<ImplementExperimentKotlin />
 
 </Step>
 
 <Step title="Run your experiment" badge="required">
 
-Once you've implemented the feature flag in your code, you'll enable it for a target audience by creating a new experiment in the PostHog dashboard.
+<RunExperimentStep />
 
 </Step>
 

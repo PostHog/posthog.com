@@ -5,6 +5,8 @@ showStepsToc: true
 ---
 
 import SrNextSteps from './_snippets/sr-next-steps.mdx'
+import EnableSessionRecordingsStep from './_snippets/enable-session-recordings-step.mdx'
+import WatchSessionRecordings from './_snippets/watch-session-recordings.mdx'
 
 <Steps>
 
@@ -24,7 +26,7 @@ See the [Unity SDK docs](/docs/libraries/unity) for other installation methods a
 
 <Step title="Enable session recordings in project settings" badge="required">
 
-Go to your PostHog [Project Settings](https://us.posthog.com/settings/project-replay) and enable **Record user sessions**. Session recordings will not work without this setting enabled.
+<EnableSessionRecordingsStep />
 
 </Step>
 
@@ -86,9 +88,7 @@ Unity Session Replay is controlled by local SDK configuration. Options like `Cap
 
 <Step title="Watch session recordings" badge="recommended">
 
-Visit your site or app and interact with it for at least 10 seconds to generate a recording. Navigate between pages, click buttons, and fill out forms to capture meaningful interactions.
-
-[Watch your first recording →](https://app.posthog.com/replay/home)
+<WatchSessionRecordings />
 
 </Step>
 

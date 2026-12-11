@@ -6,6 +6,9 @@ showStepsToc: true
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import RunExperimentStep from './_snippets/run-experiment-step.mdx'
+import InstallReactNativeSdk from '../../integrate/_snippets/install-react-native-sdk.mdx'
+import ReactNativeConfigurePosthog from '../../integrate/_snippets/react-native-configure-posthog.mdx'
 
 <AgentIntegrationSection framework="React Native" />
 
@@ -13,52 +16,13 @@ import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog React Native library and its dependencies:
-
-<MultiLanguage>
-
-```bash file=Expo
-npx expo install posthog-react-native@5 expo-file-system expo-application expo-device expo-localization
-```
-
-```bash file=yarn
-yarn add posthog-react-native@5 @react-native-async-storage/async-storage react-native-device-info react-native-localize
-
-# for iOS
-cd ios && pod install
-```
-
-```bash file=npm
-npm i -s posthog-react-native@5 @react-native-async-storage/async-storage react-native-device-info react-native-localize
-
-# for iOS
-cd ios && pod install
-```
-
-</MultiLanguage>
+<InstallReactNativeSdk />
 
 </Step>
 
 <Step title="Configure PostHog" badge="required">
 
-PostHog is most easily used via the `PostHogProvider` component. Wrap your app with the provider:
-
-```tsx file=App.tsx
-import { PostHogProvider } from 'posthog-react-native'
-
-export function MyApp() {
-    return (
-        <PostHogProvider
-            projectToken="<ph_project_token>"
-            options={{
-                host: "<ph_client_api_host>",
-            }}
-        >
-            <RestOfApp />
-        </PostHogProvider>
-    )
-}
-```
+<ReactNativeConfigurePosthog />
 
 </Step>
 
@@ -79,7 +43,7 @@ if (posthog.getFeatureFlag('your-experiment-feature-flag') === 'test') {
 
 <Step title="Run your experiment" badge="required">
 
-Once you've implemented the feature flag in your code, you'll enable it for a target audience by creating a new experiment in the PostHog dashboard.
+<RunExperimentStep />
 
 </Step>
 

@@ -8,6 +8,8 @@ import ReactNativeCocoaPodsNotice from "../../_snippets/react-native-cocoapods-n
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import SrNextSteps from './_snippets/sr-next-steps.mdx'
+import EnableSessionRecordingsStep from './_snippets/enable-session-recordings-step.mdx'
+import WatchSessionRecordings from './_snippets/watch-session-recordings.mdx'
 
 <AgentIntegrationSection framework="React Native" />
 
@@ -55,7 +57,7 @@ Session replay requires PostHog React Native SDK version 3.2.0 or higher. We rec
 
 <Step title="Enable session recordings in project settings" badge="required">
 
-Go to your PostHog [Project Settings](https://us.posthog.com/settings/project-replay) and enable **Record user sessions**. Session recordings will not work without this setting enabled.
+<EnableSessionRecordingsStep />
 
 </Step>
 
@@ -149,9 +151,7 @@ Requires React Native 0.75+, Android API 26+, iOS 15+, and Xcode 26+. On React N
 
 <Step title="Watch session recordings" badge="recommended">
 
-Visit your site or app and interact with it for at least 10 seconds to generate a recording. Navigate between pages, click buttons, and fill out forms to capture meaningful interactions.
-
-[Watch your first recording →](https://app.posthog.com/replay/home)
+<WatchSessionRecordings />
 
 </Step>
 

@@ -1,0 +1,18 @@
+Create a layout where we will use `posthog.astro`. Create a new file `PostHogLayout.astro` in your `src/layouts` folder:
+
+```bash file=Terminal
+cd ./src/layouts
+# or 'cd ./src && mkdir layouts && cd ./layouts' if your layouts folder doesn't exist
+touch PostHogLayout.astro
+```
+
+Add the following code to `PostHogLayout.astro`:
+
+```html file=src/layouts/PostHogLayout.astro
+---
+import PostHog from '../components/posthog.astro'
+---
+<head>
+    <PostHog />
+</head>
+```

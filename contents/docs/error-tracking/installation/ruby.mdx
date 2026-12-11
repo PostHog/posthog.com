@@ -5,6 +5,11 @@ showStepsToc: true
 ---
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import LinkReleasesStep from './_snippets/link-releases-step.mdx'
+import VerifyErrorTrackingStep from './_snippets/verify-error-tracking-step.mdx'
+import InstallRubyGem from '../../integrate/_snippets/install-ruby-gem.mdx'
+import RubyConfigurePosthog from '../../integrate/_snippets/ruby-configure-posthog.mdx'
+import RubySendEvents from '../../integrate/_snippets/ruby-send-events.mdx'
 
 <AgentIntegrationSection framework="Ruby" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
@@ -12,43 +17,19 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 
 <Step title="Install the gem" badge="required">
 
-Add the PostHog Ruby gem to your Gemfile:
-
-```ruby file=Gemfile
-gem "posthog-ruby", "~> 3.0"
-```
+<InstallRubyGem />
 
 </Step>
 
 <Step title="Configure PostHog" badge="required">
 
-Initialize the PostHog client with your project token and host:
-
-```ruby file=Ruby
-require 'posthog'
-
-posthog = PostHog::Client.new({
-    api_key: "<ph_project_token>",
-    host: "<ph_client_api_host>",
-    on_error: Proc.new { |status, msg| print msg }
-})
-```
+<RubyConfigurePosthog />
 
 </Step>
 
 <Step title="Send events" badge="recommended">
 
-Once installed, you can manually send events to test your integration:
-
-```ruby file=Ruby
-posthog.capture({
-    distinct_id: 'user_123',
-    event: 'button_clicked',
-    properties: {
-        button_name: 'signup'
-    }
-})
-```
+<RubySendEvents />
 
 </Step>
 
@@ -85,17 +66,13 @@ The `capture_exception` method accepts the following parameters:
 
 <Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
 
-Before proceeding, let's make sure exception events are being captured and sent to PostHog. You should see events appear in the activity feed.<br /><ProductScreenshot imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/SCR_20250729_ouxl_f788dd8cd2.png" imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/SCR_20250729_owae_7c3490822c.png" alt="Activity feed with events" classes="rounded" className="mt-10" padding={false} /><OSButton asLink size="sm" variant="secondary" to="https://app.posthog.com/activity/explore" external>Check for exceptions in PostHog</OSButton>
+<VerifyErrorTrackingStep />
 
 </Step>
 
 <Step title="Link releases" badge="optional">
 
-Great, you're capturing exceptions! To see which release each exception comes from, give your app the release ID when you deploy.
-
-Let's continue to the next section.
-
-<CallToAction className="my-2" size="sm" to="/docs/error-tracking/link-releases/ruby" external>Link releases</CallToAction>
+<LinkReleasesStep platform="ruby" />
 
 </Step>
 

@@ -5,6 +5,11 @@ tableOfContents: []
 ---
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import InstallReactRouterSdk from '../../integrate/_snippets/install-react-router-sdk.mdx'
+import ReactRouterAddProvider from '../../integrate/_snippets/react-router-add-provider.mdx'
+import ReactRouterConfigureVite from '../../integrate/_snippets/react-router-configure-vite.mdx'
+import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocapture.mdx'
+import SurveysNextSteps from './_snippets/surveys-next-steps.mdx'
 
 <AgentIntegrationSection framework="React Router" />
 
@@ -12,104 +17,31 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog JavaScript library and React SDK using your package manager:
-
-<MultiLanguage>
-
-```bash file=npm
-npm install --save posthog-js@1 @posthog/react@1
-```
-
-```bash file=yarn
-yarn add posthog-js@1 @posthog/react@1
-```
-
-```bash file=pnpm
-pnpm add posthog-js@1 @posthog/react@1
-```
-
-```bash file=bun
-bun add posthog-js@1 @posthog/react@1
-```
-
-</MultiLanguage>
+<InstallReactRouterSdk />
 
 </Step>
 
 <Step title="Configure Vite" badge="required">
 
-Add `posthog-js` and `@posthog/react` to `ssr.noExternal` in your `vite.config.ts` to avoid SSR errors:
-
-```typescript file=vite.config.ts
-// ... imports
-
-export default defineConfig({
-  plugins: [tailwindcss(), reactRouter(), tsconfigPaths()],
-  ssr: {
-    noExternal: ['posthog-js', '@posthog/react'],
-  },
-});
-```
+<ReactRouterConfigureVite />
 
 </Step>
 
 <Step title="Add the PostHogProvider" badge="required">
 
-Initialize PostHog and wrap your app with the `PostHogProvider` in your `app/entry.client.tsx` file:
-
-```typescript file=app/entry.client.tsx
-import { startTransition, StrictMode } from "react";
-import { hydrateRoot } from "react-dom/client";
-import { HydratedRouter } from "react-router/dom";
-import posthog from "posthog-js";
-import { PostHogProvider } from "@posthog/react";
-
-posthog.init("<ph_project_token>", {
-  api_host: "<ph_client_api_host>",
-  defaults: "<ph_posthog_js_defaults>",
-});
-
-startTransition(() => {
-  hydrateRoot(
-    document,
-    <PostHogProvider client={posthog}>
-      <StrictMode>
-        <HydratedRouter />
-      </StrictMode>
-    </PostHogProvider>,
-  );
-});
-```
+<ReactRouterAddProvider />
 
 </Step>
 
 <Step title="Send events">
 
-Click around and view a couple pages to generate some events. PostHog automatically captures pageviews, clicks, and other interactions for you.
-
-If you'd like, you can also manually capture custom events:
-
-```javascript file=JavaScript
-posthog.capture('my_custom_event', { property: 'value' })
-```
+<SendEventsAutocapture />
 
 </Step>
 
 <Step title="Next steps" badge="recommended">
 
-After installing the PostHog SDK, you can create your first survey.
-
-| Resource | Description |
-|----------|-------------|
-| [Creating surveys](/docs/surveys/creating-surveys) | Learn how to build and customize your surveys |
-| [Targeting surveys](/docs/surveys/targeting) | Show surveys to specific users based on properties, events, or feature flags |
-| [How to create custom surveys](/tutorials/survey) | Build advanced survey experiences with custom code |
-| [Framework guides](/docs/surveys/tutorials#framework-guides) | Setup guides for React, Next.js, Vue, and other frameworks |
-| [More tutorials](/docs/surveys/tutorials) | Other real-world examples and use cases |
-
-You should also [identify](/docs/product-analytics/identify) users and [capture events](/docs/product-analytics/capture-events) with PostHog to control who and when to show surveys to your users.
-
-Not all survey features are available on every SDK. See the [SDK feature support matrix](/docs/surveys/sdk-feature-support) for a full comparison.
+<SurveysNextSteps />
 
 </Step>
 

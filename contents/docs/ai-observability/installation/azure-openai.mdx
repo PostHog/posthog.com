@@ -42,9 +42,11 @@ tableOfContents: [
 ]
 ---
 
-import NotableGenerationProperties from '../_snippets/notable-generation-properties.mdx'
 import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
+import CaptureOpenaiResponsesToolCalls from './_snippets/capture-openai-responses-tool-calls.mdx'
+import GenerationPropertiesNote from './_snippets/generation-properties-note.mdx'
+import InstallOpenaiSdk from './_snippets/install-openai-sdk.mdx'
 
 <Steps>
 
@@ -58,21 +60,7 @@ See the complete [Node.js](https://github.com/PostHog/posthog-js/tree/e08ff1be/e
 
 Install the PostHog SDK and the OpenAI SDK.
 
-<MultiLanguage>
-
-```bash file=Python
-pip install posthog~=8.0 openai
-```
-
-```bash file=Node
-npm install @posthog/ai@8 posthog-node@6 openai
-```
-
-```prose file=Go
-PostHog doesn't have a Go wrapper for this SDK yet. Use the [OpenTelemetry integration](https://posthog.com/docs/ai-observability/installation/opentelemetry) instead.
-```
-
-</MultiLanguage>
+<InstallOpenaiSdk />
 
 </Step>
 
@@ -156,71 +144,13 @@ const response = await client.responses.create({
 
 </MultiLanguage>
 
-> **Note:** If you want to capture LLM events anonymously, omit `posthog_distinct_id` from the call. See our docs on [anonymous vs identified events](/docs/data/anonymous-vs-identified-events) to learn more.
-
-You can expect captured `$ai_generation` events to have the following properties:
-
-<NotableGenerationProperties />
+<GenerationPropertiesNote />
 
 </Step>
 
 <Step title="Capture tool calls as spans" badge="optional">
 
-For standard responses, the posthog client captures it as a generation. For all tool
-calls, you must manually capture them as `$ai_span` events.
-
-<MultiLanguage>
-
-```python file=Python
-for item in response.output:
-    if item.type != "function_call":
-        continue
-
-    start = time.time()
-    result = run_tool(item.name, json.loads(item.arguments))
-
-    posthog.capture_ai(
-        distinct_id="user_123",
-        event="$ai_span",
-        properties={
-            "$ai_trace_id": trace_id,
-            "$ai_session_id": "conversation-abc",
-            "$ai_span_id": str(uuid.uuid4()),
-            "$ai_span_name": item.name,
-            "$ai_input_state": item.arguments,
-            "$ai_output_state": result,
-            "$ai_latency": time.time() - start,
-        },
-    )
-```
-
-```typescript file=Node
-for (const item of response.output) {
-  if (item.type !== 'function_call') continue
-
-  const start = Date.now()
-  const result = await runTool(item.name, JSON.parse(item.arguments))
-
-  posthog.captureAi({
-    distinctId: 'user_123',
-    event: '$ai_span',
-    properties: {
-      $ai_trace_id: traceId,
-      $ai_session_id: 'conversation-abc',
-      $ai_span_id: crypto.randomUUID(),
-      $ai_span_name: item.name,
-      $ai_input_state: item.arguments,
-      $ai_output_state: result,
-      $ai_latency: (Date.now() - start) / 1000,
-    },
-  })
-}
-```
-
-</MultiLanguage>
-
-See [spans](/docs/ai-observability/spans) for the full list of span
-properties.
+<CaptureOpenaiResponsesToolCalls />
 
 </Step>
 

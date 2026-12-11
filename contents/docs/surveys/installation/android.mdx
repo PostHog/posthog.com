@@ -5,6 +5,10 @@ tableOfContents: []
 ---
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import AndroidConfigurePosthog from '../../integrate/_snippets/android-configure-posthog.mdx'
+import AndroidSendEvents from '../../integrate/_snippets/android-send-events.mdx'
+import InstallAndroidSdk from '../../integrate/_snippets/install-android-sdk.mdx'
+import SurveysNextSteps from './_snippets/surveys-next-steps.mdx'
 
 <AgentIntegrationSection framework="Android" />
 
@@ -12,59 +16,19 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 
 <Step title="Install the dependency" badge="required">
 
-Add the PostHog Android SDK to your `build.gradle` dependencies:
-
-```kotlin file=build.gradle
-dependencies {
-    implementation("com.posthog:posthog-android:4.+")
-}
-```
+<InstallAndroidSdk />
 
 </Step>
 
 <Step title="Configure PostHog" badge="required">
 
-Initialize PostHog in your Application class:
-
-```kotlin file=SampleApp.kt
-class SampleApp : Application() {
-
-    companion object {
-        const val POSTHOG_PROJECT_TOKEN = "<ph_project_token>"
-        const val POSTHOG_HOST = "<ph_client_api_host>"
-    }
-
-    override fun onCreate() {
-        super.onCreate()
-
-        // Create a PostHog Config with the given project token and host
-        val config = PostHogAndroidConfig(
-            projectToken = POSTHOG_PROJECT_TOKEN,
-            host = POSTHOG_HOST
-        )
-
-        // Setup PostHog with the given Context and Config
-        PostHogAndroid.setup(this, config)
-    }
-}
-```
+<AndroidConfigurePosthog />
 
 </Step>
 
 <Step title="Send events" badge="recommended">
 
-Once installed, PostHog will automatically start capturing events. You can also manually send events to test your integration:
-
-```kotlin file=Kotlin
-import com.posthog.PostHog
-
-PostHog.capture(
-    event = "button_clicked",
-    properties = mapOf(
-        "button_name" to "signup"
-    )
-)
-```
+<AndroidSendEvents />
 
 </Step>
 
@@ -102,19 +66,7 @@ PostHogAndroid.setup(appContext, config)
 
 <Step title="Next steps" badge="recommended">
 
-After installing the PostHog SDK, you can create your first survey.
-
-| Resource | Description |
-|----------|-------------|
-| [Creating surveys](/docs/surveys/creating-surveys) | Learn how to build and customize your surveys |
-| [Targeting surveys](/docs/surveys/targeting) | Show surveys to specific users based on properties, events, or feature flags |
-| [How to create custom surveys](/tutorials/survey) | Build advanced survey experiences with custom code |
-| [Framework guides](/docs/surveys/tutorials#framework-guides) | Setup guides for React, Next.js, Vue, and other frameworks |
-| [More tutorials](/docs/surveys/tutorials) | Other real-world examples and use cases |
-
-You should also [identify](/docs/product-analytics/identify) users and [capture events](/docs/product-analytics/capture-events) with PostHog to control who and when to show surveys to your users.
-
-Not all survey features are available on every SDK. See the [SDK feature support matrix](/docs/surveys/sdk-feature-support) for a full comparison.
+<SurveysNextSteps />
 
 </Step>
 

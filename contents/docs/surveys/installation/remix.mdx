@@ -4,160 +4,48 @@ platformLogo: remix
 tableOfContents: []
 ---
 
+import InstallRemixSdk from '../../integrate/_snippets/install-remix-sdk.mdx'
+import RemixConfigureVite from '../../integrate/_snippets/remix-configure-vite.mdx'
+import RemixCreateProvider from '../../integrate/_snippets/remix-create-provider.mdx'
+import RemixWrapApp from '../../integrate/_snippets/remix-wrap-app.mdx'
+import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocapture.mdx'
+import SurveysNextSteps from './_snippets/surveys-next-steps.mdx'
+
 <Steps>
 
 <Step title="Install the package" badge="required">
 
-<CalloutBox type="fyi" title="Remix version">
-
-This guide is for Remix v2. For Remix v3, see our [React Router v7 docs](/docs/libraries/react-router).
-
-</CalloutBox>
-
-Install the PostHog JavaScript library using your package manager:
-
-<MultiLanguage>
-
-```bash file=npm
-npm install posthog-js@1
-```
-
-```bash file=yarn
-yarn add posthog-js@1
-```
-
-```bash file=pnpm
-pnpm add posthog-js@1
-```
-
-```bash file=bun
-bun add posthog-js@1
-```
-
-</MultiLanguage>
+<InstallRemixSdk />
 
 </Step>
 
 <Step title="Configure Vite" badge="required">
 
-Add `posthog-js` and `@posthog/react` to `ssr.noExternal` in your `vite.config.ts` so they get bundled for SSR:
-
-```typescript file=vite.config.ts
-// ... imports and rest of config
-
-export default defineConfig({
-  plugins: [
-    remix({
-      future: {
-        v3_fetcherPersist: true,
-        v3_relativeSplatPath: true,
-        v3_throwAbortReason: true,
-        v3_singleFetch: true,
-        v3_lazyRouteDiscovery: true,
-      },
-    }),
-    tsconfigPaths(),
-  ],
-  ssr: {
-    noExternal: ["posthog-js", "@posthog/react"],
-  },
-});
-```
+<RemixConfigureVite />
 
 </Step>
 
 <Step title="Create a provider" badge="required">
 
-Create a `provider.tsx` file in the app folder. Set up the PostHog provider to initialize after hydration:
-
-```typescript file=app/provider.tsx
-import { useEffect, useState } from "react";
-import posthog from "posthog-js";
-import { PostHogProvider } from "@posthog/react";
-
-export function PHProvider({ children }: { children: React.ReactNode }) {
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
-    posthog.init("<ph_project_token>", {
-      api_host: "<ph_client_api_host>",
-      defaults: "<ph_posthog_js_defaults>"
-    });
-
-    setHydrated(true);
-  }, []);
-
-  if (!hydrated) return <>{children}</>;
-  return <PostHogProvider client={posthog}>{children}</PostHogProvider>;
-}
-```
+<RemixCreateProvider />
 
 </Step>
 
 <Step title="Wrap your app" badge="required">
 
-Import the `PHProvider` component in your `app/root.tsx` file and use it to wrap your app:
-
-```typescript file=app/root.tsx
-// ... imports
-import { PHProvider } from "./provider";
-
-// ... links, meta, etc.
-
-export function Layout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <Meta />
-        <Links />
-      </head>
-      <body>
-        <PHProvider>
-          {children}
-          <ScrollRestoration />
-          <Scripts />
-        </PHProvider>
-      </body>
-    </html>
-  );
-}
-
-export default function App() {
-  return <Outlet />;
-}
-```
+<RemixWrapApp />
 
 </Step>
 
 <Step title="Send events">
 
-Click around and view a couple pages to generate some events. PostHog automatically captures pageviews, clicks, and other interactions for you.
-
-If you'd like, you can also manually capture custom events:
-
-```javascript file=JavaScript
-posthog.capture('my_custom_event', { property: 'value' })
-```
+<SendEventsAutocapture />
 
 </Step>
 
 <Step title="Next steps" badge="recommended">
 
-After installing the PostHog SDK, you can create your first survey.
-
-| Resource | Description |
-|----------|-------------|
-| [Creating surveys](/docs/surveys/creating-surveys) | Learn how to build and customize your surveys |
-| [Targeting surveys](/docs/surveys/targeting) | Show surveys to specific users based on properties, events, or feature flags |
-| [How to create custom surveys](/tutorials/survey) | Build advanced survey experiences with custom code |
-| [Framework guides](/docs/surveys/tutorials#framework-guides) | Setup guides for React, Next.js, Vue, and other frameworks |
-| [More tutorials](/docs/surveys/tutorials) | Other real-world examples and use cases |
-
-You should also [identify](/docs/product-analytics/identify) users and [capture events](/docs/product-analytics/capture-events) with PostHog to control who and when to show surveys to your users.
-
-Not all survey features are available on every SDK. See the [SDK feature support matrix](/docs/surveys/sdk-feature-support) for a full comparison.
+<SurveysNextSteps />
 
 </Step>
 

@@ -6,6 +6,11 @@ showStepsToc: true
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import Tab from 'components/Tab'
+import LinkReleasesStep from './_snippets/link-releases-step.mdx'
+import VerifyErrorTrackingStep from './_snippets/verify-error-tracking-step.mdx'
+import InstallPythonSdk from '../../integrate/_snippets/install-python-sdk.mdx'
+import PythonInitPosthog from '../../integrate/_snippets/python-init-posthog.mdx'
+import PythonSendEvents from '../../integrate/_snippets/python-send-events.mdx'
 
 <AgentIntegrationSection framework="Python" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
@@ -13,45 +18,19 @@ import Tab from 'components/Tab'
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog Python library using pip:
-
-```bash file=Terminal
-pip install posthog~=8.0
-```
+<InstallPythonSdk />
 
 </Step>
 
 <Step title="Initialize PostHog" badge="required">
 
-Initialize the PostHog client with your project token and host from your project settings:
-
-```python file=Python
-from posthog import Posthog
-
-posthog = Posthog(
-    project_api_key='<ph_project_token>',
-    host='<ph_client_api_host>'
-)
-```
-
-<CalloutBox type="fyi" title="Django integration">
-
-If you're using Django, check out our [Django integration](/docs/libraries/django) for automatic request tracking.
-
-</CalloutBox>
+<PythonInitPosthog />
 
 </Step>
 
 <Step title="Send events" badge="recommended">
 
-Once installed, PostHog will automatically start capturing events. You can also manually send events to test your integration:
-
-Capture custom events by calling the `capture` method with an event name and properties:
-
-```python file=Python
-import posthog
-posthog.capture('user_signed_up', distinct_id='user_123', properties={'example_property': 'example_value'})
-```
+<PythonSendEvents />
 
 </Step>
 
@@ -192,17 +171,13 @@ The middleware still captures an exception that an `@app.exception_handler(Excep
 
 <Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
 
-Before proceeding, let's make sure exception events are being captured and sent to PostHog. You should see events appear in the activity feed.<br /><ProductScreenshot imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/SCR_20250729_ouxl_f788dd8cd2.png" imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/SCR_20250729_owae_7c3490822c.png" alt="Activity feed with events" classes="rounded" className="mt-10" padding={false} /><OSButton asLink size="sm" variant="secondary" to="https://app.posthog.com/activity/explore" external>Check for exceptions in PostHog</OSButton>
+<VerifyErrorTrackingStep />
 
 </Step>
 
 <Step title="Link releases" badge="optional">
 
-Great, you're capturing exceptions! To see which release each exception comes from, give your app the release ID when you deploy.
-
-Let's continue to the next section.
-
-<CallToAction className="my-2" size="sm" to="/docs/error-tracking/link-releases/python" external>Link releases</CallToAction>
+<LinkReleasesStep platform="python" />
 
 </Step>
 

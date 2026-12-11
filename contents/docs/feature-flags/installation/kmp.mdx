@@ -5,8 +5,11 @@ showStepsToc: true
 ---
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
-import Tab from 'components/Tab'
 import FfNextSteps from './_snippets/ff-next-steps.mdx'
+import RunningExperimentsStep from './_snippets/running-experiments-step.mdx'
+import InstallKmpSdk from '../../integrate/_snippets/install-kmp-sdk.mdx'
+import KmpConfigurePosthog from '../../integrate/_snippets/kmp-configure-posthog.mdx'
+import KmpSendEvents from '../../integrate/_snippets/kmp-send-events.mdx'
 
 <AgentIntegrationSection framework="Kotlin Multiplatform" />
 
@@ -14,156 +17,19 @@ import FfNextSteps from './_snippets/ff-next-steps.mdx'
 
 <Step title="Install the dependency" badge="required">
 
-Add the PostHog KMP SDK to your shared module's `commonMain` source set:
-
-```kotlin file=shared/build.gradle.kts
-kotlin {
-    sourceSets {
-        commonMain.dependencies {
-            implementation("com.posthog:posthog-kmp:1.+")
-        }
-    }
-}
-```
-
-`1.+` resolves to the latest `1.x` release. Pin an exact version from [Maven Central](https://central.sonatype.com/artifact/com.posthog/posthog-kmp) if you would rather upgrade deliberately.
+<InstallKmpSdk />
 
 </Step>
 
 <Step title="Configure PostHog" badge="required">
 
-Call `PostHog.setup()` once, early in your app's lifecycle. The config is shared across every target – only the `PostHogContext` differs per platform.
-
-<Tab.Group tabs={["Android","iOS","Web","JVM"]}>
-
-<Tab.List>
-<Tab>Android</Tab>
-<Tab>iOS</Tab>
-<Tab>Web</Tab>
-<Tab>JVM</Tab>
-</Tab.List>
-
-<Tab.Panels>
-
-<Tab.Panel>
-
-Android needs the `Application` instance, so set PostHog up from your `Application` class – not from an Activity, whose `onCreate` re-runs on every recreation (for example, on rotation):
-
-```kotlin file=MyApplication.kt
-import android.app.Application
-import com.posthog.kmp.PostHog
-import com.posthog.kmp.PostHogConfig
-import com.posthog.kmp.PostHogContext
-
-class MyApplication : Application() {
-    override fun onCreate() {
-        super.onCreate()
-
-        PostHog.setup(
-            config = PostHogConfig("<ph_project_token>") {
-                host = "<ph_client_api_host>"
-            },
-            context = PostHogContext(this),
-        )
-    }
-}
-```
-
-Register the class in your `AndroidManifest.xml`:
-
-```xml file=android/src/main/AndroidManifest.xml
-<application android:name=".MyApplication" ...>
-```
-
-</Tab.Panel>
-
-<Tab.Panel>
-
-On iOS, use the no-argument `PostHogContext()`:
-
-```kotlin file=MainViewController.kt
-import com.posthog.kmp.PostHog
-import com.posthog.kmp.PostHogConfig
-import com.posthog.kmp.PostHogContext
-
-fun MainViewController() = ComposeUIViewController {
-    LaunchedEffect(Unit) {
-        PostHog.setup(
-            config = PostHogConfig("<ph_project_token>") {
-                host = "<ph_client_api_host>"
-            },
-            context = PostHogContext(),
-        )
-    }
-    App()
-}
-```
-
-</Tab.Panel>
-
-<Tab.Panel>
-
-On the web (Kotlin/JS and Kotlin/Wasm), use the no-argument `PostHogContext()`:
-
-```kotlin file=main.kt
-import com.posthog.kmp.PostHog
-import com.posthog.kmp.PostHogConfig
-import com.posthog.kmp.PostHogContext
-
-fun main() {
-    PostHog.setup(
-        config = PostHogConfig("<ph_project_token>") {
-            host = "<ph_client_api_host>"
-        },
-        context = PostHogContext(),
-    )
-}
-```
-
-</Tab.Panel>
-
-<Tab.Panel>
-
-On the JVM – for example, a Compose Multiplatform desktop app – use the no-argument `PostHogContext()`:
-
-```kotlin file=main.kt
-import com.posthog.kmp.PostHog
-import com.posthog.kmp.PostHogConfig
-import com.posthog.kmp.PostHogContext
-
-fun main() = application {
-    PostHog.setup(
-        config = PostHogConfig("<ph_project_token>") {
-            host = "<ph_client_api_host>"
-        },
-        context = PostHogContext(),
-    )
-    // ...
-}
-```
-
-</Tab.Panel>
-
-</Tab.Panels>
-
-</Tab.Group>
+<KmpConfigurePosthog />
 
 </Step>
 
 <Step title="Send events" badge="recommended">
 
-Once installed, PostHog automatically captures app lifecycle events on Android and iOS. Send an event manually from shared code to test your integration:
-
-```kotlin file=Kotlin
-import com.posthog.kmp.PostHog
-
-PostHog.capture(
-    event = "button_clicked",
-    properties = mapOf(
-        "button_name" to "signup"
-    )
-)
-```
+<KmpSendEvents />
 
 </Step>
 
@@ -208,7 +74,7 @@ PostHog.reloadFeatureFlags {
 
 <Step title="Running experiments" badge="optional">
 
-Experiments run on top of our feature flags. Once you've implemented the flag in your code, you run an experiment by creating a new experiment in the PostHog dashboard.
+<RunningExperimentsStep />
 
 </Step>
 

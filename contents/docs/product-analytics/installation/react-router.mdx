@@ -6,6 +6,10 @@ tableOfContents: []
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import PaNextSteps from './_snippets/pa-next-steps.mdx'
+import InstallReactRouterSdk from '../../integrate/_snippets/install-react-router-sdk.mdx'
+import ReactRouterAddProvider from '../../integrate/_snippets/react-router-add-provider.mdx'
+import ReactRouterConfigureVite from '../../integrate/_snippets/react-router-configure-vite.mdx'
+import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocapture.mdx'
 
 <AgentIntegrationSection framework="React Router" />
 
@@ -13,86 +17,25 @@ import PaNextSteps from './_snippets/pa-next-steps.mdx'
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog JavaScript library and React SDK using your package manager:
-
-<MultiLanguage>
-
-```bash file=npm
-npm install --save posthog-js@1 @posthog/react@1
-```
-
-```bash file=yarn
-yarn add posthog-js@1 @posthog/react@1
-```
-
-```bash file=pnpm
-pnpm add posthog-js@1 @posthog/react@1
-```
-
-```bash file=bun
-bun add posthog-js@1 @posthog/react@1
-```
-
-</MultiLanguage>
+<InstallReactRouterSdk />
 
 </Step>
 
 <Step title="Configure Vite" badge="required">
 
-Add `posthog-js` and `@posthog/react` to `ssr.noExternal` in your `vite.config.ts` to avoid SSR errors:
-
-```typescript file=vite.config.ts
-// ... imports
-
-export default defineConfig({
-  plugins: [tailwindcss(), reactRouter(), tsconfigPaths()],
-  ssr: {
-    noExternal: ['posthog-js', '@posthog/react'],
-  },
-});
-```
+<ReactRouterConfigureVite />
 
 </Step>
 
 <Step title="Add the PostHogProvider" badge="required">
 
-Initialize PostHog and wrap your app with the `PostHogProvider` in your `app/entry.client.tsx` file:
-
-```typescript file=app/entry.client.tsx
-import { startTransition, StrictMode } from "react";
-import { hydrateRoot } from "react-dom/client";
-import { HydratedRouter } from "react-router/dom";
-import posthog from "posthog-js";
-import { PostHogProvider } from "@posthog/react";
-
-posthog.init("<ph_project_token>", {
-  api_host: "<ph_client_api_host>",
-  defaults: "<ph_posthog_js_defaults>",
-});
-
-startTransition(() => {
-  hydrateRoot(
-    document,
-    <PostHogProvider client={posthog}>
-      <StrictMode>
-        <HydratedRouter />
-      </StrictMode>
-    </PostHogProvider>,
-  );
-});
-```
+<ReactRouterAddProvider />
 
 </Step>
 
 <Step title="Send events">
 
-Click around and view a couple pages to generate some events. PostHog automatically captures pageviews, clicks, and other interactions for you.
-
-If you'd like, you can also manually capture custom events:
-
-```javascript file=JavaScript
-posthog.capture('my_custom_event', { property: 'value' })
-```
+<SendEventsAutocapture />
 
 </Step>
 

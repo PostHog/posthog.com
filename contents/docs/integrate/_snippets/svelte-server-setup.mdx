@@ -1,0 +1,44 @@
+Install `posthog-node` using your package manager:
+
+<MultiLanguage>
+
+```bash file=npm
+npm install posthog-node@6 --save
+```
+
+```bash file=yarn
+yarn add posthog-node@6
+```
+
+```bash file=pnpm
+pnpm add posthog-node@6
+```
+
+```bash file=bun
+bun add posthog-node@6
+```
+
+</MultiLanguage>
+
+Then, initialize the PostHog Node client where you'd like to use it on the server side. For example, in a load function:
+
+```javascript file=routes/+page.server.js
+import { PostHog } from 'posthog-node';
+
+export async function load() {
+  const posthog = new PostHog('<ph_project_token>', { host: '<ph_client_api_host>' });
+
+  posthog.capture({
+    distinctId: 'distinct_id_of_the_user',
+    event: 'event_name',
+  })
+
+  await posthog.shutdown()
+}
+```
+
+<CalloutBox type="fyi" title="Note">
+
+Make sure to always call `posthog.shutdown()` after capturing events from the server-side. PostHog queues events into larger batches, and this call forces all batched events to be flushed immediately.
+
+</CalloutBox>

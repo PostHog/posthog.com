@@ -7,6 +7,10 @@ showStepsToc: true
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import Tab from 'components/Tab'
 import FfNextSteps from './_snippets/ff-next-steps.mdx'
+import RunningExperimentsStep from './_snippets/running-experiments-step.mdx'
+import InstallRubyGem from '../../integrate/_snippets/install-ruby-gem.mdx'
+import RubyConfigurePosthog from '../../integrate/_snippets/ruby-configure-posthog.mdx'
+import RubySendEvents from '../../integrate/_snippets/ruby-send-events.mdx'
 
 <AgentIntegrationSection framework="Ruby" />
 
@@ -14,43 +18,19 @@ import FfNextSteps from './_snippets/ff-next-steps.mdx'
 
 <Step title="Install the gem" badge="required">
 
-Add the PostHog Ruby gem to your Gemfile:
-
-```ruby file=Gemfile
-gem "posthog-ruby", "~> 3.0"
-```
+<InstallRubyGem />
 
 </Step>
 
 <Step title="Configure PostHog" badge="required">
 
-Initialize the PostHog client with your project token and host:
-
-```ruby file=Ruby
-require 'posthog'
-
-posthog = PostHog::Client.new({
-    api_key: "<ph_project_token>",
-    host: "<ph_client_api_host>",
-    on_error: Proc.new { |status, msg| print msg }
-})
-```
+<RubyConfigurePosthog />
 
 </Step>
 
 <Step title="Send events" badge="recommended">
 
-Once installed, you can manually send events to test your integration:
-
-```ruby file=Ruby
-posthog.capture({
-    distinct_id: 'user_123',
-    event: 'button_clicked',
-    properties: {
-        button_name: 'signup'
-    }
-})
-```
+<RubySendEvents />
 
 </Step>
 
@@ -165,7 +145,7 @@ posthog.get_feature_flag(
 
 <Step title="Running experiments" badge="optional">
 
-Experiments run on top of our feature flags. Once you've implemented the flag in your code, you run an experiment by creating a new experiment in the PostHog dashboard.
+<RunningExperimentsStep />
 
 </Step>
 

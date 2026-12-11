@@ -6,6 +6,11 @@ showStepsToc: true
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import ImplementExperimentRuby from './_snippets/implement-experiment-ruby.mdx'
+import RunExperimentStep from './_snippets/run-experiment-step.mdx'
+import InstallRailsGems from '../../integrate/_snippets/install-rails-gems.mdx'
+import RailsConfigurePosthog from '../../integrate/_snippets/rails-configure-posthog.mdx'
+import RailsGenerateInitializer from '../../integrate/_snippets/rails-generate-initializer.mdx'
 
 <AgentIntegrationSection framework="Rails" />
 
@@ -13,68 +18,31 @@ import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
 
 <Step title="Install the gems" badge="required">
 
-Add the `posthog-ruby` and `posthog-rails` gems to your Gemfile:
-
-```ruby file=Gemfile
-gem "posthog-ruby", "~> 3.0"
-gem "posthog-rails", "~> 3.0"
-```
-
-Then run:
-
-```bash file=Terminal
-bundle install
-```
+<InstallRailsGems />
 
 </Step>
 
 <Step title="Generate the initializer" badge="required">
 
-Run the install generator to create the PostHog initializer:
-
-```bash file=Terminal
-rails generate posthog:install
-```
-
-This will create `config/initializers/posthog.rb` with sensible defaults and documentation.
+<RailsGenerateInitializer />
 
 </Step>
 
 <Step title="Configure PostHog" badge="required">
 
-Update `config/initializers/posthog.rb` with your project token and host:
-
-```ruby file=config/initializers/posthog.rb
-PostHog.init do |config|
-  config.api_key = '<ph_project_token>'
-  config.host = '<ph_client_api_host>'
-end
-```
+<RailsConfigurePosthog />
 
 </Step>
 
 <Step title="Implement your experiment" badge="required">
 
-Experiments run on top of our feature flags. You can define which version of your code runs based on the return value of the feature flag:
-
-**Note:** Server-side experiment metrics require you to manually send the feature flag information. See [this tutorial](/docs/experiments/adding-experiment-code) for more information.
-
-```ruby
-experimentFlagValue = posthog.get_feature_flag('your-experiment-feature-flag', 'user distinct id')
-
-if experimentFlagValue == 'test'
-    # Do something differently for this user
-else
-    # It's a good idea to let control variant always be the default behaviour,
-    # so if something goes wrong with flag evaluation, you don't break your app.
-end
-```
+<ImplementExperimentRuby />
 
 </Step>
 
 <Step title="Run your experiment" badge="required">
 
-Once you've implemented the feature flag in your code, you'll enable it for a target audience by creating a new experiment in the PostHog dashboard.
+<RunExperimentStep />
 
 </Step>
 

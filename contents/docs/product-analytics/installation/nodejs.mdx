@@ -6,6 +6,9 @@ tableOfContents: []
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import PaNextSteps from './_snippets/pa-next-steps.mdx'
+import InstallNodeSdk from '../../integrate/_snippets/install-node-sdk.mdx'
+import NodeInitPosthog from '../../integrate/_snippets/node-init-posthog.mdx'
+import NodeSendEvents from '../../integrate/_snippets/node-send-events.mdx'
 
 <AgentIntegrationSection framework="Node.js" />
 
@@ -13,66 +16,19 @@ import PaNextSteps from './_snippets/pa-next-steps.mdx'
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog Node.js library using your package manager:
-
-<MultiLanguage>
-
-```bash file=npm
-npm install posthog-node@6
-```
-
-```bash file=yarn
-yarn add posthog-node@6
-```
-
-```bash file=pnpm
-pnpm add posthog-node@6
-```
-
-```bash file=bun
-bun add posthog-node@6
-```
-
-</MultiLanguage>
+<InstallNodeSdk />
 
 </Step>
 
 <Step title="Initialize PostHog" badge="required">
 
-Initialize the PostHog client with your project token:
-
-```javascript file=Node.js
-import { PostHog } from 'posthog-node'
-
-const client = new PostHog(
-    '<ph_project_token>',
-    {
-        host: '<ph_client_api_host>'
-    }
-)
-```
+<NodeInitPosthog />
 
 </Step>
 
 <Step title="Send an event" badge="recommended">
 
-Once installed, you can manually send events to test your integration:
-
-```javascript file=Node.js
-client.capture({
-    distinctId: 'distinct_id_of_the_user',
-    event: 'event_name',
-    properties: {
-        property1: 'value',
-        property2: 'value',
-    },
-})
-
-// The client sends events in batches. Call shutdown() before the process
-// exits so that queued events are sent. In a long-running server, call it
-// once when the server stops.
-await client.shutdown()
-```
+<NodeSendEvents />
 
 </Step>
 

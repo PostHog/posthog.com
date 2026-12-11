@@ -4,6 +4,8 @@ platformIconName: IconCode
 showStepsToc: true
 ---
 
+import VerifyErrorTrackingStep from './_snippets/verify-error-tracking-step.mdx'
+
 <Steps>
 
 <Step title="Learn the API schema" badge="required">
@@ -67,7 +69,7 @@ curl -X POST "https://us.i.posthog.com/i/v0/e/" \
 
 <Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
 
-Before proceeding, let's make sure exception events are being captured and sent to PostHog. You should see events appear in the activity feed.<br /><ProductScreenshot imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/SCR_20250729_ouxl_f788dd8cd2.png" imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/SCR_20250729_owae_7c3490822c.png" alt="Activity feed with events" classes="rounded" className="mt-10" padding={false} /><OSButton asLink size="sm" variant="secondary" to="https://app.posthog.com/activity/explore" external>Check for exceptions in PostHog</OSButton>
+<VerifyErrorTrackingStep />
 
 </Step>
 

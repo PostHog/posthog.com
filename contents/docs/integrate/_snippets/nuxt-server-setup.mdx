@@ -1,0 +1,25 @@
+import InstallNodeSdkPackageManagers from './install-node-sdk-package-managers.mdx'
+
+To capture events from server routes, install `posthog-node` and instantiate it directly. You can also use it to evaluate feature flags on the server:
+
+<InstallNodeSdkPackageManagers />
+
+```javascript file=server/api/example.js
+import { PostHog } from 'posthog-node'
+
+export default defineEventHandler(async (event) => {
+    const runtimeConfig = useRuntimeConfig()
+
+    const posthog = new PostHog(
+        runtimeConfig.public.posthogPublicKey,
+        { host: runtimeConfig.public.posthogHost }
+    )
+
+    posthog.capture({
+        distinctId: 'distinct_id_of_the_user',
+        event: 'event_name'
+    })
+
+    await posthog.shutdown()
+})
+```

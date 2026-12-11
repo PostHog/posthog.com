@@ -6,6 +6,10 @@ showStepsToc: true
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import WebNextSteps from './_snippets/web-next-steps.mdx'
+import InstallJsSdk from '../../integrate/_snippets/install-js-sdk.mdx'
+import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocapture.mdx'
+import SvelteInitPosthog from '../../integrate/_snippets/svelte-init-posthog.mdx'
+import SvelteServerSetup from '../../integrate/_snippets/svelte-server-setup.mdx'
 
 <AgentIntegrationSection framework="SvelteKit" />
 
@@ -13,120 +17,25 @@ import WebNextSteps from './_snippets/web-next-steps.mdx'
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog JavaScript library using your package manager:
-
-<MultiLanguage>
-
-```bash file=npm
-npm install posthog-js@1
-```
-
-```bash file=yarn
-yarn add posthog-js@1
-```
-
-```bash file=pnpm
-pnpm add posthog-js@1
-```
-
-```bash file=bun
-bun add posthog-js@1
-```
-
-</MultiLanguage>
+<InstallJsSdk />
 
 </Step>
 
 <Step title="Initialize PostHog" badge="required">
 
-If you haven't created a root layout already, create a new file called `+layout.js` in your `src/routes` folder. Check the environment is the browser, and initialize PostHog if so:
-
-```javascript file=src/routes/+layout.js
-import posthog from 'posthog-js'
-import { browser } from '$app/environment';
-import { onMount } from 'svelte';
-
-export const load = async () => {
-  if (browser) {
-    posthog.init(
-      '<ph_project_token>',
-      {
-        api_host: '<ph_client_api_host>',
-        defaults: '<ph_posthog_js_defaults>'
-      }
-    )
-  }
-
-  return
-};
-```
-
-<CalloutBox type="fyi" title="SvelteKit layout">
-
-Learn more about [SvelteKit layouts](https://kit.svelte.dev/docs/routing#layout) in the official documentation.
-
-</CalloutBox>
+<SvelteInitPosthog />
 
 </Step>
 
 <Step title="Server-side setup" badge="optional">
 
-Install `posthog-node` using your package manager:
-
-<MultiLanguage>
-
-```bash file=npm
-npm install posthog-node@6 --save
-```
-
-```bash file=yarn
-yarn add posthog-node@6
-```
-
-```bash file=pnpm
-pnpm add posthog-node@6
-```
-
-```bash file=bun
-bun add posthog-node@6
-```
-
-</MultiLanguage>
-
-Then, initialize the PostHog Node client where you'd like to use it on the server side. For example, in a load function:
-
-```javascript file=routes/+page.server.js
-import { PostHog } from 'posthog-node';
-
-export async function load() {
-  const posthog = new PostHog('<ph_project_token>', { host: '<ph_client_api_host>' });
-
-  posthog.capture({
-    distinctId: 'distinct_id_of_the_user',
-    event: 'event_name',
-  })
-
-  await posthog.shutdown()
-}
-```
-
-<CalloutBox type="fyi" title="Note">
-
-Make sure to always call `posthog.shutdown()` after capturing events from the server-side. PostHog queues events into larger batches, and this call forces all batched events to be flushed immediately.
-
-</CalloutBox>
+<SvelteServerSetup />
 
 </Step>
 
 <Step title="Send events">
 
-Click around and view a couple pages to generate some events. PostHog automatically captures pageviews, clicks, and other interactions for you.
-
-If you'd like, you can also manually capture custom events:
-
-```javascript file=JavaScript
-posthog.capture('my_custom_event', { property: 'value' })
-```
+<SendEventsAutocapture />
 
 </Step>
 

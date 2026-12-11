@@ -5,6 +5,10 @@ showStepsToc: true
 ---
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import VerifyErrorTrackingStep from './_snippets/verify-error-tracking-step.mdx'
+import InstallIosSdk from '../../integrate/_snippets/install-ios-sdk.mdx'
+import IosConfigurePosthog from '../../integrate/_snippets/ios-configure-posthog.mdx'
+import IosSendEvents from '../../integrate/_snippets/ios-send-events.mdx'
 
 <AgentIntegrationSection framework="iOS" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
@@ -12,53 +16,19 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 
 <Step title="Install dependency" badge="required">
 
-Install via Swift Package Manager. PostHog requires Xcode 26 or later, and iOS 15, macOS 12, tvOS 15, watchOS 10, or visionOS 1 or later.
-
-```swift file=Package.swift
-dependencies: [
-  .package(url: "https://github.com/PostHog/posthog-ios.git", from: "4.0.0")
-]
-```
-
-<CalloutBox type="fyi" title="Using CocoaPods?">
-
-Version 4 is only published to Swift Package Manager. Version 3 stays on CocoaPods (`pod "PostHog", "~> 3.0"`), but [CocoaPods trunk becomes read-only on December 2, 2026](https://blog.cocoapods.org/CocoaPods-Specs-Repo/). After that, existing 3.x versions stay installable, but new releases only ship through Swift Package Manager. To switch, see the [iOS migration guide](/docs/libraries/ios/migration).
-
-</CalloutBox>
+<InstallIosSdk />
 
 </Step>
 
 <Step title="Configure PostHog" badge="required">
 
-Initialize PostHog in your AppDelegate:
-
-```swift file=AppDelegate.swift
-import Foundation
-import PostHog
-import UIKit
-
-class AppDelegate: NSObject, UIApplicationDelegate {
-    func application(_: UIApplication, didFinishLaunchingWithOptions _: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
-        let POSTHOG_PROJECT_TOKEN = "<ph_project_token>"
-        let POSTHOG_HOST = "<ph_client_api_host>"
-
-        let config = PostHogConfig(projectToken: POSTHOG_PROJECT_TOKEN, host: POSTHOG_HOST)
-        PostHogSDK.shared.setup(config)
-
-        return true
-    }
-}
-```
+<IosConfigurePosthog />
 
 </Step>
 
 <Step title="Send events" badge="recommended">
 
-Once installed, PostHog will automatically start capturing events. You can also manually send events to test your integration:
-
-```swift file=Swift
-PostHogSDK.shared.capture("button_clicked", properties: ["button_name": "signup"])
-```
+<IosSendEvents />
 
 </Step>
 
@@ -204,7 +174,7 @@ PostHogSDK.shared.setup(config)
 
 <Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
 
-Before proceeding, let's make sure exception events are being captured and sent to PostHog. You should see events appear in the activity feed.<br /><ProductScreenshot imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/SCR_20250729_ouxl_f788dd8cd2.png" imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/SCR_20250729_owae_7c3490822c.png" alt="Activity feed with events" classes="rounded" className="mt-10" padding={false} /><OSButton asLink size="sm" variant="secondary" to="https://app.posthog.com/activity/explore" external>Check for exceptions in PostHog</OSButton>
+<VerifyErrorTrackingStep />
 
 </Step>
 

@@ -7,6 +7,10 @@ showStepsToc: true
 import ReactNativeCocoaPodsNotice from "../../_snippets/react-native-cocoapods-notice.mdx"
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import VerifyErrorTrackingStep from './_snippets/verify-error-tracking-step.mdx'
+import InstallReactNativeSdk from '../../integrate/_snippets/install-react-native-sdk.mdx'
+import ReactNativeConfigurePosthog from '../../integrate/_snippets/react-native-configure-posthog.mdx'
+import ReactNativeSendEvents from '../../integrate/_snippets/react-native-send-events.mdx'
 
 <AgentIntegrationSection framework="React Native" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
@@ -14,74 +18,19 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog React Native library and its dependencies:
-
-<MultiLanguage>
-
-```bash file=Expo
-npx expo install posthog-react-native@5 expo-file-system expo-application expo-device expo-localization
-```
-
-```bash file=yarn
-yarn add posthog-react-native@5 @react-native-async-storage/async-storage react-native-device-info react-native-localize
-
-# for iOS
-cd ios && pod install
-```
-
-```bash file=npm
-npm i -s posthog-react-native@5 @react-native-async-storage/async-storage react-native-device-info react-native-localize
-
-# for iOS
-cd ios && pod install
-```
-
-</MultiLanguage>
+<InstallReactNativeSdk />
 
 </Step>
 
 <Step title="Configure PostHog" badge="required">
 
-PostHog is most easily used via the `PostHogProvider` component. Wrap your app with the provider:
-
-```tsx file=App.tsx
-import { PostHogProvider } from 'posthog-react-native'
-
-export function MyApp() {
-    return (
-        <PostHogProvider
-            projectToken="<ph_project_token>"
-            options={{
-                host: "<ph_client_api_host>",
-            }}
-        >
-            <RestOfApp />
-        </PostHogProvider>
-    )
-}
-```
+<ReactNativeConfigurePosthog />
 
 </Step>
 
 <Step title="Send events" badge="recommended">
 
-Once installed, PostHog will automatically start capturing events. You can also manually send events using the `usePostHog` hook:
-
-```tsx file=Component.tsx
-import { usePostHog } from 'posthog-react-native'
-
-function MyComponent() {
-    const posthog = usePostHog()
-
-    const handlePress = () => {
-        posthog.capture('button_pressed', {
-            button_name: 'signup'
-        })
-    }
-
-    return <Button onPress={handlePress} title="Sign Up" />
-}
-```
+<ReactNativeSendEvents />
 
 </Step>
 
@@ -205,7 +154,7 @@ This will be added in a future release. We recommend you stay up to date with th
 
 <Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
 
-Before proceeding, let's make sure exception events are being captured and sent to PostHog. You should see events appear in the activity feed.<br /><ProductScreenshot imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/SCR_20250729_ouxl_f788dd8cd2.png" imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/SCR_20250729_owae_7c3490822c.png" alt="Activity feed with events" classes="rounded" className="mt-10" padding={false} /><OSButton asLink size="sm" variant="secondary" to="https://app.posthog.com/activity/explore" external>Check for exceptions in PostHog</OSButton>
+<VerifyErrorTrackingStep />
 
 </Step>
 

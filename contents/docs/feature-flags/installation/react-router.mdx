@@ -6,6 +6,13 @@ showStepsToc: true
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import FfNextSteps from './_snippets/ff-next-steps.mdx'
+import ClientFlagRendering from './_snippets/client-flag-rendering.mdx'
+import RunningExperimentsStep from './_snippets/running-experiments-step.mdx'
+import ServerFlagEvaluation from './_snippets/server-flag-evaluation.mdx'
+import InstallReactRouterSdk from '../../integrate/_snippets/install-react-router-sdk.mdx'
+import ReactRouterAddProvider from '../../integrate/_snippets/react-router-add-provider.mdx'
+import ReactRouterConfigureVite from '../../integrate/_snippets/react-router-configure-vite.mdx'
+import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocapture.mdx'
 
 <AgentIntegrationSection framework="React Router" />
 
@@ -13,111 +20,31 @@ import FfNextSteps from './_snippets/ff-next-steps.mdx'
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog JavaScript library and React SDK using your package manager:
-
-<MultiLanguage>
-
-```bash file=npm
-npm install --save posthog-js@1 @posthog/react@1
-```
-
-```bash file=yarn
-yarn add posthog-js@1 @posthog/react@1
-```
-
-```bash file=pnpm
-pnpm add posthog-js@1 @posthog/react@1
-```
-
-```bash file=bun
-bun add posthog-js@1 @posthog/react@1
-```
-
-</MultiLanguage>
+<InstallReactRouterSdk />
 
 </Step>
 
 <Step title="Configure Vite" badge="required">
 
-Add `posthog-js` and `@posthog/react` to `ssr.noExternal` in your `vite.config.ts` to avoid SSR errors:
-
-```typescript file=vite.config.ts
-// ... imports
-
-export default defineConfig({
-  plugins: [tailwindcss(), reactRouter(), tsconfigPaths()],
-  ssr: {
-    noExternal: ['posthog-js', '@posthog/react'],
-  },
-});
-```
+<ReactRouterConfigureVite />
 
 </Step>
 
 <Step title="Add the PostHogProvider" badge="required">
 
-Initialize PostHog and wrap your app with the `PostHogProvider` in your `app/entry.client.tsx` file:
-
-```typescript file=app/entry.client.tsx
-import { startTransition, StrictMode } from "react";
-import { hydrateRoot } from "react-dom/client";
-import { HydratedRouter } from "react-router/dom";
-import posthog from "posthog-js";
-import { PostHogProvider } from "@posthog/react";
-
-posthog.init("<ph_project_token>", {
-  api_host: "<ph_client_api_host>",
-  defaults: "<ph_posthog_js_defaults>",
-});
-
-startTransition(() => {
-  hydrateRoot(
-    document,
-    <PostHogProvider client={posthog}>
-      <StrictMode>
-        <HydratedRouter />
-      </StrictMode>
-    </PostHogProvider>,
-  );
-});
-```
+<ReactRouterAddProvider />
 
 </Step>
 
 <Step title="Send events">
 
-Click around and view a couple pages to generate some events. PostHog automatically captures pageviews, clicks, and other interactions for you.
-
-If you'd like, you can also manually capture custom events:
-
-```javascript file=JavaScript
-posthog.capture('my_custom_event', { property: 'value' })
-```
+<SendEventsAutocapture />
 
 </Step>
 
 <Step title="Client-side rendering" badge="required">
 
-**Basic flag implementation**
-
-```javascript
-if (posthog.isFeatureEnabled('flag-key')) {
-    // Do something differently for this user
-    // Optional: fetch the payload
-    const matchedFlagPayload = posthog.getFeatureFlagResult('flag-key')?.payload
-}
-```
-
-**Multivariate flags**
-
-```javascript
-const matchedFlag = posthog.getFeatureFlagResult('flag-key')
-if (matchedFlag?.variant == 'variant-key') { // replace 'variant-key' with the key of your variant
-    // Do something differently for this user
-    // Optional: read the payload from the same result
-    const matchedFlagPayload = matchedFlag?.payload
-}
-```
+<ClientFlagRendering />
 
 </Step>
 
@@ -142,34 +69,13 @@ export async function loader({ request }: Route.LoaderArgs) {
 }
 ```
 
-**Basic flag implementation**
-
-```javascript
-const flags = await client.evaluateFlags('distinct_id_of_your_user', { flagKeys: ['flag-key'] })
-if (flags.isEnabled('flag-key')) {
-    // Your code if the flag is enabled
-    // Optional: fetch the payload
-    const matchedFlagPayload = flags.getFlagPayload('flag-key')
-}
-```
-
-**Multivariate flags**
-
-```javascript
-const flags = await client.evaluateFlags('distinct_id_of_your_user', { flagKeys: ['flag-key'] })
-const enabledVariant = flags.getFlag('flag-key')
-if (enabledVariant === 'variant-key') {  // replace 'variant-key' with the key of your variant
-    // Do something differently for this user
-    // Optional: fetch the payload
-    const matchedFlagPayload = flags.getFlagPayload('flag-key')
-}
-```
+<ServerFlagEvaluation />
 
 </Step>
 
 <Step title="Running experiments" badge="optional">
 
-Experiments run on top of our feature flags. Once you've implemented the flag in your code, you run an experiment by creating a new experiment in the PostHog dashboard.
+<RunningExperimentsStep />
 
 </Step>
 

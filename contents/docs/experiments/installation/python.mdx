@@ -6,6 +6,10 @@ showStepsToc: true
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import ImplementExperimentPython from './_snippets/implement-experiment-python.mdx'
+import RunExperimentStep from './_snippets/run-experiment-step.mdx'
+import InstallPythonSdk from '../../integrate/_snippets/install-python-sdk.mdx'
+import PythonInitPosthog from '../../integrate/_snippets/python-init-posthog.mdx'
 
 <AgentIntegrationSection framework="Python" />
 
@@ -13,56 +17,25 @@ import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog Python library using pip:
-
-```bash file=Terminal
-pip install posthog~=8.0
-```
+<InstallPythonSdk />
 
 </Step>
 
 <Step title="Initialize PostHog" badge="required">
 
-Initialize the PostHog client with your project token and host from your project settings:
-
-```python file=Python
-from posthog import Posthog
-
-posthog = Posthog(
-    project_api_key='<ph_project_token>',
-    host='<ph_client_api_host>'
-)
-```
-
-<CalloutBox type="fyi" title="Django integration">
-
-If you're using Django, check out our [Django integration](/docs/libraries/django) for automatic request tracking.
-
-</CalloutBox>
+<PythonInitPosthog />
 
 </Step>
 
 <Step title="Implement your experiment" badge="required">
 
-Experiments run on top of our feature flags. You can define which version of your code runs based on the return value of the feature flag:
-
-**Note:** Server-side experiment metrics require you to manually send the feature flag information. See [this tutorial](/docs/experiments/adding-experiment-code) for more information.
-
-```python
-experiment_flag_value = posthog.get_feature_flag("your-experiment-feature-flag", "user_distinct_id")
-
-if experiment_flag_value == 'test':
-    # Do something differently for this user
-else:
-    # It's a good idea to let control variant always be the default behaviour,
-    # so if something goes wrong with flag evaluation, you don't break your app.
-```
+<ImplementExperimentPython />
 
 </Step>
 
 <Step title="Run your experiment" badge="required">
 
-Once you've implemented the feature flag in your code, you'll enable it for a target audience by creating a new experiment in the PostHog dashboard.
+<RunExperimentStep />
 
 </Step>
 

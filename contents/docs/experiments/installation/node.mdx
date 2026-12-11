@@ -6,6 +6,10 @@ showStepsToc: true
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import ExperimentCodeNode from './_snippets/experiment-code-node.mdx'
+import RunExperimentStep from './_snippets/run-experiment-step.mdx'
+import InstallNodeSdk from '../../integrate/_snippets/install-node-sdk.mdx'
+import NodeInitPosthog from '../../integrate/_snippets/node-init-posthog.mdx'
 
 <AgentIntegrationSection framework="Node.js" />
 
@@ -13,44 +17,13 @@ import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog Node.js library using your package manager:
-
-<MultiLanguage>
-
-```bash file=npm
-npm install posthog-node@6
-```
-
-```bash file=yarn
-yarn add posthog-node@6
-```
-
-```bash file=pnpm
-pnpm add posthog-node@6
-```
-
-```bash file=bun
-bun add posthog-node@6
-```
-
-</MultiLanguage>
+<InstallNodeSdk />
 
 </Step>
 
 <Step title="Initialize PostHog" badge="required">
 
-Initialize the PostHog client with your project token:
-
-```javascript file=Node.js
-import { PostHog } from 'posthog-node'
-
-const client = new PostHog(
-    '<ph_project_token>',
-    {
-        host: '<ph_client_api_host>'
-    }
-)
-```
+<NodeInitPosthog />
 
 </Step>
 
@@ -60,30 +33,13 @@ Experiments run on top of our feature flags. You can define which version of you
 
 **Note:** Server-side experiment metrics require you to manually send the feature flag information. See [this tutorial](/docs/experiments/adding-experiment-code) for more information.
 
-```javascript
-import { PostHog } from 'posthog-node'
-
-const client = new PostHog('<ph_project_token>', { host: '<ph_client_api_host>' })
-
-const experimentFlagValue = await client.getFeatureFlag('your-experiment-feature-flag', 'user distinct id')
-
-if (experimentFlagValue === 'test' ) {
-    // Do something differently for this user
-} else {
-    // It's a good idea to let control variant always be the default behaviour,
-    // so if something goes wrong with flag evaluation, you don't break your app.
-}
-
-// Flush before the handler returns, so the exposure event is not lost.
-// In serverless environments, also set flushAt: 1 and flushInterval: 0 on the client.
-await client.shutdown()
-```
+<ExperimentCodeNode />
 
 </Step>
 
 <Step title="Run your experiment" badge="required">
 
-Once you've implemented the feature flag in your code, you'll enable it for a target audience by creating a new experiment in the PostHog dashboard.
+<RunExperimentStep />
 
 </Step>
 

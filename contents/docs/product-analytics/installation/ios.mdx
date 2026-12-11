@@ -8,6 +8,9 @@ PostHog is available as a Swift Package Manager dependency. Version 4 isn't publ
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import PaNextSteps from './_snippets/pa-next-steps.mdx'
+import InstallIosSdk from '../../integrate/_snippets/install-ios-sdk.mdx'
+import IosConfigurePosthog from '../../integrate/_snippets/ios-configure-posthog.mdx'
+import IosSendEvents from '../../integrate/_snippets/ios-send-events.mdx'
 
 <AgentIntegrationSection framework="iOS" />
 
@@ -15,53 +18,19 @@ import PaNextSteps from './_snippets/pa-next-steps.mdx'
 
 <Step title="Install dependency" badge="required">
 
-Install via Swift Package Manager. PostHog requires Xcode 26 or later, and iOS 15, macOS 12, tvOS 15, watchOS 10, or visionOS 1 or later.
-
-```swift file=Package.swift
-dependencies: [
-  .package(url: "https://github.com/PostHog/posthog-ios.git", from: "4.0.0")
-]
-```
-
-<CalloutBox type="fyi" title="Using CocoaPods?">
-
-Version 4 is only published to Swift Package Manager. Version 3 stays on CocoaPods (`pod "PostHog", "~> 3.0"`), but [CocoaPods trunk becomes read-only on December 2, 2026](https://blog.cocoapods.org/CocoaPods-Specs-Repo/). After that, existing 3.x versions stay installable, but new releases only ship through Swift Package Manager. To switch, see the [iOS migration guide](/docs/libraries/ios/migration).
-
-</CalloutBox>
+<InstallIosSdk />
 
 </Step>
 
 <Step title="Configure PostHog" badge="required">
 
-Initialize PostHog in your AppDelegate:
-
-```swift file=AppDelegate.swift
-import Foundation
-import PostHog
-import UIKit
-
-class AppDelegate: NSObject, UIApplicationDelegate {
-    func application(_: UIApplication, didFinishLaunchingWithOptions _: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
-        let POSTHOG_PROJECT_TOKEN = "<ph_project_token>"
-        let POSTHOG_HOST = "<ph_client_api_host>"
-
-        let config = PostHogConfig(projectToken: POSTHOG_PROJECT_TOKEN, host: POSTHOG_HOST)
-        PostHogSDK.shared.setup(config)
-
-        return true
-    }
-}
-```
+<IosConfigurePosthog />
 
 </Step>
 
 <Step title="Send events" badge="recommended">
 
-Once installed, PostHog will automatically start capturing events. You can also manually send events to test your integration:
-
-```swift file=Swift
-PostHogSDK.shared.capture("button_clicked", properties: ["button_name": "signup"])
-```
+<IosSendEvents />
 
 </Step>
 

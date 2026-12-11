@@ -5,6 +5,10 @@ showStepsToc: true
 ---
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import VerifyErrorTrackingStep from './_snippets/verify-error-tracking-step.mdx'
+import AndroidConfigurePosthog from '../../integrate/_snippets/android-configure-posthog.mdx'
+import AndroidSendEvents from '../../integrate/_snippets/android-send-events.mdx'
+import InstallAndroidSdk from '../../integrate/_snippets/install-android-sdk.mdx'
 
 <AgentIntegrationSection framework="Android" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
@@ -12,59 +16,19 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 
 <Step title="Install the dependency" badge="required">
 
-Add the PostHog Android SDK to your `build.gradle` dependencies:
-
-```kotlin file=build.gradle
-dependencies {
-    implementation("com.posthog:posthog-android:4.+")
-}
-```
+<InstallAndroidSdk />
 
 </Step>
 
 <Step title="Configure PostHog" badge="required">
 
-Initialize PostHog in your Application class:
-
-```kotlin file=SampleApp.kt
-class SampleApp : Application() {
-
-    companion object {
-        const val POSTHOG_PROJECT_TOKEN = "<ph_project_token>"
-        const val POSTHOG_HOST = "<ph_client_api_host>"
-    }
-
-    override fun onCreate() {
-        super.onCreate()
-
-        // Create a PostHog Config with the given project token and host
-        val config = PostHogAndroidConfig(
-            projectToken = POSTHOG_PROJECT_TOKEN,
-            host = POSTHOG_HOST
-        )
-
-        // Setup PostHog with the given Context and Config
-        PostHogAndroid.setup(this, config)
-    }
-}
-```
+<AndroidConfigurePosthog />
 
 </Step>
 
 <Step title="Send events" badge="recommended">
 
-Once installed, PostHog will automatically start capturing events. You can also manually send events to test your integration:
-
-```kotlin file=Kotlin
-import com.posthog.PostHog
-
-PostHog.capture(
-    event = "button_clicked",
-    properties = mapOf(
-        "button_name" to "signup"
-    )
-)
-```
+<AndroidSendEvents />
 
 </Step>
 
@@ -122,7 +86,7 @@ This is helpful if you've built your own error handling logic or want to capture
 
 <Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
 
-Before proceeding, let's make sure exception events are being captured and sent to PostHog. You should see events appear in the activity feed.<br /><ProductScreenshot imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/SCR_20250729_ouxl_f788dd8cd2.png" imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/SCR_20250729_owae_7c3490822c.png" alt="Activity feed with events" classes="rounded" className="mt-10" padding={false} /><OSButton asLink size="sm" variant="secondary" to="https://app.posthog.com/activity/explore" external>Check for exceptions in PostHog</OSButton>
+<VerifyErrorTrackingStep />
 
 </Step>
 

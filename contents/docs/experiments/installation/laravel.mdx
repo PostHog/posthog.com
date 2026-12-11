@@ -6,6 +6,9 @@ showStepsToc: true
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import ImplementExperimentPhp from './_snippets/implement-experiment-php.mdx'
+import RunExperimentStep from './_snippets/run-experiment-step.mdx'
+import InstallPhpSdk from '../../integrate/_snippets/install-php-sdk.mdx'
 
 <AgentIntegrationSection framework="Laravel" />
 
@@ -13,11 +16,7 @@ import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog PHP library using Composer:
-
-```bash file=Terminal
-composer require "posthog/posthog-php:^4.0"
-```
+<InstallPhpSdk />
 
 </Step>
 
@@ -51,24 +50,13 @@ class AppServiceProvider extends ServiceProvider
 
 <Step title="Implement your experiment" badge="required">
 
-Experiments run on top of our feature flags. You can define which version of your code runs based on the return value of the feature flag:
-
-**Note:** Server-side experiment metrics require you to manually send the feature flag information. See [this tutorial](/docs/experiments/adding-experiment-code) for more information.
-
-```php
-if (PostHog::getFeatureFlag('your-experiment-feature-flag', 'user distinct id') == 'test') {
-    // Do something differently for this user
-} else {
-    // It's a good idea to let control variant always be the default behaviour,
-    // so if something goes wrong with flag evaluation, you don't break your app.
-}
-```
+<ImplementExperimentPhp />
 
 </Step>
 
 <Step title="Run your experiment" badge="required">
 
-Once you've implemented the feature flag in your code, you'll enable it for a target audience by creating a new experiment in the PostHog dashboard.
+<RunExperimentStep />
 
 </Step>
 

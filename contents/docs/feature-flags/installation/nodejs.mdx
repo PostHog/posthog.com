@@ -7,6 +7,12 @@ showStepsToc: true
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import Tab from 'components/Tab'
 import FfNextSteps from './_snippets/ff-next-steps.mdx'
+import EvaluateBooleanFlagNode from './_snippets/evaluate-boolean-flag-node.mdx'
+import EvaluateMultivariateFlagNode from './_snippets/evaluate-multivariate-flag-node.mdx'
+import RunningExperimentsStep from './_snippets/running-experiments-step.mdx'
+import InstallNodeSdk from '../../integrate/_snippets/install-node-sdk.mdx'
+import NodeInitPosthog from '../../integrate/_snippets/node-init-posthog.mdx'
+import NodeSendEvents from '../../integrate/_snippets/node-send-events.mdx'
 
 <AgentIntegrationSection framework="Node.js" />
 
@@ -14,66 +20,19 @@ import FfNextSteps from './_snippets/ff-next-steps.mdx'
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog Node.js library using your package manager:
-
-<MultiLanguage>
-
-```bash file=npm
-npm install posthog-node@6
-```
-
-```bash file=yarn
-yarn add posthog-node@6
-```
-
-```bash file=pnpm
-pnpm add posthog-node@6
-```
-
-```bash file=bun
-bun add posthog-node@6
-```
-
-</MultiLanguage>
+<InstallNodeSdk />
 
 </Step>
 
 <Step title="Initialize PostHog" badge="required">
 
-Initialize the PostHog client with your project token:
-
-```javascript file=Node.js
-import { PostHog } from 'posthog-node'
-
-const client = new PostHog(
-    '<ph_project_token>',
-    {
-        host: '<ph_client_api_host>'
-    }
-)
-```
+<NodeInitPosthog />
 
 </Step>
 
 <Step title="Send an event" badge="recommended">
 
-Once installed, you can manually send events to test your integration:
-
-```javascript file=Node.js
-client.capture({
-    distinctId: 'distinct_id_of_the_user',
-    event: 'event_name',
-    properties: {
-        property1: 'value',
-        property2: 'value',
-    },
-})
-
-// The client sends events in batches. Call shutdown() before the process
-// exits so that queued events are sent. In a long-running server, call it
-// once when the server stops.
-await client.shutdown()
-```
+<NodeSendEvents />
 
 </Step>
 
@@ -81,14 +40,7 @@ await client.shutdown()
 
 Check if a feature flag is enabled:
 
-```javascript
-const flags = await client.evaluateFlags('distinct_id_of_your_user', { flagKeys: ['flag-key'] })
-if (flags.isEnabled('flag-key')) {
-    // Your code if the flag is enabled
-    // Optional: fetch the payload
-    const matchedFlagPayload = flags.getFlagPayload('flag-key')
-}
-```
+<EvaluateBooleanFlagNode />
 
 </Step>
 
@@ -96,15 +48,7 @@ if (flags.isEnabled('flag-key')) {
 
 For multivariate flags, check which variant the user has been assigned:
 
-```javascript
-const flags = await client.evaluateFlags('distinct_id_of_your_user', { flagKeys: ['flag-key'] })
-const enabledVariant = flags.getFlag('flag-key')
-if (enabledVariant === 'variant-key') {  // replace 'variant-key' with the key of your variant
-    // Do something differently for this user
-    // Optional: fetch the payload
-    const matchedFlagPayload = flags.getFlagPayload('flag-key')
-}
-```
+<EvaluateMultivariateFlagNode />
 
 </Step>
 
@@ -192,7 +136,7 @@ const flagValue = flags.getFlag('flag-key')
 
 <Step title="Running experiments" badge="optional">
 
-Experiments run on top of our feature flags. Once you've implemented the flag in your code, you run an experiment by creating a new experiment in the PostHog dashboard.
+<RunningExperimentsStep />
 
 </Step>
 

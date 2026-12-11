@@ -1,0 +1,9 @@
+```html file=Vue
+<script>
+  const { $posthog } = useNuxtApp()
+  if ($posthog) {
+    const posthog = $posthog()
+    posthog.captureException(new Error("Important error message"))
+  }
+</script>
+```

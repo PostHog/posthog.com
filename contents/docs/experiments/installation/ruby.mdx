@@ -6,6 +6,10 @@ showStepsToc: true
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import ImplementExperimentRuby from './_snippets/implement-experiment-ruby.mdx'
+import RunExperimentStep from './_snippets/run-experiment-step.mdx'
+import InstallRubyGem from '../../integrate/_snippets/install-ruby-gem.mdx'
+import RubyConfigurePosthog from '../../integrate/_snippets/ruby-configure-posthog.mdx'
 
 <AgentIntegrationSection framework="Ruby" />
 
@@ -13,52 +17,25 @@ import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
 
 <Step title="Install the gem" badge="required">
 
-Add the PostHog Ruby gem to your Gemfile:
-
-```ruby file=Gemfile
-gem "posthog-ruby", "~> 3.0"
-```
+<InstallRubyGem />
 
 </Step>
 
 <Step title="Configure PostHog" badge="required">
 
-Initialize the PostHog client with your project token and host:
-
-```ruby file=Ruby
-require 'posthog'
-
-posthog = PostHog::Client.new({
-    api_key: "<ph_project_token>",
-    host: "<ph_client_api_host>",
-    on_error: Proc.new { |status, msg| print msg }
-})
-```
+<RubyConfigurePosthog />
 
 </Step>
 
 <Step title="Implement your experiment" badge="required">
 
-Experiments run on top of our feature flags. You can define which version of your code runs based on the return value of the feature flag:
-
-**Note:** Server-side experiment metrics require you to manually send the feature flag information. See [this tutorial](/docs/experiments/adding-experiment-code) for more information.
-
-```ruby
-experimentFlagValue = posthog.get_feature_flag('your-experiment-feature-flag', 'user distinct id')
-
-if experimentFlagValue == 'test'
-    # Do something differently for this user
-else
-    # It's a good idea to let control variant always be the default behaviour,
-    # so if something goes wrong with flag evaluation, you don't break your app.
-end
-```
+<ImplementExperimentRuby />
 
 </Step>
 
 <Step title="Run your experiment" badge="required">
 
-Once you've implemented the feature flag in your code, you'll enable it for a target audience by creating a new experiment in the PostHog dashboard.
+<RunExperimentStep />
 
 </Step>
 

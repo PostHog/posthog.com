@@ -1,0 +1,32 @@
+Import the `PHProvider` component in your `app/root.tsx` file and use it to wrap your app:
+
+```typescript file=app/root.tsx
+// ... imports
+import { PHProvider } from "./provider";
+
+// ... links, meta, etc.
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <Meta />
+        <Links />
+      </head>
+      <body>
+        <PHProvider>
+          {children}
+          <ScrollRestoration />
+          <Scripts />
+        </PHProvider>
+      </body>
+    </html>
+  );
+}
+
+export default function App() {
+  return <Outlet />;
+}
+```

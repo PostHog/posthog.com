@@ -1,0 +1,11 @@
+```javascript
+if (posthog.getFeatureFlag('your-experiment-feature-flag') === 'test') {
+    // Do something differently for this user
+} else {
+    // It's a good idea to let control variant always be the default behaviour,
+    // so if something goes wrong with flag evaluation, you don't break your app.
+}
+
+// Test that it works
+posthog.featureFlags.overrideFeatureFlags({ flags: {'your-experiment-feature-flag': 'test'} })
+```

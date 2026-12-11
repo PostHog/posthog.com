@@ -1,0 +1,10 @@
+Once installed, you can manually send events to test your integration:
+
+```go file=Go
+client.Enqueue(posthog.Capture{
+    DistinctId: "user_123",
+    Event: "button_clicked",
+    Properties: posthog.NewProperties().
+        Set("button_name", "signup"),
+})
+```

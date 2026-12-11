@@ -7,6 +7,12 @@ showStepsToc: true
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import Tab from 'components/Tab'
 import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import ExperimentCodeNode from './_snippets/experiment-code-node.mdx'
+import ExperimentCodeReact from './_snippets/experiment-code-react.mdx'
+import RunExperimentStep from './_snippets/run-experiment-step.mdx'
+import InstallJsSdk from '../../integrate/_snippets/install-js-sdk.mdx'
+import NextjsEnvVars from '../../integrate/_snippets/nextjs-env-vars.mdx'
+import NextjsInitPosthog from '../../integrate/_snippets/nextjs-init-posthog.mdx'
 
 <AgentIntegrationSection framework="Next.js" />
 
@@ -14,162 +20,19 @@ import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog JavaScript library using your package manager:
-
-<MultiLanguage>
-
-```bash file=npm
-npm install posthog-js@1
-```
-
-```bash file=yarn
-yarn add posthog-js@1
-```
-
-```bash file=pnpm
-pnpm add posthog-js@1
-```
-
-```bash file=bun
-bun add posthog-js@1
-```
-
-</MultiLanguage>
+<InstallJsSdk />
 
 </Step>
 
 <Step title="Add environment variables" badge="required">
 
-Add your PostHog project token and host to your `.env.local` file and to your hosting provider (e.g. Vercel, Netlify). These values need to start with `NEXT_PUBLIC_` to be accessible on the client-side.
-
-```bash file=.env.local
-NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN=<ph_project_token>
-NEXT_PUBLIC_POSTHOG_HOST=<ph_client_api_host>
-```
+<NextjsEnvVars />
 
 </Step>
 
 <Step title="Initialize PostHog" badge="required">
 
-Choose the integration method based on your Next.js version and router type.
-
-<Tab.Group tabs={["Next.js 15.3+","App router","Pages router"]}>
-
-<Tab.List>
-<Tab>Next.js 15.3+</Tab>
-<Tab>App router</Tab>
-<Tab>Pages router</Tab>
-</Tab.List>
-
-<Tab.Panels>
-
-<Tab.Panel>
-
-If you're using Next.js 15.3+, you can use `instrumentation-client.ts` for a lightweight, fast integration:
-
-```typescript file=instrumentation-client.ts
-import posthog from 'posthog-js'
-
-posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN!, {
-    api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
-    defaults: '<ph_posthog_js_defaults>'
-})
-```
-
-</Tab.Panel>
-
-<Tab.Panel>
-
-For the App router, create a `providers.tsx` file in your `app` folder. The `posthog-js` library needs to be initialized on the client-side using the `'use client'` directive:
-
-```typescript file=app/providers.tsx
-'use client'
-
-import { usePathname, useSearchParams } from "next/navigation"
-import { useEffect } from "react"
-
-import posthog from 'posthog-js'
-import { PostHogProvider as PHProvider } from '@posthog/react'
-
-export function PostHogProvider({ children }: { children: React.ReactNode }) {
-  useEffect(() => {
-    posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN as string, {
-      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
-      defaults: '<ph_posthog_js_defaults>'
-    })
-  }, [])
-
-  return (
-    <PHProvider client={posthog}>
-      {children}
-    </PHProvider>
-  )
-}
-```
-
-Then import the `PostHogProvider` component in your `app/layout.tsx` and wrap your app with it:
-
-```typescript file=app/layout.tsx
-import './globals.css'
-import { PostHogProvider } from './providers'
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <body>
-        <PostHogProvider>
-          {children}
-        </PostHogProvider>
-      </body>
-    </html>
-  )
-}
-```
-
-</Tab.Panel>
-
-<Tab.Panel>
-
-For the Pages router, integrate PostHog at the root of your app in `pages/_app.tsx`:
-
-```typescript file=pages/_app.tsx
-import { useEffect } from 'react'
-import { Router } from 'next/router'
-import posthog from 'posthog-js'
-import { PostHogProvider } from '@posthog/react'
-import type { AppProps } from 'next/app'
-
-export default function App({ Component, pageProps }: AppProps) {
-
-  useEffect(() => {
-    posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN as string, {
-      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
-      defaults: '<ph_posthog_js_defaults>',
-      loaded: (posthog) => {
-        if (process.env.NODE_ENV === 'development') posthog.debug()
-      }
-    })
-  }, [])
-
-  return (
-    <PostHogProvider client={posthog}>
-      <Component {...pageProps} />
-    </PostHogProvider>
-  )
-}
-```
-
-</Tab.Panel>
-
-</Tab.Panels>
-
-</Tab.Group>
-
-<CalloutBox type="fyi" title="Defaults option">
-
-The `defaults` option automatically configures PostHog with recommended settings for new projects. See [SDK defaults](/docs/libraries/js#sdk-defaults) for details.
-
-</CalloutBox>
+<NextjsInitPosthog />
 
 </Step>
 
@@ -190,36 +53,7 @@ Experiments run on top of our feature flags. You can define which version of you
 
 For client-side experiments in React components, you can use the `useFeatureFlagVariantKey` hook or the `PostHogFeature` component:
 
-```jsx
-// You can either use the useFeatureFlagVariantKey hook,
-// or you can use the feature flags component - https://posthog.com/docs/libraries/react#feature-flags-react-component
-
-// Method one: using the useFeatureFlagVariantKey hook
-import { useFeatureFlagVariantKey } from '@posthog/react'
-
-function App() {
-    const variant = useFeatureFlagVariantKey('your-experiment-feature-flag')
-    if (variant === 'test') {
-        // do something
-    }
-}
-
-// Method two: using the feature flags component
-import { PostHogFeature } from '@posthog/react'
-
-function App() {
-    return (
-        <PostHogFeature flag='your-experiment-feature-flag' match='test'>
-            <div>
-                {/* the component to show */}
-            </div>
-        </PostHogFeature>
-    )
-}
-
-// You can also test your code by overriding the feature flag:
-posthog.featureFlags.overrideFeatureFlags({ flags: {'your-experiment-feature-flag': 'test'} })
-```
+<ExperimentCodeReact />
 
 </Tab.Panel>
 
@@ -227,24 +61,7 @@ posthog.featureFlags.overrideFeatureFlags({ flags: {'your-experiment-feature-fla
 
 For server-side experiments in API routes or server actions, use `posthog-node`:
 
-```javascript
-import { PostHog } from 'posthog-node'
-
-const client = new PostHog('<ph_project_token>', { host: '<ph_client_api_host>' })
-
-const experimentFlagValue = await client.getFeatureFlag('your-experiment-feature-flag', 'user distinct id')
-
-if (experimentFlagValue === 'test' ) {
-    // Do something differently for this user
-} else {
-    // It's a good idea to let control variant always be the default behaviour,
-    // so if something goes wrong with flag evaluation, you don't break your app.
-}
-
-// Flush before the handler returns, so the exposure event is not lost.
-// In serverless environments, also set flushAt: 1 and flushInterval: 0 on the client.
-await client.shutdown()
-```
+<ExperimentCodeNode />
 
 </Tab.Panel>
 
@@ -256,7 +73,7 @@ await client.shutdown()
 
 <Step title="Run your experiment" badge="required">
 
-Once you've implemented the feature flag in your code, you'll enable it for a target audience by creating a new experiment in the PostHog dashboard.
+<RunExperimentStep />
 
 </Step>
 

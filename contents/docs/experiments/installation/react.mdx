@@ -6,6 +6,12 @@ showStepsToc: true
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import ExperimentCodeReact from './_snippets/experiment-code-react.mdx'
+import RunExperimentStep from './_snippets/run-experiment-step.mdx'
+import InstallReactSdk from '../../integrate/_snippets/install-react-sdk.mdx'
+import ReactAccessPosthog from '../../integrate/_snippets/react-access-posthog.mdx'
+import ReactEnvVars from '../../integrate/_snippets/react-env-vars.mdx'
+import ReactInitPosthog from '../../integrate/_snippets/react-init-posthog.mdx'
 
 <AgentIntegrationSection framework="React" />
 
@@ -13,101 +19,25 @@ import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
 
 <Step title="Install the package" badge="required">
 
-Install [`posthog-js`](https://github.com/posthog/posthog-js) and `@posthog/react` using your package manager:
-
-<MultiLanguage>
-
-```bash file=npm
-npm install posthog-js@1 @posthog/react@1
-```
-
-```bash file=yarn
-yarn add posthog-js@1 @posthog/react@1
-```
-
-```bash file=pnpm
-pnpm add posthog-js@1 @posthog/react@1
-```
-
-```bash file=bun
-bun add posthog-js@1 @posthog/react@1
-```
-
-</MultiLanguage>
+<InstallReactSdk />
 
 </Step>
 
 <Step title="Add environment variables" badge="required">
 
-Add your PostHog project token and host to your environment variables. For Vite-based React apps, use the `VITE_` prefix to expose them to the client:
-
-```bash file=.env
-VITE_POSTHOG_PROJECT_TOKEN=<ph_project_token>
-VITE_POSTHOG_HOST=<ph_client_api_host>
-```
+<ReactEnvVars />
 
 </Step>
 
 <Step title="Initialize PostHog" badge="required">
 
-Wrap your app with the `PostHogProvider` component at the root of your application (such as `main.tsx` if you're using Vite):
-
-```tsx file=main.tsx
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
-import { PostHogProvider } from '@posthog/react'
-
-const options = {
-  api_host: import.meta.env.VITE_POSTHOG_HOST,
-  defaults: '<ph_posthog_js_defaults>',
-} as const
-
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <PostHogProvider apiKey={import.meta.env.VITE_POSTHOG_PROJECT_TOKEN} options={options}>
-      <App />
-    </PostHogProvider>
-  </StrictMode>
-)
-```
-
-<CalloutBox type="fyi" title="defaults option">
-
-The `defaults` option automatically configures PostHog with recommended settings for new projects. See [SDK defaults](/docs/libraries/js#sdk-defaults) for details.
-
-</CalloutBox>
+<ReactInitPosthog />
 
 </Step>
 
 <Step title="Accessing PostHog in your code" badge="recommended">
 
-Use the `usePostHog` hook to access the PostHog instance in any component wrapped by `PostHogProvider`:
-
-```tsx file=MyComponent.tsx
-import { usePostHog } from '@posthog/react'
-
-function MyComponent() {
-    const posthog = usePostHog()
-
-    function handleClick() {
-        posthog.capture('button_clicked', { button_name: 'signup' })
-    }
-
-    return <button onClick={handleClick}>Sign up</button>
-}
-```
-
-You can also import `posthog` directly for non-React code or utility functions:
-
-```tsx file=utils/analytics.ts
-import posthog from 'posthog-js'
-
-export function trackPurchase(amount: number) {
-    posthog.capture('purchase_completed', { amount })
-}
-```
+<ReactAccessPosthog />
 
 </Step>
 
@@ -117,42 +47,13 @@ Experiments run on top of our feature flags. You can define which version of you
 
 You can use the `useFeatureFlagVariantKey` hook or the `PostHogFeature` component:
 
-```jsx
-// You can either use the useFeatureFlagVariantKey hook,
-// or you can use the feature flags component - https://posthog.com/docs/libraries/react#feature-flags-react-component
-
-// Method one: using the useFeatureFlagVariantKey hook
-import { useFeatureFlagVariantKey } from '@posthog/react'
-
-function App() {
-    const variant = useFeatureFlagVariantKey('your-experiment-feature-flag')
-    if (variant === 'test') {
-        // do something
-    }
-}
-
-// Method two: using the feature flags component
-import { PostHogFeature } from '@posthog/react'
-
-function App() {
-    return (
-        <PostHogFeature flag='your-experiment-feature-flag' match='test'>
-            <div>
-                {/* the component to show */}
-            </div>
-        </PostHogFeature>
-    )
-}
-
-// You can also test your code by overriding the feature flag:
-posthog.featureFlags.overrideFeatureFlags({ flags: {'your-experiment-feature-flag': 'test'} })
-```
+<ExperimentCodeReact />
 
 </Step>
 
 <Step title="Run your experiment" badge="required">
 
-Once you've implemented the feature flag in your code, you'll enable it for a target audience by creating a new experiment in the PostHog dashboard.
+<RunExperimentStep />
 
 </Step>
 

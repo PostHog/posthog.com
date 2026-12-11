@@ -5,6 +5,10 @@ tableOfContents: []
 ---
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import InstallReactNativeSdk from '../../integrate/_snippets/install-react-native-sdk.mdx'
+import ReactNativeConfigurePosthog from '../../integrate/_snippets/react-native-configure-posthog.mdx'
+import ReactNativeSendEvents from '../../integrate/_snippets/react-native-send-events.mdx'
+import SurveysNextSteps from './_snippets/surveys-next-steps.mdx'
 
 <AgentIntegrationSection framework="React Native" />
 
@@ -12,74 +16,19 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog React Native library and its dependencies:
-
-<MultiLanguage>
-
-```bash file=Expo
-npx expo install posthog-react-native@5 expo-file-system expo-application expo-device expo-localization
-```
-
-```bash file=yarn
-yarn add posthog-react-native@5 @react-native-async-storage/async-storage react-native-device-info react-native-localize
-
-# for iOS
-cd ios && pod install
-```
-
-```bash file=npm
-npm i -s posthog-react-native@5 @react-native-async-storage/async-storage react-native-device-info react-native-localize
-
-# for iOS
-cd ios && pod install
-```
-
-</MultiLanguage>
+<InstallReactNativeSdk />
 
 </Step>
 
 <Step title="Configure PostHog" badge="required">
 
-PostHog is most easily used via the `PostHogProvider` component. Wrap your app with the provider:
-
-```tsx file=App.tsx
-import { PostHogProvider } from 'posthog-react-native'
-
-export function MyApp() {
-    return (
-        <PostHogProvider
-            projectToken="<ph_project_token>"
-            options={{
-                host: "<ph_client_api_host>",
-            }}
-        >
-            <RestOfApp />
-        </PostHogProvider>
-    )
-}
-```
+<ReactNativeConfigurePosthog />
 
 </Step>
 
 <Step title="Send events" badge="recommended">
 
-Once installed, PostHog will automatically start capturing events. You can also manually send events using the `usePostHog` hook:
-
-```tsx file=Component.tsx
-import { usePostHog } from 'posthog-react-native'
-
-function MyComponent() {
-    const posthog = usePostHog()
-
-    const handlePress = () => {
-        posthog.capture('button_pressed', {
-            button_name: 'signup'
-        })
-    }
-
-    return <Button onPress={handlePress} title="Sign Up" />
-}
-```
+<ReactNativeSendEvents />
 
 </Step>
 
@@ -131,19 +80,7 @@ You can also pass your `client` instance to the `PostHogSurveyProvider`.
 
 <Step title="Next steps" badge="recommended">
 
-After installing the PostHog SDK, you can create your first survey.
-
-| Resource | Description |
-|----------|-------------|
-| [Creating surveys](/docs/surveys/creating-surveys) | Learn how to build and customize your surveys |
-| [Targeting surveys](/docs/surveys/targeting) | Show surveys to specific users based on properties, events, or feature flags |
-| [How to create custom surveys](/tutorials/survey) | Build advanced survey experiences with custom code |
-| [Framework guides](/docs/surveys/tutorials#framework-guides) | Setup guides for React, Next.js, Vue, and other frameworks |
-| [More tutorials](/docs/surveys/tutorials) | Other real-world examples and use cases |
-
-You should also [identify](/docs/product-analytics/identify) users and [capture events](/docs/product-analytics/capture-events) with PostHog to control who and when to show surveys to your users.
-
-Not all survey features are available on every SDK. See the [SDK feature support matrix](/docs/surveys/sdk-feature-support) for a full comparison.
+<SurveysNextSteps />
 
 </Step>
 

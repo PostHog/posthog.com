@@ -5,56 +5,34 @@ showStepsToc: true
 ---
 
 import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import ImplementExperimentJs from './_snippets/implement-experiment-js.mdx'
+import RunExperimentStep from './_snippets/run-experiment-step.mdx'
+import CopyWebSnippet from '../../integrate/_snippets/copy-web-snippet.mdx'
+import WebflowAddSnippet from '../../integrate/_snippets/webflow-add-snippet.mdx'
 
 <Steps>
 
 <Step title="Copy the web snippet" badge="required">
 
-First, copy your PostHog web snippet:
-
-```html file=HTML
-<script>
-    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group identify setPersonProperties setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags resetGroups onFeatureFlags addFeatureFlagsHandler onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-    posthog.init('<ph_project_token>', {
-        api_host: '<ph_client_api_host>',
-        defaults: '<ph_posthog_js_defaults>'
-    })
-</script>
-```
+<CopyWebSnippet />
 
 </Step>
 
 <Step title="Add to Webflow" badge="required">
 
-Go to your Webflow site settings by clicking on the menu icon in the top left. If you haven't already, sign up for at least the **Basic** site plan. This enables you to add custom code. Then:
-
-1. Go to the **Custom code** tab in site settings.
-2. In the **Head code** section, paste your PostHog snippet and press save.
-3. Publish your site.
+<WebflowAddSnippet />
 
 </Step>
 
 <Step title="Implement your experiment" badge="required">
 
-Experiments run on top of our feature flags. You can define which version of your code runs based on the return value of the feature flag:
-
-```javascript
-if (posthog.getFeatureFlag('your-experiment-feature-flag') === 'test') {
-    // Do something differently for this user
-} else {
-    // It's a good idea to let control variant always be the default behaviour,
-    // so if something goes wrong with flag evaluation, you don't break your app.
-}
-
-// Test that it works
-posthog.featureFlags.overrideFeatureFlags({ flags: {'your-experiment-feature-flag': 'test'} })
-```
+<ImplementExperimentJs />
 
 </Step>
 
 <Step title="Run your experiment" badge="required">
 
-Once you've implemented the feature flag in your code, you'll enable it for a target audience by creating a new experiment in the PostHog dashboard.
+<RunExperimentStep />
 
 </Step>
 

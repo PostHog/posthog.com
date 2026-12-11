@@ -1,0 +1,56 @@
+import Tab from 'components/Tab'
+
+<Tab.Group tabs={["Next.js 15.3+","App/Pages router"]}>
+
+<Tab.List>
+<Tab>Next.js 15.3+</Tab>
+<Tab>App/Pages router</Tab>
+</Tab.List>
+
+<Tab.Panels>
+
+<Tab.Panel>
+
+Once initialized in `instrumentation-client.ts`, import `posthog` from `posthog-js` anywhere and call the methods you need:
+
+```typescript file=app/checkout/page.tsx
+'use client'
+
+import posthog from 'posthog-js'
+
+export default function CheckoutPage() {
+    function handlePurchase() {
+        posthog.capture('purchase_completed', { amount: 99 })
+    }
+
+    return <button onClick={handlePurchase}>Complete purchase</button>
+}
+```
+
+</Tab.Panel>
+
+<Tab.Panel>
+
+Use the `usePostHog` hook to access PostHog in client components:
+
+```typescript file=app/checkout/page.tsx
+'use client'
+
+import { usePostHog } from '@posthog/react'
+
+export default function CheckoutPage() {
+    const posthog = usePostHog()
+
+    function handlePurchase() {
+        posthog.capture('purchase_completed', { amount: 99 })
+    }
+
+    return <button onClick={handlePurchase}>Complete purchase</button>
+}
+```
+
+</Tab.Panel>
+
+</Tab.Panels>
+
+</Tab.Group>

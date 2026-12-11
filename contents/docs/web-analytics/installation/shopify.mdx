@@ -5,6 +5,7 @@ showStepsToc: true
 ---
 
 import WebNextSteps from './_snippets/web-next-steps.mdx'
+import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocapture.mdx'
 
 <Steps>
 
@@ -34,13 +35,7 @@ Click **Save**.
 
 <Step title="Send events" badge="recommended">
 
-Click around and view a couple pages to generate some events. PostHog automatically captures pageviews, clicks, and other interactions for you.
-
-If you'd like, you can also manually capture custom events:
-
-```javascript file=JavaScript
-posthog.capture('my_custom_event', { property: 'value' })
-```
+<SendEventsAutocapture />
 
 See the [Shopify integration docs](/docs/libraries/shopify) for tracking checkout events and revenue.
 

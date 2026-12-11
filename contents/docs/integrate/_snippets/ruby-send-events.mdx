@@ -1,0 +1,11 @@
+Once installed, you can manually send events to test your integration:
+
+```ruby file=Ruby
+posthog.capture({
+    distinct_id: 'user_123',
+    event: 'button_clicked',
+    properties: {
+        button_name: 'signup'
+    }
+})
+```

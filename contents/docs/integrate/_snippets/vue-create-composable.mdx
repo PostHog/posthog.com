@@ -1,0 +1,14 @@
+Create a new file `src/composables/usePostHog.js`:
+
+```javascript file=src/composables/usePostHog.js
+import posthog from 'posthog-js'
+
+export function usePostHog() {
+  posthog.init('<ph_project_token>', {
+    api_host: '<ph_client_api_host>',
+    defaults: '<ph_posthog_js_defaults>'
+  })
+
+  return { posthog }
+}
+```

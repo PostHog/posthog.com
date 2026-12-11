@@ -1,0 +1,10 @@
+Experiments run on top of our feature flags. You can define which version of your code runs based on the return value of the feature flag:
+
+```kotlin
+if (PostHog.getFeatureFlag("your-experiment-feature-flag") == "test") {
+    // do something
+} else {
+    // It's a good idea to let control variant always be the default behaviour,
+    // so if something goes wrong with flag evaluation, you don't break your app.
+}
+```

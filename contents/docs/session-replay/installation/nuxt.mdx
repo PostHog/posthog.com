@@ -6,6 +6,10 @@ showStepsToc: true
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import SrNextSteps from './_snippets/sr-next-steps.mdx'
+import InstallNuxtSdk from '../../integrate/_snippets/install-nuxt-sdk.mdx'
+import NuxtCreatePlugin from '../../integrate/_snippets/nuxt-create-plugin.mdx'
+import NuxtEnvVars from '../../integrate/_snippets/nuxt-env-vars.mdx'
+import WatchSessionRecordings from './_snippets/watch-session-recordings.mdx'
 
 <AgentIntegrationSection framework="Nuxt" />
 
@@ -13,87 +17,25 @@ import SrNextSteps from './_snippets/sr-next-steps.mdx'
 
 <Step title="Install the package" badge="required">
 
-Install the PostHog JavaScript library using your package manager:
-
-<MultiLanguage>
-
-```bash file=npm
-npm install posthog-js@1
-```
-
-```bash file=yarn
-yarn add posthog-js@1
-```
-
-```bash file=pnpm
-pnpm add posthog-js@1
-```
-
-```bash file=bun
-bun add posthog-js@1
-```
-
-</MultiLanguage>
-
-<CalloutBox type="fyi" title="Nuxt version">
-
-This guide is for Nuxt v3.0 and above. For Nuxt v2.16 and below, see our [Nuxt docs](/docs/libraries/nuxt-js#nuxt-v216-and-below).
-
-</CalloutBox>
+<InstallNuxtSdk />
 
 </Step>
 
 <Step title="Add environment variables" badge="required">
 
-Add your PostHog project token and host to your `nuxt.config.js` file:
-
-```javascript file=nuxt.config.js
-export default defineNuxtConfig({
-  runtimeConfig: {
-    public: {
-      posthogPublicKey: '<ph_project_token>',
-      posthogHost: '<ph_client_api_host>',
-      posthogDefaults: '<ph_posthog_js_defaults>'
-    }
-  }
-})
-```
+<NuxtEnvVars />
 
 </Step>
 
 <Step title="Create a plugin" badge="required">
 
-Create a new plugin by creating a new file `posthog.client.js` in your plugins directory:
-
-```javascript file=plugins/posthog.client.js
-import { defineNuxtPlugin } from '#app'
-import posthog from 'posthog-js'
-
-export default defineNuxtPlugin(nuxtApp => {
-  const runtimeConfig = useRuntimeConfig();
-  const posthogClient = posthog.init(runtimeConfig.public.posthogPublicKey, {
-    api_host: runtimeConfig.public.posthogHost,
-    defaults: runtimeConfig.public.posthogDefaults,
-    loaded: (posthog) => {
-      if (import.meta.env.MODE === 'development') posthog.debug();
-    }
-  })
-
-  return {
-    provide: {
-      posthog: () => posthogClient
-    }
-  }
-})
-```
+<NuxtCreatePlugin />
 
 </Step>
 
 <Step title="Watch session recordings" badge="recommended">
 
-Visit your site or app and interact with it for at least 10 seconds to generate a recording. Navigate between pages, click buttons, and fill out forms to capture meaningful interactions.
-
-[Watch your first recording →](https://app.posthog.com/replay/home)
+<WatchSessionRecordings />
 
 </Step>
 
