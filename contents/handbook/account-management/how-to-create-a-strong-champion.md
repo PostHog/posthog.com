@@ -82,7 +82,7 @@ Keep it occasional. If every message has an ask in it, you are back to being a v
 
 Make their life easier. Remove as much cognitive overhead around PostHog as humanly possible.
 
-- Do the hard work for them and [let them take the credit](/handbook/growth/sales/tam-excellence). Your job is to make them look like a hero inside their company.
+- Do the hard work for them and [let them take the credit](/handbook/growth/sales/how-to-be-an-expansion-tam#tam-excellence). Your job is to make them look like a hero inside their company.
 - Connect them directly with our engineers and product teams so they know their feedback is heard.
 - Train their users. One to one and group sessions with their heaviest users take that work off your champion. See [customer training](/handbook/growth/sales/customer-training).
 - Give them what they need to sell internally: a short summary, a rough cost estimate, and the pitch for their manager.

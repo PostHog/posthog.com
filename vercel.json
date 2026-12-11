@@ -2066,6 +2066,11 @@
             "statusCode": 301
         },
         {
+            "source": "/handbook/growth/sales/tam-excellence:ext(\\.md)?",
+            "destination": "/handbook/growth/sales/how-to-be-an-expansion-tam:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/handbook/growth/sales/inbound-sales:ext(\\.md)?",
             "destination": "/handbook/growth/sales/new-sales:ext?",
             "statusCode": 301
