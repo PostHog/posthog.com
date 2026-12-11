@@ -1,5 +1,5 @@
 ---
-title: Linking None as a source
+title: Linking Bloomerang as a source
 sidebar: Docs
 showTitle: true
 availability:
@@ -13,7 +13,7 @@ import SourceSetupIntro from "../_snippets/source-setup-intro.mdx"
 import SyncModes from "../_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../_snippets/dw-troubleshooting-link.mdx"
 
-The None connector syncs constituents, transactions, interactions, and more into the PostHog data warehouse, so you can analyze them alongside your product data.
+The Bloomerang connector syncs constituents, transactions, interactions, and more into the PostHog data warehouse, so you can analyze them alongside your product data.
 
 ## Prerequisites
 
@@ -35,7 +35,7 @@ You'll be asked for:
 
 <SyncModes />
 
-Some None tables sync incrementally, so later runs only fetch new or updated rows. The rest are full refresh.
+Some Bloomerang tables sync incrementally, so later runs only fetch new or updated rows. The rest are full refresh.
 
 ## Configuration
 
