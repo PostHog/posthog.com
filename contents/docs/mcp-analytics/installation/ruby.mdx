@@ -205,7 +205,8 @@ posthog.capture_tool_call(
   parameters: prepared.args,
   response: result,
   duration_ms: (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started) * 1000,
-  distinct_id: user_id
+  distinct_id: user_id,
+  request_meta: params[:_meta]
 )
 ```
 
@@ -246,6 +247,7 @@ Every capture method takes the same keywords. Pass them on every call:
 | `groups:` | `$groups` | `{ organization: org_id }`. |
 | `client_user_agent:`, `vendor_client:` | `$mcp_client_user_agent`, `$mcp_vendor_client` | The `User-Agent` and `X-Anthropic-Client` headers. |
 | `protocol_version:` | `$mcp_protocol_version` | `params.protocolVersion` on `initialize`, or the `MCP-Protocol-Version` header. |
+| `request_meta:` | `$mcp_client_capabilities` | The request's `_meta`, as the client sent it, with the `io.modelcontextprotocol/` keys. String or Symbol keys both work. See [client capabilities](/docs/mcp-analytics/events#client-capabilities). |
 
 For `session_id:`, add `use PostHog::MCP::RackMiddleware`. When you accept an `initialize`, call the hook it leaves in `env["posthog_mcp.mint"]`:
 

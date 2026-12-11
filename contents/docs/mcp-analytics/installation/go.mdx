@@ -200,6 +200,7 @@ err := analytics.CaptureToolCall(ctx, posthogmcp.ToolCall{
 	ClientName:      clientName,
 	ClientVersion:   clientVersion,
 	ProtocolVersion: protocolVersion,
+	RequestMeta:     meta, // the request's _meta, as the client sent it
 })
 if err != nil {
 	log.Printf("capture MCP analytics: %v", err)
@@ -208,13 +209,15 @@ if err != nil {
 
 A call with neither `SessionID` nor `ConversationID` gets a new `ses_` plus UUIDv7 session, and `distinct_id` falls back to it. Pass a stable `SessionID` or `ConversationID` to group calls. `ToolCall` also takes `ConversationID`, `LLMModel` with `LLMModelSource`, `ClientUserAgent`, `VendorClient`, `ErrorType`, and `EventOptions` for [event options](#event-options). `EventContext` takes `EventOptions` for the other events.
 
+Pass the request's `_meta` as `RequestMeta`, as the client sent it, with the `io.modelcontextprotocol/` keys. The SDK reads the [client capabilities](/docs/mcp-analytics/events#client-capabilities) from it. Pass it as decoded from JSON, with each nested object a `map[string]any`, not a typed struct. `EventContext` takes `RequestMeta` too, for the other events.
+
 This path has no prepare steps. You strip any injected arguments and manage sessions and conversation handles yourself. If `Intent` comes from an argument, remove it from `Parameters`.
 
 Three more methods capture calls that are not tool calls:
 
 ```go
 err = analytics.CaptureUnknownTool(ctx, posthogmcp.UnknownTool{
-	EventContext: posthogmcp.EventContext{SessionID: sessionID},
+	EventContext: posthogmcp.EventContext{SessionID: sessionID, RequestMeta: meta},
 	ToolName:     requestedName,
 })
 

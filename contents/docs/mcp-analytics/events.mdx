@@ -136,15 +136,28 @@ gets this value:
 
 When a request declares its capabilities, every `$mcp_*` event that the SDK sends for that request carries the property, such as `$mcp_tool_call`, `$mcp_tools_list`, and `$mcp_input_required`. Each event gets the value from its own request, never from an earlier request. `$exception` doesn't carry it, because the failed call's `$mcp_tool_call` already does. The property is sent when parameter capture is off too.
 
-You get values only from clients that send requests on revision `2026-07-28`, and only if your MCP framework accepts that revision. See [MCP SDK v2](/docs/mcp-analytics/sdk-v2). Only these SDKs send the property:
+Clients on revision `2026-07-28` declare capabilities on every request, if your MCP framework accepts that revision. Requests on earlier revisions usually don't, so most of their events have no property. See [MCP SDK v2](/docs/mcp-analytics/sdk-v2).
 
-| SDK | Version | Custom dispatchers |
+A server that the SDK instruments automatically gets the property with no code change. A custom dispatcher must pass each request's `_meta` to the SDK, as the client sent it, with the `io.modelcontextprotocol/` keys:
+
+| SDK | Pass `_meta` as | Notes |
 | --- | --- | --- |
-| Python | `posthog` 8.16.0 or later | Pass the request's `_meta` as `request_meta`. See [custom dispatchers](/docs/mcp-analytics/installation/python#custom-dispatchers). |
+| [Python](/docs/mcp-analytics/installation/python#custom-dispatchers) | `request_meta=` on every `capture_*` method | |
+| [TypeScript](/docs/mcp-analytics/installation/typescript#custom-dispatchers) | `requestMeta` on every `PostHogMCP` capture method and on `prepareToolCall()` | MCP TypeScript SDK v2 moves the reserved keys to `ctx.mcpReq.envelope`, so pass `{ ...ctx.mcpReq._meta, ...ctx.mcpReq.envelope }`. MCP TypeScript SDK v1 rejects a `2026-07-28` request over HTTP before your handler runs, so that path has no property. |
+| [Go](/docs/mcp-analytics/installation/go#custom-dispatchers) | `RequestMeta` on `posthogmcp.ToolCall` and `posthogmcp.EventContext` | Pass `_meta` as decoded from JSON, with each object a `map[string]any`. go-sdk serves `2026-07-28` from v1.8, over stateless streamable HTTP, stdio, and in-memory transports. mcp-go serves it from v1.7. |
+| [Ruby](/docs/mcp-analytics/installation/ruby#custom-dispatchers) | `request_meta:` on every `PostHog::MCP::Client` capture method | |
+| [Rust](/docs/mcp-analytics/installation/rust#custom-dispatchers) | `ToolCallRequest::meta()` | `rmcp` rejects a `2026-07-28` request whose capabilities don't match its own types, before your server sees it. |
 
-A server that the SDK instruments automatically gets the property with no code change, when the MCP framework gives the SDK the request's `_meta`. A custom dispatcher must pass each request's `_meta` to the capture call, as the client sent it.
+#### Filter on a capability
 
-To filter on a capability, or to find the share of tool calls that declared one, see the [sample queries](/docs/mcp-analytics/queries#tool-calls-from-clients-that-declared-form-elicitation).
+In an insight or in MCP analytics, add a filter on the **MCP client capabilities** property:
+
+- **equals** matches events whose list has that exact entry. `elicitation.form` matches `["elicitation", "elicitation.form"]`. `elicitation` matches only the `elicitation` entry, so it also matches a URL-only client's `["elicitation", "elicitation.url"]`. With more than one value, an event matches if it has any of them.
+- **doesn't equal** keeps events whose list doesn't have the entry. It also keeps events with `[]` and events without the property.
+- **contains** matches text in any entry, without case. `sampling.tool` also matches `sampling.tools`, so use **equals** to find one capability.
+- **is set** needs at least one entry, and **is not set** matches the rest. A filter treats `[]` the same as a missing property.
+
+Filters can't tell `[]` from a missing property. To do that, or to find the share of tool calls that declared a capability, see the [sample queries](/docs/mcp-analytics/queries#tool-calls-from-clients-that-declared-form-elicitation).
 
 ### Session resolution
 
