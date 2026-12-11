@@ -128,10 +128,10 @@ Staff users have an instance-level permission to manage your whole PostHog insta
 
 To add or remove staff users, go to the _Instance status_ page (`/instance/status`) and open the "Staff users" tab. We recommend that you have more than one staff user, so that you can always maintain your instance.
 
-If your instance has no staff users, [connect to the web server's shell](/docs/self-host/deploy/troubleshooting#how-do-i-connect-to-the-web-servers-shell) and start the Django shell:
+If your instance has no staff users, start the Django shell in the `web` container:
 
 ```bash
-python manage.py shell_plus
+docker-compose exec web python manage.py shell_plus
 ```
 
 Then make a user a staff user:
