@@ -50,7 +50,7 @@ We will always proactively reach out to affected users in the event of an adviso
   <strong>Severity:</strong> Critical<br />
   <strong>Status:</strong> Fixed</p>
 
-  <p><strong>We emailed every affected user directly. If we emailed you, follow the steps in that email. For the full write-up, read <a href="/blog/posthog-attack-dec-2026">PostHog got attacked. Here's what we're doing about it</a>.</strong></p>
+  <p><strong>We emailed every affected user directly. If we emailed you, follow the steps in that email. Read <a href="/blog/posthog-attack-dec-2026">the full write-up</a></strong> for more information.</p>
 
   <h4>Description</h4>
   <p>Between December 6 and December 8, 2026, an attacker chained several vulnerabilities in PostHog, starting with a bug in our MCP server, to get into our internal systems. They searched those systems for secrets, mostly third-party AI provider keys that were sent to PostHog in plain text, such as in LLM traces, AI chats, and SQL queries.</p>
