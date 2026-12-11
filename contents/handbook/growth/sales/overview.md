@@ -47,7 +47,7 @@ Each team has its own Slack channel for day-to-day work: <PrivateLink url="https
 
 - **Cross sell:** PostHog gets much more powerful as customers adopt [multiple products](/handbook/growth/sales/expansion-and-retention#identifying-cross-sell-opportunities) that all share the underlying data. And they stick around longer. It's a win win. 
 
-- **Warm outbound to product leads:** We get hundreds of ICP signups to PostHog every week, and we want to make sure we're laser focused on ensuring they have the best possible experience with PostHog by [proactively reaching out to them](/handbook/growth/sales/product-led-sales#product-led-lead-generation) based on certain triggers. Some people call this 'warm outbound'.
+- **Warm outbound to product leads:** We get hundreds of ICP signups to PostHog every week, and we want to make sure we're laser focused on ensuring they have the best possible experience with PostHog by [proactively reaching out to them](/handbook/growth/sales/how-we-work) based on certain triggers. Some people call this 'warm outbound'.
 
 ### Things we're interested in trying out
 
@@ -61,7 +61,7 @@ Each team has its own Slack channel for day-to-day work: <PrivateLink url="https
 
 ## How to work with different types of customer
 
-We look after customers who are paying or could pay $20k+/yr. This means sometimes we will work with existing smaller accounts [if we see potential](/handbook/growth/sales/product-led-sales#product-led-lead-generation) to grow them into larger ones. 
+We look after customers who are paying or could pay $20k+/yr. This means sometimes we will work with existing smaller accounts [if we see potential](/handbook/growth/sales/how-we-work) to grow them into larger ones. 
 
 > We've written an <PrivateLink url="https://github.com/PostHog/company-internal/blob/master/sales-internal/matrix.md">internal playbook</PrivateLink> for how to manage different types of customers - this goes into a lot more detail about company style, how they work, likely PostHog adopters, how to communicate etc.
 
