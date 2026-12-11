@@ -1,5 +1,5 @@
 import React from 'react'
-import { IconBook, IconCode, IconPlay, IconVideoCamera } from '@posthog/icons'
+import { IconBook, IconCode, IconCursorClick, IconVideoCamera } from '@posthog/icons'
 import Link from 'components/Link'
 
 export interface Way {
@@ -20,18 +20,18 @@ const LEARN_WAYS: Way[] = [
         word: 'Watch',
         to: '/learn/videos',
         icon: <IconVideoCamera className="text-brand-tangerine" />,
-        line: 'Short lessons on PostHog products.',
+        line: 'Short video lessons on PostHog products.',
     },
     {
         word: 'Prompt',
         to: '/learn/prompts',
         icon: <IconCode className="text-brand-blue" />,
-        line: 'Paste one into your coding agent to learn PostHog in your own code.',
+        line: 'Paste into your coding agent and learn PostHog alongside AI.',
     },
     {
         word: 'Play',
         to: '/learn/playground',
-        icon: <IconPlay className="text-brand-teal" />,
+        icon: <IconCursorClick className="text-brand-green-darker" />,
         line: 'Click around Twig, a demo site with PostHog inside.',
     },
 ]
@@ -42,17 +42,15 @@ const LEARN_WAYS: Way[] = [
  */
 export default function WaysIn({ ways = LEARN_WAYS }: { ways?: Way[] }): JSX.Element {
     return (
-        <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-5 p-0 @md:grid-cols-2 @3xl:grid-cols-4">
+        <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-7 p-0 @md:grid-cols-2 @3xl:grid-cols-4">
             {ways.map((way) => (
                 <li key={way.word}>
-                    <Link to={way.to} className="group flex flex-col gap-1 !text-primary !no-underline">
-                        <span className="flex items-center gap-2 [&_svg]:size-5">
+                    <Link to={way.to} className="group flex flex-col gap-2 !text-primary !no-underline">
+                        <span className="flex items-center gap-2 [&_svg]:size-6">
                             {way.icon}
-                            <span className="text-lg font-bold leading-tight group-hover:underline">
-                                {way.word} &rarr;
-                            </span>
+                            <span className="text-xl font-bold leading-tight group-hover:underline">{way.word}</span>
                         </span>
-                        <span className="min-h-[2lh] text-sm leading-snug text-secondary">{way.line}</span>
+                        <span className="min-h-[2lh] text-base leading-snug text-secondary">{way.line}</span>
                     </Link>
                 </li>
             ))}
