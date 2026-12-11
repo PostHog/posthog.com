@@ -219,6 +219,8 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
       # "generated" draws the post title onto the featured image for the social card.
       # Absent: the featured image is the social card.
       ogImage: String
+      # Opt-out for the "About PostHog" blockquote that the blog template adds below each post.
+      hideAbout: Boolean
       sourceId: String
     }
     type TeamData {

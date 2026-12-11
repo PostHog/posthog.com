@@ -13,6 +13,7 @@ featuredImageType: full
 category: PostHog news
 tags:
     - PostHog news
+hideAbout: true
 ---
 
 Between December 6 and December 8, an attacker chained several bugs in PostHog to get into our internal systems. They were looking for secrets, and mostly they seem to have wanted AI inference keys for providers like OpenAI, Anthropic, and Google.
