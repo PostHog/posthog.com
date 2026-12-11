@@ -142,7 +142,7 @@ const FunStuff: React.FC = () => {
                         onClick={() => scrollByPage(direction)}
                         icon={direction < 0 ? <IconArrowLeft /> : <IconArrowRight />}
                         className={cn(
-                            'pointer-events-none absolute top-1/2 z-30 -translate-y-1/2 opacity-0 transition-opacity focus-visible:pointer-events-auto focus-visible:opacity-100',
+                            'pointer-events-none absolute top-1/2 z-30 -translate-y-1/2 opacity-0 backdrop-filter-none transition-opacity focus-visible:pointer-events-auto focus-visible:opacity-100',
                             direction < 0
                                 ? 'left-2 group-data-[overflow-x-start]/row:pointer-events-auto group-data-[overflow-x-start]/row:opacity-100'
                                 : 'right-2 group-data-[overflow-x-end]/row:pointer-events-auto group-data-[overflow-x-end]/row:opacity-100'

@@ -124,7 +124,7 @@ const Photo = ({ index }: { index: number }) => {
             {tags.map(({ name, x, y }) => (
                 <span
                     key={name}
-                    className="absolute -translate-x-1/2 whitespace-nowrap rounded-md bg-black/60 px-2 py-1 text-xs font-semibold text-white backdrop-blur-sm"
+                    className="absolute -translate-x-1/2 whitespace-nowrap rounded-md bg-black/70 px-2 py-1 text-xs font-semibold text-white"
                     style={{ left: `${x}%`, top: `${y}%` }}
                 >
                     {name}
@@ -264,7 +264,7 @@ const TeamQuotes: React.FC = () => {
                                 onClick={() => fly(direction)}
                                 icon={direction > 0 ? <IconChevronLeft /> : <IconChevronRight />}
                                 className={cn(
-                                    'absolute top-1/2 z-10 -translate-y-1/2',
+                                    'absolute top-1/2 z-10 -translate-y-1/2 backdrop-filter-none',
                                     direction > 0 ? '-left-12' : '-right-12'
                                 )}
                             />
