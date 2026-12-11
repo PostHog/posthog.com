@@ -1,12 +1,12 @@
 import useSWR from 'swr'
 import { useSyncExternalStore } from 'components/UI/utils'
 import type { DiscordSession, DiscordSessionsFeed } from '../../../api/discord-sessions'
+import { SESSION_LENGTH_MS } from 'lib/discordCalendar'
 
 const FEED_URL = '/api/discord-sessions'
 const FETCH_TIMEOUT_MS = 8000
 const DAY_MS = 24 * 60 * 60 * 1000
 const DAYS_IN_WEEK = 7
-export const SESSION_LENGTH_MS = 60 * 60 * 1000
 const CLOCK_TICK_MS = 60 * 1000
 const FEED_REFRESH_MS = 5 * 60 * 1000
 
@@ -73,17 +73,6 @@ export function useDiscordSessions(): { sessions: DiscordSession[]; status: Disc
     return { sessions, status: 'loading' }
 }
 
-export const PLACEHOLDER_SESSION: DiscordSession = {
-    id: 'placeholder',
-    name: 'CoWorking Hangout Sesh',
-    isLive: false,
-    startTimes: ['2026-12-09T17:00:00.000Z'],
-    channelName: 'coworking',
-    location: null,
-    url: 'https://discord.com/events/1465397904901673123/',
-    isRecurring: true,
-}
-
 export interface SessionTimeLabels {
     weekday: string
     day: string
@@ -93,18 +82,6 @@ export interface SessionTimeLabels {
     date: string
     dateTime: string
     repeat: string | null
-}
-
-// The server render has no reader time zone, so the skeleton prints fixed text instead of formatting a date.
-export const PLACEHOLDER_TIME_LABELS: SessionTimeLabels = {
-    weekday: 'Wed',
-    day: '9',
-    month: 'Dec',
-    time: '5:00 PM',
-    timeZone: 'GMT',
-    date: '09 Dec 2026',
-    dateTime: 'Wed, Dec 9, 5:00 PM GMT',
-    repeat: 'Every Wednesday',
 }
 
 const format = (startsAt: Date, options: Intl.DateTimeFormatOptions) =>
@@ -147,6 +124,3 @@ export function labelSessionTime(session: DiscordSession): SessionTimeLabels {
         repeat: describeRepeat(session),
     }
 }
-
-export const describePlace = ({ channelName, location }: DiscordSession): string =>
-    location ?? (channelName ? `#${channelName}` : 'Discord')

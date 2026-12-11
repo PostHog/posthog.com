@@ -24,7 +24,7 @@ import {
 
 const HELP_QUESTION_LIMIT = 3
 
-type GuideProgress = {
+export type GuideProgress = {
     volume: PocketGuideVolume
     chapterCount: number
     readChapterCount: number
@@ -45,7 +45,7 @@ function nextChapterPath({ volume, nextChapter }: GuideProgress): string {
 }
 
 // useBookPages reads one volume per call, so each volume gets its own component instead of a hook in a loop.
-function WithGuideProgress({
+export function WithGuideProgress({
     volumes,
     guidesSoFar = [],
     children,
@@ -214,7 +214,7 @@ function NoGuidesLine({ hasCompletedGuides }: { hasCompletedGuides: boolean }): 
     return (
         <p className="m-0 mt-6 text-secondary peer-[:not(:empty)]:hidden">
             {hasCompletedGuides ? "You've completed every guide you started." : "You haven't started a guide yet."}{' '}
-            <Link to="/learn" className="font-semibold text-red dark:text-yellow">
+            <Link to="/learn/pocket-guides" className="font-semibold text-red dark:text-yellow">
                 Browse pocket guides
             </Link>
         </p>
@@ -226,9 +226,9 @@ export const notArchivedOrResolved = [
     { $or: [{ archived: { $null: true } }, { archived: { $eq: false } }] },
 ]
 
-type VolumeWithForumTag = { volume: PocketGuideVolume; forumTag: string }
+export type VolumeWithForumTag = { volume: PocketGuideVolume; forumTag: string }
 
-function volumesWithForumTags(volumes: PocketGuideVolume[]): VolumeWithForumTag[] {
+export function volumesWithForumTags(volumes: PocketGuideVolume[]): VolumeWithForumTag[] {
     return volumes.flatMap((volume) => {
         const forumTag = questionsTagForLabel(volume.docsProduct?.replace(/-/g, ' '))
         return forumTag ? [{ volume, forumTag }] : []
@@ -342,7 +342,7 @@ function subscribeToNothing(): () => void {
 }
 
 // The server snapshot is false, so a hydrating render cannot read this browser's stored progress yet.
-function useIsHydrated(): boolean {
+export function useIsHydrated(): boolean {
     return useSyncExternalStore(
         subscribeToNothing,
         () => true,

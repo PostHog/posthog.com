@@ -1,0 +1,19 @@
+{
+    "sample": false,
+    "week": "2026-12-07",
+    "displayName": "Karlo",
+    "username": "karloaldrete",
+    "avatar": "/images/learn/spotlight-karlo.png",
+    "roles": [
+        { "name": "Champion", "color": "tangerine" },
+        { "name": "Arakun", "color": "teal" },
+        { "name": "Pineapples on Pizza", "color": "yellow" }
+    ],
+    "project": { "name": "Arakun", "url": "https://arakun.dev/" },
+    "why": "Karlo brings the vibes, unblocks users, and is always shipping. Plus, his GIF game is strong.",
+    "reactions": [
+        { "emoji": "🦔", "count": 24 },
+        { "emoji": "🔥", "count": 12 },
+        { "emoji": "🎉", "count": 9 }
+    ]
+}

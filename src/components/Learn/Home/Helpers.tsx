@@ -1,98 +1,115 @@
-import React from 'react'
-import { graphql, useStaticQuery } from 'gatsby'
+import React, { useState } from 'react'
 import Link from 'components/Link'
-import TopicIcon from 'components/Forum/TopicIcon'
 import { ProfileAvatar } from 'components/Forum/PostRow'
+import { feedFields, feedPopulate } from 'components/Forum/hooks'
+import { useQuestions } from 'hooks/useQuestions'
+import {
+    communityRepliesByReplier,
+    humanReplies,
+    isAnswerOf,
+    isCommunityReply,
+    isSubstantive,
+    quoteOf,
+    replyPopulate,
+    Replier,
+    ReplyOnThread,
+} from './LearnForum'
 
-type ForumContributor = {
-    profileId: number
-    firstName: string | null
-    lastName: string | null
-    color: string | null
-    gravatarURL: string | null
-    avatarUrl: string | null
-    topTopic: { label: string; slug: string; icon: string | null } | null
+const THREADS_PER_PAGE = 100
+const MAX_THREAD_PAGES = 10
+const NAMED_HELPED_LIMIT = 2
+const WINDOW_DAYS = 30
+const THANKS_LIMIT = 4
+const EXCLUDED_TOPIC_SLUG = 'introductions'
+
+type Thanks = { replier: Replier; helpedNames: string[]; quotedReply: ReplyOnThread; isAnswer: boolean }
+
+function thanksFor(replierReplies: ReplyOnThread[]): Thanks {
+    const namedAskers = replierReplies.map(({ post }) => post.attributes.profile?.data?.attributes.firstName ?? '')
+    const askerNames = [...namedAskers.filter(Boolean), ...namedAskers.filter((name) => !name).map(() => 'a member')]
+    const quotedReply = replierReplies.find(isAnswerOf) ?? replierReplies[0]
+    return {
+        replier: quotedReply.replier,
+        helpedNames: Array.from(new Set(askerNames)),
+        quotedReply,
+        isAnswer: isAnswerOf(quotedReply),
+    }
 }
 
-function displayName({ firstName, lastName }: ForumContributor): string {
-    return [firstName, lastName].filter(Boolean).join(' ') || 'Anonymous'
+function helpedLine(helpedNames: string[]): string {
+    if (helpedNames.length <= NAMED_HELPED_LIMIT) return helpedNames.join(' and ')
+    return `${helpedNames.slice(0, NAMED_HELPED_LIMIT).join(', ')}, and ${helpedNames.length - NAMED_HELPED_LIMIT} more`
 }
 
-function sortByFirstName(contributors: ForumContributor[]): ForumContributor[] {
-    return [...contributors].sort((first, second) =>
-        displayName(first).localeCompare(displayName(second), 'en', { sensitivity: 'accent' })
-    )
+function isOutsideIntroductions({ post }: ReplyOnThread): boolean {
+    return post.attributes.forumTopic?.data?.attributes.slug !== EXCLUDED_TOPIC_SLUG
 }
 
-function ContributorCard({ contributor }: { contributor: ForumContributor }): JSX.Element {
-    const { profileId, color, gravatarURL, avatarUrl, topTopic } = contributor
-    const avatarProfile = { id: profileId, gravatarURL, avatar: { url: avatarUrl }, attributes: { color } }
+function ThankYouCard({ thanks }: { thanks: Thanks }): JSX.Element {
+    const { replier, helpedNames, quotedReply, isAnswer } = thanks
     return (
-        <li className="flex items-center gap-3 rounded-md border border-primary bg-primary p-4">
-            <ProfileAvatar profile={avatarProfile} className="size-10" />
-            <div className="flex min-w-0 flex-col gap-0.5">
-                <Link
-                    to={`/community/profiles/${profileId}`}
-                    className="block truncate text-base font-bold leading-6 !text-primary hover:underline"
-                >
-                    {displayName(contributor)}
-                </Link>
-                <span className="flex h-5 min-w-0 items-center text-sm leading-5">
-                    {topTopic && (
-                        <Link
-                            to={`/forum/t/${topTopic.slug}`}
-                            wrapperClassName="flex min-w-0"
-                            className="inline-flex min-w-0 max-w-full items-center gap-1 !text-secondary hover:underline"
-                        >
-                            <TopicIcon icon={topTopic.icon} className="size-4" />
-                            <span className="truncate">{topTopic.label}</span>
-                        </Link>
-                    )}
+        <li className="relative flex flex-col rounded-md border border-primary bg-primary p-4 hover:border-secondary">
+            <Link
+                to={`/forum/p/${quotedReply.post.attributes.permalink}`}
+                className="truncate text-[15px] font-bold leading-snug !text-primary !no-underline after:absolute after:inset-0"
+            >
+                Thank you, {replier.attributes.firstName || 'friend'}
+            </Link>
+            <p className="m-0 mt-1 line-clamp-3 min-h-[3lh] text-sm leading-snug text-secondary">
+                &ldquo;{quoteOf(quotedReply.body)}&rdquo;
+            </p>
+            <span className="mt-3 flex h-6 items-center gap-2 text-xs">
+                <ProfileAvatar profile={replier} className="size-6" photoOnly />
+                <span className="min-w-0 flex-1 truncate text-secondary">
+                    helped <strong className="text-primary">{helpedLine(helpedNames)}</strong> on{' '}
+                    {quotedReply.post.attributes.subject || 'a thread'}
                 </span>
-            </div>
+                {isAnswer && (
+                    <span className="shrink-0 rounded-full bg-green/15 px-2 py-0.5 font-semibold text-green">
+                        Solved it
+                    </span>
+                )}
+            </span>
         </li>
     )
 }
 
-export default function CrackedContributors(): JSX.Element | null {
-    const { allForumContributor } = useStaticQuery(graphql`
-        query CrackedContributors {
-            allForumContributor {
-                nodes {
-                    profileId
-                    firstName
-                    lastName
-                    color
-                    gravatarURL
-                    avatarUrl
-                    topTopic {
-                        label
-                        slug
-                        icon
-                    }
-                }
-            }
-        }
-    `)
-    const contributors = sortByFirstName(allForumContributor.nodes)
-    if (contributors.length === 0) return null
+export default function ThankYou(): JSX.Element | null {
+    const now = new Date()
+    const windowStartIso = new Date(
+        Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - WINDOW_DAYS)
+    ).toISOString()
+    const { questions, isFirstLoad, hasFailed } = useQuestions({
+        limit: THREADS_PER_PAGE,
+        initialPages: MAX_THREAD_PAGES,
+        sort: ['activeAt:desc', 'id:desc'],
+        fields: feedFields,
+        populate: {
+            ...feedPopulate,
+            resolvedBy: { fields: ['id'] },
+            replies: { ...replyPopulate, filters: { createdAt: { $gte: windowStartIso } } },
+        },
+        filters: { activeAt: { $gte: windowStartIso } },
+    })
+    // SWR retries a failed request with isLoading true again, so the first settle decides the state.
+    const [hasSettled, setHasSettled] = useState(false)
+    if (!isFirstLoad && !hasFailed && !hasSettled) setHasSettled(true)
+    const eligibleReplies = humanReplies(questions.data).filter(isOutsideIntroductions).filter(isCommunityReply)
+    const substantiveReplies = eligibleReplies.filter(isSubstantive)
+    const thanksList = communityRepliesByReplier(substantiveReplies.length > 0 ? substantiveReplies : eligibleReplies)
+        .map(thanksFor)
+        .sort((first, second) => second.quotedReply.createdAt.localeCompare(first.quotedReply.createdAt))
+        .slice(0, THANKS_LIMIT)
+    if (!hasSettled || thanksList.length === 0) return null
     return (
-        <section className="mt-12">
-            <div className="flex items-baseline justify-between gap-4">
-                <h2 className="m-0 text-xl font-bold">Cracked contributors</h2>
-                <Link
-                    to="/forum"
-                    className="shrink-0 whitespace-nowrap text-sm font-semibold text-primary hover:underline"
-                >
-                    Forum &rarr;
-                </Link>
-            </div>
+        <section>
+            <h2 className="m-0 text-xl font-bold">Cracked contributors</h2>
             <p className="mb-0 mt-1 text-secondary">
-                Thank you to everyone who answered another member's question in the forum this month.
+                Shoutout to these users for sharing their insights with other builders
             </p>
-            <ul className="m-0 mt-5 grid list-none grid-cols-1 gap-4 p-0 @md:grid-cols-2 @3xl:grid-cols-4">
-                {contributors.map((contributor) => (
-                    <ContributorCard key={contributor.profileId} contributor={contributor} />
+            <ul className="m-0 mt-4 grid list-none grid-cols-1 gap-4 p-0 @2xl:grid-cols-2">
+                {thanksList.map((thanks) => (
+                    <ThankYouCard key={thanks.replier.id} thanks={thanks} />
                 ))}
             </ul>
         </section>

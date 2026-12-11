@@ -231,6 +231,11 @@
     ],
     "redirects": [
         {
+            "source": "/learn/friends",
+            "destination": "/learn",
+            "statusCode": 301
+        },
+        {
             "source": "/nothing-to-see-here",
             "destination": "https://youtu.be/dQw4w9WgXcQ",
             "statusCode": 302

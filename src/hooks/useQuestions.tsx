@@ -23,6 +23,8 @@ type UseQuestionsOptions = {
     // Keeps the current results on screen while a changed query loads, so a list can fade and reorder instead of
     // emptying.
     keepPreviousData?: boolean
+    // Loads up to this many pages at once, stopping at the first short page, for lists that must be complete.
+    initialPages?: number
 }
 
 const query = (offset: number, options?: UseQuestionsOptions, isModerator?: boolean) => {
@@ -197,16 +199,20 @@ export const useQuestions = (options?: UseQuestionsOptions) => {
     const { data, size, setSize, isLoading, error, mutate, isValidating } = useSWRInfinite<
         StrapiResult<QuestionData[]>
     >(
-        (offset) => `${process.env.GATSBY_SQUEAK_API_HOST}/api/questions?${query(offset, options, isModerator)}`,
+        (offset, previousPage: StrapiResult<QuestionData[]> | null) => {
+            if (previousPage && (previousPage.data?.length ?? 0) < (options?.limit ?? 20)) return null
+            return `${process.env.GATSBY_SQUEAK_API_HOST}/api/questions?${query(offset, options, isModerator)}`
+        },
         async (url: string) => {
             const jwt = await getJwt()
-            return fetch(url, user && jwt ? { headers: { Authorization: `Bearer ${jwt}` } } : undefined).then((r) =>
-                r.json()
-            )
+            const response = await fetch(url, user && jwt ? { headers: { Authorization: `Bearer ${jwt}` } } : undefined)
+            if (!response.ok) throw new Error(`${url} returned ${response.status}`)
+            return response.json()
         },
         {
             revalidateOnFocus: false,
             keepPreviousData: options?.keepPreviousData,
+            initialSize: options?.initialPages,
         }
     )
 
@@ -226,12 +232,14 @@ export const useQuestions = (options?: UseQuestionsOptions) => {
 
     const total = data && data[0]?.meta?.pagination?.total
     const hasMore = total ? questions?.data.length < total : false
+    const hasFailed = !!error || (data?.some((page) => !Array.isArray(page?.data)) ?? false)
 
     return {
         hasMore,
         questions,
         fetchMore: () => setSize(size + 1),
         isLoading: isLoading || isValidating,
+        hasFailed,
         // Finer states for lists that animate. isLoading above stays as it was for other callers.
         isFirstLoad: isLoading && !data,
         isSwitching: isLoading && !!data,

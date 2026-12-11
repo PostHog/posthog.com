@@ -1,4 +1,5 @@
 import { GatsbyFunctionRequest, GatsbyFunctionResponse } from 'gatsby'
+import { SESSION_LENGTH_MS, toCalendarTimestamp } from '../lib/discordCalendar'
 
 const ENDPOINT_URL = 'https://us.posthog.com/api/environments/2/endpoints/discord_upcoming_sessions/run'
 const EDGE_CACHE = 'public, s-maxage=900, stale-while-revalidate=3600'
@@ -8,6 +9,8 @@ const REQUIRED_COLUMNS = ['id', 'name', 'status', 'starts_at', 'channel_name', '
 // Event text is untrusted: rows pass only with a link to a PostHog Discord event and text within Discord's own 100 character limits.
 const POSTHOG_DISCORD_EVENT_PATH = /^(\/events\/1465397904901673123\/\d+)(\/\d+)?$/
 const MAX_TEXT_LENGTH = 100
+// RFC 5545 3.1: content lines fold at 75 octets.
+const MAX_CALENDAR_LINE_OCTETS = 75
 
 export interface DiscordSession {
     id: string
@@ -87,11 +90,67 @@ const toFeed = ({ columns = [], results = [] }: { columns?: string[]; results?: 
     return { sessions: groupByEvent(rows) }
 }
 
-const handler = async (_req: GatsbyFunctionRequest, res: GatsbyFunctionResponse) => {
+const escapeCalendarText = (text: string): string =>
+    text.replace(/[\\;,]/g, (character) => `\\${character}`).replace(/\r\n|\r|\n/g, '\\n')
+
+function foldCalendarLine(line: string): string {
+    const encoder = new TextEncoder()
+    const segments: string[] = []
+    let segment = ''
+    for (const character of line) {
+        const segmentLimit = segments.length === 0 ? MAX_CALENDAR_LINE_OCTETS : MAX_CALENDAR_LINE_OCTETS - 1
+        if (encoder.encode(segment + character).length > segmentLimit) {
+            segments.push(segment)
+            segment = ''
+        }
+        segment += character
+    }
+    return [...segments, segment].join('\r\n ')
+}
+
+function toICalendar({ sessions }: DiscordSessionsFeed, nowMs: number): string {
+    const events = sessions.flatMap(({ id, name, url, channelName, location, startTimes }) =>
+        startTimes.map((startsAt) => {
+            const startsAtMs = Date.parse(startsAt)
+            return [
+                'BEGIN:VEVENT',
+                `UID:discord-${id}-${toCalendarTimestamp(startsAtMs)}@posthog.com`,
+                `DTSTAMP:${toCalendarTimestamp(nowMs)}`,
+                `DTSTART:${toCalendarTimestamp(startsAtMs)}`,
+                `DTEND:${toCalendarTimestamp(startsAtMs + SESSION_LENGTH_MS)}`,
+                `SUMMARY:${escapeCalendarText(name)}`,
+                `LOCATION:${escapeCalendarText(location ?? (channelName ? `#${channelName} on Discord` : 'Discord'))}`,
+                `URL:${url}`,
+                `DESCRIPTION:${escapeCalendarText(url)}`,
+                'END:VEVENT',
+            ]
+        })
+    )
+    const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//PostHog//Discord sessions//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'X-WR-CALNAME:PostHog Discord',
+        ...events.flat(),
+        'END:VCALENDAR',
+    ]
+    return lines.map(foldCalendarLine).join('\r\n') + '\r\n'
+}
+
+function sendFeed(req: GatsbyFunctionRequest, res: GatsbyFunctionResponse, status: number, feed: DiscordSessionsFeed) {
+    if (req.query.format !== 'ics') return res.status(status).json(feed)
+    res.setHeader('Content-Type', 'text/calendar; charset=utf-8')
+    res.setHeader('Content-Disposition', 'inline; filename="posthog-discord.ics"')
+    return res.status(status).send(toICalendar(feed, Date.now()))
+}
+
+const handler = async (req: GatsbyFunctionRequest, res: GatsbyFunctionResponse) => {
     const apiKey = process.env.POSTHOG_APP_API_KEY
     if (!apiKey) {
         res.setHeader('Cache-Control', FAILURE_CACHE)
-        return res.status(503).json(EMPTY_FEED)
+        return sendFeed(req, res, 503, EMPTY_FEED)
     }
 
     try {
@@ -104,11 +163,11 @@ const handler = async (_req: GatsbyFunctionRequest, res: GatsbyFunctionResponse)
             throw new Error(`discord_upcoming_sessions returned ${response.status}`)
         }
         res.setHeader('Cache-Control', EDGE_CACHE)
-        return res.status(200).json(toFeed(await response.json()))
+        return sendFeed(req, res, 200, toFeed(await response.json()))
     } catch (error) {
         console.error('Failed to load Discord sessions:', error)
         res.setHeader('Cache-Control', FAILURE_CACHE)
-        return res.status(502).json(EMPTY_FEED)
+        return sendFeed(req, res, 502, EMPTY_FEED)
     }
 }
 

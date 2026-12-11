@@ -419,11 +419,6 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
       replies: Int
       helpful: Int
     }
-    type ForumContributorTopic {
-      label: String
-      slug: String
-      icon: String
-    }
     type ForumContributor implements Node {
       profileId: Int
       firstName: String
@@ -431,7 +426,11 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
       color: String
       gravatarURL: String
       avatarUrl: String
-      topTopic: ForumContributorTopic
+      answer: ForumContributorAnswer
+    }
+    type ForumContributorAnswer {
+      subject: String
+      permalink: String
     }
     type ProductSectionsSectionsFeatures {
       title: String
