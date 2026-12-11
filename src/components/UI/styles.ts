@@ -139,10 +139,10 @@ export const controlSurface = `${controlBase} ${sunkenTopEdge} dark:[--ui-sunken
 export const fieldSurface = `${controlSurface} rounded-md transition-[border-color,box-shadow,background-color] duration-150 ease-out hover:border-[rgb(var(--text-primary)/0.36)] hover:border-t-[rgb(var(--text-primary)/var(--ui-sunken-top))] hover:[--ui-sunken-top:0.55] dark:hover:[--ui-sunken-top:0.36] motion-reduce:transition-none`
 
 export const fieldFocusVisible =
-    'focus-visible:border-orange focus-visible:bg-white/55 focus-visible:shadow-[0_0_0_3px_rgb(235_157_42/0.28)] dark:focus-visible:bg-white/[0.11] dark:focus-visible:shadow-[inset_0_1px_0_rgb(0_0_0/0.4),0_0_0_3px_rgb(235_157_42/0.3)]'
+    'focus-visible:border-[rgb(var(--text-primary)/0.6)] focus-visible:bg-white/55 focus-visible:shadow-[0_0_0_3px_rgb(var(--text-primary)/0.12)] dark:focus-visible:bg-white/[0.11] dark:focus-visible:shadow-[inset_0_1px_0_rgb(0_0_0/0.4),0_0_0_3px_rgb(var(--text-primary)/0.16)]'
 
 export const fieldFocusWithin =
-    'has-[:focus-visible]:border-orange has-[:focus-visible]:bg-white/55 has-[:focus-visible]:shadow-[0_0_0_3px_rgb(235_157_42/0.28)] dark:has-[:focus-visible]:bg-white/[0.11] dark:has-[:focus-visible]:shadow-[inset_0_1px_0_rgb(0_0_0/0.4),0_0_0_3px_rgb(235_157_42/0.3)]'
+    'has-[:focus-visible]:border-[rgb(var(--text-primary)/0.6)] has-[:focus-visible]:bg-white/55 has-[:focus-visible]:shadow-[0_0_0_3px_rgb(var(--text-primary)/0.12)] dark:has-[:focus-visible]:bg-white/[0.11] dark:has-[:focus-visible]:shadow-[inset_0_1px_0_rgb(0_0_0/0.4),0_0_0_3px_rgb(var(--text-primary)/0.16)]'
 
 export const disabledHatch = '[&[data-disabled]:not([aria-busy=true])]:bg-hatch'
 
@@ -174,12 +174,12 @@ const fieldAppearanceSurfaces: Record<FieldAppearance, string> = {
 
 const fieldAppearanceFocusVisible: Record<FieldAppearance, string> = {
     inset: fieldFocusVisible,
-    line: 'focus-visible:border-orange focus-visible:shadow-[0_1px_0_rgb(235_157_42)]',
+    line: 'focus-visible:border-[rgb(var(--text-primary)/0.6)] focus-visible:shadow-[0_1px_0_rgb(var(--text-primary))]',
 }
 
 const fieldAppearanceFocusWithin: Record<FieldAppearance, string> = {
     inset: fieldFocusWithin,
-    line: 'has-[:focus-visible]:border-orange has-[:focus-visible]:shadow-[0_1px_0_rgb(235_157_42)]',
+    line: 'has-[:focus-visible]:border-[rgb(var(--text-primary)/0.6)] has-[:focus-visible]:shadow-[0_1px_0_rgb(var(--text-primary))]',
 }
 
 export const fieldAppearanceShape: Record<FieldAppearance, string> = {
@@ -208,8 +208,8 @@ export const liquidGlassSurface = `bg-white/45 text-black backdrop-blur-xl backd
 export type SearchAppearance = FieldAppearance | 'pill' | 'floating'
 
 const searchRoundSurfaces: Record<'pill' | 'floating', string> = {
-    pill: `rounded-full border border-[rgb(var(--text-primary)/0.14)] bg-white/60 shadow-[0_1px_2px_rgb(0_0_0/0.05)] hover:border-[rgb(var(--text-primary)/0.28)] dark:bg-white/[0.08] dark:shadow-none ${fieldTransition} has-[:focus-visible]:border-orange has-[:focus-visible]:bg-white/80 has-[:focus-visible]:shadow-[0_1px_2px_rgb(0_0_0/0.05),0_0_0_3px_rgb(235_157_42/0.22)] dark:has-[:focus-visible]:bg-white/[0.11] dark:has-[:focus-visible]:shadow-[0_0_0_3px_rgb(235_157_42/0.3)]`,
-    floating: `${grainSurface} rounded-full border-0 ${liquidGlassSurface} transition-[background-color,box-shadow] duration-150 ease-out hover:bg-white/55 has-[:focus-visible]:bg-white/65 has-[:focus-visible]:shadow-[inset_0_1px_0_rgb(255_255_255/0.75),inset_0_0_0_1px_rgb(255_255_255/0.4),0_6px_18px_-6px_rgb(0_0_0/0.25),0_0_0_3px_rgb(235_157_42/0.35)] dark:hover:bg-black/40 dark:has-[:focus-visible]:bg-black/45 dark:has-[:focus-visible]:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_0_0_1px_rgb(255_255_255/0.12),0_6px_18px_-6px_rgb(0_0_0/0.6),0_0_0_3px_rgb(235_157_42/0.4)] motion-reduce:transition-none`,
+    pill: `rounded-full border border-[rgb(var(--text-primary)/0.14)] bg-white/60 shadow-[0_1px_2px_rgb(0_0_0/0.05)] hover:border-[rgb(var(--text-primary)/0.28)] dark:bg-white/[0.08] dark:shadow-none ${fieldTransition} has-[:focus-visible]:border-[rgb(var(--text-primary)/0.6)] has-[:focus-visible]:bg-white/80 has-[:focus-visible]:shadow-[0_1px_2px_rgb(0_0_0/0.05),0_0_0_3px_rgb(var(--text-primary)/0.1)] dark:has-[:focus-visible]:bg-white/[0.11] dark:has-[:focus-visible]:shadow-[0_0_0_3px_rgb(var(--text-primary)/0.16)]`,
+    floating: `${grainSurface} rounded-full border-0 ${liquidGlassSurface} transition-[background-color,box-shadow] duration-150 ease-out hover:bg-white/55 has-[:focus-visible]:bg-white/65 has-[:focus-visible]:shadow-[inset_0_1px_0_rgb(255_255_255/0.75),inset_0_0_0_1px_rgb(255_255_255/0.4),0_6px_18px_-6px_rgb(0_0_0/0.25),0_0_0_3px_rgb(var(--text-primary)/0.14)] dark:hover:bg-black/40 dark:has-[:focus-visible]:bg-black/45 dark:has-[:focus-visible]:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_0_0_1px_rgb(255_255_255/0.12),0_6px_18px_-6px_rgb(0_0_0/0.6),0_0_0_3px_rgb(var(--text-primary)/0.18)] motion-reduce:transition-none`,
 }
 
 export const searchGroupFor = (appearance: SearchAppearance): string =>

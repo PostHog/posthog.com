@@ -86,7 +86,7 @@ export const doc: ComponentDoc = {
             id: 'focus',
             title: 'Focus',
             description:
-                'Keyboard focus shows a ring 2px outside the control. Fields show an orange border and glow. A control at the edge of something that clips or scrolls uses a ring inside its edge instead.',
+                'Keyboard focus shows a ring 2px outside the control. Fields show a darker border and a soft glow in the text color. A control at the edge of something that clips or scrolls uses a ring inside its edge instead.',
             Component: Focus,
             source: focusSource,
         },

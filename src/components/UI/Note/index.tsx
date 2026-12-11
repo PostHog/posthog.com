@@ -17,10 +17,10 @@ const noteSizes = {
     sm: 'text-13 leading-5 [--note-x:0.625rem] [--note-y:0.375rem] [--note-title-y:0.25rem]',
     md: 'text-sm leading-5 [--note-x:0.75rem] [--note-y:0.5rem] [--note-title-y:0.375rem]',
 }
-const NoteColor = React.createContext<ColorOrStatus>('info')
+const NoteColor = React.createContext<ColorOrStatus>('neutral')
 
 const Root = React.forwardRef<HTMLDivElement, NoteRootProps>(function NoteRoot(
-    { color = 'info', size = 'md', children, className, ...props },
+    { color = 'neutral', size = 'md', children, className, ...props },
     ref
 ) {
     const parts = flattenFragments(children)
