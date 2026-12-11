@@ -6,10 +6,10 @@ import { colorFill, colorShimmer } from '../colors'
 import type { ColorName } from '../colors'
 import { mergeClassName, withClassName } from '../utils'
 
-const ColorContext = React.createContext<ColorName>('brand')
+const ColorContext = React.createContext<ColorName>('gray')
 
 const Root = React.forwardRef<HTMLDivElement, Omit<BaseProgress.Root.Props, 'ref' | 'color'> & { color?: ColorName }>(
-    function ProgressRoot({ color = 'brand', className, ...props }, ref) {
+    function ProgressRoot({ color = 'gray', className, ...props }, ref) {
         return (
             <ColorContext.Provider value={color}>
                 <BaseProgress.Root ref={ref} className={mergeClassName(barRoot, className)} {...props} />
