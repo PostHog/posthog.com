@@ -147,6 +147,41 @@ ORDER BY responses DESC
 
 An empty `action` is a response to a request other than elicitation, such as `roots/list`, or one whose `action` isn't `accept`, `decline`, or `cancel`.
 
+## Tool calls from clients that declared form elicitation
+
+[`$mcp_client_capabilities`](/docs/mcp-analytics/events#client-capabilities) is a JSON array, so read it with `JSONExtract` and look for one entry with `has`. This query counts tool calls whose request declared form mode elicitation, per tool:
+
+```sql
+SELECT
+  properties.$mcp_tool_name AS tool,
+  count() AS calls
+FROM events
+WHERE event = '$mcp_tool_call'
+  AND timestamp > now() - INTERVAL 7 DAY
+  AND has(JSONExtract(coalesce(toString(properties.$mcp_client_capabilities), '[]'), 'Array(String)'), 'elicitation.form')
+GROUP BY tool
+ORDER BY calls DESC
+```
+
+Replace `elicitation.form` with any other entry, such as `sampling.tools`.
+
+## Share of tool calls that declared a capability
+
+A call without `$mcp_client_capabilities` didn't report its capabilities, so you don't know if its client supports form elicitation. This query leaves those calls out of the share, and counts them separately. A reported call without `elicitation.form` didn't declare it on that request, which is not proof that the client can't do it:
+
+```sql
+SELECT
+  countIf(properties.$mcp_client_capabilities IS NOT NULL) AS reported_calls,
+  countIf(has(JSONExtract(coalesce(toString(properties.$mcp_client_capabilities), '[]'), 'Array(String)'), 'elicitation.form')) AS form_calls,
+  round(form_calls * 100.0 / nullIf(reported_calls, 0), 1) AS pct_of_reported,
+  count() - reported_calls AS unreported_calls
+FROM events
+WHERE event = '$mcp_tool_call'
+  AND timestamp > now() - INTERVAL 30 DAY
+```
+
+`pct_of_reported` is the share of reported calls that declared form elicitation. If `unreported_calls` is large, most of your traffic comes from clients on earlier revisions, and the share describes only the rest.
+
 ## Tool call volume by client and tool, daily
 
 Use this query to show daily call volume on a dashboard.

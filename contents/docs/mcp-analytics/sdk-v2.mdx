@@ -33,6 +33,10 @@ Every SDK captures model identity on `2025-11-25` and `2026-07-28`. Recognized c
 
 Both sources are unverified. See [model capture](/docs/mcp-analytics/events#model-capture) for how the SDK reads it.
 
+## Client capabilities
+
+Without an `initialize` handshake, a client can't declare its capabilities once for each session. On `2026-07-28`, it declares them on each request, in `_meta` under `io.modelcontextprotocol/clientCapabilities`. The SDK records them as `$mcp_client_capabilities` on the events of that request. Requests from clients on `2025-11-25` usually don't carry them, so their events don't have the property. See [client capabilities](/docs/mcp-analytics/events#client-capabilities).
+
 ## MCP Apps
 
 MCP App tools are captured like any other tool call. Instrumenting doesn't change what the App returns: `ui://` resources, structured output, and metadata pass through unchanged. Resource reads never include the body.
