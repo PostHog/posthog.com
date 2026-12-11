@@ -160,11 +160,11 @@ async function sendAnonymousPosthogEvent() {
 }
 
 sendAnonymousPosthogEvent()
-```event.
-
-> **Note:** If the provided `distinct_id` has ever been used with an identified event, the event will still be treated as identified.
+```
 
 </MultiLanguage>
+
+> **Note:** If the provided `distinct_id` has ever been used with an identified event, the event will still be treated as identified.
 
 ## Batch events
 
@@ -542,7 +542,7 @@ headers = {
     "Content-Type": "application/json"
 }
 payload = {
-    "token": "<ph_project_token>",
+    "api_key": "<ph_project_token>",
     "event": "survey sent",
     "distinct_id": "user distinct id",
     "properties": {
@@ -564,14 +564,17 @@ print(response)
 
 ## Invalid events
 
-We perform basic validation on the payload and project token (`token`), returning a failure response if an error is encountered.
+We perform basic validation on the payload and project token (`api_key`), returning a failure response if an error is encountered.
 
-PostHog **does not return an error** to the client when the following happens:
+PostHog returns a `400` error and doesn't ingest the event when:
 
-- An event does not have a name
+- An event does not have a name, or the name is empty
 - An event does not have the `distinct_id` field set
 - The `distinct_id` field of an event has an empty value
 
-These three cases above cause the event to not be ingested, but you still receive a `200: OK` response from PostHog.
+The response body says which check failed, for example `event submitted without a distinct_id`. On the `/batch` endpoint, one invalid event rejects the whole request, so PostHog ingests none of the events in it.
 
-This approach enables us to process events asynchronously if necessary, ensuring reliability and low latency for our event ingestion endpoints.
+[Capture v1](/docs/api/capture-v1#per-event-results) handles these cases differently:
+
+- An event with an empty name or an empty `distinct_id` is dropped on its own. PostHog stores the other events and returns a result for every event in the batch.
+- An event with no `event` or `distinct_id` field rejects the whole request with a `400` `request_parsing_error`, and PostHog stores none of the events. See [field types](/docs/api/capture-v1#field-types).
