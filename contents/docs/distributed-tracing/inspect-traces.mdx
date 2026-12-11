@@ -1,0 +1,118 @@
+---
+title: Inspect traces and spans
+sidebar: Docs
+showTitle: true
+---
+
+Inspect a single trace to see where wall-clock time went, spot N+1 loops, and read correlated queries, [Logs](/docs/logs), and [Error Tracking](/docs/error-tracking) issues in the web app, PostHog MCP, the REST API, or SQL.
+
+## PostHog Web
+
+Click any row in [Tracing](https://app.posthog.com/tracing) (or a sampled trace on an [operation detail page](/docs/distributed-tracing/operations-and-compare#operation-details)) to open the trace drawer. The drawer pairs the left trace tree with the right span inspector. Drag the drawer's edge to resize it, or use the footer buttons (**Hide span details** and **Full screen**).
+
+### Waterfall and flame graph
+
+Switch the left pane between two views:
+
+| View | What it shows | Reach for it when |
+| --- | --- | --- |
+| **Waterfall** | Every span laid out chronologically as nested bars, colored by service | You want to see sequence, concurrency, gaps, and which call waited on what |
+| **Flame graph** | A call tree aggregating repeated operations by total duration | A trace has loops or N+1 queries and you want the heaviest call paths grouped together |
+
+Clicking any bar in **Waterfall** mode updates the span inspector on the right. Clicking a bar in **Flame graph** mode zooms into that aggregated call path and leaves the span inspector unchanged.
+
+### Keyboard shortcuts and pagination
+
+Use keyboard shortcuts in **Waterfall** mode to step through spans quickly:
+
+| Key | Action |
+| --- | --- |
+| **J** / **K** | Select the next or previous span |
+| **Left** / **Right** | Collapse or expand the selected span's children |
+| **Escape** | Close the trace drawer |
+
+The trace API loads up to 2,000 spans per page. Scroll to the bottom of the waterfall or click **Load more spans** in the flame graph footer to fetch the next page.
+
+Click the link icon in the drawer header to copy a direct URL to the trace. The URL includes the trace timestamp to search within one hour each side, and falls back to all retained spans if nothing matches.
+
+### Missing parent spans
+
+When no span matching `parent_span_id` arrives in PostHog, orphan spans group under a top-level **parent span missing** row so child timing stays visible. This usually means an upstream service isn't instrumented, a sampler dropped the parent, or a short-lived serverless or CLI process exited before calling `flush()`.
+
+### Span inspector
+
+The top of the inspector shows the operation name, status badge, service dot, duration, and timestamp range. Buttons let you copy **Span ID**, **Trace ID**, or a child span's **Parent span ID**.
+
+The status badge shows the HTTP code (such as 200 or 500) when `http.response.status_code` or `http.status_code` is set. Otherwise it shows **OK** (including OpenTelemetry Unset) or **Error**.
+
+The drawer header also shows person and session chips once all span pages load and every span with an identity resolves to one user or session. The inspector renders up to seven tabs based on what the selected span carries:
+
+| Tab | What it shows |
+| --- | --- |
+| **Attributes** | Span attributes, resource attributes, and OpenTelemetry span events, with inline buttons to filter or add a column |
+| **Query** | Highlighted and wrapped SQL (without reformatting) with a copy button when the span carries `db.query.text` or `db.statement` |
+| **Logs** | Correlated records from [Logs](/docs/logs) scoped to **Whole trace** or **This span** |
+| **Errors** | Correlated [Error Tracking](/docs/error-tracking) issues across **This span**, **This trace**, and **This session** |
+| **Operations** | Top 5 operations ranked by descending self time (**Operation**, **Spans**, **Self time**, **Share**, with a "Showing 5 of N operations." note). Click a row to focus matching spans |
+| **Metrics** | Metric samples linked to the trace through OpenTelemetry exemplars, scoped to **Whole trace** or **This span**, with a **View metrics** button |
+| **Raw** | Full span payload as an interactive JSON tree |
+
+Empty tabs hide automatically. Selecting a span without a query attribute switches from **Query** to **Attributes**, then restores **Query** on the next span that has one. See [Linking to other data](/docs/distributed-tracing/correlate-data) if correlated **Logs** or **Errors** stay empty.
+
+## PostHog MCP
+
+Connect the [PostHog MCP server](/docs/model-context-protocol) with `tracing:read` and call `apm-trace-get`, for example "Summarize trace 4bf92f3577b34da6a3ce929d0e0e4736 and point me to the slow code path".
+
+By default, `apm-trace-get` summarizes up to the first 2,000 spans in about 3 KB, whatever the trace size:
+
+- **Headline timing.** Total trace duration, root span, span count, service count, and error count.
+- **Top self-time spans.** Spans whose own duration isn't covered by children, pointing to work without child spans.
+- **Critical path.** The chain of spans the end time waits on, collapsing N+1 loops and omitting spans under 1% of root duration.
+- **Repeated spans and errors.** Repeated span names (potential N+1 queries) and error spans with exception messages.
+
+When a trace exceeds 2,000 spans, `apm-trace-get` summarizes only the first page and sets `summary.truncated` to `true`, so counts, errors, and the critical path omit later spans. Paginate raw spans with `summary: false` instead:
+
+| Parameter | Behavior |
+| --- | --- |
+| `summary` | Defaults to `true`. Set to `false` when `summary.truncated` is `true` or you need raw spans (2,000 per page) |
+| `offset` | Paginates raw span results in 2,000-span increments |
+| `excludeAttributes` | Omits all span attributes, resource attributes, and events from raw spans to keep pages small. Ignored when `summary` is `true` |
+
+## Tracing API
+
+Fetch a trace summary or paginated spans over REST with a personal API key scoped to `tracing:read` under `/api/projects/:id/tracing/spans/` (full schemas live in the [Tracing API reference](/docs/api/tracing)):
+
+| Endpoint | What it does |
+| --- | --- |
+| `POST trace/:trace_id/` | Return a compact summary or paginated spans with `self_time_nano` |
+| `GET stored_trace/` | Check whether a trace has arrived in storage |
+
+## SQL
+
+Fetch every span in one trace from its 32-character hex `trace_id` on `posthog.trace_spans`:
+
+```sql
+SELECT
+  timestamp,
+  service_name,
+  name,
+  duration_nano / 1e6 AS duration_ms,
+  status_code,
+  attributes['http.response.status_code'] AS code
+FROM posthog.trace_spans
+WHERE trace_id = base64Encode(unhex('<hex_id>'))
+  AND timestamp > now() - INTERVAL 1 DAY
+ORDER BY timestamp ASC
+```
+
+<CalloutBox icon="IconWarning" title="Strip dashes before calling unhex()" type="caution">
+
+Pass a lowercase 32-character hex string with no dashes to `base64Encode(unhex('...'))`. A dashed UUID decodes to 18 bytes rather than 16 and matches zero rows.
+
+</CalloutBox>
+
+## Related
+
+- [Search and filter traces](/docs/distributed-tracing/search)
+- [Correlate across PostHog](/docs/distributed-tracing/correlate-across-posthog)
+- [Operations and comparisons](/docs/distributed-tracing/operations-and-compare)

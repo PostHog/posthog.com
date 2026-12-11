@@ -1,0 +1,130 @@
+---
+title: Search and filter traces
+sidebar: Docs
+showTitle: true
+---
+
+Narrow thousands of spans down to a slow, failed, or specific request from the web app, an MCP coding agent, the REST API, or SQL.
+
+## PostHog Web
+
+Use [Tracing](https://app.posthog.com/tracing) to filter from the top **filter bar**, toggle values in the left **facet rail**, or drag across a chart to zoom into a spike.
+
+### Display modes
+
+Use the segmented toggle above the results table to choose what each row represents:
+
+| Mode | What each row shows | Reach for it when |
+| --- | --- | --- |
+| **Spans** | Every matching span individually, including child spans | You're filtering on a child attribute like a database query or downstream HTTP call |
+| **Traces** | One row per trace, shown as its root span | You want one row per request without duplicate child rows |
+| **Operations** | Spans aggregated by service and span name | You want to rank operations by request rate, error rate, or p95 latency |
+
+**Spans** is the default mode. In **Traces** mode, matching any child span still selects the trace and shows its root row.
+
+Switch to **Spans** mode to inspect matching child rows directly, or see [Operations and comparisons](/docs/distributed-tracing/operations-and-compare) for **Operations** mode.
+
+### Filter bar
+
+The filter bar combines filters with AND logic and defaults to the last hour in UTC. Pick services in **All services**, filter in the search box (**Spans**, **Span attributes**, or **Span resource attributes**), or adjust the date range picker.
+
+| Field | Operators | Format or notes |
+| --- | --- | --- |
+| `trace_id` | Equals, doesn't equal | 32-character hex or base64. Matches every span in that trace |
+| `span_id` | Equals, doesn't equal | 16-character hex or base64. Matches one span |
+| `name` | Equals, contains, prefix/suffix, regex (and negations) | Operation name, such as **POST /checkout** |
+| `duration` | Equals, doesn't equal, greater than, or less than (including equal) | Milliseconds (enter 1000 for 1 second, not nanoseconds) |
+| `status_code` | Equals, doesn't equal | **OK** (includes OpenTelemetry Unset) or **Error** |
+| `kind` | Equals, doesn't equal | **Server**, **Client**, **Internal**, **Producer**, **Consumer**, or **Unspecified** |
+
+**Span attributes** and **Span resource attributes** support equals, contains, prefix, suffix, and regex matches (plus negations), along with set and not-set checks.
+
+Autocomplete only suggests attribute keys observed inside your active date range. If an attribute key doesn't appear in the picker, widen the date range and search again.
+
+### Facet rail
+
+On US Cloud, the facet rail opens on the left by default so you can toggle common filter values without typing in the filter bar. Click **Hide filters** or **Show filters** beside the display toggle to collapse or reopen it (PostHog remembers your choice in this browser).
+
+The rail always shows **Service** and **Status** (folding Unset into **OK**). It adds **Environment**, **Version**, **Namespace**, **Deployment**, and **Host** when your spans emit those attributes.
+
+Clicking a value cycles through unchecked, included, and excluded (**Service** is include-only).
+
+### Volume and latency charts
+
+Use the **Activity** and **Heatmap** toggle above the chart area to switch plots (heatmap mode is disabled while a time comparison is active):
+
+- **Volume over time.** **Activity** mode defaults to a bar chart of span volume by service. Drag across any spike to zoom the date range to that window.
+- **Latency heatmap.** **Heatmap** mode plots span duration against time so p99 outliers stand out from normal traffic. Drag a box over a slow band to filter both the time window and duration range at once.
+- **Duration distribution.** Sorting the table by **Duration** replaces the volume chart automatically and shows where your slowest spans cluster.
+
+### Sorting and columns
+
+The table starts with seven built-in columns: **Timestamp**, **Name**, **Service**, **Kind**, **Duration**, **Status**, and **Trace ID**. Click **Timestamp** (cursor pagination) or **Duration** (offset pagination) in the header to sort.
+
+Click **Configure columns** on the right of the display bar to add span or resource attributes, hide built-in columns, or reorder them. Drag column dividers to resize widths, or promote an attribute to a column from the [span inspector](/docs/distributed-tracing/inspect-traces#span-inspector).
+
+## PostHog MCP
+
+Connect the [PostHog MCP server](/docs/model-context-protocol) with `tracing:read` so coding agents in Cursor, Claude Code, Codex, Windsurf, or VS Code can discover your schema and search spans beside your code:
+
+| Tool | What it does |
+| --- | --- |
+| `apm-services-list` | List distinct service names before filtering |
+| `apm-attributes-list` | List observed span and resource attribute keys |
+| `apm-attribute-values-list` | List observed values for a single attribute key |
+| `query-apm-spans` | Search root spans, traces by child filter, or flat child spans |
+| `apm-spans-count` | Count matching spans and distinct traces |
+| `apm-spans-sparkline` | Fetch span volume over time grouped by service |
+| `apm-spans-duration-histogram` | Fetch duration distribution buckets for matching spans |
+| `apm-spans-latency-heatmap` | Fetch time-by-duration latency heatmap cells |
+
+By default, `query-apm-spans` returns one root row per trace when the root span matches. Set `rootSpans: false` to match traces by any child span, or `flatSpans: true` (with `is_root_span` when filtering roots) to return individual matching spans. Ask your agent to list services and attribute keys before filtering so it doesn't guess schema names, for example "Find traces in the last day with a `clickhouse.query` span slower than 1000ms".
+
+<CalloutBox icon="IconInfo" title="Millisecond filters vs nanosecond spans" type="fyi">
+
+Pass `duration` filter values in milliseconds (1,000 for one second) across the UI, MCP, and API. Raw span responses and `posthog.trace_spans` return `duration_nano` in nanoseconds (1,000,000,000 for one second).
+
+</CalloutBox>
+
+## Tracing API
+
+Query spans programmatically with a personal API key scoped to `tracing:read` under `/api/projects/:id/tracing/spans/` (full request schemas live in the [Tracing API reference](/docs/api/tracing)):
+
+| Endpoint | What it does |
+| --- | --- |
+| `GET service-names/` | List distinct service names sending spans |
+| `GET attributes/` | List observed span and resource attribute keys |
+| `GET values/` | List observed values for one attribute key |
+| `GET has_spans/` | Check whether the project has ingested spans |
+| `POST query/` | Filter traces or flat child spans |
+| `POST count/` | Count matching spans and distinct traces |
+| `POST sparkline/` | Fetch span volume series by service |
+| `POST duration-histogram/` | Fetch duration distribution buckets |
+| `POST latency-heatmap/` | Fetch latency heatmap cells over time |
+
+## SQL
+
+Run custom filters on `posthog.trace_spans` in the [SQL editor](https://app.posthog.com/sql), the **SQL** tab inside [Tracing](https://app.posthog.com/tracing) on US Cloud, or the [Query API](/docs/api/queries):
+
+```sql
+SELECT
+  timestamp,
+  service_name,
+  name,
+  duration_nano / 1e6 AS duration_ms,
+  status_code,
+  lower(hex(tryBase64Decode(trace_id)))
+    AS hex_id
+FROM posthog.trace_spans
+WHERE timestamp > now() - INTERVAL 1 HOUR
+ORDER BY timestamp DESC
+LIMIT 100
+```
+
+See [Data schema](/docs/distributed-tracing/sql) and [Data retention](/docs/distributed-tracing/data-retention) for all columns, retention limits, and cluster rules.
+
+## Related
+
+- [Inspect traces and spans](/docs/distributed-tracing/inspect-traces)
+- [Operations and comparisons](/docs/distributed-tracing/operations-and-compare)
+- [Data schema](/docs/distributed-tracing/sql)

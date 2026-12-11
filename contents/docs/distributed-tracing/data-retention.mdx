@@ -1,0 +1,43 @@
+---
+title: Data retention
+sidebar: Docs
+showTitle: true
+---
+
+PostHog retains distributed tracing spans in `posthog.trace_spans` for **14 days** by default. You can adjust span retention per environment.
+
+## How span retention works
+
+- **New spans only.** Changing retention applies at ingestion. Existing spans keep the retention period in effect when they arrived.
+- **Per-environment scope.** Each environment stores its own retention period, separate from sibling environments, [AI event retention](/docs/ai-observability/data-retention), and Product Analytics events.
+- **One change per 24 hours.** After you change the retention period, PostHog blocks further retention updates in that environment for 24 hours.
+- **Project Admin permission.** Updating span retention in an environment requires Project Admin access.
+
+## Change retention
+
+### PostHog Web
+
+1. On US Cloud, open [**Settings > Project > Tracing**](https://app.posthog.com/settings/project-tracing).
+2. Select a retention period. 14 days is free. Longer periods (30 days, 90 days, 1 year, or custom 30-day months) need a paid plan.
+3. Click **Change retention** in the confirmation dialog.
+
+### Tracing API
+
+Use `/api/environments/:environment_id/tracing_config/` to read or update a specific environment. `/api/projects/:id/tracing_config/` acts on the project's default environment:
+
+```bash
+HOST="<ph_app_host>"
+curl -X PATCH \
+  "$HOST/api/environments/<environment_id>/tracing_config/" \
+  -H "Authorization: Bearer <PERSONAL_API_KEY>" \
+  -H "Content-Type: application/json" \
+  -d '{"retention_days": 30}'
+```
+
+The response returns `retention_days` and `retention_last_updated` alongside the environment's identity attribute keys.
+
+## Related
+
+- [Data schema](/docs/distributed-tracing/sql)
+- [Linking to other data](/docs/distributed-tracing/correlate-data)
+- [AI event data retention](/docs/ai-observability/data-retention)
