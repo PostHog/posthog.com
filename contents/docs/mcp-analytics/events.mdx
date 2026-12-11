@@ -121,10 +121,12 @@ Revision `2026-07-28` has no `initialize` handshake. Instead, a client declares 
 }
 ```
 
-gets this value:
+gets this property on its events:
 
 ```json
-["elicitation", "elicitation.form", "roots", "sampling", "sampling.tools"]
+{
+  "$mcp_client_capabilities": ["elicitation", "elicitation.form", "roots", "sampling", "sampling.tools"]
+}
 ```
 
 - A capability and its sub-capabilities are all entries. A client that supports only URL mode elicitation sends `["elicitation", "elicitation.url"]`, so filter on `elicitation.form` to find form mode, not on `elicitation`.
