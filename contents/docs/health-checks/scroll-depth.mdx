@@ -19,22 +19,22 @@ Once a day, the check looks back over the **last 30 days** at your `$pageleave` 
 
 ## Why it matters
 
-Scroll depth tells you how far down a page people actually read. Without it, scroll-depth reports are empty and you lose a useful engagement signal. It usually means scroll-depth autocapture is disabled in the SDK.
+Scroll depth tells you how far down a page people actually read. Without it, scroll-depth reports are empty and you lose a useful engagement signal. It usually means scroll-depth tracking or `$pageleave` capture is turned off in the SDK.
 
 ## Fix it manually
 
-Scroll depth is collected automatically by `posthog-js` as part of `$pageleave` when autocapture is enabled, so the usual fix is:
+`posthog-js` collects scroll depth automatically and adds it to `$pageleave` events. It doesn't depend on autocapture. The usual fix is:
 
 1. Open the **Web analytics health** page.
 2. Update to a recent `posthog-js` version.
-3. Make sure autocapture (and DOM / scroll tracking) hasn't been disabled in your `posthog.init` config.
+3. Make sure your `posthog.init` config doesn't set `disable_scroll_properties: true`, `capture_pageleave: false`, or `capture_pageview: false` (which also turns off `$pageleave` events by default).
 
 ## Fix it automatically with the Inbox and PostHog Desktop
 
 With the [Inbox](/docs/self-driving) and health checks enabled as a [signal source](/docs/self-driving/inbox/sources), the agent will:
 
 - Inspect a recent `$pageleave` event and confirm the scroll fields are missing.
-- Bump `posthog-js` and check that your `posthog.init` config doesn't disable autocapture or DOM / scroll tracking.
+- Bump `posthog-js` and check that your `posthog.init` config doesn't turn off scroll properties or `$pageleave` capture.
 - Open a PR.
 
 The issue clears on the next run once `posthog-js` starts sending scroll metadata.
