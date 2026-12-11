@@ -8,8 +8,8 @@ import { Steps, Step } from 'components/Docs/Steps'
 
 MCP Analytics for Python ships inside the [`posthog`](/docs/libraries/python) package as `posthog.mcp`. It instruments:
 
-- `FastMCP` and the low-level `Server` from the official [`mcp`](https://github.com/modelcontextprotocol/python-sdk) package, 1.x (`mcp>=1.26`)
-- `MCPServer`, FastMCP's new name on `mcp` 2.x, and the 2.x low-level `Server`
+- `FastMCP` and the low-level `Server` from the official [`mcp`](https://github.com/modelcontextprotocol/python-sdk) package, 1.x (`mcp>=1.30`)
+- `MCPServer`, FastMCP's new name on `mcp` 2.x, and the 2.x low-level `Server` (`mcp>=2.2`)
 - [jlowin's standalone FastMCP](https://github.com/jlowin/fastmcp) (the `fastmcp` package)
 
 The SDK handles both the `2025-11-25` and `2026-07-28` protocol revisions. You need Python 3.10+, `posthog` 8.0 or later, and a PostHog [project token](/docs/feature-flags/installation#where-to-find-your-project-api-key). Using a dispatcher with no server object? See [Custom dispatchers](#custom-dispatchers).
@@ -27,6 +27,14 @@ pip install "posthog>=8,<9"
 ```
 
 `instrument()` needs `mcp` or `fastmcp` at runtime. You already have one, because you built your server with it.
+
+On the official `mcp` package, use 2.2 or later on 2.x, or 1.30 or later on 1.x:
+
+```bash
+pip install "mcp>=2.2,<3"  # or "mcp>=1.30,<2" for the 1.x line
+```
+
+`instrument()` logs a warning to the [`logger`](#configuration) option when the installed `mcp` is older than 1.30 on the 1.x line or 2.2 on the 2.x line, because older releases have known security advisories. It does not stop instrumentation. This warning needs `posthog` 8.15.5 or later.
 
 </Step>
 
@@ -243,7 +251,9 @@ posthog.capture_initialize(client_name="claude-code", client_version="1.2.3", **
 posthog.capture_tools_list(tool_names=[t["name"] for t in tools], **common)
 ```
 
-`PostHogMCP` also takes `capture_model`, `enable_conversation_id`, `server_build`, `missing_capability_tool_name`, and `mcp_exception_autocapture`. The `instrument()` hooks (`identify`, `intent_fallback`, `event_properties`, `event_options`) don't run on this path. Pass identity on each `capture_*` call. On a stateless server, pass the tool's descriptor as `original_tool=` to `prepare_tool_call`. Call `flush()` or `shutdown()` yourself.
+`PostHogMCP` also takes `capture_model`, `capture_error_messages`, `enable_conversation_id`, `server_build`, `missing_capability_tool_name`, and `mcp_exception_autocapture`. The `instrument()` hooks (`identify`, `intent_fallback`, `event_properties`, `event_options`) don't run on this path. Pass identity on each `capture_*` call. On a stateless server, pass the tool's descriptor as `original_tool=` to `prepare_tool_call`. Call `flush()` or `shutdown()` yourself.
+
+Error text has its own switch, `PostHogMCP(..., capture_error_messages=False)`, in `posthog` 8.15.0 or later. Older releases raise a `TypeError` for it. With it off, `capture_tool_call(error=exc)` sends `Tool <name> returned an error` and `capture_tools_list(error=exc)` sends `tools/list returned an error` as the error text. Both keep the exception's type and stack. `capture_tool_call` also keeps `$mcp_error_status`.
 
 When the tool returns an `input_required` result, `prepare_tool_result()` sets its `input_requests`. Capture it with `capture_input_required()` instead of `capture_tool_call()`. On a retry, pass the request's `inputResponses` to either method, as you received them. The SDK keeps only the `action` of each response:
 
