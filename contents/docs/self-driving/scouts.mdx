@@ -45,6 +45,7 @@ To read what a scout does, open its **Instructions** tab. It shows the scout's a
 | **Show in inbox**              | On by default. Turn it off to keep this scout's reports out of the shared inbox, for example when you read them in Slack. See [keeping a scout's reports out of the inbox](#keeping-a-scouts-reports-out-of-the-inbox).                        |
 | **Schedule**                   | A rolling cadence, or a set time each day. See [setting a scout's schedule](#setting-a-scouts-schedule).                                                                                                                                       |
 | **Run only when**              | A query that lets a scheduled run skip when there is nothing new. See [run only when there is new work](#run-only-when-there-is-new-work).                                                                                                     |
+| **Spend limit**                | The most this scout can spend in a rolling window. No limit by default. See [setting a spend limit](#setting-a-spend-limit).                                                                                                                   |
 | **Network access**             | What the scout can reach while it runs. **Trusted domains**, the default, covers PostHog, GitHub, and common package registries. **Full access** lets it reach any site, for a scout that has to read a vendor's status page or external docs. |
 | **Opt out of auto-pause**      | Keeps PostHog from pausing this scout when nobody acts on its reports, and from flagging it when it surfaces nothing.                                                                                                                          |
 | **Tags**                       | Group scouts so you can filter the fleet list by them.                                                                                                                                                                                         |
@@ -107,6 +108,40 @@ For example, `SELECT count() FROM events WHERE event = 'signed_up' AND timestamp
 Only scheduled runs use the pre-check. Manual, workflow, and report-check runs always start.
 
 A built-in scout can use a default pre-check. To stop all pre-checks for a scout, click **Turn off**. Agents can set the query with the `scout-config-update` MCP tool (`precheck_query`, or `precheck_disabled: true` to turn it off) and test it with `scout-config-precheck-test`. The test changes nothing.
+
+## Setting a spend limit
+
+A spend limit caps what one scout can spend, without a change to its schedule or to the other scouts in your project. Open the scout's [settings](#configuring-a-scout) and find the **Spend limit** row:
+
+1. Enter an amount in US dollars.
+2. Select a window: **per day**, **per week**, or **per month**. The default is **per week**.
+
+The limit saves when you press Enter or click out of the field. To change a limit, enter a new amount or select a new window. To remove a limit, click **Remove limit** or clear the amount. A scout with no limit runs on its schedule, whatever it spends.
+
+<!-- TODO(screenshot): the Spend limit row in the scout settings, with a limit set and the spend in the window below it -->
+
+The windows are rolling, not calendar periods. **Per day** is the last 24 hours, **per week** is the last 7 days, and **per month** is the last 30 days. Under the row, the settings show what the scout spent in the window, for example "$2.14 of $5.00 spent in the last 7 days". The scout list shows the same spend for each scout that has a limit.
+
+PostHog checks the limit before each run starts, and never during a run. So a scout can go over its limit by the cost of one run. Private trial runs do not count toward the limit.
+
+When a scout reaches its limit:
+
+- The scout stays enabled, and the scout list shows a **Spend limit reached** tag.
+- Scheduled runs are skipped.
+- Manual runs, workflow runs, and report-check runs are refused, with a message that names the limit. **Run now** is not available.
+- The settings show about when runs can start again. This time is an estimate, because a run in progress can still add cost.
+
+The scout runs again when earlier spend leaves the window, or when you raise or remove the limit.
+
+A spend limit applies to one scout only. The project [billing limit and daily report limit](/docs/self-driving/pricing#limits) still apply to all scouts, and a scout stops at whichever limit it reaches first.
+
+Agents can set a limit with the `scout-config-update` MCP tool. Set `spend_limit_usd` (the amount) and `spend_limit_window` (`day`, `week`, or `month`) together. To remove the limit, set both to `null`. Use `scout-config-retrieve` to read these read-only fields:
+
+| Field                    | What it shows                                                     |
+| ------------------------ | ----------------------------------------------------------------- |
+| `spend_in_window_usd`    | What the scout spent in the current window                        |
+| `spend_limit_reached`    | `true` when the scout is at or over its limit                     |
+| `spend_limit_resumes_at` | About when runs can start again, when the scout is at its limit   |
 
 ## Running a scout on demand
 
