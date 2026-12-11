@@ -63,7 +63,7 @@ const Trigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(function
             className={mergeClassName(
                 `${fieldTriggerSurface(
                     appearance
-                )} flex min-w-32 select-none items-center justify-between gap-2 leading-none text-primary outline-none data-[popup-open]:border-orange ${
+                )} flex min-w-32 select-none items-center justify-between gap-2 leading-none text-primary outline-none data-[popup-open]:border-[rgb(var(--text-primary)/0.6)] ${
                     fieldSizes[size]
                 } ${fieldAppearanceShape[appearance]}`,
                 className
