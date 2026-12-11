@@ -50,8 +50,8 @@ client.unsetPersonProperties({
 
 ```python
 posthog.capture(
-    'distinct_id',
-    event='event_name',
+    'event_name',
+    distinct_id='distinct_id',
     properties={
         '$unset': ['email'],
     }
@@ -153,8 +153,8 @@ client.capture({
 
 ```python
 posthog.capture(
-    'distinct_id',
-    event='backend_enrichment',
+    'backend_enrichment',
+    distinct_id='distinct_id',
     properties={
         '$update_person_last_seen_at': False,
         '$set': {
