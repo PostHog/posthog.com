@@ -8,7 +8,7 @@ hideAnchor: true
 author:
     - posthog-staff
 featuredImage: >-
-    https://res.cloudinary.com/dmukukwp6/image/upload/posthog_was_attacked_here_s_what_we_re_doing_about_it_4e0a1bfb5c.png
+    https://res.cloudinary.com/dmukukwp6/image/upload/posthog_was_attacked_here_s_what_we_re_doing_about_it_1_49a0e204ec.png
 featuredImageType: full
 category: PostHog news
 tags:
