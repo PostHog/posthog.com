@@ -135,6 +135,8 @@ Some customers build layers in between their app and PostHog, oftentimes as a pr
 
 In this process of creating clarity for them, we should never cast blame or get defensive. Our goal is to diagnose the root cause of recently reported issues with a clear intention to help them understand what went wrong and how they can fix it. The evidence of self-inflicted issues is enough to push them towards a fix. More importantly, however, our respectful presentation of that evidence shows a good faith effort to help without the need to be right. 
 
+If the customer sends data through Segment, start with [Debugging a Segment implementation](/handbook/customer-success/shareable-guides/segment-implementation-debugging).
+
 ### Creating a reliability audit
 
 **Things you'll need:**
