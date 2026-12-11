@@ -203,10 +203,7 @@ const QuoteSlide = ({
                     </p>
                 </div>
             </div>
-            <p
-                className="m-0 mt-4 border-l-3 border-primary pl-4 text-base leading-relaxed dark:border-[rgb(var(--text-primary)/0.3)]"
-                dangerouslySetInnerHTML={{ __html: `“${text}”` }}
-            />
+            <p className="m-0 mt-4 text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: `“${text}”` }} />
         </div>
     )
 }
