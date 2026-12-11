@@ -13,19 +13,8 @@ import ReactRouterConfigureVite from '../../integrate/_snippets/react-router-con
 <AgentIntegrationSection framework="React Router" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallReactRouterSdk />
-
-</Step>
-
-<Step title="Configure Vite" badge="required">
-
-<ReactRouterConfigureVite />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallReactRouterSdk /></Step>
+<Step title="Configure Vite" badge="required"><ReactRouterConfigureVite /></Step>
 <Step title="Capture browser exceptions" badge="required">
 
 React Router catches every error thrown while rendering a route or running a loader, action or fetcher, and shows the route's `ErrorBoundary`, so these errors never reach the browser's global error handlers. Turn on exception autocapture with `capture_exceptions: true` for everything else, and pass an `onError` handler to the router for the errors it catches.
@@ -77,7 +66,6 @@ In data mode, pass the handler to `<RouterProvider router={router} onError={onEr
 Do not also capture in an `ErrorBoundary`: each error would arrive twice. In framework and data mode, a `PostHogErrorBoundary` around the router never sees these errors, because React Router's own boundaries catch them first.
 
 </Step>
-
 <Step title="Create the server client" badge="required">
 
 In framework mode, loaders, actions, middleware and server rendering run on your server, and their errors never reach the browser: React Router sends the browser "Unexpected Server Error" instead. Install `posthog-node` 6.1.0 or later, create one client for the server process, and create the React Router error handler from it.
@@ -123,7 +111,6 @@ If visitors can opt out of tracking, set `opt_out_capturing_persistence_type: 'c
 On Vercel, Netlify or another serverless host, the function can stop as soon as the response is sent. Pass the platform's `waitUntil` so queued events are still sent, for example `waitUntil` from `@vercel/functions`: `new PostHog('<ph_project_token>', { host: '<ph_client_api_host>', readPostHogCookie: true, waitUntil })`. On Cloudflare Workers, create the client and the handler for each request, with the request's `ctx.waitUntil`, as the [Cloudflare Workers guide](/docs/libraries/cloudflare-workers) shows.
 
 </Step>
-
 <Step title="Capture server errors" badge="required">
 
 Export the handler as `handleError` from `app/entry.server.tsx` (run `npx react-router reveal entry.server` if your app does not have this file yet). React Router calls it for errors in loaders, actions, middleware, resource routes and server rendering, on both page loads and data requests. It skips requests the browser cancelled and the 404 and 405 responses React Router creates, and logs each error the way React Router does.
@@ -162,7 +149,6 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 ```
 
 </Step>
-
 <Step title="Test a server error" badge="recommended">
 
 Throw an error from a loader, then run `npm run build` and `npm start`. Load another page first, so posthog-js sets its cookie, then open the failing page, and also navigate to it from another page. Each should send one exception from `posthog-node` with the page's URL and your browser's session, and none from the browser for the same error.
@@ -172,17 +158,6 @@ Test with a production build: in `react-router dev`, React Router sends the brow
 [Check for exceptions in PostHog](https://app.posthog.com/activity/events)
 
 </Step>
-
-<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyErrorTrackingStep />
-
-</Step>
-
-<Step title="Upload source maps" badge="required">
-
-<UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/vite" />
-
-</Step>
-
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
+<Step title="Upload source maps" badge="required"><UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/vite" /></Step>
 </Steps>

@@ -14,25 +14,9 @@ import IosSendEvents from '../../integrate/_snippets/ios-send-events.mdx'
 <AgentIntegrationSection framework="iOS" />
 
 <Steps>
-
-<Step title="Install dependency" badge="required">
-
-<InstallIosSdk />
-
-</Step>
-
-<Step title="Configure PostHog" badge="required">
-
-<IosConfigurePosthog />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<IosSendEvents />
-
-</Step>
-
+<Step title="Install dependency" badge="required"><InstallIosSdk /></Step>
+<Step title="Configure PostHog" badge="required"><IosConfigurePosthog /></Step>
+<Step title="Send events" badge="recommended"><IosSendEvents /></Step>
 <Step title="Evaluate boolean feature flags" badge="required">
 
 Check if a feature flag is enabled:
@@ -47,7 +31,6 @@ if isMyFlagEnabled {
 ```
 
 </Step>
-
 <Step title="Evaluate multivariate feature flags" badge="optional">
 
 For multivariate flags, check which variant the user has been assigned:
@@ -62,17 +45,6 @@ if enabledVariant == "variant-key" { // replace 'variant-key' with the key of yo
 ```
 
 </Step>
-
-<Step title="Running experiments" badge="optional">
-
-<RunningExperimentsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<FfNextSteps />
-
-</Step>
-
+<Step title="Running experiments" badge="optional"><RunningExperimentsStep /></Step>
+<Step title="Next steps" badge="recommended"><FfNextSteps /></Step>
 </Steps>

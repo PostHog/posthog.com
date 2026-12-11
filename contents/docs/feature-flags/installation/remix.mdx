@@ -15,43 +15,12 @@ import RemixWrapApp from '../../integrate/_snippets/remix-wrap-app.mdx'
 import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocapture.mdx'
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallRemixSdk />
-
-</Step>
-
-<Step title="Configure Vite" badge="required">
-
-<RemixConfigureVite />
-
-</Step>
-
-<Step title="Create a provider" badge="required">
-
-<RemixCreateProvider />
-
-</Step>
-
-<Step title="Wrap your app" badge="required">
-
-<RemixWrapApp />
-
-</Step>
-
-<Step title="Send events">
-
-<SendEventsAutocapture />
-
-</Step>
-
-<Step title="Client-side rendering" badge="required">
-
-<ClientFlagRendering />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallRemixSdk /></Step>
+<Step title="Configure Vite" badge="required"><RemixConfigureVite /></Step>
+<Step title="Create a provider" badge="required"><RemixCreateProvider /></Step>
+<Step title="Wrap your app" badge="required"><RemixWrapApp /></Step>
+<Step title="Send events"><SendEventsAutocapture /></Step>
+<Step title="Client-side rendering" badge="required"><ClientFlagRendering /></Step>
 <Step title="Server-side rendering" badge="required">
 
 Use `posthog-node` to evaluate feature flags on the server. Initialize PostHog in your API route or loader:
@@ -67,17 +36,6 @@ const posthog = new PostHog(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN!, {
 <ServerFlagEvaluation />
 
 </Step>
-
-<Step title="Running experiments" badge="optional">
-
-<RunningExperimentsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<FfNextSteps />
-
-</Step>
-
+<Step title="Running experiments" badge="optional"><RunningExperimentsStep /></Step>
+<Step title="Next steps" badge="recommended"><FfNextSteps /></Step>
 </Steps>

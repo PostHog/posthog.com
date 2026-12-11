@@ -12,19 +12,8 @@ import InstallAndroidSdk from '../../integrate/_snippets/install-android-sdk.mdx
 <AgentIntegrationSection framework="Android" />
 
 <Steps>
-
-<Step title="Install the dependency" badge="required">
-
-<InstallAndroidSdk />
-
-</Step>
-
-<Step title="Configure PostHog" badge="required">
-
-<AndroidConfigurePosthog />
-
-</Step>
-
+<Step title="Install the dependency" badge="required"><InstallAndroidSdk /></Step>
+<Step title="Configure PostHog" badge="required"><AndroidConfigurePosthog /></Step>
 <Step title="Track screen views" badge="recommended">
 
 Despite the name, the web analytics dashboard can be used to track screen views in mobile apps, too. Open your app and view some screens to generate some events.
@@ -42,11 +31,5 @@ PostHogAndroid.setup(this, config)
 ```
 
 </Step>
-
-<Step title="Next steps" badge="recommended">
-
-<WebNextSteps />
-
-</Step>
-
+<Step title="Next steps" badge="recommended"><WebNextSteps /></Step>
 </Steps>

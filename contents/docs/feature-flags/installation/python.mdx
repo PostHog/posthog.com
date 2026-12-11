@@ -7,6 +7,7 @@ showStepsToc: true
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 import Tab from 'components/Tab'
 import FfNextSteps from './_snippets/ff-next-steps.mdx'
+import IncludeFlagInEventsIntro from './_snippets/include-flag-in-events-intro.mdx'
 import RunningExperimentsStep from './_snippets/running-experiments-step.mdx'
 import InstallPythonSdk from '../../integrate/_snippets/install-python-sdk.mdx'
 import PythonInitPosthog from '../../integrate/_snippets/python-init-posthog.mdx'
@@ -15,25 +16,9 @@ import PythonSendEvents from '../../integrate/_snippets/python-send-events.mdx'
 <AgentIntegrationSection framework="Python" />
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallPythonSdk />
-
-</Step>
-
-<Step title="Initialize PostHog" badge="required">
-
-<PythonInitPosthog />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<PythonSendEvents />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallPythonSdk /></Step>
+<Step title="Initialize PostHog" badge="required"><PythonInitPosthog /></Step>
+<Step title="Send events" badge="recommended"><PythonSendEvents /></Step>
 <Step title="Evaluate boolean feature flags" badge="required">
 
 Check if a feature flag is enabled:
@@ -47,7 +32,6 @@ if flags.is_enabled('flag-key'):
 ```
 
 </Step>
-
 <Step title="Evaluate multivariate feature flags" badge="optional">
 
 For multivariate flags, check which variant the user has been assigned:
@@ -62,22 +46,16 @@ if enabled_variant == 'variant-key': # replace 'variant-key' with the key of you
 ```
 
 </Step>
-
 <Step title="Include feature flag information in events" badge="required">
 
-If you want to use your feature flag to breakdown or filter events in your insights, you'll need to include feature flag information in those events. This ensures that the feature flag value is attributed correctly to the event.
-
-**Note:** This step is only required for events captured using our server-side SDKs or API.
+<IncludeFlagInEventsIntro />
 
 <Tab.Group tabs={["Set send_feature_flags (recommended)","Include $feature property"]}>
-
 <Tab.List>
 <Tab>Set send_feature_flags (recommended)</Tab>
 <Tab>Include $feature property</Tab>
 </Tab.List>
-
 <Tab.Panels>
-
 <Tab.Panel>
 
 Set `send_feature_flags` to `True` in your capture call:
@@ -91,7 +69,6 @@ posthog.capture(
 ```
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 Include the `$feature/feature_flag_name` property in your event properties:
@@ -107,13 +84,10 @@ posthog.capture(
 ```
 
 </Tab.Panel>
-
 </Tab.Panels>
-
 </Tab.Group>
 
 </Step>
-
 <Step title="Override server properties" badge="optional">
 
 Sometimes, you may want to evaluate feature flags using properties that haven't been ingested yet, or were set incorrectly earlier. You can provide properties to evaluate the flag with:
@@ -135,17 +109,6 @@ flag_value = flags.get_flag('flag-key')
 ```
 
 </Step>
-
-<Step title="Running experiments" badge="optional">
-
-<RunningExperimentsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<FfNextSteps />
-
-</Step>
-
+<Step title="Running experiments" badge="optional"><RunningExperimentsStep /></Step>
+<Step title="Next steps" badge="recommended"><FfNextSteps /></Step>
 </Steps>

@@ -49,13 +49,7 @@ import AgentProxyCallout from './_snippets/agent-proxy-callout.mdx'
 import InstallPythonPosthogSdk from './_snippets/install-python-posthog-sdk.mdx'
 
 <Steps>
-
-<Step title="Install the PostHog SDK" badge="required">
-
-<InstallPythonPosthogSdk />
-
-</Step>
-
+<Step title="Install the PostHog SDK" badge="required"><InstallPythonPosthogSdk /></Step>
 <Step title="Install the OpenAI Agents SDK" badge="required">
 
 Install the OpenAI Agents SDK. PostHog instruments your agent runs by registering a tracing processor. The PostHog SDK **does not** proxy your calls.
@@ -67,7 +61,6 @@ pip install openai-agents
 <AgentProxyCallout />
 
 </Step>
-
 <Step title="Initialize PostHog tracing" badge="required">
 
 Initialize PostHog with your project token and host from [your project settings](https://app.posthog.com/settings/project). Then call `instrument()` to register PostHog tracing with the OpenAI Agents SDK. This automatically captures all agent traces, spans, and LLM generations.
@@ -92,7 +85,6 @@ instrument(
 > **Note:** If you want to capture LLM events anonymously, **do not** pass a distinct ID — here or per run. See our docs on [anonymous vs identified events](/docs/data/anonymous-vs-identified-events) to learn more.
 
 </Step>
-
 <Step title="Run your agents" badge="required">
 
 Run your OpenAI agents as normal. PostHog automatically captures `$ai_generation`
@@ -136,7 +128,6 @@ You can expect captured `$ai_generation` events to have the following properties
 <NotableGenerationProperties />
 
 </Step>
-
 <Step title="Multi-agent and tool usage" badge="optional">
 
 PostHog captures the full trace hierarchy for complex agent workflows, including
@@ -175,17 +166,6 @@ As with the single-agent example above, PostHog captures every span in that list
 automatically. You write no extra code for the handoff itself.
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

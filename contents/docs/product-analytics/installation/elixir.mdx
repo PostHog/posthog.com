@@ -10,7 +10,6 @@ import PaNextSteps from './_snippets/pa-next-steps.mdx'
 <AgentIntegrationSection framework="Elixir" />
 
 <Steps>
-
 <Step title="Install" badge="required">
 
 Add the PostHog Elixir library to your `mix.exs` dependencies:
@@ -24,7 +23,6 @@ end
 ```
 
 </Step>
-
 <Step title="Configure" badge="required">
 
 Add your PostHog configuration to your config file:
@@ -36,7 +34,6 @@ config :posthog,
 ```
 
 </Step>
-
 <Step title="Send events" badge="recommended">
 
 Once installed, you can manually send events to test your integration:
@@ -50,11 +47,5 @@ PostHog.capture("user_signed_up", %{
 ```
 
 </Step>
-
-<Step title="Next steps" badge="recommended">
-
-<PaNextSteps />
-
-</Step>
-
+<Step title="Next steps" badge="recommended"><PaNextSteps /></Step>
 </Steps>

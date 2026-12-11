@@ -3,16 +3,13 @@ import Tab from 'components/Tab'
 Call `PostHog.setup()` once, early in your app's lifecycle. The config is shared across every target – only the `PostHogContext` differs per platform.
 
 <Tab.Group tabs={["Android","iOS","Web","JVM"]}>
-
 <Tab.List>
 <Tab>Android</Tab>
 <Tab>iOS</Tab>
 <Tab>Web</Tab>
 <Tab>JVM</Tab>
 </Tab.List>
-
 <Tab.Panels>
-
 <Tab.Panel>
 
 Android needs the `Application` instance, so set PostHog up from your `Application` class – not from an Activity, whose `onCreate` re-runs on every recreation (for example, on rotation):
@@ -44,7 +41,6 @@ Register the class in your `AndroidManifest.xml`:
 ```
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 On iOS, use the no-argument `PostHogContext()`:
@@ -68,7 +64,6 @@ fun MainViewController() = ComposeUIViewController {
 ```
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 On the web (Kotlin/JS and Kotlin/Wasm), use the no-argument `PostHogContext()`:
@@ -89,7 +84,6 @@ fun main() {
 ```
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 On the JVM – for example, a Compose Multiplatform desktop app – use the no-argument `PostHogContext()`:
@@ -111,7 +105,5 @@ fun main() = application {
 ```
 
 </Tab.Panel>
-
 </Tab.Panels>
-
 </Tab.Group>

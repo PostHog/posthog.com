@@ -16,25 +16,9 @@ import InstallFlutterSdk from '../../integrate/_snippets/install-flutter-sdk.mdx
 <AgentIntegrationSection framework="Flutter" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallFlutterSdk />
-
-</Step>
-
-<Step title="Platform setup" badge="required">
-
-<FlutterPlatformSetup />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<FlutterSendEvents />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallFlutterSdk /></Step>
+<Step title="Platform setup" badge="required"><FlutterPlatformSetup /></Step>
+<Step title="Send events" badge="recommended"><FlutterSendEvents /></Step>
 <Step title="Set up exception autocapture" badge="recommended">
 
 <CalloutBox type="fyi" title="Client-side configuration only">
@@ -68,7 +52,6 @@ await Posthog().setup(config);
 | `captureSilentFlutterErrors` | Captures Flutter errors that are marked as silent. Default: false. |
 
 </Step>
-
 <Step title="Manually capture exceptions" badge="optional">
 
 ### Basic usage
@@ -124,7 +107,6 @@ await Posthog().setup(config);
 `inApp` frames are stack trace frames that belong to your application code (as opposed to third-party libraries or system code). These are highlighted in the PostHog error tracking interface to help you focus on the relevant parts of the stack trace.
 
 </Step>
-
 <Step title="Upload Dart debug symbols" badge="optional">
 
 Flutter writes Dart debug symbols for release builds when you pass `--split-debug-info`. Upload the symbols for each build you ship so PostHog can show Dart function names and line numbers for Android and iOS exceptions. Add `--obfuscate` to the build command if you obfuscate your app.
@@ -178,7 +160,6 @@ hog error-tracking upload build/posthog-symbols/ios \
 `--include-source` bundles every source file the debug info names. Run the upload on the build machine while your app source is available. Review your source files before uploading them. See [hog's error tracking guide](https://github.com/PostHog/posthog/blob/master/hog/README.md#error-tracking) for more options.
 
 </Step>
-
 <Step title="Future features" badge="optional">
 
 We currently don't support the following features:
@@ -189,23 +170,10 @@ We currently don't support the following features:
 For symbolicated native Android and iOS stack traces, see the [Flutter debug symbols guide](/docs/error-tracking/upload-source-maps/flutter). `posthog_flutter` 6.x uses posthog-ios 4.x through Swift Package Manager, and its upload script uses hog from posthog-ios 4.2.4. If Xcode resolved an older 4.x version, update the posthog-ios package.
 
 </Step>
-
-<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyErrorTrackingStep />
-
-</Step>
-
-<Step title="Upload source maps" badge="required">
-
-<UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/flutter" />
-
-</Step>
-
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
+<Step title="Upload source maps" badge="required"><UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/flutter" /></Step>
 </Steps>
 
 ## iOS and macOS dependency resolution
 
-<FlutterCocoaPodsNotice>
-
-</FlutterCocoaPodsNotice>
+<FlutterCocoaPodsNotice />

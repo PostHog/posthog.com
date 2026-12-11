@@ -1,21 +1,18 @@
 import Tab from 'components/Tab'
-import InstallNodeSdkPackageManagers from './install-node-sdk-package-managers.mdx'
+import InstallNodePackageManagers from './install-node-package-managers.mdx'
 
 To capture events from API routes or server actions, install `posthog-node`:
 
-<InstallNodeSdkPackageManagers />
+<InstallNodePackageManagers />
 
 Then, initialize PostHog in your API route or server action. Choose the method based on your router type:
 
 <Tab.Group tabs={["App router","Pages router"]}>
-
 <Tab.List>
 <Tab>App router</Tab>
 <Tab>Pages router</Tab>
 </Tab.List>
-
 <Tab.Panels>
-
 <Tab.Panel>
 
 For the App router, you can use PostHog in API routes or server actions. Create a new PostHog client instance for each request, or reuse a singleton instance across requests:
@@ -59,7 +56,6 @@ export async function myServerAction() {
 ```
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 For the Pages router, use PostHog in your API routes:
@@ -88,9 +84,7 @@ export default async function handler(
 ```
 
 </Tab.Panel>
-
 </Tab.Panels>
-
 </Tab.Group>
 
 <CalloutBox type="fyi" title="Important">

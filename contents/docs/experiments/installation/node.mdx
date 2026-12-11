@@ -14,19 +14,8 @@ import NodeInitPosthog from '../../integrate/_snippets/node-init-posthog.mdx'
 <AgentIntegrationSection framework="Node.js" />
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallNodeSdk />
-
-</Step>
-
-<Step title="Initialize PostHog" badge="required">
-
-<NodeInitPosthog />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallNodeSdk /></Step>
+<Step title="Initialize PostHog" badge="required"><NodeInitPosthog /></Step>
 <Step title="Implement your experiment" badge="required">
 
 Experiments run on top of our feature flags. You can define which version of your code runs based on the return value of the feature flag:
@@ -36,17 +25,6 @@ Experiments run on top of our feature flags. You can define which version of you
 <ExperimentCodeNode />
 
 </Step>
-
-<Step title="Run your experiment" badge="required">
-
-<RunExperimentStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<ExperimentsNextSteps />
-
-</Step>
-
+<Step title="Run your experiment" badge="required"><RunExperimentStep /></Step>
+<Step title="Next steps" badge="recommended"><ExperimentsNextSteps /></Step>
 </Steps>

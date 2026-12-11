@@ -42,7 +42,6 @@ import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
 <Steps>
-
 <Step title="Install dependencies" badge="required">
 
 Install the PostHog AI package, the Vercel AI SDK, and the OpenTelemetry SDK.
@@ -52,7 +51,6 @@ npm install @posthog/ai@8 @ai-sdk/openai ai @opentelemetry/sdk-trace-base @opent
 ```
 
 </Step>
-
 <Step title="Set environment variables" badge="required">
 
 Set your PostHog project API key and host as Convex environment variables. You can find these in your [project settings](https://app.posthog.com/settings/project).
@@ -69,7 +67,6 @@ npx convex env set OPENAI_API_KEY "your_openai_api_key"
 ```
 
 </Step>
-
 <Step title="Capture LLM events with OpenTelemetry" badge="required">
 
 Create a Convex action that initializes a `BasicTracerProvider` with PostHog's span processor and enables telemetry on your AI SDK calls. The provider is initialized at module scope so it persists across warm V8 isolate invocations. Await `provider.forceFlush()` before returning because Convex may finish the action while the processor's batch is still pending.
@@ -132,7 +129,6 @@ The `PostHogSpanProcessor` sends AI-related OpenTelemetry spans to PostHog's OTL
 </CalloutBox>
 
 </Step>
-
 <Step title="Using Convex Agent" badge="optional">
 
 If you're using `@convex-dev/agent`, pass `experimental_telemetry` to the agent's `generateText` call:
@@ -201,17 +197,6 @@ You can expect captured `$ai_generation` events to have the following properties
 <NotableGenerationProperties />
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

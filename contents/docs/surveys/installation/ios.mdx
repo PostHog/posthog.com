@@ -13,25 +13,9 @@ import SurveysNextSteps from './_snippets/surveys-next-steps.mdx'
 <AgentIntegrationSection framework="iOS" />
 
 <Steps>
-
-<Step title="Install dependency" badge="required">
-
-<InstallIosSdk />
-
-</Step>
-
-<Step title="Configure PostHog" badge="required">
-
-<IosConfigurePosthog />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<IosSendEvents />
-
-</Step>
-
+<Step title="Install dependency" badge="required"><InstallIosSdk /></Step>
+<Step title="Configure PostHog" badge="required"><IosConfigurePosthog /></Step>
+<Step title="Send events" badge="recommended"><IosSendEvents /></Step>
 <Step title="Enable surveys in your configuration" badge="required">
 
 To enable surveys in your iOS app, enable surveys in your PostHog configuration:
@@ -48,13 +32,7 @@ PostHogSDK.shared.setup(config)
 ```
 
 </Step>
-
-<Step title="Next steps" badge="recommended">
-
-<SurveysNextSteps />
-
-</Step>
-
+<Step title="Next steps" badge="recommended"><SurveysNextSteps /></Step>
 </Steps>
 
 ## Supported features

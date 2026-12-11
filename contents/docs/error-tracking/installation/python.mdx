@@ -15,31 +15,14 @@ import PythonSendEvents from '../../integrate/_snippets/python-send-events.mdx'
 <AgentIntegrationSection framework="Python" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallPythonSdk />
-
-</Step>
-
-<Step title="Initialize PostHog" badge="required">
-
-<PythonInitPosthog />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<PythonSendEvents />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallPythonSdk /></Step>
+<Step title="Initialize PostHog" badge="required"><PythonInitPosthog /></Step>
+<Step title="Send events" badge="recommended"><PythonSendEvents /></Step>
 <Step title="Verify PostHog is initialized" badge="recommended" checkpoint>
 
 Before proceeding, enable debug and call `posthog.capture('test_event')` to make sure you can capture events.
 
 </Step>
-
 <Step title="Setting up exception autocapture" badge="recommended">
 
 Exception autocapture can be enabled during initialization of the PostHog client to automatically capture any unhandled exceptions thrown by your Python application. It works by setting Python's built-in exception hooks, such as `sys.excepthook` and `threading.excepthook`.
@@ -54,7 +37,6 @@ We recommend setting up and using [contexts](/docs/libraries/python#posthognew_c
 You can also enable [code variables capture](/docs/error-tracking/code-variables/python) to automatically capture the state of local variables when exceptions occur, giving you a debugger-like view of your application.
 
 </Step>
-
 <Step title="Manually capturing exceptions" badge="optional">
 
 For exceptions handled by your application that you would still like sent to PostHog, you can manually call the capture method:
@@ -66,21 +48,17 @@ posthog.capture_exception(e, distinct_id="user_distinct_id", properties=addition
 You can find a full example of all of this in our [Python (and Flask) error tracking tutorial](/tutorials/python-error-tracking).
 
 </Step>
-
 <Step title="Framework-specific exception capture" badge="recommended">
 
 Web frameworks catch exceptions raised in your routes and turn them into error responses, so these exceptions never reach the hooks that exception autocapture uses. The Python SDK includes integrations for Django, Flask, and ASGI frameworks such as FastAPI. They capture these exceptions and add request properties to every event captured during a request. The Flask, ASGI, and Django REST Framework integrations require version `7.69.0` or later of the Python SDK.
 
 <Tab.Group tabs={["Django","Flask","FastAPI"]}>
-
 <Tab.List>
 <Tab>Django</Tab>
 <Tab>Flask</Tab>
 <Tab>FastAPI</Tab>
 </Tab.List>
-
 <Tab.Panels>
-
 <Tab.Panel>
 
 Add the Django middleware to your settings. It wraps each request in a [context](/docs/libraries/python#posthognew_context) and captures exceptions raised by your views.
@@ -116,7 +94,6 @@ REST_FRAMEWORK = {
 Set `POSTHOG_MW_CAPTURE_EXCEPTIONS = False` to keep the request context without exception capture. See the [Django integration docs](/docs/libraries/django#exception-capture) for all settings.
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 Register the Flask integration with your app and your client. It captures unhandled exceptions raised by your routes:
@@ -139,7 +116,6 @@ PosthogFlaskIntegration(app, client=posthog)
 The integration doesn't capture expected HTTP exceptions, such as `404 Not Found`, or exceptions that your own error handlers consume. To report an exception that you handle, call `posthog.capture_exception(e)` in the handler. See the [Flask integration docs](/docs/libraries/flask#error-tracking).
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 Add the ASGI middleware to your app. It captures exceptions that escape your routes. It works the same way for Starlette, Litestar, and other ASGI frameworks:
@@ -162,25 +138,12 @@ app.add_middleware(PosthogASGIMiddleware, client=posthog)
 The middleware still captures an exception that an `@app.exception_handler(Exception)` catch-all handles. A handler for a specific exception class, such as `@app.exception_handler(ValueError)`, turns that exception into a response before the middleware sees it. To report those exceptions, call `posthog.capture_exception(exc)` in the handler. See the [ASGI middleware docs](/docs/libraries/python#posthogintegrationsasgiposthogasgimiddleware).
 
 </Tab.Panel>
-
 </Tab.Panels>
-
 </Tab.Group>
 
 </Step>
-
-<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyErrorTrackingStep />
-
-</Step>
-
-<Step title="Link releases" badge="optional">
-
-<LinkReleasesStep platform="python" />
-
-</Step>
-
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
+<Step title="Link releases" badge="optional"><LinkReleasesStep platform="python" /></Step>
 </Steps>
 
 ## Web framework integrations

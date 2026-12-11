@@ -13,7 +13,6 @@ import VerifyErrorTrackingStep from './_snippets/verify-error-tracking-step.mdx'
 <AgentIntegrationSection framework="Nuxt" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
 <Steps>
-
 <Step title="Install the PostHog Nuxt module" badge="required">
 
 Install the PostHog Nuxt module using your package manager:
@@ -87,7 +86,6 @@ The module will automatically:
 - Generate and upload source maps during build
 
 </Step>
-
 <Step title="Manually capturing exceptions" badge="optional">
 
 Our module if set up as shown above already captures both client and server side exceptions automatically.
@@ -101,7 +99,6 @@ On the server side instantiate PostHog using:
 <NuxtCaptureExceptionServer />
 
 </Step>
-
 <Step title="Build your project for production" badge="required">
 
 Build your project for production by running the following command:
@@ -113,17 +110,6 @@ nuxt build
 The PostHog module will automatically **generate and upload source maps** to PostHog during the build process.
 
 </Step>
-
-<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyErrorTrackingStep />
-
-</Step>
-
-<Step title="Upload source maps" badge="required">
-
-<UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/nuxt" />
-
-</Step>
-
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
+<Step title="Upload source maps" badge="required"><UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/nuxt" /></Step>
 </Steps>

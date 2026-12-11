@@ -15,37 +15,11 @@ import NuxtServerSetup from '../../integrate/_snippets/nuxt-server-setup.mdx'
 import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocapture.mdx'
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallNuxtSdk />
-
-</Step>
-
-<Step title="Add environment variables" badge="required">
-
-<NuxtEnvVars />
-
-</Step>
-
-<Step title="Create a plugin" badge="required">
-
-<NuxtCreatePlugin />
-
-</Step>
-
-<Step title="Server-side setup" badge="optional">
-
-<NuxtServerSetup />
-
-</Step>
-
-<Step title="Send events">
-
-<SendEventsAutocapture />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallNuxtSdk /></Step>
+<Step title="Add environment variables" badge="required"><NuxtEnvVars /></Step>
+<Step title="Create a plugin" badge="required"><NuxtCreatePlugin /></Step>
+<Step title="Server-side setup" badge="optional"><NuxtServerSetup /></Step>
+<Step title="Send events"><SendEventsAutocapture /></Step>
 <Step title="Manually capturing exceptions" badge="optional">
 
 To send errors directly using the PostHog client, import it and use the `captureException` method like this:
@@ -57,7 +31,6 @@ On the server side, you can use the `posthog` object directly.
 <NuxtCaptureExceptionServer />
 
 </Step>
-
 <Step title="Configuring exception autocapture" badge="recommended">
 
 Update your `posthog.client.js` to add an error hook.
@@ -73,17 +46,6 @@ export default defineNuxtPlugin((nuxtApp) => {
 ```
 
 </Step>
-
-<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyErrorTrackingStep />
-
-</Step>
-
-<Step title="Upload source maps" badge="required">
-
-<UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/nuxt" />
-
-</Step>
-
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
+<Step title="Upload source maps" badge="required"><UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/nuxt" /></Step>
 </Steps>

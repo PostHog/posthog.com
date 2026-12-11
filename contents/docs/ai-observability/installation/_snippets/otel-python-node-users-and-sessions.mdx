@@ -1,11 +1,7 @@
-A server usually handles requests for many users, so a resource attribute can't say who
-each trace belongs to. Wrap each request in a PostHog context instead. The PostHog span
-processor adds the context's distinct ID and properties to every AI span started inside it.
-Other span processors and exporters on the same provider don't see them.
+import OtelUsersAndSessionsIntro from './otel-users-and-sessions-intro.mdx'
+import OtelUsersAndSessionsFooter from './otel-users-and-sessions-footer.mdx'
 
-Set `$ai_session_id` if your product has multi-turn conversations, so the Sessions tab can
-group their traces. Workloads that finish in a single trace, like batch jobs or one-shot
-generation, don't need it.
+<OtelUsersAndSessionsIntro />
 
 <MultiLanguage>
 
@@ -52,10 +48,4 @@ const reply = await posthog.withContext(
 
 </MultiLanguage>
 
-On Node, install `posthog-node` and pass the client as the `client` option of your
-`PostHogSpanProcessor`. Without it, the processor doesn't read the context.
-
-A distinct ID set this way takes priority over a `posthog.distinct_id` resource attribute,
-so you can keep the resource attribute as the fallback for work outside a request. If your
-instrumentation already sets the `gen_ai.conversation.id` attribute, PostHog uses it as
-the session ID, and an explicit `$ai_session_id` takes priority over it.
+<OtelUsersAndSessionsFooter node />

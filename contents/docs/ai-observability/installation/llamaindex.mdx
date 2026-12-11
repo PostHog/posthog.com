@@ -40,17 +40,14 @@ tableOfContents: [
 import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 import OtelGenerationPropertiesNote from './_snippets/otel-generation-properties-note.mdx'
+import OtelPythonExamplesCallout from './_snippets/otel-python-examples-callout.mdx'
+import OtelPythonOpenaiTracing from './_snippets/otel-python-openai-tracing.mdx'
 import OtelPythonUsersAndSessions from './_snippets/otel-python-users-and-sessions.mdx'
 
 <Steps>
-
 <Step title="Install dependencies" badge="required">
 
-<CalloutBox type="info" icon="IconInfo" title="Full working examples">
-
-See the complete [Python example](https://github.com/PostHog/posthog-python/tree/master/examples/example-ai-llamaindex) on GitHub. If you use the PostHog SDK wrapper instead of OpenTelemetry, see this example instead: [Python wrapper example](https://github.com/PostHog/posthog-python/tree/7223c52/examples/example-ai-llamaindex).
-
-</CalloutBox>
+<OtelPythonExamplesCallout slug="llamaindex" instead />
 
 Install LlamaIndex, OpenAI, and the OpenTelemetry SDK with the LlamaIndex instrumentation.
 
@@ -59,35 +56,9 @@ pip install llama-index llama-index-llms-openai opentelemetry-sdk "posthog[otel]
 ```
 
 </Step>
-
 <Step title="Set up OpenTelemetry tracing" badge="required">
 
-Configure OpenTelemetry to auto-instrument LlamaIndex calls and export traces to PostHog. PostHog converts `gen_ai.*` spans into `$ai_generation` events automatically.
-
-```python
-from opentelemetry import trace
-from opentelemetry.sdk.trace import TracerProvider
-from opentelemetry.sdk.resources import Resource, SERVICE_NAME
-from posthog.ai.otel import PostHogSpanProcessor
-from opentelemetry.instrumentation.openai_v2 import OpenAIInstrumentor
-
-resource = Resource(attributes={
-    SERVICE_NAME: "my-app",
-    "posthog.distinct_id": "user_123", # optional: identifies the user in PostHog
-            "foo": "bar", # custom properties are passed through
-})
-
-provider = TracerProvider(resource=resource)
-provider.add_span_processor(
-    PostHogSpanProcessor(
-        api_key="<ph_project_token>",
-        host="<ph_client_api_host>",
-    )
-)
-trace.set_tracer_provider(provider)
-
-OpenAIInstrumentor().instrument()
-```
+<OtelPythonOpenaiTracing target="LlamaIndex" />
 
 <CalloutBox type="fyi" icon="IconInfo" title="What gets captured">
 
@@ -96,7 +67,6 @@ This instruments the OpenAI calls LlamaIndex makes underneath, so you get one `$
 </CalloutBox>
 
 </Step>
-
 <Step title="Query with LlamaIndex" badge="required">
 
 Use LlamaIndex as normal. The OpenTelemetry instrumentation automatically captures `$ai_generation` events for each LLM call.
@@ -123,23 +93,7 @@ print(response)
 <OtelGenerationPropertiesNote />
 
 </Step>
-
-<Step title="Users and sessions" badge="recommended">
-
-<OtelPythonUsersAndSessions />
-
-</Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Users and sessions" badge="recommended"><OtelPythonUsersAndSessions /></Step>
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

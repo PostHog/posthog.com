@@ -17,7 +17,6 @@ import WatchSessionRecordings from './_snippets/watch-session-recordings.mdx'
 <AgentIntegrationSection framework="Flutter" />
 
 <Steps>
-
 <Step title="Install the package" badge="required">
 
 <InstallFlutterSdk />
@@ -29,7 +28,6 @@ Session replay requires PostHog Flutter SDK version 4.7.0 or higher. We recommen
 </CalloutBox>
 
 </Step>
-
 <Step title="Disable auto-init for Android" badge="required">
 
 For session replay, you need to use manual initialization. Add this to your `AndroidManifest.xml` to disable auto-init:
@@ -53,7 +51,6 @@ defaultConfig {
 ```
 
 </Step>
-
 <Step title="Disable auto-init for iOS" badge="required">
 
 Add this to your `Info.plist` to disable auto-init:
@@ -70,7 +67,6 @@ Add this to your `Info.plist` to disable auto-init:
 iOS and macOS builds require Xcode 26 or later. Set the minimum deployment target to iOS 15.0, or macOS 12.0 for a macOS app, in Xcode (**Runner > General > Minimum Deployments**). PostHog installs through Swift Package Manager, which is on by default from Flutter 3.44. On Flutter 3.41 to 3.43, or if you turned it off, run `flutter config --enable-swift-package-manager`. If you keep a `Podfile` for other plugins, set `platform :ios, '15.0'` there too (`platform :osx, '12.0'` in `macos/Podfile`), then run `flutter build ios --config-only` (or `flutter build macos --config-only`).
 
 </Step>
-
 <Step title="Enable session recordings in project settings" badge="required">
 
 <EnableSessionRecordingsStep />
@@ -78,7 +74,6 @@ iOS and macOS builds require Xcode 26 or later. Set the minimum deployment targe
 If you're using Flutter Web, also enable the **Canvas capture** setting. This is required as Flutter renders your app using a browser canvas element.
 
 </Step>
-
 <Step title="Initialize PostHog with session replay" badge="required">
 
 Initialize PostHog in your `main.dart` with session replay enabled. Here are all the available options:
@@ -116,20 +111,16 @@ Future<void> main() async {
 For more configuration options, see the [Flutter session replay docs](/docs/session-replay/installation?tab=Flutter).
 
 </Step>
-
 <Step title="Wrap your app with PostHogWidget" badge="required">
 
 For Session Replay to work, wrap your app with `PostHogWidget` and add the `PosthogObserver`:
 
 <Tab.Group tabs={["MaterialApp","go_router"]}>
-
 <Tab.List>
 <Tab>MaterialApp</Tab>
 <Tab>go_router</Tab>
 </Tab.List>
-
 <Tab.Panels>
-
 <Tab.Panel>
 
 ```dart file=MyApp.dart
@@ -151,7 +142,6 @@ class MyApp extends StatelessWidget {
 ```
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 ```dart file=MyApp.dart
@@ -184,32 +174,17 @@ class MyApp extends StatelessWidget {
 ```
 
 </Tab.Panel>
-
 </Tab.Panels>
-
 </Tab.Group>
 
 </Step>
-
-<Step title="Watch session recordings" badge="recommended">
-
-<WatchSessionRecordings />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<SrNextSteps />
-
-</Step>
-
+<Step title="Watch session recordings" badge="recommended"><WatchSessionRecordings /></Step>
+<Step title="Next steps" badge="recommended"><SrNextSteps /></Step>
 </Steps>
 
 ## iOS and macOS dependency resolution
 
-<FlutterCocoaPodsNotice>
-
-</FlutterCocoaPodsNotice>
+<FlutterCocoaPodsNotice />
 
 ## Control recording programmatically
 

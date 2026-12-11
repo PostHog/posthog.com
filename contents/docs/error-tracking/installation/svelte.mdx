@@ -15,31 +15,10 @@ import SvelteServerSetup from '../../integrate/_snippets/svelte-server-setup.mdx
 <AgentIntegrationSection framework="SvelteKit" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallJsSdk />
-
-</Step>
-
-<Step title="Initialize PostHog" badge="required">
-
-<SvelteInitPosthog />
-
-</Step>
-
-<Step title="Server-side setup" badge="optional">
-
-<SvelteServerSetup />
-
-</Step>
-
-<Step title="Send events">
-
-<SendEventsAutocapture />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallJsSdk /></Step>
+<Step title="Initialize PostHog" badge="required"><SvelteInitPosthog /></Step>
+<Step title="Server-side setup" badge="optional"><SvelteServerSetup /></Step>
+<Step title="Send events"><SendEventsAutocapture /></Step>
 <Step title="Set up client-side exception capture" badge="required">
 
 [SvelteKit Hooks](https://svelte.dev/docs/kit/hooks) can be used to capture exceptions in the client and server-side.
@@ -58,7 +37,6 @@ export const handleError = ({ error, status }: HandleClientError) => {
 ```
 
 </Step>
-
 <Step title="Set up server-side exception capture" badge="required">
 
 To capture exceptions on the server-side, you will also need to implement the `handleError` callback:
@@ -79,17 +57,6 @@ export const handleError = async ({ error, status }: HandleServerError) => {
 ```
 
 </Step>
-
-<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyErrorTrackingStep />
-
-</Step>
-
-<Step title="Upload source maps" badge="required">
-
-<UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/web" />
-
-</Step>
-
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
+<Step title="Upload source maps" badge="required"><UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/web" /></Step>
 </Steps>

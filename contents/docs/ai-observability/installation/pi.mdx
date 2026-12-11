@@ -41,7 +41,6 @@ import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
 <Steps>
-
 <Step title="Prerequisites" badge="required">
 
 [Pi](https://github.com/badlogic/pi-mono) is an open-source coding agent that runs in your terminal. The `@posthog/pi` extension captures LLM generations, tool executions, and conversation traces as `$ai_generation`, `$ai_span`, and `$ai_trace` events and sends them to PostHog.
@@ -52,7 +51,6 @@ You need:
 - A [PostHog account](https://app.posthog.com/signup) with a project token.
 
 </Step>
-
 <Step title="Install the extension" badge="required">
 
 Install the PostHog extension globally:
@@ -68,7 +66,6 @@ pi install -l npm:@posthog/pi
 ```
 
 </Step>
-
 <Step title="Configure PostHog" badge="required">
 
 Set environment variables with your PostHog project token and host. You can find these in your [PostHog project settings](https://app.posthog.com/settings/project).
@@ -89,7 +86,6 @@ The extension initializes and captures events for each LLM call, tool execution,
 > **Tip:** Add these variables to your shell profile, such as `~/.zshrc` or `~/.bashrc`, so they persist across sessions.
 
 </Step>
-
 <Step title="Configuration options" badge="optional">
 
 Configure the extension with environment variables or a `~/.pi/agent/posthog.json` config file. Environment variables take precedence over config file values.
@@ -127,17 +123,6 @@ The extension captures three types of events:
 - **`$ai_trace`:** Completed agent runs with aggregated token totals and latency. [Learn more about traces](/docs/ai-observability/traces).
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

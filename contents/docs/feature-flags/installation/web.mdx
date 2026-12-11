@@ -12,19 +12,8 @@ import WebChooseInstallMethod from '../../integrate/_snippets/web-choose-install
 import WebSendEvents from '../../integrate/_snippets/web-send-events.mdx'
 
 <Steps>
-
-<Step title="Choose an installation method" badge="required">
-
-<WebChooseInstallMethod />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<WebSendEvents />
-
-</Step>
-
+<Step title="Choose an installation method" badge="required"><WebChooseInstallMethod /></Step>
+<Step title="Send events" badge="recommended"><WebSendEvents /></Step>
 <Step title="Use boolean feature flags" badge="required">
 
 Check if a feature flag is enabled:
@@ -32,7 +21,6 @@ Check if a feature flag is enabled:
 <EvaluateBooleanFlagWeb />
 
 </Step>
-
 <Step title="Use multivariate feature flags" badge="optional">
 
 For multivariate flags, check which variant the user has been assigned:
@@ -40,7 +28,6 @@ For multivariate flags, check which variant the user has been assigned:
 <EvaluateMultivariateFlagWeb />
 
 </Step>
-
 <Step title="Use feature flag payloads" badge="optional">
 
 Feature flags can include payloads with additional data. Fetch the payload like this:
@@ -50,7 +37,6 @@ const matchedFlagPayload = posthog.getFeatureFlagResult('flag-key')?.payload
 ```
 
 </Step>
-
 <Step title="Ensure flags are loaded" badge="optional">
 
 Every time a user loads a page, we send a request in the background to fetch the feature flags that apply to that user. We store those flags in your chosen persistence option (local storage by default).
@@ -69,7 +55,6 @@ posthog.onFeatureFlags(function (flags, flagVariants, { errorsLoading }) {
 ```
 
 </Step>
-
 <Step title="Reload feature flags" badge="optional">
 
 Feature flag values are cached. If something has changed with your user and you'd like to refetch their flag values:
@@ -79,17 +64,6 @@ posthog.reloadFeatureFlags()
 ```
 
 </Step>
-
-<Step title="Running experiments" badge="optional">
-
-<RunningExperimentsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<FfNextSteps />
-
-</Step>
-
+<Step title="Running experiments" badge="optional"><RunningExperimentsStep /></Step>
+<Step title="Next steps" badge="recommended"><FfNextSteps /></Step>
 </Steps>

@@ -13,25 +13,9 @@ import SurveysNextSteps from './_snippets/surveys-next-steps.mdx'
 <AgentIntegrationSection framework="Android" />
 
 <Steps>
-
-<Step title="Install the dependency" badge="required">
-
-<InstallAndroidSdk />
-
-</Step>
-
-<Step title="Configure PostHog" badge="required">
-
-<AndroidConfigurePosthog />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<AndroidSendEvents />
-
-</Step>
-
+<Step title="Install the dependency" badge="required"><InstallAndroidSdk /></Step>
+<Step title="Configure PostHog" badge="required"><AndroidConfigurePosthog /></Step>
+<Step title="Send events" badge="recommended"><AndroidSendEvents /></Step>
 <Step title="Add the surveys UI module" badge="required">
 
 Add the optional `posthog-android-surveys-compose` module alongside the core SDK. It
@@ -45,7 +29,6 @@ dependencies {
 ```
 
 </Step>
-
 <Step title="Enable surveys in your configuration" badge="required">
 
 Enable surveys in your PostHog configuration. The SDK auto-discovers the UI module from the
@@ -63,13 +46,7 @@ PostHogAndroid.setup(appContext, config)
 ```
 
 </Step>
-
-<Step title="Next steps" badge="recommended">
-
-<SurveysNextSteps />
-
-</Step>
-
+<Step title="Next steps" badge="recommended"><SurveysNextSteps /></Step>
 </Steps>
 
 ## Supported features

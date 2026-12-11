@@ -51,24 +51,10 @@ import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 import CaptureOpenaiResponsesToolCalls from './_snippets/capture-openai-responses-tool-calls.mdx'
 import GenerationPropertiesNote from './_snippets/generation-properties-note.mdx'
-import InstallOpenaiSdk from './_snippets/install-openai-sdk.mdx'
+import InstallOpenaiCompatible from './_snippets/install-openai-compatible.mdx'
 
 <Steps>
-
-<Step title="Install dependencies" badge="required">
-
-<CalloutBox type="info" icon="IconInfo" title="Full working examples">
-
-See the complete [Node.js](https://github.com/PostHog/posthog-js/tree/main/examples/example-ai-openai) and [Python](https://github.com/PostHog/posthog-python/tree/master/examples/example-ai-openai) examples on GitHub.
-
-</CalloutBox>
-
-Install the PostHog SDK and the OpenAI SDK.
-
-<InstallOpenaiSdk />
-
-</Step>
-
+<Step title="Install dependencies" badge="required"><InstallOpenaiCompatible slug="openai" /></Step>
 <Step title="Configure PostHog" badge="required">
 
 Create a PostHog client, then swap in PostHog's OpenAI wrapper.
@@ -103,7 +89,6 @@ const client = new OpenAI({
 </MultiLanguage>
 
 </Step>
-
 <Step title="Call OpenAI LLMs" badge="required">
 
 When you use the wrapped client to call OpenAI, PostHog automatically captures an
@@ -146,13 +131,7 @@ const response = await client.responses.create({
 <GenerationPropertiesNote />
 
 </Step>
-
-<Step title="Capture tool calls as spans" badge="optional">
-
-<CaptureOpenaiResponsesToolCalls />
-
-</Step>
-
+<Step title="Capture tool calls as spans" badge="optional"><CaptureOpenaiResponsesToolCalls /></Step>
 <Step title="Capture embeddings" badge="optional">
 
 PostHog can also capture embedding generations as `$ai_embedding` events. The wrapped client captures these automatically when you use the embeddings API:
@@ -176,19 +155,8 @@ const response = await client.embeddings.create({
 </MultiLanguage>
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>
 
 ## .NET support

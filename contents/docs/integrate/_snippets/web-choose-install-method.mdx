@@ -1,18 +1,15 @@
 import Tab from 'components/Tab'
-import InstallJsPackageManagers from './install-js-package-managers.mdx'
+import InstallWebPackageManagers from './install-web-package-managers.mdx'
 import JsHtmlSnippet from './js-html-snippet.mdx'
 
 You can either add the JavaScript snippet directly to your HTML or install the JavaScript SDK via your package manager.
 
 <Tab.Group tabs={["HTML snippet","JavaScript SDK"]}>
-
 <Tab.List>
 <Tab>HTML snippet</Tab>
 <Tab>JavaScript SDK</Tab>
 </Tab.List>
-
 <Tab.Panels>
-
 <Tab.Panel>
 
 Add this snippet to your website within the `<head>` tag. This can also be used in services like Google Tag Manager:
@@ -20,13 +17,12 @@ Add this snippet to your website within the `<head>` tag. This can also be used 
 <JsHtmlSnippet />
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 Install the PostHog JavaScript library using your package manager.
 Then, import and initialize the PostHog library with your project token and host:
 
-<InstallJsPackageManagers />
+<InstallWebPackageManagers />
 
 ```javascript file=JavaScript
 import posthog from 'posthog-js'
@@ -38,7 +34,5 @@ posthog.init('<ph_project_token>', {
 ```
 
 </Tab.Panel>
-
 </Tab.Panels>
-
 </Tab.Group>

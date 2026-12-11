@@ -36,16 +36,12 @@ import NotableGenerationProperties from '../_snippets/notable-generation-propert
 import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 import LangchainConfigurePosthog from './_snippets/langchain-configure-posthog.mdx'
+import FullWorkingExamples from './_snippets/full-working-examples.mdx'
 
 <Steps>
-
 <Step title="Install dependencies" badge="required">
 
-<CalloutBox type="info" icon="IconInfo" title="Full working examples">
-
-See the complete [Node.js](https://github.com/PostHog/posthog-js/tree/main/examples/example-ai-langchain) and [Python](https://github.com/PostHog/posthog-python/tree/master/examples/example-ai-langchain) examples on GitHub.
-
-</CalloutBox>
+<FullWorkingExamples slug="langchain" />
 
 Install the PostHog SDK and LangChain with OpenAI.
 
@@ -62,13 +58,7 @@ npm install posthog-node@6 @posthog/ai@8 langchain@^1.0 @langchain/core @langcha
 </MultiLanguage>
 
 </Step>
-
-<Step title="Configure PostHog" badge="required">
-
-<LangchainConfigurePosthog />
-
-</Step>
-
+<Step title="Configure PostHog" badge="required"><LangchainConfigurePosthog /></Step>
 <Step title="Call LangChain" badge="required">
 
 Build your agent once and build the handler on each turn to track the relevant sessions. Traces, generations, and spans (tool calls) are automatically captured.
@@ -149,17 +139,6 @@ conversation, to group its calls into one session. Pass `trace_id`/`traceId` too
 control the top-level trace ID instead of letting PostHog generate one.
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

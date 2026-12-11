@@ -14,25 +14,9 @@ import NodeSendEvents from '../../integrate/_snippets/node-send-events.mdx'
 <AgentIntegrationSection framework="Node.js" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallNodeSdk />
-
-</Step>
-
-<Step title="Initialize PostHog" badge="required">
-
-<NodeInitPosthog />
-
-</Step>
-
-<Step title="Send an event" badge="recommended">
-
-<NodeSendEvents />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallNodeSdk /></Step>
+<Step title="Initialize PostHog" badge="required"><NodeInitPosthog /></Step>
+<Step title="Send an event" badge="recommended"><NodeSendEvents /></Step>
 <Step title="Configure exception autocapture" badge="recommended">
 
 You can enable exception autocapture when initializing the PostHog client to automatically capture uncaught exceptions and unhandled rejections in your Node app.
@@ -58,7 +42,6 @@ setupExpressErrorHandler(posthog, app)
 > **Note:** Error tracking requires access the file system to process stack traces. Some providers, like Cloudflare Workers, do not support Node.js runtime APIs by default and need to be [included as per their documentation](https://developers.cloudflare.com/workers/runtime-apis/nodejs/#nodejs-compatibility).
 
 </Step>
-
 <Step title="Manually capture exceptions" badge="optional">
 
 If you need to manually capture exceptions, you can do so by calling the `captureException` method:
@@ -70,17 +53,6 @@ posthog.captureException(e, { distinctId: 'user_distinct_id', properties: additi
 This is helpful if you've built your own error handling logic or want to capture exceptions normally handled by the framework.
 
 </Step>
-
-<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyErrorTrackingStep />
-
-</Step>
-
-<Step title="Upload source maps" badge="required">
-
-<UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/node" />
-
-</Step>
-
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
+<Step title="Upload source maps" badge="required"><UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/node" /></Step>
 </Steps>

@@ -14,25 +14,9 @@ import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocap
 <AgentIntegrationSection framework="Angular" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallJsSdk />
-
-</Step>
-
-<Step title="Initialize PostHog" badge="required">
-
-<AngularInitPosthog />
-
-</Step>
-
-<Step title="Send events">
-
-<SendEventsAutocapture />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallJsSdk /></Step>
+<Step title="Initialize PostHog" badge="required"><AngularInitPosthog /></Step>
+<Step title="Send events"><SendEventsAutocapture /></Step>
 <Step title="Setting up exception autocapture" badge="recommended">
 
 Exception autocapture can be enabled during initialization of the PostHog client to automatically capture any exception thrown by your Angular application.
@@ -130,7 +114,6 @@ export const appConfig: ApplicationConfig = {
 ```
 
 </Step>
-
 <Step title="Manually capture exceptions" badge="optional">
 
 If there are more errors you'd like to capture, you can manually call the `captureException` method:
@@ -140,17 +123,6 @@ posthog.captureException(e, additionalProperties)
 ```
 
 </Step>
-
-<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyErrorTrackingStep />
-
-</Step>
-
-<Step title="Upload source maps" badge="required">
-
-<UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/angular" />
-
-</Step>
-
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
+<Step title="Upload source maps" badge="required"><UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/angular" /></Step>
 </Steps>

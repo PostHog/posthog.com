@@ -51,6 +51,8 @@ import CalloutBox from 'components/Docs/CalloutBox'
 import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 import OtelGenerationPropertiesNote from './_snippets/otel-generation-properties-note.mdx'
+import OtelUsersAndSessionsIntro from './_snippets/otel-users-and-sessions-intro.mdx'
+import OtelUsersAndSessionsFooter from './_snippets/otel-users-and-sessions-footer.mdx'
 
 <CalloutBox icon="IconWarning" title="Large traces have size limits" type="fyi">
 
@@ -59,7 +61,6 @@ The OTLP path caps each export at **4MB** and each resulting AI event at **8MB**
 </CalloutBox>
 
 <Steps>
-
 <Step title="Install dependencies" badge="required">
 
 <CalloutBox type="fyi" icon="IconInfo" title="Full working examples">
@@ -87,7 +88,6 @@ go get github.com/posthog/posthog-go/otel/v2 go.opentelemetry.io/otel go.opentel
 </MultiLanguage>
 
 </Step>
-
 <Step title="Set up OpenTelemetry tracing" badge="required">
 
 Configure OpenTelemetry to export spans to PostHog via the `PostHogSpanProcessor` (`posthogotel.NewSpanProcessor` in Go). The processor only forwards AI-related spans — spans whose name or attribute keys start with `gen_ai.`, `llm.`, `ai.`, or `traceloop.` — and drops everything else. PostHog converts `gen_ai.*` spans into `$ai_generation` events automatically.
@@ -182,7 +182,6 @@ In Go, if your app already has a `TracerProvider`, attach the processor to it wi
 `provider.Shutdown` (or `provider.ForceFlush`) before exit so buffered spans are sent.
 
 </Step>
-
 <Step title="Make an LLM call" badge="required">
 
 With the processor and instrumentation wired up, any LLM call made through the instrumented SDK is captured. PostHog receives the emitted `gen_ai.*` span and converts it into an `$ai_generation` event.
@@ -265,7 +264,6 @@ span.End()
 <OtelGenerationPropertiesNote />
 
 </Step>
-
 <Step title="How attributes map to event properties" badge="recommended">
 
 PostHog translates standard OpenTelemetry GenAI semantic convention attributes into the same `$ai_*` event properties our native SDK wrappers emit, so traces look the same in PostHog whether they arrive through OpenTelemetry or a native wrapper. The most common mappings:
@@ -292,17 +290,9 @@ Additional behavior worth knowing:
 - **Noisy resource attributes are dropped.** OpenTelemetry auto-detected attributes under `host.*`, `process.*`, `os.*`, and `telemetry.*` (except `telemetry.sdk.name` / `telemetry.sdk.version`) don't pollute event properties.
 
 </Step>
-
 <Step title="Users and sessions" badge="recommended">
 
-A server usually handles requests for many users, so a resource attribute can't say who
-each trace belongs to. Wrap each request in a PostHog context instead. The PostHog span
-processor adds the context's distinct ID and properties to every AI span started inside it.
-Other span processors and exporters on the same provider don't see them.
-
-Set `$ai_session_id` if your product has multi-turn conversations, so the Sessions tab can
-group their traces. Workloads that finish in a single trace, like batch jobs or one-shot
-generation, don't need it.
+<OtelUsersAndSessionsIntro />
 
 <MultiLanguage>
 
@@ -364,21 +354,9 @@ reply := handleTurn(ctx, userMessage)
 
 </MultiLanguage>
 
-On Node, install `posthog-node` and pass the client as the `client` option of your
-`PostHogSpanProcessor`. Without it, the processor doesn't read the context.
-
-In Go, `posthog.NewRequestContextMiddleware` fills the context for each HTTP request
-from the `X-PostHog-Distinct-Id` and `X-PostHog-Session-Id` headers. The session
-header sets the web session ID (`$session_id`), not `$ai_session_id`, so set
-`$ai_session_id` in `Properties` to group traces in the Sessions tab.
-
-A distinct ID set this way takes priority over a `posthog.distinct_id` resource attribute,
-so you can keep the resource attribute as the fallback for work outside a request. If your
-instrumentation already sets the `gen_ai.conversation.id` attribute, PostHog uses it as
-the session ID, and an explicit `$ai_session_id` takes priority over it.
+<OtelUsersAndSessionsFooter node go />
 
 </Step>
-
 <Step title="Other instrumentations, direct OTLP, and troubleshooting" badge="optional">
 
 **Alternative instrumentation libraries.** Any library that emits standard `gen_ai.*` spans (or `ai.*` / `traceloop.*` / `pydantic_ai.*`) works with the setup above. Swap `@opentelemetry/instrumentation-openai` / `opentelemetry-instrumentation-openai-v2` for one of these to broaden provider coverage:
@@ -435,17 +413,6 @@ service:
 - **Missing traces?** Make sure you're pointing at the traces-specific OTLP variable (`OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` / `traces_endpoint`) rather than the general one, and that your project token is set correctly in the `Authorization: Bearer` header.
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

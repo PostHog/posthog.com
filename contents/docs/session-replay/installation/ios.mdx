@@ -13,19 +13,8 @@ import WatchSessionRecordings from './_snippets/watch-session-recordings.mdx'
 <AgentIntegrationSection framework="iOS" />
 
 <Steps>
-
-<Step title="Install the SDK" badge="required">
-
-<InstallIosSdk />
-
-</Step>
-
-<Step title="Enable session recordings in project settings" badge="required">
-
-<EnableSessionRecordingsStep />
-
-</Step>
-
+<Step title="Install the SDK" badge="required"><InstallIosSdk /></Step>
+<Step title="Enable session recordings in project settings" badge="required"><EnableSessionRecordingsStep /></Step>
 <Step title="Configure PostHog with session replay" badge="required">
 
 Add `sessionReplay = true` to your PostHog configuration. Here are all the available options:
@@ -117,17 +106,6 @@ SDK version 4.0 and later record SwiftUI, custom views and WebViews as screensho
 </CalloutBox>
 
 </Step>
-
-<Step title="Watch session recordings" badge="recommended">
-
-<WatchSessionRecordings />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<SrNextSteps />
-
-</Step>
-
+<Step title="Watch session recordings" badge="recommended"><WatchSessionRecordings /></Step>
+<Step title="Next steps" badge="recommended"><SrNextSteps /></Step>
 </Steps>

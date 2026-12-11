@@ -41,16 +41,12 @@ import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 import OtelGenerationPropertiesNote from './_snippets/otel-generation-properties-note.mdx'
 import OtelPythonUsersAndSessions from './_snippets/otel-python-users-and-sessions.mdx'
+import OtelPythonExamplesCallout from './_snippets/otel-python-examples-callout.mdx'
 
 <Steps>
-
 <Step title="Install dependencies" badge="required">
 
-<CalloutBox type="info" icon="IconInfo" title="Full working examples">
-
-See the complete [Python example](https://github.com/PostHog/posthog-python/tree/master/examples/example-ai-pydantic-ai) on GitHub. If you use the PostHog SDK wrapper instead of OpenTelemetry, see the [Python wrapper example](https://github.com/PostHog/posthog-python/tree/7223c52/examples/example-ai-pydantic-ai).
-
-</CalloutBox>
+<OtelPythonExamplesCallout slug="pydantic-ai" />
 
 Install the OpenTelemetry SDK and Pydantic AI.
 
@@ -59,7 +55,6 @@ pip install "pydantic-ai[openai]" opentelemetry-sdk "posthog[otel]~=8.0"
 ```
 
 </Step>
-
 <Step title="Set up OpenTelemetry tracing" badge="required">
 
 Configure OpenTelemetry to export traces to PostHog and enable Pydantic AI's built-in OTel instrumentation. PostHog converts `gen_ai.*` spans into `$ai_generation` events automatically.
@@ -92,7 +87,6 @@ Agent.instrument_all()
 ```
 
 </Step>
-
 <Step title="Run your agent" badge="required">
 
 Create a Pydantic AI agent and run it. PostHog automatically captures an `$ai_generation` event for each LLM call via the OTel instrumentation. Tool calls appear as `$ai_span` events, with arguments and results available in the Conversation view.
@@ -111,23 +105,7 @@ print(result.output)
 <OtelGenerationPropertiesNote />
 
 </Step>
-
-<Step title="Users and sessions" badge="recommended">
-
-<OtelPythonUsersAndSessions />
-
-</Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Users and sessions" badge="recommended"><OtelPythonUsersAndSessions /></Step>
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

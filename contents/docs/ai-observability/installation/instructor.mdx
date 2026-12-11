@@ -43,7 +43,6 @@ import OtelGenerationPropertiesNote from './_snippets/otel-generation-properties
 import OtelPythonNodeUsersAndSessions from './_snippets/otel-python-node-users-and-sessions.mdx'
 
 <Steps>
-
 <Step title="Install dependencies" badge="required">
 
 <CalloutBox type="info" icon="IconInfo" title="Full working examples">
@@ -67,7 +66,6 @@ npm install @instructor-ai/instructor openai zod @posthog/ai@8 @opentelemetry/sd
 </MultiLanguage>
 
 </Step>
-
 <Step title="Set up OpenTelemetry tracing" badge="required">
 
 Configure OpenTelemetry to auto-instrument OpenAI SDK calls and export traces to PostHog. PostHog converts `gen_ai.*` spans into `$ai_generation` events automatically.
@@ -125,7 +123,6 @@ sdk.start()
 </MultiLanguage>
 
 </Step>
-
 <Step title="Extract structured data" badge="required">
 
 Use Instructor to extract structured data from LLM responses. PostHog automatically captures an `$ai_generation` event for each call made through the OpenAI SDK that Instructor wraps.
@@ -179,23 +176,7 @@ console.log(user)
 <OtelGenerationPropertiesNote />
 
 </Step>
-
-<Step title="Users and sessions" badge="recommended">
-
-<OtelPythonNodeUsersAndSessions />
-
-</Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Users and sessions" badge="recommended"><OtelPythonNodeUsersAndSessions /></Step>
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

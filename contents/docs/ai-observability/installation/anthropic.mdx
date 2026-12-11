@@ -12,6 +12,9 @@ import TouristInfoCallout from 'components/TouristInfoCallout'
 import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 import GenerationPropertiesNote from './_snippets/generation-properties-note.mdx'
+import FullWorkingExamples from './_snippets/full-working-examples.mdx'
+import OtelUsersAndSessionsIntro from './_snippets/otel-users-and-sessions-intro.mdx'
+import OtelUsersAndSessionsFooter from './_snippets/otel-users-and-sessions-footer.mdx'
 
 <Tab.Group tabs={['Claude Platform', 'Claude SDK']}>
 <Tab.List>
@@ -24,7 +27,6 @@ import GenerationPropertiesNote from './_snippets/generation-properties-note.mdx
 <ClaudePlatformBanner />
 
 <Steps>
-
 <Step title="Copy your project token" badge="required">
 
 <ProjectToken />
@@ -32,7 +34,6 @@ import GenerationPropertiesNote from './_snippets/generation-properties-note.mdx
 A personal API key (`phx_...`) won't work here.
 
 </Step>
-
 <Step title="Choose how to send traces" badge="required">
 
 The Claude Platform can send traces from two places. Pick one for each PostHog project. If you use both, each request reaches PostHog twice.
@@ -41,14 +42,11 @@ The Claude Platform can send traces from two places. Pick one for each PostHog p
 - **Console destination:** you add PostHog in the Claude Console, with no code changes. It covers your Messages API requests, server tools such as web search, and Managed Agents sessions.
 
 <Tab.Group tabs={["SDK tracing","Console destination"]}>
-
 <Tab.List>
 <Tab>SDK tracing</Tab>
 <Tab>Console destination</Tab>
 </Tab.List>
-
 <Tab.Panels>
-
 <Tab.Panel>
 
 Install the Claude SDK with the steps in Anthropic's [OpenTelemetry guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk#install-the-sdk). Then install the OpenTelemetry packages. PostHog has a span processor for Python, Node, and Go. Java and Ruby use the standard OTLP exporter.
@@ -310,7 +308,6 @@ You can also set the content mode with the `ANTHROPIC_OPEN_TELEMETRY_TRACES_CONT
 To group several calls into one session, set a conversation ID on the client or the request, as described in [Configure the SDK](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk#configure-the-sdk). PostHog uses it as the session ID.
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 <CalloutBox type="fyi" icon="IconInfo">
@@ -334,13 +331,10 @@ Click **Add destination**. Your code doesn't change.
 Anthropic's [OpenTelemetry guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry) covers workspaces, delivery health, and every span and attribute.
 
 </Tab.Panel>
-
 </Tab.Panels>
-
 </Tab.Group>
 
 </Step>
-
 <Step title="Call Claude and see the trace" badge="required">
 
 Call Claude the way you already do, then open [AI Observability](https://app.posthog.com/ai-observability/traces). Each request shows up as an `anthropic.messages.create` trace, with its cost, tokens, and messages.
@@ -355,19 +349,11 @@ Call Claude the way you already do, then open [AI Observability](https://app.pos
 The turn holds the agent's input and output, each model request holds its tokens and cost, and each tool use holds its arguments and result. A session can span several traces. To follow one session, filter by `anthropic.session.id`.
 
 </Step>
-
 <Step title="Users and sessions" badge="recommended">
 
 This step applies to SDK tracing in Python, Node, and Go.
 
-A server usually handles requests for many users, so a resource attribute can't say who
-each trace belongs to. Wrap each request in a PostHog context instead. The PostHog span
-processor adds the context's distinct ID and properties to every AI span started inside it.
-Other span processors and exporters on the same provider don't see them.
-
-Set `$ai_session_id` if your product has multi-turn conversations, so the Sessions tab can
-group their traces. Workloads that finish in a single trace, like batch jobs or one-shot
-generation, don't need it.
+<OtelUsersAndSessionsIntro />
 
 <MultiLanguage>
 
@@ -429,27 +415,10 @@ reply := handleTurn(ctx, userMessage)
 
 </MultiLanguage>
 
-On Node, install `posthog-node` and pass the client as the `client` option of your
-`PostHogSpanProcessor`. Without it, the processor doesn't read the context.
-
-In Go, `posthog.NewRequestContextMiddleware` fills the context for each HTTP request
-from the `X-PostHog-Distinct-Id` and `X-PostHog-Session-Id` headers. The session
-header sets the web session ID (`$session_id`), not `$ai_session_id`, so set
-`$ai_session_id` in `Properties` to group traces in the Sessions tab.
-
-A distinct ID set this way takes priority over a `posthog.distinct_id` resource attribute,
-so you can keep the resource attribute as the fallback for work outside a request. If your
-instrumentation already sets the `gen_ai.conversation.id` attribute, PostHog uses it as
-the session ID, and an explicit `$ai_session_id` takes priority over it.
+<OtelUsersAndSessionsFooter node go />
 
 </Step>
-
-<Step title="Keep an eye on your agent" badge="recommended">
-
-<NextStepsCards />
-
-</Step>
-
+<Step title="Keep an eye on your agent" badge="recommended"><NextStepsCards /></Step>
 <Step title="Troubleshooting" badge="optional">
 
 - **Delivery shows Failing with a 401:** the token in the Claude Console is a personal API key. Use your project token.
@@ -463,7 +432,6 @@ the session ID, and an explicit `$ai_session_id` takes priority over it.
 For other questions, see [AI Observability troubleshooting](/docs/ai-observability/troubleshooting).
 
 </Step>
-
 </Steps>
 
 </Tab.Panel>
@@ -472,14 +440,9 @@ For other questions, see [AI Observability troubleshooting](/docs/ai-observabili
 <AIObservabilityWizardHint className="mb-8" />
 
 <Steps>
-
 <Step title="Install dependencies" badge="required">
 
-<CalloutBox type="info" icon="IconInfo" title="Full working examples">
-
-See the complete [Node.js](https://github.com/PostHog/posthog-js/tree/main/examples/example-ai-anthropic) and [Python](https://github.com/PostHog/posthog-python/tree/master/examples/example-ai-anthropic) examples on GitHub.
-
-</CalloutBox>
+<FullWorkingExamples slug="anthropic" />
 
 Install the PostHog SDK and the Anthropic SDK.
 
@@ -500,7 +463,6 @@ PostHog doesn't have a Go wrapper for this SDK yet. Use the [OpenTelemetry integ
 </MultiLanguage>
 
 </Step>
-
 <Step title="Configure PostHog" badge="required">
 
 Create a PostHog client, then swap in PostHog's Anthropic wrapper.
@@ -535,7 +497,6 @@ const client = new Anthropic({
 </MultiLanguage>
 
 </Step>
-
 <Step title="Call Anthropic" badge="required">
 
 When you use the wrapped client to call Anthropic, PostHog automatically captures an
@@ -580,7 +541,6 @@ const response = await client.messages.create({
 <GenerationPropertiesNote />
 
 </Step>
-
 <Step title="Capture tool calls as spans" badge="optional">
 
 For standard responses, the posthog client captures it as a generation. For all tool
@@ -640,19 +600,8 @@ See [spans](/docs/ai-observability/spans) for the full list of span
 properties.
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>
 
 </Tab.Panel>

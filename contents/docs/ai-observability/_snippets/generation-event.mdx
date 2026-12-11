@@ -6,110 +6,18 @@ A generation is a single call to an LLM.
 
 <table className="my-4">
 <thead>
-<tr>
-<th style={{"minWidth":"150px"}}>
-
-Property
-
-</th>
-<th>
-
-Description
-
-</th>
-</tr>
+<tr><th style={{"minWidth":"150px"}}><p>Property</p></th><th><p>Description</p></th></tr>
 </thead>
 <tbody>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_trace_id</inlineCode></p></td><td><p>The trace ID (a UUID to group AI events) like <inlineCode>conversation_id</inlineCode><br />Must contain only letters, numbers, and special characters: <inlineCode>-</inlineCode>, <inlineCode>_</inlineCode>, <inlineCode>~</inlineCode>, <inlineCode>.</inlineCode>, <inlineCode>@</inlineCode>, <inlineCode>(</inlineCode>, <inlineCode>)</inlineCode>, <inlineCode>!</inlineCode>, <inlineCode>'</inlineCode>, <inlineCode>:</inlineCode>, <inlineCode>|</inlineCode><br />Example: <inlineCode>d9222e05-8708-41b8-98ea-d4a21849e761</inlineCode></p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_session_id</inlineCode></p></td><td><p><em>(Optional)</em> Groups related traces into a session, which is what the Sessions tab reads. Set it if your product has multi-turn conversations. A workload that finishes in a single trace does not need it. Send it as null to say so explicitly, which tells the instrumentation checklist the workload is complete rather than missing a session id.<br />Example: <inlineCode>session-abc-123</inlineCode>, <inlineCode>conv-user-456</inlineCode></p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_span_id</inlineCode></p></td><td><p><em>(Optional)</em> Unique identifier for this generation</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_span_name</inlineCode></p></td><td><p><em>(Optional)</em> Name given to this generation<br />Example: <inlineCode>summarize_text</inlineCode></p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_parent_id</inlineCode></p></td><td><p><em>(Optional)</em> Parent span ID for tree view grouping</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_model</inlineCode></p></td><td><p>The model used<br />Example: <inlineCode>gpt-5-mini</inlineCode></p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_provider</inlineCode></p></td><td><p>The LLM provider<br />Example: <inlineCode>openai</inlineCode>, <inlineCode>anthropic</inlineCode>, <inlineCode>gemini</inlineCode></p></td></tr>
 <tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_trace_id`
-
-</td>
-<td>
-
-The trace ID (a UUID to group AI events) like `conversation_id`<br />Must contain only letters, numbers, and special characters: `-`, `_`, `~`, `.`, `@`, `(`, `)`, `!`, `'`, `:`, `|`<br />Example: `d9222e05-8708-41b8-98ea-d4a21849e761`
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_session_id`
-
-</td>
-<td>
-
-*(Optional)* Groups related traces into a session, which is what the Sessions tab reads. Set it if your product has multi-turn conversations. A workload that finishes in a single trace does not need it. Send it as null to say so explicitly, which tells the instrumentation checklist the workload is complete rather than missing a session id.<br />Example: `session-abc-123`, `conv-user-456`
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_span_id`
-
-</td>
-<td>
-
-*(Optional)* Unique identifier for this generation
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_span_name`
-
-</td>
-<td>
-
-*(Optional)* Name given to this generation<br />Example: `summarize_text`
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_parent_id`
-
-</td>
-<td>
-
-*(Optional)* Parent span ID for tree view grouping
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_model`
-
-</td>
-<td>
-
-The model used<br />Example: `gpt-5-mini`
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_provider`
-
-</td>
-<td>
-
-The LLM provider<br />Example: `openai`, `anthropic`, `gemini`
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_input`
-
-</td>
+<td style={{"minWidth":"150px"}}><p><inlineCode>$ai_input</inlineCode></p></td>
 <td>
 
 List of messages sent to the LLM. Each message should have a `role` property with one of: `"user"`, `"system"`, or `"assistant"`<br />Example:
@@ -143,24 +51,9 @@ List of messages sent to the LLM. Each message should have a `role` property wit
 
 </td>
 </tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_input_tokens</inlineCode></p></td><td><p>The number of tokens in the input (often found in response.usage)</p></td></tr>
 <tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_input_tokens`
-
-</td>
-<td>
-
-The number of tokens in the input (often found in response.usage)
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_output_choices`
-
-</td>
+<td style={{"minWidth":"150px"}}><p><inlineCode>$ai_output_choices</inlineCode></p></td>
 <td>
 
 List of response choices from the LLM. Each choice should have a `role` property with one of: `"user"`, `"system"`, or `"assistant"`<br />Example:
@@ -190,114 +83,15 @@ List of response choices from the LLM. Each choice should have a `role` property
 
 </td>
 </tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_output_tokens`
-
-</td>
-<td>
-
-The number of tokens in the output (often found in response.usage)
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_latency`
-
-</td>
-<td>
-
-*(Optional)* The latency of the LLM call in seconds
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_time_to_first_token`
-
-</td>
-<td>
-
-*(Optional)* Time to first token in seconds. Only applicable for streaming responses.
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_http_status`
-
-</td>
-<td>
-
-*(Optional)* The HTTP status code of the response
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_base_url`
-
-</td>
-<td>
-
-*(Optional)* The base URL of the LLM provider<br />Example: `https://api.openai.com/v1`
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_request_url`
-
-</td>
-<td>
-
-*(Optional)* The full URL of the request made to the LLM API<br />Example: `https://api.openai.com/v1/chat/completions`
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_is_error`
-
-</td>
-<td>
-
-*(Optional)* Boolean to indicate if the request was an error
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_error`
-
-</td>
-<td>
-
-*(Optional)* The error message or object
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_stop_reason`
-
-</td>
-<td>
-
-*(Optional)* The reason the model stopped generating tokens<br />Example: `end_turn`, `stop`, `max_tokens`, `tool_use`
-
-</td>
-</tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_output_tokens</inlineCode></p></td><td><p>The number of tokens in the output (often found in response.usage)</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_latency</inlineCode></p></td><td><p><em>(Optional)</em> The latency of the LLM call in seconds</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_time_to_first_token</inlineCode></p></td><td><p><em>(Optional)</em> Time to first token in seconds. Only applicable for streaming responses.</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_http_status</inlineCode></p></td><td><p><em>(Optional)</em> The HTTP status code of the response</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_base_url</inlineCode></p></td><td><p><em>(Optional)</em> The base URL of the LLM provider<br />Example: <inlineCode>https://api.openai.com/v1</inlineCode></p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_request_url</inlineCode></p></td><td><p><em>(Optional)</em> The full URL of the request made to the LLM API<br />Example: <inlineCode>https://api.openai.com/v1/chat/completions</inlineCode></p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_is_error</inlineCode></p></td><td><p><em>(Optional)</em> Boolean to indicate if the request was an error</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_error</inlineCode></p></td><td><p><em>(Optional)</em> The error message or object</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_stop_reason</inlineCode></p></td><td><p><em>(Optional)</em> The reason the model stopped generating tokens<br />Example: <inlineCode>end_turn</inlineCode>, <inlineCode>stop</inlineCode>, <inlineCode>max_tokens</inlineCode>, <inlineCode>tool_use</inlineCode></p></td></tr>
 </tbody>
 </table>
 
@@ -344,62 +138,14 @@ Cost properties are optional as we can automatically calculate them from model a
 
 <table className="my-4">
 <thead>
-<tr>
-<th style={{"minWidth":"150px"}}>
-
-Property
-
-</th>
-<th>
-
-Description
-
-</th>
-</tr>
+<tr><th style={{"minWidth":"150px"}}><p>Property</p></th><th><p>Description</p></th></tr>
 </thead>
 <tbody>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_temperature</inlineCode></p></td><td><p><em>(Optional)</em> Temperature parameter used in the LLM request</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_stream</inlineCode></p></td><td><p><em>(Optional)</em> Whether the response was streamed</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_max_tokens</inlineCode></p></td><td><p><em>(Optional)</em> Maximum tokens setting for the LLM response</p></td></tr>
 <tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_temperature`
-
-</td>
-<td>
-
-*(Optional)* Temperature parameter used in the LLM request
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_stream`
-
-</td>
-<td>
-
-*(Optional)* Whether the response was streamed
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_max_tokens`
-
-</td>
-<td>
-
-*(Optional)* Maximum tokens setting for the LLM response
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_tools`
-
-</td>
+<td style={{"minWidth":"150px"}}><p><inlineCode>$ai_tools</inlineCode></p></td>
 <td>
 
 *(Optional)* Tools/functions available to the LLM<br />Example:

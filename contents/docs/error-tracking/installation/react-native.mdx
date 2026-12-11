@@ -15,25 +15,9 @@ import ReactNativeSendEvents from '../../integrate/_snippets/react-native-send-e
 <AgentIntegrationSection framework="React Native" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallReactNativeSdk />
-
-</Step>
-
-<Step title="Configure PostHog" badge="required">
-
-<ReactNativeConfigurePosthog />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<ReactNativeSendEvents />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallReactNativeSdk /></Step>
+<Step title="Configure PostHog" badge="required"><ReactNativeConfigurePosthog /></Step>
+<Step title="Send events" badge="recommended"><ReactNativeSendEvents /></Step>
 <Step title="Set up exception autocapture" badge="recommended">
 
 <CalloutBox type="fyi" title="Client-side configuration only">
@@ -79,7 +63,6 @@ export const posthog = new PostHog('<ph_project_token>', {
 </CalloutBox>
 
 </Step>
-
 <Step title="Set up error boundaries" badge="optional">
 
 You can use the `PostHogErrorBoundary` component to capture rendering errors thrown by components:
@@ -124,7 +107,6 @@ In development mode, React propagates all errors to the global error handler eve
 </CalloutBox>
 
 </Step>
-
 <Step title="Manually capture exceptions" badge="optional">
 
 You can manually capture exceptions using the `captureException` method:
@@ -141,7 +123,6 @@ try {
 This is helpful if you've built your own error handling logic or want to capture exceptions that are handled by your application code.
 
 </Step>
-
 <Step title="Future features" badge="optional">
 
 We currently don't support the following features:
@@ -151,13 +132,7 @@ We currently don't support the following features:
 This will be added in a future release. We recommend you stay up to date with the latest version of the PostHog React Native SDK.
 
 </Step>
-
-<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyErrorTrackingStep />
-
-</Step>
-
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
 <Step title="Upload source maps & native symbols" badge="required">
 
 Great, you're capturing exceptions! The next step is to upload source maps (for JavaScript stack traces) and native symbols (for native iOS/Android crash symbolication) so PostHog can generate accurate stack traces.
@@ -167,14 +142,11 @@ Let's continue to the next section.
 <CallToAction className="my-2" size="sm" to="/docs/error-tracking/upload-source-maps/react-native" external>Upload source maps & native symbols</CallToAction>
 
 </Step>
-
 </Steps>
 
 ## iOS dependency resolution for native crash capture
 
-<ReactNativeCocoaPodsNotice>
-
-</ReactNativeCocoaPodsNotice>
+<ReactNativeCocoaPodsNotice />
 
 The optional `@posthog/react-native-plugin` package adds native features such as session replay and native crash capture. Install it as described in the guide for the feature that you use.
 

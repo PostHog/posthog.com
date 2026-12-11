@@ -13,19 +13,8 @@ import ReactNativeConfigurePosthog from '../../integrate/_snippets/react-native-
 <AgentIntegrationSection framework="React Native" />
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallReactNativeSdk />
-
-</Step>
-
-<Step title="Configure PostHog" badge="required">
-
-<ReactNativeConfigurePosthog />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallReactNativeSdk /></Step>
+<Step title="Configure PostHog" badge="required"><ReactNativeConfigurePosthog /></Step>
 <Step title="Implement your experiment" badge="required">
 
 Experiments run on top of our feature flags. You can define which version of your code runs based on the return value of the feature flag:
@@ -40,17 +29,6 @@ if (posthog.getFeatureFlag('your-experiment-feature-flag') === 'test') {
 ```
 
 </Step>
-
-<Step title="Run your experiment" badge="required">
-
-<RunExperimentStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<ExperimentsNextSteps />
-
-</Step>
-
+<Step title="Run your experiment" badge="required"><RunExperimentStep /></Step>
+<Step title="Next steps" badge="recommended"><ExperimentsNextSteps /></Step>
 </Steps>

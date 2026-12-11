@@ -8,7 +8,6 @@ import WebNextSteps from './_snippets/web-next-steps.mdx'
 import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocapture.mdx'
 
 <Steps>
-
 <Step title="Install the plugin" badge="required">
 
 Docusaurus is a popular static site generator for documentation. You can add PostHog using the official plugin:
@@ -18,7 +17,6 @@ npm install --save posthog-docusaurus@2
 ```
 
 </Step>
-
 <Step title="Configure the plugin" badge="required">
 
 Add the plugin to your `docusaurus.config.js`:
@@ -45,7 +43,6 @@ See the [Docusaurus integration docs](/docs/libraries/docusaurus) for more confi
 </CalloutBox>
 
 </Step>
-
 <Step title="Send events" badge="recommended">
 
 Start your Docusaurus site and visit a few pages. PostHog will automatically capture pageviews and other events.
@@ -53,11 +50,5 @@ Start your Docusaurus site and visit a few pages. PostHog will automatically cap
 <SendEventsAutocapture />
 
 </Step>
-
-<Step title="Next steps" badge="recommended">
-
-<WebNextSteps />
-
-</Step>
-
+<Step title="Next steps" badge="recommended"><WebNextSteps /></Step>
 </Steps>

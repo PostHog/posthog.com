@@ -12,25 +12,9 @@ import WebChooseInstallMethod from '../../integrate/_snippets/web-choose-install
 import WebSendEvents from '../../integrate/_snippets/web-send-events.mdx'
 
 <Steps>
-
-<Step title="Choose an installation method" badge="required">
-
-<WebChooseInstallMethod />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<WebSendEvents />
-
-</Step>
-
-<Step title="Set up exception autocapture" badge="recommended">
-
-<WebExceptionAutocapture />
-
-</Step>
-
+<Step title="Choose an installation method" badge="required"><WebChooseInstallMethod /></Step>
+<Step title="Send events" badge="recommended"><WebSendEvents /></Step>
+<Step title="Set up exception autocapture" badge="recommended"><WebExceptionAutocapture /></Step>
 <Step title="Manually capture exceptions" badge="optional">
 
 <CaptureExceptionJs />
@@ -38,17 +22,6 @@ import WebSendEvents from '../../integrate/_snippets/web-send-events.mdx'
 This is helpful if you've built your own error handling logic or want to capture exceptions that are handled by your application code.
 
 </Step>
-
-<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyErrorTrackingStep />
-
-</Step>
-
-<Step title="Upload source maps" badge="required">
-
-<UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/web" />
-
-</Step>
-
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
+<Step title="Upload source maps" badge="required"><UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/web" /></Step>
 </Steps>

@@ -46,7 +46,6 @@ import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
 <Steps>
-
 <Step title="Prerequisites" badge="required">
 
 [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) is Anthropic's agentic coding tool that runs in your terminal. The [PostHog plugin](https://github.com/PostHog/ai-plugin) captures every Claude Code session as structured AI Observability events: generations, tool executions, and traces. You can install the full plugin, or a second plugin that only captures sessions.
@@ -64,7 +63,6 @@ You need:
 - A [PostHog account](https://app.posthog.com/signup) with a project token
 
 </Step>
-
 <Step title="Install the PostHog plugin" badge="required">
 
 Install the PostHog plugin for Claude Code:
@@ -89,7 +87,6 @@ Both plugins send the same `$ai_generation`, `$ai_span`, and `$ai_trace` events,
 > **Note:** Install one or the other. Both register the same hook, so both upload every session. PostHog keeps one copy of each event, but the upload happens twice. To switch, remove the one you no longer want with `claude plugin uninstall`.
 
 </Step>
-
 <Step title="Configure PostHog" badge="required">
 
 Set environment variables with your PostHog project token and enable the integration. You can find your project token in your [PostHog project settings](https://app.posthog.com/settings/project).
@@ -119,7 +116,6 @@ export POSTHOG_HOST="https://eu.i.posthog.com"
 ```
 
 </Step>
-
 <Step title="Run a session" badge="required">
 
 Start Claude Code as normal and use it for a task:
@@ -139,7 +135,6 @@ With the full plugin installed, check the status of the last send from within Cl
 Either plugin writes the status to `~/.claude/posthog-llma-status.json`.
 
 </Step>
-
 <Step title="Configuration options" badge="optional">
 
 All configuration is done with environment variables:
@@ -188,17 +183,6 @@ Both plugins capture three types of events:
 - **`$ai_trace`:** Completed sessions or prompts, depending on grouping mode, with aggregated token totals and latency. [Learn more about traces](/docs/ai-observability/traces).
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

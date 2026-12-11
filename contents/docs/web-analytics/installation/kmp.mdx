@@ -12,19 +12,8 @@ import KmpConfigurePosthog from '../../integrate/_snippets/kmp-configure-posthog
 <AgentIntegrationSection framework="Kotlin Multiplatform" />
 
 <Steps>
-
-<Step title="Install the dependency" badge="required">
-
-<InstallKmpSdk />
-
-</Step>
-
-<Step title="Configure PostHog" badge="required">
-
-<KmpConfigurePosthog />
-
-</Step>
-
+<Step title="Install the dependency" badge="required"><InstallKmpSdk /></Step>
+<Step title="Configure PostHog" badge="required"><KmpConfigurePosthog /></Step>
 <Step title="Track screen views" badge="recommended">
 
 Despite the name, the web analytics dashboard can be used to track screen views in mobile apps, too. Open your app and view some screens to generate some events.
@@ -45,11 +34,5 @@ PostHog.screen(
 To send only the screen views you capture yourself, set `captureScreenViews = false` in your `PostHogConfig`.
 
 </Step>
-
-<Step title="Next steps" badge="recommended">
-
-<WebNextSteps />
-
-</Step>
-
+<Step title="Next steps" badge="recommended"><WebNextSteps /></Step>
 </Steps>

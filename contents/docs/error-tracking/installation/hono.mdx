@@ -11,25 +11,9 @@ import NodeInitPosthog from '../../integrate/_snippets/node-init-posthog.mdx'
 import NodeSendEvents from '../../integrate/_snippets/node-send-events.mdx'
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallNodeSdk />
-
-</Step>
-
-<Step title="Initialize PostHog" badge="required">
-
-<NodeInitPosthog />
-
-</Step>
-
-<Step title="Send an event" badge="recommended">
-
-<NodeSendEvents />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallNodeSdk /></Step>
+<Step title="Initialize PostHog" badge="required"><NodeInitPosthog /></Step>
+<Step title="Send an event" badge="recommended"><NodeSendEvents /></Step>
 <Step title="Exception handling example" badge="required">
 
 Hono uses [`app.onError`](https://hono.dev/docs/api/exception#handling-httpexception) to handle uncaught exceptions. You can take advantage of this for error tracking.
@@ -57,17 +41,6 @@ app.onError(async (err, c) => {
 ```
 
 </Step>
-
-<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyErrorTrackingStep />
-
-</Step>
-
-<Step title="Upload source maps" badge="required">
-
-<UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps" />
-
-</Step>
-
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
+<Step title="Upload source maps" badge="required"><UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps" /></Step>
 </Steps>

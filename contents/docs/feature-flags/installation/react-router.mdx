@@ -17,37 +17,11 @@ import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocap
 <AgentIntegrationSection framework="React Router" />
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallReactRouterSdk />
-
-</Step>
-
-<Step title="Configure Vite" badge="required">
-
-<ReactRouterConfigureVite />
-
-</Step>
-
-<Step title="Add the PostHogProvider" badge="required">
-
-<ReactRouterAddProvider />
-
-</Step>
-
-<Step title="Send events">
-
-<SendEventsAutocapture />
-
-</Step>
-
-<Step title="Client-side rendering" badge="required">
-
-<ClientFlagRendering />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallReactRouterSdk /></Step>
+<Step title="Configure Vite" badge="required"><ReactRouterConfigureVite /></Step>
+<Step title="Add the PostHogProvider" badge="required"><ReactRouterAddProvider /></Step>
+<Step title="Send events"><SendEventsAutocapture /></Step>
+<Step title="Client-side rendering" badge="required"><ClientFlagRendering /></Step>
 <Step title="Server-side rendering" badge="required">
 
 Use `posthog-node` to evaluate feature flags on the server. You can access PostHog in a React Router loader:
@@ -72,17 +46,6 @@ export async function loader({ request }: Route.LoaderArgs) {
 <ServerFlagEvaluation />
 
 </Step>
-
-<Step title="Running experiments" badge="optional">
-
-<RunningExperimentsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<FfNextSteps />
-
-</Step>
-
+<Step title="Running experiments" badge="optional"><RunningExperimentsStep /></Step>
+<Step title="Next steps" badge="recommended"><FfNextSteps /></Step>
 </Steps>

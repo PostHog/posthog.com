@@ -14,25 +14,9 @@ import InstallAndroidSdk from '../../integrate/_snippets/install-android-sdk.mdx
 <AgentIntegrationSection framework="Android" />
 
 <Steps>
-
-<Step title="Install the dependency" badge="required">
-
-<InstallAndroidSdk />
-
-</Step>
-
-<Step title="Configure PostHog" badge="required">
-
-<AndroidConfigurePosthog />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<AndroidSendEvents />
-
-</Step>
-
+<Step title="Install the dependency" badge="required"><InstallAndroidSdk /></Step>
+<Step title="Configure PostHog" badge="required"><AndroidConfigurePosthog /></Step>
+<Step title="Send events" badge="recommended"><AndroidSendEvents /></Step>
 <Step title="Evaluate boolean feature flags" badge="required">
 
 Check if a feature flag is enabled:
@@ -47,7 +31,6 @@ if (isMyFlagEnabled) {
 ```
 
 </Step>
-
 <Step title="Evaluate multivariate feature flags" badge="optional">
 
 For multivariate flags, check which variant the user has been assigned:
@@ -62,17 +45,6 @@ if (enabledVariant == "variant-key") { // replace 'variant-key' with the key of 
 ```
 
 </Step>
-
-<Step title="Running experiments" badge="optional">
-
-<RunningExperimentsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<FfNextSteps />
-
-</Step>
-
+<Step title="Running experiments" badge="optional"><RunningExperimentsStep /></Step>
+<Step title="Next steps" badge="recommended"><FfNextSteps /></Step>
 </Steps>

@@ -42,16 +42,12 @@ import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 import OtelGenerationPropertiesNote from './_snippets/otel-generation-properties-note.mdx'
 import OtelPythonOpenaiTracing from './_snippets/otel-python-openai-tracing.mdx'
 import OtelPythonUsersAndSessions from './_snippets/otel-python-users-and-sessions.mdx'
+import OtelPythonExamplesCallout from './_snippets/otel-python-examples-callout.mdx'
 
 <Steps>
-
 <Step title="Install dependencies" badge="required">
 
-<CalloutBox type="info" icon="IconInfo" title="Full working examples">
-
-See the complete [Python example](https://github.com/PostHog/posthog-python/tree/master/examples/example-ai-smolagents) on GitHub. If you use the PostHog SDK wrapper instead of OpenTelemetry, see the [Python wrapper example](https://github.com/PostHog/posthog-python/tree/7223c52/examples/example-ai-smolagents).
-
-</CalloutBox>
+<OtelPythonExamplesCallout slug="smolagents" />
 
 Install the OpenTelemetry SDK, the OpenAI instrumentation, and smolagents.
 
@@ -60,13 +56,7 @@ pip install smolagents openai opentelemetry-sdk "posthog[otel]~=8.0" opentelemet
 ```
 
 </Step>
-
-<Step title="Set up OpenTelemetry tracing" badge="required">
-
-<OtelPythonOpenaiTracing />
-
-</Step>
-
+<Step title="Set up OpenTelemetry tracing" badge="required"><OtelPythonOpenaiTracing /></Step>
 <Step title="Run your agent" badge="required">
 
 Use smolagents as normal. PostHog automatically captures an `$ai_generation` event for each LLM call made through the OpenAI SDK that smolagents uses internally.
@@ -85,23 +75,7 @@ print(result)
 <OtelGenerationPropertiesNote />
 
 </Step>
-
-<Step title="Users and sessions" badge="recommended">
-
-<OtelPythonUsersAndSessions />
-
-</Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Users and sessions" badge="recommended"><OtelPythonUsersAndSessions /></Step>
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

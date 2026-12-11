@@ -8,7 +8,6 @@ import FfNextSteps from './_snippets/ff-next-steps.mdx'
 import RunningExperimentsStep from './_snippets/running-experiments-step.mdx'
 
 <Steps>
-
 <Step title="Evaluate the feature flag value using flags" badge="required">
 
 `flags` is the endpoint used to determine if a given flag is enabled for a certain user or not.
@@ -67,7 +66,6 @@ console.log(data);
 **Note:** The `groups` key is only required for group-based feature flags. If you use it, replace `group_type` and `group_id` with the values for your group such as `company: "Twitter"`.
 
 </Step>
-
 <Step title="Include feature flag information when capturing events" badge="required">
 
 If you want to use your feature flag to breakdown or filter events in your insights, you'll need to include feature flag information in those events. This ensures that the feature flag value is attributed correctly to the event.
@@ -110,7 +108,6 @@ print(response)
 </MultiLanguage>
 
 </Step>
-
 <Step title="Send a $feature_flag_called event" badge="optional">
 
 To track usage of your feature flag and view related analytics in PostHog, submit the `$feature_flag_called` event whenever you check a feature flag value in your code.
@@ -157,17 +154,6 @@ print(response)
 </MultiLanguage>
 
 </Step>
-
-<Step title="Running experiments" badge="optional">
-
-<RunningExperimentsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<FfNextSteps />
-
-</Step>
-
+<Step title="Running experiments" badge="optional"><RunningExperimentsStep /></Step>
+<Step title="Next steps" badge="recommended"><FfNextSteps /></Step>
 </Steps>

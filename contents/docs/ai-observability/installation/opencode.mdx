@@ -46,7 +46,6 @@ import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
 <Steps>
-
 <Step title="Prerequisites" badge="required">
 
 [OpenCode](https://opencode.ai) is an open-source AI coding agent that runs in your terminal. The [`@posthog/opencode`](https://github.com/PostHog/posthog-opencode) plugin captures LLM generations, tool executions, and conversation traces as `$ai_generation`, `$ai_span`, and `$ai_trace` events and sends them to PostHog.
@@ -57,7 +56,6 @@ You need:
 - A [PostHog account](https://app.posthog.com/signup) with a project token
 
 </Step>
-
 <Step title="Install the plugin" badge="required">
 
 Add `@posthog/opencode` to the `plugin` array in your `opencode.json` file:
@@ -72,7 +70,6 @@ Add `@posthog/opencode` to the `plugin` array in your `opencode.json` file:
 Use `opencode.json` in your project root for a project-level install, or `~/.config/opencode/opencode.json` for a global install. OpenCode installs the package when it starts and caches it in `~/.cache/opencode/node_modules/`.
 
 </Step>
-
 <Step title="Configure PostHog" badge="required">
 
 Set environment variables with your PostHog project token and host. You can find both in your [PostHog project settings](https://app.posthog.com/settings/project).
@@ -87,7 +84,6 @@ export POSTHOG_HOST="<ph_client_api_host>"
 If `POSTHOG_API_KEY` is not set, the plugin does not capture or send events.
 
 </Step>
-
 <Step title="Run a session" badge="required">
 
 Start OpenCode as normal and use it for a task:
@@ -99,7 +95,6 @@ opencode
 The plugin initializes and captures events for each LLM call, tool execution, and completed prompt.
 
 </Step>
-
 <Step title="Configuration options" badge="optional">
 
 Configure the plugin with environment variables:
@@ -130,17 +125,6 @@ The plugin captures three types of events:
 - **`$ai_trace`:** Each completed prompt, including aggregated token totals, latency, input and output state, and error status. [Learn more about traces](/docs/ai-observability/traces).
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

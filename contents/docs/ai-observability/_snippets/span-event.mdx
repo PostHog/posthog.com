@@ -6,86 +6,16 @@ A span is a single action within your application, such as a function call or ve
 
 <table className="my-4">
 <thead>
-<tr>
-<th style={{"minWidth":"150px"}}>
-
-Property
-
-</th>
-<th>
-
-Description
-
-</th>
-</tr>
+<tr><th style={{"minWidth":"150px"}}><p>Property</p></th><th><p>Description</p></th></tr>
 </thead>
 <tbody>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_trace_id</inlineCode></p></td><td><p>The trace ID (a UUID to group related AI events together)<br />Must contain only letters, numbers, and the following characters: <inlineCode>-</inlineCode>, <inlineCode>_</inlineCode>, <inlineCode>~</inlineCode>, <inlineCode>.</inlineCode>, <inlineCode>@</inlineCode>, <inlineCode>(</inlineCode>, <inlineCode>)</inlineCode>, <inlineCode>!</inlineCode>, <inlineCode>'</inlineCode>, <inlineCode>:</inlineCode>, <inlineCode>|</inlineCode><br />Example: <inlineCode>d9222e05-8708-41b8-98ea-d4a21849e761</inlineCode></p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_session_id</inlineCode></p></td><td><p><em>(Optional)</em> Groups related traces into a session, which is what the Sessions tab reads. Set it if your product has multi-turn conversations. A workload that finishes in a single trace does not need it. Send it as null to say so explicitly, which tells the instrumentation checklist the workload is complete rather than missing a session id.<br />Example: <inlineCode>session-abc-123</inlineCode>, <inlineCode>conv-user-456</inlineCode></p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_span_id</inlineCode></p></td><td><p><em>(Optional)</em> Unique identifier for this span<br />Example: <inlineCode>bdf42359-9364-4db7-8958-c001f28c9255</inlineCode></p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_span_name</inlineCode></p></td><td><p><em>(Optional)</em> The name of the span<br />Example: <inlineCode>vector_search</inlineCode>, <inlineCode>data_retrieval</inlineCode>, <inlineCode>tool_call</inlineCode></p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_parent_id</inlineCode></p></td><td><p><em>(Optional)</em> Parent ID for tree view grouping (<inlineCode>trace_id</inlineCode> or another <inlineCode>span_id</inlineCode>)<br />Example: <inlineCode>537b7988-0186-494f-a313-77a5a8f7db26</inlineCode></p></td></tr>
 <tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_trace_id`
-
-</td>
-<td>
-
-The trace ID (a UUID to group related AI events together)<br />Must contain only letters, numbers, and the following characters: `-`, `_`, `~`, `.`, `@`, `(`, `)`, `!`, `'`, `:`, `|`<br />Example: `d9222e05-8708-41b8-98ea-d4a21849e761`
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_session_id`
-
-</td>
-<td>
-
-*(Optional)* Groups related traces into a session, which is what the Sessions tab reads. Set it if your product has multi-turn conversations. A workload that finishes in a single trace does not need it. Send it as null to say so explicitly, which tells the instrumentation checklist the workload is complete rather than missing a session id.<br />Example: `session-abc-123`, `conv-user-456`
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_span_id`
-
-</td>
-<td>
-
-*(Optional)* Unique identifier for this span<br />Example: `bdf42359-9364-4db7-8958-c001f28c9255`
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_span_name`
-
-</td>
-<td>
-
-*(Optional)* The name of the span<br />Example: `vector_search`, `data_retrieval`, `tool_call`
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_parent_id`
-
-</td>
-<td>
-
-*(Optional)* Parent ID for tree view grouping (`trace_id` or another `span_id`)<br />Example: `537b7988-0186-494f-a313-77a5a8f7db26`
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_input_state`
-
-</td>
+<td style={{"minWidth":"150px"}}><p><inlineCode>$ai_input_state</inlineCode></p></td>
 <td>
 
 The input state of the span<br />Example:
@@ -101,11 +31,7 @@ or any JSON-serializable state
 </td>
 </tr>
 <tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_output_state`
-
-</td>
+<td style={{"minWidth":"150px"}}><p><inlineCode>$ai_output_state</inlineCode></p></td>
 <td>
 
 The output state of the span<br />Example:
@@ -121,36 +47,10 @@ or any JSON-serializable state
 
 </td>
 </tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_latency</inlineCode></p></td><td><p><em>(Optional)</em> The latency of the span in seconds<br />Example: <inlineCode>0.361</inlineCode></p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_is_error</inlineCode></p></td><td><p><em>(Optional)</em> Boolean to indicate if the span encountered an error</p></td></tr>
 <tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_latency`
-
-</td>
-<td>
-
-*(Optional)* The latency of the span in seconds<br />Example: `0.361`
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_is_error`
-
-</td>
-<td>
-
-*(Optional)* Boolean to indicate if the span encountered an error
-
-</td>
-</tr>
-<tr>
-<td style={{"minWidth":"150px"}}>
-
-`$ai_error`
-
-</td>
+<td style={{"minWidth":"150px"}}><p><inlineCode>$ai_error</inlineCode></p></td>
 <td>
 
 *(Optional)* The error message or object if the span failed<br />Example:

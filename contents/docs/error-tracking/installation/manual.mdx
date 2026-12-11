@@ -7,7 +7,6 @@ showStepsToc: true
 import VerifyErrorTrackingStep from './_snippets/verify-error-tracking-step.mdx'
 
 <Steps>
-
 <Step title="Learn the API schema" badge="required">
 
 Error tracking enables you to track, investigate, and resolve exceptions your customers face.
@@ -22,7 +21,6 @@ If you'd rather roll your own exception capturing (or if you're using a platform
 | `$exception_fingerprint` | (Optional) The identifier used to group issues. If not set, a unique hash based on the exception pattern will be generated during ingestion |
 
 </Step>
-
 <Step title="Make a request" badge="required">
 
 Example exception API capture:
@@ -66,11 +64,5 @@ curl -X POST "https://us.i.posthog.com/i/v0/e/" \
 ```
 
 </Step>
-
-<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyErrorTrackingStep />
-
-</Step>
-
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
 </Steps>

@@ -42,7 +42,6 @@ import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
 <Steps>
-
 <Step title="Install the PostHog SDK" badge="required">
 
 Setting up analytics starts with installing the PostHog SDK. CrewAI uses LiteLLM under the hood, and PostHog integrates with LiteLLM's callback system.
@@ -52,7 +51,6 @@ pip install posthog~=8.0
 ```
 
 </Step>
-
 <Step title="Install CrewAI" badge="required">
 
 Install CrewAI. PostHog instruments your LLM calls through LiteLLM's callback system that CrewAI uses natively.
@@ -62,7 +60,6 @@ pip install crewai litellm
 ```
 
 </Step>
-
 <Step title="Configure PostHog with LiteLLM" badge="required">
 
 Set your PostHog project token and host as environment variables, then configure LiteLLM to use PostHog as a callback handler. You can find your project token in [your project settings](https://app.posthog.com/settings/project).
@@ -88,7 +85,6 @@ CrewAI can route LLM calls either through its own provider clients or through Li
 </CalloutBox>
 
 </Step>
-
 <Step title="Run your crew" badge="required">
 
 Run your CrewAI agents as normal. PostHog automatically captures an `$ai_generation`
@@ -163,17 +159,6 @@ You can expect captured `$ai_generation` events to have the following properties
 <NotableGenerationProperties />
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

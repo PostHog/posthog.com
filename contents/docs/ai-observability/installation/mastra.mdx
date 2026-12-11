@@ -37,7 +37,6 @@ import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
 <Steps>
-
 <Step title="Install dependencies" badge="required">
 
 <CalloutBox type="info" icon="IconInfo" title="Full working examples">
@@ -53,7 +52,6 @@ npm install @mastra/core @mastra/observability @mastra/posthog
 ```
 
 </Step>
-
 <Step title="Configure Mastra with the PostHog exporter" badge="required">
 
 Initialize Mastra with an `Observability` config that uses the `PosthogExporter`. Pass your PostHog project token and host from [your project settings](https://app.posthog.com/settings/project).
@@ -91,7 +89,6 @@ const mastra = new Mastra({
 ```
 
 </Step>
-
 <Step title="Run your agent" badge="required">
 
 Use Mastra as normal. The `PosthogExporter` automatically captures `$ai_generation` events for each LLM call, including token usage, cost, latency, and the full conversation.
@@ -122,17 +119,6 @@ You can expect captured `$ai_generation` events to have the following properties
 <NotableGenerationProperties />
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

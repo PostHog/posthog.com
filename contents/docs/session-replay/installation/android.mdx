@@ -13,7 +13,6 @@ import WatchSessionRecordings from './_snippets/watch-session-recordings.mdx'
 <AgentIntegrationSection framework="Android" />
 
 <Steps>
-
 <Step title="Install the dependency" badge="required">
 
 <InstallAndroidSdk />
@@ -25,13 +24,7 @@ This setup requires PostHog Android SDK version 3.72.0 or higher. We recommend a
 </CalloutBox>
 
 </Step>
-
-<Step title="Enable session recordings in project settings" badge="required">
-
-<EnableSessionRecordingsStep />
-
-</Step>
-
+<Step title="Enable session recordings in project settings" badge="required"><EnableSessionRecordingsStep /></Step>
 <Step title="Configure PostHog with session replay" badge="required">
 
 Add `sessionReplay = true` to your PostHog configuration. Here are all the available options:
@@ -116,17 +109,6 @@ Requires Android API 26 or higher. SDK version 4.0 and later record Jetpack Comp
 </CalloutBox>
 
 </Step>
-
-<Step title="Watch session recordings" badge="recommended">
-
-<WatchSessionRecordings />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<SrNextSteps />
-
-</Step>
-
+<Step title="Watch session recordings" badge="recommended"><WatchSessionRecordings /></Step>
+<Step title="Next steps" badge="recommended"><SrNextSteps /></Step>
 </Steps>

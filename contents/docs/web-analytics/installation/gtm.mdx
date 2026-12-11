@@ -8,7 +8,6 @@ import WebNextSteps from './_snippets/web-next-steps.mdx'
 import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocapture.mdx'
 
 <Steps>
-
 <Step title="Create a custom HTML tag" badge="required">
 
 Google Tag Manager (GTM) lets you manage tracking scripts without code changes. You can add PostHog to your site using a custom HTML tag.
@@ -28,7 +27,6 @@ Google Tag Manager (GTM) lets you manage tracking scripts without code changes. 
 ```
 
 </Step>
-
 <Step title="Configure the trigger" badge="required">
 
 1. Under **Triggering**, select **All Pages** to load PostHog on every page.
@@ -37,17 +35,6 @@ Google Tag Manager (GTM) lets you manage tracking scripts without code changes. 
 Once published, PostHog will automatically capture pageviews, clicks, and other events on your site.
 
 </Step>
-
-<Step title="Send events">
-
-<SendEventsAutocapture />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<WebNextSteps />
-
-</Step>
-
+<Step title="Send events"><SendEventsAutocapture /></Step>
+<Step title="Next steps" badge="recommended"><WebNextSteps /></Step>
 </Steps>

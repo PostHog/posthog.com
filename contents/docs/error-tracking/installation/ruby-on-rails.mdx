@@ -14,25 +14,9 @@ import RailsGenerateInitializer from '../../integrate/_snippets/rails-generate-i
 <AgentIntegrationSection framework="Rails" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
 <Steps>
-
-<Step title="Install the gems" badge="required">
-
-<InstallRailsGems />
-
-</Step>
-
-<Step title="Generate the initializer" badge="required">
-
-<RailsGenerateInitializer />
-
-</Step>
-
-<Step title="Configure PostHog" badge="required">
-
-<RailsConfigurePosthog />
-
-</Step>
-
+<Step title="Install the gems" badge="required"><InstallRailsGems /></Step>
+<Step title="Generate the initializer" badge="required"><RailsGenerateInitializer /></Step>
+<Step title="Configure PostHog" badge="required"><RailsConfigurePosthog /></Step>
 <Step title="Send events" badge="recommended">
 
 Once installed, you can manually send events to test your integration:
@@ -48,7 +32,6 @@ PostHog.capture({
 ```
 
 </Step>
-
 <Step title="Configure error tracking" badge="required">
 
 Update `config/initializers/posthog.rb` to enable automatic exception capture:
@@ -64,7 +47,6 @@ end
 ```
 
 </Step>
-
 <Step title="Automatic exception capture" badge="recommended">
 
 With `auto_capture_exceptions` enabled, exceptions are automatically captured from your controllers:
@@ -79,7 +61,6 @@ end
 ```
 
 </Step>
-
 <Step title="Background jobs" badge="optional">
 
 When `auto_instrument_active_job` is enabled, ActiveJob exceptions are automatically captured:
@@ -95,7 +76,6 @@ end
 ```
 
 </Step>
-
 <Step title="Manually capture exceptions" badge="optional">
 
 You can also manually capture exceptions that you handle in your application:
@@ -109,19 +89,8 @@ PostHog.capture_exception(
 ```
 
 </Step>
-
-<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyErrorTrackingStep />
-
-</Step>
-
-<Step title="Link releases" badge="optional">
-
-<LinkReleasesStep platform="ruby" />
-
-</Step>
-
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
+<Step title="Link releases" badge="optional"><LinkReleasesStep platform="ruby" /></Step>
 </Steps>
 
 The sections below cover additional capture options and user context.

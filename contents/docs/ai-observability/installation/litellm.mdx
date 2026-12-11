@@ -52,13 +52,11 @@ import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
 <Steps>
-
 <Step title="LiteLLM Requirements" badge="required">
 
 > **Note:** Use LiteLLM as a Python SDK or as a proxy server. PostHog observability requires LiteLLM version 1.77.3 or higher.
 
 </Step>
-
 <Step title="Install LiteLLM" badge="required">
 
 Choose your installation method based on how you want to use LiteLLM:
@@ -80,7 +78,6 @@ docker run --rm -p 4000:4000 ghcr.io/berriai/litellm:latest
 </MultiLanguage>
 
 </Step>
-
 <Step title="Configure PostHog observability" badge="required">
 
 Configure PostHog by setting your project token and host as well as adding `posthog` to your LiteLLM callback handlers. You can find your project token in [your project settings](https://app.posthog.com/settings/project).
@@ -119,7 +116,6 @@ environment_variables:
 </MultiLanguage>
 
 </Step>
-
 <Step title="Call LLMs through LiteLLM" badge="required">
 
 When you use LiteLLM to call an LLM provider, PostHog automatically captures an
@@ -183,7 +179,6 @@ You can expect captured `$ai_generation` events to have the following properties
 <NotableGenerationProperties />
 
 </Step>
-
 <Step title="Capture tool calls as spans" badge="optional">
 
 Capture each tool call as a span yourself, as the example below does right after the
@@ -213,7 +208,6 @@ See [spans](/docs/ai-observability/spans) for the full list of span
 properties.
 
 </Step>
-
 <Step title="Capture embeddings" badge="optional">
 
 PostHog can also capture embedding generations as `$ai_embedding` events through LiteLLM:
@@ -246,17 +240,6 @@ curl -X POST http://localhost:4000/embeddings                                   
 </MultiLanguage>
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

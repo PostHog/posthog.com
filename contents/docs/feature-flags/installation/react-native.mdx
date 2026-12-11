@@ -14,25 +14,9 @@ import ReactNativeSendEvents from '../../integrate/_snippets/react-native-send-e
 <AgentIntegrationSection framework="React Native" />
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallReactNativeSdk />
-
-</Step>
-
-<Step title="Configure PostHog" badge="required">
-
-<ReactNativeConfigurePosthog />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<ReactNativeSendEvents />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallReactNativeSdk /></Step>
+<Step title="Configure PostHog" badge="required"><ReactNativeConfigurePosthog /></Step>
+<Step title="Send events" badge="recommended"><ReactNativeSendEvents /></Step>
 <Step title="Use feature flags" badge="required">
 
 PostHog makes it easy to use feature flags in your React Native app. Use `isFeatureEnabled` on the client (or `useFeatureFlagEnabled` in React components) for boolean flags:
@@ -76,17 +60,6 @@ function MyComponent() {
 ```
 
 </Step>
-
-<Step title="Running experiments" badge="optional">
-
-<RunningExperimentsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<FfNextSteps />
-
-</Step>
-
+<Step title="Running experiments" badge="optional"><RunningExperimentsStep /></Step>
+<Step title="Next steps" badge="recommended"><FfNextSteps /></Step>
 </Steps>

@@ -42,7 +42,6 @@ import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
 <Steps>
-
 <Step title="Install dependencies" badge="required">
 
 <CalloutBox type="fyi" icon="IconInfo" title="Full working example">
@@ -58,7 +57,6 @@ npm install @posthog/ai@8 posthog-node@6 @google/adk zod
 ```
 
 </Step>
-
 <Step title="Add the PostHog plugin" badge="required">
 
 Create a PostHog client and register `PostHogADKPlugin` on your ADK `Runner`. The plugin hooks the run, agent, tool, and model callbacks and captures the full hierarchy: an `$ai_trace` per invocation, `$ai_span` events for agent runs and tool calls, and one `$ai_generation` per model call. It **does not** proxy your calls.
@@ -95,7 +93,6 @@ const runner = new Runner({
 ```
 
 </Step>
-
 <Step title="Run your agent" badge="required">
 
 Run your agent as normal. Each invocation becomes a trace, the ADK session ID becomes
@@ -136,7 +133,6 @@ You can expect captured `$ai_generation` events to have the following properties
 <NotableGenerationProperties />
 
 </Step>
-
 <Step title="Plugin options" badge="optional">
 
 `PostHogADKPlugin` accepts these options besides `client`:
@@ -150,17 +146,6 @@ You can expect captured `$ai_generation` events to have the following properties
 - `onError`: called when capturing an event fails. Capture errors never throw into the model flow.
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

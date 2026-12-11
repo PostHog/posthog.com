@@ -46,7 +46,6 @@ import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
 <Steps>
-
 <Step title="Prerequisites" badge="required">
 
 [OpenClaw](https://github.com/openclaw/openclaw) is a self-hosted AI assistant gateway that connects messaging platforms such as Telegram, Slack, Discord, and WebChat to AI models. The [`@posthog/openclaw`](https://github.com/PostHog/posthog-openclaw) plugin captures LLM generations, tool executions, and conversation traces as `$ai_generation`, `$ai_span`, and `$ai_trace` events.
@@ -57,7 +56,6 @@ You need:
 - A [PostHog account](https://app.posthog.com/signup) with a project token.
 
 </Step>
-
 <Step title="Install the PostHog plugin" badge="required">
 
 Install the [`@posthog/openclaw`](https://github.com/PostHog/posthog-openclaw) plugin with the OpenClaw CLI:
@@ -67,7 +65,6 @@ openclaw plugins install @posthog/openclaw
 ```
 
 </Step>
-
 <Step title="Configure the plugin" badge="required">
 
 Add the PostHog plugin to your OpenClaw config file (`~/.openclaw/openclaw.json` or `openclaw.yaml`):
@@ -96,7 +93,6 @@ You can find your project token and host in your [PostHog project settings](http
 > **Note:** `diagnostics.enabled` must be `true` to capture trace-level (`$ai_trace`) events. Generation and span events work without it.
 
 </Step>
-
 <Step title="Start the gateway" badge="required">
 
 Start or restart the OpenClaw gateway for the plugin to take effect:
@@ -108,7 +104,6 @@ node openclaw.mjs gateway
 The PostHog plugin initializes on startup. When users send messages through a connected channel, AI Observability events are captured and sent to PostHog.
 
 </Step>
-
 <Step title="Configuration options" badge="optional">
 
 All options go under the `config` key inside the `posthog` plugin entry:
@@ -135,17 +130,6 @@ The plugin captures three types of events:
 - **`$ai_trace`:** Completed message cycles with aggregated token totals and latency. [Learn more about traces](/docs/ai-observability/traces).
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

@@ -36,7 +36,6 @@ import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
 <Steps>
-
 <Step title="Capture LLM events manually">
 
 If you use a different server-side SDK or a mobile SDK, or prefer to use the API, capture the
@@ -52,7 +51,6 @@ as `null` on those to say so explicitly, which tells the instrumentation checkli
 workload is complete rather than missing a session id.
 
 <Tab.Group tabs={["API","Node.js","Python","Go","Ruby","PHP","Android","iOS","Flutter","React Native"]}>
-
 <Tab.List>
 <Tab>API</Tab>
 <Tab>Node.js</Tab>
@@ -65,9 +63,7 @@ workload is complete rather than missing a session id.
 <Tab>Flutter</Tab>
 <Tab>React Native</Tab>
 </Tab.List>
-
 <Tab.Panels>
-
 <Tab.Panel>
 
 ### Capture via API
@@ -96,7 +92,6 @@ curl -X POST "<ph_client_api_host>/i/v0/e/" \
 ```
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 ### 1. Install
@@ -142,7 +137,6 @@ client.shutdown()
 ```
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 ### 1. Install
@@ -184,7 +178,6 @@ posthog.capture_ai(
 ```
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 ### 1. Install
@@ -228,7 +221,6 @@ client.EnqueueAI(posthog.Capture{
 ```
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 ### 1. Install
@@ -271,7 +263,6 @@ posthog.capture({
 ```
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 ### 1. Install
@@ -315,7 +306,6 @@ PostHog::capture([
 ```
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 Requires posthog-android 4.0 or later. `captureAi` sends events to
@@ -367,7 +357,6 @@ val eventId = PostHog.captureAi(
 ```
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 Requires posthog-ios 4.0 or later. `captureAi` sends events to
@@ -418,7 +407,6 @@ let eventId = PostHogSDK.shared.captureAi(
 ```
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 Requires posthog_flutter 6.0 or later. `captureAi` sends events to
@@ -471,7 +459,6 @@ final eventId = await Posthog().captureAi(
 ```
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 Requires posthog-react-native 5.0 or later. `captureAi` sends events to
@@ -517,62 +504,40 @@ const eventId = posthog.captureAi('$ai_generation', {
 ```
 
 </Tab.Panel>
-
 </Tab.Panels>
-
 </Tab.Group>
 
 </Step>
-
 <Step title="Event properties">
 
 Each event type has specific properties. See the tabs below for detailed property documentation for each event type.
 
 <Tab.Group tabs={["Generation","Trace","Span","Embedding"]}>
-
 <Tab.List>
 <Tab>Generation</Tab>
 <Tab>Trace</Tab>
 <Tab>Span</Tab>
 <Tab>Embedding</Tab>
 </Tab.List>
-
 <Tab.Panels>
-
 <Tab.Panel>
 <GenerationEvent />
 </Tab.Panel>
-
 <Tab.Panel>
 <TraceEvent />
 </Tab.Panel>
-
 <Tab.Panel>
 <SpanEvent />
 </Tab.Panel>
-
 <Tab.Panel>
 <EmbeddingEvent />
 </Tab.Panel>
-
 </Tab.Panels>
-
 </Tab.Group>
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>
 
 ## Large events

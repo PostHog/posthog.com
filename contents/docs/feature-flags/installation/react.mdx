@@ -17,48 +17,19 @@ import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocap
 <AgentIntegrationSection framework="React" />
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallReactSdk />
-
-</Step>
-
-<Step title="Add environment variables" badge="required">
-
-<ReactEnvVars />
-
-</Step>
-
-<Step title="Initialize PostHog" badge="required">
-
-<ReactInitPosthog />
-
-</Step>
-
-<Step title="Accessing PostHog in your code" badge="recommended">
-
-<ReactAccessPosthog />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<SendEventsAutocapture />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallReactSdk /></Step>
+<Step title="Add environment variables" badge="required"><ReactEnvVars /></Step>
+<Step title="Initialize PostHog" badge="required"><ReactInitPosthog /></Step>
+<Step title="Accessing PostHog in your code" badge="recommended"><ReactAccessPosthog /></Step>
+<Step title="Send events" badge="recommended"><SendEventsAutocapture /></Step>
 <Step title="Use feature flags" badge="required">
 
 <Tab.Group tabs={["Using hooks","Using PostHogFeature component"]}>
-
 <Tab.List>
 <Tab>Using hooks</Tab>
 <Tab>Using PostHogFeature component</Tab>
 </Tab.List>
-
 <Tab.Panels>
-
 <Tab.Panel>
 
 PostHog provides several hooks to make it easy to use feature flags in your React app. Use `useFeatureFlagEnabled` for boolean flags:
@@ -149,7 +120,6 @@ function App() {
 ```
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 The `PostHogFeature` component simplifies code by handling feature flag related logic:
@@ -187,23 +157,10 @@ If your flag has a payload, you can pass a function to children whose first argu
 ```
 
 </Tab.Panel>
-
 </Tab.Panels>
-
 </Tab.Group>
 
 </Step>
-
-<Step title="Running experiments" badge="optional">
-
-<RunningExperimentsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<FfNextSteps />
-
-</Step>
-
+<Step title="Running experiments" badge="optional"><RunningExperimentsStep /></Step>
+<Step title="Next steps" badge="recommended"><FfNextSteps /></Step>
 </Steps>

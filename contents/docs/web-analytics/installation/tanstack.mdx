@@ -13,13 +13,7 @@ import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocap
 <AgentIntegrationSection framework="TanStack Start" />
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallJsSdk />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallJsSdk /></Step>
 <Step title="Add environment variables" badge="required">
 
 Add your PostHog project token and host to your environment variables:
@@ -30,7 +24,6 @@ VITE_POSTHOG_HOST=<ph_client_api_host>
 ```
 
 </Step>
-
 <Step title="Initialize PostHog" badge="required">
 
 Wrap your app with the `PostHogProvider` component at the root of your application (such as `main.tsx`):
@@ -38,17 +31,6 @@ Wrap your app with the `PostHogProvider` component at the root of your applicati
 <ReactPosthogProvider />
 
 </Step>
-
-<Step title="Send events">
-
-<SendEventsAutocapture />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<WebNextSteps />
-
-</Step>
-
+<Step title="Send events"><SendEventsAutocapture /></Step>
+<Step title="Next steps" badge="recommended"><WebNextSteps /></Step>
 </Steps>

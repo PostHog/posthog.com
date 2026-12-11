@@ -9,7 +9,6 @@ import EnableSessionRecordingsStep from './_snippets/enable-session-recordings-s
 import WatchSessionRecordings from './_snippets/watch-session-recordings.mdx'
 
 <Steps>
-
 <Step title="Install the SDK" badge="required">
 
 Requires **Unity 2021.3 LTS** or later with **.NET Standard 2.1** API compatibility level.
@@ -23,13 +22,7 @@ https://github.com/PostHog/posthog-unity.git?path=com.posthog.unity
 See the [Unity SDK docs](/docs/libraries/unity) for other installation methods and full setup instructions.
 
 </Step>
-
-<Step title="Enable session recordings in project settings" badge="required">
-
-<EnableSessionRecordingsStep />
-
-</Step>
-
+<Step title="Enable session recordings in project settings" badge="required"><EnableSessionRecordingsStep /></Step>
 <Step title="Configure PostHog with session replay" badge="required">
 
 Add `SessionReplay = true` to your PostHog configuration. You can also configure it via the Unity Inspector in **Edit > Project Settings > PostHog**.
@@ -85,17 +78,6 @@ Unity Session Replay is controlled by local SDK configuration. Options like `Cap
 </CalloutBox>
 
 </Step>
-
-<Step title="Watch session recordings" badge="recommended">
-
-<WatchSessionRecordings />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<SrNextSteps />
-
-</Step>
-
+<Step title="Watch session recordings" badge="recommended"><WatchSessionRecordings /></Step>
+<Step title="Next steps" badge="recommended"><SrNextSteps /></Step>
 </Steps>

@@ -13,25 +13,9 @@ import IosSendEvents from '../../integrate/_snippets/ios-send-events.mdx'
 <AgentIntegrationSection framework="iOS" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
 <Steps>
-
-<Step title="Install dependency" badge="required">
-
-<InstallIosSdk />
-
-</Step>
-
-<Step title="Configure PostHog" badge="required">
-
-<IosConfigurePosthog />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<IosSendEvents />
-
-</Step>
-
+<Step title="Install dependency" badge="required"><InstallIosSdk /></Step>
+<Step title="Configure PostHog" badge="required"><IosConfigurePosthog /></Step>
+<Step title="Send events" badge="recommended"><IosSendEvents /></Step>
 <Step title="Set up exception autocapture" badge="recommended">
 
 <CalloutBox type="fyi" title="Remote configuration">
@@ -74,7 +58,6 @@ When enabled, this automatically captures `$exception` events for:
 Crashes are persisted to disk and sent as `$exception` events with level "fatal" on the next app launch.
 
 </Step>
-
 <Step title="Manually capture exceptions" badge="optional">
 
 ### Swift Error handling
@@ -123,7 +106,6 @@ do {
 This is helpful if you've built your own error handling logic or want to capture exceptions that are handled by your application code.
 
 </Step>
-
 <Step title="Configure in-app frames" badge="optional">
 
 By default, PostHog marks frames from your app's executable as "in-app" in stack traces, so you can focus on your code rather than system and third-party frameworks. Code linked statically into your app, such as most Swift packages, is part of the executable.
@@ -171,13 +153,7 @@ PostHogSDK.shared.setup(config)
 - From SDK version 4.0, other frameworks are not in-app. If your app ships its own code in another dynamic framework, add its name to `inAppIncludes`
 
 </Step>
-
-<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyErrorTrackingStep />
-
-</Step>
-
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
 <Step title="Upload dSYMs" badge="required">
 
 Great, you're capturing exceptions! The next step is to upload dSYM files so PostHog can symbolicate your crash reports and generate accurate stack traces.
@@ -187,7 +163,6 @@ Let's continue to the next section.
 <CallToAction className="my-2" size="sm" to="/docs/error-tracking/upload-source-maps/ios" external>Upload dSYMs</CallToAction>
 
 </Step>
-
 </Steps>
 
 # Limitations:

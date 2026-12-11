@@ -14,7 +14,6 @@ import WatchSessionRecordings from './_snippets/watch-session-recordings.mdx'
 <AgentIntegrationSection framework="Kotlin Multiplatform" />
 
 <Steps>
-
 <Step title="Install the dependency" badge="required">
 
 <InstallKmpSdk />
@@ -26,13 +25,7 @@ Session replay is captured on Android, iOS and the web. It is ignored on the JVM
 </CalloutBox>
 
 </Step>
-
-<Step title="Enable session recordings in project settings" badge="required">
-
-<EnableSessionRecordingsStep />
-
-</Step>
-
+<Step title="Enable session recordings in project settings" badge="required"><EnableSessionRecordingsStep /></Step>
 <Step title="Configure PostHog with session replay" badge="required">
 
 Add a `sessionReplay` block to your `PostHogConfig` in shared code. Here are all the available options:
@@ -80,14 +73,11 @@ val config = PostHogConfig("<ph_project_token>") {
 Pass that config to `PostHog.setup()`. Android needs the `Application` instance, so it takes `PostHogContext(application)` – every other target takes the no-argument `PostHogContext()`.
 
 <Tab.Group tabs={["Android","iOS and web"]}>
-
 <Tab.List>
 <Tab>Android</Tab>
 <Tab>iOS and web</Tab>
 </Tab.List>
-
 <Tab.Panels>
-
 <Tab.Panel>
 
 ```kotlin file=MyApplication.kt
@@ -105,7 +95,6 @@ class MyApplication : Application() {
 ```
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 ```kotlin file=Kotlin
@@ -113,25 +102,12 @@ PostHog.setup(config = config, context = PostHogContext())
 ```
 
 </Tab.Panel>
-
 </Tab.Panels>
-
 </Tab.Group>
 
 For more configuration options, see the [Kotlin Multiplatform session replay docs](/docs/libraries/kmp#session-replay).
 
 </Step>
-
-<Step title="Watch session recordings" badge="recommended">
-
-<WatchSessionRecordings />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<SrNextSteps />
-
-</Step>
-
+<Step title="Watch session recordings" badge="recommended"><WatchSessionRecordings /></Step>
+<Step title="Next steps" badge="recommended"><SrNextSteps /></Step>
 </Steps>

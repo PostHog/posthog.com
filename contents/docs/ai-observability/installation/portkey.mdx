@@ -41,16 +41,12 @@ import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 import CaptureOpenaiToolCalls from './_snippets/capture-openai-tool-calls.mdx'
 import GenerationPropertiesNote from './_snippets/generation-properties-note.mdx'
+import FullWorkingExamples from './_snippets/full-working-examples.mdx'
 
 <Steps>
-
 <Step title="Install dependencies" badge="required">
 
-<CalloutBox type="info" icon="IconInfo" title="Full working examples">
-
-See the complete [Node.js](https://github.com/PostHog/posthog-js/tree/e08ff1be/examples/example-ai-portkey) and [Python](https://github.com/PostHog/posthog-python/tree/7223c52/examples/example-ai-portkey) examples on GitHub.
-
-</CalloutBox>
+<FullWorkingExamples slug="portkey" jsRef="e08ff1be" pyRef="7223c52" />
 
 Install the PostHog SDK, the OpenAI SDK, and the Portkey SDK.
 
@@ -67,7 +63,6 @@ npm install @posthog/ai@8 posthog-node@6 openai portkey-ai
 </MultiLanguage>
 
 </Step>
-
 <Step title="Configure PostHog" badge="required">
 
 Create a PostHog client, then swap in PostHog's OpenAI wrapper, pointed at Portkey's
@@ -107,7 +102,6 @@ const client = new OpenAI({
 </MultiLanguage>
 
 </Step>
-
 <Step title="Call Portkey" badge="required">
 
 When you use the wrapped client to call Portkey, PostHog automatically captures an
@@ -152,23 +146,7 @@ const response = await client.chat.completions.create({
 <GenerationPropertiesNote />
 
 </Step>
-
-<Step title="Capture tool calls as spans" badge="optional">
-
-<CaptureOpenaiToolCalls />
-
-</Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Capture tool calls as spans" badge="optional"><CaptureOpenaiToolCalls /></Step>
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

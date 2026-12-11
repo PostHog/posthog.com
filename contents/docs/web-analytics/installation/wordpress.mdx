@@ -9,7 +9,6 @@ import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocap
 import WebHtmlSnippet from '../../integrate/_snippets/web-html-snippet.mdx'
 
 <Steps>
-
 <Step title="Install via plugin (recommended)" badge="required">
 
 Install a header/footer script plugin like [WPCode](https://wordpress.org/plugins/insert-headers-and-footers/) or similar. Go to the plugin settings and add a new header script with the following code:
@@ -19,7 +18,6 @@ Install a header/footer script plugin like [WPCode](https://wordpress.org/plugin
 Save and activate the script.
 
 </Step>
-
 <Step title="Alternative: Edit theme directly">
 
 Add the same code snippet to your theme's `header.php` file, just before the closing `</head>` tag. Note: this may be overwritten when updating themes.
@@ -31,7 +29,6 @@ See the [WordPress integration docs](/docs/libraries/wordpress) for more details
 </CalloutBox>
 
 </Step>
-
 <Step title="Send events" badge="recommended">
 
 <SendEventsAutocapture />
@@ -39,11 +36,5 @@ See the [WordPress integration docs](/docs/libraries/wordpress) for more details
 See the [WordPress integration docs](/docs/libraries/wordpress) for more details on tracking events.
 
 </Step>
-
-<Step title="Next steps" badge="recommended">
-
-<WebNextSteps />
-
-</Step>
-
+<Step title="Next steps" badge="recommended"><WebNextSteps /></Step>
 </Steps>

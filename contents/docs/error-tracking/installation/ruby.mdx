@@ -9,30 +9,14 @@ import LinkReleasesStep from './_snippets/link-releases-step.mdx'
 import VerifyErrorTrackingStep from './_snippets/verify-error-tracking-step.mdx'
 import InstallRubyGem from '../../integrate/_snippets/install-ruby-gem.mdx'
 import RubyConfigurePosthog from '../../integrate/_snippets/ruby-configure-posthog.mdx'
-import RubySendEvents from '../../integrate/_snippets/ruby-send-events.mdx'
+import RubySendEventsStep from '../../integrate/_snippets/ruby-send-events.mdx'
 
 <AgentIntegrationSection framework="Ruby" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
 <Steps>
-
-<Step title="Install the gem" badge="required">
-
-<InstallRubyGem />
-
-</Step>
-
-<Step title="Configure PostHog" badge="required">
-
-<RubyConfigurePosthog />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<RubySendEvents />
-
-</Step>
-
+<Step title="Install the gem" badge="required"><InstallRubyGem /></Step>
+<Step title="Configure PostHog" badge="required"><RubyConfigurePosthog /></Step>
+<Step title="Send events" badge="recommended"><RubySendEventsStep /></Step>
 <Step title="Manually capture exceptions" badge="required">
 
 > **Using Ruby on Rails?** The `posthog-rails` gem provides automatic exception capture for controllers and background jobs. Select "Ruby on Rails" from the SDK list for setup instructions.
@@ -63,17 +47,6 @@ The `capture_exception` method accepts the following parameters:
 | `additional_properties` | `Hash` | Additional properties to attach to the exception event (optional) |
 
 </Step>
-
-<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyErrorTrackingStep />
-
-</Step>
-
-<Step title="Link releases" badge="optional">
-
-<LinkReleasesStep platform="ruby" />
-
-</Step>
-
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
+<Step title="Link releases" badge="optional"><LinkReleasesStep platform="ruby" /></Step>
 </Steps>

@@ -1,0 +1,24 @@
+<>
+    {props.node ? (
+        <p>
+            On Node, install <inlineCode>posthog-node</inlineCode> and pass the client as the{' '}
+            <inlineCode>client</inlineCode> option of your <inlineCode>PostHogSpanProcessor</inlineCode>. Without it,
+            the processor doesn&apos;t read the context.
+        </p>
+    ) : null}
+    {props.go ? (
+        <p>
+            In Go, <inlineCode>posthog.NewRequestContextMiddleware</inlineCode> fills the context for each HTTP request
+            from the <inlineCode>X-PostHog-Distinct-Id</inlineCode> and <inlineCode>X-PostHog-Session-Id</inlineCode>{' '}
+            headers. The session header sets the web session ID (<inlineCode>$session_id</inlineCode>), not{' '}
+            <inlineCode>$ai_session_id</inlineCode>, so set <inlineCode>$ai_session_id</inlineCode> in{' '}
+            <inlineCode>Properties</inlineCode> to group traces in the Sessions tab.
+        </p>
+    ) : null}
+    <p>
+        A distinct ID set this way takes priority over a <inlineCode>posthog.distinct_id</inlineCode> resource
+        attribute, so you can keep the resource attribute as the fallback for work outside a request. If your
+        instrumentation already sets the <inlineCode>gen_ai.conversation.id</inlineCode> attribute, PostHog uses it as
+        the session ID, and an explicit <inlineCode>$ai_session_id</inlineCode> takes priority over it.
+    </p>
+</>

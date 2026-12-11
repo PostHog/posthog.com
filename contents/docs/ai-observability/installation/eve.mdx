@@ -37,7 +37,6 @@ import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
 <Steps>
-
 <Step title="Install dependencies" badge="required">
 
 Install PostHog AI, its OpenTelemetry peer dependencies, and Vercel's OpenTelemetry package.
@@ -49,7 +48,6 @@ npm install @posthog/ai@8 @opentelemetry/api @opentelemetry/exporter-trace-otlp-
 > **Version note:** This example uses `projectToken`, which is available in `@posthog/ai` 7.19.6 and later. Earlier 7.x versions use `apiKey`.
 
 </Step>
-
 <Step title="Set environment variables" badge="required">
 
 Set your PostHog project token and host in your Eve project's environment.
@@ -60,7 +58,6 @@ POSTHOG_HOST=<ph_client_api_host>
 ```
 
 </Step>
-
 <Step title="Add Eve instrumentation" badge="required">
 
 Create `agent/instrumentation.ts`. Eve discovers this file and starts the exporter when your agent server starts. The optional `events` handler uses [Eve runtime context](https://eve.dev/docs/guides/instrumentation#runtime-context) to identify spans with the user who started the session, falling back to the caller for the current turn.
@@ -110,17 +107,6 @@ You can expect captured `$ai_generation` events to have the following properties
 <NotableGenerationProperties />
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

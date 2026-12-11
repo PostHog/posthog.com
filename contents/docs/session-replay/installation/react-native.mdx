@@ -14,7 +14,6 @@ import WatchSessionRecordings from './_snippets/watch-session-recordings.mdx'
 <AgentIntegrationSection framework="React Native" />
 
 <Steps>
-
 <Step title="Install the packages" badge="required">
 
 Install the PostHog React Native library, its dependencies, and the session replay plugin:
@@ -54,13 +53,7 @@ Session replay requires PostHog React Native SDK version 3.2.0 or higher. We rec
 </CalloutBox>
 
 </Step>
-
-<Step title="Enable session recordings in project settings" badge="required">
-
-<EnableSessionRecordingsStep />
-
-</Step>
-
+<Step title="Enable session recordings in project settings" badge="required"><EnableSessionRecordingsStep /></Step>
 <Step title="Configure PostHog with session replay" badge="required">
 
 Add `enableSessionReplay: true` to your PostHog configuration. Here are all the available options:
@@ -148,26 +141,13 @@ Requires React Native 0.75+, Android API 26+, iOS 15+, and Xcode 26+. On React N
 </CalloutBox>
 
 </Step>
-
-<Step title="Watch session recordings" badge="recommended">
-
-<WatchSessionRecordings />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<SrNextSteps />
-
-</Step>
-
+<Step title="Watch session recordings" badge="recommended"><WatchSessionRecordings /></Step>
+<Step title="Next steps" badge="recommended"><SrNextSteps /></Step>
 </Steps>
 
 ## iOS dependency resolution
 
-<ReactNativeCocoaPodsNotice>
-
-</ReactNativeCocoaPodsNotice>
+<ReactNativeCocoaPodsNotice />
 
 From `@posthog/react-native-plugin` 3.0, `posthog-ios` always comes from Swift Package Manager. The plugin itself installs one of two ways:
 

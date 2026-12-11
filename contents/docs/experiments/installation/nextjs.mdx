@@ -17,38 +17,19 @@ import NextjsInitPosthog from '../../integrate/_snippets/nextjs-init-posthog.mdx
 <AgentIntegrationSection framework="Next.js" />
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallJsSdk />
-
-</Step>
-
-<Step title="Add environment variables" badge="required">
-
-<NextjsEnvVars />
-
-</Step>
-
-<Step title="Initialize PostHog" badge="required">
-
-<NextjsInitPosthog />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallJsSdk /></Step>
+<Step title="Add environment variables" badge="required"><NextjsEnvVars /></Step>
+<Step title="Initialize PostHog" badge="required"><NextjsInitPosthog /></Step>
 <Step title="Implement your experiment" badge="required">
 
 Experiments run on top of our feature flags. You can define which version of your code runs based on the return value of the feature flag:
 
 <Tab.Group tabs={["Client-side","Server-side"]}>
-
 <Tab.List>
 <Tab>Client-side</Tab>
 <Tab>Server-side</Tab>
 </Tab.List>
-
 <Tab.Panels>
-
 <Tab.Panel>
 
 For client-side experiments in React components, you can use the `useFeatureFlagVariantKey` hook or the `PostHogFeature` component:
@@ -56,7 +37,6 @@ For client-side experiments in React components, you can use the `useFeatureFlag
 <ExperimentCodeReact />
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 For server-side experiments in API routes or server actions, use `posthog-node`:
@@ -64,23 +44,10 @@ For server-side experiments in API routes or server actions, use `posthog-node`:
 <ExperimentCodeNode />
 
 </Tab.Panel>
-
 </Tab.Panels>
-
 </Tab.Group>
 
 </Step>
-
-<Step title="Run your experiment" badge="required">
-
-<RunExperimentStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<ExperimentsNextSteps />
-
-</Step>
-
+<Step title="Run your experiment" badge="required"><RunExperimentStep /></Step>
+<Step title="Next steps" badge="recommended"><ExperimentsNextSteps /></Step>
 </Steps>

@@ -54,13 +54,7 @@ import AgentProxyCallout from './_snippets/agent-proxy-callout.mdx'
 import InstallPythonPosthogSdk from './_snippets/install-python-posthog-sdk.mdx'
 
 <Steps>
-
-<Step title="Install the PostHog SDK" badge="required">
-
-<InstallPythonPosthogSdk />
-
-</Step>
-
+<Step title="Install the PostHog SDK" badge="required"><InstallPythonPosthogSdk /></Step>
 <Step title="Install the Claude Agent SDK" badge="required">
 
 Install the Claude Agent SDK. PostHog instruments your agent queries by wrapping the `query()` function. The PostHog SDK **does not** proxy your calls.
@@ -72,7 +66,6 @@ pip install claude-agent-sdk
 <AgentProxyCallout />
 
 </Step>
-
 <Step title="Initialize PostHog and run a query" badge="required">
 
 Initialize PostHog with your project token and host from [your project
@@ -125,7 +118,6 @@ You can expect captured `$ai_generation` events to have the following properties
 <NotableGenerationProperties />
 
 </Step>
-
 <Step title="Reusable configuration with instrument()" badge="optional">
 
 If you make multiple `query()` calls with the same PostHog configuration, use `instrument()` to configure once and reuse across queries.
@@ -172,7 +164,6 @@ async for msg in ph.query(
 ```
 
 </Step>
-
 <Step title="Tool usage and multi-turn conversations" badge="optional">
 
 The recommended example above already runs a tool-using query, and `max_turns` lets
@@ -202,7 +193,6 @@ Across the whole query, PostHog captures:
 - An `$ai_trace` event grouping the entire conversation with total cost and latency
 
 </Step>
-
 <Step title="Multi-turn conversations with history" badge="optional">
 
 For stateful, multi-turn conversations where each follow-up has full context from previous turns, use `PostHogClaudeSDKClient`. This wraps the Claude Agent SDK's `ClaudeSDKClient` and instruments each turn automatically. All turns share a single trace.
@@ -248,17 +238,6 @@ client disconnects, exiting the `async with` block, it emits a single `$ai_trace
 event covering the entire session with aggregate latency.
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

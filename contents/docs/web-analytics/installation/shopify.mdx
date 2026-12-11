@@ -8,13 +8,11 @@ import WebNextSteps from './_snippets/web-next-steps.mdx'
 import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocapture.mdx'
 
 <Steps>
-
 <Step title="Open theme editor" badge="required">
 
 In your Shopify admin, go to **Online Store** > **Themes**. Click **Actions** > **Edit code** on your current theme.
 
 </Step>
-
 <Step title="Add the PostHog snippet" badge="required">
 
 Open `theme.liquid` and paste the following code just before the closing `</head>` tag:
@@ -32,7 +30,6 @@ Open `theme.liquid` and paste the following code just before the closing `</head
 Click **Save**.
 
 </Step>
-
 <Step title="Send events" badge="recommended">
 
 <SendEventsAutocapture />
@@ -40,11 +37,5 @@ Click **Save**.
 See the [Shopify integration docs](/docs/libraries/shopify) for tracking checkout events and revenue.
 
 </Step>
-
-<Step title="Next steps" badge="recommended">
-
-<WebNextSteps />
-
-</Step>
-
+<Step title="Next steps" badge="recommended"><WebNextSteps /></Step>
 </Steps>

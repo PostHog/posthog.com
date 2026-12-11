@@ -14,25 +14,9 @@ import KmpSendEvents from '../../integrate/_snippets/kmp-send-events.mdx'
 <AgentIntegrationSection framework="Kotlin Multiplatform" />
 
 <Steps>
-
-<Step title="Install the dependency" badge="required">
-
-<InstallKmpSdk />
-
-</Step>
-
-<Step title="Configure PostHog" badge="required">
-
-<KmpConfigurePosthog />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<KmpSendEvents />
-
-</Step>
-
+<Step title="Install the dependency" badge="required"><InstallKmpSdk /></Step>
+<Step title="Configure PostHog" badge="required"><KmpConfigurePosthog /></Step>
+<Step title="Send events" badge="recommended"><KmpSendEvents /></Step>
 <Step title="Evaluate boolean feature flags" badge="required">
 
 Flags are preloaded on setup, so this call is synchronous:
@@ -46,7 +30,6 @@ if (PostHog.isFeatureEnabled("flag-key")) {
 ```
 
 </Step>
-
 <Step title="Evaluate multivariate feature flags" badge="optional">
 
 For multivariate flags, check which variant the user has been assigned:
@@ -59,7 +42,6 @@ when (PostHog.getFeatureFlag("flag-key")) {
 ```
 
 </Step>
-
 <Step title="Reload flags after identifying" badge="optional">
 
 Flags are fetched on setup and cached. If a user's properties change – for example, after `identify` – reload them so they reflect the latest state:
@@ -71,17 +53,6 @@ PostHog.reloadFeatureFlags {
 ```
 
 </Step>
-
-<Step title="Running experiments" badge="optional">
-
-<RunningExperimentsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<FfNextSteps />
-
-</Step>
-
+<Step title="Running experiments" badge="optional"><RunningExperimentsStep /></Step>
+<Step title="Next steps" badge="recommended"><FfNextSteps /></Step>
 </Steps>

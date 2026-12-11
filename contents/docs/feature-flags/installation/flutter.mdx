@@ -14,30 +14,12 @@ import InstallFlutterSdk from '../../integrate/_snippets/install-flutter-sdk.mdx
 
 <AgentIntegrationSection framework="Flutter" />
 
-<FlutterCocoaPodsNotice>
-
-</FlutterCocoaPodsNotice>
+<FlutterCocoaPodsNotice />
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallFlutterSdk />
-
-</Step>
-
-<Step title="Platform setup" badge="required">
-
-<FlutterPlatformSetup />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<FlutterSendEvents />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallFlutterSdk /></Step>
+<Step title="Platform setup" badge="required"><FlutterPlatformSetup /></Step>
+<Step title="Send events" badge="recommended"><FlutterSendEvents /></Step>
 <Step title="Evaluate boolean feature flags" badge="required">
 
 Check if a feature flag is enabled:
@@ -52,7 +34,6 @@ if (isMyFlagEnabled) {
 ```
 
 </Step>
-
 <Step title="Evaluate multivariate feature flags" badge="optional">
 
 For multivariate flags, check which variant the user has been assigned:
@@ -67,17 +48,6 @@ if (enabledVariant == 'variant-key') { // replace 'variant-key' with the key of 
 ```
 
 </Step>
-
-<Step title="Running experiments" badge="optional">
-
-<RunningExperimentsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<FfNextSteps />
-
-</Step>
-
+<Step title="Running experiments" badge="optional"><RunningExperimentsStep /></Step>
+<Step title="Next steps" badge="recommended"><FfNextSteps /></Step>
 </Steps>

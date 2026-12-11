@@ -45,16 +45,12 @@ tableOfContents: [
 import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 import GenerationPropertiesNote from './_snippets/generation-properties-note.mdx'
+import FullWorkingExamples from './_snippets/full-working-examples.mdx'
 
 <Steps>
-
 <Step title="Install dependencies" badge="required">
 
-<CalloutBox type="info" icon="IconInfo" title="Full working examples">
-
-See the complete [Node.js](https://github.com/PostHog/posthog-js/tree/main/examples/example-ai-gemini) and [Python](https://github.com/PostHog/posthog-python/tree/main/examples/example-ai-gemini) examples on GitHub.
-
-</CalloutBox>
+<FullWorkingExamples slug="gemini" pyRef="main" />
 
 Install the PostHog SDK and the Google Gen AI SDK.
 
@@ -75,7 +71,6 @@ PostHog doesn't have a Go wrapper for this SDK yet. Use the [OpenTelemetry integ
 </MultiLanguage>
 
 </Step>
-
 <Step title="Configure PostHog" badge="required">
 
 Create a PostHog client, then swap in PostHog's Google Gen AI wrapper.
@@ -136,7 +131,6 @@ const client = new GoogleGenAI({
 </MultiLanguage>
 
 </Step>
-
 <Step title="Call Google Gen AI LLMs" badge="required">
 
 When you use the wrapped client to call Gemini, PostHog automatically captures an
@@ -191,7 +185,6 @@ pass it to every call in that task.
 <GenerationPropertiesNote />
 
 </Step>
-
 <Step title="Capture tool calls as spans" badge="optional">
 
 For standard responses, the posthog client captures it as a generation. For all tool
@@ -246,7 +239,6 @@ See [spans](/docs/ai-observability/spans) for the full list of span
 properties.
 
 </Step>
-
 <Step title="Capture embeddings" badge="optional">
 
 PostHog can also capture embedding generations as `$ai_embedding` events. The wrapped client captures these automatically when you use the `embed_content` API:
@@ -270,17 +262,6 @@ const response = await client.models.embedContent({
 </MultiLanguage>
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

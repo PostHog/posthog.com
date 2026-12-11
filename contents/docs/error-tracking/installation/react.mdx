@@ -18,43 +18,12 @@ import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocap
 <AgentIntegrationSection framework="React" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallReactSdk />
-
-</Step>
-
-<Step title="Add environment variables" badge="required">
-
-<ReactEnvVars />
-
-</Step>
-
-<Step title="Initialize PostHog" badge="required">
-
-<ReactInitPosthog />
-
-</Step>
-
-<Step title="Accessing PostHog in your code" badge="recommended">
-
-<ReactAccessPosthog />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<SendEventsAutocapture />
-
-</Step>
-
-<Step title="Set up exception autocapture" badge="recommended">
-
-<WebExceptionAutocapture />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallReactSdk /></Step>
+<Step title="Add environment variables" badge="required"><ReactEnvVars /></Step>
+<Step title="Initialize PostHog" badge="required"><ReactInitPosthog /></Step>
+<Step title="Accessing PostHog in your code" badge="recommended"><ReactAccessPosthog /></Step>
+<Step title="Send events" badge="recommended"><SendEventsAutocapture /></Step>
+<Step title="Set up exception autocapture" badge="recommended"><WebExceptionAutocapture /></Step>
 <Step title="Set up error boundaries" badge="optional">
 
 You can use the `PostHogErrorBoundary` component to capture rendering errors thrown by components:
@@ -78,23 +47,7 @@ const YourFallbackComponent = ({ error, componentStack, exceptionEvent }) => {
 ```
 
 </Step>
-
-<Step title="Manually capture exceptions" badge="optional">
-
-<CaptureExceptionJs />
-
-</Step>
-
-<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyErrorTrackingStep />
-
-</Step>
-
-<Step title="Upload source maps" badge="required">
-
-<UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/react" />
-
-</Step>
-
+<Step title="Manually capture exceptions" badge="optional"><CaptureExceptionJs /></Step>
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
+<Step title="Upload source maps" badge="required"><UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/react" /></Step>
 </Steps>

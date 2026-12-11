@@ -13,25 +13,9 @@ import SurveysNextSteps from './_snippets/surveys-next-steps.mdx'
 <AgentIntegrationSection framework="React Native" />
 
 <Steps>
-
-<Step title="Install the package" badge="required">
-
-<InstallReactNativeSdk />
-
-</Step>
-
-<Step title="Configure PostHog" badge="required">
-
-<ReactNativeConfigurePosthog />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<ReactNativeSendEvents />
-
-</Step>
-
+<Step title="Install the package" badge="required"><InstallReactNativeSdk /></Step>
+<Step title="Configure PostHog" badge="required"><ReactNativeConfigurePosthog /></Step>
+<Step title="Send events" badge="recommended"><ReactNativeSendEvents /></Step>
 <Step title="Install surveys dependencies" badge="required">
 
 Other than the PostHog SDK, Surveys requires a few additional dependencies to be installed.
@@ -49,7 +33,6 @@ npm i -s react-native-safe-area-context react-native-svg
 </MultiLanguage>
 
 </Step>
-
 <Step title="Add the surveys provider" badge="required">
 
 Add `PostHogSurveyProvider` to your app anywhere inside `PostHogProvider`. This component fetches surveys. It also acts as the root for where popover surveys are rendered.
@@ -77,13 +60,7 @@ You can also pass your `client` instance to the `PostHogSurveyProvider`.
 ```
 
 </Step>
-
-<Step title="Next steps" badge="recommended">
-
-<SurveysNextSteps />
-
-</Step>
-
+<Step title="Next steps" badge="recommended"><SurveysNextSteps /></Step>
 </Steps>
 
 ## Supported features

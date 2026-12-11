@@ -3,14 +3,11 @@ import Tab from 'components/Tab'
 In your `src/main.ts`, initialize PostHog using your project token and instance address:
 
 <Tab.Group tabs={["Angular 17+","Angular 16 and below"]}>
-
 <Tab.List>
 <Tab>Angular 17+</Tab>
 <Tab>Angular 16 and below</Tab>
 </Tab.List>
-
 <Tab.Panels>
-
 <Tab.Panel>
 
 For Angular v17 and above, you can set up PostHog as a singleton service.
@@ -70,7 +67,6 @@ export class AppComponent {
 ```
 
 </Tab.Panel>
-
 <Tab.Panel>
 
 In your `src/main.ts`, initialize PostHog using your project API
@@ -93,7 +89,5 @@ bootstrapApplication(AppComponent, appConfig)
 ```
 
 </Tab.Panel>
-
 </Tab.Panels>
-
 </Tab.Group>

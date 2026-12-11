@@ -40,16 +40,12 @@ tableOfContents: [
 import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
 import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 import GenerationPropertiesNote from './_snippets/generation-properties-note.mdx'
+import FullWorkingExamples from './_snippets/full-working-examples.mdx'
 
 <Steps>
-
 <Step title="Install dependencies" badge="required">
 
-<CalloutBox type="fyi" icon="IconInfo" title="Full working examples">
-
-See the complete [Node.js](https://github.com/PostHog/posthog-js/tree/main/examples/example-ai-cloudflare-ai-gateway) and [Python](https://github.com/PostHog/posthog-python/tree/master/examples/example-ai-cloudflare-ai-gateway) examples on GitHub.
-
-</CalloutBox>
+<FullWorkingExamples slug="cloudflare-ai-gateway" type="fyi" />
 
 Install the PostHog SDK and the OpenAI SDK.
 
@@ -66,7 +62,6 @@ npm install @posthog/ai@8 posthog-node@6 openai
 </MultiLanguage>
 
 </Step>
-
 <Step title="Configure PostHog" badge="required">
 
 Create a PostHog client, then swap in PostHog's OpenAI wrapper, pointed at your
@@ -110,7 +105,6 @@ const client = new OpenAI({
 </MultiLanguage>
 
 </Step>
-
 <Step title="Call Cloudflare AI Gateway" badge="required">
 
 When you use the wrapped client to call Cloudflare AI Gateway, PostHog automatically
@@ -157,7 +151,6 @@ const response = await client.chat.completions.create({
 <GenerationPropertiesNote />
 
 </Step>
-
 <Step title="Capture tool calls as spans" badge="optional">
 
 For standard responses, the posthog client captures it as a generation. For all tool
@@ -212,17 +205,6 @@ See [spans](/docs/ai-observability/spans) for the full list of span
 properties.
 
 </Step>
-
-<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyLlmEventsStep />
-
-</Step>
-
-<Step title="Next steps" badge="recommended">
-
-<LlmaNextSteps />
-
-</Step>
-
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
 </Steps>

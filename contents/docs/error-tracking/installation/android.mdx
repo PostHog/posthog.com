@@ -13,25 +13,9 @@ import InstallAndroidSdk from '../../integrate/_snippets/install-android-sdk.mdx
 <AgentIntegrationSection framework="Android" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
 <Steps>
-
-<Step title="Install the dependency" badge="required">
-
-<InstallAndroidSdk />
-
-</Step>
-
-<Step title="Configure PostHog" badge="required">
-
-<AndroidConfigurePosthog />
-
-</Step>
-
-<Step title="Send events" badge="recommended">
-
-<AndroidSendEvents />
-
-</Step>
-
+<Step title="Install the dependency" badge="required"><InstallAndroidSdk /></Step>
+<Step title="Configure PostHog" badge="required"><AndroidConfigurePosthog /></Step>
+<Step title="Send events" badge="recommended"><AndroidSendEvents /></Step>
 <Step title="Set up exception autocapture" badge="recommended">
 
 <CalloutBox type="fyi" title="Client-side configuration only">
@@ -68,7 +52,6 @@ These features will be added in a future release.
 </CalloutBox>
 
 </Step>
-
 <Step title="Manually capture exceptions" badge="optional">
 
 It is also possible to manually capture exceptions using the `captureException` method:
@@ -83,13 +66,7 @@ PostHog.captureException(
 This is helpful if you've built your own error handling logic or want to capture exceptions that are handled by your application code.
 
 </Step>
-
-<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint>
-
-<VerifyErrorTrackingStep />
-
-</Step>
-
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
 <Step title="Upload mapping files" badge="required">
 
 Great, you're capturing exceptions! The next step is to upload ProGuard/R8 mapping files so PostHog can deobfuscate your stack traces.
@@ -99,5 +76,4 @@ Let's continue to the next section.
 <CallToAction className="my-2" size="sm" to="/docs/error-tracking/upload-mappings/android" external>Upload mapping files</CallToAction>
 
 </Step>
-
 </Steps>
