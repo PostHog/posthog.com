@@ -7,8 +7,17 @@
  * base strings.
  */
 
+// The plain install command for people. hog's wizard does what `@posthog/wizard` does without a subcommand.
+// Product subcommands (`mcp add`, `error-tracking`, …) stay on `@posthog/wizard`, because hog wizard has none yet.
+export const HOG_WIZARD_COMMAND = 'npx hog wizard'
+const HOG_WIZARD_COPY_COMMAND = 'npx -y hog@latest wizard'
+// The old plain command. Home still shows it, until the website team moves Home to hog.
+export const LEGACY_WIZARD_COMMAND = 'npx @posthog/wizard'
+export const LEGACY_WIZARD_COPY_COMMAND = 'npx -y @posthog/wizard@latest'
+
 /**
- * Inline wizard command. The display is always the clean `npx @posthog/wizard …`; the copy always
+ * Inline wizard command. Without a subcommand it is `npx hog wizard`. With one, it is `npx @posthog/wizard <subcommand>`.
+ * The display is always the clean form; the copy always
  * pins `-y` (auto-confirms the npx prompt) and `@latest` (freshness). There is intentionally no flag
  * to toggle `@latest` — it is always copied, never displayed. The subcommand is appended last, to both.
  *
@@ -32,7 +41,10 @@ export function buildWizardCommand({
     if (fullCommand) {
         return { displayCommand: fullCommand, copyCommand: copyOverride || fullCommand }
     }
-    const tail = subcommand ? ` ${subcommand}` : ''
+    if (!subcommand) {
+        return { displayCommand: HOG_WIZARD_COMMAND, copyCommand: copyOverride || HOG_WIZARD_COPY_COMMAND }
+    }
+    const tail = ` ${subcommand}`
     return {
         displayCommand: `npx @posthog/wizard${tail}`,
         copyCommand: copyOverride || `npx -y @posthog/wizard@latest${tail}`,

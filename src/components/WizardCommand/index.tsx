@@ -21,6 +21,10 @@ type WizardCommandProps = {
     slim?: boolean
     variant?: 'default' | 'bordered'
     onCopy?: () => void
+    /** Show and copy this whole command instead of building one. See PlatformInstall's `fullCommand`. */
+    fullCommand?: string
+    /** Copy this instead of `fullCommand`. */
+    copyCommand?: string
     /**
      * Swap `command` for another subcommand while a feature flag is on. The server render and the
      * first client render show `command`; the swap happens once flags load, or not at all when they
@@ -67,6 +71,8 @@ function InlineWizardCommand({
     slim = false,
     variant = 'default',
     onCopy,
+    fullCommand,
+    copyCommand,
 }: Omit<WizardCommandProps, 'flagCommand'>): JSX.Element {
     return (
         <PlatformInstall
@@ -77,6 +83,8 @@ function InlineWizardCommand({
             bordered={variant === 'bordered'}
             className={className}
             onCopy={onCopy}
+            fullCommand={fullCommand}
+            copyCommand={copyCommand}
         />
     )
 }

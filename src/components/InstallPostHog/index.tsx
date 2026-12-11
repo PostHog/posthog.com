@@ -5,9 +5,7 @@ import { SingleCodeBlock } from 'components/CodeBlock'
 import Audience from 'components/Docs/Audience'
 import { AGENT_PROMPT } from 'components/CLIPage/install'
 import type { FlagCommand } from 'components/WizardCommand'
-
-/** Runs hog's wizard once, without installing hog. People get the wizard. Agents get the prompt, which runs `hog setup`. */
-export const HOG_WIZARD_COMMAND = 'npx hog wizard'
+import { HOG_WIZARD_COMMAND } from 'components/PlatformInstall/buildCommand'
 
 /**
  * The agent prompt. With a product, it names the product, e.g. "Set up PostHog with error tracking:
