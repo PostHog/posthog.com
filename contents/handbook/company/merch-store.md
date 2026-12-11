@@ -87,6 +87,8 @@ As always, we expect you to use this with restraint and with your own good judge
 
 Please note that any free merch received outside of your birthday kit, work anniversary kit, or new hire kit is considered a taxable benefit in most jurisdictions and may be subject to tax. If you have questions about how this applies to you, we recommend checking with your local tax advisor. We will send the details of any free merch you have claimed to payroll once a year (usually in December) and any tax due will be deducted from that payroll (please note this is jurisdiction dependent, and also depends on your employment type at PostHog).
 
+For gifts that PostHog sends, we will use the address you have provided in Deel, please ensure you keep this up to date to avoid multiple shipments and redirecting deliveries.
+
 For select exclusive or higher-value items, a cost-price discount code will be shared at the time of launch in lieu of the complimentary allowance, this will always be clearly communicated in advance. 
 
 ### YC Deal
