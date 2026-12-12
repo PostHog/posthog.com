@@ -24,7 +24,7 @@ const KIND: Record<TraceTreeRow['kind'], { text: string; classes: string }> = {
     session: { text: '$ai_session_id', classes: 'bg-transparent text-secondary border border-dashed border-primary' },
     trace: { text: '$ai_trace', classes: 'bg-purple/10 text-purple border border-purple/40' },
     span: { text: '$ai_span', classes: 'bg-accent text-secondary border border-primary dark:bg-accent-dark' },
-    generation: { text: '$ai_generation', classes: 'bg-orange/10 text-orange border border-orange/40' },
+    generation: { text: '$ai_generation', classes: 'bg-green/10 text-green border border-green/40' },
 }
 
 export default function TraceTree({ rows }: { rows: TraceTreeRow[] }): JSX.Element {
