@@ -14,7 +14,7 @@ At its most basic level, a survey is a collection of response events. If you wan
 
 ```js-web
 'use client'
-import { usePostHog } from '@posthog/react';
+import { usePostHog } from '@posthog/next';
 
 export default function Feedback() {
   const posthog = usePostHog();
@@ -342,7 +342,7 @@ As an example, we can use `getActiveMatchingSurveys()` to make our Next.js feedb
 
 ```js-web
 'use client'
-import { usePostHog } from '@posthog/react';
+import { usePostHog } from '@posthog/next';
 import { useEffect, useState } from 'react';
 
 export default function Feedback() {

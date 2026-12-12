@@ -4511,6 +4511,10 @@
             "destination": "/docs/libraries/next-js:ext?"
         },
         {
+            "source": "/docs/libraries/next-js/posthog-next:ext(\\.md)?",
+            "destination": "/docs/libraries/next-js:ext?"
+        },
+        {
             "source": "/docs/integrate/sentry:ext(\\.md)?",
             "destination": "/docs/error-tracking:ext?"
         },

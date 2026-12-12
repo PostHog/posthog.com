@@ -1,6 +1,73 @@
 ---
 title: Next.js
 platformLogo: nextjs
+tableOfContents: [
+    {
+        url: 'install-posthognext',
+        value: 'Install @posthog/next',
+        depth: 1,
+    },
+    {
+        url: 'add-your-environment-variables',
+        value: 'Add your environment variables',
+        depth: 1,
+    },
+    {
+        url: 'add-the-proxy-file',
+        value: 'Add the proxy file',
+        depth: 1,
+    },
+    {
+        url: 'wrap-your-app-with-posthogprovider',
+        value: 'Wrap your app with PostHogProvider',
+        depth: 1,
+    },
+    {
+        url: 'access-posthog-in-client-components',
+        value: 'Access PostHog in client components',
+        depth: 1,
+    },
+    {
+        url: 'identify-your-user',
+        value: 'Identify your user',
+        depth: 1,
+    },
+    {
+        url: 'use-posthog-on-the-server',
+        value: 'Use PostHog on the server',
+        depth: 1,
+    },
+    {
+        url: 'link-server-spans-to-sessions',
+        value: 'Link server spans to sessions',
+        depth: 1,
+    },
+    {
+        url: 'capture-errors',
+        value: 'Capture errors',
+        depth: 1,
+    },
+    {
+        url: 'configure-advanced-options',
+        value: 'Configure advanced options',
+        depth: 1,
+    },
+    {
+        url: 'upgrading-from-0x-to-10',
+        value: 'Upgrading from 0.x to 1.0',
+        depth: 1,
+    },
+    {
+        url: 'manual-setup-without-posthognext',
+        value: 'Manual setup without @posthog/next',
+        depth: 1,
+    },
+    {
+        url: 'further-reading',
+        value: 'Further reading',
+        depth: 1,
+    },
+]
 features:
   eventCapture: true
   userIdentification: true
@@ -13,50 +80,142 @@ features:
   errorTracking: true
 ---
 
-import TracingHeaders from '../../_snippets/tracing-headers.mdx'
+import { Steps, Step } from 'components/Docs/Steps'
+import Tab from 'components/Tab'
+import AgentIntegrationSection from '../../components/AgentIntegrationSection.mdx'
+import CspAllowancesCallout from '../../_snippets/csp-allowances-callout.mdx'
+import DetailSetUpReverseProxy from '../../integrate/_snippets/details/set-up-reverse-proxy.mdx'
+import DetailGroupProductsInOneProject from '../../integrate/_snippets/details/group-products-in-one-project.mdx'
+import DetailPostHogIPs from '../../integrate/_snippets/details/posthog-ips.mdx'
+import AppProviderSetup from './_snippets/posthog-next-app-provider.mdx'
+import PagesProviderSetup from './_snippets/posthog-next-pages-provider.mdx'
+import AppServerSetup from './_snippets/posthog-next-app-server-setup.mdx'
+import PagesServerSetup from './_snippets/posthog-next-pages-server-setup.mdx'
+import NextJSInstall from '../../integrate/_snippets/nextjs/install-nextjs.mdx'
+import InstrumentationClientSetup from './_snippets/instrumentation-client-access.mdx'
+import NextJSInstallServer from '../../integrate/_snippets/nextjs/install-nextjs-server.mdx'
 
-import DetailSetUpReverseProxy from "../../integrate/_snippets/details/set-up-reverse-proxy.mdx"
-import DetailGroupProductsInOneProject from "../../integrate/_snippets/details/group-products-in-one-project.mdx"
-import DetailPostHogIPs from "../../integrate/_snippets/details/posthog-ips.mdx"
+PostHog makes it easy to get data about traffic and usage of your [Next.js](https://nextjs.org/) app. `@posthog/next` is the recommended package for integrating PostHog into Next.js (both App Router and Pages Router). It handles common client and server patterns out of the box:
 
-PostHog makes it easy to get data about traffic and usage of your [Next.js](https://nextjs.org/) app. Integrating PostHog into your site enables analytics about user behavior, custom events capture, session recordings, feature flags, and more.
-
-This guide walks you through integrating PostHog into your Next.js app using the [React](/docs/libraries/react) and the [Node.js](/docs/libraries/node) SDKs.
-
-> You can see a working example of this integration in our [Next.js demo app](https://github.com/PostHog/posthog-js/tree/main/playground/nextjs).
-
-Next.js has both client and server-side rendering, as well as pages and app routers. We'll cover all of these options in this guide.
-
-> **Try `@posthog/next` (pre-release):** A simplified Next.js integration with synchronized client/server identity, server-side flag bootstrapping, and a built-in API proxy. [Read the setup guide →](/docs/libraries/next-js/posthog-next)
+- **Synchronized analytics identity across client and server**, so both sides share the same user automatically
+- **Trusted server-side identity resolution** from your authentication session for server events and feature flag evaluations
+- **Server-side feature flag bootstrapping** so hooks return real values immediately with no flicker
+- **Eager client initialization** so PostHog is always available when your components render
+- **Built-in API proxy** that routes SDK traffic and static assets through your domain while stripping sensitive cookies and headers
+- **Automatic browser exception capture, pageleave tracking, and event flushing** with no manual `shutdown()` or `flush()` calls needed
 
 ## Prerequisites
 
-To follow this guide along, you need:
+To follow this guide, you need:
 
-1. A PostHog instance (either [Cloud](https://app.posthog.com/signup) or [self-hosted](/docs/self-host))
-2. A Next.js application
-
-import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+1. A PostHog instance ([Cloud](https://app.posthog.com/signup) or [self-hosted](/docs/self-host))
+2. A Next.js 13.0.0+ application running on Node.js 20.20+ or 22.22+
 
 <AgentIntegrationSection framework="Next.js" />
 
-## Client-side setup
+<Steps>
 
-import NextJSInstall from "../../integrate/_snippets/nextjs/install-nextjs.mdx"
+<Step title="Install @posthog/next" badge="required">
 
-<NextJSInstall />
+<MultiLanguage>
 
-## Identifying users
+```bash file=npm
+npm install --save @posthog/next@1
+```
 
-import IdentifyFrontendCallout from '../../_snippets/identify-frontend-callout.mdx'
+```bash file=Yarn
+yarn add @posthog/next@1
+```
 
-<IdentifyFrontendCallout />
+```bash file=pnpm
+pnpm add @posthog/next@1
+```
 
-### Linking client and server events
+```bash file=Bun
+bun add @posthog/next@1
+```
 
-Next.js apps usually capture on both sides. To keep them on the same person, use the same distinct ID in both, and let the browser tell your server which one that is.
+</MultiLanguage>
 
-<TracingHeaders />
+<CspAllowancesCallout />
+
+</Step>
+
+<Step title="Add your environment variables" badge="required">
+
+Add these to your `.env.local` file and to your hosting provider (e.g. Vercel, Netlify, AWS). You can find your project token in your [project settings](https://app.posthog.com/project/settings).
+
+```shell file=.env.local
+NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN=<ph_project_token>
+NEXT_PUBLIC_POSTHOG_HOST=<ph_client_api_host>
+```
+
+`NEXT_PUBLIC_POSTHOG_HOST` is optional and defaults to `https://us.i.posthog.com`. Keep `NEXT_PUBLIC_POSTHOG_HOST` set to your absolute PostHog URL if you rely on automatic `ui_host` derivation with a relative proxy `api_host`. The legacy `NEXT_PUBLIC_POSTHOG_KEY` env var is still accepted as a deprecated fallback if `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` is unset.
+
+> **Important:** Use your **project token** (`phc_...`), never a personal API key (`phx_...`) or project secret key (`phs_...`). `@posthog/next` refuses to initialize browser clients or seed cookies when given a secret key prefix.
+
+</Step>
+
+<Step title="Add the proxy file" badge="recommended">
+
+`postHogMiddleware` seeds an identity cookie on the first visit, so the client and the server share the same user. It can also proxy PostHog API and static asset requests through your domain.
+
+Create `proxy.ts` in your project root, at the same level as your `app` or `pages` folder:
+
+```ts file=proxy.ts
+import { postHogMiddleware } from '@posthog/next'
+
+export default postHogMiddleware({ proxy: true })
+
+export const config = {
+    matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
+}
+```
+
+Next.js 16 renamed the `middleware.ts` file convention to `proxy.ts`. On Next.js 15 and earlier, put the same code in `middleware.ts`. Next.js 16 still runs `middleware.ts`, but the build shows a deprecation warning. A named export also works: `export const proxy = postHogMiddleware({ proxy: true })`.
+
+Setting `proxy: true` routes PostHog API calls through your domain at `/ingest` (and routes `/static/*` and `/array/*` to PostHog's assets host automatically on PostHog Cloud), which helps avoid ad blockers. To prevent leaking app credentials, the proxy strips `Cookie` and non-PostHog `Authorization` headers and only forwards `posthog-*` and standard HTTP, forwarding, and CORS headers. You can customize the path prefix by passing `proxy: { pathPrefix: '/analytics' }`.
+
+When you set `proxy`, also add `skipTrailingSlashRedirect` to your Next.js config:
+
+```ts file=next.config.ts
+import type { NextConfig } from 'next'
+
+const nextConfig: NextConfig = {
+    skipTrailingSlashRedirect: true,
+}
+
+export default nextConfig
+```
+
+PostHog API paths end with a slash, such as `/ingest/e/` and `/ingest/flags/`. Without this setting, Next.js answers these requests with a `308` redirect before the proxy forwards them. This adds a round trip to each request.
+
+> **Note:** Middleware requires a server runtime and is not available with `output: 'export'` (fully static sites). If you can't use middleware, you can set up a [reverse proxy](/docs/advanced/proxy) separately to route traffic through your domain.
+
+### Use with an auth middleware
+
+If your app already has an auth middleware, such as next-auth's `withAuth`, call it first and pass its response to `postHogMiddleware`. Do not call `postHogMiddleware` inside the auth middleware. If you do, requests to `/ingest` from logged-out users redirect to your login page, and PostHog does not set the identity cookie.
+
+```ts file=proxy.ts
+import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server'
+import { withAuth, type NextRequestWithAuth } from 'next-auth/middleware'
+import { postHogMiddleware } from '@posthog/next'
+
+const auth = withAuth({ pages: { signIn: '/login' } })
+
+export async function proxy(request: NextRequest, event: NextFetchEvent) {
+    const authResponse = await auth(request as NextRequestWithAuth, event)
+    // withAuth is typed to return a Response, so keep only a NextResponse
+    const response = authResponse instanceof NextResponse ? authResponse : undefined
+    return postHogMiddleware({ proxy: true, response })(request)
+}
+
+export const config = {
+    matcher: ['/((?!api/auth|_next/static|_next/image|favicon.ico).*)'],
+}
+```
+
+`postHogMiddleware` forwards requests on the proxy path before it uses `response`, so an auth redirect does not block them. For all other requests, it adds the identity cookie to the auth response. Keep your login page inside the `matcher`, so logged-out users also get the cookie.
 
 <DetailSetUpReverseProxy />
 
@@ -64,58 +223,483 @@ Next.js apps usually capture on both sides. To keep them on the same person, use
 
 <DetailPostHogIPs />
 
-## Accessing PostHog
+</Step>
 
-import InstrumentationClientSetup from "./_snippets/instrumentation-client-access.mdx"
+<Step title="Wrap your app with PostHogProvider" badge="required">
 
-<InstrumentationClientSetup />
+<Tab.Group tabs={['App router', 'Pages router']}>
+    <Tab.List>
+        <Tab>App router</Tab>
+        <Tab>Pages router</Tab>
+    </Tab.List>
+    <Tab.Panels>
+        <Tab.Panel>
+            <AppProviderSetup />
+        </Tab.Panel>
+        <Tab.Panel>
+            <PagesProviderSetup />
+        </Tab.Panel>
+    </Tab.Panels>
+</Tab.Group>
 
-### Usage
+When `api_host` is a relative proxy path (such as `/ingest`) and `NEXT_PUBLIC_POSTHOG_HOST` is set to your absolute PostHog URL, `PostHogProvider` automatically derives `ui_host` so toolbar and app links point to the right PostHog region (such as `https://eu.posthog.com`). If `NEXT_PUBLIC_POSTHOG_HOST` is omitted, relative, or differs from `proxy.host`, pass `clientOptions.ui_host` explicitly (e.g. `https://us.posthog.com` or `https://eu.posthog.com`).
 
-See the [React SDK docs](/docs/libraries/react) for examples of how to use:
+### Passing function options in the app router
 
-- [`posthog-js` functions like custom event capture, user identification, and more.](/docs/libraries/react#calling-posthog-methods)
-- [Feature flags including variants and payloads.](/docs/libraries/react#feature-flags)
+Because `PostHogProvider` is a React Server Component in the App Router, non-serializable `clientOptions` such as `before_send` or `loaded` cannot be passed to it directly from `app/layout.tsx`. When you need function options, replace `<PostHogProvider>` with `<ClientPostHogProvider>` inside a `'use client'` wrapper:
+
+```tsx file=app/providers.tsx
+'use client'
+
+import { ClientPostHogProvider, PostHogPageView } from '@posthog/next'
+
+export function Providers({ children }: { children: React.ReactNode }) {
+    return (
+        <ClientPostHogProvider
+            clientOptions={{
+                api_host: '/ingest',
+                defaults: '<ph_posthog_js_defaults>',
+                before_send: (event) => event,
+            }}
+        >
+            <PostHogPageView captureRouteTemplate />
+            {children}
+        </ClientPostHogProvider>
+    )
+}
+```
+
+Render `<Providers>{children}</Providers>` in `app/layout.tsx` instead of `<PostHogProvider>`. Do not nest `PostHogProvider` and `ClientPostHogProvider` in the same tree. `ClientPostHogProvider` applies the same `@posthog/next` defaults, secret-key checks, `ui_host` derivation, and same-origin tracing headers, though server-side `bootstrapFlags` is only available on `PostHogProvider` (pass any server-evaluated flags via `clientOptions.bootstrap` instead). Because `ClientPostHogProvider` initializes `posthog-js` eagerly during client render, avoid calling React state setters synchronously inside `clientOptions.loaded`.
+
+### Pageview and pageleave behavior
+
+`PostHogPageView` captures `$pageview` events on initial mount and whenever the pathname changes (matching `posthog-js`'s `'history_change'` mode without refiring on query-only or hash-only updates). It preserves query parameters, `basePath`, and `trailingSlash` in `$current_url`, and automatically enables `$pageleave` capture while mounted unless you pass `clientOptions={{ capture_pageleave: false }}`.
+
+- **Query- or hash-triggered pageviews:** If your app relies on `$pageview` events when only query parameters or `#hash` fragments change, call `posthog.capture('$pageview')` manually on those transitions.
+- **URL hash fragments stripped by default:** `PostHogProvider` sets `disable_capture_url_hashes: true` by default so `#hash` fragments are stripped from captured URLs. Override it with `clientOptions={{ disable_capture_url_hashes: false }}` if you need hash fragments captured.
+- **Personal data masking:** `PostHogPageView` always respects `posthog-js`'s `mask_personal_data_properties` and `custom_personal_data_properties` settings when building `$current_url`.
+- **Route templates (`captureRouteTemplate`):** Pass `captureRouteTemplate` to `PostHogPageView` to add the normalized Next.js route template to each `$pageview` event as `$route`. For example, a visit to `/posts/123` keeps its concrete `$current_url` and `$pathname` values, and adds `$route: '/posts/[id]'`.
+  - Dynamic segments use `[param]`. Catch-all segments and populated optional catch-all segments use the normalized `[...param]` form. For an empty optional catch-all, the Pages Router normalizes `[[...param]]` to `[...param]`, while the App Router uses the concrete base pathname.
+  - The Pages Router reads the route template from `router.pathname`. The App Router uses `useParams()` to infer the template from the current pathname (best effort; ambiguous matches omit `$route`). App Router route-template capture requires Next.js 13.3 or later.
+
+</Step>
+
+<Step checkpoint title="Verify events are captured" subtitle="Confirm that you can see events in your PostHog project">
+
+Visit your app and click around. Within a minute or two, you should see `$pageview` and [autocaptured](/docs/product-analytics/autocapture) events (like clicks) appear in the [activity tab](https://app.posthog.com/activity/explore).
+
+</Step>
+
+<Step title="Access PostHog in client components" badge="required">
+
+All hooks must be used in client components (`'use client'`).
+
+**Capture events:**
+
+```tsx
+'use client'
+import { usePostHog } from '@posthog/next'
+
+export function TrackButton() {
+    const posthog = usePostHog()
+    return <button onClick={() => posthog.capture('button_clicked')}>Track</button>
+}
+```
+
+**Feature flags:**
+
+```tsx
+'use client'
+import { useFeatureFlag } from '@posthog/next'
+
+export function MyComponent() {
+    const flag = useFeatureFlag('new-feature')
+    return flag?.enabled ? <NewFeature /> : <OldFeature />
+}
+```
+
+**Conditional rendering with `PostHogFeature`:**
+
+```tsx
+'use client'
+import { PostHogFeature } from '@posthog/next'
+
+export function NewBanner() {
+    return (
+        <PostHogFeature flag="show-banner" match={true}>
+            <div>New feature available!</div>
+        </PostHogFeature>
+    )
+}
+```
 
 You can also read [the full `posthog-js` documentation](/docs/libraries/js/usage) for all the usable functions.
 
-## Server-side analytics
+</Step>
 
-import NextJSInstallServer from "../../integrate/_snippets/nextjs/install-nextjs-server.mdx"
+<Step title="Identify your user" badge="recommended">
 
-<NextJSInstallServer />
-
-### Server-side configuration
-
-Next.js overrides the default `fetch` behavior on the server to introduce their own cache. PostHog ignores that cache by default, as this is Next.js's default behavior for any fetch call.
-
-You can override that configuration when initializing PostHog, but make sure you understand the pros/cons of using Next.js's cache and that you might get cached results rather than the actual result our server would return. This is important for feature flags, for example.
+Call `posthog.identify()` on the client after login to link events to a known user. This connects event captures, [session replays](/docs/session-replay), [LLM traces](/docs/ai-engineering), and [Error Tracking](/docs/error-tracking) to the same person across client and server.
 
 ```tsx
-posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN, {
-  // ... your configuration
-  fetch_options: {
-    cache: 'force-cache', // Use Next.js cache
-    next_options: {       // Passed to the `next` option for `fetch`
-      revalidate: 60,     // Cache for 60 seconds
-      tags: ['posthog'],  // Can be used with Next.js `revalidateTag` function
-    },
-  }
+'use client'
+import { usePostHog } from '@posthog/next'
+
+export function LoginButton() {
+    const posthog = usePostHog()
+
+    const handleLogin = async () => {
+        const user = await signIn()
+        posthog.identify(user.id, {
+            email: user.email,
+            name: user.name,
+        })
+    }
+
+    return <button onClick={handleLogin}>Log in</button>
+}
+```
+
+See our guide on [identifying users](/docs/getting-started/identify-users) for more details.
+
+For server-side events and feature flag evaluations, PostHog can use the client-provided identity cookie and tracing headers to link analytics across the request. These values come from the client. When you need a strict guarantee that analytics uses the identity from your authenticated session, provide an authoritative distinct ID directly when capturing an event or evaluating feature flags, or configure `getDistinctId` in `createPostHog()` to resolve it from your server session by default.
+
+</Step>
+
+<Step title="Use PostHog on the server" badge="recommended">
+
+<Tab.Group tabs={['App router', 'Pages router']}>
+    <Tab.List>
+        <Tab>App router</Tab>
+        <Tab>Pages router</Tab>
+    </Tab.List>
+    <Tab.Panels>
+        <Tab.Panel>
+            <AppServerSetup />
+        </Tab.Panel>
+        <Tab.Panel>
+            <PagesServerSetup />
+        </Tab.Panel>
+    </Tab.Panels>
+</Tab.Group>
+
+> **Note:** Avoid capturing page views or other navigation events while rendering a Server Component or running `getServerSideProps`. Rendering doesn't prove that a navigation completed. The App Router can execute render code while [prefetching](https://nextjs.org/docs/app/guides/prefetching), and Next.js can retry renders. Use `PostHogPageView` for page views, and capture server-side events from handlers invoked for the action you want to measure.
+>
+> Dynamic rendering keeps personalized flag decisions out of Next.js's shared Full Route Cache. The App Router can still reuse a React Server Component payload from its client Router Cache. After an authentication or identity change, use [`router.refresh()`](https://nextjs.org/docs/app/api-reference/functions/use-router#userouter) when the current route's server-rendered flag decisions must be evaluated again.
+>
+> Request-scoped clients returned by `getPostHog()` share an underlying `posthog-node` v6 client and ignore global mutator methods (`register`, `shutdown`, `optOut`, `overrideFeatureFlags`, etc.) so one request cannot affect another.
+
+</Step>
+
+<Step title="Link server spans to sessions" badge="optional">
+
+For Node.js App Router work, use the optional `@posthog/next/otel` entry. Reuse the same configuration as `createPostHog()` so analytics and tracing use one cached client:
+
+```ts file=lib/posthog.ts
+import 'server-only'
+import { createPostHog } from '@posthog/next'
+import { createPostHogSpanContext } from '@posthog/next/otel'
+import { auth } from '@/auth'
+
+const config = {
+    getDistinctId: async () => (await auth())?.user?.id,
+}
+
+export const { getPostHog } = createPostHog(config)
+export const { createContextSpanProcessor, withPostHogContext } = createPostHogSpanContext(config)
+```
+
+In your existing Node-only tracing setup, await `createContextSpanProcessor()` and add the returned processor to your provider before it handles requests. Keep your provider, exporters, sampler, and other processors. See the [Node.js tracing guide](/docs/distributed-tracing/installation/nodejs#with-opentelemetry) for setup.
+
+Wrap the request or action work that needs span context:
+
+```ts file=app/api/status/route.ts
+import { withPostHogContext } from '@/lib/posthog'
+
+export const runtime = 'nodejs'
+
+export async function GET() {
+    return withPostHogContext(async () => {
+        return Response.json({ ok: true })
+    })
+}
+```
+
+The helper uses the existing consent, cookie, header, and application identity resolver. It fills missing `sessionId` and `posthogDistinctId` attributes on the active span and its nearest recording server ancestor whose parent chain the processor observed. Existing attributes keep their values. A sampled-out intermediate hides earlier server ancestors; new recording child spans still receive context.
+
+Work that the callback starts keeps the context after the callback settles, including on error. Wrap each server action or awaited Server Component function that needs its own scope. Later child rendering and streamed response work are outside an earlier callback's scope. A separate job that needs its own IDs needs an explicit context. This entry supports Node.js App Router work; it does not accept Pages Router request arguments or run in the browser or Edge runtime.
+
+</Step>
+
+<Step title="Capture errors" badge="recommended">
+
+`@posthog/next` enables automatic browser exception capture by default. You can disable it with `clientOptions={{ capture_exceptions: false }}`.
+
+### Server-side and process errors
+
+On Next.js 15 and later, export `register` and `onRequestError` from your root `instrumentation.ts` file (`onRequestError` requires Next.js 15 and later; `register` also works on Next.js 13.2 to 14 with `experimental: { instrumentationHook: true }` in `next.config`):
+
+```ts file=instrumentation.ts
+export { register, onRequestError } from '@posthog/next'
+```
+
+- **`register`** initializes the shared server-side `posthog-node` client at startup with `enableExceptionAutocapture: true` by default, capturing uncaught exceptions and unhandled promise rejections in the Node.js runtime. It is a safe no-op in the Edge runtime.
+- **`onRequestError`** runs when a Server Component, Route Handler, Server Action, or edge middleware throws during a request. It links the exception to the user and session from the `X-POSTHOG-DISTINCT-ID` and `X-POSTHOG-SESSION-ID` [tracing headers](#tracing-headers), or from the PostHog identity cookie while its session is still active, and attaches the request URL (without the query string), method, path, and user agent.
+
+Import both hooks from `@posthog/next` for both App Router and Pages Router applications.
+
+When you need custom shared `posthog-node` options (`secretKey`, `beforeSend`, `fetch`, `privacyMode`, `flushAt`, etc.), pass them to `createRegister({ serverOptions })` and omit those shared options from downstream Node.js initializers (`serverOptions` on `PostHogProvider` and `createOnRequestError`, and `options` on `createPostHog` and `createPostHogSpanContext` – keeping `host` only if overriding `NEXT_PUBLIC_POSTHOG_HOST`), because the shared Node.js client is cached per `projectToken` and `host` and initialized at startup by `register`. Use `createOnRequestError()` to add properties, filter errors, configure `consent`, or set a custom `projectToken` or `host`. Because `register` and `createRegister` are no-ops in the Edge runtime, Edge `createOnRequestError` and `withPostHogProxy` handlers still need their own `serverOptions`:
+
+```ts file=instrumentation.ts
+import { createRegister, createOnRequestError } from '@posthog/next'
+
+export const register = createRegister({
+    host: 'https://eu.i.posthog.com',
+    serverOptions: { privacyMode: true },
+})
+
+export const onRequestError = createOnRequestError({
+    host: 'https://eu.i.posthog.com',
 })
 ```
 
-### Edge runtime
+Next.js does not report errors thrown in `proxy.ts` (Next.js 16) or in Node.js middleware (Next.js 15) to `onRequestError`. Wrap your proxy with `withPostHogProxy` to capture them. It rethrows each error at once, so the response does not wait for PostHog, and `onRequestError` skips an error the wrapper already captured:
 
-`posthog-node` ships a build for the edge runtime, so the same client works in middleware (`proxy` in Next.js 16) and in route handlers that set `export const runtime = 'edge'`. Edge functions stop when the response is sent, so send events with [`after`](https://nextjs.org/docs/app/api-reference/functions/after) (Next.js 15.1 and later) rather than awaiting them before you respond. Use `after(() => posthog.flush())` for a client you share across requests, and `after(() => posthog.shutdown())` only for a client you create per request.
+```ts file=proxy.ts
+import { postHogMiddleware, withPostHogProxy } from '@posthog/next'
 
-## Configuring a reverse proxy to PostHog
+export const proxy = withPostHogProxy(postHogMiddleware({ proxy: true }))
 
-To improve the reliability of client-side tracking and make requests less likely to be intercepted by tracking blockers, you can setup a reverse proxy in Next.js. Read more about deploying a reverse proxy using [Next.js rewrites](/docs/advanced/proxy/nextjs), the [Next.js proxy file](/docs/advanced/proxy/nextjs-middleware) (`middleware.ts` on Next.js 15 and earlier), and [Vercel rewrites](/docs/advanced/proxy/vercel). With the Next.js rewrites and proxy file options, also set `skipTrailingSlashRedirect: true` in your Next.js config. PostHog API paths end with a slash, and without this setting, Next.js redirects each request before it forwards it.
+export const config = {
+    matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
+}
+```
 
-If you use [`@posthog/next`](/docs/libraries/next-js/posthog-next), its `proxy` option includes a reverse proxy. See [Add the proxy file](/docs/libraries/next-js/posthog-next#add-the-proxy-file).
+### React error boundaries
 
-## Further reading
+Wrap components inside `PostHogProvider` with `<PostHogErrorBoundary>` to catch client-side React render errors, report them to PostHog, and render a fallback UI. Import it from `@posthog/next` (App Router) or `@posthog/next/pages` (Pages Router):
+
+```tsx file=components/SectionErrorBoundary.tsx
+'use client'
+
+import { PostHogErrorBoundary } from '@posthog/next'
+
+export function SectionErrorBoundary({ children }: { children: React.ReactNode }) {
+    return (
+        <PostHogErrorBoundary
+            fallback={({ resetError }) => (
+                <div>
+                    <p>Something went wrong.</p>
+                    <button onClick={resetError}>Try again</button>
+                </div>
+            )}
+        >
+            {children}
+        </PostHogErrorBoundary>
+    )
+}
+```
+
+`PostHogErrorBoundary` rethrows Next.js App Router control-flow errors (`notFound()`, `redirect()`, `permanentRedirect()`, `forbidden()`, `unauthorized()`, and dynamic-rendering bailouts) instead of capturing them, so Next.js continues handling navigation and HTTP error fallbacks. In App Router Server Components, static JSX `fallback` elements and plain-object `additionalProperties` can be passed directly; function `fallback`, function `children`, or function `additionalProperties` props must be passed from a `'use client'` component. In persistent layouts, call `resetError` or key the boundary by route to clear fallback state across navigations.
+
+### App router global errors
+
+When Next.js App Router renders `app/global-error.tsx`, it replaces the root `app/layout.tsx`, so `<PostHogProvider>` is not mounted. Call `captureGlobalError(error)` from `@posthog/next` in a `useEffect`:
+
+```tsx file=app/global-error.tsx
+'use client'
+
+import { useEffect } from 'react'
+import { captureGlobalError } from '@posthog/next'
+
+export default function GlobalError({
+    error,
+    reset,
+}: {
+    error: Error & { digest?: string }
+    reset: () => void
+}) {
+    useEffect(() => {
+        captureGlobalError(error)
+    }, [error])
+
+    return (
+        <html>
+            <body>
+                <h2>Something went wrong</h2>
+                <button onClick={() => reset()}>Try again</button>
+            </body>
+        </html>
+    )
+}
+```
+
+`captureGlobalError` uses the already-initialized browser client when available, or initializes `posthog-js` with `@posthog/next` defaults first. It attaches `error.digest` as `nextjs_error_digest`, is safe during SSR, and never throws. If `<PostHogProvider>` uses custom `clientOptions` – especially reverse-proxy (`api_host: '/ingest'`), consent (`opt_out_capturing_by_default: true`), or privacy and filtering (`property_denylist`, `mask_personal_data_properties`) settings – pass the same `clientOptions` object to `captureGlobalError(error, { clientOptions })`. On a cold-load root-layout crash, `captureGlobalError` initializes the shared browser client before `<PostHogProvider>` mounts, and `<PostHogProvider>` does not re-initialize it after `reset()`.
+
+For source map uploads and additional Error Tracking setup, see the [Next.js Error Tracking guide](/docs/error-tracking/installation/nextjs).
+
+</Step>
+
+<Step title="Configure advanced options" badge="optional">
+
+### Bootstrap feature flags
+
+In the App Router, set `bootstrapFlags` to evaluate feature flags on the server and pass the results to the client, which avoids flag flicker on first render:
+
+```tsx
+<PostHogProvider bootstrapFlags>{children}</PostHogProvider>
+```
+
+You can also limit the flags evaluated and provide properties used for evaluation:
+
+```tsx
+<PostHogProvider
+    bootstrapFlags={{
+        flags: ['new-ui', 'pricing-v2'],
+        groups: { company: 'posthog' },
+        personProperties: { plan: 'enterprise' },
+        groupProperties: {
+            company: { industry: 'tech' },
+        },
+    }}
+>
+    {children}
+</PostHogProvider>
+```
+
+Enabling `bootstrapFlags` calls `cookies()` internally, which opts every page route rendered through that provider into dynamic rendering. If the provider is in your root layout, this includes every page in your app. To preserve static rendering elsewhere, enable `bootstrapFlags` in the narrowest layout that needs server-evaluated flags. In the Pages Router, evaluate feature flags inside `getServerSideProps` and pass the result through `clientOptions.bootstrap` as shown in the server setup above.
+
+### Tracing headers
+
+`@posthog/next` adds `X-POSTHOG-DISTINCT-ID` and `X-POSTHOG-SESSION-ID` headers to same-origin browser requests by default. This connects server events and feature flag evaluations to the browser user and session.
+
+Pass `clientOptions.tracing_headers` to customize the hostnames that receive these headers, or use an empty array to disable them:
+
+```tsx
+<PostHogProvider clientOptions={{ tracing_headers: [] }}>{children}</PostHogProvider>
+```
+
+### Consent-aware setup
+
+`@posthog/next` uses one shared `ConsentConfig` shape (`opt_out_capturing_by_default`, `consent_persistence_name`, `opt_out_capturing_cookie_prefix`) across middleware, providers, server clients, error capture, and tracing.
+
+Define your consent settings once and pass them everywhere so client and server enforce the same rule:
+
+```ts file=lib/posthog-consent.ts
+import type { ConsentConfig } from '@posthog/next'
+
+export const posthogConsent: ConsentConfig = {
+    opt_out_capturing_by_default: true,
+}
+```
+
+```ts file=proxy.ts
+import { postHogMiddleware } from '@posthog/next'
+import { posthogConsent } from '@/lib/posthog-consent'
+
+export default postHogMiddleware({
+    proxy: true,
+    consent: posthogConsent,
+})
+```
+
+```tsx file=app/layout.tsx
+import { PostHogProvider, PostHogPageView } from '@posthog/next'
+import { posthogConsent } from '@/lib/posthog-consent'
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+    return (
+        <html lang="en">
+            <body>
+                <PostHogProvider clientOptions={{ api_host: '/ingest', ...posthogConsent }}>
+                    <PostHogPageView />
+                    {children}
+                </PostHogProvider>
+            </body>
+        </html>
+    )
+}
+```
+
+```ts file=lib/posthog.ts
+import 'server-only'
+import { createPostHog } from '@posthog/next'
+import { posthogConsent } from '@/lib/posthog-consent'
+
+export const { getPostHog } = createPostHog({
+    consent: posthogConsent,
+})
+```
+
+When a request is opted out, `getPostHog()` returns a request-scoped opted-out client that drops captures and telemetry (including `$feature_flag_called` events) while still allowing server-side feature flag evaluation when an explicit `distinctId` is passed.
+
+If you use `postHogMiddleware` only as a reverse proxy (or use non-cookie client persistence) and never want middleware to set or delete `ph_*_posthog` cookies, pass `seedAnonymousCookie: false`.
+
+### API proxy options
+
+Pass an object to `proxy` to customize the ingest path or host:
+
+```ts file=proxy.ts
+export default postHogMiddleware({
+    proxy: {
+        pathPrefix: '/analytics',
+        host: 'https://eu.i.posthog.com',
+    },
+})
+```
+
+When you change the proxy path, use the same path in `clientOptions.api_host`. Because `PostHogProvider` does not read `proxy.host`, either set `NEXT_PUBLIC_POSTHOG_HOST` to match or pass `clientOptions.ui_host` explicitly:
+
+```tsx
+<PostHogProvider clientOptions={{ api_host: '/analytics', ui_host: 'https://eu.posthog.com' }}>{children}</PostHogProvider>
+```
+
+</Step>
+
+<Step title="Upgrading from 0.x to 1.0" badge="optional">
+
+If you are upgrading `@posthog/next` from `0.x` to `1.0`, review these changes:
+
+- **`posthog-node` v6 (Capture v1):** Server utilities now use `posthog-node` v6. If you call `getPostHog()`, pass `serverOptions` or `createPostHog({ options })`, or run a custom reverse proxy, see the [`posthog-node` v6 migration guide](/docs/libraries/node/migration).
+- **Unified `consent` configuration:** `postHogMiddleware`, `createPostHog`, `createOnRequestError`, and `createPostHogSpanContext` now take a single `consent?: ConsentConfig` object (`opt_out_capturing_by_default`, `consent_persistence_name`, `opt_out_capturing_cookie_prefix`), replacing `consentCookieName` and `consentCookiePrefix`. Opted-out server requests now drop captures and telemetry (including `$feature_flag_called`), and `seedAnonymousCookie: false` purely disables middleware cookie seeding and cleanup.
+- **Pageview and URL defaults:** `PostHogPageView` fires `$pageview` on initial mount and pathname changes only while keeping query parameters in `$current_url` (call `posthog.capture('$pageview')` manually if you need query- or hash-triggered pageviews), enables `$pageleave` capture while mounted unless `capture_pageleave: false`, and applies `mask_personal_data_properties` / `custom_personal_data_properties` to `$current_url`. `PostHogProvider` now sets `disable_capture_url_hashes: true` by default (override with `clientOptions={{ disable_capture_url_hashes: false }}`).
+- **Project token naming and secret key protection:** Use `projectToken` and `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` (`apiKey` and `NEXT_PUBLIC_POSTHOG_KEY` remain deprecated fallbacks). Secret key prefixes (`phx_`, `phs_`, etc.) are rejected in `PostHogProvider` and `postHogMiddleware`.
+- **Proxy and request-scoped client hardening:** `postHogMiddleware({ proxy: true })` allowlists forwarded headers, validates proxy URLs, and routes `/static/*` and `/array/*` to PostHog Cloud's assets host automatically. Request-scoped clients from `getPostHog()` ignore global singleton mutators (`register`, `shutdown`, `optOut`, `overrideFeatureFlags`, etc.).
+- **Automatic `ui_host` derivation:** When `clientOptions.api_host` is a relative proxy path such as `/ingest` and `NEXT_PUBLIC_POSTHOG_HOST` is set to an absolute PostHog URL, `PostHogProvider` derives `ui_host` automatically.
+
+</Step>
+
+<Step title="Manual setup without @posthog/next" badge="optional">
+
+If you use `output: 'export'` (fully static sites) or prefer wiring `posthog-js` and `posthog-node` yourself instead of `@posthog/next`, expand the sections below.
+
+<details>
+<summary>Client-side setup with <code>posthog-js</code> and <code>instrumentation-client</code></summary>
+
+<NextJSInstall />
+
+## Accessing PostHog
+
+<InstrumentationClientSetup />
+
+</details>
+
+<details>
+<summary>Server-side setup with <code>posthog-node</code></summary>
+
+<NextJSInstallServer />
+
+</details>
+
+</Step>
+
+<Step title="Further reading" badge="recommended">
 
 - [How to set up Next.js analytics, feature flags, and more](/tutorials/nextjs-analytics)
 - [How to set up Next.js pages router analytics, feature flags, and more](/tutorials/nextjs-pages-analytics)
 - [How to set up Next.js A/B tests](/tutorials/nextjs-ab-tests)
+- [Upload source maps for Next.js Error Tracking](/docs/error-tracking/upload-source-maps/nextjs)
+
+</Step>
+
+</Steps>

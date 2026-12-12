@@ -33,29 +33,18 @@ For a real example, read how [Runable](/customers/runable) rolled out a new pric
 
 After creating your flag, go to your app to implement it. For example, in a Next.js app, your feature might look like this:
 
-```js
+```jsx
 // app/page.js
 'use client'
-import { usePostHog } from '@posthog/react'
-import { useEffect, useState } from 'react'
+import { useFeatureFlag } from '@posthog/next'
 
 export default function Home() {
-
-  const [flag, setFlag] = useState(false)
-  const posthog = usePostHog()
-
-  useEffect(() => {
-    const ph_flag = posthog.isFeatureEnabled('phased-rollout') 
-
-    if (typeof ph_flag !== 'undefined') {
-      setFlag(ph_flag)
-    }
-  }, [])
+  const flag = useFeatureFlag('phased-rollout')
 
   return (
     <>
       <h1>Phased rollout</h1>
-      <h2>{flag ? 'You are in!' : 'Not yet!'}</h2>
+      <h2>{flag?.enabled ? 'You are in!' : 'Not yet!'}</h2>
     </>
   )
 }
