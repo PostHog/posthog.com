@@ -50,6 +50,7 @@ To read what a scout does, open its **Instructions** tab. It shows the scout's a
 | **Opt out of auto-pause**      | Keeps PostHog from pausing this scout when nobody acts on its reports, and from flagging it when it surfaces nothing.                                                                                                                          |
 | **Tags**                       | Group scouts so you can filter the fleet list by them.                                                                                                                                                                                         |
 | **Slack destination**          | Send this scout's output to a Slack channel or a direct message. See [sending a scout's output to Slack](#sending-a-scouts-output-to-slack).                                                                                                   |
+| **Messages**                   | Rules that let the scout send a short Slack message for one finding that meets a condition you write. See [messaging a person or channel about a finding](#messaging-a-person-or-channel-about-a-finding).                                     |
 | **MCP servers**                | Which of your team's shared MCP servers this scout can use, on top of the PostHog MCP it always has.                                                                                                                                           |
 | **Repositories**               | Repositories from your connected GitHub account that the scout's sandbox clones before each run, so a scout that reasons about code can read the tree and run its checks. Read-only, up to 20 per scout.                                       |
 | **Write access**               | What the scout may change in your project, beyond its own reports and memory. Off by default. See [letting a scout maintain things](#letting-a-scout-maintain-things).                                                                         |
@@ -211,6 +212,31 @@ With a channel selected, you can also turn on **Post reports as a thread**. Post
 A scout can also write a one-line summary for its report. When it does, Slack shows that summary line in plain text under the report title, and Slack notifications show it too. In a threaded post, the channel message then carries the title, the summary line, any charts, and the **View report in PostHog** button, and every section of the report goes into the thread. Without threading, the summary line sits above the report. When a scout edits the content of a report, PostHog updates the Slack message and its replies in place instead of posting the report again.
 
 To stop sending a scout's output to Slack, click the trash button next to the channel or member picker.
+
+### Messaging a person or channel about a finding
+
+A report records what a scout found. A message interrupts a person or a channel about one finding and links to that finding's report. Use messages for the few findings that someone has to see now, such as "someone outside the team merges a change to the billing code".
+
+To set up messages, [connect your Slack workspace](/docs/self-driving/setup). Then open the scout's [settings](#configuring-a-scout), expand **Messages**, and click **Add route**. Each route has three parts:
+
+- **Route name** – a short name in kebab case, like `outside-team-change`. The scout picks a route by this name, and the name shows on each message that the route sends.
+- **Send a message when** – the condition, in plain language, up to 300 characters. The scout reads it on every run.
+- **Recipients** – up to five Slack channels or people in total. Each person gets a direct message. PostHog has to be in each channel.
+
+A scout can have up to 10 routes. Click **Save messages** to apply the routes from the scout's next run. To change a scout's routes or its daily limit, you need the same access that you need to edit the scout's skill or leave it a [note](#steering-a-scout-with-a-note), because each condition goes into the scout's instructions.
+
+The bar for a message is high. Most runs send nothing. A scout keeps a doubtful finding in its report, and when several findings meet the condition, it sends only the top one or two. A good condition names the event, who caused it, and why it is worth an interruption. It also says what does not count, such as draft pull requests or the team's own changes. Read the first few messages, then make the condition narrower until each message is worth the interruption.
+
+| Setting                                | What it does                                                                                                                                                                                               |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Daily limit**                        | The maximum number of messages the scout can send in 24 hours. Leave it empty to use the project default. A value above the project maximum is refused. Set it to `0` to stop sending and keep the routes. |
+| **Combine messages to the same place** | On by default. When a run sends more than one message to the same channel or person, they go out as one Slack post. Each message still counts toward the daily limit.                                      |
+
+The daily limit is a safety limit, not a target. A scout with a well-written condition sends far fewer messages.
+
+Each Slack post from a scout shows its type on the first line, so you can tell a new report, a report update, and a message apart. A message post also shows the route name. In a [dry run](#dry-runs), the scout records the messages it would send, and nobody gets them.
+
+To see what a scout sent, use the `scout-messages-list` MCP tool. It lists sent messages, dry-run messages, and dropped messages, with the reason that each one was dropped, such as the daily limit or a duplicate. Each sent message also captures a `$scout_message` event in your project, so you can query messages or start a [workflow](/docs/workflows) from them.
 
 ## Letting a scout maintain things
 
