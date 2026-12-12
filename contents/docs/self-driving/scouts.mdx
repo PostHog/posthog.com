@@ -52,7 +52,7 @@ To read what a scout does, open its **Instructions** tab. It shows the scout's a
 | **Slack destination**          | Send this scout's output to a Slack channel or a direct message. See [sending a scout's output to Slack](#sending-a-scouts-output-to-slack).                                                                                                   |
 | **MCP servers**                | Which of your team's shared MCP servers this scout can use, on top of the PostHog MCP it always has.                                                                                                                                           |
 | **Repositories**               | Repositories from your connected GitHub account that the scout's sandbox clones before each run, so a scout that reasons about code can read the tree and run its checks. Read-only, up to 20 per scout.                                       |
-| **Write access**               | What the scout may change in your project, beyond its own reports and memory. Off by default. See [letting a scout maintain things](#letting-a-scout-maintain-things).                                                                         |
+| **Write access**               | What the scout may change in your project, beyond its own reports and memory. Only **Notebooks** is on by default. See [letting a scout maintain things](#letting-a-scout-maintain-things).                                                    |
 | **Report actions**             | Which actions the scout can start on the pull requests of its reports. Off by default. See [letting a scout start report actions](#letting-a-scout-start-report-actions).                                                                      |
 | **Delete scout**               | Only on scouts your team authored, and permanent. To pause a scout without losing it, turn it off instead.                                                                                                                                     |
 
@@ -218,21 +218,28 @@ Every scout can read your project and write to the inbox. Some jobs need more th
 
 Open the scout's [settings](#configuring-a-scout) and expand **Write access**. Each switch grants one kind of object:
 
-| Group             | Objects                           | What the scout can do                                                                             |
-| ----------------- | --------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Analytics         | Dashboards, insights, annotations | Create, update, and delete dashboards and their tiles, saved insights, and annotations            |
-| Monitoring        | Alerts                            | Create, update, and delete insight alerts, and post them to a connected Slack channel             |
-| Scouts and skills | Skills                            | Create, update, and archive shared skills and their files                                         |
-| Data              | Warehouse views, warehouse tables | Create, update, run, and materialize views, refresh table schemas, and manage data quality checks |
-| Replay vision     | Scanners                          | Create and update scanners and rate observations                                                  |
-| Support           | Support tickets                   | Update tickets, manage saved views, and add private notes                                         |
-| Data management   | Event tags                        | Add and remove tags on event definitions                                                          |
+| Group             | Objects                           | What the scout can do                                                                                 |
+| ----------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Notebooks         | Notebooks                         | Create, edit, run, and delete notebooks, including ones people made                                   |
+| Analytics         | Dashboards, insights, annotations | Create, update, and delete dashboards and their tiles, saved insights, and annotations                |
+| Monitoring        | Alerts                            | Create, update, and delete insight alerts, and post them to a connected Slack channel                 |
+| Scouts and skills | Skills                            | Create, update, and archive shared skills and their files                                             |
+| Data              | Warehouse views, warehouse tables | Create, update, run, and materialize views, refresh table schemas, and manage data quality checks     |
+| Replay vision     | Scanners                          | Create and update scanners and rate observations                                                      |
+| Workflows         | Workflow suggestions              | Suggest changes to workflows whose owner turned suggestions on. A person approves or rejects each one |
+| Support           | Support tickets                   | Update tickets, manage saved views, and add private notes                                             |
+| Canvases          | Canvases                          | Publish new versions of canvases, and change their layout and state                                   |
+| Experiments       | Experiments                       | Create and edit experiments, and launch, pause, resume, and end them                                  |
+| Data management   | Event tags                        | Add and remove tags on event definitions                                                              |
 
-Notebooks, reports, and the scout's own memory are always writable and don't need a grant.
+A new scout has the **Notebooks** grant. Turn it off if the scout must not change notebooks. Reports and the scout's own memory are always writable and don't need a grant.
 
 A few things to know before you turn a switch on:
 
 - **Write access covers the whole project.** A scout that can write dashboards can change or delete any dashboard in the project, not only the ones it created. Annotations include organization-wide ones that other projects see, and skills include the ones your other scouts run from. Grant only what the scout's job needs.
+- **Workflow suggestions need a person.** The scout can only suggest a change to a workflow whose owner turned suggestions on. It cannot publish a workflow.
+- **Canvas access has limits.** A scout can publish new versions of any canvas in a public space and of canvases that the scout's author created. It cannot create a canvas, so create the canvas that it must keep up to date.
+- **Experiment access changes what your users see.** When a scout launches or pauses an experiment, your users see a different variant. A scout cannot delete an experiment, copy it to another project, ship a variant, or change the rollout after the experiment launches.
 - **Ticket access has limits.** A scout with **Support tickets** can update ticket fields and add private notes. It can't send public replies, compose emails, edit or delete existing notes, change customer identity fields, or delete tickets. A change to a ticket's status, priority, or assignee can still start a [workflow](/docs/workflows) that messages the customer, so check your workflows before you grant it.
 - **Most deletes can be undone.** Deleted alerts and deleted data quality checks cannot.
 - **A dry run never holds the grant.** Switch a scout to [dry run](#dry-runs) and its writes stop, so you can preview a maintaining scout without it changing anything.
@@ -326,18 +333,17 @@ To watch Slack channels, you do not have to write a scout. Create a [Slack chann
 
 [**Self-driving > Scouts**](https://app.posthog.com/inbox/scouts) also shows scouts suggested for your project. PostHog picks them from your project's data and the scouts you already run. Each suggestion shows:
 
-- Why PostHog suggests it for your project.
-- Whether it turns on a built-in scout or starts a new draft, and a **Gap** tag when no scout in your fleet covers it.
-- How confident PostHog is in the suggestion.
+- A title, and one sentence that tells you what the scout does.
 - How often the scout runs, and whether it is a dry run.
+- A **Why this?** link. Click it to see why PostHog suggests the scout for your project.
 
-Click a suggestion to see the draft in the create form before anything runs. From there you can enable a built-in scout or create the new one. Click **Refine with AI** to change the draft with an agent, or dismiss a suggestion so it does not come back. Click **Refresh** to scan your project again. To build a scout from scratch, see [make your own](/docs/self-driving/scout-examples#make-your-own).
+Click the title or **Review** to see the scout in the create form before anything runs. From there you can turn on a built-in scout or create the new one. The **...** menu has **Refine with AI**, which changes the draft with an agent, and **Not interested**, which removes the suggestion so it does not come back. To scan your project again, open the **Suggested scouts** options menu and click **Refresh suggestions**. To build a scout from scratch, see [make your own](/docs/self-driving/scout-examples#make-your-own).
 
 ## Custom scouts suggest improvements to themselves
 
 A custom scout doesn't just report on your product – it also reports on itself. Its instructions were authored by your team, and the scout is the only one that sees where those instructions steer a real run wrong. When a run produces concrete evidence that its instructions misdirected it – they pointed at an event or table that doesn't exist in your project, set a default threshold it had to correct again, or missed a pitfall it keeps hitting – the scout records the specific change it would suggest in its durable memory, with the evidence from that run attached.
 
-When a suggestion re-confirms across runs, or a single failure was material – it burned most of the run's budget, or steered the scout into a wrong finding – the scout escalates it to your [inbox](/docs/self-driving/inbox) as a report titled `Scout self-improvement: <scout-name> – <topic>`, carrying the suggested change and the evidence behind it. Self-improvement reports are always marked as requiring human input: applying one is an edit to instructions your team owns, so the scout proposes and you decide. (A custom scout that only emits signals keeps its suggestions in its memory instead, where they surface when you next review or edit the scout.)
+When a suggestion re-confirms across runs, or a single failure was material – it burned most of the run's budget, or steered the scout into a wrong finding – the scout escalates it to your [inbox](/docs/self-driving/inbox) as a report titled `Scout self-improvement: <scout-name> – <topic>`, carrying the suggested change and the evidence behind it. The report also has one suggested prompt that applies the change to the scout's skill and then resolves the report. Send it to apply the change. If the scout has a [Slack destination](#sending-a-scouts-output-to-slack), Slack shows the post as a **Suggestion**, with only the topic as its title, and its notification starts with `Suggestion for <scout-name>`. Self-improvement reports are always marked as requiring human input: applying one is an edit to instructions your team owns, so the scout proposes and you decide. (A custom scout that only emits signals keeps its suggestions in its memory instead, where they surface when you next review or edit the scout.)
 
 The bar is deliberately high – a suggestion needs a concrete failure or wasted budget observed on a real run, not generic polish. And like any other scout report, a self-improvement report fires a `$scout_report_emitted` event, with `report_kind` set to `self_improvement`, so you can track how often your fleet is asking for tune-ups.
 
