@@ -31,8 +31,8 @@ A few things to know about installing:
 
 Every skill in the catalog carries a trust tier badge:
 
-| Tier          | Meaning                                                              |
-| ------------- | -------------------------------------------------------------------- |
+| Tier          | Meaning                                                               |
+| ------------- | --------------------------------------------------------------------- |
 | **Official**  | Written and maintained by PostHog                                     |
 | **Verified**  | Community-written, reviewed more closely by the catalog's maintainers |
 | **Community** | Community-written, passed the standard review                         |
@@ -53,6 +53,7 @@ If you've built a skill your team finds useful, you can share it with everyone.
 
 - You must be an **owner** of the skill. A skill with no owners can't be published – add yourself as an owner first.
 - You must be viewing the **latest version** of the skill.
+- Your skill's name must not already be used by a community skill – including one that was removed from the catalog. If it is, rename your skill before publishing.
 
 ### Publishing
 
@@ -71,7 +72,7 @@ PostHog renders your skill – its instructions, bundled files, and any template
 
 A maintainer reviews the PR for safety and quality, and assigns a trust tier. Once merged, the catalog syncs automatically – your skill appears in the community store within about an hour.
 
-If you update your skill and publish again before the first PR is merged, the same PR is updated rather than a new one being opened.
+If you update your skill and publish again before the first PR is merged, the same PR is updated rather than a new one being opened. Once a skill has been merged, you can't update it by publishing again – the name is taken, so publishing returns an error asking you to rename the skill.
 
 ## Limits
 
