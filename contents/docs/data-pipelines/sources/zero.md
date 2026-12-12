@@ -33,7 +33,18 @@ You'll be asked for:
 
 <SyncModes />
 
-All Zero tables are full refresh. Each sync replaces the contents of the table.
+### Full refresh only
+
+The `workspaces` table is re-downloaded on every sync. Each sync replaces the contents of the table.
+
+### Incremental
+
+All other Zero tables support incremental syncing. Pick one of these incremental fields:
+
+- `updatedAt` – the sync fetches rows that were created or changed since the last sync.
+- `createdAt` – the sync fetches only rows that were created since the last sync. Changes to older rows are not synced.
+
+PostHog uses the `id` column to merge the new rows into the table. You can also set any of these tables to full refresh.
 
 ## Configuration
 
