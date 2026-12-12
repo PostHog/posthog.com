@@ -1,11 +1,10 @@
 import { SQUEAK_HOST } from 'lib/strapi'
-import { isSafeInternalPath } from 'lib/internalPath'
-
-const POSTHOG_OAUTH_REDIRECT_PATH = '/connect/posthog/redirect'
-const RETURN_PATH_KEY = 'posthog_oauth_return_path'
-
-const isSafeReturnPath = (path: string | null): path is string =>
-    isSafeInternalPath(path) && !path.startsWith(POSTHOG_OAUTH_REDIRECT_PATH)
+import {
+    consumeReturnPathFromStorage,
+    executePostHogOAuthStart,
+    peekReturnPathFromStorage,
+    type PostHogCaptureLike,
+} from 'lib/strapiAuth'
 
 export const saveReturnPath = (storageKey: string, path: string): void => {
     try {
@@ -25,19 +24,66 @@ export const takeReturnPath = (storageKey: string): string | null => {
     }
 }
 
-export const startPostHogOAuth = ({ intent }: { intent?: 'link' } = {}): void => {
-    const { pathname, search, hash } = window.location
-    const currentPath = `${pathname}${search}${hash}`
-    if (isSafeReturnPath(currentPath)) {
-        saveReturnPath(RETURN_PATH_KEY, currentPath)
+export interface StartPostHogOAuthOptions {
+    intent?: 'link'
+    onUnavailable?: (message: string) => void
+    posthog?: PostHogCaptureLike
+    timeoutMs?: number
+}
+
+export const startPostHogOAuth = async ({
+    intent,
+    onUnavailable,
+    posthog,
+    timeoutMs,
+}: StartPostHogOAuthOptions = {}): Promise<{ ok: true } | { ok: false; error: string }> => {
+    const currentPath =
+        typeof window !== 'undefined' ? `${window.location.pathname}${window.location.search}${window.location.hash}` : ''
+    let sessionStore: Storage | null = null
+    let localStore: Storage | null = null
+
+    if (typeof window !== 'undefined') {
+        try {
+            sessionStore = window.sessionStorage
+        } catch {
+            sessionStore = null
+        }
+        try {
+            localStore = window.localStorage
+        } catch {
+            localStore = null
+        }
     }
-    if (intent) {
-        localStorage.setItem('posthog_oauth_intent', intent)
+
+    return executePostHogOAuthStart({
+        host: SQUEAK_HOST,
+        intent,
+        currentPath,
+        sessionStorage: sessionStore,
+        localStorage: localStore,
+        navigateTo: (url) => {
+            window.location.href = url
+        },
+        onUnavailable,
+        posthog,
+        timeoutMs,
+    })
+}
+
+export const peekPostHogOAuthReturnPath = (): string | null => {
+    if (typeof window === 'undefined') return null
+    try {
+        return peekReturnPathFromStorage(window.sessionStorage)
+    } catch {
+        return null
     }
-    window.location.href = `${SQUEAK_HOST}/api/connect/posthog`
 }
 
 export const consumePostHogOAuthReturnPath = (): string | null => {
-    const path = takeReturnPath(RETURN_PATH_KEY)
-    return isSafeReturnPath(path) ? path : null
+    if (typeof window === 'undefined') return null
+    try {
+        return consumeReturnPathFromStorage(window.sessionStorage)
+    } catch {
+        return null
+    }
 }
