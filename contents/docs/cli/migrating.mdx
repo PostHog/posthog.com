@@ -440,7 +440,7 @@ hog doesn't read posthog-cli's variables. Rename these:
 Apps often set these for other reasons, so rename them only where they were there for posthog-cli.
 
 `HOG_HOME` moves only the `~/.posthog` folder, where `hog auth migrate` finds posthog-cli's login.
-hog keeps its own settings, and its logins when there is no keychain, in another folder, as [Credentials](https://github.com/PostHog/posthog/blob/master/hog/README.md#credentials) explains.
+hog keeps its own settings, and its logins when there is no keychain, in another folder, as [Credentials](https://github.com/PostHog/hog/blob/main/README.md#credentials) explains.
 
 A dotenv file that `--dotenv-file` names needs the new names too.
 In CI, you can set both sets of names while some jobs still run posthog-cli.

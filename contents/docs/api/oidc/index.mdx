@@ -17,7 +17,7 @@ PostHog's trust policies use the same OIDC model: an issuer, a subject, and cond
 
 ## Use it with hog
 
-[`hog`](https://github.com/PostHog/posthog/tree/master/hog) is PostHog's command line. In a CI job, hog gets the OIDC token from the provider, exchanges it, and renews it before it expires. The job only runs hog commands. On your computer, `hog ci setup` asks PostHog to trust your repository and prints the job config.
+[`hog`](https://github.com/PostHog/hog) is PostHog's command line. In a CI job, hog gets the OIDC token from the provider, exchanges it, and renews it before it expires. The job only runs hog commands. On your computer, `hog ci setup` asks PostHog to trust your repository and prints the job config.
 
 Install hog with one of these commands:
 
