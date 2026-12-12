@@ -4,12 +4,24 @@ platformLogo: javascript
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/error-tracking/js-web.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
+import CaptureExceptionJs from './_snippets/capture-exception-js.mdx'
+import UploadSourceMapsStep from './_snippets/upload-source-maps-step.mdx'
+import VerifyErrorTrackingStep from './_snippets/verify-error-tracking-step.mdx'
+import WebExceptionAutocapture from './_snippets/web-exception-autocapture.mdx'
+import WebChooseInstallMethod from '../../integrate/_snippets/web-choose-install-method.mdx'
+import WebSendEvents from '../../integrate/_snippets/web-send-events.mdx'
 
-import { ErrorTrackingJSWebInstallationWrapper } from './_snippets/et-installation-wrapper.tsx'
+<Steps>
+<Step title="Choose an installation method" badge="required"><WebChooseInstallMethod /></Step>
+<Step title="Send events" badge="recommended"><WebSendEvents /></Step>
+<Step title="Set up exception autocapture" badge="recommended"><WebExceptionAutocapture /></Step>
+<Step title="Manually capture exceptions" badge="optional">
 
-<ErrorTrackingJSWebInstallationWrapper />
+<CaptureExceptionJs />
+
+This is helpful if you've built your own error handling logic or want to capture exceptions that are handled by your application code.
+
+</Step>
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
+<Step title="Upload source maps" badge="required"><UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/web" /></Step>
+</Steps>

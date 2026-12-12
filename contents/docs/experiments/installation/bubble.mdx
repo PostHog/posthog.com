@@ -4,12 +4,16 @@ platformLogo: bubble
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/experiments/bubble.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
+import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import ImplementExperimentJs from './_snippets/implement-experiment-js.mdx'
+import RunExperimentStep from './_snippets/run-experiment-step.mdx'
+import BubbleAddSnippet from '../../integrate/_snippets/bubble-add-snippet.mdx'
+import CopyWebSnippet from '../../integrate/_snippets/copy-web-snippet.mdx'
 
-import { ExperimentsBubbleInstallationWrapper } from './_snippets/experiments-installation-wrapper.tsx'
-
-<ExperimentsBubbleInstallationWrapper />
+<Steps>
+<Step title="Copy the web snippet" badge="required"><CopyWebSnippet /></Step>
+<Step title="Add to Bubble" badge="required"><BubbleAddSnippet /></Step>
+<Step title="Implement your experiment" badge="required"><ImplementExperimentJs /></Step>
+<Step title="Run your experiment" badge="required"><RunExperimentStep /></Step>
+<Step title="Next steps" badge="recommended"><ExperimentsNextSteps /></Step>
+</Steps>

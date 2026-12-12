@@ -11,7 +11,6 @@ import {
 } from '@posthog/icons'
 import OSButton from 'components/OSButton'
 import { IconClaudeCode } from 'components/OSIcons/Icons'
-import { StepDefinition } from 'onboarding/steps'
 import { Logo } from '@posthog/brand/logo'
 import { getCookie } from 'lib/utils'
 import TraceExplorerCallout from './trace-explorer-callout'
@@ -178,7 +177,7 @@ const NextStepCard = ({
     </div>
 )
 
-const NextStepsCards = (): JSX.Element => (
+export const NextStepsCards = (): JSX.Element => (
     <div className="not-prose">
         <p className="!mt-0 !mb-4">Your traces are in. Now put them to work.</p>
         <div className="flex flex-col gap-3">
@@ -191,18 +190,3 @@ const NextStepsCards = (): JSX.Element => (
         </div>
     </div>
 )
-
-const KEEP_AN_EYE_STEP: StepDefinition = {
-    title: 'Keep an eye on your agent',
-    badge: 'recommended',
-    content: <NextStepsCards />,
-}
-
-// Troubleshooting stays the last step, so the cards go right before it.
-export const addClaudePlatformNextSteps = (steps: StepDefinition[]): StepDefinition[] => {
-    const troubleshootingIndex = steps.findIndex((step) => step.title === 'Troubleshooting')
-    if (troubleshootingIndex === -1) {
-        return [...steps, KEEP_AN_EYE_STEP]
-    }
-    return [...steps.slice(0, troubleshootingIndex), KEEP_AN_EYE_STEP, ...steps.slice(troubleshootingIndex)]
-}

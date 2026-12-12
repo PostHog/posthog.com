@@ -1,0 +1,9 @@
+```javascript
+const flags = await client.evaluateFlags('distinct_id_of_your_user', { flagKeys: ['flag-key'] })
+const enabledVariant = flags.getFlag('flag-key')
+if (enabledVariant === 'variant-key') {  // replace 'variant-key' with the key of your variant
+    // Do something differently for this user
+    // Optional: fetch the payload
+    const matchedFlagPayload = flags.getFlagPayload('flag-key')
+}
+```

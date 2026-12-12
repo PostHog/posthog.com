@@ -4,16 +4,36 @@ platformLogo: kmp
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/web-analytics/kmp.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { WAKMPInstallationWrapper } from './_snippets/wa-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import TrackScreenViewsIntro from './_snippets/track-screen-views-intro.mdx'
+import WebNextSteps from './_snippets/web-next-steps.mdx'
+import InstallKmpSdk from '../../integrate/_snippets/install-kmp-sdk.mdx'
+import KmpConfigurePosthog from '../../integrate/_snippets/kmp-configure-posthog.mdx'
 
 <AgentIntegrationSection framework="Kotlin Multiplatform" />
 
-<WAKMPInstallationWrapper />
+<Steps>
+<Step title="Install the dependency" badge="required"><InstallKmpSdk /></Step>
+<Step title="Configure PostHog" badge="required"><KmpConfigurePosthog /></Step>
+<Step title="Track screen views" badge="recommended">
+
+<TrackScreenViewsIntro />
+
+Screen views are captured automatically – screen views on Android and iOS, pageviews on the web (not on JVM or macOS). A Compose Multiplatform app usually has one activity or view controller, so capture each Compose screen yourself from shared code:
+
+```kotlin file=Kotlin
+import com.posthog.kmp.PostHog
+
+PostHog.screen(
+    screenName = "Dashboard",
+    properties = mapOf(
+        "background" to "blue"
+    )
+)
+```
+
+To send only the screen views you capture yourself, set `captureScreenViews = false` in your `PostHogConfig`.
+
+</Step>
+<Step title="Next steps" badge="recommended"><WebNextSteps /></Step>
+</Steps>

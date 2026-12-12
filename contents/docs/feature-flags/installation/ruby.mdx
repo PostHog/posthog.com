@@ -4,16 +4,119 @@ platformLogo: ruby
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/feature-flags/ruby.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { FFRubyInstallationWrapper } from './_snippets/ff-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import Tab from 'components/Tab'
+import FfNextSteps from './_snippets/ff-next-steps.mdx'
+import IncludeFlagInEventsIntro from './_snippets/include-flag-in-events-intro.mdx'
+import OverrideServerPropertiesIntro from './_snippets/override-server-properties-intro.mdx'
+import RunningExperimentsStep from './_snippets/running-experiments-step.mdx'
+import InstallRubyGem from '../../integrate/_snippets/install-ruby-gem.mdx'
+import RubyConfigurePosthog from '../../integrate/_snippets/ruby-configure-posthog.mdx'
+import RubySendEventsStep from '../../integrate/_snippets/ruby-send-events.mdx'
 
 <AgentIntegrationSection framework="Ruby" />
 
-<FFRubyInstallationWrapper />
+<Steps>
+<Step title="Install the gem" badge="required"><InstallRubyGem /></Step>
+<Step title="Configure PostHog" badge="required"><RubyConfigurePosthog /></Step>
+<Step title="Send events" badge="recommended"><RubySendEventsStep /></Step>
+<Step title="Evaluate boolean feature flags" badge="required">
+
+Check if a feature flag is enabled:
+
+```ruby
+is_my_flag_enabled = posthog.is_feature_enabled('flag-key', 'distinct_id_of_your_user')
+if is_my_flag_enabled
+    # Do something differently for this user
+    # Optional: fetch the payload
+    matched_flag_payload = posthog.get_feature_flag_payload('flag-key', 'distinct_id_of_your_user')
+end
+```
+
+</Step>
+<Step title="Evaluate multivariate feature flags" badge="optional">
+
+For multivariate flags, check which variant the user has been assigned:
+
+```ruby
+enabled_variant = posthog.get_feature_flag('flag-key', 'distinct_id_of_your_user')
+if enabled_variant == 'variant-key' # replace 'variant-key' with the key of your variant
+    # Do something differently for this user
+    # Optional: fetch the payload
+    matched_flag_payload = posthog.get_feature_flag_payload('flag-key', 'distinct_id_of_your_user')
+end
+```
+
+</Step>
+<Step title="Include feature flag information in events" badge="required">
+
+<IncludeFlagInEventsIntro />
+
+<Tab.Group tabs={["Set send_feature_flags (recommended)","Include $feature property"]}>
+<Tab.List>
+<Tab>Set send_feature_flags (recommended)</Tab>
+<Tab>Include $feature property</Tab>
+</Tab.List>
+<Tab.Panels>
+<Tab.Panel>
+
+Set `send_feature_flags` to `true` in your capture call:
+
+```ruby file=Ruby
+posthog.capture({
+    distinct_id: 'distinct_id_of_your_user',
+    event: 'event_name',
+    send_feature_flags: true,
+})
+```
+
+</Tab.Panel>
+<Tab.Panel>
+
+Include the `$feature/feature_flag_name` property in your event properties:
+
+```ruby file=Ruby
+posthog.capture({
+    distinct_id: 'distinct_id_of_your_user',
+    event: 'event_name',
+    properties: {
+        '$feature/feature-flag-key': 'variant-key', # replace feature-flag-key with your flag key. Replace 'variant-key' with the key of your variant
+    }
+})
+```
+
+</Tab.Panel>
+</Tab.Panels>
+</Tab.Group>
+
+</Step>
+<Step title="Override server properties" badge="optional">
+
+<OverrideServerPropertiesIntro />
+
+```ruby
+posthog.get_feature_flag(
+    'flag-key',
+    'distinct_id_of_the_user',
+    person_properties: {
+        'property_name': 'value'
+    },
+    groups: {
+        'your_group_type': 'your_group_id',
+        'another_group_type': 'your_group_id',
+    },
+    group_properties: {
+        'your_group_type': {
+            'group_property_name': 'value'
+        },
+        'another_group_type': {
+            'group_property_name': 'value'
+        },
+    },
+)
+```
+
+</Step>
+<Step title="Running experiments" badge="optional"><RunningExperimentsStep /></Step>
+<Step title="Next steps" badge="recommended"><FfNextSteps /></Step>
+</Steps>

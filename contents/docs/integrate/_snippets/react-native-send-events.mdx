@@ -1,0 +1,17 @@
+Once installed, PostHog will automatically start capturing events. You can also manually send events using the `usePostHog` hook:
+
+```tsx file=Component.tsx
+import { usePostHog } from 'posthog-react-native'
+
+function MyComponent() {
+    const posthog = usePostHog()
+
+    const handlePress = () => {
+        posthog.capture('button_pressed', {
+            button_name: 'signup'
+        })
+    }
+
+    return <Button onPress={handlePress} title="Sign Up" />
+}
+```

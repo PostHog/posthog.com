@@ -1,0 +1,11 @@
+Initialize the PostHog client with your project token and host:
+
+```ruby file=Ruby
+require 'posthog'
+
+posthog = PostHog::Client.new({
+    api_key: "<ph_project_token>",
+    host: "<ph_client_api_host>",
+    on_error: Proc.new { |status, msg| print msg }
+})
+```

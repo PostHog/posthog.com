@@ -1,0 +1,12 @@
+Once installed, PostHog will automatically start capturing events. You can also manually send events to test your integration:
+
+```dart file=Dart
+import 'package:posthog_flutter/posthog_flutter.dart';
+
+await Posthog().capture(
+    eventName: 'button_clicked',
+    properties: {
+      'button_name': 'signup'
+    }
+);
+```

@@ -4,16 +4,266 @@ platformLogo: nextjs
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/error-tracking/nextjs.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { ErrorTrackingNextJSInstallationWrapper } from './_snippets/et-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import Tab from 'components/Tab'
+import CaptureExceptionJs from './_snippets/capture-exception-js.mdx'
+import UploadSourceMapsStep from './_snippets/upload-source-maps-step.mdx'
+import VerifyErrorTrackingStep from './_snippets/verify-error-tracking-step.mdx'
+import InstallJsSdk from '../../integrate/_snippets/install-js-sdk.mdx'
+import NextjsClientAccess from '../../integrate/_snippets/nextjs-client-access.mdx'
+import NextjsEnvVars from '../../integrate/_snippets/nextjs-env-vars.mdx'
+import NextjsInitPosthog from '../../integrate/_snippets/nextjs-init-posthog.mdx'
 
 <AgentIntegrationSection framework="Next.js" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
-<ErrorTrackingNextJSInstallationWrapper />
+<Steps>
+<Step title="Install the package" badge="required"><InstallJsSdk /></Step>
+<Step title="Add environment variables" badge="required"><NextjsEnvVars /></Step>
+<Step title="Initialize PostHog" badge="required"><NextjsInitPosthog /></Step>
+<Step title="Accessing PostHog on the client" badge="recommended"><NextjsClientAccess /></Step>
+<Step title="Capture client-side exceptions" badge="required">
+
+PostHog can automatically capture unhandled exceptions in your Next.js app using the JavaScript Web SDK. Turn it on with `capture_exceptions: true` in your `posthog.init` call:
+
+```javascript file=instrumentation-client.js
+posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN, {
+  api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+  capture_exceptions: true,
+})
+```
+
+<CaptureExceptionJs />
+
+Manual capture is very useful if you already use error boundaries to handle errors in your app:
+
+<Tab.Group tabs={["App router","Pages router"]}>
+<Tab.List>
+<Tab>App router</Tab>
+<Tab>Pages router</Tab>
+</Tab.List>
+<Tab.Panels>
+<Tab.Panel>
+
+Next.js uses [error boundaries](https://nextjs.org/docs/app/building-your-application/routing/error-handling#using-error-boundaries) to handle uncaught exceptions by rendering a fallback UI instead of the crashing components. To set one up, create a `error.tsx` file in any of your route directories. This triggers when there is an error rendering your component. An error boundary catches the error before autocapture sees it, so add the capture to **every** `error.tsx` your app has. It should look like this:
+
+```typescript file=error.tsx
+"use client"
+import posthog from "posthog-js"
+import { useEffect } from "react"
+
+export default function Error({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string }
+  reset: () => void
+}) {
+  useEffect(() => {
+    posthog.captureException(error)
+  }, [error])
+  return (
+    ...
+  )
+}
+```
+
+Also add the capture to a [Global Error component](https://nextjs.org/docs/app/building-your-application/routing/error-handling#handling-global-errors) at `app/global-error.tsx`, and create one if your app has none: it catches errors in the root layout and in the first render, before autocapture loads.
+
+```typescript file=app/global-error.tsx
+'use client'
+import posthog from "posthog-js"
+import NextError from "next/error"
+import { useEffect } from "react"
+
+export default function GlobalError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string }
+  reset: () => void
+}) {
+  useEffect(() => {
+    posthog.captureException(error)
+  }, [error])
+  return (
+    // global-error must include html and body tags
+    <html>
+      <body>
+        {/* `NextError` is the default Next.js error page component */}
+        <NextError statusCode={0} />
+      </body>
+    </html>
+  )
+}
+```
+
+</Tab.Panel>
+<Tab.Panel>
+
+For Pages Router, you can use React's [Error Boundaries](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary) to catch JavaScript errors anywhere in the component tree. Create a custom error boundary component and report errors to PostHog in the `componentDidCatch` method:
+
+```typescript file=components/ErrorBoundary.tsx
+componentDidCatch(error, errorInfo) {
+  posthog.captureException(error)
+}
+```
+
+Then wrap your app or specific components with the error boundary:
+
+```typescript file=pages/_app.tsx
+import type { AppProps } from 'next/app'
+import ErrorBoundary from '../components/ErrorBoundary'
+
+export default function App({ Component, pageProps }: AppProps) {
+  return (
+    <ErrorBoundary>
+      <Component {...pageProps} />
+    </ErrorBoundary>
+  )
+}
+```
+
+</Tab.Panel>
+</Tab.Panels>
+</Tab.Group>
+
+</Step>
+<Step title="Installing PostHog SDK for server-side" badge="required">
+
+Next.js enables you to both server-side render pages and add server-side functionality. To capture server-side exceptions, use [`@posthog/next`](/docs/libraries/next-js/posthog-next) for the errors Next.js reports and the [Node SDK](/docs/libraries/node) for everything else.
+
+First, install `@posthog/next` 0.11.0+ and `posthog-node` 5.61.1+, and upgrade `posthog-js` to 1.445.1+ if yours is older:
+
+<MultiLanguage>
+
+```bash file=npm
+npm install @posthog/next@0.11 posthog-node@5
+```
+
+```bash file=yarn
+yarn add @posthog/next@0.11 posthog-node@5
+```
+
+```bash file=pnpm
+pnpm add @posthog/next@0.11 posthog-node@5
+```
+
+```bash file=bun
+bun add @posthog/next@0.11 posthog-node@5
+```
+
+</MultiLanguage>
+
+Then create a `lib/posthog-server.js` file that initializes PostHog from `posthog-node`. With `enableExceptionAutocapture`, it captures uncaught exceptions and unhandled promise rejections. Turn it on for the Node.js runtime only: the edge runtime cannot register process listeners, so the client would fail to start there.
+
+This looks like this:
+
+```javascript file=lib/posthog-server.js
+import { PostHog } from 'posthog-node'
+
+let posthogServer = null
+
+export function getPostHogServer() {
+  posthogServer ??= new PostHog(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN, {
+    host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+    flushAt: 1,
+    flushInterval: 0,
+    // Uncaught exceptions and unhandled promise rejections, on the Node.js runtime only
+    enableExceptionAutocapture: process.env.NEXT_RUNTIME === 'nodejs',
+  })
+  return posthogServer
+}
+```
+
+You can now use the `getPostHogServer` function to capture exceptions your server-side code handles itself. Pass the user's distinct ID when you know it:
+
+```javascript file=JavaScript
+const posthog = getPostHogServer()
+try {
+  throw new Error('This is a test exception for error tracking')
+} catch (error) {
+  posthog.captureException(error, 'user_distinct_id', { source: 'test' })
+}
+```
+
+</Step>
+<Step title="Verify server-side exceptions" badge="recommended" checkpoint>
+
+You should also see events and exceptions in PostHog coming from your server-side code in the activity feed.
+
+[Check for server events in PostHog](https://app.posthog.com/activity/events)
+
+</Step>
+<Step title="Capturing server-side exceptions" badge="required">
+
+To capture errors that occur in your server-side code, set up an [`instrumentation.ts`](https://nextjs.org/docs/app/building-your-application/optimizing/instrumentation) file at the root of your project (or in `src/`). Next.js calls its `onRequestError` hook when a Server Component, Route Handler, or Server Action throws. [`createOnRequestError`](/docs/libraries/next-js/posthog-next) returns that hook, and links each error to the user and session. `register()` starts the `posthog-node` client when the server starts.
+
+This looks like this:
+
+```javascript file=instrumentation.js
+import { createOnRequestError } from '@posthog/next'
+import { getPostHogServer } from './lib/posthog-server'
+
+export function register() {
+  if (process.env.NEXT_RUNTIME === 'nodejs') {
+    getPostHogServer()
+  }
+}
+
+export const onRequestError = createOnRequestError({
+  apiKey: process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN,
+  host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+})
+```
+
+`onRequestError` misses errors thrown in `proxy.ts` and in Node.js middleware. If your app has either, wrap it with `withPostHogProxy`:
+
+```typescript file=proxy.ts
+import { NextResponse } from 'next/server'
+import type { NextRequest } from 'next/server'
+import { withPostHogProxy } from '@posthog/next'
+
+// On Next.js 15 and earlier, this is middleware.ts with `export const middleware`
+export const proxy = withPostHogProxy(
+  async (request: NextRequest) => {
+    // Your existing proxy code
+    return NextResponse.next()
+  },
+  {
+    apiKey: process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN,
+    host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+  }
+)
+```
+
+Errors thrown in `after()` callbacks do not reach `onRequestError` either. If your app imports `after` from `next/server`, capture inside each callback:
+
+```typescript file=app/api/orders/route.ts
+import { after } from 'next/server'
+import { getPostHogServer } from '@/lib/posthog-server'
+
+after(async () => {
+  try {
+    await sendReceipt(order)
+  } catch (error) {
+    await getPostHogServer().captureExceptionImmediate(error)
+    throw error
+  }
+})
+```
+
+**Next.js 14 and earlier** run `instrumentation.js` only with the `instrumentationHook` flag. They never call `onRequestError`, so leave it out, and upgrade to capture Server Component, Route Handler and Server Action errors:
+
+```javascript file=next.config.js
+module.exports = {
+  // Only on Next.js 14 and earlier: later versions run instrumentation.js without it
+  experimental: { instrumentationHook: true },
+}
+```
+
+You can find a full example of both this and client-side error tracking in our [Next.js error monitoring tutorial](/tutorials/nextjs-error-monitoring).
+
+</Step>
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
+<Step title="Upload source maps" badge="required"><UploadSourceMapsStep path="/docs/error-tracking/upload-source-maps/nextjs" /></Step>
+</Steps>

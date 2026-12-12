@@ -1,0 +1,19 @@
+Initialize PostHog in your AppDelegate:
+
+```swift file=AppDelegate.swift
+import Foundation
+import PostHog
+import UIKit
+
+class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_: UIApplication, didFinishLaunchingWithOptions _: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        let POSTHOG_PROJECT_TOKEN = "<ph_project_token>"
+        let POSTHOG_HOST = "<ph_client_api_host>"
+
+        let config = PostHogConfig(projectToken: POSTHOG_PROJECT_TOKEN, host: POSTHOG_HOST)
+        PostHogSDK.shared.setup(config)
+
+        return true
+    }
+}
+```

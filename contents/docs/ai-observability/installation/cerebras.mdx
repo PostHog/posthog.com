@@ -37,17 +37,95 @@ tableOfContents: [
 ]
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/ai-observability/cerebras.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
+import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
+import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
+import CaptureOpenaiToolCalls from './_snippets/capture-openai-tool-calls.mdx'
+import GenerationPropertiesNote from './_snippets/generation-properties-note.mdx'
+import InstallOpenaiCompatible from './_snippets/install-openai-compatible.mdx'
 
-import { CerebrasInstallation } from 'onboarding/ai-observability/cerebras.tsx'
-import { OnboardingContentWrapper } from 'components/Docs/OnboardingContentWrapper'
-import NotableGenerationProperties from '../_snippets/notable-generation-properties.mdx'
-import { addNextStepsStep } from './_snippets/shared-helpers.tsx'
+<Steps>
+<Step title="Install dependencies" badge="required"><InstallOpenaiCompatible slug="cerebras" /></Step>
+<Step title="Configure PostHog" badge="required">
 
-<OnboardingContentWrapper snippets={{ NotableGenerationProperties }}>
-    <CerebrasInstallation modifySteps={addNextStepsStep} />
-</OnboardingContentWrapper>
+Create a PostHog client, then swap in PostHog's OpenAI wrapper, pointed at Cerebras.
+
+<MultiLanguage>
+
+```python file=Python
+from posthog import Posthog
+from posthog.ai.openai import OpenAI
+import time, uuid, json
+
+posthog = Posthog("<ph_project_token>", host="<ph_client_api_host>")
+
+client = OpenAI(
+    base_url="https://api.cerebras.ai/v1",
+    api_key="<cerebras_api_key>",
+    posthog_client=posthog,
+)
+```
+
+```typescript file=Node
+import { OpenAI } from '@posthog/ai/openai'
+import { PostHog } from 'posthog-node'
+
+const posthog = new PostHog('<ph_project_token>', { host: '<ph_client_api_host>' })
+
+const client = new OpenAI({
+  baseURL: 'https://api.cerebras.ai/v1',
+  apiKey: '<cerebras_api_key>',
+  posthog,
+})
+```
+
+</MultiLanguage>
+
+</Step>
+<Step title="Call Cerebras" badge="required">
+
+When you use the wrapped client to call Cerebras, PostHog automatically captures
+an `$ai_generation` event.
+
+<MultiLanguage>
+
+```python file=Python
+trace_id = str(uuid.uuid4())
+
+response = client.chat.completions.create(
+    model="llama-3.3-70b",
+    messages=[{"role": "user", "content": "What's the weather in Paris?"}],
+    tools=tools,
+    posthog_distinct_id="user_123",
+    posthog_trace_id=trace_id,
+    posthog_properties={
+        "$ai_session_id": "conversation-abc",
+        "$ai_provider": "cerebras",
+    },
+)
+```
+
+```typescript file=Node
+const traceId = crypto.randomUUID()
+
+const response = await client.chat.completions.create({
+  model: 'llama-3.3-70b',
+  messages: [{ role: 'user', content: "What's the weather in Paris?" }],
+  tools,
+  posthogDistinctId: 'user_123',
+  posthogTraceId: traceId,
+  posthogProperties: {
+    $ai_session_id: 'conversation-abc',
+    $ai_provider: 'cerebras',
+  },
+})
+```
+
+</MultiLanguage>
+
+<GenerationPropertiesNote />
+
+</Step>
+<Step title="Capture tool calls as spans" badge="optional"><CaptureOpenaiToolCalls /></Step>
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
+</Steps>

@@ -1,0 +1,12 @@
+Add `posthog-js` and `@posthog/react` to `ssr.noExternal` in your `vite.config.ts` to avoid SSR errors:
+
+```typescript file=vite.config.ts
+// ... imports
+
+export default defineConfig({
+  plugins: [tailwindcss(), reactRouter(), tsconfigPaths()],
+  ssr: {
+    noExternal: ['posthog-js', '@posthog/react'],
+  },
+});
+```

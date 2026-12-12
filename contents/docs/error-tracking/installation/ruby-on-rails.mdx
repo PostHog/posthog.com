@@ -4,19 +4,94 @@ platformLogo: rails
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/error-tracking/ruby-on-rails.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { ErrorTrackingRubyOnRailsInstallationWrapper } from './_snippets/et-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import LinkReleasesStep from './_snippets/link-releases-step.mdx'
+import VerifyErrorTrackingStep from './_snippets/verify-error-tracking-step.mdx'
+import InstallRailsGems from '../../integrate/_snippets/install-rails-gems.mdx'
+import RailsConfigurePosthog from '../../integrate/_snippets/rails-configure-posthog.mdx'
+import RailsGenerateInitializer from '../../integrate/_snippets/rails-generate-initializer.mdx'
 
 <AgentIntegrationSection framework="Rails" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
-<ErrorTrackingRubyOnRailsInstallationWrapper />
+<Steps>
+<Step title="Install the gems" badge="required"><InstallRailsGems /></Step>
+<Step title="Generate the initializer" badge="required"><RailsGenerateInitializer /></Step>
+<Step title="Configure PostHog" badge="required"><RailsConfigurePosthog /></Step>
+<Step title="Send events" badge="recommended">
+
+Once installed, you can manually send events to test your integration:
+
+```ruby file=Ruby
+PostHog.capture({
+    distinct_id: 'user_123',
+    event: 'button_clicked',
+    properties: {
+        button_name: 'signup'
+    }
+})
+```
+
+</Step>
+<Step title="Configure error tracking" badge="required">
+
+Update `config/initializers/posthog.rb` to enable automatic exception capture:
+
+```ruby file=config/initializers/posthog.rb
+PostHog::Rails.configure do |config|
+  config.auto_capture_exceptions = true
+  config.report_rescued_exceptions = true
+  config.auto_instrument_active_job = true
+  config.capture_user_context = true
+  config.current_user_method = :current_user
+end
+```
+
+</Step>
+<Step title="Automatic exception capture" badge="recommended">
+
+With `auto_capture_exceptions` enabled, exceptions are automatically captured from your controllers:
+
+```ruby file=app/controllers/posts_controller.rb
+class PostsController < ApplicationController
+  def show
+    @post = Post.find(params[:id])
+    # Any exception here is automatically captured
+  end
+end
+```
+
+</Step>
+<Step title="Background jobs" badge="optional">
+
+When `auto_instrument_active_job` is enabled, ActiveJob exceptions are automatically captured:
+
+```ruby file=app/jobs/email_job.rb
+class EmailJob < ApplicationJob
+  def perform(user_id)
+    user = User.find(user_id)
+    UserMailer.welcome(user).deliver_now
+    # Exceptions are automatically captured with job context
+  end
+end
+```
+
+</Step>
+<Step title="Manually capture exceptions" badge="optional">
+
+You can also manually capture exceptions that you handle in your application:
+
+```ruby file=Ruby
+PostHog.capture_exception(
+  exception,
+  current_user.id,
+  { custom_property: 'value' }
+)
+```
+
+</Step>
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
+<Step title="Link releases" badge="optional"><LinkReleasesStep platform="ruby" /></Step>
+</Steps>
 
 The sections below cover additional capture options and user context.
 

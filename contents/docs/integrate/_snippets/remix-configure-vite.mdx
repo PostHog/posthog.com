@@ -1,0 +1,23 @@
+Add `posthog-js` and `@posthog/react` to `ssr.noExternal` in your `vite.config.ts` so they get bundled for SSR:
+
+```typescript file=vite.config.ts
+// ... imports and rest of config
+
+export default defineConfig({
+  plugins: [
+    remix({
+      future: {
+        v3_fetcherPersist: true,
+        v3_relativeSplatPath: true,
+        v3_throwAbortReason: true,
+        v3_singleFetch: true,
+        v3_lazyRouteDiscovery: true,
+      },
+    }),
+    tsconfigPaths(),
+  ],
+  ssr: {
+    noExternal: ["posthog-js", "@posthog/react"],
+  },
+});
+```

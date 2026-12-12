@@ -1,0 +1,27 @@
+If you haven't created a root layout already, create a new file called `+layout.js` in your `src/routes` folder. Check the environment is the browser, and initialize PostHog if so:
+
+```javascript file=src/routes/+layout.js
+import posthog from 'posthog-js'
+import { browser } from '$app/environment';
+import { onMount } from 'svelte';
+
+export const load = async () => {
+  if (browser) {
+    posthog.init(
+      '<ph_project_token>',
+      {
+        api_host: '<ph_client_api_host>',
+        defaults: '<ph_posthog_js_defaults>'
+      }
+    )
+  }
+
+  return
+};
+```
+
+<CalloutBox type="fyi" title="SvelteKit layout">
+
+Learn more about [SvelteKit layouts](https://kit.svelte.dev/docs/routing#layout) in the official documentation.
+
+</CalloutBox>

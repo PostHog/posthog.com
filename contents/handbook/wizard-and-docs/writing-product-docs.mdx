@@ -120,7 +120,7 @@ Only include a dedicated installation page if your tool has an install or setup 
 
 <CalloutBox icon="IconInfo" title="SDK installation pages" type="fyi">
 
-SDK installation pages share a special architecture: they render the same content as the in-app onboarding flow, with the source of truth in the [posthog/posthog monorepo](https://github.com/PostHog/posthog/tree/master/docs/onboarding) pulled in automatically. The installation index auto-generates a grid of platform cards via `usePlatformList()`, sorted by `src/navs/index.js` order, with logos from each page's `platformLogo` frontmatter. See the [onboarding docs handbook](/handbook/wizard-and-docs/onboarding-docs) for setup.
+SDK installation pages are plain MDX files in `contents/docs/<product>/installation/`. Their step bodies live in snippets in `contents/docs/integrate/_snippets/` and `contents/docs/<product>/installation/_snippets/`. The in-app onboarding flow keeps its own copy in the monorepo, so the two do not sync. The installation index auto-generates a grid of platform cards via `usePlatformList()`, sorted by `src/navs/index.js` order, with logos from each page's `platformLogo` frontmatter. See the [onboarding docs handbook](/handbook/wizard-and-docs/onboarding-docs) for who owns each copy.
 
 </CalloutBox>
 

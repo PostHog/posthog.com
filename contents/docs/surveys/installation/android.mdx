@@ -4,19 +4,50 @@ platformLogo: android
 tableOfContents: []
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/surveys/android.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { AndroidSurveysInstallationWrapper } from "./_snippets/surveys-installation-wrapper.tsx";
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import AndroidConfigurePosthog from '../../integrate/_snippets/android-configure-posthog.mdx'
+import AndroidSendEvents from '../../integrate/_snippets/android-send-events.mdx'
+import InstallAndroidSdk from '../../integrate/_snippets/install-android-sdk.mdx'
+import SurveysNextSteps from './_snippets/surveys-next-steps.mdx'
 
 <AgentIntegrationSection framework="Android" />
 
-<AndroidSurveysInstallationWrapper />
+<Steps>
+<Step title="Install the dependency" badge="required"><InstallAndroidSdk /></Step>
+<Step title="Configure PostHog" badge="required"><AndroidConfigurePosthog /></Step>
+<Step title="Send events" badge="recommended"><AndroidSendEvents /></Step>
+<Step title="Add the surveys UI module" badge="required">
+
+Add the optional `posthog-android-surveys-compose` module alongside the core SDK. It
+provides a ready-made [Jetpack Compose](https://developer.android.com/jetpack/compose) UI.
+
+```kotlin file=build.gradle
+dependencies {
+    // ... existing dependencies
+    implementation("com.posthog:posthog-android-surveys-compose:1.+")
+}
+```
+
+</Step>
+<Step title="Enable surveys in your configuration" badge="required">
+
+Enable surveys in your PostHog configuration. The SDK auto-discovers the UI module from the
+classpath, so matching surveys render automatically with no extra wiring.
+
+```kotlin file=SampleApp.kt
+val config = PostHogAndroidConfig(
+    projectToken = POSTHOG_PROJECT_TOKEN,
+    host = POSTHOG_HOST
+).apply {
+    surveys = true
+}
+
+PostHogAndroid.setup(appContext, config)
+```
+
+</Step>
+<Step title="Next steps" badge="recommended"><SurveysNextSteps /></Step>
+</Steps>
 
 ## Supported features
 

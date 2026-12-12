@@ -26,7 +26,7 @@ const MARKDOWN = /\.mdx?$/
 const SCRIPT = /\.(?:js|jsx|ts|tsx)$/
 const EVAL = /\.eval\.yaml$/
 const FENCE = /^\s*(?:```|~~~)/
-const HARDCODED_DEFAULTS = /\bdefaults["']?\s*:\s*["'`]\d{4}-\d{2}-\d{2}["'`]/
+const HARDCODED_DEFAULTS = /\b(?:posthog)?[dD]efaults["'`]?\s*:\s*["'`]\d{4}-\d{2}-\d{2}["'`]/
 // Rubrics are prose, so any date in an eval file counts.
 const HARDCODED_DATE = /\b\d{4}-\d{2}-\d{2}\b/
 

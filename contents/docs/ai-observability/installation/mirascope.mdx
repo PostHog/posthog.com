@@ -20,6 +20,11 @@ tableOfContents: [
         depth: 1,
     },
     {
+        url: 'users-and-sessions',
+        value: 'Users and sessions',
+        depth: 1,
+    },
+    {
         url: 'verify-traces-and-generations',
         value: 'Verify traces and generations',
         depth: 1,
@@ -32,17 +37,55 @@ tableOfContents: [
 ]
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/ai-observability/mirascope.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
+import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
+import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
+import OtelGenerationPropertiesNote from './_snippets/otel-generation-properties-note.mdx'
+import OtelPythonOpenaiTracing from './_snippets/otel-python-openai-tracing.mdx'
+import OtelPythonUsersAndSessions from './_snippets/otel-python-users-and-sessions.mdx'
+import OtelPythonExamplesCallout from './_snippets/otel-python-examples-callout.mdx'
 
-import { MirascopeInstallation } from 'onboarding/ai-observability/mirascope.tsx'
-import { OnboardingContentWrapper } from 'components/Docs/OnboardingContentWrapper'
-import NotableGenerationProperties from '../_snippets/notable-generation-properties.mdx'
-import { addNextStepsStep } from './_snippets/shared-helpers.tsx'
+<Steps>
+<Step title="Install dependencies" badge="required">
 
-<OnboardingContentWrapper snippets={{ NotableGenerationProperties }}>
-    <MirascopeInstallation modifySteps={addNextStepsStep} />
-</OnboardingContentWrapper>
+<OtelPythonExamplesCallout slug="mirascope" />
+
+Install the OpenTelemetry SDK, the OpenAI instrumentation, and Mirascope.
+
+```bash
+pip install "mirascope[openai]" opentelemetry-sdk "posthog[otel]~=8.0" opentelemetry-instrumentation-openai-v2
+```
+
+</Step>
+<Step title="Set up OpenTelemetry tracing" badge="required"><OtelPythonOpenaiTracing /></Step>
+<Step title="Call your LLMs" badge="required">
+
+Use Mirascope as normal. PostHog automatically captures an `$ai_generation` event for each LLM call made through the OpenAI SDK that Mirascope uses internally.
+
+```python
+from mirascope import llm
+
+# Route OpenAI calls through chat.completions. Mirascope defaults to the
+# Responses API, which the OpenTelemetry instrumentation does not cover.
+llm.register_provider("openai:completions")
+
+@llm.call("openai/gpt-4o-mini")
+def fun_fact(topic: str) -> str:
+    return f"Tell me a fun fact about {topic}"
+
+response = fun_fact("hedgehogs")
+print(response.text())
+```
+
+<CalloutBox type="caution" icon="IconWarning" title="Use the completions provider">
+
+`opentelemetry-instrumentation-openai-v2` instruments `chat.completions` and `embeddings` only. Mirascope v2 uses the OpenAI Responses API by default, which produces no spans. `llm.register_provider("openai:completions")` switches it to `chat.completions`, so the instrumentation captures the calls. This page targets Mirascope 2.x. The `mirascope.core` API was v1 and no longer exists.
+
+</CalloutBox>
+
+<OtelGenerationPropertiesNote />
+
+</Step>
+<Step title="Users and sessions" badge="recommended"><OtelPythonUsersAndSessions /></Step>
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
+</Steps>

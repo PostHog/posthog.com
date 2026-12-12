@@ -1,0 +1,8 @@
+```javascript
+const flags = await client.evaluateFlags('distinct_id_of_your_user', { flagKeys: ['flag-key'] })
+if (flags.isEnabled('flag-key')) {
+    // Your code if the flag is enabled
+    // Optional: fetch the payload
+    const matchedFlagPayload = flags.getFlagPayload('flag-key')
+}
+```

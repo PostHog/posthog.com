@@ -27,23 +27,518 @@ tableOfContents: [
 ]
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/ai-observability/manual.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { ManualInstallation } from 'onboarding/ai-observability/manual.tsx'
-import { OnboardingContentWrapper } from 'components/Docs/OnboardingContentWrapper'
-import { addNextStepsStep } from './_snippets/shared-helpers.tsx'
 import GenerationEvent from '../_snippets/generation-event.mdx'
 import TraceEvent from '../_snippets/trace-event.mdx'
 import SpanEvent from '../_snippets/span-event.mdx'
 import EmbeddingEvent from '../_snippets/embedding-event.mdx'
+import Tab from 'components/Tab'
+import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
+import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
-<OnboardingContentWrapper snippets={{ GenerationEvent, TraceEvent, SpanEvent, EmbeddingEvent }}>
-    <ManualInstallation modifySteps={addNextStepsStep} />
-</OnboardingContentWrapper>
+<Steps>
+<Step title="Capture LLM events manually">
+
+If you use a different server-side SDK or a mobile SDK, or prefer to use the API, capture the
+data manually. Call your SDK's AI capture method: `captureAi` in Node.js, Android, iOS,
+Flutter, and React Native, `capture_ai` in Python, or `EnqueueAI` in Go. Ruby and PHP use
+`capture`. You can also use the [capture API](/docs/api/capture).
+
+`$ai_trace_id` groups the events of one LLM interaction into a trace.
+`$ai_session_id` is optional and groups related traces into a session, which is what the
+Sessions tab reads. Set it if your product has multi-turn conversations. Workloads that
+finish in a single trace, like batch jobs or one-shot generation, do not need it. Send it
+as `null` on those to say so explicitly, which tells the instrumentation checklist the
+workload is complete rather than missing a session id.
+
+<Tab.Group tabs={["API","Node.js","Python","Go","Ruby","PHP","Android","iOS","Flutter","React Native"]}>
+<Tab.List>
+<Tab>API</Tab>
+<Tab>Node.js</Tab>
+<Tab>Python</Tab>
+<Tab>Go</Tab>
+<Tab>Ruby</Tab>
+<Tab>PHP</Tab>
+<Tab>Android</Tab>
+<Tab>iOS</Tab>
+<Tab>Flutter</Tab>
+<Tab>React Native</Tab>
+</Tab.List>
+<Tab.Panels>
+<Tab.Panel>
+
+### Capture via API
+
+```bash
+curl -X POST "<ph_client_api_host>/i/v0/e/" \
+        -H "Content-Type: application/json" \
+        -d '{
+            "api_key": "<ph_project_token>",
+            "event": "$ai_generation",
+            "properties": {
+                "distinct_id": "user_123",
+                "$ai_trace_id": "trace_id_here",
+                "$ai_session_id": "conversation-abc",
+                "$ai_model": "gpt-5-mini",
+                "$ai_provider": "openai",
+                "$ai_input": [{"role": "user", "content": "Tell me a fun fact about hedgehogs"}],
+                "$ai_input_tokens": 10,
+                "$ai_output_choices": [{"role": "assistant", "content": "Hedgehogs have around 5,000 to 7,000 spines on their backs!"}],
+                "$ai_output_tokens": 20,
+                "$ai_latency": 1.5,
+                "$ai_stream": true,
+                "$ai_time_to_first_token": 0.25
+            }
+        }'
+```
+
+</Tab.Panel>
+<Tab.Panel>
+
+### 1. Install
+
+```bash
+npm install posthog-node@6
+```
+
+### 2. Initialize PostHog
+
+```javascript
+import { PostHog } from 'posthog-node'
+
+const client = new PostHog('<ph_project_token>', {
+    host: '<ph_client_api_host>'
+})
+```
+
+### 3. Capture Event
+
+```javascript
+// After your LLM call
+client.captureAi({
+    distinctId: 'user_123',
+    event: '$ai_generation',
+    properties: {
+        $ai_trace_id: 'trace_id_here',
+        $ai_session_id: 'conversation-abc', // optional: groups traces into one session
+        $ai_model: 'gpt-5-mini',
+        $ai_provider: 'openai',
+        $ai_input: [{ role: 'user', content: 'Tell me a fun fact about hedgehogs' }],
+        $ai_input_tokens: 10,
+        $ai_output_choices: [{ role: 'assistant', content: 'Hedgehogs have around 5,000 to 7,000 spines on their backs!' }],
+        $ai_output_tokens: 20,
+        $ai_latency: 1.5,
+        // For streaming responses, also include:
+        // $ai_stream: true,
+        // $ai_time_to_first_token: 0.25
+    }
+})
+
+client.shutdown()
+```
+
+</Tab.Panel>
+<Tab.Panel>
+
+### 1. Install
+
+```bash
+pip install posthog~=8.0
+```
+
+### 2. Initialize PostHog
+
+```python
+from posthog import Posthog
+
+posthog = Posthog("<ph_project_token>", host="<ph_client_api_host>")
+```
+
+### 3. Capture Event
+
+```python
+# After your LLM call
+posthog.capture_ai(
+    distinct_id='user_123',
+    event='$ai_generation',
+    properties={
+        '$ai_trace_id': 'trace_id_here',
+        '$ai_session_id': 'conversation-abc',  # optional: groups traces into one session
+        '$ai_model': 'gpt-5-mini',
+        '$ai_provider': 'openai',
+        '$ai_input': [{'role': 'user', 'content': 'Tell me a fun fact about hedgehogs'}],
+        '$ai_input_tokens': 10,
+        '$ai_output_choices': [{'role': 'assistant', 'content': 'Hedgehogs have around 5,000 to 7,000 spines on their backs!'}],
+        '$ai_output_tokens': 20,
+        '$ai_latency': 1.5,
+        # For streaming responses, also include:
+        # '$ai_stream': True,
+        # '$ai_time_to_first_token': 0.25
+    }
+)
+```
+
+</Tab.Panel>
+<Tab.Panel>
+
+### 1. Install
+
+```bash
+go get github.com/posthog/posthog-go/v2
+```
+
+### 2. Initialize PostHog
+
+```go
+import "github.com/posthog/posthog-go/v2"
+
+client, _ := posthog.NewWithConfig("<ph_project_token>", posthog.Config{
+    Endpoint: "<ph_client_api_host>",
+})
+defer client.Close()
+```
+
+### 3. Capture Event
+
+```go
+// After your LLM call
+client.EnqueueAI(posthog.Capture{
+    DistinctId: "user_123",
+    Event:      "$ai_generation",
+    Properties: map[string]interface{}{
+        "$ai_trace_id":        "trace_id_here",
+        // $ai_session_id is optional: it groups traces into one session
+        "$ai_session_id":      "conversation-abc",
+        "$ai_model":           "gpt-5-mini",
+        "$ai_provider":        "openai",
+        "$ai_input_tokens":    10,
+        "$ai_output_tokens":   20,
+        "$ai_latency":         1.5,
+        // For streaming responses, also include:
+        // "$ai_stream":              true,
+        // "$ai_time_to_first_token": 0.25,
+    },
+})
+```
+
+</Tab.Panel>
+<Tab.Panel>
+
+### 1. Install
+
+```bash
+gem install posthog-ruby -v '~> 3.0'
+```
+
+### 2. Initialize PostHog
+
+```ruby
+require 'posthog'
+
+posthog = PostHog::Client.new({
+    api_key: '<ph_project_token>',
+    host: '<ph_client_api_host>'
+})
+```
+
+### 3. Capture Event
+
+```ruby
+# After your LLM call
+posthog.capture({
+    distinct_id: 'user_123',
+    event: '$ai_generation',
+    properties: {
+    '$ai_trace_id' => 'trace_id_here',
+    '$ai_session_id' => 'conversation-abc', # optional: groups traces into one session
+    '$ai_model' => 'gpt-5-mini',
+    '$ai_provider' => 'openai',
+    '$ai_input_tokens' => 10,
+    '$ai_output_tokens' => 20,
+    '$ai_latency' => 1.5
+    # For streaming responses, also include:
+    # '$ai_stream' => true,
+    # '$ai_time_to_first_token' => 0.25
+    }
+})
+```
+
+</Tab.Panel>
+<Tab.Panel>
+
+### 1. Install
+
+```bash
+composer require "posthog/posthog-php:^4.0"
+```
+
+### 2. Initialize PostHog
+
+```php
+<?php
+require_once __DIR__ . '/vendor/autoload.php';
+use PostHog\PostHog;
+
+PostHog::init('<ph_project_token>', [
+    'host' => '<ph_client_api_host>'
+]);
+```
+
+### 3. Capture Event
+
+```php
+// After your LLM call
+PostHog::capture([
+    'distinctId' => 'user_123',
+    'event' => '$ai_generation',
+    'properties' => [
+        '$ai_trace_id' => 'trace_id_here',
+        '$ai_session_id' => 'conversation-abc', // optional: groups traces into one session
+        '$ai_model' => 'gpt-5-mini',
+        '$ai_provider' => 'openai',
+        '$ai_input_tokens' => 10,
+        '$ai_output_tokens' => 20,
+        '$ai_latency' => 1.5
+        // For streaming responses, also include:
+        // '$ai_stream' => true,
+        // '$ai_time_to_first_token' => 0.25
+    ]
+]);
+```
+
+</Tab.Panel>
+<Tab.Panel>
+
+Requires posthog-android 4.0 or later. `captureAi` sends events to
+PostHog's AI endpoint, which accepts much larger events than
+`capture`. The SDK doesn't redact prompts or outputs, so use
+`beforeSend` to remove anything you don't want to send.
+
+### 1. Install
+
+```kotlin
+dependencies {
+    implementation("com.posthog:posthog-android:4.+")
+}
+```
+
+### 2. Initialize PostHog
+
+```kotlin
+// In your Application's onCreate()
+val config = PostHogAndroidConfig(
+    projectToken = "<ph_project_token>",
+    host = "<ph_client_api_host>"
+)
+PostHogAndroid.setup(this, config)
+```
+
+### 3. Capture Event
+
+```kotlin
+// After your LLM call. Returns the event's uuid, or null if it wasn't queued
+// (for example, the user opted out).
+val eventId = PostHog.captureAi(
+    "\$ai_generation",
+    properties = mapOf(
+        "\$ai_trace_id" to "trace_id_here",
+        "\$ai_session_id" to "conversation-abc", // optional: groups traces into one session
+        "\$ai_model" to "gpt-5-mini",
+        "\$ai_provider" to "openai",
+        "\$ai_input" to listOf(mapOf("role" to "user", "content" to "Tell me a fun fact about hedgehogs")),
+        "\$ai_input_tokens" to 10,
+        "\$ai_output_choices" to listOf(mapOf("role" to "assistant", "content" to "Hedgehogs have around 5,000 to 7,000 spines on their backs!")),
+        "\$ai_output_tokens" to 20,
+        "\$ai_latency" to 1.5,
+        // For streaming responses, also include:
+        // "\$ai_stream" to true,
+        // "\$ai_time_to_first_token" to 0.25,
+    ),
+)
+```
+
+</Tab.Panel>
+<Tab.Panel>
+
+Requires posthog-ios 4.0 or later. `captureAi` sends events to
+PostHog's AI endpoint, which accepts much larger events than
+`capture`. The SDK doesn't redact prompts or outputs, so use
+`beforeSend` to remove anything you don't want to send.
+
+### 1. Install
+
+```swift
+dependencies: [
+  .package(url: "https://github.com/PostHog/posthog-ios.git", from: "4.0.0")
+]
+```
+
+### 2. Initialize PostHog
+
+```swift
+let config = PostHogConfig(
+    projectToken: "<ph_project_token>",
+    host: "<ph_client_api_host>"
+)
+PostHogSDK.shared.setup(config)
+```
+
+### 3. Capture Event
+
+```swift
+// After your LLM call. Returns the event's UUID, or nil if it wasn't queued
+// (for example, the user opted out).
+let eventId = PostHogSDK.shared.captureAi(
+    "$ai_generation",
+    properties: [
+        "$ai_trace_id": "trace_id_here",
+        "$ai_session_id": "conversation-abc", // optional: groups traces into one session
+        "$ai_model": "gpt-5-mini",
+        "$ai_provider": "openai",
+        "$ai_input": [["role": "user", "content": "Tell me a fun fact about hedgehogs"]],
+        "$ai_input_tokens": 10,
+        "$ai_output_choices": [["role": "assistant", "content": "Hedgehogs have around 5,000 to 7,000 spines on their backs!"]],
+        "$ai_output_tokens": 20,
+        "$ai_latency": 1.5,
+        // For streaming responses, also include:
+        // "$ai_stream": true,
+        // "$ai_time_to_first_token": 0.25,
+    ]
+)
+```
+
+</Tab.Panel>
+<Tab.Panel>
+
+Requires posthog_flutter 6.0 or later. `captureAi` sends events to
+PostHog's AI endpoint, which accepts much larger events than
+`capture`. The SDK doesn't redact prompts or outputs, so use
+`beforeSend` to remove anything you don't want to send. On web,
+`captureAi` sends nothing and returns `null`.
+
+### 1. Install
+
+```yaml
+dependencies:
+  posthog_flutter: ^6.0.0
+```
+
+### 2. Initialize PostHog
+
+```dart
+final config = PostHogConfig('<ph_project_token>')
+  ..host = '<ph_client_api_host>';
+await Posthog().setup(config);
+```
+
+### 3. Capture Event
+
+```dart
+// After your LLM call. Returns the event's UUID, or null if it wasn't queued
+// (for example, the user opted out).
+final eventId = await Posthog().captureAi(
+  eventName: r'$ai_generation',
+  properties: {
+    r'$ai_trace_id': 'trace_id_here',
+    r'$ai_session_id': 'conversation-abc', // optional: groups traces into one session
+    r'$ai_model': 'gpt-5-mini',
+    r'$ai_provider': 'openai',
+    r'$ai_input': [
+      {'role': 'user', 'content': 'Tell me a fun fact about hedgehogs'},
+    ],
+    r'$ai_input_tokens': 10,
+    r'$ai_output_choices': [
+      {'role': 'assistant', 'content': 'Hedgehogs have around 5,000 to 7,000 spines on their backs!'},
+    ],
+    r'$ai_output_tokens': 20,
+    r'$ai_latency': 1.5,
+    // For streaming responses, also include:
+    // r'$ai_stream': true,
+    // r'$ai_time_to_first_token': 0.25,
+  },
+);
+```
+
+</Tab.Panel>
+<Tab.Panel>
+
+Requires posthog-react-native 5.0 or later. `captureAi` sends events to
+PostHog's AI endpoint, which accepts much larger events than
+`capture`. The SDK doesn't redact prompts or outputs, so use
+`before_send` to remove anything you don't want to send.
+
+### 1. Install
+
+```bash
+npx expo install posthog-react-native@5 expo-file-system expo-application expo-device expo-localization
+```
+
+### 2. Initialize PostHog
+
+```javascript
+import PostHog from 'posthog-react-native'
+
+export const posthog = new PostHog('<ph_project_token>', {
+    host: '<ph_client_api_host>'
+})
+```
+
+### 3. Capture Event
+
+```javascript
+// After your LLM call. Returns the event's UUID, or undefined if it wasn't queued
+// (for example, the user opted out).
+const eventId = posthog.captureAi('$ai_generation', {
+    $ai_trace_id: 'trace_id_here',
+    $ai_session_id: 'conversation-abc', // optional: groups traces into one session
+    $ai_model: 'gpt-5-mini',
+    $ai_provider: 'openai',
+    $ai_input: [{ role: 'user', content: 'Tell me a fun fact about hedgehogs' }],
+    $ai_input_tokens: 10,
+    $ai_output_choices: [{ role: 'assistant', content: 'Hedgehogs have around 5,000 to 7,000 spines on their backs!' }],
+    $ai_output_tokens: 20,
+    $ai_latency: 1.5,
+    // For streaming responses, also include:
+    // $ai_stream: true,
+    // $ai_time_to_first_token: 0.25,
+})
+```
+
+</Tab.Panel>
+</Tab.Panels>
+</Tab.Group>
+
+</Step>
+<Step title="Event properties">
+
+Each event type has specific properties. See the tabs below for detailed property documentation for each event type.
+
+<Tab.Group tabs={["Generation","Trace","Span","Embedding"]}>
+<Tab.List>
+<Tab>Generation</Tab>
+<Tab>Trace</Tab>
+<Tab>Span</Tab>
+<Tab>Embedding</Tab>
+</Tab.List>
+<Tab.Panels>
+<Tab.Panel>
+<GenerationEvent />
+</Tab.Panel>
+<Tab.Panel>
+<TraceEvent />
+</Tab.Panel>
+<Tab.Panel>
+<SpanEvent />
+</Tab.Panel>
+<Tab.Panel>
+<EmbeddingEvent />
+</Tab.Panel>
+</Tab.Panels>
+</Tab.Group>
+
+</Step>
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
+</Steps>
 
 ## Large events
 

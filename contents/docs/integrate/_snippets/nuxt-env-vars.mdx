@@ -1,0 +1,13 @@
+Add your PostHog project token and host to your `nuxt.config.js` file:
+
+```javascript file=nuxt.config.js
+export default defineNuxtConfig({
+  runtimeConfig: {
+    public: {
+      posthogPublicKey: '<ph_project_token>',
+      posthogHost: '<ph_client_api_host>',
+      posthogDefaults: '<ph_posthog_js_defaults>'
+    }
+  }
+})
+```

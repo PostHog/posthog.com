@@ -1,0 +1,18 @@
+import OtelUsersAndSessionsIntro from './otel-users-and-sessions-intro.mdx'
+import OtelUsersAndSessionsFooter from './otel-users-and-sessions-footer.mdx'
+
+<OtelUsersAndSessionsIntro />
+
+```python file=Python
+# Requires posthog 7.70.0 or later
+import posthog
+
+with posthog.new_context():
+    posthog.identify_context(user_id)
+    posthog.tag("$ai_session_id", conversation_id)
+    posthog.tag("plan", "pro")  # custom properties work too
+
+    reply = handle_turn(user_message)
+```
+
+<OtelUsersAndSessionsFooter />

@@ -4,16 +4,110 @@ platformLogo: kmp
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/session-replay/kmp.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { SRKMPInstallationWrapper } from './_snippets/sr-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import Tab from 'components/Tab'
+import SrNextSteps from './_snippets/sr-next-steps.mdx'
+import InstallKmpSdk from '../../integrate/_snippets/install-kmp-sdk.mdx'
+import EnableSessionRecordingsStep from './_snippets/enable-session-recordings-step.mdx'
+import WatchSessionRecordings from './_snippets/watch-session-recordings.mdx'
 
 <AgentIntegrationSection framework="Kotlin Multiplatform" />
 
-<SRKMPInstallationWrapper />
+<Steps>
+<Step title="Install the dependency" badge="required">
+
+<InstallKmpSdk />
+
+<CalloutBox type="fyi" title="Supported targets">
+
+Session replay is captured on Android, iOS and the web. It is ignored on the JVM (desktop) and macOS targets.
+
+</CalloutBox>
+
+</Step>
+<Step title="Enable session recordings in project settings" badge="required"><EnableSessionRecordingsStep /></Step>
+<Step title="Configure PostHog with session replay" badge="required">
+
+Add a `sessionReplay` block to your `PostHogConfig` in shared code. Here are all the available options:
+
+```kotlin file=Kotlin
+import com.posthog.kmp.IosCaptureMethod
+import com.posthog.kmp.PostHog
+import com.posthog.kmp.PostHogConfig
+import com.posthog.kmp.PostHogContext
+
+val config = PostHogConfig("<ph_project_token>") {
+    host = "<ph_client_api_host>"
+
+    // Enable session replay. Requires enabling in your project settings as well.
+    sessionReplay {
+        // Whether text input values are masked. Default is true.
+        maskAllTextInputs = true
+
+        // Whether images are masked. Default is true.
+        maskAllImages = true
+
+        // Whether network requests are included in the recording. Default is true.
+        captureNetworkTelemetry = true
+
+        // Capture console and system logs (iOS and web). Default is false.
+        captureLogs = false
+
+        // Capture Android logcat output (Android only). Default is true.
+        captureLogcat = true
+
+        // Minimum delay in milliseconds between replay snapshots (Android and iOS). Default is 1000.
+        throttleDelayMs = 1000L
+
+        // Experimental: verify screenshot mask alignment before keeping a capture (Android only). Default is false.
+        verifyScreenshotMaskAlignment = false
+
+        // How iOS captures screenshots (iOS only). Default is STANDARD, which draws the window
+        // on the main thread. GPU (experimental) takes less main-thread time but doesn't capture
+        // web view pages, and records Metal content, including Compose Multiplatform, as a placeholder.
+        iosCaptureMethod = IosCaptureMethod.STANDARD
+    }
+}
+```
+
+Pass that config to `PostHog.setup()`. Android needs the `Application` instance, so it takes `PostHogContext(application)` – every other target takes the no-argument `PostHogContext()`.
+
+<Tab.Group tabs={["Android","iOS and web"]}>
+<Tab.List>
+<Tab>Android</Tab>
+<Tab>iOS and web</Tab>
+</Tab.List>
+<Tab.Panels>
+<Tab.Panel>
+
+```kotlin file=MyApplication.kt
+import android.app.Application
+import com.posthog.kmp.PostHog
+import com.posthog.kmp.PostHogContext
+
+class MyApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+
+        PostHog.setup(config = config, context = PostHogContext(this))
+    }
+}
+```
+
+</Tab.Panel>
+<Tab.Panel>
+
+```kotlin file=Kotlin
+PostHog.setup(config = config, context = PostHogContext())
+```
+
+</Tab.Panel>
+</Tab.Panels>
+</Tab.Group>
+
+For more configuration options, see the [Kotlin Multiplatform session replay docs](/docs/libraries/kmp#session-replay).
+
+</Step>
+<Step title="Watch session recordings" badge="recommended"><WatchSessionRecordings /></Step>
+<Step title="Next steps" badge="recommended"><SrNextSteps /></Step>
+</Steps>

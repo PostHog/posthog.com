@@ -4,12 +4,38 @@ platformLogo: remix
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/feature-flags/remix.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
+import FfNextSteps from './_snippets/ff-next-steps.mdx'
+import ClientFlagRendering from './_snippets/client-flag-rendering.mdx'
+import RunningExperimentsStep from './_snippets/running-experiments-step.mdx'
+import ServerFlagEvaluation from './_snippets/server-flag-evaluation.mdx'
+import InstallRemixSdk from '../../integrate/_snippets/install-remix-sdk.mdx'
+import RemixConfigureVite from '../../integrate/_snippets/remix-configure-vite.mdx'
+import RemixCreateProvider from '../../integrate/_snippets/remix-create-provider.mdx'
+import RemixWrapApp from '../../integrate/_snippets/remix-wrap-app.mdx'
+import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocapture.mdx'
 
-import { FFRemixInstallationWrapper } from './_snippets/ff-installation-wrapper.tsx'
+<Steps>
+<Step title="Install the package" badge="required"><InstallRemixSdk /></Step>
+<Step title="Configure Vite" badge="required"><RemixConfigureVite /></Step>
+<Step title="Create a provider" badge="required"><RemixCreateProvider /></Step>
+<Step title="Wrap your app" badge="required"><RemixWrapApp /></Step>
+<Step title="Send events"><SendEventsAutocapture /></Step>
+<Step title="Client-side rendering" badge="required"><ClientFlagRendering /></Step>
+<Step title="Server-side rendering" badge="required">
 
-<FFRemixInstallationWrapper />
+Use `posthog-node` to evaluate feature flags on the server. Initialize PostHog in your API route or loader:
+
+```typescript file=app/api/example/route.ts
+import { PostHog } from 'posthog-node'
+
+const posthog = new PostHog(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN!, {
+    host: process.env.NEXT_PUBLIC_POSTHOG_HOST
+})
+```
+
+<ServerFlagEvaluation />
+
+</Step>
+<Step title="Running experiments" badge="optional"><RunningExperimentsStep /></Step>
+<Step title="Next steps" badge="recommended"><FfNextSteps /></Step>
+</Steps>

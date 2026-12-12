@@ -1,0 +1,12 @@
+Initialize the PostHog client with your project token:
+
+```javascript file=Node.js
+import { PostHog } from 'posthog-node'
+
+const client = new PostHog(
+    '<ph_project_token>',
+    {
+        host: '<ph_client_api_host>'
+    }
+)
+```

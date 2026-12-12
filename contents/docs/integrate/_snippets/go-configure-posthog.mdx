@@ -1,0 +1,14 @@
+Initialize the PostHog client with your project token and host:
+
+```go file=main.go
+package main
+
+import (
+    "github.com/posthog/posthog-go/v2"
+)
+
+func main() {
+    client, _ := posthog.NewWithConfig("<ph_project_token>", posthog.Config{Endpoint: "<ph_client_api_host>"})
+    defer client.Close()
+}
+```

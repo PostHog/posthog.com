@@ -1,0 +1,8 @@
+Update `config/initializers/posthog.rb` with your project token and host:
+
+```ruby file=config/initializers/posthog.rb
+PostHog.init do |config|
+  config.api_key = '<ph_project_token>'
+  config.host = '<ph_client_api_host>'
+end
+```

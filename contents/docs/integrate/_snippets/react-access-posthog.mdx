@@ -1,0 +1,25 @@
+Use the `usePostHog` hook to access the PostHog instance in any component wrapped by `PostHogProvider`:
+
+```tsx file=MyComponent.tsx
+import { usePostHog } from '@posthog/react'
+
+function MyComponent() {
+    const posthog = usePostHog()
+
+    function handleClick() {
+        posthog.capture('button_clicked', { button_name: 'signup' })
+    }
+
+    return <button onClick={handleClick}>Sign up</button>
+}
+```
+
+You can also import `posthog` directly for non-React code or utility functions:
+
+```tsx file=utils/analytics.ts
+import posthog from 'posthog-js'
+
+export function trackPurchase(amount: number) {
+    posthog.capture('purchase_completed', { amount })
+}
+```

@@ -4,12 +4,20 @@ platformLogo: remix
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/experiments/remix.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
+import ExperimentsNextSteps from './_snippets/experiments-next-steps.mdx'
+import ImplementExperimentSsr from './_snippets/implement-experiment-ssr.mdx'
+import RunExperimentStep from './_snippets/run-experiment-step.mdx'
+import InstallRemixSdk from '../../integrate/_snippets/install-remix-sdk.mdx'
+import RemixConfigureVite from '../../integrate/_snippets/remix-configure-vite.mdx'
+import RemixCreateProvider from '../../integrate/_snippets/remix-create-provider.mdx'
+import RemixWrapApp from '../../integrate/_snippets/remix-wrap-app.mdx'
 
-import { ExperimentsRemixInstallationWrapper } from './_snippets/experiments-installation-wrapper.tsx'
-
-<ExperimentsRemixInstallationWrapper />
+<Steps>
+<Step title="Install the package" badge="required"><InstallRemixSdk /></Step>
+<Step title="Configure Vite" badge="required"><RemixConfigureVite /></Step>
+<Step title="Create a provider" badge="required"><RemixCreateProvider /></Step>
+<Step title="Wrap your app" badge="required"><RemixWrapApp /></Step>
+<Step title="Implement your experiment" badge="required"><ImplementExperimentSsr /></Step>
+<Step title="Run your experiment" badge="required"><RunExperimentStep /></Step>
+<Step title="Next steps" badge="recommended"><ExperimentsNextSteps /></Step>
+</Steps>

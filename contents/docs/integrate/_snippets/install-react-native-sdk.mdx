@@ -1,0 +1,23 @@
+Install the PostHog React Native library and its dependencies:
+
+<MultiLanguage>
+
+```bash file=Expo
+npx expo install posthog-react-native@5 expo-file-system expo-application expo-device expo-localization
+```
+
+```bash file=yarn
+yarn add posthog-react-native@5 @react-native-async-storage/async-storage react-native-device-info react-native-localize
+
+# for iOS
+cd ios && pod install
+```
+
+```bash file=npm
+npm i -s posthog-react-native@5 @react-native-async-storage/async-storage react-native-device-info react-native-localize
+
+# for iOS
+cd ios && pod install
+```
+
+</MultiLanguage>

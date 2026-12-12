@@ -1,0 +1,8 @@
+posthog_flutter needs a minimum Android SDK version of **23** or higher. New Flutter projects default to 24, so change `android/app/build.gradle` only if your app sets a lower value:
+
+```groovy file=android/app/build.gradle
+defaultConfig {
+  minSdkVersion 23
+  // rest of your config
+}
+```

@@ -4,16 +4,163 @@ platformLogo: react
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/feature-flags/react.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { FFReactInstallationWrapper } from './_snippets/ff-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import Tab from 'components/Tab'
+import FfNextSteps from './_snippets/ff-next-steps.mdx'
+import RunningExperimentsStep from './_snippets/running-experiments-step.mdx'
+import InstallReactSdk from '../../integrate/_snippets/install-react-sdk.mdx'
+import ReactAccessPosthog from '../../integrate/_snippets/react-access-posthog.mdx'
+import ReactEnvVars from '../../integrate/_snippets/react-env-vars.mdx'
+import ReactInitPosthog from '../../integrate/_snippets/react-init-posthog.mdx'
+import SendEventsAutocapture from '../../integrate/_snippets/send-events-autocapture.mdx'
 
 <AgentIntegrationSection framework="React" />
 
-<FFReactInstallationWrapper />
+<Steps>
+<Step title="Install the package" badge="required"><InstallReactSdk /></Step>
+<Step title="Add environment variables" badge="required"><ReactEnvVars /></Step>
+<Step title="Initialize PostHog" badge="required"><ReactInitPosthog /></Step>
+<Step title="Accessing PostHog in your code" badge="recommended"><ReactAccessPosthog /></Step>
+<Step title="Send events" badge="recommended"><SendEventsAutocapture /></Step>
+<Step title="Use feature flags" badge="required">
+
+<Tab.Group tabs={["Using hooks","Using PostHogFeature component"]}>
+<Tab.List>
+<Tab>Using hooks</Tab>
+<Tab>Using PostHogFeature component</Tab>
+</Tab.List>
+<Tab.Panels>
+<Tab.Panel>
+
+PostHog provides several hooks to make it easy to use feature flags in your React app. Use `useFeatureFlagEnabled` for boolean flags:
+
+```jsx
+import { useFeatureFlagEnabled } from '@posthog/react'
+
+function App() {
+    const showWelcomeMessage = useFeatureFlagEnabled('flag-key')
+    const payload = useFeatureFlagPayload('flag-key')
+    return (
+        <div className="App">
+            {showWelcomeMessage ? (
+                <div>
+                    <h1>Welcome!</h1>
+                    <p>Thanks for trying out our feature flags.</p>
+                </div>
+            ) : (
+                <div>
+                    <h2>No welcome message</h2>
+                    <p>Because the feature flag evaluated to false.</p>
+                </div>
+            )}
+        </div>
+    )
+}
+```
+
+### Multivariate flags
+
+For multivariate flags, use `useFeatureFlagVariantKey`:
+
+```jsx
+import { useFeatureFlagVariantKey } from '@posthog/react'
+
+function App() {
+    const variantKey = useFeatureFlagVariantKey('show-welcome-message')
+    let welcomeMessage = ''
+    if (variantKey === 'variant-a') {
+        welcomeMessage = 'Welcome to the Alpha!'
+    } else if (variantKey === 'variant-b') {
+        welcomeMessage = 'Welcome to the Beta!'
+    }
+    return (
+        <div className="App">
+            {welcomeMessage ? (
+                <div>
+                    <h1>{welcomeMessage}</h1>
+                    <p>Thanks for trying out our feature flags.</p>
+                </div>
+            ) : (
+                <div>
+                    <h2>No welcome message</h2>
+                    <p>Because the feature flag evaluated to false.</p>
+                </div>
+            )}
+        </div>
+    )
+}
+```
+
+### Flag payloads
+
+The `useFeatureFlagPayload` hook does *not* send a `$feature_flag_called` event, which is required for experiments. Always use it with `useFeatureFlagEnabled` or `useFeatureFlagVariantKey`:
+
+```jsx
+import { useFeatureFlagPayload, useFeatureFlagEnabled } from '@posthog/react'
+
+function App() {
+    const variant = useFeatureFlagEnabled('show-welcome-message')
+    const payload = useFeatureFlagPayload('show-welcome-message')
+    return (
+        <>
+            {variant ? (
+                <div className="welcome-message">
+                    <h2>{payload?.welcomeTitle}</h2>
+                    <p>{payload?.welcomeMessage}</p>
+                </div>
+            ) : (
+                <div>
+                    <h2>No custom welcome message</h2>
+                    <p>Because the feature flag evaluated to false.</p>
+                </div>
+            )}
+        </>
+    )
+}
+```
+
+</Tab.Panel>
+<Tab.Panel>
+
+The `PostHogFeature` component simplifies code by handling feature flag related logic:
+
+```jsx file=App.tsx
+import { PostHogFeature } from '@posthog/react'
+
+function App() {
+    return (
+        <PostHogFeature flag='show-welcome-message' match={true}>
+            <div>
+                <h1>Hello</h1>
+                <p>Thanks for trying out our feature flags.</p>
+            </div>
+        </PostHogFeature>
+    )
+}
+```
+
+The `match` prop can be either `true`, or the variant key, to match on a specific variant. If you also want to show a default message, you can pass these in the `fallback` prop.
+
+If your flag has a payload, you can pass a function to children whose first argument is the payload:
+
+```jsx file=App.tsx
+<PostHogFeature flag='show-welcome-message' match={true}>
+    {(payload) => {
+        return (
+            <div>
+                <h1>{payload.welcomeMessage}</h1>
+                <p>Thanks for trying out our feature flags.</p>
+            </div>
+        )
+    }}
+</PostHogFeature>
+```
+
+</Tab.Panel>
+</Tab.Panels>
+</Tab.Group>
+
+</Step>
+<Step title="Running experiments" badge="optional"><RunningExperimentsStep /></Step>
+<Step title="Next steps" badge="recommended"><FfNextSteps /></Step>
+</Steps>

@@ -1,0 +1,114 @@
+import Tab from 'components/Tab'
+
+Choose the integration method based on your Next.js version and router type.
+
+<Tab.Group tabs={["Next.js 15.3+","App router","Pages router"]}>
+<Tab.List>
+<Tab>Next.js 15.3+</Tab>
+<Tab>App router</Tab>
+<Tab>Pages router</Tab>
+</Tab.List>
+<Tab.Panels>
+<Tab.Panel>
+
+If you're using Next.js 15.3+, you can use `instrumentation-client.ts` for a lightweight, fast integration:
+
+```typescript file=instrumentation-client.ts
+import posthog from 'posthog-js'
+
+posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN!, {
+    api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+    defaults: '<ph_posthog_js_defaults>'
+})
+```
+
+</Tab.Panel>
+<Tab.Panel>
+
+For the App router, create a `providers.tsx` file in your `app` folder. The `posthog-js` library needs to be initialized on the client-side using the `'use client'` directive:
+
+```typescript file=app/providers.tsx
+'use client'
+
+import { usePathname, useSearchParams } from "next/navigation"
+import { useEffect } from "react"
+
+import posthog from 'posthog-js'
+import { PostHogProvider as PHProvider } from '@posthog/react'
+
+export function PostHogProvider({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN as string, {
+      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+      defaults: '<ph_posthog_js_defaults>'
+    })
+  }, [])
+
+  return (
+    <PHProvider client={posthog}>
+      {children}
+    </PHProvider>
+  )
+}
+```
+
+Then import the `PostHogProvider` component in your `app/layout.tsx` and wrap your app with it:
+
+```typescript file=app/layout.tsx
+import './globals.css'
+import { PostHogProvider } from './providers'
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <PostHogProvider>
+          {children}
+        </PostHogProvider>
+      </body>
+    </html>
+  )
+}
+```
+
+</Tab.Panel>
+<Tab.Panel>
+
+For the Pages router, integrate PostHog at the root of your app in `pages/_app.tsx`:
+
+```typescript file=pages/_app.tsx
+import { useEffect } from 'react'
+import { Router } from 'next/router'
+import posthog from 'posthog-js'
+import { PostHogProvider } from '@posthog/react'
+import type { AppProps } from 'next/app'
+
+export default function App({ Component, pageProps }: AppProps) {
+
+  useEffect(() => {
+    posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN as string, {
+      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+      defaults: '<ph_posthog_js_defaults>',
+      loaded: (posthog) => {
+        if (process.env.NODE_ENV === 'development') posthog.debug()
+      }
+    })
+  }, [])
+
+  return (
+    <PostHogProvider client={posthog}>
+      <Component {...pageProps} />
+    </PostHogProvider>
+  )
+}
+```
+
+</Tab.Panel>
+</Tab.Panels>
+</Tab.Group>
+
+<CalloutBox type="fyi" title="Defaults option">
+
+The `defaults` option automatically configures PostHog with recommended settings for new projects. See [SDK defaults](/docs/libraries/js#sdk-defaults) for details.
+
+</CalloutBox>

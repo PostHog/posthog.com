@@ -4,12 +4,66 @@ platformLogo: javascript
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/feature-flags/js-web.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
+import FfNextSteps from './_snippets/ff-next-steps.mdx'
+import EvaluateBooleanFlagWeb from './_snippets/evaluate-boolean-flag-web.mdx'
+import EvaluateMultivariateFlagWeb from './_snippets/evaluate-multivariate-flag-web.mdx'
+import RunningExperimentsStep from './_snippets/running-experiments-step.mdx'
+import WebChooseInstallMethod from '../../integrate/_snippets/web-choose-install-method.mdx'
+import WebSendEvents from '../../integrate/_snippets/web-send-events.mdx'
 
-import { FFJSWebInstallationWrapper } from './_snippets/ff-installation-wrapper.tsx'
+<Steps>
+<Step title="Choose an installation method" badge="required"><WebChooseInstallMethod /></Step>
+<Step title="Send events" badge="recommended"><WebSendEvents /></Step>
+<Step title="Use boolean feature flags" badge="required">
 
-<FFJSWebInstallationWrapper />
+Check if a feature flag is enabled:
+
+<EvaluateBooleanFlagWeb />
+
+</Step>
+<Step title="Use multivariate feature flags" badge="optional">
+
+For multivariate flags, check which variant the user has been assigned:
+
+<EvaluateMultivariateFlagWeb />
+
+</Step>
+<Step title="Use feature flag payloads" badge="optional">
+
+Feature flags can include payloads with additional data. Fetch the payload like this:
+
+```javascript
+const matchedFlagPayload = posthog.getFeatureFlagResult('flag-key')?.payload
+```
+
+</Step>
+<Step title="Ensure flags are loaded" badge="optional">
+
+Every time a user loads a page, we send a request in the background to fetch the feature flags that apply to that user. We store those flags in your chosen persistence option (local storage by default).
+
+This means that for most pages, the feature flags are available immediately — **except for the first time a user visits**.
+
+To handle this, you can use the `onFeatureFlags` callback to wait for the feature flag request to finish:
+
+```javascript
+posthog.onFeatureFlags(function (flags, flagVariants, { errorsLoading }) {
+    // feature flags are guaranteed to be available at this point
+    if (posthog.isFeatureEnabled('flag-key')) {
+        // do something
+    }
+})
+```
+
+</Step>
+<Step title="Reload feature flags" badge="optional">
+
+Feature flag values are cached. If something has changed with your user and you'd like to refetch their flag values:
+
+```javascript
+posthog.reloadFeatureFlags()
+```
+
+</Step>
+<Step title="Running experiments" badge="optional"><RunningExperimentsStep /></Step>
+<Step title="Next steps" badge="recommended"><FfNextSteps /></Step>
+</Steps>

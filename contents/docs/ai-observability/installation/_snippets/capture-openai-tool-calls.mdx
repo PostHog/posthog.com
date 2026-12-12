@@ -1,0 +1,50 @@
+For standard responses, the posthog client captures it as a generation. For all tool
+calls, you must manually capture them as `$ai_span` events.
+
+<MultiLanguage>
+
+```python file=Python
+for call in response.choices[0].message.tool_calls or []:
+    start = time.time()
+    result = run_tool(call.function.name, json.loads(call.function.arguments))
+
+    posthog.capture_ai(
+        distinct_id="user_123",
+        event="$ai_span",
+        properties={
+            "$ai_trace_id": trace_id,
+            "$ai_session_id": "conversation-abc",
+            "$ai_span_id": str(uuid.uuid4()),
+            "$ai_span_name": call.function.name,
+            "$ai_input_state": call.function.arguments,
+            "$ai_output_state": result,
+            "$ai_latency": time.time() - start,
+        },
+    )
+```
+
+```typescript file=Node
+for (const call of response.choices[0].message.tool_calls ?? []) {
+  const start = Date.now()
+  const result = await runTool(call.function.name, JSON.parse(call.function.arguments))
+
+  posthog.captureAi({
+    distinctId: 'user_123',
+    event: '$ai_span',
+    properties: {
+      $ai_trace_id: traceId,
+      $ai_session_id: 'conversation-abc',
+      $ai_span_id: crypto.randomUUID(),
+      $ai_span_name: call.function.name,
+      $ai_input_state: call.function.arguments,
+      $ai_output_state: result,
+      $ai_latency: (Date.now() - start) / 1000,
+    },
+  })
+}
+```
+
+</MultiLanguage>
+
+See [spans](/docs/ai-observability/spans) for the full list of span
+properties.

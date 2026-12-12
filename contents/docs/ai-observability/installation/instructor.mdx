@@ -20,6 +20,11 @@ tableOfContents: [
         depth: 1,
     },
     {
+        url: 'users-and-sessions',
+        value: 'Users and sessions',
+        depth: 1,
+    },
+    {
         url: 'verify-traces-and-generations',
         value: 'Verify traces and generations',
         depth: 1,
@@ -32,17 +37,146 @@ tableOfContents: [
 ]
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/ai-observability/instructor.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
+import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
+import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
+import OtelGenerationPropertiesNote from './_snippets/otel-generation-properties-note.mdx'
+import OtelPythonNodeUsersAndSessions from './_snippets/otel-python-node-users-and-sessions.mdx'
 
-import { InstructorInstallation } from 'onboarding/ai-observability/instructor.tsx'
-import { OnboardingContentWrapper } from 'components/Docs/OnboardingContentWrapper'
-import NotableGenerationProperties from '../_snippets/notable-generation-properties.mdx'
-import { addNextStepsStep } from './_snippets/shared-helpers.tsx'
+<Steps>
+<Step title="Install dependencies" badge="required">
 
-<OnboardingContentWrapper snippets={{ NotableGenerationProperties }}>
-    <InstructorInstallation modifySteps={addNextStepsStep} />
-</OnboardingContentWrapper>
+<CalloutBox type="info" icon="IconInfo" title="Full working examples">
+
+See the complete [Node.js](https://github.com/PostHog/posthog-js/tree/main/examples/example-ai-instructor) and [Python](https://github.com/PostHog/posthog-python/tree/master/examples/example-ai-instructor) examples on GitHub. If you use the PostHog SDK wrapper instead of OpenTelemetry: see the [Node.js wrapper](https://github.com/PostHog/posthog-js/tree/e08ff1be/examples/example-ai-instructor) and [Python wrapper](https://github.com/PostHog/posthog-python/tree/7223c52/examples/example-ai-instructor) examples instead.
+
+</CalloutBox>
+
+Install the OpenTelemetry SDK, the OpenAI instrumentation, and Instructor.
+
+<MultiLanguage>
+
+```bash file=Python
+pip install instructor openai opentelemetry-sdk "posthog[otel]~=8.0" opentelemetry-instrumentation-openai-v2
+```
+
+```bash file=Node
+npm install @instructor-ai/instructor openai zod @posthog/ai@8 @opentelemetry/sdk-node @opentelemetry/resources @opentelemetry/instrumentation-openai
+```
+
+</MultiLanguage>
+
+</Step>
+<Step title="Set up OpenTelemetry tracing" badge="required">
+
+Configure OpenTelemetry to auto-instrument OpenAI SDK calls and export traces to PostHog. PostHog converts `gen_ai.*` spans into `$ai_generation` events automatically.
+
+<MultiLanguage>
+
+```python file=Python
+from opentelemetry import trace
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.resources import Resource, SERVICE_NAME
+from posthog.ai.otel import PostHogSpanProcessor
+from opentelemetry.instrumentation.openai_v2 import OpenAIInstrumentor
+
+resource = Resource(attributes={
+    SERVICE_NAME: "my-app",
+    "posthog.distinct_id": "user_123", # optional: identifies the user in PostHog
+    "foo": "bar", # custom properties are passed through
+})
+
+provider = TracerProvider(resource=resource)
+provider.add_span_processor(
+    PostHogSpanProcessor(
+        api_key="<ph_project_token>",
+        host="<ph_client_api_host>",
+    )
+)
+trace.set_tracer_provider(provider)
+
+OpenAIInstrumentor().instrument()
+```
+
+```typescript file=Node
+import { NodeSDK } from '@opentelemetry/sdk-node'
+import { resourceFromAttributes } from '@opentelemetry/resources'
+import { PostHogSpanProcessor } from '@posthog/ai/otel'
+import { OpenAIInstrumentation } from '@opentelemetry/instrumentation-openai'
+
+const sdk = new NodeSDK({
+  resource: resourceFromAttributes({
+    'service.name': 'my-app',
+    'posthog.distinct_id': 'user_123', // optional: identifies the user in PostHog
+    foo: 'bar', // custom properties are passed through
+  }),
+  spanProcessors: [
+    new PostHogSpanProcessor({
+      projectToken: '<ph_project_token>',
+      host: '<ph_client_api_host>',
+    }),
+  ],
+  instrumentations: [new OpenAIInstrumentation()],
+})
+sdk.start()
+```
+
+</MultiLanguage>
+
+</Step>
+<Step title="Extract structured data" badge="required">
+
+Use Instructor to extract structured data from LLM responses. PostHog automatically captures an `$ai_generation` event for each call made through the OpenAI SDK that Instructor wraps.
+
+<MultiLanguage>
+
+```python file=Python
+import instructor
+import openai
+from pydantic import BaseModel
+
+class User(BaseModel):
+    name: str
+    age: int
+
+client = instructor.from_openai(openai.OpenAI(api_key="your_openai_api_key"))
+
+user = client.chat.completions.create(
+    model="gpt-4o-mini",
+    response_model=User,
+    messages=[{"role": "user", "content": "Extract: John is 30 years old"}],
+)
+
+print(user)
+```
+
+```typescript file=Node
+import OpenAI from 'openai'
+import Instructor from '@instructor-ai/instructor'
+import { z } from 'zod'
+
+const oai = new OpenAI({ apiKey: 'your_openai_api_key' })
+const client = Instructor({ client: oai, mode: 'TOOLS' })
+
+const UserSchema = z.object({
+  name: z.string(),
+  age: z.number(),
+})
+
+const user = await client.chat.completions.create({
+  model: 'gpt-4o-mini',
+  response_model: { schema: UserSchema, name: 'User' },
+  messages: [{ role: 'user', content: 'Extract: John is 30 years old' }],
+})
+
+console.log(user)
+```
+
+</MultiLanguage>
+
+<OtelGenerationPropertiesNote />
+
+</Step>
+<Step title="Users and sessions" badge="recommended"><OtelPythonNodeUsersAndSessions /></Step>
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
+</Steps>

@@ -20,6 +20,11 @@ tableOfContents: [
         depth: 1,
     },
     {
+        url: 'users-and-sessions',
+        value: 'Users and sessions',
+        depth: 1,
+    },
+    {
         url: 'verify-traces-and-generations',
         value: 'Verify traces and generations',
         depth: 1,
@@ -32,17 +37,75 @@ tableOfContents: [
 ]
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/ai-observability/pydantic-ai.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
+import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
+import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
+import OtelGenerationPropertiesNote from './_snippets/otel-generation-properties-note.mdx'
+import OtelPythonUsersAndSessions from './_snippets/otel-python-users-and-sessions.mdx'
+import OtelPythonExamplesCallout from './_snippets/otel-python-examples-callout.mdx'
 
-import { PydanticAIInstallation } from 'onboarding/ai-observability/pydantic-ai.tsx'
-import { OnboardingContentWrapper } from 'components/Docs/OnboardingContentWrapper'
-import NotableGenerationProperties from '../_snippets/notable-generation-properties.mdx'
-import { addNextStepsStep } from './_snippets/shared-helpers.tsx'
+<Steps>
+<Step title="Install dependencies" badge="required">
 
-<OnboardingContentWrapper snippets={{ NotableGenerationProperties }}>
-    <PydanticAIInstallation modifySteps={addNextStepsStep} />
-</OnboardingContentWrapper>
+<OtelPythonExamplesCallout slug="pydantic-ai" />
+
+Install the OpenTelemetry SDK and Pydantic AI.
+
+```bash
+pip install "pydantic-ai[openai]" opentelemetry-sdk "posthog[otel]~=8.0"
+```
+
+</Step>
+<Step title="Set up OpenTelemetry tracing" badge="required">
+
+Configure OpenTelemetry to export traces to PostHog and enable Pydantic AI's built-in OTel instrumentation. PostHog converts `gen_ai.*` spans into `$ai_generation` events automatically.
+
+```python
+import os
+from opentelemetry import trace
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.resources import Resource, SERVICE_NAME
+from posthog.ai.otel import PostHogSpanProcessor
+from pydantic_ai import Agent
+
+resource = Resource(attributes={
+    SERVICE_NAME: "my-app",
+    "posthog.distinct_id": "user_123", # optional: identifies the user in PostHog
+    "foo": "bar", # custom properties are passed through
+})
+
+provider = TracerProvider(resource=resource)
+provider.add_span_processor(
+    PostHogSpanProcessor(
+        api_key="<ph_project_token>",
+        host="<ph_client_api_host>",
+    )
+)
+trace.set_tracer_provider(provider)
+
+# Enable automatic OTel instrumentation for all Pydantic AI agents
+Agent.instrument_all()
+```
+
+</Step>
+<Step title="Run your agent" badge="required">
+
+Create a Pydantic AI agent and run it. PostHog automatically captures an `$ai_generation` event for each LLM call via the OTel instrumentation. Tool calls appear as `$ai_span` events, with arguments and results available in the Conversation view.
+
+```python
+from pydantic_ai import Agent
+from pydantic_ai.models.openai import OpenAIModel
+
+model = OpenAIModel("gpt-4o-mini")
+agent = Agent(model, system_prompt="You are a helpful assistant.")
+
+result = agent.run_sync("Tell me a fun fact about hedgehogs.")
+print(result.output)
+```
+
+<OtelGenerationPropertiesNote />
+
+</Step>
+<Step title="Users and sessions" badge="recommended"><OtelPythonUsersAndSessions /></Step>
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
+</Steps>

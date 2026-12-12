@@ -1,0 +1,37 @@
+Create a PostHog client once, then build a callback handler for each request or
+conversation. `distinct_id` ties each call to a user, and `$ai_session_id` groups calls in one conversation.
+
+<MultiLanguage>
+
+```python file=Python
+from posthog import Posthog
+from posthog.ai.langchain import CallbackHandler
+
+posthog = Posthog("<ph_project_token>", host="<ph_client_api_host>")
+
+def create_handler(user_id: str, session_id: str) -> CallbackHandler:
+    return CallbackHandler(
+        client=posthog,
+        distinct_id=user_id,
+        properties={"$ai_session_id": session_id},
+    )
+```
+
+```typescript file=Node
+import { PostHog } from 'posthog-node'
+import { LangChainCallbackHandler } from '@posthog/ai/langchain'
+
+const posthog = new PostHog('<ph_project_token>', { host: '<ph_client_api_host>' })
+
+function createHandler(userId: string, sessionId: string): LangChainCallbackHandler {
+  return new LangChainCallbackHandler({
+    client: posthog,
+    distinctId: userId,
+    properties: { $ai_session_id: sessionId },
+  })
+}
+```
+
+</MultiLanguage>
+
+> **Note:** If you want to capture LLM events anonymously, omit `distinct_id`/`distinctId` when constructing the handler. See our docs on [anonymous vs identified events](/docs/data/anonymous-vs-identified-events) to learn more.

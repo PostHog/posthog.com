@@ -20,6 +20,11 @@ tableOfContents: [
         depth: 1,
     },
     {
+        url: 'users-and-sessions',
+        value: 'Users and sessions',
+        depth: 1,
+    },
+    {
         url: 'verify-traces-and-generations',
         value: 'Verify traces and generations',
         depth: 1,
@@ -32,17 +37,45 @@ tableOfContents: [
 ]
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/ai-observability/smolagents.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
+import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
+import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
+import OtelGenerationPropertiesNote from './_snippets/otel-generation-properties-note.mdx'
+import OtelPythonOpenaiTracing from './_snippets/otel-python-openai-tracing.mdx'
+import OtelPythonUsersAndSessions from './_snippets/otel-python-users-and-sessions.mdx'
+import OtelPythonExamplesCallout from './_snippets/otel-python-examples-callout.mdx'
 
-import { SmolagentsInstallation } from 'onboarding/ai-observability/smolagents.tsx'
-import { OnboardingContentWrapper } from 'components/Docs/OnboardingContentWrapper'
-import NotableGenerationProperties from '../_snippets/notable-generation-properties.mdx'
-import { addNextStepsStep } from './_snippets/shared-helpers.tsx'
+<Steps>
+<Step title="Install dependencies" badge="required">
 
-<OnboardingContentWrapper snippets={{ NotableGenerationProperties }}>
-    <SmolagentsInstallation modifySteps={addNextStepsStep} />
-</OnboardingContentWrapper>
+<OtelPythonExamplesCallout slug="smolagents" />
+
+Install the OpenTelemetry SDK, the OpenAI instrumentation, and smolagents.
+
+```bash
+pip install smolagents openai opentelemetry-sdk "posthog[otel]~=8.0" opentelemetry-instrumentation-openai-v2
+```
+
+</Step>
+<Step title="Set up OpenTelemetry tracing" badge="required"><OtelPythonOpenaiTracing /></Step>
+<Step title="Run your agent" badge="required">
+
+Use smolagents as normal. PostHog automatically captures an `$ai_generation` event for each LLM call made through the OpenAI SDK that smolagents uses internally.
+
+```python
+import os
+from smolagents import CodeAgent, LiteLLMModel
+
+model = LiteLLMModel(model_id="gpt-4o-mini", api_key=os.environ["OPENAI_API_KEY"])
+agent = CodeAgent(tools=[], model=model)
+
+result = agent.run("Tell me a fun fact about hedgehogs")
+print(result)
+```
+
+<OtelGenerationPropertiesNote />
+
+</Step>
+<Step title="Users and sessions" badge="recommended"><OtelPythonUsersAndSessions /></Step>
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
+</Steps>

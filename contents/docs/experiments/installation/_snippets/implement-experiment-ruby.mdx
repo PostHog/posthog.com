@@ -1,0 +1,14 @@
+import ImplementExperimentServerIntro from './implement-experiment-server-intro.mdx'
+
+<ImplementExperimentServerIntro />
+
+```ruby
+experimentFlagValue = posthog.get_feature_flag('your-experiment-feature-flag', 'user distinct id')
+
+if experimentFlagValue == 'test'
+    # Do something differently for this user
+else
+    # It's a good idea to let control variant always be the default behaviour,
+    # so if something goes wrong with flag evaluation, you don't break your app.
+end
+```

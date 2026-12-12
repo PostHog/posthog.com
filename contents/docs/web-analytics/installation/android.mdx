@@ -4,16 +4,33 @@ platformLogo: android
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/web-analytics/android.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { WAAndroidInstallationWrapper } from './_snippets/wa-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import TrackScreenViewsIntro from './_snippets/track-screen-views-intro.mdx'
+import WebNextSteps from './_snippets/web-next-steps.mdx'
+import AndroidConfigurePosthog from '../../integrate/_snippets/android-configure-posthog.mdx'
+import InstallAndroidSdk from '../../integrate/_snippets/install-android-sdk.mdx'
 
 <AgentIntegrationSection framework="Android" />
 
-<WAAndroidInstallationWrapper />
+<Steps>
+<Step title="Install the dependency" badge="required"><InstallAndroidSdk /></Step>
+<Step title="Configure PostHog" badge="required"><AndroidConfigurePosthog /></Step>
+<Step title="Track screen views" badge="recommended">
+
+<TrackScreenViewsIntro />
+
+To automatically track screen views, configure PostHog to capture screen views:
+
+```kotlin file=SampleApp.kt
+val config = PostHogAndroidConfig(
+    projectToken = POSTHOG_PROJECT_TOKEN,
+    host = POSTHOG_HOST
+).apply {
+    captureScreenViews = true
+}
+PostHogAndroid.setup(this, config)
+```
+
+</Step>
+<Step title="Next steps" badge="recommended"><WebNextSteps /></Step>
+</Steps>

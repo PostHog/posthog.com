@@ -4,16 +4,108 @@ platformLogo: kmp
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/error-tracking/kmp.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { ErrorTrackingKMPInstallationWrapper } from './_snippets/et-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import Tab from 'components/Tab'
+import VerifyErrorTrackingStep from './_snippets/verify-error-tracking-step.mdx'
+import InstallKmpSdk from '../../integrate/_snippets/install-kmp-sdk.mdx'
+import KmpConfigurePosthog from '../../integrate/_snippets/kmp-configure-posthog.mdx'
+import KmpSendEvents from '../../integrate/_snippets/kmp-send-events.mdx'
 
 <AgentIntegrationSection framework="Kotlin Multiplatform" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
-<ErrorTrackingKMPInstallationWrapper />
+<Steps>
+<Step title="Install the dependency" badge="required"><InstallKmpSdk /></Step>
+<Step title="Configure PostHog" badge="required"><KmpConfigurePosthog /></Step>
+<Step title="Send events" badge="recommended"><KmpSendEvents /></Step>
+<Step title="Enable exception autocapture in PostHog" badge="required">
+
+In your project's [Error Tracking settings](https://app.posthog.com/settings/project-error-tracking#exception-autocapture), enable **Enable exception autocapture**. This project setting acts as a server-side kill switch, so the SDK does not automatically capture exceptions when it is disabled.
+
+</Step>
+<Step title="Set up exception autocapture" badge="required">
+
+Both the project setting from the previous step and `errorTracking.autoCapture` must be enabled. Replace the `PostHog.setup()` call from the configuration step with the appropriate example below. The optional `inAppIncludes` prefixes mark matching stack frames as in-app code on Android, iOS, and JVM. Kotlin/JS and Kotlin/Wasm ignore `inAppIncludes`.
+
+<Tab.Group tabs={["Android","iOS, Web, and JVM"]}>
+<Tab.List>
+<Tab>Android</Tab>
+<Tab>iOS, Web, and JVM</Tab>
+</Tab.List>
+<Tab.Panels>
+<Tab.Panel>
+
+Keep this call inside the `Application.onCreate()` method from the Android configuration example:
+
+```kotlin file=MyApplication.kt
+import com.posthog.kmp.PostHog
+import com.posthog.kmp.PostHogConfig
+import com.posthog.kmp.PostHogContext
+
+PostHog.setup(
+    config = PostHogConfig("<ph_project_token>") {
+        host = "<ph_client_api_host>"
+        errorTracking {
+            autoCapture = true
+            inAppIncludes = listOf("com.example")
+        }
+    },
+    context = PostHogContext(this),
+)
+```
+
+</Tab.Panel>
+<Tab.Panel>
+
+On iOS, web, and JVM, keep using the no-argument `PostHogContext()` from the configuration example:
+
+```kotlin file=Kotlin
+import com.posthog.kmp.PostHog
+import com.posthog.kmp.PostHogConfig
+import com.posthog.kmp.PostHogContext
+
+PostHog.setup(
+    config = PostHogConfig("<ph_project_token>") {
+        host = "<ph_client_api_host>"
+        errorTracking {
+            autoCapture = true
+            inAppIncludes = listOf("com.example")
+        }
+    },
+    context = PostHogContext(),
+)
+```
+
+</Tab.Panel>
+</Tab.Panels>
+</Tab.Group>
+
+On Android, iOS, and JVM, this captures unhandled exceptions. On Kotlin/JS and Kotlin/Wasm, it captures unhandled errors and unhandled promise rejections. It does not capture browser console errors.
+
+</Step>
+<Step title="Manually capture exceptions" badge="optional">
+
+Call `PostHog.captureException` for handled exceptions or errors caught by your application code. You can include additional properties to help investigate the exception.
+
+```kotlin file=Kotlin
+try {
+    riskyOperation()
+} catch (error: Exception) {
+    PostHog.captureException(
+        throwable = error,
+        properties = mapOf("context" to "checkout_flow"),
+    )
+}
+```
+
+</Step>
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
+<Step title="Upload debug symbols" badge="optional">
+
+If you ship minified or native code on a supported KMP target, upload that target's debug symbols so PostHog can generate accurate stack traces.
+
+Let's continue to the next section.
+
+<CallToAction className="my-2" size="sm" to="/docs/error-tracking/upload-debug-symbols/kmp" external>Upload debug symbols</CallToAction>
+
+</Step>
+</Steps>

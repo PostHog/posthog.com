@@ -4,16 +4,17 @@ platformLogo: kmp
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/product-analytics/kmp.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { KMPInstallationWrapper } from './_snippets/pa-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import PaNextSteps from './_snippets/pa-next-steps.mdx'
+import InstallKmpSdk from '../../integrate/_snippets/install-kmp-sdk.mdx'
+import KmpConfigurePosthog from '../../integrate/_snippets/kmp-configure-posthog.mdx'
+import KmpSendEvents from '../../integrate/_snippets/kmp-send-events.mdx'
 
 <AgentIntegrationSection framework="Kotlin Multiplatform" />
 
-<KMPInstallationWrapper />
+<Steps>
+<Step title="Install the dependency" badge="required"><InstallKmpSdk /></Step>
+<Step title="Configure PostHog" badge="required"><KmpConfigurePosthog /></Step>
+<Step title="Send events" badge="recommended"><KmpSendEvents /></Step>
+<Step title="Next steps" badge="recommended"><PaNextSteps /></Step>
+</Steps>

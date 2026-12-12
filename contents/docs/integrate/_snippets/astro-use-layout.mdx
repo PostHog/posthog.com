@@ -1,0 +1,10 @@
+Update your pages (like `index.astro`) to wrap your app with the new layout:
+
+```html file=src/pages/index.astro
+---
+import PostHogLayout from '../layouts/PostHogLayout.astro';
+---
+<PostHogLayout>
+  <!-- your existing app components -->
+</PostHogLayout>
+```

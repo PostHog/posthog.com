@@ -4,16 +4,110 @@ platformLogo: nodejs
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/feature-flags/nodejs.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { FFNodeJSInstallationWrapper } from './_snippets/ff-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import Tab from 'components/Tab'
+import FfNextSteps from './_snippets/ff-next-steps.mdx'
+import IncludeFlagInEventsIntro from './_snippets/include-flag-in-events-intro.mdx'
+import OverrideServerPropertiesIntro from './_snippets/override-server-properties-intro.mdx'
+import EvaluateBooleanFlagNode from './_snippets/evaluate-boolean-flag-node.mdx'
+import EvaluateMultivariateFlagNode from './_snippets/evaluate-multivariate-flag-node.mdx'
+import RunningExperimentsStep from './_snippets/running-experiments-step.mdx'
+import InstallNodeSdk from '../../integrate/_snippets/install-node-sdk.mdx'
+import NodeInitPosthog from '../../integrate/_snippets/node-init-posthog.mdx'
+import NodeSendEvents from '../../integrate/_snippets/node-send-events.mdx'
 
 <AgentIntegrationSection framework="Node.js" />
 
-<FFNodeJSInstallationWrapper />
+<Steps>
+<Step title="Install the package" badge="required"><InstallNodeSdk /></Step>
+<Step title="Initialize PostHog" badge="required"><NodeInitPosthog /></Step>
+<Step title="Send an event" badge="recommended"><NodeSendEvents /></Step>
+<Step title="Evaluate boolean feature flags" badge="required">
+
+Check if a feature flag is enabled:
+
+<EvaluateBooleanFlagNode />
+
+</Step>
+<Step title="Evaluate multivariate feature flags" badge="optional">
+
+For multivariate flags, check which variant the user has been assigned:
+
+<EvaluateMultivariateFlagNode />
+
+</Step>
+<Step title="Include feature flag information in events" badge="required">
+
+<IncludeFlagInEventsIntro />
+
+<Tab.Group tabs={["Set sendFeatureFlags (recommended)","Include $feature property"]}>
+<Tab.List>
+<Tab>Set sendFeatureFlags (recommended)</Tab>
+<Tab>Include $feature property</Tab>
+</Tab.List>
+<Tab.Panels>
+<Tab.Panel>
+
+Set `sendFeatureFlags` to `true` in your capture call:
+
+```javascript file=Node.js
+client.capture({
+    distinctId: 'distinct_id_of_your_user',
+    event: 'event_name',
+    sendFeatureFlags: true,
+})
+```
+
+</Tab.Panel>
+<Tab.Panel>
+
+Include the `$feature/feature_flag_name` property in your event properties:
+
+```javascript file=Node.js
+client.capture({
+    distinctId: 'distinct_id_of_your_user',
+    event: 'event_name',
+    properties: {
+        '$feature/feature-flag-key': 'variant-key' // replace feature-flag-key with your flag key. Replace 'variant-key' with the key of your variant
+    },
+})
+```
+
+</Tab.Panel>
+</Tab.Panels>
+</Tab.Group>
+
+</Step>
+<Step title="Override server properties" badge="optional">
+
+<OverrideServerPropertiesIntro />
+
+```javascript
+const flags = await client.evaluateFlags(
+    'distinct_id_of_the_user',
+    {
+        personProperties: {
+            'property_name': 'value'
+        },
+        groups: {
+            "your_group_type": "your_group_id",
+            "another_group_type": "your_group_id",
+        },
+        groupProperties: {
+            'your_group_type': {
+                'group_property_name': 'value'
+            },
+            'another_group_type': {
+                'group_property_name': 'value'
+            },
+        },
+        flagKeys: ['flag-key'],
+    }
+)
+const flagValue = flags.getFlag('flag-key')
+```
+
+</Step>
+<Step title="Running experiments" badge="optional"><RunningExperimentsStep /></Step>
+<Step title="Next steps" badge="recommended"><FfNextSteps /></Step>
+</Steps>

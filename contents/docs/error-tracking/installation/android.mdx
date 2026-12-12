@@ -4,16 +4,76 @@ platformLogo: android
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/error-tracking/android.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { ErrorTrackingAndroidInstallationWrapper } from './_snippets/et-installation-wrapper.tsx'
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import VerifyErrorTrackingStep from './_snippets/verify-error-tracking-step.mdx'
+import AndroidConfigurePosthog from '../../integrate/_snippets/android-configure-posthog.mdx'
+import AndroidSendEvents from '../../integrate/_snippets/android-send-events.mdx'
+import InstallAndroidSdk from '../../integrate/_snippets/install-android-sdk.mdx'
 
 <AgentIntegrationSection framework="Android" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
-<ErrorTrackingAndroidInstallationWrapper />
+<Steps>
+<Step title="Install the dependency" badge="required"><InstallAndroidSdk /></Step>
+<Step title="Configure PostHog" badge="required"><AndroidConfigurePosthog /></Step>
+<Step title="Send events" badge="recommended"><AndroidSendEvents /></Step>
+<Step title="Set up exception autocapture" badge="recommended">
+
+<CalloutBox type="fyi" title="Client-side configuration only">
+
+Support for remote configuration
+in the [error tracking settings](https://app.posthog.com/settings/project-error-tracking#exception-autocapture)
+requires SDK version 3.32.0 or higher.
+
+</CalloutBox>
+
+You can autocapture exceptions by setting the `errorTrackingConfig.autoCapture`
+argument to `true` when initializing the PostHog SDK.
+
+```kotlin file=Kotlin
+import com.posthog.android.PostHogAndroidConfig
+val config = PostHogAndroidConfig(
+    projectToken = POSTHOG_PROJECT_TOKEN,
+    host = POSTHOG_HOST
+).apply {
+    ...
+    errorTrackingConfig.autoCapture = true
+}
+...
+```
+
+When enabled, this automatically captures `$exception` events when errors are thrown by wrapping the `Thread.UncaughtExceptionHandler` listener.
+
+<CalloutBox type="fyi" title="Planned features">
+
+We currently don't support [source code context](/docs/error-tracking/stack-traces) associated with an exception.
+
+These features will be added in a future release.
+
+</CalloutBox>
+
+</Step>
+<Step title="Manually capture exceptions" badge="optional">
+
+It is also possible to manually capture exceptions using the `captureException` method:
+
+```kotlin file=Kotlin
+PostHog.captureException(
+    exception,
+    properties = additionalProperties
+)
+```
+
+This is helpful if you've built your own error handling logic or want to capture exceptions that are handled by your application code.
+
+</Step>
+<Step title="Verify error tracking" subtitle="Confirm events are being sent to PostHog" badge="recommended" checkpoint><VerifyErrorTrackingStep /></Step>
+<Step title="Upload mapping files" badge="required">
+
+Great, you're capturing exceptions! The next step is to upload ProGuard/R8 mapping files so PostHog can deobfuscate your stack traces.
+
+Let's continue to the next section.
+
+<CallToAction className="my-2" size="sm" to="/docs/error-tracking/upload-mappings/android" external>Upload mapping files</CallToAction>
+
+</Step>
+</Steps>

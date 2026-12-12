@@ -1,0 +1,8 @@
+Once installed, you can manually send events to test your integration:
+
+```php file=PHP
+PostHog::capture([
+    'distinctId' => 'test-user',
+    'event' => 'test-event',
+]);
+```

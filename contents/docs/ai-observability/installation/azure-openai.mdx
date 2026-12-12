@@ -42,20 +42,100 @@ tableOfContents: [
 ]
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/ai-observability/azure-openai.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
+import VerifyLlmEventsStep from './_snippets/verify-llm-events-step.mdx'
+import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
+import CaptureOpenaiResponsesToolCalls from './_snippets/capture-openai-responses-tool-calls.mdx'
+import GenerationPropertiesNote from './_snippets/generation-properties-note.mdx'
+import InstallOpenaiCompatible from './_snippets/install-openai-compatible.mdx'
 
-import { AzureOpenAIInstallation } from 'onboarding/ai-observability/azure-openai.tsx'
-import { OnboardingContentWrapper } from 'components/Docs/OnboardingContentWrapper'
-import NotableGenerationProperties from '../_snippets/notable-generation-properties.mdx'
-import { addNextStepsStep } from './_snippets/shared-helpers.tsx'
+<Steps>
+<Step title="Install dependencies" badge="required"><InstallOpenaiCompatible slug="azure-openai" jsRef="e08ff1be" pyRef="7223c52" /></Step>
+<Step title="Configure PostHog" badge="required">
 
-<OnboardingContentWrapper snippets={{ NotableGenerationProperties }}>
-    <AzureOpenAIInstallation modifySteps={addNextStepsStep} />
-</OnboardingContentWrapper>
+Create a PostHog client, then swap in PostHog's Azure OpenAI wrapper.
+
+<MultiLanguage>
+
+```python file=Python
+from posthog import Posthog
+from posthog.ai.openai import AzureOpenAI
+import time, uuid, json
+
+posthog = Posthog("<ph_project_token>", host="<ph_client_api_host>")
+
+client = AzureOpenAI(
+    api_key="<azure_openai_api_key>",
+    api_version="2024-10-21",
+    azure_endpoint="https://<your-resource>.openai.azure.com",
+    posthog_client=posthog,
+)
+```
+
+```typescript file=Node
+import { AzureOpenAI } from '@posthog/ai/openai'
+import { PostHog } from 'posthog-node'
+
+const posthog = new PostHog('<ph_project_token>', { host: '<ph_client_api_host>' })
+
+const client = new AzureOpenAI({
+  apiKey: '<azure_openai_api_key>',
+  apiVersion: '2024-10-21',
+  endpoint: 'https://<your-resource>.openai.azure.com',
+  posthog,
+})
+```
+
+</MultiLanguage>
+
+</Step>
+<Step title="Call Azure OpenAI" badge="required">
+
+When you use the wrapped client to call Azure OpenAI, PostHog automatically captures an
+`$ai_generation` event.
+
+<MultiLanguage>
+
+```python file=Python
+trace_id = str(uuid.uuid4())
+
+response = client.responses.create(
+    model="<your-deployment-name>",
+    input=[{"role": "user", "content": "What's the weather in Paris?"}],
+    tools=tools,
+    posthog_distinct_id="user_123",
+    posthog_trace_id=trace_id,
+    posthog_properties={
+        "$ai_session_id": "conversation-abc",
+        "$ai_provider": "azure",
+    },
+)
+```
+
+```typescript file=Node
+const traceId = crypto.randomUUID()
+
+const response = await client.responses.create({
+  model: '<your-deployment-name>',
+  input: [{ role: 'user', content: "What's the weather in Paris?" }],
+  tools,
+  posthogDistinctId: 'user_123',
+  posthogTraceId: traceId,
+  posthogProperties: {
+    $ai_session_id: 'conversation-abc',
+    $ai_provider: 'azure',
+  },
+})
+```
+
+</MultiLanguage>
+
+<GenerationPropertiesNote />
+
+</Step>
+<Step title="Capture tool calls as spans" badge="optional"><CaptureOpenaiResponsesToolCalls /></Step>
+<Step title="Verify traces and generations" subtitle="Confirm LLM events are being sent to PostHog" badge="recommended" checkpoint><VerifyLlmEventsStep /></Step>
+<Step title="Next steps" badge="recommended"><LlmaNextSteps /></Step>
+</Steps>
 
 ## .NET support
 
