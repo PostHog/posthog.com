@@ -4,8 +4,8 @@ sidebar: Docs
 showTitle: true
 ---
 
-import MCPInstallCTA from "components/MCPInstallCTA"
-import { CopyPrompt } from '../_snippets/switch-prompt'
+import MCPInstallCTA from "components/MCPInstallCTA";
+import { CopyPrompt } from "../_snippets/switch-prompt";
 
 PostHog imports your Mailgun bounces, complaints, unsubscribes, mailing lists, and templates across all your domains, in one background import.
 
@@ -17,18 +17,22 @@ Or let your agent do it. Connect the [PostHog MCP](/docs/workflows/mcp):
 
 Then ask:
 
-<CopyPrompt prompt="Move our email from Mailgun to PostHog." skill="migrating-from-email-providers" />
+<CopyPrompt
+  prompt="Move our email from Mailgun to PostHog."
+  skill="migrating-from-email-providers"
+/>
 
 ## What moves
 
-| From Mailgun | In PostHog |
-| --- | --- |
-| Bounces | [Suppression list](/docs/workflows/email/suppression). Blocks all email. |
-| Spam complaints | Suppression list. Blocks marketing email. Mailgun blocks all email to them. |
-| Unsubscribes | Opted out of all marketing email. An unsubscribe from a tag opts out of a new category named after the tag. |
-| Mailing lists, and who left each | Marketing [categories](/docs/workflows/email/opt-outs) and opt-outs |
-| Templates, Handlebars or Go | Templates, converted to Liquid |
-| Domains and allowlists | A list, so you know what to set up |
+| From Mailgun                     | In PostHog                                                                                                  |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Bounces                          | [Suppression list](/docs/workflows/email/suppression). Blocks all email.                                    |
+| Spam complaints                  | Suppression list. Blocks marketing email. Mailgun blocks all email to them.                                 |
+| Unsubscribes                     | Opted out of all marketing email. An unsubscribe from a tag opts out of a new category named after the tag. |
+| Mailing lists, and who left each | Marketing [categories](/docs/workflows/email/opt-outs) and opt-outs                                         |
+| Templates, Handlebars or Go      | Templates, converted to Liquid                                                                              |
+| Domains                          | A list. Pick **Add sending domains** to add each active domain to PostHog as a sender.                      |
+| Allowlists                       | A list, so you know what to set up                                                                          |
 
 Mailgun has no automations. Routes, webhooks, tracking settings, send history, and stats stay in Mailgun.
 
@@ -46,11 +50,13 @@ Mailgun has no automations. Routes, webhooks, tracking settings, send history, a
   classes="rounded"
 />
 
+**Add sending domains** is off by default. Pick it to add each active Mailgun domain, subaccounts included, as a sender in PostHog. Sandbox, unverified, and disabled domains stay out. Your organization can have three domains waiting for verification at a time, and PostHog warns you before the import starts if some won't fit.
+
 ## Switch your sending
 
 ### 1. Set up your domain
 
-[Set up your domain](/docs/workflows/domain) in PostHog, and publish its DNS records. PostHog needs its own records, even for a domain that already sends through Mailgun. Keep Mailgun's records until nothing sends through it.
+[Set up your domain](/docs/workflows/domain) in PostHog, and publish its DNS records. PostHog needs its own records, even for a domain that already sends through Mailgun. Keep Mailgun's records until nothing sends through it. If you picked **Add sending domains**, the import already added your domains, so publish the DNS records shown on each one.
 
 ### 2. Move your transactional email
 
@@ -61,37 +67,37 @@ If your code writes the HTML, send it as it is. Name the email with a `templateK
 Before, with Mailgun:
 
 ```js
-import formData from "form-data"
-import Mailgun from "mailgun.js"
+import formData from "form-data";
+import Mailgun from "mailgun.js";
 
-const mg = new Mailgun(formData).client({ username: "api", key: process.env.MAILGUN_API_KEY })
+const mg = new Mailgun(formData).client({ username: "api", key: process.env.MAILGUN_API_KEY });
 
 await mg.messages.create("mg.hedgebox.net", {
-    from: "Hedgebox <security@hedgebox.net>",
-    to: ["jane@example.com"],
-    subject: "Reset your password",
-    html,
-})
+  from: "Hedgebox <security@hedgebox.net>",
+  to: ["jane@example.com"],
+  subject: "Reset your password",
+  html,
+});
 ```
 
 After, with PostHog:
 
 ```js
-import { PostHog } from "posthog-node"
+import { PostHog } from "posthog-node";
 
 const posthog = new PostHog("<ph_project_token>", {
-    host: "<ph_client_api_host>",
-    secretKey: process.env.POSTHOG_PROJECT_SECRET_API_KEY,
-})
+  host: "<ph_client_api_host>",
+  secretKey: process.env.POSTHOG_PROJECT_SECRET_API_KEY,
+});
 
 const { error } = await posthog.emails.send({
-    from: "Hedgebox <security@hedgebox.net>",
-    to: "jane@example.com",
-    templateKey: "password-reset",
-    subject: "Reset your password",
-    html,
-    distinctId: userId,
-})
+  from: "Hedgebox <security@hedgebox.net>",
+  to: "jane@example.com",
+  templateKey: "password-reset",
+  subject: "Reset your password",
+  html,
+  distinctId: userId,
+});
 ```
 
 If you send a Mailgun template, the import copied it into PostHog. The import doesn't make it transactional, because it can't tell which templates your app sends, and a transactional email skips opt-outs and the frequency cap. Open it in the [email library](/docs/workflows/email/library), [make it transactional](/docs/workflows/transactional/templates#use-an-existing-template), and copy its template ID from its **API** tab. The values that you sent in `t:variables` or `recipient-variables` become its variables.
@@ -100,23 +106,23 @@ Before, with Mailgun:
 
 ```js
 await mg.messages.create("mg.hedgebox.net", {
-    from: "Hedgebox <hello@hedgebox.net>",
-    to: ["jane@example.com"],
-    subject: "Welcome to Hedgebox",
-    template: "welcome",
-    "t:variables": JSON.stringify({ name: "Jane", plan: "Pro" }),
-})
+  from: "Hedgebox <hello@hedgebox.net>",
+  to: ["jane@example.com"],
+  subject: "Welcome to Hedgebox",
+  template: "welcome",
+  "t:variables": JSON.stringify({ name: "Jane", plan: "Pro" }),
+});
 ```
 
 After, with PostHog:
 
 ```js
 const { error } = await posthog.emails.send({
-    to: "jane@example.com",
-    templateId: "<template_id>",
-    templateData: { name: "Jane", plan: "Pro" },
-    distinctId: userId,
-})
+  to: "jane@example.com",
+  templateId: "<template_id>",
+  templateData: { name: "Jane", plan: "Pro" },
+  distinctId: userId,
+});
 ```
 
 A send to an address on the [suppression list](/docs/workflows/email/suppression) fails with `recipient_suppressed`. Don't retry it.
@@ -128,6 +134,9 @@ A send to an address on the [suppression list](/docs/workflows/email/suppression
 
 - **Images:** the import keeps each image's address. An image that Mailgun hosts stops loading once you close your Mailgun account, so copy it into PostHog first.
 
-<CopyPrompt prompt="Copy the images that Mailgun hosts in our imported templates into PostHog, and point the templates at the copies." skill="migrating-from-email-providers" />
+<CopyPrompt
+  prompt="Copy the images that Mailgun hosts in our imported templates into PostHog, and point the templates at the copies."
+  skill="migrating-from-email-providers"
+/>
 
 See [switch over safely](/docs/workflows/migrate#switch-over-safely) for the full checklist.
