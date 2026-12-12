@@ -25,7 +25,7 @@ Customers who fit into either of the above buckets will also appear on the <Priv
 
 Start with a message in the shared Slack channel — the person you worked with last time might not be the right contact now. Flag the renewal date and ask about preferred next steps.
 
-As things progress, [update the renewal opportunity](/handbook/growth/sales/crm#renewal-pipeline) in Salesforce.
+As things progress, keep the renewal opportunity in Salesforce up to date. See [renewal hygiene](#renewal-hygiene).
 
 ## Timing your renewals with billing
 
@@ -52,6 +52,43 @@ Check the order form dates against <PrivateLink url="https://billing.posthog.com
 
 Do this as soon as you find the mismatch. The renewal dates drive the ping in #sales-alerts, so a stale date makes the renewal start late.
 
+## Renewal hygiene
+
+Salesforce creates the renewal opportunity for you when the previous annual contract is Closed Won. We forecast renewals from these opportunities, so move yours through the stages below as the renewal progresses. For how opportunities work in general, see [opportunities in our CRM](/handbook/growth/sales/crm#opportunities).
+
+Timings are measured from the credit expiry date or the projected run-out date, whichever comes first.
+
+| Stage | Probability | Forecast category | When | What it means | Exit criteria |
+| --- | --- | --- | --- | --- | --- |
+| Upcoming | 50% | Pipeline | Until 3 months out | The opportunity exists and the renewal conversation hasn't started. | We've entered the 3-month renewal window and you've confirmed the date the customer would otherwise move to monthly. |
+| Engaged | 60% | Best Case | 3 months out | You've raised the renewal and the customer is getting the right people into the conversation. | The signer and the budget owner are identified and part of the conversation. You know the process to get the order form signed. |
+| Sizing | 70% | Best Case | 3 to 2 months out | You've discussed the renewal and shared a quote. | Credit amount, discount, term, and start date are agreed in writing. |
+| Commercial Review | 80% | Commit | 2 months before the final billing period ends | The order form is out for signature in PandaDoc. | The order form is signed. |
+| Closed Won | 100% | Closed | | The order form is signed. | Opportunity is closed, following the guidelines in our [CRM handbook page](https://posthog.com/handbook/growth/sales/crm#opportunity-closure-details).|
+| Closed Lost | 0% | Omitted | | The customer decides not to renew, or pays a monthly invoice, even one partly covered by credits. | Opportunity is closed, following the guidelines in our [CRM handbook page](https://posthog.com/handbook/growth/sales/crm#opportunity-closure-details).|
+
+### Forecast category
+
+Each stage sets a default forecast category, so you only change it when your confidence differs from the default:
+
+- **Commit** - the customer has confirmed they will renew and you expect signature before the Close Date.
+- **Best Case** - the customer is engaged and there is no known risk.
+- **Pipeline** - you haven't raised the renewal yet, or it's at risk: the customer is silent, evaluating a competitor, or usage is falling.
+
+Moving the stage resets the category to the default, so check your change again after you move the stage.
+
+If a customer goes quiet, leave the stage where it is, move the forecast category to Pipeline, and follow [what to do when things aren't moving forward](#what-to-do-when-things-arent-moving-forward).
+
+### Keeping the opportunity up to date
+
+1. **When you start the renewal,** check the opportunity dates against billing admin or Stripe, and fix them if [they don't match](#when-the-contract-dates-and-the-billing-dates-dont-match).
+2. **On a cadence,** update the stage, [Next Steps, and Next Step Date](/handbook/growth/sales/crm#opportunity-notes). Updates you write in the account review notebook (<PrivateLink url="https://us.posthog.com/project/2/notebooks/4y8jtyiF">CS NA</PrivateLink>, <PrivateLink url="https://us.posthog.com/project/2/notebooks/ArJeewLg">CS EU</PrivateLink>) are passed to the Salesforce opportunity automatically.
+3. **As terms firm up,** update Amount to the value you expect the renewal to close at, and fill in Term, Total Credit Amount, Discount, and Products, including add-ons. Leave ARR up for renewal as it is, so we can see growth or contraction against the last contract.
+4. **Before the order form goes out,** set the Contract Start Date to the start of the billing period the new credits must cover. If the previous contract end date is aligned with a billing date, Salesforce will copy it over. Regardless, review and confirm it is correct. See [contract timing rules](/handbook/growth/sales/contracts#contract-timing-rules).
+5. **When you send the order form,** add the PandaDoc link to the Contract Link field.
+6. **The week before the final billing period closes,** run the [signature checkpoint](#timing-your-renewals-with-billing).
+7. **Close it on the day it happens.** When the order form is signed, set Closed Won. This posts in #closed-won, where the [deal desk automation](/handbook/growth/revops/closed-won-deal-desk) picks it up and tags you if anything is missing. When the customer pays a monthly invoice, set Closed Lost and follow [customers moving to monthly](#customers-moving-to-monthly). In either instance, follow the [guidelines in our CRM handbook page for closing opportunities](https://posthog.com/handbook/growth/sales/crm#opportunity-closure-details).
+
 ## Unique renewal cases
 
 ### Customers with credits expiring at end of contract
@@ -62,7 +99,7 @@ If you spot a customer trending this way, reach out early to explain the credit 
 
 ### Customers moving to monthly
 
-If a customer moves to monthly payments at the end of their contract, even for one month, set the renewal opportunity to Closed - Lost. Set the Loss Reason to `Moved to monthly`.
+If a customer pays a monthly invoice at the end of their contract, even one partly covered by credits, set the renewal opportunity to Closed - Lost. Set the Loss Reason to `Moved to monthly`.
 
 When you start to move them back to credits, do not reopen the old renewal opportunity. Create a new opportunity with the record type "Existing - Convert to Annual" and the type "Annual Contract" (see [opportunity record types](/handbook/growth/sales/crm#opportunity-record-types)). When this opportunity is Closed Won, Salesforce creates the next renewal opportunity automatically.
 
