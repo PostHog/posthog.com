@@ -122,6 +122,26 @@ There are various ways to configure and personalize your PostHog instance to bet
 -   [Running behind proxy](/docs/self-host/configure/running-behind-proxy)
 -   [Email configuration](/docs/self-host/configure/email)
 
+### Staff users
+
+Staff users have an instance-level permission to manage your whole PostHog instance. A user can be a staff user, whatever their permission level is in organizations or projects. The first user in an instance is a staff user.
+
+To add or remove staff users, go to the _Instance status_ page (`/instance/status`) and open the "Staff users" tab. We recommend that you have more than one staff user, so that you can always maintain your instance.
+
+If your instance has no staff users, start the Django shell in the `web` container:
+
+```bash
+docker-compose exec web python manage.py shell_plus
+```
+
+Then make a user a staff user:
+
+```python
+user = User.objects.get(email="email_of_the_user_to_add@example.com")
+user.is_staff = True
+user.save()
+```
+
 ## Setting up the stack
 
 To get started, all we need to do is run the following command, which will spin up a fresh PostHog deployment for us automatically!

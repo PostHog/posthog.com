@@ -2793,6 +2793,10 @@
             "destination": "/docs/self-host:ext?"
         },
         {
+            "source": "/docs/self-host/configure/instance-settings:ext(\\.md)?",
+            "destination": "/docs/self-host#staff-users"
+        },
+        {
             "source": "/docs/configuring-posthog:ext(\\.md)?",
             "destination": "/docs/self-host/configure:ext?"
         },
