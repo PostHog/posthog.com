@@ -11,6 +11,12 @@ This feature is **not HIPAA-compliant** and should not be used to process Protec
 
 PostHog's managed reverse proxy routes traffic through our infrastructure. We handle SSL certificates, routing, and maintenance automatically.
 
+<CalloutBox icon="IconInfo" title="Some blockers can still block a managed proxy" type="fyi">
+
+Each managed proxy is a CNAME record that points to a PostHog domain. Blockers that follow CNAME records block the proxy too, such as uBlock Origin on Firefox and DNS-level blockers like AdGuard DNS. For the most reliable tracking, run a proxy on a path of your own site (for example, `yourdomain.com/ingest`) – see [Deploy your own proxy](/docs/advanced/proxy#deploy-your-own-proxy) and the [Next.js rewrites guide](/docs/advanced/proxy/nextjs).
+
+</CalloutBox>
+
 The managed reverse proxy carries traffic between PostHog SDKs and PostHog. It doesn't serve the PostHog app, so you can't log in, sign up, reset a password, or verify an email through it. See [what traffic the managed reverse proxy carries](#what-traffic-does-the-managed-reverse-proxy-carry).
 
 This option is free for all PostHog Cloud users. You just need access to your domain's DNS settings.
@@ -164,6 +170,12 @@ The managed reverse proxy is for traffic that PostHog SDKs send to PostHog or lo
 - Logs and traces sent with OpenTelemetry
 
 The proxy doesn't serve the PostHog app. Log in, sign up, reset your password, and verify your email at `https://us.posthog.com` or `https://eu.posthog.com`. Use the same domain to call the [private API](/docs/api).
+
+### Can ad blockers still block the managed reverse proxy?
+
+Yes, some can. Browser extensions and DNS resolvers that follow CNAME records see that your proxy subdomain resolves to a PostHog domain and block it. Examples include uBlock Origin on Firefox and DNS-level blockers such as AdGuard DNS. A neutral subdomain doesn't avoid this.
+
+To reduce blocking, serve the proxy from a path on your own site's domain instead of a CNAME subdomain, using one of the self-hosted options in [Deploy your own proxy](/docs/advanced/proxy#deploy-your-own-proxy).
 
 ### Why does my managed proxy stay in "erroring" state with Cloudflare?
 
