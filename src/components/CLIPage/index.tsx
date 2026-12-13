@@ -210,10 +210,7 @@ function ManPage({ onReadAsAgent }: { onReadAsAgent: () => void }): JSX.Element 
                         </p>
                         <p className="m-0">
                             <Code>hog</Code> replaces <Code>posthog-cli</Code>. hog is open source. Its code is in the{' '}
-                            <Lnk to="https://github.com/PostHog/posthog/tree/master/hog">
-                                hog folder of the PostHog repo
-                            </Lnk>
-                            .
+                            <Lnk to="https://github.com/PostHog/hog">PostHog/hog repo</Lnk>.
                         </p>
                     </div>
                 </Section>

@@ -6,7 +6,7 @@ import './box-drawing.css'
 type Actor = 'agent' | 'you' | 'hog'
 type StepState = 'todo' | 'run' | 'wait' | 'done'
 
-// The steps of `hog setup`, in order. Keep them in sync with the setup table in hog/README.md (PostHog/posthog).
+// The steps of `hog setup`, in order. Keep them in sync with the setup table in README.md of PostHog/hog.
 const STEPS: { name: string; actor: Actor; description: string }[] = [
     {
         name: 'purpose',
