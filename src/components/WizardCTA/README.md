@@ -30,16 +30,14 @@ Two props, depending on how much of the command you want to own.
 ```mdx
 <WizardCTA />                          →  shows  npx hog wizard
                                           copies npx -y hog@latest wizard
-<WizardCTA command="self-driving" />   →  shows  npx @posthog/wizard self-driving
-                                          copies npx -y @posthog/wizard@latest self-driving
+<WizardCTA command="self-driving" />   →  shows  npx hog wizard self-driving
+                                          copies npx -y hog@latest wizard self-driving
 ```
-
-Without a subcommand the button runs hog's wizard. Subcommands stay on `@posthog/wizard` until hog wizard has them.
 
 **`fullCommand` replaces the command outright.** Whatever you type is what shows in the box and what lands on the reader's clipboard – nothing is appended and nothing is pinned, so include `-y`/`@latest` yourself if you want them. It does not have to be a wizard command at all:
 
 ```mdx
-<WizardCTA fullCommand="npx -y @posthog/wizard@latest self-driving --debug" />
+<WizardCTA fullCommand="npx -y hog@latest wizard self-driving --install-dir app" />
 
 <WizardCTA fullCommand="pip install posthog" title="Install the Python SDK" />
 ```
@@ -81,7 +79,7 @@ Set `imageAlt` whenever the image conveys meaning. It defaults to the hedgehog's
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `command` | `string?` | – | Wizard subcommand appended to `npx @posthog/wizard`, e.g. `"self-driving"` |
+| `command` | `string?` | – | Wizard subcommand appended to `npx hog wizard`, e.g. `"self-driving"` |
 | `fullCommand` | `string?` | – | The entire command, shown and copied verbatim. Overrides `command` and skips the `-y`/`@latest` pinning |
 | `copyCommand` | `string?` | – | Clipboard override, if it should differ from what's displayed |
 | `title` | `string?` | "Install PostHog with one command" | Bold headline |
@@ -96,6 +94,6 @@ Set `imageAlt` whenever the image conveys meaning. It defaults to the hedgehog's
 
 ## Related
 
-- `components/PlatformInstall` – owns command building and the inline button. The displayed command is the clean `npx hog wizard` or `npx @posthog/wizard <subcommand>`; the copied one pins `-y` and `@latest`. Don't assemble command strings here.
+- `components/PlatformInstall` – owns command building and the inline button. The displayed command is the clean `npx hog wizard`, with any subcommand after it; the copied one pins `-y` and `@latest`. Don't assemble command strings here.
 - `components/GDPRForm` – this banner with EU hosting copy and a signup button, used as `<GDPRForm />` in posts about GDPR and EU hosting.
 - `components/WizardHint` – same visual design, but collapsible and aimed at "there's an automated alternative to this manual setup" moments inside docs.

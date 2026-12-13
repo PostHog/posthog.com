@@ -139,7 +139,7 @@ export interface PlatformInstallProps {
     /**
      * `card` (default) = the full/compact schema-driven card. `inline` = the bare inline command
      * button (the consolidated home of the old `WizardCommand`). Inline ignores the schema and
-     * builds `npx @posthog/wizard …` from the flag props below.
+     * builds `npx hog wizard …` from the flag props below.
      */
     variant?: 'card' | 'inline'
     /** Append the `self-driving` subcommand to the command (display + copy). */
@@ -233,7 +233,7 @@ export default function PlatformInstall({
     }
 
     // Card variant: append the subcommand to the schema's base command(s), e.g.
-    // `npx @posthog/wizard self-driving`.
+    // `npx hog wizard self-driving`.
     const { displayCommand, copyCommand } = buildSchemaCommand({
         base: schema.defaultCommand,
         copyBase: schema.defaultCopyCommand,
