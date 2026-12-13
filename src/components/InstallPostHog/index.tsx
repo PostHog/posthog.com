@@ -4,10 +4,10 @@ import Link from 'components/Link'
 import { SingleCodeBlock } from 'components/CodeBlock'
 import Audience from 'components/Docs/Audience'
 import { AGENT_PROMPT } from 'components/CLIPage/install'
-import type { FlagCommand } from 'components/WizardCommand'
+import AgentInstallSteps from './AgentInstallSteps'
 
-/** Runs hog's wizard once, without installing hog. People get the wizard. Agents get the prompt, which runs `hog setup`. */
-export const HOG_WIZARD_COMMAND = 'npx hog wizard'
+// `@latest`, because the Wizard runs only on the latest hog and a bare `npx hog` can reuse an older cached copy.
+export const HOG_WIZARD_COMMAND = 'npx hog@latest wizard'
 
 /**
  * The agent prompt. With a product, it names the product, e.g. "Set up PostHog with error tracking:
@@ -21,21 +21,18 @@ type InstallPostHogProps = {
     framework?: string
     /** The "Manual" tab. Leave it out where the page has its own manual options, such as other tabs. */
     manual?: React.ReactNode
-    /**
-     * The product rollout of the page's wizard command. Its subcommand names the product in the prompt, e.g.
-     * `error-tracking` becomes "error tracking". The Wizard tab does not change.
-     */
-    flagCommand?: FlagCommand
+    /** A hog product ID, such as `error-tracking`, for a page about one product. */
+    product?: string
 }
 
 /**
- * How to install PostHog in an app. People get the agent prompt, then `npx hog wizard`, then the manual steps: as tabs
- * with `manual`, or as two blocks in order without it.
- * Agents (the page's Markdown export) get the agent prompt only.
+ * How to install PostHog in an app. People get the agent prompt, then the Wizard command, then the manual steps: as tabs
+ * with `manual`, or as two blocks in order without it. Agents (the page's Markdown export) get the install steps only.
  */
-export default function InstallPostHog({ framework, manual, flagCommand }: InstallPostHogProps): JSX.Element {
+export default function InstallPostHog({ framework, manual, product }: InstallPostHogProps): JSX.Element {
     const project = framework ? `your ${framework} project` : 'your project'
-    const prompt = agentPrompt(flagCommand?.command.replace(/-/g, ' '))
+    const prompt = agentPrompt(product?.replace(/-/g, ' '))
+    const wizardCommand = product ? `${HOG_WIZARD_COMMAND} ${product}` : HOG_WIZARD_COMMAND
     // The labels say what to do, so the blocks need no paragraph above them.
     const promptBlock = (
         <SingleCodeBlock language="text" label="Paste into Claude Code, Codex, or Cursor" showAskAI={false}>
@@ -52,7 +49,7 @@ export default function InstallPostHog({ framework, manual, flagCommand }: Insta
             }
             showAskAI={false}
         >
-            {HOG_WIZARD_COMMAND}
+            {wizardCommand}
         </SingleCodeBlock>
     )
     return (
@@ -84,7 +81,7 @@ export default function InstallPostHog({ framework, manual, flagCommand }: Insta
                 </div>
             </Audience.Humans>
             <Audience.Agents>
-                <p>{prompt}</p>
+                <AgentInstallSteps product={product} />
             </Audience.Agents>
         </Audience>
     )

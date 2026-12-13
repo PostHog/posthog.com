@@ -1,7 +1,7 @@
 ---
 props:
     framework: string
-    flagCommand: object
+    product: string
 ---
 
 import InstallPostHog from 'components/InstallPostHog'
@@ -10,6 +10,6 @@ import InstallPostHog from 'components/InstallPostHog'
 
 <InstallPostHog
     framework={props.framework}
-    flagCommand={props.flagCommand}
+    product={props.product}
     manual="Follow the rest of this guide to install the SDK by hand."
 />
