@@ -10,7 +10,7 @@ Getting traffic, usage, and user behavior data about your [WordPress](https://ww
 
 The best way to add PostHog to your WordPress site depends on what version of WordPress you are using.
 
-All of them require you to [signup for PostHog](https://us.posthog.com/signup), get your [snippet](/docs/getting-started/install?tab=snippet) with your project token and instance address from [your project settings](https://us.posthog.com/project/settings#snippet), and add the PostHog snippet to your site.
+All of them require you to [signup for PostHog](https://us.posthog.com/signup), get your [snippet](/docs/libraries/js) with your project token and instance address from [your project settings](https://us.posthog.com/project/settings#snippet), and add the PostHog snippet to your site.
 
 ### Option 1: Use a plugin
 

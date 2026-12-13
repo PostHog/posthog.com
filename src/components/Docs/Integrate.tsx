@@ -60,39 +60,38 @@ const REFERENCE_SDKS = PUBLISHED_SDK_LIST.map((sdk) => ({
     image: getLogo(sdk.logoKey),
 }))
 
-export const SDKs = () => {
-    const { sdks } = useStaticQuery<LibraryData>(query)
+export type InstallGuide = { label: string; url: string; image?: string }
 
-    return (
-        <List
-            className="grid @sm:grid-cols-2 @xl:grid-cols-3"
-            items={[
-                ...sdks.nodes.map(({ fields: { slug }, frontmatter: { title, platformLogo, icon } }) => ({
-                    label: title,
-                    url: slug,
-                    image: platformLogo ? getLogo(platformLogo) : icon?.publicURL,
-                })),
-                ...REFERENCE_SDKS,
-            ]}
-        />
-    )
+// The library and framework install guides, as the Libraries and Framework guides lists show them.
+export const useInstallGuides = (): { sdks: InstallGuide[]; frameworks: InstallGuide[] } => {
+    const { sdks, frameworks } = useStaticQuery<LibraryData>(query)
+    return {
+        sdks: [
+            ...sdks.nodes.map(({ fields: { slug }, frontmatter: { title, platformLogo, icon } }) => ({
+                label: title,
+                url: slug,
+                image: platformLogo ? getLogo(platformLogo) : icon?.publicURL,
+            })),
+            ...REFERENCE_SDKS,
+        ],
+        frameworks: frameworks.nodes.map(
+            ({ fields: { slug }, frontmatter: { title, sidebarTitle, platformLogo, icon } }) => ({
+                label: sidebarTitle || title,
+                url: slug,
+                image: platformLogo ? getLogo(platformLogo) : icon?.publicURL,
+            })
+        ),
+    }
+}
+
+export const SDKs = () => {
+    const { sdks } = useInstallGuides()
+    return <List className="grid @sm:grid-cols-2 @xl:grid-cols-3" items={sdks} />
 }
 
 export const Frameworks = () => {
-    const { frameworks } = useStaticQuery<LibraryData>(query)
-
-    return (
-        <List
-            className="grid @sm:grid-cols-2 @xl:grid-cols-3"
-            items={frameworks.nodes.map(
-                ({ fields: { slug }, frontmatter: { title, sidebarTitle, platformLogo, icon } }) => ({
-                    label: sidebarTitle || title,
-                    url: slug,
-                    image: platformLogo ? getLogo(platformLogo) : icon?.publicURL,
-                })
-            )}
-        />
-    )
+    const { frameworks } = useInstallGuides()
+    return <List className="grid @sm:grid-cols-2 @xl:grid-cols-3" items={frameworks} />
 }
 
 const query = graphql`
