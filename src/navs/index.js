@@ -2691,6 +2691,10 @@ export const docsMenu = {
                             url: '/docs/self-driving/scouts',
                         },
                         {
+                            name: 'Why run a scout?',
+                            url: '/docs/self-driving/why-run-a-scout',
+                        },
+                        {
                             name: 'Examples',
                             url: '/docs/self-driving/scout-examples',
                         },
