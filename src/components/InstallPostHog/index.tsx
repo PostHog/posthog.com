@@ -19,65 +19,61 @@ export const agentPrompt = (product?: string): string =>
 type InstallPostHogProps = {
     /** Names the project in the copy, e.g. "React". */
     framework?: string
-    /** The "Manual" tab. Leave it out where the page has its own manual options, such as other tabs. */
-    manual?: React.ReactNode
+    /** The "Manual" tab: a line of text, or the manual options themselves. */
+    manual: React.ReactNode
     /** A hog product ID, such as `error-tracking`, for a page about one product. */
     product?: string
+    /** With `manual`, the `?tab=` values that open each tab, e.g. `['prompt', 'wizard', 'manual']`. */
+    tabs?: [string, string, string]
 }
 
 /**
- * How to install PostHog in an app. People get the agent prompt, then the Wizard command, then the manual steps: as tabs
- * with `manual`, or as two blocks in order without it. Agents (the page's Markdown export) get the install steps only.
+ * How to install PostHog in an app. People get tabs for the agent prompt, the Wizard command, and the manual steps.
+ * Agents (the page's Markdown export) get the install steps only.
  */
-export default function InstallPostHog({ framework, manual, product }: InstallPostHogProps): JSX.Element {
+export default function InstallPostHog({ framework, manual, product, tabs }: InstallPostHogProps): JSX.Element {
     const project = framework ? `your ${framework} project` : 'your project'
     const prompt = agentPrompt(product?.replace(/-/g, ' '))
     const wizardCommand = product ? `${WIZARD_COMMAND} ${product}` : WIZARD_COMMAND
-    // The labels say what to do, so the blocks need no paragraph above them.
-    const promptBlock = (
-        <SingleCodeBlock language="text" label="Paste into Claude Code, Codex, or Cursor" showAskAI={false}>
-            {prompt}
-        </SingleCodeBlock>
-    )
-    const wizardBlock = (lead: string) => (
-        <SingleCodeBlock
-            language="bash"
-            label={
-                <>
-                    {lead} <Link to="/cli">hog</Link>&apos;s wizard in the directory of {project}
-                </>
-            }
-            showAskAI={false}
-        >
-            {wizardCommand}
-        </SingleCodeBlock>
-    )
     return (
         <Audience>
             <Audience.Humans>
                 <div className="not-prose">
-                    {manual ? (
-                        <Tab.Group>
-                            <Tab.List>
-                                <Tab>Prompt</Tab>
-                                <Tab>Wizard</Tab>
-                                <Tab>Manual</Tab>
-                            </Tab.List>
-                            <Tab.Panels>
-                                <Tab.Panel>{promptBlock}</Tab.Panel>
-                                <Tab.Panel>{wizardBlock('Run')}</Tab.Panel>
-                                <Tab.Panel>
-                                    {typeof manual === 'string' ? <p className="m-0 text-[15px]">{manual}</p> : manual}
-                                </Tab.Panel>
-                            </Tab.Panels>
-                        </Tab.Group>
-                    ) : (
-                        // Without a manual option, such as inside the getting-started tabs, two blocks in order.
-                        <>
-                            {promptBlock}
-                            {wizardBlock('Or run')}
-                        </>
-                    )}
+                    {/* The labels say what to do, so the blocks need no paragraph above them. */}
+                    <Tab.Group tabs={tabs}>
+                        <Tab.List>
+                            <Tab>Prompt</Tab>
+                            <Tab>Wizard</Tab>
+                            <Tab>Manual</Tab>
+                        </Tab.List>
+                        <Tab.Panels>
+                            <Tab.Panel>
+                                <SingleCodeBlock
+                                    language="text"
+                                    label="Paste into Claude Code, Codex, or Cursor"
+                                    showAskAI={false}
+                                >
+                                    {prompt}
+                                </SingleCodeBlock>
+                            </Tab.Panel>
+                            <Tab.Panel>
+                                <SingleCodeBlock
+                                    language="bash"
+                                    label={
+                                        <>
+                                            Run <Link to="/cli">hog</Link>&apos;s wizard in the directory of {project}
+                                        </>
+                                    }
+                                    showAskAI={false}
+                                >
+                                    {wizardCommand}
+                                </SingleCodeBlock>
+                            </Tab.Panel>
+                            <Tab.Panel>
+                                {typeof manual === 'string' ? <p className="m-0 text-[15px]">{manual}</p> : manual}
+                            </Tab.Panel>
+                        </Tab.Panels>
+                    </Tab.Group>
                 </div>
             </Audience.Humans>
             <Audience.Agents>

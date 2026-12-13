@@ -7,7 +7,7 @@ Tells the reader how to install PostHog in an app. It says one thing to people a
   2. **Wizard**: `npx hog@latest wizard`, which runs the Wizard through hog without installing hog. The site no longer sends people to `@posthog/wizard`.
   3. **Manual**: what the page gives for a manual install.
 
-  With `manual`, the three options are tabs. Without it, the prompt and the wizard show as two code blocks, one after the other, because the page already has its own manual options. Each code block label tells the reader what to do, so the component adds no paragraph above the blocks.
+  The three options are tabs. Each code block label tells the reader what to do, so the component adds no paragraph above the blocks.
 - **Agents** (the page's Markdown export, `<page>.md`) get `AgentInstallSteps` only: the install script and `hog setup`.
 
 The prompt comes from `components/CLIPage/install.ts`, the same constant that `/cli` and `/cli.md` use. The wording passed the hog install evals on all 8 models. Don't change it without new tests.
@@ -27,8 +27,9 @@ import InstallPostHog from 'components/InstallPostHog'
 | Prop | Type | Description |
 | --- | --- | --- |
 | `framework` | `string` | Optional. Names the project in the copy, e.g. "your React project". |
-| `manual` | `ReactNode` | Optional. The content of the "Manual" tab. A string becomes a paragraph. Leave it out where the page has its own manual options, such as the other tabs on `/docs/getting-started/install`. Then the component shows no tabs. |
+| `manual` | `ReactNode` | Required. The content of the "Manual" tab. A string becomes a paragraph. `/docs/getting-started/install` passes the library and framework picker. |
 | `product` | `string` | Optional. A hog product ID, e.g. `error-tracking`. The prompt names the product, the Wizard tab runs `npx hog@latest wizard error-tracking`, and agents get `hog setup error-tracking`. |
+| `tabs` | `[string, string, string]` | Optional. The `?tab=` values that open each tab, such as `['prompt', 'wizard', 'manual']`. |
 
 ## Where it is used
 
