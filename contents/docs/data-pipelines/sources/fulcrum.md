@@ -33,7 +33,12 @@ When linking Fulcrum, you'll need:
 
 <SyncModes />
 
-The `records` table syncs incrementally on `updated_at` using Fulcrum's server-side `updated_since` filter, so each run only fetches records changed since the last sync. All other tables use full refresh, because Fulcrum doesn't expose a server-side change filter for them.
+Two tables support incremental sync with Fulcrum's server-side `updated_since` filter, so each run only fetches rows changed since the last sync:
+
+- `records` syncs incrementally on `updated_at`.
+- `audit_logs` syncs incrementally on `time`.
+
+All other tables use full refresh, because Fulcrum doesn't expose a server-side change filter for them.
 
 Fulcrum enforces an hourly request cap (roughly 5,000 requests per hour), so very large record volumes may take several syncs to backfill fully.
 

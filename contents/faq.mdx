@@ -113,7 +113,7 @@ Or let your coding agent do it. Paste `Set up PostHog with https://posthog.com/i
 
 <Audience.Agents>
 
-A coding agent can do the setup. Read https://posthog.com/install.sh and follow it. It installs [hog](/cli), the PostHog CLI, and runs `hog setup`, which takes the app from nothing to events arriving, one step at a time.
+A coding agent can do the setup: run `curl -fsSL https://posthog.com/install.sh | sh`, then `hog setup` in the project's folder, and follow its steps. [hog](/cli) is the PostHog CLI.
 
 </Audience.Agents>
 
@@ -126,7 +126,7 @@ A coding agent can do the setup. Read https://posthog.com/install.sh and follow 
 
 [Sign up](/signup) with your email. It's free, and you don't need a credit card. When you sign up, you choose where your data is stored: PostHog Cloud US or [PostHog Cloud EU](/blog/posthog-cloud-eu).
 
-You can also start from your terminal. Run `npx hog wizard` in your project. [hog](/cli), the PostHog CLI, opens your browser to log in, or to create an account if you don't have one yet.
+You can also start from your terminal. Run `npx hog@latest wizard` in your project. [hog](/cli), the PostHog CLI, opens your browser to log in, or to create an account if you don't have one yet.
 
 </details>
 
@@ -149,7 +149,7 @@ The agent installs [hog](/cli), the PostHog CLI, and runs `hog setup`. Or run th
 
 <Audience.Agents>
 
-To set up PostHog in the user's app, read https://posthog.com/install.sh and follow it. It installs [hog](/cli), the PostHog CLI, and runs `hog setup`. `hog setup` tells you what to do at each step.
+To set up PostHog in the user's app, run `curl -fsSL https://posthog.com/install.sh | sh`, then `hog setup` in the project's folder, and follow its steps. [hog](/cli) is the PostHog CLI.
 
 A person can also run the [AI wizard](/docs/ai-engineering/ai-wizard) in their project folder:
 
@@ -158,7 +158,7 @@ A person can also run the [AI wizard](/docs/ai-engineering/ai-wizard) in their p
 </Audience>
 
 ```bash
-npx hog wizard
+npx hog@latest wizard
 ```
 
 The wizard:
@@ -171,7 +171,7 @@ The wizard:
 6. Creates your first insights and dashboards
 7. Optionally adds the [PostHog MCP server](/mcp) to your AI agent
 
-The wizard also has commands for individual products, like `npx @posthog/wizard error-tracking` or `npx @posthog/wizard feature-flags`. See the [full list of wizard commands](/docs/ai-engineering/ai-wizard#commands).
+The wizard also has commands for individual products, like `npx hog@latest wizard error-tracking` or `npx hog@latest wizard feature-flags`. See the [full list of wizard commands](/docs/ai-engineering/ai-wizard#commands).
 
 If you'd rather do it yourself, follow the [install guide](/docs/getting-started/install) for your platform. For a website, paste the [HTML snippet](/docs/libraries/js) inside your `<head>` tags. Then see [what to do next](/docs/getting-started/next-steps).
 
@@ -198,7 +198,7 @@ Other ways to work with PostHog from a coding agent:
 
 <Audience.Agents>
 
-If you are an agent and the user asks you to set up PostHog, read https://posthog.com/install.sh and follow it. It installs [hog](/cli), the PostHog CLI, and runs `hog setup`. hog tells you what to do at each step, and gives you a link for the user to log in or sign up.
+If you are an agent and the user asks you to set up PostHog, run `curl -fsSL https://posthog.com/install.sh | sh`, then `hog setup` in the project's folder, and follow its steps. [hog](/cli) is the PostHog CLI.
 
 Other ways to work with PostHog from a coding agent:
 
@@ -206,11 +206,11 @@ Other ways to work with PostHog from a coding agent:
 
 </Audience>
 
-- **Use the MCP.** If your agent is connected to the [PostHog MCP server](/docs/model-context-protocol), ask it to install PostHog in your GitHub repository. The wizard runs in the cloud and opens a pull request for you to review, so you don't need a terminal. To connect the MCP, run `npx @posthog/wizard mcp add`.
+- **Use the MCP.** If your agent is connected to the [PostHog MCP server](/docs/model-context-protocol), ask it to install PostHog in your GitHub repository. The wizard runs in the cloud and opens a pull request for you to review, so you don't need a terminal. To connect the MCP, run `npx hog mcp add`.
 - **Give your agent the CLI.** [Install hog](/docs/cli#installation) and add [a note about it](/docs/cli#setup-for-agents) to `AGENTS.md`, `CLAUDE.md`, or whichever file your agent reads. Your agent can then use PostHog from the terminal and find [skills](/docs/skills) for common PostHog tasks.
 - **Point your agent at the docs.** Every docs page has a Markdown version at the same URL with `.md` on the end, and `llms.txt` lists them all. See [Markdown and llms.txt](/docs/ai-engineering/markdown-llms-txt).
 
-Once PostHog is capturing events, run `npx @posthog/wizard self-driving` to turn on [self-driving](/docs/self-driving/setup).
+Once PostHog is capturing events, run `npx hog@latest wizard self-driving` to turn on [self-driving](/docs/self-driving/setup).
 
 </details>
 
@@ -219,14 +219,14 @@ Once PostHog is capturing events, run `npx @posthog/wizard self-driving` to turn
 
 Yes. The [PostHog MCP server](/mcp) brings your product data into Claude Code, Grok Build, Codex, and any other MCP-compatible agent. Your agent can query analytics, debug errors, create feature flags, build dashboards, and measure the impact of changes, without you leaving your editor.
 
-To set it up, run `npx @posthog/wizard mcp add`. To give your agent [hog](/cli), the PostHog CLI, too, see [setup for agents](/docs/cli#setup-for-agents). See [what's in the MCP server](#does-posthog-have-an-mcp-server).
+To set it up, run `npx hog mcp add`. To give your agent [hog](/cli), the PostHog CLI, too, see [setup for agents](/docs/cli#setup-for-agents). See [what's in the MCP server](#does-posthog-have-an-mcp-server).
 
 </details>
 
 <details id="can-i-migrate-to-posthog-from-another-tool">
   <summary>Can I migrate to PostHog from another tool?</summary>
 
-Yes. Run `npx @posthog/wizard migrate` and the [AI wizard](/docs/ai-engineering/ai-wizard) moves your code from another analytics or feature flag tool to PostHog.
+Yes. Run `npx hog@latest wizard migrate` and the [AI wizard](/docs/ai-engineering/ai-wizard) moves your code from another analytics or feature flag tool to PostHog.
 
 To bring your past data with you:
 
@@ -589,7 +589,7 @@ Yes. The [PostHog MCP server](/mcp) is free and hosted. It brings PostHog into C
 - Metrics from your [semantic layer](/docs/semantic-layer), so every session gets the same numbers
 - Controls to limit a session to [read-only tools](/docs/model-context-protocol/faq#restricting-to-read-only-mcp-tools), [specific tools](/docs/model-context-protocol/faq#filtering-available-mcp-tools), or [specific projects](/docs/model-context-protocol/faq#limiting-an-agent-to-specific-projects)
 
-To set it up, run `npx @posthog/wizard mcp add`. Some tools use AI and count as [PostHog AI usage](/docs/posthog-ai/pricing). See the [MCP docs](/docs/model-context-protocol) and the [full list of tools](/docs/model-context-protocol/tools).
+To set it up, run `npx hog mcp add`. Some tools use AI and count as [PostHog AI usage](/docs/posthog-ai/pricing). See the [MCP docs](/docs/model-context-protocol) and the [full list of tools](/docs/model-context-protocol/tools).
 
 </details>
 

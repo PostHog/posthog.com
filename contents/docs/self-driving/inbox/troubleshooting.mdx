@@ -5,7 +5,7 @@ sidebar: Docs
 showTitle: true
 ---
 
-import { CallToAction } from 'components/CallToAction'
+import { CallToAction } from "components/CallToAction";
 
 This page covers common issues with inbox reports and agent research.
 
@@ -20,6 +20,15 @@ If the source already has data to ingest, records should appear in the inbox aft
 ### The source is empty
 
 If the source is empty, the inbox has nothing to report yet. For example, this applies when you connect error tracking in a blank project. The inbox will surface reports once there are user issues to resolve.
+
+## Research is paused waiting for GitHub
+
+If research needs your code and GitHub isn't connected, needs reconnecting, has no repository access, or is temporarily unavailable, research pauses instead of asking which repository to use.
+
+- To resume, [reconnect GitHub](/docs/libraries/github) or grant the app access to your repositories in **Settings** → **Integrations** → **GitHub integration**. Paused research resumes automatically once access returns.
+- After a temporary GitHub outage, PostHog rechecks access every 15 minutes.
+- While GitHub is unavailable, PostHog holds the newest 500 signals per environment for up to 48 hours. Once access returns, it replays them in arrival order (about 20 per minute), subject to your billing and daily limits. Older signals are dropped.
+- Reports paused for more than 48 hours aren't resumed automatically.
 
 ## Audit the agent
 

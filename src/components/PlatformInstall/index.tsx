@@ -8,7 +8,7 @@ import IconButton from './IconButton'
 import { CopyableCommand } from './CopyableCommand'
 import { InlineCommand } from './InlineCommand'
 import Audience from 'components/Docs/Audience'
-import { AGENT_PROMPT } from 'components/CLIPage/install'
+import AgentInstallSteps from 'components/InstallPostHog/AgentInstallSteps'
 import { buildWizardCommand, buildSchemaCommand } from './buildCommand'
 import {
     mcpInstallSchema,
@@ -226,7 +226,7 @@ export default function PlatformInstall({
             <Audience>
                 <Audience.Humans>{button}</Audience.Humans>
                 <Audience.Agents>
-                    <p>{AGENT_PROMPT}</p>
+                    <AgentInstallSteps />
                 </Audience.Agents>
             </Audience>
         )
