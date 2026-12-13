@@ -14,15 +14,31 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | `/learn/forum` | `src/pages/learn/forum.tsx` | Forum: Live on the forum (this week's replies and its 3 busiest threads), Debate of the month, Top repliers this month (with the leader's answer of the month), and Trending for you. It reads the forum and posts nothing |
 | `/learn/discord` | `src/pages/learn/discord.tsx` | Discord: Live on Discord (or Up next when nobody is in voice), Discorder of the week, then Recent convos |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
-| `/learn/partners`, `/learn/newsletter`, `/learn/startup-credits`, `/learn/events`, `/learn/hogpatch`, `/learn/campus`, `/learn/profile`, `/learn/activity`, `/learn/stats` | `src/pages/learn/<slug>.tsx` | Blank pages: only a heading and a description, from `PLACEHOLDER_SECTIONS` in `index.tsx`. Add the content of a page there |
+| `/events?sidenav=learn` | `src/pages/events.tsx` | Events: `LearnEvents` in `LearnLayout`, instead of the map. The events as one list with Upcoming and Past tabs. Click an event to see its details in place of the list, with a map (`HogMap/EventsMap`, loaded lazily so other Learn pages never load Mapbox) under its title. The map shows only that event (`onlyEventId`). Online events have no map. Without `GATSBY_MAPBOX_TOKEN` (such as in local dev), the map is an empty box. It uses the data hook, list card, and details from `components/Events`, the same as the map page |
+| `/newsletter?sidenav=learn`, `/startups?sidenav=learn`, `/students?sidenav=learn` | The pages themselves | Pages from elsewhere on the site, with the Learn sidebar. See [Pages from elsewhere on the site](#pages-from-elsewhere-on-the-site) |
+| `/learn/partners`, `/learn/hogpatch`, `/learn/profile`, `/learn/activity`, `/learn/stats` | `src/pages/learn/<slug>.tsx` | Blank pages: only a heading and a description, from `PLACEHOLDER_SECTIONS` in `LearnSidebar.tsx`. Add the content of a page there |
 
-Each page renders `<LearnHome section="..." />`. Every section shows the same sidebar.
+Each page renders `<LearnHome section="..." />`. Every page shows the same sidebar.
+
+### Pages from elsewhere on the site
+
+The sidebar also links to `/newsletter`, `/startups`, `/students`, and `/events`. These pages keep their own URLs, so they keep their search ranking, and analytics count them as one page. With `?sidenav=learn` in the URL, they show the Learn sidebar:
+
+- `withLearnSidebar(path)` (in `LearnSidebar.tsx`) makes the link. The sidebar and the corkboard use it.
+- `useLearnSidebar()` returns `<LearnSidebar />` when the window's URL has the query, or undefined. The page passes it to its `ReaderView` as `leftSidebar`, with `hideLeftSidebar={!learnSidebar}`. `/events` has no `ReaderView`, so it checks `useHasLearnSidebar()` and renders the Learn list in `LearnLayout` (the Learn window) instead of the map.
+- The SEO component makes the canonical URL from the path only, so `/startups?sidenav=learn` has the canonical URL `/startups`.
+- The hook reads the query from the page's own window (`appWindow.location`). A window that is already open picks up the query when it comes to the front.
+- Prebuilt HTML has no query string. When a reader opens a `?sidenav=learn` link from outside the site, the page shows without the sidebar until React loads, and then the sidebar appears. On `/events`, the map shows first, then the Learn list replaces it. Links inside the site render with the sidebar from the start.
+- Links on these pages do not keep the query, so the reader leaves Learn when they follow one.
+
+To add a page, call `useLearnSidebar()` in it and link to it with `withLearnSidebar()`.
 
 ## Files
 
 | File | Contents |
 | --- | --- |
-| `index.tsx` | `LearnHome`: SEO, the `ReaderView` shell, the sidebar items, and the pocket guide collection |
+| `index.tsx` | `LearnHome`: SEO, the sections in `LearnLayout`, and the pocket guide collection |
+| `LearnSidebar.tsx` | The sidebar items, `PLACEHOLDER_SECTIONS`, `LearnSidebar`, and `LearnLayout` (the Learn window), and `withLearnSidebar`, `useHasLearnSidebar`, and `useLearnSidebar` for pages from elsewhere on the site. It is a small file, because those pages import it |
 | `HomeLanding.tsx` | The Home section at `/learn`: the hero and the home sections, each easing in as it scrolls into view |
 | `Corkboard.tsx` | The Learn with friends corkboard on the Learn home |
 | `Show/` | The Learn sting: `index.tsx` draws the show, `showFrame.ts` works out every frame from the time, `HeroTv.tsx` is the hero's TV with the play button, `WaveStatic.tsx` its static, `show.css` has the Permanent Marker font and the reveal styles, `art/` has the TV and the font |
@@ -129,15 +145,15 @@ Each section eases in as it scrolls into view (`.learn-reveal` in `Show/show.css
     - Flat colours and no highlights. Shadows are black at 24% opacity, drawn as flat shapes.
     - The board and pins are the guide's own, from the corkboard in its examples ("2025 looking back"): a square wood frame (`#C58645`) around rounded cork (`#E39F5C`) with a fine brown grain and no shadow, and pushpins drawn as two outlined circles, the lighter on top and the darker behind, with a grey needle. The pins come in the guide's blue, red, and orange, plus a yellow one for the sign. The board and pins keep the guide's heavier line, 3px at the size the page shows the board; the pieces keep the 1.5px monoline.
     - No CTAs on the pieces: each whole piece is the link, and lifts on hover.
-    - Builder events, as a pinned roll ticket: admit one, a serial number, and a perforated stub with a notch cut at each end. The ticket's paper is an SVG path, so the notches are real holes in every browser. It links to `/learn/events`.
+    - Builder events, as a pinned roll ticket: admit one, a serial number, and a perforated stub with a notch cut at each end. The ticket's paper is an SVG path, so the notches are real holes in every browser. It links to `/events?sidenav=learn`.
     - There's one of each piece: each is a way into its section of the site, not a list of what's in it.
     - The title: "Community", handwritten in Permanent Marker on a hand-cut strip of white paper (`CommunitySign`), pinned at the top of the cork with the yellow pin. It's the board's `h2`.
     - The community checklist (`CommunityChecklist`): a to-do list on a corn blue notepad (`#ABE1F2`, with the next sheet peeking out behind), pinned at the bottom of the cork and hanging off the frame. It reads the signed-in profile from `useUser`. "Visit PostHog.com" is always ticked. "Create community profile" is ticked once someone is signed in, and under it the board says hi by first name. "Post in the forum" is ticked once the profile has a forum post or reply (`useHasForumActivity`: a one-row `/api/questions` count, fetched only when signed in). "Connect Discord" is ticked once a Discord account is connected to the profile (`profile.discordId`, the same check as Connected accounts). The ticks and the hello are red marker (coral `darker`, `#F00008`). Until it's done, "Create community profile" is a button that opens sign in. The forum and Discord steps aren't links, because the sticky note and the personals ad already are.
     - The forum, advertised on a square sticky note (lemon paper) with its bottom right corner curled, and two short paragraphs. It links to `/questions`.
     - Build mode, the newsletter, as a tear-off flyer in Build mode's brand (the real Build mode logo from `BuildMode/Masthead.tsx`, grid paper `#DBEFF4`, and the orange `#F2490C` on the peach highlight `#FFE1D2`, from the Newsletter Graphics Figma file), with the far right tab already gone. Clicking it tears off another tab, then opens `/newsletter`.
-    - The startup program, as a clipped coupon on teal paper: $50,000 of PostHog for 12 months, with the real eligibility from `/startups` as its fine print, and a barcode. Pinned, and it links to `/startups`.
+    - The startup program, as a clipped coupon on teal paper: $50,000 of PostHog for 12 months, with the real eligibility from `/startups` as its fine print, and a barcode. Pinned, and it links to `/startups?sidenav=learn`.
     - The Discord, as a personals ad ("Lonely hog seeks builders") clipped from a newspaper's classifieds: newsprint, serif type, scissor-cut edges, the Discord logo (`IconDiscord` from `OSIcons`), and taped up. It links to the Discord invite.
-    - PostHog on campus, as a felt college pennant: one colour of cobalt felt, "POSTHOG STUDENTS" in big white lettering, a white binding along the wide end, and ribbon ties. It links to `/learn/campus`.
+    - PostHog on campus, as a felt college pennant: one colour of cobalt felt, "POSTHOG STUDENTS" in big white lettering, a white binding along the wide end, and ribbon ties. It links to `/students?sidenav=learn`.
     - Hogpatch, as a map clipping (`HogpatchMap`): the streets around it drawn as city blocks, so the roads are the white gaps, plus the bay, a park, and one pin labelled HOGPATCH, with no street names or landmarks. A coral scribble circles the pin, fixed rather than animated, in the handwriting style of the site's `RoughAnnotation`. It's drawn inside the map's SVG, not with rough-notation, because rough-notation measures the page and the board is scaled. Pinned, and it links to `/learn/hogpatch`.
     - Layout: one fixed arrangement (`PLACES`, in px at an 820 × 628 design size), from the "Corkboard – Community" design on the Learn v2 page of the Learn platform Figma file, scaled to the board's full width, so zooming or resizing scales everything together and nothing moves. Top: the sign. Then the pennant with the map on it, the flyer, and the Discord ad. Bottom: the sticky note, the coupon, and the ticket on the coupon's edge. The pennant, map, sticky note, coupon, flyer, and ad are drawn 10% bigger than their own size (`PIECE_SCALE`); the sign, ticket (364px wide), and checklist are not. The checklist hangs `CHECKLIST_OVERHANG` px below the board, and the board leaves that much room under it. Nothing covers what another piece says. On a board narrower than 480px (`STACK_BELOW`), the pieces stack instead, with the sign first and the checklist last.
     - Arrange mode (development only): add `?arrange` to the URL, for example `/learn?arrange`, to drag the pieces around the real board. It shows the layout as `PLACES`, with a button to copy it; paste it over `PLACES` in `Corkboard.tsx`.

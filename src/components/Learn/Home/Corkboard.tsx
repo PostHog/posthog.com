@@ -8,6 +8,7 @@ import Tape from 'components/PostsIndex/Tape'
 import { IconDiscord } from 'components/OSIcons'
 import { useUser } from 'hooks/useUser'
 import { SQUEAK_HOST } from 'lib/strapi'
+import { withLearnSidebar } from './LearnSidebar'
 import { useApp } from '../../../context/App'
 import { POSTHOG_DISCORD_INVITE_URL } from './useDiscordSessions'
 import './Show/show.css'
@@ -150,7 +151,7 @@ function EventTicket(): JSX.Element {
         // The wrapper is measured: the ticket's outline is drawn to its width.
         <div ref={ref} className="w-full" style={{ maxWidth: TICKET_MAX_WIDTH }}>
             <Link
-                to="/learn/events"
+                to={withLearnSidebar('/events')}
                 aria-label="Builder events"
                 className="relative flex w-full rotate-[2deg] !text-black !no-underline transition-transform duration-200 ease-out hover:-translate-y-1"
                 style={{ height: TICKET_HEIGHT }}
@@ -491,7 +492,7 @@ function Barcode(): JSX.Element {
 function StartupCoupon(): JSX.Element {
     return (
         <Link
-            to="/startups"
+            to={withLearnSidebar('/startups')}
             aria-label="Startup program: $50,000 in PostHog credits"
             className="relative block w-[19rem] shrink-0 -rotate-[2deg] !text-black !no-underline transition-transform duration-200 ease-out hover:-translate-y-1"
         >
@@ -618,7 +619,7 @@ function tiePath(y: number, rise: number): string {
 /**
  * PostHog on campus, as a felt college pennant: one colour of felt with big white lettering, a white binding along
  * the wide end, and a pair of ribbon ties at the top and bottom of the binding. Drawn with the board's line and
- * shadow. The whole pennant links to /learn/campus.
+ * shadow. The whole pennant links to /students with the Learn sidebar.
  */
 function CampusPennant(): JSX.Element {
     const w = PENNANT_WIDTH
@@ -630,7 +631,7 @@ function CampusPennant(): JSX.Element {
     const ink = { stroke: '#000', strokeWidth: LINE, strokeLinejoin: 'round' as const }
     return (
         <Link
-            to="/learn/campus"
+            to={withLearnSidebar('/students')}
             aria-label="PostHog on campus"
             className="relative block shrink-0 -rotate-[4deg] !no-underline transition-transform duration-200 ease-out hover:-translate-y-1"
             style={{ width: TIES + w, height: h }}

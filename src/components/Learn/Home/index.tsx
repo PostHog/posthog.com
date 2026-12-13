@@ -1,25 +1,5 @@
 import React, { useState } from 'react'
-import {
-    IconActivity,
-    IconBook,
-    IconBuilding,
-    IconCalendar,
-    IconChat,
-    IconCode,
-    IconGraduationCap,
-    IconHome,
-    IconMapPin,
-    IconNewspaper,
-    IconCursorClick,
-    IconRocket,
-    IconTrending,
-    IconUser,
-    IconVideoCamera,
-} from '@posthog/icons'
-import { IconDiscord } from 'components/OSIcons'
 import Link from 'components/Link'
-import ReaderView from 'components/ReaderView'
-import { TreeMenu } from 'components/TreeMenu'
 import SEO from 'components/seo'
 import { SearchInput } from 'components/UI/SearchInput'
 import ShelfCover from 'components/Learn/PocketGuides/ShelfCover'
@@ -33,19 +13,7 @@ import LearnForum from './LearnForum'
 import YourLearning from './YourLearning'
 import HomeLanding from './HomeLanding'
 import VideoLibrary from '../LearnTV/VideoLibrary'
-
-// Blank pages for sidebar items that do not have content yet. Each one shows only its heading and description.
-const PLACEHOLDER_SECTIONS = {
-    partners: { heading: 'Partners', description: 'Partners who build with PostHog.' },
-    newsletter: { heading: 'Newsletter', description: 'Product for Engineers, in your inbox.' },
-    'startup-credits': { heading: 'Startup credits', description: 'Credits and perks for early-stage startups.' },
-    events: { heading: 'Events', description: 'Meetups, hack nights, and hangouts.' },
-    hogpatch: { heading: 'Hogpatch', description: 'Hogpatch, for YC batches.' },
-    campus: { heading: 'PostHog on campus', description: 'PostHog for students.' },
-    profile: { heading: 'Profile', description: 'Your community profile.' },
-    activity: { heading: 'Activity', description: 'Everything you’ve done across posthog.com.' },
-    stats: { heading: 'Stats', description: 'What you’ve finished and the people you’ve helped.' },
-}
+import { LearnLayout, PLACEHOLDER_SECTIONS } from './LearnSidebar'
 
 type PlaceholderSection = keyof typeof PLACEHOLDER_SECTIONS
 
@@ -98,40 +66,6 @@ const SECTIONS: Record<Exclude<LearnHomeSection, PlaceholderSection>, { title: s
         description: 'Your pocket guide progress and forum questions you can answer.',
     },
 }
-
-const SOON_BADGE = { title: 'Soon' }
-
-const NAV_ITEMS = [
-    { name: 'Home', url: '/learn', icon: <IconHome className="text-primary" /> },
-    { name: 'Learn' },
-    { name: 'Pocket guides', url: '/learn/pocket-guides', icon: <IconBook className="text-brand-purple" /> },
-    { name: 'Videos', url: '/learn/videos', icon: <IconVideoCamera className="text-brand-tangerine" /> },
-    { name: 'Prompts', url: '/learn/prompts', icon: <IconCode className="text-brand-blue" /> },
-    { name: 'Playground', url: '/learn/playground', icon: <IconCursorClick className="text-brand-green-darker" /> },
-    { name: 'Learn with friends' },
-    { name: 'Forum', url: '/learn/forum', icon: <IconChat className="text-brand-purple" /> },
-    {
-        name: 'Discord',
-        url: '/learn/discord',
-        // Stroke the filled brand path so it matches the outline icons around it (same as the taskbar menu)
-        icon: <IconDiscord className="text-blue" fill="none" stroke="currentColor" strokeWidth={1.2} />,
-    },
-    { name: 'Partners', url: '/learn/partners', icon: <IconBuilding className="text-purple" /> },
-    { name: 'Newsletter', url: '/learn/newsletter', icon: <IconNewspaper className="text-brand-tangerine" /> },
-    { name: 'Founders and builders' },
-    { name: 'Startup credits', url: '/learn/startup-credits', icon: <IconRocket className="text-brand-tangerine" /> },
-    { name: 'Events', url: '/learn/events', icon: <IconCalendar className="text-red" /> },
-    { name: 'Hogpatch', url: '/learn/hogpatch', icon: <IconMapPin className="text-purple" /> },
-    { name: 'PostHog on campus', url: '/learn/campus', icon: <IconGraduationCap className="text-blue" /> },
-    { name: 'For you' },
-    { name: 'Profile', url: '/learn/profile', icon: <IconUser className="text-green" /> },
-    { name: 'Activity', url: '/learn/activity', icon: <IconActivity className="text-blue" /> },
-    { name: 'Stats', url: '/learn/stats', icon: <IconTrending className="text-brand-tangerine" /> },
-].map((item) => {
-    const slug = item.url?.replace('/learn/', '') ?? ''
-    if (!(slug in PLACEHOLDER_SECTIONS)) return item
-    return { ...item, badge: SOON_BADGE }
-})
 
 function PocketGuideCollection(): JSX.Element {
     const counts = usePocketGuideCounts()
@@ -208,28 +142,17 @@ export default function LearnHome({ section }: { section: LearnHomeSection }): J
     return (
         <>
             <SEO title={title} description={description} image="/images/og/default.png" />
-            <ReaderView
-                title="Learn"
-                hideTitle
-                hideRightSidebar
-                hideSidebarSearch
-                hideMarkdownActions
-                showQuestions={false}
-                proseSize="base"
-                leftSidebar={<TreeMenu items={NAV_ITEMS} appearance="sidebar" />}
-            >
-                <div className="@container not-prose">
-                    {isPlaceholder(section) && <Placeholder section={section} />}
-                    {section === 'home' && <HomeLanding />}
-                    {section === 'pocket-guides' && <PocketGuideCollection />}
-                    {section === 'videos' && <VideoLibrary />}
-                    {section === 'prompts' && <PromptLibrary />}
-                    {section === 'playground' && <PlaygroundPreview />}
-                    {section === 'forum' && <LearnForum />}
-                    {section === 'discord' && <LearnDiscord />}
-                    {section === 'you' && <YourLearning />}
-                </div>
-            </ReaderView>
+            <LearnLayout>
+                {isPlaceholder(section) && <Placeholder section={section} />}
+                {section === 'home' && <HomeLanding />}
+                {section === 'pocket-guides' && <PocketGuideCollection />}
+                {section === 'videos' && <VideoLibrary />}
+                {section === 'prompts' && <PromptLibrary />}
+                {section === 'playground' && <PlaygroundPreview />}
+                {section === 'forum' && <LearnForum />}
+                {section === 'discord' && <LearnDiscord />}
+                {section === 'you' && <YourLearning />}
+            </LearnLayout>
         </>
     )
 }
