@@ -42,6 +42,8 @@ const downtimeStatuses = new Set(['partial_outage', 'full_outage'])
 
 const impactRank = ['degraded_performance', 'partial_outage', 'full_outage']
 
+const maintenanceTitle = /\bmaintenance\b/i
+
 const incidentUrl = (id: string): string => `${STATUS_SITE}/incidents/${id}`
 
 const utcDay = (time: number): string => new Date(time).toISOString().slice(0, 10)
@@ -69,6 +71,9 @@ function unionMinutes(windows: [number, number][]): number {
 
 export function summarizeStatus(status: StatusResponse, now: number): ScaleStatus {
     const uptimeStart = now - UPTIME_DAYS * DAY_MS
+    const maintenanceIds = new Set(status.active_maintenances.map((maintenance) => maintenance.id))
+    const isMaintenance = (incident: Incident) =>
+        maintenanceIds.has(incident.id) || maintenanceTitle.test(incident.name)
 
     const components = new Map(
         status.component_groups.flatMap((group) =>
@@ -108,7 +113,7 @@ export function summarizeStatus(status: StatusResponse, now: number): ScaleStatu
                 name: incident.name,
                 url: incidentUrl(incident.id),
                 status: incident.status,
-                impact: worstImpact(incident) || 'under_maintenance',
+                impact: isMaintenance(incident) ? 'under_maintenance' : worstImpact(incident),
             }))
             .sort((a, b) => impactRank.indexOf(b.impact) - impactRank.indexOf(a.impact)),
         uptimeSince: utcDay(uptimeStart),

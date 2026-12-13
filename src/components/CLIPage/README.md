@@ -42,7 +42,7 @@ To keep the brief true:
 - **Copy:** the man page text is in Simplified Technical English (short sentences, active voice, no phrasal verbs, no idioms). Keep the jokes few and short.
 - **Install callouts:** the install tabs and the agent prompt appear twice, in SYNOPSIS and in NEXT STEP. Both use `InstallCTA`.
 - **The agent prompt** ("Set up PostHog with https://posthog.com/install.sh") worked with all 8 models in the hog install evals. Don't change the words without new tests.
-- **Commands and steps** must be real. Check them against `hog/README.md` in the PostHog repo. Keep `STEPS` in `SetupLadder.tsx` in the same order as the setup table there.
+- **Commands and steps** must be real. Check them against `README.md` in [PostHog/hog](https://github.com/PostHog/hog). Keep `STEPS` in `SetupLadder.tsx` in the same order as the setup table there.
 - **Demo output** (the query result, the error JSON) is made up, but each field name is real.
 
 ## Things that are not obvious

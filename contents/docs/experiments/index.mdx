@@ -8,7 +8,7 @@ contentMaxWidthClass: max-w-5xl
 import { IconLaptop, IconMagic, IconBrackets, IconToggle, IconGraph, IconDatabase } from '@posthog/icons'
 import OSButton from 'components/OSButton'
 
-Experiments let you test a change against a control and find out whether it actually worked. You define variants, pick the metrics you care about, and PostHog randomizes your users, tracks their exposures, and runs the statistics – Bayesian or frequentist – so you get a real answer instead of a hunch.
+Experiments let you test a change against a control and find out whether it actually worked. You define variants, pick the metrics you care about, and PostHog randomizes your users, tracks their exposures, and runs the statistics – [Bayesian](/docs/experiments/statistics-bayesian) or [frequentist](/docs/experiments/statistics-frequentist) – so you get a real answer instead of a hunch.
 
 Because experiments run on the same events and [feature flags](/docs/feature-flags) you already have in PostHog, you don't need new instrumentation to measure a result. Any event, [data warehouse](/docs/data-warehouse) table, or funnel you've already built can become an experiment metric, and every variant is linked to the [session replays](/docs/session-replay) of the people who saw it.
 
@@ -16,7 +16,7 @@ Because experiments run on the same events and [feature flags](/docs/feature-fla
 
 ## Where you can use it
 
-Design, launch, and analyze experiments in the PostHog web app, or create and manage them from an MCP client or your own systems.
+Design, launch, and analyze experiments in the PostHog web app, or create and manage them from an MCP client or your own systems. To change text, styles, or elements on a website without code, use the [no-code visual editor](/docs/experiments/no-code-web-experiments) in the toolbar. To learn how to read the results, see [analyzing results](/docs/experiments/analyzing-results).
 
 <div className="not-prose grid grid-cols-1 @md:grid-cols-2 @3xl:grid-cols-3 gap-x-6 gap-y-6 my-6">
 
@@ -70,7 +70,7 @@ Experiments don't collect anything new. They read the feature flag that assigns 
     <IconGraph className="size-6 shrink-0 text-purple mt-0.5" />
     <div>
       <p className="m-0 font-bold text-primary">Events</p>
-      <p className="m-0 mt-0.5 text-sm text-secondary">Any event you already capture can become a funnel, mean, or ratio metric for an experiment.</p>
+      <p className="m-0 mt-0.5 text-sm text-secondary">Any event you already capture can become a funnel, mean, ratio, retention, or percentile metric for an experiment.</p>
       <a href="/docs/experiments/metrics" className="inline-flex items-center gap-1 mt-1.5 text-sm font-semibold">Define metrics →</a>
     </div>
   </div>

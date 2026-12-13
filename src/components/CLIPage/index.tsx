@@ -36,7 +36,7 @@ const GROUP_HEADING = 'm-0 text-15 font-bold text-primary'
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }): JSX.Element {
     return (
-        <section id={id} data-section={title} className="scroll-mt-6">
+        <section id={id} data-section={title} className="scroll-mt-14">
             <h2 className={SECTION_HEADING}>{title}</h2>
             <div className={INDENT}>{children}</div>
         </section>
@@ -144,7 +144,10 @@ function ManPage({ onReadAsAgent }: { onReadAsAgent: () => void }): JSX.Element 
                 <span className="hidden @md/reader-content:inline">PostHog Programmers Manual</span>
                 <span>HOG(1)</span>
             </header>
-            <nav aria-label="Sections" className="mt-6 flex flex-wrap gap-x-[1ch] text-muted">
+            <nav
+                aria-label="Sections"
+                className="sticky top-0 z-10 mt-4 flex flex-wrap gap-x-[1ch] bg-primary py-2 text-muted"
+            >
                 {[
                     ['name', 'NAME'],
                     ['synopsis', 'SYNOPSIS'],
@@ -210,10 +213,7 @@ function ManPage({ onReadAsAgent }: { onReadAsAgent: () => void }): JSX.Element 
                         </p>
                         <p className="m-0">
                             <Code>hog</Code> replaces <Code>posthog-cli</Code>. hog is open source. Its code is in the{' '}
-                            <Lnk to="https://github.com/PostHog/posthog/tree/master/hog">
-                                hog folder of the PostHog repo
-                            </Lnk>
-                            .
+                            <Lnk to="https://github.com/PostHog/hog">PostHog/hog repo</Lnk>.
                         </p>
                     </div>
                 </Section>
@@ -223,7 +223,8 @@ function ManPage({ onReadAsAgent }: { onReadAsAgent: () => void }): JSX.Element 
                         <Cmd>hog setup</Cmd> does the current step. Then it continues through each step that needs no
                         person and no agent. It stops at the first step that needs a person or an agent. After each
                         step, the agent runs hog setup again. <Code>hog setup status</Code> shows the current step and
-                        changes nothing.
+                        changes nothing. A person at a terminal gets the Wizard, PostHog&apos;s setup agent, instead.{' '}
+                        <Code>hog wizard</Code> is another name for <Code>hog setup</Code>.
                     </p>
                     <SetupLadder />
                     <p className="m-0 mt-3 flex flex-wrap gap-x-4 gap-y-1 text-13">
@@ -487,7 +488,8 @@ function ManPage({ onReadAsAgent }: { onReadAsAgent: () => void }): JSX.Element 
                             PostHog.
                         </Definition>
                         <Definition term={<Cmd>HOG_OUTPUT</Cmd>}>
-                            <Code>text</Code> or <Code>json</Code>, for all callers. It overrides the agent detection.
+                            <Code>text</Code> or <Code>json</Code>, for all callers. It sets only the format, so use{' '}
+                            <Code>HOG_AGENT=0</Code> to turn agent detection off.
                         </Definition>
                         <Definition term={<Cmd>NO_COLOR</Cmd>}>
                             Removes the colors, the bar chart spinner, and the logo. We&apos;ll try not to take it

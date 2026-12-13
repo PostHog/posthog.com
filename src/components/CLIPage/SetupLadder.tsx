@@ -6,7 +6,7 @@ import './box-drawing.css'
 type Actor = 'agent' | 'you' | 'hog'
 type StepState = 'todo' | 'run' | 'wait' | 'done'
 
-// The steps of `hog setup`, in order. Keep them in sync with the setup table in hog/README.md (PostHog/posthog).
+// The steps of `hog setup`, in order. Keep them in sync with the setup table in README.md of PostHog/hog.
 const STEPS: { name: string; actor: Actor; description: string }[] = [
     {
         name: 'purpose',
@@ -215,7 +215,7 @@ export default function SetupLadder(): JSX.Element {
         <div className="mt-6">
             <div className="flex items-center justify-between gap-3">
                 <span className="min-w-0 text-primary [overflow-wrap:anywhere]">
-                    <span className="text-muted">$</span> hog setup --products product_analytics,session_replay
+                    <span className="text-muted">$</span> hog setup product-analytics,session-replay
                 </span>
                 <Button appearance="flat" size="sm" onClick={play} className="shrink-0 font-code">
                     replay

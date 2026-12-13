@@ -4,20 +4,15 @@ import InstallWebPackageManagers from "./install-web-package-managers.mdx"
 
 <InstallWebPackageManagers />
 
-Then, if you haven't created a root [layout](https://kit.svelte.dev/docs/routing#layout) already, create a new file called `+layout.js` in your `src/routes` folder In this file, check the environment is the browser, and initialize PostHog if so. You can get both your API key and instance address in your [project settings](https://us.posthog.com/project/settings).
+Then, create a `hooks.client.js` file in your `src` folder if you don't have one already. SvelteKit runs the `init` function in this file once, in the browser, when your app starts (SvelteKit 2.10 or later). Initialize PostHog in it. You can get both your project token and instance address in your [project settings](https://us.posthog.com/project/settings).
 
-```js file=routes/+layout.js
+```js file=src/hooks.client.js
 import posthog from 'posthog-js'
-import { browser } from '$app/environment';
 
-export const load = async () => {
-  if (browser) {
-    posthog.init('<ph_project_token>', {
-      api_host: '<ph_client_api_host>',
-      defaults: '<ph_posthog_js_defaults>',
-    })
-  }
-
-  return
-};
+export function init() {
+  posthog.init('<ph_project_token>', {
+    api_host: '<ph_client_api_host>',
+    defaults: '<ph_posthog_js_defaults>',
+  })
+}
 ```
