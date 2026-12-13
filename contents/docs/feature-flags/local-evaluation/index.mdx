@@ -388,7 +388,7 @@ Local evaluation is not possible for flags that:
 
 ### Known-absent property keys
 
-> **Note:** Supported in v4.28.0 and above of our [PHP](/docs/libraries/php) SDK, v3.41.0 and above of our [Ruby](/docs/libraries/ruby) SDK, v8.9.0 and above of our [Python](/docs/libraries/python) SDK, v2.10.0 and above of our [Go](/docs/libraries/go) SDK, and v1.14.0 and above of our [Rust](/docs/libraries/rust) SDK.
+> **Note:** Supported in v4.28.0 and above of our [PHP](/docs/libraries/php) SDK, v3.41.0 and above of our [Ruby](/docs/libraries/ruby) SDK, v8.9.0 and above of our [Python](/docs/libraries/python) SDK, v2.10.0 and above of our [Go](/docs/libraries/go) SDK, v1.14.0 and above of our [Rust](/docs/libraries/rust) SDK, and v6.4.0 and above of our [Node](/docs/libraries/node) SDK.
 
 If you know a person or group doesn't have a property, pass its key as known absent. Local evaluation then treats the key as unset, even if you also pass a value for it:
 
@@ -399,6 +399,15 @@ If you know a person or group doesn't have a property, pass its key as known abs
 Listed keys are also sent with any fallback server request. Each list can hold up to 1000 keys, per group type for groups.
 
 <MultiLanguage>
+
+```node
+const flags = await client.evaluateFlags("distinct_id_of_the_user", {
+  personProperties: { plan: "pro" },
+  personPropertyKeysKnownAbsent: ["email"],
+  groups: { company: "acme" },
+  groupPropertyKeysKnownAbsent: { company: ["industry"] },
+});
+```
 
 ```python
 flags = posthog.evaluate_flags(

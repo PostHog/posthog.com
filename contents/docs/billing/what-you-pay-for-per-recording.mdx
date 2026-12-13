@@ -42,7 +42,7 @@ Your customer is halfway through checkout on an old laptop with 40 tabs open. Th
 
 **How it works at PostHog:** On the web, the recorder loads separately from the main [JavaScript SDK](/docs/libraries/js). It takes one full snapshot of the page, then records only what changes: DOM mutations, clicks, scrolls, and input. It batches those changes together, compresses them, and sends them to a capture endpoint that handles recordings only.
 
-Mobile apps don't have a DOM, so the [mobile SDKs](/docs/session-replay/mobile) work differently. The native iOS and Android SDKs read the screen's view hierarchy and send a wireframe by default. React Native and Flutter send screenshots.
+Mobile apps don't have a DOM, so the [mobile SDKs](/docs/session-replay/mobile) work differently. All of them send masked screenshots of the screen. Versions of the native iOS and Android SDKs before 4.0 read the screen's view hierarchy and send a wireframe by default, but version 4.0 removes wireframe mode.
 
 Sampling, minimum duration, and [trigger rules](/docs/session-replay/how-to-control-which-sessions-you-record) run on the device. On the web, the recorder keeps a short buffer in memory while a trigger waits to match. On mobile, recording starts when the trigger matches. Either way, a session that never qualifies is never uploaded and never billed.
 

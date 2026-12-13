@@ -1,18 +1,19 @@
 import React from 'react'
+import OSButton from 'components/OSButton'
 
 type ApprovalProps = {
+    message: string
     handleConfirm?: React.MouseEventHandler
 }
 
-export function Approval({ handleConfirm }: ApprovalProps) {
+export function Approval({ message, handleConfirm }: ApprovalProps) {
     return (
-        <div className="squeak-approval-required">
-            <h3>Post submitted</h3>
-            <p>New posts require approval from a moderator. Check back soon!</p>
-            <p>(You'll also receive an email when answers are posted.)</p>
-            <button onClick={handleConfirm} className="squeak-post-button">
+        <div className="border border-primary bg-accent rounded p-4 space-y-3">
+            <h3 className="text-base font-bold m-0">Thanks for posting</h3>
+            <p className="text-sm m-0">{message}</p>
+            <OSButton variant="primary" onClick={handleConfirm}>
                 Got it
-            </button>
+            </OSButton>
         </div>
     )
 }

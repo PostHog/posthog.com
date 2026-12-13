@@ -943,6 +943,23 @@ const appSettings: AppSettings = {
             fixed: true,
         },
     },
+    '/connect/discord': {
+        size: {
+            min: {
+                width: 470,
+                height: 299,
+            },
+            max: {
+                width: 470,
+                height: 299,
+            },
+            fixed: true,
+            autoHeight: true,
+        },
+        position: {
+            center: true,
+        },
+    },
     '/connect/posthog/redirect': {
         size: {
             min: {

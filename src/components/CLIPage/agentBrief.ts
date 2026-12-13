@@ -30,6 +30,8 @@ Other ways to install:
 
 ${installLines}
 
+The install script puts hog in \`~/.local/bin\`.
+
 To run hog once without installing it, use \`npx hog\`.
 
 Then, in the folder of the app:
