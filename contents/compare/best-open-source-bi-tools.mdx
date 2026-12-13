@@ -87,7 +87,7 @@ Here's how the most popular free and open source BI tools compare:
   classes="rounded"
 />
 
-PostHog is your product's context layer. It combines business intelligence with a full suite of developer tools, such as [product](/product-analytics) and [web analytics](/web-analytics), [session replay](/session-replay), [experiments](/experiments), [error tracking](/error-tracking), [AI observability](/ai-observability), [surveys](/surveys), and more.
+PostHog is your product's context layer. It combines business intelligence with a full suite of developer tools, such as [product](/product-analytics) and [web analytics](/web-analytics), [session replay](/session-replay), [experiments](/experiments), [error tracking](/error-tracking), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [surveys](/surveys), and more.
 
 Its business intelligence stack contains four key pieces:
 
@@ -357,7 +357,7 @@ It's completely free to get started – no credit card required. Our [setup wiza
 <details>
 <summary>What does it mean for PostHog to be your product's context layer?</summary>
 
-It means your business data sits next to everything else you know about your users. [Product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), and [logs](/logs) all write to the same place and share one model of users and sessions.
+It means your business data sits next to everything else you know about your users. [Product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), and [MCP analytics](/mcp-analytics) all write to the same place and share one model of users and sessions.
 
 The [data warehouse](/warehouse) and [data pipelines](/data-pipelines) extend it to the business data that lives elsewhere, like Stripe, HubSpot, and Postgres, and the [semantic layer](/docs/semantic-layer) keeps metric definitions consistent. So you can measure a feature against revenue or churn in one query, and an agent working from [Slack](/slack), the [CLI](/docs/cli), or your editor via [the MCP](/mcp) can answer questions about it without stitching tools together.
 
@@ -368,7 +368,7 @@ The [data warehouse](/warehouse) and [data pipelines](/data-pipelines) extend it
 
 It means PostHog digs through your product data, finds what's worth fixing, and has agents do the work.
 
-It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
+It starts with context. A full suite of developer tools – [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
 
 From there, [Scouts](/blog/what-is-a-scout) read across all of it and sort what's worth knowing from what's just noise. What clears the bar becomes a report in your inbox: an agent picks it up, roots out the cause, and opens a PR. You review and merge.
 

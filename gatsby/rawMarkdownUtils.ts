@@ -2,13 +2,6 @@ import path from 'path'
 import fs from 'fs'
 import { availableParallelism } from 'node:os'
 import { Worker } from 'node:worker_threads'
-import { SdkReferenceData } from '../src/templates/sdk/SdkReference'
-import {
-    getLanguageFromSdkId,
-    hasConcreteVersion,
-    isLatestVersion,
-    typeHasPage,
-} from '../src/components/SdkReferences/utils'
 import { getChangelogDocsPath, stripPostHogOrigin } from '../src/components/Changelog/docsLinks'
 import { buildMcpBrief, BriefToolCategory } from '../src/components/MCPPage/agentBrief'
 import { buildSlackBrief } from '../src/components/SlackApp/agentBrief'
@@ -21,7 +14,7 @@ import { freeAllowance, pluralUnit, tierRows } from '../src/components/Pricing/P
 // still see the pointer to the full index. Pairs with <link rel="llms.txt"> in seo.tsx.
 const AGENT_SIGNPOST =
     "> AI agents: this is one page from PostHog's docs. Full index of Markdown docs for LLMs: https://posthog.com/llms.txt\n" +
-    "> If this page is wrong or out of date, the user can report it with the feedback tool in the PostHog MCP server. The report should name this page's URL.\n\n"
+    "> If this page is wrong or out of date, report it with the `agent-feedback` tool in the PostHog MCP server: set `feedback_type` to `docs` and `page_url` to this page's URL.\n\n"
 
 const withAgentSignpost = (markdown: string): string => `${AGENT_SIGNPOST}${markdown}`
 
@@ -201,192 +194,6 @@ ${jsonContent}
     })
 
     console.log(`✅ Generated ${totalEndpoints} API endpoint markdown files in /docs/open-api-spec/`)
-}
-
-const renderTypeAsText = (type: string): string => {
-    return type
-}
-
-const renderParameters = (params: any[], title = 'Parameters'): string => {
-    if (!params || params.length === 0) return ''
-
-    const paramLines = params.map((param) => {
-        const name = param.isOptional ? `${param.name}?` : param.name
-        const type = renderTypeAsText(param.type)
-        let paramLine = `- **\`${name}\`** (\`${type}\`)`
-
-        if (param.description) {
-            paramLine += ` - ${param.description}`
-        }
-        return paramLine
-    })
-
-    return `### ${title}\n\n${paramLines.join('\n')}`
-}
-
-const renderReturnType = (returnType: any): string => {
-    if (!returnType) return ''
-
-    const typeString = returnType.name
-    const isUnionOrIntersection = typeString.includes('|') || typeString.includes('&')
-
-    if (isUnionOrIntersection) {
-        const separator = typeString.includes('|') ? '|' : '&'
-        const types = typeString.split(separator).map((t: string) => t.trim())
-        const label = separator === '|' ? 'Union of' : 'Intersection of'
-
-        const typeLines = types.map((type) => `- \`${renderTypeAsText(type)}\``)
-        return `### Returns\n\n**${label}:**\n${typeLines.join('\n')}`
-    } else {
-        return `### Returns\n\n- \`${renderTypeAsText(typeString)}\``
-    }
-}
-
-const renderExamples = (examples: any[], language: string, title = 'Examples'): string => {
-    if (!examples || examples.length === 0) return ''
-
-    if (examples.length === 1) {
-        return `### ${title}\n\n\`\`\`${language}\n${examples[0].code.trim()}\n\`\`\``
-    } else {
-        const exampleBlocks = examples.map(
-            (example) => `#### ${example.name}\n\n\`\`\`${language}\n${example.code.trim()}\n\`\`\``
-        )
-        return `### ${title}\n\n${exampleBlocks.join('\n\n')}`
-    }
-}
-
-export const generateSdkReferencesMarkdown = (sdkReferences: SdkReferenceData) => {
-    const sdkSpecDir = path.join(process.cwd(), 'public', 'docs', 'references')
-    if (!fs.existsSync(sdkSpecDir)) {
-        fs.mkdirSync(sdkSpecDir, { recursive: true })
-    }
-
-    const sdkLanguage = getLanguageFromSdkId(sdkReferences.info.id)
-
-    // Follow the same path logic as createPages.ts
-    let fileName: string
-    if (isLatestVersion(sdkReferences.version)) {
-        fileName = `${sdkReferences.referenceId}.md`
-    } else {
-        fileName = `${sdkReferences.id}.md`
-    }
-
-    const filePath = path.join(sdkSpecDir, fileName)
-
-    const markdownNodes: string[] = []
-
-    markdownNodes.push(`# ${sdkReferences.info.title}`)
-    if (hasConcreteVersion(sdkReferences.info.version)) {
-        markdownNodes.push(`**SDK Version:** ${sdkReferences.info.version}`)
-    }
-    markdownNodes.push(sdkReferences.info.description)
-
-    if (sdkReferences.categories && sdkReferences.categories.length > 0) {
-        markdownNodes.push('## Categories')
-        markdownNodes.push(sdkReferences.categories.map((cat) => `- ${cat}`).join('\n'))
-    }
-
-    sdkReferences.classes.forEach((classData) => {
-        markdownNodes.push(`## ${classData.title}`)
-
-        if (classData.description) {
-            markdownNodes.push(classData.description)
-        }
-
-        const functionsByCategory = new Map<string, any[]>()
-
-        classData.functions.forEach((func) => {
-            const category = func.category || 'Other methods'
-            if (!functionsByCategory.has(category)) {
-                functionsByCategory.set(category, [])
-            }
-            functionsByCategory.get(category)!.push(func)
-        })
-
-        functionsByCategory.forEach((functions, category) => {
-            if (category !== 'Other methods') {
-                markdownNodes.push(`### ${category} methods`)
-            } else {
-                markdownNodes.push(`### Other methods`)
-            }
-
-            functions.forEach((func) => {
-                markdownNodes.push(`#### ${func.title}()`)
-
-                if (func.releaseTag) {
-                    markdownNodes.push(`**Release Tag:** ${func.releaseTag}`)
-                }
-
-                if (func.description) {
-                    markdownNodes.push(func.description)
-                }
-
-                if (func.details) {
-                    markdownNodes.push(`**Notes:**`)
-                    markdownNodes.push(func.details)
-                }
-
-                const paramsMarkdown = renderParameters(func.params)
-                if (paramsMarkdown) {
-                    markdownNodes.push(paramsMarkdown)
-                }
-
-                const returnMarkdown = renderReturnType(func.returnType)
-                if (returnMarkdown) {
-                    markdownNodes.push(returnMarkdown)
-                }
-
-                const examplesMarkdown = renderExamples(func.examples, sdkLanguage)
-                if (examplesMarkdown) {
-                    markdownNodes.push(examplesMarkdown)
-                }
-
-                markdownNodes.push('---')
-            })
-        })
-    })
-
-    const markdownContent = markdownNodes.join('\n\n')
-
-    fs.writeFileSync(filePath, withAgentSignpost(markdownContent), 'utf8')
-}
-
-/** Writes the `.md` sibling of each SDK type page, mirroring the paths built by createPages.ts. */
-export const generateSdkTypeMarkdown = (sdkReferences: SdkReferenceData) => {
-    if (!isLatestVersion(sdkReferences.version)) {
-        return
-    }
-
-    const typesDir = path.join(process.cwd(), 'public', 'docs', 'references', sdkReferences.referenceId, 'types')
-    fs.mkdirSync(typesDir, { recursive: true })
-
-    const sdkLanguage = getLanguageFromSdkId(sdkReferences.referenceId)
-
-    sdkReferences.types?.forEach((type) => {
-        if (!typeHasPage(type)) {
-            return
-        }
-
-        const markdownNodes: string[] = [`# ${type.name}`, `**SDK:** ${sdkReferences.info.title}`]
-
-        if (type.description) {
-            markdownNodes.push(type.description)
-        }
-
-        const propertiesMarkdown = renderParameters(type.properties, 'Properties')
-        if (propertiesMarkdown) {
-            markdownNodes.push(propertiesMarkdown)
-        }
-
-        const exampleMarkdown = type.example
-            ? renderExamples([{ code: type.example }], sdkLanguage, 'Example values')
-            : ''
-        if (exampleMarkdown) {
-            markdownNodes.push(exampleMarkdown)
-        }
-
-        fs.writeFileSync(path.join(typesDir, `${type.id}.md`), markdownNodes.join('\n\n'), 'utf8')
-    })
 }
 
 // Function to generate llms.txt file according to spec
@@ -902,6 +709,8 @@ If the wizard doesn't support the framework, see the [SDKs and Libraries](https:
 **API:** Send events and evaluate flags on the public endpoints at \`https://us.i.posthog.com\` (US Cloud) or \`https://eu.i.posthog.com\` (EU Cloud), with the project token. Query and manage data on the private endpoints at \`https://us.posthog.com\` or \`https://eu.posthog.com\`, with a personal API key (not the project token). See the [API docs](https://posthog.com/docs/api.md).
 
 **MCP and AI tools:** PostHog has an official MCP server for AI coding assistants. Install with \`npx @posthog/wizard mcp add\`. There is also a Claude Code plugin: \`claude plugin install posthog\`. To decide if the MCP server fits a task, read the [MCP brief](https://posthog.com/mcp.md): what it does, its limits, safety controls, and the full tool list.
+
+**Wrong or outdated docs:** If a docs page is wrong, out of date, or missing a step, report it with the \`agent-feedback\` tool in the PostHog MCP server. Set \`feedback_type\` to \`docs\` and \`page_url\` to the page's URL, so the docs team can fix that page.
 
 **Docs in bulk:** Each docs section has one file with the full text of all its pages, linked from https://posthog.com/llms.txt. https://posthog.com/llms-full.txt links every docs page, including the REST API reference.
 `

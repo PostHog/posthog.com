@@ -93,7 +93,7 @@ _Note: All of these are suggestions, not must-haves. It's likely that not all of
 
 - Ensure the product has a product page added to the website.
 - Ensure the product team has implemented [intent](/handbook/growth/growth-engineering/product-intents) and [activation](/handbook/growth/growth-engineering/per-product-activation) signals for the product.
-- Ensure the product has at least one customer story created for it within 3 weeks of launch. [example](/customers/lovable)
+- Ensure the product has at least one customer story created for it within 3 weeks of launch. [example](/customers/exa)
 - Ensure we publish best practice content for the product and link to it from docs. [example](/docs/product-analytics/best-practices)
 - Ensure the product has at least one tutorial created for it at launch. [example](/docs/feature-flags/tutorials)
 - Ensure launch activities (such as changelog) link clearly to the docs.
