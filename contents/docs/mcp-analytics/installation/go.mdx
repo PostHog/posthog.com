@@ -209,7 +209,9 @@ if err != nil {
 
 A call with neither `SessionID` nor `ConversationID` gets a new `ses_` plus UUIDv7 session, and `distinct_id` falls back to it. Pass a stable `SessionID` or `ConversationID` to group calls. `ToolCall` also takes `ConversationID`, `LLMModel` with `LLMModelSource`, `ClientUserAgent`, `VendorClient`, `ErrorType`, and `EventOptions` for [event options](#event-options). `EventContext` takes `EventOptions` for the other events.
 
-Pass the request's `_meta` as `RequestMeta`, as the client sent it, with the `io.modelcontextprotocol/` keys. The SDK reads the [client capabilities](/docs/mcp-analytics/events#client-capabilities) from it. Pass it as decoded from JSON, with each nested object a `map[string]any`, not a typed struct. `EventContext` takes `RequestMeta` too, for the other events.
+Pass the request's `_meta` as `RequestMeta`, as the client sent it, with the `io.modelcontextprotocol/` keys. The SDK reads the [client capabilities](/docs/mcp-analytics/events#client-capabilities) from it. Pass it as decoded from JSON, with each nested object a `map[string]any`, not a typed struct. With go-sdk, pass `req.Params.Meta`. With mcp-go, pass `req.Params.Meta.AdditionalFields`, which has every `_meta` key except `progressToken`. `EventContext` takes `RequestMeta` too, for the other events.
+
+The SDK reads only the client capabilities from `RequestMeta`. It doesn't read the model from it, so set `LLMModel` yourself.
 
 This path has no prepare steps. You strip any injected arguments and manage sessions and conversation handles yourself. If `Intent` comes from an argument, remove it from `Parameters`.
 
