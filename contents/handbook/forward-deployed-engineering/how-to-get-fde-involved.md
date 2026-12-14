@@ -18,7 +18,7 @@ Before anything else, point the customer at the **PostHog wizard audit**:
 npx @posthog/wizard audit all
 ```
 
-It runs the same checks our FDE team would do by hand. It's read-only, takes a few minutes, and produces a report (a Markdown file plus a shareable PostHog notebook) that names exactly what's wrong and what to fix first. Plenty of teams find their own engineers can take it from there.
+It runs the same checks our <SmallTeam slug="forward-deployed-engineering">FDE team</SmallTeam> would do by hand. It's read-only, takes a few minutes, and produces a report (a Markdown file plus a shareable PostHog notebook) that names exactly what's wrong and what to fix first. Plenty of teams find their own engineers can take it from there.
 
 We also have a growing library of **[PostHog skills](https://github.com/PostHog/skills)** you can point an agent at to do a lot of this yourself. They cover far more than audits: migrations, config cleanup, spotting what's misconfigured, and plenty else. Most work directly against a customer's instance through the MCP tools, so you don't always need their codebase to dig in. To run them against the customer's own data, do it on their behalf by [impersonating their account](/handbook/company/security#impersonating-users).
 

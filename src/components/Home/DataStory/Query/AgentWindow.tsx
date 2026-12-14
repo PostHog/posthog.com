@@ -33,13 +33,13 @@ import {
     ClaudeCodeIcon,
     ClaudeMark,
     CodexIcon,
-    CursorIcon,
+    GrokBuildIcon,
     OpenAIMark,
     PostHogAIIcon,
 } from './appIcons'
 import { SCENE_SIZE, SCENE_TEXT } from '../sceneScale'
 
-export type AgentTheme = 'claude' | 'codex' | 'claudeApp' | 'chatgpt' | 'posthogAI' | 'cursor'
+export type AgentTheme = 'claude' | 'codex' | 'claudeApp' | 'chatgpt' | 'posthogAI' | 'grokBuild'
 
 interface WindowControls {
     onClose?: () => void
@@ -47,7 +47,7 @@ interface WindowControls {
     install?: { label: string; url: string }
 }
 
-const LINE_ENTER = {
+export const LINE_ENTER = {
     initial: { opacity: 0, transform: transform({ y: 4 }) },
     animate: { opacity: 1, transform: transform() },
     transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] },
@@ -165,7 +165,7 @@ export const Caret = ({ className }: { className?: string }) => (
     />
 )
 
-const WindowFrame = ({
+export const WindowFrame = ({
     title,
     controls,
     className,
@@ -684,7 +684,7 @@ const PostHogAIApp = ({ state, controls }: AppProps) => (
     </WindowFrame>
 )
 
-const CursorApp = ({ state, elapsed, controls }: AppProps) => (
+const GrokBuildApp = ({ state, elapsed, controls }: AppProps) => (
     <WindowFrame
         title="acme — checkout.tsx"
         controls={controls}
@@ -784,11 +784,11 @@ const APPS: Record<AgentTheme, AgentApp> = {
         Component: PostHogAIApp,
         trace: POSTHOG_AI_TRACE,
     },
-    cursor: {
-        label: 'Cursor',
-        Icon: CursorIcon,
+    grokBuild: {
+        label: 'Grok Build',
+        Icon: GrokBuildIcon,
         installUrl: '/docs/model-context-protocol/cursor',
-        Component: CursorApp,
+        Component: GrokBuildApp,
         trace: CURSOR_TRACE,
     },
     claude: {

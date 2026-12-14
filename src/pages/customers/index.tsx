@@ -12,11 +12,14 @@ import { SectionLayout, SectionHeader } from 'components/Pricing/Test/Sections'
 import { ToggleGroup } from 'components/RadixUI/ToggleGroup'
 import Tooltip from 'components/RadixUI/Tooltip'
 import CloudinaryImage from 'components/CloudinaryImage'
+import HoggieImage from 'components/HoggieImage'
 import { RoughAnnotation } from 'components/Code/RoughAnnotation'
 import { usePrefersReducedMotion } from 'components/Code/usePrefersReducedMotion'
 import { StickerCoffee } from 'components/Stickers/Stickers'
 import { useCustomers, Customer as CustomerType } from 'hooks/useCustomers'
 import { IconArrowUpRight, IconChevronLeft, IconChevronRight } from '@posthog/icons'
+import hedgehogReadingPng from 'hoggies/reading.png'
+import hedgehogWillSmithPng from 'hoggies/will-smith.png'
 
 // Same lookup as OSQuote: a product quote when `product` is set, otherwise `quotes[quote]`
 interface QuoteSource {
@@ -177,25 +180,28 @@ const HERO_QUOTES: QuoteSource[] = [
 const TOOLS_SHOWN = 5
 const TABLE_ROWS_STEP = 10
 const HERO_ROTATE_MS = 8000
-const HOG_IMAGE = 'https://res.cloudinary.com/dmukukwp6/image/upload/will_smith_hog_0248c8f94c.png'
-const NEWSPAPER_HOG_IMAGE = 'https://res.cloudinary.com/dmukukwp6/image/upload/newspaper_hog_f0dd8cda48.png'
+const HOG_IMAGE = hedgehogWillSmithPng
+const NEWSPAPER_HOG_IMAGE = hedgehogReadingPng
 
 const HogCard = ({
     image,
+    mirror,
     imageClassName,
     className = '',
     children,
     ...props
 }: {
-    image: `https://res.cloudinary.com/${string}`
+    image: string
+    mirror?: boolean
     imageClassName: string
 } & React.HTMLAttributes<HTMLDivElement>) => (
     <div className={`@container not-prose ${className}`} {...props}>
         <div className="paper-desk rounded-lg border border-primary">
             <div className="flex flex-col gap-6 p-6 @2xl:flex-row @2xl:items-center @2xl:gap-8 @2xl:p-8">
                 <div className="min-w-0 flex-1">{children}</div>
-                <CloudinaryImage
+                <HoggieImage
                     src={image}
+                    mirror={mirror}
                     alt=""
                     className={`hidden shrink-0 @2xl:block ${imageClassName}`}
                     imgClassName="h-auto w-full"
@@ -246,6 +252,7 @@ const HeroQuote = ({ people }: { people: HeroPerson[] }): JSX.Element => {
     return (
         <HogCard
             image={HOG_IMAGE}
+            mirror
             imageClassName="@2xl:w-56"
             className="mb-6"
             onMouseEnter={() => setPaused(true)}
@@ -439,7 +446,7 @@ const LogoWall = ({ customers }: { customers: CustomerType[] }) => (
     </div>
 )
 
-const customerRow = (customer: CustomerType) => ({
+const customerRow = (customer: CustomerType, title?: string) => ({
     key: customer.name,
     cells: [
         {
@@ -468,10 +475,11 @@ const customerRow = (customer: CustomerType) => ({
         },
         {
             content: (
-                <StoryLink customer={customer} className="inline-flex h-full items-center">
-                    Link
+                <StoryLink customer={customer} className="font-semibold">
+                    {title || 'Read the story'}
                 </StoryLink>
             ),
+            className: 'text-sm',
         },
         {
             content: (
@@ -499,11 +507,18 @@ const sortCustomers = (customers: CustomerType[]) => {
     })
 }
 
+const filterOptions = (values: string[]) => [
+    { label: 'Any', value: undefined },
+    ...Array.from(new Set(values))
+        .sort()
+        .map((value) => ({ label: value, value })),
+]
+
 const columns = [
     { name: 'Company name', width: 'minmax(120px,180px)', align: 'left' as const },
     { name: 'Product(s) used', width: 'minmax(auto,250px)', align: 'left' },
-    { name: 'Case study', width: 'minmax(auto,100px)', align: 'center' as const },
-    { name: 'Notes', width: 'minmax(180px,1fr)', align: 'left' as const },
+    { name: 'Story', width: 'minmax(200px,1fr)', align: 'left' as const },
+    { name: 'Notes', width: 'minmax(160px,1fr)', align: 'left' as const },
 ]
 
 export default function Customers(): JSX.Element {
@@ -515,8 +530,26 @@ export default function Customers(): JSX.Element {
     const [role, setRole] = useState(ROLES[0].label)
     const [rowsShown, setRowsShown] = useState(TABLE_ROWS_STEP)
 
-    const { stories } = useStaticQuery(graphql`
+    const { stories, caseStudies, posthogStory } = useStaticQuery(graphql`
         query {
+            caseStudies: allMdx(filter: { fields: { slug: { regex: "/^/customers/" } } }) {
+                nodes {
+                    fields {
+                        slug
+                    }
+                    frontmatter {
+                        title
+                    }
+                }
+            }
+            posthogStory: mdx(fields: { slug: { eq: "/blog/posthog-marketing" } }) {
+                fields {
+                    slug
+                }
+                frontmatter {
+                    title
+                }
+            }
             stories: allMdx(
                 filter: { fields: { slug: { regex: "/^/customers/" } } }
                 sort: { order: DESC, fields: [frontmatter___date] }
@@ -535,6 +568,11 @@ export default function Customers(): JSX.Element {
         }
     `)
     const [latestStory]: Story[] = stories.nodes
+    const storyTitles: Record<string, string> = Object.fromEntries(
+        [...caseStudies.nodes, posthogStory]
+            .filter(Boolean)
+            .map((story: Story) => [story.fields.slug, story.frontmatter.title])
+    )
 
     const heroPeople = HERO_QUOTES.flatMap((source) => resolveQuote(allCustomers, source) ?? [])
     // Every role renders at once so the tallest one sets the height of the section
@@ -613,25 +651,33 @@ export default function Customers(): JSX.Element {
 
                     <SectionLayout className="!mb-4">
                         <SectionHeader>
-                            <h2 className="mb-0 text-xl">Every case study, in a table</h2>
+                            <h2 className="mb-0 text-xl">The customer story so far</h2>
                             <p className="mb-0 mt-1 text-base text-secondary">
-                                Filter it to read how they use different products.
+                                Filter by product, industry, or team to find a company like yours.
                             </p>
                         </SectionHeader>
                         <ViewerFilters
                             availableFilters={[
                                 {
                                     label: 'Product',
-                                    options: [
-                                        { label: 'Any', value: undefined },
-                                        ...Array.from(
-                                            new Set(tableCustomers.flatMap((customer) => customer.toolsUsed ?? []))
-                                        ).map((tool) => ({
-                                            label: tool,
-                                            value: tool,
-                                        })),
-                                    ],
+                                    options: filterOptions(
+                                        tableCustomers.flatMap((customer) => customer.toolsUsed ?? [])
+                                    ),
                                     filter: (obj, value) => obj['toolsUsed']?.includes(value),
+                                    operator: 'includes',
+                                },
+                                {
+                                    label: 'Industries',
+                                    options: filterOptions(
+                                        tableCustomers.flatMap((customer) => customer.industries ?? [])
+                                    ),
+                                    filter: (obj, value) => obj.industries?.includes(value),
+                                    operator: 'includes',
+                                },
+                                {
+                                    label: 'Users',
+                                    options: filterOptions(tableCustomers.flatMap((customer) => customer.users ?? [])),
+                                    filter: (obj, value) => obj.users?.includes(value),
                                     operator: 'includes',
                                 },
                                 {
@@ -655,7 +701,9 @@ export default function Customers(): JSX.Element {
                             className="mt-2"
                             columns={columns}
                             width="full"
-                            rows={filteredCustomers.slice(0, rowsShown).map(customerRow)}
+                            rows={filteredCustomers
+                                .slice(0, rowsShown)
+                                .map((customer) => customerRow(customer, storyTitles[storyUrl(customer)]))}
                         />
                         {rowsShown < filteredCustomers.length && (
                             <div className="mb-8 mt-4 flex justify-center">

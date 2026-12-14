@@ -231,12 +231,12 @@ graph TD
     PLUGINS <--> PERSONS
     PLUGINS --> Kafka2
 
-    Kafka2 <-..- ClickHouse
+    Kafka2 <-..- Warehouse
 ```
 
 The plugin server is now a core service that processes all events, updates related, models, and runs all plugins (including apps). Apps are only a small part of what the plugin server does now. 
 
-The entire pipeline is now written in TypeScript and runs on Node. This saves sending processed data back to Python for writing to databases. We can just write it directly to ClickHouse or Postgres. We also now use Kafka to manage data flows and Redis for caching.
+The entire pipeline is now written in TypeScript and runs on Node. This saves sending processed data back to Python for writing to databases. We can just write it directly to our warehouse or Postgres. We also now use Kafka to manage data flows and Redis for caching.
 
 ### Using Kafka and Redis
 

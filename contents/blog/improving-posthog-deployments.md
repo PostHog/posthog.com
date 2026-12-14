@@ -21,7 +21,7 @@ When PostHog was born in 2020, it was a simple Python application (Django + Cele
 
 This was great at the start, but it couldn't last. More customers meant more data to ingest and analyze. Our ingestion couldn’t keep up with the volumes of events we were receiving, and our event queries using PostgreSQL were slow. If we wanted PostHog to scale, we had to revisit our stack.
 
-Introducing Kafka helped us to decouple our data streams and our processing pipeline, while [ClickHouse helped us to deliver very fast queries](/blog/clickhouse-announcement) on a large volume of data and more horizontal scaling capabilities. These additions helped us scale, but they came at a cost: complexity.
+Introducing Kafka helped us to decouple our data streams and our processing pipeline, while our new analytics warehouse helped us to deliver very fast queries on a large volume of data and more horizontal scaling capabilities. These additions helped us scale, but they came at a cost: complexity.
 
 Here's how our ingestion pipeline looks like now:
 
@@ -44,18 +44,18 @@ graph TD
     PLUGINS <--> PERSONS
     PLUGINS --> Kafka2
 
-    Kafka2 <-..- ClickHouse
+    Kafka2 <-..- Warehouse
 ```
 
 While powerful, this new architecture has created the following challenges:
 
-* We now have additional distributed services like Kafka, ClickHouse and Zookeeper to deploy and manage.
+* We now have additional distributed services like Kafka, our warehouse, and Zookeeper to deploy and manage.
 
 * Each additional dependency requires considerations in terms of monitoring, migrations, upgrades, durability among others.
 
-* ClickHouse is a relatively new product. Whereas tooling around PostgreSQL is very mature, we need to do some of the heavy lifting ourselves with ClickHouse.
+* Our warehouse runs on relatively new technology. Whereas tooling around PostgreSQL is very mature, we need to do some of the heavy lifting ourselves.
 
-* Very few people know or have experience with managing a ClickHouse cluster relative to PostgreSQL. Our [partnerhship with Altinity](/blog/posthog-altinity-announce), which offers 24/7 technical support for ClickHouse, and bespoke training, is another way we're addressing this challenge. 
+* Very few people know or have experience with managing a warehouse cluster like ours relative to PostgreSQL.
 
 * Simple operations such as application deployments or database upgrades have become complex automations.
 
@@ -127,7 +127,7 @@ Improving deployments for PostHog Cloud and our self-hosting customers is an eff
 
 - enhance our observability stack by integrating [OpenTelemetry](https://opentelemetry.io/) across all our components and systems
 
-If you enjoyed reading this look at improving PostHog deployments, we recommend reading Karl's deep dive into the [secrets of PostHog query performance](/blog/secrets-of-posthog-query-performance).
+If you enjoyed reading this look at improving PostHog deployments, we recommend reading [how PostHog built an app server](/blog/how-we-built-an-app-server).
 
 > Interested on chatting about those topics? [Get in touch with our teams!](https://app.posthog.com/home#supportModal)
 

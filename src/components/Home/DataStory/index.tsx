@@ -5,9 +5,9 @@ import EventBoard from './Ingest/EventBoard'
 import QueryScene from './Query/QueryScene'
 import ActScene from './Act/ActScene'
 import SelfDriveScene from './SelfDrive/SelfDriveScene'
-import MergedFeed from './SelfDrive/MergedFeed'
 import Link from 'components/Link'
-import { SOURCES_DOCS_URL, useSourceCountLabel } from './sourceCount'
+import Highlights, { useStaticScaleData } from 'components/Scale/Highlights'
+import { SOURCES_URL, useSourceCountLabel } from './sourceCount'
 
 const StepLink = ({ to, children }: { to: string; children: React.ReactNode }): JSX.Element => (
     <Link to={to} state={{ newWindow: true }} className="underline underline-offset-2">
@@ -15,9 +15,7 @@ const StepLink = ({ to, children }: { to: string; children: React.ReactNode }): 
     </Link>
 )
 
-const SourceCountLink = (): JSX.Element => (
-    <StepLink to={SOURCES_DOCS_URL}>{useSourceCountLabel()} other tools</StepLink>
-)
+const SourceCountLink = (): JSX.Element => <StepLink to={SOURCES_URL}>{useSourceCountLabel()} sources</StepLink>
 
 const STEPS = [
     {
@@ -48,11 +46,11 @@ const STEPS = [
         Scene: ActScene,
     },
     {
-        title: 'Let PostHog self-drive',
+        title: 'Let PostHog drive',
         description: (
             <>
-                If you enable <StepLink to="/self-driving">self-driving</StepLink>, when a report is ready, PostHog
-                writes the pull request for you. You review and merge. After the change ships, PostHog checks whether it
+                Enable <StepLink to="/self-driving">Self-Driving</StepLink> and PostHog writes
+                the pull request for you. You review and merge. After the change ships, PostHog checks whether it
                 worked. Any new problem starts the loop again.
             </>
         ),
@@ -60,17 +58,22 @@ const STEPS = [
     },
 ]
 
-export const StepsSection = (): JSX.Element => (
-    <section>
-        <h2 className="mb-3">
-            How PostHog helps you{' '}
-            <Emphasis className="bg-red/10 dark:bg-yellow/20 text-red dark:text-yellow">build better products</Emphasis>{' '}
-        </h2>
-        {STEPS.map(({ title, description, Scene }, index) => (
-            <StepFrame key={title} number={index + 1} title={title} description={description}>
-                <Scene />
-            </StepFrame>
-        ))}
-        <MergedFeed />
-    </section>
-)
+export const StepsSection = (): JSX.Element => {
+    const scaleData = useStaticScaleData()
+    return (
+        <section>
+            <h2 className="mb-3">
+                How PostHog helps you{' '}
+                <Emphasis className="bg-red/10 dark:bg-yellow/20 text-red dark:text-yellow">
+                    build better products
+                </Emphasis>{' '}
+            </h2>
+            {STEPS.map(({ title, description, Scene }, index) => (
+                <StepFrame key={title} number={index + 1} title={title} description={description}>
+                    <Scene />
+                </StepFrame>
+            ))}
+            {scaleData && <Highlights data={scaleData} headingLevel="h2" className="mt-24" />}
+        </section>
+    )
+}

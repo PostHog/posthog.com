@@ -943,6 +943,23 @@ const appSettings: AppSettings = {
             fixed: true,
         },
     },
+    '/connect/discord': {
+        size: {
+            min: {
+                width: 470,
+                height: 299,
+            },
+            max: {
+                width: 470,
+                height: 299,
+            },
+            fixed: true,
+            autoHeight: true,
+        },
+        position: {
+            center: true,
+        },
+    },
     '/connect/posthog/redirect': {
         size: {
             min: {
@@ -1033,22 +1050,6 @@ const appSettings: AppSettings = {
                 width: 10000,
                 height: 10000,
             },
-        },
-        position: {
-            center: true,
-        },
-    },
-    '/vibe-check': {
-        size: {
-            min: {
-                width: 750,
-                height: 575,
-            },
-            max: {
-                width: 750,
-                height: 575,
-            },
-            fixed: true,
         },
         position: {
             center: true,
@@ -1621,9 +1622,6 @@ const appSettings: AppSettings = {
     '/forum/t/:topic': { toolbar: true },
     '/forum/t/:topic/tags': { toolbar: true },
     '/forum/p/:permalink': { toolbar: true },
-    '/hog': {
-        toolbar: true,
-    },
     '/changelog': {
         toolbar: true,
     },

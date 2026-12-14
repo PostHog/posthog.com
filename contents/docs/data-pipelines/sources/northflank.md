@@ -31,7 +31,9 @@ When linking Northflank, you'll need:
 
 <SyncModes />
 
-All Northflank tables use full refresh only, since the API doesn't support server-side timestamp filtering. This means the entire dataset is reloaded on each sync. Because these are infrastructure metadata tables, the data volume is typically small.
+The `usage` table supports incremental sync on the `timestamp` field. PostHog sends the last synced timestamp to the Northflank billing usage API as the `startTime` parameter, so each sync only fetches new usage entries.
+
+All other Northflank tables use full refresh only, since the API doesn't support server-side timestamp filtering for them. This means the entire dataset is reloaded on each sync. Because these are infrastructure metadata tables, the data volume is typically small.
 
 ## Rate limits
 

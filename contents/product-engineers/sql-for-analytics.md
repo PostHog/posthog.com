@@ -105,7 +105,7 @@ Although analytics platforms try to cover as many types of analysis and data as 
 
 The second reason to use SQL in analytics is its **availability**. SQL is one of the most popular programming languages and is the standard way to interact with data in databases. There is a massive amount of content about best practices and how to learn it. The syntax is relatively simple and intuitive too. Many people and platforms already use it. This makes it easier to adopt and work on as a team.
 
-For example, you can write [SQL insights](/docs/data-warehouse/sql) in PostHog and also use [SQL expressions](/docs/sql/expressions) as filters elsewhere. Beyond our user-facing app, in our backend, we write SQL to query our non-product data as well as [power our visualizations](/docs/how-posthog-works/queries) by interfacing with ClickHouse.
+For example, you can write [SQL insights](/docs/data-warehouse/sql) in PostHog and also use [SQL expressions](/docs/sql/expressions) as filters elsewhere. Beyond our user-facing app, in our backend, we write SQL to query our non-product data as well as [power our visualizations](/docs/how-posthog-works/queries) by interfacing with our warehouse.
 
 ## How to analyze your analytics with SQL
 

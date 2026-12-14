@@ -58,9 +58,9 @@ Sven still checks Grafana/Loki when he needs older history, but for day-to-day i
 
 ## Logs, but with the full picture
 
-<TeamMember name="Rory Shanks" photo /> and his team used to query built-in ClickHouse tables directly to inspect logs. It worked, but it wasn’t something you’d reach for when an issue was unfolding and you needed answers quickly. Until we built PostHog Logs.
+<TeamMember name="Rory Shanks" photo /> and his team used to query built-in warehouse system tables directly to inspect logs. It worked, but it wasn’t something you’d reach for when an issue was unfolding and you needed answers quickly. Until we built PostHog Logs.
 
-Their setup now is intentionally simple. ClickHouse runs on EC2 as a `systemd` service. `systemd` writes logs to journald, Vector reads from `journald`, and sends everything to PostHog via OpenTelemetry. As a bonus, this doesn’t just include ClickHouse logs; it brings in system logs too.
+Their setup now is intentionally simple. The warehouse runs on EC2 as a `systemd` service. `systemd` writes logs to journald, Vector reads from `journald`, and sends everything to PostHog via OpenTelemetry. As a bonus, this doesn’t just include warehouse logs; it brings in system logs too.
 
 <ProductScreenshot
     imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/log_person_details_7948949dbb.png"
@@ -80,7 +80,7 @@ The signals were technically available before, but Logs makes it much faster to 
 
 ## Debugging without the tab circus
 
-<TeamMember name="Jon McCallum" photo />, Product Engineer in the Logs team, spends a lot of time inside Logs. Which actually makes total sense, because he’s one of the people working on it. 
+<TeamMember name="Jon McCallum" photo />, Product Engineer in the <SmallTeam slug="apm">Logs team</SmallTeam>, spends a lot of time inside Logs. Which actually makes total sense, because he’s one of the people working on it. 
 
 Jon rarely starts by staring at log lines and hoping for enlightenment (at least he says so). Instead, he narrows the blast radius first, a specific surface, service, or severity, until the noise drops enough for a pattern to show itself. As he tweaks the filters, the sparkline responds instantly, which is usually faster than his own intuition and much more honest.
 

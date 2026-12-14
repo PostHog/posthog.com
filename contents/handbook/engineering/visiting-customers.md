@@ -25,7 +25,7 @@ As for the duration, two to three days is usually a sweet spot – enough time t
 For large customers with an account manager assigned, it’s super valuable to bring them along. They often already have a strong relationship with the customer, can ask additional questions you might not think of, and can keep things like scheduling, follow-ups, and expectation-setting smoother.
 
 ### 3. Book the travel
-Book flights and tickets as early as possible to avoid high prices. Reach out to the People & Ops team to get a budget approved.
+Book flights and tickets as early as possible to avoid high prices. Reach out to the <SmallTeam slug="people">People & Ops team</SmallTeam> to get a budget approved.
 
 ### 4. Plan the agenda
 Work with your point of contact to set the agenda. Aim to get dedicated time with several people who use the product. A one-hour session is usually enough to go deep and uncover useful insights. Also offer other formats, like a company-wide training or Q&A session, and let your POC guide you on what’s most valuable for their team.

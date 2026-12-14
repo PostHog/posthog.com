@@ -13,7 +13,7 @@ import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import SyncModes from "../\_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The Scalr connector syncs your Terraform and OpenTofu infrastructure data – environments, workspaces, and runs – into PostHog, so you can analyze infrastructure-as-code activity alongside your product data.
+The Scalr connector syncs your Terraform and OpenTofu infrastructure data – environments, workspaces, runs, tags, cost estimates, and policy checks – into PostHog, so you can analyze infrastructure-as-code activity alongside your product data.
 
 ## Prerequisites
 
@@ -37,9 +37,14 @@ When linking Scalr, you'll need:
 
 <SyncModes />
 
-The `workspaces` table supports incremental sync using the `updated_at` field. The `environments` and `runs` tables use full refresh only.
+The `workspaces` table supports incremental sync using the `updated_at` field. All other tables use full refresh only:
 
-Runs use full refresh because their status changes over time and the Scalr API doesn't expose an update filter for this resource.
+- `environments`, `users`, `tags`, and `account_users` come from their Scalr list endpoints.
+- `runs` uses full refresh because a run's status changes after the run is created.
+- `plans`, `cost_estimates`, and `policy_checks` are extracted from the run list because the Scalr API only exposes them per-run, not as standalone list endpoints. Each row includes a `run_id` column linking it back to the parent run.
+- `state_versions` syncs the state versions of each row in the `workspaces` table, because the Scalr API requires a workspace filter. PostHog removes the state file and the values of sensitive outputs from each row.
+- `drifted_workspaces` syncs the drift report of each row in the `environments` table, because Scalr only has drift reports per environment. Each row has a `workspace_id` column.
+- `resource_usages` syncs the resource usage report for the account of your API token.
 
 ## Configuration
 

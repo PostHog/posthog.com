@@ -2,6 +2,7 @@ import React from 'react'
 import { graphql, useStaticQuery } from 'gatsby'
 import List from 'components/List'
 import { getLogo } from '../../constants/logos'
+import { PUBLISHED_SDK_LIST } from 'lib/sdkReferences'
 
 type LibraryNode = {
     fields: {
@@ -53,12 +54,11 @@ type LibraryData = {
 }
 
 // These SDKs' docs are their generated references, which carry no frontmatter, so they're listed here.
-const REFERENCE_SDKS = [
-    { label: 'Node.js', url: '/docs/libraries/node', image: getLogo('nodejs') },
-    { label: 'Python', url: '/docs/libraries/python', image: getLogo('python') },
-    { label: 'Go', url: '/docs/libraries/go', image: getLogo('go') },
-    { label: 'Rust', url: '/docs/libraries/rust', image: getLogo('rust') },
-]
+const REFERENCE_SDKS = PUBLISHED_SDK_LIST.map((sdk) => ({
+    label: sdk.label,
+    url: `/docs/libraries/${sdk.slug}`,
+    image: getLogo(sdk.logoKey),
+}))
 
 export const SDKs = () => {
     const { sdks } = useStaticQuery<LibraryData>(query)
@@ -102,16 +102,11 @@ const query = graphql`
                 fields: {
                     slug: {
                         in: [
-                            "/docs/libraries/js"
-                            "/docs/libraries/android"
                             "/docs/libraries/elixir"
-                            "/docs/libraries/flutter"
-                            "/docs/libraries/ios"
                             "/docs/libraries/java"
                             "/docs/libraries/kmp"
                             "/docs/libraries/php"
                             "/docs/libraries/react"
-                            "/docs/libraries/react-native"
                             "/docs/libraries/roblox"
                             "/docs/libraries/ruby"
                             "/docs/libraries/unity"
@@ -141,7 +136,8 @@ const query = graphql`
                             "/docs/libraries/gatsby"
                             "/docs/libraries/github"
                             "/docs/libraries/google-tag-manager"
-                            "/docs/libraries/laravel"
+                            "/docs/libraries/laravel-php"
+                            "/docs/libraries/laravel-rs"
                             "/docs/libraries/next-js"
                             "/docs/libraries/nuxt-js"
                             "/docs/libraries/phoenix"

@@ -11,9 +11,9 @@ sourceId: MSSQL
 
 The Azure SQL Server connector can link your database tables to PostHog.
 
-> This applies to any MS SQL Server, not just Azure hosted databases. We use Microsoft ODBC 18 to connect to your SQL server.
+> This applies to any MS SQL Server, not just Azure hosted databases.
 
-For Azure databases, we only use SQL authentication (and not Entra ID). You can find your connection details by [following the steps listed here](https://learn.microsoft.com/en-us/azure/azure-sql/database/connect-query-content-reference-guide?view=azuresql#get-adonet-connection-information-optional---sql-database-only).
+For Azure databases, we only use SQL authentication (and not Entra ID). You can find your connection details by [following the steps listed here](https://learn.microsoft.com/en-us/azure/azure-sql/database/connect-query-content-reference-guide?view=azuresql#get-adonet-connection-information-optional---sql-database-only). PostHog only supports SQL Server authentication, so Windows domain logins (`DOMAIN\user`) aren't supported – create a SQL Server login for PostHog instead.
 
 The Azure database also needs to be publicly accessible (or use a SSH tunnel). You can follow [step 1 of this Microsoft guide](https://learn.microsoft.com/en-us/azure/azure-sql/database/azure-sql-python-quickstart?view=azuresql&tabs=windows%2Csql-auth#configure-the-database) to enable public access and allow our inbound IP addresses found at the bottom of this page.
 
@@ -22,7 +22,7 @@ To link Azure SQL Server:
 1. Go to the [Data pipeline page](https://app.posthog.com/data-management/sources) and the sources tab in PostHog
 2. Click **New source** and select Azure SQL Server
 3. Enter your database connection details:
-   - **Host:** The hostname or IP your database server like `db.example.com` or `123.132.1.100`.
+   - **Host:** The hostname or IP your database server like `db.example.com` or `123.132.1.100`. Don't include a named instance (`host\instance`). Enter the host only and set **Port** to the TCP port the instance listens on.
    - **Port:** The port your database server is listening to. The default is `1433`.
    - **Database:** The name of the database you want like `analytics_db`.
    - **User:** The username with the necessary permissions to access the database.
@@ -88,6 +88,17 @@ To fix this:
 3. Re-enable the sync in PostHog.
 
 See the [Inbound IP addresses](#inbound-ip-addresses) section below for the IP addresses to allowlist.
+
+### Server redirects connections to another host
+
+PostHog doesn't follow server redirects. If your server redirects connections, enter the host of the server that holds the database:
+
+- On Azure SQL, set the server's connection policy to **Proxy**. The Redirect policy isn't supported.
+- For an Always On availability group, enter the listener or the primary replica as the host.
+
+### Unsupported characters in credentials
+
+PostHog can't log in when the user name, password, or database name contains an emoji or another character outside the Unicode Basic Multilingual Plane. Change the value on your SQL Server and try again.
 
 import InboundIpAddresses from "../_snippets/inbound-ip-addresses.mdx";
 

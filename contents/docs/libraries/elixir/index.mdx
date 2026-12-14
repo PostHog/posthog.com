@@ -145,6 +145,317 @@ config :posthog,
   enable_error_tracking: false
 ```
 
+## Transactional emails
+
+From version 2.20.0, `PostHog.Emails` sends transactional emails and reads their status. See [send transactional emails with Elixir](/docs/workflows/installation/elixir) for setup and examples.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `secret_key` | `nil` | A project secret API key (`phs_`). Sending needs the `transactional_email:write` scope. Reading a status needs `transactional_email:read` or `transactional_email:write`. The same key turns on local feature flag evaluation. |
+| `app_host` | `nil` | Your PostHog app URL, such as `https://posthog.example.com`. Without it, a PostHog Cloud `api_host` maps to its region's app host, `https://us.posthog.com` or `https://eu.posthog.com`. Set it when `api_host` is a reverse proxy or a self-hosted PostHog. Otherwise each call returns the code `missing_app_host`, so the secret key never reaches the proxy. |
+| `email_request_timeout_ms` | `15_000` | The timeout for each email request. |
+| `email_request_max_retries` | `2` | How many times the SDK retries an email request. Set it to `0` when a job runner already retries the send. Pass `max_retries` to one `send/2` to change it for that send. |
+| `migrated_from` | `nil` | The email provider you moved from, such as `"resend"`. The SDK sends it with every email request in the `X-PostHog-Migrated-From` header. |
+
+See [`PostHog.Emails` on HexDocs](https://hexdocs.pm/posthog/PostHog.Emails.html) for the module docs.
+
+### `PostHog.Emails`
+
+Sends one transactional email, from a template made in PostHog or from content that your code rendered, and reads its status.
+
+Each call blocks the calling process until it finishes. The SDK keeps no email queue. Each request times out after `email_request_timeout_ms`. The SDK retries network errors, rate limits, an idempotency key that is still in flight, and a `503`, with the same idempotency key. It waits about 1 second, then 2 seconds, or as long as the server's `Retry-After` asks. When `Retry-After` asks for more than 30 seconds, it returns the error at once with `retry_after_ms` set. It never retries `quota_limited` or `upload_quota_exceeded`. Attachment uploads also retry storage answers of `429`, `500`, `502`, `503`, and `504`, and each upload gets the request timeout plus 10 seconds for each MB of the file.
+
+From version 2.23.2, the SDK sends to `/api/messaging/`. A self-hosted PostHog from before 2026-11-18 answers those requests with a `404`.
+
+**Functions:**
+
+| Name | Description |
+| --- | --- |
+| `send/2` | Queues one email, from a template made in PostHog or from content that your code rendered. |
+| `get/2` | Reads the status of an email that `send/2` queued. |
+
+#### `PostHog.Emails.send/2`
+
+```elixir
+@spec send(PostHog.supervisor_name(), [send_option()] | map()) ::
+        {:ok, PostHog.Emails.SendResult.t()} | {:error, PostHog.Emails.Error.t()}
+```
+
+Queues one email. Pass the options as a keyword list or a map. Pass `template_id` to send a template made in PostHog (the template form), or `template_key` to send content that your code rendered (the code form). Never pass both. An option of the other form returns `invalid_form` before any request.
+
+An option set to `nil` counts as left out. An empty `reply_to`, `cc`, `bcc`, or `attachments` list also counts as left out. A PostHog version that does not accept a field yet refuses the send with an error whose `field` names it. The SDK never drops a field to send the rest.
+
+**Parameters:**
+
+| Name | Description |
+| --- | --- |
+| `name` | `PostHog.supervisor_name()`. The PostHog instance to send through. Added in 2.20.0. Default: `PostHog`. |
+| `to` | `String.t()`. One recipient email address. Added in 2.20.0. Required. |
+| `distinct_id` | `String.t()`. The recipient's distinct ID in your product. The email's events go to this person. Without it, they go to a person whose distinct ID is the email address. The SDK never takes it from `PostHog.set_context/2`. Added in 2.20.0. Default: `nil`. |
+| `idempotency_key` | `String.t()`. 1 to 255 visible ASCII characters, with no spaces. A key that PostHog already accepted queues nothing and returns the first send's result. Template and code sends share one set of keys, so a key used for a different email returns `idempotency_key_reused`. Added in 2.20.0. Default: a UUID for the call. |
+| `max_retries` | `non_neg_integer()`. The retries for this send. `0` turns retries off. Added in 2.20.0. Default: the config's `email_request_max_retries`. |
+| `template_id` | `String.t()`. Template form. The UUID of a template made transactional in PostHog. Added in 2.20.0. Required in the template form. |
+| `template_data` | `map()`. Template form. The values for the template's `{{ variables.* }}` placeholders. It must encode as JSON. Added in 2.20.0. Default: `%{}`. |
+| `template_key` | `String.t()`. Code form. Names the email, such as `"password-reset"`, so its metrics, logs, and status group under it in PostHog. Letters, digits, `-`, and `_`, at most 400 characters. Added in 2.20.0. Required in the code form. |
+| `subject` | `String.t()`. Code form. The subject line. Added in 2.20.0. Required in the code form. |
+| `html` | `String.t()`. Code form. The HTML body. To send a React email, render it to HTML in your app first. The SDK does no rendering. Added in 2.20.0. Give `html`, `text`, or both. |
+| `text` | `String.t()`. Code form. The plain-text body. Without it, PostHog derives the text from `html`. Added in 2.20.0. Give `html`, `text`, or both. |
+| `from` | `String.t()`. Code form. A verified sender, such as `"Acme <security@example.com>"`. Added in 2.20.0. Default: the project's default sender. |
+| `reply_to` | `String.t() \| [String.t()]`. Code form. One address or a list of addresses. Added in 2.20.0. Default: `nil`. |
+| `cc` | `String.t() \| [String.t()]`. Code form. One address or a list of at most 10 bare addresses, such as `"finance@example.com"`, that get a visible copy. Added in 2.22.0. Default: `nil`. |
+| `bcc` | `String.t() \| [String.t()]`. Code form. One address or a list of at most 10 bare addresses that get a hidden copy. Added in 2.22.0. Default: `nil`. |
+| `attachments` | `[PostHog.Emails.attachment()]`. Code form. The files to attach. See [`PostHog.Emails.attachment()`](#posthogemailsattachment). Added in 2.22.0. Default: `nil`. |
+| `sensitive` | `boolean()`. Code form. Set it to `true` when the email carries login links, reset tokens, or codes. A sensitive email keeps its links unchanged unless `tracking` turns clicks on, leaves its subject off engagement events, and keeps its content out of logs. The SDK sends it only when you set it. Added in 2.21.0. Default: the setting of the template made in PostHog whose key matches `template_key`, or `true` when no template matches. |
+| `tracking` | `PostHog.Emails.tracking()`. Code form. What PostHog tracks for the email. See [`PostHog.Emails.tracking()`](#posthogemailstracking). The SDK sends it only when you set it. Added in 2.21.0. Default: `nil`. |
+| `capture_engagement` | `boolean()`. Code form. Deprecated from 2.21.0: use `tracking: %{engagement: false}`. Whether PostHog captures the email's engagement events. A send cannot set both. Added in 2.20.0. Default: `nil`. |
+
+**Returns:**
+
+| Type | Description |
+| --- | --- |
+| `{:ok, PostHog.Emails.SendResult.t()}` | PostHog queued the email. This does not mean that it was delivered. Read the delivery with `get/2`. |
+| `{:error, PostHog.Emails.Error.t()}` | PostHog did not queue the email, or the SDK could not tell whether it did. The function never raises. |
+
+**Examples:**
+
+```elixir
+{:ok, %PostHog.Emails.SendResult{id: message_id}} =
+  PostHog.Emails.send(
+    to: "user@example.com",
+    template_key: "password-reset",
+    subject: "Reset your password",
+    html: rendered_html,
+    distinct_id: "user_123",
+    idempotency_key: "password-reset:#{reset.id}"
+  )
+```
+
+#### `PostHog.Emails.get/2`
+
+```elixir
+@spec get(PostHog.supervisor_name(), String.t()) ::
+        {:ok, PostHog.Emails.Status.t()} | {:error, PostHog.Emails.Error.t()}
+```
+
+Reads the status of an email that `send/2` queued, for 30 days after the send. A key with only `transactional_email:read` can read statuses. The SDK retries a status read in the same way as a send.
+
+**Parameters:**
+
+| Name | Description |
+| --- | --- |
+| `name` | `PostHog.supervisor_name()`. The PostHog instance to read through. Added in 2.20.0. Default: `PostHog`. |
+| `message_id` | `String.t()`. The `id` of the `SendResult` that `send/2` returned. It must be a UUID, or the call returns `invalid_message_id`. Added in 2.20.0. Required. |
+
+**Returns:**
+
+| Type | Description |
+| --- | --- |
+| `{:ok, PostHog.Emails.Status.t()}` | The email's latest status. |
+| `{:error, PostHog.Emails.Error.t()}` | PostHog did not return a status. The code is `not_found` for an unknown ID, for an email older than 30 days, or for a few seconds after the send. |
+
+**Examples:**
+
+```elixir
+{:ok, %PostHog.Emails.Status{status: "bounced", reason: reason}} =
+  PostHog.Emails.get(message_id)
+```
+
+#### `PostHog.Emails.attachment()`
+
+```elixir
+@type attachment() :: %{
+        required(:filename) => String.t(),
+        required(:content) => binary(),
+        optional(:content_type) => String.t() | nil,
+        optional(:content_id) => String.t() | nil
+      }
+```
+
+A file for the `attachments` option of `send/2`. Added in 2.22.0. The keys are atoms. A string key, or a key such as `:path`, returns `invalid_attachment`. PostHog cannot fetch a file from a path or a URL.
+
+An email carries at most 10 files and 40 MB after Base64 encoding, about 29 MB of files. The SDK checks both limits before any request and returns `too_many_attachments` or `message_too_large`. Without `text`, PostHog derives the text from `html` and counts it too.
+
+The SDK hashes each file with SHA-256 and uploads only the files that PostHog does not have yet. It uploads them straight to PostHog's file storage over HTTPS, without the secret key and without your `api_client_module`. Your app must reach the storage host directly, because an upload ignores proxies and `Req.default_options`. When an upload fails, the SDK sends no email.
+
+**Attributes:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `filename` | `String.t()` | The file name. It cannot be blank. Required. |
+| `content` | `binary()` | The file's raw bytes, such as `File.read!/1` returns. Do not pass Base64. It cannot be empty. Required. |
+| `content_type` | `String.t()` | The MIME type, such as `"application/pdf"`. Default: `nil`. |
+| `content_id` | `String.t()` | Shows the file inline. With `content_id: "logo"`, reference it in `html` as `<img src="cid:logo">`. Default: `nil`. |
+
+**Examples:**
+
+```elixir
+attachments: [
+  %{filename: "receipt.pdf", content: File.read!(pdf_path), content_type: "application/pdf"}
+]
+```
+
+#### `PostHog.Emails.tracking()`
+
+```elixir
+@type tracking() ::
+        boolean()
+        | %{
+            optional(:opens) => boolean() | nil,
+            optional(:clicks) => boolean() | nil,
+            optional(:engagement) => boolean() | nil
+          }
+```
+
+What PostHog tracks for an email sent with `template_key`. Added in 2.21.0. When you leave `tracking` out, PostHog counts opens and captures engagement events, and tracks clicks only when the email is not sensitive. `true` turns on opens, clicks, and engagement events, even for a sensitive email. `false` turns them all off: the email has no open pixel and no rewritten links, and PostHog captures no engagement events. A map sets each one:
+
+**Attributes:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `opens` | `boolean()` | Counts opens with an open pixel. Default: `true`. |
+| `clicks` | `boolean()` | Tracks clicks by rewriting links. Click tracking needs open tracking. Turn it on for a sensitive email only when its links are safe to rewrite. Default: `true` unless the email is sensitive. |
+| `engagement` | `boolean()` | Captures the email's engagement events. A project whose admin turned engagement capture off captures nothing. Default: `true`. |
+
+**Examples:**
+
+```elixir
+tracking: %{clicks: true}
+```
+
+### `PostHog.Emails.SendResult`
+
+```elixir
+@type t() :: %PostHog.Emails.SendResult{
+        id: String.t(),
+        replayed: boolean(),
+        warnings: [PostHog.Emails.Warning.t()]
+      }
+```
+
+The queued email. A result means that PostHog queued the email, not that it was delivered.
+
+**Attributes:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `id` | `String.t()` | The queued email's message ID. Pass it to `get/2`. |
+| `replayed` | `boolean()` | `true` when PostHog already accepted this idempotency key and returned the first send's result. Default: `false`. |
+| `warnings` | `[PostHog.Emails.Warning.t()]` | The warnings that PostHog returned with the email. `send/2` also logs each one. Default: `[]`. |
+
+### `PostHog.Emails.Warning`
+
+```elixir
+@type t() :: %PostHog.Emails.Warning{code: String.t(), message: String.t(), fix: String.t() | nil}
+```
+
+A warning that PostHog returned with a queued email.
+
+**Attributes:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `code` | `String.t()` | The warning code. |
+| `message` | `String.t()` | What PostHog warns about. |
+| `fix` | `String.t() \| nil` | How to fix it, when PostHog said. |
+
+### `PostHog.Emails.Status`
+
+```elixir
+@type t() :: %PostHog.Emails.Status{
+        id: String.t(),
+        status: String.t(),
+        created_at: DateTime.t(),
+        status_at: DateTime.t(),
+        reason: String.t() | nil
+      }
+```
+
+What happened to an email that `send/2` queued.
+
+**Attributes:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `id` | `String.t()` | The message ID that `send/2` returned. |
+| `status` | `String.t()` | `"queued"` (the email waits to go out), `"sent"` (PostHog gave it to the email provider), `"failed"` (it was not sent, and `reason` says why), `"delivered"` (the recipient's mail server accepted it), `"bounced"`, or `"complained"` (the recipient's mail provider reported it after delivery). A later PostHog version can return a value that this list does not have yet. |
+| `created_at` | `DateTime.t()` | When PostHog queued the email. |
+| `status_at` | `DateTime.t()` | When the email reached its current status. |
+| `reason` | `String.t() \| nil` | Why a failed email was not sent, such as `"provider_error"` or `"recipient_suppressed"`, or the bounce type of a bounced email: `"hard"`, `"soft"`, or `"unknown"`. `nil` otherwise. |
+
+### `PostHog.Emails.Error`
+
+```elixir
+@type t() :: %PostHog.Emails.Error{
+        name: name(),
+        code: String.t(),
+        message: String.t(),
+        status_code: pos_integer() | nil,
+        why: String.t() | nil,
+        fix: String.t() | nil,
+        docs_url: String.t() | nil,
+        field: String.t() | nil,
+        retry_after_ms: non_neg_integer() | nil
+      }
+```
+
+PostHog did not queue the email or return its status, or the SDK could not tell whether it did. Every failure of `send/2` and `get/2` returns `{:error, %PostHog.Emails.Error{}}`. Branch on `code`, or on `name` for a coarse category. The message never contains the secret key or the request body.
+
+**Attributes:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `name` | `name()` | A coarse category of the failure. See the names below. |
+| `code` | `String.t()` | PostHog's stable error code, or one of the SDK codes below. |
+| `message` | `String.t()` | A human-readable message. |
+| `status_code` | `pos_integer() \| nil` | The HTTP status when PostHog answered. For `attachment_upload_failed`, the storage's status. |
+| `why` | `String.t() \| nil` | Why PostHog refused the request, when it said. |
+| `fix` | `String.t() \| nil` | How to fix it, when PostHog or the SDK said. |
+| `docs_url` | `String.t() \| nil` | A link to the docs for the error, when PostHog sent one. |
+| `field` | `String.t() \| nil` | The option that the error is about, such as `"to"`. |
+| `retry_after_ms` | `non_neg_integer() \| nil` | How long PostHog, or the storage, asked the client to wait before it sends again. |
+
+The `name` comes from the HTTP status and, for some statuses, the code:
+
+| Name | When |
+| --- | --- |
+| `:validation_error` | A `400`, a `422` other than `idempotency_key_reused`, a `409` with `template_outdated`, an `invalid_*` code, `too_many_attachments`, or `message_too_large`. |
+| `:missing_api_key` | A `401`, or `missing_secret_key`. |
+| `:invalid_permission` | A `403`. |
+| `:not_found` | A `404`. |
+| `:concurrent_idempotent_requests` | A `409` other than `template_outdated`. |
+| `:invalid_idempotent_request` | A `422` with `idempotency_key_reused`. |
+| `:rate_limit_exceeded` | A `429` other than `quota_limited`. |
+| `:monthly_quota_exceeded` | A `429` with `quota_limited`. |
+| `:service_unavailable` | A `503`, or `network_error`. |
+| `:application_error` | Anything else, and always `attachment_upload_failed`. |
+
+The SDK returns these codes itself:
+
+| Code | When |
+| --- | --- |
+| `missing_secret_key` | The config has no `secret_key`. No request is made. |
+| `missing_app_host` | `api_host` is not PostHog Cloud and the config has no `app_host`. No request is made. |
+| `client_disabled` | The PostHog instance is not running or has no `api_key`. No request is made. |
+| `client_closed` | The PostHog instance stopped during the call. The call made no further request, and a send sent no email. |
+| `network_error` | A request failed or timed out without an answer. |
+| `api_error` | PostHog answered without an error code, answered a send without a message ID or a status read without a status, or named an upload URL that is not HTTPS. |
+| `unexpected_error` | The SDK failed in an unexpected way. |
+| `too_many_attachments` | More than 10 files. No request is made. |
+| `message_too_large` | More than 40 MB after Base64 encoding. No request is made. |
+| `attachment_upload_failed` | An upload to PostHog's file storage failed, so no email was sent. `message` has the storage's answer. |
+| `invalid_form` | The options are not a keyword list or a map, the send has both or neither of `template_id` and `template_key`, a code send has no `subject` or no body, an option belongs to the other form, or an option has the wrong type. |
+| `invalid_recipient` | `to` is not one nonblank string. |
+| `invalid_distinct_id` | `distinct_id` is not a nonempty string. |
+| `invalid_template_id` | `template_id` is not a UUID. |
+| `invalid_template_data` | `template_data` is not a map, or does not encode as JSON. |
+| `invalid_template_key` | `template_key` has a character other than letters, digits, `-`, and `_`, or more than 400 characters. |
+| `invalid_idempotency_key` | `idempotency_key` is not 1 to 255 visible ASCII characters. |
+| `invalid_max_retries` | `max_retries` is not a nonnegative integer. |
+| `invalid_attachment` | An attachment has a missing, empty, or unknown key, or a value of the wrong type. |
+| `invalid_message_id` | The `message_id` of `get/2` is not a UUID. |
+
+Every `invalid_*` code returns before any request, and `field` names the option. For the codes that PostHog returns, such as `quota_limited`, `recipient_suppressed`, and `idempotency_key_reused`, and for which ones to retry, see [what to retry](/docs/workflows/transactional/retries-and-errors#what-to-retry).
+
 ## Advanced configuration
 
 By default, PostHog starts its own supervision tree and attaches a logger handler.

@@ -22,7 +22,7 @@ const FRAMEWORKS = [
     { label: 'Angular', logo: 'angular', url: '/docs/libraries/angular' },
     { label: 'Astro', logo: 'astro', url: '/docs/libraries/astro' },
     { label: 'Django', logo: 'django', url: '/docs/libraries/django' },
-    { label: 'Laravel', logo: 'laravel', url: '/docs/libraries/laravel' },
+    { label: 'Laravel', logo: 'laravel', url: '/docs/libraries/laravel-php' },
     { label: 'Next.js', logo: 'nextjs', url: '/docs/libraries/next-js' },
     { label: 'Nuxt.js', logo: 'nuxt', url: '/docs/libraries/nuxt-js' },
     { label: 'Remix', logo: 'remix', url: '/docs/libraries/remix' },

@@ -27,9 +27,11 @@ import {
 import OSButton from 'components/OSButton'
 import CustomerLogos from 'components/Pricing/Redesign/CustomerLogos'
 import { Logo } from '@posthog/brand/logo'
+import hedgehogCampfireCowboyPng from 'hoggies/campfire-cowboy.png'
+import hedgehogDrivingHogzillaPng from 'hoggies/driving-hogzilla.png'
 
-const CAMPFIRE_HOG = 'https://res.cloudinary.com/dmukukwp6/image/upload/lenny_campfire_hog_853bb11d39.png'
-const HOGZILLA = 'https://res.cloudinary.com/dmukukwp6/image/upload/lenny_hogzilla_fbfda8c4db.png'
+const CAMPFIRE_HOG = hedgehogCampfireCowboyPng
+const HOGZILLA = hedgehogDrivingHogzillaPng
 const LENNY_FIRE = 'https://res.cloudinary.com/dmukukwp6/image/upload/lenny_fire_62d09256e1.png'
 
 type IconComponent = React.ComponentType<{ className?: string }>
@@ -94,7 +96,7 @@ const jobs: {
         copy: 'Sync revenue, CRM, and support data and analyze it all together.',
         tools: [
             { Icon: IconSparkles, name: 'PostHog AI', slug: 'ai' },
-            { Icon: IconDatabase, name: 'Data warehouse', slug: 'data-warehouse' },
+            { Icon: IconDatabase, name: 'Data warehouse', slug: 'warehouse' },
             { Icon: IconStack, name: 'Data pipelines', slug: 'data-pipelines' },
         ],
     },

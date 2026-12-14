@@ -14,7 +14,7 @@ tags:
   - Culture
 ---
 
-In Q2 2026, our [Ops & Finance team](/teams/people) caved and said what we'd been thinking for a while: when it comes to hiring, AI-native beats experience.
+In Q2 2026, our <SmallTeam slug="people">Ops & Finance team</SmallTeam> caved and said what we'd been thinking for a while: when it comes to hiring, AI-native beats experience.
 
 Not "experienced person who uses AI." Not "senior hire with AI on the JDs as a nice-to-have." AI-native, full stop. Years of experience are now the tiebreaker between two AI-native candidates, not the gate that decides who gets to the table.
 
@@ -38,7 +38,7 @@ From an Ops perspective, we have three examples:
 
 A traditional excellent [ops manager](/founders/first-ops-hire) is a hero. They are everywhere. They are the glue. This person is successful because they care, are reliable, and can go really wide on tasks. They think of everything that needs to go on an onboarding checklist, tag the right people, and chase them up continually until it's done. However, things fall through the cracks and they get blocked whilst waiting for others. 
 
-The AI-native ops manager spins up a Slack bot that pushes tasks to owners, nudges them when something's due, and escalates when it's overdue. They build an offer-letter generator for the talent team that hooks into employment contract generation across the 30+ countries PostHog hires in — fully automated, end to end.
+The AI-native ops manager spins up a Slack bot that pushes tasks to owners, nudges them when something's due, and escalates when it's overdue. They build an offer-letter generator for the <SmallTeam slug="talent">talent team</SmallTeam> that hooks into employment contract generation across the 30+ countries PostHog hires in — fully automated, end to end.
 
 Shoutout <TeamMember name="Tara Alcantarilla-Howard" photo /> and <TeamMember name="Carol Donnelly" photo />.
 

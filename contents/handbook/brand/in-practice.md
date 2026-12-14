@@ -73,7 +73,7 @@ PostHog uses Figma Slides for polished presentations. See the [communication gui
 
 - Fewer words per slide. One idea per slide.
 - Don't use slide templates that look like every other B2B SaaS deck.
-- Use the templates supplied by the Graphics Team. Use of the Squeak font is fine for punchy visual moments.
+- Use the templates supplied by the <SmallTeam slug="graphics" />. Use of the Squeak font is fine for punchy visual moments.
 - PostHog color palette throughout.
 - Hedgehogs can appear – use the [hedgehog library](https://brand.posthog.com/hoggies).
 
@@ -102,7 +102,7 @@ Print requires additional consideration because you can't iterate after it's shi
 
 - Posters: Think billboard-first. One message. One big visual.
 - Brochures: Rare. If needed, follow the website's editorial style and make it look handcrafted, not template-y.
-- We've traditionally avoided sell sheets or business cards, but work with the Graphics Team if you need something specific.
+- We've traditionally avoided sell sheets or business cards, but work with the <SmallTeam slug="graphics" /> if you need something specific.
 
 ### Approval:
 

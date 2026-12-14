@@ -4,7 +4,7 @@ title: Sample queries
 
 Use these HogQL queries after you install the SDK and capture `$mcp_tool_call` events. See the [event reference](/docs/mcp-analytics/events) for property definitions.
 
-For a live example, the [MCP leaderboard](/mcp/leaderboard) runs queries like these over PostHog's own MCP server – shares by client and model, plus error rate and p95 latency per tool – and serves the results through [Endpoints](/docs/endpoints).
+See the [MCP leaderboard](/mcp/leaderboard) for these queries running on PostHog's own server.
 
 <ProductScreenshot
 imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/mcp_sql_editor_light_94f83dc27e.png"
@@ -75,7 +75,7 @@ ORDER BY calls DESC
 
 ## Active sessions per client
 
-[Conversation IDs](/docs/mcp-analytics/conversation-id) are on by default, but clients must echo the handle to group calls across requests. Clients that ignore it can inflate the session count. The Go SDK sends no `$mcp_initialize`, so only its tool calls count.
+[Conversation IDs](/docs/mcp-analytics/conversation-id) are on by default, but clients must echo the handle to group calls across requests. Clients that ignore it can inflate the session count.
 
 ```sql
 SELECT
@@ -90,7 +90,7 @@ ORDER BY sessions DESC
 
 ## Advertised tools that never get called
 
-This query finds tools in `tools/list` responses that agents never called. The Go SDK sends no `$mcp_tools_list`, so this query returns nothing for Go servers.
+This query finds tools that agents never called. It needs `$mcp_tools_list`, which Go doesn't send.
 
 ```sql
 WITH listed AS (
@@ -127,6 +127,62 @@ GROUP BY unmet_request, client
 ORDER BY times_asked DESC
 LIMIT 50
 ```
+
+## Elicitation responses per tool
+
+Counts the `action` of each elicitation response, per tool. A retry that returns another `input_required` result records the actions on its `$mcp_input_required`, so the query reads both events.
+
+```sql
+SELECT
+  properties.$mcp_tool_name AS tool,
+  JSONExtractString(choice.2, 'action') AS action,
+  count() AS responses
+FROM events
+ARRAY JOIN JSONExtractKeysAndValuesRaw(properties.$mcp_input_responses) AS choice
+WHERE event IN ('$mcp_tool_call', '$mcp_input_required')
+  AND timestamp > now() - INTERVAL 7 DAY
+GROUP BY tool, action
+ORDER BY responses DESC
+```
+
+An empty `action` is a response to a request other than elicitation, such as `roots/list`, or one whose `action` isn't `accept`, `decline`, or `cancel`.
+
+## Tool calls from clients that declared form elicitation
+
+[`$mcp_client_capabilities`](/docs/mcp-analytics/events#client-capabilities) is a JSON array, so read it with `JSONExtract` and look for one entry with `has`. This query counts tool calls whose request declared form mode elicitation, per tool:
+
+```sql
+SELECT
+  properties.$mcp_tool_name AS tool,
+  count() AS calls
+FROM events
+WHERE event = '$mcp_tool_call'
+  AND timestamp > now() - INTERVAL 7 DAY
+  AND has(JSONExtract(coalesce(toString(properties.$mcp_client_capabilities), '[]'), 'Array(String)'), 'elicitation.form')
+GROUP BY tool
+ORDER BY calls DESC
+```
+
+Replace `elicitation.form` with any other entry, such as `sampling.tools`.
+
+To get the same calls without SQL, add a filter on **MCP client capabilities** **equals** `elicitation.form`. See [filter on a capability](/docs/mcp-analytics/events#filter-on-a-capability).
+
+## Share of tool calls that declared a capability
+
+A call without `$mcp_client_capabilities` didn't report its capabilities, so you don't know if its client supports form elicitation. This query leaves those calls out of the share, and counts them separately. A reported call without `elicitation.form` didn't declare it on that request, which is not proof that the client can't do it:
+
+```sql
+SELECT
+  countIf(properties.$mcp_client_capabilities IS NOT NULL) AS reported_calls,
+  countIf(has(JSONExtract(coalesce(toString(properties.$mcp_client_capabilities), '[]'), 'Array(String)'), 'elicitation.form')) AS form_calls,
+  round(form_calls * 100.0 / nullIf(reported_calls, 0), 1) AS pct_of_reported,
+  count() - reported_calls AS unreported_calls
+FROM events
+WHERE event = '$mcp_tool_call'
+  AND timestamp > now() - INTERVAL 30 DAY
+```
+
+`pct_of_reported` is the share of reported calls that declared form elicitation. A filter can't give this split, because it treats `[]` the same as a missing property. If `unreported_calls` is large, most of your traffic comes from clients on earlier revisions, and the share describes only the rest.
 
 ## Tool call volume by client and tool, daily
 

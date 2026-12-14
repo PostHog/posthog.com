@@ -74,7 +74,7 @@ When you find one, work through the fix with them rather than handing them a lis
 
 ## How to present recommendations
 
-Two or three recommendations, each with a saving attached. A longer list reads like an audit and gets deprioritized as a whole. How you frame them is your call – this is one example, not a template.
+Two or three recommendations, each with a saving attached. A longer list reads like an audit and gets deprioritized as a whole, unless each item is one line with a saving and the detail lives in a doc the engineers can work from (see [when engineers will make the changes](#when-engineers-will-make-the-changes)). How you frame them is your call – this is one example, not a template.
 
 > **Your $14k/month:** product analytics $11k, session replay $3k.
 >
@@ -87,6 +87,33 @@ Two or three recommendations, each with a saving attached. A longer list reads l
 > 1 and 2 get you to about $9k/month without changing how you use PostHog.
 
 Quantify roughly, keep the saving separate from the tradeoff, and say what the change actually takes – their engineering capacity decides what happens next. Don't invent numbers, and don't assume the biggest saving is the right one. Customers know their business better than we do.
+
+
+### When engineers will make the changes
+
+Most customers agree with a cost optimization but never get around to it. Sometimes, it's a lot of work and there just isn't bandwidth. The more of that work you do upfront for them, the more likely they'll bring it to the finish line. Get them 80% of the way there.
+
+Send two things to the customer:
+- **A short message tagging the folks who decide.**
+  - Bake in some urgency with an important upcoming date, i.e. their next billing cycle or the day their credits run out.
+  - Then what to change and in which project, the evidence consolidated to one number, the level of effort required to make a change (i.e. a setting, one config line, a code change), and the saving as a range.
+  - End with the combined saving and the date it needs to land by.
+- **A doc for the engineers.**
+  - Attached to the message, in whatever format you see fit (i.e. threaded reply, markdown file, artifact, etc.).
+  - Write each change with as much necessary context so an engineer could paste it into their coding agent and get going.
+
+**Relevant context to include, not a template:**
+- **Summary table:** Change, project, type of change, saving per month. The type of change column ("PostHog setting, no deploy", "one config line", "backend code") helps them decide what to do first.
+- **Context on how you got the savings:** The pricing rate you used, any seasonal multiplier, and the dates your volumes come from.
+- **For each recommended change:**
+  - The current state: cost, behavior, and volumes.
+  - The fix, whether it's a no-deploy version, and the code.
+    - Include exact names, IDs and links into their project, and snippets for the SDK version they're on.
+  - What to check before implementing your recommendation; for example, any dependencies on the thing they're about to change (i.e. a saved insight, a webhook, a table someone reads in their warehouse).
+  - The cost savings, as a range.
+- **Wrap up with how to confirm each change worked.** Where to look, and what they should see. Even better, set a reminder for yourself to check on this and close the loop with them once the cost savings are realized.
+
+And while you're at it, throw in any suboptimal implementation details that aren't cost-related. For example, failing webhooks, old SDKs, secrets in plain headers. If they implement your cost optimizations, they're very likely to make any other quick fixes you flag.
 
 
 ## Check retention before you suggest a downgrade
@@ -107,7 +134,7 @@ Most of the money sits in a handful of patterns. This isn't the full list, and i
 
 | Pattern | Why it costs them | Where to point them |
 |---|---|---|
-| **Identified events by default** | Every event creates a [person profile](/docs/data/persons), and identified events can be up to 4x the cost of anonymous ones. Common on marketing and content sites, where person profiles buy them nothing. | [Anonymous vs identified events](/docs/data/anonymous-vs-identified-events) |
+| **Identified events by default** | Every event creates a [person profile](/docs/data/persons), and identified events can be up to 4x the cost of anonymous ones. Common on marketing and content sites, where person profiles buy them nothing. | [Anonymous vs identified events](/docs/data/anonymous-vs-identified-events). Sending events as anonymous saves money only for users with no person profile yet. An event from a user who already has one bills as identified, even with `$process_person_profile: false`. For signed-in users, only fewer events cut the cost. |
 | **`identify()` called too often** | Called on every page or in a loop, it inflates event volume for no analytical gain. Their ["refused to merge an already identified user" ingestion warnings](/docs/data/ingestion-warnings#refused-to-merge-an-already-identified-user) are a good confirmation. | [Call it once per session](/docs/product-analytics/identify#best-practices-when-using-identify) |
 | **`group()` called too often** | The same problem, in `$groupidentify` events. | [Call it once per group per session](/docs/product-analytics/group-analytics#link-events-to-groups) |
 | **Group analytics paid for, not implemented** | They pay for the add-on and can't use it. | Help them implement it if they're B2B, or tell them to remove the add-on |

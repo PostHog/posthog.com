@@ -503,6 +503,10 @@
         "profile_id": 28378
     },
     {
+        "handle": "posthog-security-team",
+        "name": "PostHog Security Team"
+    },
+    {
         "handle": "oliver-browne",
         "name": "Oliver Browne",
         "role": "Software Engineer",
@@ -842,6 +846,12 @@
         "profile_id": 43006
     },
     {
+        "handle": "sinan-kucukkoseler",
+        "name": "Sinan Kucukkoseler",
+        "role": "Product Engineer",
+        "profile_id": 44760
+    },
+    {
         "handle": "juraj-majerik",
         "name": "Juraj Majerik",
         "role": "Product Engineer",
@@ -878,5 +888,13 @@
         "link_type": "linkedin",
         "link_url": "https://www.linkedin.com/in/adletsmykov/",
         "profile_id": 42800
+    },
+  {
+        "handle": "jon-su",
+        "name": "Jon Su",
+        "role": "Forward Deployed Engineer",
+        "link_type": "linkedin",
+        "link_url": "https://www.linkedin.com/in/jon-su/",
+        "profile_id": 47545
     }
 ]

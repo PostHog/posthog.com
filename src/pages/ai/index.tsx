@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import ReaderView from 'components/ReaderView'
 import SEO, { buildProductStructuredData } from 'components/seo'
 import CloudinaryImage from 'components/CloudinaryImage'
+import HoggieImage from 'components/HoggieImage'
 import { CallToAction } from 'components/CallToAction'
 import { Accordion } from 'components/RadixUI/Accordion'
 import Link from 'components/Link'
@@ -11,6 +12,7 @@ import SlicedHog from 'components/SlicedHog'
 import SlotMachineText from 'components/SlotMachineText'
 import ContextDiagram from 'components/PostHogAI/ContextDiagram'
 import ProductIcon from 'components/PostHogAI/ProductIcon'
+import IconChipRow, { type IconItem } from 'components/PostHogAI/IconChipRow'
 import { SectionHeader } from 'components/Pricing/Test/Sections'
 import { StickerCoffee, StickerMicroscope } from 'components/Stickers/Stickers'
 import { AIEngineering } from 'components/PostHogAI/Capabilities'
@@ -34,50 +36,18 @@ import {
     IconTelescope,
 } from '@posthog/icons'
 import posthogIcon from '../../images/posthog-icon-white.svg'
+import hedgehogPeekOverPng from 'hoggies/peek-over.png'
+import hedgehogSwirlPng from 'hoggies/swirl.png'
+import hedgehogWizard2Png from 'hoggies/wizard-2.png'
 
 const SIGNUP_URL = 'https://app.posthog.com/signup'
 const APP_AI_URL = 'https://app.posthog.com/ai'
-
-type IconComponent = React.ComponentType<{ className?: string }>
 
 // Opens the PostHog AI side panel in the app with the prompt already filled in
 const askUrl = (prompt: string) => `https://app.posthog.com/#panel=max:!${encodeURIComponent(prompt)}`
 
 const Highlight = ({ children }: { children: React.ReactNode }) => (
     <span className="whitespace-nowrap bg-blue/10 p-0.5 font-bold text-blue">{children}</span>
-)
-
-type IconItem = {
-    Icon: IconComponent
-    color: string
-    name: string
-    description?: string
-    to?: string
-}
-
-const IconChipRow = ({ items }: { items: IconItem[] }) => (
-    <div className="grid grid-cols-1 gap-x-6 gap-y-4 @sm:grid-cols-2">
-        {items.map(({ Icon, color, name, description, to }) => {
-            const title = (
-                <div className="flex items-center gap-1.5 text-sm font-semibold text-primary">
-                    <Icon className={`size-4 shrink-0 ${color}`} />
-                    <span className={to ? 'group-hover:underline' : undefined}>{name}</span>
-                </div>
-            )
-            return (
-                <div key={name}>
-                    {to ? (
-                        <Link to={to} state={{ newWindow: true }} className="group block !no-underline">
-                            {title}
-                        </Link>
-                    ) : (
-                        title
-                    )}
-                    {description && <p className="mb-0 mt-0.5 text-sm text-secondary">{description}</p>}
-                </div>
-            )
-        })}
-    </div>
 )
 
 const CheckList = ({ items, className = '' }: { items: string[]; className?: string }) => (
@@ -167,8 +137,8 @@ const HeroSection = () => {
                     animate={reducedMotion ? undefined : { y: [0, -6, 0] }}
                     transition={{ duration: 4, ease: 'easeInOut', repeat: Infinity }}
                 >
-                    <CloudinaryImage
-                        src="https://res.cloudinary.com/dmukukwp6/image/upload/context_hog_32f1181f4a.png"
+                    <HoggieImage
+                        src={hedgehogSwirlPng}
                         alt="A hedgehog floating in a ring of dashboards, charts, maps, and logs"
                         width={800}
                         className="w-full"
@@ -375,12 +345,13 @@ const PromptsSection = (): JSX.Element => {
                     <p className="mb-0 mt-2 text-base text-secondary @3xl/reader-content:mr-36">
                         Prompts for the work PostHog AI can take off your plate.
                     </p>
-                    <CloudinaryImage
-                        src="https://res.cloudinary.com/dmukukwp6/image/upload/curious_hog_d91b1a8b89.png"
+                    <HoggieImage
+                        src={hedgehogPeekOverPng}
                         alt=""
                         loading="lazy"
                         width={224}
-                        imgClassName="pointer-events-none absolute -bottom-2 right-0 hidden w-28 @3xl/reader-content:block"
+                        crop={[183, 312, 635, 376]}
+                        className="pointer-events-none absolute -bottom-2 right-0 hidden w-28 @3xl/reader-content:block"
                     />
                 </div>
             </SectionHeader>
@@ -606,14 +577,14 @@ const AccessSection = (): JSX.Element => {
                         PostHog in your <Highlight>coding agent</Highlight>
                     </h3>
                     <p className="mb-3 mt-0 text-sm text-secondary">
-                        Plug PostHog into Claude Code, Cursor, or wherever you’re building.
+                        Plug PostHog into Claude Code, Codex, Grok Build, or wherever you’re building.
                     </p>
                     <IconChipRow items={agentChips} />
                     <MCPInstallCTA className="mt-4 max-w-md" showDesktopLink={false} />
                     <div className="mt-6 border-t border-primary pt-4">
                         <h4 className="m-0 text-base font-bold">Also in your terminal and CI</h4>
                         <p className="mb-0 mt-0.5 text-sm text-secondary">
-                            <code>posthog-cli api</code> gives you the MCP tool catalog as shell commands, including SQL
+                            <code>hog api</code> gives you the MCP tool catalog as shell commands, including SQL
                             queries.
                         </p>
                         <Link
@@ -748,8 +719,8 @@ export default function PostHogAIPage(): JSX.Element {
                         className="bg-purple/10 border border-purple rounded-md p-5 shadow-xl @md/reader-content:p-7 my-6"
                     >
                         <div className="grid @lg/reader-content:grid-cols-[180px_minmax(0,1fr)] gap-6 items-center">
-                            <CloudinaryImage
-                                src="https://res.cloudinary.com/dmukukwp6/image/upload/wizard_indigo_hog_d7099863ad.png"
+                            <HoggieImage
+                                src={hedgehogWizard2Png}
                                 alt=""
                                 loading="lazy"
                                 width={360}

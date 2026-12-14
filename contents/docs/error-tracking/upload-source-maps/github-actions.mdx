@@ -11,9 +11,24 @@ Uploading source maps with GitHub Actions requires your build to have already ge
 
 </Step>
 
+<Step title="Trust the repository" badge="required">
+
+The action installs [hog](/docs/cli), the PostHog CLI, which logs in with the job's [OIDC token](/docs/api/oidc). You don't store a PostHog key in GitHub.
+
+Once, in a clone of the repository, log in with hog and ask PostHog to trust the repository's workflows:
+
+```bash
+hog auth login
+hog ci setup --scope error_tracking:write
+```
+
+An organization admin approves the request in PostHog. Add the `host` and `projectId` that hog prints to `posthog.json`, or set the `project-id` and `host` inputs below.
+
+</Step>
+
 <Step title="Use the GitHub action" badge="required">
 
-Add a workflow step to run the PostHog upload action after your build:
+Add a workflow step to run the PostHog upload action after your build. The job needs the `id-token: write` permission:
 
 ```yaml
 name: Upload source maps to PostHog
@@ -25,6 +40,9 @@ on:
 jobs:
   build_and_upload:
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write # lets hog get an OIDC token for PostHog
+      contents: read
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v4
@@ -36,11 +54,11 @@ jobs:
 
       # Inject and upload source maps using the PostHog action
       - name: Inject & upload source maps to PostHog
-        uses: PostHog/upload-source-maps@v2
+        uses: PostHog/upload-source-maps@v3
         with:
           directory: dist
-          project-id: ${{ secrets.POSTHOG_PROJECT_ID }}
-          api-key: ${{ secrets.POSTHOG_CLI_API_KEY }}
+          hog-version: 1
+          # project-id: ${{ vars.POSTHOG_PROJECT_ID }} # Without a posthog.json that names it
           # host: https://eu.posthog.com # Required only for EU cloud
           # release-name: my-awesome-project  # Optional; falls back to repo name
           # release-version: ${{ github.sha }}   # Optional; falls back to current commit SHA
@@ -60,16 +78,16 @@ This step:
 
 | **Name** | **Required** | **Description** |
 | --- | --- | --- |
-| `directory` | Yes | Directory containing built assets (for example, `dist`) |
-| `project-id` | Yes | PostHog project ID. Get it from your [project settings](https://app.posthog.com/settings/project#variables) |
-| `api-key` | Yes | Personal API key with error tracking write and organization read scopes. Get it from your [personal API key settings](https://app.posthog.com/settings/user-api-keys#variables) |
-| `release-name` | No | Release name. Defaults to the Git repository name when available |
-| `release-version` | No | Release version (for example, commit SHA). Defaults to current commit SHA when available |
-| `host` | No | PostHog host URL. Defaults to `https://us.posthog.com`. For EU cloud, set it to `https://eu.posthog.com` |
+| `directory` | No | Directory containing built assets (for example, `dist`). Defaults to `errorTracking.sources` in `posthog.json` |
+| `hog-version` | Yes | The hog version to install, such as `1.0.0`, or `1` for the newest 1.x |
+| `project-id` | No | PostHog project ID. Get it from your [project settings](https://app.posthog.com/settings/project#variables). Defaults to `projectId` in `posthog.json` |
+| `release-name` | No | Release name. Defaults to the repository name |
+| `release-version` | No | Release version (for example, commit SHA). Defaults to the commit SHA |
+| `host` | No | PostHog host URL. Defaults to `host` in `posthog.json`, then `https://us.posthog.com`. For EU cloud, set it to `https://eu.posthog.com` |
 
 </div>
 
-We recommend storing `project-id` and `api-key` in GitHub Secrets (for example, `POSTHOG_PROJECT_ID` and `POSTHOG_CLI_API_KEY`).
+See the [action's README](https://github.com/PostHog/upload-source-maps#readme) for all inputs, and for how to upgrade from v2.
 
 </Step>
 

@@ -45,7 +45,7 @@ When an agent or human hits friction using the [PostHog MCP](/docs/model-context
 That feedback becomes a single event stream, `mcp feedback submitted`. Instead of making a human manually review these feedback snippets, we added a `signals-scout-agent-feedback` scout that:
 
 - Groups negative and blocked (`task_completed=false`) submissions into per-type friction themes, anchored on many reports converging on the same problem.
-- Routes each theme to its owner: MCP, a product area, docs, or the signals team itself.
+- Routes each theme to its owner: MCP, a product area, docs, or the <SmallTeam slug="self-driving">signals team</SmallTeam> itself.
 - Corroborates MCP themes against actual `mcp_tool_call` error rates before speaking up.
 - When something's above a confidence bar, it authors a report into the inbox. 
 - A PostHog task can then pick that report up and open the PR, or escalate to the right team for human input.

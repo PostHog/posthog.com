@@ -72,9 +72,9 @@ Without it, one platform renames a property, one metric quietly splits in two, a
 
 Simply put: you don't know which questions you'll need to ask next year. Your board wants to see how this year's signups compare with your first cohort. A new PM wants to know whether the redesign two years ago actually worked. You can only answer those sorts of questions if the data from back then is still there and still fast to query.
 
-**How it works at PostHog:** Events land in a sharded, replicated ClickHouse cluster, with properties compressed using ZSTD. Hot data (that which you use regularly) sits on local NVMe and [moves to cheaper tiers](/handbook/engineering/clickhouse/clusters#storage-tiers) as it ages. Every week we look at slow queries and materialize the columns that would make them fast.
+**How it works at PostHog:** Events land in a sharded, replicated warehouse cluster, with properties compressed using ZSTD. Hot data (that which you use regularly) sits on local NVMe and moves to cheaper tiers as it ages. Every week we look at slow queries and materialize the columns that would make them fast.
 
-We're also [rebuilding the storage format](/blog/changing-event-storage) so each property is stored once, with its real type, which makes common queries up to 2x faster. GDPR deletions run as batched jobs, because deleting anything from ClickHouse means rewriting whole partitions.
+We're also [rebuilding the storage format](/blog/changing-event-storage) so each property is stored once, with its real type, which makes common queries up to 2x faster. GDPR deletions run as batched jobs, because deleting anything from our warehouse means rewriting whole partitions.
 
 Paid plans [keep events for many years](/docs/data/events-retention) and free plans for one. You can set a shorter window if you need it, however.
 
@@ -144,7 +144,7 @@ Your first build gives you an events table and a dashboard. A week later, someon
 
 This adds a lot of work and scope over time. You can trust us on that. 
 
-In PostHog, the same events already power [feature flag targeting](/docs/feature-flags), [experiment metrics](/docs/experiments), and the filters in [Session Replay](/docs/session-replay). You pay for an event once, and every product can use it. An event store you build talks to nothing until you write the connection yourself. Our post on [building your own feature flags](/blog/build-or-buy-feature-flags) covers the same trade-off.
+In PostHog, the same events already power [feature flag targeting](/docs/feature-flags), [experiment metrics](/docs/experiments), and the filters in [Session Replay](/docs/session-replay). You pay for an event once, and every product can use it. An event store you build talks to nothing until you write the connection yourself. Our post on [building your own feature flags](/blog/build-or-buy-feature-flags) covers the same trade-off. [Recordings](/docs/billing/what-you-pay-for-per-recording) and [feature flags](/docs/billing/what-you-pay-for-per-feature-flag) have their own pipelines and their own prices.
 
 ### Trust
 
@@ -192,6 +192,24 @@ Building your own pipeline is the better choice for some teams. These are the ca
 **Your data doesn't fit an events table**, like wide logs, sensor-rate time series, or rows you need to update in place. Our pipeline is built for append-only events, so a different tool may suit you better.
 
 If you're not sure which side you're on, fill in the ledger. It gives you a better answer than any general rule.
+
+## Common questions
+
+### Does PostHog charge to store or query events?
+
+No. You pay once per event, and storing it and querying it in PostHog are included in that price. Seats are free too. Asking PostHog AI spends AI credits, but the queries it runs are covered.
+
+### Why do identified events cost more?
+
+They go through identity resolution. We create the person, merge their anonymous history when they identify, and keep their properties up to date. That's [the most expensive step in our pipeline](/blog/analytics-pricing#why-are-anonymous-events-so-much-cheaper). You can control for this cost by using [anonymous events](/docs/data/anonymous-vs-identified-events) where you don't need person data.
+
+### How long does PostHog keep events?
+
+One year on the free plan, and [many years](/docs/data/events-retention) on paid plans. You can set a shorter window if needed. 
+
+### Is it cheaper to run ClickHouse myself?
+
+The servers can cost less than your PostHog bill, but most of the cost is the work around them: the queue, identity resolution, upgrades, and on-call. The [ledger](#your-own-ledger) above works it out with your numbers, and can help you decide [when building is the right call](#when-building-is-the-right-call).
 
 ## How to lower your PostHog bill
 
