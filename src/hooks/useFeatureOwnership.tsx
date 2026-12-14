@@ -158,7 +158,7 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         owner: ['developer-experience'],
         notes: (
             <>
-                Shared developer tooling. See{' '}
+                PostMono selects backend tests and helps Trunk assign merge queue lanes. See{' '}
                 <Link to="/handbook/engineering/developer-experience">Developer experience</Link>.
             </>
         ),
@@ -173,7 +173,7 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
     'product-foundation': {
         feature: 'Product foundation and shared mechanisms',
         owner: ['developer-experience'],
-        notes: 'The standard product shape, isolation and facades, base classes, webhook ingress, and egress.',
+        notes: 'Product layout, isolation with Hoglint and its explorer, facades, base classes, webhook ingress, and egress.',
         label: 'team-devex',
     },
     cohorts: {
@@ -261,6 +261,12 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         ),
         label: false,
     },
+    'django-migrations': {
+        feature: 'Django migration tooling',
+        owner: ['developer-experience'],
+        notes: 'Migration safety checks and django-nextgensquash.',
+        label: false,
+    },
     'early-access-features': {
         feature: 'Early access features',
         owner: ['feature-flags'],
@@ -343,6 +349,7 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
     'local-development': {
         feature: 'Local development (hogli, devboxes)',
         owner: ['developer-experience'],
+        notes: 'phrocs, Flox, worktrees, local sandboxes, PR previews, and SizeBerg for disk usage on macOS.',
         label: 'local-dev',
     },
     loops: {
@@ -466,6 +473,18 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         feature: 'PostHog Desktop',
         owner: ['surfaces'],
         label: 'feature/posthog-code',
+    },
+    phlower: {
+        feature: 'Phlower',
+        owner: ['developer-experience'],
+        notes: 'Celery task monitoring and failure diagnosis.',
+        label: false,
+    },
+    postpile: {
+        feature: 'PostPile',
+        owner: ['developer-experience'],
+        notes: 'GitHub pull request inbox for macOS.',
+        label: false,
     },
     'posthog-commands': {
         feature: 'PostHog commands',
