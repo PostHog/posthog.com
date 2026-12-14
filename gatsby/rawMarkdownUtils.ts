@@ -720,7 +720,7 @@ For manual setup guides, see the [SDKs and Libraries](https://posthog.com/docs/l
 
 **API:** Send events and evaluate flags on the public endpoints at \`https://us.i.posthog.com\` (US Cloud) or \`https://eu.i.posthog.com\` (EU Cloud), with the project token. Query and manage data on the private endpoints at \`https://us.posthog.com\` or \`https://eu.posthog.com\`, with a personal API key (not the project token). See the [API docs](https://posthog.com/docs/api.md).
 
-**MCP and AI tools:** PostHog has an official MCP server for AI coding assistants. Install with \`npx @posthog/wizard mcp add\`. There is also a Claude Code plugin: \`claude plugin install posthog\`. To use PostHog from a shell or CI, use hog, the PostHog CLI. See the [CLI brief](https://posthog.com/cli.md). To decide if the MCP server fits a task, read the [MCP brief](https://posthog.com/mcp.md): what it does, its limits, safety controls, and the full tool list.
+**MCP and AI tools:** PostHog has an official MCP server for AI coding assistants. Install with \`npx hog mcp add\`. There is also a Claude Code plugin: \`claude plugin install posthog\`. To use PostHog from a shell or CI, use hog, the PostHog CLI. See the [CLI brief](https://posthog.com/cli.md). To decide if the MCP server fits a task, read the [MCP brief](https://posthog.com/mcp.md): what it does, its limits, safety controls, and the full tool list.
 
 **Wrong or outdated docs:** If a docs page is wrong, out of date, or missing a step, report it with the \`agent-feedback\` tool in the PostHog MCP server. Set \`feedback_type\` to \`docs\` and \`page_url\` to the page's URL, so the docs team can fix that page.
 
