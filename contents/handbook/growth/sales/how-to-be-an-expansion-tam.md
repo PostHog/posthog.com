@@ -148,10 +148,10 @@ Things will necessarily change in this new TAM model in the ways CSMs and TAMs w
 
 These are likely friction points that we will have to learn to navigate:
 
-1. CSMs wanting to make accounts efficient directly conflicting with TAMs wanting to grow accounts
-2. Pain around who “owns” or “runs” or “leads” accounts
-3. TAMs feeling like CSMs aren’t responsive enough to customer requests, while CSMs feel like TAMs just swoop in to do the easy stuff
-4. Stepping on each other in comms, especially automated comms
+1. CSMs wanting to make accounts efficient directly conflicting with TAMs wanting to grow accounts - In some cases, RevOps may adjust the baseline for spikes due to misconfiguration
+2. Pain around who “owns” or “runs” or “leads” accounts - clear communication between TAMs and CSMs is going to be critical to collaboration on these accounts
+3. TAMs feeling like CSMs aren’t responsive enough to customer requests, while CSMs feel like TAMs just swoop in to do the easy stuff - like item 2, clear communication and being comfortable around ways of working will be the key to success
+4. Stepping on each other in comms, especially automated comms - TAMs should double check low touch / automated /nurturing comms against CSM comms before reaching out
 
 ## TAM excellence
 
