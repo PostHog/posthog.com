@@ -115,7 +115,7 @@ PostHog::MCP.instrument(
 | `missing_capability_tool_name` | `"get_more_tools"` | Renames the `report_missing` tool. |
 | `enable_exception_autocapture` | `true` | Emit a `$exception` event for each failed tool call. |
 | `before_send` | – | `(payload) -> payload \| nil`. Change or drop each event before it's sent. |
-| `event_properties` | – | `(request, extra) -> Hash`. Adds properties to every event. |
+| `event_properties` | – | `(request, extra) -> Hash`. Adds properties to every event. The SDK doesn't send a `$mcp_client_capabilities` key from it, because only the SDK sets that property. |
 | `logger` | no-op | `->(message) { ... }`. A stdio-safe sink. Never writes to stdout. |
 
 Callbacks receive `extra`, a Hash with `session_id`, `request_id`, `protocol_version`, `session`, and `headers`. On HTTP transports, `headers` holds every request header, with lowercase keys (`posthog-ruby` 3.29.0 and later). On stdio, it's an empty Hash. To identify the user from a bearer token, read the `authorization` header:
