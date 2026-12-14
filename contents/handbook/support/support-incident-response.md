@@ -88,7 +88,7 @@ Keep it simple and factual.
 - For minor incidents, share the standardized response with them after you've created it so they're aware of what messaging we're using.
 
 **If there's no Comms Lead assigned:**
-Use your best judgement to create a clear, factual standardized response. If you think the incident warrants coordination with Marketing, mention it in the incident channel - but don't let that block you from responding to customers.
+Use your best judgement to create a clear, factual standardized response. If you think the incident warrants coordination with the <SmallTeam slug="developer-marketing" />, mention it in the incident channel - but don't let that block you from responding to customers.
 
 Update the standardized response if the situation changes significantly. If you do update it, let the Comms Lead know (if there is one).
 
@@ -96,7 +96,7 @@ Let the team know in #team-support (on the thread for the incident) when you've 
 
 ### The customer FAQ
 
-For major and security incidents, one standardized response isn't enough. Support, Sales, CS, and FDE all write to customers, and without one source of wording people go off script. Start a customer FAQ on day one, for each incident or in the overview channel:
+For major and security incidents, one standardized response isn't enough. Support, Sales, CS, and <SmallTeam slug="forward-deployed-engineering">FDE</SmallTeam> all write to customers, and without one source of wording people go off script. Start a customer FAQ on day one, for each incident or in the overview channel:
 
 - Make it the only place these teams take wording from, and pin it in the customer-facing channels.
 - Split it into **approved** and **pending** answers. Answer the obvious questions before each email goes out, then add the real ones as they come in.
@@ -174,7 +174,7 @@ Example response:
 
 This includes tickets sent to security@posthog.com. For large incidents, share the incident's ticket view in the overview channel on day one, so everyone can see the ticket load.
 
-During a security incident, support owns the tickets sent to security@posthog.com and replies with a holding line, so the security team can focus on the fix.
+During a security incident, support owns the tickets sent to security@posthog.com and replies with a holding line, so the <SmallTeam slug="security">security team</SmallTeam> can focus on the fix.
 
 If you're seeing the same issue across multiple tickets, drop a note in the incident channel. Sometimes support spots patterns before monitoring does. Also share this in #team-support so the rest of the team knows what to expect.
 
@@ -201,7 +201,7 @@ If the incident team asks support or CS to stop doing something, such as imperso
 
 ## Working with the Comms Lead
 
-For an incident that requires external comms, Marketing will appoint a [Comms Lead](https://posthog.com/handbook/marketing/incident-comms). They own external communication strategy. We don't.
+For an incident that requires external comms, the <SmallTeam slug="developer-marketing" /> will appoint a [Comms Lead](https://posthog.com/handbook/marketing/incident-comms). They own external communication strategy. We don't.
 
 As the <SmallTeam slug="support">support team</SmallTeam> member watching the incident, you should coordinate with the Comms Lead:
 - Coordinate on phrasing a standardized response (see 'Creating a standardized response for the incident' above)

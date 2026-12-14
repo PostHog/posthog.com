@@ -4,7 +4,7 @@ sidebar: Handbook
 showTitle: true
 ---
 
-> These guidelines are for marketers who support engineering during incidents.
+> These guidelines are for the <SmallTeam slug="developer-marketing" /> and anyone else who runs comms during an incident.
 > For engineers, we have additional guidance on [how to declare and handle an incident](/handbook/engineering/operations/incidents).
 > For GTM workflows and templates, see the [communication templates for incidents](/handbook/growth/sales/communications-templates-incidents).
 
@@ -16,7 +16,7 @@ For this reason we've kept our guidelines as flexible as possible and focused on
 Appointing a Comms Lead
 -----------------------
 
-During and following an incident, Product Marketing Managers (PMMs) generally assume responsibility for handling customer communication at a broad level.
+During and following an incident, Product Marketing Managers (PMMs) in the <SmallTeam slug="developer-marketing" /> generally assume responsibility for handling customer communication at a broad level.
 
 - If an incident is focused on a particular product and that team has a PMM focused on it, that PMM typically takes responsibility and becomes the Comms Lead.
 - If this is unclear or there's no dedicated PMM, then ownership should be decided by the available PMMs  and a single Comms Lead should be clearly designated in the incident channel.
@@ -25,10 +25,10 @@ The role of the Comms Lead typically involves planning how we will respond at a 
 
 -   Creating a simple comms plan (who we talk to, what we say, and when).
 -   Taking ownership of any large-scale communication to users.
--   Coordinating with Support, Sales, and Success so we don't duplicate or contradict each other.
+-   Coordinating with the <SmallTeam slug="support" />, Sales, and Customer Success so we don't duplicate or contradict each other.
 
 > **Oh no, all the PMMs are on holiday or asleep!**
-> If this happens, the incident lead may appoint a Comms Lead from [the Content Team](/teams) or another team. If the incident lead fails to appoint a Comms Lead, [Team Blitzscale](/teams) should appoint someone to lead Comms. 
+> If this happens, the incident lead may appoint a Comms Lead from the <SmallTeam slug="editorial" /> or another team. If the incident lead fails to appoint a Comms Lead, the <SmallTeam slug="blitzscale" /> should appoint someone to lead Comms. 
 
 Guidelines for Comms Leads
 --------------------------
@@ -81,7 +81,7 @@ At a high level, the Comms Lead is responsible for *how* we talk about the incid
     -   For security incidents, see [when to notify users](#security-incidents-and-data-breaches).
 
 -   **Support the post-mortem process.**
-    For major/critical incidents you may need to help shape and review the post-mortem with the incident lead and approvers (Tim and/or Ben, and Charles). Once published, use the post-mortem as the primary reference for any follow-up comms (emails, service messages, etc.), rather than rewriting multiple different explanations.
+    For major/critical incidents you may need to help shape and review the post-mortem with the incident lead and approvers (<TeamMember name="Tim Glaser" /> and/or <TeamMember name="Ben White" />, and <TeamMember name="Charles Cook" />). Once published, use the post-mortem as the primary reference for any follow-up comms (emails, service messages, etc.), rather than rewriting multiple different explanations.
     > **After a data breach/security incident** the comms lead should contribute to the post-mortem by transparently addressing the impact, what went well, and what could have gone better. 
 -   **Keep Sales and Support teams notified of impact.**
     These teams take the brunt of the customer response, so give them what they need to reply. Make sure Support has the latest updates. If needed, set up a canvas or a separate coordination thread with the Support team lead. For major and security incidents, approve new answers in Support's [customer FAQ](/handbook/support/support-incident-response#the-customer-faq).
@@ -103,7 +103,7 @@ Large incidents are stressful and tiring. There's a lot of technical detail to f
 
 Prioritize all three of these ahead of speed, as incidents change frequently and may need corrections. If users already know about an incident or are likely to discover it then make sure there's a holding message on the status page, and review and update it every four to six hours until the incident ends. 
 
--   **Open an overview channel on day one.** Use one channel for all the linked incidents, such as `#security-incident-overview`. Add the Incident Lead, the Comms Lead, relevant members of [Team Blitzscale](/teams), the Support and Security team leads, and <TeamMember name="Hector Rodriguez" />. Hold a daily call if needed.
+-   **Open an overview channel on day one.** Use one channel for all the linked incidents, such as `#security-incident-overview`. Add the Incident Lead, the Comms Lead, relevant members of the <SmallTeam slug="blitzscale" />, the <SmallTeam slug="support">Support</SmallTeam> and <SmallTeam slug="security">Security</SmallTeam> team leads, and <TeamMember name="Hector Rodriguez" />. Hold a daily call if needed.
 -   **Name one Blitzscale approver for all comms.** They sign off every email and the public post, and go higher only when needed. Otherwise every draft waits on several people.
 -   **Track all comms in one place.** Pin a canvas or doc in the overview channel that lists, for each incident, the Comms Lead, the security contact, the audience and its size, and whether it's publicly declared. It shows who owns what after handovers, and who gets emails from more than one incident.
 

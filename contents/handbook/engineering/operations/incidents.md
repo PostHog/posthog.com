@@ -111,7 +111,7 @@ Examples
 
 When an incident is declared, the person who raised the incident is the incident lead. It’s their responsibility to:
 
-- Make sure the right people join the call. This includes the current on-call person (@on-call-global in Slack) and the team responsible for the alert (we have a <PrivateLink url="https://app.incident.io/posthog/settings/workflows/01K7PVWXBB1EWRJB24BBEHYA51">workflow</PrivateLink> which will try to add these people automatically). Optionally, add people from Infra and [the feature owner](/handbook/engineering/feature-ownership) and Support. Product Marketers can assist in running communications if required.
+- Make sure the right people join the call. This includes the current on-call person (@on-call-global in Slack) and the team responsible for the alert (we have a <PrivateLink url="https://app.incident.io/posthog/settings/workflows/01K7PVWXBB1EWRJB24BBEHYA51">workflow</PrivateLink> which will try to add these people automatically). Optionally, add people from Infra and [the feature owner](/handbook/engineering/feature-ownership) and the <SmallTeam slug="support" />. The <SmallTeam slug="developer-marketing" /> can assist in running communications if required.
 - Take notes in the incident channel. This should include timestamps, and is a brain dump of everything that we know, and everything that we are or have tried. This will give us much more of an opportunity to learn from the incident afterwards.
 - Update the [status page](#the-posthog-status-page). If the incident happens during business hours, the incident should have a <SmallTeam slug="support" /> [watcher](https://posthog.com/handbook/support/support-incident-response#when-an-incident-is-declared). Support can help review the messaging for clarity. The status page can be updated from:
     - (recommended) the incident Slack channel using `/incident statuspage` (`/inc sp`)
@@ -147,7 +147,7 @@ If we couldn't declare a security incident publicly while it was active, add a r
 
 Significant incidents such as the app being partially or fully non-operational, as well as ingestion delays of 30 minutes or longer should be clearly communicated to our customers. They should get to know what is going on and what we are doing to resolve it. If the incident is minor this can usually be done by updating the status page, but it may be desirable to do additional customer communications, such as sending an email to impacted customers. When this is required, you should [involve a Comms Lead](/handbook/marketing/incident-comms) and [ensure the Sales team are aware](/handbook/growth/sales/communications-templates-incidents).
 
-The best way to ask for support from a Comms Lead is to post in the incident channel and use the `@all-marketers` group tag. This will alert the all relevant marketing teams. 
+The best way to ask for support from a Comms Lead is to post in the incident channel and use the `@all-marketers` group tag. This alerts the <SmallTeam slug="developer-marketing" /> and other marketing teams. 
 
 When handling a security incident, please align with the incident responder team in the incident Slack channel about public communication of security issues. For example, it may not make sense to immediately communicate an attack publicly, as this could make the attacker aware that we are already investigating. This could it make harder for us to stop this attack for good.
 
