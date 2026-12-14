@@ -42,9 +42,9 @@ export default function InstallPostHog({ framework, manual, product, tabs }: Ins
                     {/* The labels say what to do, so the blocks need no paragraph above them. */}
                     <Tab.Group tabs={tabs}>
                         <Tab.List>
-                            <Tab>Prompt</Tab>
-                            <Tab>Wizard</Tab>
-                            <Tab>Manual</Tab>
+                            <Tab>For agents</Tab>
+                            <Tab>For humans</Tab>
+                            <Tab>For cavemen</Tab>
                         </Tab.List>
                         <Tab.Panels>
                             <Tab.Panel>
