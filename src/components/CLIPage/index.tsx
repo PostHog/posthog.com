@@ -36,7 +36,7 @@ const GROUP_HEADING = 'm-0 text-15 font-bold text-primary'
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }): JSX.Element {
     return (
-        <section id={id} data-section={title} className="scroll-mt-14">
+        <section id={id} data-section={title} className="scroll-mt-6">
             <h2 className={SECTION_HEADING}>{title}</h2>
             <div className={INDENT}>{children}</div>
         </section>
@@ -144,10 +144,7 @@ function ManPage({ onReadAsAgent }: { onReadAsAgent: () => void }): JSX.Element 
                 <span className="hidden @md/reader-content:inline">PostHog Programmers Manual</span>
                 <span>HOG(1)</span>
             </header>
-            <nav
-                aria-label="Sections"
-                className="sticky top-0 z-10 mt-4 flex flex-wrap gap-x-[1ch] bg-primary py-2 text-muted"
-            >
+            <nav aria-label="Sections" className="mt-6 flex flex-wrap gap-x-[1ch] text-muted">
                 {[
                     ['name', 'NAME'],
                     ['synopsis', 'SYNOPSIS'],
