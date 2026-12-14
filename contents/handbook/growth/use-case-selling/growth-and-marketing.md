@@ -31,7 +31,6 @@ hideAnchor: false
 - **[Feature Flags](/docs/feature-flags/start-here)** – The implementation layer for experiments. Growth/CRO defines the test; engineering implements it via feature flags. Also used for targeted rollouts to specific user segments, geo-targeting, and progressive delivery of growth initiatives. Feature Flags are the bridge product that connects the growth team's use case to the engineering team's workflow, and opens the door to the [Release Engineering](/handbook/growth/use-case-selling/release-engineering) use case.
 - **[Heatmaps](/docs/toolbar/heatmaps)** – Clickmaps, scrollmaps, and rageclick detection on any page. The CRO table stakes that marketing teams expect from Hotjar. Free plan covers 3 pages; pay-as-you-go unlocks unlimited pages and viewing heatmaps from the [toolbar](/docs/toolbar). Pair with Experiments to go from "nobody scrolls to the CTA" to a tested fix.
 - **[Customer Analytics](/docs/customer-analytics) (*beta*, B2B mode requires Group Analytics add-on)** – Customer profiles, journeys, and usage metrics, with a B2B mode. Where Product Analytics answers "what did users do," this answers "how is this account doing" – the view a growth team at a B2B company actually needs for expansion and churn plays.
-- **[Revenue Analytics](/docs/revenue-analytics/start-here) (*beta*):** MRR, ARR, and revenue broken down by product, plan, customer, or country, from Stripe or from revenue events. Free while it's in beta (they still pay for the underlying warehouse rows or events). The "did it actually make money" layer under funnels and attribution.
 - **[Web vitals](/docs/web-analytics/web-vitals)** – Core Web Vitals captured automatically. Page performance is an SEO and conversion input, and GA4's version of this is a separate tool.
 - **[PostHog AI](/docs/posthog-ai/allow-access)** – Natural language querying for non-technical marketing users. "Which campaign drove the most signups last month?" without needing HogQL or analyst support. ([Example prompts](/docs/posthog-ai/example-prompts))
 - **[self-driving](/docs/self-driving)** – Web analytics, product analytics, and session replay all feed the [self-driving](/docs/self-driving) loop, and there are scouts watching web analytics, web vitals, surveys, and customer analytics. For a growth team, the honest framing is conversion-path maintenance: broken funnels, dead links, regressed page performance. It will not write your positioning.
@@ -273,7 +272,6 @@ Usually **Web Analytics**, **Product Analytics**, or **Experiments**. Three comm
 | Web Analytics + Product Analytics | Data Pipelines | They're analyzing conversion but not feeding it back to ad platforms or CRM | "You're measuring real conversions – are you sending those back to Meta and Google so their algorithms can optimize?" |
 | Any Growth & Marketing products | Session Replay | They see a funnel drop-off but don't know *why* | "Your checkout funnel drops 40% at step 3. Want to watch what users are actually doing at that step?" |
 | Session Replay on signup or checkout, nobody watching | Replay Vision | The funnel shows the drop and the replays show why, but nobody has time to watch them | "How many checkout recordings did anyone watch last month? A scanner can read all of them and tag where people got stuck." |
-| Funnels and experiments running, revenue lives in Stripe | Revenue Analytics (*beta*) | They measure conversion but can't see what it's worth | "You know which channel converts. Do you know which one brings in the customers who pay the most?" |
 | Growth & Marketing stack established | Product Intelligence (for the product team) | Marketing/growth is in PostHog – the product team should be too | "Your growth team already uses PostHog for funnels and experiments. Has the product team seen what they can do with cohorts and retention analysis?" |
 
 ## Internal resources
@@ -289,7 +287,6 @@ Usually **Web Analytics**, **Product Analytics**, or **Experiments**. Three comm
 - **PostHog AI docs:** [Enable PostHog AI](/docs/posthog-ai/allow-access) · [Example prompts](/docs/posthog-ai/example-prompts)
 - **Heatmaps docs:** [Heatmaps](/docs/toolbar/heatmaps)
 - **Customer Analytics docs:** [Customer Analytics](/docs/customer-analytics)
-- **Revenue Analytics docs:** [Getting started](/docs/revenue-analytics/start-here) · [Revenue metrics](/docs/revenue-analytics/revenue-metrics)
 - **self-driving:** [How to pitch self-driving](/handbook/growth/sales/how-to-pitch-self-driving) · [Docs](/docs/self-driving)
 - **UTM tracking:** [UTM segmentation](/docs/data/utm-segmentation)
 - **Tutorial:** [How to track performance marketing](/tutorials/performance-marketing)

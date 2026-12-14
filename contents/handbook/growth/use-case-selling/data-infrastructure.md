@@ -81,9 +81,9 @@ Usually **Data Warehouse** or **Batch Exports**. Two common patterns:
  
 | Signal | Where to Find It | What It Means |
 |---|---|---|
-| Batch export spend | `Month product breakdown` in Customer Analytics | They're already exporting data. The Data Warehouse (bringing data in) is the natural next step, and they're likely not thinking of PostHog being their data warehouse. |
-| Data warehouse spend | `Month product breakdown` in Customer Analytics | They've connected external data sources. They're using PostHog as a data platform, not just analytics. |
-| Data warehouse spend climbing month over month | `Month product breakdown` in Customer Analytics | Spend tracks rows synced, so more data is moving. Data Infrastructure is an active use case. |
+| Active batch exports | `Usage dashboard` link in Customer Analytics | They're already exporting data. The Data Warehouse (bringing data in) is the natural next step, and they're likely not thinking of PostHog being their data warehouse. |
+| Active external data schemas | `Usage dashboard` link in Customer Analytics | They've connected external data sources. They're using PostHog as a data platform, not just analytics. |
+| High rows synced | `Usage dashboard` link in Customer Analytics | Significant data movement. Data Infrastructure is an active use case. |
 | Customer mentions Fivetran, Snowflake, or "data warehouse" in notes | `Tech Stack Signals` and account notes in Customer Analytics | Data team is involved. This use case may be relevant. |
 | HogQL usage is high | Usage metrics | Power users writing SQL. They're likely to want to query across external data too, or have more complex analytics needs/capabilities. |
  
@@ -211,7 +211,6 @@ Usually **Data Warehouse** or **Batch Exports**. Two common patterns:
 | Data team in PostHog | Any use case for other teams | Data team is in PostHog and advocates for it. Expand to product, engineering, or growth. | "Your data team loves PostHog. Which other teams could benefit? Product? Engineering? Growth?" |
 | Warehouse + insights, hand-rolled internal APIs | Endpoints | They've built a backend service to serve saved queries to another app | "Who maintains the API that serves these numbers to your internal tool? Endpoints does that without the service." |
 | Batch exports to Snowflake or BigQuery mostly to run BI | Warehouse (*beta*, waitlist) | They're running a second warehouse so Metabase can reach PostHog data | "What's in Snowflake besides your PostHog export? If it's mostly that, we can host it and your BI tool connects directly." |
-| Stripe connected as a source | Revenue Analytics (*beta*) | The data is already in PostHog. Revenue Analytics turns it into MRR and ARR views without anyone writing SQL | "You've already got Stripe in PostHog. Want MRR and revenue by plan without building the queries?" |
 | Warehouse sources connected | self-driving | Sources are already the hard part of setup, and failing syncs are a real recurring pain | "When a sync breaks, how long before someone notices? There's a scout that watches for exactly that and files it with the fix." |
  
 ## Internal resources

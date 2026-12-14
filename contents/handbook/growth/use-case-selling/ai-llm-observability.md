@@ -89,7 +89,6 @@ Usually **AI Observability** or **Product Analytics**. Two common patterns:
 | Company tags include "AI" or "LLM" or "ML" | Company info / tags | AI-native or AI-building company. This use case is likely relevant even if they haven't adopted AI Observability yet. |
 | High Product Analytics usage + AI company | Product usage + company type | They're using analytics but haven't connected model-level metrics. AI Observability is the add. |
 | Customer mentions Langfuse, Helicone, or "LLM costs" in notes | `Tech Stack Signals` and account notes in Customer Analytics | Direct signal. They're thinking about AI observability and may be using a competitor or building it in-house. |
-| They ship an MCP server | Their docs, or the ChatGPT and Claude directories | The clearest MCP Analytics signal there is. If agents can call their product, they need to know what those agents do. |
 
 ### PostHog usage signals
 
@@ -101,6 +100,13 @@ Usually **AI Observability** or **Product Analytics**. Two common patterns:
 | Error Tracking exceptions from AI/model code | Error tracking events | Model failures are happening. AI Observability gives context beyond the stack trace. |
 | `$mcp_tool_call` events in their project | Activity feed, filter for `$mcp_tool_call` | They've already wired up MCP Analytics. Skip the pitch and check they capture intent and identify the user behind the agent. |
 | Custom events for tool calls (e.g., `tool_called`, `mcp_request`) | Event property explorer | They're tracking agent usage by hand. MCP Analytics gives them intent, model, and failures without the upkeep. |
+
+### External signals
+
+| Signal | Where to Look | What It Means |
+|---|---|---|
+| They ship an MCP server | Their docs, or the ChatGPT and Claude directories | The clearest MCP Analytics signal there is. If agents can call their product, they need to know what those agents do. |
+| Their marketing pushes users toward their MCP or AI tools | Their blog, changelog, and launch posts | It's a company priority right now, so someone owns the numbers. Good time to ask how they measure adoption. |
 
 ## Command of the Message
 

@@ -40,7 +40,6 @@ Each use case has a full playbook with discovery questions, competitive position
 | Web Analytics | Growth & Marketing | |
 | Marketing Analytics *beta* | Growth & Marketing | |
 | Customer Analytics *beta* (B2B mode requires Group Analytics add-on) | Growth & Marketing | Product Intelligence |
-| Revenue Analytics *beta* | Growth & Marketing | Data Infrastructure |
 | Workflows | Growth & Marketing | Product Intelligence, Customer Experience |
 | AI Observability | AI/LLM Obs | Customer Experience |
 | AI Evals | AI/LLM Obs | Product Intelligence, Release Engineering |

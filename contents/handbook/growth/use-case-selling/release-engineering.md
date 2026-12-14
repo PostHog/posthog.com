@@ -170,7 +170,7 @@ Usually **Feature Flags**. Engineering team wants controlled rollouts. Common en
 | Flag approvals are Scale and Enterprise only | Teams on other plans who want PR-style review before a flag goes live won't have it | [Approvals](/docs/settings/approvals) turn a flag or experiment change into a change request that reviewers sign off on. On other plans, use existing code review processes (flags are in code). PostHog [activity logs](/docs/settings/activity-logs) track changes. |
 | Flags can't target behavioral cohorts out of the box | Teams want to target "did X in the last 30 days" and hit a wall | [Real-time cohorts](/docs/data/realtime-cohorts) (*beta*) fix this for simple event criteria. Sequences and lifecycle criteria still need a static cohort, and server-side local evaluation falls back to a `/flags` request. |
 | Choosing between Bayesian and frequentist | Teams arrive with a strong preference and expect you to have picked wrong | Not a limitation any more — we ship [both](/docs/experiments/statistics-frequentist), selectable per experiment, alongside [CUPED](/docs/experiments/cuped) variance reduction and [holdouts](/docs/experiments/holdouts). Ask which they use and match it. |
-| Stale flags accumulate in the codebase | Every flag-heavy team ends up with dead flags nobody dares delete | [Stale flag cleanup](/docs/feature-flags/cleaning-up-stale-flags) plus the [PostHog Desktop](/handbook/marketing/positioning/desktop) enricher, which annotates flag calls in the editor with live rollout and staleness. There's also a scout that watches for them. |
+| Stale flags accumulate in the codebase | Every flag-heavy team ends up with dead flags nobody dares delete | [Stale flag cleanup](/docs/feature-flags/cleaning-up-stale-flags). There's also a scout that watches for them. |
 
 ## Getting a customer started
 
@@ -193,7 +193,6 @@ Usually **Feature Flags**. Engineering team wants controlled rollouts. Common en
 - [ ] Review experiment results and use them to make a ship/no-ship decision
 - [ ] Plan second experiment to establish the workflow as a team habit
 - [ ] Point out [frequentist vs Bayesian](/docs/experiments/statistics-frequentist) early if they have a stats opinion
-- [ ] For flag-heavy teams, install PostHog Desktop and show the enricher annotating their own flag calls with live rollout data
 
 ## Cross-sell pathways from this use case
 
@@ -206,7 +205,6 @@ Usually **Feature Flags**. Engineering team wants controlled rollouts. Common en
 | Feature Flags + Experiments | Error Tracking / Observability | They're catching issues via experiments but want proactive error detection | "You're catching regressions through experiments. Error Tracking would catch exceptions before they show up in your metrics." |
 | AI product releasing prompt/model changes | AI/LLM Observability | They need to detect quality regressions that error tracking won't catch | "After your last prompt change, did output quality hold up? AI Evals would tell you automatically." |
 | Flags + Experiments + Error Tracking all active | self-driving | They have every signal source the loop needs and are still triaging by hand | "You're already catching regressions after a rollout. Want the agent to investigate and open the PR while you sleep?" |
-| Hundreds of flags, unclear which are dead | PostHog Desktop | Flag debt is invisible in the editor, which is where engineers actually live | "Your engineers can't tell which flags are still doing anything without leaving their editor. The enricher annotates every flag call with its live rollout inline." |
 
 ## Internal resources
 
@@ -215,7 +213,6 @@ Usually **Feature Flags**. Engineering team wants controlled rollouts. Common en
 - **Session Replay docs:** [Session Replay](/docs/session-replay)
 - **Experiment statistics:** [Frequentist](/docs/experiments/statistics-frequentist) · [Bayesian](/docs/experiments/statistics-bayesian) · [CUPED](/docs/experiments/cuped) · [Holdouts](/docs/experiments/holdouts) · [Warehouse metrics](/docs/experiments/data-warehouse)
 - **self-driving:** [How to pitch self-driving](/handbook/growth/sales/how-to-pitch-self-driving) · [Docs](/docs/self-driving) · [Anatomy of a PR](/docs/self-driving/anatomy-of-a-pr)
-- **PostHog Desktop:** [Positioning](/handbook/marketing/positioning/desktop)
 - **Competitive battlecard:** *To be added: LaunchDarkly competitive positioning*
 
 ## Appendix: Company archetype considerations
