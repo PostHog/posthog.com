@@ -82,7 +82,7 @@ This is helpful if you've built your own error handling logic or want to capture
 
 ### Error tracking configuration
 
-You can configure error tracking behavior when setting up PostHog:
+You can configure error tracking behavior when setting up PostHog. Add these options to the same manual setup:
 
 <CalloutBox type="fyi" title="Flutter web apps use minified stack trace frames">
 
@@ -92,6 +92,7 @@ Flutter web apps generate minified stack trace frames by default, which may caus
 
 ```dart file=Dart
 final config = PostHogConfig('<ph_project_token>');
+config.host = '<ph_client_api_host>';
 // Configure error tracking
 config.errorTrackingConfig.inAppIncludes.add('package:your_app');
 config.errorTrackingConfig.inAppExcludes.add('package:third_party_lib');

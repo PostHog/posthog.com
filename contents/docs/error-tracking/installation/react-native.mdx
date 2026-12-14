@@ -68,7 +68,7 @@ export const posthog = new PostHog('<ph_project_token>', {
 
 <Step title="Set up error boundaries" badge="optional">
 
-You can use the `PostHogErrorBoundary` component to capture rendering errors thrown by components:
+You can use the `PostHogErrorBoundary` component to capture rendering errors thrown by components. Put it inside the `PostHogProvider` from the install step:
 
 ```jsx file=React Native
 import { PostHogProvider, PostHogErrorBoundary } from 'posthog-react-native'
@@ -76,7 +76,7 @@ import { View, Text } from 'react-native'
 
 const App = () => {
   return (
-    <PostHogProvider projectToken="<ph_project_token>">
+    <PostHogProvider projectToken="<ph_project_token>" options={{ host: '<ph_client_api_host>' }}>
       <PostHogErrorBoundary
         fallback={YourFallbackComponent}
         additionalProperties={{ screen: "home" }}

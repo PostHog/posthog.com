@@ -71,6 +71,7 @@ Surveys are enabled by default. If you want to disable surveys, you can do so wh
 
 ```dart file=main.dart
 final config = PostHogConfig('<ph_project_token>');
+config.host = '<ph_client_api_host>';
 
 config.surveys = false; // Disable surveys
 ```
