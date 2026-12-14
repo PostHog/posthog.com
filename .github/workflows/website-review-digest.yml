@@ -1,0 +1,36 @@
+name: Website review digest
+
+permissions:
+    pull-requests: read
+
+on:
+    schedule:
+        - cron: '0 15 * * 1-5'
+    workflow_dispatch:
+
+jobs:
+    digest:
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+
+        steps:
+            - name: Post PRs waiting for website review
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  SLACK_WEBHOOK_URL: ${{ secrets.WEBSITE_REVIEW_SLACK_WEBHOOK_URL }}
+              run: |
+                  prs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+                      --jq '.[] | select((.draft | not) and any(.requested_teams[]; .slug == "website"))' \
+                      | jq -s 'sort_by(.created_at)')
+
+                  count=$(jq length <<< "$prs")
+                  if [ "$count" -eq 0 ]; then
+                      echo "No PRs are waiting for website review."
+                      exit 0
+                  fi
+
+                  list=$(jq -r '.[] | "• \(.title) (#\(.number), \(.user.login), \(((now - (.created_at | fromdate)) / 86400 | floor))d)\n  \(.html_url)"' <<< "$prs")
+                  text=$(printf 'Waiting for website team review (%s):\n\n%s' "$count" "$list")
+
+                  jq -n --arg text "$text" '{text: $text}' \
+                      | curl -fsS -X POST -H 'Content-Type: application/json' --data @- "$SLACK_WEBHOOK_URL"
