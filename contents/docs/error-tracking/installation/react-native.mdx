@@ -34,6 +34,7 @@ You can autocapture exceptions by configuring the `errorTracking` when setting u
 
 ```jsx file=React Native
 export const posthog = new PostHog('<ph_project_token>', {
+  host: '<ph_client_api_host>',
   errorTracking: {
     autocapture: {
       uncaughtExceptions: true,

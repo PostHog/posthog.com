@@ -32,7 +32,7 @@ Exception autocapture can be enabled during initialization of the PostHog client
 
 ```python file=Python
 from posthog import Posthog
-posthog = Posthog("<ph_project_token>", enable_exception_autocapture=True, ...)
+posthog = Posthog("<ph_project_token>", host="<ph_client_api_host>", enable_exception_autocapture=True)
 ```
 
 We recommend setting up and using [contexts](/docs/libraries/python#posthognew_context) so that exceptions automatically include distinct IDs, session IDs, and other properties you can set up with tags.
