@@ -108,7 +108,7 @@ export const productOSNav = {
         },
         { name: 'Platform tools' },
         { name: 'User activity', url: '/activity' },
-        { name: 'User profiles', url: '/profiles' },
+        { name: 'User profiles', url: '/docs/data/anonymous-vs-identified-events' },
         { name: 'Notebooks', url: '/notebooks' },
         { name: 'Toolbar', url: '/toolbar' },
         { name: 'Platform packages', url: '/platform-packages' },
