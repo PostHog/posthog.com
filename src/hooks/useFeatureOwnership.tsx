@@ -40,6 +40,12 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         owner: ['analytics'],
         label: 'feature/events',
     },
+    'admin-console': {
+        feature: 'PostHog Admin console',
+        owner: ['developer-experience'],
+        notes: 'The shared console framework and navigation. Product teams own the tools they add.',
+        label: false,
+    },
     'agent-proxy': {
         feature: 'Agent proxy',
         owner: ['agent-infrastructure'],
@@ -107,6 +113,12 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         owner: ['surfaces'],
         label: 'feature/background-agents',
     },
+    'api-codegen': {
+        feature: 'API code generation',
+        owner: ['developer-experience'],
+        notes: 'OpenAPI schema checks, generated TypeScript clients, and MCP tool code generation.',
+        label: false,
+    },
     'api-structure': {
         feature: 'API structure',
         owner: [],
@@ -158,7 +170,7 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         owner: ['developer-experience'],
         notes: (
             <>
-                PostMono selects backend tests and helps Trunk assign merge queue lanes. See{' '}
+                GitHub Actions, Depot CI, Trunk, flaky test quarantine, and workflow-plan (hogli ci:plan). See{' '}
                 <Link to="/handbook/engineering/developer-experience">Developer experience</Link>.
             </>
         ),
@@ -173,8 +185,14 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
     'product-foundation': {
         feature: 'Product foundation and shared mechanisms',
         owner: ['developer-experience'],
-        notes: 'Product layout, isolation with Hoglint and its explorer, facades, base classes, webhook ingress, and egress.',
+        notes: 'Product scaffolding, isolation, facades, base classes, hogli product:lint, and hogli product:maturity.',
         label: 'team-devex',
+    },
+    'code-ownership': {
+        feature: 'Code ownership and reviewer routing',
+        owner: ['developer-experience'],
+        notes: 'The owners-yaml package resolves owners.yaml and product.yaml for hogli owners:who and required owner approvals.',
+        label: false,
     },
     cohorts: {
         feature: 'Cohorts',
@@ -261,6 +279,12 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         ),
         label: false,
     },
+    'dependency-tooling': {
+        feature: 'Dependency updates and publishing',
+        owner: ['developer-experience'],
+        notes: 'Shared Renovate configuration, dependency checks, package releases, and container image publishing.',
+        label: false,
+    },
     'django-migrations': {
         feature: 'Django migration tooling',
         owner: ['developer-experience'],
@@ -279,7 +303,7 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
     'engineering-analytics': {
         feature: 'Engineering analytics',
         owner: ['developer-experience'],
-        notes: 'CI and pull request data per team: merge times, CI health, and flaky tests.',
+        notes: 'CI costs, run times, flaky tests, merge times, and reverted pull requests by team.',
         label: false,
     },
     'error-tracking': {
@@ -317,6 +341,12 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         owner: ['agent-infrastructure'],
         label: 'feature/hog-harness',
     },
+    hoglint: {
+        feature: 'Hoglint',
+        owner: ['developer-experience'],
+        notes: 'Checks product boundaries in Python and Django. Hoglint Explorer shows dependencies and existing violations.',
+        label: false,
+    },
     hogql: {
         feature: 'HogQL',
         owner: ['data-tools'],
@@ -349,8 +379,14 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
     'local-development': {
         feature: 'Local development (hogli, devboxes)',
         owner: ['developer-experience'],
-        notes: 'phrocs, Flox, worktrees, local sandboxes, PR previews, and SizeBerg for disk usage on macOS.',
+        notes: 'Flox, phw worktrees, hogli watch, local sandboxes, PR previews, and devbox integrations with Coder and Hogland.',
         label: 'local-dev',
+    },
+    phrocs: {
+        feature: 'phrocs',
+        owner: ['developer-experience'],
+        notes: 'Terminal UI and MCP server for managing local services and reading their logs.',
+        label: false,
     },
     loops: {
         feature: 'Loops',
@@ -486,6 +522,12 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         notes: 'GitHub pull request inbox for macOS.',
         label: false,
     },
+    postmono: {
+        feature: 'PostMono',
+        owner: ['developer-experience'],
+        notes: 'Selects backend tests and uses dependency data to assign merge queue lanes.',
+        label: false,
+    },
     'posthog-commands': {
         feature: 'PostHog commands',
         owner: ['developer-experience'],
@@ -499,7 +541,13 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
     'posthog-review': {
         feature: 'PostHog Review',
         owner: ['developer-experience'],
-        notes: 'AI code review bot on PRs, also known as ReviewHog.',
+        notes: 'ReviewHog reviews pull requests, checks later pushes, and runs deeper reviews when needed.',
+        label: false,
+    },
+    'pr-assets': {
+        feature: 'Pull request screenshots and videos',
+        owner: ['developer-experience'],
+        notes: 'gh-pr-assets, hogli pr:upload-image, and hogli pr:upload-video.',
         label: false,
     },
     'project-homepage': {
@@ -551,6 +599,12 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
     replay: {
         feature: 'Replay',
         owner: ['replay'],
+    },
+    'repo-tooling': {
+        feature: 'Repository tooling for developers and agents',
+        owner: ['developer-experience'],
+        notes: 'AGENTS.md, repo skills, hogli ci:preflight, and hogli ci:insights.',
+        label: false,
     },
     'reverse-proxy': {
         feature: 'Reverse proxy',
@@ -674,6 +728,12 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         owner: ['analytics'],
         label: false,
     },
+    sizeberg: {
+        feature: 'SizeBerg',
+        owner: ['developer-experience'],
+        notes: 'Estimates the disk space you can reclaim from worktrees, dependencies, and build caches on macOS.',
+        label: false,
+    },
     sso: {
         feature: 'SSO',
         owner: ['platform-features'],
@@ -684,7 +744,8 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         owner: ['developer-experience'],
         notes: (
             <>
-                AI approval agent for PRs. See{' '}
+                PR approvals, reviewer requests, and owner approval checks. The change prover verifies eligible changes.
+                See{' '}
                 <Link to="/handbook/engineering/how-we-review#enabling-stamphog-on-a-repo">
                     Enabling Stamphog on a repo
                 </Link>
@@ -749,7 +810,7 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
     'visual-review': {
         feature: 'Visual review',
         owner: ['developer-experience'],
-        notes: 'Screenshot regression checks on PRs, with an approval flow.',
+        notes: 'Screenshot comparisons on PRs, baseline approvals, and Storybook quarantine.',
         label: false,
     },
     'vscode-extension': {
@@ -760,6 +821,12 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
     'web-analytics': {
         feature: 'Web analytics',
         owner: ['analytics'],
+    },
+    'webhook-ingress-egress': {
+        feature: 'Shared webhook ingress and outbound requests',
+        owner: ['developer-experience'],
+        notes: 'Webhook routing, egress domains, and GitHub API rate limits. Product teams own their integrations.',
+        label: false,
     },
     'webhook-delivery': {
         feature: 'Webhook delivery service',
