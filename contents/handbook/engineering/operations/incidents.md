@@ -155,7 +155,7 @@ For a security incident, agree on public comms with the incident team first. Goi
 
 If we need to update a _specific_ customer, such as an org that's causing an incident, tell them as soon as possible:
 
-- Look up the customer's org in Vitally to see if the org has an Account Exec assigned (`PostHog Default Dashboard` / righthand column, scroll down to `Key Roles`.) If so, let the AE know about the situation early.
+- Look up the customer's org in Customer Analytics to see if the org has an Account Exec assigned (`PostHog Default Dashboard` / righthand column, scroll down to `Key Roles`.) If so, let the AE know about the situation early.
 - Contact the admins of the impacted organization.
 - Use PostHog Support. Ask the customer's assigned person (check Vitally) or the <SmallTeam slug="support">Support team</SmallTeam> to create tickets and handle the comms for you, but don't wait if it's urgent.
 - Before you send any comms, check with the Incident Lead. Then share a ticket link in the incident channel.
