@@ -87,7 +87,7 @@ While PostHog uses cookies by default, it can be [configured not to use cookies]
 
 #### How much does PostHog cost?
 
-PostHog Cloud is [free to use up to 1 million events per month](/pricing), plus 5,000 web and 2,500 mobile recordings. Paid plans include support for multiple projects, and advanced features like [A/B and multivariate testing](/manual/experimentation), [correlation analysis](/manual/correlation), [cohorts](/manual/cohorts) and [group analytics](/docs/product-analytics/group-analytics).
+PostHog Cloud is [free to use up to 1 million events per month](/pricing), plus 5,000 web and 2,500 mobile recordings. Paid plans include support for multiple projects, and advanced features like [A/B and multivariate testing](/docs/experiments), [correlation analysis](/docs/product-analytics/funnels), [cohorts](/docs/data/cohorts) and [group analytics](/docs/product-analytics/group-analytics).
 
 <WizardCTA />
 

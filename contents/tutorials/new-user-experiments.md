@@ -181,7 +181,7 @@ export default Upload;
 Once we’ve made these changes, the next steps are to:
 
 1. launch the experiment in PostHog
-2. ensure the flags are working locally with our [toolbar](/manual/toolbar)
+2. ensure the flags are working locally with our [toolbar](/docs/toolbar)
 3. merge changes (behind feature flags) in production
 4. start to gather results from real, new users
 
@@ -191,7 +191,7 @@ Once results start to show up in PostHog, we can say we’ve successfully set up
 
 ## Further reading
 
-If you’re looking to learn more about feature flags, check out our [product manual](/manual/experimentation) to learn all about their features.
+If you’re looking to learn more about feature flags, check out our [product manual](/docs/experiments) to learn all about their features.
 
 You can also learn about how to run Experiments without feature flags in [this tutorial](/docs/experiments/running-experiments-without-feature-flags).
 

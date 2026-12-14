@@ -38,7 +38,7 @@ Want to know more about what we're up to? [Subscribe to our new newsletter](http
 
 ### Beta: Improving query performance by combining persons and events
 
-We're getting ready to make a substantial change to the way [persons](/manual/persons) and [events](/manual/events) work by essentially combining them and adding person ids and properties _onto_ events. 1.39.0 gives you the chance to try the feature ahead of the full release. Here's how:
+We're getting ready to make a substantial change to the way [persons](/docs/data/persons) and [events](/docs/data/events) work by essentially combining them and adding person ids and properties _onto_ events. 1.39.0 gives you the chance to try the feature ahead of the full release. Here's how:
 
 - **PostHog Cloud:** No action is needed, as we're rolling this test out steadily behind a feature flag. If you're eager to be included from the start, [let us know](https://app.posthog.com/home#supportModal) to see about joining our beta group.
 -  **Self-hosted users:** First, you need to [run async migration number 0006](/docs/runbook/async-migrations). Afterwards, change your `PERSON_ON_EVENTS_ENABLED` [instance setting](/docs/self-host/configure/instance-settings) to `true`. As with other instance settings, you'll need to be [a Staff user](/docs/self-host/configure/instance-settings#staff-users) to make changes.
@@ -61,7 +61,7 @@ Check [our library docs](/docs/integrate/libraries) to find out more about what 
 
 ### New: Expo-compatible React Native library
 
-We've rewritten the React Native library completely, in Typescript. That brings it up to a 2.0 which has no external iOS or Android library dependencies and is fully [expo-compatible](https://expo.dev/). The upgraded library now support PostHog [autocapture](/docs/integrate/client/react-native), as well as the [feature flags](/manual/feature-flags) and [group analytics](/docs/product-analytics/group-analytics) upgrades mentioned above.
+We've rewritten the React Native library completely, in Typescript. That brings it up to a 2.0 which has no external iOS or Android library dependencies and is fully [expo-compatible](https://expo.dev/). The upgraded library now support PostHog [autocapture](/docs/integrate/client/react-native), as well as the [feature flags](/docs/feature-flags) and [group analytics](/docs/product-analytics/group-analytics) upgrades mentioned above.
 
 > Want to upgrade your library? The minimum version requirement is [PostHog 1.38.0](/blog/the-posthog-array-1-38-0). Check the [React Native library docs](/docs/integrate/client/react-native) for more info.
 
