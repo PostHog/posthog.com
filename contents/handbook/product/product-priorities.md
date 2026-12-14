@@ -45,6 +45,8 @@ Collecting each of these data types is the first goal for every customer. We sho
 
 ## How we should think about our products, features, and tools
 
+We are not building new products right now. We will in the future, but for now everything we build should make our existing products better. See [deciding which products we build](/handbook/which-products) for more.
+
 Everything we build on top of that data falls into one of three categories: puts data to use, is "data-adjacent," or doesn't use data.
 
 **Puts data to use:** user-defined queries, product analytics queries like trends, funnels, and paths, SQL, dashboards, web analytics, replay vision, feature flags, experiments, customer analytics, scouts, reports, endpoints, marketing analytics, surveys, heatmaps, workflows, destinations, batch exports, notebooks, etc. These are the most valuable products, features, and tools, and thus will get the most consideration for staffing, marketing, and sales.

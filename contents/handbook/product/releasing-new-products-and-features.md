@@ -9,6 +9,8 @@ import { CalloutBox } from 'components/Docs/CalloutBox'
 
 This guide walks you through the full lifecycle of releasing new products and features at PostHog, from initial planning to general availability.
 
+We are not building new products right now (see [deciding which products we build](/handbook/which-products)), so for now this mostly applies to new features. The new product steps will apply again when we start building new products in the future.
+
 For complete step-by-step checklists when creating a new product, use <PrivateLink url="https://github.com/PostHog/requests-for-comments-internal/blob/main/_TEMPLATES/request-for-comments-new-product.md">the new product RFC template</PrivateLink>.
 
 ## Overview of the product lifecycle
