@@ -6,7 +6,7 @@ const LINE_PX = 24
 const TOAST_MS = 2400
 
 const HELP = (
-    <span className="flex items-center gap-1.5">
+    <span className="flex flex-wrap items-center gap-1.5">
         <Kbd size="sm">j</Kbd>
         <Kbd size="sm">k</Kbd> scroll · <Kbd size="sm">g</Kbd>
         <Kbd size="sm">G</Kbd> top and bottom · <Kbd size="sm">q</Kbd> to try to quit
@@ -93,7 +93,7 @@ export default function Pager({ rootRef }: { rootRef: React.RefObject<HTMLElemen
         <div className="sticky bottom-0 z-10 mt-12">
             <div
                 role="status"
-                className={`absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded border border-primary bg-primary px-3 py-2 font-code text-xs text-primary shadow-lg transition-opacity ${
+                className={`absolute bottom-full left-1/2 mb-2 w-max max-w-full -translate-x-1/2 rounded border border-primary bg-primary px-3 py-2 font-code text-xs text-primary shadow-lg transition-opacity ${
                     toast ? 'opacity-100' : 'pointer-events-none opacity-0'
                 }`}
             >
