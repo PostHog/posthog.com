@@ -29,7 +29,7 @@ A critical part of being successful in this role is going to be tagging and orga
 How you tag accounts will largely be up to how you plan to think about and work with them, but can start with suggested taxonomies like:
 
 1. Startup, SMB, Enterprise
-2. AI, Trad,
+2. AI, Traditional
 3. High touch, low touch, nurturing, disengaged
 4. Medical, Dev tooling, finance, media, crypto, education, legal & compliance, [industrial](https://www.youtube.com/watch?v=HrU-sraS7Q0&list=PLbHtATVoSUDbKj25EBzSgJJ4VYwuN2iVO), etc…
 5. B2B, B2C
