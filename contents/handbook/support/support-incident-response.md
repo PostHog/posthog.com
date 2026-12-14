@@ -141,7 +141,7 @@ You don't need to copy every single update from the incident channel. Just share
 
 ## Restrictions during an incident
 
-If the incident team asks support or CS to stop doing something, such as impersonating users, they should say who lifts the restriction and post in #team-support when it's lifted. If they don't say, ask. Without an all-clear, people keep asking if it still applies.
+If the incident team asks support or CS to stop doing something, such as impersonating users, they should say who lifts the restriction and post in #team-support when it's lifted. If they don't say, ask. Without an all-clear, nobody knows if it still applies.
 
 ## Working with the Comms Lead
 

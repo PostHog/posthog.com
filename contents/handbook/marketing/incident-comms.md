@@ -102,14 +102,14 @@ Large or linked incidents
 Security incidents and data breaches
 ------------------------------------
 
--   **Hector reviews breach comms.** Hector must review all comms about a data breach, and any comms that may involve the authorities. Don't commit to working with the authorities without his approval.
--   **Add a retroactive status page entry.** If we couldn't declare the incident publicly while it was active, add it to the status page as a retroactive incident when we disclose it. This keeps our public incident history complete. Don't notify subscribers: these incidents usually have their own disclosure flow, so affected users already get their own emails.
+-   **Get a legal review.** Hector must review all comms about a data breach, and any comms that may involve the authorities. Don't commit to working with the authorities without his approval.
+-   **Add a retroactive status page entry.** If we couldn't declare the incident publicly while it was active, add it to the status page as a retroactive incident when we disclose it. This keeps our public incident history complete. Don't notify subscribers. These incidents usually have their own disclosure flow, so affected users already get emails.
 -   **Publish the disclosure on the blog.** Then add an advisory to [security advisories](/handbook/company/security-advisories) that links to it.
--   **Write it carefully:**
+-   **How to write it:**
     -   Say sorry.
     -   Lead with what happened, what it means for users, and what we're doing about it. Put any wider context after that.
-    -   "Attack" is fine. We don't need to call it a breach.
-    -   Don't use a hog. A header with only text shows we're taking it seriously.
+    -   Calling it an "attack" rather than a "breach" is fine.
+    -   Don't use a hog. A text-only header reads as more serious.
 -   **Tell the company how to use the disclosure.** When it goes live, share guidance like this:
     -   If you're in Sales or Support, you can use the blog post and Support's customer FAQ with customers, at your discretion.
     -   If you're not in these teams, don't share the post on social or comment on it publicly. Marketing monitors social and replies if needed.
@@ -126,7 +126,7 @@ Plenty of people work across several PostHog organizations. Bulk emails should s
 3.  Save the name to each person as a person property with a unique name, such as `incident_123_org_name`.
 4.  Pull it into the email with [Liquid](/docs/workflows/email/liquid), and set a fallback that shouldn't ever appear: `{{ person.properties.incident_123_org_name | default: 'your organization' }}`.
 
-Validating the export is the slow part of this, so leave time for it. Once you're all set, use **Preview as** in the Workflows email editor for a user or two, to make sure the org names are correctly shown to their owners.
+Validating the export is the slow part of this, so leave time for it. Then use **Preview as** in the Workflows email editor for a user or two, to make sure the org names are correctly shown to their owners.
 
 What does the Comms Lead not do?
 ----------------------------
