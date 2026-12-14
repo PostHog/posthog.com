@@ -58,7 +58,7 @@ Some incidents require a public post-mortem. We publish these on our [public pos
 - Directly disrupts customers' own services (such as SDK bugs breaking customer sites)
 - Results in extended unavailability of PostHog services for customers
 
-For security incidents, publish the public post-mortem on the blog instead, and add an advisory to [security advisories](/handbook/company/security-advisories) that links to it. See [security incidents and data breaches](/handbook/marketing/incident-comms#security-incidents-and-data-breaches).
+For incidents that need wider public disclosure, publish the post-mortem on the blog instead, and add a [security advisory](/handbook/company/security-advisories) that links to it. See [security incidents and data breaches](/handbook/marketing/incident-comms#security-incidents-and-data-breaches).
 
 ### Process
 

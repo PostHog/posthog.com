@@ -96,12 +96,68 @@ Let the team know in #team-support (on the thread for the incident) when you've 
 
 ### The customer FAQ
 
-For major and security incidents, one standardized response isn't enough. Support, Sales, CS, and FDE all write to customers, and without one source of wording people go off script. Start a customer FAQ on day one:
+For major and security incidents, one standardized response isn't enough. Support, Sales, CS, and FDE all write to customers, and without one source of wording people go off script. Start a customer FAQ on day one, for each incident or in the overview channel:
 
 - Make it the only place these teams take wording from, and pin it in the customer-facing channels.
-- Split it into **approved** and **pending** answers.
-- Answer the obvious questions before each email goes out, such as "Am I affected?" and "Was my key used?". Then add the real questions as they come in.
+- Split it into **approved** and **pending** answers. Answer the obvious questions before each email goes out, then add the real ones as they come in.
 - The Comms Lead reviews and approves new answers.
+
+Start from this template:
+
+```markdown
+# [Incident name]: customer FAQ and approved wording
+
+**Internal only.** Share the wording, never this doc or its links.
+Owner: [name] · Last updated: [date]
+
+## How to use this
+
+- **Approved** answers are safe to send as written, or in your own words if the meaning stays the same.
+- **Pending** answers aren't approved yet. Use the holding line until they are.
+- Support owns these tickets. Don't escalate them to security. If a question isn't here, use the holding line and add it to Pending.
+- Don't write your own answers. For the timeline and root cause, link the post-mortem.
+
+Sources: [status page] · [post-mortem] · [security advisory] · [emails sent] · [comms plan]
+
+## Approved: all incidents
+
+### Holding line
+> Our security team is still working on this, so we can't share the full details yet. I'll update you as soon as we can.
+
+### "What happened?"
+> We've published a full write-up here: [post-mortem link]. If you have questions it doesn't answer, let us know.
+
+### "Why didn't you tell us sooner?"
+> We waited until we'd closed every way in that we knew about before we announced it publicly, so we didn't put customers at further risk. You can read the full timeline here: [post-mortem link]
+
+### "Am I affected?"
+> We've emailed everyone we've identified as affected. If you haven't had an email from us, there's nothing you need to do. If that changes, we'll contact you directly.
+
+- Never say "you weren't affected". "Not to our knowledge" is as far as we go.
+
+### "How many people were affected?"
+> [Figures from the post-mortem, word for word]
+
+### Standard ending
+> If we've emailed you, follow the steps in the email. If you have questions, email security@posthog.com.
+
+## Approved: [incident number and name]
+
+Emails sent: [broadcast links]
+
+### "[Question]"
+> [Approved answer]
+
+- [What not to say, who approved it and when, an example ticket]
+
+## Pending approval
+
+### [Question]
+- Asked in: [ticket or thread]
+- Waiting on: [who]
+```
+
+When you write answers, stop at what we know. "We have no evidence that…" is fine. "We can rule it out" isn't, unless security confirms it.
 
 ## Handling incoming tickets during an incident
 
@@ -118,7 +174,7 @@ Example response:
 
 This includes tickets sent to security@posthog.com. For large incidents, share the incident's ticket view in the overview channel on day one, so everyone can see the ticket load.
 
-During a security incident, support picks up the tickets sent to security@posthog.com and owns them, with a holding line. This lets the security team focus on the fix.
+During a security incident, support owns the tickets sent to security@posthog.com and replies with a holding line, so the security team can focus on the fix.
 
 If you're seeing the same issue across multiple tickets, drop a note in the incident channel. Sometimes support spots patterns before monitoring does. Also share this in #team-support so the rest of the team knows what to expect.
 
@@ -141,7 +197,7 @@ You don't need to copy every single update from the incident channel. Just share
 
 ## Restrictions during an incident
 
-If the incident team asks support or CS to stop doing something, such as impersonating users, they should say who lifts the restriction and post in #team-support when it's lifted. If they don't say, ask. Without an all-clear, nobody knows if it still applies.
+If the incident team asks support or CS to stop doing something, such as impersonating users, they should say who lifts the restriction and post in #team-support when it's lifted. If they don't, ask. Without an all-clear, nobody knows if it still applies.
 
 ## Working with the Comms Lead
 

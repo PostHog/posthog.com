@@ -40,6 +40,8 @@ Reach out before customers ask, even if it’s just to say, “We’re aware and
 | **SEV 3 – Minor** | Limited impact or slow recovery. | Billing sync delays, isolated org issues. | Slack | Start and close |
 | **SEV 4 – Informational / Planned** | Maintenance or recovered incidents. | DB upgrade, scaling events. | Email or Slack broadcast | Before \+ after window |
 
+> **Security incidents are the exception.** Don't broadcast until the incident lead and Comms Lead agree on timing, because going public early can tip off an attacker. Use Support's [customer FAQ](/handbook/support/support-incident-response#the-customer-faq) for wording. See [security incidents and data breaches](/handbook/marketing/incident-comms#security-incidents-and-data-breaches).
+
 ## **Templates**
 
 ### **Emergency (SEV 0)**
