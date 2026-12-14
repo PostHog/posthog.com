@@ -3,7 +3,7 @@ import { Step } from '../../../../src/components/Docs/Steps'
 import { CallToAction } from '../../../../src/components/CallToAction'
 
 interface StepVerifySymbolSetsUploadProps {
-    symbolType?: 'source maps' | 'mappings' | 'dSYMs' | 'debug symbols'
+    symbolType?: 'source maps' | 'mappings' | 'dSYMs' | 'debug symbols' | 'sources'
 }
 
 export const StepVerifySymbolSetsUpload: React.FC<StepVerifySymbolSetsUploadProps> = ({

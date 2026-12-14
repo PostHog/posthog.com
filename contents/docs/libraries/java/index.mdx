@@ -180,6 +180,20 @@ Tracing headers are client-controlled analytics context, not authentication or a
 
 Request context is stored in a `ThreadLocal`. It applies to work on the same thread while the scope is active. If your framework moves work across threads, propagate the context explicitly in your framework integration.
 
+## Error tracking
+
+Capture an exception with `captureException`:
+
+```java
+try {
+    invoiceService.charge(invoiceId);
+} catch (Exception e) {
+    posthog.captureException(e, "distinct_id_of_the_user");
+}
+```
+
+To also capture the exceptions that no code catches, set `captureUncaughtExceptions(true)` on the config. For the full setup guide, including Spring Boot and uploading your sources, see the [Java error tracking installation docs](/docs/error-tracking/installation/java).
+
 ## Feature flags
 
 import FeatureFlagsLibsIntro from "../_snippets/feature-flags-libs-intro.mdx"
