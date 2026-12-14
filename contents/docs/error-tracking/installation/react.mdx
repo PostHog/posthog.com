@@ -32,10 +32,12 @@ When enabled, this automatically captures `$exception` events when errors are th
 You can use the `PostHogErrorBoundary` component to capture rendering errors thrown by components:
 
 ```javascript file=JavaScript
+import posthog from 'posthog-js'
 import { PostHogProvider, PostHogErrorBoundary } from '@posthog/react'
+
 const Layout = () => {
   return (
-    <PostHogProvider apiKey="<ph_project_token>">
+    <PostHogProvider client={posthog}>
       <PostHogErrorBoundary
         fallback={<YourFallbackComponent />} // (Optional) Add a fallback component that's shown when an error happens.
       >

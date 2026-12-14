@@ -28,7 +28,7 @@ Once PostHog is initialized, you should be able to capture events. For your expe
 For this tutorial, let's report a conversion event when a user clicks a CTA. In server SDKs like PHP, this can be called when a specific route is visited or reported from your client side app.
 
 ```php
-PostHog\PostHog::capture([
+PostHog::capture([
         'distinct_id' => 'user_distinct_id', 
         'event' => 'cta clicked'
     ])
@@ -59,7 +59,7 @@ PostHog\PostHog::capture([
 Use the PostHog SDK to call the experiment flag and update how your page renders based on the assigned variant.
 
 ```php
-$variant = PostHog\PostHog::getFeatureFlag('your-experiment-key', 'user_distinct_id')
+$variant = PostHog::getFeatureFlag('your-experiment-key', 'user_distinct_id')
 
 if ($variant === 'test') {
     // Show test variant

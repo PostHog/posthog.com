@@ -43,20 +43,20 @@ if (matchedFlag?.variant == 'variant-key') { // replace 'variant-key' with the k
 
 <Step title="Server-side rendering" badge="required">
 
-Use `posthog-node` to evaluate feature flags on the server. Initialize PostHog in your API route or loader:
+Use `posthog-node` to evaluate feature flags on the server. Initialize PostHog in your loader or action:
 
-```typescript file=app/api/example/route.ts
+```typescript file=app/routes/example.tsx
 import { PostHog } from 'posthog-node'
 
-const posthog = new PostHog(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN!, {
-    host: process.env.NEXT_PUBLIC_POSTHOG_HOST
+const posthog = new PostHog('<ph_project_token>', {
+    host: '<ph_client_api_host>'
 })
 ```
 
 **Basic flag implementation**
 
 ```javascript
-const flags = await client.evaluateFlags('distinct_id_of_your_user', { flagKeys: ['flag-key'] })
+const flags = await posthog.evaluateFlags('distinct_id_of_your_user', { flagKeys: ['flag-key'] })
 if (flags.isEnabled('flag-key')) {
     // Your code if the flag is enabled
     // Optional: fetch the payload
@@ -67,7 +67,7 @@ if (flags.isEnabled('flag-key')) {
 **Multivariate flags**
 
 ```javascript
-const flags = await client.evaluateFlags('distinct_id_of_your_user', { flagKeys: ['flag-key'] })
+const flags = await posthog.evaluateFlags('distinct_id_of_your_user', { flagKeys: ['flag-key'] })
 const enabledVariant = flags.getFlag('flag-key')
 if (enabledVariant === 'variant-key') {  // replace 'variant-key' with the key of your variant
     // Do something differently for this user

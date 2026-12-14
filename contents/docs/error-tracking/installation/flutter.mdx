@@ -28,10 +28,11 @@ This configuration is client-side only. Support for remote configuration in the 
 
 </CalloutBox>
 
-You can autocapture exceptions by configuring the `errorTrackingConfig` when setting up PostHog:
+You can autocapture exceptions by configuring the `errorTrackingConfig` when setting up PostHog. This uses the manual setup from the install step, with `com.posthog.posthog.AUTO_INIT` set to `false`:
 
 ```dart file=Dart
 final config = PostHogConfig('<ph_project_token>');
+config.host = '<ph_client_api_host>';
 // Enable exception autocapture
 config.errorTrackingConfig.captureFlutterErrors = true;
 config.errorTrackingConfig.capturePlatformDispatcherErrors = true;

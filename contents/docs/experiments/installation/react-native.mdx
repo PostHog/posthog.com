@@ -74,11 +74,11 @@ Use the React hooks to evaluate the experiment flag and render the `<button id="
 ```jsx
 import React from 'react'
 import { Button } from 'react-native'
-import { useFeatureFlag, usePostHog } from 'posthog-react-native'
+import { useFeatureFlagVariantKey, usePostHog } from 'posthog-react-native'
 
 export function CTAButton() {
   const posthog = usePostHog()
-  const variant = useFeatureFlag('test-experiment-ff-key') 
+  const variant = useFeatureFlagVariantKey('test-experiment-ff-key') 
 
   const title = variant === 'control' ? 'Control CTA' : 'Test CTA'
   return (
