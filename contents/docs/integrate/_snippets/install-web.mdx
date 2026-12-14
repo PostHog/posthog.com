@@ -125,7 +125,7 @@ import 'posthog-js/dist/surveys'
 import 'posthog-js/dist/exception-autocapture'
 import 'posthog-js/dist/tracing-headers'
 import 'posthog-js/dist/web-vitals'
-import 'posthog-js/dist/web-experiments' // posthog-js 1.458.11 or later
+import 'posthog-js/dist/web-experiments' // posthog-js 1.459.0 or later
 import posthog from 'posthog-js/dist/module.no-external'
 
 // All other posthog commands work the same
@@ -135,7 +135,7 @@ posthog.init('<ph_project_token>', {
 })
 ```
 
-**Note:** `posthog-js/dist/web-experiments` exists from posthog-js version [1.458.11](https://github.com/PostHog/posthog-js/releases). Older versions include it in the core bundle, so leave that import out.
+**Note:** `posthog-js/dist/web-experiments` exists from posthog-js version [1.459.0](https://github.com/PostHog/posthog-js/releases). Older versions include it in the core bundle, so leave that import out.
 
 **Note:** You should ensure if using this option that you always import `posthog-js` from the same module, otherwise multiple bundles could get included. At this time `@posthog/react` does not work with any module import other than the default.
 
