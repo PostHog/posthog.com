@@ -90,7 +90,6 @@ Usually **AI Observability** or **Product Analytics**. Two common patterns:
 | High Product Analytics usage + AI company | Product usage + company type | They're using analytics but haven't connected model-level metrics. AI Observability is the add. |
 | Customer mentions Langfuse, Helicone, or "LLM costs" in notes | `Tech Stack Signals` and account notes in Customer Analytics | Direct signal. They're thinking about AI observability and may be using a competitor or building it in-house. |
 | They ship an MCP server | Their docs, or the ChatGPT and Claude directories | The clearest MCP Analytics signal there is. If agents can call their product, they need to know what those agents do. |
-| Lots of their people use the PostHog MCP | `MCP users (weekly)` and `MCP share (%)` in Customer Analytics | The team already works through agents. Worth asking if they ship an MCP server of their own. |
 
 ### PostHog usage signals
 
