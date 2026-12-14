@@ -26,6 +26,7 @@ You need an AWS account with GuardDuty enabled in the region you want to sync. Y
 - `guardduty:ListMembers`
 - `guardduty:ListCoverage`
 - `guardduty:DescribeMalwareScans`
+- `guardduty:ListMalwareScans`
 - `guardduty:GetUsageStatistics`
 
 The `members` table requires a GuardDuty administrator account. If your account is not an administrator, the table syncs no rows.
@@ -60,6 +61,7 @@ When linking AWS GuardDuty, you'll need:
         "guardduty:ListMembers",
         "guardduty:ListCoverage",
         "guardduty:DescribeMalwareScans",
+        "guardduty:ListMalwareScans",
         "guardduty:GetUsageStatistics"
       ],
       "Resource": "*"
@@ -75,7 +77,7 @@ When linking AWS GuardDuty, you'll need:
 
 <SyncModes />
 
-The `findings` table supports incremental sync using `updated_at` as the cursor. All other tables – `detectors`, `members`, `coverage`, `malware_scans`, and `usage_statistics` – use full refresh, replacing the entire table contents on each sync.
+The `findings` table supports incremental sync using `updated_at` as the cursor. All other tables – `detectors`, `members`, `coverage`, `malware_scans`, `malware_protection_scans`, and `usage_statistics` – use full refresh, replacing the entire table contents on each sync.
 
 ## Configuration
 
@@ -87,7 +89,7 @@ The `findings` table supports incremental sync using `updated_at` as the cursor.
 
 ## Troubleshooting
 
-- If you see "AWS denied access", check that all eight `guardduty:*` permissions are attached to the IAM user or role.
+- If you see "AWS denied access", check that all nine `guardduty:*` permissions are attached to the IAM user or role.
 - If you see "AWS rejected the credentials", check that the access key ID and secret access key are correct and that the key is still active in IAM.
 - If you see a signature error, re-enter the secret access key. If you're using temporary credentials, the session token may have expired.
 - If you see "Enable GuardDuty in the selected AWS region", enable GuardDuty in the region you specified, then reconnect.
