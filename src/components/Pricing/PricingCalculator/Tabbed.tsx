@@ -859,12 +859,13 @@ export default function Tabbed({ defaultProducts = DEFAULT_PRODUCT_TYPES }: Tabb
                                                         <Toggle
                                                             checked={checked}
                                                             onChange={(checked) =>
+                                                                // Packages are tiers that include one another, so turning one on turns the others off
                                                                 setPlatformAddons(
                                                                     platformAddons.map((addon) => {
                                                                         if (addon.type === type) {
                                                                             return { ...addon, checked }
                                                                         }
-                                                                        return addon
+                                                                        return checked ? { ...addon, checked: false } : addon
                                                                     })
                                                                 )
                                                             }
