@@ -1,0 +1,48 @@
+import InstallReactPackageManagers from "./install-react-package-managers.mdx"
+
+Install the PostHog JavaScript library and React SDK using your package manager:
+
+<InstallReactPackageManagers />
+
+### Configure Vite
+
+Add `posthog-js` and `@posthog/react` to `ssr.noExternal` in your `vite.config.ts` to avoid SSR errors:
+
+```typescript file=vite.config.ts
+// ... imports
+
+export default defineConfig({
+  plugins: [tailwindcss(), reactRouter(), tsconfigPaths()],
+  ssr: {
+    noExternal: ['posthog-js', '@posthog/react'],
+  },
+});
+```
+
+### Add the PostHogProvider
+
+Initialize PostHog and wrap your app with the `PostHogProvider` in your `app/entry.client.tsx` file:
+
+```typescript file=app/entry.client.tsx
+import { startTransition, StrictMode } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { HydratedRouter } from "react-router/dom";
+import posthog from "posthog-js";
+import { PostHogProvider } from "@posthog/react";
+
+posthog.init("<ph_project_token>", {
+  api_host: "<ph_client_api_host>",
+  defaults: "<ph_posthog_js_defaults>",
+});
+
+startTransition(() => {
+  hydrateRoot(
+    document,
+    <PostHogProvider client={posthog}>
+      <StrictMode>
+        <HydratedRouter />
+      </StrictMode>
+    </PostHogProvider>,
+  );
+});
+```
