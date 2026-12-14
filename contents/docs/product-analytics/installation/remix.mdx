@@ -6,6 +6,7 @@ showStepsToc: true
 
 import { Steps, Step } from 'components/Docs/Steps'
 import RemixInstall from '../../integrate/_snippets/install-remix.mdx'
+import ReactSendEvent from '../../integrate/send-events/_snippets/send-events-react.mdx'
 import PaNextSteps from './_snippets/pa-next-steps.mdx'
 
 <Steps>
@@ -13,6 +14,12 @@ import PaNextSteps from './_snippets/pa-next-steps.mdx'
 <Step title="Install PostHog in your Remix app" badge="required">
 
 <RemixInstall />
+
+</Step>
+
+<Step title="Send events" badge="recommended">
+
+<ReactSendEvent />
 
 </Step>
 

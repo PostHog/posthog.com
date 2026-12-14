@@ -19,6 +19,23 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 
 </Step>
 
+<Step title="Send events" badge="recommended">
+
+Once installed, PostHog automatically captures app lifecycle events on Android and iOS. Send an event manually from shared code to test your integration:
+
+```kotlin file=Kotlin
+import com.posthog.kmp.PostHog
+
+PostHog.capture(
+    event = "button_clicked",
+    properties = mapOf(
+        "button_name" to "signup"
+    )
+)
+```
+
+</Step>
+
 <Step title="Next steps" badge="recommended">
 
 <PaNextSteps />

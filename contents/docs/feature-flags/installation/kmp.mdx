@@ -6,8 +6,8 @@ showStepsToc: true
 
 import { Steps, Step } from 'components/Docs/Steps'
 import KMPInstall from '../../integrate/_snippets/install-kmp.mdx'
-import FFNextSteps from './_snippets/ff-next-steps.mdx'
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import FFNextSteps from './_snippets/ff-next-steps.mdx'
 
 <AgentIntegrationSection framework="Kotlin Multiplatform" />
 
@@ -16,6 +16,51 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 <Step title="Install the Kotlin Multiplatform SDK" badge="required">
 
 <KMPInstall />
+
+</Step>
+
+<Step title="Evaluate boolean feature flags" badge="required">
+
+Flags are preloaded on setup, so this call is synchronous:
+
+```kotlin file=Kotlin
+if (PostHog.isFeatureEnabled("flag-key")) {
+    // Do something differently for this user
+    // Optional: fetch the payload
+    val payload = PostHog.getFeatureFlagResult("flag-key")?.getPayloadAs<Map<String, Any>>()
+}
+```
+
+</Step>
+
+<Step title="Evaluate multivariate feature flags" badge="optional">
+
+For multivariate flags, check which variant the user has been assigned:
+
+```kotlin file=Kotlin
+when (PostHog.getFeatureFlag("flag-key")) {
+    "control" -> showOriginalPricing()
+    "variant-key" -> showNewPricing()
+}
+```
+
+</Step>
+
+<Step title="Reload flags after identifying" badge="optional">
+
+Flags are fetched on setup and cached. If a user's properties change – for example, after `identify` – reload them so they reflect the latest state:
+
+```kotlin file=Kotlin
+PostHog.reloadFeatureFlags {
+    // flags are now up to date
+}
+```
+
+</Step>
+
+<Step title="Running experiments" badge="optional">
+
+Experiments run on top of our feature flags. Once you've implemented the flag in your code, you run an experiment by creating a new experiment in the PostHog dashboard.
 
 </Step>
 

@@ -6,6 +6,7 @@ showStepsToc: true
 
 import { Steps, Step } from 'components/Docs/Steps'
 import ReactRouterInstall from '../../integrate/_snippets/install-react-router.mdx'
+import ReactSendEvent from '../../integrate/send-events/_snippets/send-events-react.mdx'
 import PaNextSteps from './_snippets/pa-next-steps.mdx'
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 
@@ -16,6 +17,12 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 <Step title="Install PostHog in your React Router app" badge="required">
 
 <ReactRouterInstall />
+
+</Step>
+
+<Step title="Send events" badge="recommended">
+
+<ReactSendEvent />
 
 </Step>
 

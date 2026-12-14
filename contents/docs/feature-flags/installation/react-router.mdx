@@ -6,8 +6,8 @@ showStepsToc: true
 
 import { Steps, Step } from 'components/Docs/Steps'
 import ReactRouterInstall from '../../integrate/_snippets/install-react-router.mdx'
-import FFNextSteps from './_snippets/ff-next-steps.mdx'
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import FFNextSteps from './_snippets/ff-next-steps.mdx'
 
 <AgentIntegrationSection framework="React Router" />
 
@@ -16,6 +16,83 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 <Step title="Install PostHog in your React Router app" badge="required">
 
 <ReactRouterInstall />
+
+</Step>
+
+<Step title="Client-side rendering" badge="required">
+
+**Basic flag implementation**
+
+```javascript
+if (posthog.isFeatureEnabled('flag-key')) {
+    // Do something differently for this user
+    // Optional: fetch the payload
+    const matchedFlagPayload = posthog.getFeatureFlagResult('flag-key')?.payload
+}
+```
+
+**Multivariate flags**
+
+```javascript
+const matchedFlag = posthog.getFeatureFlagResult('flag-key')
+if (matchedFlag?.variant == 'variant-key') { // replace 'variant-key' with the key of your variant
+    // Do something differently for this user
+    // Optional: read the payload from the same result
+    const matchedFlagPayload = matchedFlag?.payload
+}
+```
+
+</Step>
+
+<Step title="Server-side rendering" badge="required">
+
+Use `posthog-node` to evaluate feature flags on the server. You can access PostHog in a React Router loader:
+
+```typescript file=app/routes/example.tsx
+import { PostHog } from 'posthog-node'
+import type { Route } from './+types/example'
+
+export async function loader({ request }: Route.LoaderArgs) {
+    const posthog = new PostHog(process.env.VITE_POSTHOG_PROJECT_TOKEN!, {
+        host: process.env.VITE_POSTHOG_HOST
+    })
+
+    try {
+        // use posthog for feature flags here
+    } finally {
+        await posthog.shutdown()
+    }
+}
+```
+
+**Basic flag implementation**
+
+```javascript
+const flags = await client.evaluateFlags('distinct_id_of_your_user', { flagKeys: ['flag-key'] })
+if (flags.isEnabled('flag-key')) {
+    // Your code if the flag is enabled
+    // Optional: fetch the payload
+    const matchedFlagPayload = flags.getFlagPayload('flag-key')
+}
+```
+
+**Multivariate flags**
+
+```javascript
+const flags = await client.evaluateFlags('distinct_id_of_your_user', { flagKeys: ['flag-key'] })
+const enabledVariant = flags.getFlag('flag-key')
+if (enabledVariant === 'variant-key') {  // replace 'variant-key' with the key of your variant
+    // Do something differently for this user
+    // Optional: fetch the payload
+    const matchedFlagPayload = flags.getFlagPayload('flag-key')
+}
+```
+
+</Step>
+
+<Step title="Running experiments" badge="optional">
+
+Experiments run on top of our feature flags. Once you've implemented the flag in your code, you run an experiment by creating a new experiment in the PostHog dashboard.
 
 </Step>
 
