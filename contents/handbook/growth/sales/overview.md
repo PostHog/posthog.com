@@ -28,7 +28,7 @@ Our teams act as genuine partners with our users. We should feel as motivated to
 We're not one big Sales team. We're several small teams, each owning a different part of the customer journey:
 
 - **<SmallTeam slug="sales-cs">New Business Sales</SmallTeam>** – our Technical Account Executives (TAEs) own initial inbound contact and make it easy for users to become paying customers. Our business development representatives (BDRs) sit here too, running warm outbound and handing qualified leads to the TAEs.
-- **Product-led Sales** – our Technical Account Managers (TAMs) grow and retain a book of existing customers. We run this as two regional teams, <SmallTeam slug="sales-product-led">East</SmallTeam> and <SmallTeam slug="product-led-sales-west">West</SmallTeam>, to cover both time zones.
+- **<SmallTeam slug="sales-product-led">Product-led Sales</SmallTeam>** – our Technical Account Managers (TAMs) grow and retain a book of existing customers.
 - **[Customer Success](/teams/customer-success)** – our Customer Success Managers (CSMs) focus on retaining customers, split across Europe and North America.
 - **<SmallTeam slug="scaled-customer-success">Scaled Customer Success</SmallTeam>** – our Onboarding Specialists support hundreds of newer customers at scale, getting them set up and on track for long-term success.
 - **<SmallTeam slug="forward-deployed-engineering">Forward Deployed Engineering</SmallTeam>** – our Forward Deployed Engineers (FDEs) partner with our biggest customers on short-term projects to set them up with PostHog best practices, then feed what they learn back into the product.
