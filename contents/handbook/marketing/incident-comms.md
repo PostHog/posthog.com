@@ -74,29 +74,59 @@ At a high level, the Comms Lead is responsible for *how* we talk about the incid
     -   By default, communicate through email rather than in social posts. Social posts can exacerbate an issue.
     -   Direct users to the status page or post-mortem (if available) as the source of truth. 
     -   For major and critical incidents, [include the affected organization name in the email](#including-the-organization-name-in-incident-emails).
+    -   Build emails with the <PrivateLink url="https://us.posthog.com/project/2/skills/posthog-email-maker?owner_id=3301">PostHog Email Maker</PrivateLink> skill. See [building emails in Workflows](/handbook/marketing/email-comms#building-emails-in-workflows).
+    -   If test sends aren't available, check every version of the email with **Preview as** in the Workflows email editor. Pick a real person for each Liquid branch.
+    -   Keep drafts and approval requests in one comms thread in the incident channel, so they don't bury the engineering work. If the incident runs for days, start a new thread each day. If a thread affects another incident, forward it to that incident's channel.
+    -   When an email goes out, post the broadcast link in #team-support and #group-cs-sales-support, and tag `@critical-customer-comms` so GTM managers see it.
      > **When do we need to notify users immediately?** For security incidents, like the [download of malicious packages](/blog/nov-24-shai-hulud-attack-post-mortem), in case the incident lead has identified that users can take action to reduce their risk, we should notify users immediately with clear steps how to act on their side. Product downtime that doesn't involve security breaches/attacks should be addressed after the incident is closed and we have the context needed to inform users.
 
 -   **Support the post-mortem process.**
     For major/critical incidents you may need to help shape and review the post-mortem with the incident lead and approvers (Tim and/or Ben, and Charles). Once published, use the post-mortem as the primary reference for any follow-up comms (emails, service messages, etc.), rather than rewriting multiple different explanations.
     > **After a data breach/security incident** the comms lead should contribute to the post-mortem by transparently addressing the impact, what went well, and what could have gone better. 
 -   **Keep Sales and Support teams notified of impact.**
-    Often these teams are dealing with the brunt of the customer response and your goal should be support them by giving them the information they need to respond effectively. 
+    Often these teams are dealing with the brunt of the customer response and your goal should be support them by giving them the information they need to respond effectively. Make sure Support has the latest updates. If needed, set up a canvas or a separate coordination thread with the Support team lead. For major and security incidents, review and approve new answers in Support's [customer FAQ](/handbook/support/support-incident-response#the-customer-faq).
 -   **Handover to another Comms Lead, if needed.**
     Most comms can be handled quickly, but in the event of a long-running issue you should develop a plan to handover or continue monitoring the incident status.
 
 These steps are a starting point, not a script. In practice, the Comms Lead's job is to keep communication **accurate, calm, and useful** --- and to reduce noise, not add to it.
+
+Large or linked incidents
+-------------------------
+
+> You only need this section when several linked incidents need comms at the same time, or for a wide-scale breach.
+
+-   **Open an overview channel on day one.** Use one channel for all the linked incidents, such as `#security-incident-overview`, and hold a daily call. [Team Blitzscale](/teams) or the lead of the main incident opens it.
+-   **Name one Blitzscale approver for all comms.** They sign off every email and the public post. Go higher only when they ask.
+-   **Use one comms plan for all the incidents (recommended).** For each incident, list the Comms Lead, the security contact, the audience and its size, the status, and the broadcast link. It shows who owns what after handovers, and who gets emails from more than one incident.
+
+Security incidents and data breaches
+------------------------------------
+
+-   **Hector reviews breach comms.** Hector must review all comms about a data breach, and any comms that may involve the authorities. Don't commit to working with the authorities without his approval.
+-   **Add a retroactive status page entry.** If we couldn't declare the incident publicly while it was active, add it to the status page as a retroactive incident when we disclose it. This keeps our public incident history complete. Don't notify subscribers: these incidents usually have their own disclosure flow, so affected users already get their own emails.
+-   **Publish the disclosure on the blog.** Then add an advisory to [security advisories](/handbook/company/security-advisories) that links to it.
+-   **Write it carefully:**
+    -   Say sorry.
+    -   Lead with what happened, what it means for users, and what we're doing about it. Put any wider context after that.
+    -   "Attack" is fine. We don't need to call it a breach.
+    -   Don't use a hog. A header with only text shows we're taking it seriously.
+-   **Tell the company how to use the disclosure.** When it goes live, share guidance like this:
+    -   If you're in Sales or Support, you can use the blog post and Support's customer FAQ with customers, at your discretion.
+    -   If you're not in these teams, don't share the post on social or comment on it publicly. Marketing monitors social and replies if needed.
+    -   If someone contacts you about it, ask them to contact [Support](https://app.posthog.com/home#supportModal) or [security@posthog.com](mailto:security@posthog.com).
+    -   If press or influencers reach out, raise it in the overview channel. Don't reply to them.
 
 Including the organization name in incident emails
 --------------------------------------------------
 
 Plenty of people work across several PostHog organizations. Bulk emails should say which organization was affected, so users can easily check their billing settings, etc. It's worth doing for major and critical incidents — for anything smaller, use your judgement. There's no automatic way to do this, so it takes some manual setup. 
 
-1.  Export the list of affected users as a CSV, with an extra column for the affected organization name.
-2.  If a user is affected under more than one organization, concatenate the names into a single field ("Org 1 and Org 2") rather than sending them one email per org.
-3.  Upload the CSV to Customer.io, mapping that column to a new attribute with a unique name. See Customer.io's guidance on [mapping attributes](https://docs.customer.io/messaging/profiles/uploading-profiles/#map-attributes).
-4.  Pull the attribute into the email with Liquid, and set a generic fallback that shouldn't ever appear.
+1.  Export the list of affected users, with the affected organization name for each.
+2.  If a user is affected under more than one organization, join the names into one value ("Org 1 and Org 2") rather than sending them one email per org.
+3.  Save the name to each person as a person property with a unique name, such as `incident_123_org_name`.
+4.  Pull it into the email with [Liquid](/docs/workflows/email/liquid), and set a fallback that shouldn't ever appear: `{{ person.properties.incident_123_org_name | default: 'your organization' }}`.
 
-Validating the export is the slow part of this, so leave time for it. Once you're all set, test and check the previews in Customer.io for a user or two to make sure the org names are correctly shown to their owners.
+Validating the export is the slow part of this, so leave time for it. Once you're all set, use **Preview as** in the Workflows email editor for a user or two, to make sure the org names are correctly shown to their owners.
 
 What does the Comms Lead not do?
 ----------------------------

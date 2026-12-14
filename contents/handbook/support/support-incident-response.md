@@ -94,6 +94,15 @@ Update the standardized response if the situation changes significantly. If you 
 
 Let the team know in #team-support (on the thread for the incident) when you've created the standardized response so they know to use it.
 
+### The customer FAQ
+
+For major and security incidents, one standardized response isn't enough. Support, Sales, CS, and FDE all write to customers, and without one source of wording people go off script. Start a customer FAQ on day one:
+
+- Make it the only place these teams take wording from, and pin it in the customer-facing channels.
+- Split it into **approved** and **pending** answers.
+- Answer the obvious questions before each email goes out, such as "Am I affected?" and "Was my key used?". Then add the real questions as they come in.
+- The Comms Lead reviews and approves new answers.
+
 ## Handling incoming tickets during an incident
 
 If you're the person who raised your hand to watch the incident, you're also responsible for keeping an eye on the support queue during the incident. Check through the queue for any existing tickets which might have been raised before the incident was declared, and then continue to monitor for new tickets being raised related to this incident.
@@ -106,6 +115,10 @@ Example response:
 > Hey - yes, we're seeing this too. There's an incident affecting feature flag requests right now. You can follow updates on our [status page](https://status.posthog.com), but the short version is that flags are returning but with higher latency than normal. The team is working on it and we'll update the status page as we know more. I'll be sure to let you know when it's resolved.
 
 **Important:** Always tag incident-related tickets with `incident/[number]` (e.g. incident/123). This helps us track the user impact and keeps everything organized. Anyone on the <SmallTeam slug="support">support team</SmallTeam> responding to incident-related tickets should do this, not just the person watching the incident.
+
+This includes tickets sent to security@posthog.com. For large incidents, share the incident's ticket view in the overview channel on day one, so everyone can see the ticket load.
+
+During a security incident, support picks up the tickets sent to security@posthog.com and owns them, with a holding line. This lets the security team focus on the fix.
 
 If you're seeing the same issue across multiple tickets, drop a note in the incident channel. Sometimes support spots patterns before monitoring does. Also share this in #team-support so the rest of the team knows what to expect.
 
@@ -125,6 +138,10 @@ As the person watching the incident, keep the rest of the <SmallTeam slug="suppo
 - When the incident is resolved
 
 You don't need to copy every single update from the incident channel. Just share the things that would help someone else on the team respond to a ticket about this incident accurately.
+
+## Restrictions during an incident
+
+If the incident team asks support or CS to stop doing something, such as impersonating users, they should say who lifts the restriction and post in #team-support when it's lifted. If they don't say, ask. Without an all-clear, people keep asking if it still applies.
 
 ## Working with the Comms Lead
 

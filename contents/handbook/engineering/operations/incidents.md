@@ -141,6 +141,8 @@ When updating the status page, make sure to mark the affected component appropri
 
 <img width="223" alt="status" src="https://github.com/PostHog/posthog.com/assets/4550621/55fb053a-83f4-44c5-ac12-0a5409f4033f" />
 
+If we couldn't declare a security incident publicly while it was active, add a retroactive status page entry when we disclose it. See [security incidents and data breaches](/handbook/marketing/incident-comms#security-incidents-and-data-breaches).
+
 ### Getting help from a comms lead
 
 Significant incidents such as the app being partially or fully non-operational, as well as ingestion delays of 30 minutes or longer should be clearly communicated to our customers. They should get to know what is going on and what we are doing to resolve it. If the incident is minor this can usually be done by updating the status page, but it may be desirable to do additional customer communications, such as sending an email to impacted customers. When this is required, you should [involve a Comms Lead](/handbook/marketing/incident-comms) and [ensure the Sales team are aware](/handbook/growth/sales/communications-templates-incidents).
