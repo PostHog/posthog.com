@@ -157,7 +157,7 @@ If we need to update a _specific_ customer, such as an org that's causing an inc
 
 - Look up the customer's org in Customer Analytics to see if the org has an Account Exec assigned (`PostHog Default Dashboard` / righthand column, scroll down to `Key Roles`.) If so, let the AE know about the situation early.
 - Contact the admins of the impacted organization.
-- Use PostHog Support. Ask the customer's assigned person (check Vitally) or the <SmallTeam slug="support">Support team</SmallTeam> to create tickets and handle the comms for you, but don't wait if it's urgent.
+- Use PostHog Support. Ask the customer's assigned person (check Customer Analytics) or the <SmallTeam slug="support">Support team</SmallTeam> to create tickets and handle the comms for you, but don't wait if it's urgent.
 - Before you send any comms, check with the Incident Lead. Then share a ticket link in the incident channel.
 - If action is needed, take it and tell the user, rather than asking them to do it.
 - If we can't take the action, give the user a deadline, and explain what happens if they miss it.
