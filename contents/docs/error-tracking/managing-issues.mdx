@@ -11,7 +11,7 @@ You can update the status of an issue from the issue page under **Status** or is
 All issues are marked **Active** by default. You can update the status to reflect the current state of the issue:
 
 - **Active** - The default status for new issues. Use this for issues that need attention.
-- **Resolved** - Mark issues that are fixed. If the issue reoccurs, it's automatically reopened.
+- **Resolved** - Mark issues that are fixed. If the issue reoccurs, it's automatically reopened. You can also [keep it resolved until the next release](#resolve-in-the-next-release).
 - **Suppressed** - Mark issues you choose not to action. Typically used for noisy or unhelpful issues. Note that suppressing an issue will drop any associated exceptions.
 
 You can also filter issues by status in the issue list:
@@ -24,6 +24,22 @@ You can also filter issues by status in the issue list:
 />
 
 A common workflow is to look for all issues that are **Active** assigned to you or your team, and triage them to be fixed or suppressed.
+
+### Resolve in the next release
+
+A fix doesn't reach your users until you deploy it. Until then, the release that is live keeps sending the same exception, and each one reopens an issue that you resolved. To avoid this, resolve the issue in the next release.
+
+On the issue page, open the resolve options under **Status** and select **Resolve in the next release**. The status then shows **Resolved in the next release**. This needs [releases](/docs/error-tracking/releases), because PostHog compares the release of each new exception with the latest release of the issue. The latest release is the newest release, by creation time, that sent an exception of this issue.
+
+After you resolve an issue this way:
+
+- Exceptions from the latest release, or from an older release, don't reopen it.
+- An exception from a newer release reopens it, because the fix didn't work.
+- An exception with no release reopens it, because PostHog can't tell which version sent it.
+
+While the issue stays resolved, its status tells you if exceptions still arrive from the releases it was already seen in.
+
+If no exception of the issue has a release yet, the issue reopens the next time it happens, the same as a plain resolve.
 
 ### Resolve inactive issues automatically
 
