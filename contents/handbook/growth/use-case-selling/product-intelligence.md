@@ -25,10 +25,10 @@ This is our bread and butter. Most accounts start here. The risk is they *stay* 
 - **[Session Replay](/docs/session-replay)** — The qualitative layer. Watch what users actually do when the numbers say they're dropping off. Bridges the gap between "40% drop at step 3" and "oh, the button doesn't render on mobile Safari."
 - **[Surveys](/docs/surveys/creating-surveys)** — Direct feedback loop at key moments. NPS after onboarding, CSAT after support, "why did you cancel?" on churn. Ties qualitative signal to quantitative behavior data.
 - **[Experiments](/docs/experiments)** — Validate hypotheses with statistical rigor before committing to a full build. A/B test changes against real metrics, not gut feel. Requires [Feature Flags](/docs/feature-flags) for implementation.
-- **[Workflows](/docs/workflows/start-here)** — Onboarding sequences, activation nudges, lifecycle engagement. The action layer: once you've identified a drop-off in analytics, Workflows lets you do something about it automatically. ([Email drip campaigns](/docs/workflows/automations/first-automation))
+- **[Workflows](/docs/workflows/start-here)** — Onboarding sequences, activation nudges, lifecycle engagement. The action layer: once you've identified a drop-off in analytics, Workflows lets you do something about it automatically, over email, push, SMS, Slack, or webhooks. ([Email drip campaigns](/docs/workflows/automations/first-automation) · [Broadcasts](/docs/workflows/broadcasts))
 - **AI Evals** — For products with AI features: proactively surface where users are struggling based on AI output quality. This is product intelligence driven by AI observability. A bridge product to the [AI/LLM Observability](/handbook/growth/use-case-selling/ai-llm-observability) use case.
 - **[PostHog AI](/docs/posthog-ai/allow-access)** — Natural language querying and insight discovery. Lowers the bar for non-technical product stakeholders to self-serve. A PM asks "why did retention drop last week?" instead of building a custom query. ([Example prompts](/docs/posthog-ai/example-prompts))
-- **[Replay Vision](/docs/replay-vision)** — AI scanners that watch session recordings for you and turn what they see into queryable events. Point a scanner at a set of recordings and it flags dead ends, scores frustration, tags intent, or summarizes what happened — with citations that jump to the exact moment. The output lands as a `$recording_observed` event, so a finding becomes a funnel breakdown or a cohort, not a note in a vendor's AI panel. See the caveats under pain points before promising it. ([Scanner types](/docs/replay-vision/scanner-types) · [Observations](/docs/replay-vision/observations))
+- **[Replay Vision](/docs/replay-vision)** — AI scanners that watch session recordings for you and turn what they see into queryable events. Point a scanner at a set of recordings and it flags dead ends, scores frustration, tags intent, or summarizes what happened — with citations that jump to the exact moment. The output lands as a `$recording_observed` event, so a finding becomes a funnel breakdown or a cohort, not a note in a vendor's AI panel. You can [alert](/docs/replay-vision/alerts) on what a scanner finds, or have a [scout](/docs/replay-vision/scouts) write it up on a schedule. See the caveats under pain points before promising it. ([Scanner types](/docs/replay-vision/scanner-types) · [Observations](/docs/replay-vision/observations))
 - **[Heatmaps](/docs/toolbar/heatmaps)** — Clickmaps, scrollmaps, and rageclick detection via the [toolbar](/docs/toolbar). Free plan covers 3 pages; pay-as-you-go unlocks unlimited pages and viewing heatmaps from the [toolbar](/docs/toolbar). The thing UX teams ask for by name when comparing us to Hotjar.
 - **[self-driving](/docs/self-driving)** — Session replay and product analytics are [signal sources](/docs/self-driving/inbox/sources) for the self-driving loop, so a friction pattern can arrive as an investigated report with a pull request attached rather than a ticket for someone to write. Be careful how you frame this one for a product audience — see the self-driving section below.
 
@@ -83,9 +83,9 @@ Usually **Product Analytics**. Customer starts tracking events, builds dashboard
 | Designer | Product Designer, UX Designer | How users interact with new designs, A/B testing UI changes | "Can I see the before/after impact of my design changes?" |
 | Founder (early stage) | Founder, CTO at seed/Series A | All of the above. Finding product-market fit. Speed. | "Does this help me figure out what to build next?" |
 
-## Signals in Vitally & PostHog
+## Signals in Customer Analytics & PostHog
 
-### Vitally indicators this use case is relevant
+### Customer Analytics indicators this use case is relevant
 
 | Signal | Where to Find It | What It Means |
 |---|---|---|
@@ -93,7 +93,7 @@ Usually **Product Analytics**. Customer starts tracking events, builds dashboard
 | High insight/dashboard creation per active user | Engagement metrics | Product team is actively using PostHog for analysis. They're ready for deeper tools. |
 | Session Replay is free-tier only or not used | Product usage data | They're doing quantitative analysis without qualitative context. Session Replay is the obvious next step. |
 | B2B company without Group Analytics | Company type + product spend | Major upsell opportunity. B2B companies need company-level analytics. |
-| Multiple PM or design roles in the user list | User list in Vitally | Product team is in PostHog, not just engineering. This use case is live. |
+| Multiple PM or design roles in the user list | `Admins + power users by activity` in Customer Analytics | Product team is in PostHog, not just engineering. This use case is live. |
 
 ### PostHog usage signals
 
@@ -191,8 +191,8 @@ On AI specifically, be careful not to oversell: nearly every competitor shipped 
 | Pain Point | Impact | Workaround / Solution |
 |---|---|---|
 | No native in-app guides or tooltips | Teams with complex in-app onboarding needs may hit walls | For tooltip/modal UX, keep a dedicated tool (Appcues, Pendo) and use PostHog for analytics + experimentation. |
-| Workflows is new, less mature than dedicated engagement tools | Teams expecting Braze-level email sequencing will find gaps | Position as behavior-driven automation, not a full lifecycle marketing replacement. Complement with existing tools via [Data Pipelines](/docs/data-pipelines/destinations). |
-| Replay Vision is quota-limited | A broad scanner can burn the monthly credit budget fast | Usage is metered in credits against a monthly budget per organization, scanners sample by default, and it's Gemini-only. Scope scanners narrowly to one flow while tuning — see [quota and limits](/docs/replay-vision/quota-and-limits). |
+| Workflows is built for automation first | Teams expecting Braze-level segmentation or cross-channel campaign tooling will find gaps | Position as behavior-driven automation on data they already have in PostHog. It covers email, push, SMS, and broadcasts, and there are [migration guides](/docs/workflows/migrate) for Customer.io, Mailchimp, and SendGrid. Complement with existing tools via [Data Pipelines](/docs/data-pipelines/destinations). Be upfront about [who it isn't for](/handbook/growth/sales/workflows-positioning#who-this-isnt-for). |
+| Replay Vision is quota-limited | A broad scanner can burn the monthly credit budget fast | Usage is metered in credits against a monthly budget per organization, scanners sample by default, and it's Gemini-only. Cost per observation depends on the model (2 to 15 credits). Scope scanners narrowly to one flow while tuning — see [quota and limits](/docs/replay-vision/quota-and-limits). |
 | Replay Vision output is a model's judgment, not ground truth | A PM who treats one observation as fact will get burned | Every observation carries a confidence score and citations that link to the exact moment — coach customers to spot-check before acting, and to look for a pattern across sessions rather than trusting a single scan. |
 | Learning curve for non-technical PMs | PMs used to Amplitude's guided UX may find PostHog's flexibility overwhelming initially | Lead with [PostHog AI](/docs/posthog-ai/allow-access) for querying. Build pre-configured dashboards during onboarding. Start with simple funnels and retention, not HogQL. |
 
@@ -240,12 +240,12 @@ On AI specifically, be careful not to oversell: nearly every competitor shipped 
 - **Session Replay docs:** [Session Replay](/docs/session-replay)
 - **Surveys docs:** [Creating surveys](/docs/surveys/creating-surveys)
 - **Experiments docs:** [Experiments](/docs/experiments) · [Exposures](/docs/experiments/exposures)
-- **Workflows docs:** [Getting started](/docs/workflows/start-here) · [Email drip campaigns](/docs/workflows/automations/first-automation)
+- **Workflows docs:** [Getting started](/docs/workflows/start-here) · [Email drip campaigns](/docs/workflows/automations/first-automation) · [Positioning](/handbook/growth/sales/workflows-positioning)
 - **Feature Flags docs:** [Getting started](/docs/feature-flags/start-here)
 - **PostHog AI docs:** [Enable PostHog AI](/docs/posthog-ai/allow-access) · [Example prompts](/docs/posthog-ai/example-prompts)
 - **Group Analytics docs:** [Group Analytics](/docs/product-analytics/group-analytics)
 - **Heatmaps docs:** [Heatmaps](/docs/toolbar/heatmaps)
-- **Replay Vision docs:** [Overview](/docs/replay-vision) · [Scanner types](/docs/replay-vision/scanner-types) · [Creating scanners](/docs/replay-vision/creating-scanners) · [Observations](/docs/replay-vision/observations) · [Quota and limits](/docs/replay-vision/quota-and-limits)
+- **Replay Vision docs:** [Overview](/docs/replay-vision) · [Scanner types](/docs/replay-vision/scanner-types) · [Creating scanners](/docs/replay-vision/creating-scanners) · [Observations](/docs/replay-vision/observations) · [Quota and limits](/docs/replay-vision/quota-and-limits) · [Alerts](/docs/replay-vision/alerts) · [Scouts](/docs/replay-vision/scouts)
 - **self-driving:** [How to pitch self-driving](/handbook/growth/sales/how-to-pitch-self-driving) · [Docs](/docs/self-driving) · [Pricing](/docs/self-driving/pricing)
 
 ## Appendix: Company archetype considerations

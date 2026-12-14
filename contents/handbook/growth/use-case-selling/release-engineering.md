@@ -68,16 +68,16 @@ Usually **Feature Flags**. Engineering team wants controlled rollouts. Common en
 | Individual Developer | Senior Eng, Staff Eng, Product Engineer | Fast to implement, doesn't slow down CI/CD, good SDK quality | "How many lines of code to add a flag? Does the SDK suck?" |
 | Founding Engineer | CTO, first engineers at early-stage startup | Speed, simplicity, not paying for LaunchDarkly's enterprise pricing | "How fast can I set this up and how much does it cost?" |
 
-## Signals in Vitally & PostHog
+## Signals in Customer Analytics & PostHog
 
-### Vitally indicators this use case is relevant
+### Customer Analytics indicators this use case is relevant
 
 | Signal | Where to Find It | What It Means |
 |---|---|---|
 | Feature Flags is the primary or only paid product | Product spend breakdown | Engineering-first account. Full Release Engineering expansion path available. |
 | High flag evaluation volume, low experiment count | Product usage data | They're using flags for rollouts but not measuring impact. Experiments is the next conversation. |
-| Customer mentions LaunchDarkly in notes | Vitally notes / conversations | Competitive displacement opportunity. They may be paying LaunchDarkly prices for flags alone. |
-| Engineering-only users (no PMs or marketing) | User list in Vitally | Engineering-first adoption. Release Engineering is the primary use case. Product Intelligence is the cross-sell. |
+| Customer mentions LaunchDarkly in notes | `Tech Stack Signals` and account notes in Customer Analytics | Competitive displacement opportunity. They may be paying LaunchDarkly prices for flags alone. |
+| Engineering-only users (no PMs or marketing) | `Admins + power users by activity` in Customer Analytics | Engineering-first adoption. Release Engineering is the primary use case. Product Intelligence is the cross-sell. |
 
 ### PostHog usage signals
 
@@ -167,9 +167,10 @@ Usually **Feature Flags**. Engineering team wants controlled rollouts. Common en
 | Pain Point | Impact | Workaround / Solution |
 |---|---|---|
 | Flag management UX is simpler than LaunchDarkly's | Enterprise teams with hundreds of flags may want more organizational features | PostHog flags work well at scale. For very complex targeting, review the [multivariate flags](/docs/feature-flags/creating-feature-flags#multivariate-feature-flags) and [payloads](/docs/feature-flags/payloads) documentation. |
-| No built-in flag approval workflows | Some enterprise teams want PR-style review before a flag goes live | Use existing code review processes (flags are in code). PostHog [activity logs](/docs/settings/activity-logs) track changes. |
+| Flag approvals are Scale and Enterprise only | Teams on other plans who want PR-style review before a flag goes live won't have it | [Approvals](/docs/settings/approvals) turn a flag or experiment change into a change request that reviewers sign off on. On other plans, use existing code review processes (flags are in code). PostHog [activity logs](/docs/settings/activity-logs) track changes. |
+| Flags can't target behavioral cohorts out of the box | Teams want to target "did X in the last 30 days" and hit a wall | [Real-time cohorts](/docs/data/realtime-cohorts) (*beta*) fix this for simple event criteria. Sequences and lifecycle criteria still need a static cohort, and server-side local evaluation falls back to a `/flags` request. |
 | Choosing between Bayesian and frequentist | Teams arrive with a strong preference and expect you to have picked wrong | Not a limitation any more — we ship [both](/docs/experiments/statistics-frequentist), selectable per experiment, alongside [CUPED](/docs/experiments/cuped) variance reduction and [holdouts](/docs/experiments/holdouts). Ask which they use and match it. |
-| Stale flags accumulate in the codebase | Every flag-heavy team ends up with dead flags nobody dares delete | [Stale flag cleanup](/docs/feature-flags/cleaning-up-stale-flags) plus the PostHog Desktop [enricher](/docs/posthog-desktop/posthog-integration), which annotates flag calls in the editor with live rollout and staleness. There's also a scout that watches for them. |
+| Stale flags accumulate in the codebase | Every flag-heavy team ends up with dead flags nobody dares delete | [Stale flag cleanup](/docs/feature-flags/cleaning-up-stale-flags) plus the [PostHog Desktop](/handbook/marketing/positioning/desktop) enricher, which annotates flag calls in the editor with live rollout and staleness. There's also a scout that watches for them. |
 
 ## Getting a customer started
 
@@ -192,7 +193,7 @@ Usually **Feature Flags**. Engineering team wants controlled rollouts. Common en
 - [ ] Review experiment results and use them to make a ship/no-ship decision
 - [ ] Plan second experiment to establish the workflow as a team habit
 - [ ] Point out [frequentist vs Bayesian](/docs/experiments/statistics-frequentist) early if they have a stats opinion
-- [ ] For flag-heavy teams, install [PostHog Desktop](/docs/posthog-desktop) and show the enricher annotating their own flag calls with live rollout data
+- [ ] For flag-heavy teams, install PostHog Desktop and show the enricher annotating their own flag calls with live rollout data
 
 ## Cross-sell pathways from this use case
 
@@ -209,12 +210,12 @@ Usually **Feature Flags**. Engineering team wants controlled rollouts. Common en
 
 ## Internal resources
 
-- **Feature Flags docs:** [Getting started](/docs/feature-flags/start-here) · [Feature Flags](/docs/feature-flags) · [Multivariate flags](/docs/feature-flags/creating-feature-flags#multivariate-feature-flags) · [Payloads](/docs/feature-flags/payloads)
+- **Feature Flags docs:** [Getting started](/docs/feature-flags/start-here) · [Feature Flags](/docs/feature-flags) · [Multivariate flags](/docs/feature-flags/creating-feature-flags#multivariate-feature-flags) · [Payloads](/docs/feature-flags/payloads) · [Approvals](/docs/settings/approvals) · [Real-time cohorts](/docs/data/realtime-cohorts)
 - **Experiments docs:** [Experiments](/docs/experiments) · [Creating experiments](/docs/experiments/creating-an-experiment) · [Exposures](/docs/experiments/exposures)
 - **Session Replay docs:** [Session Replay](/docs/session-replay)
 - **Experiment statistics:** [Frequentist](/docs/experiments/statistics-frequentist) · [Bayesian](/docs/experiments/statistics-bayesian) · [CUPED](/docs/experiments/cuped) · [Holdouts](/docs/experiments/holdouts) · [Warehouse metrics](/docs/experiments/data-warehouse)
 - **self-driving:** [How to pitch self-driving](/handbook/growth/sales/how-to-pitch-self-driving) · [Docs](/docs/self-driving) · [Anatomy of a PR](/docs/self-driving/anatomy-of-a-pr)
-- **PostHog Desktop:** [Positioning](/handbook/marketing/positioning/desktop) · [Docs](/docs/posthog-desktop) · [Enricher](/docs/posthog-desktop/posthog-integration)
+- **PostHog Desktop:** [Positioning](/handbook/marketing/positioning/desktop)
 - **Competitive battlecard:** *To be added: LaunchDarkly competitive positioning*
 
 ## Appendix: Company archetype considerations

@@ -29,6 +29,7 @@ Each use case has a full playbook with discovery questions, competitive position
 | Product | Primary use case | Secondary use cases |
 |---|---|---|
 | Support | Customer Experience | |
+| Business Knowledge *private beta* | Customer Experience | |
 | Product Analytics | Product Intelligence | Growth & Marketing, AI/LLM Obs, Customer Experience |
 | Session Replay | Product Intelligence | Release Engineering, Observability, AI/LLM Obs, Customer Experience |
 | Heatmaps | Product Intelligence | Growth & Marketing, Customer Experience |
@@ -39,11 +40,14 @@ Each use case has a full playbook with discovery questions, competitive position
 | Web Analytics | Growth & Marketing | |
 | Marketing Analytics *beta* | Growth & Marketing | |
 | Customer Analytics *beta* (B2B mode requires Group Analytics add-on) | Growth & Marketing | Product Intelligence |
+| Revenue Analytics *beta* | Growth & Marketing | Data Infrastructure |
 | Workflows | Growth & Marketing | Product Intelligence, Customer Experience |
 | AI Observability | AI/LLM Obs | Customer Experience |
 | AI Evals | AI/LLM Obs | Product Intelligence, Release Engineering |
 | Prompt management *beta* | AI/LLM Obs | |
+| MCP Analytics | AI/LLM Obs | |
 | Data Warehouse | Data Infrastructure | |
+| Warehouse *beta* (waitlist) | Data Infrastructure | |
 | Data Pipelines / Batch Exports | Data Infrastructure | Growth & Marketing |
 | Endpoints *beta* | Data Infrastructure | |
 | Semantic layer *beta* | Data Infrastructure | |
@@ -59,7 +63,7 @@ Each use case has a full playbook with discovery questions, competitive position
 - **[Replay Vision](/docs/replay-vision) is generally available** — no waitlist, but usage is metered in credits against a monthly budget, so scope scanners narrowly. See [quota and limits](/docs/replay-vision/quota-and-limits).
 - **[self-driving](/docs/self-driving) is a capability, not a SKU.** Write it lowercase and hyphenated, and keep the customer's product as the subject: we make *their* product self-driving. Never "PostHog is a self-driving product." See [brand foundations](/handbook/brand/foundations#how-we-describe-posthog) and [how to pitch self-driving](/handbook/growth/sales/how-to-pitch-self-driving).
 
-**Products vs tools.** In brand terms, most rows above are *tools* — the capabilities you access through the five *products* (PostHog Web, Slack, MCP, CLI, and [Desktop](/handbook/marketing/positioning/desktop)). That distinction doesn't change how you sell a use case, but it does change the words: don't call PostHog Desktop a tool, and don't call product analytics a product.
+**Products vs apps.** In brand terms, the rows above are *products*, and the five places you use them (PostHog Web, Slack, MCP, CLI, and [Desktop](/handbook/marketing/positioning/desktop)) are *apps*. That distinction doesn't change how you sell a use case, but it does change the words: don't call PostHog Desktop a product, and don't say "tools" for either. The full vocabulary is in [positioning](/handbook/marketing/positioning).
 
 ## Playbook structure
  
@@ -70,7 +74,7 @@ Every use case playbook follows the same sections, so TAMs know where to find wh
 3. Adoption and expansion paths
 4. Business impact
 5. Personas to target
-6. Signals in Vitally & PostHog
+6. Signals in Customer Analytics & PostHog
 7. Command of the Message (discovery, negative consequences, desired state, outcomes, metrics)
 8. Competitive positioning
 9. Pain points & known limitations
