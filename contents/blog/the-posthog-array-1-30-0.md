@@ -58,7 +58,7 @@ In addition to the new coat of paint, we've been working on performance improvem
 
 Want to understand why users convert or churn? Presenting: Correlation analysis. This nifty new insight automatically matches funnels to any relevant conversion signals, giving you effortless correlation information such as "Users in Canada are 5x more likely to convert" or "Users in Chrome are 3x less likely to convert". This is a very powerful feature which enables you to take funnel optimization to the next level.
 
-Read more on the [Correlation analysis docs](/docs/product-analytics/funnels).
+Read more on the [Correlation analysis docs](/docs/product-analytics/funnels#find-what-drives-conversion).
 
 <img src="https://posthog-static-files.s3.us-east-2.amazonaws.com/Website-Assets/Array/1_30_0-correlation.png" alt="Screenshot of correlation analysis" />
 

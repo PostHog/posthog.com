@@ -142,7 +142,7 @@ Quoting [Pry CEO and co-founder Andy Su](https://posthog.com/customers/pry):
 
 ![correlation analysis posthog](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/using-posthog/correlation-analysis.png)
 
-Accessible via Funnel insights, [Correlation Analysis](/docs/product-analytics/funnels) shows you the events and person properties that your converting users have in common. Is there an industry that really loves your product that you don't event know about? Correlation Analysis helps surface insights like these, which can change your product strategy completely.
+Accessible via Funnel insights, [Correlation Analysis](/docs/product-analytics/funnels#find-what-drives-conversion) shows you the events and person properties that your converting users have in common. Is there an industry that really loves your product that you don't event know about? Correlation Analysis helps surface insights like these, which can change your product strategy completely.
 
 It's also great for marketing and website teams. For example, we know visitors complete a specific user journey on our website are 5.0x more likely to perform the 'clicked calculate scale price' event, 8x more likely to have used docs search, and 2.9x more likely to have arrived via Google.
 

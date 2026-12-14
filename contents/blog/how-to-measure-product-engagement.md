@@ -104,7 +104,7 @@ By comparing the values of these metrics against each other you can begin to get
 ## What tools are good for tracking product engagement?
 Naturally, we think PostHog is the best tool for tracking product engagement. 
 
-This is because, in addition to tracking the metrics above, PostHog enables you to understand their context through tools such as  [Session Recording](/docs/session-replay), [Heatmaps](/docs/toolbar/heatmaps), [Cohorts](/docs/data/cohorts) and [Correlation analysis](/docs/product-analytics/funnels). You can also [create dashboards](/templates) to monitor engagement continuously.
+This is because, in addition to tracking the metrics above, PostHog enables you to understand their context through tools such as  [Session Recording](/docs/session-replay), [Heatmaps](/docs/toolbar/heatmaps), [Cohorts](/docs/data/cohorts) and [Correlation analysis](/docs/product-analytics/funnels#find-what-drives-conversion). You can also [create dashboards](/templates) to monitor engagement continuously.
 
 Paying attention to engagement and building more of what your customers love is a sure way to turn them from regular users into fans and advocates. Stay on top of your user engagement, listen and respond, and you’ll turn casual customers into product champions.
 
