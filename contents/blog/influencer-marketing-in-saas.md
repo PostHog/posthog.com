@@ -1,7 +1,7 @@
 ---
 title: "What no one tells you about influencer marketing in SaaS"
 date: 2026-11-23
-author:
+
   - adlet-smykov
 rootPage: /blog
 sidebar: Blog
@@ -15,44 +15,36 @@ tags:
   - Marketing
 seo:
   metaTitle: What no one tells you about influencer marketing in SaaS
-  metaDescription: "Influencer marketing is the most underrated growth strategy in SaaS. Here's how to find the right content creators and how influencer sponsorships actually work."
+  metaDescription: "Influencer marketing is the most underrated growth strategy in SaaS. Here's an actual on-the-ground guide for how to make it work."
 ---
 
-Influencer marketing is the most underrated growth strategy in SaaS.
+Influencer marketing is *the* most underrated growth strategy in SaaS. 
 
-Over the last year, we've gained ~20K org signups and ~170K ARR from influencers and sponsorships alone. And our ROI keeps going up:
+Over the last year, PostHog gained ~20K org signups and ~170K ARR from influencers and sponsorships alone. And our return on that spend keeps going up – cost per signup has gone down from $96 to $80. Compare that to [non-brand paid search](/handbook/marketing/paid), which costs us up to $1,700 per org.
 
-- In H1 2025, we spent ~$150k on creators and got 1.6K new orgs.
-- In H1 2026, we spent ~$385k and got 4.8K.
+It works because developers are way more likely to trust their favorite tech podcast or YouTuber than your crappy corporate ads. Yet most startups completely ignore it in their strategy because they have no idea how it works.
 
-That's 2.5x the cost for 3x the orgs, with cost per signup down from $96 to $80. Compare that to [non-brand paid search](/handbook/marketing/paid), which can cost us up to $1,700 per org.
+There are guides out there now about creator and influencer marketing at a high-level, like why it's useful and how much to spend on it, but no one's actually written one about how to *do* the work of sourcing and negotiating with creators. 
 
-Developers are way more likely to trust their favorite tech podcast or YouTuber than your crappy corporate ads. Yet most startups completely ignore it in their strategy because they have no idea how it works.
-
-I've worked at TikTok and have been doing influence wrangling for years now, and I'm about to finish one year at PostHog as our first and only dedicated Influence Wrangler. Enough people have asked that I'm finally writing it all down in this guide.
+Here's an actual guide from me – PostHog's first Influence Wrangler, and a former TikTok employee – about how to do influencer and creator marketing at your company: everything from what to look for and how to structure partnerships and deals.
 
 ## How to find the right content creators
 
-Much like the startup world, the key to successful influencer partnerships is discovering and investing in talent as early as possible. 90% of influencer sponsorships don't even return positive in my experience. But the unicorns who make it, make it BIG.
-
-That means I don't care how many followers someone has. We're in a niche, not-inherently-sexy category; if we sold skincare or sportscars, popularity would matter more. For developer content, I look for three things.
-
 ### 1. Are they being authentic?
 
-As long as a creator's brand is related to software and their content is decent, they're already a good candidate for a paid partnership, with [a few exceptions](/handbook/marketing/influencers#sourcing-and-evaluating-influencers):
+You might think the #1 quality to look for in an influencer is how many followers they have, but actually, it's about authenticity. (In fact, it's better to find creators with small but promising followings so you can partner with them early before they blow up.)
 
-- We avoid channels about interview prep, career growth, low-level engineering, or heavy computer science, because their audiences aren't [who we build for](/handbook/who-we-build-for).
-- Ideally, we look for web and mobile developers, product engineers, founders, and indie hackers.
+Authenticity is key because the most successful creators are the ones who genuinely enjoy creating. One of the biggest TikTok creators of all time, for example, is [newt](https://www.tiktok.com/@newt). He's just a guy from the US who was living in a trailer with his mom, posted cooking videos for 4-6 years, and gained a huge following.
 
-You'd be surprised how many people don't meet the bar for quality when I'm ~~doomscrolling~~ searching for new influencers, though. I think it's because a lot of people who go into content think of it as a get-rich-quick scheme. To get views fast, they force themselves to be something they're not – louder, funnier, crazier, weirder – whatever gets engagement. But it comes across as inauthentic.
+So as long as a creator's brand is related to software and their content is authentic, we already consider them [a good candidate](/handbook/marketing/influencers#sourcing-and-evaluating-influencers) for a paid partnership with us as a dev tools company. The few exceptions are interview prep, career growth, low-level engineering, or heavy computer science, because their audiences aren't [who we build for](/handbook/who-we-build-for).
 
-The most successful creators are the ones who genuinely enjoy… creating. One of the biggest TikTok creators of all time, for example, is [newt](https://www.tiktok.com/@newt). He's just a guy from the US who was living in a trailer with his mom, posted cooking videos for 4-6 years, and gained a huge following.
+Our ideal partners are web and mobile developers, product engineers, founders, and indie hackers. A good PostHog example is [Chris Raroque](https://www.youtube.com/@raroque) who has grown to 100K subs now. He was already using PostHog and featured it in a video before we had ever spoken. We reached out afterwards, started with one small sponsored video in 2024, and have rebooked him every year since.
 
-For devs specifically, a good PostHog example is [Chris Raroque](https://www.youtube.com/@raroque) who has grown to 100K subs now. He was already using PostHog and featured it in a video before we had ever spoken. We reached out afterwards, started with one small sponsored video in 2024, and have rebooked him every year since. It's always a huge bonus to work with [someone who already likes the product](/handbook/marketing/influencers#our-approach) rather than someone with a much larger audience and no connection to it.
+Finally, it's always a huge bonus to work with [someone who already likes the product](/handbook/marketing/influencers#our-approach) rather than someone with a much larger audience and no connection to it.
 
 ### 2. The ability to create a conversation
 
-Beyond the minimum requirement of not-being-cringe, the most important thing to look for in a creator is their ability to create a conversation (or, even better, a community) around their topic.
+The next most valuable trait to look for in a creator is their ability to create a conversation or community around their topic.
 
 [Will Wang](https://www.youtube.com/@WillWang) is a great example of this. We've been working with him for about seven months now, he's a small founder in SF going through a funded accelerator and just makes videos about his life, family, etc. Currently he's at 20k followers, but they are a very active and engaged community. People ask questions about his founder experience in the comments, and he replies.
 
@@ -62,7 +54,7 @@ This ability to start conversations is the greenest flag for me as a sponsor bec
 
 ![Influencers who start conversations turn viewers into signups](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/Influencers_who_start_conversations_creator_sponsorship_post_0d4ef5f195.png)
 
-Consistency matters too. Will Wang posts at least 1 a month, which is a good pace considering he has a full-time job. Chris Raroque, who has ~30k subscribers, is growing really well because he's consistently posting and improving his content with every new piece. What matters is that you have a regular cadence because that rhythm keeps people coming back, and the familiarity leads to trust and deeper engagement.
+Consistency matters too. Will Wang posts at least 1 a month, which is a good pace considering he has a full-time job. What matters is that you have a regular cadence because that rhythm keeps people coming back, and the familiarity leads to trust and deeper engagement.
 
 ### 3. The "golden egg" personalities
 
@@ -74,11 +66,11 @@ After so many years of doing this, I've noticed a few personality archetypes who
 
 If you are lucky enough to discover them early on, congrats, they will lay many golden eggs. But also know that they are likely to increase their rates to match.
 
+Beware that there are many creators who start out and try to emulate this type of personality or energy but end up coming across as inauthentic, which is still #1 above everything else.
+
 ## How influencer sponsorships actually work
 
-The other half of my job is the business side.
-
-### Every partnership is a negotiation
+### 1. Every partnership is a negotiation
 
 Social media algorithms are opaque. Influencers don't know exactly how much the attention they garner is worth (no one does, really) so I handle each sponsorship on a case-by-case basis.
 
@@ -93,7 +85,7 @@ Before the first deal, and again before every renewal, read through the creator'
 
 In terms of the logistics, pretty much all of this gets discussed over email, and that email thread basically works as our agreement. The creator will then issue an invoice that we pay via Brex.
 
-### Flat rates per video are the standard
+### 2. Flat rates per video are the standard
 
 We almost always pay a flat rate per video, which is the standard anyway. Format matters more than the pricing structure. Long-form YouTube is still our strongest acquisition channel, while short-form on Instagram and TikTok does more for awareness than for signups.
 
@@ -101,7 +93,7 @@ This works well for both parties because you can never really predict if someone
 
 We did try another model with ambassador programs but it didn't work. Or, at least, we haven't figured them out yet. We tried a retainer model called PostHog Ambassadors: a monthly fee in exchange for four videos a month. But I killed it recently because TODO.
 
-### Longer relationships are better
+### 3. Longer relationships are better
 
 Generally, the longer term we work with someone, the more value we get on that partnership.
 
@@ -111,7 +103,7 @@ Revenue also arrives late. Creator signups from the first half of 2025 brought i
 
 The rest is [ordinary relationship work](/handbook/marketing/influencers#relationship-management): reply quickly, give useful feedback, stay in touch between campaigns, and meet in person. In New York we replaced a 120-person party with a 15-person dinner.
 
-## A final word of advice
+## Some final tips
 
 A final word of advice to share is that it's impossible to calculate *exact* ROI for how much your influencers are bringing you. Don't get discouraged if you can't measure it perfectly. The numbers I opened this post with are actually probably higher.
 
