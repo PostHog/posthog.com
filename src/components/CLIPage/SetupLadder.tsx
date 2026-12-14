@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { Button } from 'components/UI/Button'
+import '@fontsource/source-code-pro'
 import './box-drawing.css'
 
 type Actor = 'agent' | 'you' | 'hog'
@@ -43,11 +44,11 @@ const STEPS: { name: string; actor: Actor; description: string }[] = [
     },
     {
         name: 'products',
-        actor: 'hog',
-        description: 'Lists the other products that you can enable, and the skills that help.',
+        actor: 'agent',
+        description: 'Offers the other PostHog products, and the skills that help with them.',
     },
     { name: 'mcp', actor: 'hog', description: 'Checks if your agent also has the PostHog MCP.' },
-    { name: 'connected', actor: 'hog', description: 'Writes the commands for later work into the AGENTS.md note.' },
+    { name: 'connected', actor: 'you', description: 'You get a summary, with a link to connect each data source.' },
 ]
 
 export const ACTOR_COLOR: Record<Actor, string> = {
@@ -168,8 +169,8 @@ export default function SetupLadder(): JSX.Element {
         }
         setStates(STEPS.map(() => 'todo'))
         let at = 200
-        STEPS.forEach(({ actor }, index) => {
-            const isLogin = actor === 'you'
+        STEPS.forEach(({ name }, index) => {
+            const isLogin = name === 'login'
             timers.current.push(setTimeout(() => setStep(index, isLogin ? 'wait' : 'run'), at))
             at += isLogin ? LOGIN_MS : STEP_MS
             timers.current.push(setTimeout(() => setStep(index, 'done'), at))
@@ -221,7 +222,7 @@ export default function SetupLadder(): JSX.Element {
                     replay
                 </Button>
             </div>
-            <div ref={containerRef} className="relative mt-2 overflow-x-auto">
+            <div ref={containerRef} className="relative mt-2 overflow-x-auto overflow-y-hidden">
                 <span aria-hidden="true" className="invisible absolute w-0 overflow-hidden">
                     <span ref={rulerRef} className="whitespace-pre text-13">
                         {'x'.repeat(RULER_CHARACTERS)}
