@@ -47,7 +47,7 @@ export default defineEventHandler(async (event) => {
     const runtimeConfig = useRuntimeConfig()
 
     const posthog = new PostHog(
-        runtimeConfig.public.posthogPublicKey,
+        runtimeConfig.public.posthogToken,
         { host: runtimeConfig.public.posthogHost }
     )
 
@@ -81,7 +81,7 @@ On the server side, you can use the `posthog` object directly.
 ```javascript file=server/api/example.js
 const runtimeConfig = useRuntimeConfig()
 const posthog = new PostHog(
-  runtimeConfig.public.posthogPublicKey,
+  runtimeConfig.public.posthogToken,
   {
     host: runtimeConfig.public.posthogHost,
   }

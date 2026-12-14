@@ -91,7 +91,7 @@ go get github.com/posthog/posthog-go/otel/v2 go.opentelemetry.io/otel go.opentel
 
 <Step title="Set up OpenTelemetry tracing" badge="required">
 
-Configure OpenTelemetry to export spans to PostHog via the `PostHogSpanProcessor` (`posthogotel.NewSpanProcessor` in Go). The processor only forwards AI-related spans — spans whose name or attribute keys start with `gen_ai.`, `llm.`, `ai.`, or `traceloop.` — and drops everything else. PostHog converts `gen_ai.*` spans into `$ai_generation` events automatically.
+Configure OpenTelemetry to export spans to PostHog via the `PostHogSpanProcessor` (`posthogotel.NewSpanProcessor` in Go). The processor only forwards AI-related spans – spans whose name or attribute keys start with `gen_ai.`, `llm.`, `ai.`, or `traceloop.` – and drops everything else. PostHog converts `gen_ai.*` spans into `$ai_generation` events automatically.
 
 <MultiLanguage>
 
@@ -388,10 +388,10 @@ the session ID, and an explicit `$ai_session_id` takes priority over it.
 
 **Alternative instrumentation libraries.** Any library that emits standard `gen_ai.*` spans (or `ai.*` / `traceloop.*` / `pydantic_ai.*`) works with the setup above. Swap `@opentelemetry/instrumentation-openai` / `opentelemetry-instrumentation-openai-v2` for one of these to broaden provider coverage:
 
-- [OpenLIT](https://github.com/openlit/openlit) — single instrumentation that covers many providers, vector DBs, and frameworks.
-- [OpenLLMetry](https://github.com/traceloop/openllmetry) (Traceloop) — broad provider and framework support in Python and JavaScript.
-- [OpenInference](https://github.com/Arize-ai/openinference) (Arize) — provider- and framework-specific instrumentations for Python and JavaScript.
-- [MLflow tracing](https://mlflow.org/docs/latest/llms/tracing/index.html) — if you already run MLflow.
+- [OpenLIT](https://github.com/openlit/openlit) – single instrumentation that covers many providers, vector DBs, and frameworks.
+- [OpenLLMetry](https://github.com/traceloop/openllmetry) (Traceloop) – broad provider and framework support in Python and JavaScript.
+- [OpenInference](https://github.com/Arize-ai/openinference) (Arize) – provider- and framework-specific instrumentations for Python and JavaScript.
+- [MLflow tracing](https://mlflow.org/docs/latest/llms/tracing/index.html) – if you already run MLflow.
 
 **Direct OTLP export.** If you run an OpenTelemetry Collector, or want to export from a language other than Python, Node.js, or Go, point any OTLP/HTTP exporter directly at PostHog's AI ingestion endpoint. PostHog accepts OTLP over HTTP in both `application/x-protobuf` and `application/json`, authenticated with a `Bearer` token. The endpoint is signal-specific (traces only), so use the `OTEL_EXPORTER_OTLP_TRACES_*` variants rather than the general `OTEL_EXPORTER_OTLP_*` ones (the SDK appends `/v1/traces` to the latter and would 404).
 

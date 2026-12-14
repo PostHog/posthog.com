@@ -96,7 +96,7 @@ instrument(
 )
 ```
 
-> **Note:** If you want to capture LLM events anonymously, **do not** pass a distinct ID — here or per run. See our docs on [anonymous vs identified events](/docs/data/anonymous-vs-identified-events) to learn more.
+> **Note:** If you want to capture LLM events anonymously, **do not** pass a distinct ID – here or per run. See our docs on [anonymous vs identified events](/docs/data/anonymous-vs-identified-events) to learn more.
 
 </Step>
 
@@ -106,8 +106,8 @@ Run your OpenAI agents as normal. PostHog automatically captures `$ai_generation
 events for LLM calls and `$ai_span` events for agent execution, tool calls, and
 handoffs. Pass the user and conversation on the run's `RunConfig`:
 
-- `group_id` groups the run's traces into a conversation — it becomes `$ai_session_id`.
-- `trace_metadata["posthog_distinct_id"]` attributes the run's events to a user — the
+- `group_id` groups the run's traces into a conversation – it becomes `$ai_session_id`.
+- `trace_metadata["posthog_distinct_id"]` attributes the run's events to a user – the
   `distinct_id` lambda from the previous step reads it off each trace. Any other
   `trace_metadata` keys land on the trace as `$ai_trace_metadata`.
 

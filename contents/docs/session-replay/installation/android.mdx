@@ -34,7 +34,7 @@ Go to your PostHog [Project Settings](https://us.posthog.com/settings/project-re
 
 <Step title="Configure PostHog with session replay" badge="required">
 
-Add `sessionReplay = true` to your PostHog configuration. Here are all the available options:
+Add `sessionReplay = true` to the PostHog configuration in your `Application` class from the install step. Here are all the available options:
 
 ```kotlin file=SampleApp.kt
 import com.posthog.android.replay.PostHogScreenshotColorMode
@@ -42,7 +42,7 @@ import com.posthog.android.replay.PostHogScreenshotColorMode
 class SampleApp : Application() {
 
     companion object {
-        const val POSTHOG_TOKEN = "<ph_project_token>"
+        const val POSTHOG_PROJECT_TOKEN = "<ph_project_token>"
         const val POSTHOG_HOST = "<ph_client_api_host>"
     }
 
@@ -50,7 +50,7 @@ class SampleApp : Application() {
         super.onCreate()
 
         val config = PostHogAndroidConfig(
-            projectToken = POSTHOG_TOKEN,
+            projectToken = POSTHOG_PROJECT_TOKEN,
             host = POSTHOG_HOST
         )
 

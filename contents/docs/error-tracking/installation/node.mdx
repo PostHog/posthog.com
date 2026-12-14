@@ -27,7 +27,7 @@ You can enable exception autocapture when initializing the PostHog client to aut
 import { PostHog } from 'posthog-node'
 const client = new PostHog(
     '<ph_project_token>',
-    { host: 'https://us.i.posthog.com', enableExceptionAutocapture: true }
+    { host: '<ph_client_api_host>', enableExceptionAutocapture: true }
 )
 ```
 
@@ -37,8 +37,8 @@ If you are using the Express framework, you will need to import and call `setupE
 import express from 'express'
 import { PostHog, setupExpressErrorHandler } from 'posthog-node'
 const app = express()
-const posthog = new PostHog(POSTHOG_PROJECT_TOKEN)
-setupExpressErrorHandler(posthog, app)
+const client = new PostHog('<ph_project_token>', { host: '<ph_client_api_host>' })
+setupExpressErrorHandler(client, app)
 ```
 
 > **Note:** Error tracking requires access the file system to process stack traces. Some providers, like Cloudflare Workers, do not support Node.js runtime APIs by default and need to be [included as per their documentation](https://developers.cloudflare.com/workers/runtime-apis/nodejs/#nodejs-compatibility).
@@ -50,7 +50,7 @@ setupExpressErrorHandler(posthog, app)
 If you need to manually capture exceptions, you can do so by calling the `captureException` method:
 
 ```javascript file=Node.js
-posthog.captureException(e, { distinctId: 'user_distinct_id', properties: additionalProperties })
+client.captureException(e, { distinctId: 'user_distinct_id', properties: additionalProperties })
 ```
 
 This is helpful if you've built your own error handling logic or want to capture exceptions normally handled by the framework.
