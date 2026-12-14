@@ -4,12 +4,128 @@ platformLogo: nuxt
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/error-tracking/nuxt-3.6.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
+import { Steps, Step } from 'components/Docs/Steps'
+import NuxtInstall from '../../integrate/_snippets/install-nuxt.mdx'
+import StepVerifyErrorTracking from './_snippets/step-verify-error-tracking.mdx'
 
-import { ErrorTrackingNuxt36InstallationWrapper } from './_snippets/et-installation-wrapper.tsx'
+<Steps>
 
-<ErrorTrackingNuxt36InstallationWrapper />
+<Step title="Install PostHog in your Nuxt app" badge="required">
+
+<NuxtInstall />
+
+</Step>
+
+<Step title="Server-side setup" badge="optional">
+
+To capture events from server routes, install `posthog-node` and instantiate it directly. You can also use it to evaluate feature flags on the server:
+
+<MultiLanguage>
+
+```bash file=npm
+npm install posthog-node@6
+```
+
+```bash file=yarn
+yarn add posthog-node@6
+```
+
+```bash file=pnpm
+pnpm add posthog-node@6
+```
+
+```bash file=bun
+bun add posthog-node@6
+```
+
+</MultiLanguage>
+
+```javascript file=server/api/example.js
+import { PostHog } from 'posthog-node'
+
+export default defineEventHandler(async (event) => {
+    const runtimeConfig = useRuntimeConfig()
+
+    const posthog = new PostHog(
+        runtimeConfig.public.posthogPublicKey,
+        { host: runtimeConfig.public.posthogHost }
+    )
+
+    posthog.capture({
+        distinctId: 'distinct_id_of_the_user',
+        event: 'event_name'
+    })
+
+    await posthog.shutdown()
+})
+```
+
+</Step>
+
+<Step title="Manually capturing exceptions" badge="optional">
+
+To send errors directly using the PostHog client, import it and use the `captureException` method like this:
+
+```html file=Vue
+<script>
+  const { $posthog } = useNuxtApp()
+  if ($posthog) {
+    const posthog = $posthog()
+    posthog.captureException(new Error("Important error message"))
+  }
+</script>
+```
+
+On the server side, you can use the `posthog` object directly.
+
+```javascript file=server/api/example.js
+const runtimeConfig = useRuntimeConfig()
+const posthog = new PostHog(
+  runtimeConfig.public.posthogPublicKey,
+  {
+    host: runtimeConfig.public.posthogHost,
+  }
+);
+try {
+  const results = await DB.query.users.findMany()
+  return results
+} catch (error) {
+  posthog.captureException(error)
+}
+```
+
+</Step>
+
+<Step title="Configuring exception autocapture" badge="recommended">
+
+Update your `posthog.client.js` to add an error hook.
+
+```javascript file=JavaScript
+export default defineNuxtPlugin((nuxtApp) => {
+    ...
+    nuxtApp.hook('vue:error', (error) => {
+        posthogClient.captureException(error)
+    })
+    ...
+})
+```
+
+</Step>
+
+<Step checkpoint title="Verify error tracking" subtitle="Confirm events are being sent to PostHog">
+
+<StepVerifyErrorTracking />
+
+</Step>
+
+<Step title="Upload source maps" badge="required">
+
+Great, you're capturing exceptions! If you serve minified bundles, the next step is to upload source maps to generate accurate stack traces.
+
+Let's continue to the next section.
+
+<CallToAction className="my-2" size="sm" to="/docs/error-tracking/upload-source-maps/nuxt" external>Upload source maps</CallToAction>
+
+</Step>
+
+</Steps>

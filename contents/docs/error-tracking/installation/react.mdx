@@ -4,16 +4,77 @@ platformLogo: react
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/error-tracking/react.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { ErrorTrackingReactInstallationWrapper } from './_snippets/et-installation-wrapper.tsx'
-
+import { Steps, Step } from 'components/Docs/Steps'
+import ReactInstall from '../../integrate/_snippets/install-react.mdx'
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import StepVerifyErrorTracking from './_snippets/step-verify-error-tracking.mdx'
 
 <AgentIntegrationSection framework="React" product="error-tracking" />
 
-<ErrorTrackingReactInstallationWrapper /> 
+<Steps>
+
+<Step title="Install the React SDK" badge="required">
+
+<ReactInstall />
+
+</Step>
+
+<Step title="Set up exception autocapture" badge="recommended">
+
+You can enable exception autocapture for the JavaScript Web SDK in the **Error tracking** section of [your project settings](https://app.posthog.com/settings/project-error-tracking#exception-autocapture).
+
+When enabled, this automatically captures `$exception` events when errors are thrown by wrapping the `window.onerror` and `window.onunhandledrejection` listeners.
+
+</Step>
+
+<Step title="Set up error boundaries" badge="optional">
+
+You can use the `PostHogErrorBoundary` component to capture rendering errors thrown by components:
+
+```javascript file=JavaScript
+import { PostHogProvider, PostHogErrorBoundary } from '@posthog/react'
+const Layout = () => {
+  return (
+    <PostHogProvider apiKey="<ph_project_token>">
+      <PostHogErrorBoundary
+        fallback={<YourFallbackComponent />} // (Optional) Add a fallback component that's shown when an error happens.
+      >
+        <YourApp />
+      </PostHogErrorBoundary>
+    </PostHogProvider>
+  )
+}
+const YourFallbackComponent = ({ error, componentStack, exceptionEvent }) => {
+  return <div>Something went wrong. Please try again later.</div>
+}
+```
+
+</Step>
+
+<Step title="Manually capture exceptions" badge="optional">
+
+It is also possible to manually capture exceptions using the `captureException` method:
+
+```javascript file=JavaScript
+posthog.captureException(error, additionalProperties)
+```
+
+</Step>
+
+<Step checkpoint title="Verify error tracking" subtitle="Confirm events are being sent to PostHog">
+
+<StepVerifyErrorTracking />
+
+</Step>
+
+<Step title="Upload source maps" badge="required">
+
+Great, you're capturing exceptions! If you serve minified bundles, the next step is to upload source maps to generate accurate stack traces.
+
+Let's continue to the next section.
+
+<CallToAction className="my-2" size="sm" to="/docs/error-tracking/upload-source-maps/react" external>Upload source maps</CallToAction>
+
+</Step>
+
+</Steps>
