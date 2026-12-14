@@ -28,7 +28,7 @@ I joined PostHog when we were 11 people and had sold nothing. 5 years later, weâ
 
 4. It is MUCH more important to make sure your existing team is effective before hiring more people.
 
-5. The [SuperDay](/handbook/people/hiring-process#4-posthog-superday) is still our single best source of signal for new hires. Being good at interviews very weakly correlates to being great at PostHog.
+5. The [SuperDay](/handbook/people/hiring-process/interview-stages#4-posthog-superday) is still our single best source of signal for new hires. Being good at interviews very weakly correlates to being great at PostHog.
 
 6. Hiring the first person to do X is not the time for a wildcard hire. They need to have actual experience doing that thing.
 
