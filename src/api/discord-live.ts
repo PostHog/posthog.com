@@ -1,7 +1,7 @@
 import { GatsbyFunctionRequest, GatsbyFunctionResponse } from 'gatsby'
 
 // The Discord bot's public status feed (PostHog/discord-bot, src/publicStatus.ts). It is public and has no auth.
-const BOT_URL = process.env.DISCORD_BOT_URL || 'https://discord-to-posthog.onrender.com'
+const BOT_URL = process.env.DISCORD_BOT_URL || 'https://discord-bot.prod-us.posthog.dev'
 // Short, because the voice headcount is live. The bot caches its Discord calls, so this never adds Discord load.
 const EDGE_CACHE = 'public, s-maxage=30, stale-while-revalidate=30'
 const FAILURE_CACHE = 'public, s-maxage=30'
