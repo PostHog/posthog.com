@@ -13,6 +13,7 @@ import FreeTierDeal from 'components/Products/FreeTierDeal'
 import OpinionPages from 'components/Products/OpinionPages'
 import CustomerReviews from 'components/Products/CustomerReviews'
 import ProductTeam from 'components/Products/ProductTeam'
+import ProductFAQ from 'components/Products/ProductFAQ'
 import { ProductContext } from './context'
 
 export { useCurrentProduct } from './context'
@@ -97,6 +98,9 @@ export default function ProductRedesign({ productHandle }: ProductRedesignProps)
                         </section>
                         <section id="team" className="not-prose mt-20 scroll-mt-20">
                             <ProductTeam />
+                        </section>
+                        <section id="faq" className="mt-20 scroll-mt-20">
+                            <ProductFAQ />
                         </section>
                     </ProductContext.Provider>
                 </div>
