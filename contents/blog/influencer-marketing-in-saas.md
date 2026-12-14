@@ -32,7 +32,7 @@ Here's an actual guide from me – PostHog's first Influence Wrangler, and a for
 
 ### 1. Are they being authentic?
 
-You might think the #1 quality to look for in an influencer is how many followers they have, but actually, it's about authenticity. (In fact, it's better to find creators with small but promising followings so you can partner with them early before they blow up.)
+You might think the #1 quality to look for in an influencer is how many followers they have, but actually, it's about authenticity. (In fact, it's better to find creators with small but promising following so you can partner with them early before they blow up.)
 
 Authenticity is key because the most successful creators are the ones who genuinely enjoy creating. One of the biggest TikTok creators of all time, for example, is [newt](https://www.tiktok.com/@newt). He's just a guy from the US who was living in a trailer with his mom, posted cooking videos for 4-6 years, and gained a huge following.
 
