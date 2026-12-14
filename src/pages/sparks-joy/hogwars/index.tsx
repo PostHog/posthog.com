@@ -22,7 +22,7 @@ export default function HogWars(): JSX.Element {
                 headerBarOptions={[]}
                 fullScreen
             >
-                <iframe src="https://hogwars.vercel.app/" className="w-full h-full border-0" />
+                <iframe src="https://hedgehog-mode.hosthog.dev/game/" className="w-full h-full border-0" />
             </Explorer>
         </>
     )
