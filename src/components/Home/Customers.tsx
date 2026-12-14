@@ -252,12 +252,12 @@ export const Customers = ({ tableClassName = '' }: { tableClassName?: string }) 
                 <img
                     src={customer.logo.light}
                     alt={customer.name}
-                    className={`h-full w-auto object-contain dark:hidden ${heightClass}`}
+                    className={`w-auto object-contain dark:hidden ${heightClass}`}
                 />
                 <img
                     src={customer.logo.dark}
                     alt={customer.name}
-                    className={`h-full w-auto object-contain hidden dark:block ${heightClass}`}
+                    className={`w-auto object-contain hidden dark:block ${heightClass}`}
                 />
             </>
         )

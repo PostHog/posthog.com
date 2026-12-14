@@ -526,7 +526,7 @@ alt="How to split users in PostHog"
 When calling either of these with invalid inputs (such as in the examples described in this doc e.g., using null strings with `identify`, or by trying to use a distinct ID of another user as an alias ID), the following will happen:
 
 1. We process the event normally (it will be ingested and show up in the UI).
-2. Merging users will be refused and an ingestion warning will be logged (see [ingestion warnings](/manual/data-management#ingestion-warnings) for more details).
+2. Merging users will be refused and an ingestion warning will be logged (see [ingestion warnings](/docs/data#ingestion-warnings) for more details).
 3. The event will be only be tied to the user associated with `distinct_id`.
 
 PostHog also has built-in protections to stop the most common distinct ID mistakes. On [capture v1](/docs/api/capture-v1#choosing-a-distinct-id), events with a placeholder distinct ID, such as the strings below, are stored without a person profile, and events whose distinct ID is empty or only whitespace are dropped. The capture v1 SDKs treat such an ID as missing, so they never send one. See the FAQ at the end of this page for more details.
