@@ -78,13 +78,15 @@ Add a **Run Script** build phase:
 ${BUILD_DIR%/Build/*}/SourcePackages/checkouts/posthog-ios/build-tools/upload-symbols.sh
 ```
 
-6. In the **Input Files** section of the Run Script phase, add:
+6. If every build configuration that runs this phase generates a dSYM, add this path to the **Input Files** section of the Run Script phase:
 
 ```
 $(DWARF_DSYM_FOLDER_PATH)/$(DWARF_DSYM_FILE_NAME)/Contents/Resources/DWARF/$(EXECUTABLE_NAME)
 ```
 
 This makes Xcode wait for the app's dSYM contents before running the upload script.
+
+Skip this step if your Debug builds use **DWARF** without a dSYM, which is Xcode's default. The input file never exists in those builds, and Xcode can stop the build because it can't find it.
 
 Using CocoaPods? posthog-ios 4.x isn't published to CocoaPods, so uploads with hog need Swift Package Manager. Apps that still install posthog-ios 3.x with CocoaPods can only upload with the deprecated `posthog-cli`. See [iOS apps on CocoaPods](/docs/cli/migrating#ios-apps-on-cocoapods-posthog-ios-3x).
 
@@ -207,3 +209,5 @@ Verify that `DEBUG_INFORMATION_FORMAT` is set to **DWARF with dSYM File** for th
 ### Script fails with "content_hash_mismatch"
 
 This happens when the upload script runs before Xcode finishes generating the dSYM files. Leave **Based on dependency analysis** enabled and add `$(DWARF_DSYM_FOLDER_PATH)/$(DWARF_DSYM_FILE_NAME)/Contents/Resources/DWARF/$(EXECUTABLE_NAME)` to the **Input Files** of the Run Script build phase. This makes Xcode wait for the app's dSYM contents before running the upload script.
+
+The input file must exist in every configuration that runs the phase. If your Debug builds use **DWARF** without a dSYM, set **Debug Information Format** to **DWARF with dSYM File** for them too before you add the input file.
