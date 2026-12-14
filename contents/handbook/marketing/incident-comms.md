@@ -104,7 +104,7 @@ Large incidents are stressful and tiring. There's a lot of technical detail to f
 Prioritize all three of these ahead of speed, as incidents change frequently and may need corrections. If users already know about an incident or are likely to discover it then make sure there's a holding message on the status page, and review and update it every four to six hours until the incident ends. 
 
 -   **Open an overview channel on day one.** Use one channel for all the linked incidents, such as `#security-incident-overview`. Add the Incident Lead, the Comms Lead, relevant members of the <SmallTeam slug="blitzscale" />, the <SmallTeam slug="support">Support</SmallTeam> and <SmallTeam slug="security">Security</SmallTeam> team leads, and <TeamMember name="Hector Rodriguez" />. Hold a daily call if needed.
--   **Name one Blitzscale approver for all comms.** They sign off every email and the public post, and go higher only when needed. Otherwise every draft waits on several people.
+-   **Name one Blitzscale approver for all comms.** Clarify with them early on which comms they want to approve and ensure they have final approval on any public disclosure or post mortem. This prevents every draft waiting on several people and ensures a clear decision maker. 
 -   **Track all comms in one place.** Pin a canvas or doc in the overview channel that lists, for each incident, the Comms Lead, the security contact, the audience and its size, and whether it's publicly declared. It shows who owns what after handovers, and who gets emails from more than one incident.
 
 Security incidents and data breaches
