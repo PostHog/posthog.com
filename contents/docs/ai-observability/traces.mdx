@@ -15,6 +15,27 @@ See the [Sessions](/docs/ai-observability/sessions) documentation for more detai
 
 If you also send OpenTelemetry spans to [Distributed tracing](/docs/distributed-tracing), you can set `$ai_trace_id` to the trace ID of the surrounding span and correlate the two products. See [Link traces to AI Observability](/docs/distributed-tracing/link-ai-observability).
 
+## Sampling traces
+
+For high-volume LLM workloads, you can sample AI observability events (`$ai_*`) by trace in the Python SDK (`posthog-python`) so that every generation and span sharing the same `$ai_trace_id` is kept or dropped together.
+
+Set `ai_trace_sample_rate` to a float between `0.0` and `1.0` when initializing `Posthog` or `AsyncPosthog` (or set the `POSTHOG_AI_TRACE_SAMPLE_RATE` environment variable; `ai_trace_sample_rate` takes precedence):
+
+```python
+from posthog import Posthog
+
+posthog = Posthog(
+    "<ph_project_api_key>",
+    host="<ph_client_api_host>",
+    ai_trace_sample_rate=0.1,  # Keep 10% of traces
+)
+```
+
+- **Trace-level consistency:** Sampling hashes `$ai_trace_id` deterministically, so all events in a trace stay intact rather than dropping individual spans.
+- **Kept event property:** Retained `$ai_*` events receive `$ai_trace_sample_rate` in their properties so downstream queries can identify the configured rate.
+- **Preserved events:** Non-AI events, `$ai_*` events without a string `$ai_trace_id`, and calls when the rate is unset or `1.0` are never sampled.
+- **OpenTelemetry exclusion:** `ai_trace_sample_rate` applies to `Client`, `AsyncClient` (`AsyncPosthog`), `capture_ai()`, and provider wrappers. It does **not** apply to `posthog.ai.otel` (`PostHogSpanProcessor` or `PostHogTraceExporter`), which exports spans directly via OTLP — configure an OpenTelemetry sampler on your `TracerProvider` instead.
+
 ## Trace timeline
 
 Clicking on a trace opens a timeline of the interaction with all the generation and span events. The trace timeline enables you to see the entire conversation, profiling details, and the individual generations and spans.
