@@ -186,7 +186,7 @@ Usually **Data Warehouse** or **Batch Exports**. Two common patterns:
 - **Scope:** Connect one external data source (usually Stripe or their primary database) to PostHog Data Warehouse. Set up one batch export to their warehouse if they have one. Build a dashboard that joins PostHog events with external data.
 - **Timeline:** 1 to 3 days to connect sources and exports. 1 week to build meaningful unified dashboards.
 - **Success criteria:** Can you query across PostHog events and external data in HogQL? Can you build a dashboard showing "retention by Stripe plan" or "engagement by CRM stage"? Is the batch export reliably delivering data to their warehouse?
-- **PostHog investment:** Data Warehouse free tier covers 1M rows/month + free historical syncs. Batch Exports free tier covers 1M rows/month.
+- **PostHog investment:** Data Warehouse free tier covers 1M rows/month, and historical syncs are free for a new source's first 7 days. Batch Exports free tier covers 1M rows/month.
 - **Key requirement:** They need API credentials for the external data sources they want to connect. For batch exports, they need write access to their warehouse.
  
 ### Onboarding checklist

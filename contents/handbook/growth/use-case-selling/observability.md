@@ -126,7 +126,7 @@ Error Tracking tells you what's wrong. Logs show what the system was doing when 
 
 | Signal | What you hear | What to pitch |
 |---|---|---|
-| They cap what they capture because of cost | "Sentry pretty much priced us out." | Error Tracking and Session Replay on usage-based pricing, with 100K exceptions and 5K recordings free each month. |
+| They cap what they capture because of cost | "Sentry pretty much priced us out." | Error Tracking and Session Replay on usage-based pricing, with 100K exceptions and 5K web recordings free each month. |
 | They want to see what the user did when it broke | "I would like to correlate a session playback with an obvious error message." | Error Tracking + Session Replay. Open an issue and play the replay attached to it. |
 | They pay for a tool nobody uses | "We're paying for Sentry and we're just not using it." | Consolidation. If they already use PostHog, Error Tracking means one fewer vendor. |
 | A renewal is coming up | "Their pricing keeps going up year after year." | Move one signal to PostHog first. A full switch can come later. |
@@ -229,7 +229,7 @@ Error Tracking tells you what's wrong. Logs show what the system was doing when 
 - **Scope:** Enable Error Tracking on their primary application. Connect Session Replay to error events. Set up alerts for critical error spikes.
 - **Timeline:** 1 to 3 days to start capturing errors. 1 week to have meaningful error data and session replay context.
 - **Success criteria:** Can you see errors grouped by type with affected user counts? Can you click from an error to the user's session replay? Can you get alerted when a new error type spikes?
-- **PostHog investment:** Error Tracking free tier covers 100K exceptions/month. Session Replay free tier covers 5K recordings.
+- **PostHog investment:** Error Tracking free tier covers 100K exceptions/month. Session Replay free tier covers 5K web recordings (mobile has its own 2,500).
 - **Key requirement:** They need to integrate the PostHog SDK or connect their existing error capture to PostHog's Error Tracking. If they're already using PostHog's SDK, Error Tracking may just need to be enabled.
 
 ### Onboarding checklist
