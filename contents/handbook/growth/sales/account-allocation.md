@@ -31,7 +31,7 @@ We used to route accounts between TAM and CSM based on primary product adoption 
 
 An at-risk account follows the [risk mitigation and churn prevention](/handbook/growth/sales/risk-mitigation-and-churn-prevention) playbook, same as always. Flag early with the Churn Risk tag, dig into the why, and run the save.
 
-When both a TAM and a CSM are on the account, they co-own the save. Both are responsible, and neither should assume the other is handling it.
+When both a TAM and a CSM are on the account, CSM own the save unless the TAM is already engaged with the account.
 
 An account going at risk is also not a reason to add a TAM. Churn saves are generally not a legitimate TAM opportunity. Risk on a CSM-only account stays with the CSM unless a genuine expansion opportunity qualifies through the normal path.
 
@@ -68,8 +68,7 @@ Do not change the owner in Salesforce. For an account that Customer Analytics co
 
 ### Technical Account Managers
 
-- RevOps assigns you as the TAM on the account in Customer Analytics and adds the `AM Managed` tag. TAMs and team leads don't set these.
-- The account must have the `AM Managed` tag to count toward your commission. Do not add or tag yourself. See the [TAM book of business rules](/handbook/growth/sales/how-we-work#tam-book-of-business-rules).
+- RevOps assigns you as the TAM on the account in Customer Analytics and adds you as the Technical Account Manager. TAMs and team leads don't set these.
 
 ### Technical Account Executives
 
