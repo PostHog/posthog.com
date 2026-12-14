@@ -16,10 +16,16 @@ const lottiePhoto =
 const charlesPhoto =
     'https://res.cloudinary.com/dmukukwp6/image/upload/c_limit,w_1200,q_auto,f_auto/charles_0a95e35806.jpg'
 const andyPhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/c_limit,w_1200,q_auto,f_auto/andy_5102ff2fbf.jpg'
+const brittanyPhoto =
+    'https://res.cloudinary.com/dmukukwp6/image/upload/c_limit,w_1200,q_auto,f_auto/brittany_7d0d702964.jpg'
+const manoelPhoto =
+    'https://res.cloudinary.com/dmukukwp6/image/upload/c_limit,w_1200,q_auto,f_auto/manoel_b459ac6bfc.jpg'
+const raduPhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/c_limit,w_1200,q_auto,f_auto/radu_20d6a1cd69.jpg'
+const cleoPhoto = 'https://res.cloudinary.com/dmukukwp6/image/upload/c_limit,w_1200,q_auto,f_auto/cleo_938a7c5a82.jpg'
 
 type PhotoTag = { name: string; x: number; y: number }
 
-type TeamQuote = { name: string; photo: string; tags: PhotoTag[]; quote?: string }
+type TeamQuote = { name: string; squeakId: number; photo: string; tags: PhotoTag[]; quote?: string }
 
 type QuoteProfile = {
     firstName: string
@@ -37,6 +43,7 @@ type QuoteTeam = { name: string; slug: string; tagline?: string; crest?: { data?
 const teamQuotes: TeamQuote[] = [
     {
         name: 'Dylan Martin',
+        squeakId: 30455,
         photo: dylanAnnaPhoto,
         tags: [
             { name: 'Dylan Martin', x: 43, y: 52 },
@@ -44,24 +51,53 @@ const teamQuotes: TeamQuote[] = [
         ],
         quote: "At PostHog I'm given the trust to work on things that I think matter for the business and our customers. There are no politics, no micromanaging, and pretty extreme amounts of autonomy for every employee. I've never worked at a company that can ship so well and so fast. The people here are of incredible caliber, and management just gets out of the way (while also being helpful) so everyone can just do their job in the best way possible. Basically everything you hate about your job is the exact opposite here at PostHog. It's the weirdest, coolest place I've ever worked.",
     },
-    { name: 'Ian Vanagas', photo: ianPhoto, tags: [{ name: 'Ian Vanagas', x: 50, y: 60 }] },
-    { name: 'Lottie Coxon', photo: lottiePhoto, tags: [{ name: 'Lottie Coxon', x: 51, y: 39 }] },
-    { name: 'Charles Cook', photo: charlesPhoto, tags: [{ name: 'Charles Cook', x: 46, y: 42 }] },
+    { name: 'Ian Vanagas', squeakId: 29296, photo: ianPhoto, tags: [{ name: 'Ian Vanagas', x: 50, y: 60 }] },
+    { name: 'Lottie Coxon', squeakId: 27881, photo: lottiePhoto, tags: [{ name: 'Lottie Coxon', x: 51, y: 39 }] },
+    { name: 'Charles Cook', squeakId: 28625, photo: charlesPhoto, tags: [{ name: 'Charles Cook', x: 46, y: 42 }] },
     {
         name: 'Andy Vandervell',
+        squeakId: 30208,
         photo: andyPhoto,
         tags: [{ name: 'Andy Vandervell', x: 62, y: 55 }],
         quote: "It's not an exaggeration to say working at PostHog is the most fun and rewarding job I've ever had.",
     },
+    {
+        name: 'Brittany Joiner',
+        squeakId: 47334,
+        photo: brittanyPhoto,
+        tags: [{ name: 'Brittany Joiner', x: 69, y: 40 }],
+        quote: "I've done more in my first three months at PostHog than my first year at any other company because there's no politicking or campaigning or playing business, you just do the thing and make it happen.",
+    },
+    {
+        name: 'Manoel Neto',
+        squeakId: 30206,
+        photo: manoelPhoto,
+        tags: [{ name: 'Manoel Neto', x: 61, y: 31 }],
+        quote: "Turns out, having real ownership and agency beats any traditional 9-to-5. Who would've thought that trusting people to do their thing actually works? 3 years in, and somehow I'm still as excited as I was on day one.",
+    },
+    {
+        name: 'Radu Raicea',
+        squeakId: 34711,
+        photo: raduPhoto,
+        tags: [{ name: 'Radu Raicea', x: 14, y: 44 }],
+        quote: "My biggest surprise working here is that we really do operate like we say we do in our public handbook, and when we don't, we make a handbook PR to update it!",
+    },
+    {
+        name: 'Cleo Lant',
+        squeakId: 36864,
+        photo: cleoPhoto,
+        tags: [{ name: 'Cleo Lant', x: 21, y: 29 }],
+        quote: "I've learned more in one year at PostHog than I would have in ten years working somewhere safe and boring. It's like being on an olympic team. Everyone is at the top of their game and intrinsically motivated to get the gold. The only thing that saves me from imposter syndrome is that everyone who works here seems to have it too.",
+    },
 ]
 
-const PHOTO_ANGLES = [-1.5, 2.5, -3.5, 1, -2.5]
+const PHOTO_ANGLES = [-1.5, 2.5, -3.5, 1, -2.5, 2, -1, 3, -2]
 
 const useQuoteReferences = (): { profiles: QuoteProfile[]; teams: QuoteTeam[] } => {
     const { profiles, teams } = useStaticQuery(graphql`
         {
             profiles: allSqueakProfile(
-                filter: { lastName: { in: ["Martin", "Vanagas", "Coxon", "Cook", "Vandervell"] } }
+                filter: { squeakId: { in: [30455, 29296, 27881, 28625, 30208, 47334, 30206, 34711, 36864] } }
             ) {
                 nodes {
                     firstName
@@ -90,7 +126,21 @@ const useQuoteReferences = (): { profiles: QuoteProfile[]; teams: QuoteTeam[] } 
                 }
             }
             teams: allSqueakTeam(
-                filter: { slug: { in: ["self-driving", "editorial", "graphics", "blitzscale", "youtube"] } }
+                filter: {
+                    slug: {
+                        in: [
+                            "self-driving"
+                            "editorial"
+                            "graphics"
+                            "blitzscale"
+                            "youtube"
+                            "builder-relations"
+                            "client-libraries"
+                            "ai-observability"
+                            "developer-marketing"
+                        ]
+                    }
+                }
             ) {
                 nodes {
                     name
@@ -227,10 +277,8 @@ const TeamQuotes: React.FC = () => {
                         onActiveIndexChange={setActive}
                         className="mt-8"
                     >
-                        {teamQuotes.map(({ name, quote }) => {
-                            const profile = profiles.find(
-                                ({ firstName, lastName }) => `${firstName} ${lastName}` === name
-                            )
+                        {teamQuotes.map(({ name, squeakId, quote }) => {
+                            const profile = profiles.find((profile) => profile.squeakId === squeakId)
                             const slug = profile?.teams?.data?.[0]?.attributes.slug
                             return (
                                 <QuoteSlide
