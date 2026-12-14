@@ -6,7 +6,7 @@ showTitle: true
 
 ## The role
 
-The expansion TAM role is about driving growth across accounts. This could be targeted growth across key accounts, broad growth across many accounts, or a mix of both. Growth is measured in terms of net usage-basis revenue i.e. how much more did the account use this quarter vs. last quarter. The goal is to grow your book above a baseline of 2.5% per quarter, 10% over the year. You are paid on growth above the baseline.
+The expansion TAM role is about driving growth across mature accounts. This could mean targeted growth across key accounts, broad growth across many accounts, or a mix of both. Growth is measured in terms of net usage-basis revenue i.e. how much more did the account use this quarter vs. last quarter. The goal is to grow your book above a baseline of 2.5% per quarter, 10% over the year. You are paid on growth above the baseline.
 
 ### What makes TAM sales different?
 
