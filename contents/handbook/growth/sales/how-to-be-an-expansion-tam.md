@@ -36,7 +36,7 @@ How you tag accounts will largely be up to how you plan to think about and work 
 
 #### The matrix
 
-With tagging set up, you can build views within CA (or claude artifacts) that display different customers by different affinities, and easily recap what you’ve done with, say, B2B Medical Enterprise customers. Since you won't have every customer loaded into your brain like you do now, the ability to quickly and easily visualize this will be a huge help in staying on top of various account opportunities.
+With tagging set up, you can build views within CA (or Claude artifacts) that display different customers by different affinities, and easily recap what you’ve done with, say, B2B Medical Enterprise customers. Since you won't have every customer loaded into your brain like you do now, the ability to quickly and easily visualize this will be a huge help in staying on top of various account opportunities.
 
 #### Workflows
 
