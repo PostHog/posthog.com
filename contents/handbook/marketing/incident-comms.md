@@ -101,7 +101,7 @@ Large incidents are stressful and tiring. There's a lot of technical detail to f
 -   **Certainty** on the fix.
 -   **Consistency** in our language.
 
-Put all three ahead of speed. That doesn't mean going quiet. If users already know about the incident, make sure there's a holding message on the status page, and review and update it every four to six hours until the incident ends.
+Prioritize all three of these ahead of speed, as incidents change frequently and may need corrections. If users already know about an incident or are likely to discover it then make sure there's a holding message on the status page, and review and update it every four to six hours until the incident ends. 
 
 -   **Open an overview channel on day one.** Use one channel for all the linked incidents, such as `#security-incident-overview`. Add the Incident Lead, the Comms Lead, relevant members of [Team Blitzscale](/teams), the Support and Security team leads, and <TeamMember name="Hector Rodriguez" />. Hold a daily call if needed.
 -   **Name one Blitzscale approver for all comms.** They sign off every email and the public post, and go higher only when needed. Otherwise every draft waits on several people.
