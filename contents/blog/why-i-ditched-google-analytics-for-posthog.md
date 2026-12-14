@@ -55,9 +55,9 @@ export function recordEvent(eventName: string, options: AnalyticsOptions): void 
 }
 ```
 
-After this, [building funnels in PostHog](/docs/user-guides/funnels) was really easy. I built a sequence of events trigger as a user performs actions in the app and [saved these insights into a dashboard](/docs/user-guides/dashboards) so there would be a single place to collect insights for a particular behavior or section of the product.
+After this, [building funnels in PostHog](/docs/product-analytics/funnels) was really easy. I built a sequence of events trigger as a user performs actions in the app and [saved these insights into a dashboard](/docs/product-analytics/dashboards) so there would be a single place to collect insights for a particular behavior or section of the product.
 
-There are also tools that make it easier to track which iteration of the product events are being captured against, such as [feature flags](/docs/user-guides/feature-flags) and [apps that integrate with release management tools](/integrations). Overall, I’ve found PostHog to be miles ahead of the other tools I’ve tried and I’m a little miffed that I wasted time with Mixpanel.
+There are also tools that make it easier to track which iteration of the product events are being captured against, such as [feature flags](/docs/feature-flags) and [apps that integrate with release management tools](/integrations). Overall, I’ve found PostHog to be miles ahead of the other tools I’ve tried and I’m a little miffed that I wasted time with Mixpanel.
 
 <BorderWrapper>
     <Quote
