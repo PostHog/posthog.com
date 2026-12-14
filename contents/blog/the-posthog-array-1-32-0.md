@@ -70,7 +70,7 @@ Funnels with breakdowns just got a lot better. This new view enables you to quic
 
 ### Other improvements & fixes
 
--   Set friendly names to your groups (from [Group Analytics](/docs/user-guides/group-analytics)). Now instead of seeing `org` (as you may call it in your code), you can rename it to see "Organization" in PostHog's UI. Further, you can now set the plural version as well to improve readability. [PR](https://github.com/PostHog/posthog/pull/7974).
+-   Set friendly names to your groups (from [Group Analytics](/docs/product-analytics/group-analytics)). Now instead of seeing `org` (as you may call it in your code), you can rename it to see "Organization" in PostHog's UI. Further, you can now set the plural version as well to improve readability. [PR](https://github.com/PostHog/posthog/pull/7974).
 -   Simplified dashboard grid that makes it more responsive and consistent across multiple screen sizes.
 -   Toolbar launch page. When navigating to toolbar on the sidebar you'll now see a simplified experience to launch it. Plus, we've improved how authorized domains are managed.
 -   Significant performance improvements to the Actions page. When viewing an action, we'll now show you the most recent events (~6 months ago) without constant polling. This should make it easy and faster to debug actions.
