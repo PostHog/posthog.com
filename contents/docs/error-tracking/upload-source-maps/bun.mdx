@@ -1,0 +1,90 @@
+---
+title: Upload source maps for Bun
+showStepsToc: true
+---
+
+import CLIDownload from '../_snippets/cli/hog-install.mdx'
+import CLIAuthenticate from '../_snippets/cli/hog-authenticate.mdx'
+import StepVerifySymbolSetsUpload from '../_snippets/StepVerifySymbolSetsUpload'
+import WizardSection from './_snippets/wizard-section.mdx'
+
+<WizardSection />
+
+## Manual setup
+
+You need source maps only when you build your app with `bun build`. When you run your files with `bun run`, stack traces already show your source.
+
+Bun writes a debug ID into every bundle it builds with a source map, and into the map. PostHog uses that ID to match an exception to its map. You need [posthog-node](/docs/error-tracking/installation/bun) 6.9.0 or later, which sends the debug IDs, and hog 1.3.0 or later, which knows Bun's output.
+
+<Steps>
+
+<Step title="Install the PostHog CLI" badge="required">
+<CLIDownload />
+
+You can also add hog to your project, so your build script and CI run the same version:
+
+```bash
+bun add -d hog
+```
+
+</Step>
+
+<Step title="Authenticate the PostHog CLI" badge="required">
+<CLIAuthenticate />
+</Step>
+
+<Step title="Build with source maps" subtitle="Your goal in this step: Make Bun write a source map next to your build output." badge="required">
+
+<MultiLanguage>
+
+```bash file=Bundle
+bun build ./src/index.ts --target=bun --minify --sourcemap=external --outdir=dist
+```
+
+```bash file=Executable
+bun build ./src/index.ts --compile --minify-whitespace --minify-syntax --sourcemap --outfile=dist/app
+```
+
+</MultiLanguage>
+
+- **A bundle** gets a `.js.map` file next to each `.js` file. `--sourcemap=linked` works too. Don't use `--sourcemap=inline`, because the map then ships inside the bundle.
+- **An executable** that `bun build --compile` writes gets an `app.map` file next to it. Bun uses its embedded map to show your files and lines, and the uploaded map gives PostHog the code around each line.
+
+With `--compile --minify`, your stack traces show minified function names, because Bun's embedded map has no names. Use `--minify-whitespace --minify-syntax` instead to keep them.
+
+</Step>
+
+<Step title="Upload source maps" badge="required">
+
+Process the build output after each build:
+
+```bash
+hog error-tracking process ./dist --delete-after
+```
+
+`process` adds the [release](/docs/error-tracking/releases) to each bundle and uploads each map under the debug ID that Bun wrote. For an executable, hog uploads `app.map` and skips the executable, which can't hold a release. hog also leaves CommonJS bundles (`--format=cjs`) and bytecode bundles (`--bytecode`) as Bun wrote them, because Bun stops running them when code is added above their first line. These upload without a release.
+
+Use `--delete-after`, or keep the maps out of what you deploy. When a map is next to a bundle, Bun applies it when the bundle runs, so PostHog gets frames that it can't match to your upload. It also keeps your source off your servers.
+
+</Step>
+
+<Step title="Add the upload to your build" badge="recommended">
+
+Run the upload in the same script that builds what you deploy:
+
+```json file=package.json
+{
+  "scripts": {
+    "build": "bun build ./src/index.ts --target=bun --minify --sourcemap=external --outdir=dist && hog error-tracking process ./dist --delete-after --no-fail"
+  }
+}
+```
+
+- `--no-fail` lets a build pass when it can't log in to PostHog, such as a teammate's checkout or a pull request build. Without a login, hog skips the upload and keeps the maps.
+- `bun run` loads `.env` for your app, but not for the commands a `package.json` script runs. When you keep `HOG_PERSONAL_API_KEY` in `.env`, add `--dotenv-file .env` to the hog command.
+
+</Step>
+
+<StepVerifySymbolSetsUpload />
+
+</Steps>

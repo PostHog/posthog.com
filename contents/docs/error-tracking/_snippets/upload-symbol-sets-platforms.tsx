@@ -19,6 +19,11 @@ const UploadSymbolSetsPlatforms = () => {
             image: 'https://res.cloudinary.com/dmukukwp6/image/upload/posthog.com/contents/images/docs/integrate/nodejs.svg',
         },
         {
+            label: 'Bun',
+            url: '/docs/error-tracking/upload-source-maps/bun',
+            image: 'https://res.cloudinary.com/dmukukwp6/image/upload/posthog.com/contents/images/docs/integrate/js.svg',
+        },
+        {
             label: 'React',
             url: '/docs/error-tracking/upload-source-maps/react',
             image: 'https://res.cloudinary.com/dmukukwp6/image/upload/posthog.com/contents/images/docs/integrate/react.svg',
