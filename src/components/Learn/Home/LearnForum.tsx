@@ -245,12 +245,12 @@ function ThreadRow({ thread, isLead }: { thread: ActiveThread; isLead: boolean }
                     <span className={`block font-bold leading-snug ${isLead ? 'text-xl' : 'truncate text-[15px]'}`}>
                         {thread.post.attributes.subject}
                     </span>
-                    {isLead && (
-                        <span className="mt-2 block text-[15px] leading-snug text-secondary">
-                            <strong className="text-primary">{firstName(quotedReply.replier)}:</strong> &ldquo;
-                            {quoteOf(quotedReply.body)}&rdquo;
-                        </span>
-                    )}
+                    <span
+                        className={`mt-2 text-[15px] leading-snug text-secondary ${isLead ? 'block' : 'line-clamp-2'}`}
+                    >
+                        <strong className="text-primary">{firstName(quotedReply.replier)}:</strong> &ldquo;
+                        {quoteOf(quotedReply.body)}&rdquo;
+                    </span>
                 </span>
                 <span className="flex flex-col gap-2 @2xl:items-end">
                     <span className="flex items-center gap-2">
@@ -279,7 +279,11 @@ function WeekPlaceholder(): JSX.Element {
                 >
                     <span className="min-w-0">
                         <span className={`block w-2/3 rounded-sm bg-accent ${position === 0 ? 'h-7' : 'h-5'}`} />
-                        {position === 0 && <span className="mt-2 block min-h-[4lh] text-[15px] leading-snug" />}
+                        <span
+                            className={`mt-2 block text-[15px] leading-snug ${
+                                position === 0 ? 'min-h-[4lh]' : 'min-h-[2lh]'
+                            }`}
+                        />
                     </span>
                     <span className="flex flex-col gap-2 @2xl:items-end">
                         <span className="h-6 w-28 rounded-sm bg-accent" />
