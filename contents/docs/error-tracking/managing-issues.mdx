@@ -25,6 +25,27 @@ You can also filter issues by status in the issue list:
 
 A common workflow is to look for all issues that are **Active** assigned to you or your team, and triage them to be fixed or suppressed.
 
+### Resolve inactive issues automatically
+
+Many issues stop on their own, for example after a deploy or when a third-party outage ends. Auto-resolve marks an active issue as resolved when it has no new exceptions for a number of days that you choose. This keeps your list of active issues to the ones that still happen.
+
+To turn it on:
+
+1. Go to the **General** section of the [error tracking settings](https://app.posthog.com/error_tracking/configuration#selectedSetting=error-tracking-general).
+2. Under **Auto-resolve inactive issues**, turn on **Enable auto-resolve**.
+3. Set **Days without exceptions** to a value from 1 to 365. The default is 14.
+4. Click **Save**.
+
+PostHog then checks your issues once a day:
+
+- Only **Active** issues are resolved. Suppressed issues don't change.
+- The days count from the last exception of the issue, so they can start before you turn on auto-resolve. The first check can resolve many old issues at once.
+- An issue whose status changed during the period, such as one you reopened by hand, waits for the full period again.
+- An issue can stay active for up to two days longer than the period you set, because the check is daily and allows for exceptions that arrive late.
+- An auto-resolved issue behaves like one you resolved yourself. A new exception reopens it, and your [alerts](/docs/error-tracking/alerts#issue-created-or-reopened) for reopened issues fire.
+
+PostHog records each automatic resolve in the activity log of the issue.
+
 ## View stack traces and event properties
 
 Each issue contains detailed information about the exceptions that triggered it. 
