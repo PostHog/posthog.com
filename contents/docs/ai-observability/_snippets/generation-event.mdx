@@ -1,12 +1,168 @@
-<!--
-This snippet imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/ai-observability/_snippets/generation-event.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
+A generation is a single call to an LLM.
 
-import { OnboardingContentWrapper } from "components/Docs/OnboardingContentWrapper"
-import { GenerationEvent } from "onboarding/ai-observability/_snippets/generation-event.tsx"
+**Event name**: `$ai_generation`
 
-<OnboardingContentWrapper>
-    <GenerationEvent />
-</OnboardingContentWrapper>
+### Core properties
+
+<table className="my-4">
+<thead>
+<tr><th style={{"minWidth":"150px"}}><p>Property</p></th><th><p>Description</p></th></tr>
+</thead>
+<tbody>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_trace_id</inlineCode></p></td><td><p>The trace ID (a UUID to group AI events) like <inlineCode>conversation_id</inlineCode><br />Must contain only letters, numbers, and special characters: <inlineCode>-</inlineCode>, <inlineCode>_</inlineCode>, <inlineCode>~</inlineCode>, <inlineCode>.</inlineCode>, <inlineCode>@</inlineCode>, <inlineCode>(</inlineCode>, <inlineCode>)</inlineCode>, <inlineCode>!</inlineCode>, <inlineCode>'</inlineCode>, <inlineCode>:</inlineCode>, <inlineCode>|</inlineCode><br />Example: <inlineCode>d9222e05-8708-41b8-98ea-d4a21849e761</inlineCode></p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_session_id</inlineCode></p></td><td><p><em>(Optional)</em> Groups related traces into a session, which is what the Sessions tab reads. Set it if your product has multi-turn conversations. A workload that finishes in a single trace does not need it. Send it as null to say so explicitly, which tells the instrumentation checklist the workload is complete rather than missing a session id.<br />Example: <inlineCode>session-abc-123</inlineCode>, <inlineCode>conv-user-456</inlineCode></p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_span_id</inlineCode></p></td><td><p><em>(Optional)</em> Unique identifier for this generation</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_span_name</inlineCode></p></td><td><p><em>(Optional)</em> Name given to this generation<br />Example: <inlineCode>summarize_text</inlineCode></p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_parent_id</inlineCode></p></td><td><p><em>(Optional)</em> Parent span ID for tree view grouping</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_model</inlineCode></p></td><td><p>The model used<br />Example: <inlineCode>gpt-5-mini</inlineCode></p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_provider</inlineCode></p></td><td><p>The LLM provider<br />Example: <inlineCode>openai</inlineCode>, <inlineCode>anthropic</inlineCode>, <inlineCode>gemini</inlineCode></p></td></tr>
+<tr>
+<td style={{"minWidth":"150px"}}><p><inlineCode>$ai_input</inlineCode></p></td>
+<td>
+
+List of messages sent to the LLM. Each message should have a `role` property with one of: `"user"`, `"system"`, or `"assistant"`<br />Example:
+
+```json
+[
+  {
+    "role": "user",
+    "content": [
+      {
+        "type": "text",
+        "text": "What's in this image?"
+      },
+      {
+        "type": "image",
+        "image": "https://example.com/image.jpg"
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "get_weather",
+          "arguments": {
+            "location": "San Francisco"
+          }
+        }
+      }
+    ]
+  }
+]
+```
+
+</td>
+</tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_input_tokens</inlineCode></p></td><td><p>The number of tokens in the input (often found in response.usage)</p></td></tr>
+<tr>
+<td style={{"minWidth":"150px"}}><p><inlineCode>$ai_output_choices</inlineCode></p></td>
+<td>
+
+List of response choices from the LLM. Each choice should have a `role` property with one of: `"user"`, `"system"`, or `"assistant"`<br />Example:
+
+```json
+[
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "I can see a hedgehog in the image."
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "get_weather",
+          "arguments": {
+            "location": "San Francisco"
+          }
+        }
+      }
+    ]
+  }
+]
+```
+
+</td>
+</tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_output_tokens</inlineCode></p></td><td><p>The number of tokens in the output (often found in response.usage)</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_latency</inlineCode></p></td><td><p><em>(Optional)</em> The latency of the LLM call in seconds</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_time_to_first_token</inlineCode></p></td><td><p><em>(Optional)</em> Time to first token in seconds. Only applicable for streaming responses.</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_http_status</inlineCode></p></td><td><p><em>(Optional)</em> The HTTP status code of the response</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_base_url</inlineCode></p></td><td><p><em>(Optional)</em> The base URL of the LLM provider<br />Example: <inlineCode>https://api.openai.com/v1</inlineCode></p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_request_url</inlineCode></p></td><td><p><em>(Optional)</em> The full URL of the request made to the LLM API<br />Example: <inlineCode>https://api.openai.com/v1/chat/completions</inlineCode></p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_is_error</inlineCode></p></td><td><p><em>(Optional)</em> Boolean to indicate if the request was an error</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_error</inlineCode></p></td><td><p><em>(Optional)</em> The error message or object</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_stop_reason</inlineCode></p></td><td><p><em>(Optional)</em> The reason the model stopped generating tokens<br />Example: <inlineCode>end_turn</inlineCode>, <inlineCode>stop</inlineCode>, <inlineCode>max_tokens</inlineCode>, <inlineCode>tool_use</inlineCode></p></td></tr>
+</tbody>
+</table>
+
+### Cost properties
+
+Cost properties are optional as we can automatically calculate them from model and token counts. If you want, you can provide your own cost properties or custom pricing instead.
+
+#### Pre-calculated costs
+
+| Property | Description |
+| --- | --- |
+| `$ai_input_cost_usd` | *(Optional)* The cost in USD of the input tokens |
+| `$ai_output_cost_usd` | *(Optional)* The cost in USD of the output tokens |
+| `$ai_request_cost_usd` | *(Optional)* The cost in USD for the requests |
+| `$ai_web_search_cost_usd` | *(Optional)* The cost in USD for the web searches |
+| `$ai_total_cost_usd` | *(Optional)* The total cost in USD (sum of all cost components) |
+| `$ai_cost_passthrough` | *(Optional)* Set this when your provider reports the real cost, such as an LLM gateway. We keep your `$ai_total_cost_usd` and leave the input and output costs unset. |
+
+#### Custom pricing
+
+| Property | Description |
+| --- | --- |
+| `$ai_input_token_price` | *(Optional)* Price per input token (used to calculate `$ai_input_cost_usd`) |
+| `$ai_output_token_price` | *(Optional)* Price per output token (used to calculate `$ai_output_cost_usd`) |
+| `$ai_cache_read_token_price` | *(Optional)* Price per cached token read |
+| `$ai_cache_write_token_price` | *(Optional)* Price per cached token write. For custom Anthropic pricing, this applies to both cache TTLs unless `$ai_cache_write_1h_token_price` is set. |
+| `$ai_cache_write_1h_token_price` | *(Optional)* Price per token written to Anthropic's 1-hour cache. Takes precedence over `$ai_cache_write_token_price` for 1-hour writes. |
+| `$ai_request_price` | *(Optional)* Price per request |
+| `$ai_request_count` | *(Optional)* Number of requests (defaults to 1 if `$ai_request_price` is set) |
+| `$ai_web_search_price` | *(Optional)* Price per web search |
+| `$ai_web_search_count` | *(Optional)* Number of web searches performed |
+
+### Cache properties
+
+| Property | Description |
+| --- | --- |
+| `$ai_cache_read_input_tokens` | *(Optional)* Number of tokens read from cache |
+| `$ai_cache_creation_input_tokens` | *(Optional)* Number of tokens written to cache<br />For Anthropic events, PostHog uses the TTL-specific counts instead of this aggregate when both are present. The aggregate should equal their sum. If either count is missing, PostHog uses the aggregate.<br />Built-in Gemini pricing uses normal input rates for cache writes and does not estimate cache storage fees. Custom pricing can override these rates. |
+| `$ai_cache_creation_5m_input_tokens` | *(Optional)* Number of tokens written to Anthropic's 5-minute cache |
+| `$ai_cache_creation_1h_input_tokens` | *(Optional)* Number of tokens written to Anthropic's 1-hour cache |
+| `$ai_cache_reporting_exclusive` | *(Optional)* Whether cache tokens are excluded from `$ai_input_tokens`. When `true`, cache tokens are separate from input tokens. When `false`, input tokens already include cache tokens. Defaults to `true` for Anthropic provider or Claude models, `false` otherwise. |
+
+### Model parameters
+
+<table className="my-4">
+<thead>
+<tr><th style={{"minWidth":"150px"}}><p>Property</p></th><th><p>Description</p></th></tr>
+</thead>
+<tbody>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_temperature</inlineCode></p></td><td><p><em>(Optional)</em> Temperature parameter used in the LLM request</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_stream</inlineCode></p></td><td><p><em>(Optional)</em> Whether the response was streamed</p></td></tr>
+<tr><td style={{"minWidth":"150px"}}><p><inlineCode>$ai_max_tokens</inlineCode></p></td><td><p><em>(Optional)</em> Maximum tokens setting for the LLM response</p></td></tr>
+<tr>
+<td style={{"minWidth":"150px"}}><p><inlineCode>$ai_tools</inlineCode></p></td>
+<td>
+
+*(Optional)* Tools/functions available to the LLM<br />Example:
+
+```json
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "get_weather",
+      "parameters": {}
+    }
+  }
+]
+```
+
+</td>
+</tr>
+</tbody>
+</table>
