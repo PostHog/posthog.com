@@ -5,19 +5,18 @@ showStepsToc: true
 ---
 
 import { Steps, Step } from 'components/Docs/Steps'
-import { CalloutBox } from 'components/Docs/CalloutBox'
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 
 <AgentIntegrationSection framework="Java" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
 
-This guide covers server-side Java and Kotlin apps on the JVM, such as Spring Boot, Micronaut, Quarkus, Ktor, or a plain `main` method. For Android apps, see the [Android installation guide](/docs/error-tracking/installation/android).
+This guide covers server-side Java and Kotlin apps on the JVM, such as Spring Boot or a plain `main` method. For Android apps, see the [Android installation guide](/docs/error-tracking/installation/android).
 
 <Steps>
 
 <Step title="Install the Java SDK" badge="required">
 
-Add the [PostHog Java SDK](/docs/libraries/java) (`com.posthog:posthog-server`) to the module that builds your app. Use version 2.30.0 or later. Look up the latest version on [Maven Central](https://central.sonatype.com/artifact/com.posthog/posthog-server).
+Add the [PostHog Java SDK](/docs/libraries/java) to the module that builds your app. Use version 2.30.0 or later, from [Maven Central](https://central.sonatype.com/artifact/com.posthog/posthog-server).
 
 <MultiLanguage selector="tabs">
 
@@ -43,52 +42,30 @@ dependencies {
 
 </MultiLanguage>
 
-The SDK runs on Java 8 or later.
-
 </Step>
 
 <Step title="Initialize the client" badge="required">
 
-Create one client when your app starts, and close it when your app stops. `close()` sends the events that are still in the queue.
+Create one client when your app starts, and close it when your app stops, so it sends the events that are still in the queue.
 
-Set `captureUncaughtExceptions(true)` to capture every exception that no code catches, and set `inAppIncludes` to the package prefixes of your own code. PostHog uses them to tell your frames from library frames in the stack trace.
+- `captureUncaughtExceptions(true)` captures every exception that ends a thread, such as a crash in `main` or in a thread that you start.
+- `inAppIncludes` lists the package prefixes of your code. PostHog uses them to tell your frames from library frames.
 
 ```java
-import com.posthog.server.PostHog;
-import com.posthog.server.PostHogConfig;
-import com.posthog.server.PostHogInterface;
+PostHogConfig config = PostHogConfig
+    .builder("<ph_project_token>")
+    .host("<ph_client_api_host>")
+    .captureUncaughtExceptions(true)
+    .inAppIncludes(List.of("com.example"))
+    .build();
 
-import java.util.List;
-
-public class Main {
-    public static void main(String[] args) {
-        PostHogConfig config = PostHogConfig
-            .builder("<ph_project_token>")
-            .host("<ph_client_api_host>")
-            .captureUncaughtExceptions(true)
-            .inAppIncludes(List.of("com.example"))
-            .build();
-
-        PostHogInterface posthog = PostHog.with(config);
-        Runtime.getRuntime().addShutdownHook(new Thread(posthog::close));
-
-        // Start your app
-    }
-}
+PostHogInterface posthog = PostHog.with(config);
+Runtime.getRuntime().addShutdownHook(new Thread(posthog::close));
 ```
 
-In Spring Boot, create the client as a bean, and let Spring close it on shutdown:
+In Spring Boot, create the client as a bean, so Spring closes it on shutdown:
 
 ```java
-import com.posthog.server.PostHog;
-import com.posthog.server.PostHogConfig;
-import com.posthog.server.PostHogInterface;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-
-import java.util.List;
-
 @Configuration
 public class PostHogConfiguration {
 
@@ -110,51 +87,15 @@ public class PostHogConfiguration {
 
 Replace `com.example` with your app's base package.
 
-<CalloutBox icon="IconInfo" title="What the uncaught exception handler covers" type="fyi">
-
-`captureUncaughtExceptions` installs the JVM's default uncaught exception handler. It captures an exception that ends a thread: a crash in `main`, or in a thread or `ExecutorService.execute()` task that you start. It then calls the handler that was installed before it, so the crash still behaves as before.
-
-Web frameworks catch the exceptions of a request and turn them into an error response, so those never reach this handler. Capture them in the framework's error handler, as the next step shows. The same applies to a task you `submit()` to an executor: the exception goes into the returned `Future` instead.
-
-</CalloutBox>
-
 </Step>
 
-<Step title="Capture exceptions" badge="required">
+<Step title="Capture request exceptions" badge="required">
 
-Call `captureException` wherever your app handles an exception that you want to see in PostHog:
+Web frameworks catch the exceptions of a request and send an error response, so these exceptions never reach the uncaught exception handler. Capture them in the framework's error handler.
 
-```java
-try {
-    invoiceService.charge(invoiceId);
-} catch (Exception e) {
-    posthog.captureException(e);
-    throw e;
-}
-```
-
-You can add a distinct ID and properties:
+In Spring Boot, call `captureException` in the `Exception` handler of your `@RestControllerAdvice`. If your app already has one, add the call to it:
 
 ```java
-Map<String, Object> properties = new HashMap<>();
-properties.put("invoice_id", invoiceId);
-
-posthog.captureException(e, "user_distinct_id", properties);
-```
-
-The SDK sends the exception's cause chain and suppressed exceptions with it. Without a distinct ID, the exception is sent as a [personless event](/docs/data/anonymous-vs-identified-events).
-
-### Spring Boot
-
-Spring catches every exception that a controller throws. Capture them in one place, in the `Exception` handler of a `@RestControllerAdvice`, and keep the response your app already sends:
-
-```java
-import com.posthog.server.PostHogInterface;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ProblemDetail;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
-
 @RestControllerAdvice
 public class ApiExceptionHandler {
 
@@ -172,93 +113,30 @@ public class ApiExceptionHandler {
 }
 ```
 
-Capture only in the handler for unexpected exceptions. Handlers for expected errors, such as validation errors or a `ResponseStatusException` with a 4xx status, don't need it.
+Don't capture expected errors, such as validation errors or a `ResponseStatusException` with a 4xx status.
 
-When your app already has a `@RestControllerAdvice`, add the `captureException` call to its `Exception` handler instead of adding a second advice.
+In other frameworks, use their error handler: an `ExceptionMapper` in JAX-RS and Quarkus, an `ExceptionHandler` in Micronaut, or the `StatusPages` plugin in Ktor. To capture an exception anywhere else, call `posthog.captureException(e)`, optionally with a distinct ID and properties.
 
-The same pattern works in other frameworks: an `ExceptionMapper` in JAX-RS and Quarkus, an `ExceptionHandler` in Micronaut, or the `StatusPages` plugin in Ktor.
-
-### Link exceptions to users and sessions
-
-To link a backend exception to the user and the session replay of the request that caused it, open a [request context](/docs/libraries/java#request-context) for each request. With [PostHog JS](/docs/libraries/js) on the frontend, set [`tracing_headers`](/docs/libraries/js/config#tracing-headers) to your backend's hostname, so the browser sends the `X-PostHog-Distinct-Id` and `X-PostHog-Session-Id` headers.
-
-In Spring Boot, a servlet filter can open the context. Exceptions that you capture during the request, also in the `@RestControllerAdvice`, then carry the user, the session, and the request URL:
-
-```java
-import com.posthog.server.PostHogRequestContext;
-import com.posthog.server.PostHogRequestContextData;
-import jakarta.servlet.FilterChain;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import org.springframework.stereotype.Component;
-import org.springframework.web.filter.OncePerRequestFilter;
-
-import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
-
-@Component
-public class PostHogRequestContextFilter extends OncePerRequestFilter {
-
-    @Override
-    protected void doFilterInternal(
-        HttpServletRequest request,
-        HttpServletResponse response,
-        FilterChain chain
-    ) throws ServletException, IOException {
-        Map<String, Object> headers = new HashMap<>();
-        headers.put(
-            PostHogRequestContext.DISTINCT_ID_HEADER,
-            request.getHeader(PostHogRequestContext.DISTINCT_ID_HEADER)
-        );
-        headers.put(
-            PostHogRequestContext.SESSION_ID_HEADER,
-            request.getHeader(PostHogRequestContext.SESSION_ID_HEADER)
-        );
-
-        Map<String, Object> properties = new HashMap<>();
-        properties.put("$current_url", request.getRequestURL().toString());
-        properties.put("$request_method", request.getMethod());
-        properties.put("$request_path", request.getRequestURI());
-
-        PostHogRequestContextData context = PostHogRequestContext.fromHeaders(headers, true, properties);
-        try (PostHogRequestContext.Scope ignored = PostHogRequestContext.beginScope(context, true)) {
-            chain.doFilter(request, response);
-        }
-    }
-}
-```
-
-The context is stored in a `ThreadLocal`, so it applies to work on the request's thread. When the request is from a user that your backend authenticated, pass their ID to `captureException` instead: the tracing headers come from the client.
-
-</Step>
-
-<Step title="Configure in-app frames" badge="optional">
-
-PostHog marks each stack frame as your code (in-app) or library code, and groups issues by the in-app frames.
-
-- `inAppIncludes` lists the package prefixes of your code, for example `List.of("com.example")`. Only frames in these packages are in-app. When the list is empty, every frame outside the excluded packages is in-app, including the frames of libraries such as Jackson or Hibernate.
-- `inAppExcludes` lists package prefixes that are never in-app. The default covers the JDK, Kotlin, Scala, Spring, Netty, Jetty, Undertow, Apache, OkHttp, and the PostHog SDK. It wins over `inAppIncludes`. Setting it replaces the default list, so start from `PostHogConfig.DEFAULT_IN_APP_EXCLUDES` when you only want to add packages.
+To link backend exceptions to the user and the session of the request, open a [request context](/docs/libraries/java#request-context) for each request.
 
 </Step>
 
 <Step title="Upload your sources" badge="recommended">
 
-Java stack traces carry class names, method names, and line numbers, so they're readable as they are. To also see the lines of code around each frame, and the release each exception comes from, [upload your sources](/docs/error-tracking/upload-source-maps/java) at build time. The PostHog Gradle and Maven plugins do this in CI, and they also deobfuscate builds that ProGuard or R8 shrank.
+Java stack traces are readable without an upload. To also see the code around each frame, and the release of each exception, [upload your sources](/docs/error-tracking/upload-source-maps/java) with the PostHog Gradle or Maven plugin.
 
 </Step>
 
 <Step title="Verify error tracking" badge="recommended">
 
-Capture a test exception to confirm that exceptions reach PostHog:
+Capture a test exception:
 
 ```java
 posthog.captureException(new IllegalStateException("This is a test exception from Java"));
 posthog.flush();
 ```
 
-The SDK sends events in batches. In a short-lived program, call `flush()` or `close()` before it exits. You should see the exception in the [activity feed](https://app.posthog.com/activity/explore), and as an issue in [error tracking](https://app.posthog.com/error_tracking).
+The exception shows up as an issue in [error tracking](https://app.posthog.com/error_tracking).
 
 </Step>
 
