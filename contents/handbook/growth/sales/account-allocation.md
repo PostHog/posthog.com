@@ -3,7 +3,7 @@ title: Account allocation and handover
 sidebar: Handbook
 showTitle: true
 ---
-We have different roles who manage customers through their lifecycle. Customers typically sign up and start paying on their own, or land via a [Technical Account Executive](/handbook/growth/sales/new-business-how-we-work). Once an account hits $20k a year in usage-based spend, or is on a non-legacy Enterprise plan, a [Customer Success Manager](/handbook/customer-success/how-we-work) becomes the point of contact. A [Technical Account Manager](/handbook/growth/sales/how-we-work#expansion-technical-account-managers) is added on top only where there's a qualified growth opportunity.
+We have different roles who manage customers through their lifecycle. Customers typically sign up and start paying on their own, or land via a [Technical Account Executive](/handbook/growth/sales/new-business-how-we-work). Once an account hits $20k a year in usage-based spend, or is on a non-legacy Enterprise plan, a [Customer Success Manager](/handbook/customer-success/how-we-work) becomes the point of contact. Once an account has 9+ months of tenure and MRR above $1.6k, RevOps also assigns a [Technical Account Manager](/handbook/growth/sales/how-we-work#expansion-technical-account-managers) on top at the next quarterly book review.
 
 The [customer journey and coverage model](/handbook/growth/sales/customer-journey) covers the phases an account moves through and who covers it at each one. This page covers the operational side: book planning, how TAMs get added and removed, and handover mechanics.
 
@@ -17,13 +17,11 @@ Every account at $20k+ in usage-based ARR, or on an Enterprise plan, gets a [CSM
 
 ### TAMs are an overlay
 
-A [TAM](/handbook/growth/sales/how-we-work#expansion-technical-account-managers) joins an account only when there's a qualified expansion opportunity. That could be cross-sell, workload expansion, annual conversion, or a renewal worth actively working. How to judge whether an opportunity is real is covered in [how to evaluate an account's revenue growth potential](/handbook/growth/sales/evaluating-growth-potential). Without a qualified opportunity, the account stays CSM-only.
+A [TAM](/handbook/growth/sales/how-we-work#expansion-technical-account-managers) is added on top of the CSM. Every account with 9+ months of tenure and current MRR above $1.6k (roughly $20k+ ARR) is eligible for a TAM book. RevOps assigns eligible accounts at each quarterly book review, so that TAM coverage is close to complete after every review. There are some rare exceptions. A TAM doesn't need a qualified opportunity to be on an account.
 
-In [customer journey](/handbook/growth/sales/customer-journey) terms: a TAM joins an account when it's Expanding (or Implementing, when a deal closed with a qualified opp already attached). The CSM is there the whole time. A TAM only comes off an account when it leaves the book (see [removing a TAM from an account](#removing-a-tam-from-an-account)).
+TAMs don't roll off accounts. A TAM stays on an account until it leaves the book for a qualifying reason (see [removing a TAM from an account](#removing-a-tam-from-an-account)). The CSM is there the whole time.
 
 When both are on an account, who does what is covered in [CSM + TAM rules of engagement](/handbook/growth/sales/csm-tam-overlay-coverage).
-
-Where there's expansion potential but no TAM capacity yet, an account can sit CSM-only until a TAM can be added.
 
 ### A note on primary products
 
@@ -266,7 +264,7 @@ Each quarter, RevOps reviews TAM books and CSM team leads review CSM coverage. R
 At the end of each quarter, RevOps reviews:
 
 1. **Accounts tagged `tam overlay needed`** that are waiting for a TAM
-2. **Eligible accounts with no TAM** (9+ months tenure, MRR above $1.6k), to fill books that shrank through qualifying churn or where coverage priorities changed
+2. **Eligible accounts with no TAM** (9+ months tenure, MRR above $1.6k). The aim is that every eligible account has a TAM after the review, with rare exceptions.
 3. **Accounts that churned for a qualifying reason**, which RevOps and Ben remove from books
 
 Once the decision is settled, RevOps assigns the TAM and the `AM Managed` tag in Customer Analytics, and removes the `tam overlay needed` tag.

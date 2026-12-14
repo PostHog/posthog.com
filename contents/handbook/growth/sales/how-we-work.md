@@ -91,6 +91,12 @@ RevOps applies the reset at quarter close, using the contract start date and dis
 
 **Rules.** There are no clawbacks and no carried-forward shortfall. Total commission is uncapped; only the per-account contribution is capped. After a dip, the TAM earns nothing more until credited extra revenue passes its previous high. In effect, annual commission equals 2/3 of the highest credited extra revenue reached in any quarter. Separate entry and exit rules handle accounts added to or removed from a book.
 
+**During ramp**
+
+For your first three months you carry a full target, not a reduced ramp target. You are guaranteed 100% of your OTE as a floor, so a slow start won't cost you. In each ramp period you are paid the higher of that floor or the commission you earn. You do not get the floor and commission on top of it.
+
+See the [new hire FAQ](/handbook/growth/sales/new-hire-onboarding#new-hire-frequently-asked-questions) for how the floor is prorated by start date.
+
 ### TAM book of business rules
 
 1. Only accounts assigned to your book by RevOps (with the TAM field set in Customer Analytics) count toward your commission.
@@ -111,9 +117,7 @@ At the end of each quarter, RevOps and Ben decide which accounts fall into this 
 
 ## Team lead quota
 
-From your first full quarter as a team lead in Sales, you will move to a 60% base 40% commission split in reflection of your new player/coach role.  This will be based on your team's attainment although you will still have your own individual target.
-
-> Your individual target will be lower than others in the team as you'll be spending more time on managing the team, but we still want you to demonstrate the sales individual contributor skills to your team.  You should aim for 80% team management, 20% IC work, and the target will reflect that.
+From your first full quarter as a team lead in Sales, you will move to a 60% base 40% commission split in reflection of your new player/coach role.  This will be based on your team's attainment.
 
 To calculate the team target, we combine the targets of all team members with proration applied if they are still ramping:
 
@@ -133,6 +137,20 @@ As a TAM, we want you to get in front of customers in person on a regular cadenc
 - **Visit your closest tech hub (SF, London, etc.) once a year.** A lot of customers and prospects cluster around major tech hubs, so make a point of getting to the one nearest you at least annually and stacking up meetings while you're there.
 
 These are guidelines, not limits — if it makes sense to see a customer more often, do it. Use your judgement, be sensible with spend, and prioritize the trips that will have the biggest impact on retention and expansion. As a general rule, larger customers justify more regular visits.
+
+## Working with engineering teams
+
+We hire Technical AEs. This means you are responsible for dealing with the vast majority of product queries from your customers. However, we still work closely with engineering teams!
+
+**Product requests from large customers**
+
+Sometimes an existing or potential customer may ask us to fix an issue or build new features. These can vary hugely in size and complexity. A few things to bear in mind:
+
+- Engineers at PostHog [talk to customers](/handbook/making-users-happy#engineers-talk-to-users-and-provide-support). It's much better to bring engineers onto calls to speak to a large customer to talk to them directly than just do the call yourself and copy and paste notes back and forth. This is especially useful if a) the team was already considering building the feature at some point, b) it's an interesting new use case, or c) the customer is really unhappy for valid reasons and could churn.
+- Provide as much internal context as you can. If a customer sends a one-liner in Slack, don't just copy and paste into a product team's channel - find out as much as you reasonably can first, ask clarifying questions up front etc. Otherwise the relevant team will just ask you to do this anyway.
+- We already have [principles](/handbook/how-we-make-money#principles-for-dealing-with-big-customers) for how we build for big customers - if you have a big customer with a niche use case that isn't applicable to anyone else, you should assume we won't build for them (don't be mad!)
+
+Finally, if you are bringing engineers onto a call, brief them first - what is the call about, who will be there. And then afterwards, summarize what you talked about. This goes a long way to ensuring sales <\> engineering happiness.
 
 ## Working with customers in Slack
 
