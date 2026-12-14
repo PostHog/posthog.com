@@ -171,8 +171,10 @@ Keep the line numbers with `-keepattributes SourceFile,LineNumberTable`, and lea
 Run hog after you compile, and add the folder it writes to your app's classpath:
 
 ```bash
-hog error-tracking process src/main/java src/main/kotlin --kind jvm --meta-out build/posthog-meta
+hog error-tracking process src/main/java --kind jvm --meta-out build/posthog-meta
 ```
+
+Pass each source folder of your app, such as `src/main/kotlin` too. Every folder must exist.
 
 </Step>
 

@@ -187,8 +187,9 @@ Capture an exception with `captureException`:
 ```java
 try {
     invoiceService.charge(invoiceId);
-} catch (Exception e) {
+} catch (RuntimeException e) {
     posthog.captureException(e, "distinct_id_of_the_user");
+    throw e;
 }
 ```
 

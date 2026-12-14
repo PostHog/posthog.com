@@ -106,14 +106,18 @@ public class ApiExceptionHandler {
     }
 
     @ExceptionHandler(Exception.class)
-    public ProblemDetail handleUnexpected(Exception e) {
+    public ProblemDetail handleException(Exception e) {
+        // Expected errors, such as a 404 or a validation error, keep their status
+        if (e instanceof ErrorResponse errorResponse && errorResponse.getStatusCode().is4xxClientError()) {
+            return errorResponse.getBody();
+        }
         posthog.captureException(e);
         return ProblemDetail.forStatus(HttpStatus.INTERNAL_SERVER_ERROR);
     }
 }
 ```
 
-Don't capture expected errors, such as validation errors or a `ResponseStatusException` with a 4xx status.
+The handler returns Spring's own response for expected errors, such as a `ResponseStatusException` with a 4xx status or a validation error, and doesn't capture them.
 
 In other frameworks, use their error handler: an `ExceptionMapper` in JAX-RS and Quarkus, an `ExceptionHandler` in Micronaut, or the `StatusPages` plugin in Ktor. To capture an exception anywhere else, call `posthog.captureException(e)`, optionally with a distinct ID and properties.
 
