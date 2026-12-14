@@ -11,6 +11,7 @@ import AskPostHog from 'components/Products/AskPostHog'
 import HowItWorks from 'components/Products/HowItWorks'
 import FreeTierDeal from 'components/Products/FreeTierDeal'
 import OpinionPages from 'components/Products/OpinionPages'
+import CustomerReviews from 'components/Products/CustomerReviews'
 import { ProductContext } from './context'
 
 export { useCurrentProduct } from './context'
@@ -89,6 +90,9 @@ export default function ProductRedesign({ productHandle }: ProductRedesignProps)
                         </section>
                         <section id="opinions" className="not-prose mt-20 scroll-mt-20">
                             <OpinionPages />
+                        </section>
+                        <section id="reviews" className="not-prose mt-20 scroll-mt-20">
+                            <CustomerReviews />
                         </section>
                     </ProductContext.Provider>
                 </div>

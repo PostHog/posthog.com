@@ -9,7 +9,7 @@ import { ScrollArea } from 'components/UI/ScrollArea'
 import { Tooltip } from 'components/UI/Tooltip'
 import { colorEmphasis, colorFill, colorText } from 'components/UI/colors'
 import type { ColorName } from 'components/UI/colors'
-import { SectionHeading } from 'components/Products/ReaderViewProduct/helpers'
+import { PRODUCT_PANEL, SectionHeading } from 'components/Products/ReaderViewProduct/helpers'
 import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
 import { Emphasis } from 'components/UI/Emphasis'
 export interface AskPostHogChat {
@@ -330,7 +330,7 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
     }
 
     return (
-        <div className="@container rounded-2xl bg-primary p-4 text-primary shadow-[0_-6px_20px_-6px_rgb(0_0_0/0.1),0_20px_25px_-5px_rgb(0_0_0/0.1),0_8px_10px_-6px_rgb(0_0_0/0.1)] @2xl:p-6">
+        <div className={PRODUCT_PANEL}>
             <SectionHeading lede={intro}>
                 <span className="flex flex-wrap items-center gap-x-2">
                     Ask

@@ -6,6 +6,10 @@ export const PRODUCT_SURFACE_H1 = '!text-4xl font-bold !leading-tight !tracking-
 /** Title inside a bordered card or panel. Stays small on purpose. */
 export const CARD_H3 = 'text-base font-bold text-primary mt-0 mb-1 leading-snug'
 
+/** Raised panel behind a whole section on the product redesign page. */
+export const PRODUCT_PANEL =
+    '@container rounded-2xl bg-primary p-4 text-primary shadow-[0_-6px_20px_-6px_rgb(0_0_0/0.1),0_20px_25px_-5px_rgb(0_0_0/0.1),0_8px_10px_-6px_rgb(0_0_0/0.1)] @2xl:p-6'
+
 /** Heading style shared by top-level sections in the product reader. */
 export const SECTION_H2 = 'text-[1.75rem] font-bold text-primary mt-0 mb-3 leading-tight text-balance'
 
