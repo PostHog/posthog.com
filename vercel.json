@@ -185,14 +185,6 @@
             "destination": "https://releases.posthog.com/hog/install.ps1"
         },
         {
-            "source": "/docs/references/:slug(.*-\\d.*).md",
-            "destination": "/docs/references/version-unavailable.md"
-        },
-        {
-            "source": "/docs/references/:slug(.*-\\d.*)",
-            "destination": "/docs/references/version-unavailable/index.html"
-        },
-        {
             "source": "/community/profiles/:path*",
             "destination": "/community/profiles/[id]/index.html"
         },
@@ -4739,6 +4731,10 @@
             "destination": "/docs/data-pipelines/transformations/drop-events"
         },
         {
+            "source": "/apps/first-event-today",
+            "destination": "/data-pipelines"
+        },
+        {
             "source": "/apps/first-time-event-tracker",
             "destination": "/cdp/first-time-event-tracker"
         },
@@ -4785,6 +4781,10 @@
         {
             "source": "/apps/memphis-exporter",
             "destination": "/cdp/memphis-exporter"
+        },
+        {
+            "source": "/apps/migrator-3000-\\(beta\\)",
+            "destination": "/docs/migrate/migrate-to-cloud"
         },
         {
             "source": "/apps/n8n",

@@ -37,7 +37,11 @@ You'll be asked for:
 
 <SyncModes />
 
-All NewsData.io tables are full refresh. Each sync replaces the contents of the table.
+The `archive`, `crypto`, and `market` tables support incremental and append-only sync on `pubDate`. Each sync fetches only the articles that were published since the last sync. The first incremental sync fetches the last 30 days of articles.
+
+The `crypto_count` and `market_count` tables hold the number of articles for each day (UTC). They support incremental sync on `dateTime`, but not append-only sync, because the count for the current day changes until the day ends. The first sync and each full refresh fetch the last 30 days. These tables are off by default, and they need a paid NewsData.io plan.
+
+The `latest` and `sources` tables use full refresh, because their NewsData.io endpoints don't have a date filter. Each sync replaces the contents of these tables.
 
 ## Configuration
 
