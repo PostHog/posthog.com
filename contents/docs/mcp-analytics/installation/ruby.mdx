@@ -169,7 +169,7 @@ Before the tool runs, pass its name, the raw arguments, and its own `inputSchema
 prepared = posthog.prepare_tool_call(name, arguments, input_schema: tool[:inputSchema])
 
 if prepared.is_missing_capability
-  posthog.capture_missing_capability(context: prepared.intent, distinct_id: user_id)
+  posthog.capture_missing_capability(context: prepared.intent, distinct_id: user_id, request_meta: params[:_meta])
   return PostHog::MCP.get_more_tools_result
 end
 ```
@@ -191,7 +191,8 @@ rescue StandardError => e
     duration_ms: (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started) * 1000,
     is_error: true,
     error: e,
-    distinct_id: user_id
+    distinct_id: user_id,
+    request_meta: params[:_meta]
   )
   raise
 end
@@ -227,9 +228,10 @@ if requests
   posthog.capture_input_required(name, parameters: prepared.args, input_requests: requests,
                                        input_responses: input_responses,
                                        duration_ms: (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started) * 1000,
-                                       distinct_id: user_id)
+                                       distinct_id: user_id, request_meta: params[:_meta])
 else
-  posthog.capture_tool_call(name, input_responses: input_responses, distinct_id: user_id) # and the fields above
+  posthog.capture_tool_call(name, input_responses: input_responses, distinct_id: user_id,
+                                  request_meta: params[:_meta]) # and the fields above
 end
 ```
 

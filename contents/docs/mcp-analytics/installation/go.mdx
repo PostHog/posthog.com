@@ -222,7 +222,7 @@ err = analytics.CaptureUnknownTool(ctx, posthogmcp.UnknownTool{
 })
 
 err = analytics.CaptureInputRequired(ctx, posthogmcp.InputRequired{
-	EventContext:   posthogmcp.EventContext{SessionID: sessionID},
+	EventContext:   posthogmcp.EventContext{SessionID: sessionID, RequestMeta: meta},
 	ToolName:       "search_docs",
 	Duration:       time.Since(started),
 	Parameters:     arguments,
@@ -231,7 +231,7 @@ err = analytics.CaptureInputRequired(ctx, posthogmcp.InputRequired{
 })
 
 err = analytics.CaptureMissingCapability(ctx, posthogmcp.MissingCapability{
-	EventContext: posthogmcp.EventContext{SessionID: sessionID},
+	EventContext: posthogmcp.EventContext{SessionID: sessionID, RequestMeta: meta},
 	ToolName:     "get_more_tools",
 	Intent:       report, // the agent's description of what it needed
 })
