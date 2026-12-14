@@ -78,7 +78,7 @@ At a high level, the Comms Lead is responsible for *how* we talk about the incid
     -   If test sends are off, check each version of the email with **Preview as** in the Workflows email editor, using a real person for each Liquid branch.
     -   Keep drafts and approvals in one comms thread in the incident channel, so they don't bury the engineering work.
     -   When an email goes out, post the broadcast link in #team-support and #group-cs-sales-support, and tag `@critical-customer-comms` so GTM managers see it.
-    -   Product downtime comms wait until the incident is closed and we have the full context. For security incidents, see [when to notify users](#security-incidents-and-data-breaches).
+    -   For security incidents, see [when to notify users](#security-incidents-and-data-breaches).
 
 -   **Support the post-mortem process.**
     For major/critical incidents you may need to help shape and review the post-mortem with the incident lead and approvers (Tim and/or Ben, and Charles). Once published, use the post-mortem as the primary reference for any follow-up comms (emails, service messages, etc.), rather than rewriting multiple different explanations.
