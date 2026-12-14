@@ -19,10 +19,9 @@ jobs:
                   GH_TOKEN: ${{ github.token }}
                   SLACK_WEBHOOK_URL: ${{ secrets.WEBSITE_REVIEW_SLACK_WEBHOOK_URL }}
               run: |
-                  prs=$(gh search prs "team-review-requested:PostHog/website" \
-                      --repo "$GITHUB_REPOSITORY" --state open --draft=false \
-                      --sort created --order asc --limit 50 \
-                      --json number,title,author,createdAt,url)
+                  prs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+                      --jq '.[] | select((.draft | not) and any(.requested_teams[]; .slug == "website"))' \
+                      | jq -s 'sort_by(.created_at)')
 
                   count=$(jq length <<< "$prs")
                   if [ "$count" -eq 0 ]; then
@@ -30,7 +29,7 @@ jobs:
                       exit 0
                   fi
 
-                  list=$(jq -r '.[] | "• \(.title) (#\(.number), \(.author.login), \(((now - (.createdAt | fromdate)) / 86400 | floor))d)\n  \(.url)"' <<< "$prs")
+                  list=$(jq -r '.[] | "• \(.title) (#\(.number), \(.user.login), \(((now - (.created_at | fromdate)) / 86400 | floor))d)\n  \(.html_url)"' <<< "$prs")
                   text=$(printf 'Waiting for website team review (%s):\n\n%s' "$count" "$list")
 
                   jq -n --arg text "$text" '{text: $text}' \
