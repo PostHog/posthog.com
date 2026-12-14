@@ -4,16 +4,11 @@ platformLogo: flutter
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/feature-flags/flutter.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { FFFlutterInstallationWrapper } from './_snippets/ff-installation-wrapper.tsx'
-
-import FlutterCocoaPodsNotice from "../../_snippets/flutter-cocoapods-notice.mdx"
+import { Steps, Step } from 'components/Docs/Steps'
+import FlutterInstall from '../../integrate/_snippets/install-flutter.mdx'
+import FFNextSteps from './_snippets/ff-next-steps.mdx'
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import FlutterCocoaPodsNotice from "../../_snippets/flutter-cocoapods-notice.mdx"
 
 <AgentIntegrationSection framework="Flutter" />
 
@@ -21,4 +16,18 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 
 </FlutterCocoaPodsNotice>
 
-<FFFlutterInstallationWrapper />
+<Steps>
+
+<Step title="Install the Flutter SDK" badge="required">
+
+<FlutterInstall />
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<FFNextSteps />
+
+</Step>
+
+</Steps>
