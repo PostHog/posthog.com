@@ -210,8 +210,8 @@ When a call needs a scope the policy doesn't have, the API returns a `403`. The 
 
 The exchange has two rate limits. When you go over either one, PostHog returns a `429`, a `Retry-After` header, and the [`workload_rate_limited`](#workload_rate_limited) error.
 
-- **Per policy**: each trust policy can make 300 exchanges at once, and gets one more each second. Runs that another policy covers don't use this budget.
-- **Per IP address**: before PostHog checks a token, it allows 600 exchange attempts a minute and 7,200 an hour from one IP address. CI runners often share an IP address, so these limits are twice the budget of one policy.
+- **Per policy**: each trust policy can make 2,000 exchanges at once, and gets 10 more each second. Runs that another policy covers don't use this budget.
+- **Per IP address**: before PostHog checks a token, it allows 3,000 exchange attempts a minute and 12,000 an hour from one IP address. CI runners and server SDKs often send their exchanges from one shared IP address, so these limits leave room for many of them.
 
 ### How hog exchanges tokens
 
@@ -284,7 +284,7 @@ The matching policy grants only scopes that a workload token can't use. Ask an a
 
 <h3 id="workload_rate_limited">workload_rate_limited</h3>
 
-The exchange went over a rate limit. The trust policy used its 300 exchanges, which refill at one each second, or too many attempts came from one IP address. The response has a `429` status and a `Retry-After` header with the seconds to wait. hog tries again while its total wait stays within 60 seconds. If not, run the job again later.
+The exchange went over a rate limit. The trust policy used its 2,000 exchanges, which refill at 10 each second, or too many attempts came from one IP address. The response has a `429` status and a `Retry-After` header with the seconds to wait. hog tries again while its total wait stays within 60 seconds. If not, run the job again later.
 
 <h3 id="workload_service_account_unavailable">workload_service_account_unavailable</h3>
 
