@@ -128,7 +128,7 @@ Once the loop identifies a meaningful cluster, it deploys subagents to verify th
 
 This approach works best at scale to cluster remarks, but you can still apply the concept to your workflows by simply asking agents to log what context files they used.
 
-We do this in our `posthog` monorepo [PR template](https://github.com/PostHog/posthog/blob/27c2aeee512923e4c9b29045d84a7ec932312ebf/.github/pull_request_template.md?plain=1#L53), which prompts agents to name any skills invoked. We've seen other agents use this information to catch and fix skill inconsistencies, like in [this PR](https://github.com/PostHog/posthog/pull/81018) where Claude found an issue while unblocking stalled ClickHouse cleanup PRs.
+We do this in our `posthog` monorepo [PR template](https://github.com/PostHog/posthog/blob/27c2aeee512923e4c9b29045d84a7ec932312ebf/.github/pull_request_template.md?plain=1#L53), which prompts agents to name any skills invoked. We've seen other agents use this information to catch and fix skill inconsistencies, like in [this PR](https://github.com/PostHog/posthog/pull/81018) where Claude found an issue while unblocking stalled warehouse cleanup PRs.
 
 > **Try this:** Agents face issues all the time. Ask them to provide feedback about your context with a structured prompt about any errors, inconsistencies, or failures they ran into. Over time, you can turn verified reports into a [self-driving](/self-driving) context system.
 

@@ -31,30 +31,24 @@ Greenhouse removes the Harvest v1 API on **August 31, 2026**. Existing v1 source
 
 Existing sources using Harvest v1 authenticate with an API key instead of OAuth. To create a v1 source, enter your Harvest API key in the **API key (Harvest v1)** field. You can create a Harvest API key in Greenhouse under **Configure → Dev Center → API Credential Management** and grant it read (`GET`) access to the resources you want to sync.
 
-## Available tables
-
-| Table                  | Description                           | Sync method  |
-| ---------------------- | ------------------------------------- | ------------ |
-| `candidates`           | Candidates in your Greenhouse account | Incremental  |
-| `applications`         | Candidate applications                | Incremental  |
-| `jobs`                 | Jobs                                  | Incremental  |
-| `job_posts`            | Job posts                             | Incremental  |
-| `offers`               | Offers                                | Incremental  |
-| `scorecards`           | Interview scorecards                  | Incremental  |
-| `scheduled_interviews` | Scheduled interviews                  | Incremental  |
-| `users`                | Greenhouse users                      | Incremental  |
-| `departments`          | Departments                           | Full refresh |
-| `offices`              | Offices                               | Full refresh |
-| `sources`              | Candidate sources                     | Full refresh |
-| `rejection_reasons`    | Rejection reasons                     | Full refresh |
-| `close_reasons`        | Close reasons                         | Full refresh |
-
-**Incremental** tables sync only new or updated records on each run. **Full refresh** tables reload all data on each sync.
-
 ## Configuration
 
 <SourceParameters />
 
 ## Supported tables
+
+**Incremental** tables sync only new or updated records on each run. **Full refresh** tables reload all data on each sync. The table list below shows the sync methods for each table.
+
+### Harvest v3-only tables
+
+These tables are available only on Harvest v3 sources. Harvest v1 sources do not show them:
+
+- `job_interview_stages`, `openings`, `user_roles`, `custom_fields`, `custom_field_options`, and `candidate_tags`
+- `notes`, which replaces the v1 candidate activity feed
+- `approval_flows`, `approver_groups`, and `approvers`, which replace the v1 job approval flows
+- `prospect_pools` and `prospect_pool_stages`
+- `demographic_question_sets`, `demographic_questions`, `demographic_answer_options`, `demographic_answers`, and `eeoc`
+
+The `demographic_questions` and `demographic_answer_options` tables use full refresh only. All other v3-only tables also support incremental sync. Only Site Admins with access to private data and EEOC reports can see the `demographic_answers` and `eeoc` data.
 
 <SourceTables />

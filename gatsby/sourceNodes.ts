@@ -7,11 +7,10 @@ import type {
     MetaobjectsReferencesEdge,
     MetaobjectsResponseData,
 } from '../src/templates/merch/types'
-import { SUPPORTED_SDK_IDS } from '../src/components/SdkReferences/utils'
-import { getLegacyHogRefSdkIds } from './sdkMarkdownReferences'
 import { tools } from '../src/data/tools'
 import dayjs from 'dayjs'
 import { fetchMCPToolDefinitions } from './utils/fetchMCPTools'
+import { fetchScaleData } from './utils/scaleData'
 import { QUESTIONS_TOPIC_SLUG } from '../src/components/Forum/questionTags'
 
 const DEFAULT_CHANGELOG_PLAYLIST_ID = 'PLnOY1RYHjDfxcuWI_L1xwuhoXAsxR59VL'
@@ -399,6 +398,25 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
         }
     }
 
+    const sourceScaleData = async () => {
+        if (!process.env.POSTHOG_APP_API_KEY) return
+        try {
+            const data = await fetchScaleData(process.env.POSTHOG_APP_API_KEY)
+            createNode({
+                id: createNodeId('scale-data'),
+                parent: null,
+                children: [],
+                internal: {
+                    type: 'ScaleData',
+                    contentDigest: createContentDigest(data),
+                },
+                ...data,
+            })
+        } catch (err) {
+            console.error('Error fetching the /scale data:', err)
+        }
+    }
+
     const createProductDataNode = async () => {
         const url = `${process.env.BILLING_SERVICE_URL}/api/products-v2?display_friendly=true`
         const headers = {
@@ -653,6 +671,134 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
                 })
             })
         )
+    }
+
+    const sourceForumContributors = async () => {
+        const host = process.env.GATSBY_SQUEAK_API_HOST
+        if (!host) {
+            console.warn('GATSBY_SQUEAK_API_HOST not set. Skipping forum contributors.')
+            return
+        }
+
+        const maxContributorsShown = 8
+        const aiProfileId = Number(process.env.GATSBY_AI_PROFILE_ID)
+        const now = new Date()
+        const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1))
+        const nextMonthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1))
+
+        type ContributorTopic = { label: string; slug: string; icon: string | null; sortOrder: number | null }
+        type ContributorTally = {
+            profileId: number
+            profile: any
+            replyCount: number
+            replyCountByTopicSlug: Map<string, { topic: ContributorTopic; replyCount: number }>
+        }
+        const tallyByProfileId = new Map<number, ContributorTally>()
+
+        const isCountedReply = (reply: any) => {
+            const profile = reply.attributes?.profile?.data
+            const question = reply.attributes?.question?.data
+            if (!profile || !question) return false
+            if (question.attributes.archived) return false
+            if (question.attributes.profile?.data?.id === profile.id) return false
+            if (question.attributes.forumTopic?.data?.attributes?.slug === 'introductions') return false
+            if (profile.attributes.startDate || profile.attributes.teams?.data?.length) return false
+            return profile.id !== aiProfileId
+        }
+
+        const tallyReply = (reply: any) => {
+            const profile = reply.attributes.profile.data
+            const topic: ContributorTopic | undefined =
+                reply.attributes.question.data.attributes.forumTopic?.data?.attributes
+            const tally = tallyByProfileId.get(profile.id) ?? {
+                profileId: profile.id,
+                profile: profile.attributes,
+                replyCount: 0,
+                replyCountByTopicSlug: new Map(),
+            }
+            tally.replyCount += 1
+            if (topic) {
+                const topicTally = tally.replyCountByTopicSlug.get(topic.slug) ?? { topic, replyCount: 0 }
+                topicTally.replyCount += 1
+                tally.replyCountByTopicSlug.set(topic.slug, topicTally)
+            }
+            tallyByProfileId.set(profile.id, tally)
+        }
+
+        const tallyRepliesFromPage = async (page: number): Promise<void> => {
+            const query = qs.stringify(
+                {
+                    filters: { createdAt: { $gte: monthStart.toISOString(), $lt: nextMonthStart.toISOString() } },
+                    sort: ['id:asc'],
+                    fields: ['id'],
+                    populate: {
+                        profile: {
+                            fields: ['firstName', 'lastName', 'color', 'gravatarURL', 'startDate'],
+                            populate: { teams: { fields: ['id'] }, avatar: { fields: ['url'] } },
+                        },
+                        question: {
+                            fields: ['archived'],
+                            populate: {
+                                profile: { fields: ['id'] },
+                                forumTopic: { fields: ['label', 'slug', 'icon', 'sortOrder'] },
+                            },
+                        },
+                    },
+                    pagination: { page, pageSize: 100 },
+                },
+                { encodeValuesOnly: true }
+            )
+            const response = await fetch(`${host}/api/replies?${query}`)
+            if (!response.ok) throw new Error(`replies page ${page} returned ${response.status}`)
+            const { data: replies, meta } = (await response.json()) as any
+            replies.filter(isCountedReply).forEach(tallyReply)
+            if (meta?.pagination?.pageCount > page) await tallyRepliesFromPage(page + 1)
+        }
+
+        try {
+            await tallyRepliesFromPage(1)
+        } catch (error) {
+            console.warn('Failed to fetch forum contributors:', error)
+            return
+        }
+
+        const topTopicOf = ({ replyCountByTopicSlug }: ContributorTally) => {
+            const [topTopicTally] = [...replyCountByTopicSlug.values()].sort(
+                (first, second) =>
+                    second.replyCount - first.replyCount ||
+                    (first.topic.sortOrder ?? Infinity) - (second.topic.sortOrder ?? Infinity)
+            )
+            if (!topTopicTally) return null
+            const { label, slug, icon } = topTopicTally.topic
+            return { label, slug, icon: icon ?? null }
+        }
+
+        const topContributors = [...tallyByProfileId.values()]
+            .sort((first, second) => second.replyCount - first.replyCount || first.profileId - second.profileId)
+            .slice(0, maxContributorsShown)
+
+        topContributors.forEach((tally) => {
+            const { firstName, lastName, color, gravatarURL, avatar } = tally.profile
+            const contributor = {
+                profileId: tally.profileId,
+                firstName: firstName ?? null,
+                lastName: lastName ?? null,
+                color: color ?? null,
+                gravatarURL: gravatarURL || null,
+                avatarUrl: avatar?.data?.attributes?.url ?? null,
+                topTopic: topTopicOf(tally),
+            }
+            createNode({
+                id: createNodeId(`forum-contributor-${tally.profileId}`),
+                parent: null,
+                children: [],
+                internal: {
+                    type: 'ForumContributor',
+                    contentDigest: createContentDigest(contributor),
+                },
+                ...contributor,
+            })
+        })
     }
 
     const sourceShopifyNodes = async () => {
@@ -1206,58 +1352,6 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
         })
     }
 
-    const fetchReferences = async () => {
-        /** Keep the pinned `latest` row + newest N versioned rows per SDK so builds stay fast. */
-        const MAX_VERSIONS_PER_SDK = 10
-
-        const fetchRows = async (filters: Record<string, unknown>, pageSize: number) => {
-            const referenceQuery = qs.stringify(
-                {
-                    // Markdown references share these referenceIds with no `data`; skip them so they don't take HogRef slots.
-                    filters: { ...filters, data: { $notNull: true } },
-                    pagination: { page: 1, pageSize },
-                    sort: ['createdAt:desc'],
-                },
-                { encodeValuesOnly: true }
-            )
-            const url = `${process.env.GATSBY_SQUEAK_API_HOST}/api/sdk-references?${referenceQuery}`
-            const { data } = await fetch(url).then((res) => res.json())
-            return (data ?? []) as Array<{ attributes?: { data?: Record<string, unknown> } }>
-        }
-
-        const createReferenceNode = (refData: Record<string, unknown>) => {
-            createNode({
-                parent: null,
-                children: [],
-                internal: {
-                    type: `SdkReferences`,
-                    contentDigest: createContentDigest(refData),
-                },
-                ...refData,
-                // Strapi payload is validated at runtime; `id` lives on `data`.
-            } as unknown as Parameters<typeof createNode>[0])
-        }
-
-        const legacyHogRefSdkIds = getLegacyHogRefSdkIds(SUPPORTED_SDK_IDS)
-
-        await Promise.all(
-            legacyHogRefSdkIds.flatMap((referenceId) => [
-                fetchRows({ referenceId: { $eq: referenceId }, version: { $containsi: 'latest' } }, 1),
-                fetchRows(
-                    { referenceId: { $eq: referenceId }, version: { $notContainsi: 'latest' } },
-                    MAX_VERSIONS_PER_SDK
-                ),
-            ])
-        ).then((batches) => {
-            for (const batch of batches) {
-                for (const reference of batch) {
-                    const refData = reference?.attributes?.data
-                    if (refData) createReferenceNode(refData)
-                }
-            }
-        })
-    }
-
     const fetchEvents = async (page = 1) => {
         const eventsQuery = qs.stringify(
             {
@@ -1390,6 +1484,7 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
                     sourceId: config.name,
                     slug,
                     name: displayName,
+                    category: config.category || null,
                     icon_url: config.iconPath ? `https://us.posthog.com${config.iconPath}` : null,
                     docsUrl: config.docsUrl || null,
                     unreleased: config.unreleasedSource || false,
@@ -1660,7 +1755,9 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
         sourceChangelogVideos(),
         sourcePostCategories(),
         sourceCommunityStats(),
+        sourceForumContributors(),
         sourceMCPLeaderboard(),
+        sourceScaleData(),
         sourceAIAdoption(),
         sourceShopifyNodes(),
         sourceSlackEmojis(),
@@ -1670,7 +1767,6 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
         sourceResearchMergedPRs(),
         sourceSelfDrivingPRs(),
         fetchWorkflowTemplates(),
-        fetchReferences(),
         fetchEvents(),
         fetchAchievements(),
         fetchAchievementGroups(),

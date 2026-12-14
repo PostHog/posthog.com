@@ -79,7 +79,7 @@ export default function SessionReplayLanding(): JSX.Element {
         <>
             <SEO
                 title="Session replay that shows you exactly what happened"
-                description="With PostHog MCP, your AI agent can query session replays, summarize user behavior, and turn bug reports into PRs, all from Claude Code, Cursor, Zed, or Windsurf. Free for 5,000 web + 2,500 mobile recordings/month."
+                description="With PostHog MCP, your AI agent can query session replays, summarize user behavior, and turn bug reports into PRs, all from Claude Code, Codex, Grok Build, or Zed. Free for 5,000 web + 2,500 mobile recordings/month."
                 noindex
             />
             <ReaderView
@@ -96,8 +96,8 @@ export default function SessionReplayLanding(): JSX.Element {
                             Session replay that shows you exactly what happened
                         </h1>
                         <p className="text-lg md:text-xl mb-6 text-secondary">
-                            Automatic session capture, DevTools in every replay, and MCP for Claude Code, Cursor, or
-                            your editor.
+                            Automatic session capture, DevTools in every replay, and MCP for Claude Code, Codex, Grok
+                            Build, or your editor.
                         </p>
                         <div className="flex flex-wrap gap-2 mb-6">
                             <CallToAction type="primary" size="md" to="https://app.posthog.com/signup">
@@ -129,7 +129,7 @@ export default function SessionReplayLanding(): JSX.Element {
                                 PostHog MCP
                             </Link>
                             , your AI agent can query session replays, summarize user behavior, and turn bug reports
-                            into PRs, all from Claude Code, Cursor, Zed, or Windsurf. Free for 5,000 web + 2,500 mobile
+                            into PRs, all from Claude Code, Codex, Grok Build, or Zed. Free for 5,000 web + 2,500 mobile
                             recordings/month, no per-seat pricing, and we won't even ask for your credit card.
                         </p>
                     </div>
@@ -221,13 +221,13 @@ export default function SessionReplayLanding(): JSX.Element {
 
                         <QuestLogItem
                             title="MCP: Debug without leaving your editor"
-                            subtitle="Query replays from Claude Code, Cursor, Zed, or Windsurf"
+                            subtitle="Query replays from Claude Code, Codex, Grok Build, or Zed"
                             icon="IconSparkles"
                         >
                             <p>
                                 <strong>MCP (Model Context Protocol)</strong> lets your AI coding agent query PostHog
-                                like it's part of your codebase. Point Claude Code, Cursor, Zed, Windsurf, or VS Code at
-                                the{' '}
+                                like it's part of your codebase. Point Claude Code, Codex, Grok Build, Zed, or VS Code
+                                at the{' '}
                                 <Link to="/docs/model-context-protocol" state={{ newWindow: true }}>
                                     PostHog MCP server
                                 </Link>{' '}
@@ -439,7 +439,8 @@ export default function SessionReplayLanding(): JSX.Element {
                                 <Link to="/docs/feature-flags/surfaces/mcp" state={{ newWindow: true }}>
                                     flip flags, target rollouts, and filter replays by variant
                                 </Link>{' '}
-                                from Claude Code or Cursor. Roll out fixes to affected users without a full deploy.
+                                from Claude Code, Codex, or Grok Build. Roll out fixes to affected users without a full
+                                deploy.
                             </p>
 
                             <ProductScreenshot

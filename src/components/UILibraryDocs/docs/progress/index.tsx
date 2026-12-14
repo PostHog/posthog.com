@@ -40,7 +40,7 @@ export const doc: ComponentDoc = {
             id: 'colors',
             title: 'Colors',
             description:
-                'Use the default brand color in most places. Colors have no fixed meaning, so pick another one only to match the page. The shimmer uses the same color.',
+                'Use the default gray in most places. Colors have no fixed meaning, so pick another one only to match the page. The shimmer uses the same color.',
             Component: Tones,
             source: tonesSource,
         },
@@ -60,7 +60,7 @@ export const doc: ComponentDoc = {
             {
                 name: 'color',
                 type: "'gray' | 'brand' | 'blue' | 'cobalt' | 'coral' | 'corn-blue' | 'green' | 'lemon' | 'lime' | 'purple' | 'tangerine' | 'teal' | 'violet' | 'yellow'",
-                defaultValue: "'brand'",
+                defaultValue: "'gray'",
                 description: 'Sets the indicator color.',
             },
         ],

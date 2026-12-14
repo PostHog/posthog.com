@@ -20,6 +20,8 @@ Ticket updated
 
 Updates made by Workflows do not re-emit ticket events, so you won't get infinite loops.
 
+To start from working automations for triage, SLA deadlines, out-of-office cover, and CSAT surveys, see the [support ticket recipes](/docs/workflows/recipes/support).
+
 ## Ticket statuses
 
 Workflows trigger on and set these ticket statuses:
@@ -49,7 +51,7 @@ All events include these base properties: `ticket_id`, `ticket_number`, `channel
 | `ticket_number`           | int            | Human-readable ticket number                                                                                                                                                             |
 | `channel_source`          | string         | `widget`, `email`, `slack`, `teams`, or `github`                                                                                                                                         |
 | `status`                  | string         | Always `new` for this trigger                                                                                                                                                            |
-| `priority`                | string or null | `low`, `medium`, `high`, or null                                                                                                                                                         |
+| `priority`                | string or null | Usually null, since a new ticket has no priority yet. Otherwise `low`, `medium`, `high`, or `critical`.                                                                                  |
 | `customer_name`           | string         | Customer name                                                                                                                                                                            |
 | `customer_email`          | string         | Customer email                                                                                                                                                                           |
 | `customer_email_verified` | boolean        | Whether a server check verified the customer's email. True only when the ticket's identity is verified and the customer email matches the ticket's attested identity (case-insensitive). |
@@ -112,7 +114,7 @@ All events include these base properties: `ticket_id`, `ticket_number`, `channel
 
 ## Actions
 
-Two workflow actions are available for ticket management:
+Three workflow actions are available for ticket management:
 
 <ProductScreenshot
   imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/Screenshot_2026_10_20_at_17_23_59_bcdffe54fe.png"
@@ -122,7 +124,7 @@ Two workflow actions are available for ticket management:
 
 ### Get ticket action
 
-Fetches the full ticket into workflow variables. Use this when you need fields beyond what's in the trigger event properties (e.g. `message_count`, `sla_due_at`).
+Fetches the full ticket into workflow variables. Use this when you need fields beyond what's in the trigger event properties (e.g. `message_count`, `sla`).
 
 | Input field | Type   | Default                        |
 | ----------- | ------ | ------------------------------ |
@@ -131,9 +133,9 @@ Fetches the full ticket into workflow variables. Use this when you need fields b
 | Output field            | Type              | Description                                      |
 | ----------------------- | ----------------- | ------------------------------------------------ |
 | `id`                    | string (UUID)     | Ticket ID                                        |
-| `ticket_number`         | int               | Per-team ticket number                           |
+| `number`                | int               | Per-team ticket number                           |
 | `status`                | string            | `new`, `open`, `pending`, `on_hold`, `resolved`  |
-| `priority`              | string or null    | `low`, `medium`, `high`, or null                 |
+| `priority`              | string or null    | `low`, `medium`, `high`, `critical`, or null     |
 | `channel_source`        | string            | `widget`, `email`, `slack`, `teams`, or `github` |
 | `distinct_id`           | string            | Customer's PostHog distinct ID                   |
 | `created_at`            | string (ISO 8601) | When the ticket was created                      |
@@ -143,7 +145,7 @@ Fetches the full ticket into workflow variables. Use this when you need fields b
 | `last_message_text`     | string or null    | Preview of last message                          |
 | `unread_team_count`     | int               | Unread messages for the team                     |
 | `unread_customer_count` | int               | Unread messages for the customer                 |
-| `sla_due_at`            | string or null    | SLA deadline, or null if none                    |
+| `sla`                   | string or null    | SLA deadline, or null if none                    |
 
 The output fields are available as `{variables.ticket.*}`.
 
@@ -151,21 +153,27 @@ The output fields are available as `{variables.ticket.*}`.
 
 Changes one or more fields on a ticket. Only the fields you provide are changed.
 
-| Input field  | Type     | Required | Description                                                 |
-| ------------ | -------- | -------- | ----------------------------------------------------------- |
-| `ticket_id`  | string   | Yes      | UUID of the ticket to update                                |
-| `status`     | choice   | No       | `new`, `open`, `pending`, `on_hold`, `resolved`             |
-| `priority`   | choice   | No       | `low`, `medium`, `high`                                     |
-| `sla_amount` | string   | No       | Duration until SLA expires. Use `clear` to remove.          |
-| `sla_unit`   | choice   | No       | `minute`, `hour`, or `day` (default: `hour`)                |
-| `assignee`   | assignee | No       | Assign to a user or role. Set to null to remove assignment. |
-| `tags`       | tags     | No       | Replace all tags on the ticket.                             |
+| Input field          | Type          | Required | Description                                                                                              |
+| -------------------- | ------------- | -------- | -------------------------------------------------------------------------------------------------------- |
+| `ticket_id`          | string        | Yes      | UUID of the ticket to update                                                                             |
+| `status`             | choice        | No       | `new`, `open`, `pending`, `on_hold`, `resolved`                                                          |
+| `priority`           | choice        | No       | `low`, `medium`, `high`, `critical`                                                                      |
+| `sla_amount`         | string        | No       | Duration until SLA expires. Use `clear` to remove.                                                       |
+| `sla_unit`           | choice        | No       | `minute`, `hour`, or `day` (default: `hour`)                                                             |
+| `sla_business_hours` | working hours | No       | Days, time of day, and timezone the SLA clock runs during. Applies only when `sla_amount` is a duration. |
+| `assignee`           | assignee      | No       | Assign to a user or role. Leave empty to keep the current assignment.                                    |
+| `tags`               | tags          | No       | Tags to apply to the ticket. Each tag can use variables.                                                 |
+| `tags_mode`          | choice        | No       | `add` (default), `set` to replace all tags, or `remove`. Needs at least one tag.                         |
 
-<CalloutBox icon="IconWarning" title="Tags replace, not append" type="caution">
+### Send message
 
-The `tags` input replaces all existing tags on the ticket. If you want to add a tag without removing existing ones, use **Get ticket** first to read the current tags, then merge them in your workflow logic.
+Posts a reply on a ticket, or saves it as a private note.
 
-</CalloutBox>
+| Input field  | Type    | Required | Description                                                                          |
+| ------------ | ------- | -------- | ------------------------------------------------------------------------------------ |
+| `ticket_id`  | string  | Yes      | UUID of the ticket to post on (default: `{event.properties.ticket_id}`)              |
+| `message`    | string  | Yes      | Text to post on the ticket, up to 5,000 characters. You can use variables.           |
+| `is_private` | boolean | No       | Save the message as a private note. The customer does not see it (default: `false`). |
 
 ## Build conditions
 
@@ -186,7 +194,7 @@ event.properties.message_content contains "urgent"
 
 ```
 variables.ticket.message_count > 5
-variables.ticket.sla_due_at is set
+variables.ticket.sla is set
 variables.ticket.unread_team_count > 0
 variables.ticket.channel_source = "widget"
 ```
@@ -388,7 +396,9 @@ assignee = Support role
 
 ## SLA reference
 
-SLAs are set as a duration from "now" (the time the workflow runs). The `sla_due_at` field on the ticket stores the absolute deadline.
+SLAs are set as a duration from "now" (the time the workflow runs). **Get ticket** returns the absolute deadline as `sla`.
+
+The examples below use calendar time, which is the default. If you set `sla_business_hours`, the SLA clock counts only the time inside those working hours, and `1` `day` is one working day (for example, 8 hours for 9:00 to 17:00).
 
 | `sla_amount` | `sla_unit` | Resulting deadline  |
 | ------------ | ---------- | ------------------- |
@@ -410,6 +420,6 @@ In the ticket list, SLAs show as one of three states:
 ## Important notes
 
 - **No infinite loops** – updates made by Workflows (via the external API) do not re-emit ticket events. A Workflow that changes a ticket's status does not trigger the "status changed" Workflow again.
-- **Event properties vs ticket data** – event properties give you a snapshot at the time of the event. If you need the latest ticket state (e.g. `message_count` or `sla_due_at`), use the **Get ticket** action first.
-- **Tags replace, not append** – the `tags` input on Update ticket replaces all existing tags. Merge manually if you need to preserve existing tags.
+- **Event properties vs ticket data** – event properties give you a snapshot at the time of the event. If you need the latest ticket state (e.g. `message_count` or `sla`), use the **Get ticket** action first.
+- **Tags add by default** – Update ticket adds its tags to the existing tags. Set `tags_mode` to `set` to replace all tags with your tags, or to `remove` to remove only your tags from the ticket. If `tags` is empty, the tags do not change.
 - **Rate limits** – the external API used by Workflows is rate-limited to 120 requests/minute and 1,200 requests/hour per team.

@@ -36,7 +36,7 @@ The middleware automatically extracts and uses:
 - **Request method** as `$request_method`
 - **Request path** as `$request_path`
 - **Forwarded IP address** from `X-Forwarded-For` as `$ip`
-- **User agent** from `User-Agent` as `$user_agent`
+- **User agent** from `User-Agent` as both `$user_agent` and `$raw_user_agent`
 
 With SDK 7.71.0 or later, the middleware reads session and distinct ID headers by default. To disable header extraction, set this Django setting:
 
@@ -188,6 +188,8 @@ def customize_properties(properties):
 POSTHOG_MW_PROPERTIES_MAP = customize_properties
 ```
 
+The middleware sends the user agent in two properties, `$user_agent` and `$raw_user_agent`. To stop sending it, remove both. PostHog’s [built-in traffic classification properties](/docs/web-analytics/bot-detection#virtual-properties) read `$raw_user_agent`. If it’s missing, they classify the event as `no_user_agent`.
+
 ### Complete configuration example
 
 ```python
@@ -201,9 +203,6 @@ def add_request_context(request):
         properties["user_id"] = str(request.user.pk)
     else:
         properties["user_type"] = "anonymous"
-
-    # Add request info
-    properties["user_agent"] = request.META.get("HTTP_USER_AGENT", "")
     return properties
 
 def filter_tracking(request):
@@ -213,8 +212,9 @@ def filter_tracking(request):
 
 def clean_properties(properties):
     # type: (Dict[str, Any]) -> Dict[str, Any]
-    # Remove sensitive data
-    properties.pop("user_agent", None)
+    # Remove the user agent. The middleware sends it in both properties.
+    properties.pop("$user_agent", None)
+    properties.pop("$raw_user_agent", None)
     return properties
 
 POSTHOG_MW_EXTRA_PROPERTIES = add_request_context

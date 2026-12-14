@@ -4,15 +4,15 @@ platformLogo: kmp
 showStepsToc: true
 ---
 
-import CLIDownload from '../_snippets/cli/download.mdx'
-import CLIAuthenticate from '../_snippets/cli/authenticate.mdx'
+import CLIDownload from '../_snippets/cli/hog-install.mdx'
+import CLIAuthenticate from '../_snippets/cli/hog-authenticate.mdx'
 import StepVerifySymbolSetsUpload from '../_snippets/StepVerifySymbolSetsUpload'
 
 Kotlin Multiplatform apps produce different debug symbols for each target. Configure uploads for every target where you ship minified or native code.
 
 <Steps>
 
-<Step title="Download the PostHog CLI" badge="required">
+<Step title="Install the PostHog CLI" badge="required">
 
 <CLIDownload />
 
@@ -53,16 +53,14 @@ if [[ "${CONFIGURATION:-}" != "Release" ]]; then
     exit 0
 fi
 
-export PATH="/opt/homebrew/bin:/usr/local/bin:${HOME}/.posthog:${PATH}"
-POSTHOG_CLI_PATH="${POSTHOG_CLI_PATH:-$(command -v posthog-cli)}"
-if [[ -z "${POSTHOG_CLI_PATH}" ]]; then
-    echo "posthog-cli was not found"
+export PATH="${HOME}/.local/bin:/opt/homebrew/bin:/usr/local/bin:${PATH}"
+if ! command -v hog >/dev/null; then
+    echo "hog was not found"
     exit 1
 fi
 
-"${POSTHOG_CLI_PATH}" dsym upload \
-    --directory "${DWARF_DSYM_FOLDER_PATH}" \
-    --main-dsym "${DWARF_DSYM_FILE_NAME}" \
+hog error-tracking upload "${DWARF_DSYM_FOLDER_PATH}" \
+    --kind dsym \
     --release-name "${PRODUCT_BUNDLE_IDENTIFIER}" \
     --release-version "${MARKETING_VERSION}" \
     --build "${CURRENT_PROJECT_VERSION}"
@@ -87,18 +85,13 @@ DIST_DIR="<path-to-production-assets>"
 RELEASE_NAME="<application-id>"
 RELEASE_VERSION="<release-version>"
 
-posthog-cli sourcemap inject \
-    --directory "${DIST_DIR}" \
-    --release-name "${RELEASE_NAME}" \
-    --release-version "${RELEASE_VERSION}"
-
-posthog-cli sourcemap upload \
-    --directory "${DIST_DIR}" \
+hog error-tracking process "${DIST_DIR}" \
+    --kind js \
     --release-name "${RELEASE_NAME}" \
     --release-version "${RELEASE_VERSION}"
 ```
 
-The deployed JavaScript files must be the files modified by `sourcemap inject`. If your web target uses another output format, follow the [web source map guide](/docs/error-tracking/upload-source-maps/web) for the generated assets.
+`process` injects PostHog metadata into the JavaScript files, then uploads the source maps. The deployed JavaScript files must be the files it modified. If your web target uses another output format, follow the [web source map guide](/docs/error-tracking/upload-source-maps/web) for the generated assets.
 
 </Step>
 

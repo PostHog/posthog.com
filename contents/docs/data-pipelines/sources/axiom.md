@@ -20,7 +20,7 @@ The Axiom connector syncs monitoring and configuration data – datasets, monito
 You need an Axiom account and an API token with the right permissions:
 
 - Create an **advanced API token** in Axiom Settings > API tokens.
-- Grant **read access** to the resources you want to sync (datasets, monitors, annotations, dashboards, saved queries).
+- Grant **read access** to the resources you want to sync (datasets, monitors, annotations, dashboards, saved queries, users, groups, roles, labels, views).
 - Grant **query access** to the datasets used by your monitors.
 - If you're using a **personal access token**, you also need your organization ID (find it in Axiom Settings > General).
 
@@ -40,7 +40,9 @@ When linking Axiom, you'll need:
 
 <SyncModes />
 
-The `monitor_history` table supports incremental sync on `timestamp`. All other Axiom tables (`datasets`, `monitors`, `annotations`, `dashboards`, `saved_queries`, `users`, and `groups`) are full refresh only. The Axiom API has no incremental filter for these endpoints.
+The `monitor_history` table supports incremental sync on `timestamp`. All other Axiom tables (`datasets`, `dataset_fields`, `monitors`, `annotations`, `dashboards`, `saved_queries`, `users`, `groups`, `roles`, `labels`, and `views`) are full refresh only. The Axiom API has no incremental filter for these endpoints.
+
+The `dataset_fields` table comes from your datasets. PostHog reads the fields of each dataset with the same dataset read permission. PostHog skips metrics datasets, because the Axiom fields endpoint does not support them.
 
 ## Configuration
 

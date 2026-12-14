@@ -28,7 +28,7 @@ Try it yourself → [setup docs](/docs/slack/setup)
 
 ## @PostHog in the #papercuts channel
 
-[Paul D'Ambra](/community/profiles/30173) was the first to fall in love with @PostHog. Among other important [blitzscale](/teams/blitzscale) duties, he owns the `#papercuts` Slack channel, where anyone can post the small bugs and nits they hit in the app. He'd been fixing them with PostHog Desktop like a good engineer. Now he mentions @PostHog in nearly every thread.
+[Paul D'Ambra](/community/profiles/30173) was the first to fall in love with @PostHog. Among other important <SmallTeam slug="blitzscale">blitzscale</SmallTeam> duties, he owns the `#papercuts` Slack channel, where anyone can post the small bugs and nits they hit in the app. He'd been fixing them with PostHog Desktop like a good engineer. Now he mentions @PostHog in nearly every thread.
 
 ![Paul mentions @PostHog in #papercuts](https://res.cloudinary.com/dmukukwp6/image/upload/slackbot_papercuts_1_877de83ae8.png)
 
@@ -98,7 +98,7 @@ Then it went further. In addition to detecting zero [MCP](/docs/model-context-pr
 
 ### The one where it added feet pics to the website
 
-Then there's [Richard](/community/profiles/40548) (product engineer). He broke his foot at the recent company offsite, posted his x-ray, and asked @PostHog to add it to the [secret company feet pics folder](/feet-pics). The bot grabbed the image link, labeled it `broken bone (real).jpg`, and passed 19 CI checks. The resulting PR was merged a lot quicker than Richard's anticipated 4-6 week recovery period.
+Then there's <TeamMember name="Richard Solomou" showOnlyFirstName /> (product engineer). He broke his foot at the recent company offsite, posted his x-ray, and asked @PostHog to add it to the [secret company feet pics folder](/feet-pics). The bot grabbed the image link, labeled it `broken bone (real).jpg`, and passed 19 CI checks. The resulting PR was merged a lot quicker than Richard's anticipated 4-6 week recovery period.
 
 ![Richard prompts @PostHog](https://res.cloudinary.com/dmukukwp6/image/upload/slackbot_Richard_s_1_0a043105c4.png)
 
@@ -129,7 +129,7 @@ It's not, and here's why: the PostHog Slack app understands your codebase and yo
 
 If CI fails, it fixes the failure. If you add a review comment, it addresses the comment. It pokes you when the PR sits idle until the merge is clean or it runs out of ideas.
 
-The code generation that lands from one sentence prompts are surprisingly good. So good that even [Cory Watilo](/community/profiles/30200), our resident webmaster, is pleased to @PostHog.
+The code generation that lands from one sentence prompts are surprisingly good. So good that even <TeamMember name="Cory Watilo" />, our resident webmaster, is pleased to @PostHog.
 
 ![Cory Watilo reacts to @PostHog](https://res.cloudinary.com/dmukukwp6/image/upload/slackbot_cory_w_1_762cab2a86.png)
 

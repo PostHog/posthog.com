@@ -20,7 +20,7 @@ If you're not sure who to talk to, check [Who can help me?](/handbook/marketing/
 
 ## Slack channels to know
 
-To keep up with what's shipped across the company, join <PrivateLink url="https://posthog.slack.com/archives/C099B0YCULT"><code>#changelog</code></PrivateLink> – what's just shipped. Owned by the [Wizard & Docs team](/teams/wizard-and-docs) and updated constantly as PRs merge.
+To keep up with what's shipped across the company, join <PrivateLink url="https://posthog.slack.com/archives/C099B0YCULT"><code>#changelog</code></PrivateLink> – what's just shipped. Owned by the <SmallTeam slug="wizard-and-docs">Wizard & Docs team</SmallTeam> and updated constantly as PRs merge.
 
 The channel is populated by agentic workflows that scan merged PRs and feature flag changes in the `posthog/posthog` repo and summarize them into it. PRs that are still behind a feature flag stay out, based on the *Release status* section of the `posthog/posthog` PR template. See [how to publish changelog](/handbook/wizard-and-docs/how-to-publish-changelog) for the full flow.
 
@@ -104,7 +104,7 @@ Beyond PostHog's company [mission and strategy](/handbook/why-does-posthog-exist
 
 - **Social media:** Specifically X, where we've seen good traction posting on [James' personal account](https://x.com/james406) and the PostHog brand account. We have been posting more on [LinkedIn](/handbook/content/linkedin) to promote the newsletter, and to [YouTube](/handbook/content/youtube) with original content. We don't use any other social media channels. 
 
-- **Paid ads:** The <SmallTeam slug="demand-gen" /> splits the budget about 50/50 between conversion (mostly Google Search) and awareness (Reddit, LinkedIn, X, YouTube, and more). We're not throwing everything at the wall and seeing what sticks. We have a minimum brand bar we need to hit. See [how we run paid ads](/handbook/marketing/paid).
+- **Paid ads:** The <SmallTeam slug="demand-gen" /> puts more weight behind reaching product engineers who don't already know us, while keeping search for people already looking for a tool. We measure awareness and demand capture separately, and hold both to the same brand bar. See [how we run paid ads](/handbook/marketing/paid).
 
 - **Graphics:** We're not the most visually focused team, but creating visuals and animations is a great way to communicate complex ideas. They also make for excellent content. Create a basic version and get the design pros on the <SmallTeam slug="graphics" /> to help.
 

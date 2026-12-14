@@ -22,18 +22,18 @@ For the pros and cons of a shared Stripe customer against a separate one, see th
 
 ## Confirm with the customer before you migrate
 
-Get a clear yes on each of these before the billing team makes a change. Each one changes what the customer pays or sees.
+Get a clear yes on each of these before the <SmallTeam slug="billing">billing team</SmallTeam> makes a change. Each one changes what the customer pays or sees.
 
 - **Which setup.** Which of the three shapes above.
 - **Shared billing limitations.** For option 2, <PrivateLink url="https://github.com/PostHog/billing/blob/main/notes/shared-stripe-customers.md#limitations">review the limitations</PrivateLink> (PostHog team only) and explain the relevant limitations to the customer. Confirm that this setup meets their usage reporting and budget needs before you migrate.
 - **Invoice email.** The email for the consolidated entity. If the customer has not decided, agree a placeholder (for example, their head of procurement) and set the final email later. Do not hold the migration for this.
-- **Final partial invoices.** Each paying account whose subscription is canceled gets a final invoice for its accrued usage. Confirm the customer accepts these. Credits on the consolidated customer do not automatically cover them. The billing team must reconcile usage across the old and shared subscriptions during the migration.
+- **Final partial invoices.** Each paying account whose subscription is canceled gets a final invoice for its accrued usage. Confirm the customer accepts these. Credits on the consolidated customer do not automatically cover them. The <SmallTeam slug="billing">billing team</SmallTeam> must reconcile usage across the old and shared subscriptions during the migration.
 - **Which account is the target.** We link the others to one account. Use the account with the largest spend, which usually already holds a credit balance. Internally, MRR and invoices attach to the canonical organization (the one with the lowest customer ID), so the other organizations show no MRR in our own tools. See the [customer billing configurations](/handbook/growth/billing/customer-billing-configurations) page.
-- **Grandfathered pricing.** Check if any single account has a legacy or grandfathered grant (for example, a free feature flag allowance). Only that account keeps the grant. Decide with the billing team whether to make it the target account, or to add the same grant to the target account. Agree this before you link, because it is hard to recover after.
+- **Grandfathered pricing.** Check if any single account has a legacy or grandfathered grant (for example, a free feature flag allowance). Only that account keeps the grant. Decide with the <SmallTeam slug="billing">billing team</SmallTeam> whether to make it the target account, or to add the same grant to the target account. Agree this before you link, because it is hard to recover after.
 
 ## Migrate to one shared Stripe customer
 
-The billing team runs these steps for option 2, once the customer confirms the points above.
+The <SmallTeam slug="billing">billing team</SmallTeam> runs these steps for option 2, once the customer confirms the points above.
 
 1. **Invoice the partial periods.** For each account that pays today, other than the target account, cancel the current subscription and invoice its accrued usage for the partial period. Send these before you link.
 2. **Link the accounts to the target Stripe customer.** Confirm that ongoing usage is reported through the shared subscription and uses the shared credit pool.
@@ -52,7 +52,7 @@ Get a clear yes on each of these in addition to the confirmations above:
 
 - **The target organization.** Use the organization with the largest spend, which usually already holds a credit balance. Its subscription stays. The source organizations stop billing.
 - **Final partial invoices.** Each source organization that pays today gets a final invoice for its usage up to the day its projects move. Credits on the target organization do not cover these invoices.
-- **Grandfathered pricing on a source organization.** A grant on a source organization stops when that organization stops billing. If the customer must keep it, the billing team adds the same grant to the target organization before the move.
+- **Grandfathered pricing on a source organization.** A grant on a source organization stops when that organization stops billing. If the customer must keep it, the <SmallTeam slug="billing">billing team</SmallTeam> adds the same grant to the target organization before the move.
 - **Access for each team.** Get the list of users for each team, and which projects each team must see. Users lose access to a project when it moves, unless they are a member of the target organization.
 - **The plan supports the access setup.** Access controls for each member need the Boost or Scale package. Role-based access control needs the Enterprise package. On other plans, all members see all projects. See [access control](/docs/settings/access-control#feature-availability).
 - **Cross-region moves.** A move between the US and EU clouds needs the Scale or Enterprise plan, and a PostHog engineer runs it. Agree on a date with the customer and the engineering team. See [moving projects between organizations](/docs/settings/projects#moving-projects-between-organizations).

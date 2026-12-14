@@ -185,5 +185,5 @@ For details on upcoming work, see [Future directions](/handbook/engineering/ai/i
 
 For questions about working with the AI platform:
 - **Slack**: #team-posthog-ai
-- **Team page**: <SmallTeam slug="posthog-ai" />
+- **Team page**: <SmallTeam slug="self-driving" />
 - **Objectives**: [Current goals and initiatives](/teams/posthog-ai/objectives)

@@ -13,6 +13,9 @@ tags:
 crosspost:
   - Product engineers
   - Blog
+seo:
+  metaTitle: "How to measure product-market fit with data: 7 metrics"
+  metaDescription: "Measure product-market fit with data, not gut feel: 7 metrics to track, from the PMF survey and retention curve to engagement, burn multiple, and CLV/CAC."
 ---
 
 Startups can't succeed without [achieving product-market fit](/founders/product-market-fit-game) – it's one of the few things startup gurus agree on. It's often described as a feeling – a palpable excitement from users, or a sense you can't keep up with demand. You either have _it_, or you don't.

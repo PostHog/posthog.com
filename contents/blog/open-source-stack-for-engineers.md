@@ -148,11 +148,9 @@ Going beyond this, Netdata also offers more advanced anomaly detection issues fo
 
 ![ClickHouse - open source database for engineers](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/open-source-engineers/clickhouse-open-source.png)
 
-- **Useful for:** Database management, powering PostHog<br/>
+- **Useful for:** Database management<br/>
 - **Alternative to:** Redshift, Bigquery, Snowflake<br/>
 - **License:** [Apache 2.0](https://github.com/ClickHouse/ClickHouse/blob/master/LICENSE)<br/>
-
-We’re such big fans of ClickHouse that we not only partner with the team through [the PostHog Marketplace](/marketplace), we also [use it to power our own product](/blog/clickhouse-announcement)!
 
 ClickHouse is a database system which is so quick that it’s an order of magnitude faster than other systems, such as Postgres, while also featuring a columnar structure which offers easy scaling (as long as you’re managing your tables correctly). It’s also popular with early-stage projects because of how efficient it is in terms of system resources, meaning that you can use less costly hardware and avoid more expensive software options. 
 

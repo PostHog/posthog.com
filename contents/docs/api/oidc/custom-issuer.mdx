@@ -1,0 +1,163 @@
+---
+title: Authenticate your own workloads with a custom OIDC issuer
+sidebar: Docs
+showTitle: true
+---
+
+<CalloutBox icon="IconInfo" title="Not available to everyone yet" type="fyi">
+
+Custom OIDC issuers are behind a feature flag while we roll them out, so you may not see the option in your project. To turn it on for your organization, [contact support](https://app.posthog.com/#panel=support).
+
+</CalloutBox>
+
+A trusted workload doesn't have to run in CI. Your own identity provider can issue OpenID Connect (OIDC) tokens to your services, such as internal tools, scheduled jobs or services in your cluster. PostHog can trust that provider as a custom issuer.
+
+Each service exchanges its token for a short-lived PostHog token for one project. You don't store a personal API key. The [overview](/docs/api/oidc) explains trust policies and the token exchange for all providers.
+
+Custom issuers require the [Scale or Enterprise plan](/platform-packages).
+
+## What your issuer needs
+
+PostHog trusts an issuer only through its public [OpenID Connect discovery document](https://openid.net/specs/openid-connect-discovery-1_0.html).
+
+The issuer URL:
+
+- Uses HTTPS and has no query string.
+- Names a host, not an IP address.
+- Is on a domain you control. It can't be a tunnel, paste or public storage service.
+- Isn't the issuer of a [supported provider](/docs/api/oidc#supported-ci-providers). For those, use the provider instead.
+
+The discovery document:
+
+- Is at `<issuer>/.well-known/openid-configuration`, on the public internet.
+- Returns HTTP 200, with no redirect.
+- Is uncompressed JSON of at most 64 KB.
+- Sets `issuer` to the issuer URL. A trailing slash doesn't matter.
+- Sets `jwks_uri` to an HTTPS URL that serves the issuer's public keys.
+
+The key set at `jwks_uri`:
+
+- Has at most 10 keys and is at most 16 KB.
+- Has only RSA and EC keys.
+- Has no RSA key shorter than 2048 bits.
+- Has at least one signing key. A signing key has `use` set to `sig`, or no `use`. If it has `key_ops`, the list includes `verify`.
+
+PostHog ignores keys that are only for encryption.
+
+When you save a policy, PostHog reads the discovery document and the keys. If they break a rule above, the save fails and the error tells you why. If the issuer adds a short RSA key or an encryption key later, PostHog ignores that key.
+
+An organization can trust at most 10 issuers across its enabled trusted workloads.
+
+## What a token needs
+
+Each token your issuer signs for PostHog needs:
+
+- `iss` set to the issuer URL.
+- `aud` set to the address you open PostHog at, such as `https://us.posthog.com` or `https://eu.posthog.com`.
+- `sub` set to the same value on every token for this workload, such as `app:billing-sync`.
+- `iat` and `exp`. `exp` is at most 1 hour after `iat`.
+- A signature with `RS256`, `RS384`, `RS512`, `PS256`, `PS384`, `PS512`, `ES256`, `ES384` or `ES512`.
+- A `kid` header that names the signing key, if the key set has more than one key.
+- At most 100 claims in addition to the standard claims.
+- A total size of at most 16 KB.
+
+## When PostHog reads your keys
+
+PostHog reads the issuer's discovery document and keys:
+
+- Every 5 minutes.
+- When you add a trusted workload or turn one on.
+- When you change its issuer, subject or required claims.
+- When you add a scope.
+
+PostHog doesn't read the issuer when you remove a scope. You can remove scopes while your issuer is down.
+
+Token exchanges use the keys from the last read. To rotate keys:
+
+1. Publish the new key.
+2. Wait at least 5 minutes.
+3. Sign tokens with the new key.
+
+A key you remove stops working within 5 minutes. To stop it at once, turn the trusted workload off and on again.
+
+### If PostHog can't read your issuer
+
+Your issuer is down when it doesn't answer, takes too long, or returns HTTP 408, 429 or a 5xx error. PostHog then keeps the last keys it read for up to 10 minutes. After that, PostHog refuses tokens until it can read the keys again.
+
+PostHog refuses the issuer's tokens at once when the issuer returns:
+
+- A redirect.
+- Another HTTP error, such as 404 or 410.
+- A document or key set that breaks the rules above.
+- A discovery document that moves `jwks_uri` to a URL that doesn't answer.
+
+## Which tokens a policy matches
+
+A custom issuer policy matches on `sub` and on at least one other claim. Each claim must have the exact value in the policy.
+
+- A token without a required claim never matches.
+- A claim with `true`, `false` or a whole number matches its text, such as `"true"` or `"42"`.
+- A claim with a list or an object never matches.
+
+Many issuers build `sub` from a name, such as a username or a project path. After a rename, someone else can take that name. This is why PostHog requires a second claim. Use a claim that never changes, such as an ID.
+
+### Self-managed GitLab and GitHub Enterprise
+
+These issuers put a path in `sub`. Their policies follow the same rules as the [GitLab](/docs/api/oidc/gitlab) and [GitHub Actions](/docs/api/oidc/github-actions) providers.
+
+For a subject that contains `project_path:`:
+
+- Add a `project_id` claim, and a `job_project_id` claim with the same ID. In a merge request pipeline, `project_id` names the source project of the merge request. That project can be different from the project the job runs in.
+- If you add `ref`, add `ref_type` too.
+- If you add `environment`, add `environment_action` too.
+
+For a subject that contains `repo:`:
+
+- Add a `repository_id` claim.
+- If you add a branch or workflow claim, such as `ref` or `workflow_ref`, add `event_name` or `environment` too. Pull request runs from forks have the ref of the base branch.
+
+These policies also need at least one claim that limits which runs match, such as `ref`, `environment` or `event_name`. The built-in providers have the same rule. A claim in `sub`, such as `ref:refs/heads/main`, counts.
+
+A project can have at most 20 enabled policies for the same issuer and subject.
+
+## Set up a trusted workload
+
+1. In your project settings, go to **Trusted workloads** and click **Add trusted workload**.
+2. Under **Provider**, select **Custom OIDC issuer**.
+3. Enter the **Issuer URL**, such as `https://auth.example.com`.
+4. Enter the **Subject**. This is the `sub` value your issuer puts in this workload's tokens.
+5. Under **Required claims**, add at least one other claim, such as an ID.
+6. Enter a **Name** and select the **Scopes**.
+7. Click **Add trusted workload**. PostHog reads the issuer's discovery document and keys. If PostHog can't use them, the error tells you why.
+
+Only organization admins and owners can add a trusted workload. You can't add a custom issuer with `hog ci setup`.
+
+## Exchange a token
+
+Your workload gets a token from your issuer, with PostHog's address as the audience. Then it sends the token to PostHog's token endpoint. You don't need client credentials:
+
+```bash
+curl -X POST "https://us.posthog.com/oauth/token/" \
+  -d "grant_type=urn:ietf:params:oauth:grant-type:token-exchange" \
+  -d "subject_token_type=urn:ietf:params:oauth:token-type:id_token" \
+  -d "subject_token=$OIDC_TOKEN" \
+  -d "resource=https://us.posthog.com/api/projects/<project_id>"
+```
+
+The response has the PostHog token in `access_token`. Send it as `Authorization: Bearer <access_token>`.
+
+The PostHog token expires after at most 10 minutes, and never after the token it came from. When it expires, get a new token from your issuer and exchange it again.
+
+A workload token acts as the oldest owner of the project's organization. It works only on that project and only with the policy's scopes.
+
+The activity log names the workload by the trusted workload's name, not by its `sub`. A `sub` can have personal data, such as an email address.
+
+## Troubleshooting
+
+| Problem | Cause | What to do |
+| --- | --- | --- |
+| The save fails | PostHog can't read or use the discovery document or the keys. | Read the error. It tells you which rule failed. Make sure both URLs answer from the public internet, without a redirect. |
+| [`workload_issuer_not_allowed`](/docs/api/oidc#workload_issuer_not_allowed) | PostHog refused the token. A custom issuer's token gets this error for every refusal. This stops the exchange from showing which projects trust which subjects. | Check the token against [what a token needs](#what-a-token-needs). Make sure `iss` is the policy's issuer, `aud` is the address you send it to, and the token isn't expired. Make sure `kid` names a signing key in the key set. A new key works after PostHog's next read, within 5 minutes. Make sure a policy has the token's `sub`. |
+| [`workload_no_matching_policy`](/docs/api/oidc#workload_no_matching_policy) | A policy has the token's `sub`, but a required claim has a different value. | Compare the token's claims with the policy's required claims. The error doesn't show the claims, because a custom issuer's token can have personal data. |
+
+For all error codes, see [errors](/docs/api/oidc#errors) in the overview.

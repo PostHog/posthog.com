@@ -432,7 +432,7 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
     },
     'pipeline-sources': {
         feature: 'Pipeline sources',
-        owner: ['warehouse-sources'],
+        owner: ['warehouse-pipelines'],
         label: 'feature/pipelines',
     },
     platform: {

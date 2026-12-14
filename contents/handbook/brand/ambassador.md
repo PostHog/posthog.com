@@ -66,7 +66,7 @@ If you use social media for work, we expect you to:
 
 - **Keep confidential information private.** See the list above.
 
-- **Keep your account secure.** At a minimum, enable 2FA, especially if your account is verified or has a PostHog badge. If you think someone else has access to your account, tell the [security team](/teams/security) in `#team-security` immediately.
+- **Keep your account secure.** At a minimum, enable 2FA, especially if your account is verified or has a PostHog badge. If you think someone else has access to your account, tell the <SmallTeam slug="security">security team</SmallTeam> in `#team-security` immediately.
 
 - **Mute, don't block.** We strongly suggest you don't block people you don't want to hear from. Mute them instead. This keeps them out of your timelines and feeds, but avoids creating issues for the wider team.
 
@@ -78,7 +78,7 @@ If you post a lot for PostHog, we often consider verifying your account or addin
 
 #### Dealing with abuse
 
-We don't expect you to tolerate abuse, harassment, or other troublesome activity, from users or anyone else, because you use your personal account for work. If this happens to you, tell your team lead or a relevant member of the [Blitzscale team](/teams/blitzscale), so we can support you without making the situation worse.
+We don't expect you to tolerate abuse, harassment, or other troublesome activity, from users or anyone else, because you use your personal account for work. If this happens to you, tell your team lead or a relevant member of the <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam>, so we can support you without making the situation worse.
 
 ## Our users are brand ambassadors too
 

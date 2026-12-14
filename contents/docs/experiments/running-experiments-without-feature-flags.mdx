@@ -20,7 +20,7 @@ Your feature flag system handles the variant assignment. PostHog only needs to k
 
 ## Step 3: Configure a custom exposure event
 
-In your experiment settings, set a [custom exposure event](/docs/experiments/exposures#custom-exposure-events) instead of using the default `$feature_flag_called` event. Choose an event that fires when users encounter your experiment.
+In your experiment settings, set a [custom exposure event](/docs/experiments/exposures#custom-exposure-events) instead of using the default exposure event. Choose an event that fires when users encounter your experiment.
 
 For example:
 - `$pageview` - if users are exposed when they load a page

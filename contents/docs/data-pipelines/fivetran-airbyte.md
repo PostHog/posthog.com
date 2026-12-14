@@ -14,7 +14,7 @@ When data doesn't appear in your warehouse, ETL tools make it extremely difficul
 
 ## Why use PostHog's data pipelines
 
-PostHog's batch exports are purpose-built for product analytics, offering direct data access by reading from PostHog's optimized ClickHouse database to ensure data consistency. They're designed with analytics-optimized schemas in formats like Parquet with compression, built to scale with PostHog's infrastructure to support billions of events per day, and offer real-time capabilities with 5 minute exports for near real-time data freshness.
+PostHog's batch exports are purpose-built for product analytics, offering direct data access by reading from PostHog's optimized warehouse to ensure data consistency. They're designed with analytics-optimized schemas in formats like Parquet with compression, built to scale with PostHog's infrastructure to support billions of events per day, and offer real-time capabilities with 5 minute exports for near real-time data freshness.
 
 Batch exports provide superior reliability and debugging through enterprise-grade workflow orchestration built on Temporal, comprehensive logging that shows exactly what data was exported and when, automatic retries with exponential backoff for temporary failures, and built-in testing to validate destinations before creating exports. Since PostHog owns the entire pipeline, our team can provide direct support to help debug any issues that arise.
 

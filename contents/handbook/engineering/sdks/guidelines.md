@@ -82,6 +82,8 @@ Privacy is not the whole security story. SDKs should avoid exposing secrets, sto
 
 Use platform-sandboxed storage where possible, such as app-scoped storage, Keychain/Keystore-style APIs for sensitive values, browser storage with the right assumptions, or restricted file permissions on servers. If data is only needed temporarily, prefer memory over durable storage.
 
+When a security fix spans the server and an SDK, merge and deploy the server fix first. Only then open the SDK PR, and don't describe the server issue in the PR, commits, or changelog. The SDK repos are public, so an SDK change can reveal a server issue before the server fix is live. You don't need to wait for the server source to be published.
+
 Releases are part of the security model too. SDK publishing should be automated through CI and protected by an approval process, as described in the [SDK release process](/handbook/engineering/sdks/releases). Avoid local machine publishing for official releases when CI can do it, because CI gives us clearer provenance, fewer long-lived credentials, and a better audit trail.
 
 ### Design APIs for forward compatibility
@@ -111,6 +113,14 @@ Deprecation warnings should be useful, not noisy. Avoid logging the same warning
 SDKs should collect useful context and send high-quality data. They should avoid owning complex business logic that can live safely on the server.
 
 Server-side logic is easier to change, observe, roll back, and fix globally. SDK-side logic ships into customer apps and can take weeks, months, or years to update. Put logic in the SDK only when it needs local state, local performance, platform APIs, or offline behavior.
+
+### Don't assume the server is up to date
+
+SDKs ship as soon as they're ready, but not every PostHog server has the newest server code. Self-hosted installs trail PostHog Cloud, even when customers upgrade often.
+
+Treat SDK features that depend on recent server changes, such as a new endpoint, a new feature flag or remote config field, or new event handling, as best-effort. If the endpoint or field is missing, or the request fails, turn the feature off quietly with debug logging. Don't throw, crash, or retry in a loop. This builds on [Don't break the host application](#dont-break-the-host-application).
+
+When a feature depends on a minimum server version, say so in its docs.
 
 ### Make debugging humane
 

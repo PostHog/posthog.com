@@ -16,6 +16,7 @@ The metadata documents are the source of truth for endpoints and supported flows
 ## Creating an account
 
 - Wizard: `npx @posthog/wizard@latest` sets PostHog up in a project. The setup agent opens PostHog's login page in the browser, where a new user can create an account. See https://posthog.com/docs/ai-engineering/ai-wizard
+- Stripe Projects: `stripe projects add posthog/analytics` creates a PostHog account and project for a new email, or links an existing account when Stripe has verified the email (otherwise PostHog returns `requires_kyc`). It writes the credentials to `.env`, and PostHog needs no browser step. See https://docs.stripe.com/projects
 - Provisioning API: partners and platforms can create accounts for their users and deep-link them in. See https://posthog.com/docs/integrate/provisioning
 
 ## Authenticating an existing user

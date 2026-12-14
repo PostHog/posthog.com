@@ -6,6 +6,12 @@ import authors from '../../src/data/authors.json'
 
 const authorProfileIds = authors.filter((a) => a.profile_id).map((a) => a.profile_id)
 
+// Strapi rejects an array filter with more than 100 values ("Invalid parameter 0"), so split the ids
+const authorProfileIdChunks: number[][] = []
+for (let i = 0; i < authorProfileIds.length; i += 100) {
+    authorProfileIdChunks.push(authorProfileIds.slice(i, i + 100))
+}
+
 export const sourceNodes: GatsbyNode['sourceNodes'] = async (
     { actions, createContentDigest, createNodeId, cache },
     pluginOptions
@@ -35,11 +41,11 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async (
                                 },
                             ],
                         },
-                        {
+                        ...authorProfileIdChunks.map((ids) => ({
                             id: {
-                                $in: authorProfileIds,
+                                $in: ids,
                             },
-                        },
+                        })),
                     ],
                 },
                 pagination: {

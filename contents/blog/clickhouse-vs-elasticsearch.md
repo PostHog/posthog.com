@@ -196,9 +196,9 @@ Elasticsearch’s customers utilize it to return a specific chunk of data quickl
 
 In all of these examples, Elastic fetches something specific very efficiently. 
 
-Conversely, ClickHouse is used to return aggregations of data. The most obvious example would be **us**. We use ClickHouse to power PostHog, an open-source analytics suite that involves hundreds of aggregate values. Previously, Posthog was powered by PostgreSQL, which quickly spiraled [out of control](/blog/clickhouse-vs-postgres) as we grew. 
+Conversely, ClickHouse is used to return aggregations of data, such as in analytics suites that involve hundreds of aggregate values. Teams often move to it after PostgreSQL [spirals out of control](/blog/clickhouse-vs-postgres) as they grow. 
 
-Others, like us, also use ClickHouse to power user-facing features – [Rokt](https://clickhouse.com/blog/nyc-meetup-report-real-time-slicing-and-dicing-reporting-with-clickhouse), an e-commerce platform, uses ClickHouse to power its analytics panels. However, some companies leverage ClickHouse for internal use cases, such as the Washington Post, which uses ClickHouse to power its in-house analytics suite. 
+Others also use ClickHouse to power user-facing features – [Rokt](https://clickhouse.com/blog/nyc-meetup-report-real-time-slicing-and-dicing-reporting-with-clickhouse), an e-commerce platform, uses ClickHouse to power its analytics panels. However, some companies leverage ClickHouse for internal use cases, such as the Washington Post, which uses ClickHouse to power its in-house analytics suite. 
 
 ## Analytics performance comparison
 
