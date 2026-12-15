@@ -200,7 +200,7 @@ const HeroExperimentVariant = ({ variant }: { variant: HeroExperimentVariant }) 
     <>
         <StepsSection
             steps={variant === 'three-step' ? HERO_EXPERIMENT_STEPS.slice(0, 3) : HERO_EXPERIMENT_STEPS}
-            showHeading={false}
+            heading="How PostHog works"
             showScale={false}
         />
         <ScaleSection heading="Scaling infra is our problem, not yours" description={HERO_EXPERIMENT_SCALE_INTRO} />

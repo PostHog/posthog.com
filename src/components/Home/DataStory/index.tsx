@@ -141,16 +141,18 @@ export const ScaleSection = ({
 
 export const StepsSection = ({
     steps = STEPS,
-    showHeading = true,
+    heading,
     showScale = true,
 }: {
     steps?: Step[]
-    showHeading?: boolean
+    heading?: string
     showScale?: boolean
 }): JSX.Element => {
     return (
         <section>
-            {showHeading && (
+            {heading ? (
+                <h2 className="mb-3">{heading}</h2>
+            ) : (
                 <h2 className="mb-3">
                     How PostHog helps you{' '}
                     <Emphasis className="bg-red/10 dark:bg-yellow/20 text-red dark:text-yellow">
