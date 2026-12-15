@@ -90,11 +90,7 @@ export const onCreateWebpackConfig: GatsbyNode['onCreateWebpackConfig'] = ({ sta
         cache: process.env.NODE_ENV === 'development',
         resolve: {
             extensions: ['.js', '.ts', '.tsx'],
-            modules: [
-                path.resolve(__dirname, '.cache', 'gatsby-source-git', 'posthog-main-repo', 'docs'),
-                path.resolve(__dirname, 'contents', 'docs'),
-                'node_modules',
-            ],
+            modules: [path.resolve(__dirname, 'contents', 'docs'), 'node_modules'],
             alias: {
                 '~': path.resolve(__dirname, 'src'),
                 lib: path.resolve(__dirname, 'src', 'lib'),
@@ -116,30 +112,6 @@ export const onCreateWebpackConfig: GatsbyNode['onCreateWebpackConfig'] = ({ sta
                     'generated',
                     'hoggies',
                     'png'
-                ),
-                // Mapping
-                docs: path.resolve(__dirname, '.cache', 'gatsby-source-git', 'posthog-main-repo', 'docs'),
-                onboarding: path.resolve(
-                    __dirname,
-                    '.cache',
-                    'gatsby-source-git',
-                    'posthog-main-repo',
-                    'docs',
-                    'onboarding'
-                ),
-                'scenes/onboarding/shared/OnboardingDocsContentWrapper': path.resolve(
-                    __dirname,
-                    'src',
-                    'components',
-                    'Docs',
-                    'OnboardingContentWrapper.tsx'
-                ),
-                'scenes/settings/environment/OnboardingDocsContentWrapper': path.resolve(
-                    __dirname,
-                    'src',
-                    'components',
-                    'Docs',
-                    'OnboardingContentWrapper.tsx'
                 ),
             },
         },

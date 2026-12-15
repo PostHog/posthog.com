@@ -480,7 +480,7 @@ module.exports = {
                 // full clone of the monorepo. Tight glob excludes bundled references,
                 // scripts, and unrelated frontend/skills code paths. They never become
                 // pages — see shouldBlockNodeFromTransformation above and onCreateNode.
-                patterns: ['docs/published/**', 'docs/onboarding/**', 'products/*/skills/*/SKILL.md'],
+                patterns: ['docs/published/**', 'products/*/skills/*/SKILL.md'],
             },
         },
         // {
