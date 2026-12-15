@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Emphasis } from 'components/UI/Emphasis'
 import { graphql, useStaticQuery } from 'gatsby'
 import { GatsbyImage, getImage } from 'gatsby-plugin-image'
@@ -16,87 +16,88 @@ import { useInView } from 'react-intersection-observer'
 const ROW_HEIGHT = 44
 const CARD_HEIGHT = 152
 const CARD_INSET = 12
-const VISIBLE_RADIUS = 3
+const VISIBLE_ROWS = 3
+const ROW_OPACITY = [1, 0.6, 0.35, 0.15, 0]
 const MAX_AVATARS = 7
-const TICK_MS = 3000
-const DRAG_STEP_PX = 16
+const AUTOPLAY_MS = 3000
+const EASE_MS = 140
+const FLING_EASE_MS = 325
+const ARRIVE_DISTANCE = 0.002
+const SETTLE_DISTANCE = 0.1
 const DRAG_THRESHOLD_PX = 4
-const MOMENTUM_FRICTION = 0.94
-const MOMENTUM_SCALE = 0.5
-const STOP_VELOCITY = 0.02
-const MIN_FLING_VELOCITY = 0.4
 const RELEASE_WINDOW_MS = 80
-const SPIN_BASE_MS = 200
-const SPIN_STEP_MS = 40
-const SPIN_MAX_MS = 1000
-const rowOpacity = [1, 0.6, 0.35, 0.15, 0]
+const WHEEL_ROW_PX = 60
+const WHEEL_LINE_PX = 16
+const WHEEL_SNAP_MS = 120
+const PAGE_SCROLL_HANDOFF_MS = 200
 const TICK_SPACING = 7
 const TICK_MIN_WIDTH = 6
 const TICK_MAX_WIDTH = 20
 const TICK_CURVE_SPREAD = 2.5
-const BOUNTY_DOT_GAP = 3
-const TICK_RANGE = 32
+const TICK_BULGE_RANGE = 8
+const TICK_STRIP_COPIES = 3
+const TICK_WIDTH = `calc(${TICK_MIN_WIDTH}px + ${TICK_MAX_WIDTH - TICK_MIN_WIDTH}px * var(--bulge))`
+const TICK_OPACITY = 'calc(0.4 + 0.6 * var(--bulge))'
 
-const tickBulge = (distance: number) => Math.exp(-((distance / TICK_CURVE_SPREAD) ** 2))
+const wrap = (index: number, count: number) => ((index % count) + count) % count
 
-type TeamScaleProps = {
-    teams: Pick<Team, 'id' | 'openRoles'>[]
-    active: number
-    spinning: boolean
-    onSpin: (steps: number) => void
+const wrappedOffset = (offset: number, count: number) => {
+    const wrapped = wrap(offset, count)
+    return wrapped > count / 2 ? wrapped - count : wrapped
 }
 
-const TeamScale = ({ teams, active, spinning, onSpin }: TeamScaleProps) => {
-    const track = useRef({ active, position: active })
-    if (track.current.active !== active) {
-        const shift = wrappedOffset(active, track.current.active, teams.length)
-        track.current = { active, position: track.current.position + shift }
-    }
-    const { position } = track.current
-    const motion = `transition-[top,width,right,opacity] ease-out motion-reduce:transition-none ${
-        spinning ? 'duration-100' : 'duration-500'
-    }`
+const lerp = (from: number, to: number, progress: number) => from + (to - from) * progress
 
-    const selectAt = (event: React.MouseEvent<HTMLDivElement>) => {
-        const { top, height } = event.currentTarget.getBoundingClientRect()
-        onSpin(Math.round((event.clientY - top - height / 2) / TICK_SPACING))
-    }
+const rowTop = (offset: number) => {
+    if (offset <= -1) return offset * ROW_HEIGHT
+    if (offset < 0) return lerp(-ROW_HEIGHT, CARD_INSET, offset + 1)
+    if (offset < 1) return lerp(CARD_INSET, CARD_HEIGHT, offset)
+    return CARD_HEIGHT + (offset - 1) * ROW_HEIGHT
+}
 
-    return (
-        <div
-            aria-hidden
-            onClick={selectAt}
-            className="relative mr-2 w-16 shrink-0 cursor-pointer self-stretch text-primary"
-        >
-            <span className="absolute left-0 top-1/2 -translate-y-1/2 font-mono text-[10px] leading-none tabular-nums text-secondary">
-                {active + 1}/{teams.length}
-            </span>
-            <div className="absolute inset-y-0 right-0 w-8 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)]">
-                {Array.from({ length: TICK_RANGE * 2 + 1 }, (_, index) => {
-                    const offset = index - TICK_RANGE
-                    const slot = position + offset
-                    const team = teams[((slot % teams.length) + teams.length) % teams.length]
-                    const bulge = tickBulge(Math.abs(offset))
-                    const width = TICK_MIN_WIDTH + (TICK_MAX_WIDTH - TICK_MIN_WIDTH) * bulge
-                    const top = `calc(50% + ${offset * TICK_SPACING}px)`
-                    return (
-                        <React.Fragment key={slot}>
-                            <span
-                                className={`absolute right-0 h-0.5 -translate-y-1/2 rounded-full bg-current ${motion}`}
-                                style={{ top, width, opacity: 0.4 + 0.6 * bulge }}
-                            />
-                            {team.openRoles > 0 && (
-                                <span
-                                    className={`absolute size-1 -translate-y-1/2 rounded-full bg-brand-blue dark:bg-brand-blue-lighter ${motion}`}
-                                    style={{ top, right: width + BOUNTY_DOT_GAP }}
-                                />
-                            )}
-                        </React.Fragment>
-                    )
-                })}
-            </div>
-        </div>
-    )
+const rowStyle = (offset: number) => {
+    const distance = Math.abs(offset)
+    if (distance > VISIBLE_ROWS + 1) return { visibility: 'hidden' } as const
+    const step = Math.floor(distance)
+    return {
+        visibility: 'visible',
+        transform: `translateY(${rowTop(offset)}px)`,
+        opacity: String(lerp(ROW_OPACITY[step], ROW_OPACITY[step + 1] ?? 0, distance - step)),
+    } as const
+}
+
+const tickBulge = (distance: number) =>
+    Math.abs(distance) > TICK_BULGE_RANGE ? '0' : String(Math.exp(-((distance / TICK_CURVE_SPREAD) ** 2)))
+
+const useDialMotion = (render: (position: number) => void) => {
+    const [settled, setSettled] = useState(true)
+    const motion = useRef({ position: 0, target: 0, ease: EASE_MS, frame: 0, last: 0 })
+    const renderRef = useRef(render)
+    renderRef.current = render
+
+    const moveTo = useCallback((target: number, ease = EASE_MS) => {
+        const state = motion.current
+        state.target = target
+        state.ease = prefersReducedMotion() ? 0 : ease
+        setSettled(false)
+        if (state.frame) return
+        state.last = performance.now()
+        const step = (now: number) => {
+            const elapsed = Math.max(now - state.last, 0)
+            state.last = now
+            const gap = state.target - state.position
+            const arrived = !state.ease || Math.abs(gap) < ARRIVE_DISTANCE
+            state.position = arrived ? state.target : state.position + gap * (1 - Math.exp(-elapsed / state.ease))
+            renderRef.current(state.position)
+            state.frame = arrived ? 0 : requestAnimationFrame(step)
+            setSettled(Number.isInteger(state.target) && Math.abs(state.target - state.position) < SETTLE_DISTANCE)
+        }
+        state.frame = requestAnimationFrame(step)
+    }, [])
+
+    useEffect(() => () => cancelAnimationFrame(motion.current.frame), [])
+
+    return { motion, moveTo, settled }
 }
 
 type Team = {
@@ -159,21 +160,61 @@ const stripHtml = (html: string) => {
     return text
 }
 
-const wrappedOffset = (index: number, active: number, count: number) => {
-    const offset = (((index - active) % count) + count) % count
-    return offset > count / 2 ? offset - count : offset
-}
+type TeamScaleProps = { teams: Team[]; active: number; onSpin: (steps: number) => void }
 
-const rowPosition = (offset: number) => {
-    if (offset === 0) return { top: 0, transform: `translateY(${CARD_INSET}px)` }
-    if (offset > 0) return { top: '100%', transform: `translateY(${(offset - 1) * ROW_HEIGHT}px)` }
-    return { top: 0, transform: `translateY(${offset * ROW_HEIGHT}px)` }
-}
+const TeamScale = ({ teams, active, onSpin }: TeamScaleProps) => {
+    const spinToClick = (event: React.MouseEvent<HTMLDivElement>) => {
+        const { top, height } = event.currentTarget.getBoundingClientRect()
+        onSpin(Math.round((event.clientY - top - height / 2) / TICK_SPACING))
+    }
 
-const TeamLabel = ({ team: { miniCrest, name } }: { team: Team }) => {
-    const crest = getImage(miniCrest)
     return (
-        <span className="flex items-center gap-3" style={{ height: ROW_HEIGHT }}>
+        <div
+            aria-hidden
+            onClick={spinToClick}
+            className="relative mr-2 w-16 shrink-0 cursor-pointer self-stretch text-primary"
+        >
+            <span className="absolute left-0 top-1/2 -translate-y-1/2 font-mono text-[10px] leading-none tabular-nums text-secondary">
+                {active + 1}/{teams.length}
+            </span>
+            <div className="absolute inset-y-0 right-0 w-8 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)]">
+                <div data-tick-strip className="absolute inset-0 will-change-transform">
+                    {Array.from({ length: teams.length * TICK_STRIP_COPIES }, (_, index) => {
+                        const offset = index - teams.length
+                        const style = {
+                            top: `calc(50% + ${offset * TICK_SPACING}px)`,
+                            width: TICK_WIDTH,
+                            '--bulge': tickBulge(offset),
+                        } as React.CSSProperties
+                        return (
+                            <span
+                                key={offset}
+                                data-tick
+                                className="absolute right-0 h-0.5 -translate-y-1/2"
+                                style={style}
+                            >
+                                <span
+                                    className="absolute inset-0 rounded-full bg-current"
+                                    style={{ opacity: TICK_OPACITY }}
+                                />
+                                {teams[index % teams.length].openRoles > 0 && (
+                                    <span className="absolute right-full top-1/2 mr-[3px] size-1 -translate-y-1/2 rounded-full bg-brand-blue dark:bg-brand-blue-lighter" />
+                                )}
+                            </span>
+                        )
+                    })}
+                </div>
+            </div>
+        </div>
+    )
+}
+
+type TeamRowProps = { team: Team; index: number; count: number; isActive: boolean; onSelect: (index: number) => void }
+
+const TeamRow = React.memo(function TeamRow({ team, index, count, isActive, onSelect }: TeamRowProps) {
+    const crest = getImage(team.miniCrest)
+    const label = (
+        <>
             {crest ? (
                 <GatsbyImage image={crest} alt="" className="size-8 shrink-0" />
             ) : (
@@ -183,123 +224,178 @@ const TeamLabel = ({ team: { miniCrest, name } }: { team: Team }) => {
                     src="https://res.cloudinary.com/dmukukwp6/image/upload/crest_mini_default_def12aa14a.png"
                 />
             )}
-            <span className="group-hover:underline">{name}</span>
-        </span>
+            <span className="group-hover:underline">{team.name}</span>
+        </>
     )
-}
+    const labelClassName = 'flex items-center gap-3 text-base font-medium text-primary'
 
-type TeamDetailsProps = { team: Team; showAvatars: boolean; className?: string }
+    return (
+        <div
+            data-team-row
+            className="group absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-2 px-4 will-change-transform hover:!opacity-100"
+            style={{ height: ROW_HEIGHT, ...rowStyle(wrappedOffset(index, count)) }}
+        >
+            {isActive ? (
+                <PreviewLink
+                    to={`/teams/${team.slug}`}
+                    className={`${labelClassName} no-underline`}
+                    preview={
+                        <TeamPreview
+                            name={team.name}
+                            crest={team.crest?.data?.attributes?.url}
+                            tagline={team.tagline ?? undefined}
+                        />
+                    }
+                >
+                    {label}
+                </PreviewLink>
+            ) : (
+                <button
+                    type="button"
+                    onClick={() => onSelect(index)}
+                    className={`${labelClassName} min-w-0 flex-1 text-left`}
+                >
+                    {label}
+                </button>
+            )}
+            {team.openRoles > 0 && (
+                <Badge
+                    href="#roles"
+                    color="blue"
+                    appearance="soft"
+                    className="shrink-0"
+                    aria-label={`See open roles on the ${team.name} team`}
+                    preview={<RolesPreview roles={team.roles} />}
+                    onClick={(event) => {
+                        event.preventDefault()
+                        window.dispatchEvent(new CustomEvent(SELECT_TEAM_ROLE_EVENT, { detail: team.name }))
+                    }}
+                >
+                    {team.openRoles} {team.openRoles === 1 ? 'bounty' : 'bounties'} out
+                </Badge>
+            )}
+        </div>
+    )
+})
 
-const TeamDetails = ({ team: { description, tagline, profiles }, showAvatars, className = '' }: TeamDetailsProps) => (
-    <span className={`grid gap-3 pb-3 pl-11 ${className}`}>
+const TeamDetails = ({ team: { description, tagline, profiles }, visible }: { team: Team; visible: boolean }) => (
+    <div
+        className={`absolute inset-x-0 z-10 grid gap-3 pl-[3.75rem] pr-4 transition-opacity ${
+            visible ? 'opacity-100 duration-200' : 'pointer-events-none opacity-0 duration-100'
+        }`}
+        style={{ top: CARD_INSET + ROW_HEIGHT }}
+    >
         {(description || tagline) && (
             <span className="line-clamp-2 text-sm text-secondary">
                 {description ? stripHtml(description) : tagline}
             </span>
         )}
-        {showAvatars && <TeamMemberAvatars profiles={startedMembers(profiles?.data ?? [])} max={MAX_AVATARS} />}
-    </span>
+        <TeamMemberAvatars profiles={startedMembers(profiles?.data ?? [])} max={MAX_AVATARS} />
+    </div>
 )
 
-const TeamWheel = ({ teams }: { teams: Team[] }) => {
+const TeamDial = ({ teams }: { teams: Team[] }) => {
+    const count = teams.length
     const [active, setActive] = useState(0)
     const [hovered, setHovered] = useState(false)
     const [focused, setFocused] = useState(false)
-    const [spinning, setSpinning] = useState(false)
+    const container = useRef<HTMLDivElement | null>(null)
     const drag = useRef<{
         pointerId: number
-        startIndex: number
+        startY: number
+        startPosition: number
         lastY: number
         lastTime: number
-        distance: number
         velocity: number
         moved: boolean
     } | null>(null)
-    const momentum = useRef<number>()
     const suppressClick = useRef(false)
     const focusActiveRow = useRef(false)
-    const container = useRef<HTMLDivElement | null>(null)
+    const detailsTeam = useRef(active)
     const [inViewRef, inView] = useInView()
     const pageVisible = usePageVisible()
-    const running = !hovered && !focused && !spinning && inView && pageVisible
-    const wrap = (index: number) => ((index % teams.length) + teams.length) % teams.length
 
-    useEffect(() => {
-        setActive(Math.floor(Math.random() * teams.length))
-    }, [teams.length])
+    const { motion, moveTo, settled } = useDialMotion((position) => {
+        const root = container.current
+        if (!root) return
+        root.querySelectorAll<HTMLElement>('[data-team-row]').forEach((row, index) => {
+            Object.assign(row.style, rowStyle(wrappedOffset(index - position, count)))
+        })
+        const stripPosition = wrap(position, count)
+        const strip = root.querySelector<HTMLElement>('[data-tick-strip]')
+        if (strip) strip.style.transform = `translateY(${-stripPosition * TICK_SPACING}px)`
+        root.querySelectorAll<HTMLElement>('[data-tick]').forEach((tick, index) => {
+            const bulge = tickBulge(index - count - stripPosition)
+            if (tick.style.getPropertyValue('--bulge') !== bulge) tick.style.setProperty('--bulge', bulge)
+        })
+        setActive(wrap(Math.round(position), count))
+    })
+    if (settled) detailsTeam.current = active
 
+    const spinBy = useCallback((steps: number) => moveTo(Math.round(motion.current.target) + steps), [motion, moveTo])
+
+    const select = useCallback(
+        (index: number) => {
+            const center = Math.round(motion.current.position)
+            focusActiveRow.current = true
+            moveTo(center + wrappedOffset(index - center, count))
+        },
+        [motion, moveTo, count]
+    )
+
+    useEffect(() => moveTo(Math.floor(Math.random() * count), 0), [moveTo, count])
+
+    const running = settled && !hovered && !focused && inView && pageVisible
     useEffect(() => {
         if (!running) return
-        const timer = window.setInterval(() => setActive((current) => (current + 1) % teams.length), TICK_MS)
+        const timer = window.setInterval(() => spinBy(1), AUTOPLAY_MS)
         return () => window.clearInterval(timer)
-    }, [running, teams.length])
+    }, [running, spinBy])
 
     useEffect(() => {
-        if (!focusActiveRow.current) return
+        if (!settled || !focusActiveRow.current) return
         focusActiveRow.current = false
-        container.current?.querySelector<HTMLElement>(`[data-team-index="${active}"] a`)?.focus({ preventScroll: true })
-    }, [active])
+        const row = container.current?.querySelectorAll<HTMLElement>('[data-team-row]')[active]
+        row?.querySelector('a')?.focus({ preventScroll: true })
+    }, [settled, active])
 
-    useEffect(() => () => cancelAnimationFrame(momentum.current ?? 0), [])
+    useEffect(() => {
+        const element = container.current
+        if (!element) return
+        let lastPageScroll = 0
+        let snapTimer = 0
 
-    const spinTo = (index: number) => {
-        focusActiveRow.current = true
-        setActive(index)
-    }
-
-    const spinBy = (steps: number) => {
-        cancelAnimationFrame(momentum.current ?? 0)
-        if (prefersReducedMotion()) {
-            setActive(wrap(active + steps))
-            return
+        const onPageScroll = () => {
+            lastPageScroll = performance.now()
         }
-        const start = active
-        const duration = Math.min(SPIN_MAX_MS, SPIN_BASE_MS + Math.abs(steps) * SPIN_STEP_MS)
-        const startTime = performance.now()
-        setSpinning(true)
-        const step = (now: number) => {
-            const progress = Math.min(1, (now - startTime) / duration)
-            setActive(wrap(start + Math.round(steps * (1 - (1 - progress) ** 3))))
-            if (progress < 1) {
-                momentum.current = requestAnimationFrame(step)
-                return
-            }
-            momentum.current = undefined
-            setSpinning(false)
-        }
-        momentum.current = requestAnimationFrame(step)
-    }
 
-    const coast = (startIndex: number, startDistance: number, startVelocity: number) => {
-        let distance = startDistance
-        let velocity = startVelocity
-        let last = performance.now()
-        const step = (now: number) => {
-            const elapsed = now - last
-            last = now
-            distance += velocity * elapsed
-            velocity *= Math.pow(MOMENTUM_FRICTION, elapsed / 16)
-            setActive(wrap(startIndex - Math.round(distance / DRAG_STEP_PX)))
-            if (Math.abs(velocity) > STOP_VELOCITY) {
-                momentum.current = requestAnimationFrame(step)
-                return
-            }
-            momentum.current = undefined
-            setSpinning(false)
+        const onWheel = (event: WheelEvent) => {
+            if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return
+            if (performance.now() - lastPageScroll < PAGE_SCROLL_HANDOFF_MS) return
+            event.preventDefault()
+            const pixels = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? event.deltaY * WHEEL_LINE_PX : event.deltaY
+            moveTo(motion.current.target + pixels / WHEEL_ROW_PX)
+            window.clearTimeout(snapTimer)
+            snapTimer = window.setTimeout(() => moveTo(Math.round(motion.current.target)), WHEEL_SNAP_MS)
         }
-        momentum.current = requestAnimationFrame(step)
-    }
+
+        element.addEventListener('wheel', onWheel, { passive: false })
+        document.addEventListener('scroll', onPageScroll, { capture: true, passive: true })
+        return () => {
+            element.removeEventListener('wheel', onWheel)
+            document.removeEventListener('scroll', onPageScroll, { capture: true })
+            window.clearTimeout(snapTimer)
+        }
+    }, [motion, moveTo])
 
     const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
         if (event.button !== 0) return
-        cancelAnimationFrame(momentum.current ?? 0)
-        momentum.current = undefined
         drag.current = {
             pointerId: event.pointerId,
-            startIndex: active,
+            startY: event.clientY,
+            startPosition: motion.current.position,
             lastY: event.clientY,
             lastTime: event.timeStamp,
-            distance: 0,
             velocity: 0,
             moved: false,
         }
@@ -308,19 +404,17 @@ const TeamWheel = ({ teams }: { teams: Team[] }) => {
     const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
         const current = drag.current
         if (!current || current.pointerId !== event.pointerId) return
-        const delta = event.clientY - current.lastY
-        const elapsed = Math.max(event.timeStamp - current.lastTime, 1)
-        current.distance += delta
-        current.velocity = current.velocity * 0.2 + (delta / elapsed) * 0.8
-        current.lastY = event.clientY
-        current.lastTime = event.timeStamp
+        const travelled = event.clientY - current.startY
         if (!current.moved) {
-            if (Math.abs(current.distance) < DRAG_THRESHOLD_PX) return
+            if (Math.abs(travelled) < DRAG_THRESHOLD_PX) return
             current.moved = true
-            setSpinning(true)
             event.currentTarget.setPointerCapture(event.pointerId)
         }
-        setActive(wrap(current.startIndex - Math.round(current.distance / DRAG_STEP_PX)))
+        const elapsed = Math.max(event.timeStamp - current.lastTime, 1)
+        current.velocity = current.velocity * 0.2 + ((event.clientY - current.lastY) / elapsed) * 0.8
+        current.lastY = event.clientY
+        current.lastTime = event.timeStamp
+        moveTo(current.startPosition - travelled / ROW_HEIGHT, 0)
     }
 
     const onPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -329,12 +423,9 @@ const TeamWheel = ({ teams }: { teams: Team[] }) => {
         drag.current = null
         suppressClick.current = current.moved
         if (!current.moved) return
-        const releasedRecently = event.timeStamp - current.lastTime < RELEASE_WINDOW_MS
-        if (releasedRecently && Math.abs(current.velocity) > MIN_FLING_VELOCITY) {
-            coast(current.startIndex, current.distance, current.velocity * MOMENTUM_SCALE)
-            return
-        }
-        setSpinning(false)
+        const flung = event.timeStamp - current.lastTime < RELEASE_WINDOW_MS
+        const coast = flung ? (current.velocity * FLING_EASE_MS) / ROW_HEIGHT : 0
+        moveTo(Math.round(motion.current.position - coast), FLING_EASE_MS)
     }
 
     const onClickCapture = (event: React.MouseEvent<HTMLDivElement>) => {
@@ -351,7 +442,7 @@ const TeamWheel = ({ teams }: { teams: Team[] }) => {
                 container.current = element
             }}
             className="not-prose relative flex touch-pan-x select-none items-center overflow-hidden"
-            style={{ height: CARD_HEIGHT + ROW_HEIGHT * VISIBLE_RADIUS * 2 }}
+            style={{ height: CARD_HEIGHT + ROW_HEIGHT * VISIBLE_ROWS * 2 }}
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             onFocus={() => setFocused(true)}
@@ -363,102 +454,20 @@ const TeamWheel = ({ teams }: { teams: Team[] }) => {
             onClickCapture={onClickCapture}
             onDragStart={(event) => event.preventDefault()}
         >
-            <TeamScale teams={teams} active={active} spinning={spinning} onSpin={spinBy} />
-            <div
-                className="relative w-full"
-                style={{ paddingBlock: CARD_INSET, minHeight: ROW_HEIGHT + CARD_INSET * 2 }}
-            >
+            <TeamScale teams={teams} active={active} onSpin={spinBy} />
+            <div className="relative min-w-0 flex-1" style={{ height: CARD_HEIGHT }}>
                 <Card.Root appearance="solid" padding="none" className="absolute inset-0" />
-                {teams.map((team, index) => {
-                    const offset = wrappedOffset(index, active, teams.length)
-                    if (Math.abs(offset) > 1) return null
-                    return (
-                        <div
-                            key={team.id}
-                            aria-hidden
-                            className={`invisible grid px-4 transition-[grid-template-rows] ease-out motion-reduce:transition-none ${
-                                offset === 0 && !spinning ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-                            } ${spinning ? 'duration-150' : 'duration-500'}`}
-                        >
-                            <div className="min-h-0 overflow-hidden">
-                                <div style={{ height: ROW_HEIGHT }} />
-                                <TeamDetails team={team} showAvatars />
-                            </div>
-                        </div>
-                    )
-                })}
-                {teams.map((team, index) => {
-                    const offset = wrappedOffset(index, active, teams.length)
-                    const distance = Math.abs(offset)
-                    if (distance > VISIBLE_RADIUS + 1) return null
-                    const isActive = offset === 0
-                    return (
-                        <div
-                            key={team.id}
-                            data-team-index={index}
-                            className={`group absolute inset-x-0 px-4 text-primary ease-out hover:!opacity-100 motion-reduce:transition-none ${
-                                spinning
-                                    ? 'transition-[top,transform,opacity] duration-150'
-                                    : 'transition-[top,transform,opacity] duration-500'
-                            }`}
-                            style={{ ...rowPosition(offset), opacity: rowOpacity[distance] }}
-                        >
-                            <div className="flex items-center justify-between gap-2">
-                                {isActive ? (
-                                    <PreviewLink
-                                        to={`/teams/${team.slug}`}
-                                        className="flex items-center gap-3 text-base font-medium text-primary no-underline"
-                                        preview={
-                                            <TeamPreview
-                                                name={team.name}
-                                                crest={team.crest?.data?.attributes?.url}
-                                                tagline={team.tagline ?? undefined}
-                                            />
-                                        }
-                                    >
-                                        <TeamLabel team={team} />
-                                    </PreviewLink>
-                                ) : (
-                                    <button
-                                        type="button"
-                                        tabIndex={distance > VISIBLE_RADIUS ? -1 : undefined}
-                                        onClick={() => spinTo(index)}
-                                        className="flex min-w-0 flex-1 items-center gap-3 text-left text-base font-medium text-primary"
-                                    >
-                                        <TeamLabel team={team} />
-                                    </button>
-                                )}
-                                {team.openRoles > 0 && (
-                                    <Badge
-                                        href="#roles"
-                                        color="blue"
-                                        appearance="soft"
-                                        className="shrink-0"
-                                        aria-label={`See open roles on the ${team.name} team`}
-                                        preview={<RolesPreview roles={team.roles} />}
-                                        onClick={(event) => {
-                                            event.preventDefault()
-                                            window.dispatchEvent(
-                                                new CustomEvent(SELECT_TEAM_ROLE_EVENT, { detail: team.name })
-                                            )
-                                        }}
-                                    >
-                                        {team.openRoles} {team.openRoles === 1 ? 'bounty' : 'bounties'} out
-                                    </Badge>
-                                )}
-                            </div>
-                            <TeamDetails
-                                team={team}
-                                showAvatars={isActive && !spinning}
-                                className={`transition-opacity ${
-                                    isActive && !spinning
-                                        ? 'opacity-100 delay-200 duration-300'
-                                        : 'pointer-events-none opacity-0 duration-100'
-                                }`}
-                            />
-                        </div>
-                    )
-                })}
+                <TeamDetails team={teams[detailsTeam.current]} visible={settled} />
+                {teams.map((team, index) => (
+                    <TeamRow
+                        key={team.id}
+                        team={team}
+                        index={index}
+                        count={count}
+                        isActive={settled && index === active}
+                        onSelect={select}
+                    />
+                ))}
             </div>
         </div>
     )
@@ -562,7 +571,7 @@ export const SmallTeams = () => {
                         enjoying huge upside potential.
                     </p>
                 </div>
-                <TeamWheel teams={teams} />
+                <TeamDial teams={teams} />
             </div>
         </section>
     )
