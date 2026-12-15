@@ -117,7 +117,7 @@ Some users create accounts but never use your product. Tracking activation helps
 
 Don't be afraid to go deep here. Good [activation metrics](/newsletter/wtf-is-activation) capture the "aha" moment a user has when they get value from your product.
 
-> 💡 **PostHog Tip:** It's a good idea to double check your chosen activation metric leads to increased retention. To do so, [create a cohort of activated users](/docs/user-guides/cohorts) and check you retain them significantly better than non-activated but signed-up users. If your retention doesn't change, you need to rethink your activation metric.
+> 💡 **PostHog Tip:** It's a good idea to double check your chosen activation metric leads to increased retention. To do so, [create a cohort of activated users](/docs/data/cohorts) and check you retain them significantly better than non-activated but signed-up users. If your retention doesn't change, you need to rethink your activation metric.
 
 ### 3. Retention
 
@@ -130,7 +130,7 @@ For most products, measuring retention means defining a usage interval – i.e. 
 
 You can also track unbounded retention, where you track if/how often users return without a specific interval.
 
-> 💡 **PostHog Tip:** There are two ways to track retention in PostHog. Create a [retention insight](/docs/user-guides/retention) for tracking the percentage of users who performed an event within a given time period; use a [stickiness insight](/docs/user-guides/stickiness) to track how many times an activated user returned and performed an action. And, whatever you're measuring, make sure you're tracking activated users and not 'all users'.
+> 💡 **PostHog Tip:** There are two ways to track retention in PostHog. Create a [retention insight](/docs/product-analytics/retention) for tracking the percentage of users who performed an event within a given time period; use a [stickiness insight](/docs/product-analytics/stickiness) to track how many times an activated user returned and performed an action. And, whatever you're measuring, make sure you're tracking activated users and not 'all users'.
 
 ### 4. Revenue    
 
