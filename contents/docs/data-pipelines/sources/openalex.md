@@ -37,7 +37,12 @@ You'll be asked for:
 
 <SyncModes />
 
-All OpenAlex tables are full refresh. Each sync replaces the contents of the table.
+Two OpenAlex tables support incremental sync:
+
+- **`works`** syncs incrementally on `publication_date`. An incremental sync gets newly published works. It does not get later edits to older works. To get those edits, run a full refresh.
+- **`locations`** syncs incrementally on `ingested_at`, the time OpenAlex harvested the copy. Many older copies have no `ingested_at` value. These copies come in only on the first sync or on a full refresh.
+
+All other OpenAlex tables are full refresh. Each sync replaces the contents of the table.
 
 ## Configuration
 

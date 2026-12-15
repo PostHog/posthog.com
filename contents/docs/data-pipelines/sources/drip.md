@@ -9,7 +9,7 @@ availability:
 sourceId: Drip
 ---
 
-Enter your Drip API token and account ID to pull your Drip email marketing data – subscribers, campaigns, broadcasts, workflows, forms, and goals – into the PostHog data warehouse.
+Enter your Drip API token and account ID to pull your Drip email marketing data – such as subscribers, campaigns, broadcasts, workflows, forms, and goals – into the PostHog data warehouse.
 
 ## Adding a data source
 
@@ -22,19 +22,6 @@ Enter your Drip API token and account ID to pull your Drip email marketing data 
 5. Select the tables you want to sync, set the sync method and frequency, then click **Import**.
 
 Once the syncs are complete, you can start using Drip data in PostHog.
-
-## Available tables
-
-| Table | Description | Sync method |
-| ----- | ----------- | ----------- |
-| `subscribers` | Subscribers in your Drip account | Full refresh |
-| `campaigns` | Email campaigns | Full refresh |
-| `broadcasts` | One-off broadcast emails | Full refresh |
-| `workflows` | Automation workflows | Full refresh |
-| `forms` | Signup forms | Full refresh |
-| `goals` | Conversion goals | Full refresh |
-
-**Incremental** tables sync only new or updated records on each run. **Full refresh** tables reload all data on each sync.
 
 ## Sync limitations
 

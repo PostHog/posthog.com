@@ -11,7 +11,7 @@ tags:
   - Workflows
 ---
 
-In July we moved our support team off Zendesk and onto [PostHog Support](/docs/support). Making the switch felt like a mammoth task.
+In July we moved our <SmallTeam slug="support">support team</SmallTeam> off Zendesk and onto [PostHog Support](/docs/support). Making the switch felt like a mammoth task.
 
 Although the helpdesk features of PostHog Support were solid, it was missing nearly all of the more advanced features we relied on in Zendesk. It had no native understanding of service level agreements (SLAs), when they should be set, or how they should be calculated. No way of triaging and routing tickets. No handling of customer satisfaction surveys (CSATs). No out-of-office handling.
 
@@ -21,7 +21,7 @@ The obvious option was to ask the engineering team to build all of it and wait, 
 
 Building these features natively means one of two things. Either we build them for our exact use case, or we generalize them to suit every customer. Generalizing tends to end up gray and mushy: you try to please everyone and end up pleasing no one.
 
-Using Workflows lets us build exactly what our support team needs, on top of the data we already have in PostHog. When something changes, I can just go and modify the workflow, rather than waiting for a feature to ship.
+Using Workflows lets us build exactly what our <SmallTeam slug="support">support team</SmallTeam> needs, on top of the data we already have in PostHog. When something changes, I can just go and modify the workflow, rather than waiting for a feature to ship.
 
 At times I thought it would be easier to build some features natively, but the more I use Workflows, the more I realize how powerful they are. I control what happens and when. A native version would be more restrictive.
 
@@ -35,11 +35,11 @@ In Zendesk, triage was mostly manual – customers had to pick a product area an
 
 It was also a lot of upkeep for me and for engineering teams. Every time a team was created, renamed, or split, we had to update the sidebar topics and the Zendesk triggers that routed tickets.
 
-Moving to PostHog Support, I was adamant that I didn't want a branch per team that I'd have to maintain forever. The solution was the [Workflows AI task step](/docs/workflows/ai-tasks). It helps us do all of our triage and categorization in one workflow. On every new ticket the workflow:
+Moving to PostHog Support, I was adamant that I didn't want a branch per team that I'd have to maintain forever. The solution was the [Workflows AI task step](/docs/workflows/automations/ai-steps). It helps us do all of our triage and categorization in one workflow. On every new ticket the workflow:
 
 1. Fetches the ticket.
 2. Checks for spam and prompt injection. It auto-resolves spam and sends anything suspicious to a person.
-3. Runs a read-only [PostHog AI task](/docs/workflows/ai-tasks) that:
+3. Runs a read-only [PostHog AI task](/docs/workflows/automations/ai-steps) that:
     1. Works out a team tag and an SME tag in a format I've defined.
     2. Works out the ticket's priority, based on the examples in our handbook.
 4. Checks the response from the AI step is in the format I expect, then applies the team and SME tags, and sets the priority.
@@ -159,7 +159,7 @@ AEs and CSMs can then filter tickets by their own tag and see everything raised 
 
 We still want tickets to be picked up when a customer replies to a ticket assigned to someone who's on vacation.
 
-This workflow runs on every customer reply. A conditional branch splits by the ticket's current assignee, and each team member adds their vacation dates and times to their own branch. If the reply lands in that window, the ticket gets reassigned back to the Team Support role so that it can be picked up by someone else on the team. Otherwise it stays with whoever had it.
+This workflow runs on every customer reply. A conditional branch splits by the ticket's current assignee, and each team member adds their vacation dates and times to their own branch. If the reply lands in that window, the ticket gets reassigned back to the <SmallTeam slug="support">Team Support</SmallTeam> role so that it can be picked up by someone else on the team. Otherwise it stays with whoever had it.
 
 The date range is the important part: it only applies while you're away, so you don't have to remember to switch it off when you're back!
 
@@ -174,7 +174,7 @@ The first workflow triggers when a ticket is resolved, then waits 24 hours and c
 The second triggers based on a completed survey response. It:
 
 - Saves the CSAT scores and comment to the ticket as a private note.
-- Posts the response to our support team Slack channel. We like to celebrate the nice comments. When a score is low, we follow up, fix what went wrong, and make sure the customer has what they need, because we want all of our customers to be successful.
+- Posts the response to our <SmallTeam slug="support">support team</SmallTeam> Slack channel. We like to celebrate the nice comments. When a score is low, we follow up, fix what went wrong, and make sure the customer has what they need, because we want all of our customers to be successful.
 
 ![CSAT in Slack](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/Clean_Shot_2026_10_26_at_18_18_26_2x_6510ccae29.png)
 
@@ -220,7 +220,7 @@ A few habits make this work:
 - Plan for edge cases. Data won't always be there when a workflow runs, so give every workflow a fallback. When ours can't set an SLA, it alerts `#alerts-support` instead of failing silently.
 - Test changes before you trust them. For bigger changes, I run a shadow copy of the workflow alongside the live one and compare the results before switching over.
 - AI tasks are attributed to the workflow's creator, so their cost shows up under that person, not the workflow.
-- AI tasks have limits. By default, each workflow can create 100 AI tasks in a rolling 24 hours, and each project 500, but you can [raise these limits yourself](/docs/workflows/ai-tasks#limits).
+- AI tasks have limits. By default, each workflow can create 100 AI tasks in a rolling 24 hours, and each project 500, but you can [raise these limits yourself](/docs/workflows/automations/ai-steps#limits).
 - Not everything a workflow can do shows up in the UI. For example, in the template that clears the SLA deadline when a ticket goes to on hold, pending, or resolved, you can't see all of the trigger conditions in the editor. I'd recommend getting your agent to build you a draft.
 
 ## Set up these workflows yourself
@@ -231,6 +231,6 @@ The easiest way to get started is with the [support workflow templates](https://
 
 ## Thank you
 
-Massive thanks to the [Workflows team](/teams/workflows) for building the product and for putting up with all my requests. Whenever I've needed something that didn't exist yet, they've been really quick to build it.
+Massive thanks to the <SmallTeam slug="workflows">Workflows team</SmallTeam> for building the product and for putting up with all my requests. Whenever I've needed something that didn't exist yet, they've been really quick to build it.
 
-And thank you to the [Support team](/teams/support) for building out workflows wherever we needed them, and for trying out everything I've thrown at them along the way.
+And thank you to the <SmallTeam slug="support">Support team</SmallTeam> for building out workflows wherever we needed them, and for trying out everything I've thrown at them along the way.

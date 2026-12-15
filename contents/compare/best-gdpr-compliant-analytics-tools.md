@@ -52,14 +52,14 @@ All the tools in this list offer one or more of these methods. We've also chosen
 | Matomo | GA replacement | ✔ | ✔ | ✔ | Self-host only |
 | Vercel | Vercel users | ✖ | ✖ | ✔ | 50k events |
 | Countly | Mobile apps | ✔ | ✔ | ✖ | Self-host only |
-| TelemetryDeck | iOS/Android apps | ✔ | ✖ | ✔ | 100k signals |
+| TelemetryDeck | iOS/Android apps | ✔ | ✖ | ✔ | 50k signals |
 | GoAccess | Sysadmins | ✔ | ✔ | ✔ | Unlimited |
 
 ### 1. PostHog
 
 ![posthog](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/screenshots/hogflix-dashboard.png)
 
-[PostHog](https://posthog.com) is an all-in-one, open-source developer platform that combines [product analytics](/compare/best-open-source-analytics-tools), [web analytics](/web-analytics), [error tracking](/error-tracking), [session replay](/session-replay), [feature flags](/feature-flags), [surveys](/surveys), and [experimentation](/experiments) into a single platform. Think [Amplitude](/compare/posthog-vs-amplitude) + [Hotjar](/compare/posthog-vs-hotjar) + [LaunchDarkly](/compare/posthog-vs-launchdarkly) in one.
+[PostHog](https://posthog.com) is your product's context layer. It combines [product analytics](/compare/best-open-source-analytics-tools), [web analytics](/web-analytics), [error tracking](/error-tracking), [session replay](/session-replay), [feature flags](/feature-flags), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [surveys](/surveys), and [experimentation](/experiments) into a single platform. Think [Amplitude](/compare/posthog-vs-amplitude) + [Hotjar](/compare/posthog-vs-hotjar) + [LaunchDarkly](/compare/posthog-vs-launchdarkly) in one.
 
 PostHog offers EU data hosting, so you can keep all your user data within the EU to comply with the GDPR. Hobbyists can also self-host PostHog Open Source via Docker Compose, though this is only recommended for smaller event volumes in the ~100k per month range. PostHog also supports event [autocapture](/docs/product-analytics/autocapture), so you can start collecting useful data immediately without instrumenting events by hand.
 
@@ -259,7 +259,7 @@ Countly offers a robust suite of features and an extensive range of integrations
 
 #### Who is Countly for?
 
-Countly's range of features make it particularly attractive to mobile app developers, especially those working on multi-platform apps across iOS, Mac, Windows, and Android. Its open source Community Edition is available on a AGPL v3 license, though this version removes the majority of its user behavior features, such as retention, revenue tracking, user tracking, cohorts, funnels, and user flow.   
+Countly's range of features make it particularly attractive to mobile app developers, especially those working on multi-platform apps across iOS, Mac, Windows, and Android. Its free, open source, self-hosted edition, Countly Lite, is available on an AGPL v3 license and includes funnels, retention, and cohorts, though advanced features like drill and journeys need a paid plan.   
 
 #### Features & benefits
 
@@ -313,7 +313,7 @@ TelemetryDeck makes GDPR compliance very easy. It doesn't collect enough persona
 
 #### How much does TelemetryDeck cost?
 
-TelemetryDeck's free plan gives you up to 100,000 signals per month – signals are TelemetryDeck's name for events. It offers 20% discount for annual plans, and has transparency pricing up to 500M signals for month; additional signals would require a custom quote.
+TelemetryDeck's free plan gives new accounts up to 50,000 signals per month – signals are TelemetryDeck's name for events. Accounts created before July 1, 2026 keep the earlier 100,000 signal allowance. It offers 20% discount for annual plans, and has transparency pricing up to 500M signals for month; additional signals would require a custom quote.
 
 ### 9. GoAccess
 
@@ -365,7 +365,7 @@ GoAccess is open source and has no paid tiers.
 
 It means PostHog digs through your product data, finds what's worth fixing, and has agents do the work.
 
-It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
+It starts with context. A full suite of developer tools – [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
 
 From there, [Scouts](/blog/what-is-a-scout) read across all of it and sort what's worth knowing from what's just noise. What clears the bar becomes a report in your inbox: an agent picks it up, roots out the cause, and opens a PR. You review and merge.
 

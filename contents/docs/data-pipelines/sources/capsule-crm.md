@@ -31,9 +31,11 @@ When linking Capsule CRM, you'll need:
 
 <SyncModes />
 
-Parties, opportunities, and projects support **incremental** syncs using Capsule's `since` change filter (tracked on `updatedAt`), so ongoing syncs only pull records that changed since the last run. The remaining tables (entries, tasks, users, milestones, pipelines, categories, lost reasons, boards, stages, teams, goals, track definitions, and the tag and custom field definition tables) are full refresh only, since Capsule does not expose a server-side change filter for them.
+Parties, opportunities, and projects support **incremental** syncs using Capsule's `since` change filter (tracked on `updatedAt`), so ongoing syncs only pull records that changed since the last run. The remaining tables (entries, tasks, users, milestones, pipelines, categories, lost reasons, boards, stages, teams, goals, goal periods, track definitions, the additional party tables, and the tag and custom field definition tables) are full refresh only, since Capsule does not expose a server-side change filter for them.
 
 The `entries` table holds your activity timeline: notes, emails, and completed tasks. It's usually the largest table in a Capsule account, and Capsule has no change filter for it, so every sync pulls the full history. Sync it on a schedule that suits its size.
+
+The `opportunity_additional_parties` and `kase_additional_parties` tables link each opportunity or project to the extra contacts on it. Capsule only lists these contacts per record, so each sync lists your opportunities or projects and then makes at least one request for each one. These tables are off by default. Turn them on if you need these links, and pick a sync frequency that fits your Capsule API rate limit.
 
 ## Configuration
 

@@ -2,7 +2,7 @@ import React from 'react'
 import { IconPlug, IconRewindPlay, IconSupport, IconWarning } from '@posthog/icons'
 import Link from 'components/Link'
 import { SignupCTA } from 'components/SignupCTA'
-import useSourcePlatforms from 'hooks/useSourcePlatforms'
+import { useSourceCountLabel } from 'components/Home/DataStory/sourceCount'
 import AskAnythingDemo from './AskAnythingDemo'
 import { useToolsProducts } from 'components/Home/ToolsTicker'
 import ToolsTickerStrip from 'components/Home/ToolsTicker/ToolsTickerStrip'
@@ -97,7 +97,7 @@ export const ShipWithPostHogSlide = () => {
 }
 
 export const AskAnythingSlide = () => {
-    const sourcePlatforms: { label: string; url: string; image: string }[] = useSourcePlatforms()
+    const sourceCountLabel = useSourceCountLabel()
     const products = useToolsProducts()
 
     return (
@@ -117,11 +117,11 @@ export const AskAnythingSlide = () => {
                     <p className="text-secondary m-0">
                         Pipe in third party data from{' '}
                         <Link
-                            to="/docs/data-pipelines/sources"
+                            to="/data-pipelines/sources"
                             state={{ newWindow: true }}
                             className="underline underline-offset-2"
                         >
-                            {Math.round(sourcePlatforms.length / 100) * 100}+ sources
+                            {sourceCountLabel} sources
                         </Link>{' '}
                         for a more complete picture.
                     </p>

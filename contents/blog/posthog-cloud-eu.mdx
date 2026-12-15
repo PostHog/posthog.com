@@ -1,0 +1,229 @@
+---
+date: 2026-11-30
+title: Everything you need to know about PostHog Cloud EU
+rootPage: /blog
+sidebar: Blog
+showTitle: true
+hideAnchor: true
+author:
+  - andy-vandervell
+  - natalia-amorim
+featuredImage: >-
+  https://res.cloudinary.com/dmukukwp6/image/upload/posthog_cloud_eu_2_c85c2542eb.png
+featuredImageType: full
+category: General
+tags:
+  - Product updates
+seo:
+  metaTitle: 'PostHog EU hosting, data residency, and GDPR'
+  metaDescription: 'PostHog Cloud EU is PostHog hosted in Frankfurt, Germany. See where data is stored, how to set it up, how to switch regions, and what you need for GDPR.'
+---
+
+**PostHog Cloud EU** is PostHog hosted in the EU. Your data is stored in Frankfurt, Germany, and it costs the same as PostHog Cloud US. [Sign up at eu.posthog.com](https://eu.posthog.com/signup), or [log in](https://eu.posthog.com/login) if you already have an EU account.
+
+<GDPRForm />
+
+It's no secret that some popular analytics tools, such as [Google Analytics](/compare/posthog-vs-ga4), have fallen foul of GDPR regulations in the EU. That's one reason why we've enabled users to [self-host PostHog](/docs/self-host), or to [anonymize user data](/docs/privacy/data-storage#processing-data-before-storage) in a way which complies with GDPR. 
+
+In October 2022, we added a third option: hosting PostHog Cloud in Europe so that user data is stored in the EU. Any business that needs to comply with GDPR can get up and running in a few minutes, without the upkeep of a self-hosted deployment. 
+
+Oh, and PostHog Cloud EU also happens to be faster for users located in Europe, which is nice. 
+
+PostHog Cloud EU offers everything you'd expect of PostHog – [product analytics](/product-analytics), [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [surveys](/surveys), [AI observability](/ai-observability), a [data warehouse](/docs/data-warehouse), [data pipelines](/data-pipelines), and more, at no extra cost. 
+
+## PostHog Cloud EU at a glance
+ 
+- **Hosting:** AWS `eu-central-1` in Frankfurt, Germany
+- **App and login:** [eu.posthog.com](https://eu.posthog.com)
+- **SDK host:** `https://eu.i.posthog.com`
+- **Price:** The same as PostHog Cloud US, with the same [free tier](/pricing)
+- **DPA:** [Available on every plan](/docs/privacy#how-do-i-get-a-signed-dpa), including free
+- **Privacy defaults:** New projects don't [store IP addresses](/docs/privacy/data-collection#ip-data-capture), and AI data processing is off until an admin approves it
+- **AI training:** Third-party AI providers can't train on your data. PostHog's own [training on anonymized data](/blog/training-ai-models) is off by default on PostHog Cloud EU, and you can change that in your organization settings
+
+## How to set up PostHog Cloud EU
+ 
+1. **Create an EU account:** You pick your region when you sign up, so start at [eu.posthog.com/signup](https://eu.posthog.com/signup).
+
+2. **Point your SDKs at the EU host:** [Install PostHog](/docs/getting-started/install) as usual, but use `https://eu.i.posthog.com` as the host. In the [JavaScript SDK](/docs/libraries/js), that's the `api_host` option.
+
+3. **Use the EU URLs everywhere else:** The [API](/docs/api) uses `https://eu.i.posthog.com` for public endpoints and `https://eu.posthog.com` for private ones. The [CLI](/docs/cli) defaults to PostHog Cloud US, so set `POSTHOG_CLI_HOST` to `https://eu.posthog.com`. The [MCP server](/docs/model-context-protocol) sends you to the right region automatically, based on the account you log in with.
+
+## GDPR compliance checklist
+ 
+We recommend these steps for GDPR compliance on PostHog Cloud EU, but please get expert advice too. The [GDPR.eu checklist](https://gdpr.eu/checklist/) has more.
+ 
+1. **Deploy PostHog Cloud EU:** [Sign up for PostHog Cloud EU](https://eu.posthog.com/signup) and follow the steps in the onboarding process. More information is available [in our install docs](/docs/getting-started/install).
+
+2. **Review what data you're collecting:** Understand what data you collect with PostHog and any other tools you use. Please read our [privacy documentation](/docs/privacy) and [privacy policy](/privacy) for more on what data PostHog collects. You can [control what gets collected](/docs/privacy/data-collection), and on PostHog Cloud EU, new projects don't store IP addresses by default.
+
+3. **Update your privacy policy and terms:** You should identify PostHog as a tool in your terms. When using PostHog Cloud EU, PostHog is the data processor and you are the data controller. You can [generate a signed DPA](/docs/privacy#how-do-i-get-a-signed-dpa) in the app on any plan, including the free one.
+
+4. **Acquire consent from users:** If you use PostHog with cookies, use a cookie banner so users can give and withdraw their consent. If you don't already do this, we've created tutorials for building one in [React](/tutorials/react-cookie-banner), [Next.js](/tutorials/nextjs-cookie-banner), and [Vue](/tutorials/vue-cookie-banner). You can also run PostHog without cookies – see our [cookieless tracking guide](/tutorials/cookieless-tracking).
+
+5. **Create a "right to be forgotten" process:** A user must be able to request that their data be removed from PostHog. How you facilitate that request is up to you. Our docs cover [how to delete user data](/docs/privacy/data-storage#data-deletion).
+
+## PostHog Cloud EU products and pricing
+
+PostHog Cloud EU has the same products as PostHog Cloud US, at the same prices. Each product has a free allowance that resets every month. After that you pay for what you use, and the price per unit drops as your volume grows.
+
+| &nbsp; | **Free usage per month** | **After that** |
+| --- | --- | --- |
+| **[Product analytics](/product-analytics) and [web analytics](/web-analytics)** | 1 million events | From $0.00005/event |
+| **[Session replay](/session-replay)** | 5,000 web and 2,500 mobile recordings | From $0.005 (web) and $0.01 (mobile) per recording |
+| **[Heatmaps](/heatmaps)** | Free | – |
+| **[Feature flags](/feature-flags) and [experiments](/experiments)** | 1 million requests | From $0.0001/request |
+| **[Surveys](/surveys)** | 1,500 responses | From $0.10/response |
+| **[Error tracking](/error-tracking)** | 100,000 exceptions | From $0.00037/exception |
+| **[Logs](/logs)** | 10 GB | From $0.25/GB |
+| **[AI observability](/ai-observability)** | 100,000 events | From $0.00035/event |
+| **[Data warehouse](/docs/data-warehouse)** | 1 million synced rows | From $0.000015/row |
+| **[Data pipelines](/data-pipelines)** | 10,000 events to realtime destinations and 1 million batch export rows | From $0.0005/event and $0.000015/row |
+| **[Workflows](/workflows)** | 10,000 emails | From $0.003/email |
+| **[PostHog AI](/docs/posthog-ai)** | 500 credits | $0.01/credit |
+
+Product analytics events start at $0.00005 when they're [anonymous](/docs/data/anonymous-vs-identified-events) and $0.000248 when they're identified. There's no minimum spend and no per-seat charge, and you can set [billing limits](/docs/billing/limits-alerts) so you're never surprised. Use the [pricing calculator](/pricing) to see what you'd pay at your volume.
+
+<GDPRForm />
+
+## Frequently asked questions about PostHog Cloud EU
+
+<details>
+<summary>Where are PostHog Cloud EU's servers based?</summary>
+
+PostHog Cloud EU is hosted in the AWS `eu-central-1` region based in Frankfurt, Germany. PostHog Cloud US is hosted in `us-east-1` in Virginia.
+
+</details>
+
+<details>
+<summary>Does data on PostHog Cloud EU leave the EU?</summary>
+
+The data you send to PostHog is stored in the EU. PostHog Cloud EU is a separate instance of PostHog, and your event data, user data, and the product itself are hosted on our EU-based infrastructure.
+
+Some of it can be processed outside the EU, mainly in these cases:
+
+- **AI features:** [PostHog AI](/docs/posthog-ai) and most other AI features use third-party model providers, and some of them process data outside the EU. AI data processing is off by default on PostHog Cloud EU, and stays off until an organization admin [approves it](/docs/posthog-ai/allow-access).
+- **Data in transit:** We use Cloudflare for traffic routing and security, and its network is global. If you use the [managed reverse proxy](/docs/advanced/proxy#set-up-managed-reverse-proxy), requests from visitors in Europe almost always go through EU servers, but that isn't guaranteed. If you need a guarantee, [run your own proxy](/docs/advanced/proxy#deploy-your-own-proxy) on EU infrastructure you control.
+- **Support:** PostHog staff may access data from outside the EU, for example when helping with a support request.
+- **Your own account:** Information about you as a PostHog customer, rather than your users, is processed in the US, as our [privacy policy](/privacy) sets out.
+
+Our [DPA](/dpa) covers these transfers, and the [subprocessors page](/subprocessors) lists our subprocessors and where each one processes data.
+
+</details>
+
+<details>
+<summary>How do I use PostHog Cloud EU in compliance with GDPR?</summary>
+
+Just deploying PostHog Cloud EU isn't enough – you still need to [acquire consent](/tutorials/react-cookie-banner) from your users and comply with all other provisions of the GDPR, such as the right to be forgotten. PostHog gives you the tools for this: [consent and opt-out controls](/docs/privacy/data-collection#asking-for-opt-out), [cookieless tracking](/docs/privacy/data-collection#cookieless-tracking), [data deletion](/docs/privacy/data-storage#data-deletion), and a [DPA](/dpa) on every plan. Please see our [GDPR guidance](/docs/privacy/gdpr-compliance) for more information, or follow the [checklist above](#gdpr-compliance-checklist).
+
+</details>
+
+<details>
+<summary>What does PostHog Cloud EU cost?</summary>
+
+PostHog Cloud EU costs [the same as PostHog Cloud US](/pricing). There's a generous free tier that resets every month – your first 1 million events in product analytics, for example – and after that you pay for what you use. [Get started here](https://eu.posthog.com/signup).
+
+</details>
+
+<details>
+<summary>How do I know which region my account is in?</summary>
+
+Check the URL when you're logged in. EU accounts live at `eu.posthog.com` and US accounts at `us.posthog.com`. Each account belongs to one region, so if you can't log in at [eu.posthog.com](https://eu.posthog.com), try [us.posthog.com](https://us.posthog.com).
+
+</details>
+
+<details>
+<summary>Can I move from PostHog Cloud US to PostHog Cloud EU?</summary>
+
+Yes, in two parts:
+
+- **Dashboards, insights, and feature flags:** You can copy these to a new EU project yourself with our [migration script](/docs/migrate/migrate-to-cloud#migrate-your-metadata). It also covers actions, cohorts, experiments, and annotations.
+- **Event data:** A PostHog engineer has to move your events between regions, so this is only available on the [Scale and Enterprise packages](/platform-packages). To request it, raise a support ticket in the app under the Data pipelines topic.
+
+The [migration guide](/docs/migrate/migrate-to-cloud) has the full steps. If you migrate events, do it before you switch your SDKs over, so person properties end up with their latest values. If you don't need your old data, skip the migration: create an EU account and point your SDKs at it.
+
+</details>
+
+<details>
+<summary>How do I get a DPA for PostHog Cloud EU?</summary>
+
+Any PostHog Cloud customer can generate one, on any plan, including the free one. Open the [legal page](https://app.posthog.com/legal) in the app, click **+ New**, choose **Data Processing Agreement (DPA)**, add your company details, and send it for signature. PostHog has already countersigned it, so it's effective as soon as you sign. 
+
+You can [read the full DPA](/dpa) first, and the [privacy docs](/docs/privacy#how-do-i-get-a-signed-dpa) cover each step.
+
+</details>
+
+<details>
+<summary>Do I need a cookie banner with PostHog Cloud EU?</summary>
+
+That depends on how you set PostHog up, not on which region you use. By default, PostHog stores a first-party cookie, so you should show a cookie banner and [only start capturing once someone consents](/docs/privacy/data-collection#asking-for-opt-out).
+
+If you'd rather not show a banner, turn on [cookieless tracking](/docs/privacy/data-collection#cookieless-tracking) and set `cookieless_mode` to `always`. PostHog then stores nothing in cookies or local storage, and counts your visitors with a privacy-preserving hash instead. You'd still need a banner if something else on your site uses cookies.
+
+</details>
+
+<details>
+<summary>Should I self-host PostHog or use PostHog Cloud EU for GDPR?</summary>
+
+We recommend PostHog Cloud EU. Your data is stored in Frankfurt, PostHog acts as your data processor under a DPA, and there's nothing for you to run.
+
+[Self-hosting](/docs/self-host) is free and open source, and it keeps the data on infrastructure you choose. But you're then both the controller and the processor, you have to deploy, secure, and scale it yourself, and we [don't support self-hosted instances](/docs/self-host/open-source/disclaimer).
+
+</details>
+
+<details>
+<summary>Why is my API key rejected on PostHog Cloud EU?</summary>
+
+Check the host first. Each project lives in one region, and its keys only work there. For an EU project, your SDKs should send data to `https://eu.i.posthog.com`, and the private API and the CLI should use `https://eu.posthog.com`. Many SDKs and tools default to the US host, so an EU key gets rejected until you change it.
+
+</details>
+
+<details>
+<summary>Does PostHog store IP addresses on PostHog Cloud EU?</summary>
+
+Not by default. New projects on PostHog Cloud EU [discard IP addresses](/docs/privacy/data-collection#ip-data-capture) before events are stored. You can change this for your whole organization or for a single project.
+
+PostHog still receives the IP address with each event, and uses it to add location properties like country and city before discarding it. To stop that too, [turn off the GeoIP transformation](/docs/privacy/data-collection#location-data-when-ips-are-discarded).
+
+</details>
+
+<details>
+<summary>Who are PostHog's subprocessors, and how will I know if they change?</summary>
+
+The [subprocessors page](/subprocessors) lists them, with what each one does and where it processes data. There are three groups: core providers such as AWS and Cloudflare, AI providers that only apply if you turn on AI features, and PostHog's own companies in the UK and Germany.
+
+Under the [DPA](/dpa), PostHog gives you at least 14 days' notice before the list changes, and you can object.
+
+</details>
+
+<details>
+<summary>Can I use PostHog Cloud EU if I'm in the UK?</summary>
+
+Yes. There's no separate UK region, so UK teams choose between PostHog Cloud EU and PostHog Cloud US. The [DPA](/dpa) covers UK personal data as well as EU personal data, and it includes the UK's addendum to the EU Standard Contractual Clauses. PostHog also participates in the UK Extension to the EU-US Data Privacy Framework.
+
+</details>
+
+<details>
+<summary>Which PostHog company is my contract with?</summary>
+
+PostHog Inc., which is based in the US. That's the same on PostHog Cloud EU and PostHog Cloud US, and it's the processor named in the [DPA](/dpa). PostHog's subsidiaries in the UK (Hiberly Ltd) and Germany (PostHog GmbH) are listed as internal subprocessors.
+
+</details>
+
+<details>
+<summary>How long does PostHog Cloud EU keep my data?</summary>
+
+It depends on the type of data and your plan. [Events](/docs/data/events-retention) are kept for 1 year on the free plan and 2 years on pay-as-you-go, with longer periods on the Boost, Scale, and Enterprise packages. Organizations already on a paid plan before November 5, 2026 keep 7 years unless they downgrade. [Recordings](/docs/session-replay/recording-retention) are kept for up to 30 days on the free plan and up to 90 days on pay-as-you-go. [Person profiles](/docs/data/persons) stay until you delete them.
+
+The [data storage docs](/docs/privacy/data-storage#data-retention) list every other type of data.
+
+</details>
+
+<details>
+<summary>Does PostHog have regions other than the US and EU?</summary>
+
+No. PostHog Cloud runs in two regions: the EU (Frankfurt, Germany) and the US (Virginia). If you need your data somewhere else, you can [self-host PostHog](/docs/self-host) on your own infrastructure.
+
+</details>
+ 
+ 

@@ -28,7 +28,7 @@ Users on X noticed before we did.
 
 ![Posts on X from users reacting to the new PostHog UI on November 2](https://res.cloudinary.com/dmukukwp6/image/upload/x_ui_nov_2_grabs_4d197a3311.png)
 
-How’d that happen? Ruby, the PM for team [Surfaces](/teams/surfaces), was taking one user off the internal testing flag for the new UI. The flag’s conditions weren’t in the order she remembered, and a 0% rollout condition sat at the bottom. She figured she’d added it by accident and deleted it. But that condition was the one keeping everyone else *out*.
+How’d that happen? Ruby, the PM for team <SmallTeam slug="surfaces">Surfaces</SmallTeam>, was taking one user off the internal testing flag for the new UI. The flag’s conditions weren’t in the order she remembered, and a 0% rollout condition sat at the bottom. She figured she’d added it by accident and deleted it. But that condition was the one keeping everyone else *out*.
 
 With it gone, the flag turned on for everyone.
 
@@ -40,7 +40,7 @@ A few others asked the obvious question: if people are handing more of the work 
 
 It’s been a theme for years: “The PostHog UI is overwhelming.” Tim, our co-founder, reckons every other tweet about us says some version of it (he’s not far off). Customers say it on calls too. When we sorted the complaints by topic, usability came up about twice as often as anything else.
 
-It's no wonder that PostHog feels "too much". There are (quite literally) thousands of things you can do with it. A single [Trends chart](/trends) has at least 9,600 possible setups before you add a filter. The Web app has 236 pages, but just ten pages get more than half of all pageviews. Every extra choice slows people down (that’s [Hick’s law](https://lawsofux.com/hicks-law/)).
+It's no wonder that PostHog feels "too much". There are (quite literally) thousands of things you can do with it. A single [Trends chart](/docs/product-analytics/trends/overview) has at least 9,600 possible setups before you add a filter. The Web app has 236 pages, but just ten pages get more than half of all pageviews. Every extra choice slows people down (that’s [Hick’s law](https://lawsofux.com/hicks-law/)).
 
 We needed to fix how you get in, do what you need, and get out.
 
@@ -58,7 +58,7 @@ If you’ve used PostHog for a while, you’ve seen [many versions of the sideba
 
 Some of these took a lot of debate, and we haven’t nailed it (yet). For example, **Analytics** is one item because people go from web analytics to a replay to the [SQL editor](/sql) in one session, and splitting them up takes needless clicks.
 
-Two additional categories, Monitor and Release, will be added soon and complete the new UX. If you disagree on the hierarchy, let [Adam Leith](/community/profiles/32193) know.
+Two additional categories, Monitor and Release, will be added soon and complete the new UX. If you disagree on the hierarchy, let <TeamMember name="Adam Leith" /> know.
 
 ## Agents do the work. People still check it.
 

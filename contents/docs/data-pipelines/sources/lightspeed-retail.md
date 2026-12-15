@@ -28,24 +28,46 @@ Sync your Lightspeed Retail (X-Series) point-of-sale data – sales, customers, 
 
 Once the syncs are complete, you can start using Lightspeed Retail data in PostHog.
 
-## Available tables
+## Sync modes
 
-| Table       | Description            | Sync method |
-| ----------- | ---------------------- | ----------- |
-| `sales`     | Sales transactions     | Incremental |
-| `customers` | Customer records       | Incremental |
-| `products`  | Product catalog        | Incremental |
-| `inventory` | Inventory records      | Incremental |
-| `outlets`   | Store outlet locations | Incremental |
-| `registers` | Register devices       | Incremental |
-| `users`     | Staff user accounts    | Incremental |
-| `taxes`     | Tax configurations     | Incremental |
+<SyncModes />
 
-**Incremental** tables sync only new or updated records on each run.
+Most Lightspeed Retail tables support incremental and append-only sync on the `version` field. Each record in the Lightspeed X-Series API has an integer `version` that increases when the record changes. PostHog uses this value as a cursor, so each sync gets only the records that changed after the last sync.
 
-## Sync mode
+Some tables do not have an incremental field and use full refresh. Each sync replaces the contents of these tables.
 
-All tables support incremental sync using the `version` field. Every record in the Lightspeed X-Series API carries a monotonically increasing integer `version`. PostHog uses this as a cursor to fetch only records that changed since the last sync, so subsequent syncs are fast and efficient.
+| Table                       | Sync modes                           |
+| --------------------------- | ------------------------------------ |
+| `sales`                     | Incremental, append, or full refresh |
+| `customers`                 | Incremental, append, or full refresh |
+| `products`                  | Incremental, append, or full refresh |
+| `inventory`                 | Incremental, append, or full refresh |
+| `outlets`                   | Incremental, append, or full refresh |
+| `registers`                 | Incremental, append, or full refresh |
+| `users`                     | Incremental, append, or full refresh |
+| `taxes`                     | Incremental, append, or full refresh |
+| `consignments`              | Incremental, append, or full refresh |
+| `consignment_products`      | Full refresh                         |
+| `suppliers`                 | Incremental, append, or full refresh |
+| `payment_types`             | Incremental, append, or full refresh |
+| `product_categories`        | Full refresh                         |
+| `stock_adjustments`         | Incremental, append, or full refresh |
+| `promotions`                | Full refresh                         |
+| `promo_codes`               | Full refresh                         |
+| `gift_cards`                | Full refresh                         |
+| `gift_card_transactions`    | Full refresh                         |
+| `brands`                    | Incremental, append, or full refresh |
+| `customer_groups`           | Incremental, append, or full refresh |
+| `shifts`                    | Incremental, append, or full refresh |
+| `store_credits`             | Full refresh                         |
+| `store_credit_transactions` | Full refresh                         |
+| `tags`                      | Incremental, append, or full refresh |
+| `price_book_products`       | Incremental, append, or full refresh |
+| `purchase_orders`           | Incremental, append, or full refresh |
+| `purchase_order_line_items` | Full refresh                         |
+| `purchase_order_deliveries` | Full refresh                         |
+
+The purchase order tables (`purchase_orders`, `purchase_order_line_items`, and `purchase_order_deliveries`) are available only on Lightspeed API version 2026-07, which new sources use. A source pinned to API version 2.0 or 2026-01 does not show these tables.
 
 ## Configuration
 

@@ -42,7 +42,7 @@ We use [Fleet](https://fleetdm.com/) to manage all of our laptops. It applies ta
 
 We also use Fleet to investigate supply chain attacks, for example to see whether any laptops have been exposed to a malicious package or browser extension.
 
-We chose Fleet because they are open source and a [transparent](https://fleetdm.com/better) company. In the same spirit, all of the policies we provision are stored in git at <PrivateLink url="https://github.com/PostHog/fleet-gitops">PostHog/fleet-gitops</PrivateLink>. Any employee can see the same data our security team sees by clicking the Fleet icon in the macOS menu bar and choosing "My device".
+We chose Fleet because they are open source and a [transparent](https://fleetdm.com/better) company. In the same spirit, all of the policies we provision are stored in git at <PrivateLink url="https://github.com/PostHog/fleet-gitops">PostHog/fleet-gitops</PrivateLink>. Any employee can see the same data our <SmallTeam slug="security">security team</SmallTeam> sees by clicking the Fleet icon in the macOS menu bar and choosing "My device".
 
 Fleet does not see:
 
@@ -112,7 +112,7 @@ Each team fixes the findings for the code it owns. By default, the team's [suppo
 
 ## Reporting phishing
 
-If you receive a phishing email/text/whatsapp, it's useful to report it to the security team so that they can make other employees aware. Take a screenshot and post it in `#phishing-attempts`. You may be asked to forward the email to [security-internal@posthog.com](mailto:security-internal@posthog.com) for further inspection.
+If you receive a phishing email/text/whatsapp, it's useful to report it to the <SmallTeam slug="security">security team</SmallTeam> so that they can make other employees aware. Take a screenshot and post it in `#phishing-attempts`. You may be asked to forward the email to [security-internal@posthog.com](mailto:security-internal@posthog.com) for further inspection.
 
 ## Secure communication (aka preventing social engineering)
 

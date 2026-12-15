@@ -47,7 +47,7 @@ Four products also get a cap where the customer set no limit: Replay Vision, Des
 
 | Product | On a paid plan | No subscription |
 | --- | --- | --- |
-| Replay Vision | 7,500 credits (free tier + $50) | 5,000 credits |
+| Replay Vision | 6,000 credits (free tier + $50) | 2,000 credits |
 | Desktop | 12,000 credits (free tier + $100) | 4,000 credits |
 | PostHog AI | 15,500 credits (free tier + $150) | 1,000 credits |
 | Inbox | 19,500 credits (free tier + $150) | 9,000 credits |

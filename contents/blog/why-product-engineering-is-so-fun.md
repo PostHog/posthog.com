@@ -14,7 +14,7 @@ ogImage: generated
 category: Engineering
 ---
 
-In my career so far (admittedly not _that_ long, though no one mistakes me for a college kid any longer, womp womp) I've done a little bit of a _lot_ of different things. In some rough order I've moderated forums, led customer success, created marketing plans and SEO strategies, built websites and apps, led product at a seed-to-series-A co, coded + ran my own startup, and more. I'm currently a product engineer here at PostHog working on the Growth Team. 
+In my career so far (admittedly not _that_ long, though no one mistakes me for a college kid any longer, womp womp) I've done a little bit of a _lot_ of different things. In some rough order I've moderated forums, led customer success, created marketing plans and SEO strategies, built websites and apps, led product at a seed-to-series-A co, coded + ran my own startup, and more. I'm currently a product engineer here at PostHog working on the <SmallTeam slug="growth" />. 
 
 Maybe it's just me, but I've had more fun as a product engineer than in _any_ other role, hands down. I'll tell you why.
 
