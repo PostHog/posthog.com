@@ -215,7 +215,6 @@ Usually **Data Warehouse** or **Batch Exports**. Two common patterns:
  
 ## Internal resources
  
-- **Hands-on implementation help:** [How to get an FDE involved](/handbook/forward-deployed-engineering/how-to-get-fde-involved)
 - **Data Warehouse docs:** [Data Warehouse](/docs/data-warehouse) · [Sources](/docs/data-pipelines/sources) · [SQL](/docs/data-warehouse/sql) · [Warehouse](/docs/data-warehouse/warehouse) · [Data quality](/docs/data-warehouse/data-quality)
 - **Endpoints docs:** [Endpoints](/docs/endpoints) · [Positioning](/handbook/marketing/positioning/endpoints)
 - **Semantic layer docs:** [Semantic layer](/docs/semantic-layer)

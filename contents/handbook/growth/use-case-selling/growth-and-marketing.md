@@ -276,7 +276,6 @@ Usually **Web Analytics**, **Product Analytics**, or **Experiments**. Three comm
 
 ## Internal resources
 
-- **Hands-on implementation help:** [How to get an FDE involved](/handbook/forward-deployed-engineering/how-to-get-fde-involved)
 - **Web Analytics docs:** [Start here](/docs/web-analytics/start-here) · [Dashboard](/docs/web-analytics/dashboard)
 - **Marketing Analytics docs:** [Marketing Analytics](/docs/web-analytics/marketing-analytics)
 - **Product Analytics docs:** [Funnels](/docs/product-analytics/funnels) · [Retention](/docs/product-analytics/retention) · [Lifecycle](/docs/product-analytics/lifecycle) · [Cohorts](/docs/data/cohorts)

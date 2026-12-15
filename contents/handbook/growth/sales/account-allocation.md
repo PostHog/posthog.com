@@ -452,7 +452,7 @@ This is the most valuable part of the handover – relationship context doesn't 
 - [ ] **Update Customer Analytics** – ensure New Owner property is set, update account plan note with handover context
 - [ ] **Save an account plan** – create or update the [account plan](/handbook/growth/sales/account-planning) as a Customer Analytics note, incorporating handover insights
 - [ ] **Introduce yourself to the customer** – warm intro (ideally the TAE introduces you) or cold intro via Slack/email
-- [ ] **Follow up on any open items** – pick up in-flight proposals, unresolved tickets, pending conversations, or open FDE follow-on work
+- [ ] **Follow up on any open items** – pick up in-flight proposals, unresolved tickets, or pending conversations
 
 ### Tips for a good handover
 

@@ -122,5 +122,3 @@ Here's a taste of what follows:
 
 > Pro tip - if a customer isn't using a PostHog product and there is no obvious reason why they shouldn't, ask them directly why they're not using it!
 
-An upsell or cross-sell only pays off when the customer implements the new product well. If they need hands-on help with that, or are moving from another tool, see [how to get an FDE involved](/handbook/forward-deployed-engineering/how-to-get-fde-involved).
-

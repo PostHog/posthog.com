@@ -302,7 +302,6 @@ This expansion happens naturally because each step removes a layer of uncertaint
 
 ## Internal resources
 
-- **Hands-on implementation help:** [How to get an FDE involved](/handbook/forward-deployed-engineering/how-to-get-fde-involved)
 - **Support docs:** [Support](/docs/support) · [Get started](/docs/support/start-here) · [Inbox](/docs/support/inbox) · [Widget](/docs/support/widget) · [Channels](/docs/support/concepts/channels) · [Workflows](/docs/support/workflows) · [Pricing](/docs/support/pricing) · [AI agent](/docs/support/ai-agent)
 - **Support migration:** [Imports](/docs/support/imports) · [Zendesk import](/docs/support/imports/zendesk) · [Intercom import](/docs/support/imports/intercom) · [Pylon import](/docs/support/imports/pylon)
 - **Business Knowledge docs:** [Business Knowledge](/docs/business-knowledge)
