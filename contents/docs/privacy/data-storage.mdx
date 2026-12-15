@@ -347,7 +347,7 @@ Deleted events also stay in [backups](#backups) for about two weeks.
 
 While most data in PostHog is deleted instantly, event data is not. Instead, event data is cleared asynchronously during non-peak usage times (weekends on PostHog Cloud). The request cutoff time for each batch deletion is two days before the batch runs. Deletion requests that miss the cutoff time will be included in the batch after next.
 
-This is done because data deletion in [ClickHouse](/docs/how-posthog-works/clickhouse) is expensive and it can impact performance for other users.
+This is done because data deletion in our warehouse is expensive and it can impact performance for other users.
 
 ## Data access control
 

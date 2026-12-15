@@ -207,7 +207,7 @@ Now you can send your survey link with the NPS question pre-filled, like this:
 
 - Select **Hosted survey** (`type: "external_survey"`) during creation, or convert an existing survey between **Hosted survey** and **Popover** from the editor.
 - Targeting fields (`linked_flag_id`, `targeting_flag_filters`), display conditions (`url`, `urlMatchType`, `selector`, `events`, `actions`, `deviceTypes`, `deviceTypesMatchType`, `seenSurveyWaitPeriodInDays`, `linkedFlagVariant`), and `surveyPopupDelaySeconds` don't apply to hosted surveys and must be omitted on API create/update.
-- Hosted surveys share the same question types and branching rules as popover surveys. In the new hosted editor (currently rolling out), HTML descriptions (`descriptionContentType: "html"`) render as sanitized read-only HTML in the hosted canvas.
+- Hosted surveys share the same question types and branching rules as popover surveys. In the hosted editor, HTML descriptions (`descriptionContentType: "html"`) render as sanitized read-only HTML in the hosted canvas.
 
 #### Embedding hosted surveys in iframes
 
@@ -292,7 +292,7 @@ Surveys support localized copy without duplicating the survey or changing questi
 
 - **Base language (`base_language`):** BCP-47 language tag (default `"en"`, max `20` characters). You can't add a translation entry matching `base_language`.
 - **Translated fields:** Set survey-level copy (`name`, `description`, `thankYouMessageHeader`, `thankYouMessageDescription`, `thankYouMessageCloseButtonText`, `introScreenHeader`, `introScreenDescription`, `introScreenButtonText`, `backButtonText`) in `translations.<lang>`, and question copy (`question`, `description`, `buttonText`, `choices`, `lowerBoundLabel`, `upperBoundLabel`, `link`) in `questions[i].translations.<lang>`.
-- **Manual and AI translations:** Add languages in the editor's **Translations** section (currently rolling out; the `translations` API fields are available in all projects) or call `POST /api/projects/{project_id}/surveys/{id}/generate_translations/`. AI translation generation is PostHog Cloud only and requires AI data processing approved for your organization. Editing an AI-generated translation clears its AI marker.
+- **Manual and AI translations:** Add languages in the editor's **Translations** section or call `POST /api/projects/{project_id}/surveys/{id}/generate_translations/`. AI translation generation is PostHog Cloud only and requires AI data processing approved for your organization. Editing an AI-generated translation clears its AI marker.
 - **Structural lock:** Question order, branching logic, display conditions, and schedules stay anchored to the original language. Adding a question to a translated survey initializes entries for existing languages automatically.
 
 ### User feedback tab

@@ -262,38 +262,19 @@ const Links = ({
                     </li>
                 )
             )}
-            {isEditing ? (
+            {!isEditing && profile.discordId && profile.discord && (
                 <li>
-                    <Input
-                        error={errors.discord}
-                        label="Discord"
-                        name="discord"
-                        placeholder="https://discord.com/users/{id}"
-                        value={formValues.discord}
-                        onChange={(e) => setFieldValue('discord', e.target.value)}
-                        tooltip={
-                            <p className="max-w-72 text-sm m-0 leading-normal">
-                                To get your ID, enable <strong>Developer Mode</strong> in Discord's advanced settings,
-                                then right-click your name and choose <strong>Copy User ID</strong>.
-                            </p>
+                    <Tooltip
+                        delay={0}
+                        trigger={
+                            <Link to={profile.discord} externalNoIcon>
+                                <IconDiscord className="w-6 h-6 opacity-80 hover:opacity-100 transition-opacity" />
+                            </Link>
                         }
-                    />
+                    >
+                        Discord
+                    </Tooltip>
                 </li>
-            ) : (
-                profile.discord && (
-                    <li>
-                        <Tooltip
-                            delay={0}
-                            trigger={
-                                <Link to={profile.discord} externalNoIcon>
-                                    <IconDiscord className="w-6 h-6 opacity-80 hover:opacity-100 transition-opacity" />
-                                </Link>
-                            }
-                        >
-                            {stripUrlPrefix(profile.discord)}
-                        </Tooltip>
-                    </li>
-                )
             )}
         </ul>
     )
@@ -1254,7 +1235,6 @@ const ValidationSchema = Yup.object().shape({
     github: Yup.string().url('Invalid URL').nullable(),
     linkedin: Yup.string().url('Invalid URL').nullable(),
     twitter: Yup.string().url('Invalid URL').nullable(),
-    discord: Yup.string().url('Invalid URL').nullable(),
     biography: Yup.string().max(3000, 'Please limit your bio to 3,000 characters, you wordsmith!').nullable(),
     country: Yup.string().nullable(),
     location: Yup.string().nullable(),
@@ -1475,7 +1455,6 @@ export default function ProfilePage({ params }: PageProps) {
             twitter: profile?.twitter,
             linkedin: profile?.linkedin,
             github: profile?.github,
-            discord: profile?.discord,
             avatar: getAvatarURL(data),
             firstName: profile?.firstName,
             lastName: profile?.lastName,
@@ -1757,7 +1736,8 @@ export default function ProfilePage({ params }: PageProps) {
                                 profile.github ||
                                 profile.twitter ||
                                 profile.linkedin ||
-                                profile.website) && (
+                                profile.website ||
+                                (profile.discordId && profile.discord)) && (
                                 <Block title="Links">
                                     <Links
                                         errors={errors}
@@ -1781,7 +1761,7 @@ export default function ProfilePage({ params }: PageProps) {
                             {isEditingProfile && <BackgroundImageField setFieldValue={setFieldValue} values={values} />}
                             {isEditingProfile && isCurrentUser && (
                                 <Block title="Connected accounts">
-                                    <ConnectedAccounts hideHeading stacked />
+                                    <ConnectedAccounts hideHeading stacked onDiscordChange={() => mutate()} />
                                 </Block>
                             )}
                             {isModerator && isEditingProfile && (

@@ -11,7 +11,7 @@ There are three key principles here:
 
 1. Anyone can propose a change by <PrivateLink url="https://github.com/PostHog/company-internal/issues/new?template=team-change-proposal.md">creating an issue</PrivateLink> suggesting the change.
 2. Decisions should be made quickly – i.e. less than a week.
-3. Team Blitzscale ultimately own the decision to make a change or not.
+3. <SmallTeam slug="blitzscale">Team Blitzscale</SmallTeam> ultimately own the decision to make a change or not.
 
 Complete consensus isn't necessary, but there should always be time for people to share feedback, and alternative solutions, before a decision is made.
 
@@ -25,7 +25,7 @@ Follow this process whether you're proposing creating a new team, splitting up a
 
 You can use the <PrivateLink url="https://github.com/PostHog/company-internal/issues/new?template=team-change-proposal.md">team change proposal template</PrivateLink> in company internal to do so. A good proposal should:
 
-- Tag all those **directly** affected by the change, and the Blitzscale Team member directly responsible for this area of the business.
+- Tag all those **directly** affected by the change, and the <SmallTeam slug="blitzscale" /> member directly responsible for this area of the business.
 
 - Include context about why you're suggesting the change and the goals you think this change will help us achieve.
 
@@ -53,7 +53,7 @@ Our goal is to make the best possible decision as fast as possible. When giving 
 
 ### 3. Share the final decision in Slack
 
-The final decision should always be made by the relevant member(s) of the Blitzscale Team in a timely fashion.
+The final decision should always be made by the relevant member(s) of the <SmallTeam slug="blitzscale" /> in a timely fashion.
 
 Once made, they should share their decision in #tell-posthog-anything and the relevant team channels, alongside a short summary of why we're making that change.
 

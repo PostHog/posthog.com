@@ -134,6 +134,11 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         feature: 'Billing',
         owner: ['billing'],
     },
+    'business-knowledge': {
+        feature: 'Business Knowledge',
+        owner: ['conversations'],
+        label: false,
+    },
     'cache-warming': {
         feature: 'Cache warming',
         owner: ['query-performance'],
@@ -427,7 +432,7 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
     },
     'pipeline-sources': {
         feature: 'Pipeline sources',
-        owner: ['warehouse-sources'],
+        owner: ['warehouse-pipelines'],
         label: 'feature/pipelines',
     },
     platform: {

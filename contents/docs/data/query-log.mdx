@@ -4,7 +4,7 @@ sidebar: Docs
 showTitle: true
 ---
 
-The `query_log` table in PostHog's [data warehouse](/docs/data-pipelines/sources/posthog) provides access to query execution metadata and performance metrics. This table is built on top of the ClickHouse `system.query_log` table and offers a simplified, team-filtered interface for analyzing query performance. It filters for completed HogQL queries for your team.
+The `query_log` table in PostHog's [data warehouse](/docs/data-pipelines/sources/posthog) provides access to query execution metadata and performance metrics. This table is built on top of our warehouse's `system.query_log` table and offers a simplified, team-filtered interface for analyzing query performance. It filters for completed HogQL queries for your team.
 
 It provides data that enables you to:
 
@@ -310,20 +310,20 @@ ORDER BY event_date DESC
 
 The `query_log` table is a virtual table that:
 
-- Maps to the underlying `query_log_archive` ClickHouse table, which contains all system queries, not filtered by team
+- Maps to the underlying `query_log_archive` warehouse table, which contains all system queries, not filtered by team
 - Automatically filters queries by `team_id` for data isolation
 - Only shows HogQL queries (`lc_query__kind = 'HogQLQuery'`)
 - Provides simplified field names and data types
 
 This is similar to: 
 
-- **System tables** which access ClickHouse system information for broader analysis
+- **System tables** which access warehouse system information for broader analysis
 - **Events tables** which correlate query performance with user activity patterns
 
 ### Technical architecture of the query log
 
 ```
-system.query_log (ClickHouse system table)
+system.query_log (warehouse system table)
     ↓ (materialized view)
 query_log_archive (persistent storage)
     ↓ (HogQL mapping/filtering)

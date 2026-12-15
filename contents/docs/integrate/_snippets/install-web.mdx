@@ -1,6 +1,13 @@
+import WizardCommand from 'components/WizardCommand'
 import Snippet from "./install-js-snippet.mdx"
 
-### Option 1: Add the JavaScript snippet to your HTML <span class="bg-accent text-gray font-semibold align-middle text-sm p-1 rounded">Recommended</span>
+### Option 1: Install with the AI wizard
+
+Run the [AI wizard](/docs/ai-engineering/ai-wizard) in your project directory to detect your framework, install PostHog, and configure your app:
+
+<WizardCommand />
+
+### Option 2: Add the JavaScript snippet to your HTML <span class="bg-accent text-gray font-semibold align-middle text-sm p-1 rounded">Recommended</span>
 
 <Snippet />
 
@@ -35,11 +42,11 @@ declare global {
 export {}
 ```
 
-See the [TypeScript types documentation](/docs/libraries/js/types) for more details.
+See the [JavaScript SDK types reference](/docs/libraries/js/1.x.x#types) for all exported interfaces and options.
 
 </details>
 
-### Option 2: Install via package manager
+### <span id="option-2-install-via-package-manager"></span>Option 3: Install via package manager
 
 import InstallWebPackageManagers from "./install-web-package-managers.mdx"
 
@@ -102,25 +109,29 @@ To solve these issues, we have multiple import options available below.
 **Note:** With any of the `no-external` options, the toolbar will be unavailable as this is only possible as a runtime dependency loaded directly from `us.posthog.com`.
 
 ```js-web
-// No external code loading possible (this disables all extensions such as Replay, Surveys, Exceptions etc.)
+// No external code loading possible
+// (disables extensions like Replay, Surveys, Exceptions)
 import posthog from 'posthog-js/dist/module.no-external'
 
-// No external code loading possible but all external dependencies pre-bundled
+// No external loading, with extensions pre-bundled
 import posthog from 'posthog-js/dist/module.full.no-external'
 
-// All external dependencies pre-bundled and with the ability to load external scripts (primarily useful is you use JS snippets)
+// Pre-bundled extensions, still loads JS snippets
 import posthog from 'posthog-js/dist/module.full'
 
-// Finally you can also import specific extra dependencies
-import "posthog-js/dist/posthog-recorder"
-import "posthog-js/dist/surveys"
-import "posthog-js/dist/exception-autocapture"
-import "posthog-js/dist/tracing-headers"
-import "posthog-js/dist/web-vitals"
+// Import specific extensions manually
+import 'posthog-js/dist/posthog-recorder'
+import 'posthog-js/dist/surveys'
+import 'posthog-js/dist/exception-autocapture'
+import 'posthog-js/dist/tracing-headers'
+import 'posthog-js/dist/web-vitals'
 import posthog from 'posthog-js/dist/module.no-external'
 
-// All other posthog commands are the same as usual
-posthog.init('<ph_project_token>', { api_host: '<ph_client_api_host>', defaults: '<ph_posthog_js_defaults>' })
+// All other posthog commands work the same
+posthog.init('<ph_project_token>', {
+    api_host: '<ph_client_api_host>',
+    defaults: '<ph_posthog_js_defaults>',
+})
 ```
 
 **Note:** You should ensure if using this option that you always import `posthog-js` from the same module, otherwise multiple bundles could get included. At this time `@posthog/react` does not work with any module import other than the default.
@@ -179,8 +190,15 @@ posthog.init('<ph_project_token>', {
 If you don't want to send test data while you're developing, you can do the following:
 
 ```js-web
-if (!window.location.host.includes('127.0.0.1') && !window.location.host.includes('localhost')) {
-    posthog.init('<ph_project_token>', { api_host: '<ph_client_api_host>', defaults: '<ph_posthog_js_defaults>' })
+const host = window.location.host
+if (
+    !host.includes('127.0.0.1') &&
+    !host.includes('localhost')
+) {
+    posthog.init('<ph_project_token>', {
+        api_host: '<ph_client_api_host>',
+        defaults: '<ph_posthog_js_defaults>',
+    })
 }
 ```
 

@@ -56,7 +56,7 @@ export const applications: CarouselSlide[] = [
             <>
                 <p>
                     {inlineCode(
-                        "Don't want to open a dashboard? Query MCP analytics from Claude Code, Cursor, or any client. Ask for this week's errors and slowest tools, then fix them in the same session."
+                        "Don't want to open a dashboard? Query MCP analytics from Claude Code, Codex, Grok Build, or any client. Ask for this week's errors and slowest tools, then fix them in the same session."
                     )}
                 </p>
                 {list([

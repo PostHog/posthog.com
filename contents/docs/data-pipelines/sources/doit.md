@@ -9,7 +9,7 @@ availability:
 sourceId: DoIt
 ---
 
-The DoIt connector syncs infrastructure cost reports, budgets, optimization insights, cost anomalies, invoices, billing assets, cost annotations, support tickets, and per-resource insight results into PostHog.
+The DoIt connector syncs infrastructure cost reports, budgets, optimization insights, cost anomalies, invoices, billing assets, cost annotations, support tickets, cloud spend commitments, cost allocations, and per-resource insight results into PostHog.
 
 To link DoIt:
 
@@ -27,7 +27,7 @@ Once the syncs are complete, you can start using DoIt data in PostHog.
 
 ## Available data
 
-In addition to your saved cost reports, the DoIt connector provides eight fixed tables:
+In addition to your saved cost reports, the DoIt connector provides ten fixed tables:
 
 - **Budgets** – Spend limits for a scope of cloud costs over a period, with current utilization, forecast, and risk status.
 
@@ -43,9 +43,13 @@ In addition to your saved cost reports, the DoIt connector provides eight fixed 
 
 - **SupportTickets** – Support requests opened with DoiT, including severity, status, and resolution details.
 
+- **Commitments** – Contractual cloud spend commitments, with total commitment value, current attainment, forecast spend, and per-period breakdowns.
+
+- **Allocations** – Metadata for allocations that assign cloud spend to teams, products, or cost centers, including name, owner, type, and folder. The allocation rules themselves aren't included.
+
 - **InsightResourceResults** – Per-resource results behind each optimization insight, showing savings or risk for individual cloud resources. Each row includes `insight_source` and `insight_key` columns that join back to the Insights table.
 
-All eight tables sync as **full refresh** only. Reports can be synced incrementally.
+All ten tables sync as **full refresh** only. Reports can be synced incrementally.
 
 ## Configuration
 

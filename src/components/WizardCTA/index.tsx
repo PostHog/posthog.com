@@ -1,5 +1,6 @@
 import React from 'react'
 import CloudinaryImage from 'components/CloudinaryImage'
+import OSButton from 'components/OSButton'
 import PlatformInstall from 'components/PlatformInstall'
 import { useWindow } from '../../context/Window'
 import hedgehogWizard1Png from 'hoggies/wizard-1.png'
@@ -43,6 +44,10 @@ const DEFAULT_IMAGE_CLASSES = 'w-36 @lg:w-32 @xl:w-40 @2xl:w-48'
  *
  * Command assembly itself stays in [`PlatformInstall`](../PlatformInstall) so the displayed and
  * copied strings can't drift.
+ *
+ * `ctaLabel` + `ctaTo` add a button above the command, for banners with a step that has to happen
+ * before the wizard runs (e.g. creating an account in a specific region — see `GDPRForm`). The
+ * button only renders when both are set, so every existing call site is unchanged.
  */
 export default function WizardCTA({
     command,
@@ -54,6 +59,8 @@ export default function WizardCTA({
     imageAlt,
     imageClassName = DEFAULT_IMAGE_CLASSES,
     learnMoreTo,
+    ctaLabel,
+    ctaTo,
     className = '',
 }: {
     /** Wizard subcommand appended to the command, e.g. "ai-observability" or "warehouse". */
@@ -79,6 +86,10 @@ export default function WizardCTA({
     imageClassName?: string
     /** "Learn more" link target under the command. Defaults to `/wizard`. */
     learnMoreTo?: string
+    /** Label for an optional button shown above the command. Needs `ctaTo` as well. */
+    ctaLabel?: string
+    /** Where the optional button goes. PostHog signup URLs open in a new tab. Needs `ctaLabel` as well. */
+    ctaTo?: string
     className?: string
 }): JSX.Element {
     const { appWindow } = useWindow()
@@ -99,6 +110,13 @@ export default function WizardCTA({
                     <div className="flex-1 text-center @lg:text-left">
                         <p className="text-lg font-bold !mb-0">{title}</p>
                         <p className="!mt-1 !mb-3 text-sm opacity-75">{subtitle}</p>
+                        {ctaLabel && ctaTo && (
+                            <div className="mb-3">
+                                <OSButton asLink variant="primary" size="md" to={ctaTo}>
+                                    {ctaLabel}
+                                </OSButton>
+                            </div>
+                        )}
                         <PlatformInstall
                             variant="inline"
                             command={command}

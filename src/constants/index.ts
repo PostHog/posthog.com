@@ -11,6 +11,7 @@ export const MARKDOWN_CONTENT_PATHS = [
     '/learn',
     '/pricing',
     '/compare',
+    '/faq',
 ] as const
 
 // Section index pages have no scraped `.md`. generateRawMarkdownPages only sees nodes
@@ -18,7 +19,10 @@ export const MARKDOWN_CONTENT_PATHS = [
 // requires a segment after the section name — so `/docs` and friends are never processed.
 // `/changelog` and `/pricing` are the exceptions: generateChangelogMd and generatePricingMd
 // write those two by hand.
-const SECTION_ROOTS_WITH_MARKDOWN: readonly string[] = ['/changelog', '/pricing']
+//
+// `/faq` is a single MDX page, not a section. Gatsby reads the last `/` of the scrape regex as its
+// delimiter, so the regex matches the `/faq` slug itself and the page gets a scraped `.md`.
+const SECTION_ROOTS_WITH_MARKDOWN: readonly string[] = ['/changelog', '/pricing', '/faq']
 
 export const isMarkdownContentPath = (path: string): boolean => {
     const normalized = path.replace(/\/$/, '')

@@ -158,7 +158,7 @@ Also keep in mind that, as an open source platform, PostHog has contributors who
 
 **Keeping up with what we ship**
 
-We recommend everyone at PostHog joins <PrivateLink url="https://posthog.slack.com/archives/C099B0YCULT"><code>#changelog</code></PrivateLink> to stay current on what's shipped. It's owned by the [Wizard & Docs team](/teams/wizard-and-docs) and updates constantly as PRs merge.
+We recommend everyone at PostHog joins <PrivateLink url="https://posthog.slack.com/archives/C099B0YCULT"><code>#changelog</code></PrivateLink> to stay current on what's shipped. It's owned by the <SmallTeam slug="wizard-and-docs">Wizard & Docs team</SmallTeam> and updates constantly as PRs merge.
 
 The channel is powered by agentic workflows that scan merged PRs and feature flag changes and summarize them into it. PRs that are still behind a feature flag stay out, based on the *Release status* section of the `posthog/posthog` PR template. See [how to publish changelog](/handbook/wizard-and-docs/how-to-publish-changelog) for more detail.
 

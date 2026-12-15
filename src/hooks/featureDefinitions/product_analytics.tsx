@@ -280,7 +280,7 @@ export const productAnalyticsFeatures = {
         summary: {
             name: 'Group analytics',
             description: 'Track metrics at a company and account level',
-            url: '/profiles',
+            url: '/docs/product-analytics/group-analytics',
             docsUrl: '/docs/product-analytics/group-analytics',
         },
         features: {

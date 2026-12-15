@@ -22,14 +22,14 @@ Even with those fields off, PostHog still captures server-side `$mcp_tool_call` 
 
 - Every tool call, with its outcome, latency, and error type.
 - The client, such as ChatGPT or Claude.
-- Sessions, when the transport has a session ID. From TypeScript `1.7.0`, ChatGPT calls also group by ChatGPT's own conversation ID.
+- Sessions, when the transport has a session ID. ChatGPT, Claude, and Cursor also send their own conversation ID, and the SDK groups their calls by it from TypeScript `1.9.0`, Python `8.6.0`, Go `2.7.0`, Ruby `3.36.0`, and Rust `1.8.0`.
 - Users, from your [identify callback](/docs/mcp-analytics/identifying-users).
 
 ## What you miss
 
 - **Intent (`$mcp_intent`)** – you lose agent-written intent when `context` is off. You can recover partial intent server-side with an [intent fallback](/docs/mcp-analytics/intent#the-intent-fallback-callback), which derives intent from the tool name and arguments without changing tool schemas.
 - **Model name (`$mcp_llm_model`)** – including the model name Codex sends.
-- **Sessions on stateless servers** – stateless HTTP/serverless servers and the handshake-free MCP `2026-07-28` revision have no transport session ID, so without `conversation_id`, each call falls back to its own session or the server instance session. See [session resolution](/docs/mcp-analytics/events#session-resolution) and [conversation IDs](/docs/mcp-analytics/conversation-id).
+- **Sessions for clients that send no conversation ID** – stateless HTTP/serverless servers and the handshake-free MCP `2026-07-28` revision have no transport session ID. Without `conversation_id`, a call from a client that doesn't send its own conversation ID, such as most Claude Code calls, falls back to its own session or the server instance session. See [session resolution](/docs/mcp-analytics/events#session-resolution) and [conversation IDs](/docs/mcp-analytics/conversation-id).
 
 ## Configure the SDK before you submit
 

@@ -35,7 +35,11 @@ You'll be asked for:
 
 <SyncModes />
 
-All Invoiced tables are full refresh. Each sync replaces the contents of the table.
+These tables support incremental sync on `updated_at`: `customers`, `invoices`, `payments`, `credit_notes`, `estimates`, `subscriptions`, `items`, `plans`, `coupons`, and `tax_rates`. Each incremental sync gets only the rows that changed since the last sync.
+
+These tables are full refresh only, because the Invoiced API has no filter for changed rows: `tasks`, `credit_balance_adjustments`, `events`, `notes`, `contacts`, `pending_line_items`, and `payment_plans`. Each sync replaces the contents of the table.
+
+PostHog does not sync `contacts`, `pending_line_items`, and `payment_plans` by default. These tables make one API request for each customer or invoice. Turn them on when you need them.
 
 ## Configuration
 

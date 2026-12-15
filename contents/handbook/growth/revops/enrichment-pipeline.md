@@ -37,4 +37,4 @@ There is a PostHog alert that watches the enrichment write rate:
 
 ## Ownership
 
-RevOps owns this pipeline end to end, including Clay credit top-ups and the enrichment configuration. Questions go to the RevOps team.
+RevOps owns this pipeline end to end, including Clay credit top-ups and the enrichment configuration. Questions go to the <SmallTeam slug="revops">RevOps team</SmallTeam>.

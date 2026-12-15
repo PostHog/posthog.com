@@ -238,7 +238,7 @@ Before enriching, we filter out personal email domains (Gmail, Yahoo, etc.) and 
 
 ### Job switchers → Clay (daily)
 
-A daily query (Clickhouse + Customer.io) detects <PrivateLink url="https://us.posthog.com/project/2/insights/AJnFRfBD">job-change signals</PrivateLink> — someone who was at a company using PostHog just moved to a new role. Only changed or new records are sent to a Clay webhook so we stay within Clay's submission limits.
+A daily query (warehouse + Customer.io) detects <PrivateLink url="https://us.posthog.com/project/2/insights/AJnFRfBD">job-change signals</PrivateLink> — someone who was at a company using PostHog just moved to a new role. Only changed or new records are sent to a Clay webhook so we stay within Clay's submission limits.
 
 Why this matters: when someone who already knows PostHog changes jobs, that's a timely outreach moment. They're evaluating tools at their new company and already have context on what we do.
 
@@ -264,7 +264,7 @@ graph LR
     SF[Salesforce Accounts - SSoT]
     H[Harmonic API]
     PG[Postgres]
-    CH[ClickHouse]
+    CH[Warehouse]
     Q[Qualification]
     CL[Clay]
     LL[Lemlist]
@@ -281,7 +281,7 @@ graph LR
 |---|---|---|
 | Salesforce | Account records, opportunity tracking, enriched fields | Weekly (enrichment), real-time (sales activity) |
 | Harmonic | Company enrichment data (funding, headcount, traction) | Weekly via enrichment pipeline |
-| ClickHouse | Product usage data, job-change signals, ICP scoring | Daily via pipeline queries |
+| Warehouse | Product usage data, job-change signals, ICP scoring | Daily via pipeline queries |
 | Postgres | Organization and billing data | Continuous |
 | Clay | Outbound qualification and personalization | Daily via webhook syncs |
 | Lemlist | Email sequencing and outreach delivery | Via Clay |
