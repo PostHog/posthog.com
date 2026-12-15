@@ -269,7 +269,23 @@ function Room({ hogs, channelName }: { hogs: number; channelName: string | null 
 const formatCount = (count: number | null | undefined): string =>
     typeof count === 'number' ? count.toLocaleString('en-US') : '–'
 
-function ServerCard({ online, members }: { online?: number | null; members?: number | null }): JSX.Element {
+function ServerCard({
+    online,
+    members,
+    isLoading,
+}: {
+    online?: number | null
+    members?: number | null
+    isLoading: boolean
+}): JSX.Element {
+    const shownStats = [
+        { label: 'online', count: online, marker: <LiveDot /> },
+        {
+            label: 'members',
+            count: members,
+            marker: <span className="size-2.5 rounded-full bg-current opacity-40" aria-hidden="true" />,
+        },
+    ].filter(({ count }) => isLoading || typeof count === 'number')
     return (
         <div className="flex flex-col overflow-hidden rounded-md border border-primary bg-primary">
             {/* The clip grows to fill any extra height, so the card never has empty space under the button. */}
@@ -295,18 +311,17 @@ function ServerCard({ online, members }: { online?: number | null; members?: num
                         {SERVER.name}
                     </span>
                 </h3>
-                <dl className="m-0 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                    <div className="flex items-center gap-1.5">
-                        <LiveDot />
-                        <dd className="m-0 font-bold tabular-nums">{formatCount(online)}</dd>
-                        <dt className="text-secondary">online</dt>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                        <span className="size-2.5 rounded-full bg-current opacity-40" aria-hidden="true" />
-                        <dd className="m-0 font-bold tabular-nums">{formatCount(members)}</dd>
-                        <dt className="text-secondary">members</dt>
-                    </div>
-                </dl>
+                {shownStats.length > 0 && (
+                    <dl className="m-0 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                        {shownStats.map(({ label, count, marker }) => (
+                            <div key={label} className="flex items-center gap-1.5">
+                                {marker}
+                                <dd className="m-0 font-bold tabular-nums">{formatCount(count)}</dd>
+                                <dt className="text-secondary">{label}</dt>
+                            </div>
+                        ))}
+                    </dl>
+                )}
                 <p className="m-0 text-sm text-secondary">
                     Where PostHog builders hang out. Share what you're shipping, find testers, and learn from other
                     builders.
@@ -329,7 +344,7 @@ function ServerCard({ online, members }: { online?: number | null; members?: num
 
 /** A live view of the Discord server: online and member counts, and who is in the coworking voice channel. */
 export default function LiveOnDiscord(): JSX.Element {
-    const { feed } = useDiscordLive()
+    const { feed, status } = useDiscordLive()
     const hogs = feed?.voice.count ?? 0
 
     return (
@@ -347,7 +362,7 @@ export default function LiveOnDiscord(): JSX.Element {
                 </p>
             )}
             <div className="mt-4 grid gap-4 @3xl:grid-cols-[3fr_2fr]">
-                <ServerCard online={feed?.online} members={feed?.members} />
+                <ServerCard online={feed?.online} members={feed?.members} isLoading={status === 'loading'} />
                 <Room hogs={hogs} channelName={feed?.voice.channelName ?? null} />
             </div>
         </section>
