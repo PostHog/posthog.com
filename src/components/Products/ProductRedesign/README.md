@@ -6,7 +6,7 @@ Only `/product-analytics` uses it. Other product pages, and `/product-analytics/
 
 ## What stays
 
-The sidebar is built by `buildProductMenuTabs` from the product's `productMenu`, `pricingMenu`, docs nav, and learn nav. The product switcher, tab strip, and SEO title/description/image are the same as `ReaderViewProduct`.
+The sidebar is built by `buildProductMenuTabs` from the product's `pricingMenu`, docs nav, and learn nav. The Product tab lists the template's own `sections` array, which also renders the page, so the sidebar always matches the sections. The product's `productMenu` is not used here, because the live product page renders from it. The product switcher, tab strip, and SEO title/description/image are the same as `ReaderViewProduct`.
 
 Sidebar links on the Product tab scroll to an element whose `id` matches the menu item `slug`, searched inside the content wrapper. Visible Product Analytics slugs:
 

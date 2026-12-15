@@ -15,6 +15,16 @@ import CustomerReviews from 'components/Products/CustomerReviews'
 import ProductTeam from 'components/Products/ProductTeam'
 import ProductFAQ from 'components/Products/ProductFAQ'
 import { ProductContext } from './context'
+import {
+    IconChat,
+    IconEye,
+    IconGear,
+    IconNewspaper,
+    IconPeople,
+    IconPiggyBank,
+    IconQuestion,
+    IconStar,
+} from '@posthog/icons'
 
 export { useCurrentProduct } from './context'
 
@@ -29,8 +39,9 @@ interface ProductRedesignProps {
  * (`hero`) as the `overview` section, then the "Ask PostHog" section if the
  * product has `ai.examples`.
  *
- * The sidebar still comes from the product's `productMenu`. Give a section
- * `id` equal to a menu `slug` and the existing sidebar links scroll to it.
+ * `sections` drives both the page and the sidebar, so the two stay in sync.
+ * The product's `productMenu` is left alone because the live product page
+ * renders from it.
  */
 export default function ProductRedesign({ productHandle }: ProductRedesignProps): JSX.Element {
     const productData = useProduct({ handle: productHandle }) as any
@@ -49,8 +60,54 @@ export default function ProductRedesign({ productHandle }: ProductRedesignProps)
 
     const examples = productData.ai?.examples
 
+    const sections = [
+        {
+            slug: 'overview',
+            name: 'Overview',
+            icon: <IconEye className="size-4" />,
+            className: '',
+            content: <ProductHero />,
+        },
+        examples && {
+            slug: 'ask-anything',
+            name: 'Ask PostHog',
+            icon: <IconChat className="size-4" />,
+            className: 'relative z-10 mt-12 @3xl:mt-6',
+            content: <AskPostHog intro={examples.intro} chats={examples.chats} />,
+        },
+        { slug: 'how-it-works', name: 'How it works', icon: <IconGear className="size-4" />, content: <HowItWorks /> },
+        { slug: 'free-tier', name: 'Free tier', icon: <IconPiggyBank className="size-4" />, content: <FreeTierDeal /> },
+        {
+            slug: 'opinions',
+            name: 'The opinion pages',
+            icon: <IconNewspaper className="size-4" />,
+            content: <OpinionPages />,
+        },
+        {
+            slug: 'reviews',
+            name: 'Customer reviews',
+            icon: <IconStar className="size-4" />,
+            content: <CustomerReviews />,
+        },
+        { slug: 'team', name: 'Team', icon: <IconPeople className="size-4" />, content: <ProductTeam /> },
+        {
+            slug: 'faq',
+            name: 'FAQ',
+            icon: <IconQuestion className="size-4" />,
+            prose: true,
+            content: <ProductFAQ />,
+        },
+    ].filter(Boolean) as {
+        slug: string
+        name: string
+        icon: React.ReactElement
+        className?: string
+        prose?: boolean
+        content: React.ReactNode
+    }[]
+
     const menuTabs = buildProductMenuTabs({
-        productData,
+        productData: { ...productData, productMenu: sections.map(({ slug, name, icon }) => ({ slug, name, icon })) },
         contentRef,
         activeSurface: 'product',
     })
@@ -76,32 +133,15 @@ export default function ProductRedesign({ productHandle }: ProductRedesignProps)
                     className="mx-auto w-full max-w-7xl p-4 @lg/reader-content-container:px-6 @2xl/reader-content-container:px-8 @3xl/reader-content-container:px-10"
                 >
                     <ProductContext.Provider value={productData}>
-                        <section id="overview" className="not-prose scroll-mt-20">
-                            <ProductHero />
-                        </section>
-                        {examples && (
-                            <section id="ask-anything" className="not-prose relative z-10 mt-12 scroll-mt-20 @3xl:mt-6">
-                                <AskPostHog intro={examples.intro} chats={examples.chats} />
+                        {sections.map(({ slug, className = 'mt-20', prose, content }) => (
+                            <section
+                                key={slug}
+                                id={slug}
+                                className={`${prose ? '' : 'not-prose'} scroll-mt-20 ${className}`}
+                            >
+                                {content}
                             </section>
-                        )}
-                        <section id="how-it-works" className="not-prose mt-20 scroll-mt-20">
-                            <HowItWorks />
-                        </section>
-                        <section id="free-tier" className="not-prose mt-20 scroll-mt-20">
-                            <FreeTierDeal />
-                        </section>
-                        <section id="opinions" className="not-prose mt-20 scroll-mt-20">
-                            <OpinionPages />
-                        </section>
-                        <section id="reviews" className="not-prose mt-20 scroll-mt-20">
-                            <CustomerReviews />
-                        </section>
-                        <section id="team" className="not-prose mt-20 scroll-mt-20">
-                            <ProductTeam />
-                        </section>
-                        <section id="faq" className="mt-20 scroll-mt-20">
-                            <ProductFAQ />
-                        </section>
+                        ))}
                     </ProductContext.Provider>
                 </div>
             </ReaderView>
