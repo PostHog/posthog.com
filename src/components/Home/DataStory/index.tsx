@@ -117,10 +117,7 @@ export const HERO_EXPERIMENT_STEPS: Step[] = [
 
 export const HERO_EXPERIMENT_SCALE_INTRO = (
     <>
-        No servers to babysit. Need massive scale? <StepLink to="/talk-to-a-human">Talk to a human</StepLink>.{' '}
-        <StepLink to="/docs/privacy/soc2">SOC 2 Type 2</StepLink> compliant. US and EU{' '}
-        <StepLink to="/docs/privacy/data-storage">residency options</StepLink>.{' '}
-        <StepLink to="/docs/privacy/hipaa-compliance">BAA</StepLink> available on request.
+        No servers to babysit. Need massive scale? <StepLink to="/talk-to-a-human">Talk to a human</StepLink>.
     </>
 )
 
