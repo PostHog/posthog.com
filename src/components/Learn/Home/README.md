@@ -11,7 +11,7 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary`, VHS tapes in groups with a preview on hover. Most tapes are placeholders. See [`LearnTV`](../LearnTV/README.md#vhs-tapes) |
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
-| `/community/forum` | `src/pages/community/forum.tsx` | Forum: Live on the forum (this week's replies and its 3 busiest threads), Debate of the month, Top repliers this month (with the leader's answer of the month), and Trending for you. It reads the forum and posts nothing |
+| `/community/forum` | `src/pages/community/forum.tsx` | Forum: Debate of the month, Live on the forum (this week's replies and its 3 busiest threads), Top repliers this month (with the leader's answer of the month), and Trending for you. It reads the forum and posts nothing |
 | `/community/discord` | `src/pages/community/discord.tsx` | Discord: Live on Discord (or Up next when nobody is in voice), Discorder of the week, then Recent convos |
 | `/community/creators` | `src/pages/community/creators.tsx` | Creators: one banner video, two featured video cards, then more videos in two columns, from `contents/learn/creators.json`. See [Creators](#creators) |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |

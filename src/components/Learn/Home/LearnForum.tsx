@@ -435,7 +435,7 @@ function DebateOfTheMonth({ post }: { post?: ForumPost }): JSX.Element {
     const sides = debate.sides.map((side) => ({ ...side, ...pickedReply(post, side.replyId, side.quote) }))
     const threadPath = `/forum/p/${debate.permalink}`
     return (
-        <section className="mt-12">
+        <section className="mb-12">
             <h2 className="m-0 text-xl font-bold">Debate of the month</h2>
             <div className="mt-4">
                 {/* A yellow highlighter on the question, to go with the tape labels on each side */}
@@ -655,6 +655,7 @@ export default function LearnForum(): JSX.Element {
 
     return (
         <section className="leading-normal">
+            {isDebateCurrent && <DebateOfTheMonth post={debateThreads.data[0]} />}
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <h2 className="m-0 text-xl font-bold leading-7">Live on the forum</h2>
                 <div className="flex items-center gap-3">
@@ -669,7 +670,6 @@ export default function LearnForum(): JSX.Element {
             <div className="mt-4">
                 <Briefing weekReplies={weekReplies} isLoaded={hasSettled} hasFailed={hasLoadFailed} />
             </div>
-            {isDebateCurrent && <DebateOfTheMonth post={debateThreads.data[0]} />}
             {!hasLoadFailed && <TopRepliers replies={repliesSince(replies, activeSince)} isLoaded={hasSettled} />}
             {isHydrated && !hasLoadFailed && (
                 <WithGuideProgress volumes={PUBLISHED_POCKET_GUIDE_VOLUMES}>
