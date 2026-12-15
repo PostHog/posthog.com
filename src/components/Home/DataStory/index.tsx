@@ -119,24 +119,17 @@ export const HERO_EXPERIMENT_SCALE_INTRO = 'SOC 2 Type 2 compliant. US and EU re
 
 export const ScaleSection = ({
     className,
-    heading,
-    description,
+    title,
+    subtitle,
 }: {
     className?: string
-    heading?: string
-    description?: React.ReactNode
+    title?: string
+    subtitle?: string
 }): JSX.Element | null => {
     // PREVIEW ONLY: remove the fallback before merge.
     const scaleData = useStaticScaleData() ?? PREVIEW_SCALE_DATA
     if (!scaleData) return null
-    if (!heading) return <Highlights data={scaleData} headingLevel="h2" className={className} />
-    return (
-        <section className={className}>
-            <h2 className="mb-3">{heading}</h2>
-            {description && <p className="mb-4">{description}</p>}
-            <Highlights data={scaleData} headingLevel="h3" />
-        </section>
-    )
+    return <Highlights data={scaleData} headingLevel="h2" title={title} subtitle={subtitle} className={className} />
 }
 
 export const StepsSection = ({
