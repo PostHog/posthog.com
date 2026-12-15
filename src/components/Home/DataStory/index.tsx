@@ -115,10 +115,17 @@ export const HERO_EXPERIMENT_STEPS: Step[] = [
     },
 ]
 
-export const ScaleSection = ({ className }: { className?: string }): JSX.Element | null => {
+export const ScaleSection = ({ className, heading }: { className?: string; heading?: string }): JSX.Element | null => {
     // PREVIEW ONLY: remove the fallback before merge.
     const scaleData = useStaticScaleData() ?? PREVIEW_SCALE_DATA
-    return scaleData ? <Highlights data={scaleData} headingLevel="h2" className={className} /> : null
+    if (!scaleData) return null
+    if (!heading) return <Highlights data={scaleData} headingLevel="h2" className={className} />
+    return (
+        <section className={className}>
+            <h2 className="mb-3">{heading}</h2>
+            <Highlights data={scaleData} headingLevel="h3" />
+        </section>
+    )
 }
 
 export const StepsSection = ({

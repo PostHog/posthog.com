@@ -11,7 +11,7 @@ import type { LineKey, ScaleData } from './data'
 const FIRST_TURN_SECONDS = 10
 const TURN_SECONDS = 5
 
-type HeadingLevel = 'h1' | 'h2'
+type HeadingLevel = 'h1' | 'h2' | 'h3'
 
 export const scaleDataFields = graphql`
     fragment ScaleDataFields on ScaleData {
