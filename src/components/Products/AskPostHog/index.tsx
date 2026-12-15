@@ -364,7 +364,7 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                                         type="button"
                                         aria-pressed={index === activeIndex}
                                         onClick={() => selectChat(index)}
-                                        className={`flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold opacity-60 aria-pressed:opacity-100 aria-pressed:ring-1 aria-pressed:ring-current ${
+                                        className={`flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold aria-pressed:ring-1 aria-pressed:ring-current ${
                                             colorEmphasis[chat.color]
                                         }`}
                                     >
