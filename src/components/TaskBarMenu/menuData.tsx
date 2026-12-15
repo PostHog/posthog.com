@@ -292,6 +292,14 @@ export function useMenuData(): MenuType[] {
         {
             trigger: 'Community',
             items: [
+                // Learn sits on its own at the top, with no group label
+                {
+                    type: 'item',
+                    label: 'Learn',
+                    link: '/learn',
+                    icon: <Icons.IconGraduationCap className="size-4 text-blue" />,
+                },
+                { type: 'separator' },
                 { type: 'label', label: 'Read' },
                 {
                     type: 'item',

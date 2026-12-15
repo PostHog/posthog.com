@@ -231,6 +231,11 @@
     ],
     "redirects": [
         {
+            "source": "/community",
+            "destination": "/learn",
+            "statusCode": 301
+        },
+        {
             "source": "/learn/friends",
             "destination": "/learn",
             "statusCode": 301
