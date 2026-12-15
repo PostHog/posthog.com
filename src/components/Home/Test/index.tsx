@@ -206,7 +206,15 @@ const HeroExperimentVariant = ({ variant }: { variant: HeroExperimentVariant }) 
         />
         <ScaleSection heading="Scaling infra is our problem, not yours" description={HERO_EXPERIMENT_SCALE_INTRO} />
         <Customers title="Here are some logos (of real users)" subtitle="Join 500,000+ teams shipping with PostHog" />
-        {variant.endsWith('free-cta') ? <PricingHero headingAs="h2" /> : <ShamelessCTASection />}
+        {variant.endsWith('free-cta') ? (
+            <div>
+                <h2 className="mb-2">The pricing bit</h2>
+                <p className="mb-4">Spoiler: you probably won’t pay anything.</p>
+                <PricingHero headingAs="h3" compact />
+            </div>
+        ) : (
+            <ShamelessCTASection />
+        )}
     </>
 )
 
