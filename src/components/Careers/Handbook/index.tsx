@@ -1,31 +1,147 @@
-import HoggieImage from 'components/HoggieImage'
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
+import { IconArrowRight } from '@posthog/icons'
+import Link from 'components/Link'
 import { ButtonLink } from 'components/UI/Button'
 import { Emphasis } from 'components/UI/Emphasis'
-import hedgehogReadingIsMagicPng from 'hoggies/reading-is-magic.png'
+import { prefersReducedMotion } from 'components/UI/utils'
+import { handbookSidebar } from '../../../navs'
+import './styles.css'
+
+const CLOUDINARY = 'https://res.cloudinary.com/dmukukwp6/image/upload'
+const handbookCover = `${CLOUDINARY}/posthog_handbook_3d07e9b246.svg`
+const shockedHog = `${CLOUDINARY}/c_limit,w_300,q_auto,f_auto/hog_shocked_f9e218dec8.png`
+const franticHog = `${CLOUDINARY}/c_limit,w_300,q_auto,f_auto/hog_pepe_silvia_bf5dd25b37.png`
+
+const CHAPTER_PREVIEW_COUNT = 5
+
+type Chapter = { name: string; url: string }
+
+const chapters = (handbookSidebar.find((section) => section.name === 'Chapters')?.children ?? [])
+    .filter((chapter): chapter is Chapter => Boolean(chapter.url))
+    .slice(0, CHAPTER_PREVIEW_COUNT)
+    .map(({ name, url }) => {
+        const [, number = '', title = name] = name.match(/^(\d+)\.\s*(.*)$/) ?? []
+        return { number, title, url }
+    })
+
+const PARALLAX_MAX_X = 16
+const PARALLAX_MAX_Y = 10
+const PARALLAX_EASE = 0.08
+const PARALLAX_SETTLED = 0.05
+
+const clampUnit = (value: number) => Math.max(-1, Math.min(1, value))
+
+const useMouseParallax = () => {
+    const ref = useRef<HTMLSpanElement>(null)
+
+    useEffect(() => {
+        const element = ref.current
+        if (!element || prefersReducedMotion()) return
+
+        const target = { x: 0, y: 0 }
+        const current = { x: 0, y: 0 }
+        let frame = 0
+
+        const step = () => {
+            current.x += (target.x - current.x) * PARALLAX_EASE
+            current.y += (target.y - current.y) * PARALLAX_EASE
+            element.style.translate = `${current.x}px ${current.y}px`
+            const settled =
+                Math.abs(target.x - current.x) < PARALLAX_SETTLED && Math.abs(target.y - current.y) < PARALLAX_SETTLED
+            frame = settled ? 0 : requestAnimationFrame(step)
+        }
+
+        const onPointerMove = (event: PointerEvent) => {
+            const rect = element.getBoundingClientRect()
+            const offsetX = (event.clientX - (rect.left + rect.width / 2)) / (window.innerWidth / 2)
+            const offsetY = (event.clientY - (rect.top + rect.height / 2)) / (window.innerHeight / 2)
+            target.x = -clampUnit(offsetX) * PARALLAX_MAX_X
+            target.y = -clampUnit(offsetY) * PARALLAX_MAX_Y
+            if (!frame) frame = requestAnimationFrame(step)
+        }
+
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                window.addEventListener('pointermove', onPointerMove)
+            } else {
+                window.removeEventListener('pointermove', onPointerMove)
+            }
+        })
+        observer.observe(element)
+
+        return () => {
+            observer.disconnect()
+            window.removeEventListener('pointermove', onPointerMove)
+            cancelAnimationFrame(frame)
+        }
+    }, [])
+
+    return ref
+}
+
+const HandbookBook = () => {
+    const parallaxRef = useMouseParallax()
+    return (
+        <Link
+            to="/handbook"
+            state={{ newWindow: true }}
+            aria-label="Read the handbook"
+            className="absolute bottom-[10%] left-1/2 w-1/2 -translate-x-1/2"
+        >
+            <span ref={parallaxRef} className="block will-change-[translate]">
+                <span className="careers-handbook-drift block">
+                    <img src={handbookCover} alt="" className="careers-handbook-cover block w-full" />
+                </span>
+            </span>
+        </Link>
+    )
+}
 
 const CompanyHandbook: React.FC = () => (
-    <section id="handbook" className="@container not-prose mb-16">
-        <div className="grid items-center gap-x-12 gap-y-6 @3xl:grid-cols-[minmax(0,1fr)_auto]">
-            <div className="flex flex-col items-start gap-4">
+    <section id="handbook" className="@container not-prose pb-12">
+        <div className="grid items-end gap-x-12 gap-y-6 @3xl:grid-cols-[minmax(0,36rem)_minmax(0,1fr)]">
+            <div className="flex flex-col items-start gap-4 @3xl:col-start-2 @3xl:row-start-1 @3xl:self-center">
                 <h2 className="m-0 text-4xl font-bold leading-tight">
-                    Hungry for <Emphasis color="lemon">more?</Emphasis>
+                    Hungry for <Emphasis color="blue">more?</Emphasis>
                 </h2>
                 <p className="m-0 max-w-xl text-lg text-secondary">
-                    You can find nearly anything about working here in our company handbook.
+                    Our{' '}
+                    <Link to="/handbook" state={{ newWindow: true }} className="text-primary underline">
+                        company handbook
+                    </Link>{' '}
+                    is public. Read how we set pay, run small teams, and decide what to build, plus the lore behind our
+                    inside jokes.
                 </p>
+                <ol className="m-0 w-full max-w-xl list-none divide-y divide-primary border-y border-primary p-0">
+                    {chapters.map(({ number, title, url }) => (
+                        <li key={url}>
+                            <Link
+                                to={url}
+                                state={{ newWindow: true }}
+                                className="group flex items-center gap-3 py-2 text-primary hover:text-primary"
+                            >
+                                <span className="w-6 shrink-0 font-code text-sm tabular-nums text-secondary">
+                                    {number.padStart(2, '0')}
+                                </span>
+                                <span className="min-w-0 flex-1 font-semibold group-hover:underline">{title}</span>
+                                <IconArrowRight className="size-4 shrink-0 text-secondary opacity-0 transition-[opacity,transform] group-hover:translate-x-0.5 group-hover:opacity-100" />
+                            </Link>
+                        </li>
+                    ))}
+                </ol>
                 <ButtonLink to="/handbook" state={{ newWindow: true }}>
-                    Read the handbook
+                    See the full handbook
                 </ButtonLink>
             </div>
-            <HoggieImage
-                src={hedgehogReadingIsMagicPng}
-                alt="A hedgehog reading the handbook"
-                height={250}
-                width={330}
-                className="justify-self-center @3xl:justify-self-end"
-                imgClassName="w-48 @3xl:w-60"
-            />
+            <div className="relative aspect-[4/3] w-full @3xl:col-start-1 @3xl:row-start-1">
+                <HandbookBook />
+                <img src={shockedHog} alt="" className="absolute bottom-0 left-0 z-10 w-[17%] -rotate-6" />
+                <img
+                    src={franticHog}
+                    alt=""
+                    className="absolute bottom-0 right-0 z-10 w-[19%] -rotate-3 -scale-x-100"
+                />
+            </div>
         </div>
     </section>
 )
