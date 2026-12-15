@@ -49,8 +49,6 @@ An important part of retention here is also to ensure support issues are fixed i
 
 An overview of how to drive expansion with a customer can be found in the [cross-selling](/handbook/growth/cross-selling/how-we-upsell-and-cross-sell) pages. 
 
-An upsell or cross-sell only pays off when the customer implements the new product well. If they need hands-on help with that, or are moving from another tool, see [how to get an FDE involved](/handbook/forward-deployed-engineering/how-to-get-fde-involved).
-
 ## Principles for visiting customers
 
 If you offer to do a meeting in person with a customer, they’ll then feel obliged to introduce you to other people to make good use of your time. Trying to get them to adopt more products can be a good trigger, but generally you should be matching the cadence for in-person meetings with the size of contract (ie. more regular for Very Large, less regular for Large). If necessary you can [request a budget for travel and accommodation](https://posthog.com/handbook/people/spending-money) in Brex.
