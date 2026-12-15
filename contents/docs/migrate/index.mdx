@@ -26,7 +26,7 @@ Historical migrations refer to ingesting and importing past data into PostHog fo
 
 ## The basics of migrating data into PostHog
 
-Start your migration by formatting your data correctly. There is no way to selectively delete event data in PostHog, so getting this right is critical. This means:
+Start your migration by formatting your data correctly. [Deleting specific events](/docs/privacy/data-storage#deleting-specific-events) needs a reviewed request and takes time, so getting this right is critical. This means:
 
 - **Using the correct event names.** For example, to capture a pageview event in PostHog, you capture a `$pageview` event. This might be different than the "name" other services use.
 
