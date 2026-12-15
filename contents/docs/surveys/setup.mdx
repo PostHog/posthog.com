@@ -20,7 +20,7 @@ posthog.init("<ph_project_token>", {
 
 ## Option 2: Custom UI (`type: "api"`)
 
-1. Enable `surveys_opt_in` in project settings and initialize `posthog-js >= 1.232.7` for `onSurveysLoaded` (`>= 1.249.2` for automatic seen-state tracking, `>= 1.435.0` for `onActiveMatchingSurveysChanged`). Set `opt_out_useragent_filter: true` in automated headless browsers so bot filtering doesn't drop events.
+1. Turn on **Enable surveys** in your project's survey settings, and initialize `posthog-js >= 1.232.7` for `onSurveysLoaded` (`>= 1.249.2` for automatic seen-state tracking, `>= 1.435.0` for `onActiveMatchingSurveysChanged`). Set `opt_out_useragent_filter: true` in automated headless browsers so bot filtering doesn't drop events.
 2. Wait for surveys and feature flags before reading matches. Do **not** call `getActiveMatchingSurveys()` directly inside `posthog.init`'s `loaded` callback (the surveys module finishes initializing after `loaded`). Subscribe with `onActiveMatchingSurveysChanged` (`posthog-js` 1.435.0+), or on older SDKs combine `onFeatureFlags` and `onSurveysLoaded` (`posthog-js` 1.232.7+) while cleaning up both unsubscribe functions, and filter for `survey.type === 'api'`:
 
 ```js-web
@@ -30,7 +30,12 @@ const unsubscribe = posthog.onActiveMatchingSurveysChanged((surveys) => {
     handleSurveys(apiSurveys)
 })
 
-// posthog-js 1.232.7 - 1.434.x (unsubscribe inner listener before re-subscribing and on cleanup)
+// cleanup: unsubscribe()
+```
+
+On `posthog-js` 1.232.7 to 1.434.x, use this instead. It unsubscribes the inner listener before it subscribes again:
+
+```js-web
 let unsubscribeSurveys
 const unsubscribeFlags = posthog.onFeatureFlags(() => {
     unsubscribeSurveys?.()
@@ -41,6 +46,8 @@ const unsubscribeFlags = posthog.onFeatureFlags(() => {
         })
     })
 })
+
+// cleanup: unsubscribeSurveys?.(); unsubscribeFlags()
 ```
 
 > **Note:** On `posthog-js >= 1.249.2`, capturing `survey sent` or `survey dismissed` automatically marks the survey as seen in `localStorage` and sets the response/dismissal person properties (include `$survey_iteration` for recurring surveys). See [mark a survey as seen](/docs/surveys/implementing-custom-surveys#mark-a-survey-as-seen) for backend capture.
@@ -61,6 +68,11 @@ posthog.capture("survey sent", {
     $survey_questions: survey.questions.map(({ id, question }) => ({ id, question })),
     [`$survey_response_${survey.questions[0].id}`]: surveyResponse,
     $survey_name: survey.name, // optional
+})
+
+posthog.capture("survey dismissed", {
+    $survey_id: survey.id,
+    $survey_iteration: survey.current_iteration,
 })
 ```
 
