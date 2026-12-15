@@ -73,7 +73,7 @@ export const HERO_EXPERIMENT_STEPS: Step[] = [
         description: (
             <>
                 PostHog ingests product signals from users and agents, and combines them with revenue and customer data
-                from Stripe, Supabase, Zendesk, and <SourceCountLink />. All your product context is stored in our{' '}
+                from <SourceCountLink />. All your product context is stored in our{' '}
                 <StepLink to="/warehouse">fully-managed warehouse</StepLink>.
             </>
         ),
@@ -95,8 +95,8 @@ export const HERO_EXPERIMENT_STEPS: Step[] = [
         description: (
             <>
                 PostHog monitors product signals 24/7 for problems and opportunities, and files them as reports to your{' '}
-                <StepLink to="/docs/self-driving/inbox">Inbox</StepLink>. Each report gives you and your agents the
-                context they need to make good decisions.
+                <StepLink to="/docs/self-driving/inbox">Inbox</StepLink>. Each report gives your agents the context they
+                need.
             </>
         ),
         Scene: ActScene,
@@ -121,19 +121,23 @@ export const ScaleSection = ({ className }: { className?: string }): JSX.Element
 
 export const StepsSection = ({
     steps = STEPS,
+    showHeading = true,
     showScale = true,
 }: {
     steps?: Step[]
+    showHeading?: boolean
     showScale?: boolean
 }): JSX.Element => {
     return (
         <section>
-            <h2 className="mb-3">
-                How PostHog helps you{' '}
-                <Emphasis className="bg-red/10 dark:bg-yellow/20 text-red dark:text-yellow">
-                    build better products
-                </Emphasis>{' '}
-            </h2>
+            {showHeading && (
+                <h2 className="mb-3">
+                    How PostHog helps you{' '}
+                    <Emphasis className="bg-red/10 dark:bg-yellow/20 text-red dark:text-yellow">
+                        build better products
+                    </Emphasis>{' '}
+                </h2>
+            )}
             {steps.map(({ title, description, Scene }, index) => (
                 <StepFrame key={title} number={index + 1} title={title} description={description}>
                     <Scene />

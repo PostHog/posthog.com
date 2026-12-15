@@ -196,10 +196,11 @@ const HeroExperimentVariant = ({ variant }: { variant: HeroExperimentVariant }) 
     <>
         <StepsSection
             steps={variant.startsWith('three-step') ? HERO_EXPERIMENT_STEPS.slice(0, 3) : HERO_EXPERIMENT_STEPS}
+            showHeading={false}
             showScale={false}
         />
-        <Customers />
         <ScaleSection />
+        <Customers />
         {variant.endsWith('free-cta') ? <PricingHero headingAs="h2" /> : <ShamelessCTASection />}
     </>
 )
