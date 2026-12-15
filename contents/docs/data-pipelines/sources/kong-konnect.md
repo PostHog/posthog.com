@@ -13,7 +13,7 @@ import SourceSetupIntro from "../_snippets/source-setup-intro.mdx"
 import SyncModes from "../_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../_snippets/dw-troubleshooting-link.mdx"
 
-The Kong Inc. (Kong Konnect) connector syncs api requests and more into the PostHog data warehouse, so you can analyze them alongside your product data.
+The Kong Inc. (Kong Konnect) connector syncs API request logs, daily service metrics, gateway entities, API products, Service Catalog scorecards, Metering & Billing data, AI Cost Management usage and budgets, and Dev Portal resources into the PostHog data warehouse. You can then analyze them alongside your product data.
 
 ## Prerequisites
 
@@ -40,7 +40,11 @@ You'll be asked for:
 
 <SyncModes />
 
-All Kong Inc. (Kong Konnect) tables are full refresh. Each sync replaces the contents of the table.
+Most Kong Inc. (Kong Konnect) tables are full refresh, because their endpoints have no timestamp filter. Each sync replaces the contents of the table. These tables can also sync incrementally:
+
+- `api_requests` – incremental on `request_start`.
+- `daily_service_metrics` – incremental on `day`. Each sync reads the last synced day again, because that day can still be in progress. The first sync reads at most the last 31 days, because the metrics API rejects older dates.
+- `ai_usage_events` – incremental on `time`. Each sync reads the last hour again, because Konnect accepts events up to one hour late. Only a full refresh picks up an event that arrives later than that.
 
 ## Configuration
 

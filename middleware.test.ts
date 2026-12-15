@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test, type TestContext } from 'node:test'
 
-import middleware from './middleware.ts'
+import middleware, { config } from './middleware.ts'
 import { MCP_SERVER_URL } from './src/constants/index.ts'
 
 const page = 'https://posthog.com/docs/product-analytics'
@@ -104,6 +104,40 @@ test('serves the MCP page brief to agents that fetch /mcp for a user', async (t)
     )
     assert.equal(await response?.text(), '# PostHog MCP server')
     assert.equal(String(fetch.mock.calls[0].arguments[0]), 'https://posthog.com/mcp.md')
+})
+
+test('serves the scale brief to agents that fetch /scale for a user', async (t) => {
+    const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('# PostHog at scale'))
+
+    const response = await middleware(
+        new Request('https://posthog.com/scale', { headers: { accept: 'text/markdown' } })
+    )
+    assert.equal(await response?.text(), '# PostHog at scale')
+    assert.equal(String(fetch.mock.calls[0].arguments[0]), 'https://posthog.com/scale.md')
+})
+
+test('serves the Slack app brief when /slack is asked for as Markdown', async (t) => {
+    const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('# PostHog Slack app'))
+
+    assert.ok(config.matcher.includes('/slack'))
+    const response = await middleware(
+        new Request('https://posthog.com/slack', { headers: { accept: 'text/markdown' } })
+    )
+    assert.equal(await response?.text(), '# PostHog Slack app')
+    assert.equal(String(fetch.mock.calls[0].arguments[0]), 'https://posthog.com/slack.md')
+})
+
+test('serves the FAQ and the pricing page as Markdown to agents that fetch them for a user', async (t) => {
+    const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('# Page'))
+
+    for (const path of ['/faq', '/pricing']) {
+        assert.ok(config.matcher.includes(path), path)
+        const response = await middleware(
+            new Request(`https://posthog.com${path}`, { headers: { 'user-agent': 'ChatGPT-User/1.0' } })
+        )
+        assert.equal(await response?.text(), '# Page', path)
+        assert.equal(String(fetch.mock.calls.at(-1)?.arguments[0]), `https://posthog.com${path}.md`)
+    }
 })
 
 const mcpClientHeaders = { accept: 'application/json, text/event-stream', 'content-type': 'application/json' }
@@ -278,7 +312,7 @@ test('logs why no Markdown was served, and requests for a Markdown URL', async (
     assert.equal(typeof lines[1].markdown_fetch_ms, 'number')
 })
 
-test("logs nothing when off, outside /docs, or for the middleware's own Markdown fetch", async (t) => {
+test("logs nothing when off, outside /docs and /pricing, or for the middleware's own Markdown fetch", async (t) => {
     const lines = mockSiblingAndLog(t)
     await middleware(new Request(page, { headers: { 'user-agent': 'Claude-User' } }))
     assert.equal(lines.length, 0)
@@ -287,8 +321,12 @@ test("logs nothing when off, outside /docs, or for the middleware's own Markdown
     await middleware(new Request(`${page}.md`, { headers: { [SUBREQUEST_HEADER]: '1' } }))
     await middleware(new Request('https://posthog.com/blog/some-post', { headers: { 'user-agent': 'Claude-User' } }))
     await middleware(new Request('https://posthog.com/docsearch', { headers: { 'user-agent': 'Claude-User' } }))
+    await middleware(
+        new Request('https://posthog.com/pricing-calculator', { headers: { 'user-agent': 'Claude-User' } })
+    )
     assert.equal(lines.length, 0)
 
     await middleware(new Request('https://posthog.com/docs', { headers: { 'user-agent': 'Claude-User' } }))
-    assert.equal(lines.length, 1)
+    await middleware(new Request('https://posthog.com/pricing/', { headers: { 'user-agent': 'Mozilla/5.0' } }))
+    assert.equal(lines.length, 2)
 })

@@ -29,7 +29,7 @@ If you haven't run async migrations 0005-0007 yet, or if they aren't available o
 
 - [New: Area chart visualization](#new-area-chart-visualization)
 - [New: URL breakdown normalisations](#new-url-breakdown-normalisations)
-- [New: Share recordings more easily](#new-share-recordings-more-easily)
+- [New: Share recordings more easily](#new-share-recordings-easily)
 - [New: Get beta features via our roadmap](#new-get-beta-features-via-our-roadmap)
 - [Boring legal bit: Policy updates](#boring-legal-bit-policy-updates)
 

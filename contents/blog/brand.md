@@ -30,7 +30,7 @@ Wrong. Let me explain why.
 
 ## "What would stop _me_ from using this thing?"
 
-This was the most important conversation [Tim](/community/profiles/27730) and I had before launching PostHog.
+This was the most important conversation <TeamMember name="Tim Glaser" showOnlyFirstName /> and I had before launching PostHog.
 
 It was going to be free on launch day, but we knew users would still be wary of wasting their time deploying a piece of software produced by a two-person startup. 
 

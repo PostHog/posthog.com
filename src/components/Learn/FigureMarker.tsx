@@ -64,6 +64,9 @@ export function useFigureGlossCollector(): { register: RegisterGloss; glosses: F
 
 export const FigureGlossProvider = FigureGlossContext.Provider
 
+/** Where the enclosing figure sits, sent with marker events. `Figure` sets it from its `placement` prop. */
+export const FigurePlacementContext = createContext<string | undefined>(undefined)
+
 /**
  * A numbered annotation: opens its gloss on hover or tap, and registers the gloss with the
  * enclosing figure so narrow readers get it as a printed key instead (no hover on touch).
@@ -86,11 +89,12 @@ export function FigureMarker({
 }): JSX.Element {
     const [open, setOpen] = useState(false)
     const posthog = usePostHog()
+    const placement = useContext(FigurePlacementContext)
     useRegisterFigureGloss(n, label, gloss)
     const onOpenChange = (next: boolean) => {
         setOpen(next)
         if (next) {
-            posthog?.capture('pocket_guide_interaction', { kind: 'marker_gloss', marker: label })
+            posthog?.capture('pocket_guide_interaction', { kind: 'marker_gloss', marker: label, placement })
         }
     }
     // No baked opacity-0: the wide-reader hover-reveal comes from the reader wrapper's

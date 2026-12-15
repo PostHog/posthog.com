@@ -105,7 +105,7 @@ Beyond literally communicating what PostHog is and what it does, we want to [equ
 - We help engineers build better products, faster.
 - PostHog already has all the data about how people use your product and how your product performs, like usage analytics, error tracking, session replays, logs, traces, and more. This lets you discover and understand issues and their context, but also feeds your self-driving loop.
 - We have all the products and context in one. This means less time spent patching separate services together and paying for them all separately. When builders (and their agents) need a new capability, they can just use PostHog.
-- Our team is technical and speaks the language of developers. Our engineers talk with customers to figure out what to build. Our support team are all former engineers and get into the nitty-gritty of issues. Our sales and CS teams are very technical too. They focus more on your use cases and implementation than steak dinners.
+- Our team is technical and speaks the language of developers. Our engineers talk with customers to figure out what to build. Our <SmallTeam slug="support">support team</SmallTeam> are all former engineers and get into the nitty-gritty of issues. Our sales and CS teams are very technical too. They focus more on your use cases and implementation than steak dinners.
 - We want engineers to self-serve. They can sign up and use all of the features of PostHog for free.
 
 > See [Why buy PostHog](/handbook/growth/sales/why-buy-posthog) and [How we make users happy](/handbook/making-users-happy).

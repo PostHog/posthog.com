@@ -168,6 +168,4 @@ This can seem like a chore, but remember: docs are where many customers fall in 
 
 -   [HTMX](https://htmx.org/docs/?utm_source=posthog-newsletter) for its single page skim- and searchability
 
--   [ClickHouse](https://clickhouse.com/docs/?utm_source=posthog-newsletter) for its comprehensive reference docs and function explanations.
-
 <NewsletterForm />

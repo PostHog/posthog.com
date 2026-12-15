@@ -47,7 +47,7 @@ This version includes a subsequent patch release (1.28.1) launched on **Septembe
 
 ### Significantly revamped performance
 
-When running on OSS ClickHouse, we now automatically create (during the weekends) columns for event and person properties which pre-process some of the heaviest operations when running queries. This can speed up your slower queries 2-25x.
+When running the open-source warehouse backend, we now automatically create (during the weekends) columns for event and person properties which pre-process some of the heaviest operations when running queries. This can speed up your slower queries 2-25x.
 
 ### Advanced engagement cohorts
 
@@ -132,7 +132,7 @@ Join us in helping make more products successful! We're currently hiring for the
 - Developer Educator
 - Senior Software Engineer
 - Staff Software Engineer
-- Senior C++/Clickhouse Engineer
+- Senior C++/Database Engineer
 
 Don't see a role for you? We're always looking for exceptional people, so reach out to us via our [Careers page](https://posthog.com/careers) for more info.
 

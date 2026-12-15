@@ -86,38 +86,46 @@ Events can have multiple property groups, and each group's properties will be in
 
 ## Downloading your schema with the CLI
 
-The PostHog CLI generates language definitions from your configured schemas.
+[hog](/docs/cli), the PostHog CLI, generates language definitions from your configured schemas.
 
 ### Install the CLI
 
 ```bash
-npm install -g @posthog/cli
+curl -fsSL https://posthog.com/install.sh | sh
 ```
+
+See [the CLI docs](/docs/cli#installation) for Windows, Homebrew, and npm.
 
 ### Authenticate
 
 ```bash
-posthog-cli login
+hog auth login
 ```
 
-This opens your browser to authorize the CLI with your PostHog account. Select your organization, project, and the API scopes to grant.
+This opens your browser. Check that the code matches the one in your terminal, select your organization and project, set the permissions to grant, and click **Approve**.
 
-![CLI authorization page](https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/cli_authorization_6e62c8a498.png)
+<div className="flex justify-center">
+  <ProductScreenshot
+    imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/hog_cli_authorization_1064bc1fdc.png"
+    alt="hog CLI authorization page"
+    classes="rounded max-w-sm"
+  />
+</div>
 
 ### Download your schema
 
-> **Note:** Schema management is currently an experimental feature. The `exp` prefix will be removed once the feature is stable.
-
 ```bash
-posthog-cli exp schema pull
+hog schema pull --language typescript
 ```
 
 The CLI will:
 
 1. Fetch your event schemas
-2. Prompt you for the output file path
+2. Prompt you for the output file path, unless you pass `--file`
 3. Generate typed definitions and save them to the specified file
-4. Update `posthog.json` with the schema hash
+4. Update `posthog.json` with the language, file path, and schema hash
+
+`--language` takes `typescript`, `golang`, or `python`. Later runs of `hog schema pull` without `--language` regenerate every language in `posthog.json`.
 
 When prompted for the output path, choose a location that's accessible from your application code (e.g., `src/lib/posthog-typed.ts` or `app/lib/posthog-typed.ts` for TypeScript).
 
@@ -130,7 +138,7 @@ On subsequent runs, the CLI only updates the file if your schema has changed.
 By default, `schema pull` for TypeScript generates a module that wraps `posthog-js` – you import it instead of `posthog-js` and get type-checked `capture()` calls. If your app uses a different SDK (e.g. `posthog-react-native` or `posthog-node`), pass `--sdk none` to generate only the event type definitions with no SDK import:
 
 ```bash
-posthog-cli exp schema pull --sdk none
+hog schema pull --language typescript --sdk none
 ```
 
 | Flag         | Output file         | What it generates                                                    |
@@ -143,10 +151,10 @@ The CLI saves the `sdk` setting in `posthog.json`, so subsequent runs remember y
 ### Check schema status
 
 ```bash
-posthog-cli exp schema status
+hog schema status
 ```
 
-This shows your current sync status, including the schema hash, last updated time, and number of events.
+This shows each generated file, whether it matches your schemas in PostHog, the number of events, and when it was last updated. It exits with code 1 when a generated file is missing or out of date, so you can run it in CI.
 
 ## Using typed events in your app
 
@@ -190,6 +198,14 @@ track("button_clicked", {
 ```
 
 ### Go
+
+The Go package that `schema pull` generates follows the posthog-go version in your `go.mod`. To choose it yourself, pass `--sdk posthog-go` for 1.x (`github.com/posthog/posthog-go`) or `--sdk posthog-go-v2` for 2.x (`github.com/posthog/posthog-go/v2`):
+
+```bash
+hog schema pull --language golang --sdk posthog-go-v2
+```
+
+The example below uses posthog-go 2.x. With the 1.x package, import `github.com/posthog/posthog-go` instead.
 
 ```go
 import (

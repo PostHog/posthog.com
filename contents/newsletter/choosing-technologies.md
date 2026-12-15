@@ -26,7 +26,7 @@ Over the past 12 months, we have:
 
 - Adopted C++ over Python to speed up SQL parsing.
 
-We did all this while shipping multiple new products, such as [web analytics](/docs/web-analytics), [mobile session replay](/blog/mobile-session-replay), and our [data warehouse](/data-warehouse), and dozens of new features for existing ones.
+We did all this while shipping multiple new products, such as [web analytics](/docs/web-analytics), [mobile session replay](/blog/mobile-session-replay), and our [data warehouse](/warehouse), and dozens of new features for existing ones.
 
 Ultimately, technology is just a tool to help us [build something people want](/handbook/making-users-happy). We always want to choose the **right** ones, but lengthy procurement processes would slowly kill us. [Shipping fast](https://newsletter.posthog.com/p/how-to-design-your-company-for-speed) isn’t optional.
 
@@ -50,13 +50,13 @@ Adopting new technologies is hard and expensive, so "nice to have" is not enough
 
 We find potential solutions in one of two ways:
 
-1. **What are other people using to solve the problem?** Technologies are by definition tools or services other people have used to solve problems. One reason [we chose ClickHouse](/blog/how-we-turned-clickhouse-into-our-eventmansion), for example, was that Cloudflare used it.
+1. **What are other people using to solve the problem?** Technologies are by definition tools or services other people have used to solve problems. One reason we chose the database behind our warehouse, for example, was that other companies already ran it at a much bigger scale than ours.
 
 2. **How have YOU solved this problem in the past?** It’s easier to solve problems you’ve encountered before. We lean on our team’s experience to evaluate options.
 
 Researching options and evaluation happens simultaneously because our team knows some options can be written off immediately.
 
-When we were looking for [scalable replacements for Postgres](/blog/how-we-turned-clickhouse-into-our-eventmansion) in our early days, for example, we knew we needed it to be open source and self-hostable. This immediately eliminated options like Snowflake, Redshift, or BigQuery.
+When we were looking for scalable replacements for Postgres in our early days, for example, we knew we needed it to be open source and self-hostable. This immediately eliminated options like Snowflake, Redshift, or BigQuery.
 
 <NewsletterForm />
 
@@ -86,7 +86,7 @@ Every problem has its own set of evaluation criteria, but there are some recurri
 
 - **Performance** – We ingest billions of events per day and this will only grow. We need technology that can keep up and scale to 100x where we are today.
 
-- **Cost** – [Being the cheapest option](/handbook/how-we-make-money) is an important [pricing principle](/newsletter/pricing-advice) for us. This means we always look for ways to reduce costs, such as using S3 for replay storage instead of ClickHouse, which helped us [make replays drastically cheaper](/blog/session-replay-pricing).
+- **Cost** – [Being the cheapest option](/handbook/how-we-make-money) is an important [pricing principle](/newsletter/pricing-advice) for us. This means we always look for ways to reduce costs, such as using S3 for replay storage instead of our warehouse, which helped us [make replays drastically cheaper](/blog/session-replay-pricing).
 
 - **Reliability** – Companies rely on us to handle business-critical data. We need to maintain a high uptime and availability. Technologies we choose need to prove they are reliable and handle failures gracefully.
 
@@ -165,11 +165,11 @@ Because technologies have such a big impact in the long run, we often spend sign
 
 - Next steps
 
-We even evaluate our most cherished technologies to ensure they are the right long-term choice. We've long been advocates of ClickHouse, but we still consider and test other technologies, such as ByConity and Apache Iceberg.
+We even evaluate our most cherished technologies to ensure they are the right long-term choice. We've long been happy with our warehouse stack, but we still consider and test other technologies, such as ByConity and Apache Iceberg.
 
 We do this because we want to build a technology stack that supports our long-term strategy:
 
-- **Provide every tool needed to build successful products.** This requires separation of compute and storage (this is tightly coupled in ClickHouse), flexibility in query optimization, and interoperability with future technologies.
+- **Provide every tool needed to build successful products.** This requires separation of compute and storage (this is tightly coupled in our events warehouse), flexibility in query optimization, and interoperability with future technologies.
 
 - **Be the source of truth for customer and product data.** We want to build towards handling exabytes of data stored and petabytes of data queried per day. This means managing different schemas, improving offline storage, support for formats like Iceberg and Parquet, and more.
 

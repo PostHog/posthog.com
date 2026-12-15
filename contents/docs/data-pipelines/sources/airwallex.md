@@ -37,7 +37,30 @@ You'll be asked for:
 
 <SyncModes />
 
-All Airwallex tables are full refresh. Each sync replaces the contents of the table.
+Most Airwallex tables support incremental and append-only sync. PostHog sends the last synced value as the time filter of the Airwallex API, so each sync fetches only new rows:
+
+| Table                   | Incremental field |
+| ----------------------- | ----------------- |
+| `FinancialTransactions` | `created_at`      |
+| `Deposits`              | `created_at`      |
+| `PaymentIntents`        | `created_at`      |
+| `PaymentAttempts`       | `created_at`      |
+| `Refunds`               | `created_at`      |
+| `Customers`             | `created_at`      |
+| `Settlements`           | `settled_at`      |
+| `Beneficiaries`         | `created_at`      |
+| `Transfers`             | `created_at`      |
+| `GlobalAccounts`        | `created_at`      |
+| `Invoices`              | `created_at`      |
+| `Subscriptions`         | `created_at`      |
+| `BillingCustomers`      | `created_at`      |
+| `PaymentDisputes`       | `updated_at`      |
+| `CreditNotes`           | `created_at`      |
+| `Conversions`           | `created_at`      |
+
+`PaymentDisputes` syncs on `updated_at`, so incremental syncs also get disputes that change stage or status after they are created. The Airwallex API returns only 31 days of conversions for each request, so PostHog reads `Conversions` in windows of 31 days.
+
+The other tables (`SubscriptionItems`, `InvoiceLineItems`, `Products`, and `Prices`) use full refresh, because their Airwallex endpoints don't have a time filter. Each sync replaces the contents of these tables.
 
 ## Configuration
 

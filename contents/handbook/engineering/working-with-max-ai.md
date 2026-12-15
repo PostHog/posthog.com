@@ -4,7 +4,7 @@ sidebar: Handbook
 showTitle: true
 ---
 
-PostHog AI lets users interact with PostHog's products through a chat interface and other shortcuts throughout the platform. The <SmallTeam slug="posthog-ai" /> is responsible for building and maintaining the AI platform.
+PostHog AI lets users interact with PostHog's products through a chat interface and other shortcuts throughout the platform. The <SmallTeam slug="self-driving" /> is responsible for building and maintaining the AI platform.
 
 ## What is PostHog AI?
 
@@ -51,7 +51,7 @@ If you need AI capabilities for your product area:
 
 ## Resources
 
--   <SmallTeam slug="posthog-ai">PostHog AI team page</SmallTeam>
+-   <SmallTeam slug="self-driving">Self-Driving team page</SmallTeam>
 -   [PostHog AI objectives](/teams/posthog-ai#objectives)
 -   [PostHog AI documentation](/docs/posthog-ai)
 

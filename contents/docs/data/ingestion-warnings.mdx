@@ -30,6 +30,7 @@ List of ingestion warnings:
 
 - [Refused to merge with an illegal distinct ID](#refused-to-merge-with-an-illegal-distinct-id)
 - [Refused to merge an already identified user](#refused-to-merge-an-already-identified-user)
+- [A merge exceeded its distinct ID move limit and was dropped](#a-merge-exceeded-its-distinct-id-move-limit-and-was-dropped)
 - [Refused to process event with invalid UUID](#refused-to-process-event-with-invalid-uuid)
 - [Ignored an invalid timestamp, event was still ingested](#ignored-an-invalid-timestamp-event-was-still-ingested)
 - [An event was sent more than 23 hours in the future](#an-event-was-sent-more-than-23-hours-in-the-future)
@@ -62,13 +63,21 @@ See our [identify docs](/docs/product-analytics/identify) for what happens when 
 
 See our [identify docs](/docs/product-analytics/identify#how-to-merge-users) for details on how we handle duplicate users.
 
+## A merge exceeded its distinct ID move limit and was dropped
+
+An `identify`, `alias`, or `$merge_dangerously` call tried to merge a person who has more distinct IDs than one merge can move. PostHog doesn't merge the two persons, so both stay separate. The event that triggered the merge isn't ingested.
+
+The warning details include the source and target distinct IDs and the event UUID.
+
+This usually means one person has collected a very large number of distinct IDs, for example because a shared or hardcoded ID is passed to `identify` or `alias` for many users. Fix your instrumentation so each user gets a unique ID. See our [identify docs](/docs/product-analytics/identify) for how merging works.
+
 ## Refused to process event with invalid UUID
 
 PostHog drops events with invalid UUIDs.
 
 On legacy capture, there are very few cases where it would be good to provide an event UUID, because PostHog generates these for you. On [capture v1](/docs/api/capture-v1#event-uuids), every event must carry a `uuid`, and PostHog SDKs generate it.
 
-When generating UUIDs, there are many gotchas to be aware of. For example, deduping based on event UUID is not guaranteed due to how merges work in [ClickHouse](/docs/how-posthog-works/clickhouse).
+When generating UUIDs, there are many gotchas to be aware of. For example, deduping based on event UUID is not guaranteed due to how merges work in our warehouse.
 
 ## Ignored an invalid timestamp, event was still ingested
 
@@ -114,7 +123,7 @@ After deleting an affected person, their next event creates a new person profile
 
 ## Ingested event after shortening its distinct ID to the 200 character limit
 
-PostHog shortens any `distinct_id` longer than 200 characters to its first 200 characters and ingests the event under the shortened ID. The same limit applies to [session replay](/docs/session-replay) events, which are ingested under the shortened ID without a warning.
+PostHog shortens any `distinct_id` longer than 200 characters to its first 200 characters and ingests the event under the shortened ID. [Session replay](/docs/session-replay) events are shortened the same way and raise this warning too.
 
 [Capture v1](/docs/api/capture-v1#limits-and-validation) doesn't shorten distinct IDs. It drops an event whose distinct ID is over 200 bytes and raises [Discarded event whose distinct ID exceeds the size limit](#capture-v1-validation-warnings) instead.
 
@@ -245,17 +254,17 @@ These warnings apply to [AI Observability](/docs/llm-analytics) events.
 
 [Capture v1](/docs/api/capture-v1) checks each event on its own and drops only the events with a problem. It also tells your SDK which events it dropped, and why, in the [result details](/docs/api/capture-v1#result-details). A few problems still reject the whole request with a `400`. A request PostHog can't parse, such as one with a missing field or a field of the wrong type, gets a `400` [`request_parsing_error`](/docs/api/capture-v1#field-types) and raises no warning.
 
-| Warning | Cause |
-| --- | --- |
-| Discarded event whose name exceeds the length limit | The event name is longer than 200 bytes. |
-| Discarded event whose distinct ID exceeds the size limit | The `distinct_id` is longer than 200 bytes. |
-| Discarded event with an invalid timestamp | The `timestamp` isn't in RFC 3339 format. |
-| Discarded event with malformed properties | `properties` isn't a JSON object. |
-| Discarded event with invalid capture options | `options` isn't a JSON object, or an [option](/docs/api/capture-v1#event-options) value can't be read. The warning names the options. |
-| Rejected a request containing no events | The `batch` was empty. |
-| Rejected a batch with invalid metadata | `created_at` wasn't in RFC 3339 format. Nothing in the request was stored. |
-| Rejected a batch containing an event with no UUID | An event's `uuid` was empty. Nothing in the request was stored. |
-| Rejected a batch containing an event with an invalid UUID | An event's `uuid` wasn't a valid UUID. Nothing in the request was stored. |
+| Warning                                                               | Cause                                                                                                                                                                  |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Discarded event whose name exceeds the length limit                   | The event name is longer than 200 bytes.                                                                                                                               |
+| Discarded event whose distinct ID exceeds the size limit              | The `distinct_id` is longer than 200 bytes.                                                                                                                            |
+| Discarded event with an invalid timestamp                             | The `timestamp` isn't in RFC 3339 format.                                                                                                                              |
+| Discarded event with malformed properties                             | `properties` isn't a JSON object.                                                                                                                                      |
+| Discarded event with invalid capture options                          | `options` isn't a JSON object, or an [option](/docs/api/capture-v1#event-options) value can't be read. The warning names the options.                                  |
+| Rejected a request containing no events                               | The `batch` was empty.                                                                                                                                                 |
+| Rejected a batch with invalid metadata                                | `created_at` wasn't in RFC 3339 format. Nothing in the request was stored.                                                                                             |
+| Rejected a batch containing an event with no UUID                     | An event's `uuid` was empty. Nothing in the request was stored.                                                                                                        |
+| Rejected a batch containing an event with an invalid UUID             | An event's `uuid` wasn't a valid UUID. Nothing in the request was stored.                                                                                              |
 | Discarded events that reused another event's UUID in the same request | Two or more events in one request had the same `uuid`. PostHog kept the first and dropped the rest. Give every event its own [UUID](/docs/api/capture-v1#event-uuids). |
 
 ## Query warnings via MCP

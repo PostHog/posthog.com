@@ -4,11 +4,11 @@ sidebar: Handbook
 showTitle: true
 ---
 
-When things break, we need to make sure users know what's happening and feel supported through it. This page covers how the support team handles incidents - what we do, when we do it, and how we stay aligned with [engineering](https://posthog.com/handbook/engineering/operations/incidents), [marketing](https://posthog.com/handbook/marketing/incident-comms), and [sales](https://posthog.com/handbook/growth/sales/communications-templates-incidents).
+When things break, we need to make sure users know what's happening and feel supported through it. This page covers how the <SmallTeam slug="support">support team</SmallTeam> handles incidents - what we do, when we do it, and how we stay aligned with [engineering](https://posthog.com/handbook/engineering/operations/incidents), [marketing](https://posthog.com/handbook/marketing/incident-comms), and [sales](https://posthog.com/handbook/growth/sales/communications-templates-incidents).
 
 ## Raising an incident
 
-Anyone can and should raise an incident if they suspect there is one. This includes support team members. When in doubt, always raise an incident - it's much better to declare something that turns out not to be an incident than to miss a real one.
+Anyone can and should raise an incident if they suspect there is one. This includes <SmallTeam slug="support">support team</SmallTeam> members. When in doubt, always raise an incident - it's much better to declare something that turns out not to be an incident than to miss a real one.
 
 Declaring an incident doesn't trigger any external notifications. It just creates an incident channel and alerts the right people internally.
 
@@ -29,11 +29,11 @@ Once you've raised the incident, you should raise your hand to watch it from a s
 
 ## When an incident is declared
 
-When an incident gets declared, our <PrivateLink url="https://app.incident.io/posthog/settings/workflows/01J90ZX25Z3TR822JJCDKD572S">incident.io workflow</PrivateLink> automatically posts to #team-support. This post asks for someone from support to raise their hand and take ownership of watching the incident. All members of the support team are responsible for making sure that an incident has a Support Watcher assigned during business hours.
+When an incident gets declared, our <PrivateLink url="https://app.incident.io/posthog/settings/workflows/01J90ZX25Z3TR822JJCDKD572S">incident.io workflow</PrivateLink> automatically posts to #team-support. This post asks for someone from support to raise their hand and take ownership of watching the incident. All members of the <SmallTeam slug="support">support team</SmallTeam> are responsible for making sure that an incident has a Support Watcher assigned during business hours.
 
-Support team members aren't automatically added to incident channels. You can keep an eye on #incidents for an overview of what's currently open. When you raise your hand in #team-support to watch an incident, join the incident channel using the link in the workflow post.
+<SmallTeam slug="support">Support team</SmallTeam> members aren't automatically added to incident channels. You can keep an eye on #incidents for an overview of what's currently open. When you raise your hand in #team-support to watch an incident, join the incident channel using the link in the workflow post.
 
-When you join the incident channel, you'll be <PrivateLink url="https://app.incident.io/posthog/settings/workflows/01KBG1T8DHEFQXQQ0KJ1AVR002">automatically assigned</PrivateLink> the <PrivateLink url="https://app.incident.io/posthog/settings/incident-roles">Support Watcher role</PrivateLink> in incident.io. This makes it clear and visible to both the support team and the incident team who is managing the incident from a support perspective.
+When you join the incident channel, you'll be <PrivateLink url="https://app.incident.io/posthog/settings/workflows/01KBG1T8DHEFQXQQ0KJ1AVR002">automatically assigned</PrivateLink> the <PrivateLink url="https://app.incident.io/posthog/settings/incident-roles">Support Watcher role</PrivateLink> in incident.io. This makes it clear and visible to both the <SmallTeam slug="support">support team</SmallTeam> and the incident team who is managing the incident from a support perspective.
 
 If nobody from support joins the incident channel, the incident lead will get a <PrivateLink url="https://app.incident.io/posthog/settings/nudges/01KBG0YDAFEEHBW1PGNPJX09TC/edit">nudge</PrivateLink> reminding them to assign the Support Watcher role, along with a note that support only watches incidents during business hours.
 
@@ -48,14 +48,14 @@ Once you've raised your hand and joined the incident channel, you'll be assigned
 - Looking through existing tickets in the queue to see if any were opened because of this incident
 - Creating a standardized response (if appropriate) for responding to customers about the incident
 - Checking for new tickets coming into the support queue during the incident
-- Passing along relevant updates or highlights to the rest of the support team in #team-support
+- Passing along relevant updates or highlights to the rest of the <SmallTeam slug="support">support team</SmallTeam> in #team-support
 - Understanding the user impact so the team can respond to tickets accurately
 
-Your job isn't to fix the incident. Your job is to be the bridge between the incident response and the support team, and to make sure users opening tickets get accurate information.
+Your job isn't to fix the incident. Your job is to be the bridge between the incident response and the <SmallTeam slug="support">support team</SmallTeam>, and to make sure users opening tickets get accurate information.
 
 ## Using the status page
 
-The status page is our source of truth during incidents. The incident lead is typically responsible for keeping it updated, but as the support team member watching the incident, you should make sure the messaging is clear and customer-friendly.
+The status page is our source of truth during incidents. The incident lead is typically responsible for keeping it updated, but as the <SmallTeam slug="support">support team</SmallTeam> member watching the incident, you should make sure the messaging is clear and customer-friendly.
 
 Review the status page messaging when it's updated to ensure:
 - The impact is described in terms customers will understand (not just "elevated errors" or technical jargon)
@@ -105,7 +105,7 @@ Don't send generic "we're working on it" messages. Use the standardized response
 Example response:
 > Hey - yes, we're seeing this too. There's an incident affecting feature flag requests right now. You can follow updates on our [status page](https://status.posthog.com), but the short version is that flags are returning but with higher latency than normal. The team is working on it and we'll update the status page as we know more. I'll be sure to let you know when it's resolved.
 
-**Important:** Always tag incident-related tickets with `incident/[number]` (e.g. incident/123). This helps us track the user impact and keeps everything organized. Anyone on the support team responding to incident-related tickets should do this, not just the person watching the incident.
+**Important:** Always tag incident-related tickets with `incident/[number]` (e.g. incident/123). This helps us track the user impact and keeps everything organized. Anyone on the <SmallTeam slug="support">support team</SmallTeam> responding to incident-related tickets should do this, not just the person watching the incident.
 
 If you're seeing the same issue across multiple tickets, drop a note in the incident channel. Sometimes support spots patterns before monitoring does. Also share this in #team-support so the rest of the team knows what to expect.
 
@@ -117,7 +117,7 @@ Before creating any proactive tickets, check with the incident lead and coordina
 
 ## Keeping the team updated
 
-As the person watching the incident, keep the rest of the support team informed in #team-support. Share:
+As the person watching the incident, keep the rest of the <SmallTeam slug="support">support team</SmallTeam> informed in #team-support. Share:
 
 - Major updates about what's happening
 - Changes to the user impact
@@ -130,7 +130,7 @@ You don't need to copy every single update from the incident channel. Just share
 
 For an incident that requires external comms, Marketing will appoint a [Comms Lead](https://posthog.com/handbook/marketing/incident-comms). They own external communication strategy. We don't.
 
-As the support team member watching the incident, you should coordinate with the Comms Lead:
+As the <SmallTeam slug="support">support team</SmallTeam> member watching the incident, you should coordinate with the Comms Lead:
 - Coordinate on phrasing a standardized response (see 'Creating a standardized response for the incident' above)
 - If you're seeing patterns in support tickets that might inform their messaging
 - If you need help with a particularly complex or sensitive customer communication

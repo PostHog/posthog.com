@@ -27,23 +27,17 @@ So let's get into it: what does super scalable mean and what else did we do sinc
 
 ## Release Notes
 
-### [ClickHouse 👆🏠](https://github.com/PostHog/posthog/pulls?page=1&q=is%3Apr+clickhouse+is%3Aclosed)
+### A new analytics warehouse 👆🏠
 
-![ClickHouse Screenshot](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/array/clickhouse.png)
-<small class="centered">_A ClickHouse query completing in a fifth of a second (Click image to expand)_</small>
+If you've followed our progress on GitHub over the past months, you'll know that our new warehouse has been the talk of the town.
 
+It's a column-oriented analytics database or, in simple terms: a **very fast database**.
 
-If you've followed our progress on GitHub over the past months, you'll know that ClickHouse has been the talk of the town.
+As you may know, we have been using the well-established and reliable PostgreSQL until now, but from here on out our Enterprise Edition will be using our new warehouse instead. PostgreSQL remains a great option for lower volumes, but, for companies that handle huge event volumes, the warehouse is a much better choice. 
 
-In their own words, ClickHouse is "a column-oriented database management system (DBMS) for online analytical processing of queries (OLAP)". 
+On our cloud version we handle event numbers in the nine figures, and the new warehouse has drastically reduced the execution time for all of our queries. 
 
-Or, in simple terms: it's a **very fast database**.
-
-As you may know, we have been using the well-established and reliable PostgreSQL until now, but from here on out our Enterprise Edition will be using ClickHouse instead. PostgreSQL remains a great option for lower volumes, but, for companies that handle huge event volumes, ClickHouse is a much better choice. 
-
-On our cloud version we handle event numbers in the nine figures, and implementing ClickHouse has drastically reduced the execution time for all of our queries. 
-
-If you're interested in using PostHog with ClickHouse, send us an email at [contact us](/talk-to-a-human) to find out more.
+If you're interested in using PostHog with the new warehouse, send us an email at [contact us](/talk-to-a-human) to find out more.
 
 ### [Command Palette](https://github.com/PostHog/posthog/pull/1819)
 
@@ -258,9 +252,9 @@ Or perhaps you're not either but think you'd still be a good fit for PostHog?
 [We want you!](https://posthog.com/careers) 
 
 
-## Bonus: ClickHouse in a Nutshell
+## Bonus: Our new warehouse in a nutshell
 
-If you're still a little confused about ClickHouse, this might help:
+If you're still a little confused about our new warehouse, this might help:
 
 ### Before
 

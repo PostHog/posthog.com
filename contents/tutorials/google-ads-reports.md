@@ -49,7 +49,7 @@ After creating the bucket and uploading data, we must set up access. To do this:
 
 1. Open [IAM](https://console.aws.amazon.com/iam/home) and create a new policy to enable access to this bucket.
 2. On the left under **Access management**, select **Policies**, and click **Create policy**.
-3. Select the **JSON** tab and paste the read-only policy from our [S3 source docs](/docs/data-pipelines/sources/s3#create-an-access-key). Replace `your-bucket` with your bucket name, such as `ian-google-ads-reports`.
+3. Select the **JSON** tab and paste the read-only policy from our [S3 source docs](/docs/data-pipelines/sources/s3#access-keys). Replace `your-bucket` with your bucket name, such as `ian-google-ads-reports`.
 4. Click **Next,** give your policy a name, and click **Create policy**.
 
 With your new policy, you can create a user and give them access to the bucket by attaching the policy.

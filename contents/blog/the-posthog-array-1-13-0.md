@@ -99,7 +99,7 @@ We've also made all annotations [default to being global](https://github.com/Pos
 * We [added a missing migration](https://github.com/PostHog/posthog/pull/1311) for ActionStep URL.
 * [Warnings on running local tests](https://github.com/PostHog/posthog/pull/1308) now don't appear.
 * The experiments tab in the navigation didn't have a highlight. [Now it does](https://github.com/PostHog/posthog/pull/1298). That was weird.
-* We [moved most of the analytics logic](https://github.com/PostHog/posthog/pull/1280) into a `queries` folder. This means it's in one place and in the future will make a ClickHouse integration way easier.
+* We [moved most of the analytics logic](https://github.com/PostHog/posthog/pull/1280) into a `queries` folder. This means it's in one place and in the future will make a new warehouse backend way easier.
 
 ## Favorite Issue
 
@@ -114,7 +114,7 @@ We have had a lot of demand for very high volume deployments. We ran a ton of te
 
 ## PostHog News
 
-We're testing out more scalable databases as we've had several teams start using us with 600+ events/second. We are going to build on ClickHouse for our Enterprise version.
+We're testing out more scalable databases as we've had several teams start using us with 600+ events/second. We are going to build a new analytics warehouse for our Enterprise version.
 
 On the team side, we welcomed Yakko as a Technical Writer and Developer - you'll see his work in our Docs, which are getting a serious overhaul. Paolo has also joined as our first Growth Engineer. We'll release a blog post explaining what he's up to!
 

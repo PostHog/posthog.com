@@ -10,13 +10,13 @@ This page explains how teams collaborate on AI features at PostHog. For a high-l
 
 ### The PostHog AI team
 
-The <SmallTeam slug="posthog-ai" /> is responsible for the architecture, performance, and UX/UI of the AI platform. We build and maintain the core infrastructure – the MCP server, skills system, PostHog AI in the web, background sandboxed agents, and shared tooling (`search`, `read_data`, `read_taxonomy`, `enable_mode`). We're also proactive when we see big opportunities for PostHog or when new capabilities can be used across multiple products, like SQL generation or universal filtering.
+The <SmallTeam slug="self-driving" /> is responsible for the architecture, performance, and UX/UI of the AI platform. We build and maintain the core infrastructure – the MCP server, skills system, PostHog AI in the web, background sandboxed agents, and shared tooling (`search`, `read_data`, `read_taxonomy`, `enable_mode`). We're also proactive when we see big opportunities for PostHog or when new capabilities can be used across multiple products, like SQL generation or universal filtering.
 
 ### The PostHog Desktop team
 
 <SmallTeam slug="surfaces" /> builds PostHog Desktop, an agent-powered product workspace. Everything you and your team need to build and manage your self-driving product. The product is organized around channels that create a multiplayer experience around working with agents, then augment the agent sessions with PostHog's data and channel context that learns over time
 
-The PostHog Desktop team owns the desktop app and the task execution pipeline.
+The <SmallTeam slug="surfaces">PostHog Desktop team</SmallTeam> owns the desktop app and the task execution pipeline.
 
 ### The Self-driving team
 
@@ -125,5 +125,5 @@ API field descriptions flow through the entire pipeline and become what agents r
 
 For questions about working with the AI platform:
 - **Slack**: #team-posthog-ai
-- **Team page**: <SmallTeam slug="posthog-ai" />
+- **Team page**: <SmallTeam slug="self-driving" />
 - **Objectives**: [Current goals and initiatives](/teams/posthog-ai/objectives)

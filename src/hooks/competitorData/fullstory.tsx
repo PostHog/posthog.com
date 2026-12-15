@@ -1,5 +1,5 @@
 export const fullstory = {
-    name: 'FullStory',
+    name: 'Fullstory',
     key: 'fullstory',
     assets: {
         icon: '/images/competitors/fullstory.svg',
