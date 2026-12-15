@@ -119,7 +119,10 @@ Some issuers put the stable IDs inside an object. For example, a Kubernetes serv
 A required claim that starts with `/` is a [JSON Pointer](https://datatracker.ietf.org/doc/html/rfc6901) into the token's claims. `/kubernetes.io/serviceaccount/uid` matches the `uid` in the example above.
 
 - Each `/` starts the next level. A dot is part of the name, so `kubernetes.io` is one name.
+- A pointer names 2 to 4 levels, such as `/a/b` or `/a/b/c/d`. For a top-level claim, write its name without the `/`.
+- No name can be empty, so `//` isn't allowed.
 - Inside a name, write `/` as `~1` and `~` as `~0`.
+- PostHog reads at most 100 values inside a token's objects. A token with more is refused.
 - The first name can't be a claim that a required claim can't use, such as `sub`.
 - The value the pointer finds must be text, `true`, `false` or a whole number. A list, an object or a missing value never matches.
 
