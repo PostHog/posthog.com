@@ -74,7 +74,7 @@ export const HERO_EXPERIMENT_STEPS: Step[] = [
         description: (
             <>
                 PostHog ingests product signals from users and agents, and combines them with revenue and customer data
-                from <SourceCountLink />. All your product context is stored in our{' '}
+                from <SourceCountLink />. All your context is stored in our{' '}
                 <StepLink to="/warehouse">fully-managed warehouse</StepLink>.
             </>
         ),
@@ -115,7 +115,24 @@ export const HERO_EXPERIMENT_STEPS: Step[] = [
     },
 ]
 
-export const ScaleSection = ({ className, heading }: { className?: string; heading?: string }): JSX.Element | null => {
+export const HERO_EXPERIMENT_SCALE_INTRO = (
+    <>
+        No servers to babysit. Need massive scale? <StepLink to="/talk-to-a-human">Talk to a human</StepLink>.{' '}
+        <StepLink to="/docs/privacy/soc2">SOC 2 Type 2</StepLink> compliant. US and EU{' '}
+        <StepLink to="/docs/privacy/data-storage">residency options</StepLink>.{' '}
+        <StepLink to="/docs/privacy/hipaa-compliance">BAA</StepLink> available on request.
+    </>
+)
+
+export const ScaleSection = ({
+    className,
+    heading,
+    description,
+}: {
+    className?: string
+    heading?: string
+    description?: React.ReactNode
+}): JSX.Element | null => {
     // PREVIEW ONLY: remove the fallback before merge.
     const scaleData = useStaticScaleData() ?? PREVIEW_SCALE_DATA
     if (!scaleData) return null
@@ -123,6 +140,7 @@ export const ScaleSection = ({ className, heading }: { className?: string; headi
     return (
         <section className={className}>
             <h2 className="mb-3">{heading}</h2>
+            {description && <p className="mb-4">{description}</p>}
             <Highlights data={scaleData} headingLevel="h3" />
         </section>
     )

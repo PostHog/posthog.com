@@ -3,7 +3,12 @@ import ReaderView from 'components/ReaderView'
 import { useApp } from '../../../context/App'
 import { useWindow } from '../../../context/Window'
 import ShamelessCTASection from 'components/Home/Sections/ShamelessCTASection'
-import { HERO_EXPERIMENT_STEPS, ScaleSection, StepsSection } from 'components/Home/DataStory'
+import {
+    HERO_EXPERIMENT_SCALE_INTRO,
+    HERO_EXPERIMENT_STEPS,
+    ScaleSection,
+    StepsSection,
+} from 'components/Home/DataStory'
 import HitCounter from 'components/Home/HitCounter'
 import Link from 'components/Link'
 import { IconHeadset, IconPlayFilled } from '@posthog/icons'
@@ -199,8 +204,8 @@ const HeroExperimentVariant = ({ variant }: { variant: HeroExperimentVariant }) 
             showHeading={false}
             showScale={false}
         />
-        <ScaleSection heading="Scale is our problem, not yours" />
-        <Customers title="Companies building with PostHog" />
+        <ScaleSection heading="Scale is our problem, not yours" description={HERO_EXPERIMENT_SCALE_INTRO} />
+        <Customers title="Here are some logos (of real users)" subtitle="Join 500,000+ teams shipping with PostHog" />
         {variant.endsWith('free-cta') ? <PricingHero headingAs="h2" /> : <ShamelessCTASection />}
     </>
 )

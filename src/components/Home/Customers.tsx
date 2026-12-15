@@ -227,9 +227,11 @@ export const companyAttributes: Record<string, string[]> = {
 export const Customers = ({
     tableClassName = '',
     title = 'Hall of Fame',
+    subtitle,
 }: {
     tableClassName?: string
     title?: string
+    subtitle?: string
 }) => {
     const { getCustomers, hasCaseStudy } = useCustomers()
     const [currentBreakdown, setCurrentBreakdown] = useState('devTool')
@@ -353,6 +355,7 @@ export const Customers = ({
     return (
         <div id="customers">
             <h2 className="mb-3">{title}</h2>
+            {subtitle && <p className="mb-4">{subtitle}</p>}
             <div className="@container">
                 <div className="relative grid grid-cols-2 gap-x-2 @lg:gap-x-4">
                     {groups.map((group, index) => (
