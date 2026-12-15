@@ -241,6 +241,11 @@
             "statusCode": 301
         },
         {
+            "source": "/hog",
+            "destination": "/cli",
+            "statusCode": 302
+        },
+        {
             "source": "/docs/libraries/capture-v1:ext(\\.md)?",
             "destination": "/docs/libraries:ext?",
             "statusCode": 301

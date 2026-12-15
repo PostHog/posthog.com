@@ -301,7 +301,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
                                 const tab = (event.target as HTMLElement).closest<HTMLElement>('[role="tab"]')
                                 if (tab) revealTab(event.currentTarget, tab)
                             }}
-                            className={`min-w-0 shrink overflow-x-auto ${scrollbarHidden}`}
+                            className={`min-w-0 shrink !auto-cols-max overflow-x-auto ${scrollbarHidden}`}
                         >
                             {snippets.map((snippet) => (
                                 <Tabs.Tab key={snippet.id} value={snippet.id} className="font-code">
