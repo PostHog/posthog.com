@@ -10,8 +10,10 @@ import { useUser } from 'hooks/useUser'
 import { SQUEAK_HOST } from 'lib/strapi'
 import { withLearnSidebar } from './LearnSidebar'
 import { useApp } from '../../../context/App'
-import { POSTHOG_DISCORD_INVITE_URL } from './useDiscordSessions'
 import './Show/show.css'
+
+// The newsletter with the Learn sidebar. The flyer's link and its tear-off both go here.
+const NEWSLETTER_URL = withLearnSidebar('/newsletter')
 
 /*
  * The Learn with friends corkboard on the Learn home. Everything on it follows the Hoglitos illustration guide, like
@@ -256,7 +258,7 @@ function ForumStickyNote(): JSX.Element {
     } ${h - c - 1} ${w} ${h - c} Z`
     return (
         <Link
-            to="/questions"
+            to="/community/forum"
             className="relative flex aspect-square w-[173px] shrink-0 rotate-[2deg] flex-col gap-2 p-3.5 !text-black !no-underline transition-transform duration-200 ease-out hover:-translate-y-1"
         >
             <span ref={ref} aria-hidden="true" className="absolute inset-0">
@@ -392,12 +394,12 @@ function BuildModeFlyer(): JSX.Element {
         event.preventDefault()
         setTorn(new Set(torn).add(next))
         setFalling(next)
-        window.setTimeout(() => navigate('/newsletter'), TEAR_MS)
+        window.setTimeout(() => navigate(NEWSLETTER_URL), TEAR_MS)
     }
 
     return (
         <Link
-            to="/newsletter"
+            to={NEWSLETTER_URL}
             onClick={tearOff}
             aria-label="Build mode, the PostHog newsletter"
             className="relative block shrink-0 -rotate-[1.5deg] !text-black !no-underline transition-transform duration-200 ease-out hover:-translate-y-1"
@@ -564,16 +566,16 @@ function clippingPath(w: number, h: number): string {
 
 /**
  * The Discord, as a personals ad clipped from a newspaper's classifieds: newsprint, serif type, and edges cut with
- * scissors. Taped up, and drawn with the board's line and shadow. The whole clipping links to the Discord invite.
+ * scissors. Taped up, and drawn with the board's line and shadow. The whole clipping links to the Learn Discord page,
+ * which has the invite.
  */
 function HelpWantedAd(): JSX.Element {
     const [ref, { width: w, height: h }] = useSize<HTMLSpanElement>({ width: 208, height: 220 })
     const path = clippingPath(w, h)
     return (
         <Link
-            to={POSTHOG_DISCORD_INVITE_URL}
-            externalNoIcon
-            aria-label="Personals: lonely hog seeks builders. Join the PostHog Discord"
+            to="/community/discord"
+            aria-label="Personals: lonely hog seeks builders. The PostHog Discord"
             className="relative flex w-52 shrink-0 rotate-[2.5deg] flex-col px-4 pb-4 pt-3 !text-black !no-underline transition-transform duration-200 ease-out hover:-translate-y-1"
             style={{ fontFamily: SERIF }}
         >
