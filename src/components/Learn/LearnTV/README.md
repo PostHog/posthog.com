@@ -1,6 +1,6 @@
 # Learn TV
 
-The Learn video window. Each video opens in its own Learn TV modal window, the same as the `/demo` video. A product hub's Videos page and the hub overview link to it with `VideoCard`. On `/learn/videos`, the video's VHS tape links to it from Play.
+The Learn video window. Each video opens in its own Learn TV modal window, the same as the `/demo` video. A product hub's Videos page and the hub overview link to it with `VideoCard`. On `/learn/videos`, its `VideoCard` links to it.
 
 The video plays from Wistia in the site's `MediaPlayer`. Its captions and the transcript come from the captions uploaded to the same Wistia media, so the repo has no video or caption files.
 
@@ -13,25 +13,23 @@ The video plays from Wistia in the site's `MediaPlayer`. Its captions and the tr
 | `wistiaCaptions.ts` | `useWistiaCaptions` loads and parses a Wistia media's English WebVTT captions. Also `wistiaCaptionsUrl`, `parseVtt`, and `activeLineIds` |
 | `LearnTVPage.tsx` | `LearnTVPage`: the page for one video, by `slug`. It sets the SEO tags and the window title ("Learn TV") |
 | `videos.ts` | `LEARN_VIDEOS`, the list of videos, and the `learnVideoUrl` and `learnVideoBySlug` helpers |
-| `VideoLibrary.tsx` | The `/learn/videos` section: "Video lessons", a product filter, and the VHS tapes in groups |
+| `VideoLibrary.tsx` | The `/learn/videos` section: "Video lessons", a product filter, and a `VideoCard` for each video, in groups. See [Videos page](#videos-page) |
 | `tapes.ts` | `TAPE_GROUPS`, the tapes on `/learn/videos`: one tape for each video in `LEARN_VIDEOS`. Today that is "Traces and generations" |
-| `VhsTape.tsx` | One VHS tape and its preview card. See [VHS tapes](#vhs-tapes) |
+| `VhsTape.tsx` | One VHS tape and its preview card. Not used now |
 | `PlaceholderPlayer.tsx` | The player modal for a tape that has no video. No tape uses it now |
-| `art/` | The tape and TV SVGs from Figma. See [`art/README.md`](art/README.md) |
-| `VideoCard.tsx` | A poster card that opens the Learn TV window. Product hub pages and hub overviews use it. Pass `to` to link somewhere else |
+| `art/` | The tape and TV SVGs from Figma. Not used now. See [`art/README.md`](art/README.md) |
+| `VideoCard.tsx` | A poster card that opens the Learn TV window. `/learn/videos`, product hub pages, and hub overviews use it. Pass `to` to link somewhere else |
 
-## VHS tapes
+## Videos page
 
-`/learn/videos` shows each video as a VHS tape. The tapes and groups come from the "P2 · Videos" frame in Figma, and each group has a label color.
+`/learn/videos` shows a `VideoCard` for each video: the poster with a play button, the series, the title, and the description. The cards sit in the groups from `TAPE_GROUPS` in `tapes.ts`, under the product filter and the video count. A tape with no video (a placeholder) has no card.
 
-- **Preview.** Hover, keyboard focus, or a tap opens a preview card above the tape: a 16:9 thumbnail with the duration, the title, the description, and Play and Copy link. The card flips below the tape when the scroll area has no room above it. One preview is open at a time.
-- **Play.** Nothing plays until Play. On a real video, Play opens the Learn TV window. On a placeholder, Play opens `PlaceholderPlayer`. Esc and Close dismiss the player and return focus to Play.
-- **Keyboard.** Each tape is a button named "title, product, duration. Show preview", with `aria-expanded` and `aria-controls`. Enter moves focus to Play. Esc closes the preview and returns focus to the tape.
-- **Motion.** The open tape lifts and tilts. With `prefers-reduced-motion`, it does not move.
-- **Copy link.** A real video copies its Learn TV URL. A placeholder copies `/learn/videos#<slug>`. Each tape has its slug as its `id`.
-- **Analytics.** Play sends `learn_resource_selected` with `resource: 'video'`, the tape's slug, `surface: 'learn_home'`, and `placeholder`.
+- **Open.** A card opens the video's Learn TV window.
+- **Analytics.** Opening a card sends `learn_resource_selected` with `resource: 'video'`, the video's slug, and `surface: 'learn_home'`.
 
 To show a new video on `/learn/videos`, add it to `LEARN_VIDEOS` (see [Add a video](#add-a-video)), then add `videoTape('<slug>', '<PRODUCT>', '<m:ss>')` to its group in `tapes.ts`.
+
+The VHS tape version of the page (`VhsTape.tsx`, `PlaceholderPlayer.tsx`, and the tape art in `art/`) is not used now.
 
 ## Add a video
 

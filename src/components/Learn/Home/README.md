@@ -8,7 +8,7 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | --- | --- | --- |
 | `/learn` | `src/pages/learn/index.tsx` | Home: the hero with the TV that plays the Learn sting, Read / Watch / Prompt / Play, the Learn with friends corkboard, and Thank you. See [Home](#home) |
 | `/learn/pocket-guides` | `src/pages/learn/pocket-guides.tsx` | Pocket guides: one collection of every published volume. Each volume keeps its own URL, such as `/learn/product-analytics` |
-| `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary`, VHS tapes in groups with a preview on hover. Most tapes are placeholders. See [`LearnTV`](../LearnTV/README.md#vhs-tapes) |
+| `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary`, a poster card for each video in groups, with a product filter. See [`LearnTV`](../LearnTV/README.md#videos-page) |
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
 | `/community/forum` | `src/pages/community/forum.tsx` | Forum: Live on the forum (this week's replies and its 3 busiest threads), Debate of the month, Top repliers this month (with the leader's answer of the month), and Trending for you. It reads the forum and posts nothing |
