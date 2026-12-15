@@ -160,7 +160,7 @@ One helpful way to frame your audit is to organize it into these dimensions: iss
 
 While the format of what you deliver to the customer is entirely up to you, a Slack Canvas with a clear table and some descriptions can go a long way. <PrivateLink url="https://posthog.slack.com/docs/TSS5W8YQZ/F0B585Y1N9Y">Here's an example</PrivateLink>.
 
-Your audit should push your customer to take action, so it may be helpful to include a clear articulation of what to keep versus change about their custom implementation. Make it easy for them to decide which parts of your audit they want to act on. If the changes are bigger than their team can take on, a [forward deployed engineer](/handbook/forward-deployed-engineering/how-to-get-fde-involved) can do the work with them.
+Your audit should push your customer to take action, so it may be helpful to include a clear articulation of what to keep versus change about their custom implementation. Make it easy for them to decide which parts of your audit they want to act on.
 
 ### Why it's worth doing this
 
