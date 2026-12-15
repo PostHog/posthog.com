@@ -2543,6 +2543,10 @@ const posthogMcpNav = [
                 url: '/docs/model-context-protocol/claude-managed-authorization',
             },
             {
+                name: 'ChatGPT',
+                url: '/docs/model-context-protocol/chatgpt-managed-authorization',
+            },
+            {
                 name: 'For client developers',
                 url: '/docs/model-context-protocol/enterprise-managed-authorization-for-clients',
             },
