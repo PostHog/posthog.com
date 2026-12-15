@@ -69,35 +69,38 @@ Use the React hooks to evaluate the experiment flag and render the `<button id="
 
 ```jsx
 // Method one: using the useFeatureFlagVariantKey hook
-import { useFeatureFlagVariantKey } from '@posthog/react'
+import { useFeatureFlagVariantKey, usePostHog } from '@posthog/react'
 
 function CTAButton() {
+  const posthog = usePostHog()
   const variant = useFeatureFlagVariantKey('test-experiment-ff-key') // 'control' | 'test' | null
   return (
-    <button id="cta">
+    <button id="cta" onClick={() => posthog?.capture('cta clicked')}>
       {variant === 'control' ? 'Control CTA' : 'Test CTA'}
     </button>
   )
 }
 
 // Method two: using the feature flags component
-import { PostHogFeature } from '@posthog/react'
+import { PostHogFeature, usePostHog } from '@posthog/react'
 
 function CTAButton() {
+  const posthog = usePostHog()
+  const onClick = () => posthog?.capture('cta clicked')
   return (
     <>
       <PostHogFeature flag="test-experiment-ff-key" match="control">
-        <button id="cta">Control CTA</button>
+        <button id="cta" onClick={onClick}>Control CTA</button>
       </PostHogFeature>
       <PostHogFeature flag="test-experiment-ff-key" match="test">
-        <button id="cta">Test CTA</button>
+        <button id="cta" onClick={onClick}>Test CTA</button>
       </PostHogFeature>
     </>
   )
 }
 
 // You can also test your code by overriding the feature flag:
-// e.g., posthog.featureFlags.overrideFeatureFlags({ flags: {'text-experiment-ff-key': 'test'}})
+// e.g., posthog.featureFlags.overrideFeatureFlags({ flags: {'test-experiment-ff-key': 'test'}})
 ```
 
 When your code evaluates the flag, PostHog assigns the user to a variant and records an experiment exposure. Conversion events the user sends after that, like `cta clicked`, count toward the experiment's metrics.

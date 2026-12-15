@@ -31,7 +31,7 @@ Once PostHog is initialized, you should be able to capture events. For your expe
 For this tutorial, we can track a simple button click on a CTA as a conversion event.
 
 ```swift
-import PostHogSDK
+import PostHog
 
 struct SomeView: View {
     var body: some View {
@@ -67,7 +67,7 @@ struct SomeView: View {
 Use the PostHog SDK to call the experiment flag and update how your app renders based on the assigned variant. 
 
 ```swift
-import PostHogSDK
+import PostHog
 
 struct SomeView: View {
     var body: some View {

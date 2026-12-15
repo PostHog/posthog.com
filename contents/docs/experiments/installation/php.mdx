@@ -29,9 +29,9 @@ For this tutorial, let's report a conversion event when a user clicks a CTA. In 
 
 ```php
 PostHog::capture([
-        'distinct_id' => 'user_distinct_id', 
-        'event' => 'cta clicked'
-    ])
+    'distinct_id' => 'user_distinct_id',
+    'event' => 'cta clicked'
+]);
 ```
 
 </Step>
@@ -59,7 +59,7 @@ PostHog::capture([
 Use the PostHog SDK to call the experiment flag and update how your page renders based on the assigned variant.
 
 ```php
-$variant = PostHog::getFeatureFlag('your-experiment-key', 'user_distinct_id')
+$variant = PostHog::getFeatureFlag('your-experiment-key', 'user_distinct_id');
 
 if ($variant === 'test') {
     // Show test variant

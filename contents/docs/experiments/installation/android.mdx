@@ -79,7 +79,7 @@ fun SomeView() {
     if (PostHog.getFeatureFlag("experiment-feature-flag-key") == "test") {
         Button(
             onClick = {
-                PostHog.capture("variant_button_clicked")
+                PostHog.capture("cta clicked")
             }
         ) {
             Text("Variant Button")
@@ -87,7 +87,7 @@ fun SomeView() {
     } else {
         Button(
             onClick = {
-                PostHog.capture("control_button_clicked")
+                PostHog.capture("cta clicked")
             }
         ) {
             Text("Control Button")
