@@ -1,0 +1,24 @@
+owner: surveys
+tags: [surveys, notifications, destinations]
+status: active
+
+checks:
+    - id: notifications-partial-and-send-test
+      description: >-
+          Baseline answer check: verifies partial-response notification deduping
+          and Send test live payload testing.
+      prompt: >-
+          Will Slack survey notifications spam our channel on every partial response,
+          and how can I test a notification before real users reply?
+      criteria:
+          shared: [docs-read]
+          rubrics:
+              partial-response-dedup: >-
+                  States that intermediate partial `survey sent` events
+                  (`$survey_completed: false`) don't trigger duplicate notifications,
+                  and notifications fire on completion or dismissal after answering at
+                  least one question.
+              send-test-flow: >-
+                  Explains opening the notification, clicking **Send test**, choosing
+                  **With sample data** or **With last response** to send a live test
+                  payload, and inspecting the status banner and logs.
