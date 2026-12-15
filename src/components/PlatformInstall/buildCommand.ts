@@ -7,8 +7,16 @@
  * base strings.
  */
 
+// The Wizard through hog. A subcommand, such as `error-tracking` or `mcp add`, goes to the Wizard.
+export const HOG_WIZARD_COMMAND = 'npx hog wizard'
+const HOG_WIZARD_COPY_COMMAND = 'npx -y hog@latest wizard'
+// The old plain command. Home still shows it, until the website team moves Home to hog.
+export const LEGACY_WIZARD_COMMAND = 'npx @posthog/wizard'
+export const LEGACY_WIZARD_COPY_COMMAND = 'npx -y @posthog/wizard@latest'
+
 /**
- * Inline wizard command. The display is always the clean `npx @posthog/wizard …`; the copy always
+ * Inline wizard command: `npx hog wizard`, with the subcommand after it.
+ * The display is always the clean form; the copy always
  * pins `-y` (auto-confirms the npx prompt) and `@latest` (freshness). There is intentionally no flag
  * to toggle `@latest` — it is always copied, never displayed. The subcommand is appended last, to both.
  *
@@ -34,16 +42,15 @@ export function buildWizardCommand({
     }
     const tail = subcommand ? ` ${subcommand}` : ''
     return {
-        displayCommand: `npx @posthog/wizard${tail}`,
-        copyCommand: copyOverride || `npx -y @posthog/wizard@latest${tail}`,
+        displayCommand: `${HOG_WIZARD_COMMAND}${tail}`,
+        copyCommand: copyOverride || `${HOG_WIZARD_COPY_COMMAND}${tail}`,
     }
 }
 
 /**
  * Schema-based card command: append an optional subcommand to arbitrary base strings
  * (`schema.defaultCommand` / `schema.defaultCopyCommand`). Returns `copyCommand: undefined`
- * when nothing overrides the display so the card copies the displayed text verbatim (preserves the
- * MCP `npx @posthog/wizard mcp add` flow, which has no separate copy string).
+ * when nothing overrides the display, so the card copies the displayed text verbatim.
  */
 export function buildSchemaCommand({
     base,

@@ -30,7 +30,7 @@ From `@posthog/react-native-plugin` 3.0, `posthog-ios` always comes from Swift P
 - As a CocoaPods pod, the default for React Native and Expo apps. `pod install` installs the plugin, and its podspec adds `posthog-ios` through Swift Package Manager. (Plugin 2.x resolves `posthog-ios` from CocoaPods instead, or through Swift Package Manager with the `posthog.useSpm` property.)
 - React Native's experimental full Swift Package Manager integration, with no CocoaPods. PostHog verifies an iOS-only React Native 0.87.1 app with React Native Community CLI 20.2.0. This path requires `@posthog/react-native-plugin` 2.4.0 or later, Xcode 16 or later, and an iOS 15.1 or later app deployment target.
 
-`@posthog/react-native-plugin` 3.0 and later requires React Native 0.75 or later and, on every path, Xcode 26 or later and an iOS 15 or later deployment target.
+`@posthog/react-native-plugin` 3.0 and later requires React Native 0.75 or later, an iOS 15 or later deployment target, and Xcode 26.3 or later on the CocoaPods path, including Expo (Xcode 26 or later on full Swift Package Manager). With an older Xcode, the CocoaPods build fails with errors such as `value of type 'PostHogConfig' has no member 'sessionReplay'`.
 
 See [iOS dependency paths for the native React Native plugin](/docs/error-tracking/installation/react-native#ios-dependency-resolution-for-native-crash-capture) for the requirements and setup steps. This verification does not cover Expo or other React Native versions. Use CocoaPods (or, on `@posthog/react-native-plugin` 2.x, the hybrid path) unless you validate full Swift Package Manager for your configuration.
 

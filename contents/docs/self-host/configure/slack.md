@@ -14,6 +14,6 @@ PostHog has built in support for sending Slack notifications via Actions or Subs
 
 Creating a Slack App and configuring PostHog to use it is relatively straightforward thanks to Slack's _App Template_ functionality. Visit the Slack section of your instance's **Project Settings** `https://MY_POSTHOG.DOMAIN/project/settings#slack` and follow the pre-templated instructions to setup your instance for Slack.
 
-Once you've created the Slack App, set its credentials as the environment variables `SLACK_APP_CLIENT_ID`, `SLACK_APP_CLIENT_SECRET`, and `SLACK_APP_SIGNING_SECRET` (on hobby deployments, add them to your `.env` file), then restart PostHog. These are no longer managed on the Instance settings page.
+Once you've created the Slack App, set its credentials as the environment variables `SLACK_APP_CLIENT_ID`, `SLACK_APP_CLIENT_SECRET`, and `SLACK_APP_SIGNING_SECRET` (on hobby deployments, add them to your `.env` file), then restart PostHog.
 
 The creation of a Slack App is only needed **once per instance**. Once setup, each PostHog project can be linked to one Slack Workspace via a simple `Add to Slack` button in Project Settings. See the [general Slack Integration Docs](/docs/libraries/slack) for more information.

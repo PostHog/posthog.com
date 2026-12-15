@@ -241,6 +241,11 @@
             "statusCode": 301
         },
         {
+            "source": "/hog",
+            "destination": "/cli",
+            "statusCode": 302
+        },
+        {
             "source": "/docs/libraries/capture-v1:ext(\\.md)?",
             "destination": "/docs/libraries:ext?",
             "statusCode": 301
@@ -2791,6 +2796,10 @@
         {
             "source": "/docs/self-host/configure:ext(\\.md)?",
             "destination": "/docs/self-host:ext?"
+        },
+        {
+            "source": "/docs/self-host/configure/instance-settings:ext(\\.md)?",
+            "destination": "/docs/self-host#staff-users"
         },
         {
             "source": "/docs/configuring-posthog:ext(\\.md)?",

@@ -3841,12 +3841,8 @@ export const docsMenu = {
                         },
                         {
                             name: 'Configure',
-                            url: '/docs/self-host/configure/instance-settings',
+                            url: '/docs/self-host/configure/environment-variables',
                             children: [
-                                {
-                                    name: 'Instance settings',
-                                    url: '/docs/self-host/configure/instance-settings',
-                                },
                                 {
                                     name: 'Environment variables',
                                     url: '/docs/self-host/configure/environment-variables',

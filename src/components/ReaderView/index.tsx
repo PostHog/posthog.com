@@ -121,6 +121,12 @@ interface ReaderViewProps {
      * its existence check resolves. Defaults to false.
      */
     hideMarkdownActions?: boolean
+    /**
+     * Remove the fade at the top and bottom edges of the scroll area. For pages
+     * with a sticky bar at an edge (e.g. `/cli`), which the fade would hide.
+     * Defaults to false.
+     */
+    hideScrollFade?: boolean
     isEditing?: boolean
     onSearch?: (query: string) => void
     showSurvey?: boolean
@@ -456,6 +462,7 @@ export default function ReaderView({
     rightActionButtons,
     hideAppOptions = false,
     hideMarkdownActions = false,
+    hideScrollFade = false,
     isEditing,
     onSearch,
     showSurvey = false,
@@ -496,6 +503,7 @@ export default function ReaderView({
                 rightActionButtons={rightActionButtons}
                 hideAppOptions={hideAppOptions}
                 hideMarkdownActions={hideMarkdownActions}
+                hideScrollFade={hideScrollFade}
                 isEditing={isEditing}
                 onSearch={onSearch}
                 showSurvey={showSurvey}
@@ -1468,6 +1476,7 @@ function ReaderViewContent({
     rightActionButtons,
     hideAppOptions = false,
     hideMarkdownActions = false,
+    hideScrollFade = false,
     isEditing,
     onSearch,
     showSurvey = false,
@@ -1783,7 +1792,9 @@ function ReaderViewContent({
                         <ScrollArea
                             dataScheme="primary"
                             isScrollRoot={focusedWindow === appWindow}
-                            className={`flex-1 min-w-0 min-h-0 relative ${isMobile ? '' : SCROLL_EDGE_FADE_MASK}`}
+                            className={`flex-1 min-w-0 min-h-0 relative ${
+                                isMobile || hideScrollFade ? '' : SCROLL_EDGE_FADE_MASK
+                            }`}
                         >
                             <article
                                 className={`reader-view-content-container @container/reader-content-container ${getProseClasses(

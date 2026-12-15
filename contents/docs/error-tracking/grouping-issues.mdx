@@ -20,7 +20,7 @@ PostHog attempts to group similar exceptions into issues automatically. If you w
 
 ### Option 1: Custom grouping rule
 
-You can group exceptions as a single issue based on their properties using grouping rules. As with [assignment rules](/docs/error-tracking/assigning-issues#automatic-issue-assignment), you have access to properties of the unminified stack trace because the rules run during ingestion.
+You can group exceptions as a single issue based on their properties using grouping rules. As with [assignment rules](/docs/error-tracking/assigning-issues#automatic-issue-assignment), you have access to properties of the unminified stack trace because the rules run during ingestion. You can also manage grouping rules as code with the [Terraform provider](/docs/terraform#manage-error-tracking-rules).
 
 The [error tracking settings](https://app.posthog.com/error_tracking/configuration#selectedSetting=error-tracking-custom-grouping) show a list of your grouping rules:
 
