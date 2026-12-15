@@ -1,14 +1,16 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import { IconBrowser, IconExpand45Chevrons, IconTerminal, IconX } from '@posthog/icons'
 import { IconMCP, IconSlack } from 'components/OSIcons'
 import OSButton from 'components/OSButton'
 import { useApp, useAppSettings } from '../../../context/App'
 import { WINDOW_SCHEME } from '../../../constants/frostedSurfaces'
+import WebDemo from './WebDemo'
+import { useIsomorphicLayoutEffect } from 'components/UI/utils'
 import './breakout.css'
 
-const SURFACES = [
-    { name: 'Web', windowTitle: 'PostHog', Icon: IconBrowser },
+const SURFACES: { name: string; windowTitle: string; Icon: typeof IconBrowser; Demo?: () => JSX.Element }[] = [
+    { name: 'Web', windowTitle: 'PostHog', Icon: IconBrowser, Demo: WebDemo },
     { name: 'Slack', windowTitle: 'Slack', Icon: IconSlack },
     { name: 'CLI', windowTitle: 'Terminal', Icon: IconTerminal },
     { name: 'MCP', windowTitle: 'Claude', Icon: IconMCP },
@@ -25,12 +27,43 @@ const EXPANDED_ATTRIBUTE = 'data-demos-expanded'
 
 const transitionName = (index: number): string => `demos-surface-${index}`
 
-const Placeholder = ({ name, Icon }: (typeof SURFACES)[number]): JSX.Element => (
-    <span className="flex h-full flex-col items-center justify-center gap-2 text-secondary">
-        <Icon className="size-8" />
-        <span className="text-sm font-semibold">{name} demo</span>
-    </span>
-)
+const CANVAS = { width: 960, height: 600 }
+
+function Scaled({ children }: { children: React.ReactNode }): JSX.Element {
+    const ref = useRef<HTMLSpanElement>(null)
+    const [scale, setScale] = useState(0)
+
+    useIsomorphicLayoutEffect(() => {
+        const element = ref.current
+        if (!element) return
+        const fit = ({ width, height }: { width: number; height: number }) =>
+            setScale(Math.min(width / CANVAS.width, height / CANVAS.height))
+        fit(element.getBoundingClientRect())
+        const observer = new ResizeObserver(([entry]) => fit(entry.contentRect))
+        observer.observe(element)
+        return () => observer.disconnect()
+    }, [])
+
+    return (
+        <span ref={ref} className="flex size-full items-center justify-center overflow-hidden">
+            <span className="block shrink-0" style={{ ...CANVAS, transform: `scale(${scale})` }}>
+                {children}
+            </span>
+        </span>
+    )
+}
+
+const Preview = ({ name, Icon, Demo }: (typeof SURFACES)[number]): JSX.Element =>
+    Demo ? (
+        <Scaled>
+            <Demo />
+        </Scaled>
+    ) : (
+        <span className="flex h-full flex-col items-center justify-center gap-2 text-secondary">
+            <Icon className="size-8" />
+            <span className="text-sm font-semibold">{name} demo</span>
+        </span>
+    )
 
 export default function Breakout(): JSX.Element {
     const { taskbarHeight } = useApp()
@@ -74,11 +107,11 @@ export default function Breakout(): JSX.Element {
                     <span
                         key={surface.name}
                         style={{ viewTransitionName: open ? undefined : transitionName(index) }}
-                        className={`block h-72 rounded-lg border border-primary bg-primary transition-[transform,box-shadow] duration-300 ease-out ${
+                        className={`block aspect-[8/5] overflow-hidden rounded-lg border border-primary bg-primary transition-[transform,box-shadow] duration-300 ease-out ${
                             canExpand ? `group-hover:shadow-md group-focus-visible:shadow-md ${NUDGE[index]}` : ''
                         } ${open ? 'invisible' : ''}`}
                     >
-                        <Placeholder {...surface} />
+                        {!open && <Preview {...surface} />}
                     </span>
                 ))}
                 {canExpand && (
@@ -127,7 +160,7 @@ export default function Breakout(): JSX.Element {
                                         </div>
                                     </div>
                                     <div className="min-h-0 flex-1">
-                                        <Placeholder {...surface} />
+                                        <Preview {...surface} />
                                     </div>
                                 </div>
                             ))}
