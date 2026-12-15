@@ -42,8 +42,7 @@ Then add `PostHogDioInterceptor` to your `Dio` instance:
 import 'package:dio/dio.dart';
 import 'package:posthog_dio/posthog_dio.dart';
 
-final dio = Dio();
-dio.interceptors.add(PostHogDioInterceptor());
+final dio = Dio()..interceptors.add(PostHogDioInterceptor());
 ```
 
 Add the interceptor last. Interceptors added after it run their request work inside the measured time.
@@ -64,12 +63,20 @@ Then send the requests you want recorded through `PostHogHttpClient`:
 import 'package:posthog_http/posthog_http.dart';
 
 final client = PostHogHttpClient();
-final response = await client.get(Uri.parse('https://example.com'));
+
+Future<int> fetchStatus() async {
+  final response = await client.get(Uri.parse('https://example.com'));
+  return response.statusCode;
+}
 ```
 
 Requests sent through other clients aren't recorded. To wrap a client you already have, pass it as `inner`:
 
 ```dart
+import 'package:http/http.dart' as http;
+import 'package:posthog_http/posthog_http.dart';
+
+final myClient = http.Client();
 final client = PostHogHttpClient(inner: myClient);
 ```
 
@@ -85,6 +92,7 @@ Things to know:
 `PostHogHttpOverrides` records every `dart:io` `HttpClient` request in the current isolate with one call, so you don't have to wrap each client. It ships in the `posthog_http` package.
 
 ```dart
+import 'package:flutter/material.dart';
 import 'package:posthog_http/posthog_http.dart';
 
 void main() {
@@ -116,21 +124,38 @@ The hook doesn't record:
 
 ## Other HTTP clients
 
-If none of the adapters cover your client, record each request yourself with `captureNetworkRequest`:
+If none of the adapters cover your client, record each request yourself with `captureNetworkRequest`. This example times a `dart:io` request. Do the same around your own client's call:
 
 ```dart
-final startTime = DateTime.now();
-final stopwatch = Stopwatch()..start();
-final response = await client.send(request);
+import 'dart:io';
 
-Posthog().captureNetworkRequest(
-  url: request.url,
-  method: request.method,
-  statusCode: response.statusCode,
-  startTime: startTime,
-  duration: stopwatch.elapsed,
-  transferSize: response.contentLength,
-);
+import 'package:posthog_flutter/posthog_flutter.dart';
+
+Future<HttpClientResponse> getRecorded(HttpClient client, Uri url) async {
+  final startTime = DateTime.now();
+  final stopwatch = Stopwatch()..start();
+  int? statusCode;
+  int? transferSize;
+  try {
+    final request = await client.getUrl(url);
+    final response = await request.close();
+    statusCode = response.statusCode;
+    // contentLength is -1 when the size is unknown.
+    if (response.contentLength >= 0) {
+      transferSize = response.contentLength;
+    }
+    return response;
+  } finally {
+    Posthog().captureNetworkRequest(
+      url: url,
+      method: 'GET',
+      statusCode: statusCode,
+      startTime: startTime,
+      duration: stopwatch.elapsed,
+      transferSize: transferSize,
+    );
+  }
+}
 ```
 
 Pass a null `statusCode` when there was no response, and a null `transferSize` when the size is unknown. The call never throws and doesn't block the caller.
