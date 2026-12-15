@@ -123,13 +123,7 @@ export const HERO_EXPERIMENT_SCALE_HEADING = (
     </>
 )
 
-export const HERO_EXPERIMENT_SCALE_INTRO = (
-    <>
-        <StepLink to="/docs/privacy/soc2">SOC 2 Type 2</StepLink> compliant.{' '}
-        <StepLink to="/docs/privacy/data-storage">US and EU residency</StepLink>.{' '}
-        <StepLink to="/docs/privacy/hipaa-compliance">BAA</StepLink> available on request.
-    </>
-)
+export const HERO_EXPERIMENT_SCALE_INTRO = 'SOC 2 Type 2 compliant. US and EU residency. BAA available on request.'
 
 export const ScaleSection = ({
     className,
