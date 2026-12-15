@@ -1,39 +1,47 @@
 ## Q1 2027 objectives
 
-We launched MCP analytics in Q4. This quarter, we want teams to be able to answer three questions about their MCP server. What are people trying to do? Where do agents get stuck? Did our fix help?
+Say you ask an agent, "How's retention looking for my product?" It writes a bunch of SQL, runs it, and gives you a very convincing answer. The SQL runs just fine. It's also not how you calculate retention.
+
+We have a tool for this! Why didn't the agent use it? And if we change the tool description, how do we know we made things any better?
+
+That's the sort of thing we want you to be able to figure out with MCP analytics this quarter.
 
 ### Turn agent feedback into fixes (Driver: <TeamMember name="Georgis Andonis" />)
 
-An agent can tell us when a tool falls short. A developer needs to see what happened and whether other agents hit the same problem.
+If you read our goals last quarter you'll recognize this one. We went GA (yay!) but I think we severely underestimated how much work that was going to be. Agent feedback was the thing that kept getting pushed back.
 
-* Group similar reports and link them to the sessions where the problem occurred. (<TeamMember name="Georgis Andonis" />)
-* Give a coding agent the feedback and tool calls it needs to open a pull request with a fix. (<TeamMember name="Georgis Andonis" />)
+What I'd love to be able to do on our own MCP is go "oh, a bunch of agents have complained about this already", read through a couple of those sessions and ask my coding agent to go fix it.
 
-**We'll know it worked when** a team can trace a merged fix back to the agent reports that prompted it.
+* Group similar feedback together and show the sessions it came from. (<TeamMember name="Georgis Andonis" />)
+* Give the coding agent enough context to open a PR. The bit we're particularly interested in is whether anyone actually merges it. (<TeamMember name="Georgis Andonis" />)
 
-### Check whether a fix helped with MCP evals (Driver: <TeamMember name="Lucas Faria" />)
+### MCP evals (Driver: <TeamMember name="Lucas Faria" />)
 
-A tool call can succeed even when the agent gets the answer wrong. For example, an agent might write valid SQL that calculates retention incorrectly.
+I've been doing a lot of this locally. I'll change something on our MCP, run the same scenario against my local version and the one we have in production, and compare the two.
 
-* Turn a failure from a real session into a repeatable test and run it against both versions of the server. (<TeamMember name="Lucas Faria" />)
-* Check production sessions for the same failure after the fix ships. (<TeamMember name="Lucas Faria" />)
+Coming up with the scenarios is surprisingly hard. Can we use the feedback we just got for that?
 
-**We'll know it worked when** the eval catches the original failure, passes on the fix, and a team can tell whether the failure still happens in production.
+* Take a session where we got it wrong and turn it into an eval. I want to be able to run it again, see it fail on the old version and pass on the new one. (<TeamMember name="Lucas Faria" />)
+* Now we've shipped it. Are agents still trying to write that SQL? Check how often we see the same problem in production. (<TeamMember name="Lucas Faria" />)
 
-### Find common tasks across MCP sessions (Driver: <TeamMember name="Lucas Faria" />)
+### What are people using my MCP for? (Driver: <TeamMember name="Lucas Faria" />)
 
-A list of popular tools doesn't tell us what people are trying to do. We want teams to see which tasks come up most often, even when the agent doesn't send an explicit intent.
+Back to the retention example. If you look at the tool calls alone, you might come away thinking people really like running SQL.
 
-* Group sessions by the task the user was trying to complete. Show examples for each group and flag sessions where we can't tell. (<TeamMember name="Lucas Faria" />)
-* Compare the groups we get from the same sessions with and without the `user_intent` argument. (<TeamMember name="Lucas Faria" />)
+I tried a little experiment where I took a bunch of tool calls, removed `user_intent` and asked an LLM what the user was trying to do. It sort of worked. I'm curious how much better we can do if we look at the whole session.
 
-**We'll know it worked when** a team can identify a common task without explicit intent, verify it against the underlying sessions, and use it to choose their next eval.
+* Cluster sessions by intent. Let people go through the sessions in a cluster and see if we got it right. Leave the ones we can't figure out unclassified. (<TeamMember name="Lucas Faria" />)
+* Run the experiment again, this time with entire sessions. If "figure out retention" was one of the most common use cases before we took out `user_intent`, does it still show up? If so, there's our next eval. (<TeamMember name="Lucas Faria" />)
 
-### Help new teams get value in their first week (Driver: <TeamMember name="Lucas Faria" />)
+### Getting more people to use MCP analytics (Driver: <TeamMember name="Lucas Faria" />)
 
-Sending events is only the first step. We want developers to find something worth improving on their own server and come back to see what changed.
+I had a goal to write a blog post last quarter. I didn't write it. I'm putting it here again so you can hold me to it 😅
 
-* Publish a worked example that shows how to go from a session to agent feedback, a fix, and an eval, with support from <TeamMember name="Juliana Meyer" />. (<TeamMember name="Lucas Faria" />)
-* Test whether showing that example to teams using AI observability with an MCP server helps them get started. (<TeamMember name="Lucas Faria" />)
+One thing Juliana brought up during planning that I really liked was that we could do a lot of this in the docs themselves. We tell you how to turn on agent feedback. Why would you want to do that? What have we actually fixed on our MCP because of it?
 
-**We'll know it worked when** a larger share of new teams send data on at least two days and query it on at least two days in their first week, and more of them still send data in week four.
+* Write about one of those fixes, include the eval we used to test it, and walk through how to do the same on your own server in the docs. (<TeamMember name="Lucas Faria" />, with help from <TeamMember name="Juliana Meyer" />)
+* Find out which teams using AI observability also have an MCP server. Try showing them the example there and see if it gets them to try MCP analytics. (<TeamMember name="Lucas Faria" />)
+
+I'd be very happy if a bunch of people read the post. What I'd be a lot happier about is if they set this up, looked at their data and came back the next day to do it again.
+
+So we'll look at the share of new teams who send data on two or more days and query it on two or more days in their first week. We'd like that to go up, and for more of those teams to still be sending us data in week four.
