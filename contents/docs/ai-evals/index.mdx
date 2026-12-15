@@ -226,10 +226,10 @@ Each evaluation has a status that indicates whether it's running:
 
 PostHog automatically disables evaluations and sets them to error status when:
 
-| Error reason                       | Cause                                                     | How to resolve                                                                                                                                            |
-| ---------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **No provider API key configured** | The evaluation has no provider API key to run with.       | Add a provider API key in [**Settings** > **AI Observability**](https://app.posthog.com/settings/environment-ai-observability#ai-observability-byok).     |
-| **Provider key deleted**           | The provider API key used by this evaluation was removed. | Add a new provider API key in [**Settings** > **AI Observability**](https://app.posthog.com/settings/environment-ai-observability#ai-observability-byok). |
+| Error reason                       | Cause                                                     | How to resolve                                                                                                                                                                                                  |
+| ---------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **No provider API key configured** | The evaluation has no provider API key to run with.       | Add a provider API key in [**Settings** > **AI Observability**](https://app.posthog.com/settings/environment-ai-observability#ai-observability-byok). Then set the evaluation's model to one from that key.     |
+| **Provider key deleted**           | The provider API key used by this evaluation was removed. | Add a new provider API key in [**Settings** > **AI Observability**](https://app.posthog.com/settings/environment-ai-observability#ai-observability-byok). Then set the evaluation's model to one from that key. |
 
 ### Identifying errored evaluations
 
@@ -241,8 +241,8 @@ On the evaluation detail page, the header shows a red **Error** tag and a banner
 
 You must resolve the underlying issue before re-enabling an errored evaluation:
 
-- **No provider API key configured** – Add a provider API key.
-- **Provider key deleted** – Add a new provider API key.
+- **No provider API key configured** – Add a provider API key, then set the evaluation's model to one from that key.
+- **Provider key deleted** – Add a new provider API key, then set the evaluation's model to one from that key.
 
 Once the issue is resolved, open the evaluation and toggle it back on.
 
@@ -251,6 +251,8 @@ Once the issue is resolved, open the evaluation and toggle it back on.
 Each evaluation run counts as one AI Observability event toward your quota.
 
 **LLM judge evaluations** use an LLM to score your generations and require a provider API key. Add your own key from OpenAI, Azure OpenAI, Google Gemini, Anthropic, OpenRouter, Fireworks, or Together AI in [**Settings** > **AI Observability**](https://app.posthog.com/settings/environment-ai-observability#ai-observability-byok) to enable LLM-judge evaluations.
+
+To enable an LLM judge evaluation, set its model to one from a working provider API key. The project's active key does not count. A paused evaluation can be saved without a key, but you can't enable it until it has one.
 
 If a provider API key is missing or deleted, PostHog automatically disables the affected evaluations and shows an error status. See [Evaluation status and errors](#evaluation-status-and-errors) for details on error states and how to resolve them.
 
