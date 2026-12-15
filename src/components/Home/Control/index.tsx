@@ -28,6 +28,7 @@ import { CallToAction } from 'components/CallToAction'
 import { ToggleGroup, ToggleOption } from 'components/RadixUI/ToggleGroup'
 import CloudinaryImage from 'components/CloudinaryImage'
 import IntegrationPrompt from 'components/IntegrationPrompt'
+import { LEGACY_WIZARD_COMMAND, LEGACY_WIZARD_COPY_COMMAND } from 'components/PlatformInstall/buildCommand'
 import { motion } from 'framer-motion'
 import HeroCarousel from 'components/Home/HeroCarousel'
 
@@ -77,7 +78,7 @@ export const CTAs = () => {
                     data-scheme="secondary"
                     className="mt-4 p-4 border border-primary rounded-md bg-primary [&_h3]:mt-0 [&_ul]:mb-0 [&_ul]:p-0"
                 >
-                    <IntegrationPrompt />
+                    <IntegrationPrompt fullCommand={LEGACY_WIZARD_COMMAND} copyCommand={LEGACY_WIZARD_COPY_COMMAND} />
                 </div>
             </motion.div>
             {/* @TODO(data-positioning): Restore the original test CTA row below once this experiment no longer needs control-matching primary buttons.

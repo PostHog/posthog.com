@@ -7,7 +7,7 @@ import { AGENT_PROMPT } from 'components/CLIPage/install'
 import AgentInstallSteps from './AgentInstallSteps'
 
 // `@latest`, because the Wizard runs only on the latest hog and a bare `npx hog` can reuse an older cached copy.
-export const HOG_WIZARD_COMMAND = 'npx hog@latest wizard'
+const WIZARD_COMMAND = 'npx hog@latest wizard'
 
 /**
  * The agent prompt. With a product, it names the product, e.g. "Set up PostHog with error tracking:
@@ -34,7 +34,7 @@ type InstallPostHogProps = {
 export default function InstallPostHog({ framework, manual, product, tabs }: InstallPostHogProps): JSX.Element {
     const project = framework ? `your ${framework} project` : 'your project'
     const prompt = agentPrompt(product?.replace(/-/g, ' '))
-    const wizardCommand = product ? `${HOG_WIZARD_COMMAND} ${product}` : HOG_WIZARD_COMMAND
+    const wizardCommand = product ? `${WIZARD_COMMAND} ${product}` : WIZARD_COMMAND
     return (
         <Audience>
             <Audience.Humans>
