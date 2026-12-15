@@ -318,13 +318,57 @@ Like other event deletions, the events are deleted [asynchronously](#asynchronou
 
 ### Deleting specific events
 
-To delete events that match more specific criteria, such as events from a specific date range or events with specific properties, [contact support](https://app.posthog.com/#panel=support) and include:
+To delete events that match specific criteria, such as an event name, a date range, or a property value, submit a deletion request with a [SQL query](/docs/sql) that selects them.
 
-- Your project ID
-- How to find the events, such as an event name, property filters, a date range, or a [SQL query](/docs/sql)
-- How many events you expect the deletion to match
+Organization admins and owners can submit deletion requests. If your plan includes [access control](/docs/settings/access-control), you can let other members submit them too. Give them **Editor** access to data deletions in your [project's access control settings](https://app.posthog.com/settings/project-access-control).
 
-Support can request the deletion for you, or turn on event deletion in the PostHog app for your organization. Like other event deletions, it runs [asynchronously](#asynchronous-data-deletion).
+1. Go to [**Settings** > **Project** > **Danger zone** > **Deletion requests**](https://app.posthog.com/settings/environment-danger-zone#data-deletion-requests) and click **New deletion request**.
+2. Write a query that returns one column of event UUIDs. For example, this query selects pageviews from one week with a token in the URL:
+
+   ```sql
+   SELECT uuid
+   FROM events
+   WHERE event = '$pageview'
+       AND properties.$current_url LIKE '%token=%'
+       AND timestamp >= '2026-11-01'
+       AND timestamp < '2026-11-08'
+   ```
+
+3. Run the query to check the rows it returns, then click **Check matching events** to see how many events it matches.
+
+   If you get an error about `posthog.flag_evaluations`, your project stores some [feature flag calls](/docs/feature-flags/troubleshooting#where-does-posthog-store-flag-calls) in a separate table. Add this to the end of your query to leave those flag calls alone:
+
+   ```sql runInPostHog=false
+   UNION ALL
+   SELECT uuid
+   FROM posthog.flag_evaluations
+   WHERE false
+   ```
+
+   To delete matching flag calls too, replace `false` with the conditions from your query, but leave out the event name. Every row in this table is a `$feature_flag_called` event, so a condition like `event = '$pageview'` matches nothing.
+
+4. Type `delete events` to confirm, then click **Submit deletion request**.
+
+PostHog reviews each request before deleting anything. After approval, PostHog selects the matching events and deletes them in a weekly batch, which usually runs over the weekend. If your request is approved on a Friday or later, the events might not be deleted until the following weekend. You can't recover deleted events.
+
+Some things to know before you submit a request:
+
+- PostHog selects the matching events once, when it processes the request. To delete matching events that arrive later, submit a new request.
+- A request deletes events only. It doesn't delete person profiles or session recordings.
+- Each project can have up to five active requests at a time.
+
+The **Deletion requests** list shows the status of each request:
+
+| Status                  | What it means                                                       |
+| ----------------------- | ------------------------------------------------------------------- |
+| **In review**           | PostHog hasn't approved the request yet                             |
+| **Approved**            | PostHog approved the request and selects the matching events next   |
+| **Selecting events**    | PostHog is selecting the events that match your query               |
+| **Queued for deletion** | The matching events are waiting for the next weekend deletion batch |
+| **Completed**           | PostHog finished deleting the matching events                       |
+| **Failed**              | The request failed. Contact support to retry it                     |
+
+If you can't write a query for the events you want to delete, or a request fails, [contact support](https://app.posthog.com/#panel=support). Include your project ID, how to find the events, and how many events you expect to match.
 
 ### Events that arrive after a deletion
 
@@ -380,7 +424,7 @@ Deleted events also stay in [backups](#backups) for about two weeks.
 
 ### Asynchronous data deletion
 
-While most data in PostHog is deleted instantly, event data is not. Instead, event data is cleared asynchronously during non-peak usage times (weekends on PostHog Cloud). The request cutoff time for each batch deletion is two days before the batch runs. Deletion requests that miss the cutoff time will be included in the batch after next.
+While most data in PostHog is deleted instantly, event data is not. Instead, event data is cleared asynchronously during non-peak usage times (weekends on PostHog Cloud). For person deletions, the request cutoff time for each batch deletion is two days before the batch runs. Deletion requests that miss the cutoff time will be included in the batch after next.
 
 This is done because data deletion in [ClickHouse](/docs/how-posthog-works/clickhouse) is expensive and it can impact performance for other users.
 
