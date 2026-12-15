@@ -9,22 +9,12 @@ import ProductSwitcher from 'components/Products/ReaderViewProduct/ProductSwitch
 import ProductHero from 'components/Products/ProductHero'
 import AskPostHog from 'components/Products/AskPostHog'
 import HowItWorks from 'components/Products/HowItWorks'
-import FreeTierDeal from 'components/Products/FreeTierDeal'
-import OpinionPages from 'components/Products/OpinionPages'
+import Demos from 'components/Products/Demos'
 import CustomerReviews from 'components/Products/CustomerReviews'
 import ProductTeam from 'components/Products/ProductTeam'
 import ProductFAQ from 'components/Products/ProductFAQ'
 import { ProductContext } from './context'
-import {
-    IconChat,
-    IconEye,
-    IconGear,
-    IconNewspaper,
-    IconPeople,
-    IconPiggyBank,
-    IconQuestion,
-    IconStar,
-} from '@posthog/icons'
+import { IconChat, IconEye, IconGear, IconGlobe, IconPeople, IconQuestion, IconStar } from '@posthog/icons'
 
 export { useCurrentProduct } from './context'
 
@@ -76,12 +66,11 @@ export default function ProductRedesign({ productHandle }: ProductRedesignProps)
             content: <AskPostHog intro={examples.intro} chats={examples.chats} />,
         },
         { slug: 'how-it-works', name: 'How it works', icon: <IconGear className="size-4" />, content: <HowItWorks /> },
-        { slug: 'free-tier', name: 'Free tier', icon: <IconPiggyBank className="size-4" />, content: <FreeTierDeal /> },
-        {
-            slug: 'opinions',
-            name: 'The opinion pages',
-            icon: <IconNewspaper className="size-4" />,
-            content: <OpinionPages />,
+        productData.webAction && {
+            slug: 'demos',
+            name: 'Where it works',
+            icon: <IconGlobe className="size-4" />,
+            content: <Demos />,
         },
         {
             slug: 'reviews',

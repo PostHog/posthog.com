@@ -136,6 +136,7 @@ export const productAnalytics = {
         description: 'Analyze data from your product or anywhere in your stack using AI, pre-built tools, or SQL.',
         visual: <ProductAnalyticsVisual />,
     },
+    webAction: 'Build funnels',
     overview: {
         title: 'Product analytics with autocapture',
         description: '"Show me retention for users who completed onboarding"',

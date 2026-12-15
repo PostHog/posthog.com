@@ -1,0 +1,23 @@
+::view-transition-group(demos-surface-0),
+::view-transition-group(demos-surface-1),
+::view-transition-group(demos-surface-2),
+::view-transition-group(demos-surface-3) {
+    animation-duration: 300ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-group(demos-surface-1) {
+    animation-delay: 30ms;
+}
+
+::view-transition-group(demos-surface-2) {
+    animation-delay: 60ms;
+}
+
+::view-transition-group(demos-surface-3) {
+    animation-delay: 90ms;
+}
+
+html[data-demos-expanded] #taskbar {
+    box-shadow: none;
+}
