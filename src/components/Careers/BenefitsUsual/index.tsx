@@ -16,8 +16,8 @@ export const benefits = [
         details: 'Up to 4% matching through a 401k in the U.S. or an RRSP in Canada',
     },
     {
-        title: 'Carbon offsetting',
-        details: 'We contribute to Project Wren when we travel for work.',
+        title: 'Open-source sponsorship',
+        details: 'A monthly budget to sponsor the open-source projects that help you most. No approval needed.',
     },
     {
         title: 'Home office',

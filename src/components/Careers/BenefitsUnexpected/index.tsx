@@ -170,7 +170,8 @@ const BenefitsUnexpected: React.FC = () => {
                 </aside>
                 <div className="relative order-1 md:order-2">
                     <h3 className="text-2xl mt-0 mb-2">
-                        Access to <Emphasis color="green">Hogpatch and the Hedgehouse</Emphasis>
+                        Access to <Emphasis color="green">Hogpatch</Emphasis> and the{' '}
+                        <Emphasis color="green">Hedgehouse</Emphasis>
                     </h3>
                     <p className="max-w-lg mb-3">
                         In San Francisco, <Link to="/handbook/people/hogpatch">Hogpatch</Link> is our coworking space,
