@@ -35,6 +35,7 @@ export type Replier = StrapiRecord<
 export type ReplyOnThread = { replyId: number; createdAt: string; body: string; replier: Replier; post: ForumPost }
 
 const THREAD_LIMIT = 100
+const MAX_THREAD_PAGES = 10
 const WINDOW_DAYS = 30
 const WEEK_DAYS = 7
 const FACE_LIMIT = 8
@@ -619,6 +620,7 @@ export default function LearnForum(): JSX.Element {
     const activeSince = dayjs().subtract(WINDOW_DAYS, 'day').startOf('day').toISOString()
     const { questions, isFirstLoad, hasFailed } = useQuestions({
         limit: THREAD_LIMIT,
+        initialPages: MAX_THREAD_PAGES,
         sort: ['activeAt:desc', 'id:desc'],
         fields: feedFields,
         populate: {
