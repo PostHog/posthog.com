@@ -13,15 +13,16 @@ PostHog runs in two cloud regions. Each region is its own authorization server, 
 
 The metadata documents are the source of truth for endpoints and supported flows. If you reached this file from an authorization server's `agent_auth.skill`, use the endpoints that server's metadata lists.
 
-## Creating an account
+## Third-party integrations
+
+Use the OAuth 2.0 authorization code flow by default, even if the user doesn't have a PostHog account. Redirect the user to PostHog to sign up or log in and approve access to your app. Omit `com.posthog.provisioning` from your client metadata for this flow. See https://posthog.com/docs/api/oauth
+
+Use the provisioning API only if your platform must create accounts without sending new users to PostHog during setup (headless provisioning). Existing users must still approve access. See https://posthog.com/docs/integrate/provisioning
+
+## Other ways to create an account or authenticate
 
 - Wizard: `npx @posthog/wizard@latest` sets PostHog up in a project. The setup agent opens PostHog's login page in the browser, where a new user can create an account. See https://posthog.com/docs/ai-engineering/ai-wizard
 - Stripe Projects: `stripe projects add posthog/analytics` creates a PostHog account and project for a new email, or links an existing account when Stripe has verified the email (otherwise PostHog returns `requires_kyc`). It writes the credentials to `.env`, and PostHog needs no browser step. See https://docs.stripe.com/projects
-- Provisioning API: partners and platforms can create accounts for their users and deep-link them in. See https://posthog.com/docs/integrate/provisioning
-
-## Authenticating an existing user
-
-- OAuth 2.0: standard authorization-code flow for an app acting on behalf of a user. See https://posthog.com/docs/api/oauth
 - Personal API keys: long-lived keys for scripts and server-to-server use. See https://posthog.com/docs/api/personal-api-keys
 
 ## Agent registration with ID-JAG

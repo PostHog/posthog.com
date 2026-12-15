@@ -8,7 +8,7 @@ import { CalloutBox } from 'components/Docs/CalloutBox'
 
 You can use PostHog to power analytics dashboards inside your product. Capture your customers' events in PostHog, query the data, and display the results in your own UI. This is often easier than building and maintaining your own infrastructure.
 
-This is called [embedded analytics](/tutorials/embedded-analytics), or customer-facing analytics. You have three options: store all customer data in one PostHog project and filter it by customer, create a separate project for each customer inside your organization, or provision a separate PostHog account that each customer owns. This guide compares them to help you choose the right setup.
+This is called [embedded analytics](/tutorials/embedded-analytics), or customer-facing analytics. You can filter data by customer in one PostHog project, create a project per customer in your organization, or connect to each customer's own PostHog account.
 
 ## How person profiles can merge
 
@@ -30,14 +30,14 @@ By default, the web SDK persists the anonymous distinct ID in a cookie. If that 
 
 Use a single project when you render the dashboards yourself inside your product.
 
-Separate your customers when you plan to give them direct PostHog access, or when you need to fully isolate customer data for security or compliance reasons. If you separate them, start with the [provisioning API](/docs/integrate/provisioning): each customer gets their own organization, so you avoid both the Boost plan requirement and the combined billing described below.
+Use separate projects if customers need direct access to PostHog or you need to isolate their data. If customers should own their data, use [OAuth](/docs/api/oauth) to connect to their accounts. They can sign up during authorization.
 
 </CalloutBox>
 
 | | Single project | Project per customer | Account per customer |
 |---|---|---|---|
 | **Data** | Store all customer data together and filter it by a `customer_id` property. | Store each customer's data in a separate project inside your organization. | Store each customer's data in a separate organization that the customer owns. |
-| **Best for** | Dashboards displayed inside your product. | Giving customers direct access to PostHog. | Giving customers their own PostHog account with no signup flow. |
+| **Best for** | Dashboards displayed inside your product. | Giving customers direct access to PostHog. | Letting customers manage their own PostHog data and billing. |
 | **Person profiles** | Require customer-scoped distinct IDs to prevent merging. | Automatically separated by project. | Automatically separated by organization. |
 | **Querying** | Pass a customer identifier to an Endpoint or the Query API. | Query each customer's project. | Query each customer's project with the OAuth token they granted you. |
 | **Plan** | Available on the free plan. | Requires the [Boost plan](/platform-packages) for unlimited projects. | Available on the free plan. Each customer's organization gets its own [free tier](/pricing). |
@@ -85,21 +85,22 @@ Billing is organization-wide, so usage is combined across all projects. For exam
 
 Account for this combined usage when pricing your product.
 
-## Option 3: Provision an account for each customer
+<a id="option-3-provision-an-account-for-each-customer" />
 
-The [provisioning API](/docs/integrate/provisioning) creates a complete PostHog account for a customer from your backend, so the customer never sees a signup form. You get back a project token to start sending events, plus an OAuth access token to query their data and deep link them into their own project.
+## Option 3: Connect to each customer's account
 
-The difference from option 2 is who owns the data. Each account is your customer's own organization rather than a project inside yours, which changes three things:
+Use [OAuth](/docs/api/oauth) by default. Customers sign up or log in to PostHog, approve access, and return to your app. Request the [`query:read` scope](/docs/api/scopes) to run queries against their project.
 
-- **Billing.** Usage bills to your customer and starts on the [free tier](/pricing). It doesn't roll up into your bill, and you don't need the Boost plan.
-- **Access.** A deep link signs the customer into their own project, so you don't send invites or hide your organization's member list. Deep linking is only enabled for partners that PostHog has onboarded.
-- **Control.** Your customer can revoke your access or change their plan, and you get only the [scopes](/docs/integrate/provisioning#available-scopes) they consent to.
+Use [headless provisioning](/docs/integrate/provisioning) only if your backend must create an account for a new customer without sending them to PostHog during setup. You get a project token to send events. [Deep links](/docs/integrate/provisioning#deep-linking) that sign customers into PostHog require separate approval.
+
+Each customer owns their organization and manages their plan. By default, PostHog bills each customer separately, so you don't need the Boost plan. Customers can revoke your app's access at any time.
 
 Analyzing data across customers is harder than with option 2, because each customer is a separate organization.
 
 ## Further reading
 
 - [Set up embedded analytics with Next.js and Recharts](/tutorials/embedded-analytics)
+- [OAuth integration](/docs/api/oauth)
 - [Provisioning API reference](/docs/integrate/provisioning)
 - [How to build a PostHog integration with the provisioning API](/blog/embedded-analytics-provisioning-api)
 - [Build customer-facing analytics with Endpoints](/docs/endpoints/customer-facing-analytics)

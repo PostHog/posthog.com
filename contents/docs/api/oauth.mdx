@@ -6,7 +6,13 @@ showTitle: true
 
 import { CalloutBox } from 'components/Docs/CalloutBox'
 
-PostHog supports [OAuth 2.0](https://datatracker.ietf.org/doc/html/rfc6749) for third-party applications to access PostHog on behalf of users. This page explains how to integrate with PostHog's OAuth system.
+Use [OAuth 2.0](https://datatracker.ietf.org/doc/html/rfc6749) by default when your app needs to access PostHog on a user's behalf. The same flow works for new and existing users.
+
+For example, add a **Connect PostHog** button to your app. When someone clicks it, redirect them to PostHog to sign up or log in. Once they approve access, PostHog redirects them back to your app with an authorization code.
+
+Users choose how they sign in and can revoke your app's access later. You don't need to request provisioning access or create an account for them first.
+
+Use the [provisioning API](/docs/integrate/provisioning) only if your backend must create accounts for new users without a visit to PostHog during setup.
 
 ## OAuth server endpoints
 
