@@ -13,7 +13,7 @@ import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import SyncModes from "../\_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The [Umami](https://umami.is/) connector syncs websites, sessions, and events into the PostHog data warehouse, so you can analyze them alongside your product data. Both Umami Cloud and self-hosted Umami deployments are supported.
+The [Umami](https://umami.is/) connector syncs websites, sessions, and events into the PostHog data warehouse, so you can analyze them alongside your product data. You can also turn on optional tables for event properties, session properties, goals, and funnels. Both Umami Cloud and self-hosted Umami deployments are supported.
 
 ## Prerequisites
 
@@ -60,6 +60,10 @@ All Umami tables are full refresh. Each sync replaces the contents of the table.
 
 <SourceTables />
 
+The `event_properties`, `session_properties`, `goals`, and `funnels` tables are off by default. Turn them on when you select tables. Self-hosted Umami needs version 3.1 or later for `event_properties`, and 3.4 or later for `goals` and `funnels`.
+
+The `session_properties` table makes one request per session, so syncs can take longer.
+
 ## Troubleshooting
 
 - If the connection fails with an authorization error, the API key or credentials are wrong, expired, or have been revoked. Create new credentials, then reconnect the source.
@@ -67,5 +71,7 @@ All Umami tables are full refresh. Each sync replaces the contents of the table.
 - If the sync fails with a "capped results" error, Umami truncated the response. Increase the API result limit on your Umami server before syncing.
 - If the sync fails with a "date range" error, the Umami server returned unexpected values. Check that your Umami version supports the [date range endpoint](https://docs.umami.is/docs/api-reference/get-website-date-range).
 - Accounts with two-factor authentication enabled must use an API key. Username and password authentication doesn't support two-factor authentication.
+- If the sync fails with a "route is not available" error, your self-hosted Umami server is too old for that table. Upgrade Umami (3.1 or later for `event_properties`, 3.4 or later for `goals` and `funnels`) or turn off the table.
+- If the sync fails with a "limit of 1,000 pages" error, the website has more data in a single day (or, for `goals` and `funnels`, in total) than the sync supports for that table. Turn off the table for that source.
 
 <TroubleshootingLink />

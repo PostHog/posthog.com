@@ -128,6 +128,25 @@ ORDER BY times_asked DESC
 LIMIT 50
 ```
 
+## Elicitation responses per tool
+
+Counts the `action` of each elicitation response, per tool. A retry that returns another `input_required` result records the actions on its `$mcp_input_required`, so the query reads both events.
+
+```sql
+SELECT
+  properties.$mcp_tool_name AS tool,
+  JSONExtractString(choice.2, 'action') AS action,
+  count() AS responses
+FROM events
+ARRAY JOIN JSONExtractKeysAndValuesRaw(properties.$mcp_input_responses) AS choice
+WHERE event IN ('$mcp_tool_call', '$mcp_input_required')
+  AND timestamp > now() - INTERVAL 7 DAY
+GROUP BY tool, action
+ORDER BY responses DESC
+```
+
+An empty `action` is a response to a request other than elicitation, such as `roots/list`, or one whose `action` isn't `accept`, `decline`, or `cancel`.
+
 ## Tool call volume by client and tool, daily
 
 Use this query to show daily call volume on a dashboard.

@@ -29,13 +29,13 @@ HogQL is free for all users of PostHog Cloud while in public beta – all we ask
 
 ## What is HogQL?
 
-It's a translation layer over ClickHouse SQL. It's intuitive for anyone familiar with SQL, but it offers a few advantages and customizations.
+It's PostHog's own flavor of SQL. It's intuitive for anyone familiar with SQL, but it offers a few advantages and customizations.
 
 Features unique to HogQL include simplified access to event and person properties, like the [autocapture element chain](/tutorials/hogql-autocapture). It also automatically adds joins when you query fields with data on a different table, such as `events.person.properties.$browser`.
 
 You can also use subqueries, joins, table expressions, arrays, lambdas, and a whole host of other neat SQL features, including aggregations. 
 
-See our [HogQL documentation](/docs/product-analytics/hogql) for a full [list of supported ClickHouse SQL functions](/docs/product-analytics/hogql#supported-clickhouse-functions).
+See our [HogQL documentation](/docs/product-analytics/hogql) for a full [list of supported SQL functions](/docs/sql/functions).
 
 > **Not a PostHog user?** [Get started for free](https://app.posthog.com/signup?utm_source=hogql-blog-top) – all users get 1 million events and 5k recordings free every month, **no card required.**
 
@@ -136,6 +136,6 @@ Got an opinion on what we should do next? Share it via the [feedback modal in Po
 
 > **Not a PostHog user?** [Get started for free](https://app.posthog.com/signup?utm_source=hogql-blog-bottom) – all users get 1 million events and 5k recordings free every month, **no card required.**
 
-[^1]: 68.5% of 🇺🇸 residents think 🍍 belongs on 🍕. People in 🇪🇸 are the greatest 🍍 deniers at 10%. One person in Aruba 🇦🇼 voted, but we're pretty sure that was one of us during our [2023 all-company offsite](/blog/aruba-hackathon). We built some cool hackathon projects there, like our [dashboard template library](/templates), and an open-source tool for [monitoring and managing ClickHouse clusters](https://github.com/PostHog/HouseWatch). You could say it was openly... sourcey. "_Hello, HR? Are bad puns a firing offense?_"
+[^1]: 68.5% of 🇺🇸 residents think 🍍 belongs on 🍕. People in 🇪🇸 are the greatest 🍍 deniers at 10%. One person in Aruba 🇦🇼 voted, but we're pretty sure that was one of us during our [2023 all-company offsite](/blog/aruba-hackathon). We built some cool hackathon projects there, like our [dashboard template library](/templates), and an open-source tool for [monitoring and managing database clusters](https://github.com/PostHog/HouseWatch). You could say it was openly... sourcey. "_Hello, HR? Are bad puns a firing offense?_"
 
 <NewsletterForm />

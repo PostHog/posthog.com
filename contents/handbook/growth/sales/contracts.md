@@ -145,11 +145,11 @@ We prefer to keep all signatures in PandaDoc, but sometimes clients may prefer t
     - Mark the status as completed.
     - Link to an opportunity in Salesforce and close the associated opportunity as Closed Won.
 
-Once the signed form in PandaDoc is marked as complete and the Salesforce opportunity status is set to Closed Won, the RevOps team will get a notification and handle setting up the subscription and invoicing. See the [Billing](/handbook/growth/sales/billing) page for steps on how the billing setup works, and [closed-won deal desk automation](/handbook/growth/revops/closed-won-deal-desk) for the parts that now run on their own.
+Once the signed form in PandaDoc is marked as complete and the Salesforce opportunity status is set to Closed Won, the <SmallTeam slug="revops">RevOps team</SmallTeam> will get a notification and handle setting up the subscription and invoicing. See the [Billing](/handbook/growth/sales/billing) page for steps on how the billing setup works, and [closed-won deal desk automation](/handbook/growth/revops/closed-won-deal-desk) for the parts that now run on their own.
 
 ### Updating the billing email and address
 
-You do not need the RevOps or billing team to change a customer's business name, billing email, or billing address in Stripe. You can do it yourself in billing admin. Do this when the customer's billing contact leaves the company, or when invoices go to the wrong person. Do not try to edit the customer in the Stripe dashboard. Most people do not have permission to do this.
+You do not need the RevOps or <SmallTeam slug="billing">billing team</SmallTeam> to change a customer's business name, billing email, or billing address in Stripe. You can do it yourself in billing admin. Do this when the customer's billing contact leaves the company, or when invoices go to the wrong person. Do not try to edit the customer in the Stripe dashboard. Most people do not have permission to do this.
 
 1. Open the customer in <PrivateLink url="https://billing.posthog.com/admin/billing/customer/">billing admin</PrivateLink> and find the **Billing details** panel on their profile.
 2. Click **Edit billing details**.
@@ -172,7 +172,7 @@ Monthly invoices are generated automatically at the end of each billing period. 
 
 Credits added before billing period ends are applied automatically and the customer never has to pay the PAYG charge out of pocket. No further action needed here. 
 
-If they won't have enough credits to cover an invoice and won't sign before the invoice issue date, ask the RevOps team in <PrivateLink url="https://posthog.slack.com/archives/C0BSAUQENEA">#team-revops</PrivateLink> to pause collection. Flag it as early as possible, because RevOps can only pause an invoice that hasn't been issued yet. A pause lasts 48 hours, and each invoice only gets one pause. Once the contract is signed and the credits are added, RevOps releases the invoice and the prepurchase credits cover it.
+If they won't have enough credits to cover an invoice and won't sign before the invoice issue date, ask the <SmallTeam slug="revops">RevOps team</SmallTeam> in <PrivateLink url="https://posthog.slack.com/archives/C0BSAUQENEA">#team-revops</PrivateLink> to pause collection. Flag it as early as possible, because RevOps can only pause an invoice that hasn't been issued yet. A pause lasts 48 hours, and each invoice only gets one pause. Once the contract is signed and the credits are added, RevOps releases the invoice and the prepurchase credits cover it.
 
 #### Contract timing rules
 
@@ -195,7 +195,7 @@ Occasionally, customers will want to sign an MSA instead of referencing our term
 7. Check the signing order (Client, then PostHog normally).
 8. Send for signature - so long as any proposed changes have been reviewed and approved by Hector or Fraser, you are free to sign on behalf of PostHog
 
-Sometimes large customers will ask for changes to our MSA. We have a list of the kinds of changes we will/won't consider in a private repo in the <PrivateLink url="https://github.com/PostHog/company-internal/blob/master/finance/sales%20contract%20changes">company-internal sales contract changes directory</PrivateLink> that you can generally agree to without the Ops team reviewing. However, if you are ever in doubt, ask in `#legal` in Slack
+Sometimes large customers will ask for changes to our MSA. We have a list of the kinds of changes we will/won't consider in a private repo in the <PrivateLink url="https://github.com/PostHog/company-internal/blob/master/finance/sales%20contract%20changes">company-internal sales contract changes directory</PrivateLink> that you can generally agree to without the <SmallTeam slug="people">Ops team</SmallTeam> reviewing. However, if you are ever in doubt, ask in `#legal` in Slack
 
 ## Business Associate Agreement (BAA)
 

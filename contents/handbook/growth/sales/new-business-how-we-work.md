@@ -4,7 +4,7 @@ sidebar: Handbook
 showTitle: true
 ---
 
-> This page covers more of the operational detail of how the New Business Sales team (Technical Account Executives and BDRs) generally works - for a broader overview of roles and responsibilities, visit the [overview page](/handbook/growth/sales/overview). If you're looking for how the Technical Account Manager team works, see [their How we work page](/handbook/growth/sales/how-we-work).
+> This page covers more of the operational detail of how the <SmallTeam slug="sales-cs">New Business Sales team</SmallTeam> (Technical Account Executives and BDRs) generally works - for a broader overview of roles and responsibilities, visit the [overview page](/handbook/growth/sales/overview). If you're looking for how the Technical Account Manager team works, see [their How we work page](/handbook/growth/sales/how-we-work).
 
 ## Roles
 
@@ -58,7 +58,7 @@ In addition to the weekly sprint planning meeting on a Monday, we do a weekly te
 - Quota is based on $ amount sold, not credits/product usage, so you can't in theory sell a $500k deal with an 80% discount and claim the full $500k to your quota, for example. Ways to hit quota:
   - The invoice payment amount for any pre-purchased credit deals in the first 12 months after they become a paying customer.
     - If the purchase is a renewal of an earlier credit purchase (i.e. at the end of the first year) then you'll get recognised on the difference between the initial purchase and renewal purchase.
-    - If the purchase is a [top-up of the current term](/handbook/growth/sales/contract-rules#starting-a-new-term-early) (i.e. a new order form for more credits that expire with the existing term, signed in the first 6 months of the term), then you'll get recognised on the full invoice payment amount of the top-up. A purchase after the first 6 months that starts a new term is an early renewal, and you'll get recognised on the difference as above.
+    - If the purchase is a [top-up of the current term](/handbook/growth/sales/contract-rules#starting-a-new-term-early) (i.e. a new order form for more credits that expire with the existing term, signed in the first half of the full term, e.g. the first 6 months of an annual term or the first 18 months of a 3-year term), then you'll get recognised on the full invoice payment amount of the top-up. A purchase after the first half of the term that starts a new term is an early renewal, and you'll get recognised on the difference as above.
  - ARR from monthly customers for the first _12 months_ after you sign them up as a monthly customer as long as you are the primary account owner.
  - Only accounts that you [own in Customer Analytics](/handbook/growth/sales/account-allocation#account-ownership-in-customer-analytics) count toward quota. Your assignment comes from Salesforce automatically, but the `AE Managed` tag does not. Add the `AE Managed` tag in Customer Analytics once you've aligned with team leadership.
   - For multiyear contracts, we will true the quota ARR up to the year 1 equivalent amount as you'll have given a deeper discount but there is more committed revenue for PostHog which is a good thing.
@@ -131,7 +131,7 @@ Example: With a flat quota of $250,000 and 3 fully ramped people, and 1 ramping,
 
 ## Travel to see customers
 
-You are likely to need to travel a lot more than the typical PostHog team member in order to meet customers. Please make sure that you follow our company [travel policy](/handbook/people/spending-money) and act in PostHog's best interests. We trust you to do the right thing here and won't pre-approve your travel plans, but we do keep track of what people are spending and the Ops team will follow up with you if it looks like you are wasting money here. We are not a giant company that pays for fancy flights, accommodation, and meals so please be sensible.
+You are likely to need to travel a lot more than the typical PostHog team member in order to meet customers. Please make sure that you follow our company [travel policy](/handbook/people/spending-money) and act in PostHog's best interests. We trust you to do the right thing here and won't pre-approve your travel plans, but we do keep track of what people are spending and the <SmallTeam slug="people">Ops team</SmallTeam> will follow up with you if it looks like you are wasting money here. We are not a giant company that pays for fancy flights, accommodation, and meals so please be sensible.
 
 ## Working with engineering teams
 

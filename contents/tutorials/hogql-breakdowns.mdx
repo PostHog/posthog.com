@@ -15,7 +15,7 @@ SQL opens limitless possibilities for how you can break down your trends, funnel
 
 To create a breakdown using [SQL](/docs/data-warehouse/sql), create an insight then under **Breakdown by**, click **Add breakdown**, select **SQL expression** from the options, and add your [expression](/docs/sql/expressions).
 
-> To understand the full possibilities of SQL, check out the [available functions in our docs](/docs/sql/clickhouse-functions) as well as the [events](https://app.posthog.com/data-management/events) and [properties](https://app.posthog.com/data-management/properties) lists from your PostHog instance.
+> To understand the full possibilities of SQL, check out the [available functions in our docs](/docs/sql/functions) as well as the [events](https://app.posthog.com/data-management/events) and [properties](https://app.posthog.com/data-management/properties) lists from your PostHog instance.
 
 ## Multiple properties
 
@@ -151,7 +151,7 @@ You can also replace `week` in all of these with `second`, `minute`, `hour`, `da
 
 ## JSON arrays
 
-SQL can provides access to JSON properties, which can then be used to [breakdown by arrays](/tutorials/array-filter-breakdown) within that JSON. We can use the [JSONExtractArrayRaw](https://clickhouse.com/docs/en/sql-reference/functions/json-functions#jsonextractarrayrawjson-indices_or_keys) function to extract an array from JSON. For example, we can break down by active feature flags with the following expression:
+SQL can provides access to JSON properties, which can then be used to [breakdown by arrays](/tutorials/array-filter-breakdown) within that JSON. We can use the `JSONExtractArrayRaw` function to extract an array from JSON. For example, we can break down by active feature flags with the following expression:
 
 ```
 arrayJoin(

@@ -52,7 +52,7 @@ PostHog automatically tracks your pageviews by hooking up to the browser's `navi
 
 To [capture custom events](/docs/product-analytics/capture-events), import `posthog` and call `posthog.capture()`. Below is an example of how to do this in a component:
 
-```typescript file=app.component.ts
+```typescript file=app.ts
 import { Component } from '@angular/core';
 import posthog from 'posthog-js'
 
@@ -60,7 +60,7 @@ import posthog from 'posthog-js'
  // existing component code
 })
 
-export class AppComponent {
+export class App {
   handleClick() {
     posthog.capture(
       'home_button_clicked', 

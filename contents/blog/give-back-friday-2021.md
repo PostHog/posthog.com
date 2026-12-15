@@ -58,9 +58,8 @@ Finally, getting people who care about open source projects to star our repo is 
 
 Yes, some.
 
-Firstly, there were two projects we chose _not_ to support and which we feel it is important to be transparent about:
+Firstly, there was one project we chose _not_ to support and which we feel it is important to be transparent about:
 
-- **[ClickHouse](https://github.com/ClickHouse):** We use ClickHouse _a lot_. But we think [they're OK for money](https://uk.finance.yahoo.com/news/clickhouse-raises-250m-series-b-140000178.html?guccounter=1&guce_referrer=aHR0cHM6Ly9kdWNrZHVja2dvLmNvbS8&guce_referrer_sig=AQAAAE-ii8UrZj10_InIQuIXQaVVpXMUZFq_hGhLr5Nh-plFNGhlJU8KfFuvv0vwF-dJAwYLMNg01nmNWJS5YycYfL9tKRx7JvWpx31j7TSosATyCMKLnzoib5yh-T7zGn2lxVHmFTkWZ1tyiwcxVEVnbZBKTXX5DCzI0x0h57EkiSnp) right now. 
 - **[Kea](https://github.com/keajs/kea):** We use Kea a lot too, but it is run by one of our existing team members, Marius. He's fine with this, by the way. 
 
 Some other matters of small print:

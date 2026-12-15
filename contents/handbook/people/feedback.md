@@ -18,7 +18,7 @@ This includes giving feedback [to each other](/handbook/values#youre-the-driver)
 
 The keeper test forms exist for a few specific reasons:
 
-- To surface feedback to the relevant Blitzscale team member so they can help where necessary.
+- To surface feedback to the relevant <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam> member so they can help where necessary.
 - To keep a record of feedback given, in case the person moves team or the team lead changes.
 
 We also want people to fill these forms out totally unfiltered, rather than through the lens of "will this person see this feedback". If you have feedback for someone, give it to them directly – don't rely on the keeper test to do it for you.
@@ -38,7 +38,7 @@ We run full team 360-degree feedback session as part of every offsite. Some team
 
 - That being said, avoid piling on and repeating feedback others have given unless you have a different perspective or can add more context. It is ok to say "+1 to what X said about Y" and move on. Do not spend 2 min repeating the same point that has already been made by someone else. 
 
-- Everyone is responsible for noting down and actioning their own feedback (ie. the people team won't do this for you).
+- Everyone is responsible for noting down and actioning their own feedback (ie. the <SmallTeam slug="people">people team</SmallTeam> won't do this for you).
 
 - What is discussed is for the benefit of those present and does not need to be shared with others who were not present. It is ok to follow up with anyone on feedback you received or gave after the session.
 

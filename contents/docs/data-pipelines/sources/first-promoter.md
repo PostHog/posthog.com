@@ -36,7 +36,9 @@ You'll be asked for:
 
 <SyncModes />
 
-All FirstPromoter tables are full refresh. Each sync replaces the contents of the table.
+The `commissions` table supports incremental sync on `created_at`. All other FirstPromoter tables are full refresh. Each full refresh sync replaces the contents of the table.
+
+A commission can change after FirstPromoter creates it. For example, its status, its paid state, or its payout can change. Thus, each incremental sync of `commissions` reads the last 30 days again, so that these changes get to PostHog. If your commissions can stay pending for more than 30 days, increase the lookback window in the sync settings of the table.
 
 ## Configuration
 

@@ -32,8 +32,9 @@ You also need an IAM user or role with the following permissions:
 - `ce:GetCostForecast`
 - `ce:GetRightsizingRecommendation`
 - `ce:GetReservationPurchaseRecommendation`
+- `ce:GetSavingsPlansPurchaseRecommendation`
 
-The existing tables work without the four new permissions. Add them only if you want the new tables.
+The existing tables work without the five new permissions. Add them only if you want the new tables.
 
 To see spend across every member account, connect the management (payer) account.
 
@@ -70,7 +71,8 @@ When linking AWS Cost Explorer, you'll need:
         "ce:GetSavingsPlansUtilizationDetails",
         "ce:GetCostForecast",
         "ce:GetRightsizingRecommendation",
-        "ce:GetReservationPurchaseRecommendation"
+        "ce:GetReservationPurchaseRecommendation",
+        "ce:GetSavingsPlansPurchaseRecommendation"
       ],
       "Resource": "*"
     }
@@ -87,7 +89,7 @@ When linking AWS Cost Explorer, you'll need:
 
 <SyncModes />
 
-Most tables support incremental sync using `period_start` as the cursor. The `dimension_values`, `cost_forecast_daily`, `rightsizing_recommendations`, and `reservation_purchase_recommendations` tables are full refresh only.
+Most tables support incremental sync using `period_start` as the cursor. The `dimension_values`, `cost_forecast_daily`, `rightsizing_recommendations`, `reservation_purchase_recommendations`, and `savings_plans_purchase_recommendations` tables are full refresh only.
 
 AWS restates recent cost periods until bills finalize (rows come back marked as estimated). To capture these corrections, incremental syncs automatically re-read a trailing window behind the last synced value:
 
@@ -105,6 +107,7 @@ AWS restates recent cost periods until bills finalize (rows come back marked as 
 | `cost_forecast_daily`                     | –               | Full refresh only. Provides forecast for the next 89 days.                                    |
 | `rightsizing_recommendations`             | –               | Full refresh only. Requires rightsizing recommendations enabled in Cost Explorer preferences. |
 | `reservation_purchase_recommendations`    | –               | Full refresh only. Covers EC2, RDS, ElastiCache, and Redshift.                                |
+| `savings_plans_purchase_recommendations`  | –               | Full refresh only. Covers Compute, EC2 Instance, SageMaker, and Database Savings Plans.       |
 
 Duplicate rows are merged by primary key, so re-read periods don't create duplicates.
 
@@ -120,7 +123,7 @@ Duplicate rows are merged by primary key, so re-read periods don't create duplic
 
 - If you see "AWS rejected the access key", check that the access key ID and secret access key are correct and that the key is still active in IAM.
 - If you see a signature error, re-enter the secret access key. If you are using temporary credentials, the session token may have expired.
-- If you see "missing Cost Explorer permissions", grant `ce:GetCostAndUsage`, `ce:GetCostAndUsageWithResources`, `ce:GetDimensionValues`, `ce:GetReservationUtilization`, `ce:GetReservationCoverage`, `ce:GetSavingsPlansUtilization`, `ce:GetSavingsPlansCoverage`, `ce:GetSavingsPlansUtilizationDetails`, `ce:GetCostForecast`, `ce:GetRightsizingRecommendation`, and `ce:GetReservationPurchaseRecommendation` to the IAM user or role.
+- If you see "missing Cost Explorer permissions", grant `ce:GetCostAndUsage`, `ce:GetCostAndUsageWithResources`, `ce:GetDimensionValues`, `ce:GetReservationUtilization`, `ce:GetReservationCoverage`, `ce:GetSavingsPlansUtilization`, `ce:GetSavingsPlansCoverage`, `ce:GetSavingsPlansUtilizationDetails`, `ce:GetCostForecast`, `ce:GetRightsizingRecommendation`, `ce:GetReservationPurchaseRecommendation`, and `ce:GetSavingsPlansPurchaseRecommendation` to the IAM user or role.
 - If you see "no Cost Explorer data", make sure Cost Explorer is enabled on the AWS account. It can take up to 24 hours after enabling for data to appear.
 - If you see "dates are older than the data AWS keeps", move the start date forward and try again.
 - If the `cost_and_usage_with_resources_daily` table has no data, enable resource-level data in your AWS Cost Explorer settings. Go to **AWS Console** > **Cost Explorer** > **Settings** > **Cost Explorer Settings** and turn on resource-level data for EC2, Lambda, and any other services you want to track.

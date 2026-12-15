@@ -42,6 +42,21 @@ Two props, depending on how much of the command you want to own.
 
 Use `copyCommand` alongside it when the clipboard should differ from the display.
 
+## Adding a button
+
+`ctaLabel` and `ctaTo` add a button above the command. Use it when the reader has to do something before running the wizard, such as creating an account in a specific region:
+
+```mdx
+<WizardCTA
+    title="Need your data hosted in the EU?"
+    subtitle="Create your account on PostHog Cloud EU, then run the wizard to install. It uses the region you log in with."
+    ctaLabel="Try PostHog Cloud EU for free"
+    ctaTo="https://eu.posthog.com/signup"
+/>
+```
+
+The button only renders when both props are set. PostHog signup URLs open in a new tab. `<GDPRForm />` is this banner with the EU copy above as its defaults.
+
 ## Replacing the image
 
 `image` swaps the wizard hedgehog for any URL:
@@ -71,9 +86,12 @@ Set `imageAlt` whenever the image conveys meaning. It defaults to the hedgehog's
 | `imageAlt` | `string?` | hedgehog alt, or `''` for a replacement | Alt text; set it if the image carries meaning |
 | `imageClassName` | `string?` | `w-36 @lg:w-32 @xl:w-40 @2xl:w-48` | Sizing classes, replacing the responsive width defaults |
 | `learnMoreTo` | `string?` | `/wizard` | "Learn more" link target under the command |
+| `ctaLabel` | `string?` | – | Label for an optional button above the command. Needs `ctaTo` |
+| `ctaTo` | `string?` | – | Target for the optional button. Needs `ctaLabel` |
 | `className` | `string?` | – | Extra classes on the outer wrapper |
 
 ## Related
 
 - `components/PlatformInstall` — owns command building and the inline button. The displayed command is the clean `npx @posthog/wizard …`; the copied one pins `-y` and `@latest`. Don't assemble command strings here.
+- `components/GDPRForm` — this banner with EU hosting copy and a signup button, used as `<GDPRForm />` in posts about GDPR and EU hosting.
 - `components/WizardHint` — same visual design, but collapsible and aimed at "there's an automated alternative to this manual setup" moments inside docs.

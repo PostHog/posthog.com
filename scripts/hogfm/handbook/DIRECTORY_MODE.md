@@ -53,7 +53,7 @@ uv run handbook-audio --dir engineering
 # Found 71 files in engineering:
 #   - engineering/ai/ai-platform.md
 #   - engineering/ai/architecture.md
-#   - engineering/clickhouse/clusters.mdx
+#   - engineering/conventions/scripts.md
 #   - engineering/operations/incidents.md
 #   - engineering/posthog-com/api-docs.md
 #   ... (all subdirectories included)
@@ -163,8 +163,7 @@ Processes:
 - `engineering/*.md`
 - `engineering/ai/*.md`
 - `engineering/operations/*.md`
-- `engineering/clickhouse/*.mdx`
-- `engineering/clickhouse/schema/*.mdx`
+- `engineering/session-replay/*.md`
 - etc.
 
 ### Excludes special directories

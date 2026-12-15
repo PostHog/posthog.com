@@ -1866,14 +1866,7 @@ const CloudAgentsCallout = () => {
                     ))}
                 </div>
 
-                <OSButton
-                    asLink
-                    to="/docs/posthog-desktop/environments"
-                    state={{ newWindow: true }}
-                    variant="primary"
-                    size="md"
-                    className="mt-5"
-                >
+                <OSButton asLink to="/desktop" state={{ newWindow: true }} variant="primary" size="md" className="mt-5">
                     Set up an environment
                 </OSButton>
             </div>
@@ -2213,7 +2206,7 @@ const FAQ_ITEMS = [
         ),
     },
     {
-        trigger: 'Does it replace Cursor or Claude Code?',
+        trigger: 'Does it replace Claude Code, Codex, or Grok Build?',
         content: (
             <div className="space-y-3">
                 <p>
@@ -2222,7 +2215,7 @@ const FAQ_ITEMS = [
                 </p>
                 <p>
                     If you'd rather keep your existing editor, you can still get the product-data layer: the PostHog MCP
-                    server works with Cursor, Claude Code, Windsurf, and VS Code with Copilot.
+                    server works with Claude Code, Codex, Grok Build, and VS Code with Copilot.
                 </p>
             </div>
         ),
@@ -2246,7 +2239,7 @@ const FAQ_ITEMS = [
                 </p>
                 <p>
                     If you'd rather keep your existing editor, the PostHog MCP server works with any MCP-compatible
-                    agent, including Claude Code, Cursor, Windsurf, and VS Code with Copilot.
+                    agent, including Claude Code, Codex, Grok Build, and VS Code with Copilot.
                 </p>
             </div>
         ),
@@ -2429,7 +2422,7 @@ const FAQ_ITEMS = [
                 <p>
                     Every organization gets a $20/month free tier to explore. Set a billing limit to control additional
                     use. Simple tasks use very few credits; larger, multi-file work uses more. See the{' '}
-                    <a href="/docs/posthog-desktop/pricing" className="underline">
+                    <a href="/desktop" className="underline">
                         pricing docs
                     </a>{' '}
                     for the full breakdown.

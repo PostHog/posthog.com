@@ -119,23 +119,11 @@ const frameContents = [
     {
         title: 'Built big things with small teams',
         content:
-            'Our <a href="/data-warehouse">Data warehouse</a> was built by a team of two. Same with <a href="/session-replay">Session replay</a>. And we shipped a <a href="/web-analytics">Google Analytics replacement</a> with a team of one.',
+            'Our <a href="/warehouse">Data warehouse</a> was built by a team of two. Same with <a href="/session-replay">Session replay</a>. And we shipped a <a href="/web-analytics">Google Analytics replacement</a> with a team of one.',
         image: (
             <CloudinaryImage
                 src="https://res.cloudinary.com/dmukukwp6/image/upload/web_analytics_94bfcaeaab.png"
                 alt="Big products from small teams"
-            />
-        ),
-        imagePosition: 'bottom',
-    },
-    {
-        title: 'Wrote the ClickHouse manual that other companies use',
-        content:
-            "We literally wrote a <a href='/handbook/engineering/clickhouse'>ClickHouse manual</a> that other companies use.",
-        image: (
-            <CloudinaryImage
-                src="https://res.cloudinary.com/dmukukwp6/image/upload/clickhouse_manual_066184063d.png"
-                alt="ClickHouse manual"
             />
         ),
         imagePosition: 'bottom',
