@@ -19,12 +19,12 @@ function pageColor(node: HTMLElement | null): RGB | undefined {
 }
 
 /**
- * The Learn sting, hosted on Wistia (media `t6qxxy32st`): its 1080p mp4, played straight in a video element, so the
- * show controls it frame by frame. A placeholder for the intro video. The address changes if the video is replaced
- * in Wistia: take the new one from https://fast.wistia.com/embed/medias/t6qxxy32st.json (the 1080p `hd_mp4_video`
+ * The Learn sting, hosted on Wistia (media `yw2fwhga4x`, learn-bumper): its 1080p mp4, played straight in a video
+ * element, so the show controls it frame by frame. The address changes if the video is replaced in Wistia: take the
+ * new one from https://fast.wistia.com/embed/medias/yw2fwhga4x.json (the 1080p `hd_mp4_video`
  * asset, with `.bin` swapped for `/file.mp4`). Its length is `VIDEO_MS` in `showFrame.ts`.
  */
-const STING_SRC = 'https://embed-ssl.wistia.com/deliveries/8f0386381f045291d3b69fc52f61b7e118606f96/file.mp4'
+const STING_SRC = 'https://embed-ssl.wistia.com/deliveries/55a489c390d49afacaf09c75cb8dcd06d2bc5b2e/file.mp4'
 
 /** What the hero's play button calls. */
 export interface LearnShowHandle {

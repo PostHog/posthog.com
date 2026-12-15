@@ -104,9 +104,7 @@ export default function ThankYou(): JSX.Element | null {
     return (
         <section>
             <h2 className="m-0 text-xl font-bold">Cracked contributors</h2>
-            <p className="mb-0 mt-1 text-secondary">
-                Shoutout to these users for sharing their insights with other builders
-            </p>
+            <p className="mb-0 mt-1 text-secondary">Shoutout to these users for sharing advice with other builders</p>
             <ul className="m-0 mt-4 grid list-none grid-cols-1 gap-4 p-0 @2xl:grid-cols-2">
                 {thanksList.map((thanks) => (
                     <ThankYouCard key={thanks.replier.id} thanks={thanks} />

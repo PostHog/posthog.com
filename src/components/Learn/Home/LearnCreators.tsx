@@ -63,20 +63,30 @@ const SOCIALS: Record<Platform, { label: string; url: (handle: string) => string
 
 const videoUrl = ({ youtubeId }: Video): string => `https://www.youtube.com/watch?v=${youtubeId}`
 // hqdefault is 4:3 with black bars; object-cover in a 16:9 box crops the bars off
-const thumbnailUrl = ({ youtubeId }: Video): string => `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`
+// hqdefault is 480x360 with black bands above and below the 16:9 picture, so it needs a 16:9 crop. maxresdefault is a
+// true 1280x720, with no bands, but not every video has one: YouTube then sends a 120x90 placeholder.
+const thumbnailUrl = ({ youtubeId }: Video, size: 'hqdefault' | 'maxresdefault' = 'hqdefault'): string =>
+    `https://i.ytimg.com/vi/${youtubeId}/${size}.jpg`
 
 // Link wraps its anchor in a context menu element, so the size goes on this div, which is the flex or grid item.
-// With `fill`, the image covers the whole div (a card stretches it to the card's height) and crops its sides. Without
-// it, the image is 16:9 at the div's width.
+// With `fill`, the image covers the whole div (the banner stretches it to its height) and crops its sides. Without
+// it, the image is exactly 16:9 at the div's width. `sharp` loads the 1280x720 thumbnail, and falls back to hqdefault
+// when the video has none.
 function Thumbnail({
     video,
     className = '',
     fill = false,
+    sharp = false,
 }: {
     video: Video
     className?: string
     fill?: boolean
+    sharp?: boolean
 }): JSX.Element {
+    const fallBack = (image: HTMLImageElement) => {
+        const fallback = thumbnailUrl(video)
+        if (image.src !== fallback) image.src = fallback
+    }
     return (
         <div className={`relative shrink-0 overflow-hidden bg-black ${className}`}>
             <Link
@@ -87,9 +97,11 @@ function Thumbnail({
                 className={fill ? 'absolute inset-0 block' : 'block'}
             >
                 <img
-                    src={thumbnailUrl(video)}
+                    src={thumbnailUrl(video, sharp ? 'maxresdefault' : 'hqdefault')}
                     alt=""
                     loading="lazy"
+                    onError={(event) => fallBack(event.currentTarget)}
+                    onLoad={(event) => event.currentTarget.naturalWidth <= 120 && fallBack(event.currentTarget)}
                     className={`block w-full object-cover transition-opacity hover:opacity-90 ${
                         fill ? 'h-full' : 'aspect-video'
                     }`}
@@ -166,7 +178,9 @@ function Socials({ socials = [] }: { socials?: Social[] }): JSX.Element | null {
 function Banner({ video }: { video: FeaturedVideo }): JSX.Element {
     return (
         <article className="flex flex-col overflow-hidden rounded-md border border-primary bg-primary @2xl:flex-row">
-            <Thumbnail video={video} className="@2xl:w-1/2" />
+            {/* At least 16:9 at its width, so it sets the banner's height unless the text is taller. Then the image
+            covers the extra height and crops a little from its sides, with no black bars. */}
+            <Thumbnail video={video} fill sharp className="aspect-video @2xl:w-[55%]" />
             <div className="flex flex-1 flex-col gap-3 p-5">
                 <Title video={video} className="text-xl leading-snug" />
                 {video.note && <p className="m-0 text-sm text-secondary">{video.note}</p>}

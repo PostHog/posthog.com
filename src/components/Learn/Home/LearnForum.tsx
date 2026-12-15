@@ -437,9 +437,12 @@ function DebateOfTheMonth({ post }: { post?: ForumPost }): JSX.Element {
     return (
         <section className="mt-12">
             <h2 className="m-0 text-xl font-bold">Debate of the month</h2>
-            <div className="mt-4 overflow-hidden rounded-md border border-primary bg-primary">
-                <p className="m-0 border-b border-primary px-5 py-3 text-center text-xl font-bold">{debate.title}</p>
-                <div className="group/debate relative grid divide-y divide-primary @2xl:grid-cols-2 @2xl:divide-x @2xl:divide-y-0">
+            <div className="mt-4">
+                {/* A yellow highlighter on the question, to go with the tape labels on each side */}
+                <p className="m-0 px-5 pb-2 text-center text-xl font-bold leading-relaxed">
+                    <span className="box-decoration-clone bg-brand-lemon px-2 py-0.5 text-black">{debate.title}</span>
+                </p>
+                <div className="group/debate relative grid @2xl:grid-cols-2">
                     {sides.map(({ label, quote, replier }, position) => (
                         <Link
                             key={label}
@@ -461,8 +464,11 @@ function DebateOfTheMonth({ post }: { post?: ForumPost }): JSX.Element {
                             </span>
                         </Link>
                     ))}
-                    <span className="absolute left-1/2 top-1/2 hidden size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-primary bg-primary text-sm font-semibold text-secondary @2xl:flex">
-                        or
+                    <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 text-sm font-semibold text-secondary @2xl:block"
+                    >
+                        vs.
                     </span>
                 </div>
             </div>

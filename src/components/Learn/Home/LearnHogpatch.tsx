@@ -211,9 +211,7 @@ export default function LearnHogpatch(): JSX.Element {
         <div className="flex flex-col gap-14">
             <section className="grid items-center gap-7 @2xl:grid-cols-[5fr_6fr]">
                 <div>
-                    <p className="m-0 text-xs font-bold uppercase tracking-wide text-red">
-                        Hogpatch · Dogpatch, San Francisco
-                    </p>
+                    <p className="m-0 text-xs font-bold uppercase tracking-wide text-red">Dogpatch, San Francisco</p>
                     <h1 className="m-0 mt-3 text-3xl font-bold leading-tight">
                         A home base for YC founders and events
                     </h1>

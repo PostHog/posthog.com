@@ -15,7 +15,7 @@ export const PUSH_MS = 900
 /** Static, full window, before the video starts, in ms. */
 export const STATIC_MS = 300
 /** The Learn sting (`STING_SRC` in index.tsx, on Wistia), in ms: the video's own length. */
-export const VIDEO_MS = 11167
+export const VIDEO_MS = 11950
 /** The camera pulls back from the screen to the whole TV, in ms. */
 export const PULL_BACK_MS = 1200
 /** The tape ejects, in ms. */
@@ -190,9 +190,9 @@ export function showFrame(
         tv: {
             width: tvW,
             height: tvH,
-            transform: `translate(-50%, -50%) translate(${tv.x.toFixed(2)}px, ${tv.y.toFixed(2)}px) rotate(${tv.rotate.toFixed(
-                3
-            )}deg) scale(${tv.scale.toFixed(4)})`,
+            transform: `translate(-50%, -50%) translate(${tv.x.toFixed(2)}px, ${tv.y.toFixed(
+                2
+            )}px) rotate(${tv.rotate.toFixed(3)}deg) scale(${tv.scale.toFixed(4)})`,
         },
         shadow,
         video: {
