@@ -2,7 +2,6 @@ import React from 'react'
 import {
     IconActivity,
     IconBook,
-    IconBuilding,
     IconCalendar,
     IconChat,
     IconCode,
@@ -36,7 +35,6 @@ export const withLearnSidebar = (path: string): string => `${path}?${SIDENAV_PAR
 
 // Blank pages for sidebar items that do not have content yet. Each one shows only its heading and description.
 export const PLACEHOLDER_SECTIONS = {
-    partners: { heading: 'Partners', description: 'Partners who build with PostHog.' },
     hogpatch: { heading: 'Hogpatch', description: 'Hogpatch, for YC batches.' },
     profile: { heading: 'Profile', description: 'Your community profile.' },
     activity: { heading: 'Activity', description: 'Everything you’ve done across posthog.com.' },
@@ -53,14 +51,14 @@ const NAV_ITEMS = [
     { name: 'Prompts', url: '/learn/prompts', icon: <IconCode className="text-brand-blue" /> },
     { name: 'Playground', url: '/learn/playground', icon: <IconCursorClick className="text-brand-green-darker" /> },
     { name: 'Learn with friends' },
-    { name: 'Forum', url: '/learn/forum', icon: <IconChat className="text-brand-purple" /> },
+    { name: 'Forum', url: '/community/forum', icon: <IconChat className="text-brand-purple" /> },
     {
         name: 'Discord',
-        url: '/learn/discord',
+        url: '/community/discord',
         // Stroke the filled brand path so it matches the outline icons around it (same as the taskbar menu)
         icon: <IconDiscord className="text-blue" fill="none" stroke="currentColor" strokeWidth={1.2} />,
     },
-    { name: 'Partners', url: '/learn/partners', icon: <IconBuilding className="text-purple" /> },
+    { name: 'Creators', url: '/community/creators', icon: <IconUser className="text-purple" /> },
     {
         name: 'Newsletter',
         url: withLearnSidebar('/newsletter'),

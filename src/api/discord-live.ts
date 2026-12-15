@@ -63,7 +63,7 @@ function toFeed(body: Record<string, unknown>): DiscordLiveFeed {
     }
 }
 
-/** Live numbers and recent conversation titles from the PostHog Discord, for /learn/discord. No member names. */
+/** Live numbers and recent conversation titles from the PostHog Discord, for /community/discord. No member names. */
 const handler = async (_req: GatsbyFunctionRequest, res: GatsbyFunctionResponse) => {
     try {
         // A Request object, not a URL string: the dev server's fetch cache (gatsby/devFetchCache.ts) only caches

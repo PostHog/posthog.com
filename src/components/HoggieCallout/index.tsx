@@ -108,6 +108,10 @@ export interface FeaturedHoggieCalloutProps extends BaseHoggieCalloutProps {
     interactive?: boolean
     /** Extra speech bubble lines, added to the standard lines. */
     hoggieLines?: string[]
+    /** Says only `hoggieLines`, without the standard lines, for a page with its own theme. Defaults to `false`. */
+    hoggieLinesOnly?: boolean
+    /** The box's light-mode background class, such as `bg-brand-purple-lighter`. Defaults to `bg-lemon-lighter`. */
+    boxColor?: string
     /** A shorter box with a smaller hog beside the copy from `@md`. */
     tight?: boolean
 }
