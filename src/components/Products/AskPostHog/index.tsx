@@ -45,7 +45,7 @@ const MAX_QUESTION_CHARS = 500
 const MAX_MESSAGES = 30
 /** This section is `not-prose`, so answers style their markdown themselves. */
 const ANSWER_MARKDOWN =
-    'min-w-0 pl-8 text-sm break-words [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&_p]:my-2 [&_strong]:font-semibold [&_a]:font-semibold [&_a]:text-red dark:[&_a]:text-yellow [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:my-1 [&_pre]:my-2 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:border [&_pre]:border-primary [&_pre]:bg-accent [&_pre]:p-3 [&_pre]:text-[13px]'
+    'min-w-0 text-sm break-words [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&_p]:my-2 [&_strong]:font-semibold [&_a]:font-semibold [&_a]:text-red dark:[&_a]:text-yellow [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:my-1 [&_pre]:my-2 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:border [&_pre]:border-primary [&_pre]:bg-accent [&_pre]:p-3 [&_pre]:text-[13px]'
 
 const CITATION = /^\((\d+)\)$/
 
@@ -101,7 +101,7 @@ function DocsLink({ chat }: { chat: AskPostHogChat }) {
 
 function AssistantName() {
     return (
-        <div className="flex items-center gap-2 text-sm font-semibold">
+        <div className="-mb-2 flex items-center gap-2 text-sm font-semibold">
             <span className="inline-flex size-6 items-center justify-center rounded-full border border-primary bg-white [&_svg]:!h-auto [&_svg]:!w-4">
                 <Logo layout="logomark" />
             </span>
@@ -145,7 +145,7 @@ function Thread({
         <div className="flex flex-col gap-4 p-4 @2xl:px-6 @2xl:pt-6">
             <p className={USER_BUBBLE}>{chat.prompt}</p>
             <AssistantName />
-            <div className="flex flex-col items-start gap-3 pl-8 text-sm">
+            <div className="flex flex-col items-start gap-3 text-sm">
                 <p className="m-0">{chat.answer}</p>
                 <div className="w-full overflow-hidden rounded-md border border-primary bg-primary">
                     <div className="p-4">{chat.visual}</div>
@@ -157,7 +157,7 @@ function Thread({
                 <React.Fragment key={title}>
                     <p className={USER_BUBBLE}>{followUpPrompt(title)}</p>
                     <AssistantName />
-                    <div className="flex flex-col items-start gap-3 pl-8 text-sm">
+                    <div className="flex flex-col items-start gap-3 text-sm">
                         <p className="m-0">
                             {asSentence(subFeatures.find((subFeature) => subFeature.title === title)?.description)}
                         </p>
@@ -210,7 +210,7 @@ function Messages({ messages, loading, error }: { messages: ChatMessage[]; loadi
             {loading && (
                 <>
                     <AssistantName />
-                    <span className="flex gap-1 pl-8">
+                    <span className="flex gap-1">
                         <span className="sr-only">PostHog AI is answering</span>
                         {[0, 150, 300].map((delay) => (
                             <span
@@ -222,7 +222,7 @@ function Messages({ messages, loading, error }: { messages: ChatMessage[]; loadi
                     </span>
                 </>
             )}
-            {error && <p className="m-0 pl-8 text-sm text-secondary">{error}</p>}
+            {error && <p className="m-0 text-sm text-secondary">{error}</p>}
         </>
     )
 }
