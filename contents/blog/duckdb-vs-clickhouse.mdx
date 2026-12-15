@@ -1,6 +1,6 @@
 ---
 date: 2026-05-01
-title: 'DuckDB vs ClickHouse: Why we use both at PostHog'
+title: 'In-depth: DuckDB vs ClickHouse'
 rootPage: /blog
 sidebar: Blog
 showTitle: true
@@ -17,13 +17,13 @@ tags:
   - ClickHouse
 description: >-
   ClickHouse and DuckDB are both OLAP databases, but they solve different
-  problems. Here's how we use both at PostHog and why we built Duckgres to
-  make DuckDB work like Postgres.
+  problems. Here's how they compare, and why we built Duckgres to make
+  DuckDB work like Postgres.
 ---
 
 ClickHouse and DuckDB are two heavyweights in the OLAP category. This makes them appear as direct competitors. In a few respects they are, but they are essentially tangential products that have garnered popularity in the OLAP world for separate reasons.
 
-In fact, at PostHog, we use both ClickHouse and DuckDB. Today, we want to dissect their precise differences and discuss why an organization like us has appetite for double (OLAP) trouble.
+Today, we want to dissect their precise differences, and when each one is the right pick.
 
 Previously, I'd likened the debate between ClickHouse and [Postgres](/blog/duckdb-vs-postgres) to that [of grapefruits and grapes](/blog/clickhouse-vs-postgres). While the difference between ClickHouse and DuckDB isn't as drastic, it's similar to comparing onions and spring onions: they share a lot in common, but are used for fundamentally different things.
 
@@ -43,7 +43,7 @@ Because ClickHouse is a complete database, we'll mostly compare the latter datab
 
 ClickHouse is a dedicated server for handling and returning analytical data. It is a long-lived process that scales horizontally across nodes with self-managed storage. It is *incredibly* fast when fine-tuned, made possible by its materialized views, mature compression, and sparse primary indexes. It's fantastic at parallelization and is designed for scaling analytical data across multiple servers.
 
-When new data is ingested, ClickHouse materialized views transform and route incoming rows into destination tables at insert time, following an append-only write model. In the background, the MergeTree engine merges data parts across sharded servers to optimize storage and query performance. This system makes it ideal for our use case, application analytics: as data streams in, it gets absorbed into MergeTrees that translate into near-real-time metrics in PostHog.
+When new data is ingested, ClickHouse materialized views transform and route incoming rows into destination tables at insert time, following an append-only write model. In the background, the MergeTree engine merges data parts across sharded servers to optimize storage and query performance. This system makes it ideal for application analytics: as data streams in, it gets absorbed into MergeTrees that translate into near-real-time metrics.
 
 ## DuckDB is lightweight
 
@@ -103,7 +103,7 @@ Despite their interface differences, both databases speak a SQL variant. The Cli
 
 Comparing ClickHouse and DuckDB on performance is tricky. On small-to-moderate datasets, DuckDB can match or beat ClickHouse on cold queries since it avoids network overhead and has an efficient vectorized engine. But on large datasets with tuned materialized views and indexes, ClickHouse will always pull ahead.
 
-This is a bit of a flawed comparison, however. The purpose of ClickHouse is to serve long-standing queries. It's a heavily tunable database. For example, PostHog might run a ClickHouse query that aggregates all of the views of the database to establish the average time spent per session — it's the same query that could be pre-empted by materialized views. DuckDB, meanwhile, is designed to serve ad hoc queries at blazing-fast speed with minimal set-up.
+This is a bit of a flawed comparison, however. The purpose of ClickHouse is to serve long-standing queries. It's a heavily tunable database. For example, an analytics product might run a ClickHouse query that aggregates all of the views of the database to establish the average time spent per session — it's the same query that could be pre-empted by materialized views. DuckDB, meanwhile, is designed to serve ad hoc queries at blazing-fast speed with minimal set-up.
 
 ## Type match-up: how ClickHouse and DuckDB structure data
 
@@ -111,13 +111,9 @@ ClickHouse's entire data system is built around its MergeTree family. It has spe
 
 DuckDB is the opposite. It's super flexible, supporting nested and semi-structured data natively, such as structs, lists, maps, and unions. It's optimized for developer experience, not sub-millisecond-minimizing-readiness. With DuckDB, you can query a nested JSON or Parquet file in S3 without flattening it. It's the Swiss army knife OLAP database.
 
-## How we use ClickHouse and DuckDB (and Postgres)
+## How we use DuckDB at PostHog
 
-PostHog uses three databases. For PostHog's application state, we use Postgres in all of the ways you'd expect. In fact, at our start, we exclusively used Postgres until [our analytical queries were frying it alive](/blog/how-we-turned-clickhouse-into-our-eventmansion). We then added ClickHouse, a real-time analytical engine that powers our funnels, trends, retention, and paths over billions of events.
-
-For a while, we were strictly a Postgres and ClickHouse stack and didn't envision needing another OLAP solution. However, as the needs of our customers grew, ClickHouse had constraints that meant it simply would not work for data warehousing for all of our customers.
-
-So, we architected a [managed data warehouse product](/warehouse) that could scale in parallel and isn't tied to our ClickHouse resources. Warehouse is fundamentally different from the analytical products we offered before: instead of only providing analytics on customer data, it also provides a service to store, transform, model, and visualize *all* your data — not just what's ingested by other PostHog products. Essentially, our customers can now use us as a full data stack, not just an opinionated analytics service.
+As the needs of our customers grew, we architected a [managed data warehouse product](/warehouse) that could scale in parallel and isn't tied to the warehouse that powers our analytics. Warehouse is fundamentally different from the analytical products we offered before: instead of only providing analytics on customer data, it also provides a service to store, transform, model, and visualize *all* your data — not just what's ingested by other PostHog products. Essentially, our customers can now use us as a full data stack, not just an opinionated analytics service.
 
 We wanted to make that data natively queryable, so we built a DuckDB layer to make it easy for our customers. But that posed a problem: if DuckDB is not a server, how should our customers actually access it?
 

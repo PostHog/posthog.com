@@ -105,7 +105,7 @@ Exceptions can only be grouped under a single issue. Every issue is meant to rep
 
 Some examples of this could be:
 
-- A common issue like `ClickHouseTimeout` that occurs in many different places, but are mistakenly labeled as different issues.
+- A common issue like `DatabaseTimeout` that occurs in many different places, but are mistakenly labeled as different issues.
 - A specific error message that shouldn't account for any differences in stack traces, such as "Failed to send billing status to SQS for customer".
 
 You should avoid using grouping to address problems that can be otherwise solved by [assignment rules](/docs/error-tracking/assigning-issues#automatic-issue-assignment) or filtering by [custom properties](/docs/error-tracking/capture#customizing-exception-properties). When you over-group issues, they lack specificity and become meaningless.

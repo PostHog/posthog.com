@@ -40,6 +40,6 @@ If a team wants to pay for it, run it on PostHog infrastructure, rely on it for 
 
 ## Getting signoff
 
-Generally we ask you to please just check in with the relevant Blitzscale team member for your team to get their confirmation before going ahead with any side gigs. They may loop in Hector or Fraser if they're not sure. 
+Generally we ask you to please just check in with the relevant <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam> member for your team to get their confirmation before going ahead with any side gigs. They may loop in Hector or Fraser if they're not sure. 
 
 If your side gig existed before you joined PostHog, this will usually be covered as part of the onboarding process. 

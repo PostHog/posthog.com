@@ -55,7 +55,7 @@ When you assign a CSM to one of these accounts, a <PrivateLink url="https://us.p
 
 ### Onboarding
 
-The Onboarding team operates at scale, supporting hundreds of customers whose MRR falls below the TAM/CSM threshold. As a result, the number of customers in the program, as well as the ARR represented, can fluctuate from month to month. The team is currently focused on customers whose first bill is forecasted at $500+ MRR. Its north star metric is maintaining 90% logo retention through customers’ first three months.
+The <SmallTeam slug="scaled-customer-success">Onboarding team</SmallTeam> operates at scale, supporting hundreds of customers whose MRR falls below the TAM/CSM threshold. As a result, the number of customers in the program, as well as the ARR represented, can fluctuate from month to month. The team is currently focused on customers whose first bill is forecasted at $500+ MRR. Its north star metric is maintaining 90% logo retention through customers’ first three months.
 
 - Make sure the Onboarding Specialists prioritize work effectively, engage with customers ahead of renewal, and prevent accounts from falling through the cracks.
 - Ensure the Onboarding Specialists adapt to customer needs, continue providing value, and maintain a high-quality bar.

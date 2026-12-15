@@ -19,6 +19,12 @@ Sources enables you to move data from anywhere to anywhere, including bringing d
 
 To link a source, go to the [Data pipeline page](https://app.posthog.com/data-management/sources) and select the **Sources** tab.
 
+## Connect sources found in your code
+
+When the [Wizard](/docs/ai-engineering/ai-wizard) or `hog setup` scans your app, the [connect page](https://app.posthog.com/data-warehouse/connect) lists the tools that your code uses, such as Stripe or Supabase. Select the sources, then click **Connect source**. You connect each source on its own page, and then PostHog returns you to the list for the next one. To stop, click **Skip the rest**.
+
+If the page finds no sources, click **Browse all sources** to pick a source from the full list.
+
 ## Managed sources
 
 Provide your credentials and PostHog handles the entire extract and load process. Data syncs automatically from your source to PostHog's storage.

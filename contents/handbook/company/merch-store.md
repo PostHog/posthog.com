@@ -4,7 +4,7 @@ sidebar: Handbook
 showTitle: true
 ---
 
-We have a [merch store](/merch) where our community can purchase high quality PostHog-branded merch. The People & Ops team is responsible for managing merch inventory, fulfillment etc. even though multiple people contribute, and Kendal is the point person.
+We have a [merch store](/merch) where our community can purchase high quality PostHog-branded merch. The <SmallTeam slug="people">People & Ops team</SmallTeam> is responsible for managing merch inventory, fulfillment etc. even though multiple people contribute, and Kendal is the point person.
 
 We use [Micromerch](https://www.micromerch.com/) to manufacture and fulfill our merch. Anyone can suggest a product for us to sell or give away. 
 
@@ -20,7 +20,7 @@ All of our permanent merch items are reordered via Micromerch. To do this you ne
 2. Approve the estimate that will be sent from Micromerch
 3. Pay the invoice via Brex once it comes in (usually in 1-2 days after estimate approval)
 
-It's really important that we do not allow stock levels to run low as restocking items can take a couple of weeks, so the Ops team will regularly check inventory levels. However, if you happen to see anything looking amiss, just let Kendal know ahead of time!
+It's really important that we do not allow stock levels to run low as restocking items can take a couple of weeks, so the <SmallTeam slug="people">Ops team</SmallTeam> will regularly check inventory levels. However, if you happen to see anything looking amiss, just let Kendal know ahead of time!
 
 ## Big orders
 

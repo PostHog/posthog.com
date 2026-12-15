@@ -10,7 +10,7 @@ import path from 'path'
 import DataLoader from 'dataloader'
 import YAML from 'yaml'
 import { PAGEVIEW_CACHE_KEY } from './onPreBootstrap'
-import { isSdkReferenceFile, sdkReferenceSlug } from './sdkMarkdownReferences'
+import { isSdkReferenceFile, sdkReferenceSlug, shouldBuildSdkReferenceNode } from './sdkMarkdownReferences'
 
 /** Splits a plain Markdown SDK reference into its YAML front matter and body. */
 const splitFrontmatter = (raw: string): { frontmatter: Record<string, any>; body: string } => {
@@ -165,18 +165,20 @@ export const onCreateNode: GatsbyNode['onCreateNode'] = async ({
     // SDK references from Strapi are blocked from MDX, so they become SdkMarkdownReference nodes here.
     if (isSdkReferenceFile(node)) {
         const file = node as any
+        if (!shouldBuildSdkReferenceNode(file.relativePath)) return
         const raw = fs.readFileSync(file.absolutePath, 'utf-8')
         const { frontmatter, body } = splitFrontmatter(raw)
+        const slug = sdkReferenceSlug(file.relativePath)
         createNode({
             id: createNodeId(`sdk-markdown-reference-${file.id}`),
             parent: file.id,
             children: [],
-            slug: sdkReferenceSlug(file.relativePath),
+            slug,
             title: frontmatter.title || '',
             contentMaxWidthClass: frontmatter.contentMaxWidthClass,
             tableOfContents: frontmatter.tableOfContents,
             body,
-            internal: { type: 'SdkMarkdownReference', contentDigest: createContentDigest(raw) },
+            internal: { type: 'SdkMarkdownReference', contentDigest: createContentDigest({ slug, raw }) },
         })
         return
     }

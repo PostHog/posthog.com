@@ -14,14 +14,14 @@ At times we can really struggle to pull ourselves away from tickets and focus on
 
 ## How do support zero weeks work?
 
-Each support team member is given an allocation of *2 support zero weeks in each quarter* (i.e. 10 working days). These are weeks that each team member can book.
+Each <SmallTeam slug="support">support team</SmallTeam> member is given an allocation of *2 support zero weeks in each quarter* (i.e. 10 working days). These are weeks that each team member can book.
 
 Team members are encouraged to consider taking the same zero weeks as someone else working on the same quarterly goal (so it can be done hackathon-style, you can consider using your monthly [`User Limit`](/handbook/people/spending-money#how-it-works) to meet up, etc)
 
 ### Before the quarter starts
 - [ ] During quarterly goal planning we scope out goals that we think are achievable in our zero time each quarter.
 - [ ] Let <TeamMember name="Abigail Richardson"/> know if you have any preference or restrictions on when you can take your zero weeks.
-- [ ] <TeamMember name="Abigail Richardson"/> will check the PTO calendar, consider time zone constraints, and propose a schedule of zero weeks for the quarter. For each support team member, we will aim to schedule one zero week in the first half of the quarter and the other in the second half of the quarter.
+- [ ] <TeamMember name="Abigail Richardson"/> will check the PTO calendar, consider time zone constraints, and propose a schedule of zero weeks for the quarter. For each <SmallTeam slug="support">support team</SmallTeam> member, we will aim to schedule one zero week in the first half of the quarter and the other in the second half of the quarter.
 - [ ] The weeks will be shared in the [support zero weeks calendar](https://calendar.google.com/calendar/u/0?cid=Y182ZmU5MDIwYTlmODQ5ZWRmZmM4Mzc5MmZiMmU5NTM4Y2M0OGQ1NWVlNDZmMjg1ZTBjNTBlN2JhZWUzOTljYmUwQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20) (so we don't forget who is doing what).
 - [ ] Each team member should create a [meta GitHub issue](https://github.com/PostHog/meta) for their quarterly goal work.
 

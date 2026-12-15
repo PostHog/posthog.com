@@ -105,7 +105,7 @@ Events include metadata: `$window_id`, `$session_id`, `$snapshot_source` (Web/Mo
 - Uses byte-range URLs: `s3://bucket/key?range=bytes=start-end`
 - Retention-aware: writes to different S3 paths based on team retention period
 
-**Metadata** written to ClickHouse via Kafka:
+**Metadata** written to our warehouse via Kafka:
 - Produces to **`clickhouse_session_replay_events`** topic
 - Table: **`session_replay_events`** (AggregatingMergeTree, sharded)
 - Stores: session_id, team_id, distinct_id, timestamps, URLs, counts (clicks/keypresses/console), block locations, retention_period_days
@@ -113,7 +113,7 @@ Events include metadata: `$window_id`, `$session_id`, `$snapshot_source` (Web/Mo
 
 ## 3. Storage schema
 
-### ClickHouse tables
+### Warehouse tables
 **`session_replay_events`** (primary, v2):
 ```
 session_id, team_id, distinct_id
@@ -128,7 +128,7 @@ retention_period_days
 ```
 
 **`session_recording_events`** (legacy):
-- Stored raw `snapshot_data` directly in ClickHouse
+- Stored raw `snapshot_data` directly in the warehouse
 - Deprecated, no usage (maybe except very old, long-lived hobby installs but unlikely and totally unsupported)
 
 ### PostgreSQL
@@ -141,7 +141,7 @@ PostgreSQL writes happen when:
   4. Periodic sweep → Finds recordings 24hrs-90days old without LTS path, queues background tasks
 
 Note: Regular session recordings (not pinned/persisted) do NOT write to PostgreSQL - they only exist in
-ClickHouse session_replay_events table until explicitly pinned or persisted as LTS.
+warehouse session_replay_events table until explicitly pinned or persisted as LTS.
   
 **`posthog_sessionrecording`** model:
 - session_id (unique), team_id
@@ -160,7 +160,7 @@ ClickHouse session_replay_events table until explicitly pinned or persisted as L
 ### API Flow (`posthog/session_recordings/session_recording_api.py`)
 
 **GET `/api/projects/:id/session_recordings/:session_id/`**:
-1. Loads metadata from ClickHouse `session_replay_events` or Postgres
+1. Loads metadata from the warehouse `session_replay_events` table or Postgres
 2. Returns: duration, start_time, person info, viewed status
 
 **GET `/api/projects/:id/session_recordings/:session_id/snapshots`**:
@@ -170,11 +170,11 @@ Two-phase fetch:
 2. **Phase 2**: Client requests `?source=blob`
 
 **Source resolution**:
-- **Blob (primary)**: Queries ClickHouse for block metadata
+- **Blob (primary)**: Queries the warehouse for block metadata
   - Gets S3 URLs with byte ranges for each session block
   - Generates pre-signed URLs (60s expiry)
   - Client fetches compressed blocks directly from S3
-- **Legacy**: Recordings were originally stored in ClickHouse `session_recording_events` table (migrated away in 2024)
+- **Legacy**: Recordings were originally stored in the warehouse `session_recording_events` table (migrated away in 2024)
 
 **Query** (`queries/session_replay_events.py`):
 ```python
@@ -213,7 +213,7 @@ Returns block listing:
 - **Byte-range fetching**: Only fetch needed time ranges from S3
 - **Pre-signed URLs**: Direct client→S3 download, no proxying
 - **Buffering**: 10 second batches reduce S3 write ops
-- **Sharding**: ClickHouse sharded by distinct_id
+- **Sharding**: Warehouse sharded by distinct_id
 - **TTL**: Automatic expiry based on retention_period_days
 - **Overflow handling**: Separate Kafka topic + limiter for billing control
 
@@ -224,8 +224,8 @@ Browser (rrweb)
   → POST /s/ with $snapshot events
   → Rust Capture validates & produces to Kafka
   → Node.js Blob Ingestion buffers & compresses
-  → Writes to S3 (session blocks) + ClickHouse metadata (via Kafka)
-  → Frontend fetches metadata from ClickHouse
+  → Writes to S3 (session blocks) + warehouse metadata (via Kafka)
+  → Frontend fetches metadata from the warehouse
   → Frontend fetches blocks from S3 via pre-signed URLs
   → rrweb-player reconstructs & renders
 ```

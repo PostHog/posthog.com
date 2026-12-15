@@ -14,7 +14,7 @@ Feature Flags is billed by the number of API requests you make to evaluate flags
 
 <Pricing productType="feature_flags" />
 
-We aim to be significantly cheaper than our competitors. Below are tips to reduce your feature flag costs.
+We aim to be significantly cheaper than our competitors. Below are tips to reduce your feature flag costs. Before you cut, [see what a flag request's price covers](/docs/billing/what-you-pay-for-per-feature-flag), so you know what you keep.
 
 ## Understanding your bill
 
@@ -87,7 +87,7 @@ A poll is charged in one of two ways:
 
 One instance at the default interval makes 2 polls per minute, which is `2 * 60 * 24 * 30 = 86,400` polls per month.
 
-Definitions that hold only Surveys and product tour flags are not charged.
+Definitions that hold only Surveys flags are not charged.
 
 To keep this cost down:
 
@@ -103,19 +103,23 @@ To keep this cost down:
 
 ## Quota limiting
 
-Like all PostHog products, you can set a [billing limit](https://us.posthog.com/organization/billing) for feature flags. This limit is set at the **organization level** and shared across all projects in your organization. When your organization exceeds this limit, the `/flags` endpoint will return a `quota_limited` response like this:
+Like all PostHog products, you can set a [billing limit](https://us.posthog.com/organization/billing) for feature flags. This limit is set at the **organization level** and shared across all projects in your organization. When your organization exceeds this limit, the `/flags` endpoint returns no flags, and its `quotaLimited` list includes `feature_flags`:
 
 ```json
 {
-  "quota_limited": true,
-  "featureFlags": {}
+  "flags": {},
+  "errorsWhileComputingFlags": false,
+  "quotaLimited": ["feature_flags"],
+  "requestId": "d4d89b14-9619-4627-adf2-01b761691c2e"
 }
 ```
+
+`quotaLimited` lists every resource whose quota is spent, so it can also contain values like `recordings`. Only `feature_flags` affects flag evaluation.
 
 In this case, SDKs will:
 
 1. Return the default value for the feature flag, like `false` for `isFeatureEnabled()` and `null` for `getFeatureFlag()`
-2. Include a `quota_limited` property in the response
+2. Set `$feature_flag_error` to include `quota_limited` on `$feature_flag_called` events, in SDKs that report flag errors
 3. Log a warning message if debug mode is enabled
 
 This ensures that your application continues to function even when feature flag quotas are exceeded, falling back to default behavior rather than failing.

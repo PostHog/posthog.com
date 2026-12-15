@@ -33,7 +33,7 @@ Below is a non-exhaustive list of time properties that are commonly used in SQL 
 
 > **Note:** if the type of your property is a string, rather than a `DateTime`, you can convert it using `toDateTime()`, and vice versa with `toString()`. You can view the type of your properties in your [data management tab](https://app.posthog.com/data-management/properties).
 
-The [ClickHouse SQL statements](https://clickhouse.com/docs/en/sql-reference) we built SQL on also have useful helper functions that are good to know when working with dates. These include:
+HogQL also has useful helper functions that are good to know when working with dates. These include:
 
 - `now()`: the current date and time at the moment of query analysis.
 - `today()`: the current date at the moment of query analysis.
@@ -54,7 +54,7 @@ and timestamp < toDateTime('2022-10-01 14:34:00')
 
 ## Using the Unix timestamp
 
-If you'd like to filter using a Unix timestamp, you can use [`toUnixTimestamp`](https://clickhouse.com/docs/en/sql-reference/functions/date-time-functions#tounixtimestamp) to convert a date time object into a Unix timestamp, or `fromUnixTimestamp` to do the reverse. 
+If you'd like to filter using a Unix timestamp, you can use `toUnixTimestamp` to convert a date time object into a Unix timestamp, or `fromUnixTimestamp` to do the reverse. 
 
 For example, if you wanted to filter for events after the Unix timestamp `1674259200`, you could use the expression:
 
@@ -64,7 +64,7 @@ fromUnixTimestamp(1674259200) < timestamp
 
 ## Relative time filters
 
-If you'd like to query events relative to today's date (or any other date), you can use the [`dateDiff()`](https://clickhouse.com/docs/en/sql-reference/functions/date-time-functions#date_diff) function. 
+If you'd like to query events relative to today's date (or any other date), you can use the `dateDiff()` function. 
 
 For example, to get events older than 5 days, use the expression:
 
@@ -84,13 +84,13 @@ For example, if we wanted events for this quarter, we can use the expression:
 toStartOfQuarter(timestamp) == toStartOfQuarter(now())
 ```
 
-We can do the same with the current week with [`toStartOfWeek`](https://clickhouse.com/docs/en/sql-reference/functions/date-time-functions#tostartofweek):
+We can do the same with the current week with `toStartOfWeek`:
 
 ```
 toStartOfWeek(timestamp) == toStartOfWeek(now())
 ```
 
-Alternatively, if you wanted a weekly report for only weekdays, you can use [`toDayOfWeek`](https://clickhouse.com/docs/en/sql-reference/functions/date-time-functions#todayofweek) to filter out Saturday and Sunday with their day’s number:
+Alternatively, if you wanted a weekly report for only weekdays, you can use `toDayOfWeek` to filter out Saturday and Sunday with their day’s number:
 
 ```
 toInt(toDayOfWeek(timestamp)) NOT IN (6, 7)
@@ -100,7 +100,7 @@ toInt(toDayOfWeek(timestamp)) NOT IN (6, 7)
 
 SQL lets you filter users properties too. A use case of this is filtering for events based on users in trial or recently subscribed.
 
-For example, you may want to filter events from users who are in the last 3 days of their trial period, but you only have a `trial_started` person property. Using [`interval`](https://clickhouse.com/docs/en/sql-reference/data-types/special-data-types/interval) type, you can to add 30 days and use `dateDiff()` to check if that date is less than or equal to 3 days away from `now()` like this: 
+For example, you may want to filter events from users who are in the last 3 days of their trial period, but you only have a `trial_started` person property. Using the `interval` type, you can to add 30 days and use `dateDiff()` to check if that date is less than or equal to 3 days away from `now()` like this: 
 
 ```
 dateDiff(

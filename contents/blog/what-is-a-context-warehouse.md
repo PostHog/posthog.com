@@ -75,7 +75,7 @@ Compare that to an ETL pipeline: writing and maintaining extraction jobs, hostin
 
 ### Store your data
 
-Under the hood, we store all your data in our [rebuilt Warehouse](/blog/why-we-rebuilt-our-data-warehouse). It's a DuckDB instance per organization sitting on an S3 data lake that you have full access and ownership over your data through.
+Under the hood, we store all your data in our [rebuilt Warehouse](/blog/moving-off-duckdb). It's a DuckDB instance per organization sitting on an S3 data lake that you have full access and ownership over your data through.
 
 The main ingredients:
 

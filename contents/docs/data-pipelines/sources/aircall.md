@@ -9,7 +9,7 @@ availability:
 sourceId: Aircall
 ---
 
-The Aircall connector syncs your call center data – calls, contacts, users, teams, numbers, tags, outbound campaigns, user availability, conversation trackers, predicted satisfaction scores, and call summaries – into PostHog.
+The Aircall connector syncs your call center data – calls, contacts, users, teams, numbers, tags, outbound campaigns, user availability, conversation trackers, predicted satisfaction scores, call summaries, and call action items – into PostHog.
 
 ## Adding a data source
 
@@ -39,6 +39,7 @@ Once the syncs are complete, you can start using Aircall data in PostHog.
 | `user_availabilities`    | The current availability of each Aircall user, as shown in the Activity Feed, one row per user | Full refresh |
 | `call_predicted_csats`   | AI-predicted customer satisfaction (CSAT) score for a call, with the drivers behind it, one row per call. Requires the AI Assist add-on | Full refresh |
 | `call_summaries`         | AI-generated summary of a call, one row per call. Requires the AI Assist add-on | Full refresh |
+| `call_action_items`      | Follow-up tasks extracted from or added to a call, one row per action item. Requires the AI Assist add-on | Full refresh |
 | `call_custom_summary_results` | Result of a custom summary template applied to a call, one row per call. Requires the AI Assist Pro package | Full refresh |
 
 **Incremental** tables sync only new or updated records on each run. **Full refresh** tables reload all data on each sync.

@@ -12,7 +12,7 @@ sourceId: ConfigCat
 import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The ConfigCat connector syncs your feature-flag account structure into the PostHog data warehouse, including your organizations and products.
+The ConfigCat connector syncs your feature-flag account structure into the PostHog data warehouse. This includes your organizations, products, configs, environments, feature flags and their values, members, tags, and audit logs.
 
 ## Prerequisites
 
@@ -29,16 +29,11 @@ When linking ConfigCat, you'll need:
 
 Create these under **Public Management API credentials** in your [ConfigCat dashboard](https://app.configcat.com/my-account/public-api-credentials).
 
-## Available tables
+## Sync methods
 
-| Table           | Description                                                                  | Sync method  |
-| --------------- | ---------------------------------------------------------------------------- | ------------ |
-| `products`      | The top-level container that groups configs, environments, and feature flags | Full refresh |
-| `organizations` | The account-level owner of products and members                              | Full refresh |
+The `audit_logs` table supports incremental sync on `auditLogDateTime`. Each incremental sync fetches only the audit log entries that are newer than the last sync.
 
-All tables use **full refresh** syncing — the entire table is reloaded on each sync. Incremental sync is not available because the ConfigCat API does not expose pagination or server-side timestamp filters.
-
-> **Note:** Deeper resources like configs, environments, settings, and feature flag values are not included in this initial release. Only top-level products and organizations are synced.
+All other tables use **full refresh** syncing. The entire table is reloaded on each sync.
 
 ## Configuration
 

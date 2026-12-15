@@ -19,6 +19,7 @@ import { posthog_ai } from './productData/posthog_ai'
 import { aiObservability } from './productData/ai_observability'
 import { aiEvals } from './productData/ai_evals'
 import { marketingAnalytics } from './productData/marketing_analytics'
+import { mcpAnalytics } from './productData/mcp_analytics'
 import { dataModeling } from './productData/data_modeling'
 import { workflows } from './productData/workflows'
 import { logs } from './productData/logs'
@@ -27,6 +28,7 @@ import { endpoints } from './productData/endpoints'
 import { inbox } from './productData/inbox'
 import { posthogDesktop } from './productData/posthog_desktop'
 import { replayVision } from './productData/replay_vision'
+import { support } from './productData/support'
 
 const initialProducts = [
     productAnalytics,
@@ -40,6 +42,7 @@ const initialProducts = [
     errorTracking,
     cdp,
     webAnalytics,
+    mcpAnalytics,
     experiments,
     posthog_ai,
     aiObservability,
@@ -50,6 +53,7 @@ const initialProducts = [
     posthogDesktop,
     endpoints,
     replayVision,
+    support,
 ]
 
 export default function useProducts() {

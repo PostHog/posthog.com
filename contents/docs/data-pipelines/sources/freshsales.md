@@ -23,26 +23,14 @@ Enter your Freshsales domain and API key to pull your Freshsales (Freshworks CRM
 
 Once the syncs are complete, you can start using Freshsales data in PostHog.
 
-## Available tables
-
-| Table | Description | Sync method |
-| ----- | ----------- | ----------- |
-| `contacts` | Contacts | Full refresh |
-| `sales_accounts` | Sales accounts | Full refresh |
-| `deals` | Deals | Full refresh |
-| `leads` | Leads (not present on all accounts) | Full refresh |
-| `sales_activities` | Sales activities | Full refresh |
-| `open_tasks` | Open tasks | Full refresh |
-| `completed_tasks` | Completed tasks | Full refresh |
-| `past_appointments` | Past appointments | Full refresh |
-| `upcoming_appointments` | Upcoming appointments | Full refresh |
-
-**Full refresh** tables reload all data on each sync.
-
 ## Configuration
 
 <SourceParameters />
 
 ## Supported tables
+
+All Freshsales tables use **full refresh**, which reloads all data on each sync.
+
+The `contact_activities` table is not synced by default, because it makes one request per contact. To sync it, select it when you set up the source.
 
 <SourceTables />

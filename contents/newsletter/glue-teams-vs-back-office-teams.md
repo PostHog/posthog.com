@@ -17,7 +17,7 @@ crosspost:
     - Blog
 ---
 
-> _Michael Matloka is a product engineer at PostHog. He leads the <SmallTeam slug="posthog-ai" /> and originally posted this on [his blog](https://matloka.com?utm_source=newsletter.posthog.com&utm_medium=post&utm_campaign=glue-teams), where he posts interesting things sometimes._
+> _Michael Matloka is a product engineer at PostHog. He leads the <SmallTeam slug="self-driving">PostHog AI Team</SmallTeam> and originally posted this on [his blog](https://matloka.com?utm_source=newsletter.posthog.com&utm_medium=post&utm_campaign=glue-teams), where he posts interesting things sometimes._
 
 In the early days of a startup, there’s clarity.
 
@@ -86,7 +86,7 @@ Distributed ownership is the name of the game for those internal aspects. It tak
 It’s not their full-time job, and it shouldn’t be yet. And, for the hairiest problems, you agree to spin up a **short-lived** project team to address that specifically.
 
 
-Obviously, some back-office work is an early must-have. You won’t get far without a clear owner of data infra, especially if you run a data-intensive SaaS like we do at [PostHog](/).[^2] That's <SmallTeam slug="infrastructure" /> at PostHog.
+Obviously, some back-office work is an early must-have. You won’t get far without a clear owner of data infra, especially if you run a data-intensive SaaS like we do at [PostHog](/).[^2] That's [Infrastructure Team](/teams) at PostHog.
 
 But, beyond the absolute essentials, only start a back-office team when you can honestly call its resources a rounding error compared to product development. Backend infra at 20 engineers, anything else at 50+.
 

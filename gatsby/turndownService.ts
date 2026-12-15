@@ -9,9 +9,8 @@ export const preprocessHtmlForTabs = (html: string, transformDocument?: (documen
     sharedDom ??= new JSDOM('<!DOCTYPE html><html><head></head><body></body></html>')
     const doc = sharedDom.window.document
     doc.documentElement.innerHTML = html
-    doc.querySelectorAll(
-        'button[aria-label="Copy this page as Markdown"], button[aria-label="More Markdown actions"], .ask-posthog-ai-code-snippet, [data-md-export="skip"]'
-    ).forEach((control) => control.remove())
+    // `Audience.Humans` in `src/components/Docs/Audience.tsx` marks what only the page shows.
+    doc.querySelectorAll('[data-audience="humans"]').forEach((control) => control.remove())
     transformDocument?.(doc)
 
     const tabContainers = Array.from(doc.querySelectorAll('div.my-4')) as HTMLElement[]
@@ -448,6 +447,14 @@ function flattenBlockLinks(document: Document) {
     })
 }
 
+// `Steps` renders a numbered list whose items each hold a whole section with its own heading. As a Markdown list, every
+// heading lands indented inside a list item, so the export keeps the sections and drops the list around them.
+function flattenSteps(document: Document) {
+    document.querySelectorAll('ol[data-md-steps]').forEach((steps) => {
+        steps.replaceWith(...Array.from(steps.children).flatMap((step) => Array.from(step.childNodes)))
+    })
+}
+
 function removeClientOnlyToggles(document: Document) {
     document.querySelectorAll('[role="group"], [role="radiogroup"]').forEach((group) => {
         if (!group.querySelector('[role="radio"]')) return
@@ -563,6 +570,7 @@ export const convertHtmlToAgentMarkdown = (html: string, title: string, docsPath
         inlineRecommendedBadges(document)
         removeTabCountBadges(document)
         convertCollapsiblesToSections(document)
+        flattenSteps(document)
         flattenBlockLinks(document)
         removeClientOnlyToggles(document)
         sectionAnchors = collectSectionAnchors(document)

@@ -4,7 +4,7 @@ import Link from 'components/Link'
 import Input from 'components/OSForm/input'
 import { getLogo } from '../../../constants/logos'
 import { TAXONOMY, type InstallItem } from '../../../constants/installation-taxonomy'
-import { PUBLISHED_SDK_LIST } from '../../SdkReferences/utils'
+import { PUBLISHED_SDK_LIST } from 'lib/sdkReferences'
 
 /**
  * Shared framework picker driven by the install `TAXONOMY` (single source of

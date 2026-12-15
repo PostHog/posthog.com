@@ -53,7 +53,7 @@ An obvious difference between Snowflake and ClickHouse is that ClickHouse is an 
 
 The biggest difference is in Clickhouse’s strength. Let’s return to the analogy of ClickHouse being a jet ski. ClickHouse is fast. Incredibly, unbelievably fast. In particular, ClickHouse can return complex aggregations of terabyte-level data spanning millions of rows in milliseconds. In comparison, Snowflake takes dozens of seconds to query gigabyte-level data. 
 
-ClickHouse accomplishes this by optimizing the database for speed at returning aggregates. ClickHouse isn’t designed to be utilized like a stock PostgreSQL or mySQL database; it’s particularly good at write-heavy, mutation-low, read-and-reduce-heavy operations. It's perfect solution for analytics providers, like [PostHog](https://posthog.com/).
+ClickHouse accomplishes this by optimizing the database for speed at returning aggregates. ClickHouse isn’t designed to be utilized like a stock PostgreSQL or mySQL database; it’s particularly good at write-heavy, mutation-low, read-and-reduce-heavy operations. It's a perfect solution for analytics providers.
 
 However, normal, on-prem ClickHouse lacks a lot of features that Snowflake likely considers table-stakes: 
 
@@ -101,7 +101,7 @@ ClickHouse has three significant optimizations that make querying aggregate comp
 
 - **Materialized views:** Materialized views are independent tables derived from other table data generated at some specific point in time. Unlike databases like Postgres, ClickHouse's materialized views are constantly re-generated in the background as new data is inserted. While materialized views are delayed because most of ClickHouse's use cases involve aggregate, analytical data, the delay doesn’t pose a problem.
 
-- **Specialized engines:** Materialized views are aided by ClickHouse's specialized engines, which can do anything from storing aggregates more efficiently on disk (AggregatingMergeTree) to allowing you to make HTTP calls to fetch data. This is one of the useful features we leverage extensively at PostHog – watch our [video on them](https://youtu.be/6IwLWEx_mg4?t=804) if you're curious. 
+- **Specialized engines:** Materialized views are aided by ClickHouse's specialized engines, which can do anything from storing aggregates more efficiently on disk (AggregatingMergeTree) to allowing you to make HTTP calls to fetch data. 
 
 **Vectorized query execution:** Vectorized execution organizes data in a way that makes it possible to use SIMD (Single Instruction Multiple Data) to process multiple values at once. This is a huge performance boost for aggregate computations – see [ClickHouse's documentation] and this [CMU video](https://www.youtube.com/watch?v=FrspnYbFSxQ) for more on this.
 
@@ -119,17 +119,17 @@ Overall, ClickHouse's close-metal optimizations enable it to return aggregate va
 
 ### Who uses Snowflake and ClickHouse?
 
-Part of Snowflake’s value prop is the broad appeal to both technical and non-technical users. Snowflake’s marketplace makes connecting [business intelligence tools](/blog/best-open-source-business-intelligence-tools) with warehouse data easy, which appeals to teams wanting to explore their data. ClickHouse Cloud has a growing competitive offering, but the current integrations are less numerous.
+Part of Snowflake’s value prop is the broad appeal to both technical and non-technical users. Snowflake’s marketplace makes connecting [business intelligence tools](/compare/best-open-source-bi-tools) with warehouse data easy, which appeals to teams wanting to explore their data. ClickHouse Cloud has a growing competitive offering, but the current integrations are less numerous.
 
 ClickHouse and Snowflake are both used for analytics, but ClickHouse is more focused on analytical queries. 
 
-ClickHouse is a great fit for PostHog because we are a developer platform – we need to be able to answer questions like “what is the average time to convert for users who saw a certain feature?” in *real time* and *at speed of click*.
+ClickHouse is a great fit for developer platforms that need to answer questions like “what is the average time to convert for users who saw a certain feature?” in *real time* and *at speed of click*.
 
 Traditionally, Snowflake can be considered more of a standard data warehouse or data lake where you can store all your data and then query it. This is a great fit for companies that want to store all their data in one place and then query it.
 
 **Snowflake customers** include AT&T, Jetblue, Anthem, and Capital One. Snowflake customers tend to be enterprise-level and have to deal with a lot of data. 
 
-**ClickHouse’s customers** include GitHub, YouTube, Twitter, and Slack. We, at PostHog, also [use ClickHouse](/docs/how-posthog-works/clickhouse). It dramatically improved our analytics data warehouse from our previous Postgres setup and allows us to deliver billion-event scale insights quickly. 
+**ClickHouse’s customers** include GitHub, YouTube, Twitter, and Slack. 
 
 ## Conclusion
 
@@ -149,8 +149,6 @@ Consider the following resources if you want to learn more about ClickHouse and 
 - [Clickbench](https://benchmark.clickhouse.com/), a benchmark test comparing ClickHouse, Snowflake, and other databases
 
 - [Snowflake Whitepaper](https://event.cwi.nl/lsde/papers/p215-dageville-snowflake.pdf)
-
-- [Why we chose ClickHouse](https://youtu.be/6IwLWEx_mg4)
 
 - [Andy Pavlo - Vectorized Query Execution](https://www.youtube.com/watch?v=FrspnYbFSxQ) <--- this is a great video that explains vectorized query execution and you should check out all of Andy's videos
 

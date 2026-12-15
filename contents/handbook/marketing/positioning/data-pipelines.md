@@ -128,7 +128,7 @@ That loop only closes if the agent can see the whole picture. Errors and replays
 
 **Follow-up:** What does reliable mean – at-least-once, exactly-once, replayability, observability?
 
-**Answer:** At-least-once with retries, exponential backoff, dead-letter queues, monitoring. The export system was rebuilt on Temporal in 2024 specifically to fix the duplicate-data and locking problems home-rolled ETL hits at scale. Our support team is engineers.
+**Answer:** At-least-once with retries, exponential backoff, dead-letter queues, monitoring. The export system was rebuilt on Temporal in 2024 specifically to fix the duplicate-data and locking problems home-rolled ETL hits at scale. Our <SmallTeam slug="support">support team</SmallTeam> is engineers.
 
 **Proof point:** [Why we moved exports to Temporal](/blog/temporal-exports).
 

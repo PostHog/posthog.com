@@ -1953,25 +1953,32 @@ body.light {
 .mermaid-container {
     @apply my-4;
     .messageText,
+    .labelText,
+    .loopText,
+    .titleText,
+    .state-start,
     tspan {
-        @apply dark:!fill-white;
+        @apply !fill-primary;
     }
     .sgraph rect {
         stroke-dasharray: 5;
-        stroke: #000 !important;
         fill-opacity: 0 !important;
         stroke-width: 3px !important;
+        @apply !stroke-primary;
     }
     .label,
     .label .nodeLabel,
+    .edgeLabel,
     .cluster .cluster-label .nodeLabel {
-        @apply dark:!text-white;
+        @apply !text-primary;
+    }
+    .edgeLabel,
+    .edgeLabel p,
+    .labelBkg {
+        @apply !bg-primary;
     }
     .nodes .table span {
         @apply !text-secondary;
-    }
-    .loopText {
-        @apply dark:!fill-light !stroke-light;
     }
     #flowchart-pointStart,
     #flowchart-pointEnd,
@@ -1981,18 +1988,19 @@ body.light {
     .arrowMarkerPath,
     marker,
     marker path {
-        @apply dark:!fill-light dark:!stroke-light;
+        @apply !fill-primary !stroke-primary;
     }
     path.flowchart-link,
     path.path,
+    path.transition,
     .root .clusters .cluster rect,
     line {
-        @apply dark:!stroke-light;
+        @apply !stroke-primary;
     }
-    g rect,
+    g rect:not(.task),
     g polygon,
     g.node path {
-        @apply dark:!fill-accent;
+        @apply !fill-accent !stroke-secondary;
     }
 
     line-height: 1;

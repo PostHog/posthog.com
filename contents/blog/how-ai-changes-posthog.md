@@ -29,7 +29,7 @@ And although theorizing is fun, hard numbers are better. Here's how AI has actua
 
 ## AI creates a majority of dashboards and insights
 
-We count creation creation through our [MCP](/mcp), [CLI](/docs/cli), [installation wizard](/wizard), [Slack app](/slack), [Scouts](/blog/what-is-a-scout), and [PostHog AI](/ai) as "AI". By that definition, AI creates a huge share of objects across PostHog's most popular products: 
+We count creation through our [MCP](/mcp), [CLI](/docs/cli), [installation wizard](/wizard), [Slack app](/slack), [Scouts](/blog/what-is-a-scout), and [PostHog AI](/ai) as "AI". By that definition, AI creates a huge share of objects across PostHog's most popular products: 
 
 | Object       | AI        | Web UI | API   |
 | ------------- | --------- | ------ | ----- |

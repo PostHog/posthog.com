@@ -1,0 +1,104 @@
+---
+title: Workflows reference
+sidebar: Docs
+showTitle: true
+---
+
+import AgentSkillsList from 'components/AgentSkillsList'
+
+Look up the limits, APIs, SDKs, and settings of Workflows here. Each entry links to the page with the full details.
+
+## Limits, quotas, and sending tiers
+
+[Limits, quotas, and sending tiers](/docs/workflows/reference/limits) lists every limit in one place:
+
+- [Sending tiers](/docs/workflows/reference/limits#sending-tiers) – the daily email allowance of each tier, and how a project moves between tiers
+- [Rate-limited broadcasts](/docs/workflows/reference/limits#rate-limited-broadcasts) – how far a broadcast with a sending rate limit can reach
+- [API and SDK limits](/docs/workflows/reference/limits#api-and-sdk-limits) – rate limits, idempotency keys, attachments, and bulk requests
+- [Email and automation limits](/docs/workflows/reference/limits#email-and-automation-limits) – frequency cap, run variables, triggers, and AI steps
+- [Test sender limits](/docs/workflows/reference/limits#test-sender-limits) – what the PostHog test sender sends, and to whom
+
+## API reference
+
+The [Workflows API](/docs/workflows/api) page explains which key each endpoint needs. Each reference page lists every endpoint and field.
+
+| Reference | What it covers |
+| --- | --- |
+| [Transactional email](/docs/api/transactional-email) | Send email, upload attachments, and check the status of a send. |
+| [Email templates](/docs/api/email-templates) | Manage the templates in the email library, and mark a template as transactional. |
+| [Email logs](/docs/api/email-logs) | Read the sends of the last 30 days, with the timeline of each send. |
+| [Broadcasts](/docs/api/broadcasts) | Manage broadcasts, schedules, and batch jobs, and count the people that a set of filters reaches. |
+| [Workflows](/docs/api/workflows) | Manage automations and their drafts, publish them, and read their runs. |
+| [Email subscriptions](/docs/api/email-subscriptions) | Manage opt-outs and message categories. |
+| [Suppression list](/docs/api/email-subscriptions-2) | Add and remove addresses on the suppression list, one at a time or in bulk. |
+
+### API keys
+
+| Key | Scopes | Use it for |
+| --- | --- | --- |
+| [Project secret API key](/docs/api/project-secret-api-keys) | `transactional_email:write`, `transactional_email:read`, `messaging_preference:write` | Sending email, uploading attachments, reading the status of a send, and updating opt-outs from your server |
+| [Personal API key](/docs/api/personal-api-keys) | `hog_flow:read`, `hog_flow:write`, `person:read`, `query:read` | Reading the send history, and managing templates, broadcasts, automations, opt-outs, and the suppression list |
+
+## Server SDKs
+
+Each SDK sends transactional email and retries with idempotency keys for you.
+
+| SDK | From version | Guide |
+| --- | --- | --- |
+| Node.js | 5.62.0 | [Node.js](/docs/workflows/installation/node) |
+| Python | 7.84.0 | [Python](/docs/workflows/installation/python) |
+| Go | Any v2 release, or 1.40.0 on v1 | [Go](/docs/workflows/installation/go) |
+| .NET | 2.20.0 | [.NET](/docs/workflows/installation/dotnet) |
+| Rust | `posthog` 1.0.0, or `posthog-rs` 0.31.0 | [Rust](/docs/workflows/installation/rust) |
+| Ruby | 3.30.0 | [Ruby](/docs/workflows/installation/ruby) |
+| Elixir | 2.20.0 | [Elixir](/docs/workflows/installation/elixir) |
+| PHP | 4.22.0 | [PHP](/docs/workflows/installation/php) |
+| Any other language | – | [REST API](/docs/workflows/installation/api) |
+
+## Agent skills
+
+The [PostHog MCP](/docs/workflows/mcp) ships these skills, so there is nothing extra to install. Your agent loads a skill when a task calls for it. [Agent skills](/docs/workflows/skills) explains how your agent picks one.
+
+<AgentSkillsList product="workflows" />
+
+<AgentSkillsList product="messaging" />
+
+## MCP tools
+
+[PostHog MCP](/docs/workflows/mcp) lists the Workflows tools that the PostHog MCP server gives your agent.
+
+## Settings and lookup tables
+
+| Page | What it lists |
+| --- | --- |
+| [Triggers](/docs/workflows/automations/triggers) | Every trigger type and its settings |
+| [Steps](/docs/workflows/automations/steps) | Every automation step and its settings |
+| [Push step options](/docs/workflows/push/push-step-options) | The settings of a push notification step |
+| [Liquid](/docs/workflows/email/liquid) | Template variables, filters, and tags |
+| [Engagement events](/docs/workflows/email/engagement-events) | The events that PostHog captures for each email, and their properties |
+| [Retries and errors](/docs/workflows/transactional/retries-and-errors) | Transactional error codes, and which ones to retry |
+| [Test sender](/docs/workflows/email/test-sender) | What the PostHog test sender does before you verify a domain |
+
+## Amazon SES documentation
+
+PostHog sends email through Amazon SES. These AWS pages explain the parts of SES that affect you as a PostHog sender.
+
+| AWS page | Why it matters |
+| --- | --- |
+| [Amazon SES tenants](https://docs.aws.amazon.com/ses/latest/dg/tenants.html) | How PostHog keeps the sending reputation of each project apart from other projects |
+| [Dedicated vs. shared IP addresses](https://docs.aws.amazon.com/ses/latest/dg/dedicated-ip.html) | Why PostHog sends from managed, shared SES IP addresses |
+| [Email authentication (DKIM, SPF, DMARC)](https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication.html) | The DNS records that [verify your domain](/docs/workflows/domain) |
+| [Custom MAIL FROM domains](https://docs.aws.amazon.com/ses/latest/dg/mail-from.html) | How your `feedback.` subdomain sends bounces back to PostHog |
+| [Monitoring bounces and complaints](https://docs.aws.amazon.com/ses/latest/dg/monitor-sender-reputation.html) | How SES evaluates bounce and complaint rates |
+| [Managing sending quotas](https://docs.aws.amazon.com/ses/latest/dg/manage-sending-quotas.html) | SES account limits, which are not the same as your project's [sending tier](/docs/workflows/reference/limits#sending-tiers) |
+| [Migrating to Amazon SES](https://aws.amazon.com/blogs/messaging-and-targeting/guide-to-ip-and-domain-warming-and-migrating-to-amazon-ses/) | How your domain keeps its reputation when you move from another provider |
+
+## Concepts
+
+To understand why these limits and settings exist, read the explanations:
+
+- [Deliverability and reputation](/docs/workflows/concepts/deliverability-and-reputation)
+- [Bounces and suppressions](/docs/workflows/concepts/bounces-and-suppressions)
+- [Reliable delivery](/docs/workflows/concepts/reliable-delivery)
+- [Marketing vs. transactional email](/docs/workflows/concepts/marketing-vs-transactional)
+- [Product data and messaging](/docs/workflows/concepts/product-data-and-messaging)

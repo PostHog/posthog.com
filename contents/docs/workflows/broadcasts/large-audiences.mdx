@@ -1,0 +1,41 @@
+---
+title: Send to a large audience
+sidebar: Docs
+showTitle: true
+---
+
+Each project has a daily email allowance, and an email broadcast can only reach an audience that fits it. This page shows how to check your allowance, and what to do when your audience is bigger. Push broadcasts don't use the allowance.
+
+## Your sending allowance
+
+Your project's sending tier sets how many emails it can send a day. One email broadcast can reach up to one day's allowance. The allowance grows as you send clean email.
+
+For the allowance of each tier and how a project moves between tiers, see [sending tiers](/docs/workflows/reference/limits#sending-tiers). For why allowances start small and grow over time, see [deliverability and reputation](/docs/workflows/concepts/deliverability-and-reputation).
+
+The allowance refills during the day, not at midnight. Marketing email over your daily allowance waits in the queue and sends as capacity refills. Transactional email counts toward the allowance, never waits behind it, and goes out ahead of marketing email. So a big broadcast never holds up a password reset. See [reliable delivery](/docs/workflows/concepts/reliable-delivery).
+
+The **Reputation** tab shows your allowance, the largest audience you can send to, and how close you are to the next tier. See [sending health](/docs/workflows/metrics#sending-health).
+
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/reputation_light_a2db2bb9d4.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/reputation_dark_41c32cbf77.png"
+  alt="The sending allowance and sending health on the Reputation tab"
+  classes="rounded"
+/>
+
+## When the audience is too big
+
+If an email audience is bigger than your allowance, the **Recipients** step shows your limit, and you can't launch the broadcast. You can:
+
+- **Narrow it:** add [filters](/docs/workflows/broadcasts/audiences#filter-people).
+- **Slow it down:** [limit the sending rate](#limit-the-sending-rate).
+- **Wait:** your tier grows as you send clean email.
+
+## Limit the sending rate
+
+1. On the **Schedule** step, turn on **Limit sending rate**.
+2. Set the most emails a minute or an hour. When an audience is too big, PostHog suggests a rate that fits, such as **Use 200 per hour**. Click it to set the rate.
+
+The broadcast spreads its sends out, and the rest wait their turn. A slow rate also lets a broadcast reach more people than your daily allowance, up to about 3.5 times. See [rate-limited broadcasts](/docs/workflows/reference/limits#rate-limited-broadcasts) for the formula.
+
+While a slowed broadcast that is over your allowance is still sending, you can't change its rate.

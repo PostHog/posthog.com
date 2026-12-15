@@ -9,7 +9,7 @@ availability:
 sourceId: Omnisend
 ---
 
-The Omnisend connector syncs your Omnisend eCommerce email and SMS marketing data – contacts, campaigns, carts, orders, products, categories, automations, segments, and analytics – into PostHog.
+The Omnisend connector syncs your Omnisend eCommerce email and SMS marketing data – brand details, contacts, campaigns, carts, orders, products, categories, automations, segments, and analytics – into PostHog.
 
 ## Adding a data source
 
@@ -33,6 +33,7 @@ Once the syncs are complete, you can start using Omnisend data in PostHog.
 | `categories`           | Product categories                                | Full refresh |
 | `automations`          | Automation workflows                              | Full refresh |
 | `segments`             | Audience segments with contact counts             | Full refresh |
+| `brand`                | Brand details including currency and timezone     | Full refresh |
 | `analytics_reports`    | Daily campaign and automation performance metrics | Incremental  |
 | `analytics_statistics` | Daily account-level analytics                     | Incremental  |
 

@@ -109,7 +109,7 @@ export const menuPopup = `${popupSurface} ${popupTransition} min-w-[180px] max-w
 export const menuPopupScroll = 'min-h-0 overflow-y-auto overscroll-contain rounded-[inherit] p-[5px]'
 
 export const menuItem =
-    'relative flex h-[25px] cursor-default select-none items-center gap-2 rounded px-2.5 [&>svg]:shrink-0 text-13 leading-none text-primary outline-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:data-[highlighted]:bg-transparent data-[disabled]:text-muted'
+    'relative flex h-[25px] cursor-default select-none items-center gap-2 rounded px-2.5 [&>svg]:shrink-0 text-13 leading-none text-primary outline-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:data-[highlighted]:bg-transparent data-[disabled]:text-muted [&[data-disabled]]:bg-hatch'
 
 export const menuItemWithIndicator = `${menuItem} pl-7`
 
@@ -241,7 +241,7 @@ export const chipIcon = '-ml-0.5 flex size-3.5 shrink-0 items-center justify-cen
 export const chipRemove = `flex size-5 shrink-0 items-center justify-center rounded-full text-secondary ${neutralHover} hover:text-primary ${insetFocusRing}`
 
 export const listItem =
-    'min-h-[25px] cursor-default select-none items-center gap-2 rounded py-1 text-sm leading-none text-primary outline-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:data-[highlighted]:bg-transparent data-[disabled]:text-muted'
+    'min-h-[25px] cursor-default select-none items-center gap-2 rounded py-1 text-sm leading-none text-primary outline-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:data-[highlighted]:bg-transparent data-[disabled]:text-muted [&[data-disabled]]:bg-hatch'
 
 export const checkListItem = `grid grid-cols-[1rem_minmax(0,1fr)] pl-2 pr-4 data-[selected]:font-medium ${listItem}`
 
