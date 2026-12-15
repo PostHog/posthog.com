@@ -18,7 +18,7 @@ This guide sets up [feature flag local evaluation](/docs/workload-identity/serve
 
 ## What you need
 
-- A cluster whose OIDC discovery document and keys are on the public internet. EKS, GKE and ASK can serve them. See [Find your cluster's issuer](#find-your-clusters-issuer).
+- A cluster whose OIDC discovery document and keys are on the public internet. EKS, GKE and AKS can serve them. See [Find your cluster's issuer](#find-your-clusters-issuer).
 - Admin access to your PostHog organization, to add the trusted workload.
 - A [server SDK that supports workload identity](/docs/workload-identity/server-sdks#sdk-support).
 
@@ -36,7 +36,7 @@ PostHog must be able to read `<issuer>/.well-known/openid-configuration` from th
 | --- | --- | --- |
 | Amazon EKS | `https://oidc.eks.<region>.amazonaws.com/id/<id>` | `aws eks describe-cluster --name <cluster> --query "cluster.identity.oidc.issuer" --output text` |
 | Google GKE | `https://container.googleapis.com/v1/projects/<project>/locations/<location>/clusters/<cluster>` | The `kubectl` command above |
-| Azure ASK | `https://<region>.oic.prod-ask.azure.com/<tenant>/<id>/` | Turn on the OIDC issuer with `az ask update --enable-oidc-issuer`. Then run `az ask show --name <cluster> --resource-group <group> --query "oidcIssuerProfile.issuerUrl" --output tsv` |
+| Azure AKS | `https://<region>.oic.prod-aks.azure.com/<tenant>/<id>/` | Turn on the OIDC issuer with `az aks update --enable-oidc-issuer`. Then run `az aks show --name <cluster> --resource-group <group> --query "oidcIssuerProfile.issuerUrl" --output tsv` |
 
 A self-managed cluster uses `https://kubernetes.default.svc.cluster.local` by default, which PostHog can't reach. Set the API server's `--service-account-issuer` to a public HTTPS URL, and serve the discovery document and the keys at that URL.
 
