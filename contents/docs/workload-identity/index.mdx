@@ -26,7 +26,7 @@ PostHog's trust policies use the same OIDC model: an issuer, a subject, and cond
 | Kubernetes | Your cluster's issuer, as a custom issuer | [Kubernetes](/docs/workload-identity/kubernetes) |
 | Google Cloud | `https://accounts.google.com`, as a custom issuer | [Google Cloud](/docs/workload-identity/google-cloud) |
 | Claude Managed Agents | Your Claude organization's issuer | [Claude Managed Agents](/docs/workload-identity/claude-managed-agents) |
-| Your own services | Your identity provider, as a custom issuer | [Custom OIDC issuer](/docs/workload-identity/custom-issuer) |
+| Your own services | Your identity provider, as a custom issuer | [Custom OIDC issuer](/docs/workload-identity/custom-issuer), and [your own token source](/docs/workload-identity/server-sdks#use-your-own-token-source) in a server SDK |
 
 GitHub Actions, GitLab.com and Depot CI are built-in providers. Every other issuer is a [custom OIDC issuer](/docs/workload-identity/custom-issuer). Custom issuers need the Scale or Enterprise plan, and aren't available to everyone yet.
 

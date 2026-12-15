@@ -84,7 +84,82 @@ The SDK has three token sources:
 
 - `posthog.FileSubjectToken(path)` reads the token from a file on every exchange. Use it when the platform writes the token to a file and rotates it, such as a [Kubernetes](/docs/workload-identity/kubernetes) projected service account token.
 - `posthog.GCPSubjectToken()` gets an identity token for the attached service account from the [Google Cloud](/docs/workload-identity/google-cloud) metadata server.
-- Any function with the signature `func(ctx context.Context, audience string) (string, error)`. Return an OIDC token whose audience is `audience`.
+- Your own function, for any other platform or identity provider. See [Use your own token source](#use-your-own-token-source).
+
+### Use your own token source
+
+When your token comes from somewhere else, such as an internal identity service, a secrets manager or another cloud, pass your own function as `SubjectToken`:
+
+```go
+func(ctx context.Context, audience string) (string, error)
+```
+
+The function must:
+
+- Return a token from an issuer a [trust policy](/docs/workload-identity/trusted-workloads) trusts. Any issuer besides the built-in providers is a [custom OIDC issuer](/docs/workload-identity/custom-issuer), and its token must have [what a token needs](/docs/workload-identity/custom-issuer#what-a-token-needs).
+- Return a token whose `aud` is the `audience` argument. The SDK passes the [exchange host](#exchange-host), such as `https://us.posthog.com`.
+- Return a token with time left. The SDK calls the function only when it needs a new PostHog token, and doesn't cache the result. If your tokens are slow to get, cache them yourself and return one only while it has a few minutes left.
+- Return within 10 seconds, or within `FeatureFlagRequestTimeout` if that's shorter, and stop when `ctx` is done. The SDK starts no other call until the last one returns.
+- Return an error when it has no token.
+
+An error, an empty token or a panic fails the exchange with `subject_token_unavailable`. The SDK keeps its loaded flag definitions and tries again later. See [When the exchange fails](#when-the-exchange-fails).
+
+This example gets a token from an internal identity service:
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"io"
+	"log"
+	"net/http"
+	"net/url"
+
+	posthog "github.com/posthog/posthog-go/v2"
+)
+
+// identityServiceToken asks an internal identity service for an OIDC token issued for audience.
+func identityServiceToken(ctx context.Context, audience string) (string, error) {
+	tokenURL := "https://identity.internal.example.com/token?audience=" + url.QueryEscape(audience)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, tokenURL, nil)
+	if err != nil {
+		return "", err
+	}
+
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		return "", err
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		return "", fmt.Errorf("identity service returned %d", resp.StatusCode)
+	}
+	token, err := io.ReadAll(io.LimitReader(resp.Body, 64<<10))
+	if err != nil {
+		return "", err
+	}
+	return string(token), nil
+}
+
+func main() {
+	client, err := posthog.NewWithConfig("<ph_project_token>", posthog.Config{
+		Endpoint: "https://us.i.posthog.com",
+		WorkloadIdentity: &posthog.WorkloadIdentity{
+			ProjectID:    12345,
+			SubjectToken: identityServiceToken,
+		},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer client.Close()
+}
+```
+
+Before you deploy, call the function with your exchange host as the audience and decode the token's payload. Check that `iss`, `sub`, `aud` and your required claims match the trust policy.
 
 ## Exchange host
 

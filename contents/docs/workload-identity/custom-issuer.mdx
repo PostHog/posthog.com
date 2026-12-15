@@ -160,7 +160,9 @@ Only organization admins and owners can add a trusted workload. You can't add a 
 
 ## Exchange a token
 
-Your workload gets a token from your issuer, with PostHog's address as the audience. Then it sends the token to PostHog's token endpoint. You don't need client credentials:
+In a server SDK, pass a function that returns your issuer's token, and the SDK does this exchange for you. See [Use your own token source](/docs/workload-identity/server-sdks#use-your-own-token-source).
+
+To exchange a token yourself, your workload gets a token from your issuer, with PostHog's address as the audience. Then it sends the token to PostHog's token endpoint. You don't need client credentials:
 
 ```bash
 curl -X POST "https://us.posthog.com/oauth/token/" \
