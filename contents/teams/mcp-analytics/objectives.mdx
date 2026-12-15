@@ -1,40 +1,39 @@
-## Q4 2026 objectives
+## Q1 2027 objectives
 
-Last quarter we launched and started building self-driving on our own server. This quarter is about closing the loop: turning what agents and customers tell us into fixes, getting more teams onto the product, and getting ready for GA. We're moving fast, so expect these to change as we learn.
+We launched MCP analytics in Q4. This quarter, we want teams to be able to answer three questions about their MCP server. What are people trying to do? Where do agents get stuck? Did our fix help?
 
 ### Turn agent feedback into fixes (Driver: <TeamMember name="Georgis Andonis" />)
 
-**Motivation:** Agents tell us what's broken and what's missing, but today that feedback is hard to see and harder to act on. Customers fix things with coding agents, so errors and feedback should turn into fixes their coding agent can ship, without us in the middle.
+An agent can tell us when a tool falls short. A developer needs to see what happened and whether other agents hit the same problem.
 
-* Build agent feedback into the product: the UI, insights, and sessions
-* Expose MCP tools so agents can explore agent feedback too
-* Find sessions with errors or feedback, and make them easy for customers to find (<TeamMember name="Lucas Faria" />)
-* Turn agent feedback into PRs, giving the coding agent the context it needs to ship the fix
-* Deprecate missing capabilities, since agent feedback covers it
-* Migrate our own MCP server to agent feedback
-* Check whether customers ship a fix and come back to use the handoff again (<TeamMember name="Lucas Faria" />)
+* Group similar reports and link them to the sessions where the problem occurred. (<TeamMember name="Georgis Andonis" />)
+* Give a coding agent the feedback and tool calls it needs to open a pull request with a fix. (<TeamMember name="Georgis Andonis" />)
 
-**We'll know it worked when** agent feedback and errors regularly turn into merged fixes, on our own MCP server and for customers.
+**We'll know it worked when** a team can trace a merged fix back to the agent reports that prompted it.
 
-### Prepare MCP analytics for GA (Driver: <TeamMember name="Georgis Andonis" />)
+### Check whether a fix helped with MCP evals (Driver: <TeamMember name="Lucas Faria" />)
 
-**Motivation:** To go GA we need numbers customers can trust and a pricing model we're ready to bill on. This one is a stretch for the quarter.
+A tool call can succeed even when the agent gets the answer wrong. For example, an agent might write valid SQL that calculates retention incorrectly.
 
-* Count events properly, so usage and billing line up
-* Track how MCP analytics is doing as a business
-* Pick up the rest of the work on our GA checklist
-* Evaluate whether MCP analytics is ready for GA (<TeamMember name="Mike Warren" />)
-* Prepare MCP analytics pricing for GA (<TeamMember name="Mike Warren" />)
+* Turn a failure from a real session into a repeatable test and run it against both versions of the server. (<TeamMember name="Lucas Faria" />)
+* Check production sessions for the same failure after the fix ships. (<TeamMember name="Lucas Faria" />)
 
-**We'll know it worked when** we have a clear yes or no on GA readiness, and pricing and billing are ready to switch on.
+**We'll know it worked when** the eval catches the original failure, passes on the fix, and a team can tell whether the failure still happens in production.
 
-### Help more teams start using MCP analytics (Driver: <TeamMember name="Lucas Faria" />)
+### Find common tasks across MCP sessions (Driver: <TeamMember name="Lucas Faria" />)
 
-**Motivation:** Plenty of teams run MCP servers, but many don't know what MCP analytics can do for them, or get stuck setting it up.
+A list of popular tools doesn't tell us what people are trying to do. We want teams to see which tasks come up most often, even when the agent doesn't send an explicit intent.
 
-* Publish an engineering post showing a concrete use case
-* Help teams connect servers that don't have an official SDK
-* Fix setup blockers, and check whether new teams keep using the product
-* Check whether the PostHog wizard's onboarding detects MCP servers
+* Group sessions by the task the user was trying to complete. Show examples for each group and flag sessions where we can't tell. (<TeamMember name="Lucas Faria" />)
+* Compare the groups we get from the same sessions with and without the `user_intent` argument. (<TeamMember name="Lucas Faria" />)
 
-**We'll know it worked when** more new teams send MCP events and are still using the product a few weeks later.
+**We'll know it worked when** a team can identify a common task without explicit intent, verify it against the underlying sessions, and use it to choose their next eval.
+
+### Help new teams get value in their first week (Driver: <TeamMember name="Lucas Faria" />)
+
+Sending events is only the first step. We want developers to find something worth improving on their own server and come back to see what changed.
+
+* Publish a worked example that shows how to go from a session to agent feedback, a fix, and an eval, with support from <TeamMember name="Juliana Meyer" />. (<TeamMember name="Lucas Faria" />)
+* Test whether showing that example to teams using AI observability with an MCP server helps them get started. (<TeamMember name="Lucas Faria" />)
+
+**We'll know it worked when** a larger share of new teams send data on at least two days and query it on at least two days in their first week, and more of them still send data in week four.
