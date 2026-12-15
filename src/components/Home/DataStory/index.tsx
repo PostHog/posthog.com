@@ -115,15 +115,7 @@ export const HERO_EXPERIMENT_STEPS: Step[] = [
     },
 ]
 
-export const HERO_EXPERIMENT_SCALE_HEADING = (
-    <>
-        Scaling{' '}
-        <Emphasis className="bg-red/10 dark:bg-yellow/20 text-red dark:text-yellow">infra is our problem</Emphasis>, not
-        yours
-    </>
-)
-
-export const HERO_EXPERIMENT_SCALE_INTRO = 'SOC 2 Type 2 compliant. US and EU residency. BAA available on request.'
+export const HERO_EXPERIMENT_SCALE_INTRO = 'SOC 2 Type 2 compliant. US and EU residency. BAA available.'
 
 export const ScaleSection = ({
     className,
@@ -131,7 +123,7 @@ export const ScaleSection = ({
     description,
 }: {
     className?: string
-    heading?: React.ReactNode
+    heading?: string
     description?: React.ReactNode
 }): JSX.Element | null => {
     // PREVIEW ONLY: remove the fallback before merge.

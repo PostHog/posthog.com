@@ -4,7 +4,6 @@ import { useApp } from '../../../context/App'
 import { useWindow } from '../../../context/Window'
 import ShamelessCTASection from 'components/Home/Sections/ShamelessCTASection'
 import {
-    HERO_EXPERIMENT_SCALE_HEADING,
     HERO_EXPERIMENT_SCALE_INTRO,
     HERO_EXPERIMENT_STEPS,
     ScaleSection,
@@ -204,7 +203,7 @@ const HeroExperimentVariant = ({ variant }: { variant: HeroExperimentVariant }) 
             showHeading={false}
             showScale={false}
         />
-        <ScaleSection heading={HERO_EXPERIMENT_SCALE_HEADING} description={HERO_EXPERIMENT_SCALE_INTRO} />
+        <ScaleSection heading="Scaling infra is our problem, not yours" description={HERO_EXPERIMENT_SCALE_INTRO} />
         <Customers title="Here are some logos (of real users)" subtitle="Join 500,000+ teams shipping with PostHog" />
         <ShamelessCTASection />
     </>
