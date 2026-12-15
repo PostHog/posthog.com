@@ -232,6 +232,7 @@ Usually **AI Observability** or **Product Analytics**. Two common patterns:
 
 ## Internal resources
 
+- **Hands-on implementation help:** [How to get an FDE involved](/handbook/forward-deployed-engineering/how-to-get-fde-involved)
 - **AI Observability docs:** [Overview](/docs/ai-observability) · [Installation](/docs/ai-observability/installation) · [Traces](/docs/ai-observability/traces) · [Clusters](/docs/ai-observability/clusters)
 - **AI Evals docs:** [Evaluations](/docs/ai-evals) · [Offline evals](/docs/ai-evals/offline-evals)
 - **Prompt management docs:** [Prompt management](/docs/prompt-management)

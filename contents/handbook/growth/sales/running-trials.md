@@ -119,6 +119,8 @@ Different customers may need and/or request different levels of support during t
 
 Most trials fall somewhere in-between. It's up to us to read the room and adapt.
 
+If a prospect needs hands-on help to be production-ready from day one, offer **PostHog Foundations 0-1**, a standard FDE package that you can price yourself. If they're moving from another analytics tool, offer **Managed Migrations**. See [how to get an FDE involved](/handbook/forward-deployed-engineering/how-to-get-fde-involved#self-serve-and-price-our-standard-packages).
+
 ## Monitoring engagement
 
 It's important to have visibility into a customer's usage and engagement in order to validate whether or not they will be successful with PostHog. 

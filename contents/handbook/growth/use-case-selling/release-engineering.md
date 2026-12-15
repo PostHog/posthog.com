@@ -208,6 +208,7 @@ Usually **Feature Flags**. Engineering team wants controlled rollouts. Common en
 
 ## Internal resources
 
+- **Hands-on implementation help:** [How to get an FDE involved](/handbook/forward-deployed-engineering/how-to-get-fde-involved)
 - **Feature Flags docs:** [Getting started](/docs/feature-flags/start-here) · [Feature Flags](/docs/feature-flags) · [Multivariate flags](/docs/feature-flags/creating-feature-flags#multivariate-feature-flags) · [Payloads](/docs/feature-flags/payloads) · [Approvals](/docs/settings/approvals) · [Real-time cohorts](/docs/data/realtime-cohorts)
 - **Experiments docs:** [Experiments](/docs/experiments) · [Creating experiments](/docs/experiments/creating-an-experiment) · [Exposures](/docs/experiments/exposures)
 - **Session Replay docs:** [Session Replay](/docs/session-replay)

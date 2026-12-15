@@ -435,6 +435,7 @@ This is the most valuable part of the handover – relationship context doesn't 
 - [ ] **Known technical issues** – open bugs, workarounds, or frustrations?
 - [ ] **Integration landscape** – what else are they using? Any competitors still in play?
 - [ ] **Product gaps** – feature requests or limitations that are blockers? Note any features with committed delivery timelines from our product teams
+- [ ] **Has an FDE worked on the account?** If a [forward deployed engineer](/handbook/forward-deployed-engineering/overview) did an audit or an engagement, find their handover doc and note any open follow-on work.
 - [ ] **Onboarding completeness** – per the [onboarding checklist](/handbook/growth/sales/account-allocation#product-onboarding), which products are properly onboarded?
 
 #### 4. Risks & opportunities
@@ -451,7 +452,7 @@ This is the most valuable part of the handover – relationship context doesn't 
 - [ ] **Update Customer Analytics** – ensure New Owner property is set, update account plan note with handover context
 - [ ] **Save an account plan** – create or update the [account plan](/handbook/growth/sales/account-planning) as a Customer Analytics note, incorporating handover insights
 - [ ] **Introduce yourself to the customer** – warm intro (ideally the TAE introduces you) or cold intro via Slack/email
-- [ ] **Follow up on any open items** – pick up in-flight proposals, unresolved tickets, or pending conversations
+- [ ] **Follow up on any open items** – pick up in-flight proposals, unresolved tickets, pending conversations, or open FDE follow-on work
 
 ### Tips for a good handover
 
@@ -480,7 +481,7 @@ CSMs receive every $20k+ account, whether from a TAE at close or when a TAM come
 ### Product adoption
 
 - **Core product coverage** - see [How coverage works](#how-coverage-works). Receiving accounts with only 1 core product adopted is normal. It just means the previous owner determined there isn't a realistic path to expand right now, and that reasoning should be documented.
-- **Deployment health** — if the customer doesn't have basic recommendations in place (e.g. session replay minimum duration, high identify call volume), that's a flag. Check the [customer deployment health check guide](/handbook/customer-success/health-checks) and the Metabase dashboard to assess this. The [product onboarding checklist](#product-onboarding) is also a good reference for what "properly set up" looks like.
+- **Deployment health** — if the customer doesn't have basic recommendations in place (e.g. session replay minimum duration, high identify call volume), that's a flag. Check the [customer deployment health check guide](/handbook/customer-success/health-checks) and the Metabase dashboard to assess this. The [product onboarding checklist](#product-onboarding) is also a good reference for what "properly set up" looks like. If the gaps are more than you can fix with the customer, see [how to get an FDE involved](/handbook/forward-deployed-engineering/how-to-get-fde-involved).
 - **Unexplained usage changes** — big spikes or drops that aren't documented, or where there's no record of a conversation with the customer about them. These can indicate problems nobody's looked into yet.
 
 ### Engagement

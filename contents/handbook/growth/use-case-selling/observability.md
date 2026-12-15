@@ -263,6 +263,7 @@ Error Tracking tells you what's wrong. Logs show what the system was doing when 
 
 ## Internal resources
 
+- **Hands-on implementation help:** [How to get an FDE involved](/handbook/forward-deployed-engineering/how-to-get-fde-involved)
 - **Error Tracking docs:** [Error Tracking](/docs/error-tracking)
 - **Logs docs:** [Start here](/docs/logs/start-here) · [Pricing](/docs/logs/pricing) · [Alerts](/docs/logs/alerts) · [Link to session replay](/docs/logs/link-session-replay)
 - **Distributed tracing docs:** [Start here](/docs/distributed-tracing/start-here) · [Why you need it](/docs/distributed-tracing/basics) · [Installation](/docs/distributed-tracing/installation)

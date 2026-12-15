@@ -29,7 +29,7 @@ The structure outlined on this page should be treated as a guideline & should be
 - Credit usage optimization
 - Onboarding, getting new users set up, training and adoption of products they already have
 - Day-to-day responsiveness
-- Health of the technical implementation
+- Health of the technical implementation (bring in an [FDE](/handbook/forward-deployed-engineering/how-to-get-fde-involved) when the fix is bigger than you can deliver)
 - Surface cross-sell signals from product usage and conversations to TAM
 
 ### TAM

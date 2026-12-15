@@ -43,7 +43,7 @@ They self-served the implementation and then nobody reviewed it. They're calling
  
 If you try to cross-sell a customer whose implementation is broken, two things happen. First, they don't trust their data, so they don't trust your recommendations. Second, their bill is higher than it should be, which makes every pricing conversation harder.
  
-Fix the foundation first. Run an implementation health check. Look for the common problems: unnecessary event volume from misconfigured autocapture, inflated identify/group calls, replay capturing everything, missing reverse proxy, no feature flag fallbacks. Then help them fix it.
+Fix the foundation first. Run an implementation health check. Look for the common problems: unnecessary event volume from misconfigured autocapture, inflated identify/group calls, replay capturing everything, missing reverse proxy, no feature flag fallbacks. Then help them fix it. If the fix is more than you can deliver or their team has time for, [bring in an FDE](/handbook/forward-deployed-engineering/how-to-get-fde-involved).
  
 This feels counterintuitive. You're a TAM with a [growth quota](/handbook/growth/sales/how-we-work#how-commission-works---technical-account-managers), and your first move is to reduce the customer's bill. But this is the single most trust-building thing you can do. When you tell a customer "you're paying $800/month for events you don't need, here's how to fix that," they stop seeing you as a vendor trying to expand their contract and start seeing you as someone who's actually on their side.
  
@@ -94,7 +94,7 @@ The key insight is that each expansion uses a different entry point with a diffe
 The cycle can be summarized as:
  
 1. **Identify the use case** that brought them in (or the next one to pursue).
-2. **Fix the implementation** for that use case. Clean up billing waste, correct tracking issues, establish data trust.
+2. **Fix the implementation** for that use case. Clean up billing waste, correct tracking issues, establish data trust. Bring in an [FDE](/handbook/forward-deployed-engineering/how-to-get-fde-involved) if the work is too big for the customer's team.
 3. **Go deep** on that use case. Make PostHog indispensable for the problem they're solving. Add the natural expansion products.
 4. **Find the bridge** to the next use case. Look for signals: an engineering team that's already using Feature Flags for experiments, a growth team that keeps asking for funnel data, a support team that watches Session Replays to debug customer issues.
 5. **Repeat** with the new use case, starting from step 1.

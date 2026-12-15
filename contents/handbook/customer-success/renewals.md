@@ -82,7 +82,7 @@ Before the call:
 - For usage data beyond the last 6 months, use <PrivateLink url="https://us.posthog.com/project/2/dashboard/374922">this PostHog dashboard</PrivateLink> and edit the variables.
 - Check if they're on a legacy pricing tier — either move them to standard pricing or factor it into your quote.
 
-Use the call to learn about their PostHog experience so far and what's coming up next. It's also a good chance to explain how contracts, credits, and discounts work — our [pricing philosophy](/pricing/philosophy) and [contract rules](/handbook/growth/sales/contract-rules) pages are useful references.
+Use the call to learn about their PostHog experience so far and what's coming up next. If they plan work that needs a big implementation or a migration, see [how to get an FDE involved](/handbook/forward-deployed-engineering/how-to-get-fde-involved). It's also a good chance to explain how contracts, credits, and discounts work — our [pricing philosophy](/pricing/philosophy) and [contract rules](/handbook/growth/sales/contract-rules) pages are useful references.
 
 When walking through the quote, start with past usage and anchor to their main products (there can be a lot of numbers). Explain how you projected each product's usage. Check in throughout to make sure your assumptions still hold.
 

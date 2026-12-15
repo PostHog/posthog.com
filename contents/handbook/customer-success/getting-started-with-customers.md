@@ -24,6 +24,7 @@ Before you reach out, build context. The more you bring to your first conversati
 - Which are they *not* using?
 - Does their setup look complete? Are they paying for products they don't use? Run the [customer deployment health check](/handbook/customer-success/health-checks).
 - Review their [product onboarding](/handbook/growth/sales/account-allocation#product-onboarding) status.
+- If the setup needs more hands-on work than you can give, see [how to get an FDE involved](/handbook/forward-deployed-engineering/how-to-get-fde-involved). It starts with the wizard audit, which gives you a full report on their implementation.
 
 ### Data management
 
@@ -47,6 +48,7 @@ If you're inheriting an existing contact:
 - Review the [Sales → CSM Handover](/handbook/growth/sales/account-allocation#handing-over-customers) process.
 - Get introduced in the existing Slack/Teams channel or via email.
 - Coordinate with the previous owner for continuity.
+- Ask if a [forward deployed engineer](/handbook/forward-deployed-engineering/overview) did an audit or an engagement on the account. If so, read their handover doc before your first call. If the deal closed recently and no audit happened, request the [complimentary implementation audit](/handbook/forward-deployed-engineering/working-with-sales-and-cs#fde-implementation-audit-for-sales-assisted-deals).
 - Set your own [CSM relationship](/handbook/customer-success/health-tracking#csm-relationship) rating on the account. Start at 2 — do not keep the rating the previous owner gave it.
 
 ### Cold (no established contact)

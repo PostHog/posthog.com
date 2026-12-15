@@ -236,6 +236,7 @@ On AI specifically, be careful not to oversell: nearly every competitor shipped 
 
 ## Internal resources
 
+- **Hands-on implementation help:** [How to get an FDE involved](/handbook/forward-deployed-engineering/how-to-get-fde-involved)
 - **Product Analytics docs:** [Funnels](/docs/product-analytics/funnels) · [Retention](/docs/product-analytics/retention) · [Lifecycle](/docs/product-analytics/lifecycle) · [Cohorts](/docs/data/cohorts) · [User paths](/docs/product-analytics/paths) · [SQL](/docs/data-warehouse/sql)
 - **Session Replay docs:** [Session Replay](/docs/session-replay)
 - **Surveys docs:** [Creating surveys](/docs/surveys/creating-surveys)

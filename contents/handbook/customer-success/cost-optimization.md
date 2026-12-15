@@ -91,7 +91,7 @@ Quantify roughly, keep the saving separate from the tradeoff, and say what the c
 
 ### When engineers will make the changes
 
-Most customers agree with a cost optimization but never get around to it. Sometimes, it's a lot of work and there just isn't bandwidth. The more of that work you do upfront for them, the more likely they'll bring it to the finish line. Get them 80% of the way there.
+Most customers agree with a cost optimization but never get around to it. Sometimes, it's a lot of work and there just isn't bandwidth. The more of that work you do upfront for them, the more likely they'll bring it to the finish line. Get them 80% of the way there. If they still don't have the bandwidth and the savings justify it, [an FDE can do the work with them](/handbook/forward-deployed-engineering/how-to-get-fde-involved).
 
 Send two things to the customer:
 - **A short message tagging the folks who decide.**

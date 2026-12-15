@@ -129,7 +129,7 @@ Tag the account `cost optimizing` in PostHog Customer Analytics while you work o
 - **No fallback code.** If flags fail to load, the app should still work. Check that they're [falling back to working code](/docs/feature-flags/best-practices#undefined-is-not-flag-is-off-nor-false) when flags return unexpected values.
 - **No local evaluation (server-side).** [Server-side local evaluation](/docs/feature-flags/local-evaluation) ensures flags work regardless of network status. Important for reliability.
 
-When you find implementation issues, don't just tell them what's wrong. Help them fix it. A customer who had a billing problem you solved is more loyal than one who never had a problem at all.
+When you find implementation issues, don't just tell them what's wrong. Help them fix it. If the fix is more than you or their team can take on, see [how to get an FDE involved](/handbook/forward-deployed-engineering/how-to-get-fde-involved). A customer who had a billing problem you solved is more loyal than one who never had a problem at all.
 
 ### De-risking common churn scenarios
 
@@ -141,10 +141,10 @@ Most churn follows predictable patterns. See [common churn reasons](/handbook/cu
 | **Your contact is a coach, not a champion** | Identify and build a relationship with a [champion](/handbook/growth/sales/customer-journey#champions-and-coaches) who can make change happen. Your coach can help with introductions. |
 | **Customer builds internally or switches to competitor** | Drive multi-product adoption. Harder to replace five products than one. A narrow footprint is the highest-risk shape: a B2C account that pays mostly for one product is one cost review from a cut, because the replacement calculation only has to beat the one thing. |
 | **Poor customer experience** | Stay on top of open issues proactively. Circle back before they have to follow up. Rebuild trust through responsiveness. |
-| **Customer can't extract value** | Offer workshops, training, or hands-on help building specific insights. Don't wait for them to ask. |
+| **Customer can't extract value** | Offer workshops, training, or hands-on help building specific insights. Don't wait for them to ask. If the blocker is technical and bigger than you can take on, [bring in an FDE](/handbook/forward-deployed-engineering/how-to-get-fde-involved). |
 | **Product trial that didn't convert** | A customer who tried a product (replay most commonly) and walked away has told us the platform's ceiling is lower than we thought. Treat it as a whole-account signal, not a product-adoption miss. Pull the thread on what the trial missed, and factor the lower ceiling into the renewal conversation. |
 | **Missing critical feature** | Loop in the relevant PM and engineering team. Be transparent about what we can and can't do. Make sure the request is also [tracked in Customer Analytics](/handbook/customer-success/feature-requests) |
-| **PostHog isn't trusted as source of truth** | Dig into data discrepancies. Often an implementation issue. If they're exporting everything to another tool, they're one step from leaving. Watch for a third-party CDP (Rudderstack, Segment, mParticle, Hightouch) sitting in front of PostHog: nobody at the customer owns the mapping, numbers drift, and we lose the source-of-truth argument before the renewal conversation starts. |
+| **PostHog isn't trusted as source of truth** | Dig into data discrepancies. Often an implementation issue. If they're exporting everything to another tool, they're one step from leaving. Watch for a third-party CDP (Rudderstack, Segment, mParticle, Hightouch) sitting in front of PostHog: nobody at the customer owns the mapping, numbers drift, and we lose the source-of-truth argument before the renewal conversation starts. If the fix needs more hands than the customer has, [an FDE can help](/handbook/forward-deployed-engineering/how-to-get-fde-involved). |
 | **Privacy/compliance concerns** | Help them understand [data controls](/docs/privacy/data-collection), [masking](https://posthog.com/docs/data-pipelines/transformations/template-url-masking), [privacy controls](/docs/session-replay/privacy), [cookieless tracking](/tutorials/cookieless-tracking), and [data deletion](/docs/privacy/data-storage#data-deletion) options. Often they assume they can't use features when they actually can. |
 
 For scenarios outside our control (acquisition, company shuts down, not ICP fit), document what happened and share learnings with the team. There's usually something we can learn even when we couldn't have changed the outcome.
@@ -216,6 +216,7 @@ The objective is accountability and support. If an account has been at-risk for 
 Escalation means getting support at a higher level, not handing off the account. You remain the owner and primary contact. Use your best judgment on when to pull in additional resources:
 
 - **Engineering involvement:** If there's a technical issue, bug, or feature gap that's driving the churn risk, loop in the relevant engineering team directly. Tag them in Slack, share context, and ask for their help.
+- **FDE involvement:** If the risk comes from the customer's own implementation (broken tracking, data they don't trust, or fixes their team has no time for), bring in a [forward deployed engineer](/handbook/forward-deployed-engineering/how-to-get-fde-involved). Fixing a customer implementation to prevent churn is one of the cases the FDE team covers.
 - **Product involvement:** If the customer needs a feature we don't have or is struggling with product limitations, bring in the relevant PM. They may want to join a call to understand the use case.
 - **Leadership involvement:** For strategic accounts or situations that need executive attention (pricing negotiations, product commitments, relationship rescue at the exec level), loop in your team lead. For accounts >$50k ARR at serious risk, involve Ben or Simon to get their perspective and support.
 
