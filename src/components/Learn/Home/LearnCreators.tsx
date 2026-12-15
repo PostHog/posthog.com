@@ -266,7 +266,7 @@ export default function LearnCreators(): JSX.Element {
                 to={GET_IN_TOUCH_URL}
                 hoggieLines={CREATOR_HOG_LINES}
                 hoggieLinesOnly
-                boxColor="bg-pale-blue"
+                boxColor="bg-brand-purple-lighter"
                 className="!mt-16"
             />
         </section>
