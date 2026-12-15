@@ -8,7 +8,7 @@ Judge what the change does to the site. Do not judge by the type of a file, its 
 
 **Does it reach a visitor or a developer?** A test does neither. A test that uses the existing test tools and runner is never one of the five cases, whether it is new or it changes what it asserts. A new test tool, runner, or command is case 5.
 
-**Can other pages use it?** You see only the diff, so you cannot count where a file is used. Treat a component, hook, or template as shared when its folder or name does not tie it to one page or one product. Examples: `src/components/ReaderView/`, `src/components/CodeBlock/`, and `src/templates/` are shared; a file in `src/pages/` is not. A change to the markup, styles, props, or behavior of a shared file is case 2, however small. One more entry in a pattern, as described above, is not.
+**Can other pages use it?** You see only the diff, so you cannot count where a file is used. Treat a component, hook, or template as shared when its folder or name does not tie it to one page or one product. Examples: `src/components/ReaderView/`, `src/components/CodeBlock/`, and `src/templates/` are shared; a file in `src/pages/` is not. A change to the markup, styles, props, or behavior of a shared file is case 2, however small. One more entry in a pattern, as described above, is not case 2. This includes the lines in an existing template that read a new optional frontmatter field to show, hide, or fill a part of the page that the template already has.
 
 ## The five cases
 
@@ -27,8 +27,9 @@ This includes:
 - Docs pages that are written as components, such as those in `src/pages/docs/`, when the change is to their copy, links, or cards.
 - Redirects in `vercel.json`. Other `vercel.json` changes, such as rewrites, headers, and build settings, are case 4.
 - Images and other binary files. With no patch to read, do not guess what they change.
-- A small fix that stays inside one page or one component that only that page uses.
-- Tests, and changes to an existing script that only developers run.
+- A fix to the copy or appearance of one page, or of a component that only that page uses, when none of the five cases applies.
+- Tests that use the existing test tools and runner.
+- Changes to an existing script that only developers run, when none of the five cases applies.
 - Repo docs other than `AGENTS.md` and the guides in `agents/`.
 
 ## When you are not sure
