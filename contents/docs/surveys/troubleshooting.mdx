@@ -109,18 +109,26 @@ Backend events aren't supported yet, upvote this [issue](https://github.com/Post
 
 ### Why can't I use my cohort in a survey?
 
-If saving your survey fails with an error like:
+**Problem:** Saving a survey that targets a cohort fails with an error like:
 
-`Cohort 'Returning users' has an event-based condition on '$pageview' (performed_event) and cannot be used in surveys.`
+```
+Cohort 'Returning users' has an event-based condition on '$pageview' (performed_event) and cannot be used in surveys.
+```
 
-it's because surveys use feature flags for targeting, and [feature flags can't target dynamic cohorts with behavioral or lifecycle criteria](/docs/data/cohorts#can-you-use-a-dynamic-cohort-as-a-feature-flag-target). Older versions of this error read `Cohort with behavioral filters cannot be used in feature flags` or `Cohort '…' with filters on events cannot be used in surveys`.
+Older versions of PostHog show `Cohort '...' with filters on events cannot be used in surveys` or `Cohort '...' with behavioral filters cannot be used in feature flags` instead.
 
-To work around it:
+PostHog uses a [feature flag](/docs/feature-flags) to decide who sees each survey, and a flag needs to evaluate quickly. [Dynamic cohorts](/docs/data/cohorts#dynamic-cohorts) with behavioral or lifecycle criteria, like "completed an event" or "completed an event for the first time", are too slow to evaluate this way, so [a flag can't target them](/docs/data/cohorts#can-you-use-a-dynamic-cohort-as-a-feature-flag-target).
 
-- **Use a real-time cohort.** [Real-time cohorts](/docs/data/realtime-cohorts) can be used in surveys when they're built from [simple event criteria](/docs/data/realtime-cohorts#which-cohorts-qualify), such as "completed `logged in` at least 2 times in the last 30 days". Lifecycle criteria (like "completed an event for the first time") and actions don't qualify.
-- **Duplicate the cohort as a static cohort** and target that. It's a snapshot, so it won't pick up new people unless you re-create it. See [how to target users who completed an event](/docs/feature-flags/troubleshooting#how-do-i-create-a-flag-that-targets-users-who-completed-an-event).
-- **Add an event trigger** to the survey's display conditions if you want the survey to show right after someone does an event.
-- **Target a person property** instead, for example one you set when a user logs in again.
+If your project has joined the [real-time cohorts beta](/docs/data/realtime-cohorts#join-the-beta), the error instead says the cohort "isn't a real-time cohort", that real-time is off for it, or that it "isn't ready for surveys yet". A survey shows the same errors as a feature flag, so see [using a real-time cohort in a feature flag](/docs/data/realtime-cohorts#using-a-real-time-cohort-in-a-feature-flag) for what each one means.
+
+**Solution:** Target your survey another way:
+
+- **Real-time cohort** – Rebuild the cohort from [criteria that qualify for real-time](/docs/data/realtime-cohorts#which-cohorts-qualify), like "completed `logged in` at least two times in the last 30 days", then [turn real-time on](/docs/data/realtime-cohorts#turn-real-time-on-for-a-cohort). Lifecycle criteria and [actions](/docs/data/actions) don't qualify.
+- **Static cohort** – On the cohort's page, click **Duplicate as static cohort** and target the copy. A static cohort is a snapshot, so it doesn't add new people unless you create it again. See [how to target users who completed an event](/docs/feature-flags/troubleshooting#how-do-i-create-a-flag-that-targets-users-who-completed-an-event).
+- **Event trigger** – To show the survey right after someone does an event, add the event under **User sends events** in the survey's display conditions. See [event-triggered surveys](/docs/surveys/creating-surveys#event-triggered-surveys).
+- **Person property** – Set a [person property](/docs/product-analytics/person-properties) when the behavior happens, like `returning_user: true` on a user's second login, and target that property instead.
+
+Full support for behavioral and lifecycle cohorts in survey targeting isn't available yet. If that would be useful for you, upvote the [feature request on GitHub](https://github.com/PostHog/posthog/issues/19031).
 
 #### Will I be double charged for feature flags if I use surveys?
 
