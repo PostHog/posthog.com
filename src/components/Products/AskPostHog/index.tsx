@@ -342,8 +342,50 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
             </SectionHeading>
 
             <div className="overflow-hidden rounded-md border border-primary bg-[rgb(var(--text-primary)/0.03)]">
+                <div className="flex items-center gap-1 border-b border-primary py-1 pl-1 pr-2 @2xl:hidden">
+                    <ScrollArea.Root className="min-w-0 flex-1">
+                        <ScrollArea.Viewport edgeFades aria-label="Chats" className="overscroll-auto">
+                            <ScrollArea.Content className="flex w-max gap-1.5 p-1">
+                                {userChats.map((id) => (
+                                    <button
+                                        key={id}
+                                        type="button"
+                                        aria-pressed={!active && userChatId === id}
+                                        onClick={() => openUserChat(id)}
+                                        className="flex max-w-48 shrink-0 items-center gap-1.5 rounded-full border border-primary bg-primary px-2.5 py-1 text-xs aria-pressed:border-[rgb(var(--text-primary)/0.5)] aria-pressed:font-semibold"
+                                    >
+                                        <StatusDot read={readChats.includes(`user-${id}`)} />
+                                        <span className="truncate">{conversations[`user-${id}`][0].content}</span>
+                                    </button>
+                                ))}
+                                {chats.map((chat, index) => (
+                                    <button
+                                        key={chat.prompt}
+                                        type="button"
+                                        aria-pressed={index === activeIndex}
+                                        onClick={() => selectChat(index)}
+                                        className={`flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold opacity-60 aria-pressed:opacity-100 aria-pressed:ring-1 aria-pressed:ring-current ${
+                                            colorEmphasis[chat.color]
+                                        }`}
+                                    >
+                                        <span className="inline-flex [&_svg]:size-3">{chat.icon}</span>
+                                        <span className="first-letter:uppercase">{featureName(chat)}</span>
+                                    </button>
+                                ))}
+                            </ScrollArea.Content>
+                        </ScrollArea.Viewport>
+                    </ScrollArea.Root>
+                    <button
+                        type="button"
+                        aria-label="New chat"
+                        onClick={startNewChat}
+                        className="inline-flex size-8 shrink-0 items-center justify-center rounded border border-primary bg-primary hover:bg-[rgb(var(--text-primary)/0.04)] [&_svg]:size-4"
+                    >
+                        <IconPlus />
+                    </button>
+                </div>
                 <div className="grid @2xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-                    <div className="border-b border-primary @2xl:border-b-0 @2xl:border-r">
+                    <div className="hidden border-primary @2xl:block @2xl:border-r">
                         <div className="flex items-center gap-2 border-b border-primary py-3 pl-4 pr-2.5 text-sm font-semibold">
                             <IconChat className="size-4" />
                             Chats
@@ -447,7 +489,7 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                                 </div>
                             ) : (
                                 <ScrollArea.Root className="!absolute inset-0">
-                                    <ScrollArea.Viewport ref={threadRef} edgeFades>
+                                    <ScrollArea.Viewport ref={threadRef} edgeFades className="overscroll-auto">
                                         <ScrollArea.Content aria-live="polite">
                                             {active ? (
                                                 <Thread
