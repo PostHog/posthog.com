@@ -41,7 +41,7 @@ Introducing Group Analytics! Group Analytics enable you to analyze groups, which
 
 Group Analytics is especially useful if you have a B2B product, as you will now be able to create a Company group type which tracks all unique users within a company, then create insights such as retention by company and events performed by unique companies.
 
-Visit our [Group Analytics documentation](/docs/user-guides/group-analytics) to find out what else is possible with Group Analytics.
+Visit our [Group Analytics documentation](/docs/product-analytics/group-analytics) to find out what else is possible with Group Analytics.
 
 <img src="https://posthog-static-files.s3.us-east-2.amazonaws.com/Website-Assets/Array/group-analytics-list.png" alt="Example screenshot: List of groups" />
 

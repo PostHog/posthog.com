@@ -70,7 +70,7 @@ The right fix depends on whether you have a mapping problem, a sync problem, or 
 
 ### Audit your sequences before touching anything else
 
-Go through your five most important sequences. For each trigger, ask whether it's time-based because time actually makes sense there, or because behavioral triggers were harder to set up when you built it. Cross-reference the audience against your analytics tool – are users getting emails about actions they've already taken?
+Go through your five most important sequences. For each trigger, ask whether it's time-based because time actually makes sense there, or because [behavioral triggers](/newsletter/every-product-needs-email#email-2-behavioral) were harder to set up when you built it. Cross-reference the audience against your analytics tool – are users getting emails about actions they've already taken?
 
 Most teams find at least one sequence sending to users it shouldn't, and at least one behavioral signal they're tracking in analytics that never made it into their messaging logic. 
 

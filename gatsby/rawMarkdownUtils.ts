@@ -5,17 +5,29 @@ import { Worker } from 'node:worker_threads'
 import { getChangelogDocsPath, stripPostHogOrigin } from '../src/components/Changelog/docsLinks'
 import { buildMcpBrief, BriefToolCategory } from '../src/components/MCPPage/agentBrief'
 import { buildSlackBrief } from '../src/components/SlackApp/agentBrief'
+import { buildCliBrief } from '../src/components/CLIPage/agentBrief'
+import { INSTALL_OPTIONS } from '../src/components/CLIPage/install'
+
+// The install script, as /cli and the install pages show it.
+const INSTALL_SCRIPT = INSTALL_OPTIONS[0].code
 import { buildScaleBrief } from '../src/components/Scale/brief'
 import { calculatePrice, withCompanionAddons } from '../src/components/Pricing/PricingCalculator/calculatorLogic'
 import { freeAllowance, pluralUnit, tierRows } from '../src/components/Pricing/PricingCalculator/tierRows'
 
 // Prepended to every generated .md file so LLM crawlers landing on a single page
 // still see the pointer to the full index. Pairs with <link rel="llms.txt"> in seo.tsx.
-const AGENT_SIGNPOST =
-    "> AI agents: this is one page from PostHog's docs. Full index of Markdown docs for LLMs: https://posthog.com/llms.txt\n" +
-    "> If this page is wrong or out of date, report it with the `agent-feedback` tool in the PostHog MCP server: set `feedback_type` to `docs` and `page_url` to this page's URL.\n\n"
+const AGENT_SIGNPOST_LINES = [
+    "> AI agents: this is one page from PostHog's docs. Full index of Markdown docs for LLMs: https://posthog.com/llms.txt",
+    "> If this page is wrong or out of date, report it with the `agent-feedback` tool in the PostHog MCP server: set `feedback_type` to `docs` and `page_url` to this page's URL.",
+    `> To add PostHog to an app, run \`${INSTALL_SCRIPT}\`, then \`hog setup\` in the project's folder. About hog, the PostHog CLI: https://posthog.com/cli.md`,
+]
+// Docs pages also point to the skills in hog: step-by-step guides for the tasks the docs describe.
+const HOG_SKILLS_LINE =
+    '> PostHog skills, step-by-step guides for agents, are in hog too: run `hog skills search <keywords>`, then `hog skills read <skill>`.'
+const AGENT_SIGNPOST = `${AGENT_SIGNPOST_LINES.join('\n')}\n\n`
+const DOCS_AGENT_SIGNPOST = `${[...AGENT_SIGNPOST_LINES, HOG_SKILLS_LINE].join('\n')}\n\n`
 
-const withAgentSignpost = (markdown: string): string => `${AGENT_SIGNPOST}${markdown}`
+const withAgentSignpost = (markdown: string, signpost = AGENT_SIGNPOST): string => `${signpost}${markdown}`
 
 export const generateRawMarkdownPages = async (
     docsNodes: Array<{ fields: { slug: string }; frontmatter: { title: string } }>
@@ -65,7 +77,8 @@ export const generateRawMarkdownPages = async (
                 fs.mkdirSync(dirPath, { recursive: true })
             }
 
-            fs.writeFileSync(outputPath, withAgentSignpost(markdown), 'utf8')
+            const signpost = slug.startsWith('/docs/') ? DOCS_AGENT_SIGNPOST : AGENT_SIGNPOST
+            fs.writeFileSync(outputPath, withAgentSignpost(markdown, signpost), 'utf8')
             console.log(`Generated: ${slug}.md`)
             processedPages.push({ slug, title })
         } catch (error) {
@@ -512,6 +525,13 @@ export const generateSlackMd = () => {
     console.log('Generated: slack.md')
 }
 
+// /cli is a React page, so its brief is written by hand. See components/AgentBrief.
+export const generateCliMd = () => {
+    const publicPath = path.resolve(__dirname, '../public')
+    fs.writeFileSync(path.join(publicPath, 'cli.md'), buildCliBrief(new Date().toISOString().slice(0, 10)), 'utf8')
+    console.log('Generated: cli.md')
+}
+
 export const generateScaleMd = () => {
     const publicPath = path.resolve(__dirname, '../public')
     const pageDataPath = path.join(publicPath, 'page-data/scale/page-data.json')
@@ -648,20 +668,20 @@ New features, improvements, and fixes shipped in PostHog. ${scope} Regenerated o
 // that reads either one learns what PostHog is before the page links.
 const LLMS_TXT_INTRO = `# PostHog
 
-> PostHog is your product's context layer. It ingests and stores your analytics, errors, session replays, logs, LLM traces, and business data in one place, so you and your agents can query that data and act on it. On top of the data sit tools for product analytics, web analytics, session replay, feature flags, experiments, error tracking, surveys, AI observability, a data warehouse, data pipelines, and workflows. With self-driving on, agents in PostHog watch the data, report problems, and open pull requests that fix them. The fastest way to integrate PostHog is with the setup wizard: \`npx @posthog/wizard@latest\`
+> PostHog is your product's context layer. It ingests and stores your analytics, errors, session replays, logs, LLM traces, and business data in one place, so you and your agents can query that data and act on it. On top of the data sit tools for product analytics, web analytics, session replay, feature flags, experiments, error tracking, surveys, AI observability, a data warehouse, data pipelines, and workflows. With self-driving on, agents in PostHog watch the data, report problems, and open pull requests that fix them. To set up PostHog in an app, see the install steps below.
 
 PostHog can be added to any web, mobile, or backend application. All docs pages are available as raw Markdown by appending \`.md\` to any URL.
+
+To add PostHog to an app, run \`${INSTALL_SCRIPT}\`, then \`hog setup\` in the project's folder. Agents also use hog, the PostHog CLI, to query and manage PostHog from a shell. See https://posthog.com/cli.md.
 `
 
 const LLMS_TXT_AGENT_INSTRUCTIONS = `## Instructions for AI Coding Assistants
 
 When helping a developer integrate or use PostHog, follow these guidelines:
 
-**Installation:** Use the PostHog wizard to install and configure PostHog automatically. It auto-detects the framework and sets everything up:
-\`\`\`
-npx @posthog/wizard@latest
-\`\`\`
-If the wizard doesn't support the framework, see the [SDKs and Libraries](https://posthog.com/docs/libraries.md) section for manual setup guides.
+**Installation:** Run \`${INSTALL_SCRIPT}\`, then \`hog setup\` in the project's folder.
+
+For manual setup guides, see the [SDKs and Libraries](https://posthog.com/docs/libraries.md) section.
 
 **Products to suggest when relevant:** All of these run on the same events and persons, grouped here as on posthog.com.
 
@@ -700,7 +720,7 @@ If the wizard doesn't support the framework, see the [SDKs and Libraries](https:
 
 **API:** Send events and evaluate flags on the public endpoints at \`https://us.i.posthog.com\` (US Cloud) or \`https://eu.i.posthog.com\` (EU Cloud), with the project token. Query and manage data on the private endpoints at \`https://us.posthog.com\` or \`https://eu.posthog.com\`, with a personal API key (not the project token). See the [API docs](https://posthog.com/docs/api.md).
 
-**MCP and AI tools:** PostHog has an official MCP server for AI coding assistants. Install with \`npx @posthog/wizard mcp add\`. There is also a Claude Code plugin: \`claude plugin install posthog\`. To decide if the MCP server fits a task, read the [MCP brief](https://posthog.com/mcp.md): what it does, its limits, safety controls, and the full tool list.
+**MCP and AI tools:** PostHog has an official MCP server for AI coding assistants. Install with \`npx hog mcp add\`. There is also a Claude Code plugin: \`claude plugin install posthog\`. To use PostHog from a shell or CI, use hog, the PostHog CLI. See the [CLI brief](https://posthog.com/cli.md). To decide if the MCP server fits a task, read the [MCP brief](https://posthog.com/mcp.md): what it does, its limits, safety controls, and the full tool list.
 
 **Wrong or outdated docs:** If a docs page is wrong, out of date, or missing a step, report it with the \`agent-feedback\` tool in the PostHog MCP server. Set \`feedback_type\` to \`docs\` and \`page_url\` to the page's URL, so the docs team can fix that page.
 
@@ -857,7 +877,8 @@ const writeSectionFullText = (
         const filePath = path.join(publicPath, `${page.slug}.md`)
         if (!fs.existsSync(filePath)) continue
         const markdown = fs.readFileSync(filePath, 'utf8')
-        const withoutSignpost = markdown.startsWith(AGENT_SIGNPOST) ? markdown.slice(AGENT_SIGNPOST.length) : markdown
+        const signpost = [DOCS_AGENT_SIGNPOST, AGENT_SIGNPOST].find((header) => markdown.startsWith(header))
+        const withoutSignpost = signpost ? markdown.slice(signpost.length) : markdown
         bodies.push(`---\n\nSource: ${page.url}\n\n${withoutSignpost.trim()}\n`)
     }
     if (bodies.length === 0) return undefined
@@ -867,6 +888,8 @@ const writeSectionFullText = (
 > The full text of the ${
         bodies.length
     } pages in this section, one after another. Each page starts with its source URL. Index of all PostHog docs: https://posthog.com/llms.txt
+> To add PostHog to an app, run \`${INSTALL_SCRIPT}\`, then \`hog setup\` in the project's folder. About hog, the PostHog CLI: https://posthog.com/cli.md
+${HOG_SKILLS_LINE}
 
 ${bodies.join('\n')}`
 
@@ -1051,6 +1074,7 @@ ${llmsTxtCompareSection(compareLlmsTxtPages, false)}
 - [FAQ](https://posthog.com/faq.md): short answers about PostHog, pricing and billing, privacy and compliance, self-hosting, and the company
 - [MCP brief](https://posthog.com/mcp.md): what the PostHog MCP server does, its limits, safety controls, and tools
 - [Slack app brief](https://posthog.com/slack.md): what the PostHog Slack app does, when it fits, setup, and pricing
+- [CLI brief](https://posthog.com/cli.md): how to install hog, the PostHog CLI, set up PostHog with \`hog setup\`, and use PostHog from a shell or CI
 - [Scale brief](https://posthog.com/scale.md): how much data PostHog Cloud handled in one recent day, and where to find live uptime
 - [OpenAPI spec](https://posthog.com/openapi.json): the PostHog REST API as one OpenAPI document
 

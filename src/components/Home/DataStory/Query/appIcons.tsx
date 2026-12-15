@@ -80,7 +80,7 @@ export const ChatGPTIcon = () => (
     </AppTile>
 )
 
-export const CursorIcon = () => (
+export const GrokBuildIcon = () => (
     <AppTile className="bg-[#14120B]">
         <CursorMark className="w-[58%] text-[#EDECEC]" />
     </AppTile>

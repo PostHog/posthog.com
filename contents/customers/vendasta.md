@@ -20,7 +20,7 @@ Recognizing the need for a self-serve solution, Kedar Page, a Data Scientist at 
 
 ## Cutting onboarding drop-off by 50% with a self-serve solution
 
-“I’m always trying to find the next [experiment](/docs/user-guides/experimentation) to run with PostHog,” says Product Manager Taric Santos de Andrade, who leads the product team responsible for Vendasta’s growth metrics. “I use it to check user behaviors and share reports everyday, but I’m also always looking to push boundaries or test new hypotheses.”
+“I’m always trying to find the next [experiment](/docs/experiments) to run with PostHog,” says Product Manager Taric Santos de Andrade, who leads the product team responsible for Vendasta’s growth metrics. “I use it to check user behaviors and share reports everyday, but I’m also always looking to push boundaries or test new hypotheses.”
 
 <BorderWrapper>
 <Quote
@@ -34,7 +34,7 @@ Recognizing the need for a self-serve solution, Kedar Page, a Data Scientist at 
 
 One example of a recent experiment is in Vendasta’s account creation process, where analysis revealed one step where users can provide optional information correlated to drop-off later down the funnel. So, Vendasta is experimenting with removing the option to skip this step so users provide information which results in the best experience later. 
 
-“I made my own [dashboards](/docs/user-guides/dashboards) to share with my team so everyone can track the results,” said Taric. “We had a drop-off of around 60% before, but this experiment cuts that in half to a 30% drop-off — a 50% improvement without a single user complaining!”
+“I made my own [dashboards](/docs/product-analytics/dashboards) to share with my team so everyone can track the results,” said Taric. “We had a drop-off of around 60% before, but this experiment cuts that in half to a 30% drop-off — a 50% improvement without a single user complaining!”
 
 ## Replacing Snowplow with an open-source ETL app
 
