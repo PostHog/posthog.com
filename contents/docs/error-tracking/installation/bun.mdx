@@ -5,7 +5,6 @@ showStepsToc: true
 ---
 
 import { Steps, Step } from 'components/Docs/Steps'
-import { CalloutBox } from 'components/Docs/CalloutBox'
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 
@@ -15,7 +14,7 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 
 <Step title="Install the Node.js SDK" badge="required">
 
-Apps that run on [Bun](https://bun.sh) use the [PostHog Node.js SDK](/docs/libraries/node). Install `posthog-node` 6.9.0 or later, the first version that captures `Bun.serve` errors and sends the debug IDs of Bun builds:
+Bun apps use the [Node.js SDK](/docs/libraries/node), version 6.9.0 or later:
 
 ```bash
 bun add posthog-node@^6.9.0
@@ -25,8 +24,6 @@ bun add posthog-node@^6.9.0
 
 <Step title="Initialize the client" badge="required">
 
-Create one client when your app starts, with `enableExceptionAutocapture` on. It captures uncaught exceptions and unhandled rejections, and errors that `Bun.serve` handlers throw:
-
 ```ts file=src/posthog.ts
 import { PostHog } from 'posthog-node'
 
@@ -34,134 +31,61 @@ export const posthog = new PostHog(process.env.POSTHOG_PROJECT_TOKEN!, {
     host: '<ph_client_api_host>',
     enableExceptionAutocapture: true,
 })
-```
 
-Bun loads `.env` into `process.env` when it starts your app, so put your [project token](https://app.posthog.com/settings/project#variables) there as `POSTHOG_PROJECT_TOKEN`. Executables built with `bun build --compile` also load the `.env` file in the directory they run in.
-
-posthog-node sends events in batches. Call `shutdown` before the process exits, so the last exceptions are sent:
-
-```ts
 process.on('SIGTERM', async () => {
     await posthog.shutdown()
     process.exit(0)
 })
 ```
 
+This captures uncaught exceptions, unhandled rejections, and errors that `Bun.serve` handlers throw. Bun loads `.env` for you. `shutdown()` sends the last events before the process exits.
+
+Don't also call `captureException` in the `error` handler of `Bun.serve`. Your call replaces the automatic one, which has the request's method and the person from the `X-POSTHOG-*` headers.
+
 </Step>
 
-<Step title="Capture errors from Bun.serve" badge="required">
+<Step title="Capture errors your framework handles" badge="required">
 
-With exception autocapture on, posthog-node captures every error that a `fetch` or `routes` handler of `Bun.serve` throws, with the request's method and user agent. It then throws the error on, so Bun answers the request as it would without PostHog, with your `error` handler or a 500:
-
-```ts file=src/index.ts
-import { posthog } from './posthog'
-
-Bun.serve({
-    routes: {
-        '/orders/:id': (req) => Response.json(getOrder(req.params.id)),
-    },
-    fetch() {
-        return new Response('Not found', { status: 404 })
-    },
-})
-```
-
-Errors captured this way have `$exception_source` set to `bun.serve`. Don't also call `captureException` in your `error` handler. PostHog then gets one exception, the one from your call, without the request's properties.
-
-posthog-node links each exception to the person and session in the `X-POSTHOG-DISTINCT-ID` and `X-POSTHOG-SESSION-ID` headers, which posthog-js sends with [`tracing_headers`](/docs/libraries/js/1.x.x#property-tracing_headers). To also link requests that carry only the PostHog cookie, such as pages your server renders, add `readPostHogCookie: true` to the client options.
-
-Some servers don't go through `Bun.serve`, so their errors need a capture of their own:
-
-- **A default export.** When your entry file exports `{ fetch }` and Bun starts the server, posthog-node can't see the handler's errors. Start the server with `Bun.serve(...)` instead, or capture in a `try`/`catch` around your handler.
-- **Frameworks that handle errors.** Hono and Elysia catch handler errors and answer with their own 500, so the error never reaches `Bun.serve`. Capture it in the framework's error handler, with the person and session from the tracing headers and the request's URL. Leave out the query string, which can hold personal data:
+Hono and Elysia answer errors themselves, so the errors never reach `Bun.serve`. Capture them in the error hook:
 
 <MultiLanguage>
 
 ```ts file=Hono
-import { Hono } from 'hono'
-import { HTTPException } from 'hono/http-exception'
-import { posthog } from './posthog'
-
-const app = new Hono()
-
 app.onError((err, c) => {
     if (err instanceof HTTPException) return err.getResponse()
     posthog.captureException(err, {
         distinctId: c.req.header('x-posthog-distinct-id'),
-        properties: {
-            $session_id: c.req.header('x-posthog-session-id'),
-            $current_url: c.req.url.split('?')[0],
-            $request_method: c.req.method,
-            $request_path: c.req.path,
-        },
+        properties: { $session_id: c.req.header('x-posthog-session-id') },
     })
     return c.text('Internal Server Error', 500)
 })
-
-export default app
 ```
 
 ```ts file=Elysia
-import { Elysia } from 'elysia'
-import { posthog } from './posthog'
-
-new Elysia()
-    .onError(({ code, error, request }) => {
-        if (code !== 'UNKNOWN' && code !== 'INTERNAL_SERVER_ERROR') return
-        const url = new URL(request.url)
-        posthog.captureException(error, {
-            distinctId: request.headers.get('x-posthog-distinct-id') ?? undefined,
-            properties: {
-                $session_id: request.headers.get('x-posthog-session-id') ?? undefined,
-                $current_url: url.origin + url.pathname,
-                $request_method: request.method,
-                $request_path: url.pathname,
-            },
-        })
+app.onError(({ code, error, request }) => {
+    if (code !== 'UNKNOWN') return
+    posthog.captureException(error, {
+        distinctId: request.headers.get('x-posthog-distinct-id') ?? undefined,
+        properties: { $session_id: request.headers.get('x-posthog-session-id') },
     })
-    .listen(3000)
+})
 ```
 
 </MultiLanguage>
 
-<CalloutBox icon="IconInfo" title="One project per process" type="fyi">
-
-A request doesn't say which PostHog project its error belongs to. When clients for more than one project have exception autocapture on in one process, posthog-node captures no `Bun.serve` errors and logs a warning once. Capture them with `captureException` instead.
-
-</CalloutBox>
-
-</Step>
-
-<Step title="Manually capture exceptions" badge="optional">
-
-Capture errors your code handles with `captureException`. Pass a `distinctId` to link the exception to a person:
-
-```ts
-try {
-    await syncLedger(accountId)
-} catch (error) {
-    posthog.captureException(error, {
-        distinctId: userId,
-        properties: { accountId },
-    })
-}
-```
+Do the same in a `try`/`catch` when Bun starts your server from `export default { fetch }`, which doesn't go through `Bun.serve`.
 
 </Step>
 
 <Step checkpoint title="Verify error tracking" badge="recommended">
 
-Trigger an error in your app, then confirm that an `$exception` event arrived in PostHog.
-
-[Check for exceptions in PostHog](https://app.posthog.com/activity/explore)
+Trigger an error, then [check for exceptions in PostHog](https://app.posthog.com/activity/explore).
 
 </Step>
 
 <Step title="Upload source maps" badge="optional">
 
-When you run your TypeScript or JavaScript files with `bun run`, stack traces show your source files as they are, and there is nothing to upload.
-
-When you build your app with `bun build`, stack traces point at the bundle or the executable. [Upload source maps](/docs/error-tracking/upload-source-maps/bun) to see your original files, lines, and function names.
+If you build with `bun build`, [upload source maps](/docs/error-tracking/upload-source-maps/bun) to see your original code. If you run your source with `bun run`, stack traces are already readable.
 
 </Step>
 
