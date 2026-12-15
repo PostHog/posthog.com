@@ -78,9 +78,18 @@ On the same settings page, find **XAA authentication** and click **Configure**. 
 
 | Field | Required | Description |
 | --- | --- | --- |
+| **Identity source** | No | Shown when you create a configuration. Choose **Claude** or **ChatGPT** if that client issues the ID-JAGs, or **Other identity provider** for your IdP. |
 | **Identity provider issuer URL** | Yes | Your IdP's issuer URL, e.g. `https://idp.example.com`. Your IdP shows it in its OIDC or authorization server settings. |
 | **JWKS URL (optional)** | No | Where PostHog fetches your IdP's public keys. Leave it empty unless your IdP publishes its keys somewhere other than its OIDC discovery document. |
 | **Allowed client IDs (optional)** | No | Limits which client apps can use this IdP. Leave it empty to allow any registered client. |
+
+When you choose **Claude** or **ChatGPT** as the identity source:
+
+- PostHog names the configuration `Claude` or `ChatGPT`, unless you entered your own name.
+- The form shows where to find the issuer URL in that client, and links to the [Claude](/docs/model-context-protocol/claude-managed-authorization) or [ChatGPT](/docs/model-context-protocol/chatgpt-managed-authorization) setup guide.
+- PostHog shows a warning if the issuer URL doesn't start with `https://identity.anthropic.com/issuers/` for Claude, or `https://auth.openai.com/issuers/` for ChatGPT.
+- The form hides **JWKS URL** and **Allowed client IDs** until you click **Show JWKS URL and allowed client IDs**.
+- The form doesn't show the hint about which scopes to grant.
 
 Under **Domains**, choose **All domains** to cover every verified domain in your organization, or **Selected domains** to pick specific ones. Then click **Save configuration**.
 
