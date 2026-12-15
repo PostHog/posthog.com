@@ -21,7 +21,7 @@ import { TreeMenu } from 'components/TreeMenu'
 import { useSyncExternalStore } from 'components/UI/utils'
 import { useWindow } from '../../../context/Window'
 
-// Kept apart from the Learn home: /startups, /students, /newsletter, and /events import this file, so it must stay small.
+// Kept apart from the Learn home: /startups, /students, /newsletter, /events, and /hogpatch import this file, so it must stay small.
 
 /**
  * Pages that live outside /learn (like /startups) show the Learn sidebar when their URL has `?sidenav=learn`. Their
@@ -35,7 +35,6 @@ export const withLearnSidebar = (path: string): string => `${path}?${SIDENAV_PAR
 
 // Blank pages for sidebar items that do not have content yet. Each one shows only its heading and description.
 export const PLACEHOLDER_SECTIONS = {
-    hogpatch: { heading: 'Hogpatch', description: 'Hogpatch, for YC batches.' },
     profile: { heading: 'Profile', description: 'Your community profile.' },
     activity: { heading: 'Activity', description: 'Everything you’ve done across posthog.com.' },
     stats: { heading: 'Stats', description: 'What you’ve finished and the people you’ve helped.' },
@@ -71,7 +70,7 @@ const NAV_ITEMS = [
         icon: <IconRocket className="text-brand-tangerine" />,
     },
     { name: 'Events', url: withLearnSidebar('/events'), icon: <IconCalendar className="text-red" /> },
-    { name: 'Hogpatch', url: '/learn/hogpatch', icon: <IconMapPin className="text-purple" /> },
+    { name: 'Hogpatch', url: withLearnSidebar('/hogpatch'), icon: <IconMapPin className="text-purple" /> },
     {
         name: 'PostHog on campus',
         url: withLearnSidebar('/students'),

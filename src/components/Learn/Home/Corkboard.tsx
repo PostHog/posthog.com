@@ -731,7 +731,7 @@ function scribbleLoop(cx: number, cy: number, rx: number, ry: number, seed: numb
 /**
  * Hogpatch, as a map clipping pinned to the board: the streets around it drawn as city blocks (so the roads are the
  * white gaps), the bay, a park, and one pin with its label. A coral scribble circles it, in the handwriting style
- * of the site's `RoughAnnotation` (rough-notation's circle: two loops, a 2px stroke). It stays put, with no animation. No street names, no landmarks. The whole map links to /learn/hogpatch.
+ * of the site's `RoughAnnotation` (rough-notation's circle: two loops, a 2px stroke). It stays put, with no animation. No street names, no landmarks. The whole map links to /hogpatch with the Learn sidebar.
  */
 function HogpatchMap(): JSX.Element {
     const { w, h } = MAP_GRID
@@ -746,7 +746,7 @@ function HogpatchMap(): JSX.Element {
     const loops = [scribbleLoop(192, 128, 72, 30, 1), scribbleLoop(192, 128, 74, 28, 2)]
     return (
         <Link
-            to="/learn/hogpatch"
+            to={withLearnSidebar('/hogpatch')}
             aria-label="Hogpatch, the PostHog hacker house in San Francisco"
             className="relative block -rotate-[2deg] transition-transform duration-200 ease-out hover:-translate-y-1"
             style={{ width: MAP_WIDTH, height: MAP_HEIGHT }}
