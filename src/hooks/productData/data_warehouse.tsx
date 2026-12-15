@@ -335,8 +335,8 @@ export const dataWarehouse = {
                     description: 'Built-in functions for cohorts, feature flags, and more',
                 },
                 {
-                    title: 'ClickHouse power',
-                    description: 'Full access to ClickHouse functions and performance',
+                    title: 'HogQL power',
+                    description: 'Full access to HogQL functions and warehouse performance',
                 },
                 {
                     title: 'Time zone handling',

@@ -7,7 +7,7 @@ hideAnchor: false
 
 > 🎨 **Need artwork or merch?** Please request it using the [request templates in the PostHog/marketing repo](https://github.com/PostHog/marketing/issues/new/choose) — this is the only place art and brand request issues should be opened. Do not open them in the posthog.com repo, and do not request art or merch over Slack or email.
 
-All artwork and merch requests are handled by <TeamMember name="Lottie Coxon" />, <TeamMember name="Heidi Berton" />, and <TeamMember name="Daniel Hawkins" /> on the Graphics team.
+All artwork and merch requests are handled by <TeamMember name="Lottie Coxon" />, <TeamMember name="Heidi Berton" />, and <TeamMember name="Daniel Hawkins" /> on the <SmallTeam slug="graphics">Graphics team</SmallTeam>.
 
 They can help you with things like:
 
@@ -30,7 +30,7 @@ The Art & Brand Planning board uses automations to keep work moving. Each behavi
 
 - **Getting on the board** — controlled by the board itself, not by the Actions workflows or the issue templates. Items are added via the board's built-in auto-add workflow (board → **⋯** → **Workflows** → "Auto-add to project") or by hand, and land in the **No Status** column by default. Every automation below only applies to issues that are on the board – an issue that never gets added is invisible to all of them.
 - **Done → closed** — controlled by `art-board-status-change.yml`. It polls the board every 30 minutes and closes (as completed) any issue whose Status is **Done**, so expect up to ~30 minutes' delay after moving a card.
-- **Assignee sync** — also `art-board-status-change.yml`. When an issue is moved to **"Assigned: Daniel"**, **"Assigned: Lottie"**, or **"Assigned: Heidi"**, the other default assignees are removed so only the owner remains. It only ever removes assignees, never adds them, and it is driven by the board column – not the labels. Requests filed by the Graphics team themselves keep all assignees, and other columns (like "Assigned: Cleo") are untouched, as Cleo has a different workload.
+- **Assignee sync** — also `art-board-status-change.yml`. When an issue is moved to **"Assigned: Daniel"**, **"Assigned: Lottie"**, or **"Assigned: Heidi"**, the other default assignees are removed so only the owner remains. It only ever removes assignees, never adds them, and it is driven by the board column – not the labels. Requests filed by the <SmallTeam slug="graphics">Graphics team</SmallTeam> themselves keep all assignees, and other columns (like "Assigned: Cleo") are untouched, as Cleo has a different workload.
 - **Artist labels** — controlled by `sync-artist-labels.yml`. Every 30 minutes, open issues in an "Assigned: ..." column get the matching `Lottie` / `Heidi` / `Daniel` label (and lose it when moved elsewhere), so work can be filtered per person. The label mirrors the column, never the other way around.
 - **Reminders** — controlled by `art-board-reminders.yml` (via the reusable `art-board-reminder.yml`). Daily at 9 AM UTC it posts a comment on issues stuck in...
   - **Feedback/Review** for 10+ days: asks if any feedback is needed to move the task forward.
@@ -42,7 +42,7 @@ To establish a clear connection between the task and the working file, designers
 
 Please give **two weeks notice** for new briefs — this is the preferred minimum, and more time is always better. For reference, the team receives roughly 25-30 new art requests a month, so new briefs are rarely picked up the day they land. A **one-week turnaround is only possible for actual emergencies.** If your request is a genuine emergency, please share your request issue in <PrivateLink url="https://posthog.slack.com/archives/C0AU440KS6P">#team-graphics channel</PrivateLink> and mention Lottie, Heidi and/or Daniel.
 
-**Create your request as early as possible, even if you don't know yet what the graphic will be.** A placeholder issue with a rough idea and a due date is fine – you can add the details later. Early requests help the Graphics team plan their capacity. This is especially important for newsletter and blog graphics, which we know about weeks in advance.
+**Create your request as early as possible, even if you don't know yet what the graphic will be.** A placeholder issue with a rough idea and a due date is fine – you can add the details later. Early requests help the <SmallTeam slug="graphics">Graphics team</SmallTeam> plan their capacity. This is especially important for newsletter and blog graphics, which we know about weeks in advance.
 
 If you make a graphic yourself (with templates, brand assets, or AI) and it is going to be published, share it in the <PrivateLink url="https://posthog.slack.com/archives/C09ARM6LBLZ">#design-review channel</PrivateLink> before it goes out. See [ownership and approvals](/handbook/brand/approvals) for what needs sign-off.
 

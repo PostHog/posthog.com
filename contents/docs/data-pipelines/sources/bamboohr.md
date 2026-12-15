@@ -23,14 +23,23 @@ Once the syncs are complete, you can start using BambooHR data in PostHog.
 
 ## Available tables
 
-| Table | Description | Sync method |
-| ----- | ----------- | ----------- |
-| `employees` | Employee directory | Full refresh |
-| `time_off_requests` | Time off requests | Full refresh |
-| `time_off_types` | Time off type definitions | Full refresh |
-| `meta_fields` | Field definitions in your account | Full refresh |
-| `meta_lists` | List field options | Full refresh |
-| `meta_users` | Users with account access | Full refresh |
+| Table                     | Description                             | Sync method  |
+| ------------------------- | --------------------------------------- | ------------ |
+| `employees`               | Employee directory                      | Full refresh |
+| `time_off_requests`       | Time off requests                       | Full refresh |
+| `time_off_types`          | Time off type definitions               | Full refresh |
+| `meta_fields`             | Field definitions in your account       | Full refresh |
+| `meta_lists`              | List field options                      | Full refresh |
+| `meta_users`              | Users with account access               | Full refresh |
+| `company_benefits`        | Active company benefit plans            | Full refresh |
+| `benefit_coverages`       | Benefit coverage levels                 | Full refresh |
+| `benefit_deduction_types` | Payroll deduction types for benefits    | Full refresh |
+| `employee_benefits`       | Employee benefit enrollment records     | Full refresh |
+| `training_categories`     | Training categories                     | Full refresh |
+| `training_types`          | Training definitions with renewal rules | Full refresh |
+| `employee_trainings`      | Employee training completion records    | Full refresh |
+| `custom_reports`          | Saved custom reports                    | Full refresh |
+| `datasets`                | Reporting datasets                      | Full refresh |
 
 **Incremental** tables sync only new or updated records on each run. **Full refresh** tables reload all data on each sync.
 

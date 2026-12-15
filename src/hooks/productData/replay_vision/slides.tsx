@@ -31,8 +31,8 @@ export const applications: CarouselSlide[] = [
         description: (
             <>
                 <p>
-                    Your AI coding agent can call Replay Vision directly through the PostHog MCP – in Cursor, Claude
-                    Code, Codex, VS Code, or any MCP client.
+                    Your AI coding agent can call Replay Vision directly through the PostHog MCP – in Claude Code,
+                    Codex, Grok Build, VS Code, or any MCP client.
                 </p>
                 <div className="@container">
                     <LabeledList

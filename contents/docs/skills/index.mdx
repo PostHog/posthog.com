@@ -2,7 +2,7 @@
 title: Skills
 ---
 
-Skills are versioned, reusable instructions for AI agents, stored centrally in PostHog and managed in the **[Skills](https://app.posthog.com/skills)** section of the app. Your team's coding agents (Claude Code, Cursor, Codex, Windsurf, and others) all support [MCP](/docs/model-context-protocol), and skills give you a centralized, versioned place to store and share reusable agent skills – following the [Agent Skills specification](https://agentskills.io/specification) – across any tool, for any team member.
+Skills are versioned, reusable instructions for AI agents, stored centrally in PostHog and managed in the **[Skills](https://app.posthog.com/skills)** section of the app. Your team's coding agents (Claude Code, Codex, Grok Build, and others) all support [MCP](/docs/model-context-protocol), and skills give you a centralized, versioned place to store and share reusable agent skills – following the [Agent Skills specification](https://agentskills.io/specification) – across any tool, for any team member.
 
 Skills also power the rest of self-driving PostHog: every [scout](/docs/self-driving/scouts) is a skill you can read, edit, or write yourself. And you don't have to start from scratch – browse the [community skills store](/docs/skills/community) to install skills shared by other PostHog users, or publish your own.
 
@@ -12,7 +12,7 @@ Skills also power the rest of self-driving PostHog: every [scout](/docs/self-dri
 
 ## Why use PostHog as your skills store?
 
-- **Works in any MCP-connected agent** – Claude Code, Cursor, Codex, Windsurf, VS Code, and more
+- **Works in any MCP-connected agent** – Claude Code, Codex, Grok Build, VS Code, and more
 - **Centrally managed** – Update a skill once, every team member gets the latest version on their next fetch
 - **Full version history** – Every edit creates an immutable version, with `base_version` concurrency checks
 - **Bundled files** – Skills can include scripts, references, and assets alongside the instructions
@@ -184,7 +184,7 @@ instructions to write release notes for the changes in my current branch.
 
 The agent calls `skill-get` with `skill_name: "hog-release-notes"`, receives the body + file manifest, reads the body as its system instructions, and gets to work – fetching any referenced bundled files via `skill-file-get` on demand.
 
-This works identically in Claude Code, Cursor, Codex, or any other MCP-connected agent. The skill lives in PostHog, not in any particular tool.
+This works identically in Claude Code, Codex, Grok Build, or any other MCP-connected agent. The skill lives in PostHog, not in any particular tool.
 
 ## Step 3: Set up a bridge skill (optional shortcut)
 
@@ -263,7 +263,7 @@ That's it – the skill is updated in PostHog. You can review the diff in the Po
 
 ### A teammate benefits automatically
 
-The next day, a teammate runs the same skill from their own agent (Claude Code, Cursor, or anything with PostHog MCP):
+The next day, a teammate runs the same skill from their own agent (Claude Code, Codex, Grok Build, or anything with PostHog MCP):
 
 ```text
 > Use PostHog MCP to run "hog-release-notes" for this week.

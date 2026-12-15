@@ -96,6 +96,22 @@ sendFlagsRequest();
 
 > **Note:** The `groups` key is only required for group-based feature flags. If you use it, replace `group_type` and `group_id` with the values for your group such as `company: "Twitter"`.
 
+##### Known-absent property keys
+
+If you know a person or group doesn't have a property, list its key so the request treats it as unset, even when PostHog has a stored value for it:
+
+```json
+{
+    "api_key": "<ph_project_token>",
+    "distinct_id": "distinct_id_of_your_user",
+    "groups": { "company": "acme" },
+    "person_property_keys_known_absent": ["email"],
+    "group_property_keys_known_absent": { "company": ["industry"] }
+}
+```
+
+`is_not_set` and the negated operators, such as `is_not` and `not_icontains`, match a listed key, and other operators don't. Each list allows up to 1000 keys, per group type for groups. A wrong type or a longer list returns a `400` that names the field. Unknown group types are ignored. Static and realtime cohort membership doesn't change. Server-side SDKs send these keys when local evaluation falls back to `/flags`.
+
 #### Using evaluation context tags and runtime filtering without SDKs
 
 When making direct API calls to the `/flags` endpoint, you can control which flags are evaluated using evaluation context tags and runtime filtering.

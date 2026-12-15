@@ -103,7 +103,7 @@ We reverted the problematic changes and released SDK version 1.270.1, which rest
 
 - **Ignore PostHog SDK exceptions:** By default we should not capture exceptions known to be caused by the PostHog SDK. Offering a config option to toggle this parameter would allow teams (especially our own) to configure this setting. [[PR](https://github.com/PostHog/posthog-js/pull/2430)]
 
-- **Monitor suspicious exceptions:** The error tracking team should monitor the number of exceptions that look likely to be coming from our own SDK. Adding alerting to this metric would allow us to detect anomalies sooner. [[PR](https://github.com/PostHog/posthog/pull/39377)]
+- **Monitor suspicious exceptions:** The <SmallTeam slug="error-tracking">error tracking team</SmallTeam> should monitor the number of exceptions that look likely to be coming from our own SDK. Adding alerting to this metric would allow us to detect anomalies sooner. [[PR](https://github.com/PostHog/posthog/pull/39377)]
 
 ### Long-term improvements (Target: Q4 2025 – Q1 2026)
 

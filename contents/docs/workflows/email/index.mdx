@@ -1,0 +1,32 @@
+---
+title: Email
+sidebar: Docs
+showTitle: true
+---
+
+Workflows sends email in three ways. All three use the same domain, senders, sending rules, and metrics, so you set up email once per project.
+
+| Way to send | What it sends | Start here |
+| --- | --- | --- |
+| Transactional email | One email to one person when your code sends it, such as a password reset, a sign-in code, or a receipt | [Transactional emails](/docs/workflows/transactional) |
+| Broadcasts | One email to a group of people, once or on a schedule, such as an announcement or a newsletter | [Broadcasts](/docs/workflows/broadcasts) |
+| Automations | Emails that start when someone does something, with waits and branches between them, such as onboarding or a win-back | [Automations](/docs/workflows/automations) |
+
+New here? The [tutorials](/docs/workflows/resources/tutorials) send your first transactional email, your first broadcast, and your first automation, step by step. Moving from another provider? See [move from another provider](/docs/workflows/migrate).
+
+## Set up email
+
+1. **[Set up your domain](/docs/workflows/domain).** PostHog sends email only from a domain that you verified. Not ready to change DNS? The [test sender](/docs/workflows/email/test-sender) sends to your own team first.
+2. **[Write your emails](/docs/workflows/email-editor).** Use the email editor, or start from the [template library](/docs/workflows/email/library). [Liquid](/docs/workflows/email/liquid) adds person and event data, and [link tracking](/docs/workflows/email/link-tracking) can add UTM tags.
+3. **[Check the sending rules](/docs/workflows/sending-rules).** [Opt-outs](/docs/workflows/email/opt-outs), the [suppression list](/docs/workflows/email/suppression), and the [frequency cap](/docs/workflows/email/frequency-cap) decide who gets each email. Marketing and transactional email follow different rules, so read the page for each rule before you rely on it.
+4. **[Measure results](/docs/workflows/metrics).** Each email shows if it was sent, delivered, bounced, or marked as spam. With [tracking](/docs/workflows/email/link-tracking) on, it also shows opens and clicks. With [engagement events](/docs/workflows/email/engagement-events) on, which is the default for new projects, these are also PostHog events, so you see what people did next. A send from code can turn these events off for one email.
+
+## Keep email healthy
+
+[Keep deliverability healthy](/docs/workflows/email/deliverability) gives the checks to do, and what to do when something goes wrong. To understand why the checks matter, read the explanations:
+
+- [Email reputation and deliverability](/docs/workflows/concepts/deliverability-and-reputation)
+- [Bounces, complaints, and suppressions](/docs/workflows/concepts/bounces-and-suppressions)
+- [Marketing vs. transactional email](/docs/workflows/concepts/marketing-vs-transactional)
+
+For the daily allowance of your project and every other limit, see [limits, quotas, and sending tiers](/docs/workflows/reference/limits).

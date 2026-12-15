@@ -3,6 +3,7 @@ import Link from 'components/Link'
 import React, { useState, useEffect } from 'react'
 import { Popover } from 'components/RadixUI/Popover'
 import OSButton from 'components/OSButton'
+import Audience from 'components/Docs/Audience'
 import { isMarkdownContentPath } from '../../constants'
 
 // `location.pathname` carries a trailing slash where `appWindow.path` doesn't, and
@@ -141,75 +142,83 @@ export const MarkdownActions: React.FC<MarkdownActionsProps> = ({ pageUrl, class
     if (!isAllowedPath) return null
 
     return (
-        <div className={`not-prose flex justify-end ${className}`}>
-            <div className={`flex items-center gap-px ${exists === true ? '' : 'invisible'}`}>
-                {/* `iconClassName` rather than the button's own className: OSButton's base classes
-                    already set `text-primary` on the button, and two competing color utilities on one
-                    element resolve by stylesheet order, not by which is written last. Setting the
-                    color on the icon wrapper keeps both icons matched to the secondary label. */}
-                <OSButton
-                    size="md"
-                    icon={copied ? <IconCheck className="text-green" /> : <IconCopy />}
-                    iconClassName="text-secondary"
-                    onClick={handleCopyMarkdown}
-                    aria-label="Copy this page as Markdown"
-                    tooltip="Copy this page as Markdown"
-                >
-                    <span className="hidden text-secondary  @sm/reader-content:inline">
-                        {copied ? 'Copied' : 'Copy page'}
-                    </span>
-                </OSButton>
-
-                <Popover
-                    dataScheme="secondary"
-                    align="end"
-                    open={popoverOpen}
-                    onOpenChange={setPopoverOpen}
-                    trigger={
-                        <span>
-                            <OSButton
-                                size="md"
-                                aria-label="More Markdown actions"
-                                icon={<IconChevronDown />}
-                                iconClassName="text-secondary"
-                            />
+        // The export is the Markdown these actions copy, so they have nothing to offer in it.
+        <Audience.Humans>
+            <div className={`not-prose flex justify-end ${className}`}>
+                <div className={`flex items-center gap-px ${exists === true ? '' : 'invisible'}`}>
+                    {/* `iconClassName` rather than the button's own className: OSButton's base classes
+                        already set `text-primary` on the button, and two competing color utilities on one
+                        element resolve by stylesheet order, not by which is written last. Setting the
+                        color on the icon wrapper keeps both icons matched to the secondary label. */}
+                    <OSButton
+                        size="md"
+                        icon={copied ? <IconCheck className="text-green" /> : <IconCopy />}
+                        iconClassName="text-secondary"
+                        onClick={handleCopyMarkdown}
+                        aria-label="Copy this page as Markdown"
+                        tooltip="Copy this page as Markdown"
+                    >
+                        <span className="hidden text-secondary  @sm/reader-content:inline">
+                            {copied ? 'Copied' : 'Copy page'}
                         </span>
-                    }
-                >
-                    <button onClick={handleCopyMarkdown} className={menuItemButtonStyles}>
-                        <IconCopy className={menuItemIconStyles} />
-                        <span>Copy as Markdown</span>
-                    </button>
+                    </OSButton>
 
-                    <a href={markdownUrl} target="_blank" rel="noopener noreferrer" className={menuItemButtonStyles}>
-                        <IconEye className={menuItemIconStyles} />
-                        <span>View as Markdown</span>
-                    </a>
-
-                    <Link
-                        to={`https://chat.openai.com/?q=${encodeURIComponent(
-                            `Read from ${markdownUrl} so I can ask questions about it`
-                        )}`}
-                        externalNoIcon
-                        className={menuItemButtonStyles}
+                    <Popover
+                        dataScheme="secondary"
+                        align="end"
+                        open={popoverOpen}
+                        onOpenChange={setPopoverOpen}
+                        trigger={
+                            <span>
+                                <OSButton
+                                    size="md"
+                                    aria-label="More Markdown actions"
+                                    icon={<IconChevronDown />}
+                                    iconClassName="text-secondary"
+                                />
+                            </span>
+                        }
                     >
-                        <IconExternal className={menuItemIconStyles} />
-                        <span>Open in ChatGPT</span>
-                    </Link>
+                        <button onClick={handleCopyMarkdown} className={menuItemButtonStyles}>
+                            <IconCopy className={menuItemIconStyles} />
+                            <span>Copy as Markdown</span>
+                        </button>
 
-                    <Link
-                        to={`https://claude.ai/new?q=${encodeURIComponent(
-                            `Read from ${markdownUrl} so I can ask questions about it`
-                        )}`}
-                        externalNoIcon
-                        className={menuItemButtonStyles}
-                    >
-                        <IconExternal className={menuItemIconStyles} />
-                        <span>Open in Claude</span>
-                    </Link>
-                </Popover>
+                        <a
+                            href={markdownUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={menuItemButtonStyles}
+                        >
+                            <IconEye className={menuItemIconStyles} />
+                            <span>View as Markdown</span>
+                        </a>
+
+                        <Link
+                            to={`https://chat.openai.com/?q=${encodeURIComponent(
+                                `Read from ${markdownUrl} so I can ask questions about it`
+                            )}`}
+                            externalNoIcon
+                            className={menuItemButtonStyles}
+                        >
+                            <IconExternal className={menuItemIconStyles} />
+                            <span>Open in ChatGPT</span>
+                        </Link>
+
+                        <Link
+                            to={`https://claude.ai/new?q=${encodeURIComponent(
+                                `Read from ${markdownUrl} so I can ask questions about it`
+                            )}`}
+                            externalNoIcon
+                            className={menuItemButtonStyles}
+                        >
+                            <IconExternal className={menuItemIconStyles} />
+                            <span>Open in Claude</span>
+                        </Link>
+                    </Popover>
+                </div>
             </div>
-        </div>
+        </Audience.Humans>
     )
 }
 

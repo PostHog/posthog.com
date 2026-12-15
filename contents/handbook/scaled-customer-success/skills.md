@@ -4,18 +4,18 @@ sidebar: Handbook
 showTitle: true
 ---
 
-These are the Claude skills the onboarding team has built for work we do over and over, like researching an account before we write to it or following up after a call. Each one drafts and never sends: whatever it writes lands with you to read, edit and send yourself.
+These are the Claude skills the <SmallTeam slug="scaled-customer-success">onboarding team</SmallTeam> has built for work we do over and over, like researching an account before we write to it or following up after a call. Each one drafts and never sends: whatever it writes lands with you to read, edit and send yourself.
 
 | Skill | Use it for | Where it lives | Owner |
 |---|---|---|---|
-| [Customer deep dive](#customer-deep-dive) | Researching an account before an email, a reply or a call | [PostHog/skills](https://github.com/PostHog/skills/tree/main/skills/team/onboarding/posthog-customer-deep-dive), as a Claude Code plugin | [Daniel](/community/profiles/34722) |
-| [Customer call follow-up](#customer-call-follow-up) | The follow-up email after a customer call | The skills store on our internal PostHog project | [Magda](/community/profiles/33065) |
+| [Customer deep dive](#customer-deep-dive) | Researching an account before an email, a reply or a call | [PostHog/skills](https://github.com/PostHog/skills/tree/main/skills/team/onboarding/posthog-customer-deep-dive), as a Claude Code plugin | <TeamMember name="Daniel Danilov" showOnlyFirstName /> |
+| [Customer call follow-up](#customer-call-follow-up) | The follow-up email after a customer call | The skills store on our internal PostHog project | <TeamMember name="Magda Olszewska" showOnlyFirstName /> |
 
 When you build a skill the rest of the team should use, add a row and a section here.
 
 ## Customer deep dive
 
-The customer deep dive is a Claude Code skill the onboarding team uses to research a PostHog account before emailing it, replying to it, or joining a call with it. You give it an email address or an account, it pulls everything PostHog knows about that account, and it hands back a draft email or a call-prep brief in chat for you to review.
+The customer deep dive is a Claude Code skill the <SmallTeam slug="scaled-customer-success">onboarding team</SmallTeam> uses to research a PostHog account before emailing it, replying to it, or joining a call with it. You give it an email address or an account, it pulls everything PostHog knows about that account, and it hands back a draft email or a call-prep brief in chat for you to review.
 
 It lives in the [PostHog/skills repo](https://github.com/PostHog/skills/tree/main/skills/team/onboarding/posthog-customer-deep-dive), and the [README](https://github.com/PostHog/skills/blob/main/skills/team/onboarding/posthog-customer-deep-dive/README.md) there carries the full setup. This section covers what it does and how we use it.
 

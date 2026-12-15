@@ -23,7 +23,7 @@ Why the long wait?
 
 3. Building performant and functional replay for mobile apps is way harder than web.
 
-Happily, after several months of hard work from the replay team, we now have generally available support for [iOS](/docs/session-replay/ios), [Android](/docs/session-replay/android), [React Native](/docs/session-replay/react-native), and [Flutter](/docs/session-replay/flutter).
+Happily, after several months of hard work from the <SmallTeam slug="replay">replay team</SmallTeam>, we now have generally available support for [iOS](/docs/session-replay/ios), [Android](/docs/session-replay/android), [React Native](/docs/session-replay/react-native), and [Flutter](/docs/session-replay/flutter).
 
 This post covers how it works and some of the technical challenges we overcame it make it.
 
@@ -82,6 +82,8 @@ The first platform-specific work we did was rewriting the SDKs in Kotlin and Swi
 Once updated, we could get on with the work developing platform-specific proof-of-concepts.
 
 ### 2. Performance
+
+> **Updated December 9, 2026:** Version 4.0 of `posthog-android` and `posthog-ios` removes wireframe mode. Mobile replay now records masked screenshots on all platforms. See the [mobile session replay docs](/docs/session-replay/mobile) for details.
 
 Not slowing down people's apps was core to our mission with session replay. 
 

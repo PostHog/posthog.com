@@ -48,7 +48,7 @@ export default function PostHogMCPLanding(): JSX.Element {
         <>
             <SEO
                 title="PostHog MCP - A product analyst that lives in your editor"
-                description="With PostHog MCP, your AI agents can grab session replays, summarize user behavior, build funnels, and turn bug reports into PRs, all from Claude Code, Cursor, Zed, or Windsurf. No per-seat pricing, no credit card."
+                description="With PostHog MCP, your AI agents can grab session replays, summarize user behavior, build funnels, and turn bug reports into PRs, all from Claude Code, Codex, Grok Build, or Zed. No per-seat pricing, no credit card."
                 noindex
             />
             <ReaderView
@@ -94,7 +94,7 @@ export default function PostHogMCPLanding(): JSX.Element {
                             </Link>
                             , your agents become PostHog geniuses. Instead of manually searching for insights, data, or
                             trends in the PostHog user interface, just ask your agent to use the PostHog MCP. Works with
-                            Cursor, Codex, Claude Code, Windsurf, VS Code, and others.
+                            Claude Code, Codex, Grok Build, VS Code, and others.
                         </p>
                     </div>
                     <div className="flex justify-center">
@@ -212,7 +212,7 @@ export default function PostHogMCPLanding(): JSX.Element {
                             />
 
                             <ul>
-                                <li>Works with Claude, Cursor, Windsurf, and any MCP-compatible client</li>
+                                <li>Works with Claude Code, Codex, Grok Build, and any MCP-compatible client</li>
                                 <li>HogQL (our SQL) and the UI insight builder are there when you need them</li>
                                 <li>Full audit log of every query run on your data, by humans or agents</li>
                             </ul>

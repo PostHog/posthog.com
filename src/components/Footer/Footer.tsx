@@ -241,7 +241,7 @@ const linklist: IProps[] = [
             },
             {
                 title: 'Team structure',
-                url: '/handbook/team-structure',
+                url: '/handbook/company/small-teams',
             },
             {
                 title: 'Engineering',

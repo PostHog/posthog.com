@@ -1,14 +1,14 @@
 ## Q4 2026 objectives
 
-Q4 is about getting the smaller JSON events store and our ClickHouse fork into production, while making the fleet easier to operate and customer data easier to delete.
+Q4 is about getting the smaller JSON events store and our warehouse fork into production, while making the fleet easier to operate and customer data easier to delete.
 
-### 📦 Ship JSON events and the ClickHouse fork - (Driver: <TeamMember name="Rory Shanks" />)
+### 📦 Ship JSON events and the warehouse fork - (Driver: <TeamMember name="Rory Shanks" />)
 
 Duplicated event data increases storage costs, and the current table is difficult to change at our scale. Native JSON, supported by our fork's optimizations, gives us a smaller and more flexible events store.
 
 **What we'll ship:**
 
--   The ClickHouse fork on the new events cluster, with production validation and a tested rollback path (Rory Shanks)
+-   The warehouse fork on the new events cluster, with production validation and a tested rollback path (Rory Shanks)
 -   Historical backfill and native JSON support in the app, together with Query Performance (Rory Shanks)
 -   Team 2 cutover followed by staged customer migration, with measured storage savings and query performance (Rory Shanks)
 
@@ -23,7 +23,7 @@ Data is spread across more tables and clusters. We need to know where it lives a
 
 ### 🔐 Secure access and tested upgrades - (Driver: <TeamMember name="Tommy Gilmore" />)
 
-We've made progress on token authentication. We should finish removing unnecessary passwords, improve the remaining authentication paths, and test upgrades with our ClickHouse fork.
+We've made progress on token authentication. We should finish removing unnecessary passwords, improve the remaining authentication paths, and test upgrades with our warehouse fork.
 
 **What we'll ship:**
 
@@ -31,7 +31,7 @@ We've made progress on token authentication. We should finish removing unnecessa
 -   Consistent secret management and tested rotation for users that still require passwords (Tommy Gilmore)
 -   The existing smoke tester running against fork release candidates, including upgrade and downgrade checks (Tommy Gilmore)
 
-### 🤖 Make ClickHouse operations self-driving - (Driver: <TeamMember name="Bryan Ciaraldi" />)
+### 🤖 Make warehouse operations self-driving - (Driver: <TeamMember name="Bryan Ciaraldi" />)
 
 Too much operational work depends on someone noticing a problem and investigating it by hand. Our monitoring, HouseWatch, and MCP should identify recurring problems, explain them, and help us act earlier.
 
@@ -43,12 +43,12 @@ Too much operational work depends on someone noticing a problem and investigatin
 
 **We'll know it worked when:** recurring warnings arrive with enough context to act, and routine investigations need less manual work.
 
-### ⚙️ Ship the ClickHouse fork with confidence - (Driver: <TeamMember name="Juho Valtonen" />)
+### ⚙️ Ship the warehouse fork with confidence - (Driver: <TeamMember name="Juho Valtonen" />)
 
 The fork needs reliable testing and a repeatable release process. Fleet changes should be possible without relying on one person's knowledge.
 
 **What we'll ship:**
 
 -   Release validation that builds on our existing CI and tests the fork on production's ARM64 architecture (Juho Valtonen)
--   A repeatable process for forwarding patches to new ClickHouse releases and publishing tested artifacts (Juho Valtonen)
+-   A repeatable process for forwarding patches to new upstream releases and publishing tested artifacts (Juho Valtonen)
 -   Repeatable fleet workflows for rolling upgrades and instance or disk changes, with health checks before nodes return to service (Juho Valtonen)

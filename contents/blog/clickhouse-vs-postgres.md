@@ -19,17 +19,17 @@ tags:
 
 Honestly, it is a bit ridiculous to compare Postgres and ClickHouse. The two database solutions are as similar as grapes and grapefruit. ClickHouse was created for a specific purpose; PostgreSQL (aka Postgres) was designed to be flexible and all-purpose. 
 
-So why even compare them? Because most companies that invest in an online analytical processing (OLAP) database like ClickHouse originally used an online transaction processing (OLTP) stack like MySQL or Postgres. PostHog's database journey was no different. 
+So why even compare them? Because most companies that invest in an online analytical processing (OLAP) database like ClickHouse originally used an online transaction processing (OLTP) stack like MySQL or Postgres. 
 
-In 2020, PostHog used Postgres to store client data. In the beginning, it worked. But usage grew very, very fast. Eventually, that all-purpose Postgres database was tasked to store millions of rows of data. It was obvious Postgres couldn't handle the scale necessary for a developer platform like PostHog.
+The story usually goes like this. In the beginning, Postgres works. But usage grows very, very fast. Eventually, that all-purpose Postgres database is tasked to store millions of rows of analytics data, and it can't handle the scale.
 
-At first, the team tried a ton of hack-y and wacky solutions in attempts to get Postgres to work. Turns out, that wasn’t sustainable (who would’ve thought!). Eventually, PostHog [migrated client data to ClickHouse](/blog/how-we-turned-clickhouse-into-our-eventmansion). Boom! 
+At first, the team tries a ton of hack-y and wacky solutions in attempts to get Postgres to work. Turns out, that isn’t sustainable (who would’ve thought!). Eventually, they move their analytics data to an OLAP database like ClickHouse. Boom! 
 
-This is what that felt like...
+This is what that feels like...
 
 ![thanos meme](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/clickhouse-vs-postgres/thanos-meme.png)  
 
-Suddenly, all those data problems were solved, Thanos-snapped from existence. Here, we’re diving deep into how and why ClickHouse saved the day. 
+Suddenly, all those data problems are solved, Thanos-snapped from existence. Here, we’re diving deep into how and why ClickHouse does it. 
 
 ## OLAP vs OLTP (aka columns vs rows) 
 
@@ -53,7 +53,7 @@ It’s important to realize that ClickHouse is rarely used alone. Because ClickH
 
 One previously-used [analogy](https://www.youtube.com/watch?v=aRT8E0nD_LE) to compare OLTP databases (Postgres) with OLAP databases (ClickHouse) is Teachers vs Principals. A teacher (akin to Postgres) would be able to efficiently answer the question “How is Johnny, the 4th grader, doing in Math?”. A principal (akin to Clickhouse) wouldn’t know who Johnny is, but would be able to quickly provide the student body’s national exam pass rate.
 
-> 📖 **Further reading:** ClickHouse is just one of many OLAP databases on the market. Read our [ClickHouse and Druid comparison](/blog/clickhouse-vs-druid) for an in-depth look at how they solve the same problem in two contrasting ways or our [ClickHouse and DuckDB comparison](/blog/duckdb-vs-clickhouse) on why we run both at PostHog.
+> 📖 **Further reading:** ClickHouse is just one of many OLAP databases on the market. Read our [ClickHouse and Druid comparison](/blog/clickhouse-vs-druid) for an in-depth look at how they solve the same problem in two contrasting ways or our [ClickHouse and DuckDB comparison](/blog/duckdb-vs-clickhouse).
 
 ### Simple Cases
  
@@ -75,7 +75,7 @@ If we were to extend the previous hedgehog database, this query looks a little l
 
 ![clickhouse vs postgres fetching data](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/clickhouse-vs-postgres/rows-vs-columns-summing-data.png)  
 
-This is, again, a crude comparison. It ignores caches on both ends, and more interestingly, PostHog’s optimizations under-the-hood, such as:
+This is, again, a crude comparison. It ignores caches on both ends, and more interestingly, ClickHouse’s optimizations under-the-hood, such as:
   
 1. Fetching data in a single read because of the columnar format.
  

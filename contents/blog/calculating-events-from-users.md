@@ -28,7 +28,7 @@ Pricing software is hard. It's a delicate balance between being affordable for y
 
 We settled on event-based pricing for two main reasons:
 
-1. Events are the main thing we store in our Clickhouse database in PostHog Cloud. The more events we store, the higher our own infrastructure costs.  It's only fair that we incorporate those running costs into our pricing.
+1. Events are the main thing we store in our warehouse in PostHog Cloud. The more events we store, the higher our own infrastructure costs.  It's only fair that we incorporate those running costs into our pricing.
 
 2. Product analytics is all about visualizing data about events which your users trigger. The more events available to you for analysis, the richer that analysis will be.
 

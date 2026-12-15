@@ -174,10 +174,12 @@ When something happens in the wider market that could cost the customer money �
 
 **Suggested cadence:** Opportunistic — keep an eye on competitor news so you're not the last to know.
 
-**Suggested wording:**
+**Suggested wording**
+
+Replace `URL_TO_PRICING_ANNOUNCEMENT` with the URL of the competitor’s pricing announcement.
 
 > Hey @engineer1 and @engineer2,
-> i know you're using [competitor] for feature flags — we heard at [event] that the [pricing changes]([link]) are causing bill shocks, so if you're doing any sort of internal review, lemme know and i'll do the heavy lifting of the comparison from our side.
+> i know you're using [competitor] for feature flags — we heard at [event] that the `[pricing changes](URL_TO_PRICING_ANNOUNCEMENT)` are causing bill shocks, so if you're doing any sort of internal review, lemme know and i'll do the heavy lifting of the comparison from our side.
 > p.s. please lemme know if i should tag anyone specific
 
 **Follow-up pattern that worked:**

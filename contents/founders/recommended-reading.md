@@ -47,7 +47,7 @@ Lottie claims she doesn’t read very much, but when pressed for recommendations
 
 ![Secrets of Sand Hill Road](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/tracks/sand-hill-road.jpg)
 ## [Secrets of Sand Hill Road by Scott Kupor](https://www.goodreads.com/book/show/42348376-secrets-of-sand-hill-road)
-**Recommended by [James Hawkins, CEO & Co-founder](/james)**
+**Recommended by [James Hawkins, CEO & Co-founder](/community/profiles/27732)**
 
 James reads a lot and could likely recommend enough books to fill an article all on his own but, when we asked for recommendations for first-time founders, this was one of the first books that came to mind. It focuses on explaining how startups operate from a VC’s perspective.
 
@@ -82,13 +82,13 @@ Andrew Grove was Intel’s third employee, third CEO, and the man who led the co
 
 ![no rules rules](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/tracks/no-rules-rules.jpg)
 ## [No Rules Rules by Reed Hastings](https://www.goodreads.com/book/show/49099937-no-rules-rules) 
-**Recommended by [James Hawkins, CEO & Co-founder](/james)**
+**Recommended by [James Hawkins, CEO & Co-founder](/community/profiles/27732)**
 
 When it came to envisioning the sort of culture he wanted to build at PostHog, no was more influential for James as this exploration of Netflix’s company culture. PostHog doesn’t copy Netflix’s approach completely, but we definitely share some of the underlying philosophies. 
 
 **James' review:** “No Rules Rules clarified how we should totally trust each person here. It also helped us realize just how much a smaller, stronger, and better paid group of people can accomplish... It’s just so counter to the way that other companies operate, where they focus on the whole function.”
 
-> **Putting it into practice:** We validated a lot of Netflix’s rules when [hiring our first five employees](/blog/posthog-first-five) - and we’ve rolled them into [our overall culture](/about).
+> **Putting it into practice:** We validated a lot of Netflix’s rules when [hiring our first five employees](/founders/posthog-first-five) - and we’ve rolled them into [our overall culture](/about).
 
 
 ![getting real](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/tracks/getting-real.jpg)
