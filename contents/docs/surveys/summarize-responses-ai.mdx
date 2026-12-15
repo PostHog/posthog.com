@@ -2,14 +2,14 @@
 title: Summarize Surveys with PostHog AI
 ---
 
-[PostHog AI](/docs/posthog-ai) summarizes [Survey](/docs/surveys) responses using the `analyze_survey_responses` tool, per-question `summarize_responses/`, and `summary_headline/`.
+[PostHog AI](/docs/posthog-ai) summarizes [Survey](/docs/surveys) responses in chat. The Surveys API also offers per-question (`summarize_responses/`) and survey-wide (`summary_headline/`) summaries.
 
 ## Capabilities and limits
 
-- **PostHog AI tool (`analyze_survey_responses`):** Fetches up to `50` non-empty answers per open-ended (`type: "open"`) question within the survey date window (defaulting to `survey.start_date` or `survey.created_at`, falling back to `365` days, through `survey.end_date` or now) and passes them to PostHog AI to summarize themes, sentiment, insights, and recommendations.
+- **PostHog AI chat:** Reads up to `50` non-empty answers per open text question, from the survey's start date (or creation date, falling back to the last `365` days) through its end date or now, and summarizes themes, sentiment, insights, and recommendations.
 - **Per-question summary API (`summarize_responses/`):** Returns a markdown `content` string (overview, `1` to `5` themes with frequency buckets, and a key insight) plus `response_count`, `generated_at`, `trace_id`, and `cached`. PostHog Cloud only (returns `400` on self-hosted).
-- **Headline summary API:** `POST /api/projects/{project_id}/surveys/{id}/summary_headline/` (`survey:read` scope) samples up to `100` responses across all non-link questions, returns `headline`, `responses_sampled`, and `has_more`, and uses the cached headline when `headline_response_count > 0` unless `force_refresh: true` is passed.
-- **Permissions and guards:** Requires **Viewer** access on `survey`, collected responses matching the endpoint's question types (`analyze_survey_responses` requires open-ended responses, while `summary_headline/` includes rating and choice questions), and organization-level **AI data processing** approval. Both `summary_headline/` and `summarize_responses/` return cached summaries before the AI-approval check, so `403 Forbidden` applies only when generating a new summary (cache miss or `force_refresh: true`).
+- **Headline summary API:** `POST /api/projects/{project_id}/surveys/{id}/summary_headline/` (`survey:read` scope) samples up to `100` responses across all non-link questions, returns `headline`, `responses_sampled`, and `has_more`, and returns the cached headline unless you pass `force_refresh: true`.
+- **Permissions and guards:** Requires **Viewer** access to surveys, collected responses matching the question types (PostHog AI chat requires open text responses, while `summary_headline/` includes rating and choice questions), and organization-level **AI data processing** approval. Both `summary_headline/` and `summarize_responses/` return cached summaries before the AI-approval check, so `403 Forbidden` applies only when generating a new summary (cache miss or `force_refresh: true`).
 
 ## Example prompts
 

@@ -34,17 +34,17 @@ Base path: `/api/projects/:project_id/surveys/`
 | `GET /:id/` | `survey:read` | Read full survey definition including computed `conditions`, `questions[].id`, and `feature_flag_keys`. |
 | `PATCH /:id/` | `survey:write` | Update questions, `appearance`, `conditions`, `start_date`, `end_date`, `schedule`, `responses_limit`, `base_language`, `translations`, or `targeting_flag_filters`. |
 | `DELETE /:id/` | `survey:write` | Delete the survey and its associated `targeting_flag` and `internal_targeting_flag` records. |
-| `POST /:id/launch/` | `survey:write` | Set `start_date` to current UTC timestamp (400 if archived or `end_date` is in the past, no-op if already started). |
+| `POST /:id/launch/` | `survey:write` | Set `start_date` to the current UTC timestamp and activate the survey's targeting flags (400 if archived or `end_date` is in the past, no-op if already started). |
 | `POST /:id/stop/` | `survey:write` | Set `end_date` to current UTC timestamp (400 if archived, no-op if already ended). |
 | `GET /responses_count/` | `survey:read` | Return `{ "<survey_id>": count }` map. Optional `exclude_archived` (`true` or `false`, default `false`), `survey_ids` (comma-separated). |
 | `GET /stats/` | `survey:read` | Project-wide `stats` (`survey shown`, `survey dismissed`, `survey sent`) and `rates`. Optional `date_from`, `date_to` (ISO 8601 or relative `-7d`, `-24h`, `-1m`; naive values use the project timezone). |
 | `GET /:id/stats/` | `survey:read` | Single-survey `stats`, `rates`, and optional `per_question_stats` when `include_per_question_stats=true`. Optional `date_from`, `date_to` (naive values use the project timezone), `exclude_archived`. |
 | `GET /:id/responses/` | `survey:read`, `query:read` | Paginated individual responses (`limit` default `100`, `offset` default `0`). Filters: `since`, `until`, `question_id`, `score_lte`, `score_gte` (both require `question_id`), `exclude_archived`. |
 | `POST /:id/responses/:response_uuid/archive/` | `survey:write` | Archive one response UUID (400 on invalid UUID, prevents duplicates per team). Pair with `POST .../unarchive/` and `GET /:id/archived-response-uuids/`. |
-| `POST /:id/duplicate_to_projects/` | `survey:write` | Atomically duplicate a survey into one or more target projects in the organization as drafts. |
-| `POST /:id/generate_translations/` | `survey:write` | Returns AI-generated `translations` for required `target_language` (`overwrite` defaults to `false` for that language) without saving them; PATCH them back to apply. PostHog Cloud only (`400` outside Cloud/DEBUG or without Gemini; `403` without org AI data-processing approval). |
+| `POST /:id/duplicate_to_projects/` | `survey:write` | Atomically duplicate a survey into one or more target projects in the organization as drafts. Body: `{ "target_team_ids": [<project_id>, ...] }`. Copies are named `<name> (duplicated at <timestamp>)`. |
+| `POST /:id/generate_translations/` | `survey:write` | Returns AI-generated `translations` for required `target_language` (`overwrite` defaults to `false` for that language) without saving them; PATCH them back to apply. PostHog Cloud only (`400` elsewhere; `403` without org AI data-processing approval). |
 | `POST /:id/summary_headline/` | `survey:read` | Return cached `headline`, `responses_sampled`, and `has_more` (pass `force_refresh: true` to regenerate; returns `403` on cache miss or `force_refresh: true` if org AI data processing isn't approved). |
-| `POST /:id/summarize_responses/` | `survey:read` | With `question_id` or `question_index`, returns `{ content, response_count, generated_at, trace_id, cached }` where `content` is markdown rendered from overview, themes, and key insight (PostHog Cloud only; `400` outside Cloud/DEBUG or without Gemini; `403` on cache miss or `force_refresh: true` without org AI approval). Without either param, dispatches to `summary_headline/`. |
+| `POST /:id/summarize_responses/` | `survey:read` | With the `?question_id=` or `?question_index=` query param, returns `{ content, response_count, generated_at, trace_id, cached }` where `content` is markdown rendered from overview, themes, and key insight Send `{ "force_refresh": true }` in the body to regenerate. PostHog Cloud only (`400` elsewhere; `403` on cache miss or `force_refresh: true` without org AI approval). Without either param, dispatches to `summary_headline/`. |
 | `GET /question_labels/` | `survey:read` | Return `{ labels: [{ question_id, question_text, question_index, survey_id, survey_name }] }` across accessible surveys. |
 | `GET /activity/` and `GET /:id/activity/` | `activity_log:read` | Paginated survey audit history (`limit`, `page`). |
 
@@ -67,12 +67,12 @@ curl -X POST "https://us.posthog.com/api/projects/$PROJECT_ID/surveys/" \
 
 Key payload rules and schema limits:
 
-- `questions[]`: documented types are `open`, `link`, `rating`, `single_choice`, and `multiple_choice` (schema documents `2` to `20` choices; runtime validates non-blank choice strings without counting them). Runtime enforces `https://` or `mailto:` schemes on `link` questions and validates open-question `validation` rule types (`min_length`, `max_length`, `email`).
+- `questions[]`: documented types are `open`, `link`, `rating`, `single_choice`, and `multiple_choice` (use `2` to `20` non-blank choices). The API requires `https://` or `mailto:` schemes on `link` questions and validates open-question `validation` rule types (`min_length`, `max_length`, `email`).
 - `conditions`: supports `url`, `urlMatchType` (`regex`, `not_regex`, `exact`, `is_not`, `icontains`, `not_icontains`), `selector`, `seenSurveyWaitPeriodInDays`, `events`, `deviceTypes`, and `linkedFlagVariant` (requires `linked_flag_id`). Omit display conditions and `surveyPopupDelaySeconds` on `type: "external_survey"`.
-- `targeting_flag_filters`: `{ groups: [{ properties, rollout_percentage }] }`. Runtime rejects `100%` rollout with an empty `properties` list, and rejects cohorts containing behavioral filters.
-- Recurring surveys: set `schedule: "recurring"` with `iteration_frequency_days` (positive integer; schema documents `1-365`) and `iteration_count` (`min_value=0` at runtime where `0` disables repeats; schema documents `1-500`), or set `repeat_until_stopped: true` (rejected unless `iteration_frequency_days` is also set).
-- Localization: `base_language` is BCP-47 (default `"en"`, max `20` chars). Runtime rejects `translations` keys that repeat `base_language`.
-- **Launching:** Passing `start_date` on `PATCH` activates the survey and its `targeting_flag` and `internal_targeting_flag` immediately (`POST` activates `internal_targeting_flag`, but leaves a newly created `targeting_flag` inactive if `targeting_flag_filters` is supplied in the same request). Calling `POST /:id/launch/` sets `start_date` without toggling targeting flags, so verify targeting flags are active before testing client delivery (or toggle `start_date` via `PATCH`).
+- `targeting_flag_filters`: `{ groups: [{ properties, rollout_percentage }] }`. The API rejects `100%` rollout with an empty `properties` list, and rejects cohorts containing behavioral filters.
+- Recurring surveys: set `schedule: "recurring"` with `iteration_frequency_days` (`1`–`365`) and `iteration_count` (`0`–`500`; `0` disables repeats), or set `repeat_until_stopped: true` (rejected unless `iteration_frequency_days` is also set).
+- Localization: `base_language` is BCP-47 (default `"en"`, max `20` chars). The API rejects `translations` keys that repeat `base_language`.
+- **Launching:** `POST /:id/launch/`, or setting `start_date` on `POST` or `PATCH`, starts the survey and activates its `internal_targeting_flag` and any `targeting_flag` created from `targeting_flag_filters`. An existing flag you attach with `targeting_flag_id` on create keeps its current state until the survey's next update or launch.
 
 ## Public delivery endpoint (`/api/surveys/`)
 
