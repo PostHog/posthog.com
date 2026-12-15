@@ -38,6 +38,8 @@ The import runs in the background, and PostHog only reads from your account. It 
 | [Mailgun](/docs/workflows/migrate/mailgun) | Yes | Yes | Yes | Mailgun has none |
 | [Mailchimp](/docs/workflows/migrate/mailchimp) | Yes | Yes | Yes | Rebuild them |
 
+From Brevo, the import copies your transactional templates and email campaigns into PostHog templates, and converts Brevo's tags to Liquid. By default, it copies only the campaigns that Brevo hasn't sent. You can also copy the campaigns sent in the last 90 days, or all campaigns. A campaign that tests two subjects imports with subject A.
+
 Imported contacts match people in PostHog by email. Each person the import creates or updates counts as an event on your bill.
 
 ## Switch over safely
