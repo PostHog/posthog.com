@@ -11,6 +11,28 @@ const CLOUDINARY = 'https://res.cloudinary.com/dmukukwp6/image/upload'
 const handbookCover = `${CLOUDINARY}/posthog_handbook_3d07e9b246.svg`
 const shockedHog = `${CLOUDINARY}/c_limit,w_300,q_auto,f_auto/hog_shocked_f9e218dec8.png`
 const franticHog = `${CLOUDINARY}/c_limit,w_300,q_auto,f_auto/hog_pepe_silvia_bf5dd25b37.png`
+const cloudSmall = `${CLOUDINARY}/cloud_1_6ec7ea72d6.svg`
+const cloudLarge = `${CLOUDINARY}/cloud_2_553c4f548d.svg`
+
+const skyObjects = [
+    { src: cloudLarge, depth: 2.2, className: 'left-[10%] top-[24%] z-20 w-[22%]' },
+    { src: cloudSmall, depth: 0.4, className: 'right-[15%] top-[1%] w-[15%]' },
+    { src: cloudSmall, depth: 1.5, className: 'right-[3%] top-[44%] z-20 w-[12%]' },
+]
+
+const HandbookSky = () => (
+    <>
+        {skyObjects.map(({ src, depth, className }) => (
+            <span
+                key={className}
+                data-parallax-depth={depth}
+                className={`pointer-events-none absolute will-change-[translate] ${className}`}
+            >
+                <img src={src} alt="" className="block w-full" />
+            </span>
+        ))}
+    </>
+)
 
 const CHAPTER_PREVIEW_COUNT = 5
 
@@ -32,12 +54,16 @@ const PARALLAX_SETTLED = 0.05
 const clampUnit = (value: number) => Math.max(-1, Math.min(1, value))
 
 const useMouseParallax = () => {
-    const ref = useRef<HTMLSpanElement>(null)
+    const ref = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
-        const element = ref.current
-        if (!element || prefersReducedMotion()) return
+        const stage = ref.current
+        if (!stage || prefersReducedMotion()) return
 
+        const layers = Array.from(stage.querySelectorAll<HTMLElement>('[data-parallax-depth]')).map((element) => ({
+            element,
+            depth: Number(element.dataset.parallaxDepth),
+        }))
         const target = { x: 0, y: 0 }
         const current = { x: 0, y: 0 }
         let frame = 0
@@ -45,14 +71,16 @@ const useMouseParallax = () => {
         const step = () => {
             current.x += (target.x - current.x) * PARALLAX_EASE
             current.y += (target.y - current.y) * PARALLAX_EASE
-            element.style.translate = `${current.x}px ${current.y}px`
+            layers.forEach(({ element, depth }) => {
+                element.style.translate = `${current.x * depth}px ${current.y * depth}px`
+            })
             const settled =
                 Math.abs(target.x - current.x) < PARALLAX_SETTLED && Math.abs(target.y - current.y) < PARALLAX_SETTLED
             frame = settled ? 0 : requestAnimationFrame(step)
         }
 
         const onPointerMove = (event: PointerEvent) => {
-            const rect = element.getBoundingClientRect()
+            const rect = stage.getBoundingClientRect()
             const offsetX = (event.clientX - (rect.left + rect.width / 2)) / (window.innerWidth / 2)
             const offsetY = (event.clientY - (rect.top + rect.height / 2)) / (window.innerHeight / 2)
             target.x = -clampUnit(offsetX) * PARALLAX_MAX_X
@@ -67,7 +95,7 @@ const useMouseParallax = () => {
                 window.removeEventListener('pointermove', onPointerMove)
             }
         })
-        observer.observe(element)
+        observer.observe(stage)
 
         return () => {
             observer.disconnect()
@@ -79,21 +107,30 @@ const useMouseParallax = () => {
     return ref
 }
 
-const HandbookBook = () => {
-    const parallaxRef = useMouseParallax()
-    return (
-        <Link
-            to="/handbook"
-            state={{ newWindow: true }}
-            aria-label="Read the handbook"
-            className="absolute bottom-[10%] left-1/2 w-1/2 -translate-x-1/2"
-        >
-            <span ref={parallaxRef} className="block will-change-[translate]">
-                <span className="careers-handbook-drift block">
-                    <img src={handbookCover} alt="" className="careers-handbook-cover block w-full" />
-                </span>
+const HandbookBook = () => (
+    <Link
+        to="/handbook"
+        state={{ newWindow: true }}
+        aria-label="Read the handbook"
+        className="absolute bottom-[10%] left-1/2 z-10 w-1/2 -translate-x-1/2"
+    >
+        <span data-parallax-depth={1} className="block will-change-[translate]">
+            <span className="careers-handbook-drift block">
+                <img src={handbookCover} alt="" className="careers-handbook-cover block w-full" />
             </span>
-        </Link>
+        </span>
+    </Link>
+)
+
+const HandbookStage = () => {
+    const stageRef = useMouseParallax()
+    return (
+        <div ref={stageRef} className="relative aspect-[4/3] w-full @3xl:col-start-1 @3xl:row-start-1">
+            <HandbookSky />
+            <HandbookBook />
+            <img src={shockedHog} alt="" className="absolute bottom-0 left-0 z-10 w-[17%] -rotate-6" />
+            <img src={franticHog} alt="" className="absolute bottom-0 right-0 z-10 w-[19%] -rotate-3 -scale-x-100" />
+        </div>
     )
 }
 
@@ -133,15 +170,7 @@ const CompanyHandbook: React.FC = () => (
                     See the full handbook
                 </ButtonLink>
             </div>
-            <div className="relative aspect-[4/3] w-full @3xl:col-start-1 @3xl:row-start-1">
-                <HandbookBook />
-                <img src={shockedHog} alt="" className="absolute bottom-0 left-0 z-10 w-[17%] -rotate-6" />
-                <img
-                    src={franticHog}
-                    alt=""
-                    className="absolute bottom-0 right-0 z-10 w-[19%] -rotate-3 -scale-x-100"
-                />
-            </div>
+            <HandbookStage />
         </div>
     </section>
 )
