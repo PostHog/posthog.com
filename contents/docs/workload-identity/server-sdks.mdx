@@ -1,0 +1,136 @@
+---
+title: Evaluate feature flags locally with workload identity
+sidebar: Docs
+showTitle: true
+---
+
+[Local evaluation](/docs/feature-flags/local-evaluation) needs the SDK to fetch your feature flag definitions. Usually the SDK uses a project secret API key or a personal API key for this. That key is a long-lived secret on every server.
+
+With workload identity, the SDK uses a short-lived PostHog token instead. The SDK gets the platform's OIDC token, exchanges it for a PostHog token, and refreshes the token before it expires. You store no PostHog secret on your servers.
+
+## SDK support
+
+| SDK | Version | Module |
+| --- | --- | --- |
+| Go | 2.19.0 and later | `github.com/posthog/posthog-go/v2` |
+
+Other server SDKs don't support workload identity yet. They use a [secret API key](/docs/feature-flags/local-evaluation#step-1-get-a-secret-api-key).
+
+## What the workload token does
+
+- The token only fetches flag definitions for local evaluation.
+- Event capture and remote flag evaluation still use the project token. They need no secret.
+- You can't set a project secret API key or a personal API key together with workload identity. The SDK returns a configuration error.
+- Features that need a project secret API key or a personal API key don't work with workload identity. Examples are remote config payloads and sending email. They fail as they do when no key is set.
+
+## Before you start
+
+1. Find the issuer of your platform's OIDC tokens. See the guide for [Kubernetes](/docs/workload-identity/kubernetes) or [Google Cloud](/docs/workload-identity/google-cloud). For any other issuer, see [custom OIDC issuer](/docs/workload-identity/custom-issuer).
+2. Ask an organization admin to add a [trusted workload](/docs/workload-identity/trusted-workloads) to your project. The policy needs the `feature_flag:read` scope.
+3. Find your project ID in your project settings.
+
+## Configure the Go SDK
+
+Set `WorkloadIdentity` in the client config. Don't set `SecretKey` or `PersonalApiKey`.
+
+```go
+package main
+
+import (
+	"log"
+
+	posthog "github.com/posthog/posthog-go/v2"
+)
+
+func main() {
+	client, err := posthog.NewWithConfig("<ph_project_token>", posthog.Config{
+		Endpoint: "https://us.i.posthog.com",
+		WorkloadIdentity: &posthog.WorkloadIdentity{
+			ProjectID: 12345,
+			// A token file that the platform writes and rotates, such as a Kubernetes
+			// projected service account token. On Google Cloud, use posthog.GCPSubjectToken().
+			SubjectToken: posthog.FileSubjectToken("/var/run/secrets/posthog/token"),
+			OnExchange: func(event posthog.WorkloadExchangeEvent) {
+				if event.Err != nil {
+					log.Printf("PostHog token exchange failed (%s), next try at %s: %s", event.Err.Code, event.NextRetry, event.Err.Message)
+				}
+			},
+		},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer client.Close()
+
+	flags, err := client.EvaluateFlags(posthog.EvaluateFlagsPayload{
+		DistinctId: "distinct_id_of_the_user",
+	})
+	if err != nil {
+		log.Print(err)
+		return
+	}
+	log.Print(flags.GetFlag("flag-key"))
+}
+```
+
+| Field | Required | What it does |
+| --- | --- | --- |
+| `ProjectID` | Yes | The ID of the PostHog project. The token works only on this project. |
+| `SubjectToken` | Yes | Returns the platform's OIDC token. The SDK calls it on every exchange and never caches the result. |
+| `ExchangeHost` | No | The PostHog app host that exchanges tokens. See [Exchange host](#exchange-host). |
+| `OnExchange` | No | A function the SDK calls after every exchange, for logs and metrics. It must not block. |
+
+The SDK has three token sources:
+
+- `posthog.FileSubjectToken(path)` reads the token from a file on every exchange. Use it when the platform writes the token to a file and rotates it, such as a [Kubernetes](/docs/workload-identity/kubernetes) projected service account token.
+- `posthog.GCPSubjectToken()` gets an identity token for the attached service account from the [Google Cloud](/docs/workload-identity/google-cloud) metadata server.
+- Any function with the signature `func(ctx context.Context, audience string) (string, error)`. Return an OIDC token whose audience is `audience`.
+
+## Exchange host
+
+The SDK sends the exchange to the PostHog app host, not to the ingestion host. The token's audience is the same address. The SDK picks the first of these:
+
+1. `WorkloadIdentity.ExchangeHost`.
+2. `Config.AppHost`.
+3. The app host of a PostHog Cloud `Endpoint`. `https://us.i.posthog.com` maps to `https://us.posthog.com`, and `https://eu.i.posthog.com` maps to `https://eu.posthog.com`.
+
+If `Endpoint` is a reverse proxy or a self-hosted PostHog, set `ExchangeHost` or `AppHost`. The SDK never sends your platform's token to a proxy. Without an exchange host, `NewWithConfig` returns a configuration error.
+
+The exchange host must be an origin without a path, and must use `https`. For local development against `http://localhost:8010`, set `AllowInsecureAppHost`.
+
+## When the exchange fails
+
+A failed exchange never stops flag evaluation:
+
+- The SDK keeps the flag definitions it already loaded.
+- It keeps using its current PostHog token until the token expires.
+- After the token expires, it skips definition requests and evaluates flags with the loaded definitions.
+- Before the first successful load, flags behave as they do when the SDK has no definitions yet. See [cold start and fallback defaults](/docs/feature-flags/local-evaluation#cold-start-and-fallback-defaults).
+
+The SDK tries again on its next poll, after the retry time:
+
+| Failure | Next try |
+| --- | --- |
+| PostHog refused the exchange, such as with no matching trust policy | After 5 minutes |
+| A `429` | After the `Retry-After` time, at most 1 hour |
+| A `5xx`, a network error, or no token from `SubjectToken` | After an exponential backoff, at most 5 minutes |
+
+When a definitions request gets a `401`, the SDK exchanges a new token and sends the request again. A `401` causes at most one exchange every 5 minutes.
+
+The SDK logs a failure that needs a person to fix it, such as a missing trust policy, once at error level. It logs it again when the error changes or after an exchange succeeds.
+
+The SDK refreshes the token when about a fifth of its life is left, at least 1 minute before it expires. A random offset stops the replicas of one service from exchanging at the same moment.
+
+## Error codes
+
+`OnExchange` receives a `WorkloadExchangeEvent`. When the exchange failed, `Err.Code` holds the `error_code` that PostHog sent. See [error codes](/docs/workload-identity/token-exchange#errors). When PostHog sent no code, the SDK uses its own:
+
+| Code | Meaning |
+| --- | --- |
+| `subject_token_unavailable` | `SubjectToken` returned an error or an empty token, for example because the token file isn't mounted. |
+| `network_error` | The exchange got no response, for example because it timed out. |
+| `rate_limited` | PostHog answered `429`. |
+| `server_error` | PostHog answered with a `5xx` status, or with a token the SDK couldn't read. |
+| `exchange_rejected` | PostHog refused the exchange with another status. |
+
+`Err.Terminal` is true when retrying soon won't help until something changes, such as the trust policy. `Err.Details` holds the other fields of PostHog's error, such as the approval link of a pending trust policy request.
