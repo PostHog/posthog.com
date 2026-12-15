@@ -64,12 +64,11 @@ Filter survey results by date, answers, properties, or archive state (click **Cl
 
 ### Archiving individual responses
 
-Exclude noisy or test submissions without deleting raw ClickHouse events:
+Exclude noisy or test submissions without deleting the underlying events:
 
 1. Open the **Responses** tab, click the **...** actions menu on a row, and select **Archive response** (or **Unarchive response** to restore it).
-2. PostHog stores the archived `response_uuid` per team and prevents duplicate archive records.
-3. Archived rows stay hidden by default and render at `50%` opacity when **Show archived** is enabled.
-4. Programmatic access: `POST /api/projects/{project_id}/surveys/{id}/responses/{response_uuid}/archive/`, `unarchive/`, and `GET /api/projects/{project_id}/surveys/{id}/archived-response-uuids/`.
+2. Archived rows stay hidden by default and render at `50%` opacity when **Show archived** is enabled.
+3. Programmatic access: `POST /api/projects/{project_id}/surveys/{id}/responses/{response_uuid}/archive/`, `unarchive/`, and `GET /api/projects/{project_id}/surveys/{id}/archived-response-uuids/`.
 
 ### Exporting responses (CSV and Excel)
 
