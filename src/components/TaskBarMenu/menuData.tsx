@@ -176,23 +176,10 @@ const docsMenuItems: MenuItemType[] = [
     { type: 'separator' },
     {
         type: 'item',
-        label: 'Playground',
-        link: '/learn/playground',
-        icon: <Icons.IconPlay className="size-4 text-orange" />,
+        label: 'Learn',
+        link: '/learn',
+        icon: <Icons.IconGraduationCap className="size-4 text-blue" />,
     },
-    {
-        type: 'item',
-        label: 'Pocket guides',
-        link: '/learn/pocket-guides',
-        icon: <Icons.IconCompass className="size-4 text-blue" />,
-    },
-    {
-        type: 'item',
-        label: 'Tutorials',
-        link: '/tutorials',
-        icon: <Icons.IconGraduationCap className="size-4 text-purple" />,
-    },
-    { type: 'item', label: 'Templates', link: '/templates', icon: <Icons.IconMagic className="size-4 text-green" /> },
 ]
 
 const docsProductIconFallbacks = {
