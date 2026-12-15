@@ -688,7 +688,7 @@ function Privacy() {
                             </Link>
                             " Section of this Privacy Policy. You may withdraw your consent for us to use your personal
                             information to market or advertise to you via third-party platforms at any time by sending
-                            an email to <a href="mailto:Brian@GetPostHog.com">Brian@GetPostHog.com</a>.
+                            an email to <a href="mailto:jonah.s@posthog.com">jonah.s@posthog.com</a>.
                         </p>
                     </div>
                     <div>
@@ -748,7 +748,7 @@ function Privacy() {
                             uploaded or have enabled our products to access for these purposes. You have the option to
                             opt out of your personal information being sent to third-party platforms for targeted
                             marketing or advertising purposes by sending an email to{' '}
-                            <a href="mailto:Brian@GetPostHog.com">Brian@GetPostHog.com</a>.
+                            <a href="mailto:jonah.s@posthog.com">jonah.s@posthog.com</a>.
                         </p>
                         <p>Examples of the service providers and partners we currently use include:</p>
                         <ul className="mt-4 list-disc pl-4 space-y-1 text-[15px]">
@@ -1569,7 +1569,7 @@ function Privacy() {
                         <p>
                             If you would like to opt out of your personal information being sent to third-party
                             platforms for marketing or advertising purposes, please reach out to{' '}
-                            <a href="mailto:Brian@GetPostHog.com">Brian@GetPostHog.com</a>.
+                            <a href="mailto:jonah.s@posthog.com">jonah.s@posthog.com</a>.
                         </p>
 
                         <p>

@@ -54,7 +54,7 @@ Great news: PostHog brings together everything you’d need for real user monito
 
 ### 1. Start with the symptoms
 
-Before you can investigate anything, you need to know what’s going on in prod. Start by installing the [PostHog JavaScript SDK](/docs/libraries/js) or adding the [snippet](/docs/getting-started/install?tab=snippet) to your website.
+Before you can investigate anything, you need to know what’s going on in prod. Start by installing the [PostHog JavaScript SDK](/docs/libraries/js) or adding the [snippet](/docs/libraries/js) to your website.
 
 Once that's running, you can start collecting performance, error, and behavioral data.
 

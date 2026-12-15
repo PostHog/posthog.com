@@ -15,7 +15,7 @@ import ReactNativeCocoaPodsNotice from "../../_snippets/react-native-cocoapods-n
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 
-<AgentIntegrationSection framework="React Native" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
+<AgentIntegrationSection framework="React Native" product="error-tracking" />
 
 <ErrorTrackingReactNativeInstallationWrapper />
 
@@ -27,7 +27,7 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 
 The optional `@posthog/react-native-plugin` package adds native features such as session replay and native crash capture. Install it as described in the guide for the feature that you use.
 
-`@posthog/react-native-plugin` 3.0 and later requires React Native 0.75 or later and, on every iOS dependency path, Xcode 26 or later and an iOS 15 or later deployment target (macOS 12 or later for React Native macOS apps). See [Upgrading to `@posthog/react-native-plugin` 3.0](#upgrading-to-posthogreact-native-plugin-30).
+`@posthog/react-native-plugin` 3.0 and later requires React Native 0.75 or later, an iOS 15 or later deployment target (macOS 12 or later for React Native macOS apps), and Xcode 26.3 or later on the CocoaPods path, including Expo (Xcode 26 or later on full Swift Package Manager). See [Upgrading to `@posthog/react-native-plugin` 3.0](#upgrading-to-posthogreact-native-plugin-30).
 
 Then choose one iOS dependency path. From 3.0, `posthog-ios` always comes from Swift Package Manager; the path only decides how the plugin itself is installed:
 
@@ -130,7 +130,7 @@ PosthogReactNativePlugin.addBeforeSend { event ->
 
 - `posthog-react-native` 4.88.4 or later. The plugin reads the project token only from `projectToken`, which `posthog-react-native` sends from 4.88.4. With an older version, the plugin logs `setup() needs sdkOptions.projectToken` and native features (session replay, native crash reports, fatal JavaScript error capture) stay off. JavaScript events are unaffected.
 - React Native 0.75 or later
-- Xcode 26 or later, on every iOS dependency path
+- Xcode 26.3 or later on the CocoaPods path, including Expo, and Xcode 26 or later on full Swift Package Manager. On the CocoaPods path, older Xcode versions build `posthog-ios` without the package traits that the plugin needs, so the build fails with errors such as `value of type 'PostHogConfig' has no member 'sessionReplay'`.
 - An iOS 15 or later deployment target, and macOS 12 or later for React Native macOS apps
 - Kotlin 2.0 or later on Android. React Native 0.75 and 0.76 templates, including Expo SDK 52, use Kotlin 1.9, so set `kotlinVersion` to `2.0.21` and pin the Kotlin Gradle plugin to it. On Expo SDK 52, `npx expo prebuild --clean` wipes these edits, so make them with a config plugin or upgrade to Expo SDK 53 or later. The [migration guide](https://github.com/PostHog/posthog-js/blob/main/packages/react-native-plugin/MIGRATION.md) has the details.
 

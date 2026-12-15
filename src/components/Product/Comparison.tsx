@@ -16,7 +16,7 @@ const companies = {
     Heap: {
         comparisonURL: '/compare/posthog-vs-heap',
     },
-    FullStory: {
+    Fullstory: {
         comparisonURL: '/compare/posthog-vs-fullstory',
     },
     GA4: {

@@ -4,9 +4,9 @@ sidebar: Docs
 showTitle: true
 ---
 
-PostHog is an incredibly broad platform, with many distinct features and tools. As a result, it's hugely powerful -- but can be overwhelming if you're new to product analytics. So, we've created a glossary to explain many of the most common terms and acronyms. If a term is specific to PostHog then it's marked with a [hedgehog](/manual/glossary#hedgehog) 🦔 to help reduce confusion. 
+PostHog is an incredibly broad platform, with many distinct features and tools. As a result, it's hugely powerful -- but can be overwhelming if you're new to product analytics. So, we've created a glossary to explain many of the most common terms and acronyms. If a term is specific to PostHog then it's marked with a [hedgehog](#hedgehog) 🦔 to help reduce confusion. 
 
-[A](/manual/glossary#a) • [B](/manual/glossary#b) • [C](/manual/glossary#c) • [D](/manual/glossary#d) • [E](/manual/glossary#e) • [F](/manual/glossary#f) • [G](/manual/glossary#g) • [H](/manual/glossary#h) • [I](/manual/glossary#i) • [J](/manual/glossary#j) • [K](/manual/glossary#k) • [L](/manual/glossary#l) • [M](/manual/glossary#m) • [N](/manual/glossary#n) • [O](/manual/glossary#o) • [P](/manual/glossary#p) • [Q](/manual/glossary#q) • [R](/manual/glossary#r) • [S](/manual/glossary#s) • [T](/manual/glossary#t) • [U](/manual/glossary#u) • [V](/manual/glossary#v) • [W](/manual/glossary#w) • [X](/manual/glossary#x) • [Y](/manual/glossary#y) • [Z](/manual/glossary#z)
+[A](#a) • [B](#b) • [C](#c) • [D](#d) • [E](#e) • [F](#f) • [G](#g) • [H](#h) • [I](#i) • [J](#j) • [K](#k) • [L](#l) • [M](#m) • [N](#n) • [O](#o) • [P](#p) • [Q](#q) • [R](#r) • [S](#s) • [T](#t) • [U](#u) • [V](#v) • [W](#w) • [X](#x) • [Y](#y) • [Z](#z)
 
 ## A
 
@@ -14,13 +14,13 @@ PostHog is an incredibly broad platform, with many distinct features and tools. 
 Actions in PostHog are a way to organize [events](#event-) into a different format. In their simplest form actions consist of one or more events which have been given a new name - usually a descriptive title, such as 'Viewed Glossary Page`. [Find out more about actions in PostHog](/docs/data/actions).
 
 #### Active user
-Active users are the people who currently use your product. A user who becomes inactive may have [churned](/manual/glossary#churn).
+Active users are the people who currently use your product. A user who becomes inactive may have [churned](#churn).
 
 #### Alias 🦔
 A related user account. In PostHog, aliases can be used to connect two user accounts (and their data). For example, combining the data of an anonymous user with their signed up account. See more in [identifying users](/docs/integrate/identifying-users).
 
 #### Annotation 🦔
-Annotations are short text notes you can apply to your data to help you understand context at a later point, or to signal important context to others. A common use for annotations is to add them to shared charts and mark important events, such as feature releases or new marketing activity. [Find out more about annotations in PostHog](/manual/annotations). 
+Annotations are short text notes you can apply to your data to help you understand context at a later point, or to signal important context to others. A common use for annotations is to add them to shared charts and mark important events, such as feature releases or new marketing activity. [Find out more about annotations in PostHog](/docs/data/annotations). 
 
 #### App 🦔
 Apps are additional features or functionality built on top of PostHog. They are commonly used to integrate PostHog with other platforms, modify events or enhance PostHog's functionality. Apps may be built by the PostHog team, or by the community. You can [browse the app library](/apps) to see what's available, or [find out more in the docs](/docs/apps). Formerly known as plugins. 
@@ -35,15 +35,15 @@ Annual recurring revenue - basically how much revenue you expect to make each ye
 The ability to capture user behavior (events, pageviews) automatically, without having to implement dedicated instrumentation. PostHog enables you to [autocapture](/docs/product-analytics/autocapture) data by using our [JavaScript web library or snippet](/docs/libraries/js/usage#capturing-events).
 
 #### A/B test
-A/B tests are when you test two versions of an idea by serving each version to portion of your userbase, so you can monitor which performs best. If you're using more than two versions, it's a [multivariate test](/manual/glossary#multivariate-test). PostHog can do both, via [Experiments](/manual/experimentation). 
+A/B tests are when you test two versions of an idea by serving each version to portion of your userbase, so you can monitor which performs best. If you're using more than two versions, it's a [multivariate test](#multivariate-test). PostHog can do both, via [Experiments](/docs/experiments). 
 
 ## B 
 
 #### B2B
-Business to business. It's when you make money by selling things or services to other businesses, rather than to individual users. Tools such as [Group Analytics](/manual/group-analytics) are especially important for B2B users in PostHog.
+Business to business. It's when you make money by selling things or services to other businesses, rather than to individual users. Tools such as [Group Analytics](/docs/product-analytics/group-analytics) are especially important for B2B users in PostHog.
 
 #### B2C
-Business to customer. It's when you make money by selling things or services to individual customers, rather than to other businesses. Tools such as [experiments](/manual/experimentation) are especially important for B2C users in PostHog.
+Business to customer. It's when you make money by selling things or services to individual customers, rather than to other businesses. Tools such as [experiments](/docs/experiments) are especially important for B2C users in PostHog.
 
 #### BAA
 Business Associate Agreement, or also known as a Business Associate Contract. It's a legal document signed by contractors who may have to handle [personal health information](#phi) in order to agree to and satisfy the requirements of [HIPAA](#hipaa). [Find out more about PostHog and HIPAA](/docs/privacy/hipaa-compliance).
@@ -60,19 +60,19 @@ Cost of acquisition. The amount spent on marketing, promotion, or advertising to
 A graph or visual representation of data such as trend, bar, pie. In PostHog, charts often appear in [insights](#insights-).  [Trend](#trend-) insights can have multiple [chart types](/docs/product-analytics/trends/charts).
 
 #### Churn
-When a user stops using your product and is no longer considered to be an [active user](/manual/glossary#active-user). The speed at which users churn is known as your _churn rate_ and, if it is greater than the rate at which you acquire new customers then your product is in decline. 
+When a user stops using your product and is no longer considered to be an [active user](#active-user). The speed at which users churn is known as your _churn rate_ and, if it is greater than the rate at which you acquire new customers then your product is in decline. 
 
 #### Cloud
-Computing infrastructure, power, services, or storage hosted for on-demand usage with less required user setup and maintenance. You can choose to host your instance of PostHog in the cloud by choosing PostHog Cloud, instead of [self-hosting](/manual/glossary#self-host). 
+Computing infrastructure, power, services, or storage hosted for on-demand usage with less required user setup and maintenance. You can choose to host your instance of PostHog in the cloud by choosing PostHog Cloud, instead of [self-hosting](#self-host). 
 
 #### Cohort
-Cohorts are groups of users in PostHog, created using the Cohorts tool. Cohorts can be created as either a static list, or a dynamic list which continues to update. Cohorts and [groups](/manual/glossary#groups) are similar, but [not the same](/manual/group-analytics#groups-vs-cohorts).
+Cohorts are groups of users in PostHog, created using the Cohorts tool. Cohorts can be created as either a static list, or a dynamic list which continues to update. Cohorts and [groups](#groups) are similar, but [not the same](/docs/product-analytics/group-analytics#groups-vs-cohorts).
 
 #### Contributor 🦔
-As an [open source](/manual/glossary#open-source) company, PostHog enables anyone to add to our codebase or to submit ideas, either as [issues](#issues) or [PRs](/manual/glossary#pull-request). When someone does this, they become a contributor and can earn rewards such as [merch](https://merch.posthog.com), invitations and public thank yous. Sometimes, they even [get hired](/careers). We love our contributors!
+As an [open source](#open-source) company, PostHog enables anyone to add to our codebase or to submit ideas, either as [issues](#issues) or [PRs](#pull-request). When someone does this, they become a contributor and can earn rewards such as [merch](https://merch.posthog.com), invitations and public thank yous. Sometimes, they even [get hired](/careers). We love our contributors!
 
 #### Conversion
-Conversion is when a user of your product changes into a new, usually more desirable, state. For example, converting from a lead into an [active user](/manual/glossary#active-user). You can use tools such as [funnels](/manual/funnels) to track users who convert between states. 
+Conversion is when a user of your product changes into a new, usually more desirable, state. For example, converting from a lead into an [active user](#active-user). You can use tools such as [funnels](/docs/product-analytics/funnels) to track users who convert between states. 
 
 #### Context 🦔
 Context is everything your agents need to know about your product, tied together in one place: events, recordings, errors, and logs from PostHog, plus other business data like Slack, code, Notion, and support tickets. It's the fuel that powers [self-driving](#self-driving-). [Find out more about context](/docs/self-driving/context).
@@ -93,12 +93,12 @@ Cost per Acquisition. How much it costs you to acquire users through an advertis
 Call to Action. A message intended to elicit an action in your users, like this one: [Star PostHog on GitHub!](https://github.com/PostHog/posthog)
 
 #### CTR 
-Click-through Rate, or what proportion of users which saw a CTA actually clicked it. CTR is usually a good measure of [engagement](/manual/glossary#engagement).
+Click-through Rate, or what proportion of users which saw a CTA actually clicked it. CTR is usually a good measure of [engagement](#engagement).
 
 ## D 
 
 #### Dashboard
-Dashboards in PostHog enable you to save multiple useful pieces of information, such as [insights](#insights-), into one place. This makes it easier to collaborate, as you can share dashboards with others in many different ways. [Find out more about Dashboards in the docs](/manual/dashboards).
+Dashboards in PostHog enable you to save multiple useful pieces of information, such as [insights](#insights-), into one place. This makes it easier to collaborate, as you can share dashboards with others in many different ways. [Find out more about Dashboards in the docs](/docs/product-analytics/dashboards).
 
 #### Data lake
 A data lake is a system for storing raw data. The data stored in a data lake is usually for an ambiguous or unknown purpose, but the style of storage means all data is easily accessible to seasoned professionals and can be quickly updated.  
@@ -107,13 +107,13 @@ A data lake is a system for storing raw data. The data stored in a data lake is 
 A data warehouse is a system for storing processed data. The data that's stored in a data warehouse is usually for a specific, known purpose and is in constant use. As a result, the data is highly accessible but it can be slow and costly to make infrastructure changes.
 
 #### DAU 
-Daily Active Users. Basically, how many [active users](#active-user) you have each day. [You can track this in PostHog using a simple trends chart.](/manual/trends)
+Daily Active Users. Basically, how many [active users](#active-user) you have each day. [You can track this in PostHog using a simple trends chart.](/docs/product-analytics/trends/overview)
 
 #### Distinct ID 🦔
 A unique identifier used to track a specific user in PostHog. Every event captured in PostHog is associated with a distinct ID. When a user is anonymous, PostHog automatically generates a random distinct ID. When a user is identified, their distinct ID is typically set to a value from your own system, such as a user ID or email address. [Find out more about identifying users](/docs/product-analytics/identify).
 
 #### Dormant user
-In PostHog's [lifecycle insight](/manual/lifecycle) a dormant user is one who did not complete the specified action within the currently viewed period, but had completed it in the previous period.  
+In PostHog's [lifecycle insight](/docs/product-analytics/lifecycle) a dormant user is one who did not complete the specified action within the currently viewed period, but had completed it in the previous period.  
 
 ## E 
 
@@ -121,15 +121,15 @@ In PostHog's [lifecycle insight](/manual/lifecycle) a dormant user is one who di
 In product and marketing terms, engagement is how involved or active someone is with your product. A regular user would be said to have _high_ engagement, or to be highly engaged. 
 
 #### Event 🦔
-Events are the core building block of PostHog. Any activity a user does, such as clicking a button or viewing a page, is an event. Events are [ingested](/manual/glossary#ingestion) into PostHog, and sometimes organized as [actions](#action-).
+Events are the core building block of PostHog. Any activity a user does, such as clicking a button or viewing a page, is an event. Events are [ingested](#ingestion) into PostHog, and sometimes organized as [actions](#action-).
 
 ## F 
 
 #### Feature flag
-Feature flags are used to divide users into two groups - those for whom the flag is enabled, and those for whom the flag is disabled. Based on this flag status, users are served a version of the product where a specific feature is, or isn't, available. [Find out more about feature flags in the docs](/manual/feature-flags). 
+Feature flags are used to divide users into two groups - those for whom the flag is enabled, and those for whom the flag is disabled. Based on this flag status, users are served a version of the product where a specific feature is, or isn't, available. [Find out more about feature flags in the docs](/docs/feature-flags). 
 
 #### First-party cookies
-Every time you visit a website or view content from a website, you are served a `cookie` - a data packet which contains information on your visit. First-party cookies are those which are served by the website operator and are typically used to store only user preferences. Users who self-host PostHog are able to collect additional information through their first-party cookie because PostHog is also deployed onto their servers. See also: [third-party cookies](/manual/glossary#third-party-cookies)
+Every time you visit a website or view content from a website, you are served a `cookie` - a data packet which contains information on your visit. First-party cookies are those which are served by the website operator and are typically used to store only user preferences. Users who self-host PostHog are able to collect additional information through their first-party cookie because PostHog is also deployed onto their servers. See also: [third-party cookies](#third-party-cookies)
 
 #### Formula 🦔
 An equation or calculation that modifies data from one or more series. 
@@ -138,7 +138,7 @@ An equation or calculation that modifies data from one or more series.
 Free Open Source Software. FOSS products are exactly as they are described: free, and open source. [PostHog has a FOSS version too!](https://github.com/PostHog/posthog-foss)
 
 #### Funnel 
-A funnel is a concept used to track users through a series of actions, such as from pageview to registration and login. In PostHog, you can use [the funnel insight](/manual/funnels) to track how many users move through each stage, and where drop-offs occur. 
+A funnel is a concept used to track users through a series of actions, such as from pageview to registration and login. In PostHog, you can use [the funnel insight](/docs/product-analytics/funnels) to track how many users move through each stage, and where drop-offs occur. 
 
 ## G
 
@@ -146,7 +146,7 @@ A funnel is a concept used to track users through a series of actions, such as f
 General Data Protection Regulation. GDPR is a regulation within the EU which governs how data must be processed, protected and kept private - notably by keeping it on servers within EU jurisdiction. [Find out more about complying with GDPR while using PostHog](/docs/privacy/gdpr-compliance). 
 
 #### Groups 
-Groups in PostHog enable you to aggregate events by anything other than an individual user, such as a company, team, device, project or pricing tier. [Groups are different to cohorts](/manual/group-analytics#groups-vs-cohorts) and can be used for [group analytics](/manual/group-analytics).
+Groups in PostHog enable you to aggregate events by anything other than an individual user, such as a company, team, device, project or pricing tier. [Groups are different to cohorts](/docs/product-analytics/group-analytics#groups-vs-cohorts) and can be used for [group analytics](/docs/product-analytics/group-analytics).
 
 #### GTM
 Go-to Market. In short, it's the plan you have for how you will bring a new product or feature to market, often building in intelligence on your users gained from product analytics. 
@@ -154,7 +154,7 @@ Go-to Market. In short, it's the plan you have for how you will bring a new prod
 ## H
 
 #### Heatmap 🦔
-Heatmaps enable you to visualize user activity as an overlay on top of the page, with warmer colours used to represent where the most activity takes place. In PostHog, heatmaps are used to track where users click. Find out more about [PostHog heatmaps](/manual/toolbar), which are enabled via the [toolbar](#toolbar-).
+Heatmaps enable you to visualize user activity as an overlay on top of the page, with warmer colours used to represent where the most activity takes place. In PostHog, heatmaps are used to track where users click. Find out more about [PostHog heatmaps](/docs/toolbar), which are enabled via the [toolbar](#toolbar-).
 
 #### Hedgehog
 Incredibly cute creatures which are sadly becoming increasingly rare around the world. Hedgehogs are recognisable for their prickly backs, dislike of badgers and [ever-changing fashion habits](/blog/drawing-hedgehogs). PostHog's mascot is [a hedgehog called Max](/max), who was designed by [our Graphic Designer, Lottie](/founders/posthog-first-five#4-lottie-coxon).
@@ -168,19 +168,19 @@ Health Insurance Portability and Accountability Act. It's a piece of legislation
 ## I 
 
 #### Identify
-The process of collecting, connecting, and combining data to a user. Also the process of de-anonymizing a user with [properties](/manual/glossary#property).
+The process of collecting, connecting, and combining data to a user. Also the process of de-anonymizing a user with [properties](#property).
 
 #### Ingestion
 The process of getting the [events](#event-) users trigger into PostHog, regardless of whether the data is [current](/docs/integrate/ingest-live-data) or [historic](/docs/integrate/ingest-historic-data).
 
 #### Insights 🦔
-Insights are a core feature of PostHog which enable you to query analytics and derive visualized results. [Funnels](/manual/funnels), [trends](/manual/trends), [path analysis](/manual/paths) and more are all examples of PostHog insights. 
+Insights are a core feature of PostHog which enable you to query analytics and derive visualized results. [Funnels](/docs/product-analytics/funnels), [trends](/docs/product-analytics/trends/overview), [path analysis](/docs/product-analytics/paths) and more are all examples of PostHog insights. 
 
 #### Internal users
 Users within your team. Often you'll want to remove internal users from your analysis to avoid swaying results with biased data. [Find out how to filter internal users from your PostHog insights](/tutorials/filter-internal-users).
 
 #### Issues
-What we use to log bugs, discuss ideas and make decisions on GitHub. Issues are better than a [community question](/posts), but worse than a [pull request](/manual/glossary#pull-request). 
+What we use to log bugs, discuss ideas and make decisions on GitHub. Issues are better than a [community question](/posts), but worse than a [pull request](#pull-request). 
 
 ## J 
 
@@ -197,7 +197,7 @@ Key Performance Indicator. A measurable metric which enables you to judge the su
 ## L 
 
 #### LTV
-Lifetime Value. The total amount of revenue you get from the average user before they [churn](/manual/glossary#churn), calculated using the formula `number of users / total revenue`.
+Lifetime Value. The total amount of revenue you get from the average user before they [churn](#churn), calculated using the formula `number of users / total revenue`.
 
 ## M 
 
@@ -208,13 +208,13 @@ Monthly [Active Users](#active-user). Essentially, how many users you have using
 Month-on-month or month-over-month. Normally this is used to track your performance from one month to the next, e.g. "We grew revenue 10% month-on-month". 
 
 #### MQL
-Marketing Qualified Lead. A person who has indicated interest in a product based on activities taken by the marketing department, such as adverts or downloading marketing content. See also: [PQL](/manual/glossary#pql)
+Marketing Qualified Lead. A person who has indicated interest in a product based on activities taken by the marketing department, such as adverts or downloading marketing content. See also: [PQL](#pql)
 
 #### MRR
 Monthly Recurring Revenue - basically how much revenue you expect to make each month. 
 
 #### Multivariate test
-An [A/B test](#ab-test) which runs with more than two possible variants. You can run multivariate tests in PostHog using the [experimentation suite](/manual/experimentation).
+An [A/B test](#ab-test) which runs with more than two possible variants. You can run multivariate tests in PostHog using the [experimentation suite](/docs/experiments).
 
 #### MVP
 Minimum Viable Product. In other words, the simplest (and usually cheapest and fastest) version of something which you can build to test an idea. We build a _lot_ of MVPs. 
@@ -222,7 +222,7 @@ Minimum Viable Product. In other words, the simplest (and usually cheapest and f
 ## N 
 
 #### New user 🦔
-In PostHog's [lifecycle insight](/manual/lifecycle) a New User is someone who was first identified within the specified period, and who did the investigated event in that same period.
+In PostHog's [lifecycle insight](/docs/product-analytics/lifecycle) a New User is someone who was first identified within the specified period, and who did the investigated event in that same period.
 
 #### North star
 A single metric or objective which guides your decision making. Find out more about [how to set north stars and why they matter](/blog/north-star-metrics).
@@ -233,7 +233,7 @@ Net Promoter Score. A metric for understanding customer satisfaction and loyalty
 ## O
 
 #### OKR 
-Objectives and Key Results. OKRs are, like [KPIs](/manual/glossary#kpi), a system for organizing team goals and measuring performance. Unlike KPIs, OKRs involve setting ambitious goals and judging performance in hitting them. 
+Objectives and Key Results. OKRs are, like [KPIs](#kpi), a system for organizing team goals and measuring performance. Unlike KPIs, OKRs involve setting ambitious goals and judging performance in hitting them. 
 
 #### Open source
 A model of distribution which involves giving others the ability to inspect, modify, and share what you create. PostHog is an example of both an open-source product, because [we distribute our software under an open source MIT license](https://github.com/PostHog/posthog), and [an open source company, because we work with transparency](/handbook/company/culture).
@@ -241,13 +241,13 @@ A model of distribution which involves giving others the ability to inspect, mod
 ## P
 
 #### Path 🦔
-In PostHog, a path is a visualization of a users' activity achieved using the [path analysis insight](/manual/paths). Paths enable you to see, for example, all the pages which users who visited a particular page viewed afterwards. 
+In PostHog, a path is a visualization of a users' activity achieved using the [path analysis insight](/docs/product-analytics/paths). Paths enable you to see, for example, all the pages which users who visited a particular page viewed afterwards. 
 
 #### Persons 🦔
-In PostHog, persons are used to aggregate the behavior of an individual user, whether or not that user has been identified. [Find out more about Persons on PostHog](/manual/persons). 
+In PostHog, persons are used to aggregate the behavior of an individual user, whether or not that user has been identified. [Find out more about Persons on PostHog](/docs/data/persons). 
 
 #### PHI
-Personal Health Information. Regulations such as [HIPAA](/manual/glossary#hipaa) require that any information about an individual's health must be processed and store in accordance with law. 
+Personal Health Information. Regulations such as [HIPAA](#hipaa) require that any information about an individual's health must be processed and store in accordance with law. 
 
 #### PII
 Personal Identifying Information. Under some regulations, such as [HIPAA](#hipaa), any information which can be used to identify a user - such as their birthday, ethnicity, or address - must be processed in accordance with law.
@@ -265,10 +265,10 @@ A way of adding extra functionality to PostHog, or integrating with other system
 Product Qualified Lead. A PQL is a user who has expressed interest in your product based on actions which can be attributed to the product, such as completing a free trial or having experienced the direct value of the product.
 
 #### Product analytics 
-Analytics services which focus on tracking identified _and_ anonymous users and how they interact with your product. Product analytics services, such as PostHog, typically involve more detailed analysis tools than [web analytics](/manual/glossary#web-analytics) tools as a result of being able to focus on identified users. 
+Analytics services which focus on tracking identified _and_ anonymous users and how they interact with your product. Product analytics services, such as PostHog, typically involve more detailed analysis tools than [web analytics](#web-analytics) tools as a result of being able to focus on identified users. 
 
 #### PR
-Sometimes this means Public Relations and refers to working with journalists and members of the media. But when *we* say PR, we usually mean a [pull request](/manual/glossary#pull-request), because [we don't really do the other sort of PR outside of major announcements](/handbook/marketing). 
+Sometimes this means Public Relations and refers to working with journalists and members of the media. But when *we* say PR, we usually mean a [pull request](#pull-request), because [we don't really do the other sort of PR outside of major announcements](/handbook/marketing). 
 
 #### Property
 In PostHog, [events](#event-) and [persons](#persons-) contain additional information, called Properties. A property can be any information stored on the object, such as which device they are using or their geographic location. [Find out more about using properties in PostHog](/docs/how-posthog-works/queries).
@@ -284,21 +284,21 @@ The process of asking a question using your data. Whenever you create an [insigh
 ## R 
 
 #### Release Conditions
-The users a [feature flag](/manual/glossary#feature-flag) is active for. For example, the internal team, or 50% of all users.
+The users a [feature flag](#feature-flag) is active for. For example, the internal team, or 50% of all users.
 
 #### Retention 🦔
-In PostHog, a retention insight is used to visualize how many users return to your product after first visiting it on a particular day. [Find out more about measuring retention on PostHog](/manual/retention).
+In PostHog, a retention insight is used to visualize how many users return to your product after first visiting it on a particular day. [Find out more about measuring retention on PostHog](/docs/product-analytics/retention).
 
 #### Returning user 🦔
-In PostHog's [lifecycle insight](/manual/lifecycle) a returning user is one who did the specified action within the current period _and_ within the previous period.
+In PostHog's [lifecycle insight](/docs/product-analytics/lifecycle) a returning user is one who did the specified action within the current period _and_ within the previous period.
 
 #### Resurrecting user 🦔
-In PostHog's [lifecycle insight](/manual/lifecycle) a resurrecting user is one who did the specified action within the current period _but not_ within the previous period.
+In PostHog's [lifecycle insight](/docs/product-analytics/lifecycle) a resurrecting user is one who did the specified action within the current period _but not_ within the previous period.
 
 ## S 
 
 #### SAML
-Security Assertion Markup Language is a system which enables users to login to multiple systems with one set of credentials. [Find out more about SAML on PostHog](/manual/sso). 
+Security Assertion Markup Language is a system which enables users to login to multiple systems with one set of credentials. [Find out more about SAML on PostHog](/docs/settings/authentication/sso). 
 
 #### SDK
 Software development kit. Tools for building and using a software platform. [PostHog has many SDKs available](/docs/getting-started/install).
@@ -313,7 +313,7 @@ Self-driving is PostHog's overall positioning: PostHog makes your product self-d
 The ability to host and manage software yourself (on your own servers). PostHog provides the ability to [self-host](/docs/self-host).
 
 #### Session 
-A period of time when users are [engaged](/manual/glossary#engagement) and interacting with your product. PostHog enables you to [capture sessions directly, as recordings](/manual/recordings).
+A period of time when users are [engaged](#engagement) and interacting with your product. PostHog enables you to [capture sessions directly, as recordings](/docs/session-replay/installation).
 
 #### Session replay 🦔
 Session replay enables you to record and play back individual user sessions, so you can watch exactly how real users navigate your product. Replays capture clicks, scrolls, inputs, and page transitions. [Find out more about session replay](/docs/session-replay).
@@ -322,24 +322,24 @@ Session replay enables you to record and play back individual user sessions, so 
 Structured Query Language (pronounced "sequel"). A programming language for designing, building, and querying relational database management systems.
 
 #### SSO 
-Single Sign-on is a system which enables users to login to a system (such as PostHog) using their access to another system (such as Google Workspace) as their credentials. [Find out more about SAML on PostHog](/manual/sso).
+Single Sign-on is a system which enables users to login to a system (such as PostHog) using their access to another system (such as Google Workspace) as their credentials. [Find out more about SAML on PostHog](/docs/settings/authentication/sso).
 
 #### Stickiness 🦔
-In PostHog, a stickiness insight enables you to see how many times users perform an action within a set period of time. [Find out more about measuring stickiness with PostHog](/manual/stickiness). 
+In PostHog, a stickiness insight enables you to see how many times users perform an action within a set period of time. [Find out more about measuring stickiness with PostHog](/docs/product-analytics/stickiness). 
 
 ## T
 
 #### Third-party cookies
-Every time you visit a website or view content from a website, you are served a `cookie` - a data packet which contains information on your visit. Third-party cookies are those which are _not_ served by the website operator and are instead served by third-parties, typically advertising companies. Users who self-host PostHog are able to collect additional information through [first-party cookies](/manual/glossary#first-party-cookies) because PostHog is also deployed onto their servers.
+Every time you visit a website or view content from a website, you are served a `cookie` - a data packet which contains information on your visit. Third-party cookies are those which are _not_ served by the website operator and are instead served by third-parties, typically advertising companies. Users who self-host PostHog are able to collect additional information through [first-party cookies](#first-party-cookies) because PostHog is also deployed onto their servers.
 
 #### Tool 🦔
 A tool is one of PostHog's functional capabilities – product analytics, session replay, feature flags, experiments, error tracking, surveys, web analytics, and so on. Tools are accessed through PostHog's products (Web, Slack, MCP, CLI, and Code) and the data they capture becomes the [context](#context-) that powers [self-driving](#self-driving-). (We used to call these "apps.")
 
 #### Toolbar 🦔
-In PostHog, the toolbar is a widget in your browser that contains easy access to useful actions or information. PostHog's toolbar lets you easily inspect elements, view page [heatmaps](#heatmap-), create [actions](#action-), and toggle [feature flags](/manual/glossary#feature-flag). [Find out more about using the toolbar](/manual/toolbar).
+In PostHog, the toolbar is a widget in your browser that contains easy access to useful actions or information. PostHog's toolbar lets you easily inspect elements, view page [heatmaps](#heatmap-), create [actions](#action-), and toggle [feature flags](#feature-flag). [Find out more about using the toolbar](/docs/toolbar).
 
 #### Trend 🦔
-In PostHog, a trend [insight](#insights-) is the default insight type and enables you to plot data from PostHog onto a [chart](/manual/glossary#chart). There are many different [chart types](/docs/product-analytics/trends/charts) and options which can be used when creating trend insights, including [formula](#formula-). Find out more about trend insights in PostHog.
+In PostHog, a trend [insight](#insights-) is the default insight type and enables you to plot data from PostHog onto a [chart](#chart). There are many different [chart types](/docs/product-analytics/trends/charts) and options which can be used when creating trend insights, including [formula](#formula-). Find out more about trend insights in PostHog.
 
 ## U
 
@@ -351,7 +351,7 @@ Urchin Tracking Module. Essentially, a UTM are modifiers appended to an existing
 
 ## V
 #### Variants
-Different versions of an experiment. In PostHog, variants are linked to [feature flags](/manual/glossary#feature-flag), which activate them.
+Different versions of an experiment. In PostHog, variants are linked to [feature flags](#feature-flag), which activate them.
 
 #### VM
 Virtual machine. An emulated and often isolated computing process. We use VMs to run [apps](#app-).
@@ -359,7 +359,7 @@ Virtual machine. An emulated and often isolated computing process. We use VMs to
 ## W 
 
 #### Web analytics 
-Analytics services which focus on tracking anonymous users and how they interact with your content. Web analytics services, such as [Google Analytics](http://isgoogleanalyticsillegal.com), typically involve less detailed analysis tools than [product analytics](/manual/glossary#product-analytics) tools and cannot track user identities. 
+Analytics services which focus on tracking anonymous users and how they interact with your content. Web analytics services, such as [Google Analytics](http://isgoogleanalyticsillegal.com), typically involve less detailed analysis tools than [product analytics](#product-analytics) tools and cannot track user identities. 
 
 ## X 
 

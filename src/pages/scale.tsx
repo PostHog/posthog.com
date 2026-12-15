@@ -8,6 +8,8 @@ import Reliability from 'components/Scale/Reliability'
 import { SignupCTA } from 'components/SignupCTA'
 import { RoughAnnotation } from 'components/UI/RoughAnnotation'
 import OSButton from 'components/OSButton'
+import { EmptyState } from 'components/UI/EmptyState'
+import { IconReceipt } from '@posthog/icons'
 import type { ScaleData } from 'components/Scale/data'
 
 const LOGIN_URL = 'https://app.posthog.com/login'
@@ -29,9 +31,16 @@ export default function ScalePage({ data }: { data: { scaleData: ScaleData | nul
                     {data.scaleData ? (
                         <Highlights data={data.scaleData} />
                     ) : (
-                        <p className="mx-auto max-w-prose text-secondary">
-                            The numbers for this page are not available in this build.
-                        </p>
+                        <EmptyState.Root outlined className="mx-auto max-w-6xl py-16">
+                            <EmptyState.Icon>
+                                <IconReceipt />
+                            </EmptyState.Icon>
+                            <EmptyState.Title>The receipts are still printing</EmptyState.Title>
+                            <EmptyState.Description>
+                                We couldn’t load the usage numbers for this build. The live uptime below is still
+                                current.
+                            </EmptyState.Description>
+                        </EmptyState.Root>
                     )}
                     <Reliability />
                     <section className="mx-auto mt-32 flex max-w-6xl flex-col gap-3">

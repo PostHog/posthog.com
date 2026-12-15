@@ -8,6 +8,8 @@ User happiness is fundamentally important. How do we achieve this?
 
 ## Building products that people want
 
+> We are not building new products right now, but we will in the future. This section explains how we do it when we do. See [deciding which products we build](/handbook/which-products).
+
 First, someone internally will suggest an idea. Sometimes this will come from James and Tim, but it has, just as frequently, come from anyone else on the team.
 
 If it requires a new team to build it – which it usually will – we'll start by hiring an ex-founder who is technical. We'll onboard them into the existing team that has the most overlap. This helps get them used to working with our codebase, as well as with the culture we look for from each team.

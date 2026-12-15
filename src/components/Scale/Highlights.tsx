@@ -27,6 +27,7 @@ export const scaleDataFields = graphql`
             salesCalls
         }
         logBytes
+        databaseQueries
         rowsReadSeries
         queryDurations {
             queries
