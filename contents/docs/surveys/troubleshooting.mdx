@@ -107,11 +107,20 @@ The event must be captured on the user's session by the `posthog-js` SDK.
 
 Backend events aren't supported yet, upvote this [issue](https://github.com/PostHog/posthog/issues/25433) if that would be useful for you.
 
-### Why am I getting a feature flags error on my survey?
+### Why can't I use my cohort in a survey?
 
-If you're seeing: `Update survey failed: Cohort with behavioral filters cannot be used in feature flags.` or similar, it's because surveys are powered by feature flags for person property targeting.
+If saving your survey fails with an error like:
 
-[Feature flags can't target dynamic cohorts with behavioral or lifecycle criteria](/docs/data/cohorts#can-you-use-a-dynamic-cohort-as-a-feature-flag-target), which is why you might see an error if you target your survey at one. Upvote [this issue](https://github.com/PostHog/posthog/issues/19031) if this would be useful for you. [Real-time cohorts](/docs/data/realtime-cohorts#join-the-beta) lift this limit for cohorts built from simple event criteria.
+`Cohort 'Returning users' has an event-based condition on '$pageview' (performed_event) and cannot be used in surveys.`
+
+it's because surveys use feature flags for targeting, and [feature flags can't target dynamic cohorts with behavioral or lifecycle criteria](/docs/data/cohorts#can-you-use-a-dynamic-cohort-as-a-feature-flag-target). Older versions of this error read `Cohort with behavioral filters cannot be used in feature flags` or `Cohort '…' with filters on events cannot be used in surveys`.
+
+To work around it:
+
+- **Use a real-time cohort.** [Real-time cohorts](/docs/data/realtime-cohorts) can be used in surveys when they're built from [simple event criteria](/docs/data/realtime-cohorts#which-cohorts-qualify), such as "completed `logged in` at least 2 times in the last 30 days". Lifecycle criteria (like "completed an event for the first time") and actions don't qualify.
+- **Duplicate the cohort as a static cohort** and target that. It's a snapshot, so it won't pick up new people unless you re-create it. See [how to target users who completed an event](/docs/feature-flags/troubleshooting#how-do-i-create-a-flag-that-targets-users-who-completed-an-event).
+- **Add an event trigger** to the survey's display conditions if you want the survey to show right after someone does an event.
+- **Target a person property** instead, for example one you set when a user logs in again.
 
 #### Will I be double charged for feature flags if I use surveys?
 
