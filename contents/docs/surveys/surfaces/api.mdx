@@ -20,7 +20,7 @@ curl -H "Authorization: Bearer $POSTHOG_PERSONAL_API_KEY" \
 | `survey:read` | List/get surveys, `responses_count/`, `stats/`, `archived-response-uuids/`, `question_labels/`, `summary_headline/`, `summarize_responses/` |
 | `survey:read` + `query:read` | `GET /surveys/:id/responses/` (resolved individual responses) |
 | `survey:write` | Create, update, `launch/`, `stop/`, `responses/:uuid/archive/`, `unarchive/`, `duplicate_to_projects/`, `generate_translations/`, delete |
-| `feature_flag:write` | Setting or updating `targeting_flag_id`, `targeting_flag_filters`, `remove_targeting_flag`, or deleting a survey that has a targeting flag (enforced per org) |
+| `feature_flag:write` | Setting or updating `targeting_flag_id`, `targeting_flag_filters`, `remove_targeting_flag`, or deleting a survey that has a targeting flag |
 | `activity_log:read` | `GET /surveys/activity/` and `GET /surveys/:id/activity/` |
 
 ## Authenticated endpoints
@@ -69,7 +69,7 @@ Key payload rules and schema limits:
 
 - `questions[]`: documented types are `open`, `link`, `rating`, `single_choice`, and `multiple_choice` (use `2` to `20` non-blank choices). The API requires `https://` or `mailto:` schemes on `link` questions and validates open-question `validation` rule types (`min_length`, `max_length`, `email`).
 - `conditions`: supports `url`, `urlMatchType` (`regex`, `not_regex`, `exact`, `is_not`, `icontains`, `not_icontains`), `selector`, `seenSurveyWaitPeriodInDays`, `events`, `deviceTypes`, and `linkedFlagVariant` (requires `linked_flag_id`). Omit display conditions and `surveyPopupDelaySeconds` on `type: "external_survey"`.
-- `targeting_flag_filters`: `{ groups: [{ properties, rollout_percentage }] }`. The API rejects `100%` rollout with an empty `properties` list, and rejects cohorts containing behavioral filters.
+- `targeting_flag_filters`: `{ groups: [{ properties, rollout_percentage }] }`. The API rejects `100%` rollout with an empty `properties` list.
 - Recurring surveys: set `schedule: "recurring"` with `iteration_frequency_days` (`1`–`365`) and `iteration_count` (`0`–`500`; `0` disables repeats), or set `repeat_until_stopped: true` (rejected unless `iteration_frequency_days` is also set).
 - Localization: `base_language` is BCP-47 (default `"en"`, max `20` chars). The API rejects `translations` keys that repeat `base_language`.
 - **Launching:** `POST /:id/launch/`, or setting `start_date` on `POST` or `PATCH`, starts the survey and activates its `internal_targeting_flag` and any `targeting_flag` created from `targeting_flag_filters`. An existing flag you attach with `targeting_flag_id` on create keeps its current state until the survey's next update or launch.
