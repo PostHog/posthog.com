@@ -1,7 +1,7 @@
 ---
 title: "What no one tells you about influencer marketing in SaaS"
 date: 2026-11-23
-
+author:
   - adlet-smykov
 rootPage: /blog
 sidebar: Blog
