@@ -13,7 +13,7 @@ import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import SyncModes from "../\_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The Genesys Cloud connector syncs your contact center data – conversations, calls, participants, users, user status history, queues, queue members, quality evaluations, evaluation forms, presence definitions, flows, outbound campaigns, wrap-up codes, skills, divisions, roles, teams, team members, groups, group members, external contacts, external contact notes, and external organizations – into PostHog, so you can analyze support and contact center activity alongside your product data.
+The Genesys Cloud connector syncs your contact center data – conversations, calls, participants, users, user status history, queues, queue members, quality evaluations, evaluation forms, presence definitions, flows, outbound campaigns, wrap-up codes, skills, divisions, roles, teams, team members, groups, group members, external contacts, external contact notes, external organizations, learning modules, learning assignments, and speech and text analytics topics – into PostHog, so you can analyze support and contact center activity alongside your product data.
 
 ## Prerequisites
 
@@ -58,6 +58,9 @@ Each table requires a specific permission. Assign these to the role used by your
 | presence_definitions                      | `presence:presenceDefinition:view`           |
 | flows                                     | `architect:flow:view`                        |
 | outbound_campaigns                        | `outbound:campaign:view`                     |
+| learning_modules, learning_assignments    | `learning:module:view`                       |
+| learning_assignments                      | `learning:assignment:view`                   |
+| speech_and_text_analytics_topics          | `speechAndTextAnalytics:topic:view`          |
 | users, divisions, groups, group_members   | No specific permission required              |
 
 ## Sync modes
@@ -69,7 +72,7 @@ The following tables support incremental syncing:
 - **conversations**, **calls**, **participants** – use `conversationStart` as the replication key
 - **user_status_history** – uses `startTime` as the replication key
 
-All other tables (users, queues, queue_members, wrapup_codes, skills, divisions, roles, teams, team_members, groups, group_members, external_organizations, external_contacts, external_contact_notes, evaluations, evaluation_forms, flows, presence_definitions, outbound_campaigns) use full table refresh because the Genesys Cloud API doesn't support server-side time filtering for these endpoints.
+All other tables (users, queues, queue_members, wrapup_codes, skills, divisions, roles, teams, team_members, groups, group_members, external_organizations, external_contacts, external_contact_notes, evaluations, evaluation_forms, flows, presence_definitions, outbound_campaigns, learning_modules, learning_assignments, speech_and_text_analytics_topics) use full table refresh because the Genesys Cloud API doesn't support server-side time filtering for these endpoints.
 
 ## Configuration
 
