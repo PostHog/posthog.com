@@ -240,6 +240,11 @@
             "statusCode": 301
         },
         {
+            "source": "/pocket-guides",
+            "destination": "/learn",
+            "statusCode": 301
+        },
+        {
             "source": "/learn/friends",
             "destination": "/learn",
             "statusCode": 301
