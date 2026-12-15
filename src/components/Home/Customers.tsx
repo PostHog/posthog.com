@@ -224,7 +224,13 @@ export const companyAttributes: Record<string, string[]> = {
     usesPostHog: ['ycombinator', 'airbus', 'trust', 'supabase', 'hasura', 'researchgate', 'heygen', 'posthog'],
 }
 
-export const Customers = ({ tableClassName = '' }: { tableClassName?: string }) => {
+export const Customers = ({
+    tableClassName = '',
+    title = 'Hall of Fame',
+}: {
+    tableClassName?: string
+    title?: string
+}) => {
     const { getCustomers, hasCaseStudy } = useCustomers()
     const [currentBreakdown, setCurrentBreakdown] = useState('devTool')
     const [isAnimating, setIsAnimating] = useState(false)
@@ -346,7 +352,7 @@ export const Customers = ({ tableClassName = '' }: { tableClassName?: string }) 
 
     return (
         <div id="customers">
-            <h2 className="mb-3">Hall of Fame</h2>
+            <h2 className="mb-3">{title}</h2>
             <div className="@container">
                 <div className="relative grid grid-cols-2 gap-x-2 @lg:gap-x-4">
                     {groups.map((group, index) => (
