@@ -81,14 +81,8 @@ const TuftLayer = ({ tufts, className }: { tufts: typeof FRONT_TUFTS; className:
  * The dotted backdrop comes from `.paper-desk` in global.css, ported from the
  * PostHog app's login screen so the first thing you see here matches the first
  * thing you see after signing up.
- *
- * The homepage experiment reuses this block under its own section heading, with `headingAs="h3"`
- * so that page keeps one H1, and `compact` so the headline and art scale with the rest of that page.
  */
-export default function Hero({
-    headingAs: Heading = 'h1',
-    compact = false,
-}: { headingAs?: 'h1' | 'h2' | 'h3'; compact?: boolean } = {}): JSX.Element {
+export default function Hero(): JSX.Element {
     return (
         <div className="@container not-prose mb-8 @3xl:mb-12">
             <div className="paper-desk border border-primary rounded-lg overflow-hidden relative">
@@ -96,18 +90,12 @@ export default function Hero({
                     the DOM order headline-first for screen readers and tab order. */}
                 <div className="relative z-10 flex flex-col-reverse @2xl:flex-row @2xl:items-center gap-6 @2xl:gap-8 p-6 @2xl:p-8 @4xl:p-10">
                     <div className="flex-1">
-                        <Heading
-                            className={`font-bold tracking-tight text-balance ${
-                                compact
-                                    ? 'text-xl @2xl:text-2xl leading-tight mb-3'
-                                    : 'text-3xl @lg:text-4xl @2xl:text-5xl @4xl:text-6xl leading-[1.05] mb-4 @2xl:mb-5'
-                            }`}
-                        >
+                        <h1 className="text-3xl @lg:text-4xl @2xl:text-5xl @4xl:text-6xl font-bold tracking-tight leading-[1.05] text-balance mb-4 @2xl:mb-5">
                             97% of companies use PostHog{' '}
                             <span className="bg-green/25 text-green-dark dark:text-lime-green rounded-sm px-1.5 box-decoration-clone">
                                 for free.
                             </span>
-                        </Heading>
+                        </h1>
 
                         <p className="text-[15px] @lg:text-base max-w-xl mb-5">
                             One day we’d like your money, but not today. Only add a card if you need more than the free
@@ -124,11 +112,7 @@ export default function Hero({
                     {/* Plain <img>: this repo has gatsby-plugin-image but NOT gatsby-plugin-sharp,
                         so StaticImage/GatsbyImage will fail the build. Intrinsic dimensions are set
                         so the column reserves the right height before the remote art loads. */}
-                    <div
-                        className={`shrink-0 self-center relative ${
-                            compact ? 'w-40 @2xl:w-44 @4xl:w-52' : 'w-56 @2xl:w-64 @4xl:w-80'
-                        }`}
-                    >
+                    <div className="shrink-0 self-center w-56 @2xl:w-64 @4xl:w-80 relative">
                         <TuftLayer tufts={BEHIND_TUFTS} className="z-0" />
 
                         <img

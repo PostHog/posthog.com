@@ -19,7 +19,6 @@ import IntegrationPrompt from 'components/IntegrationPrompt'
 import { LEGACY_WIZARD_COMMAND, LEGACY_WIZARD_COPY_COMMAND } from 'components/PlatformInstall/buildCommand'
 import { motion } from 'framer-motion'
 import ToolsTicker from 'components/Home/ToolsTicker'
-import PricingHero from 'components/Pricing/Redesign/Hero'
 import { RenderInClient } from 'components/RenderInClient'
 import { getPostHogInstanceCookie } from 'hooks/usePostHogInstance'
 import { useInView } from 'react-intersection-observer'
@@ -166,7 +165,7 @@ function Hero(): JSX.Element {
 // up to the top of the page. The slot is everything below the hero copy and CTAs.
 const HERO_EXPERIMENT_FLAG = 'homepage-data-story-hero'
 const HERO_EXPERIMENT_EXPOSURE_EVENT = 'homepage data story hero slot viewed'
-const HERO_EXPERIMENT_VARIANTS = ['four-step', 'four-step-free-cta', 'three-step', 'three-step-free-cta'] as const
+const HERO_EXPERIMENT_VARIANTS = ['four-step', 'three-step'] as const
 type HeroExperimentVariant = (typeof HERO_EXPERIMENT_VARIANTS)[number]
 
 const isHeroExperimentVariant = (value: unknown): value is HeroExperimentVariant =>
@@ -200,21 +199,13 @@ const Control = () => (
 const HeroExperimentVariant = ({ variant }: { variant: HeroExperimentVariant }) => (
     <>
         <StepsSection
-            steps={variant.startsWith('three-step') ? HERO_EXPERIMENT_STEPS.slice(0, 3) : HERO_EXPERIMENT_STEPS}
+            steps={variant === 'three-step' ? HERO_EXPERIMENT_STEPS.slice(0, 3) : HERO_EXPERIMENT_STEPS}
             showHeading={false}
             showScale={false}
         />
         <ScaleSection heading="Scaling infra is our problem, not yours" description={HERO_EXPERIMENT_SCALE_INTRO} />
         <Customers title="Here are some logos (of real users)" subtitle="Join 500,000+ teams shipping with PostHog" />
-        {variant.endsWith('free-cta') ? (
-            <div>
-                <h2 className="mb-2">The pricing bit</h2>
-                <p className="mb-4">Spoiler: you probably won’t pay anything.</p>
-                <PricingHero headingAs="h3" compact />
-            </div>
-        ) : (
-            <ShamelessCTASection />
-        )}
+        <ShamelessCTASection />
     </>
 )
 
@@ -246,9 +237,7 @@ const HERO_EXPERIMENT_PREVIEW_PARAM = 'homepage-variant'
 const HERO_EXPERIMENT_PREVIEW_OPTIONS = [
     { label: 'Control', value: 'control' },
     { label: 'V1: 4 steps', value: 'four-step' },
-    { label: 'V2: 4 steps + free CTA', value: 'four-step-free-cta' },
-    { label: 'V3: 3 steps', value: 'three-step' },
-    { label: 'V4: 3 steps + free CTA', value: 'three-step-free-cta' },
+    { label: 'V2: 3 steps', value: 'three-step' },
 ]
 
 const isPreviewHost = () => typeof window !== 'undefined' && !/(^|\.)posthog\.com$/.test(window.location.hostname)
