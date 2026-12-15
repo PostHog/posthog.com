@@ -28,7 +28,7 @@ Capture v1 has two endpoints: one for analytics events and one for AI events. Bo
 
 Use `https://us.i.posthog.com` for US Cloud and `https://eu.i.posthog.com` for EU Cloud. Both endpoints accept POST only.
 
-Self-hosted (hobby) instances serve both endpoints from PostHog commit `1d6f4d0` (October 21, 2026) onward. [Upgrade your instance](/docs/self-host#upgrading) before you move an SDK to capture v1. An older instance doesn't serve one or both endpoints. Server SDKs on capture v1 drop events that still get a `404` after their retries.
+Self-hosted (hobby) instances serve both endpoints from PostHog commit `1d6f4d0` (October 21, 2026) onward. [Upgrade your instance](/docs/self-host#upgrading) before you move an SDK to capture v1. An older instance doesn't serve one or both endpoints. Server SDKs on capture v1 drop events that still get a `404` after their retries. Mobile SDKs keep those events queued and retry them. Events stored on the device are sent once your instance serves the endpoint, unless the queue fills up first. Events kept only in memory, such as with React Native's `persistence: 'memory'`, are lost if the app closes before then.
 
 If you send through a reverse proxy, update it before you move an SDK to capture v1. See the [proxy reference](/docs/advanced/proxy/proxy-reference) for the full checklist. The proxy must:
 

@@ -36,21 +36,21 @@ If your product includes an account creation or sign-up flow then it’s an esse
 
 Ideally, we recommend tracking each step of the sign-up flow separately, so you can measure the flow using a funnel insight. At PostHog, for example, we track account creation and event ingestion as two distinct events even though they’re closely linked — this helps us see where drop-offs are and if we need to make improvements. 
 
-> 💡 **PostHog Tip:** Comparing pageviews on your site with sign-ups can help you measure your overall conversion rate. Using [a funnel insight](/manual/funnels), for example, you can measure how people progress from your homepage, to your pricing page, to a sign-up. 
+> 💡 **PostHog Tip:** Comparing pageviews on your site with sign-ups can help you measure your overall conversion rate. Using [a funnel insight](/docs/product-analytics/funnels), for example, you can measure how people progress from your homepage, to your pricing page, to a sign-up. 
 
 ## 3. Feature adoption
 So, your customers have signed up. What do they do next? Answering this question is why it’s important to track feature usage, whether that constitutes a specific feature in a B2B platform or a product-discovery feature in a B2C marketplace. 
 
 Tracking feature usage enables you to see what is catching a customers’ attention and how users find value in your platform. Armed with this information you can decide where to focus your engineering efforts, what to prioritize on your roadmap and how to give users a better experience. 
 
-> 💡 **PostHog Tip:** Want to explore which features in a B2B product are driving user retention? Use a [retention insight](/manual/retention) to visualize which features get return users.
+> 💡 **PostHog Tip:** Want to explore which features in a B2B product are driving user retention? Use a [retention insight](/docs/product-analytics/retention) to visualize which features get return users.
 
 ## 4. Payments 
 If your payment events are separate from your sign-up flow, you’ll need a separate event to track purchases. This can give you a clear view of revenue trends and is vital if you offer a free product tier, so you don’t get misled by surging sign-ups which don’t bring actual revenue.
 
 Tracking payments in PostHog also enables you to calculate several important business metrics using other events on this list, including your average basket value (ABV) and average revenue per user (ARPU). For the best results, we suggest tracking each of these on a dedicated dashboard. 
 
-> 💡 **PostHog Tip:** Curious how users behave in the lead-up to a purchase? Use your purchase event as a filter in [session recordings](/manual/recordings) to watch videos of successful purchases (minus the payment information).
+> 💡 **PostHog Tip:** Curious how users behave in the lead-up to a purchase? Use your purchase event as a filter in [session recordings](/docs/session-replay/installation) to watch videos of successful purchases (minus the payment information).
 
 ## 5. Invitations or shares
 Most modern software products will enable users to share some part of it with their network, whether it’s by sharing content to social media or by inviting teammates to collaborate on a platform. Tracking this event in PostHog enables you to understand your word-of-mouth growth, which is one of the best ways to grow your product.

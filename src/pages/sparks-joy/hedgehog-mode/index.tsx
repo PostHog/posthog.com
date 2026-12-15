@@ -22,7 +22,7 @@ export default function HedgehogModeGame(): JSX.Element {
                 headerBarOptions={[]}
                 fullScreen
             >
-                <iframe src="https://hedgehog-mode-playground.vercel.app/" className="w-full h-full border-0" />
+                <iframe src="https://hedgehog-mode.hosthog.dev/" className="w-full h-full border-0" />
             </Explorer>
         </>
     )
