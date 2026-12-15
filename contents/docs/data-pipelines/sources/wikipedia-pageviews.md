@@ -17,7 +17,7 @@ The Wikipedia Pageviews connector syncs pageview statistics for any Wikimedia pr
 
 ## Prerequisites
 
-None. The Wikimedia Analytics API is public and requires no credentials. Pageview data is available from July 2015 onward and lands with a delay of about a day.
+None. The Wikimedia Analytics API is public and requires no credentials. Pageview data is available from July 2015 onward and lands with a delay of about a day. The `legacy_pagecounts` table holds the older pagecounts series, from December 2007 to August 2016.
 
 ## Adding a data source
 
@@ -28,7 +28,7 @@ Configure the source with:
 - **Project domain**: the Wikimedia project to sync, such as `en.wikipedia.org`, `de.wikipedia.org`, or `commons.wikimedia.org`.
 - **Access method** and **agent type**: which slice of traffic to count. The defaults (all access methods, human traffic) match the numbers shown on Wikipedia's public pageview tools.
 - **Article titles** (optional): a comma-separated list of article titles to track in the `article_pageviews` table, for example `Albert Einstein, Marie Curie`.
-- **Start date** (optional): the earliest day to sync, in `YYYY-MM-DD` format. Defaults to 2015-07-01, when Wikimedia pageview data begins.
+- **Start date** (optional): the earliest day to sync, in `YYYY-MM-DD` format. Defaults to 2015-07-01, when Wikimedia pageview data begins. For the `legacy_pagecounts` table, it defaults to 2007-12-01, when the legacy pagecounts series begins.
 
 ## Sync modes
 
