@@ -79,7 +79,7 @@ The `displaySurvey` method is the recommended way to show surveys programmatical
 To display a survey as a popover, simply call `displaySurvey` with the survey ID:
 
 ```js
-import React from 'react';
+import React, { useEffect } from 'react';
 import { DisplaySurveyType } from 'posthog-js';
 import { usePostHog } from '@posthog/react';
 
@@ -182,7 +182,7 @@ export default App;
 To display a survey inline within a specific element, specify the `displayType` and `selector`:
 
 ```js
-import React from 'react';
+import React, { useEffect } from 'react';
 import { DisplaySurveyType } from 'posthog-js';
 import { usePostHog } from '@posthog/react';
 
@@ -231,9 +231,11 @@ export default App;
 ### Checking renderability and React thumbs hook
 
 - **Renderability checks:** Call `await posthog.canRenderSurveyAsync(surveyId, forceReload)` (`posthog-js` 1.236.0+; recommended, synchronous `posthog.canRenderSurvey(surveyId)` is deprecated) to inspect `{ visible, disabledReason }` before triggering `displaySurvey`.
-- **React thumbs widget (`useThumbSurvey`):** Import `useThumbSurvey` from `@posthog/react/surveys` (`@posthog/react` 1.7.0+ with `posthog-js` 1.332.0+; `disableAutoShownTracking` and `trackShown` require `@posthog/react` 1.7.1+):
+- **React thumbs widget (`useThumbSurvey`):** Import `useThumbSurvey` from `@posthog/react/surveys` (`@posthog/react` 1.7.0+ with `posthog-js` 1.332.0+; `disableAutoShownTracking` and `trackShown` require `@posthog/react` 1.7.1+). The hook needs an API survey whose first question is a **Rating** question with the **Emoji** display type, a **1-2** (thumbs up/down) scale, and **Automatically submit on selection** turned on:
 
 ```jsx
+'use client'
+
 import { useThumbSurvey } from '@posthog/react/surveys'
 
 export function FeedbackThumbs() {
@@ -307,11 +309,11 @@ You can then style the survey by targeting the classes like `survey-box`, `surve
 
 ## Fetching surveys manually
 
-Initialize `posthog-js` with your project token and `api_host`. Leave `disable_surveys` false, set `advanced_enable_surveys: true` to force-load surveys without waiting on remote config, and set `opt_out_useragent_filter: true` in headless browser tests. On self-hosted installs without `/static/surveys.js` lazy-loading, load `<api_host>/static/array.full.js`.
+Initialize `posthog-js` with your project token and `api_host`. Don't set `disable_surveys: true`. In headless browser tests, also set `opt_out_useragent_filter: true`. On self-hosted installs without `/static/surveys.js` lazy-loading, load `<api_host>/static/array.full.js`.
 
 Three methods expose survey definitions on the browser client:
 
-1. `posthog.getSurveys(callback, forceReload)` returns all active project surveys (cached definitions in `$surveys` / `$surveys_loaded_at` return immediately and refresh in the background once older than 5 minutes on `posthog-js` 1.396.6+; pass `true` as `forceReload` (`getSurveys(callback, true)`) to wait for a fresh fetch).
+1. `posthog.getSurveys(callback, forceReload)` returns all active project surveys (cached definitions return immediately and refresh in the background once older than 5 minutes on `posthog-js` 1.396.6+; pass `true` as `forceReload` (`getSurveys(callback, true)`) to wait for a fresh fetch).
 2. `posthog.getActiveMatchingSurveys(callback, forceReload)` returns active surveys matching the current user's display conditions and unseen/undismissed state. Includes `popover` and `widget` surveys, so filter with `surveys.filter((survey) => survey.type === 'api')`.
 3. `posthog.onActiveMatchingSurveysChanged(callback)` (`posthog-js` 1.435.0+) subscribes to live matching-survey updates and returns an unsubscribe function.
 
@@ -352,16 +354,15 @@ Display conditions often depend on feature flags. Targeting a survey at a set of
 
 `getActiveMatchingSurveys` reports what the SDK knows at the moment you call it, and it calls your callback once. If you call it before flag values arrive, you can get an empty list for a user who does match, and you won't be called again when the flags land.
 
-Call it inside `posthog.onFeatureFlags()` to avoid this. That callback runs as soon as flag values are available, and runs right away if they already are. It also returns a function you can call to unsubscribe.
+Subscribe with `posthog.onActiveMatchingSurveysChanged()` (`posthog-js` 1.435.0+) to avoid this. It calls your callback again whenever the matching surveys change, including after flag values arrive, and returns a function you can call to unsubscribe.
 
 ```js-web
-posthog.onFeatureFlags(() => {
-  posthog.getActiveMatchingSurveys((surveys) => {
-    // Flag values are available here, so display conditions are evaluated against them
-    const apiSurveys = surveys.filter((survey) => survey.type === 'api');
-  });
+const unsubscribe = posthog.onActiveMatchingSurveysChanged((surveys) => {
+  const apiSurveys = surveys.filter((survey) => survey.type === 'api');
 });
 ```
+
+On `posthog-js` earlier than 1.435.0, call `getActiveMatchingSurveys` inside `onSurveysLoaded`, nested in `onFeatureFlags`, as shown in the commented fallback in the example below. Calling it inside `onFeatureFlags` alone can run before the surveys extension loads, and then your callback never runs.
 
 This applies to `displaySurvey` with `ignoreConditions: false` too, since it checks the same display conditions. If none of your surveys use flag targeting or a linked flag, you can call `getActiveMatchingSurveys` directly.
 
@@ -421,7 +422,7 @@ export default function Feedback() {
             <textarea
               id="feedbackInput"
               name="feedback"
-              placeholder={survey.appearance.placeholder}
+              placeholder={survey.appearance?.placeholder}
               required
             ></textarea>
             <button type="submit">Submit Feedback</button>
