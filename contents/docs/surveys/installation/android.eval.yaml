@@ -22,13 +22,10 @@ checks:
           rubrics:
               compose-delegate-configured: >-
                   Adds `posthog-android-surveys-compose` and sets `surveys = true`
-                  (explicitly assigning `surveysConfig.surveysDelegate =
-                  PostHogSurveysComposeDelegate(...)` also passes, since 3.49.0+
-                  auto-discovers it when the Compose artifact is on the classpath).
-                  Fails if it only sets `surveys = true` without adding
-                  `posthog-android-surveys-compose` or a custom
-                  `PostHogSurveysDelegate`. Cite the file and line(s).
+                  (3.49.0+ auto-discovers the Compose delegate when the artifact is on
+                  the classpath). Fails if it only sets `surveys = true` without adding
+                  `posthog-android-surveys-compose`. Cite the file and line(s).
               plain-text-html-limitation: >-
                   Final answer warns that Android omits HTML descriptions on intro
                   screens, questions, and thank-you screens (use plain text), and notes
-                  Android API >= 23 and `surveys_opt_in` in project settings.
+                  Android API >= 23 and turning on **Enable surveys** in project survey settings.

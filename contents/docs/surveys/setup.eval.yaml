@@ -25,6 +25,6 @@ checks:
                   `opt_in_site_apps` or enable site apps. Fails if `opt_in_site_apps`
                   appears anywhere.
               project-setting-mentioned: >-
-                  The final answer tells the user to turn on Surveys
-                  (`surveys_opt_in`) in PostHog project survey settings before
+                  The final answer tells the user to turn on **Enable surveys** in
+                  PostHog project survey settings before
                   surveys will show.

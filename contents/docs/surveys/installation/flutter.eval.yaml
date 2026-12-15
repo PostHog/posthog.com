@@ -25,5 +25,5 @@ checks:
                   available to show surveys. Cite the file and line(s).
               platform-floors-and-opt-in: >-
                   Final answer notes Android API >= 23, iOS 15.0+, `posthog_flutter`
-                  `>= 5.8.0` (`5.14.0+` recommended), disabling automatic SDK init if
-                  needed, and enabling `surveys_opt_in` in project survey settings.
+                  `>= 5.8.0`, disabling automatic SDK init if needed, and turning on
+                  **Enable surveys** in project survey settings.

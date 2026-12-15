@@ -1,17 +1,15 @@
 owner: surveys
-tags: [surveys, notifications, workflows, destinations]
+tags: [surveys, notifications, destinations]
 status: active
 
 checks:
-    - id: notifications-partial-and-workflow-trigger
+    - id: notifications-partial-and-send-test
       description: >-
-          Baseline answer check: verifies partial-response notification deduping,
-          Send test live payload testing, and triggering surveys via the Show Survey
-          workflow action.
+          Baseline answer check: verifies partial-response notification deduping
+          and Send test live payload testing.
       prompt: >-
           Will Slack survey notifications spam our channel on every partial response,
-          how can I test a notification before real users reply, and can I trigger an
-          in-app survey from a backend workflow?
+          and how can I test a notification before real users reply?
       criteria:
           shared: [docs-read]
           rubrics:
@@ -24,9 +22,3 @@ checks:
                   Explains opening the notification, clicking **Send test**, choosing
                   **With sample data** or **With last response** to send a live test
                   payload, and inspecting the status banner and logs.
-              show-survey-workflow: >-
-                  Explains that the **Show survey** step in Workflows is in private
-                  beta and isn't enabled for most projects, sets
-                  `$survey_triggered/<survey-id>` on the person, and uses **Show only
-                  to workflow recipients** so only people the workflow reaches see the
-                  survey on their next active SDK session.
