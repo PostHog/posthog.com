@@ -18,6 +18,7 @@ export type ScaleData = {
     relativeDay: string
     totals: Record<LineKey, number>
     logBytes: number
+    databaseQueries: number
     rowsReadSeries: number[]
     queryDurations: { queries: number; medianMs: number; shareUnderOneSecond: number; counts: number[] }
     logOrgSizes: { orgs: number; shares: number[] }
@@ -46,7 +47,7 @@ export const lines: ReceiptLine[] = [
     {
         key: 'rowsRead',
         item: 'Rows read',
-        note: ({ totals, queryDurations }) => `${formatCount(totals.rowsRead / queryDurations.queries)} rows per query`,
+        note: ({ totals, databaseQueries }) => `${formatCount(totals.rowsRead / databaseQueries)} rows per query`,
         verb: 'read',
         noun: 'rows',
     },

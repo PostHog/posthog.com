@@ -2,6 +2,8 @@ import React from 'react'
 import { SEO } from 'components/seo'
 import Link from 'components/Link'
 import * as Icons from '@posthog/icons'
+import HoggieImage from 'components/HoggieImage'
+import hedgehogToilet2Png from 'hoggies/toilet-2.png'
 import ReaderView from 'components/ReaderView'
 import OSButton from 'components/OSButton'
 import { AppsList } from 'components/Docs/AppsList'
@@ -18,14 +20,20 @@ const Panel = ({
     description,
     children,
 }: {
-    eyebrow: string
+    eyebrow?: string
     description?: string
     children: React.ReactNode
 }): JSX.Element => (
     <section className="@container flex h-full flex-col rounded border border-primary bg-primary p-4 @xl:p-5">
-        <h2 className={`m-0 text-sm font-bold uppercase tracking-wide text-primary ${description ? 'mb-1' : 'mb-3'}`}>
-            {eyebrow}
-        </h2>
+        {eyebrow && (
+            <h2
+                className={`m-0 text-sm font-bold uppercase tracking-wide text-primary ${
+                    description ? 'mb-1' : 'mb-3'
+                }`}
+            >
+                {eyebrow}
+            </h2>
+        )}
         {description && <p className="m-0 mb-3 text-sm leading-snug text-secondary">{description}</p>}
         {children}
     </section>
@@ -177,6 +185,49 @@ export const DocsIndex = () => {
                         </div>
                     </div>
                 </header>
+
+                <div className="mb-4 @3xl/docs:hidden">
+                    <Panel>
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+                            <div className="min-w-[min(8.5rem,100%)] flex-1">
+                                <h2 className="m-0 mb-3 text-sm font-bold uppercase tracking-wide text-primary">
+                                    Reading on your phone?
+                                </h2>
+                                <p className="m-0 text-sm leading-snug text-secondary">
+                                    Docs are for robots. Try short pocket guides built for phones.
+                                </p>
+                            </div>
+                            <HoggieImage
+                                src={hedgehogToilet2Png}
+                                alt="A hedgehog in glasses sitting on a toilet reading on a phone"
+                                width={1000}
+                                height={1000}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-[96px] shrink-0"
+                                imgClassName="block h-auto w-full"
+                            />
+                        </div>
+                        <div className="mt-3">
+                            <OSButton
+                                asLink
+                                to="/learn"
+                                variant="primary"
+                                size="md"
+                                width="full"
+                                state={{ newWindow: true }}
+                                onClick={() =>
+                                    posthog?.capture('pocket_guide_interaction', {
+                                        kind: 'mobile_learn_callout_click',
+                                        placement: 'docs_index',
+                                    })
+                                }
+                            >
+                                Open PostHog Learn
+                            </OSButton>
+                        </div>
+                    </Panel>
+                </div>
 
                 <div className="flex flex-col gap-4 @3xl/docs:flex-row @3xl/docs:gap-6">
                     <div className="flex flex-1 flex-col gap-4 @3xl/docs:w-2/3">

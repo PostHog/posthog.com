@@ -142,7 +142,7 @@ Then set the minimum platform version to iOS 15.0 in Xcode (**Runner > General >
 
 ### Web setup
 
-For web, add your the [PostHog web snippet](/docs/getting-started/install?tab=snippet) (which you can find in [your project settings](https://us.posthog.com/settings/project#snippet)) in the `<head>` of your `web/index.html` file:
+For web, add your the [PostHog web snippet](/docs/libraries/js) (which you can find in [your project settings](https://us.posthog.com/settings/project#snippet)) in the `<head>` of your `web/index.html` file:
 
 ```html
 <!DOCTYPE html>

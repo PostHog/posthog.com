@@ -40,6 +40,80 @@ posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN!, {
 </MultiLanguage>
 
 <details>
+<summary>Next.js 15.2 and earlier</summary>
+
+Next.js runs `instrumentation-client` from version 15.3. On earlier versions, install `@posthog/react` as well and initialize PostHog in a provider.
+
+For the App Router, create a `providers.tsx` file in your `app` folder. The `'use client'` directive makes `posthog-js` initialize on the client:
+
+```tsx file=app/providers.tsx
+'use client'
+
+import { useEffect } from 'react'
+import posthog from 'posthog-js'
+import { PostHogProvider as PHProvider } from '@posthog/react'
+
+export function PostHogProvider({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN as string, {
+      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+      defaults: '<ph_posthog_js_defaults>'
+    })
+  }, [])
+
+  return (
+    <PHProvider client={posthog}>
+      {children}
+    </PHProvider>
+  )
+}
+```
+
+Then wrap your app with it in `app/layout.tsx`:
+
+```tsx file=app/layout.tsx
+import { PostHogProvider } from './providers'
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <PostHogProvider>
+          {children}
+        </PostHogProvider>
+      </body>
+    </html>
+  )
+}
+```
+
+For the Pages Router, initialize PostHog in `pages/_app.tsx`:
+
+```tsx file=pages/_app.tsx
+import { useEffect } from 'react'
+import posthog from 'posthog-js'
+import { PostHogProvider } from '@posthog/react'
+import type { AppProps } from 'next/app'
+
+export default function App({ Component, pageProps }: AppProps) {
+  useEffect(() => {
+    posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN as string, {
+      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+      defaults: '<ph_posthog_js_defaults>'
+    })
+  }, [])
+
+  return (
+    <PostHogProvider client={posthog}>
+      <Component {...pageProps} />
+    </PostHogProvider>
+  )
+}
+```
+
+</details>
+
+<details>
 <summary>Bootstrapping with <code>instrumentation-client</code></summary>
 
 When using `instrumentation-client`, the values you pass to `posthog.init` remain fixed for the entire session. This means bootstrapping only works if you evaluate flags **before your app renders** (for example, on the server).  

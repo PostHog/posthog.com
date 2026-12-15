@@ -26,7 +26,7 @@ Using PostHog to gather analytics in this way isn’t just an excuse for us to [
 
 Web analytics tools, such as Google Analytics, are all well and good — but if your tracking stops as soon as a user logs in to your platform then can you really track their entire user journey? 
 
-Deploying PostHog across both your website and product enables you not only to track their entire journey, but also to unlock important insights into how your marketing site is performing. You can compare pageviews to purchases, for example, to understand your conversion rate with a [funnel insight](/manual/funnels) — and you can use a [path insight](/manual/paths) to visualize that journey completely.
+Deploying PostHog across both your website and product enables you not only to track their entire journey, but also to unlock important insights into how your marketing site is performing. You can compare pageviews to purchases, for example, to understand your conversion rate with a [funnel insight](/docs/product-analytics/funnels) — and you can use a [path insight](/docs/product-analytics/paths) to visualize that journey completely.
 
 Ultimately, PostHog can do almost everything that Google Analytics can do and more. And, speaking of Google Analytics…
 
@@ -44,7 +44,7 @@ Worried about GDPR but don’t want to self-host? We recently, we offer [PostHog
 
 ![session recording on posthog](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/activation-checklist-images/session-recording-posthog.png)
 
-We’ve built PostHog to be an all-in-one developer platform that, unlike tools such as Amplitude or Mixpanel, doesn’t force you to use other tools to plug feature gaps. Using PostHog across your marketing site therefore enables you to benefit from these tools, including [session recording](/manual/recordings), [heatmaps](/manual/toolbar) and [apps](/apps).
+We’ve built PostHog to be an all-in-one developer platform that, unlike tools such as Amplitude or Mixpanel, doesn’t force you to use other tools to plug feature gaps. Using PostHog across your marketing site therefore enables you to benefit from these tools, including [session recording](/docs/session-replay/installation), [heatmaps](/docs/toolbar) and [apps](/apps).
 
 Session recording in particular is useful on a marketing website, as it lets you filter by events to find actual recordings of users who complete certain actions. Want to literally watch how a successful lead differs from an unsuccessful one, or how users navigate your documentation? Now you can. 
 

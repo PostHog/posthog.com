@@ -7,7 +7,9 @@ composer require "posthog/posthog-php:^4.0"
 In your app, set your project token before making any calls.
 
 ```php
-PostHog\PostHog::init("<ph_project_token>",
+use PostHog\PostHog;
+
+PostHog::init("<ph_project_token>",
   ['host' => '<ph_client_api_host>'] // TIP: You can remove this line if you're using us.i.posthog.com
 );
 ```

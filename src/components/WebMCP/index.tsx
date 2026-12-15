@@ -8,6 +8,7 @@ import type { AgentSkill } from 'hooks/skills'
 import { algoliaIndexName, algoliaSearchClient } from 'lib/algoliaSearch'
 import { getMarkdownUrl } from 'components/MarkdownActions'
 import { buildWizardCommand } from 'components/PlatformInstall/buildCommand'
+import { AGENT_PROMPT } from 'components/CLIPage/install'
 import { MARKDOWN_CONTENT_PATHS, MCP_SERVER_URL, isMarkdownContentPath } from '../../constants'
 import { isSafeInternalPath } from 'lib/internalPath'
 
@@ -298,20 +299,18 @@ function buildTools(deps: MutableRefObject<ToolDeps>): WebMCPTool[] {
         {
             name: 'get_install_instructions',
             description:
-                'Explain how to install PostHog in a codebase. Returns the PostHog wizard command that the developer runs locally, and what the wizard does.',
+                'Explain how to install PostHog in a codebase. Returns the prompt that sets up PostHog, for the coding agent that works in the repository.',
             inputSchema: NO_INPUT_SCHEMA,
             annotations: { readOnlyHint: true },
             execute: async () =>
                 textResult(
                     [
-                        'To add PostHog to a project, run the PostHog wizard on the developer machine, in the root directory of the project:',
-                        `  ${buildWizardCommand({}).copyCommand}`,
+                        'To add PostHog to a project, give this prompt to the coding agent that works in the repository, such as Claude Code, Codex, or Cursor:',
+                        `  ${AGENT_PROMPT}`,
                         '',
-                        'The wizard is an agentic CLI. It analyzes the codebase, installs and configures the correct SDK, adds custom events, and creates dashboards. It asks the developer to log in or sign up in the browser, so no API key is needed first.',
+                        'The agent installs hog, the PostHog CLI, and runs its setup one step at a time. The developer logs in or signs up in the browser, so no API key is needed first.',
                         '',
-                        'Run it in a terminal, this is a TUI. It cannot run inside this browser. It needs Node.js and access to the repository via the filesystem.',
-                        '',
-                        `About the wizard and the supported frameworks: ${origin()}/wizard`,
+                        `About hog: ${origin()}/cli`,
                         `Manual installation for every SDK: ${origin()}/docs/getting-started/install`,
                     ].join('\n')
                 ),

@@ -4,16 +4,73 @@ platformLogo: nodejs
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/error-tracking/nodejs.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { ErrorTrackingNodeJSInstallationWrapper } from './_snippets/et-installation-wrapper.tsx'
-
+import { Steps, Step } from 'components/Docs/Steps'
+import NodeInstall from '../../integrate/_snippets/install-node.mdx'
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import StepVerifyErrorTracking from './_snippets/step-verify-error-tracking.mdx'
 
-<AgentIntegrationSection framework="Node.js" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
+<AgentIntegrationSection framework="Node.js" product="error-tracking" />
 
-<ErrorTrackingNodeJSInstallationWrapper /> 
+<Steps>
+
+<Step title="Install the Node.js SDK" badge="required">
+
+<NodeInstall />
+
+</Step>
+
+<Step title="Configure exception autocapture" badge="recommended">
+
+You can enable exception autocapture when initializing the PostHog client to automatically capture uncaught exceptions and unhandled rejections in your Node app.
+
+```javascript file=Node.js
+import { PostHog } from 'posthog-node'
+const client = new PostHog(
+    '<ph_project_token>',
+    { host: '<ph_client_api_host>', enableExceptionAutocapture: true }
+)
+```
+
+If you are using the Express framework, you will need to import and call `setupExpressErrorHandler` with your PostHog client and Express app. This is because Express handles uncaught exceptions internally meaning exception autocapture will not work by default.
+
+```javascript file=server.ts
+import express from 'express'
+import { PostHog, setupExpressErrorHandler } from 'posthog-node'
+const app = express()
+const client = new PostHog('<ph_project_token>', { host: '<ph_client_api_host>' })
+setupExpressErrorHandler(client, app)
+```
+
+> **Note:** Error tracking requires access the file system to process stack traces. Some providers, like Cloudflare Workers, do not support Node.js runtime APIs by default and need to be [included as per their documentation](https://developers.cloudflare.com/workers/runtime-apis/nodejs/#nodejs-compatibility).
+
+</Step>
+
+<Step title="Manually capture exceptions" badge="optional">
+
+If you need to manually capture exceptions, you can do so by calling the `captureException` method:
+
+```javascript file=Node.js
+client.captureException(e, { distinctId: 'user_distinct_id', properties: additionalProperties })
+```
+
+This is helpful if you've built your own error handling logic or want to capture exceptions normally handled by the framework.
+
+</Step>
+
+<Step checkpoint title="Verify error tracking" subtitle="Confirm events are being sent to PostHog">
+
+<StepVerifyErrorTracking />
+
+</Step>
+
+<Step title="Upload source maps" badge="required">
+
+Great, you're capturing exceptions! If you serve minified bundles, the next step is to upload source maps to generate accurate stack traces.
+
+Let's continue to the next section.
+
+<CallToAction className="my-2" size="sm" to="/docs/error-tracking/upload-source-maps/node" external>Upload source maps</CallToAction>
+
+</Step>
+
+</Steps>

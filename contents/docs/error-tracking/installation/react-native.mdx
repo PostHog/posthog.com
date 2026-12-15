@@ -4,20 +4,158 @@ platformLogo: react
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/error-tracking/react-native.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { ErrorTrackingReactNativeInstallationWrapper } from './_snippets/et-installation-wrapper.tsx'
+import { Steps, Step } from 'components/Docs/Steps'
+import ReactNativeInstall from '../../integrate/_snippets/install-react-native.mdx'
 import ReactNativeCocoaPodsNotice from "../../_snippets/react-native-cocoapods-notice.mdx"
-
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import StepVerifyErrorTracking from './_snippets/step-verify-error-tracking.mdx'
 
-<AgentIntegrationSection framework="React Native" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
+<AgentIntegrationSection framework="React Native" product="error-tracking" />
 
-<ErrorTrackingReactNativeInstallationWrapper />
+<Steps>
+
+<Step title="Install the React Native SDK" badge="required">
+
+<ReactNativeInstall />
+
+</Step>
+
+<Step title="Set up exception autocapture" badge="recommended">
+
+<CalloutBox type="fyi" title="Client-side configuration only">
+
+Support for remote configuration
+in the [error tracking settings](https://app.posthog.com/settings/project-error-tracking#exception-autocapture)
+requires SDK version 4.35.0 or higher.
+
+</CalloutBox>
+
+You can autocapture exceptions by configuring the `errorTracking` when setting up PostHog:
+
+```jsx file=React Native
+export const posthog = new PostHog('<ph_project_token>', {
+  host: '<ph_client_api_host>',
+  errorTracking: {
+    autocapture: {
+      uncaughtExceptions: true,
+      unhandledRejections: true,
+      console: ['error', 'warn'],
+      nativeCrashes: true, // native iOS/Android crashes (see below)
+    },
+  },
+})
+```
+
+**Configuration options:**
+
+| Option | Description |
+| --- | --- |
+| `uncaughtExceptions` | Captures Uncaught exceptions (`ReactNativeGlobal.ErrorUtils.setGlobalHandler`) |
+| `unhandledRejections` | Captures Unhandled rejections (`ReactNativeGlobal.onunhandledrejection`) |
+| `console` | Captures console logs as errors according to the reported `LogLevel` |
+| `nativeCrashes` | Captures native iOS/Android crashes. Requires `@posthog/react-native-plugin` and uploaded native symbols (see below) |
+
+<CalloutBox type="fyi" title="Capturing native crashes">
+
+`nativeCrashes` captures native iOS and Android crashes that the JavaScript layer can't see. Beyond the config above, it needs:
+
+1. The optional native plugin installed – `npx expo install @posthog/react-native-plugin@3` (Expo) or `npm i @posthog/react-native-plugin@3` (bare React Native). Plugin 3.0 requires `posthog-react-native` 4.88.4+, React Native 0.75+, iOS 15+, and Xcode 26+. On React Native 0.75 and 0.76, including Expo SDK 52, Android builds also need Kotlin 2.0 or later. If it's missing, native capture is a no-op and your JS-level autocapture is unaffected.
+2. Your project's **Enable exception autocapture** setting enabled in [error tracking settings](https://app.posthog.com/settings/project-error-tracking#exception-autocapture) – the same server-side setting that gates JavaScript autocapture.
+3. Native debug symbols uploaded at build time, so crash stack traces are readable. See [native crash symbolication](/docs/error-tracking/upload-source-maps/react-native#native-crash-symbolication).
+
+</CalloutBox>
+
+</Step>
+
+<Step title="Set up error boundaries" badge="optional">
+
+You can use the `PostHogErrorBoundary` component to capture rendering errors thrown by components. Put it inside the `PostHogProvider` from the install step:
+
+```jsx file=React Native
+import { PostHogProvider, PostHogErrorBoundary } from 'posthog-react-native'
+import { View, Text } from 'react-native'
+
+const App = () => {
+  return (
+    <PostHogProvider projectToken="<ph_project_token>" options={{ host: '<ph_client_api_host>' }}>
+      <PostHogErrorBoundary
+        fallback={YourFallbackComponent}
+        additionalProperties={{ screen: "home" }}
+      >
+        <YourApp />
+      </PostHogErrorBoundary>
+    </PostHogProvider>
+  )
+}
+
+const YourFallbackComponent = ({ error, componentStack }) => {
+  return (
+    <View>
+      <Text>Something went wrong!</Text>
+      <Text>{error instanceof Error ? error.message : String(error)}</Text>
+    </View>
+  )
+}
+```
+
+<CalloutBox type="caution" title="Duplicate errors with console capture">
+
+If you have both `PostHogErrorBoundary` and `console` capture enabled in your `errorTracking` config, render errors will be captured twice. This is because React logs all errors to the console by default. To avoid this, set `console: []` on `errorTracking.autocapture` (for example, `errorTracking: { autocapture: { console: [] } }`) when using `PostHogErrorBoundary`.
+
+</CalloutBox>
+
+<CalloutBox type="fyi" title="Dev mode behavior">
+
+In development mode, React propagates all errors to the global error handler even when they are caught by an error boundary. This means you may see errors reported twice in dev builds. This is expected React behavior and does not occur in production builds.
+
+</CalloutBox>
+
+</Step>
+
+<Step title="Manually capture exceptions" badge="optional">
+
+You can manually capture exceptions using the `captureException` method:
+
+```jsx file=React Native
+try {
+  // Your awesome code that may throw
+  someRiskyOperation();
+} catch (error) {
+  posthog.captureException(error)
+}
+```
+
+This is helpful if you've built your own error handling logic or want to capture exceptions that are handled by your application code.
+
+</Step>
+
+<Step title="Future features" badge="optional">
+
+We currently don't support the following features:
+
+- No automatic source map uploads on React Native web
+
+This will be added in a future release. We recommend you stay up to date with the latest version of the PostHog React Native SDK.
+
+</Step>
+
+<Step checkpoint title="Verify error tracking" subtitle="Confirm events are being sent to PostHog">
+
+<StepVerifyErrorTracking />
+
+</Step>
+
+<Step title="Upload source maps & native symbols" badge="required">
+
+Great, you're capturing exceptions! The next step is to upload source maps (for JavaScript stack traces) and native symbols (for native iOS/Android crash symbolication) so PostHog can generate accurate stack traces.
+
+Let's continue to the next section.
+
+<CallToAction className="my-2" size="sm" to="/docs/error-tracking/upload-source-maps/react-native" external>Upload source maps & native symbols</CallToAction>
+
+</Step>
+
+</Steps>
 
 ## iOS dependency resolution for native crash capture
 
@@ -27,7 +165,7 @@ import AgentIntegrationSection from "../../components/AgentIntegrationSection.md
 
 The optional `@posthog/react-native-plugin` package adds native features such as session replay and native crash capture. Install it as described in the guide for the feature that you use.
 
-`@posthog/react-native-plugin` 3.0 and later requires React Native 0.75 or later and, on every iOS dependency path, Xcode 26 or later and an iOS 15 or later deployment target (macOS 12 or later for React Native macOS apps). See [Upgrading to `@posthog/react-native-plugin` 3.0](#upgrading-to-posthogreact-native-plugin-30).
+`@posthog/react-native-plugin` 3.0 and later requires React Native 0.75 or later, an iOS 15 or later deployment target (macOS 12 or later for React Native macOS apps), and Xcode 26.3 or later on the CocoaPods path, including Expo (Xcode 26 or later on full Swift Package Manager). See [Upgrading to `@posthog/react-native-plugin` 3.0](#upgrading-to-posthogreact-native-plugin-30).
 
 Then choose one iOS dependency path. From 3.0, `posthog-ios` always comes from Swift Package Manager; the path only decides how the plugin itself is installed:
 
@@ -130,7 +268,7 @@ PosthogReactNativePlugin.addBeforeSend { event ->
 
 - `posthog-react-native` 4.88.4 or later. The plugin reads the project token only from `projectToken`, which `posthog-react-native` sends from 4.88.4. With an older version, the plugin logs `setup() needs sdkOptions.projectToken` and native features (session replay, native crash reports, fatal JavaScript error capture) stay off. JavaScript events are unaffected.
 - React Native 0.75 or later
-- Xcode 26 or later, on every iOS dependency path
+- Xcode 26.3 or later on the CocoaPods path, including Expo, and Xcode 26 or later on full Swift Package Manager. On the CocoaPods path, older Xcode versions build `posthog-ios` without the package traits that the plugin needs, so the build fails with errors such as `value of type 'PostHogConfig' has no member 'sessionReplay'`.
 - An iOS 15 or later deployment target, and macOS 12 or later for React Native macOS apps
 - Kotlin 2.0 or later on Android. React Native 0.75 and 0.76 templates, including Expo SDK 52, use Kotlin 1.9, so set `kotlinVersion` to `2.0.21` and pin the Kotlin Gradle plugin to it. On Expo SDK 52, `npx expo prebuild --clean` wipes these edits, so make them with a config plugin or upgrade to Expo SDK 53 or later. The [migration guide](https://github.com/PostHog/posthog-js/blob/main/packages/react-native-plugin/MIGRATION.md) has the details.
 

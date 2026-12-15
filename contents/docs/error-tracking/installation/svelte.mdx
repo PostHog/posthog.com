@@ -4,16 +4,77 @@ platformLogo: svelte
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/error-tracking/svelte.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { ErrorTrackingSvelteInstallationWrapper } from './_snippets/et-installation-wrapper.tsx'
-
+import { Steps, Step } from 'components/Docs/Steps'
+import SvelteInstall from '../../integrate/_snippets/install-svelte-client.mdx'
+import SvelteServerInstall from '../../integrate/_snippets/install-svelte-server.mdx'
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import StepVerifyErrorTracking from './_snippets/step-verify-error-tracking.mdx'
 
-<AgentIntegrationSection framework="SvelteKit" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
+<AgentIntegrationSection framework="SvelteKit" product="error-tracking" />
 
-<ErrorTrackingSvelteInstallationWrapper /> 
+<Steps>
+
+<Step title="Install PostHog in your Svelte app" badge="required">
+
+<SvelteInstall />
+
+### Server-side setup
+
+<SvelteServerInstall />
+
+</Step>
+
+<Step title="Set up client-side exception capture" badge="required">
+
+[SvelteKit Hooks](https://svelte.dev/docs/kit/hooks) can be used to capture exceptions in the client and server-side.
+
+Capture exceptions in the `handleError` callback in your client-side hooks file:
+
+```javascript file=src/hooks.client.js
+import posthog from 'posthog-js';
+import type { HandleClientError } from '@sveltejs/kit';
+export const handleError = ({ error, status }: HandleClientError) => {
+  // SvelteKit 2.0 offers a reliable way to check for a 404 error:
+  if (status !== 404) {
+      posthog.captureException(error);
+  }
+};
+```
+
+</Step>
+
+<Step title="Set up server-side exception capture" badge="required">
+
+To capture exceptions on the server-side, you will also need to implement the `handleError` callback:
+
+```javascript file=src/hooks.server.ts
+import type { HandleServerError } from '@sveltejs/kit';
+import { posthog } from '$lib/server/posthog';
+
+export const handleError = async ({ error, status }: HandleServerError) => {
+  if (status !== 404) {
+      posthog.captureException(error);
+      await posthog.flush();
+  }
+};
+```
+
+</Step>
+
+<Step checkpoint title="Verify error tracking" subtitle="Confirm events are being sent to PostHog">
+
+<StepVerifyErrorTracking />
+
+</Step>
+
+<Step title="Upload source maps" badge="required">
+
+Great, you're capturing exceptions! If you serve minified bundles, the next step is to upload source maps to generate accurate stack traces.
+
+Let's continue to the next section.
+
+<CallToAction className="my-2" size="sm" to="/docs/error-tracking/upload-source-maps/web" external>Upload source maps</CallToAction>
+
+</Step>
+
+</Steps>

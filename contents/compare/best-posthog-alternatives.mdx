@@ -22,7 +22,7 @@ seo:
 
 import ProductComparisonTable from 'components/ProductComparisonTable'
 
-PostHog is your product's context layer. It combines [product analytics](/product-analytics), [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [surveys](/surveys), and more. 
+PostHog is your product's context layer. It combines [product analytics](/product-analytics), [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [surveys](/surveys), and more. 
 
 All your data lives in one place, tied to the same users and sessions. A [data warehouse](/context-warehouse) pulls in the business data that lives elsewhere – [Stripe](/docs/data-pipelines/sources/stripe), [HubSpot](/docs/data-pipelines/sources/hubspot), [Postgres](/docs/data-pipelines/sources/postgres), and [dozens more](/docs/data-pipelines/sources) – and a [CDP](/data-pipelines) pushes it back out to the tools you already use. You can query all of it with SQL, or hand it to an agent from [Slack](/slack) or your editor via [the MCP](/mcp).
 
@@ -52,6 +52,7 @@ PostHog is a product development platform that includes:
 - **[CDP](/data-pipelines):** Send data to and from PostHog with a library of integrations and transformations.
 - **[Logs](/logs):** Capture and search log data alongside your analytics and session replays.
 - **[Workflows](/workflows):** Automate actions and notifications based on product events.
+- **[MCP analytics](/mcp-analytics):** See which tools AI agents call on your MCP server, where they fail, and what they ask for that you don't support yet.
 - **[Surveys](/surveys):** Targeted, multi-step surveys with NPS, CSAT, and PMF templates.
 - **[PostHog AI](/ai):** Built-in AI tools including an MCP server, natural language querying, AI-powered session summaries, and more.
 - **[MCP](/mcp), [Slack](/slack), and [CLI](/docs/cli):** Use everything below from your editor, a Slack thread, or your terminal, so your coding agent can query product data and ship a fix without you copying anything between tabs.
@@ -259,30 +260,30 @@ PostHog's [AI observability](/ai-observability) goes deeper into the pipeline it
 >
 > Mixpanel is a strong choice for teams who want polished product analytics with session replay, A/B testing, and (on Enterprise) metric trees in one focused tool. Once you also need error tracking, surveys, logs, AI observability, or a data warehouse, the case for PostHog gets significantly stronger.
 
-## FullStory
+## Fullstory
 
 - **Founded:** 2014
 - **Who it's for:** UX research and customer experience teams who want autocaptured replays with frustration signals, in-app guides, and AI summaries, and who are comfortable with enterprise sales.
 - **Who it isn't for:** engineering teams who want feature flags, experiments, error tracking, or open-source code with their replays, or anyone who wants a public price list.
 
-![FullStory](https://res.cloudinary.com/dmukukwp6/image/upload/pasted_image_2026_10_30_T19_15_27_803_Z_903eff66b9.png)
+![Fullstory](https://res.cloudinary.com/dmukukwp6/image/upload/pasted_image_2026_10_30_T19_15_27_803_Z_903eff66b9.png)
 
-### What is FullStory?
+### What is Fullstory?
  
-[FullStory](/compare/posthog-vs-fullstory) is a digital experience intelligence platform best known for [session replay](/compare/best-session-replay-tools). It captures every user interaction automatically and lets teams search, filter, and analyze sessions without manual event setup.
+[Fullstory](/compare/posthog-vs-fullstory) is a digital experience intelligence platform best known for [session replay](/compare/best-session-replay-tools). It captures every user interaction automatically and lets teams search, filter, and analyze sessions without manual event setup.
  
-[FullStory](/compare/best-fullstory-alternatives) is particularly popular with enterprise UX and customer experience teams who need to diagnose friction, understand user journeys at scale, and share session evidence across product, support, and design.
+[Fullstory](/compare/best-fullstory-alternatives) is particularly popular with enterprise UX and customer experience teams who need to diagnose friction, understand user journeys at scale, and share session evidence across product, support, and design.
 
 ### Key features
  
-- **Session replay:** Fullcapture, FullStory's autocapture of every user interaction, so you can search and segment sessions retroactively.
+- **Session replay:** Fullcapture, Fullstory's autocapture of every user interaction, so you can search and segment sessions retroactively.
 - **Heatmaps:** Click, scroll, and conversion maps.
 - **Frustration signals:** Automatic detection of rage clicks, dead clicks, error clicks, and thrashed cursors.
 - **Product analytics:** Funnels, journeys, retention, and segmentation on top of the captured data.
-- **Guides and Surveys:** No-code product tours, onboarding checklists, banners, smart tips, and in-app NPS surveys triggered on behavioral data, launched in 2026 after FullStory acquired Usetiful and sold as an add-on.
+- **Guides and Surveys:** No-code product tours, onboarding checklists, banners, smart tips, and in-app NPS surveys triggered on behavioral data, launched in 2026 after Fullstory acquired Usetiful and sold as an add-on.
 - **StoryAI:** AI agents (an add-on) that summarize sessions, surface friction points prioritized by conversion impact, and answer behavioral questions in natural language.
 
-### How does FullStory compare to PostHog?
+### How does Fullstory compare to PostHog?
  
 <p>
 <ProductComparisonTable
@@ -310,17 +311,17 @@ PostHog's [AI observability](/ai-observability) goes deeper into the pipeline it
 </p>
 
 <details>
-<summary>What are the main differences & similarities between FullStory and PostHog?</summary>
+<summary>What are the main differences & similarities between Fullstory and PostHog?</summary>
 
-1. **Session replay depth:** FullStory's replay tooling – frustration signals, retroactive search over everything it captured, and StoryAI summaries – is more mature than PostHog's for dedicated UX research. 
+1. **Session replay depth:** Fullstory's replay tooling – frustration signals, retroactive search over everything it captured, and StoryAI summaries – is more mature than PostHog's for dedicated UX research. 
 
 PostHog's replay is built for product and engineering use, and [Replay Vision](/replay-vision) closes some of the gap: AI scanners review many sessions at once, flag dead ends and frustration, and log each finding as an event you can chart and alert on.
 
-2. **Feature breadth:** PostHog includes feature flags, A/B testing, error tracking, logs, AI observability, and a data warehouse. FullStory is a session replay and analytics tool with guides and surveys bolted on – teams using it typically need other tools to cover the rest of the stack.
+2. **Feature breadth:** PostHog includes feature flags, A/B testing, error tracking, logs, AI observability, and a data warehouse. Fullstory is a session replay and analytics tool with guides and surveys bolted on – teams using it typically need other tools to cover the rest of the stack.
 
 </details>
 
-| | FullStory | PostHog |
+| | Fullstory | PostHog |
 |---|---|---|
 | **Free plan** | 30,000 sessions a month, 10 users, 12 months retention; no StoryAI, mobile, or dashboards | 1M events, 5,000 web + 2,500 mobile replays, 1M flag requests, 100k errors, 10 GB logs, 1M warehouse rows |
 | **Paid plans** | Business, Advanced, and Enterprise, with Guides and Surveys and StoryAI as add-ons | No base fee; usage-based per product, with a billing limit you can set per product |
@@ -330,7 +331,7 @@ PostHog's replay is built for product and engineering use, and [Replay Vision](/
 
 > #### Bottom line
 >
-> FullStory is the better choice for dedicated UX research teams who need frustration signal detection and in-app guides and are ready for an enterprise sales process once they outgrow the free plan. PostHog is the better choice for product and engineering teams who want session replay as part of a broader platform – with transparent pricing all the way up.
+> Fullstory is the better choice for dedicated UX research teams who need frustration signal detection and in-app guides and are ready for an enterprise sales process once they outgrow the free plan. PostHog is the better choice for product and engineering teams who want session replay as part of a broader platform – with transparent pricing all the way up.
 
 ## Heap
 
@@ -417,7 +418,7 @@ PostHog's replay is built for product and engineering use, and [Replay Vision](/
 
 ### What is LogRocket?
  
-[LogRocket](/compare/posthog-vs-logrocket) positions itself between FullStory and [Sentry](/compare/posthog-vs-sentry) – it combines session replay with front-end error monitoring and some product analytics. 
+[LogRocket](/compare/posthog-vs-logrocket) positions itself between Fullstory and [Sentry](/compare/posthog-vs-sentry) – it combines session replay with front-end error monitoring and some product analytics. 
 
 It's popular with engineering teams who want a developer-focused session replay tool with performance monitoring built in. [LogRocket](/compare/best-logrocket-alternatives) has also added Galileo, an AI layer that surfaces issues and recommendations proactively. 
 
@@ -630,7 +631,7 @@ Choose...
 
 - **Amplitude** if you're a growth or marketing team that needs multi-touch attribution, predictive analytics, or AI-powered brand visibility in LLMs. Amplitude has built a genuine marketing platform, while PostHog is more geared towards technical users.
 - **Mixpanel** if you want polished product analytics with session replay, A/B testing, and feature flags but don't need the broader PostHog platform. The free tier is generous and the startup program is excellent.
-- **FullStory** if dedicated UX research is your primary use case. Its replay tooling – frustration signals, StoryAI, Guides & Surveys – is more mature than PostHog's for deep qualitative research, and there's now a free plan, though paid pricing still means a sales call.
+- **Fullstory** if dedicated UX research is your primary use case. Its replay tooling – frustration signals, StoryAI, Guides & Surveys – is more mature than PostHog's for deep qualitative research, and there's now a free plan, though paid pricing still means a sales call.
 - **LogRocket** if you're a front-end engineering team that wants session replay connected to Redux state, console logs, and network monitoring. Strong for debugging workflows, though you'll need other tools alongside it.
 - **Heap** if autocapture and retroactive event definition appeal to you – it's a solid tool. Just make sure you understand what the full Contentsquare platform looks like before committing.
 - **Sentry** if you're an SRE or platform team that needs deep tracing, profiling, and the broadest SDK coverage, and you're happy to get user context from somewhere else.
@@ -681,7 +682,7 @@ It's free to get started with no credit card required. Our [AI setup wizard](/wi
 <details>
 <summary>What does it mean for PostHog to be your product's context layer?</summary>
 
-Every alternative on this page is good at one or two slices of what a product generates: Amplitude and Mixpanel at events, FullStory and LogRocket at sessions, Sentry at errors. PostHog stores all of those slices in one place with one model of users and sessions, so a funnel drop-off, the replay of a user falling out of it, the flag they were in, and the error they hit are the same record seen from different sides.
+Every alternative on this page is good at one or two slices of what a product generates: Amplitude and Mixpanel at events, Fullstory and LogRocket at sessions, Sentry at errors. PostHog stores all of those slices in one place with one model of users and sessions, so a funnel drop-off, the replay of a user falling out of it, the flag they were in, and the error they hit are the same record seen from different sides.
  
 The [data warehouse](/warehouse) and [CDP](/cdp) extends that power to all your business data that lives elsewhere like in Stripe, HubSpot, Postgres, Salesforce. It syncs that data in, and pushes new data back out. As a result, a question like "did the users who hit this error last week churn, and what were they paying us?" turns into one SQL query, and an agent working from [Slack](/slack), the [web app](/ai), or your editor via [the MCP](/mcp) sees the product as a whole, rather than the events one tool happens to hold.
  
@@ -692,7 +693,7 @@ The [data warehouse](/warehouse) and [CDP](/cdp) extends that power to all your 
 
 It means PostHog can dig through your product data, find what's worth fixing, and have agents do the work for you.
 
-It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
+It starts with context. A full suite of developer tools – [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
 
 From there, [Scouts](/blog/what-is-a-scout) read across all of it and sort what's worth knowing from what's just noise. What clears the bar becomes a report in your inbox: an agent picks it up, roots out the cause, and opens a PR. You review and merge.
 
@@ -728,11 +729,11 @@ See our [PostHog vs Amplitude](/compare/posthog-vs-amplitude) comparison or get 
 </details>
  
 <details>
-<summary>Can PostHog replace FullStory?</summary>
+<summary>Can PostHog replace Fullstory?</summary>
 
-For most session replay use cases, yes. FullStory has more advanced heatmaps and frustration signal detection, so dedicated UX research teams may find it more powerful. But PostHog's session replay covers most needs – and comes with analytics, feature flags, and error tracking included. 
+For most session replay use cases, yes. Fullstory has more advanced heatmaps and frustration signal detection, so dedicated UX research teams may find it more powerful. But PostHog's session replay covers most needs – and comes with analytics, feature flags, and error tracking included. 
 
-See our [PostHog vs FullStory](/compare/posthog-vs-fullstory) comparison.
+See our [PostHog vs Fullstory](/compare/posthog-vs-fullstory) comparison.
  
 </details>
  
@@ -758,7 +759,7 @@ What neither has is a connection to the product _around_ the model: PostHog's [A
 <details>
 <summary>What's the best PostHog alternative for enterprise?</summary>
 
-For enterprise product analytics, **Amplitude** has the most established enterprise track record. For enterprise session replay, **FullStory** has deep enterprise integrations and a mature DX Data layer.
+For enterprise product analytics, **Amplitude** has the most established enterprise track record. For enterprise session replay, **Fullstory** has deep enterprise integrations and a mature DX Data layer.
 
 PostHog also has an enterprise plan with SSO, SAML, and a dedicated customer success team.
 

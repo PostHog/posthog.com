@@ -8,18 +8,16 @@ import {
     generateOpenApiSpec,
     generateChangelogMd,
     generateLlmsTxt,
-    generateSdkReferencesMarkdown,
-    generateSdkTypeMarkdown,
     generatePricingMd,
     generatePlatformMd,
     generateProductPagesMarkdown,
     generateMcpMd,
     generateSlackMd,
+    generateCliMd,
     generateScaleMd,
 } from './rawMarkdownUtils'
 import { MARKDOWN_CONTENT_PATHS } from '../src/constants'
 import { pocketGuideDestination } from '../src/constants/pocketGuides'
-import { SdkReferenceData } from '../src/templates/sdk/SdkReference.js'
 import { syncStandardSiteDocuments } from './standardSite'
 
 const generateMarkdownArtifacts = async (graphql: any) => {
@@ -37,76 +35,6 @@ const generateMarkdownArtifacts = async (graphql: any) => {
     } catch (error) {
         console.error('Failed to generate API spec markdown:', error)
     }
-
-    // Generate SDK references markdown files
-
-    const sdkReferencesQuery = (await graphql(`
-        query {
-            allSdkReferences {
-                nodes {
-                    info {
-                        description
-                        id
-                        specUrl
-                        slugPrefix
-                        title
-                        version
-                    }
-                    referenceId
-                    hogRef
-                    id
-                    categories
-                    classes {
-                        description
-                        functions {
-                            category
-                            description
-                            details
-                            examples {
-                                code
-                                name
-                                id
-                            }
-                            id
-                            params {
-                                description
-                                isOptional
-                                name
-                                type
-                            }
-                            path
-                            releaseTag
-                            showDocs
-                            returnType {
-                                id
-                                name
-                            }
-                            title
-                        }
-                        id
-                        title
-                    }
-                    types {
-                        example
-                        id
-                        name
-                        path
-                        properties {
-                            description
-                            name
-                            type
-                        }
-                    }
-                    version
-                }
-            }
-        }
-    `)) as { data: { allSdkReferences: { nodes: SdkReferenceData[] } } }
-
-    sdkReferencesQuery.data.allSdkReferences.nodes.forEach((node) => {
-        generateSdkReferencesMarkdown(node)
-        generateSdkTypeMarkdown(node)
-    })
 
     // Generate pricing.md from billing API data. llms.txt and the product .md pages state the free tiers from it too.
     let billingProducts: any[] = []
@@ -173,6 +101,7 @@ const generateMarkdownArtifacts = async (graphql: any) => {
     generateProductPagesMarkdown(billingProducts)
     generateMcpMd()
     generateSlackMd()
+    generateCliMd()
     generateScaleMd()
 
     // Generate changelog.md (+ per-year archives) from build-time Roadmap nodes for LLMs/agents.

@@ -253,12 +253,14 @@ async fn call_tool(
     analytics: &McpAnalytics,
     tool: Tool,
     arguments: Option<JsonObject>, // as the agent sent them
+    meta: JsonObject,              // the request's _meta, as the client sent it
     mcp_session_id: String,
 ) -> Result<CallToolResult, std::io::Error> {
     let call = analytics.start_tool_call(
         ToolCallRequest::new(tool.name.to_string(), arguments)
             .tool(ToolRegistration::Registered(tool))
-            .transport_session(TransportSession::Id(mcp_session_id)),
+            .transport_session(TransportSession::Id(mcp_session_id))
+            .meta(meta),
     );
     match run_tool(call.arguments()).await {
         // Return what `complete` gives back: it may carry a conversation handle.
@@ -280,7 +282,8 @@ async fn run_tool(arguments: Option<&JsonObject>) -> Result<CallToolResult, std:
 
 - `call.arguments()` no longer holds the `context`, `llm_model`, or `conversation_id` arguments, when the SDK knows it added them: the tool is `ToolRegistration::Registered`, or it went through `list_tools` earlier.
 - `ToolRegistration::NotRegistered` sends `$mcp_unknown_tool` instead of a tool call. Use `ToolRegistration::NoRegistry` when you can't tell. Then the SDK removes the analytics arguments only for tools it saw in `list_tools`.
-- `ToolCallRequest` also takes the request `_meta` with `.meta()`, the HTTP request with `.http()`, your server's `Implementation` with `.server()`, the arrival time with `.started_at()`, and [event options](#event-options) with `.event_option()`.
+- Pass the request's `_meta` to `.meta()` as the client sent it, with the `io.modelcontextprotocol/` keys. The SDK reads the [client capabilities](/docs/mcp-analytics/events#client-capabilities) from it.
+- `ToolCallRequest` also takes the HTTP request with `.http()`, your server's `Implementation` with `.server()`, the arrival time with `.started_at()`, and [event options](#event-options) with `.event_option()`.
 - `TransportSession::Id` groups requests that share a session ID. For a one-client connection, create one `Connection::new()` per connection and pass `TransportSession::Connection`. Without a transport session, the call is a stateless request.
 - When the tool returns an `input_required` result, call `call.input_required(&round)` to send `$mcp_input_required`. The retry is a call of its own: add its `inputResponses` to its `ToolCallRequest` with `.input_responses(&params.input_responses)`. The SDK keeps only the `action` of each response.
 - `ToolCallError::new` labels the failure with the error's type name. Use `.error_type(...)` to set `$mcp_error_type` yourself.
