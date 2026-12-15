@@ -192,6 +192,18 @@ const query = (offset: number, options?: UseQuestionsOptions, isModerator?: bool
     })
 }
 
+class SqueakRequestError extends Error {
+    constructor(url: string, readonly status: number) {
+        super(`${url} returned ${status}`)
+    }
+}
+
+const TRANSIENT_CLIENT_STATUSES = [408, 429]
+const ERROR_RETRY_LIMIT = 5
+
+const isRetryableError = (error: Error) =>
+    !(error instanceof SqueakRequestError) || error.status >= 500 || TRANSIENT_CLIENT_STATUSES.includes(error.status)
+
 export const useQuestions = (options?: UseQuestionsOptions) => {
     const { getJwt, user } = useUser()
     const posthog = usePostHog()
@@ -206,23 +218,23 @@ export const useQuestions = (options?: UseQuestionsOptions) => {
         async (url: string) => {
             const jwt = await getJwt()
             const response = await fetch(url, user && jwt ? { headers: { Authorization: `Bearer ${jwt}` } } : undefined)
-            if (!response.ok) throw new Error(`${url} returned ${response.status}`)
+            if (!response.ok) throw new SqueakRequestError(url, response.status)
             return response.json()
         },
         {
             revalidateOnFocus: false,
             keepPreviousData: options?.keepPreviousData,
             initialSize: options?.initialPages,
+            shouldRetryOnError: isRetryableError,
+            errorRetryCount: ERROR_RETRY_LIMIT,
+            onError: (failure: Error) =>
+                posthog?.capture('squeak error', {
+                    source: 'useQuestions',
+                    options: JSON.stringify(options),
+                    error: failure.message,
+                }),
         }
     )
-
-    if (error) {
-        posthog?.capture('squeak error', {
-            source: 'useQuestions',
-            options: JSON.stringify(options),
-            error: error.message,
-        })
-    }
 
     const questions: Omit<StrapiResult<QuestionData[]>, 'meta'> = React.useMemo(() => {
         return {

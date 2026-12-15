@@ -2,12 +2,12 @@ import React, { useMemo } from 'react'
 import {
     IconBook,
     IconCalendar,
-    IconChat,
     IconCode,
     IconCursorClick,
     IconGraduationCap,
     IconHome,
     IconMapPin,
+    IconMessage,
     IconNewspaper,
     IconRocket,
     IconUser,
@@ -44,7 +44,7 @@ const navItems = (profileUrl: string) => [
     { name: 'Prompts', url: '/learn/prompts', icon: <IconCode className="text-brand-blue" /> },
     { name: 'Playground', url: '/learn/playground', icon: <IconCursorClick className="text-brand-green-darker" /> },
     { name: 'Learn with friends' },
-    { name: 'Forum', url: '/community/forum', icon: <IconChat className="text-brand-purple" /> },
+    { name: 'Forum', url: '/community/forum', icon: <IconMessage className="text-green" /> },
     {
         name: 'Discord',
         url: '/community/discord',

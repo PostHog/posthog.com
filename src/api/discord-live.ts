@@ -55,11 +55,16 @@ function toConvo(value: unknown): DiscordConvo[] {
 
 function toFeed(body: Record<string, unknown>): DiscordLiveFeed {
     const voice = (body.voice ?? {}) as Record<string, unknown>
+    const sentConvos = Array.isArray(body.convos) ? body.convos : []
+    const convos = sentConvos.flatMap(toConvo)
+    if (sentConvos.length > 0 && convos.length === 0) {
+        console.error(`discord-live sent ${sentConvos.length} convos and none passed the checks`)
+    }
     return {
         online: countOrNull(body.online),
         members: countOrNull(body.members),
         voice: { channelName: shortText(voice.channelName), count: countOrNull(voice.count) ?? 0 },
-        convos: Array.isArray(body.convos) ? body.convos.flatMap(toConvo) : [],
+        convos,
     }
 }
 

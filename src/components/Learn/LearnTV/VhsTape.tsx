@@ -7,6 +7,8 @@ import { learnVideoUrl } from './videos'
 import tapeBody from './art/vhs-tape-body.svg'
 import tapeAccent from './art/vhs-tape-accent.svg'
 import tapeLabel from './art/vhs-tape-label.svg'
+// The Permanent Marker font for the handwritten title.
+import '../Home/Show/show.css'
 
 // Server rendering has no layout to measure.
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -42,7 +44,10 @@ function TapeArt({ tape, color }: { tape: VhsTapeData; color: TapeColor }): JSX.
             <span className="absolute left-[30.07%] right-[34%] top-[42.46%] truncate font-rounded text-[2.5cqw] font-bold leading-none text-black">
                 {tape.product}
             </span>
-            <span className="absolute left-[31.12%] right-[33.74%] top-[49.96%] line-clamp-2 rotate-2 font-comic text-[3.44cqw] leading-[1.14] text-black">
+            <span
+                className="absolute left-[31.12%] right-[33.74%] top-[49.96%] line-clamp-2 rotate-2 text-[3.44cqw] leading-[1.14] text-black"
+                style={{ fontFamily: "'Permanent Marker', sans-serif" }}
+            >
                 {tape.title}
             </span>
         </span>
