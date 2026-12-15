@@ -8,7 +8,7 @@ availability:
   enterprise: full
 ---
 
-> **Note:** Local evaluation is only available in the [Node](/docs/libraries/node), [Ruby](/docs/libraries/ruby), [Go](/docs/libraries/go), [Python](/docs/libraries/python), [C#/.NET](/docs/libraries/dotnet), [PHP](/docs/libraries/php), [Java](/docs/libraries/java), [Rust](/docs/libraries/rust), [C/C++](/docs/libraries/c-cpp), and [Elixir](/docs/libraries/elixir) SDKs. It requires a [secret API key](#step-1-get-a-secret-api-key), which must **not** be used in the frontend or exposed to users.
+> **Note:** Local evaluation is only available in the [Node](/docs/libraries/node), [Ruby](/docs/libraries/ruby), [Go](/docs/libraries/go), [Python](/docs/libraries/python), [C#/.NET](/docs/libraries/dotnet), [PHP](/docs/libraries/php), [Java](/docs/libraries/java), [Rust](/docs/libraries/rust), [C/C++](/docs/libraries/c-cpp), and [Elixir](/docs/libraries/elixir) SDKs. It requires a [secret API key](#step-1-get-a-secret-api-key), which must **not** be used in the frontend or exposed to users. The Go SDK can use [workload identity](#use-workload-identity-instead-of-a-secret-api-key) instead of a secret API key.
 
 > **Note:** Creating a client for each invocation in edge/Lambda environments or stateless PHP applications loses the default in-memory flag cache between requests. This adds fetches and cold-start latency. A shared module/process client retains its cache while that runtime lives. Use an [external cache provider](/docs/feature-flags/local-evaluation/distributed-environments) to share definitions across runtimes or retain them across runtime replacement, or use regular remote flag evaluation instead.
 
@@ -72,7 +72,7 @@ import ObtainSecretAPIKey from "../../integrate/_snippets/obtain-secret-api-key.
 
 ## Step 2: Initialize PostHog with your secret API key
 
-When you initialize PostHog with your secret API key, PostHog will use the key to automatically fetch feature flag definitions. These definitions are then used to evaluate feature flags locally.
+When you initialize PostHog with your secret API key, PostHog will use the key to automatically fetch feature flag definitions. These definitions are then used to evaluate feature flags locally. In the Go SDK, you can [use workload identity](#use-workload-identity-instead-of-a-secret-api-key) to fetch the definitions instead.
 
 By default, PostHog fetches these definitions every 30 seconds (or 5 minutes in the Go SDK). However, you can change this frequency by specifying a different value in the polling interval argument.
 
@@ -85,6 +85,42 @@ By default, PostHog fetches these definitions every 30 seconds (or 5 minutes in 
 import ConfigureSecretAPIKey from "../../integrate/_snippets/configure-secret-api-key.mdx";
 
 <ConfigureSecretAPIKey />
+
+### Use workload identity instead of a secret API key
+
+> **Note:** Workload identity is only available in the [Go](/docs/libraries/go) SDK.
+
+Instead of a long-lived secret API key, the Go SDK can fetch flag definitions with a short-lived PostHog token. Set `WorkloadIdentity` in the config. The SDK exchanges your platform's OIDC token for a PostHog token, and refreshes the PostHog token before it expires.
+
+```go
+client, err := posthog.NewWithConfig("<ph_project_token>", posthog.Config{
+    Endpoint: "<ph_client_api_host>",
+    WorkloadIdentity: &posthog.WorkloadIdentity{
+        ProjectID:    12345, // Your PostHog project ID
+        SubjectToken: posthog.FileSubjectToken("/var/run/secrets/posthog/token"),
+        OnExchange: func(event posthog.WorkloadExchangeEvent) { // Optional
+            if event.Err != nil {
+                log.Printf("workload token exchange failed (%s), next retry at %s", event.Err.Code, event.NextRetry)
+            }
+        },
+    },
+})
+if err != nil {
+    log.Fatal(err)
+}
+defer client.Close()
+```
+
+`WorkloadIdentity` has these fields:
+
+- `ProjectID` (required): The ID of your PostHog project.
+- `SubjectToken` (required): The source of the OIDC token. `posthog.FileSubjectToken(path)` reads the token from a file, such as a Kubernetes projected service account token. `posthog.GCPSubjectToken()` gets the token from the Google Cloud metadata server. You can also supply the token from elsewhere with your own `posthog.SubjectTokenFunc`. The SDK passes the exchange host to it as the `audience`.
+- `ExchangeHost` (optional): The PostHog host that issues the PostHog token. If you don't set it, the SDK uses `AppHost`. If you set neither, the SDK derives the host from `Endpoint`, but only when `Endpoint` is exactly a PostHog Cloud host, such as `https://us.i.posthog.com`. For any other `Endpoint`, such as a reverse proxy, set `ExchangeHost`. The host must use `https`, unless you set `AllowInsecureAppHost`.
+- `OnExchange` (optional): A function that the SDK calls after each exchange. The `WorkloadExchangeEvent` has the token's `ExpiresAt` time, or the `Err` and the `NextRetry` time when the exchange failed.
+
+You can't set `WorkloadIdentity` together with `SecretKey` or `PersonalApiKey`. Event capture and remote flag evaluation still use the project token.
+
+A failed exchange never stops flag evaluation. The SDK keeps the flag definitions it already has, and retries the exchange. If PostHog rejects the exchange, the SDK retries it every 5 minutes.
 
 ## Step 3: Evaluate your feature flag
 
