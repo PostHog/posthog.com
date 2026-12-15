@@ -86,9 +86,9 @@ The ELI5 version is that they cost less to ingest and process, so we're passing 
 
 Here's the slightly longer version:
 
--   When you call `posthog.identify` or capture an event from an identified user, we do a bunch of processing to create, update, or merge person profiles in our backend. These are stored in Postgres, separate from our events tables in ClickHouse, making this one of the most complex and expensive steps in [our ingestion pipeline](/docs/how-posthog-works/ingestion-pipeline).
+-   When you call `posthog.identify` or capture an event from an identified user, we do a bunch of processing to create, update, or merge person profiles in our backend. These are stored in Postgres, separate from our events tables in our warehouse, making this one of the most complex and expensive steps in [our ingestion pipeline](/docs/how-posthog-works/ingestion-pipeline).
 
--   When ingesting anonymous events, we can entirely rely on our cheaper, faster ClickHouse tables. For example, we use a sessions table to capture session properties, such as the referring domain and the URLs visited.
+-   When ingesting anonymous events, we can entirely rely on our cheaper, faster warehouse tables. For example, we use a sessions table to capture session properties, such as the referring domain and the URLs visited.
 
 -   This lets us charge you much less for these events, saving you money and enabling many use cases that would have been cost prohibitive before.
 

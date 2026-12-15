@@ -12,17 +12,52 @@ const convert = (html: string) =>
     postProcessMarkdown(createTurndownService('MCP Analytics').turndown(preprocessHtmlForTabs(html)), 'MCP Analytics')
 
 test('exports one title without page and code actions', () => {
-    const markdown = convert(`<button aria-label="Copy this page as Markdown">Copy page</button>
+    // Each control sits in the markup `Audience.Humans` renders.
+    const markdown = convert(`<div class="contents" data-audience="humans"><button>Copy page</button></div>
         <h1>MCP Analytics</h1><p>Call <code>instrument()</code>.</p>
         <div class="not-prose"><button><code>npx @posthog/wizard</code></button>
-        <a href="/wizard" data-md-export="skip">Learn more</a></div>
-        <div class="code-block"><button class="ask-posthog-ai-code-snippet">PostHog AI</button>
+        <div class="contents" data-audience="humans"><a href="/wizard">Learn more</a></div></div>
+        <div class="code-block"><div class="contents" data-audience="humans"><button>PostHog AI</button></div>
         <pre><code class="language-python">instrument(server, posthog)</code></pre></div>`)
     assert.equal(
         markdown,
         '# MCP Analytics\n\nCall `instrument()`.\n\n`npx @posthog/wizard`\n\n```python\ninstrument(server, posthog)\n```'
     )
     assert.equal(extractTitleFromHtml('<title>MCP Analytics - Docs - PostHog</title>'), 'MCP Analytics')
+})
+
+test('keeps the agents slot of Audience and drops its humans slot', () => {
+    // The markup `components/Docs/Audience.tsx` renders for each slot.
+    const markdown = convert(`<h1>MCP Analytics</h1>
+        <div class="contents" data-audience="humans"><p>Paste this prompt into your agent.</p></div>
+        <div class="hidden" data-audience="agents"><p>Follow these steps from top to bottom.</p></div>`)
+
+    assert.equal(markdown, '# MCP Analytics\n\nFollow these steps from top to bottom.')
+})
+
+test('exports Steps as plain sections without the step list and numbers', () => {
+    // The markup `components/Docs/Steps.tsx` renders for two steps.
+    const step = (number: number, title: string, body: string) => `<li class="flex w-full group relative">
+        <div class="contents" data-audience="humans"><div class="hidden lg:block absolute"></div>
+        <div class="hidden lg:flex items-start"><div><div class="pt-2 pb-3"><span>${number}</span></div></div></div></div>
+        <div class="min-w-0 flex-1"><div class="relative pl-2"><div class="flex items-center gap-2"><h2 id="${title
+            .toLowerCase()
+            .replace(/ /g, '-')}">${title}</h2></div></div>
+        <div class="mt-4 mb-4"><p>${body}</p></div></div></li>`
+
+    const markdown = convertHtmlToAgentMarkdown(
+        `<h1>Caddy</h1><section><ol class="ml-0 pl-0" data-md-steps="">
+        ${step(1, 'Create a Caddyfile', 'Create a file named Caddyfile.')}
+        ${step(2, 'Start Caddy', 'Run caddy run.')}
+        </ol></section>`,
+        'Caddy',
+        '/docs/advanced/proxy/caddy'
+    )
+
+    assert.ok(
+        markdown.includes('## Create a Caddyfile\n\nCreate a file named Caddyfile.\n\n## Start Caddy\n\nRun caddy run.')
+    )
+    assert.ok(!/^\s*\d+\.\s/m.test(markdown))
 })
 
 test('keeps empty table cells and inline formatting in their columns', () => {
@@ -76,7 +111,7 @@ test('preserves blank lines and indentation in highlighted code', () => {
 test('exports agent sections, code labels, and region metadata without page controls', () => {
     const html = `<main><h1>Agent docs</h1>
         <h2 id="install">Install <span>Recommended</span></h2>
-        <div class="code-block"><div class="bg-accent"><div data-md-export="skip"><span>Terminal</span></div></div>
+        <div class="code-block"><div class="bg-accent"><div class="contents" data-audience="humans"><div><span>Terminal</span></div></div></div>
         <pre><code class="language-bash">npm install posthog-js</code></pre></div>
         <div class="code-block"><div class="bg-accent"><div><span>vite.config.ts</span></div></div>
         <pre><code class="language-typescript">const client = posthog</code></pre></div>

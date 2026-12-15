@@ -33,7 +33,13 @@ API tokens expire after 30 days of inactivity, so SafetyCulture recommends a ser
 
 <SyncModes />
 
-Inspections, inspection items, templates, and actions support incremental sync on `modified_at` via SafetyCulture's server-side `modified_after` filter. The other tables are full refresh only.
+These tables support incremental sync:
+
+- `inspections`, `inspection_items`, `templates`, `actions`, and `contractor_companies` on `modified_at`, via SafetyCulture's server-side `modified_after` filter.
+- `schedule_occurrences` on `due_time`. Each sync starts 45 days before the latest synced `due_time`, because an occurrence can change status until its due time.
+- `activity_log_events` on `event_at`. Each sync starts 3 days before the latest synced `event_at`, because a client that was offline can upload an event late.
+
+All other tables use full refresh.
 
 ## Configuration
 

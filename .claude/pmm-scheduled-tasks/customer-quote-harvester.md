@@ -15,7 +15,7 @@ Every other Monday at 9am PT, run a customer quote harvest for me.
 
 ## What counts as a quote
 
-Mentions of: error tracking, exceptions, Sentry, Bugsnag, session replay, replay AI/vision, FullStory, LogRocket, Hotjar, logs, observability, Datadog, New Relic, Splunk. Verbatim only — use … for trimmed middles. Drop duplicates. **5 strong quotes beat 20 mediocre ones.**
+Mentions of: error tracking, exceptions, Sentry, Bugsnag, session replay, replay AI/vision, Fullstory, LogRocket, Hotjar, logs, observability, Datadog, New Relic, Splunk. Verbatim only — use … for trimmed middles. Drop duplicates. **5 strong quotes beat 20 mediocre ones.**
 
 ## Permission tagging
 

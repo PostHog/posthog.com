@@ -6,7 +6,7 @@ showTitle: true
 
 ## Your first few weeks
 
-Welcome to the PostHog's Onboarding team! We only hire about 1 in 400 applicants, so you've done well to make it here! Unlike a lot of companies, we don't have a super-long onboarding process and would prefer you to be up and running with your customer base as quickly as possible. 
+Welcome to the PostHog's <SmallTeam slug="scaled-customer-success">Onboarding team</SmallTeam>! We only hire about 1 in 400 applicants, so you've done well to make it here! Unlike a lot of companies, we don't have a super-long onboarding process and would prefer you to be up and running with your customer base as quickly as possible. 
 
 Here are the things you should focus on in your first few weeks at PostHog to help you achieve that. 
 
@@ -17,8 +17,8 @@ Below is a rough plan for your first month - use it as a guide, not a contract. 
 ## Day 1
 
 - Familiarize yourself with [how we work at PostHog](/handbook/company/culture).
-- Meet with [Magda](/community/profiles/33065), who will run through this plan and answer any questions you may have. In addition, come equipped to talk about any nuances around how you prefer to work (e.g., schedules, family time, etc.).
-- Setup relevant [tools](/handbook/growth/sales/sales-and-cs-tools) and check out [tools](/handbook/scaled-customer-success/scaled-customer-success-team#tooling) specific for the Onboarding team.
+- Meet with <TeamMember name="Magda Olszewska" showOnlyFirstName />, who will run through this plan and answer any questions you may have. In addition, come equipped to talk about any nuances around how you prefer to work (e.g., schedules, family time, etc.).
+- Setup relevant [tools](/handbook/growth/sales/sales-and-cs-tools) and check out [tools](/handbook/scaled-customer-success/scaled-customer-success-team#tooling) specific for the <SmallTeam slug="scaled-customer-success">Onboarding team</SmallTeam>.
 - If you start on a Monday, join your first PostHog All Hands (at 4.30 pm UK/8.30 am PT) and be prepared to have a strong opinion on whether pineapple belongs on pizza.
 - If you start on a Monday, join your first Onboarding standup.
   - We fill in a GitHub issue every week before this meeting, so we are prepared for the discussion topics. Magda will add your GitHub handle to the template.
@@ -27,7 +27,7 @@ Below is a rough plan for your first month - use it as a guide, not a contract. 
 
 This week is about getting set up and learning how we talk about PostHog. You'll feel extremely unproductive, and that's fine - the aim is to set yourself up for in-person onboarding. Read everything you can, work through the product fundamentals, and gather questions we can work through together.
 
- - Confirm that you have been added as a member to the [PostHog organization in GitHub](https://github.com/PostHog?view_as=member). [Fraser](/community/profiles/30207) can add you if you haven't.
+ - Confirm that you have been added as a member to the [PostHog organization in GitHub](https://github.com/PostHog?view_as=member). <TeamMember name="Fraser Hopper" showOnlyFirstName /> can add you if you haven't.
  - Work your way through your onboarding checklist that a member of the <SmallTeam slug="people" /> should have created and sent a link to.
  - Ask team members in your region to be invited to some customer calls so you can gain an understanding of how we work with customers.
  - Check out some [BuildBetter](https://app.buildbetter.app/) and <PrivateLink url="https://us-26000.app.gong.io/library/company?workspace-id=8823646477612786274&amp;folder-id=5690024503570726123">Gong</PrivateLink> calls and add yourself to a bunch of Slack channels - get immersed in what our customers are saying.
@@ -42,7 +42,7 @@ This week is about getting set up and learning how we talk about PostHog. You'll
 
 - Shadow more live calls and listen to more [BuildBetter](https://app.buildbetter.app/) recordings. Check out our <PrivateLink url="https://app.buildbetter.app/folders/14521">Onboarding folder</PrivateLink>, where you can also find sessions on productivity and workflows.
 - Explore Customer Analytics and [Metabase](https://posthog.com/handbook/onboarding/metabase-account-analysis) – take note of any questions you have to go through during in-person onboarding.
-- Try running through the [onboarding exercise](/handbook/customer-success/new-hire-onboarding-exercise) that [Kaya](/community/profiles/34037) designed to test your skills for working with customer accounts.
+- Try running through the [onboarding exercise](/handbook/customer-success/new-hire-onboarding-exercise) that <TeamMember name="Kaya Thomas" showOnlyFirstName /> designed to test your skills for working with customer accounts.
 - Towards the end of the week, schedule a demo and feedback session with Magda. We might need to do a couple of iterations over the next few weeks as you take on board feedback, don't worry if that's the case!
 - Get comfortable with the PostHog [Docs](/docs) around our main products.
 - Learn how to think about each product. As you go through the fundamentals, for each product you're trying to be able to answer:
@@ -75,7 +75,7 @@ This is when you start working with your customers. Reach out, take the first ca
 - Focus on taking more and more ownership on calls so that team members are just there as a safety net.  
 - Continue to meet with customers - very quickly, you should be doing these solo. The customers you are working with will mostly just be getting started, so you'll see a lot of very familiar patterns emerge.
 - Evaluate implementations as you go - is the customer set up well, are they getting value? The [basic implementation review](https://posthog.com/handbook/customer-success/foundation-check) and [health check](https://posthog.com/handbook/customer-success/health-checks) are the structured ways to do this.
-- Set up a call with [Daniel](https://posthog.com/community/profiles/34722) to get a "soft intro" to Customer Analytics playbooks, segments, and our internal metrics. It's not a deep-dive - just getting familiar.
+- Set up a call with <TeamMember name="Daniel Danilov" showOnlyFirstName /> to get a "soft intro" to Customer Analytics playbooks, segments, and our internal metrics. It's not a deep-dive - just getting familiar.
 - Keep working on your product knowledge. You can find a couple of [exercises here](/handbook/scaled-customer-success/scaled-customer-success-team#how-to-deepen-your-knowledge).
 
 ## How do I know if I'm on track?
@@ -92,7 +92,7 @@ This is when you start working with your customers. Reach out, take the first ca
  - You've embraced PostHog's culture: You're the driver, you take initiative, prioritize your time well, and work independently.
 
 **By the end of month 2:**
- - You're a PostHog power user - most questions you raise can only be answered by product engineers rather than the support team.
+ - You're a PostHog power user - most questions you raise can only be answered by product engineers rather than the <SmallTeam slug="support">support team</SmallTeam>.
  - You should show steady growth in both call volume and outreach activity, with a minimum of 15 outreach emails sent per day.
  - You fully participate in team discussions and contribute to team projects. You raise the bar.
 

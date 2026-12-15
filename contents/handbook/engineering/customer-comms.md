@@ -17,6 +17,6 @@ For how we review, target, and categorize emails in PostHog Workflows, see the [
 
 ## Staying on top of what ships
 
-If you write or coordinate customer comms, join the <PrivateLink url="https://posthog.slack.com/archives/C099B0YCULT"><code>#changelog</code></PrivateLink> internal Slack channel — it's the lowest-friction way to know what's just shipped. It's owned by the [Wizard & Docs team](/teams/wizard-and-docs) and updated constantly as PRs merge.
+If you write or coordinate customer comms, join the <PrivateLink url="https://posthog.slack.com/archives/C099B0YCULT"><code>#changelog</code></PrivateLink> internal Slack channel — it's the lowest-friction way to know what's just shipped. It's owned by the <SmallTeam slug="wizard-and-docs">Wizard & Docs team</SmallTeam> and updated constantly as PRs merge.
 
 The channel is populated by agentic workflows that scan merged PRs and feature flag changes in `posthog/posthog` and summarize them into it. PRs that are still behind a feature flag stay out, based on the *Release status* section of the `posthog/posthog` PR template. See [how to publish changelog](/handbook/wizard-and-docs/how-to-publish-changelog) for the full flow.

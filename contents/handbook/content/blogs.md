@@ -61,14 +61,14 @@ Decide who the post is for and how it'll reach them *before* you write it, not a
 
 ## Submitting for review
 
-All blogs must be reviewed by someone on the Editorial Team before publishing.
+All blogs must be reviewed by someone on the <SmallTeam slug="editorial" /> before publishing.
 
 Before you submit, make sure you have:
 
-1. A **hero image**. The Editorial team can do this for you. 
+1. A **hero image**. The <SmallTeam slug="editorial">Editorial team</SmallTeam> can do this for you. 
 2. An author entry in [`src/data/authors.json`](https://github.com/PostHog/posthog.com/blob/master/src/data/authors.json). The `handle` you add there is what goes in the `author` field of your frontmatter – see [metadata](/handbook/content/metadata) for the format.
 
-To submit, simply create **a pull request.** Add your `.md` file to [`/contents/blog`](https://github.com/PostHog/posthog.com/tree/master/contents/blog) in the [posthog.com repo](https://github.com/PostHog/posthog.com). It will automatically add the Editorial Team as reviewers.
+To submit, simply create **a pull request.** Add your `.md` file to [`/contents/blog`](https://github.com/PostHog/posthog.com/tree/master/contents/blog) in the [posthog.com repo](https://github.com/PostHog/posthog.com). It will automatically add the <SmallTeam slug="editorial" /> as reviewers.
 
 Please tell us if/how much you used AI to write and how much AI writing made it into your final draft.
 

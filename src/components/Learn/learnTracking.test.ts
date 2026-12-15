@@ -260,16 +260,22 @@ for (const initiallyAvailable of [false, true]) {
     } at mount) once`, (t) => {
         const { window, root } = browser(t)
         const snippetCalls: unknown[] = []
+        const chaptersMarkedRead: unknown[][] = []
         window.posthog = initiallyAvailable ? { capture: (...args: unknown[]) => snippetCalls.push(args) } : undefined
-        let reachedEnd: (entries: Array<{ isIntersecting: boolean }>) => void = () =>
-            assert.fail('The chapter observer must mount')
+        type Intersection = { target: Element; isIntersecting: boolean }
+        let intersect: (entries: Intersection[]) => void = () => assert.fail('The chapter observer must mount')
+        let observed: Element[] = []
+        const show = (sentinel: 'halfway' | 'end') =>
+            intersect([{ target: observed[sentinel === 'halfway' ? 0 : 1], isIntersecting: true }])
         let disconnected = false
         window.IntersectionObserver = class {
-            constructor(callback: typeof reachedEnd) {
-                reachedEnd = callback
+            constructor(callback: typeof intersect) {
+                intersect = callback
+                observed = []
             }
             observe(target: Element) {
                 assert.ok(target.isConnected)
+                observed.push(target)
             }
             disconnect() {
                 disconnected = true
@@ -297,7 +303,10 @@ for (const initiallyAvailable of [false, true]) {
             './Cover': () => null,
             './bookOpening': { openPocketGuide: () => undefined },
             './chapterProgress': {
-                useMarkChapterReadOnMove: () => () => undefined,
+                useMarkChapterRead:
+                    () =>
+                    (...args: unknown[]) =>
+                        chaptersMarkedRead.push(args),
                 useReadChapterSlugs: () => new Set(),
             },
             './bookContext': { useEntry: () => ({}) },
@@ -321,13 +330,16 @@ for (const initiallyAvailable of [false, true]) {
                 React.createElement(Surface, { volumeId: 'product-analytics', chapter: '101', basePath: '/learn' })
             )
         )
-        reachedEnd([{ isIntersecting: true }])
         const tick = (seconds: number) => {
             for (let second = 0; second < seconds; second++) {
                 for (const callback of [...timers]) callback()
             }
         }
         tick(initiallyAvailable ? 9 : 11)
+        assert.equal(chaptersMarkedRead.length, 0)
+        show('halfway')
+        assert.deepEqual(chaptersMarkedRead, [['product-analytics', '101']])
+        show('end')
         const captures: unknown[][] = []
         window.posthog = { capture: (...args: unknown[]) => captures.push(args) }
         assert.equal(captures.length, 0)
@@ -338,7 +350,7 @@ for (const initiallyAvailable of [false, true]) {
             )
         )
         tick(10)
-        reachedEnd([{ isIntersecting: true }])
+        show('end')
         assert.equal(captures.length, 1)
         assert.equal(captures[0][0], 'learn_chapter_engaged')
         assert.deepEqual(JSON.parse(JSON.stringify(captures[0][1])), {
@@ -346,6 +358,7 @@ for (const initiallyAvailable of [false, true]) {
             chapter: '101',
             threshold: '10_visible_seconds_and_end_reached',
         })
+        assert.deepEqual(chaptersMarkedRead, [['product-analytics', '101']])
         assert.deepEqual(snippetCalls, [])
         assert.equal(timers.size, 0)
         act(() => root.unmount())

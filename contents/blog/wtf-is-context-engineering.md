@@ -111,10 +111,10 @@ Together, these advancements let teams aim for [software factories](/newsletter/
 
 At PostHog, our context engineers started out as technical writers. When the docs team took over development of the Wizard, their job became maintaining what the agent knows, which tools it can use, and how its output gets checked – and that's when they renamed both their team and job titles.
 
-Here are a few examples of common tasks our context engineers in our [Wizard & Docs Team](/teams/wizard-and-docs) do to improve and maintain the PostHog Wizard:
+Here are a few examples of common tasks our context engineers in our <SmallTeam slug="wizard-and-docs" /> do to improve and maintain the PostHog Wizard:
 
 - **Create feedback loops** to identify fixes and opportunities. For example, we instruct the PostHog Wizard to [report back](/newsletter/fix-your-agents#3-ask-agents-for-feedback-directly) any problems it faced after each run. This gives us a live feed of issues to investigate, like old docs or redundant instructions.
-- **Adopt new tech and tools** by making tradeoffs between accuracy, cost, and duration. With every new major model release, our Wizard & Docs Team runs internal [benchmarks](https://github.com/PostHog/wizard-workbench) to figure out if it's worth upgrading our base models.
+- **Adopt new tech and tools** by making tradeoffs between accuracy, cost, and duration. With every new major model release, our <SmallTeam slug="wizard-and-docs" /> runs internal [benchmarks](https://github.com/PostHog/wizard-workbench) to figure out if it's worth upgrading our base models.
 - **Limit agent scopes** by codifying our stance on what *not* to do. Several of the [commandments](https://github.com/PostHog/context-mill/blob/main/context/commandments.yaml) we give agents are to explicitly set boundaries of its job (e.g., "don't change existing feature flag names in customers' code").
 - **Evaluate automated runs** and course correct when needed. Whenever someone updates PostHog docs or code, the `wizard-ci` runs evals and delivers the reports in companion PRs. Our context engineers review these and keep a pulse on what's normal, or what needs human intervention.
 
