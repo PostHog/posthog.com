@@ -1,8 +1,8 @@
 import React from 'react'
 import { CallToAction } from 'components/CallToAction'
-import { motion } from 'framer-motion'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import IntegrationPrompt from 'components/IntegrationPrompt'
+import { Popover } from 'components/UI/Popover'
 import Link from 'components/Link'
 import { IconHeadset, IconPlayFilled } from '@posthog/icons'
 import { IconDiscord, IconMCP } from 'components/OSIcons'
@@ -43,6 +43,7 @@ export const ProductCTAs = ({
     buttons?: CTAButtons
 }) => {
     const [showIntegrationPrompt, setShowIntegrationPrompt] = useState(false)
+    const integrationAnchor = useRef<HTMLSpanElement>(null)
     return (
         <>
             <div className="@container">
@@ -71,28 +72,34 @@ export const ProductCTAs = ({
                         >
                             Get started - free
                         </CallToAction>
-                        <CallToAction
-                            type="secondary"
-                            size="lg"
-                            onClick={() => setShowIntegrationPrompt((current) => !current)}
+                        <span ref={integrationAnchor} className="grid">
+                            <CallToAction
+                                type="secondary"
+                                size="lg"
+                                onClick={() => setShowIntegrationPrompt((current) => !current)}
+                            >
+                                Install with AI
+                            </CallToAction>
+                        </span>
+                        <Popover.Root
+                            open={showIntegrationPrompt}
+                            onOpenChange={(open, { event }) => {
+                                if (!open && integrationAnchor.current?.contains(event?.target as Node)) return
+                                setShowIntegrationPrompt(open)
+                            }}
                         >
-                            Install with AI
-                        </CallToAction>
+                            <Popover.Popup
+                                anchor={integrationAnchor}
+                                align="start"
+                                className="w-96 p-4 [&_h3]:mt-0 [&_h3]:text-lg [&_h3]:font-bold [&_p]:mb-3 [&_p]:mt-1"
+                            >
+                                <Popover.Arrow />
+                                <IntegrationPrompt command={wizardCommand} />
+                            </Popover.Popup>
+                        </Popover.Root>
                     </div>
                 )}
             </div>
-            <motion.div
-                className="overflow-hidden"
-                initial={{ height: 0 }}
-                animate={{ height: showIntegrationPrompt ? 'auto' : 0 }}
-            >
-                <div
-                    data-scheme="secondary"
-                    className="mt-4 p-4 border border-primary rounded-md bg-primary [&_h3]:mt-0 [&_ul]:mb-0 [&_ul]:p-0"
-                >
-                    <IntegrationPrompt command={wizardCommand} />
-                </div>
-            </motion.div>
 
             {links.length > 0 && (
                 <p className="!text-sm flex flex-wrap items-center gap-2 mt-4 justify-start">
