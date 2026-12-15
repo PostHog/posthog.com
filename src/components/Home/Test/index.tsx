@@ -203,7 +203,7 @@ const HeroExperimentVariant = ({ variant }: { variant: HeroExperimentVariant }) 
             heading="How PostHog works"
             showScale={false}
         />
-        <ScaleSection heading="Scaling infra is our problem, not yours" description={HERO_EXPERIMENT_SCALE_INTRO} />
+        <ScaleSection heading="Scaling is our problem, not yours" description={HERO_EXPERIMENT_SCALE_INTRO} />
         <Customers title="Here are some logos (of real users)" subtitle="Join 500,000+ teams shipping with PostHog" />
         <ShamelessCTASection />
     </>
