@@ -466,7 +466,7 @@ function DebateOfTheMonth({ post }: { post?: ForumPost }): JSX.Element {
                     ))}
                     <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 text-sm font-semibold text-secondary @2xl:block"
+                        className="pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 text-base font-bold text-secondary @2xl:block"
                     >
                         vs.
                     </span>

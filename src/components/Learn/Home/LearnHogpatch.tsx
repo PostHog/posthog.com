@@ -268,7 +268,7 @@ export default function LearnHogpatch(): JSX.Element {
             </section>
 
             <section>
-                <h2 className="m-0 text-xl font-bold">Questions</h2>
+                <h2 className="m-0 text-xl font-bold">FAQ</h2>
                 <Accordion
                     className="mt-3 rounded-md border border-primary bg-primary px-4"
                     defaultValue="item-0"
