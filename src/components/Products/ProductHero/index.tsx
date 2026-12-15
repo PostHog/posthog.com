@@ -33,7 +33,7 @@ export default function ProductHero({ color = 'blue' }: ProductHeroProps): JSX.E
                 </div>
             </div>
             {hero?.visual}
-            <div className="relative mt-8 flex justify-center @3xl:absolute @3xl:right-4 @3xl:-bottom-24 @3xl:mt-0">
+            <div className="relative mt-8 -mb-32 flex justify-center @3xl:absolute @3xl:mb-0 @3xl:right-4 @3xl:-bottom-24 @3xl:mt-0">
                 <FreeTierReceipt />
             </div>
         </div>
