@@ -29,5 +29,5 @@ Not all survey features are available on every SDK. See the [SDK feature support
 ## Troubleshooting
 
 - Update your SDK and run a clean build if you experience issues.
-- `posthog-android >= 3.49.0` auto-discovers `PostHogSurveysComposeDelegate` when `posthog-android-surveys-compose` is on the classpath. Without it, `PostHogSurveysConfig.surveysDelegate` falls back to `PostHogSurveysDefaultDelegate`, which only logs survey events and renders no UI (or pass a custom `PostHogSurveysDelegate`).
+- `posthog-android >= 3.49.0` auto-discovers `PostHogSurveysComposeDelegate` when `posthog-android-surveys-compose` is on the classpath. Without that artifact, the SDK renders no survey UI.
 - If surveys aren't shown, confirm `surveys = true` is set in your config and surveys are enabled in [project settings](https://app.posthog.com/settings/project-surveys).
