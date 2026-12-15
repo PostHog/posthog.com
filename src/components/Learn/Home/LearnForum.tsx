@@ -43,14 +43,17 @@ const QUOTE_LENGTH = 220
 const MIN_REPLY_LENGTH = 80
 const QUOTE_SOURCE_LENGTH = 2000
 const TRENDING_LIMIT = 4
-const DEBATE_SIDE_TAPES = ['bg-brand-coral -rotate-2', 'bg-brand-teal rotate-1']
+const DEBATE_SIDE_TAPES = [
+    'bg-brand-coral-lighter text-brand-coral-darker -rotate-2',
+    'bg-brand-teal-lighter text-brand-teal-darker rotate-1',
+]
 const TRENDING_GUIDE_DAYS = 14
 const TRENDING_VOICE_LIMIT = 3
 const TAPES = [
-    'bg-brand-lemon -rotate-2',
-    'bg-brand-teal rotate-1',
-    'bg-brand-coral -rotate-1',
-    'bg-brand-purple rotate-2',
+    'bg-brand-yellow-lighter text-brand-yellow-darker -rotate-2',
+    'bg-brand-teal-lighter text-brand-teal-darker rotate-1',
+    'bg-brand-coral-lighter text-brand-coral-darker -rotate-1',
+    'bg-brand-purple-lighter text-brand-purple-darker rotate-2',
 ]
 
 const MENTION_ID = /@([\w-]+)\/\d+/g
@@ -343,7 +346,7 @@ function TrendingCard({ thread, tape }: { thread: TrendingThread; tape: string }
                 className="relative flex h-full flex-col rounded-md border border-primary bg-primary p-4 pt-5 !text-primary !no-underline hover:border-secondary"
             >
                 <span
-                    className={`absolute -top-3 left-3 max-w-[calc(100%-1.5rem)] truncate px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-black shadow-sm ${tape}`}
+                    className={`absolute -top-3 left-3 max-w-[calc(100%-1.5rem)] truncate px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider shadow-sm ${tape}`}
                 >
                     {thread.reason}
                 </span>
@@ -438,9 +441,11 @@ function DebateOfTheMonth({ post }: { post?: ForumPost }): JSX.Element {
         <section className="mb-12">
             <h2 className="m-0 text-xl font-bold">Debate of the month</h2>
             <div className="mt-4">
-                {/* A yellow highlighter on the question, to go with the tape labels on each side */}
+                {/* Brand highlighter: the lighter tone behind, the darker tone for the text */}
                 <p className="m-0 px-5 pb-2 text-center text-xl font-bold leading-relaxed">
-                    <span className="box-decoration-clone bg-brand-lemon px-2 py-0.5 text-black">{debate.title}</span>
+                    <span className="box-decoration-clone bg-brand-yellow-lighter px-2 py-0.5 text-brand-yellow-darker">
+                        {debate.title}
+                    </span>
                 </p>
                 <div className="group/debate relative grid @2xl:grid-cols-2">
                     {sides.map(({ label, quote, replier }, position) => (
@@ -450,7 +455,7 @@ function DebateOfTheMonth({ post }: { post?: ForumPost }): JSX.Element {
                             className="group/side flex h-full flex-col gap-4 p-5 !text-primary !no-underline transition-opacity duration-200 ease-out group-hover/debate:opacity-60 hover:!opacity-100 motion-reduce:transition-none @2xl:px-10 @2xl:py-6"
                         >
                             <span
-                                className={`self-start px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-black shadow-sm ${DEBATE_SIDE_TAPES[position]}`}
+                                className={`self-start px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider shadow-sm ${DEBATE_SIDE_TAPES[position]}`}
                             >
                                 {label}
                             </span>
@@ -485,7 +490,7 @@ function AnswerOfTheMonth({ answer }: { answer: ReplyOnThread }): JSX.Element {
             className="relative flex h-full flex-col p-5 !text-primary !no-underline hover:bg-accent"
         >
             <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-secondary">
-                <span className="flex size-5 items-center justify-center rounded-sm border border-primary bg-brand-lemon text-xs text-black">
+                <span className="flex size-5 items-center justify-center rounded-sm border border-primary bg-brand-yellow-lighter text-xs text-brand-yellow-darker">
                     1
                 </span>
                 {firstName(replier)}&rsquo;s answer of the month
@@ -506,9 +511,9 @@ function AnswerOfTheMonth({ answer }: { answer: ReplyOnThread }): JSX.Element {
 
 const PODIUM_SIZE = 3
 const PODIUM_STEPS = [
-    { place: 2, height: 'h-16', color: 'bg-brand-teal' },
-    { place: 1, height: 'h-24', color: 'bg-brand-lemon' },
-    { place: 3, height: 'h-12', color: 'bg-brand-coral-lighter' },
+    { place: 2, height: 'h-16', color: 'bg-brand-teal-lighter text-brand-teal-darker' },
+    { place: 1, height: 'h-24', color: 'bg-brand-yellow-lighter text-brand-yellow-darker' },
+    { place: 3, height: 'h-12', color: 'bg-brand-coral-lighter text-brand-coral-darker' },
 ]
 
 type TopReplier = { replier: Replier; replies: ReplyOnThread[] }
@@ -565,7 +570,7 @@ function TopRepliers({ replies, isLoaded }: { replies: ReplyOnThread[]; isLoaded
                                         </span>
                                     )}
                                     <span
-                                        className={`mt-1 flex w-full items-start justify-center rounded-t-sm border border-b-0 border-primary pt-2 text-2xl font-bold text-black ${height} ${color}`}
+                                        className={`mt-1 flex w-full items-start justify-center rounded-t-sm border border-b-0 border-primary pt-2 text-2xl font-bold ${height} ${color}`}
                                     >
                                         {place}
                                     </span>
