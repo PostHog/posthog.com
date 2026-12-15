@@ -7,6 +7,7 @@ import ActScene from './Act/ActScene'
 import SelfDriveScene from './SelfDrive/SelfDriveScene'
 import Link from 'components/Link'
 import Highlights, { useStaticScaleData } from 'components/Scale/Highlights'
+import { PREVIEW_SCALE_DATA } from './previewScaleData'
 import { SOURCES_URL, useSourceCountLabel } from './sourceCount'
 
 const StepLink = ({ to, children }: { to: string; children: React.ReactNode }): JSX.Element => (
@@ -115,7 +116,8 @@ export const HERO_EXPERIMENT_STEPS: Step[] = [
 ]
 
 export const ScaleSection = ({ className }: { className?: string }): JSX.Element | null => {
-    const scaleData = useStaticScaleData()
+    // PREVIEW ONLY: remove the fallback before merge.
+    const scaleData = useStaticScaleData() ?? PREVIEW_SCALE_DATA
     return scaleData ? <Highlights data={scaleData} headingLevel="h2" className={className} /> : null
 }
 
