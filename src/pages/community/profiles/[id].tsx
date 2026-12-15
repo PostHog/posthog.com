@@ -1,5 +1,5 @@
 import React, { ChangeEventHandler, useEffect, useMemo, useRef, useState } from 'react'
-import { PageProps } from 'gatsby'
+import { PageProps, navigate } from 'gatsby'
 import SEO from 'components/seo'
 import { GitHub, LinkedIn, Twitter } from 'components/Icons'
 import Link from 'components/Link'
@@ -53,6 +53,9 @@ import { IconDiscord, IconNoEntry, IconStrapi } from 'components/OSIcons'
 import Points from 'components/Points'
 import ConnectedAccounts from 'components/Squeak/components/ConnectedAccounts'
 import { useWindow } from '../../../context/Window'
+import { useApp } from '../../../context/App'
+import { LearnLayout, useHasLearnSidebar } from 'components/Learn/Home/LearnSidebar'
+import ProfileActivity from 'components/Learn/Home/ProfileActivity'
 
 dayjs.extend(relativeTime)
 
@@ -323,6 +326,7 @@ const AvatarBlock = ({
     setFieldValue,
     values,
     errors,
+    fill = false,
 }: {
     profile: ProfileData
     isEditing: boolean
@@ -330,6 +334,8 @@ const AvatarBlock = ({
     setFieldValue: (field: string, value: string) => void
     values: any
     errors: any
+    /** The Learn view: the card grows to the height of its row, and the picture fills the extra height. */
+    fill?: boolean
 }) => {
     const { isModerator } = useUser()
     const inputRef = useRef<HTMLInputElement>(null)
@@ -355,7 +361,11 @@ const AvatarBlock = ({
     }, [values.avatar])
 
     return (
-        <div className="relative flex flex-col items-center mb-4 bg-primary rounded-md overflow-hidden border border-primary">
+        <div
+            className={`relative flex flex-col items-center mb-4 bg-primary rounded-md overflow-hidden border border-primary ${
+                fill ? 'grow' : ''
+            }`}
+        >
             {isEditing && (
                 <div className="absolute right-0 top-0 flex items-center">
                     <div className="relative p-2 border-l border-b border-primary rounded-bl-md bg-primary overflow-hidden">
@@ -379,7 +389,14 @@ const AvatarBlock = ({
                     )}
                 </div>
             )}
-            <Avatar className="w-full border-b border-primary" src={imageURL} color={profile.color} />
+            <Avatar
+                // Square at least, then taller to fill the card, with the photo cropped to cover it
+                className={`w-full border-b border-primary ${
+                    fill ? 'relative grow [&>img]:absolute [&>img]:inset-0 [&>img]:h-full [&>img]:object-cover' : ''
+                }`}
+                src={imageURL}
+                color={profile.color}
+            />
             {isEditing ? (
                 <div className="p-3 w-full space-y-3">
                     <Input
@@ -1240,11 +1257,52 @@ const ValidationSchema = Yup.object().shape({
     location: Yup.string().nullable(),
 })
 
+/**
+ * The profile's scrolling area. In the Learn view (your own profile at `?sidenav=learn`), it is the Learn window, with
+ * the Learn sidebar, instead.
+ */
+function ProfileFrame({
+    isLearnView,
+    backgroundImage,
+    children,
+}: {
+    isLearnView: boolean
+    backgroundImage?: { url: string; backgroundSize?: string; backgroundRepeat?: string; backgroundPosition?: string }
+    children: React.ReactNode
+}) {
+    if (isLearnView) {
+        return (
+            <div className="min-h-0 flex-1">
+                <LearnLayout>{children}</LearnLayout>
+            </div>
+        )
+    }
+    return (
+        <ScrollArea
+            className="min-h-0 h-full"
+            style={
+                backgroundImage
+                    ? {
+                          backgroundImage: `url(${backgroundImage.url})`,
+                          backgroundSize: backgroundImage.backgroundSize || 'auto',
+                          backgroundRepeat: backgroundImage.backgroundRepeat || 'no-repeat',
+                          backgroundPosition: backgroundImage.backgroundPosition || 'center',
+                      }
+                    : undefined
+            }
+        >
+            {children}
+        </ScrollArea>
+    )
+}
+
 export default function ProfilePage({ params }: PageProps) {
     const id = parseInt(params.id || params['*'])
     const posthog = usePostHog()
     const { addToast } = useToast()
-    const { user, getJwt } = useUser()
+    const { user, getJwt, isValidating } = useUser()
+    const { openSignIn } = useApp()
+    const hasLearnSidebar = useHasLearnSidebar()
     const [isEditing, setIsEditing] = useState(false)
     const [giftPopoverOpen, setGiftPopoverOpen] = useState(false)
     const [giftAmount, setGiftAmount] = useState<number>()
@@ -1253,6 +1311,20 @@ export default function ProfilePage({ params }: PageProps) {
     const [giftConfirming, setGiftConfirming] = useState(false)
 
     const isCurrentUser = user?.profile?.id === id
+    // The Learn view (`?sidenav=learn`) shows only your own profile
+    const isLearnView = hasLearnSidebar && isCurrentUser
+    const hasAskedToSignIn = useRef(false)
+    useEffect(() => {
+        if (!hasLearnSidebar || isValidating || isCurrentUser) return
+        if (user) {
+            // Someone else's profile opens without the Learn sidebar
+            navigate(`/community/profiles/${id}`, { replace: true })
+        } else if (!hasAskedToSignIn.current) {
+            // Signed out: sign in to see your profile in the Learn view
+            hasAskedToSignIn.current = true
+            openSignIn()
+        }
+    }, [hasLearnSidebar, isValidating, isCurrentUser, user, id])
     const isModerator = user?.role?.type === 'moderator'
     const canFullyEdit = isCurrentUser || (isModerator && user?.webmaster)
     const canEditRole = isModerator && !isCurrentUser
@@ -1683,33 +1755,37 @@ export default function ProfilePage({ params }: PageProps) {
     }
 
     return (
-        <div data-scheme="secondary" className="pt-4 h-full bg-primary text-primary flex flex-col">
+        // No background in the Learn view, so the window's color shows through the Learn window, as on other Learn pages
+        <div
+            data-scheme="secondary"
+            className={`${isLearnView ? '' : 'pt-4 bg-primary '}h-full text-primary flex flex-col`}
+        >
             <SEO title={`${name}'s profile - PostHog`} />
 
-            <ScrollArea
-                className="min-h-0 h-full"
-                style={
-                    values.backgroundImage
-                        ? {
-                              backgroundImage: `url(${values.backgroundImage.url})`,
-                              backgroundSize: values.backgroundImage.backgroundSize || 'auto',
-                              backgroundRepeat: values.backgroundImage.backgroundRepeat || 'no-repeat',
-                              backgroundPosition: values.backgroundImage.backgroundPosition || 'center',
-                          }
-                        : undefined
-                }
-            >
+            <ProfileFrame isLearnView={isLearnView} backgroundImage={values.backgroundImage}>
                 <div data-scheme="primary" className="mx-auto max-w-screen-xl px-4 pb-4 @container">
-                    <div className="flex flex-col @2xl:flex-row gap-6 p-4">
-                        <div className="@2xl:max-w-xs w-full flex-shrink-0 pb-4">
-                            <AvatarBlock
-                                profile={profile}
-                                isEditing={isEditingProfile}
-                                name={name}
-                                setFieldValue={setFieldValue}
-                                values={values}
-                                errors={errors}
-                            />
+                    {/* The Learn view puts the profile in a top row and Activity full width under it. The full profile
+                    has two columns. The wrappers below are `contents` on the full profile, so they change nothing there */}
+                    <div className={`flex flex-col ${isLearnView ? '' : '@2xl:flex-row '}gap-6 p-4`}>
+                        <div
+                            className={
+                                isLearnView
+                                    ? 'grid gap-x-4 @xl:grid-cols-[12.5rem_1fr] @3xl:grid-cols-[12.5rem_minmax(17rem,1.4fr)_minmax(12rem,1fr)]'
+                                    : '@2xl:max-w-xs w-full flex-shrink-0 pb-4'
+                            }
+                        >
+                            {/* A grid item stretches to its row, so the picture grows to the height of Details */}
+                            <div className={isLearnView ? 'mx-auto flex w-full max-w-[12.5rem] flex-col' : 'contents'}>
+                                <AvatarBlock
+                                    profile={profile}
+                                    isEditing={isEditingProfile}
+                                    name={name}
+                                    setFieldValue={setFieldValue}
+                                    values={values}
+                                    errors={errors}
+                                    fill={isLearnView}
+                                />
+                            </div>
 
                             {(isEditingProfile ||
                                 profile.reputation != null ||
@@ -1732,56 +1808,93 @@ export default function ProfilePage({ params }: PageProps) {
                                 </Block>
                             )}
 
-                            {(isEditingProfile ||
-                                profile.github ||
-                                profile.twitter ||
-                                profile.linkedin ||
-                                profile.website ||
-                                (profile.discordId && profile.discord)) && (
-                                <Block title="Links">
-                                    <Links
-                                        errors={errors}
-                                        setFieldValue={setFieldValue}
-                                        formValues={values}
-                                        profile={profile}
-                                        isEditing={isEditingProfile}
-                                    />
-                                </Block>
-                            )}
+                            {/* In the Learn view, Achievements and Links sit side by side under the picture and Details, and
+                            stack in a third column when the window is wide. Achievements comes first there (`order`) */}
+                            <div
+                                className={
+                                    isLearnView
+                                        ? 'grid content-start gap-x-4 @xl:col-span-2 @xl:grid-cols-2 @3xl:col-span-1 @3xl:grid-cols-1'
+                                        : 'contents'
+                                }
+                            >
+                                {(isEditingProfile ||
+                                    profile.github ||
+                                    profile.twitter ||
+                                    profile.linkedin ||
+                                    profile.website ||
+                                    (profile.discordId && profile.discord)) && (
+                                    <Block title="Links" className={isLearnView ? 'order-1' : ''}>
+                                        <Links
+                                            errors={errors}
+                                            setFieldValue={setFieldValue}
+                                            formValues={values}
+                                            profile={profile}
+                                            isEditing={isEditingProfile}
+                                        />
+                                    </Block>
+                                )}
 
-                            {profile.achievements?.length > 0 && (
-                                <Block title="Achievements" url={`/community/achievements`}>
-                                    <AchievementsGrid
-                                        achievements={profile.achievements}
-                                        profile={profile}
-                                        mutate={mutate}
-                                    />
-                                </Block>
-                            )}
-                            {isEditingProfile && <BackgroundImageField setFieldValue={setFieldValue} values={values} />}
-                            {isEditingProfile && isCurrentUser && (
-                                <Block title="Connected accounts">
-                                    <ConnectedAccounts hideHeading stacked onDiscordChange={() => mutate()} />
-                                </Block>
-                            )}
-                            {isModerator && isEditingProfile && (
-                                <Block title="Special employee things">
-                                    <ModeratorFields setFieldValue={setFieldValue} values={values} errors={errors} />
-                                </Block>
-                            )}
+                                {profile.achievements?.length > 0 && (
+                                    <Block title="Achievements" url={`/community/achievements`}>
+                                        <AchievementsGrid
+                                            achievements={profile.achievements}
+                                            profile={profile}
+                                            mutate={mutate}
+                                        />
+                                    </Block>
+                                )}
+                                {/* The Learn view leaves out the Bio tabs, so link to the full profile without the Learn sidebar */}
+                                {isLearnView && (
+                                    <div className="order-2 col-span-full -mt-1">
+                                        <Link
+                                            to={`/community/profiles/${id}`}
+                                            className="inline-flex items-center gap-0.5 text-sm font-semibold text-red dark:text-yellow"
+                                        >
+                                            See full profile
+                                            <IconArrowUpRight className="size-4" />
+                                        </Link>
+                                    </div>
+                                )}
+                            </div>
+                            <div className={isLearnView ? 'col-span-full' : 'contents'}>
+                                {isEditingProfile && (
+                                    <BackgroundImageField setFieldValue={setFieldValue} values={values} />
+                                )}
+                                {isEditingProfile && isCurrentUser && (
+                                    <Block title="Connected accounts">
+                                        <ConnectedAccounts hideHeading stacked onDiscordChange={() => mutate()} />
+                                    </Block>
+                                )}
+                                {isModerator && isEditingProfile && (
+                                    <Block title="Special employee things">
+                                        <ModeratorFields
+                                            setFieldValue={setFieldValue}
+                                            values={values}
+                                            errors={errors}
+                                        />
+                                    </Block>
+                                )}
+                            </div>
                         </div>
 
                         <div className="flex-grow @container">
-                            <ProfileTabs
-                                profile={profile}
-                                firstName={firstName}
-                                id={id}
-                                isEditing={isEditingProfile}
-                                values={values}
-                                errors={errors}
-                                setFieldValue={setFieldValue}
-                            />
+                            {/* The Learn view shows Activity in place of the Bio, Discussions, Posts, and Points tabs */}
+                            {isLearnView ? (
+                                <ProfileActivity profileId={id} joinedAt={profile?.createdAt} />
+                            ) : (
+                                <ProfileTabs
+                                    profile={profile}
+                                    firstName={firstName}
+                                    id={id}
+                                    isEditing={isEditingProfile}
+                                    values={values}
+                                    errors={errors}
+                                    setFieldValue={setFieldValue}
+                                />
+                            )}
+                            {/* Team members show only on the full profile, not in the Learn view */}
                             {!isAI &&
+                                !isLearnView &&
                                 (profile?.teams?.data?.length === 1 ? (
                                     // Single team - use Block (OSFieldset)
                                     <div className="mt-6">
@@ -1841,7 +1954,7 @@ export default function ProfilePage({ params }: PageProps) {
                         </div>
                     </div>
                 </div>
-            </ScrollArea>
+            </ProfileFrame>
             <div className="border-primary sticky border-t bottom-0">
                 <HeaderBar
                     showCustomLeft={

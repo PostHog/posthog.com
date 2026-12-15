@@ -18,7 +18,7 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | `/events?sidenav=learn` | `src/pages/events.tsx` | Events: `LearnEvents` in `LearnLayout`, instead of the map. The events as one list with Upcoming and Past tabs. Click an event to see its details in place of the list, with a map (`HogMap/EventsMap`, loaded lazily so other Learn pages never load Mapbox) under its title. The map shows only that event (`onlyEventId`). Online events have no map. Without `GATSBY_MAPBOX_TOKEN` (such as in local dev), the map is an empty box. It uses the data hook, list card, and details from `components/Events`, the same as the map page |
 | `/newsletter?sidenav=learn`, `/startups?sidenav=learn`, `/students?sidenav=learn`, `/hogpatch?sidenav=learn` | The pages themselves | Pages from elsewhere on the site, with the Learn sidebar. See [Pages from elsewhere on the site](#pages-from-elsewhere-on-the-site) |
 | `/hogpatch` | `src/pages/hogpatch.tsx` | Hogpatch, its own page outside `/learn`, with the Learn sidebar on `?sidenav=learn`: a split hero, the Inside Hogpatch photo mosaic (any photo opens a lightbox of every photo), What's inside, How it works, and Questions. See [Hogpatch](#hogpatch) |
-| `/learn/profile`, `/learn/activity`, `/learn/stats` | `src/pages/learn/<slug>.tsx` | Blank pages: only a heading and a description, from `PLACEHOLDER_SECTIONS` in `LearnSidebar.tsx`. Add the content of a page there |
+| `/community/profiles/<id>?sidenav=learn` | `src/pages/community/profiles/[id].tsx` | Your own community profile in the Learn window, with Activity in place of the profile tabs. See [Profile](#profile) |
 
 Each page renders `<LearnHome section="..." />`. Every page shows the same sidebar.
 
@@ -40,7 +40,7 @@ To add a page, call `useLearnSidebar()` in it and link to it with `withLearnSide
 | File | Contents |
 | --- | --- |
 | `index.tsx` | `LearnHome`: SEO, the sections in `LearnLayout`, and the pocket guide collection |
-| `LearnSidebar.tsx` | The sidebar items, `PLACEHOLDER_SECTIONS`, `LearnSidebar`, and `LearnLayout` (the Learn window), and `withLearnSidebar`, `useHasLearnSidebar`, and `useLearnSidebar` for pages from elsewhere on the site. It is a small file, because those pages import it |
+| `LearnSidebar.tsx` | The sidebar items, `LearnSidebar`, and `LearnLayout` (the Learn window), and `withLearnSidebar`, `useHasLearnSidebar`, and `useLearnSidebar` for pages from elsewhere on the site. It is a small file, because those pages import it |
 | `HomeLanding.tsx` | The Home section at `/learn`: the hero and the home sections, each easing in as it scrolls into view |
 | `Corkboard.tsx` | The Learn with friends corkboard on the Learn home |
 | `Show/` | The Learn sting: `index.tsx` draws the show, `showFrame.ts` works out every frame from the time, `HeroTv.tsx` is the hero's TV with the play button, `WaveStatic.tsx` its static, `show.css` has the Permanent Marker font and the reveal styles, `art/` has the TV and the font |
@@ -54,7 +54,8 @@ To add a page, call `useLearnSidebar()` in it and link to it with `withLearnSide
 | `RecentDiscordConvos.tsx` | Up to 10 recent conversation titles from the bot's chosen public channels (`useDiscordLive`), filtered by channel. Titles only: the first line of a message or a forum post title, with mentions hidden. No names or avatars |
 | `LearnForum.tsx` | Live on the forum. One `useQuestions` read of threads active in the last 30 days, with their replies, feeds Live on the forum, Trending for you, and Top repliers this month. This week counts the builders, replies, and threads of the last 7 days, then lists the 3 threads with the most of those replies, each with its repliers, its reply count, and its last reply time, so every face and count in the header traces to a thread below. It counts community replies (no staff, no thread authors), and all replies only when there are none. Each thread quotes its newest reply of 80 characters or more, else its newest reply, in full for the top thread and cut to 2 lines for the others. Trending for you shows up to 4 other threads: first replied threads from the last 14 days with the questions forum tag (`hasQuestionsTag`) of a guide the reader started (this browser's progress), then threads with the most community replies this week, leaving out the threads This week lists. Every count and card leaves out PostHog AI (`GATSBY_AI_PROFILE_ID`). Avatars without a photo show a silhouette (`ProfileAvatar` `photoOnly`). Debate of the month comes from `contents/learn/forum-picks.json` (permalink, reply ids, and quotes), so a monthly swap is a content change, and it shows only while that file's `month` is the month of the build (`site.buildTime`, so the server HTML and hydration agree); a second small read fills in the names and avatars. Top repliers this month ranks the 3 members with the most replies in the same 30-day read, leaving out staff, PostHog AI, and replies on their own threads. The answer of the month is always the number 1 replier's: their reply that resolved its thread (`resolvedBy`) first, then one of 80 characters or more, then the one on the thread with the most replies, newest on a tie. The Solved stamp shows only for a resolving reply. |
 | `OpenConversations.tsx` | `useWaitingConversations`: recent threads with no community reply yet, for the Forum card's "waiting for a reply" line |
-| `YourLearning.tsx` | The Your learning section |
+| `YourLearning.tsx` | The Your learning section. `YourGuides` is its covers and progress without the heading. The profile's Activity section passes `helpQuestions={false}` to leave out the forum questions |
+| `ProfileActivity.tsx` | The Activity section on your own profile in the Learn view: the forum counts, your recent posts, and your pocket guide progress. See [Profile](#profile) |
 | `WaysIn.tsx` | A row of ways into a section: an icon and word that match the sidebar, and one line. Defaults to the Learn home's Read, Watch, Prompt, and Play; the Community page passes its own `ways` |
 | `Helpers.tsx` | Thank you, the last section of the Learn home, under the corkboard: up to four `ThankYouCard`s for the newest community answers |
 | `useDiscordSessions.ts` | The shared `useSWR` hook for `/api/discord-sessions`, and the time labels in the reader's time zone |
@@ -66,7 +67,27 @@ The sidebar is a `TreeMenu` with `appearance="sidebar"`.
 - **Videos** links to `/learn/videos`.
 - The groups follow the "Sidenav v2" frame in the Learn-platform Figma file (`2060:165`): Learn, Learn with friends, Founders and builders, and For you.
 - **Home** sits above the groups, with no heading.
-- Most items link to a page under `/learn`. Forum, Discord, and Creators live under `/community` (`src/pages/community/`), and render the same Learn window. `/community/*` sends `X-Robots-Tag: noindex` and is left out of the sitemap (see `vercel.json` and `gatsby-config.js`), so search engines do not index these three pages. Items that do not have content yet link to a blank page (see [Pages](#pages)) and show a **Soon** badge. The badge comes from `PLACEHOLDER_SECTIONS`, so it goes away when a page gets content.
+- Most items link to a page under `/learn`. Forum, Discord, and Creators live under `/community` (`src/pages/community/`), and render the same Learn window. `/community/*` sends `X-Robots-Tag: noindex` and is left out of the sitemap (see `vercel.json` and `gatsby-config.js`), so search engines do not index these three pages.
+- **Profile** opens your community profile in the Learn window (`/community/profiles/<your id>?sidenav=learn`). Signed out, it opens `/community/profiles/me?sidenav=learn`, which opens the sign-in popup, then your profile. See [Profile](#profile).
+
+## Profile
+
+The Learn sidebar's **Profile** item opens the community profile page (`src/pages/community/profiles/[id].tsx`) with `?sidenav=learn`. The page renders in the Learn window (`LearnLayout`). `ProfileActivity` takes the place of the Bio, Discussions, Posts, and Points tabs, at the top of the right column, and the team block is left out. A See full profile link (with an arrow) under Achievements and Links opens the full profile, without the Learn sidebar, in the same window.
+
+- The Learn view shows only your own profile. On someone else's profile, the page drops the query and opens the profile without the Learn sidebar. Signed out, it opens the sign-in popup.
+- Without the query, the profile page does not change.
+- The layout: the profile picture, Details, and Achievements over Links share a top row, and Activity takes the full width under it. It uses container queries on the profile's content: three columns from `@3xl` (the picture at 12.5rem, then Details and the Achievements column at 1.4 to 1), two from `@xl` (the picture and Details, then Achievements and Links side by side), and one column below that. The picture card stretches to the height of its row, and the photo grows to fill it (`fill` on `AvatarBlock`), so it lines up with Details. On the full profile, the wrappers for this layout are `display: contents`, so they change nothing there.
+- The edit bar at the bottom of the profile stays, so you can edit your profile from the Learn view.
+
+`ProfileActivity` reads the public forum API (`GATSBY_SQUEAK_API_HOST`):
+
+| Part | Data |
+| --- | --- |
+| Tiles | Replies, questions, and solutions are one count request each. A solution is a reply that a thread names as its `resolvedBy`. Replies have no upvote count, so the upvotes tile reads every reply with its `upvoteProfiles`, 100 at a time. It stops after 10 requests and shows the total as a floor, such as "1,200+". All counts leave out archived threads |
+| Recent posts | Your newest questions and replies, merged by date, 3 at a time, with Show more activity. It leaves out replies with no `createdAt` (a few old ones), because a newest-first sort puts them first. Strapi keeps which reply solved a thread but not when, so a solution is a label on the reply. Your join date (`createdAt` on the profile) ends the list |
+| Pocket guides | `YourGuides` from `YourLearning.tsx`: the guides you started, as covers with their progress, from this browser and `learnProgress` on your profile. Only you can read your progress, so it shows only on your own profile |
+
+These are not tracked, so the section leaves them out: a monthly top replier rank, when you earned an achievement, video plays, copied prompts, event RSVPs, merch orders, and when you read a chapter.
 
 ## Search
 

@@ -1,6 +1,5 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import {
-    IconActivity,
     IconBook,
     IconCalendar,
     IconChat,
@@ -11,7 +10,6 @@ import {
     IconMapPin,
     IconNewspaper,
     IconRocket,
-    IconTrending,
     IconUser,
     IconVideoCamera,
 } from '@posthog/icons'
@@ -19,6 +17,7 @@ import { IconDiscord } from 'components/OSIcons'
 import ReaderView from 'components/ReaderView'
 import { TreeMenu } from 'components/TreeMenu'
 import { useSyncExternalStore } from 'components/UI/utils'
+import { useUser } from 'hooks/useUser'
 import { useWindow } from '../../../context/Window'
 
 // Kept apart from the Learn home: /startups, /students, /newsletter, /events, and /hogpatch import this file, so it must stay small.
@@ -33,16 +32,11 @@ const LEARN_SIDENAV = 'learn'
 /** A link to a page outside /learn that opens it with the Learn sidebar. */
 export const withLearnSidebar = (path: string): string => `${path}?${SIDENAV_PARAM}=${LEARN_SIDENAV}`
 
-// Blank pages for sidebar items that do not have content yet. Each one shows only its heading and description.
-export const PLACEHOLDER_SECTIONS = {
-    profile: { heading: 'Profile', description: 'Your community profile.' },
-    activity: { heading: 'Activity', description: 'Everything you’ve done across posthog.com.' },
-    stats: { heading: 'Stats', description: 'What you’ve finished and the people you’ve helped.' },
-}
-
-const SOON_BADGE = { title: 'Soon' }
-
-const NAV_ITEMS = [
+/**
+ * The sidebar items. Profile opens your profile in the Learn window. Signed out, it opens `/community/profiles/me`,
+ * which asks you to sign in, then opens your profile.
+ */
+const navItems = (profileUrl: string) => [
     { name: 'Home', url: '/learn', icon: <IconHome className="text-primary" /> },
     { name: 'Learn' },
     { name: 'Pocket guides', url: '/learn/pocket-guides', icon: <IconBook className="text-brand-purple" /> },
@@ -77,18 +71,17 @@ const NAV_ITEMS = [
         icon: <IconGraduationCap className="text-blue" />,
     },
     { name: 'For you' },
-    { name: 'Profile', url: '/learn/profile', icon: <IconUser className="text-green" /> },
-    { name: 'Activity', url: '/learn/activity', icon: <IconActivity className="text-blue" /> },
-    { name: 'Stats', url: '/learn/stats', icon: <IconTrending className="text-brand-tangerine" /> },
-].map((item) => {
-    const slug = item.url?.replace('/learn/', '') ?? ''
-    if (!(slug in PLACEHOLDER_SECTIONS)) return item
-    return { ...item, badge: SOON_BADGE }
-})
+    { name: 'Profile', url: profileUrl, icon: <IconUser className="text-green" /> },
+]
 
 /** The Learn sidebar: the Learn home and its sections, and the pages from elsewhere on the site that it links to. */
 export default function LearnSidebar(): JSX.Element {
-    return <TreeMenu items={NAV_ITEMS} appearance="sidebar" />
+    const profileId = useUser().user?.profile?.id
+    const items = useMemo(
+        () => navItems(withLearnSidebar(profileId ? `/community/profiles/${profileId}` : '/community/profiles/me')),
+        [profileId]
+    )
+    return <TreeMenu items={items} appearance="sidebar" />
 }
 
 const subscribe = () => () => undefined

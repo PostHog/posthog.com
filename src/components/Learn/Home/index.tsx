@@ -14,9 +14,7 @@ import LearnCreators from './LearnCreators'
 import YourLearning from './YourLearning'
 import HomeLanding from './HomeLanding'
 import VideoLibrary from '../LearnTV/VideoLibrary'
-import { LearnLayout, PLACEHOLDER_SECTIONS } from './LearnSidebar'
-
-type PlaceholderSection = keyof typeof PLACEHOLDER_SECTIONS
+import { LearnLayout } from './LearnSidebar'
 
 export type LearnHomeSection =
     | 'home'
@@ -28,11 +26,8 @@ export type LearnHomeSection =
     | 'discord'
     | 'creators'
     | 'you'
-    | PlaceholderSection
 
-const isPlaceholder = (section: LearnHomeSection): section is PlaceholderSection => section in PLACEHOLDER_SECTIONS
-
-const SECTIONS: Record<Exclude<LearnHomeSection, PlaceholderSection>, { title: string; description: string }> = {
+const SECTIONS: Record<LearnHomeSection, { title: string; description: string }> = {
     home: {
         title: 'Home – Learn – PostHog',
         description: 'Find out which PostHog products fit what you’re building, and how to use them.',
@@ -126,30 +121,13 @@ function PocketGuideCollection(): JSX.Element {
     )
 }
 
-/** A blank page for a sidebar item: its heading and description, and space for the content to come. */
-function Placeholder({ section }: { section: PlaceholderSection }): JSX.Element {
-    const { heading, description } = PLACEHOLDER_SECTIONS[section]
-    return (
-        <section>
-            <h1 className="m-0 text-xl font-bold">{heading}</h1>
-            <p className="mb-0 mt-1 text-secondary">{description}</p>
-        </section>
-    )
-}
-
 /** The Learn home at `/learn` and its other `/learn/*` sections (see the README): a sidebar, then one section. */
 export default function LearnHome({ section }: { section: LearnHomeSection }): JSX.Element {
-    const { title, description } = isPlaceholder(section)
-        ? {
-              title: `${PLACEHOLDER_SECTIONS[section].heading} – Learn – PostHog`,
-              description: PLACEHOLDER_SECTIONS[section].description,
-          }
-        : SECTIONS[section]
+    const { title, description } = SECTIONS[section]
     return (
         <>
             <SEO title={title} description={description} image="/images/og/default.png" />
             <LearnLayout>
-                {isPlaceholder(section) && <Placeholder section={section} />}
                 {section === 'home' && <HomeLanding />}
                 {section === 'pocket-guides' && <PocketGuideCollection />}
                 {section === 'videos' && <VideoLibrary />}
