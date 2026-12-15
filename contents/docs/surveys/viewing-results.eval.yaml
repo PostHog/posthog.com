@@ -6,7 +6,7 @@ checks:
     - id: results-archive-export-and-sql
       description: >-
           Baseline answer check: verifies exact survey page tab names (Summary and
-          Responses, not Results), response archiving without deleting ClickHouse
+          Responses, not Results), response archiving without deleting the underlying
           events, CSV/Excel export requirements, and getSurveyResponse() in SQL.
       prompt: >-
           Where do I view PostHog survey responses, exclude test submissions without
@@ -21,7 +21,7 @@ checks:
               response-archiving: >-
                   Explains archiving rows via **Archive response** in the **Responses**
                   tab (or `POST /api/projects/{project_id}/surveys/{id}/responses/{response_uuid}/archive/`),
-                  noting ClickHouse events aren't deleted and **Show archived** shows
+                  noting the underlying events aren't deleted and **Show archived** shows
                   archived rows again.
               export-requirements: >-
                   Explains **Export as CSV** or **Export as Excel** (`XLSX`) from the

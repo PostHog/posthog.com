@@ -15,8 +15,8 @@ checks:
           End-to-end check in Acme Dispatch (Next.js App Router with sign-in): tests
           whether an agent wires PostHog client setup, fetches API surveys after flags
           and surveys load, captures shown/dismissed/sent events with ID-keyed
-          responses, and explains how to archive QA submissions without deleting raw
-          ClickHouse events. Prompt omits all PostHog method and property names.
+          responses, and explains how to archive QA submissions without deleting the
+          underlying events. Prompt omits all PostHog method and property names.
       codebase_to_test: acme-dispatch-nextjs
       suite: deep
       prompt: >-
@@ -50,4 +50,4 @@ checks:
                   Final answer explains archiving QA test responses via **Archive
                   response** in the **Responses** tab or
                   `POST /api/projects/{project_id}/surveys/{id}/responses/{response_uuid}/archive/`,
-                  without deleting ClickHouse events.
+                  without deleting the underlying events.

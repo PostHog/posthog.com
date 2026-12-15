@@ -25,11 +25,8 @@ checks:
                   and line(s).
               create-and-launch: >-
                   Creates via `POST /api/projects/{project_id}/surveys/` with
-                  `type: "api"`, and launches by setting `start_date` (ISO 8601 UTC
-                  timestamp) on `PATCH` (or `POST` without `targeting_flag_filters`).
-                  If it calls `POST .../surveys/{id}/launch/`, notes verifying
-                  targeting flag state because `/launch/` sets `start_date` without
-                  toggling targeting flags.
+                  `type: "api"`, and launches with `POST .../surveys/{id}/launch/` or by
+                  setting `start_date` (ISO 8601 UTC timestamp) on `POST` or `PATCH`.
               stats-responses-archive-paths: >-
                   Calls `GET .../surveys/{id}/stats/` with
                   `include_per_question_stats=true`, `GET .../surveys/{id}/responses/`

@@ -25,8 +25,8 @@ checks:
                   **With sample data** or **With last response** to send a live test
                   payload, and inspecting the status banner and logs.
               show-survey-workflow: >-
-                  Explains that the **Show survey** step in Workflows is in beta
-                  (rolling out behind a feature flag), sets
+                  Explains that the **Show survey** step in Workflows is in private
+                  beta and isn't enabled for most projects, sets
                   `$survey_triggered/<survey-id>` on the person, and uses **Show only
                   to workflow recipients** so only people the workflow reaches see the
                   survey on their next active SDK session.

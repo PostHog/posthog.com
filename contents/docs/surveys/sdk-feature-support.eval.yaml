@@ -8,6 +8,8 @@ checks:
           Baseline answer check: can an agent look up exact cross-SDK feature limits
           from the SDK feature support matrix without guessing? Prompt names features
           with sharp per-SDK differences.
+      pages:
+          - docs/surveys/installation/flutter
       prompt: >-
           We want to ship one PostHog survey across Web, iOS, Android, React Native,
           and Flutter that uses URL targeting, action targeting, question shuffling,
