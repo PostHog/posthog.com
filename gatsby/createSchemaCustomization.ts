@@ -803,6 +803,7 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
         relativeDay: String!
         totals: ScaleTotals!
         logBytes: Float!
+        databaseQueries: Float!
         rowsReadSeries: [Float!]!
         queryDurations: ScaleQueryDurations!
         logOrgSizes: ScaleLogOrgSizes!

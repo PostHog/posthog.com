@@ -25,7 +25,7 @@ Once Witty Works’ Engineering team had deployed PostHog internally, other team
 />
 </BorderWrapper>
 
-“We connected all of my usual tools, such as [HubSpot](/apps/hubspot-connector), using PostHog’s apps,” said Head of Marketing Alexander Groschup. “That enabled me to start putting information into [dashboards](/docs/user-guides/dashboards) and to really get started. Once I could see the dashboards, I started to understand how valuable PostHog would be.”
+“We connected all of my usual tools, such as [HubSpot](/apps/hubspot-connector), using PostHog’s apps,” said Head of Marketing Alexander Groschup. “That enabled me to start putting information into [dashboards](/docs/product-analytics/dashboards) and to really get started. Once I could see the dashboards, I started to understand how valuable PostHog would be.”
 
 While ready-made integrations were available for many tools, such as Sentry and HubSpot, Witty Works’ team had far bigger plans they wanted to achieve with the app system. 
 
