@@ -15,7 +15,7 @@ const SERVER = { name: 'PostHog Builders', established: 'Jan 2026' }
 
 // TODO: Move the clip to Cloudinary like the site's other videos. It is 30% faster than the original recording.
 const ACTIVITY_VIDEO = '/videos/learn-discord-activity'
-const CALENDAR_PATH = '/api/discord-sessions?format=ics'
+const CALENDAR_PATH = '/calendar/discord.ics'
 const BLINK_MS = 700
 
 function LiveDot({ className = 'bg-brand-green' }: { className?: string }): JSX.Element {

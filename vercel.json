@@ -225,6 +225,10 @@
             "destination": "/startups/[...slug]/index.html"
         },
         {
+            "source": "/calendar/discord.ics",
+            "destination": "/api/discord-sessions?format=ics"
+        },
+        {
             "source": "/:path(.*)\\.md",
             "destination": "/api/md-not-found?path=:path"
         }
