@@ -205,6 +205,7 @@ const HeroExperimentVariant = ({ variant }: { variant: HeroExperimentVariant }) 
     )
     return (
         <>
+            <ToolsTicker />
             <StepsSection
                 steps={variant === 'three-step' ? HERO_EXPERIMENT_STEPS.slice(0, 3) : HERO_EXPERIMENT_STEPS}
                 heading="How PostHog works"
