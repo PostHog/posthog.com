@@ -1,6 +1,7 @@
-import React, { useRef } from 'react'
+import React, { useContext, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ticks, useEventClock } from 'components/Home/DataStory/timeline'
+import { DemoActive } from './active'
 import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
 import { arrow, Note } from './Annotations'
 import { Block, Scene, SCENE } from './Skeleton'
@@ -91,7 +92,13 @@ const BotAvatar = ({ x, y }: { x: number; y: number }): JSX.Element => {
 export default function SlackDemo(): JSX.Element {
     const current = useCurrentProduct()
     const ref = useRef<SVGGElement>(null)
-    const elapsed = useEventClock(ref, { loopMs: END_MS, boundaries: BOUNDARIES, restingMs: END_MS, loop: false })
+    const elapsed = useEventClock(ref, {
+        loopMs: END_MS,
+        boundaries: BOUNDARIES,
+        restingMs: END_MS,
+        loop: false,
+        active: useContext(DemoActive),
+    })
     const message = `${MENTION} ${current?.slackDemo?.prompt ?? ''}`
     const typed = message.slice(0, Math.max(0, Math.floor((elapsed - TYPE_AT) / 100) * CHARS_PER_TICK))
     const sent = elapsed >= SEND_AT

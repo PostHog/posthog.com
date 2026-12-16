@@ -6,6 +6,7 @@ import { cn } from '../../../utils'
 import WebDemo from './WebDemo'
 import SlackDemo from './SlackDemo'
 import CLIDemo from './CLIDemo'
+import { DemoActive } from './active'
 import MCPDemo from './MCPDemo'
 
 const SlackAppIcon = () => (
@@ -46,7 +47,6 @@ const SPREAD = [
 export default function DemoStack(): JSX.Element {
     const [stacked, setStacked] = useState(true)
     const [order, setOrder] = useState(SURFACES.map((_, index) => index))
-
     const bringToFront = (index: number) => {
         setOrder([index, ...order.filter((other) => other !== index)])
         setStacked(true)
@@ -62,6 +62,7 @@ export default function DemoStack(): JSX.Element {
             <div className="relative aspect-[8/5] min-w-0 flex-1">
                 {SURFACES.map(({ name, Demo }, index) => {
                     const rank = order.indexOf(index)
+                    const active = !stacked || rank === 0
                     return (
                         <button
                             key={name}
@@ -74,7 +75,9 @@ export default function DemoStack(): JSX.Element {
                                 stacked ? STACKED[rank] : SPREAD[index]
                             }`}
                         >
-                            <Demo />
+                            <DemoActive.Provider value={active}>
+                                <Demo key={String(active)} />
+                            </DemoActive.Provider>
                         </button>
                     )
                 })}

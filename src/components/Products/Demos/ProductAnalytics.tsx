@@ -1,7 +1,8 @@
-import React, { useRef } from 'react'
+import React, { useContext, useRef } from 'react'
 import { useId } from 'components/UI/utils'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ticks, useEventClock } from 'components/Home/DataStory/timeline'
+import { DemoActive } from './active'
 import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
 import { Background, Block, Card, Chevron, Rule } from './Skeleton'
 import { arrow, Note } from './Annotations'
@@ -68,7 +69,13 @@ export function ProductAnalyticsWebDemo(): JSX.Element {
     const current = useCurrentProduct()
     const ref = useRef<SVGGElement>(null)
     const hatchId = `funnel-drop-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
-    const elapsed = useEventClock(ref, { loopMs: END_MS, boundaries: BOUNDARIES, restingMs: END_MS, loop: false })
+    const elapsed = useEventClock(ref, {
+        loopMs: END_MS,
+        boundaries: BOUNDARIES,
+        restingMs: END_MS,
+        loop: false,
+        active: useContext(DemoActive),
+    })
 
     const rows = 1 + PICKS.filter(({ add }) => elapsed >= add + 100).length
     const picked = PICKS.filter(({ pick }) => elapsed >= pick + 100).length

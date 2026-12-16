@@ -24,7 +24,8 @@ export function useEventClock(
         boundaries,
         restingMs,
         loop = true,
-    }: { loopMs: number; boundaries: number[]; restingMs: number; loop?: boolean }
+        active = true,
+    }: { loopMs: number; boundaries: number[]; restingMs: number; loop?: boolean; active?: boolean }
 ): number {
     const inView = useInView(ref, { amount: 0.35 })
     const pageVisible = usePageVisible()
@@ -38,7 +39,7 @@ export function useEventClock(
             ),
         [boundaries, loopMs]
     )
-    const playing = inView && pageVisible && !shouldReduceMotion
+    const playing = active && inView && pageVisible && !shouldReduceMotion
 
     useEffect(() => {
         if (shouldReduceMotion) {
