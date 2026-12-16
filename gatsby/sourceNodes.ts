@@ -160,7 +160,7 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
     // Canonical MCP tool definitions from the PostHog monorepo, rendered on docs pages
     // (e.g. /docs/ai-observability/surfaces/mcp). Failure degrades to an empty list, never a broken build.
     try {
-        const mcpTools = await fetchMCPToolDefinitions(process.env.GATSBY_POSTHOG_BRANCH || 'master')
+        const mcpTools = await fetchMCPToolDefinitions()
         Object.entries(mcpTools).forEach(([name, tool]) => {
             createNode({
                 id: createNodeId(`mcp-tool-${name}`),

@@ -1,14 +1,15 @@
 import path from 'path'
 import fs from 'fs'
+import { getPostHogRawUrl } from '../utils'
 
-const MCP_SCHEMA_BASE_URL = 'https://raw.githubusercontent.com/PostHog/posthog'
+const MCP_SCHEMA_PATH = 'services/mcp/schema'
 
 // Generated in the main repo by services/mcp/scripts/generate-exec-docs.ts from the same
 // templates the MCP server serves to agents at runtime.
-const MCP_EXEC_COMMANDS_URL =
-    'https://raw.githubusercontent.com/PostHog/posthog/refs/heads/master/services/mcp/schema/exec-command-reference.md'
+const MCP_EXEC_COMMANDS_PATH = `${MCP_SCHEMA_PATH}/exec-command-reference.md`
 
 const MAX_DESCRIPTION_LENGTH = 300
+let cachedDefinitions: { schemaUrl: string; tools: Record<string, MCPTool> } | undefined
 
 function truncateDescription(text: string): string {
     if (text.length <= MAX_DESCRIPTION_LENGTH) return text
@@ -72,20 +73,23 @@ async function fetchJson<T>(url: string): Promise<T> {
 // PostHog/posthog keeps the hand-written and the generated tool definitions in two files and
 // merges them at runtime: generated entries overwrite hand-written ones with the same name
 // (same rule as services/mcp/src/tools/toolDefinitions.ts). Throws if either fetch fails.
-export async function fetchMCPToolDefinitions(branch: string = 'master'): Promise<Record<string, MCPTool>> {
-    const schemaUrl = `${MCP_SCHEMA_BASE_URL}/${branch}/services/mcp/schema`
+export async function fetchMCPToolDefinitions(branch?: string): Promise<Record<string, MCPTool>> {
+    const schemaUrl = getPostHogRawUrl(MCP_SCHEMA_PATH, branch)
+    if (cachedDefinitions?.schemaUrl === schemaUrl) return cachedDefinitions.tools
     const [handwritten, generated] = await Promise.all([
         fetchJson<Record<string, MCPTool>>(`${schemaUrl}/tool-definitions.json`),
         fetchJson<Record<string, MCPTool>>(`${schemaUrl}/generated-tool-definitions.json`),
     ])
-    return { ...handwritten, ...generated }
+    const tools = { ...handwritten, ...generated }
+    if (process.env.NODE_ENV === 'production') cachedDefinitions = { schemaUrl, tools }
+    return tools
 }
 
 async function fetchExecCommandsMarkdown(): Promise<string | null> {
     try {
         const controller = new AbortController()
         const timeoutId = setTimeout(() => controller.abort(), 15000)
-        const response = await fetch(MCP_EXEC_COMMANDS_URL, { signal: controller.signal as any })
+        const response = await fetch(getPostHogRawUrl(MCP_EXEC_COMMANDS_PATH), { signal: controller.signal as any })
         clearTimeout(timeoutId)
 
         if (response.status !== 200) {
@@ -105,7 +109,7 @@ async function fetchExecCommandsMarkdown(): Promise<string | null> {
 }
 
 export async function fetchAndProcessMCPTools(): Promise<MCPToolsData> {
-    const execCommands = await fetchExecCommandsMarkdown()
+    const execCommands = fetchExecCommandsMarkdown()
     try {
         const mcpTools = await fetchMCPToolDefinitions()
 
@@ -141,7 +145,7 @@ export async function fetchAndProcessMCPTools(): Promise<MCPToolsData> {
         return {
             categories: categoriesArray,
             byName,
-            execCommands,
+            execCommands: await execCommands,
             error: false,
         }
     } catch (error) {
@@ -149,7 +153,7 @@ export async function fetchAndProcessMCPTools(): Promise<MCPToolsData> {
         return {
             categories: null,
             byName: null,
-            execCommands,
+            execCommands: await execCommands,
             error: true,
         }
     }
