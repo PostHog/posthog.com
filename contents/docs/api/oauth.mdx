@@ -12,7 +12,7 @@ For example, add a **Connect PostHog** button to your app. When someone clicks i
 
 Users choose how they sign in and can revoke your app's access later. You don't need to request provisioning access or create an account for them first.
 
-Use the [provisioning API](/docs/integrate/provisioning) only if your backend must create accounts for new users without a visit to PostHog during setup.
+If your platform must create accounts without sending new users to PostHog during setup, see [who can request headless provisioning](/docs/integrate/provisioning).
 
 ## OAuth server endpoints
 
@@ -169,7 +169,9 @@ PostHog may remove verification if an app's scopes, branding, or behavior change
 
 ### Link your app to a PostHog organization
 
-We recommend adding a CIMD verification token to your metadata document. Create it in PostHog US under **Organization settings → CIMD verification tokens**, for an app in either region, and add it under the `com.posthog` namespace as `com.posthog.verification_token`. Linking your app to a PostHog organization raises your provisioning rate limits and surfaces the integration to that organization's admins. It is recommended but not required yet, and it doesn't affect the unverified notice on the authorization screen. See [Link your partner app to a PostHog organization](/docs/integrate/provisioning#link-your-partner-app-to-a-posthog-organization) for the full walkthrough.
+For standard OAuth apps, we recommend linking your app to a PostHog organization so its admins can see the integration. Linking is optional and doesn't remove the unverified notice.
+
+For either region, create a token in PostHog US under [**Organization settings** > **CIMD verification tokens**](https://us.posthog.com/settings/organization-cimd-verification-tokens). Add it to your metadata document as `com.posthog.verification_token`. Leave out `com.posthog.provisioning` unless you're [requesting provisioning access](/docs/integrate/provisioning#request-provisioning-access).
 
 ### Declare your scopes
 

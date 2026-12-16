@@ -3,17 +3,21 @@ title: Provisioning API
 sidebarTitle: Provisioning API
 ---
 
-Use [OAuth](/docs/api/oauth) by default, even if your users don't have PostHog accounts yet. When someone clicks **Connect PostHog** in your app, send them to PostHog to sign up or log in. They approve access and return to your app. Leave `com.posthog.provisioning` out of your OAuth client metadata.
+import { CalloutBox } from 'components/Docs/CalloutBox'
 
-If you're writing a script for your own account, use a [personal API key](/docs/api/personal-api-keys).
+<CalloutBox icon="IconInfo" type="fyi" title="Use OAuth by default">
 
-## When to use headless provisioning
+When someone clicks **Connect PostHog** in your app, use [OAuth](/docs/api/oauth). They can sign up or log in, approve access, and return to your app. Omit `com.posthog.provisioning` from your client metadata.
 
-Use the provisioning API only if your platform must create accounts without sending new users to PostHog during setup. For example, a website builder can create a PostHog account and project when a customer publishes their first site. The customer sees their traffic stats inside the builder.
+For scripts that run with your permissions, use a [personal API key](/docs/api/personal-api-keys). For automation your organization owns, use a [service account](/docs/api/service-accounts).
+
+</CalloutBox>
+
+PostHog limits headless provisioning to partners who must create accounts without sending new users to PostHog during setup. For example, a website builder can create a PostHog account and project when a customer publishes their first site. The customer sees their traffic stats inside the builder.
+
+New partners should expect to sign a contract with PostHog before we enable access. [Request provisioning access](#request-provisioning-access) and explain why your integration needs to skip interactive signup.
 
 New users still get a [welcome email](#what-the-user-gets). If the email address already belongs to a PostHog user, you must [redirect them for consent](#step-1-create-an-account).
-
-To [pay for your users' PostHog usage](#pay-for-your-users-usage), you also need a partner agreement.
 
 See the [full Node.js example](#full-example) for the provisioning flow.
 
@@ -75,7 +79,7 @@ PostHog staff [review your app](#how-posthog-reviews-your-app) before it can pro
 | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Create accounts and organizations, provision projects, and [rotate their credentials](#rotate-project-credentials) | [Register your app](#register-your-app), [link it to an organization](#link-your-partner-app-to-a-posthog-organization), pass the [review](#how-posthog-reviews-your-app), and [sign your requests](#sign-requests-with-a-key). |
 | [Deep links](#deep-linking) that log users into their project                  | Ask PostHog. Your app must also sign its requests.                                                                                                                                 |
-| Paying for your users' PostHog usage                                           | Needs a partner agreement. See [pay for your users' usage](#pay-for-your-users-usage).                                                                                             |
+| Paying for your users' PostHog usage                                           | [Request partner billing](#pay-for-your-users-usage). This requires a volume commitment. |
 | Custom rate limits                                                             | Ask PostHog, if the top [tier](#your-tier) isn't enough.                                                                                                                           |
 | A Verified badge                                                               | Ask PostHog.                                                                                                                                                                       |
 
@@ -91,15 +95,25 @@ PostHog checks a partner app in two separate ways, and you ask for each one sepa
 | Without it            | Account and provisioning requests fail                                                                  | People see an **Unverified application** warning when they connect your app, and the [first time they log in](#what-the-user-gets) they're asked whether to keep it connected |
 | How it starts         | Automatically, when you [register](#register-your-app) a metadata document that declares provisioning | You click **Request verification** on your app's page in PostHog, which opens a support request                                                                    |
 | Who decides           | PostHog staff                                                                                         | PostHog staff                                                                                                                                                       |
-| Where you follow it   | Your app's page and email, see [follow your review](#follow-your-review)                                 | The support request. Your app's page shows **Verified** once it's done                                                                                             |
+| Where you follow it   | [Check the review status](#follow-your-review) in the region where you registered your app. | The support request. Your app's page shows **Verified** once it's done                                                                                             |
 
 Verification changes what your users see, not what your app can do.
 
 ### Pay for your users' usage
 
-PostHog can bill the organizations your app creates to you instead of to your users. PostHog only turns this on for partners with a partner agreement, and the agreement includes a volume commitment. To discuss an agreement, [talk to a human](/talk-to-a-human).
+By default, PostHog bills each customer directly. With partner billing, PostHog bills you for usage in the organizations your app creates. For example, an agency can include analytics in the price it charges clients.
+
+Partner billing requires separate approval and a volume commitment in your partner agreement. [Contact us](/talk-to-a-human) to request it.
 
 ## Set up as a partner
+
+### Request provisioning access
+
+1. [Host your client metadata document](#host-a-cimd-metadata-document) with `com.posthog.provisioning` set to `true`.
+2. In PostHog US, open [**Organization settings** > **CIMD verification tokens**](https://us.posthog.com/settings/organization-cimd-verification-tokens) and click **Create verification token**. [Add the token to your metadata document](#link-your-partner-app-to-a-posthog-organization).
+3. [Register your app](#register-your-app) in each region you use. Registration starts the provisioning review. If you get HTTP 400 and the [`provisioning_enabled` check](#how-posthog-reviews-your-app) says your app is under review, [follow the review](#follow-your-review) in that region.
+
+[Request verification](#verification-and-the-provisioning-review-are-separate) is a separate step for the verified badge.
 
 ### Host a CIMD metadata document
 
@@ -221,15 +235,23 @@ PostHog doesn't accept a `client_id` on `localhost`, on a private or reserved IP
 
 #### Follow your review
 
-The organization your app is [linked to](#link-your-partner-app-to-a-posthog-organization) follows and answers the review from PostHog.
+For EU registrations, call the [registration endpoint](#register-your-app) again on `eu.posthog.com` to check the status. The US settings page only shows US registrations. To provide more information, [contact support](https://app.posthog.com/#panel=support%3Asupport%3Alogin%3A%3Atrue) with your `client_id` and region.
 
-- The organization's admins and owners get an email when the review accepts your app, declines it, or hands it to PostHog staff, and again whenever staff change the decision. Staff can also ask for changes or more information. The email carries any message staff left for you.
-- In PostHog, go to **Organization settings → OAuth applications** and open your app. Its page shows the provisioning status, which step the review is at, and its history: each decision, every message from PostHog staff, and the notes your organization sent. It also shows how PostHog treats your app, which is what staff review, and lets you check a note before you send it. Verification has its own section on the same page.
-- When your app is declined, staff asked for changes, or your app waits for staff, the page has a **Note to PostHog staff** box. Say what your app does, why it creates accounts or provisions resources, and what you changed. Sending the note puts your app back in front of PostHog staff.
+If you registered in the US, you can track the review and send a note from settings. You must be an admin or owner of the [linked organization](#link-your-partner-app-to-a-posthog-organization).
+
+1. Open [**Organization settings** > **OAuth applications**](https://us.posthog.com/settings/organization-oauth-apps) in PostHog US and select your app.
+2. Under **Provisioning review**, look for **Waiting for PostHog staff**.
+3. In **Note to PostHog staff**, describe what your app does and why you can't redirect users to PostHog during setup.
+4. Click **Review before sending**, then **Send note**.
+
+Your app's page shows the review history, including decisions, messages from PostHog staff, and notes your organization sent.
+
+- Organization admins and owners get an email when the review reaches PostHog staff and whenever staff change the decision.
+- If staff ask for changes or decline your app, describe what you changed in **Note to PostHog staff**. After you review the note, click **Send answer** or **Ask for another review**, depending on the status.
 - A blocked app can't send a note. Its page has **Contact support about this review** instead, which opens a support request with your app's details filled in, on every plan.
 - An agent connected to the [PostHog MCP server](/docs/model-context-protocol) can read the same status with the `oauth-applications-list` tool.
 
-Only organization admins and owners see this page. Until your app is linked, nobody gets these emails, so call the [registration endpoint](#register-your-app) to check its status.
+Until your app is linked, nobody gets these emails. Call the [registration endpoint](#register-your-app) to check its status.
 
 Each new provisioning client needs its own review, even if you host its metadata document on the same domain as an approved client.
 
@@ -472,7 +494,7 @@ Account requests and `/limits` return a 401 `unauthorized`, and the token endpoi
 ### Link your partner app to a PostHog organization
 
 A CIMD partner app can't provision until it's linked to a PostHog organization. Until then, every provisioning request gets a 401 that asks you to link it.
-Link it with a verification token. The organization's admins can then [follow its review](#follow-your-review) in PostHog and by email, and your app gets the top [rate-limit tier](#your-tier).
+Link it with a verification token to get the top [rate-limit tier](#your-tier). [Follow the review](#follow-your-review) in each region where you register.
 A partner app that PostHog set up for you doesn't need a link.
 
 Verification tokens come from PostHog US, for apps in either region.

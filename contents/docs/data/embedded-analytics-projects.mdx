@@ -93,7 +93,7 @@ Use [OAuth](/docs/api/oauth) by default. Customers sign up or log in to PostHog,
 
 Use [headless provisioning](/docs/integrate/provisioning) only if your backend must create an account for a new customer without sending them to PostHog during setup. You get a project token to send events. [Deep links](/docs/integrate/provisioning#deep-linking) that sign customers into PostHog require separate approval.
 
-Each customer owns their organization and manages their plan. By default, PostHog bills each customer separately, so you don't need the Boost plan. Customers can revoke your app's access at any time.
+By default, each customer manages their own plan and PostHog bills them separately. You don't need the Boost plan. If you provision organizations for your customers, you can [request partner billing](/docs/integrate/provisioning#pay-for-your-users-usage) to pay for their usage. Customers can revoke your app's access at any time.
 
 Analyzing data across customers is harder than with option 2, because each customer is a separate organization.
 
