@@ -80,9 +80,7 @@ The SDK validates cached data before using it. Invalid JSON, a payload without `
 
 ### Read-only instances
 
-If you configure a cache provider without `SecretKey` or `WorkloadIdentity`, the instance only reads from the cache. It never calls `ShouldFetchFlagDefinitions()` or `OnFlagDefinitionsReceived()`, and never fetches definitions from PostHog. Use this for the split read/write pattern described below, where one process with a secret API key writes to the cache and the others only read.
-
-With [`WorkloadIdentity`](/docs/api/oidc), the SDK exchanges a workload token only when this instance fetches from PostHog. Instances that read from the cache make no token exchange.
+If you configure a cache provider without `SecretKey`, the instance only reads from the cache. It never calls `ShouldFetchFlagDefinitions()` or `OnFlagDefinitionsReceived()`, and never fetches definitions from PostHog. Use this for the split read/write pattern described below, where one process with a secret API key writes to the cache and the others only read.
 
 ## Using your cache provider
 
