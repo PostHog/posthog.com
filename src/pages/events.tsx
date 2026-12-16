@@ -13,6 +13,8 @@ import EventsMap, { LAYER_EVENTS_UPCOMING, LAYER_EVENTS_PAST } from 'components/
 import MobileDrawer from 'components/MobileDrawer'
 import { useApp } from '../context/App'
 import { type Event, EventDetails, EventListItem, splitEvents, useEvents } from 'components/Events'
+import { LearnLayout, useHasLearnSidebar } from 'components/Learn/Home/LearnSidebar'
+import LearnEvents from 'components/Learn/Home/LearnEvents'
 
 export { transformStrapiEvent, useEvents } from 'components/Events'
 export type { Event } from 'components/Events'
@@ -307,6 +309,8 @@ export const EventsContent = ({ initialSelectedId, initialSelectedEvent }: Event
 }
 
 const EventsPage = () => {
+    // /events?sidenav=learn shows the events as a plain list in the Learn window, without the map
+    const hasLearnSidebar = useHasLearnSidebar()
     return (
         <>
             <SEO
@@ -314,7 +318,13 @@ const EventsPage = () => {
                 description="Real-life events for people who like tech and people who build things"
                 image={`/images/og/default.png`}
             />
-            <EventsContent />
+            {hasLearnSidebar ? (
+                <LearnLayout>
+                    <LearnEvents />
+                </LearnLayout>
+            ) : (
+                <EventsContent />
+            )}
         </>
     )
 }

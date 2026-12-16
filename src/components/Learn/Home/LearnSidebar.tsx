@@ -1,8 +1,10 @@
 import React, { useMemo } from 'react'
 import {
     IconBook,
+    IconCalendar,
     IconCode,
     IconCursorClick,
+    IconGraduationCap,
     IconHome,
     IconMapPin,
     IconMessage,
@@ -60,7 +62,13 @@ const navItems = (profileUrl: string) => [
         url: withLearnSidebar('/startups'),
         icon: <IconRocket className="text-brand-tangerine" />,
     },
+    { name: 'Events', url: withLearnSidebar('/events'), icon: <IconCalendar className="text-red" /> },
     { name: 'Hogpatch', url: withLearnSidebar('/hogpatch'), icon: <IconMapPin className="text-purple" /> },
+    {
+        name: 'PostHog on campus',
+        url: withLearnSidebar('/students'),
+        icon: <IconGraduationCap className="text-blue" />,
+    },
     { name: 'For you' },
     { name: 'Profile', url: profileUrl, icon: <IconUser className="text-green" /> },
 ]
@@ -77,7 +85,7 @@ export default function LearnSidebar(): JSX.Element {
 
 const subscribe = () => () => undefined
 
-/** The Learn window: a `ReaderView` with the Learn sidebar. The Learn home renders in it. */
+/** The Learn window: a `ReaderView` with the Learn sidebar. The Learn home and /events?sidenav=learn render in it. */
 export function LearnLayout({
     children,
     padding = true,
