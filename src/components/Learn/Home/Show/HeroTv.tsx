@@ -163,11 +163,14 @@ export default function HeroTv({
     hidden = false,
     onPlay,
     onWarm,
+    playRef,
 }: {
     width: number
     hidden?: boolean
     onPlay: () => void
     onWarm?: () => void
+    /** The play button, so focus can return to it when the TV lands. */
+    playRef?: React.Ref<HTMLButtonElement>
 }): JSX.Element {
     const height = (width * TV_ART.height) / TV_ART.width
     // The button is most of the screen's height.
@@ -186,6 +189,7 @@ export default function HeroTv({
                 <EjectedTape eject={1} tvHeight={height} />
             </div>
             <button
+                ref={playRef}
                 type="button"
                 onClick={onPlay}
                 onPointerEnter={onWarm}

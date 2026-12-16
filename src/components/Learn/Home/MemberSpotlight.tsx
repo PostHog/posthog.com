@@ -100,10 +100,9 @@ export default function MemberSpotlight(): JSX.Element {
                                 alt=""
                                 className="size-24 rounded-full border-[6px] border-dark object-cover"
                             />
-                            <span
-                                className="absolute bottom-1 right-1 size-6 rounded-full border-4 border-dark bg-brand-green"
-                                aria-label="Online"
-                            />
+                            <span className="absolute bottom-1 right-1 size-6 rounded-full border-4 border-dark bg-brand-green">
+                                <span className="sr-only">Online</span>
+                            </span>
                         </div>
                         <p className="m-0 mt-2 text-xl font-bold">{SPOTLIGHT.displayName}</p>
                         <p className="m-0 text-sm text-white/70">{SPOTLIGHT.username}</p>

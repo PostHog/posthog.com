@@ -56,6 +56,7 @@ const LearnShow = forwardRef<
     const anchorRef = useRef<HTMLSpanElement>(null)
     const stageRef = useRef<HTMLDivElement>(null)
     const videoRef = useRef<HTMLVideoElement>(null)
+    const skipRef = useRef<HTMLButtonElement>(null)
     // The window the show covers: the Reader view it's in, or the whole page outside one.
     const [host, setHost] = useState<{ node: HTMLElement; fixed: boolean } | null>(null)
     const [size, setSize] = useState<{ width: number; height: number } | null>(null)
@@ -181,6 +182,11 @@ const LearnShow = forwardRef<
         onLanded()
     }, [f.done])
 
+    // The hero's play button hides while the show runs, so keyboard focus moves to Skip, the show's only control.
+    useEffect(() => {
+        if (playing) skipRef.current?.focus({ preventScroll: true })
+    }, [playing])
+
     // Skip to the end of the sting: the camera still pulls back and the TV still lands.
     const skip = useCallback(() => {
         startRef.current = Math.min(startRef.current, performance.now() - VIDEO_END)
@@ -255,6 +261,7 @@ const LearnShow = forwardRef<
                 {playing && !f.revealed && (
                     <div className="absolute bottom-6 right-6 z-10 flex gap-2" style={{ opacity: f.skip.opacity }}>
                         <button
+                            ref={skipRef}
                             type="button"
                             onClick={skip}
                             className="rounded-md border-[1.5px] border-current bg-transparent px-3 py-1.5 text-[13px] font-semibold"

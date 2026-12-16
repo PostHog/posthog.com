@@ -23,7 +23,9 @@ const BLINK_MS = 700
 function LiveDot({ className = 'bg-brand-green' }: { className?: string }): JSX.Element {
     return (
         <span className="relative flex size-2.5 shrink-0" aria-hidden="true">
-            <span className={`absolute inline-flex size-full animate-ping rounded-full opacity-75 ${className}`} />
+            <span
+                className={`absolute inline-flex size-full animate-ping rounded-full opacity-75 motion-reduce:animate-none ${className}`}
+            />
             <span className={`relative inline-flex size-2.5 rounded-full ${className}`} />
         </span>
     )

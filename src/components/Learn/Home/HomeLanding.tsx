@@ -47,6 +47,20 @@ export default function HomeLanding(): JSX.Element {
     const warm = useCallback(() => showRef.current?.warm(), [])
     const onStart = useCallback(() => setShowing(true), [])
     const onLanded = useCallback(() => setShowing(false), [])
+    // When the TV lands, keyboard focus goes back to play, unless the reader has moved it somewhere else.
+    const playRef = useRef<HTMLButtonElement>(null)
+    const wasShowing = useRef(false)
+    useEffect(() => {
+        if (showing) {
+            wasShowing.current = true
+            return
+        }
+        if (!wasShowing.current) return
+        wasShowing.current = false
+        if (!document.activeElement || document.activeElement === document.body) {
+            playRef.current?.focus({ preventScroll: true })
+        }
+    }, [showing])
 
     return (
         <div className="flex flex-col gap-14 pb-16">
@@ -66,7 +80,7 @@ export default function HomeLanding(): JSX.Element {
                     </p>
                 </Reveal>
                 <div ref={heroTvRef} className="mx-auto shrink-0">
-                    <HeroTv width={340} hidden={showing} onPlay={play} onWarm={warm} />
+                    <HeroTv width={340} hidden={showing} onPlay={play} onWarm={warm} playRef={playRef} />
                 </div>
             </div>
 
