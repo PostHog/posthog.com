@@ -70,7 +70,7 @@ To capture events, all we need is the project token, the data we want to send, a
 
 The body has a `created_at` time and a `batch` of events. Each event needs an `event` name, a `uuid`, a `distinct_id`, and a `timestamp`. A [UUIDv7](/docs/api/capture-v1#event-uuids) works best for the `uuid`, but any UUID works, so the examples use the UUIDv4 functions built into each language.
 
-Every curl example below is a complete request you can run on its own. In Python and Node, every request shares the same headers, so we start by writing a small `capture` function, then use it to send a `request` event:
+Every example below is a complete request you can run on its own. Here's how to send a `request` event:
 
 <MultiLanguage>
 
@@ -103,73 +103,64 @@ from datetime import datetime, timezone
 
 import requests
 
-def now():
-    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+now = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
-def capture(events):
-    for event in events:
-        event.setdefault("uuid", str(uuid.uuid4()))
-        event.setdefault("timestamp", now())
-
-    response = requests.post(
-        "<ph_client_api_host>/i/v1/analytics/events",
-        headers={
-            "Authorization": "Bearer <ph_project_token>",
-            "User-Agent": "my-backend/1.0.0",
-            "PostHog-Sdk-Info": "my-backend/1.0.0",
-            "PostHog-Request-Id": str(uuid.uuid4()),
-            "PostHog-Attempt": "1",
-            "PostHog-Request-Timestamp": now(),
-        },
-        json={"created_at": now(), "batch": events},
-    )
-    response.raise_for_status()
-    print(response.json()["results"])
-
-capture([
-    {
-        "event": "request",
-        "distinct_id": "ian@posthog.com",
-    }
-])
+response = requests.post(
+    "<ph_client_api_host>/i/v1/analytics/events",
+    headers={
+        "Authorization": "Bearer <ph_project_token>",
+        "User-Agent": "my-backend/1.0.0",
+        "PostHog-Sdk-Info": "my-backend/1.0.0",
+        "PostHog-Request-Id": str(uuid.uuid4()),
+        "PostHog-Attempt": "1",
+        "PostHog-Request-Timestamp": now,
+    },
+    json={
+        "created_at": now,
+        "batch": [
+            {
+                "event": "request",
+                "uuid": str(uuid.uuid4()),
+                "distinct_id": "ian@posthog.com",
+                "timestamp": now,
+            }
+        ],
+    },
+)
+print(response.status_code, response.json())
 ```
 
 ```js file=NodeJS
-const now = () => new Date().toISOString();
+const now = new Date().toISOString();
 
-async function capture(events) {
-    const response = await fetch("<ph_client_api_host>/i/v1/analytics/events", {
-        method: "POST",
-        headers: {
-            "Authorization": "Bearer <ph_project_token>",
-            "Content-Type": "application/json",
-            "User-Agent": "my-backend/1.0.0",
-            "PostHog-Sdk-Info": "my-backend/1.0.0",
-            "PostHog-Request-Id": crypto.randomUUID(),
-            "PostHog-Attempt": "1",
-            "PostHog-Request-Timestamp": now(),
-        },
-        body: JSON.stringify({
-            created_at: now(),
-            batch: events.map((event) => ({ uuid: crypto.randomUUID(), timestamp: now(), ...event })),
-        }),
-    });
-    if (!response.ok) throw new Error(`${response.status} ${await response.text()}`);
-    const { results } = await response.json();
-    console.log(results);
-}
-
-capture([
-    {
-        "event": "request",
-        "distinct_id": "ian@posthog.com",
+fetch("<ph_client_api_host>/i/v1/analytics/events", {
+    method: "POST",
+    headers: {
+        "Authorization": "Bearer <ph_project_token>",
+        "Content-Type": "application/json",
+        "User-Agent": "my-backend/1.0.0",
+        "PostHog-Sdk-Info": "my-backend/1.0.0",
+        "PostHog-Request-Id": crypto.randomUUID(),
+        "PostHog-Attempt": "1",
+        "PostHog-Request-Timestamp": now,
     },
-]);
+    body: JSON.stringify({
+        created_at: now,
+        batch: [
+            {
+                "event": "request",
+                "uuid": crypto.randomUUID(),
+                "distinct_id": "ian@posthog.com",
+                "timestamp": now,
+            },
+        ],
+    }),
+}).then(async (response) => console.log(response.status, await response.json()));
 ```
 
 </MultiLanguage>
 
-In the curl version, `uuidgen` is a command built into macOS and most Linux distributions that prints a new random UUID, and `date -u` prints the current time. Wrapping them as `'$(uuidgen)'` closes the single quotes around the JSON, so the shell runs the command and puts its output in the body. The Python and Node versions add a `uuid` and `timestamp` to each event that doesn't have one.
+In the curl version, `uuidgen` is a command built into macOS and most Linux distributions that prints a new random UUID, and `date -u` prints the current time. Wrapping them as `'$(uuidgen)'` closes the single quotes around the JSON, so the shell runs the command and puts its output in the body. In Python and Node, `uuid.uuid4()` and `crypto.randomUUID()` create the UUIDs.
 
 PostHog responds with a result for each event, keyed by its UUID:
 
@@ -220,31 +211,72 @@ curl -sS -X POST "<ph_client_api_host>/i/v1/analytics/events" \
 ```
 
 ```python
-capture([
-    {
-        "event": "big_request",
-        "distinct_id": "ian@posthog.com",
-        "timestamp": "2026-12-10T09:03:11.913Z",
-        "properties": {
-            "request_size": "big",
-            "api_request": True
-        }
-    }
-])
+import uuid
+from datetime import datetime, timezone
+
+import requests
+
+now = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
+response = requests.post(
+    "<ph_client_api_host>/i/v1/analytics/events",
+    headers={
+        "Authorization": "Bearer <ph_project_token>",
+        "User-Agent": "my-backend/1.0.0",
+        "PostHog-Sdk-Info": "my-backend/1.0.0",
+        "PostHog-Request-Id": str(uuid.uuid4()),
+        "PostHog-Attempt": "1",
+        "PostHog-Request-Timestamp": now,
+    },
+    json={
+        "created_at": now,
+        "batch": [
+            {
+                "event": "big_request",
+                "uuid": str(uuid.uuid4()),
+                "distinct_id": "ian@posthog.com",
+                "timestamp": "2026-12-10T09:03:11.913Z",
+                "properties": {
+                    "request_size": "big",
+                    "api_request": True
+                }
+            }
+        ],
+    },
+)
+print(response.status_code, response.json())
 ```
 
 ```js file=NodeJS
-capture([
-    {
-        "event": "big_request",
-        "distinct_id": "ian@posthog.com",
-        "timestamp": "2026-12-10T09:03:11.913Z",
-        "properties": {
-            "request_size": "big",
-            "api_request": true
-        }
+const now = new Date().toISOString();
+
+fetch("<ph_client_api_host>/i/v1/analytics/events", {
+    method: "POST",
+    headers: {
+        "Authorization": "Bearer <ph_project_token>",
+        "Content-Type": "application/json",
+        "User-Agent": "my-backend/1.0.0",
+        "PostHog-Sdk-Info": "my-backend/1.0.0",
+        "PostHog-Request-Id": crypto.randomUUID(),
+        "PostHog-Attempt": "1",
+        "PostHog-Request-Timestamp": now,
     },
-]);
+    body: JSON.stringify({
+        created_at: now,
+        batch: [
+            {
+                "event": "big_request",
+                "uuid": crypto.randomUUID(),
+                "distinct_id": "ian@posthog.com",
+                "timestamp": "2026-12-10T09:03:11.913Z",
+                "properties": {
+                    "request_size": "big",
+                    "api_request": true
+                }
+            },
+        ],
+    }),
+}).then(async (response) => console.log(response.status, await response.json()));
 ```
 
 </MultiLanguage>
@@ -288,41 +320,88 @@ curl -sS -X POST "<ph_client_api_host>/i/v1/analytics/events" \
 ```
 
 ```python
-capture([
-    {
-        "event": "batched_event",
-        "distinct_id": "ian@posthog.com",
-        "properties": {
-            "number_in_batch": 1
-        }
+import uuid
+from datetime import datetime, timezone
+
+import requests
+
+now = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
+response = requests.post(
+    "<ph_client_api_host>/i/v1/analytics/events",
+    headers={
+        "Authorization": "Bearer <ph_project_token>",
+        "User-Agent": "my-backend/1.0.0",
+        "PostHog-Sdk-Info": "my-backend/1.0.0",
+        "PostHog-Request-Id": str(uuid.uuid4()),
+        "PostHog-Attempt": "1",
+        "PostHog-Request-Timestamp": now,
     },
-    {
-        "event": "batched_event",
-        "distinct_id": "ian@posthog.com",
-        "properties": {
-            "number_in_batch": 2
-        }
-    }
-])
+    json={
+        "created_at": now,
+        "batch": [
+            {
+                "event": "batched_event",
+                "uuid": str(uuid.uuid4()),
+                "distinct_id": "ian@posthog.com",
+                "timestamp": now,
+                "properties": {
+                    "number_in_batch": 1
+                }
+            },
+            {
+                "event": "batched_event",
+                "uuid": str(uuid.uuid4()),
+                "distinct_id": "ian@posthog.com",
+                "timestamp": now,
+                "properties": {
+                    "number_in_batch": 2
+                }
+            }
+        ],
+    },
+)
+print(response.status_code, response.json())
 ```
 
 ```js file=NodeJS
-capture([
-    {
-        "event": "batched_event",
-        "distinct_id": "ian@posthog.com",
-        "properties": {
-            "number_in_batch": 1
-        }
+const now = new Date().toISOString();
+
+fetch("<ph_client_api_host>/i/v1/analytics/events", {
+    method: "POST",
+    headers: {
+        "Authorization": "Bearer <ph_project_token>",
+        "Content-Type": "application/json",
+        "User-Agent": "my-backend/1.0.0",
+        "PostHog-Sdk-Info": "my-backend/1.0.0",
+        "PostHog-Request-Id": crypto.randomUUID(),
+        "PostHog-Attempt": "1",
+        "PostHog-Request-Timestamp": now,
     },
-    {
-        "event": "batched_event",
-        "distinct_id": "ian@posthog.com",
-        "properties": {
-            "number_in_batch": 2
-        }
-    },
-]);
+    body: JSON.stringify({
+        created_at: now,
+        batch: [
+            {
+                "event": "batched_event",
+                "uuid": crypto.randomUUID(),
+                "distinct_id": "ian@posthog.com",
+                "timestamp": now,
+                "properties": {
+                    "number_in_batch": 1
+                }
+            },
+            {
+                "event": "batched_event",
+                "uuid": crypto.randomUUID(),
+                "distinct_id": "ian@posthog.com",
+                "timestamp": now,
+                "properties": {
+                    "number_in_batch": 2
+                }
+            },
+        ],
+    }),
+}).then(async (response) => console.log(response.status, await response.json()));
 ```
 
 </MultiLanguage>
@@ -366,33 +445,76 @@ curl -sS -X POST "<ph_client_api_host>/i/v1/analytics/events" \
 ```
 
 ```python
-capture([
-    {
-        "event": "$identify",
-        "distinct_id": "ian@posthog.com",
-        "properties": {
-            "$set": {
-                "email": "ian@posthog.com",
-                "is_cool": True
+import uuid
+from datetime import datetime, timezone
+
+import requests
+
+now = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
+response = requests.post(
+    "<ph_client_api_host>/i/v1/analytics/events",
+    headers={
+        "Authorization": "Bearer <ph_project_token>",
+        "User-Agent": "my-backend/1.0.0",
+        "PostHog-Sdk-Info": "my-backend/1.0.0",
+        "PostHog-Request-Id": str(uuid.uuid4()),
+        "PostHog-Attempt": "1",
+        "PostHog-Request-Timestamp": now,
+    },
+    json={
+        "created_at": now,
+        "batch": [
+            {
+                "event": "$identify",
+                "uuid": str(uuid.uuid4()),
+                "distinct_id": "ian@posthog.com",
+                "timestamp": now,
+                "properties": {
+                    "$set": {
+                        "email": "ian@posthog.com",
+                        "is_cool": True
+                    }
+                }
             }
-        }
-    }
-])
+        ],
+    },
+)
+print(response.status_code, response.json())
 ```
 
 ```js file=NodeJS
-capture([
-    {
-        "event": "$identify",
-        "distinct_id": "ian@posthog.com",
-        "properties": {
-            "$set": {
-                "email": "ian@posthog.com",
-                "is_cool": true
-            }
-        }
+const now = new Date().toISOString();
+
+fetch("<ph_client_api_host>/i/v1/analytics/events", {
+    method: "POST",
+    headers: {
+        "Authorization": "Bearer <ph_project_token>",
+        "Content-Type": "application/json",
+        "User-Agent": "my-backend/1.0.0",
+        "PostHog-Sdk-Info": "my-backend/1.0.0",
+        "PostHog-Request-Id": crypto.randomUUID(),
+        "PostHog-Attempt": "1",
+        "PostHog-Request-Timestamp": now,
     },
-]);
+    body: JSON.stringify({
+        created_at: now,
+        batch: [
+            {
+                "event": "$identify",
+                "uuid": crypto.randomUUID(),
+                "distinct_id": "ian@posthog.com",
+                "timestamp": now,
+                "properties": {
+                    "$set": {
+                        "email": "ian@posthog.com",
+                        "is_cool": true
+                    }
+                }
+            },
+        ],
+    }),
+}).then(async (response) => console.log(response.status, await response.json()));
 ```
 
 </MultiLanguage>
@@ -429,27 +551,70 @@ curl -sS -X POST "<ph_client_api_host>/i/v1/analytics/events" \
 ```
 
 ```python
-capture([
-    {
-        "event": "$create_alias",
-        "distinct_id": "ian@posthog.com",
-        "properties": {
-            "alias": "ian2@posthog.com"
-        }
-    }
-])
+import uuid
+from datetime import datetime, timezone
+
+import requests
+
+now = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
+response = requests.post(
+    "<ph_client_api_host>/i/v1/analytics/events",
+    headers={
+        "Authorization": "Bearer <ph_project_token>",
+        "User-Agent": "my-backend/1.0.0",
+        "PostHog-Sdk-Info": "my-backend/1.0.0",
+        "PostHog-Request-Id": str(uuid.uuid4()),
+        "PostHog-Attempt": "1",
+        "PostHog-Request-Timestamp": now,
+    },
+    json={
+        "created_at": now,
+        "batch": [
+            {
+                "event": "$create_alias",
+                "uuid": str(uuid.uuid4()),
+                "distinct_id": "ian@posthog.com",
+                "timestamp": now,
+                "properties": {
+                    "alias": "ian2@posthog.com"
+                }
+            }
+        ],
+    },
+)
+print(response.status_code, response.json())
 ```
 
 ```js file=NodeJS
-capture([
-    {
-        "event": "$create_alias",
-        "distinct_id": "ian@posthog.com",
-        "properties": {
-            "alias": "ian2@posthog.com"
-        }
+const now = new Date().toISOString();
+
+fetch("<ph_client_api_host>/i/v1/analytics/events", {
+    method: "POST",
+    headers: {
+        "Authorization": "Bearer <ph_project_token>",
+        "Content-Type": "application/json",
+        "User-Agent": "my-backend/1.0.0",
+        "PostHog-Sdk-Info": "my-backend/1.0.0",
+        "PostHog-Request-Id": crypto.randomUUID(),
+        "PostHog-Attempt": "1",
+        "PostHog-Request-Timestamp": now,
     },
-]);
+    body: JSON.stringify({
+        created_at: now,
+        batch: [
+            {
+                "event": "$create_alias",
+                "uuid": crypto.randomUUID(),
+                "distinct_id": "ian@posthog.com",
+                "timestamp": now,
+                "properties": {
+                    "alias": "ian2@posthog.com"
+                }
+            },
+        ],
+    }),
+}).then(async (response) => console.log(response.status, await response.json()));
 ```
 
 </MultiLanguage>
@@ -531,103 +696,146 @@ curl -sS -X POST "<ph_client_api_host>/i/v1/analytics/events" \
 ```
 
 ```python
+import uuid
+from datetime import datetime, timezone
+
+import requests
+
+now = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
 # Create a fake exception for demonstration
 try:
     raise ValueError("error_event_python: This is a simulated error for testing")
 except Exception as e:
-    capture([
-        {
-            "event": "$exception",
-            "distinct_id": "ian@posthog.com",
-            "properties": {
-                "$exception_list": [{
-                    "type": type(e).__name__,
-                    "value": str(e),
-                    "mechanism": {
-                        "handled": True,
-                        "synthetic": False
-                    },
-                    "stacktrace": {
-                        "type": "raw",
-                        "frames": [
-                            {
-                                "platform": "custom",
-                                "lang": "python",
-                                "function": "error_event_python",
-                                "filename": "basic-exception.py",
-                                "lineno": 15,
-                                "colno": 1,
-                                "module": "exception_handler",
-                                "resolved": True,
-                                "in_app": True
-                            },
-                            {
-                                "platform": "custom",
-                                "lang": "python",
-                                "function": "main",
-                                "filename": "app.py",
-                                "lineno": 42,
-                                "colno": 12,
-                                "module": "application",
-                                "resolved": False,
-                                "in_app": False
-                            }
-                        ]
+    response = requests.post(
+        "<ph_client_api_host>/i/v1/analytics/events",
+        headers={
+            "Authorization": "Bearer <ph_project_token>",
+            "User-Agent": "my-backend/1.0.0",
+            "PostHog-Sdk-Info": "my-backend/1.0.0",
+            "PostHog-Request-Id": str(uuid.uuid4()),
+            "PostHog-Attempt": "1",
+            "PostHog-Request-Timestamp": now,
+        },
+        json={
+            "created_at": now,
+            "batch": [
+                    {
+                        "event": "$exception",
+                        "uuid": str(uuid.uuid4()),
+                        "distinct_id": "ian@posthog.com",
+                        "timestamp": now,
+                        "properties": {
+                            "$exception_list": [{
+                                "type": type(e).__name__,
+                                "value": str(e),
+                                "mechanism": {
+                                    "handled": True,
+                                    "synthetic": False
+                                },
+                                "stacktrace": {
+                                    "type": "raw",
+                                    "frames": [
+                                        {
+                                            "platform": "custom",
+                                            "lang": "python",
+                                            "function": "error_event_python",
+                                            "filename": "basic-exception.py",
+                                            "lineno": 15,
+                                            "colno": 1,
+                                            "module": "exception_handler",
+                                            "resolved": True,
+                                            "in_app": True
+                                        },
+                                        {
+                                            "platform": "custom",
+                                            "lang": "python",
+                                            "function": "main",
+                                            "filename": "app.py",
+                                            "lineno": 42,
+                                            "colno": 12,
+                                            "module": "application",
+                                            "resolved": False,
+                                            "in_app": False
+                                        }
+                                    ]
+                                }
+                            }]
+                        }
                     }
-                }]
-            }
-        }
-    ])
+            ],
+        },
+    )
+    print(response.status_code, response.json())
 ```
 
 ```js file=NodeJS
+const now = new Date().toISOString();
+
 // Create a fake exception for demonstration
 try {
     throw new Error("error_event_javascript: This is a simulated error for testing");
 } catch (error) {
-    capture([
-        {
-            "event": "$exception",
-            "distinct_id": "ian@posthog.com",
-            "properties": {
-                "$exception_list": [{
-                    "type": error.name,
-                    "value": error.message,
-                    "mechanism": {
-                        "handled": true,
-                        "synthetic": false
-                    },
-                    "stacktrace": {
-                        "type": "raw",
-                        "frames": [
-                            {
-                                "platform": "custom",
-                                "lang": "javascript",
-                                "function": "error_event_javascript",
-                                "filename": "basic-exception.js",
-                                "lineno": 8,
-                                "colno": 1,
-                                "module": "exception_handler",
-                                "resolved": true,
-                                "in_app": true
-                            },
-                            {
-                                "platform": "custom",
-                                "lang": "javascript",
-                                "function": "main",
-                                "filename": "app.js",
-                                "lineno": 42,
-                                "colno": 12,
-                                "module": "application",
-                                "resolved": false,
-                                "in_app": false
-                            }
-                        ]
-                    }
-                }]
-            }
+    fetch("<ph_client_api_host>/i/v1/analytics/events", {
+        method: "POST",
+        headers: {
+            "Authorization": "Bearer <ph_project_token>",
+            "Content-Type": "application/json",
+            "User-Agent": "my-backend/1.0.0",
+            "PostHog-Sdk-Info": "my-backend/1.0.0",
+            "PostHog-Request-Id": crypto.randomUUID(),
+            "PostHog-Attempt": "1",
+            "PostHog-Request-Timestamp": now,
         },
-    ]);
+        body: JSON.stringify({
+            created_at: now,
+            batch: [
+                    {
+                        "event": "$exception",
+                        "uuid": crypto.randomUUID(),
+                        "distinct_id": "ian@posthog.com",
+                        "timestamp": now,
+                        "properties": {
+                            "$exception_list": [{
+                                "type": error.name,
+                                "value": error.message,
+                                "mechanism": {
+                                    "handled": true,
+                                    "synthetic": false
+                                },
+                                "stacktrace": {
+                                    "type": "raw",
+                                    "frames": [
+                                        {
+                                            "platform": "custom",
+                                            "lang": "javascript",
+                                            "function": "error_event_javascript",
+                                            "filename": "basic-exception.js",
+                                            "lineno": 8,
+                                            "colno": 1,
+                                            "module": "exception_handler",
+                                            "resolved": true,
+                                            "in_app": true
+                                        },
+                                        {
+                                            "platform": "custom",
+                                            "lang": "javascript",
+                                            "function": "main",
+                                            "filename": "app.js",
+                                            "lineno": 42,
+                                            "colno": 12,
+                                            "module": "application",
+                                            "resolved": false,
+                                            "in_app": false
+                                        }
+                                    ]
+                                }
+                            }]
+                        }
+                    },
+            ],
+        }),
+    }).then(async (response) => console.log(response.status, await response.json()));
 }
 ```
 
