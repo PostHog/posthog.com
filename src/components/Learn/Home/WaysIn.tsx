@@ -2,7 +2,7 @@ import React from 'react'
 import { IconBook, IconCode, IconCursorClick, IconVideoCamera } from '@posthog/icons'
 import Link from 'components/Link'
 
-export interface Way {
+interface Way {
     word: string
     to: string
     icon: React.ReactNode
@@ -37,13 +37,13 @@ const LEARN_WAYS: Way[] = [
 ]
 
 /**
- * A row of ways into a section: the Learn home's Read, Watch, Prompt, and Play by default, or a list passed in. Each is a
- * word with the same icon and colour as its sidebar item and one line, and the whole thing links to that page.
+ * The Learn home's row of ways into its content: Read, Watch, Prompt, and Play. Each is a word with the same icon and
+ * colour as its sidebar item and one line, and the whole thing links to that page.
  */
-export default function WaysIn({ ways = LEARN_WAYS }: { ways?: Way[] }): JSX.Element {
+export default function WaysIn(): JSX.Element {
     return (
         <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-7 p-0 @md:grid-cols-2 @3xl:grid-cols-4">
-            {ways.map((way) => (
+            {LEARN_WAYS.map((way) => (
                 <li key={way.word}>
                     <Link to={way.to} className="group flex flex-col gap-2 !text-primary !no-underline">
                         <span className="flex items-center gap-2 [&_svg]:size-6">

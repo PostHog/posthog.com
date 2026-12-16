@@ -15,9 +15,6 @@ The video plays from Wistia in the site's `MediaPlayer`. Its captions and the tr
 | `videos.ts` | `LEARN_VIDEOS`, the list of videos, and the `learnVideoUrl` and `learnVideoBySlug` helpers |
 | `VideoLibrary.tsx` | The `/learn/videos` section: "Video lessons", a product filter, and a `VideoCard` for each video, in groups. See [Videos page](#videos-page) |
 | `tapes.ts` | `TAPE_GROUPS`, the tapes on `/learn/videos`: one tape for each video in `LEARN_VIDEOS`. Today that is "Traces and generations" |
-| `VhsTape.tsx` | One VHS tape and its preview card. Not used now |
-| `PlaceholderPlayer.tsx` | The player modal for a tape that has no video. No tape uses it now |
-| `art/` | The tape and TV SVGs from Figma. Not used now. See [`art/README.md`](art/README.md) |
 | `VideoCard.tsx` | A poster card that opens the Learn TV window. `/learn/videos`, product hub pages, and hub overviews use it. Pass `to` to link somewhere else |
 
 ## Videos page
@@ -28,8 +25,6 @@ The video plays from Wistia in the site's `MediaPlayer`. Its captions and the tr
 - **Analytics.** Opening a card sends `learn_resource_selected` with `resource: 'video'`, the video's slug, and `surface: 'learn_home'`.
 
 To show a new video on `/learn/videos`, add it to `LEARN_VIDEOS` (see [Add a video](#add-a-video)), then add `videoTape('<slug>', '<PRODUCT>', '<m:ss>')` to its group in `tapes.ts`.
-
-The VHS tape version of the page (`VhsTape.tsx`, `PlaceholderPlayer.tsx`, and the tape art in `art/`) is not used now.
 
 ## Add a video
 

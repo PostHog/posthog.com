@@ -53,10 +53,10 @@ To add a page, call `useLearnSidebar()` in it and link to it with `withLearnSide
 | `LearnCreators.tsx` | The Creators section. It reads `contents/learn/creators.json`. See [Creators](#creators) |
 | `RecentDiscordConvos.tsx` | Up to 10 recent conversation titles from the bot's chosen public channels (`useDiscordLive`), filtered by channel. Titles only: the first line of a message or a forum post title, with mentions hidden. No names or avatars |
 | `LearnForum.tsx` | Live on the forum. One `useQuestions` read of threads active in the last 30 days (pages of 100, up to 10, so the month is complete), with their replies, feeds Live on the forum, Trending for you, and Top repliers this month. This week counts the builders, replies, and threads of the last 7 days, then lists the 3 threads with the most of those replies, each with its repliers, its reply count, and its last reply time, so every face and count in the header traces to a thread below. It counts community replies (no staff, no thread authors), and all replies only when there are none. Each thread quotes its newest reply of 80 characters or more, else its newest reply, in full for the top thread and cut to 2 lines for the others. Trending for you shows up to 4 other threads: first replied threads from the last 14 days with the questions forum tag (`hasQuestionsTag`) of a guide the reader started (this browser's progress), then threads with the most community replies this week, leaving out the threads This week lists. Every count and card leaves out PostHog AI (`GATSBY_AI_PROFILE_ID`). Avatars without a photo show a silhouette (`ProfileAvatar` `photoOnly`). Debate of the month comes from `contents/learn/forum-picks.json` (permalink, reply ids, and quotes), so a monthly swap is a content change, and it shows only while that file's `month` is the month of the build (`site.buildTime`, so the server HTML and hydration agree); a second small read fills in the names and avatars. Top repliers this month ranks the 3 members with the most replies in the same 30-day read, leaving out staff, PostHog AI, and replies on their own threads. The answer of the month is always the number 1 replier's: their reply that resolved its thread (`resolvedBy`) first, then one of 80 characters or more, then the one on the thread with the most replies, newest on a tie. The Solved stamp shows only for a resolving reply. |
-| `OpenConversations.tsx` | `useWaitingConversations`: recent threads with no community reply yet, for the Forum card's "waiting for a reply" line |
+| `OpenConversations.tsx` | `isStaff` and the profile fields it needs (`staffMarkerPopulate`), used by the forum page |
 | `YourLearning.tsx` | The Your learning section. `YourGuides` is its covers and progress without the heading. The profile's Activity section passes `helpQuestions={false}` to leave out the forum questions |
 | `ProfileActivity.tsx` | The Activity section on your own profile in the Learn view: the forum counts, your recent posts, and your pocket guide progress. See [Profile](#profile) |
-| `WaysIn.tsx` | A row of ways into a section: an icon and word that match the sidebar, and one line. Defaults to the Learn home's Read, Watch, Prompt, and Play; the Community page passes its own `ways` |
+| `WaysIn.tsx` | The Learn home's Read, Watch, Prompt, and Play row: an icon and word that match the sidebar, and one line each |
 | `Helpers.tsx` | Thank you, the last section of the Learn home, under the corkboard: up to four `ThankYouCard`s for the newest community answers |
 | `useDiscordSessions.ts` | The shared `useSWR` hook for `/api/discord-sessions`, and the time labels in the reader's time zone |
 
@@ -96,14 +96,6 @@ Each section has its own search on the page, so a reader searches only that sect
 ## Pocket guides
 
 The search matches each volume's title and description. The collection is one grid. When there are more volumes, group them into shelves by topic.
-
-## Ways to jump in
-
-The Community page links out to the other pages instead of repeating them, in the same `WaysIn` row as the Learn home. Each line is live where there is real data, and falls back to a plain line while it loads:
-
-- **Ask** names the first askers still waiting. `useWaitingConversations` keeps threads from the last 30 days that are not resolved, archived, or locked, have 3 replies or fewer, are not in #introductions or #shipping-and-learning, were not started by staff (a team or a `startDate`), and have no reply from a profile other than the author or staff. Strapi cannot compare a reply's profile with the thread's author, so the last rule runs in the browser on the 20 threads with the fewest replies.
-- **Hang out** gives the Discord online count from the live feed below, and the next session (or the one live now) from the sessions feed.
-- **Share** links to the `shipping-and-learning` forum topic and names its newest thread, from a one-thread read.
 
 ## Discord sessions feed
 
