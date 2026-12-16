@@ -8,12 +8,19 @@ That's the sort of thing we want you to be able to figure out with MCP analytics
 
 ### Turn agent feedback into fixes (Driver: <TeamMember name="Georgis Andonis" />)
 
-If you read our goals last quarter you'll recognize this one. We went GA (yay!) but I think we severely underestimated how much work that was going to be. Agent feedback was the thing that kept getting pushed back.
+If you read our goals last quarter, you'll recognize this one. We went GA (yay!), which took a bit more work than we expected, and agent feedback ended up taking a back seat. This quarter, we're closing the loop, and we want it to run on its own.
 
-What I'd love to be able to do on our own MCP is go "oh, a bunch of agents have complained about this already", read through a couple of those sessions and ask my coding agent to go fix it.
+The idea is simple: agents using your MCP server can tell you what's missing, what's broken, and what's working well. We want to take that feedback, make sense of it, and turn it into fixes without you having to do all the legwork.
 
-* Group similar feedback together and show the sessions it came from. (<TeamMember name="Georgis Andonis" />)
-* Give the coding agent enough context to open a PR. The bit we're particularly interested in is whether anyone actually merges it. (<TeamMember name="Georgis Andonis" />)
+* Give agent feedback a proper home in the product. Build a rich UI with meaningful insights to help you understand what agents are telling you, spot recurring problems, and drill down into the sessions behind them. Positive feedback matters too. We want you to know what's working well and whether your fixes are making things better.
+* Group similar feedback together. Fifty agents saying the same thing in fifty different ways should be one thing to look at, not fifty.
+* Make feedback actionable. Add a triage workflow where you can set statuses, leave notes, and link feedback to issues in Linear or GitHub. You've [already asked for this](https://github.com/PostHog/posthog/issues/130951), and it should save you from maintaining a spreadsheet.
+* Expose agent feedback through our MCP server. Everything you can learn from the feedback in the UI should be accessible to your agents too.
+* Turn feedback into fixes with self-driving. Give coding agents the feedback, relevant sessions, and tool context they need to understand the problem and open a PR for you to review.
+* Dogfood agent feedback on our own MCP server. We're still collecting feedback our own way. If we're not using what we're building for you, we're missing out on a lot of learning.
+* Deprecate missing capabilities. A missing tool is just another piece of feedback. There's no good reason to have two separate places for it.
+
+We'll know it worked when agent feedback regularly turns into merged PRs, both on our own MCP server and on yours, and we can see whether those fixes actually made things better.
 
 ### MCP evals (Driver: <TeamMember name="Lucas Faria" />)
 
