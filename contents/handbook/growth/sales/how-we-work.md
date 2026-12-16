@@ -14,6 +14,14 @@ Each TAM owns a book of established customers. An account qualifies for a book i
 
 We use the TAM field in Customer Analytics to show which book an account belongs to. TAMs and managers don't set this themselves - RevOps makes all assignment decisions.
 
+### Flagging accounts for focus
+
+When you're focusing on working an account, add the `tam focus` tag to it in Customer Analytics.
+
+If the account already has a CSM, have a call with them to understand the account before you start. Add your notes from that call to the account in Customer Analytics.
+
+Team leads review the focus accounts about once a month.
+
 ## How commission works - Technical Account Managers
 
 **General principles**
