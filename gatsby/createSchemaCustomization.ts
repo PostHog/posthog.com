@@ -417,19 +417,6 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
       replies: Int
       helpful: Int
     }
-    type ForumContributor implements Node {
-      profileId: Int
-      firstName: String
-      lastName: String
-      color: String
-      gravatarURL: String
-      avatarUrl: String
-      answer: ForumContributorAnswer
-    }
-    type ForumContributorAnswer {
-      subject: String
-      permalink: String
-    }
     type ProductSectionsSectionsFeatures {
       title: String
       description: String

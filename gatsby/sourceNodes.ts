@@ -673,103 +673,6 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
         )
     }
 
-    const sourceForumContributors = async () => {
-        const host = process.env.GATSBY_SQUEAK_API_HOST
-        if (!host) {
-            console.warn('GATSBY_SQUEAK_API_HOST not set. Skipping forum contributors.')
-            return
-        }
-
-        const aiProfileId = Number(process.env.GATSBY_AI_PROFILE_ID)
-        const now = new Date()
-        const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1))
-        const nextMonthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1))
-
-        type Contributor = { profileId: number; profile: any; latestAnswer: { subject: string; permalink: string } }
-        const contributorByProfileId = new Map<number, Contributor>()
-
-        const isCountedReply = (reply: any) => {
-            const profile = reply.attributes?.profile?.data
-            const question = reply.attributes?.question?.data
-            if (!profile || !question) return false
-            if (question.attributes.archived) return false
-            if (question.attributes.profile?.data?.id === profile.id) return false
-            if (question.attributes.forumTopic?.data?.attributes?.slug === 'introductions') return false
-            if (profile.attributes.startDate || profile.attributes.teams?.data?.length) return false
-            return profile.id !== aiProfileId
-        }
-
-        const recordAnswer = (reply: any) => {
-            const profile = reply.attributes.profile.data
-            const { subject, permalink } = reply.attributes.question.data.attributes
-            contributorByProfileId.set(profile.id, {
-                profileId: profile.id,
-                profile: profile.attributes,
-                latestAnswer: { subject, permalink },
-            })
-        }
-
-        const tallyRepliesFromPage = async (page: number): Promise<void> => {
-            const query = qs.stringify(
-                {
-                    filters: { createdAt: { $gte: monthStart.toISOString(), $lt: nextMonthStart.toISOString() } },
-                    sort: ['id:asc'],
-                    fields: ['id'],
-                    populate: {
-                        profile: {
-                            fields: ['firstName', 'lastName', 'color', 'gravatarURL', 'startDate'],
-                            populate: { teams: { fields: ['id'] }, avatar: { fields: ['url'] } },
-                        },
-                        question: {
-                            fields: ['archived', 'subject', 'permalink'],
-                            populate: {
-                                profile: { fields: ['id'] },
-                                forumTopic: { fields: ['slug'] },
-                            },
-                        },
-                    },
-                    pagination: { page, pageSize: 100 },
-                },
-                { encodeValuesOnly: true }
-            )
-            const response = await fetch(`${host}/api/replies?${query}`)
-            if (!response.ok) throw new Error(`replies page ${page} returned ${response.status}`)
-            const { data: replies, meta } = (await response.json()) as any
-            replies.filter(isCountedReply).forEach(recordAnswer)
-            if (meta?.pagination?.pageCount > page) await tallyRepliesFromPage(page + 1)
-        }
-
-        try {
-            await tallyRepliesFromPage(1)
-        } catch (error) {
-            console.warn('Failed to fetch forum contributors:', error)
-            return
-        }
-
-        contributorByProfileId.forEach(({ profileId, profile, latestAnswer }) => {
-            const { firstName, lastName, color, gravatarURL, avatar } = profile
-            const contributor = {
-                profileId,
-                firstName: firstName ?? null,
-                lastName: lastName ?? null,
-                color: color ?? null,
-                gravatarURL: gravatarURL || null,
-                avatarUrl: avatar?.data?.attributes?.url ?? null,
-                answer: latestAnswer,
-            }
-            createNode({
-                id: createNodeId(`forum-contributor-${profileId}`),
-                parent: null,
-                children: [],
-                internal: {
-                    type: 'ForumContributor',
-                    contentDigest: createContentDigest(contributor),
-                },
-                ...contributor,
-            })
-        })
-    }
-
     const sourceShopifyNodes = async () => {
         const shopifyURL = process.env.GATSBY_MYSHOPIFY_URL
         const shopifyAdminAPIVersion = process.env.GATSBY_SHOPIFY_ADMIN_API_VERSION
@@ -1724,7 +1627,6 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
         sourceChangelogVideos(),
         sourcePostCategories(),
         sourceCommunityStats(),
-        sourceForumContributors(),
         sourceMCPLeaderboard(),
         sourceScaleData(),
         sourceAIAdoption(),
