@@ -56,9 +56,11 @@ And we did go down.
 
 In May 2021, we [raised our free tier](/blog/100-times-more-events) from 10k events to 1M which set us up for having a generous free tier ever since.
 
-The team got feedback that 10k events wasn't enough to try it. It was giving away the equivalent of $2.25 in usage. Expanding that amount would help us become ubiquitous in the startup community. We had the funding to do it and didn't think we'd win by signing up lots of $50-100/month accounts. The small free tier also pushed people to self host, and we wanted Cloud to be the default. 
+The team got feedback that 10k events wasn't enough to try it. Giving away the equivalent of $2.25 in usage wasn't enough. Expanding that amount would help us become ubiquitous in the startup community. We had the funding to do it and didn't think we'd win by signing up lots of $50-100/month accounts. The small free tier also pushed people to self host, but we wanted Cloud to be the default. 
 
 ![PostHog pricing page after the free tier increase to 1M events](https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/freeevents_ca29c22d43.png)
+
+<Caption>Before and after raising the free tier</Caption>
 
 We've followed this up over time at PostHog too. Every product we launch gets a generous free tier and sometimes we even increase them like with [surveys](/surveys) and data warehouses. 
 
@@ -68,9 +70,11 @@ Inspired by Marty Cagan's "[The power of reference customers](https://svpg.com/t
 
 At this point, PostHog had [product-market fit for the free open-source product](/blog/ceo-diary-3#so-the-board-meeting) and plenty of subscribers, but hadn't sold to larger companies yet, even though they wanted to buy. Getting five reference customers aimed to change that.
 
-Doing so refocused the company on building what they would need. Every week in the all hands, James would go over his founder-led sales progress and what potential customers needed to actually make the purchase. The team would focus on that each week and by November, we smashed the goal with 10 reference customers.
+Doing so refocused the company on building what they would need. Every week in the all hands, James would go over his founder-led sales progress and what potential customers needed to actually make the purchase. The team would focus on building that each week. 
 
-Focusing on them revealed common traits that became our [ideal customer profile](/founders/creating-ideal-customer-profile) and anti-patterns customers struggled with. It led the team to develop the sales process, customer success meetings, support, demos, and the [self-serve versus sales split](/blog/changing-to-self-serve).
+This worked. By November, we smashed the goal with 10 reference customers.
+
+Focusing on reference customers on them revealed common traits that became our [ideal customer profile](/founders/creating-ideal-customer-profile) and anti-patterns customers struggled with. It led the team to develop the sales process, customer success meetings, support, demos, and the [self-serve versus sales split](/blog/changing-to-self-serve).
 
 It turns out once we got the first five, [getting the next set of customers](/founders/using-vc-carefully) was a lot easier. Paying customers tripled in the next six months, and revenue grew faster than customer count. 
 
