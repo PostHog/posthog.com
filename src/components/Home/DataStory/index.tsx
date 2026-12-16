@@ -7,7 +7,6 @@ import ActScene from './Act/ActScene'
 import SelfDriveScene from './SelfDrive/SelfDriveScene'
 import Link from 'components/Link'
 import Highlights, { useStaticScaleData } from 'components/Scale/Highlights'
-import { PREVIEW_SCALE_DATA } from './previewScaleData'
 import { SOURCES_URL, useSourceCountLabel } from './sourceCount'
 
 const StepLink = ({ to, children }: { to: string; children: React.ReactNode }): JSX.Element => (
@@ -124,8 +123,7 @@ export const ScaleSection = ({
     title?: string
     subtitle?: string
 }): JSX.Element | null => {
-    // PREVIEW ONLY: remove the fallback before merge.
-    const scaleData = useStaticScaleData() ?? PREVIEW_SCALE_DATA
+    const scaleData = useStaticScaleData()
     if (!scaleData) return null
     return <Highlights data={scaleData} headingLevel="h2" title={title} subtitle={subtitle} className={className} />
 }

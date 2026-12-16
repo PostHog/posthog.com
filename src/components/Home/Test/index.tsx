@@ -18,7 +18,6 @@ import ToolsTicker from 'components/Home/ToolsTicker'
 import { RenderInClient } from 'components/RenderInClient'
 import { getPostHogInstanceCookie } from 'hooks/usePostHogInstance'
 import { useInView } from 'react-intersection-observer'
-import { ToggleGroup } from 'components/RadixUI/ToggleGroup'
 // NOTE: `components/PlatformInstall` (index/IconButton/schema/CopyableCommand), the new
 // `Logomark*` icons added to `components/OSIcons/Icons.tsx`, and the `canvas-confetti`
 // dependency are all VENDORED VERBATIM from the `9000` branch — kept byte-identical to that
@@ -192,29 +191,27 @@ const Control = () => (
     </>
 )
 
+const VariantLogos = () => (
+    <Customers title="Here are some logos (of real users)" subtitle="Join 500,000+ teams shipping with PostHog" />
+)
+
 const HeroExperimentVariant = ({ variant }: { variant: HeroExperimentVariant }) => {
-    // Match the gap above the Shameless CTA (48px from the wrapper + its heading's 56px top margin).
-    const scale = <ScaleSection className="pt-14" title="Scaling is our problem, not yours" />
-    // `flow-root` keeps the heading's top margin from collapsing into the wrapper's gap.
-    const logos = (
-        <div className="flow-root">
-            <Customers
-                title="Here are some logos (of real users)"
-                subtitle="Join 500,000+ teams shipping with PostHog"
-            />
-        </div>
-    )
+    const logosFirst = variant === 'four-step-logos-first'
     return (
         <>
             <ToolsTicker />
-            <StepsSection
-                steps={variant === 'three-step' ? HERO_EXPERIMENT_STEPS.slice(0, 3) : HERO_EXPERIMENT_STEPS}
-                heading="How PostHog works"
-                showScale={false}
-            />
-            {variant === 'four-step-logos-first' ? logos : scale}
-            {variant === 'four-step-logos-first' ? scale : logos}
-            <ShamelessCTASection cardClassName={`rounded-lg ${WINDOW_BG}`} />
+            {/* Section headings drop their prose top margin so `space-y-20` alone sets the gap between sections. */}
+            <div className="space-y-20 [&>*>h2]:mt-0">
+                <StepsSection
+                    steps={variant === 'three-step' ? HERO_EXPERIMENT_STEPS.slice(0, 3) : HERO_EXPERIMENT_STEPS}
+                    heading="How PostHog works"
+                    showScale={false}
+                />
+                {logosFirst && <VariantLogos />}
+                <ScaleSection title="Scaling is our problem, not yours" />
+                {!logosFirst && <VariantLogos />}
+                <ShamelessCTASection cardClassName={`rounded-lg ${WINDOW_BG}`} />
+            </div>
         </>
     )
 }
@@ -240,51 +237,7 @@ const HeroExperimentExposure = ({ variant, children }: { variant?: string; child
     )
 }
 
-// PREVIEW ONLY: remove this block, the `previewArm` argument, and the switcher in HomeTest before merge.
-// On hosts other than posthog.com (localhost, deploy previews), `?homepage-variant=<arm>` or the
-// switcher shows an arm without reading the flag or sending the exposure event.
-const HERO_EXPERIMENT_PREVIEW_PARAM = 'homepage-variant'
-const HERO_EXPERIMENT_PREVIEW_OPTIONS = [
-    { label: 'Control', value: 'control' },
-    { label: 'V1: 4 steps', value: 'four-step' },
-    { label: 'V2: 3 steps', value: 'three-step' },
-    { label: 'V3: 4 steps, logos first', value: 'four-step-logos-first' },
-]
-
-const isPreviewHost = () => typeof window !== 'undefined' && !/(^|\.)posthog\.com$/.test(window.location.hostname)
-
-const getInitialPreviewArm = (): string | undefined => {
-    if (!isPreviewHost()) return undefined
-    const arm = new URLSearchParams(window.location.search).get(HERO_EXPERIMENT_PREVIEW_PARAM)
-    return HERO_EXPERIMENT_PREVIEW_OPTIONS.some((option) => option.value === arm) ? (arm as string) : undefined
-}
-
-const HeroExperimentPreviewSwitcher = ({ arm, onChange }: { arm: string; onChange: (arm: string) => void }) => (
-    <div className="not-prose sticky top-2 z-50 !mt-0 flex justify-center">
-        <div className="flex flex-wrap items-center gap-2 rounded-md border border-primary bg-primary p-2 shadow-md">
-            <span className="text-xs font-semibold text-secondary">Preview arm:</span>
-            <ToggleGroup
-                title="Homepage experiment preview arm"
-                hideTitle
-                size="sm"
-                options={HERO_EXPERIMENT_PREVIEW_OPTIONS}
-                value={arm}
-                onValueChange={onChange}
-            />
-        </div>
-    </div>
-)
-
-const renderHeroExperimentSlot = (previewArm?: string) => {
-    if (previewArm) {
-        return (
-            <HeroExperimentExposure>
-                {isHeroExperimentVariant(previewArm) ? <HeroExperimentVariant variant={previewArm} /> : <Control />}
-            </HeroExperimentExposure>
-        )
-    }
-    // END PREVIEW ONLY
-
+const renderHeroExperimentSlot = () => {
     // Existing app users stay out of the experiment: show control and never read the flag.
     if (getPostHogInstanceCookie()) {
         return (
@@ -314,23 +267,6 @@ const renderHeroExperimentSlot = (previewArm?: string) => {
 export default function HomeTest() {
     const { appWindow } = useWindow()
     const { setWindowTitle } = useApp()
-    // PREVIEW ONLY: remove before merge.
-    const [showPreviewSwitcher, setShowPreviewSwitcher] = useState(false)
-    const [previewArm, setPreviewArm] = useState<string>()
-
-    useEffect(() => {
-        setShowPreviewSwitcher(isPreviewHost())
-        setPreviewArm(getInitialPreviewArm())
-    }, [])
-
-    const handlePreviewArmChange = (arm: string) => {
-        setPreviewArm(arm)
-        const url = new URL(window.location.href)
-        url.searchParams.set(HERO_EXPERIMENT_PREVIEW_PARAM, arm)
-        window.history.replaceState(window.history.state, '', url.toString())
-    }
-    // END PREVIEW ONLY
-
     useEffect(() => {
         if (appWindow) {
             setWindowTitle(appWindow, 'home.mdx')
@@ -340,9 +276,6 @@ export default function HomeTest() {
     return (
         <ReaderView proseSize="lg" hideLeftSidebar showQuestions={false}>
             <div className="space-y-12">
-                {showPreviewSwitcher && (
-                    <HeroExperimentPreviewSwitcher arm={previewArm ?? 'control'} onChange={handlePreviewArmChange} />
-                )}
                 <Hero />
                 <RenderInClient
                     placeholder={
@@ -350,7 +283,7 @@ export default function HomeTest() {
                             <Control />
                         </HeroExperimentExposure>
                     }
-                    render={() => renderHeroExperimentSlot(previewArm)}
+                    render={renderHeroExperimentSlot}
                 />
                 <HitCounter />
             </div>
