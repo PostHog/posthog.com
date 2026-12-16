@@ -479,7 +479,7 @@ export default function LearnForum(): JSX.Element {
         populate: { profile: { fields: ['firstName'] }, replies: replyPopulate },
         filters: { permalink: { $eq: forumPicks.debate.permalink } },
     })
-    // The build's month, not the visitor's clock, so the server HTML and hydration agree.
+    // The build's month in UTC, not the visitor's clock or time zone, so the server HTML and hydration agree.
     const { site } = useStaticQuery<{ site: { buildTime: string } }>(graphql`
         query LearnForumBuildTime {
             site {
@@ -487,7 +487,7 @@ export default function LearnForum(): JSX.Element {
             }
         }
     `)
-    const isDebateCurrent = forumPicks.month === dayjs(site.buildTime).format('YYYY-MM')
+    const isDebateCurrent = forumPicks.month === site.buildTime.slice(0, 7)
     const isHydrated = useIsHydrated()
     const replies = humanReplies(questions.data, AI_PROFILE_ID)
     const weekReplies = repliesSince(replies, dayjs().subtract(WEEK_DAYS, 'day').toISOString())
