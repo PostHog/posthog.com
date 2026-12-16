@@ -16,6 +16,7 @@ import {
     TRASH_SILHOUETTE,
     MCP_SILHOUETTE,
     MCP_VIEWBOX,
+    CLI_SILHOUETTE,
 } from 'components/OSIcons/glyphs'
 import { AppItem } from 'components/OSIcons/AppIcon'
 import ContextMenu from 'components/RadixUI/ContextMenu'
@@ -54,6 +55,12 @@ export const useProductLinks = () => {
                 label: 'MCP',
                 Icon: <GlassIcon path={MCP_SILHOUETTE} viewBox={MCP_VIEWBOX} />,
                 url: '/mcp',
+                source: 'desktop',
+            },
+            {
+                label: 'CLI',
+                Icon: <GlassIcon path={CLI_SILHOUETTE} fillRule="evenodd" />,
+                url: '/cli',
                 source: 'desktop',
             },
             {

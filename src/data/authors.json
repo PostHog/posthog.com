@@ -503,6 +503,10 @@
         "profile_id": 28378
     },
     {
+        "handle": "posthog-security-team",
+        "name": "PostHog Security Team"
+    },
+    {
         "handle": "oliver-browne",
         "name": "Oliver Browne",
         "role": "Software Engineer",

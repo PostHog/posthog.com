@@ -40,7 +40,7 @@ export const ChatFrame = (): JSX.Element => {
                  */}
                 <RadixDialog.Content
                     aria-label="PostHog AI chat"
-                    className="data-[state=open]:animate-contentShow data-[state=closed]:animate-contentHide fixed z-[9999] inset-x-2 bottom-2 top-[var(--chat-top)] md:inset-x-auto md:top-auto md:bottom-0 md:right-5 md:left-auto md:w-[400px] md:h-[500px] md:max-h-[calc(100dvh-4rem)] md:max-w-[calc(100vw-1rem)]"
+                    className="data-[state=open]:animate-contentShow data-[state=closed]:animate-contentHide fixed z-[9999] inset-x-2 bottom-2 top-[var(--chat-top)] md:inset-x-auto md:top-auto md:bottom-0 md:right-5 md:left-auto md:w-[400px] md:h-[620px] md:max-h-[calc(100dvh-4rem)] md:max-w-[calc(100vw-1rem)]"
                     onInteractOutside={(e) => e.preventDefault()}
                     onOpenAutoFocus={(e) => e.preventDefault()}
                     asChild

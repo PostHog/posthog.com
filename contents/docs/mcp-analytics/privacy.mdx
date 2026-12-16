@@ -18,7 +18,7 @@ The SDK does not capture:
 - The `content` of an elicitation response. The SDK keeps only its `action`: `accept`, `decline`, or `cancel`. See [multi round-trip requests in tool calls](#multi-round-trip-requests-in-tool-calls).
 - Resource bodies. The SDK never captures `resources/read` results. It captures only the URI, timing, and error state. Resource listings contain discovery metadata, such as names, URIs, and MIME types, so the SDK captures them.
 
-`$mcp_tool_call` payloads include `$mcp_parameters` (the request arguments) and `$mcp_response` (the tool's result), after the pipeline below.
+By default, `$mcp_tool_call` payloads include `$mcp_parameters` (the request arguments) and `$mcp_response` (the tool's result), after the pipeline below. In TypeScript, Python, Ruby, and Rust, you can [turn off payload capture](#turn-off-payload-capture).
 
 When the SDK can confirm that it owns an injected analytics argument, it removes the argument before the tool handler runs. On supported high-level server paths, `context`, `conversation_id`, and `llm_model` don't appear in `$mcp_parameters`. Their accepted values are captured separately as `$mcp_intent`, `$mcp_conversation_id`, and `$mcp_llm_model`.
 
@@ -57,6 +57,14 @@ The sanitizer also handles these URL forms:
 - URIs without an authority, such as `resource:guide?token=…`
 - Fragments used for routing
 - Adjacent addresses with no separating whitespace
+
+In Python, the sanitizer also redacts credentials in relative URLs, in prose, as a whole string, or nested in a field value. This covers a scheme-relative `//user:pass@host/` and a path-relative reference with a query or fragment, such as `/callback?code=…`, `./cb?token=…`, `?access_token=…`, or `#access_token=…`. Bare paths, such as `/docs/intro`, are unchanged.
+
+In Python, these rules also apply to field values:
+
+- A URL nested in a query or fragment field value is kept only when it is a plain address: scheme, host, and path. If it has a query, fragment, userinfo, `;`, `&`, `=`, `%`, or whitespace, the full value is replaced with `[redacted]`. For example, a redirect value such as `?next=https://app/cb?state=x` becomes `[redacted]`.
+- A field value that reads as a field list, such as `a=1&password=x` or `a=1; password=x`, is redacted.
+- Key-only fields are kept as written, so code such as `session?.token` is not redacted.
 
 When a credential boundary is ambiguous, the sanitizer removes more text. It preserves URLs that need no redaction byte-for-byte. It replaces URLs longer than 8 KB or with more than 128 fields entirely.
 
@@ -153,6 +161,72 @@ Removing `$mcp_parameters` and `$mcp_response` keeps tool arguments and results 
 In Python, `MCPAnalyticsOptions.before_send` can be sync or async.
 
 In Rust, dropping a tool call event also drops its `$exception` event. Elsewhere it doesn't, so check for `$exception` too if you want both gone.
+
+## Turn off payload capture
+
+Tool arguments, results, and error messages are captured by default. In TypeScript, Python, Ruby, and Rust, a server whose tools carry data it must not send turns each one off:
+
+<MultiLanguage>
+
+```ts file=TypeScript
+instrument(server, posthog, {
+  captureParameters: false,
+  captureResponses: false,
+  captureErrorMessages: false,
+})
+```
+
+```python file=Python
+instrument(
+    server,
+    posthog,
+    MCPAnalyticsOptions(
+        capture_parameters=False,
+        capture_responses=False,
+        capture_error_messages=False,
+    ),
+)
+```
+
+```ruby file=Ruby
+PostHog::MCP.instrument(
+  server, posthog,
+  capture_parameters: false,
+  capture_responses: false,
+  capture_error_messages: false
+)
+```
+
+```rust file=Rust
+use posthog::mcp::McpOptionsBuilder;
+
+let options = McpOptionsBuilder::default()
+    .capture_parameters(false)
+    .capture_responses(false)
+    .capture_error_messages(false)
+    .build()
+    .unwrap();
+```
+
+</MultiLanguage>
+
+| Option | When off |
+|--------|----------|
+| `captureParameters`, `capture_parameters` | No event carries `$mcp_parameters`. Argument names (`$mcp_input_keys`), intent, model, and conversation ID are still captured. Ruby and Rust send no `$mcp_input_keys`, so argument names go too. |
+| `captureResponses`, `capture_responses` | `$mcp_tool_call` carries no `$mcp_response`, and each request in `$mcp_input_requests` keeps only its `method` and, for an elicitation, its `mode`. In TypeScript and Ruby, no event carries `$mcp_response`: resource listings and the `initialize` result are left out too. A `tools/list` event keeps its result envelope (`nextCursor`, `_meta`), never the tools. In Ruby, the envelope keeps only `nextCursor`, `ttlMs`, and `cacheScope`. |
+| `captureErrorMessages`, `capture_error_messages` | `$mcp_error_message` and the `$exception` value are `Tool <name> returned an error`, or `tools/list returned an error` and the like for a failed listing or resource read. The failure, `$mcp_error_type`, and `$mcp_error_status` are still captured. In Ruby, each stack frame keeps its location, but not its source lines. |
+
+An option that is off skips the work, not only the property: the SDK does not serialize, sanitize, or truncate that payload. The before-send hook runs after that work, so use it to edit a payload you still want and these options to leave one out.
+
+A tool error often repeats its arguments, and an `isError` result's content is part of `$mcp_response`. To keep argument values out of failures, turn all three off.
+
+In TypeScript, a `PostHogMCP` client sends the `parameters` and `response` you pass, so leave them out to withhold them. Its `captureErrorMessages` option works as above: the `error` you pass keeps its type and stack, and its text is replaced.
+
+In Python, these options apply to `instrument()`. `PostHogMCP` sends what you pass it: leave out `parameters=` and `response=`, and reduce `input_requests=` yourself. For a failure without its text, pass `error_type=` and no `error=`. That also drops the exception's type, stack, and `$mcp_error_status`, which come from the error object.
+
+In Ruby, a value other than `true`, `false`, or `nil` for these options raises `ArgumentError`, so a setting read from an environment variable as `"false"` cannot leave a payload on. `PostHog::MCP::Client` takes `capture_error_messages: false` too. It sends the parameters and response you pass, so it raises `ArgumentError` for `capture_parameters` and `capture_responses`: leave those out of the capture calls.
+
+In Rust, pass these options to `McpAnalytics`. With `capture_error_messages` off, the panic hook's `$exception` for a tool panic also reads `Tool <name> returned an error`. This applies only to a panic that unwinds through the tool's own future, in the call's `RequestContext`. A panic in a task the tool starts with `spawn_blocking` or `tokio::spawn`, or in a fresh `RequestContext::scope` the tool opens, reaches the panic hook with its raw text.
 
 ## Turn off exception events
 

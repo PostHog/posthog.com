@@ -30,6 +30,7 @@ Most companies don't have a customer experience system. They have tickets in one
 - **[Product Analytics](/docs/product-analytics)** — Understand what a user was trying to do before something broke. Identify patterns in drop-offs, error frequency, and issue clustering across users or accounts. Support emits `$conversation_ticket_created` and related events, so ticket volume is queryable next to product behavior.
 - **[Group Analytics](/docs/product-analytics/group-analytics) + [Person Profiles](/docs/data/persons)** — Give support and CS a clean, holistic view of a user or account. Tickets link by distinct ID, so a ticket, a person, and an organization are the same object across products.
 - **[Workflows](/docs/support/workflows)** — Rules the customer controls, with no autonomous AI involved: set SLAs by channel or priority, auto-assign by customer email domain, auto-tag, reopen on customer reply, escalate. This is how a growing support team keeps the inbox sane.
+- **[Business Knowledge](/docs/business-knowledge) (*private beta*):** Their docs, pricing, and policies in one place. The Support AI agent and PostHog AI both answer from it and name the source. Only worth raising once they want AI on tickets.
 - **[Logs](/docs/logs)** — Inspect structured backend logs connected to the same user session. When replay and error tracking show what happened on the frontend, logs show what happened on the server, and a log line [links straight back to the replay](/docs/logs/link-session-replay) it came from.
 - **[AI Observability](/docs/ai-observability)** — See prompts, outputs, latency, and token usage for AI-powered workflows. When an AI feature misbehaves, trace it back to the specific generation.
 - **[Surveys](/docs/surveys)** — Capture frustration signals (NPS, CSAT) and tie them directly to broken flows. When someone leaves a low score, you can click through to their session and see what went wrong.
@@ -64,7 +65,7 @@ This expansion happens naturally because each step removes a layer of uncertaint
 
 ### Alternate expansion paths
 
-**The helpdesk stays where it is (the complement motion).** They aren't replacing Zendesk, Intercom, or Front this year. Sell the context layer instead: Session Replay, Error Tracking, Group Analytics, and Person Profiles, with agents pasting replay links into their existing tickets, plus their helpdesk wired up as a [self-driving signal source](/docs/self-driving/inbox/sources). Land it, prove the resolution-time win, and revisit Support when their helpdesk contract comes up. Note that the [Zendesk import](/docs/support/imports/zendesk) is a one-time historical backfill in open beta, not live two-way sync — don't promise a hybrid steady state for the Support inbox itself.
+**The helpdesk stays where it is (the complement motion).** They aren't replacing Zendesk, Intercom, or Front this year. Sell the context layer instead: Session Replay, Error Tracking, Group Analytics, and Person Profiles, with agents pasting replay links into their existing tickets, plus their helpdesk wired up as a [self-driving signal source](/docs/self-driving/inbox/sources). Land it, prove the resolution-time win, and revisit Support when their helpdesk contract comes up. Note that the imports ([Zendesk](/docs/support/imports/zendesk), [Intercom](/docs/support/imports/intercom), [Pylon](/docs/support/imports/pylon)) are one-time historical backfills in open beta, not live two-way sync — don't promise a hybrid steady state for the Support inbox itself.
 
 **Starting from Session Replay as a replacement for another session recording tool.** They adopt Session Replay to replace Hotjar, Fullstory, or LogRocket. Expand by introducing autocapture (Product Analytics), Error Tracking for structured bug data, Group Analytics for account-level views, and then Support once support is already living in PostHog day to day.
 
@@ -95,15 +96,15 @@ This expansion happens naturally because each step removes a layer of uncertaint
 | CS Leader | VP CS, Head of CS | Customer trust, proactive issue resolution | NPS trends tied to product issues |
 | Founder / CTO (early stage) | Founder, CTO | Handling support without hiring for it, one platform | Time spent on support, tool count, cost |
 
-## Signals in Vitally & PostHog
+## Signals in Customer Analytics & PostHog
 
-### Vitally indicators this use case is relevant
+### Customer Analytics indicators this use case is relevant
 
 | Signal | Where to Find It | What It Means |
 | --- | --- | --- |
-| Users with a support title | User list in Vitally | They're already bringing support folks into PostHog. CX workflow is emerging organically. |
+| Users with a support title | `Admins + power users by activity` in Customer Analytics | They're already bringing support folks into PostHog. CX workflow is emerging organically. |
 | High session replay spend / volume | Product spend breakdown, usage metrics | They're investing heavily in replay. This use case helps them get more value from that spend by connecting replay to errors, logs, and surveys. |
-| High support ticket volume | `vitally.custom.supportTickets` | They're dealing with a lot of customer issues. PostHog can help them debug faster, and the volume makes self-driving relevant. |
+| High support ticket volume | Their tickets in PostHog Support | They're dealing with a lot of customer issues. PostHog can help them debug faster, and the volume makes self-driving relevant. |
 | Known helpdesk in their stack (Zendesk, Intercom, Front) | Account notes, tech stack fields, discovery notes | Direct Support opportunity. Find out when the contract renews and what they pay per seat. |
 | Multiple user roles in PostHog (eng + support + product) | User list, admin emails | Cross-functional usage signals that CX workflows are already forming. |
 
@@ -224,8 +225,8 @@ This expansion happens naturally because each step removes a layer of uncertaint
 | Pain Point | Impact | Workaround / Solution |
 | --- | --- | --- |
 | No help center or knowledge base | Teams relying on self-serve deflection can't move that part of their stack | Support handles the conversation, not the docs site. They keep their existing help center, or host docs themselves. Be clear this isn't on the near-term plan. |
-| No live two-way sync with Zendesk/Intercom | Can't run a hybrid steady state with tickets in both tools | The [Zendesk import](/docs/support/imports/zendesk) is a one-time historical backfill and is in open beta. Position the move as a switchover, not coexistence. For accounts that won't switch, sell the context layer and wire their helpdesk in as a [self-driving signal source](/docs/self-driving/inbox/sources). |
-| AI reply agent isn't available yet | Teams comparing against Intercom's Fin won't find a like-for-like answer | It's coming and will be opt-in and separately billed, so nobody gets surprised on their bill. In the meantime, position [Workflows](/docs/support/workflows) (rules they control) plus self-driving (recurring issues become PRs) — a different answer to ticket volume. |
+| No live two-way sync with Zendesk/Intercom | Can't run a hybrid steady state with tickets in both tools | The [imports](/docs/support/imports) (Zendesk, Intercom, Pylon) are one-time historical backfills in open beta. Position the move as a switchover, not coexistence. For accounts that won't switch, sell the context layer and wire their helpdesk in as a [self-driving signal source](/docs/self-driving/inbox/sources). |
+| AI agent is in private beta | Teams comparing against Intercom's Fin will ask how far along it is | The [AI agent](/docs/support/ai-agent) drafts a reply when a ticket arrives, grounded in their [Business Knowledge](/docs/business-knowledge) sources. They choose whether a draft stays a private note or goes to the customer. It isn't on for every project (ask us to enable it), and it's free while it's in beta with pricing to come. Pair it with [Workflows](/docs/support/workflows) (rules they control) and self-driving (recurring issues become PRs). |
 | Ticket routing is manual, plus Workflows | No advanced skills-based or omnichannel routing engine | Manual assignment to a user or role, with [Workflows](/docs/support/workflows) for rule-based auto-assignment (for example by customer email domain), tagging, SLAs, and escalation. Enough for most teams under a few dozen agents; not a Zendesk routing replacement. |
 | SLAs are derived state, not a status | Teams expecting formal SLA policy management will find it lighter | SLAs are set via Workflows and reported as on track / at risk / breached. Set expectations, and check whether they need contractual SLA reporting or just want to avoid dropping tickets. |
 | No CSAT built into the ticket flow | Can't auto-send a satisfaction survey on resolution | Use [Surveys](/docs/surveys) for CSAT/NPS and tie responses back to sessions. It isn't yet wired into ticket resolution, so it's a parallel motion rather than one flow. |
@@ -247,7 +248,7 @@ This expansion happens naturally because each step removes a layer of uncertaint
 - **Scope:** Turn on the Support widget on their primary application and connect one more channel (usually email). Enable Session Replay and Error Tracking so tickets arrive with context. Set up Person Profiles so support can look up individual users. Optionally run the Zendesk import to bring history across.
 - **Timeline:** Under a day to have the widget live and tickets flowing. 1-2 days to start capturing replays and errors. 1 week to have enough data for support to work real tickets end to end in PostHog.
 - **Success criteria:** When a ticket arrives, can the agent see the customer's session, recent events, and errors without leaving the ticket? Can they resolve a technical issue without escalating? Can engineering pick up an escalated ticket with full context? Is first-response time at least as good as their old tool?
-- **PostHog investment:** Support's core (widget, inbox, all channels, workflow automation, imports) is free with no per-seat charge. Session Replay free tier covers 5K recordings/month. Error Tracking free tier covers 100K exceptions/month. Product Analytics free tier covers 1M events/month.
+- **PostHog investment:** Support's core (widget, inbox, all channels, workflow automation, imports) is free with no per-seat charge. Session Replay free tier covers 5K web recordings/month (mobile has its own 2,500). Error Tracking free tier covers 100K exceptions/month. Product Analytics free tier covers 1M events/month.
 - **Key requirement:** They need the PostHog SDK integrated with user identification so tickets, replays, and errors are tied to specific users. If they're already using PostHog, this may just require enabling Support, replay, and error tracking. For logged-in users, walk them through Support's [identity verification](/docs/support/widget) so tickets persist across devices.
 
 ### Onboarding checklist
@@ -273,11 +274,11 @@ This expansion happens naturally because each step removes a layer of uncertaint
 | Objection | Response |
 | --- | --- |
 | "We already have Zendesk/Intercom" | Two questions: what do you pay per seat, and when a ticket comes in, what does your agent already know? With PostHog the ticket arrives with the customer's session replay, their recent events, and any errors they hit, because we captured all of it. The core is free with no per-seat charge. And if you're not ready to switch, keep your helpdesk — we can wire it in as a signal source and still turn your recurring tickets into fixes. |
-| "Is your helpdesk actually mature enough?" | Be honest. It handles the widget, email, Slack, and GitHub channels, statuses, priorities, assignment, tags, private notes, saved views, and rule-based automation. It doesn't have a help center, omnichannel voice, or an AI reply agent yet. If those are must-haves, we're a complement today rather than a replacement, and we'd rather tell you that now. |
+| "Is your helpdesk actually mature enough?" | Be honest. It handles the widget, email, Slack, and GitHub channels, statuses, priorities, assignment, tags, private notes, saved views, and rule-based automation. It doesn't have a help center or omnichannel voice, and the AI agent is still in private beta. If those are must-haves, we're a complement today rather than a replacement, and we'd rather tell you that now. |
 | "We already have a session replay tool (Hotjar/Fullstory/LogRocket)" | PostHog connects replay to your actual customer conversations, plus errors, logs, analytics, and surveys in one platform. With separate tools, your support team still has to switch between 3-4 tabs to debug one issue. Consolidating also saves on vendor costs. |
 | "Migrating our support tool is too risky" | You don't have to cut over on day one. Start with the widget on one app or one channel while your existing helpdesk keeps running, and see whether your agents resolve those tickets faster. We can import your Zendesk history when you're ready to switch. |
 | "Our support team isn't technical enough for PostHog" | The inbox is a normal support inbox and the replay viewer is visual. Support doesn't need to write queries. They open the ticket, watch the session, and read the exceptions panel. We can do a training session to get them comfortable. |
-| "What about AI answering tickets for us?" | An opt-in AI reply agent is coming, and only teams who turn it on get billed for it. But the more interesting thing we do today is the opposite direction: recurring issues get investigated and come back as a pull request you review and merge. Deflecting a ticket is good; making it never happen again is better. |
+| "What about AI answering tickets for us?" | The [AI agent](/docs/support/ai-agent) is in private beta. It drafts replies from your own docs and policies, and you decide whether a draft goes to the customer. It's free while it's in beta. But the more interesting thing we do today is the opposite direction: recurring issues get investigated and come back as a pull request you review and merge. Deflecting a ticket is good; making it never happen again is better. |
 | "Session replay has privacy concerns" | PostHog has extensive privacy controls: input masking, DOM element blocking, network payload filtering, and more. We can configure these during onboarding. HIPAA BAA is available with the Boost package. |
 | "We're not sure this justifies adding another tool" | This is the opposite of adding a tool. If you're already on PostHog for analytics or flags, Support is enabling more of the platform you pay for, and it can remove your helpdesk and replay tool from the stack. If you're not on PostHog yet, the free tiers let you evaluate without financial risk. |
 
@@ -301,8 +302,9 @@ This expansion happens naturally because each step removes a layer of uncertaint
 
 ## Internal resources
 
-- **Support docs:** [Support](/docs/support) · [Get started](/docs/support/start-here) · [Inbox](/docs/support/inbox) · [Widget](/docs/support/widget) · [Channels](/docs/support/concepts/channels) · [Workflows](/docs/support/workflows) · [Pricing](/docs/support/pricing)
-- **Support migration:** [Imports](/docs/support/imports) · [Zendesk import](/docs/support/imports/zendesk)
+- **Support docs:** [Support](/docs/support) · [Get started](/docs/support/start-here) · [Inbox](/docs/support/inbox) · [Widget](/docs/support/widget) · [Channels](/docs/support/concepts/channels) · [Workflows](/docs/support/workflows) · [Pricing](/docs/support/pricing) · [AI agent](/docs/support/ai-agent)
+- **Support migration:** [Imports](/docs/support/imports) · [Zendesk import](/docs/support/imports/zendesk) · [Intercom import](/docs/support/imports/intercom) · [Pylon import](/docs/support/imports/pylon)
+- **Business Knowledge docs:** [Business Knowledge](/docs/business-knowledge)
 - **Session Replay docs:** [Session Replay](/docs/session-replay)
 - **Error Tracking docs:** [Error Tracking](/docs/error-tracking)
 - **Product Analytics docs:** [Product Analytics](/docs/product-analytics)

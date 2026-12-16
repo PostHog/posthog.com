@@ -168,6 +168,10 @@ export const onCreateWebpackConfig: GatsbyNode['onCreateWebpackConfig'] = ({ sta
 
     if (stage === 'build-javascript' || stage === 'build-html') {
         const config = getConfig()
+        const typescriptRule = config.module.rules.find(
+            (rule: { test?: RegExp }) => rule.test?.source === /\.tsx?$/.source
+        )
+        typescriptRule.include = /node_modules/
         config.resolve.plugins = config.resolve.plugins.filter(
             (plugin) => plugin.constructor.name !== 'GatsbyThemeComponentShadowingResolverPlugin'
         )

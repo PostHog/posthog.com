@@ -143,6 +143,56 @@ These signals require an enabled Endpoints source configuration.
 
 **Replay Vision** scanners can send their findings into Signals. Open a scanner to see how many signals it has emitted, how many reports those signals contributed to, and how many pull requests were opened or merged. Reports can combine signals from several scanners and other sources, so these counts show the scanner's contribution, not sole ownership of a report.
 
+## Slack channel scouts
+
+A Slack channel scout reads the Slack channels that you pick and files a report when it finds what its goal asks for. It is a normal [scout](/docs/self-driving/scouts), but you do not write its instructions. PostHog writes them from a short form.
+
+### Before you start
+
+The scout reads channel messages from the [data warehouse](/docs/data-warehouse), so it needs the [Slack data warehouse source](/docs/data-pipelines/sources/slack). The [PostHog Slack app](/docs/slack) is a different connection, and the scout cannot read channels through it.
+
+1. Connect Slack as a data warehouse source. If the project has no Slack source, the **Slack channel scouts** section shows a **Connect Slack** button.
+2. In the source, turn on the channels that you want the scout to read, and set up the webhook.
+3. Wait for the first sync of each channel. A channel shows in the form only after its first sync. The source does not backfill old messages, so the scout reads only the messages that people post after you set up the webhook.
+
+### Create the scout
+
+1. From the inbox, open the **Sources** tab.
+2. In the **Slack channel scouts** section, click **New Slack scout**.
+3. Complete the form:
+
+   | Field                | What it does                                                                                                                       |
+   | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+   | **Name**             | The name of the scout in the scout list.                                                                                           |
+   | **Slack source**     | The Slack source to read. The form shows this field only when the project has more than one Slack source.                          |
+   | **Channels**         | The channels that the scout reads, up to 20. Only synced channels show.                                                            |
+   | **Goal**             | What the scout reports on. See [goals](#goals).                                                                                    |
+   | **What to look for** | The focus of the scout, in plain language. Leave it empty to use the default focus of the goal. The **Custom** goal needs a focus. |
+   | **Schedule**         | **Once a day** (the default), **Weekdays at 9:00**, **Twice a day, at 9:00 and 17:00**, or **Mondays at 9:00**.                    |
+
+4. Click **Create scout**.
+
+The scout skips a scheduled run when the channels have no new messages. In its reports, it quotes only short excerpts, and it does not copy Slack user IDs, names, emails, or other personal details.
+
+### Goals
+
+The goal sets the description of the scout, its default focus, and the steps of each run.
+
+| Goal                                    | What the scout reports                                                                                                                                                                           |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Problems and requests** (the default) | Bug reports, errors, and broken flows. Feature requests and questions that come up more than once. Complaints about speed, cost, or confusing behavior. One message alone is rarely a report.    |
+| **Highlights and announcements**        | Announcements, launches, and releases. Decisions that change how people work, and changes to plans, dates, or owners. One message can be a report.                                               |
+| **Unanswered questions**                | Questions with no reply 24 hours after someone posts them. A question has an answer when someone other than its author replies in its thread, or when a later message in the channel answers it. |
+| **Custom**                              | What you write in **What to look for**. Describe what the scout reports, and when a message is worth a report.                                                                                   |
+
+### Build with an agent
+
+To draft the scout in a chat instead, pick at least one channel, then click **Build with an agent**. An agent reads recent messages in those channels, suggests what to report, and drafts the scout with you. The agent also gets the name, focus, and schedule that you put in the form.
+
+### After you create the scout
+
+The scout shows in the **Slack channel scouts** section and in [**Self-driving > Scouts**](https://app.posthog.com/inbox/scouts). You change it like any other scout. The channels and the focus are in its **Instructions**, and the schedule and other options are in its **Settings**. See [configuring a scout](/docs/self-driving/scouts#configuring-a-scout).
+
 ## External sources
 
 External sources pull issue context into the same inbox queue as your product signals. Connect any of these via the [data warehouse](/docs/data-warehouse) and the inbox surfaces actionable items for research.
@@ -307,6 +357,23 @@ Open incidents and problems from status monitoring and incident tracking tools. 
 - Amazon CloudWatch: alarm history entries that change to `ALARM` from `alarm_history`
 - LogicMonitor: alerts that have not cleared from `alerts`
 
+## Filter records from a source
+
+A **filter** is an exact rule that each record must pass before the agent reads it. Records that fail it are skipped before any AI work starts, so they cost nothing. Use a filter when a field of the record can select what to skip, such as the author, labels, or project of an issue. For rules that need judgment, use [guidance](#steer-a-source-with-guidance) instead.
+
+To add a filter, open the inbox **Sources** tab, find the source, and click **Set filter**. The editor lists the fields you can use and shows how many records from the last 7 days pass and how many the filter skips. For example, this filter skips GitHub issues opened by one user:
+
+```text
+author_login IS NULL OR author_login != 'octocat'
+```
+
+Some things to know:
+
+- A filter applies from the next sync. Records that are already signals or reports do not change.
+- A record with a value the filter cannot read, such as an empty field, is skipped. Check for empty values, as the example does.
+- Not every source supports filters yet. A source that supports one shows the **Set filter** button on its card.
+- Agents can set filters too. Through the [PostHog MCP](/docs/model-context-protocol), an agent can list the fields with `inbox-source-filter-catalogs-list`, test an expression with `inbox-source-filter-preview`, and save it in `config_set.hogql_filter` with `inbox-source-configs-partial-update`.
+
 ## Steer a source with guidance
 
 A source does not have to process everything the same way. You can give a source **guidance**: rules in plain language that tell the agent what matters to your team and what to skip. The agent reads the guidance when it decides which new records become signals.
@@ -324,9 +391,9 @@ For issue trackers, the agent also sees the metadata of each record, such as the
 Some things to know:
 
 - Guidance applies from the next sync. Records that are already signals or reports do not change.
-- An AI model applies the guidance, so treat it as a strong filter, not a guarantee. If the check fails, PostHog keeps the record.
+- An AI model applies the guidance, so it is not a guarantee. If the check fails, PostHog keeps the record. To skip records by a field every time, use a [filter](#filter-records-from-a-source).
 - Not every source supports guidance yet. A source that supports it shows the **Add guidance** button on its card.
-- Agents can set guidance too. Through the [PostHog MCP](/docs/model-context-protocol), an agent can read the source with `inbox-source-configs-list` and change the `steering` key of its `config` with `inbox-source-configs-partial-update`. The update replaces `config` as a whole, so keep the other keys.
+- Agents can set guidance too. Through the [PostHog MCP](/docs/model-context-protocol), an agent can read the source with `inbox-source-configs-list` and set `config_set.steering` with `inbox-source-configs-partial-update`. This changes only the guidance and keeps the other settings.
 
 To steer [scouts](/docs/self-driving/scouts) instead of sources, leave a [scout note](/docs/self-driving/scouts#steering-a-scout-with-a-note).
 

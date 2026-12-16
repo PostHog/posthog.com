@@ -59,6 +59,11 @@ const UploadSymbolSetsPlatforms = () => {
             image: 'https://res.cloudinary.com/dmukukwp6/image/upload/posthog.com/contents/images/docs/integrate/ios.svg',
         },
         {
+            label: 'Java',
+            url: '/docs/error-tracking/upload-source-maps/java',
+            image: 'https://res.cloudinary.com/dmukukwp6/image/upload/posthog.com/contents/images/docs/integrate/java.svg',
+        },
+        {
             label: 'Kotlin Multiplatform',
             url: '/docs/error-tracking/upload-debug-symbols/kmp',
             image: 'https://res.cloudinary.com/dmukukwp6/image/upload/posthog.com/contents/images/docs/integrate/kmp.svg',

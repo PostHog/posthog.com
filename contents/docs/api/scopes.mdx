@@ -36,6 +36,15 @@ PostHog grants some scopes only through its own admin tools, so an OAuth app tha
 </details>
 
 <details>
+<summary id="scope-groups">Can my OAuth app request many scopes at once?</summary>
+
+Yes, if you'd rather not list every scope. `all:read` and `all:write` request every scope at that level. `group.<group>:read` and `group.<group>:write` request every scope in one section of the list above, such as `group.session_replay:read`. The `scopes_supported` field in the [authorization server metadata](/docs/api/oauth#oauth-server-endpoints) lists every group name.
+
+PostHog replaces these names with the individual scopes when it issues the token, so the consent screen and the token response list each scope. They never include scopes that only PostHog can grant. Personal API keys don't accept them.
+
+</details>
+
+<details>
 <summary id="scope-list-api">Can I get this list as JSON?</summary>
 
 Yes. `https://oauth.posthog.com/oauth/scopes` returns every scope on this page, with the same descriptions. It doesn't need authentication.

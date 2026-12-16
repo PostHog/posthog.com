@@ -130,7 +130,7 @@ export const fullstory = {
                 // https://help.fullstory.com/hc/en-us/articles/360020623854-Is-it-possible-to-rate-limit-or-sample-with-Fullstory
                 conditional_recording: false,
                 // https://help.fullstory.com/hc/en-us/articles/24730772415511-Native-Mobile-Crash-Error-Reporting
-                crash_reports: 'Android & Flutter',
+                crash_reports: 'Android, plus iOS and Flutter with extra setup',
                 event_timeline: true,
                 export_to_json: true,
                 export_to_video: false,

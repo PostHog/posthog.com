@@ -16,7 +16,7 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async (
     { actions, createContentDigest, createNodeId, cache },
     pluginOptions
 ) => {
-    const { apiHost } = pluginOptions
+    const { apiHost, sourceForumPosts } = pluginOptions
     const { createNode } = actions
     const today = new Date().toISOString().slice(0, 10)
 
@@ -98,11 +98,36 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async (
         page++
     }
 
+    let sideProjectPage = 1
+    while (true) {
+        const sideProjects = await fetch(
+            `${apiHost}/api/side-projects?pagination[page]=${sideProjectPage}&pagination[pageSize]=100`
+        ).then((res) => res.json())
+
+        for (const project of sideProjects.data) {
+            const { tags, ...projectData } = project.attributes
+            createNode({
+                id: createNodeId(`squeak-side-project-${project.id}`),
+                squeakId: project.id,
+                sortDate: projectData.date || projectData.createdAt,
+                internal: {
+                    contentDigest: createContentDigest(project.attributes),
+                    type: `SqueakSideProject`,
+                },
+                ...projectData,
+            })
+        }
+
+        if (sideProjects.meta.pagination.page >= sideProjects.meta.pagination.pageCount) {
+            break
+        }
+        sideProjectPage++
+    }
+
     const FORUM_POST_TEXT_LIMIT = 2000
     const plainText = (markdown?: string | null) =>
         (markdown || '').replace(/\s+/g, ' ').trim().slice(0, FORUM_POST_TEXT_LIMIT)
-    let forumPostPage = 1
-    while (true) {
+    const fetchForumPosts = async (page = 1) => {
         const forumPostQuery = qs.stringify(
             {
                 filters: { forumTopic: { id: { $notNull: true } } },
@@ -112,12 +137,14 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async (
                     forumTags: { fields: ['slug'] },
                     resolvedBy: { fields: ['body'] },
                 },
-                pagination: { page: forumPostPage, pageSize: 100 },
+                pagination: { page, pageSize: 100 },
             },
             { encodeValuesOnly: true }
         )
-        const forumPosts = await fetch(`${apiHost}/api/questions?${forumPostQuery}`).then((res) => res.json())
-        for (const post of forumPosts.data ?? []) {
+        const response = await fetch(`${apiHost}/api/questions?${forumPostQuery}`)
+        if (!response.ok) throw new Error(`Failed to fetch forum page ${page}: ${response.status}`)
+        const { data, meta } = await response.json()
+        for (const post of data) {
             const { subject, body, permalink, resolved, forumTopic, forumTags, resolvedBy } = post.attributes
             const forumPost = {
                 squeakId: post.id,
@@ -136,8 +163,7 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async (
                 internal: { type: 'SqueakForumPost', contentDigest: createContentDigest(forumPost) },
             })
         }
-        if (!forumPosts.meta || forumPosts.meta.pagination.page >= forumPosts.meta.pagination.pageCount) break
-        forumPostPage++
+        if (page < meta.pagination.pageCount) await fetchForumPosts(page + 1)
     }
 
     // Fetch all topics
@@ -221,6 +247,7 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async (
                     },
                 },
                 tagline: true,
+                spiritAnimal: true,
             },
         },
         {
@@ -400,7 +427,7 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async (
         }
     }
 
-    await fetchRoadmaps()
+    await Promise.all([fetchRoadmaps(), sourceForumPosts && fetchForumPosts()])
 
     const githubPages =
         process.env.GITHUB_API_KEY && process.env.GATSBY_MINIMAL !== 'true'
@@ -486,6 +513,18 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
             lastName: String
             color: String
             avatar: SqueakProfileAvatar
+        }
+
+        type SqueakSideProject implements Node {
+            squeakId: Int!
+            title: String!
+            description: String
+            sortDate: String
+            projectThumbnail: String
+            projectAuthor: String
+            authorGitHub: String
+            githubUrl: String
+            liveUrl: String
         }
 
         type SqueakForumPost implements Node {
@@ -653,6 +692,12 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
             miniCrest: SqueakTeamMiniCrest
             teamImage: SqueakTeamImage
             profiles: SqueakTeamProfiles
+            spiritAnimal: SqueakTeamSpiritAnimal
+        }
+
+        type SqueakTeamSpiritAnimal {
+            animal: String
+            description: String
         }
 
         type SqueakRoadmapMediaDataAttributes {

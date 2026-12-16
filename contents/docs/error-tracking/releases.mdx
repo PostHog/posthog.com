@@ -31,6 +31,8 @@ When you [upload sourcemaps](/docs/error-tracking/upload-source-maps/) using `ho
 
 Other than a specific release version that you define, captured exceptions inherit the release information recorded during injection. PostHog attaches the release, project, and Git metadata to each exception captured as we capture it in our ingestion pipeline.
 
+Releases also let you [resolve an issue in the next release](/docs/error-tracking/managing-issues#resolve-in-the-next-release), so exceptions from the release that is already live don't reopen it.
+
 ## Source linking
 
 Releases enable source linking in stack traces. When you create a release with repository information, PostHog can link each stack frame to the exact file and line in your GitHub or GitLab repository.

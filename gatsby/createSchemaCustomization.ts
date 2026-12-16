@@ -219,6 +219,8 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
       # "generated" draws the post title onto the featured image for the social card.
       # Absent: the featured image is the social card.
       ogImage: String
+      # Opt-out for the "About PostHog" blockquote that the blog template adds below each post.
+      hideAbout: Boolean
       sourceId: String
     }
     type TeamData {
@@ -494,23 +496,6 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
       name: String
       url: String
       localFile: File @link(from: "fields.localFile")
-    }
-    type G2Review implements Node {
-      attributes: G2ReviewAttributes
-    }
-    type G2ReviewAttributes {
-      title: String
-      star_rating: Float
-      submitted_at: Date
-      comment_answers: G2ReviewCommentAnswers
-    }
-    type G2ReviewCommentAnswers {
-      love: G2ReviewCommentAnswer
-      hate: G2ReviewCommentAnswer
-      benefits: G2ReviewCommentAnswer
-    }
-    type G2ReviewCommentAnswer {
-      value: String
     }
     type CloudinaryImage implements Node {
       folder: String
@@ -801,6 +786,7 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
         relativeDay: String!
         totals: ScaleTotals!
         logBytes: Float!
+        databaseQueries: Float!
         rowsReadSeries: [Float!]!
         queryDurations: ScaleQueryDurations!
         logOrgSizes: ScaleLogOrgSizes!

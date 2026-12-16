@@ -80,7 +80,7 @@ const Title = withClassName(BaseDialog.Title, dialogTitle)
 const Description = withClassName(BaseDialog.Description, dialogDescription)
 
 export const scrollBodyRoot = 'flex min-h-0 grow flex-col'
-export const scrollBodyViewport = 'h-auto min-h-0 grow'
+export const scrollBodyViewport = 'h-auto min-h-0 grow overscroll-contain'
 
 const Body = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<'div'>>(function DialogBody(
     { className, ...props },

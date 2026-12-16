@@ -25,7 +25,7 @@ export default function Workflow(): JSX.Element {
                         to instrument new features properly. Takes about ~8 minutes.
                     </p>
                     <p>
-                        <code>npx -y @posthog/wizard@latest</code>
+                        <code>npx hog wizard</code>
                     </p>
                 </blockquote>
 

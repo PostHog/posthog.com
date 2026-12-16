@@ -38,7 +38,7 @@ This guide covers the best Grafana Loki alternatives available today so you can 
 
 ### What is PostHog?
 
-[PostHog](/) (that's us 👋) is a developer platform that makes your product self-driving. It combines [Logs](/logs) with [Distributed Tracing](/tracing), [Metrics](/docs/metrics) (in alpha), [Error Tracking](/error-tracking), [Session Replay](/session-replay), [Product Analytics](/product-analytics), [Feature Flags](/feature-flags), [Experiments](/experiments), [AI Observability](/ai-observability), and more in one place.
+[PostHog](/) (that's us 👋) is your product's context layer. It combines [logs](/logs) with [distributed tracing](/tracing), [metrics](/docs/metrics) (in alpha), [error tracking](/error-tracking), [session replay](/session-replay), [product analytics](/product-analytics), [feature flags](/feature-flags), [experiments](/experiments), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and more in one place.
 
 PostHog [Logs](/logs) is a standard OTLP receiver, so if you're already using an OpenTelemetry collector for Loki, pointing it at PostHog is a config change. From there, the experience is the opposite of Loki's: search by any log attribute (request IDs and user IDs included) with sparklines that surface spikes as you filter. Every month, you get 10 GB free with 14 days of retention.
 
@@ -840,7 +840,7 @@ A middle camp gets you searchable-anything without the full index: **PostHog**, 
 <details>
 <summary>Can PostHog replace Grafana Loki?</summary>
 
-For most engineering and product teams, yes. **PostHog** puts logs next to [error tracking](/error-tracking), [session replay](/session-replay), [feature flags](/feature-flags), [product analytics](/product-analytics), and more in one platform – so when something breaks, you already know who was affected and what they were doing.
+For most engineering and product teams, yes. **PostHog** puts logs next to [error tracking](/error-tracking), [session replay](/session-replay), [feature flags](/feature-flags), [product analytics](/product-analytics), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and more in one platform – so when something breaks, you already know who was affected and what they were doing.
 
 It can also do something Loki can't: act on what it finds. Logs feed [self-driving mode](/self-driving), where PostHog watches them alongside errors and sessions, turns problems into researched reports, and opens PRs with the fix. 
 
@@ -872,9 +872,9 @@ If you want something self-hosted, **VictoriaLogs** is a single binary with no t
 | PostHog               | 10 GB/mo   | 14 days (30-day add-on) |
 | Better Stack          | 3 GB       | 3 days                  |
 | SigNoz Cloud          | trial only | 15 days (trial)         |
-| Elastic Cloud         | trial only | —                       |
-| VictoriaMetrics Cloud | trial only | —                       |
-| Datadog               | none       | —                       |
+| Elastic Cloud         | trial only | –                       |
+| VictoriaMetrics Cloud | trial only | –                       |
+| Datadog               | none       | –                       |
 
 OpenSearch is free to self-host, but their AWS hosted service has no free tier.
 

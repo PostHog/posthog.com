@@ -4,106 +4,138 @@ sidebar: Handbook
 showTitle: true
 ---
 
-> These guidelines are for marketers who support engineering during incidents.
+> These guidelines are for the <SmallTeam slug="developer-marketing" /> and anyone else who runs comms during an incident.
 > For engineers, we have additional guidance on [how to declare and handle an incident](/handbook/engineering/operations/incidents).
 > For GTM workflows and templates, see the [communication templates for incidents](/handbook/growth/sales/communications-templates-incidents).
 
 Incidents happen. Each one is different and not all incidents require comms, but when they do we need to have clear processes in mind.
 
-For this reason we've kept our guidelines as flexible as possible and focused on providing high-level guidance and responsibilities. In the event that an incident occurs we trust each others' judgement on when to adhere or deviate from these guidelines.
+For this reason we've kept our guidelines as flexible as possible and focused on providing high-level guidance and responsibilities. In the event that an incident occurs we trust each others' judgment on when to adhere or deviate from these guidelines.
 
+Checklist
+---------
+
+1.  Join the incident channel and say that you're the Comms Lead.
+2.  Find out the impact on each product.
+3.  Decide if we need comms. If we do, [start a comms plan](#before-you-send).
+4.  Make sure Support has the latest updates.
+5.  For a security incident, read [security incidents and data breaches](#security-incidents-and-data-breaches) first.
 
 Appointing a Comms Lead
 -----------------------
 
-During and following an incident, Product Marketing Managers (PMMs) generally assume responsibility for handling customer communication at a broad level.
+PMMs in the <SmallTeam slug="developer-marketing" /> handle customer comms during and after an incident.
 
-- If an incident is focused on a particular product and that team has a PMM focused on it, that PMM typically takes responsibility and becomes the Comms Lead.
-- If this is unclear or there's no dedicated PMM, then ownership should be decided by the available PMMs  and a single Comms Lead should be clearly designated in the incident channel.
+-   If the incident affects one product and that product has a PMM, that PMM is the Comms Lead.
+-   If not, the available PMMs choose one Comms Lead and name them in the incident channel.
 
-The role of the Comms Lead typically involves planning how we will respond at a high level by:
+The Comms Lead:
 
--   Creating a simple comms plan (who we talk to, what we say, and when).
--   Taking ownership of any large-scale communication to users.
--   Coordinating with Support, Sales, and Success so we don't duplicate or contradict each other.
+-   Creates a comms plan: who we talk to, what we say, and when.
+-   Owns any large-scale communication to users.
+-   Coordinates with the <SmallTeam slug="support" />, Sales, and Customer Success, so we don't duplicate or contradict each other.
 
-> **Oh no --- all the PMMs are on holiday or asleep!**
-> If this happens, the incident lead may appoint a Comms Lead from [the Content Team](/teams) or another team. If the incident lead fails to appoint a Comms Lead, [Team Blitzscale](/teams) should appoint someone to lead Comms. 
+> **Oh no, all the PMMs are on holiday or asleep!**
+> The Incident Lead can appoint a Comms Lead from the <SmallTeam slug="editorial" /> or another team. If they don't, the <SmallTeam slug="blitzscale" /> appoints one.
+
+What the Comms Lead doesn't do
+------------------------------
+
+-   **Update the status page.** The Incident Lead owns it.
+-   **Update VIP customers.** Sales handles this.
+-   **Give technical support to users.** The <SmallTeam slug="support">Support team</SmallTeam> handles this.
+-   **Make technical decisions about the incident.** The Incident Lead makes them.
 
 Guidelines for Comms Leads
 --------------------------
 
-These are principles to keep in mind during any incident:
+-   **Put clarity, certainty, and consistency ahead of speed.** Before anything goes out, make sure we're clear on the cause, certain of the fix, and consistent in our language. Incidents change often and comms may need corrections, so it's better to be slower and right. The status page and support tickets cover the early phase.
 
--   **Identify the per-product impact.**
-    This helps scope the customer impact. Always clarify the impact on feature flags, experiments, and workflows especially. It's always worth asking how it impacts each product and if any data is lost, or merely delayed.
+-   **Identify the impact on each product.** Always check feature flags, experiments, and workflows, and ask if any data is lost or only delayed.
 
--   **Don't rush external comms.**
-    It's better to be slower and correct than fast and wrong. The status page and support tickets usually cover the early phase while details are changing quickly.
+-   **Default to transparency, not overcommunication.** Only send comms when there's a definite impact and a clear story to tell. Target **owners and admins in impacted orgs**, not everyone.
 
--   **Default to transparency, not overcommunication.**
-    We shouldn't send comms unless there's a definite impact and a clear story to tell. If we do send external comms, target **owners and admins in impacted orgs** where possible, rather than being too noisy.
+-   **Use the status page as the main public channel.** Point users there. Emails and social posts are the exception. A published post-mortem replaces the status page as the source of truth.
 
--   **Use the status page as the primary public channel.**
-    The status page should be the main place we direct users to during an incident. Extra channels (emails, social posts) are the exception, not the rule. If a post-mortem is created, this supersedes the status page.
+-   **Wait until the incident is resolved, or the post-mortem is published, before you send broad comms.** The post-mortem is the backbone of any wider comms. Only communicate earlier if there's a strong need.
 
--   **Aim not to send broad customer comms until an incident is resolved or a post-mortem is published.**
-    Major or critical incidents will often have a public post-mortem – this should usually be the backbone of any wider comms. Don't communicate before resolution unless there is a strong need.
-
-> **When handling a security incident:** align with the incident lead in the incident Slack channel about public communication of security issues before proceeding. E.g. it could make sense to hold back communication of an attack publicly, as this could make the attacker aware that we are investigating already. This could it make harder for us to stop this attack for good. However, in some cases of data breach and security incidents, like the [download of malicious packages](/blog/nov-24-shai-hulud-attack-post-mortem), it is better to notify users immediately, in case the incident lead has identified that **users can take action to prevent the malicious packages from spreading further.** 
-
+> **Handling a security incident?** See [security incidents and data breaches](#security-incidents-and-data-breaches).
 
 What does the Comms Lead do?
 ----------------------------
 
-At a high level, the Comms Lead is responsible for *how* we talk about the incident, not for fixing it. In practice, that usually means:
+The Comms Lead owns *how* we talk about the incident, not the fix.
 
--   **Join the incident channel immediately and make your role clear.**
--   **Stay in the loop without adding noise.**
-    Read the summaries and updates, follow the thread, and avoid asking for updates just to "check in". Only jump in when you need information for comms, or have a specific ask.
--   **Make sure the status page is accurate and up to date.**
-    Check-in periodically to ensure the status is updated at least once every six hours, that the current impact is accurately described, and that the incident is closed when needed. [The Incident Lead](/handbook/engineering/operations/incidents) is responsible for these updates. 
--   **Decide whether we actually need outbound comms.**
-    If we do, you should put together a plan for doing so (below).
--   **Draft, coordinate, and send any messages.**
-    When we *do* decide to communicate:
+-   **Join the incident channel and make your role clear.**
+-   **Stay in the loop without adding noise.** Read the summaries and updates. Don't ask for updates just to check in. Only jump in when you need information for comms.
+-   **Check the status page.** Make sure the Incident Lead updates it at least every six hours, that it describes the current impact, and that they close it when the incident ends.
+-   **Decide if we need outbound comms.** If we do, follow the steps in [before you send](#before-you-send).
+-   **Keep Sales and Support up to date.** These teams take the brunt of the customer response, so give them what they need to reply. If needed, set up a canvas or a coordination thread with the Support team lead. For major and security incidents, approve new answers in Support's [customer FAQ](/handbook/support/support-incident-response#the-customer-faq).
+-   **Hand over when you go offline.** For a long incident, write a short handover summary and line up someone to cover comms. You can coordinate this in a team channel, but post the handover in the incident channel too.
+-   **Support the post-mortem.** For major and critical incidents, help the Incident Lead shape and review it. Then use it as the reference for all follow-up comms, rather than writing new explanations.
 
-    -   Create a comms plan to coordinate the response. This should be an issue in an internal repo. <PrivateLink url="https://github.com/PostHog/company-internal/issues/2431">Here's an example comms plan for a critical incident</PrivateLink>.
-    -   Share comms drafts in the incident channel and on the comms plan for quick fact-checks from the incident lead or engineers.
-    -   Keep messages in plain English, impact-first, and avoid status-speak. Use existing [communication templates for incidents](/handbook/growth/sales/communications-templates-incidents) as a reference.
-    -   By default, communicate through email rather than in social posts. Social posts can exacerbate an issue.
-    -   Direct users to the status page or post-mortem (if available) as the source of truth. 
-    -   For major and critical incidents, [include the affected organization name in the email](#including-the-organization-name-in-incident-emails).
-     > **When do we need to notify users immediately?** For security incidents, like the [download of malicious packages](/blog/nov-24-shai-hulud-attack-post-mortem), in case the incident lead has identified that users can take action to reduce their risk, we should notify users immediately with clear steps how to act on their side. Product downtime that doesn't involve security breaches/attacks should be addressed after the incident is closed and we have the context needed to inform users.
+The Comms Lead's job is to keep communication **accurate, calm, and useful**, and to reduce noise, not add to it.
 
--   **Support the post-mortem process.**
-    For major/critical incidents you may need to help shape and review the post-mortem with the incident lead and approvers (Tim and/or Ben, and Charles). Once published, use the post-mortem as the primary reference for any follow-up comms (emails, service messages, etc.), rather than rewriting multiple different explanations.
-    > **After a data breach/security incident** the comms lead should contribute to the post-mortem by transparently addressing the impact, what went well, and what could have gone better. 
--   **Keep Sales and Support teams notified of impact.**
-    Often these teams are dealing with the brunt of the customer response and your goal should be support them by giving them the information they need to respond effectively. 
--   **Handover to another Comms Lead, if needed.**
-    Most comms can be handled quickly, but in the event of a long-running issue you should develop a plan to handover or continue monitoring the incident status.
+Before you send
+---------------
 
-These steps are a starting point, not a script. In practice, the Comms Lead's job is to keep communication **accurate, calm, and useful** --- and to reduce noise, not add to it.
+1.  **Create a comms plan** as an issue in an internal repo. <PrivateLink url="https://github.com/PostHog/company-internal/issues/2431">Here's an example for a critical incident</PrivateLink>.
+2.  **Name one Blitzscale approver.** Pick one member of the <SmallTeam slug="blitzscale" />, such as <TeamMember name="Tim Glaser" />, <TeamMember name="Ben White" />, or <TeamMember name="Charles Cook" />. Agree early which comms they want to approve. They always have final approval on any public disclosure or post-mortem. One clear decision maker stops drafts waiting on several people.
+3.  **Keep drafts and approvals in one comms thread** in the incident channel, so they don't bury the engineering work. Link the drafts from the comms plan, so the Incident Lead or engineers can fact-check them.
+4.  **Write in plain English, and lead with the impact.** Avoid status-speak. Use the [communication templates for incidents](/handbook/growth/sales/communications-templates-incidents) as a reference.
+5.  **Build emails** with the <PrivateLink url="https://us.posthog.com/project/2/skills/posthog-email-maker?owner_id=3301">PostHog Email Maker</PrivateLink> skill. See [building emails in Workflows](/handbook/marketing/email-comms#building-emails-in-workflows).
+6.  **For major and critical incidents,** [include the affected organization name](#including-the-organization-name-in-incident-emails).
+7.  **If test sends are off,** check each version of the email with **Preview as** in the Workflows email editor, using a real person for each Liquid branch.
+
+When you send
+-------------
+
+1.  **Use email, not social posts.** Social posts can make an incident worse.
+2.  **Point users to the status page or the post-mortem** as the source of truth.
+3.  **Post the broadcast link** in #team-support and #group-cs-sales-support, and tag `@critical-customer-comms` so GTM managers see it.
+
+Large or linked incidents
+-------------------------
+
+> You only need this section for many wide-scale incidents at once, or a large breach.
+
+Large incidents are stressful and tiring. There's a lot of technical detail to follow and a lot of stakeholders to manage, and it's tempting to send comms quickly. Stay calm, and put clarity, certainty, and consistency ahead of speed. If users know about the incident, or are likely to find out, make sure there's a holding message on the status page, updated at least every six hours.
+
+-   **Open an overview channel on day one.** Use one channel for all the linked incidents, such as `#security-incident-overview`. Add the Incident Lead, the Comms Lead, relevant members of the <SmallTeam slug="blitzscale" />, the <SmallTeam slug="support">Support</SmallTeam> and <SmallTeam slug="security">Security</SmallTeam> team leads, and <TeamMember name="Hector Rodriguez" />. Hold a daily call if needed.
+-   **Keep one Blitzscale approver for all the incidents,** so there's one clear decision maker.
+-   **Use one comms plan issue for all the incidents,** and link it in the overview channel. For each incident, list the Comms Lead, the security contact, the audience and its size, and whether it's publicly declared. It shows who owns what after handovers, and who gets emails from more than one incident.
+
+Security incidents and data breaches
+------------------------------------
+
+-   **Agree on timing with the Incident Lead.** Going public early can tell an attacker we're onto them. We usually tell affected users first, and publish once every known way in is closed. The exception is when users can act to reduce their risk, as in the [Shai-Hulud attack](/blog/nov-24-shai-hulud-attack-post-mortem). Then tell them immediately, with clear steps.
+-   **Get a legal review.** <TeamMember name="Hector Rodriguez" /> must review all comms about a data breach or privacy violation, and any comms that may involve contacting the authorities. Don't commit to working with the authorities without his approval.
+-   **Ask the Incident Lead to add a retroactive status page entry.** If we can't declare the incident publicly while it's active, they add it as a retroactive incident when we disclose it. This keeps our public incident history complete. We don't notify subscribers, because affected users already get emails through the disclosure.
+-   **Publish the post-mortem on the blog,** and add a [security advisory](/handbook/company/security-advisories) that links to it. [PostHog got attacked](/blog/posthog-attack-dec-2026) and the [Shai-Hulud post-mortem](/blog/nov-24-shai-hulud-attack-post-mortem) are good examples.
+    -   Start with a TL;DR, then cover what happened, what it means for users, and what we're doing about it.
+    -   Give a detailed timeline of the attack and our response.
+    -   Be open about the impact, what went well, and what we could have done better.
+    -   Take responsibility, and say sorry for our lapses.
+    -   Publish under the PostHog Security Team author (`posthog-security-team`).
+    -   Don't use a hog in the header image. A text-only header reads as more serious.
+    -   Set `hideAbout: true` in the frontmatter. It hides the "About PostHog" footer that every blog post gets, which reads as a sales pitch under an apology.
+-   **Tell the company how to use the post.** When it goes live, share guidance like this internally:
+
+    ```
+    - If you're in Sales or Support, you can use the blog post and Support's customer FAQ with customers, at your discretion.
+    - If you're not, don't share the post on social or comment on it publicly. Marketing monitors social and replies if needed.
+    - If someone contacts you about it, ask them to contact Support in the app, or security@posthog.com.
+    - If press or influencers reach out, raise it in the overview channel. Don't reply.
+    ```
 
 Including the organization name in incident emails
 --------------------------------------------------
 
-Plenty of people work across several PostHog organizations. Bulk emails should say which organization was affected, so users can easily check their billing settings, etc. It's worth doing for major and critical incidents — for anything smaller, use your judgement. There's no automatic way to do this, so it takes some manual setup. 
+Many people work across several PostHog organizations. Bulk emails should say which organization was affected, so users can check the right billing settings and similar. Do this for major and critical incidents. For smaller ones, use your judgment. There's no automatic way to do it:
 
-1.  Export the list of affected users as a CSV, with an extra column for the affected organization name.
-2.  If a user is affected under more than one organization, concatenate the names into a single field ("Org 1 and Org 2") rather than sending them one email per org.
-3.  Upload the CSV to Customer.io, mapping that column to a new attribute with a unique name. See Customer.io's guidance on [mapping attributes](https://docs.customer.io/messaging/profiles/uploading-profiles/#map-attributes).
-4.  Pull the attribute into the email with Liquid, and set a generic fallback that shouldn't ever appear.
+1.  Export the list of affected users, with the affected organization name for each.
+2.  If a user is affected under more than one organization, join the names into one value ("Org 1 and Org 2"), rather than sending one email per org.
+3.  Save the name to each person as a person property with a unique name, such as `incident_123_org_name`.
+4.  Pull it into the email with [Liquid](/docs/workflows/email/liquid), and set a fallback that should never appear: `{{ person.properties.incident_123_org_name | default: 'your organization' }}`.
 
-Validating the export is the slow part of this, so leave time for it. Once you're all set, test and check the previews in Customer.io for a user or two to make sure the org names are correctly shown to their owners.
-
-What does the Comms Lead not do?
-----------------------------
-
-The Comms Lead is typically not responsible for:
-
-- **Updating the Status Page.** This should fall to the Incident Lead. 
-- **Updating VIP customers.** This usually is best handled by the Sales team. 
-- **Providing technical support to users.** They can leave that to the <SmallTeam slug="support">Support team</SmallTeam>. 
-- **Making technical decisions about the incident.** The Incident Lead will handle this. 
+Validating the export is the slow part, so leave time for it. Then use **Preview as** in the Workflows email editor for a user or two, to check that the org names are correct.

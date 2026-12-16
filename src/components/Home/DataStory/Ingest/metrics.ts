@@ -18,9 +18,9 @@ export interface BoxSummary {
     whiskerMax: number
 }
 
-export const AI_MODEL = 'gpt-5.6-luna'
-const INPUT_USD_PER_TOKEN = 0.2 / 1_000_000
-const OUTPUT_USD_PER_TOKEN = 1.25 / 1_000_000
+export const AI_MODEL = 'gpt-6.3-astra'
+const INPUT_USD_PER_TOKEN = 8 / 1_000_000
+const OUTPUT_USD_PER_TOKEN = 40 / 1_000_000
 const CENTS_PER_DOLLAR = 100
 const TUKEY_FENCE = 1.5
 const NICE_STEPS = [1, 2, 2.5, 5, 10]

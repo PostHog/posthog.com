@@ -266,7 +266,7 @@ In the above example, we create a group type `company`, and then set the value a
 
 Restart your app and capture events using different inputs in the `login` screen. This will capture events for different users and companies and enable us to show the power of PostHog insights.
 
-Next, go to the [Product analytics](https://us.posthog.com/insights) tab in PostHog and click the **+ New insight** button. PostHog supports many different types of insights, such as [trends](/docs/user-guides/trends), [funnels](/docs/user-guides/funnels), [paths](/docs/user-guides/paths) and more.
+Next, go to the [Product analytics](https://us.posthog.com/insights) tab in PostHog and click the **+ New insight** button. PostHog supports many different types of insights, such as [trends](/docs/product-analytics/trends/overview), [funnels](/docs/product-analytics/funnels), [paths](/docs/product-analytics/paths) and more.
 
 In this tutorial, we create a simple trend insight:
 
