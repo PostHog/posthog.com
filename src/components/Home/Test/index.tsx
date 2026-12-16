@@ -3,12 +3,7 @@ import ReaderView from 'components/ReaderView'
 import { useApp } from '../../../context/App'
 import { useWindow } from '../../../context/Window'
 import ShamelessCTASection from 'components/Home/Sections/ShamelessCTASection'
-import {
-    HERO_EXPERIMENT_SCALE_INTRO,
-    HERO_EXPERIMENT_STEPS,
-    ScaleSection,
-    StepsSection,
-} from 'components/Home/DataStory'
+import { HERO_EXPERIMENT_STEPS, ScaleSection, StepsSection } from 'components/Home/DataStory'
 import HitCounter from 'components/Home/HitCounter'
 import Link from 'components/Link'
 import { IconHeadset, IconPlayFilled } from '@posthog/icons'
@@ -204,11 +199,7 @@ const HeroExperimentVariant = ({ variant }: { variant: HeroExperimentVariant }) 
             showScale={false}
         />
         {/* Match the gap above the Shameless CTA (48px from the wrapper + its heading's 56px top margin). */}
-        <ScaleSection
-            className="pt-14"
-            title="Scaling is our problem, not yours"
-            subtitle={HERO_EXPERIMENT_SCALE_INTRO}
-        />
+        <ScaleSection className="pt-14" title="Scaling is our problem, not yours" />
         {/* `flow-root` keeps the heading's top margin from collapsing into the wrapper's gap. */}
         <div className="flow-root">
             <Customers

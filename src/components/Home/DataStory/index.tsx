@@ -115,8 +115,6 @@ export const HERO_EXPERIMENT_STEPS: Step[] = [
     },
 ]
 
-export const HERO_EXPERIMENT_SCALE_INTRO = 'SOC 2 Type 2 compliant. US and EU residency. BAA available.'
-
 export const ScaleSection = ({
     className,
     title,
