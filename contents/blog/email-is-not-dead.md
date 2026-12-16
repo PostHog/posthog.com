@@ -68,7 +68,7 @@ If any email is dead, it's _bad_ email. It's easy to report or unsubscribe from 
 
 But bad email isn't what you should be worrying about anyways. You should aspire write good emails people want to read. If you succeed, people will keep reading them.
 
-For example, no one subscribes to a newsletter because they think it is bad. No one is upset about an email that actually is helpful and funny. We know because we get [plenty](https://twitter.com/TheCapHimself/status/2113262014571381172) of compliments about ours. 
+For example, no one subscribes to a newsletter because they think it is bad. No one is upset about an email that actually is helpful and funny. We know because we get [plenty](https://twitter.com/TheCapHimself/status/2113262014571381172) [of](https://www.linkedin.com/feed/update/urn:li:share:7490418833556586496/) [compliments](https://x.com/_ldsstudio/status/2127447577524068395) about ours. 
 
 If AI and agents are accelerating anything, it's the death of bad email. To this I say: good riddance. Good email will continue to exist and get read because it is valuable.
 
