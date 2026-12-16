@@ -9,6 +9,11 @@ require('dotenv').config({
 })
 
 if (process.env.NODE_ENV === 'production') {
+    const fileSource = module.require('gatsby-source-filesystem/create-file-node')
+    const limitFileReads = module.require('p-limit')(64)
+    const { createFileNode } = fileSource
+    fileSource.createFileNode = (...args) => limitFileReads(createFileNode, ...args)
+
     const cpus = module.require('node:os').availableParallelism()
     if (cpus > 10) process.env.GATSBY_CPU_COUNT ??= String(Math.ceil(cpus / 2))
 
@@ -40,7 +45,7 @@ module.exports = {
     },
     flags: {
         DEV_SSR: false,
-        PARALLEL_SOURCING: process.env.NODE_ENV === 'development',
+        PARALLEL_SOURCING: true,
     },
     siteMetadata: {
         title: 'PostHog',
@@ -65,12 +70,6 @@ module.exports = {
             options: {
                 apiHost: process.env.GATSBY_SQUEAK_API_HOST,
                 sourceForumPosts: indexSearch,
-            },
-        },
-        {
-            resolve: `gatsby-mapbox-locations`,
-            options: {
-                mapboxToken: process.env.MAPBOX_TOKEN,
             },
         },
         {
