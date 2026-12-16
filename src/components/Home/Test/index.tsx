@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react'
 import ReaderView from 'components/ReaderView'
 import { useApp } from '../../../context/App'
 import { useWindow } from '../../../context/Window'
-import { WINDOW_BG } from 'constants/frostedSurfaces'
 import ShamelessCTASection from 'components/Home/Sections/ShamelessCTASection'
 import { HERO_EXPERIMENT_STEPS, ScaleSection, StepsSection } from 'components/Home/DataStory'
 import HitCounter from 'components/Home/HitCounter'
@@ -214,7 +213,7 @@ const HeroExperimentVariant = ({ variant }: { variant: HeroExperimentVariant }) 
             />
             {variant === 'four-step-logos-first' ? logos : scale}
             {variant === 'four-step-logos-first' ? scale : logos}
-            <ShamelessCTASection cardClassName={`rounded-lg ${WINDOW_BG}`} />
+            <ShamelessCTASection cardClassName="rounded-lg bg-primary" />
         </>
     )
 }
