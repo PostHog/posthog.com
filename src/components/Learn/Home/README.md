@@ -6,22 +6,24 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 
 | Route | Page file | Section |
 | --- | --- | --- |
-| `/learn` | `src/pages/learn/index.tsx` | Pocket guides: one collection of every published volume |
+| `/learn` | `src/pages/learn/index.tsx` | Home: the hero with the TV that plays the Learn sting, Read / Watch / Prompt / Play, the Learn with friends corkboard, and Thank you. See [Home](#home) |
+| `/learn/pocket-guides` | `src/pages/learn/pocket-guides.tsx` | Pocket guides: one collection of every published volume. Each volume keeps its own URL, such as `/learn/product-analytics` |
 | `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary`, a poster card for each video in groups, with a product filter. See [`LearnTV`](../LearnTV/README.md#videos-page) |
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
-| `/learn/friends` | `src/pages/learn/friends.tsx` | Learn with friends: a Discord card, then Shipping & learning, then open forum conversations, then Cracked contributors |
 | `/learn/forum` | `src/pages/learn/forum.tsx` | Forum: a hero (wordmark, calls to action, and this week's builders, replies, and threads), Talk of the town (the 3 busiest threads of the week), Question of the month, then Top repliers this month (with the leader's answer of the month) beside Trending for you. It reads the forum and posts nothing |
 | `/learn/discord` | `src/pages/learn/discord.tsx` | Discord: a hero (wordmark, the invite button, and the online and member counts), Live on Discord (or Up next when nobody is in voice), Discorder of the week, then Recent convos |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
+| `/hogpatch?sidenav=learn` | The page itself | A page from elsewhere on the site, with the Learn sidebar. See [Pages from elsewhere on the site](#pages-from-elsewhere-on-the-site) |
+| `/hogpatch` | `src/pages/hogpatch.tsx` | Hogpatch, its own page outside `/learn`, with the Learn sidebar on `?sidenav=learn`: a split hero, the Inside Hogpatch photo mosaic (any photo opens a lightbox of every photo), What's inside, How it works, and Questions. See [Hogpatch](#hogpatch) |
 
-Each page renders `<LearnHome section="..." />`. Every section shows the same sidebar. Every section except Forum, Discord, and Your learning shows the hero.
+Each page renders `<LearnHome section="..." />`. Every page shows the same sidebar.
 
 ### Pages from elsewhere on the site
 
-Pages outside `/learn` can show the Learn sidebar. They keep their own URLs, so they keep their search ranking, and analytics count them as one page. With `?sidenav=learn` in the URL, they show the Learn sidebar:
+The sidebar also links to `/hogpatch`. Such pages keep their own URLs, so they keep their search ranking, and analytics count them as one page. With `?sidenav=learn` in the URL, they show the Learn sidebar:
 
-- `withLearnSidebar(path)` (in `LearnSidebar.tsx`) makes the link.
+- `withLearnSidebar(path)` (in `LearnSidebar.tsx`) makes the link. The sidebar and the corkboard use it.
 - `useLearnSidebar()` returns `<LearnSidebar />` when the window's URL has the query, or undefined. The page passes it to its `ReaderView` as `leftSidebar`, with `hideLeftSidebar={!learnSidebar}`. A page without a `ReaderView` can check `useHasLearnSidebar()` and render its content in `LearnLayout` (the Learn window).
 - The SEO component makes the canonical URL from the path only, so `/startups?sidenav=learn` has the canonical URL `/startups`.
 - The hook reads the query from the page's own window (`appWindow.location`). A window that is already open picks up the query when it comes to the front.
@@ -34,25 +36,25 @@ To add a page, call `useLearnSidebar()` in it and link to it with `withLearnSide
 
 | File | Contents |
 | --- | --- |
-| `index.tsx` | `LearnHome`: SEO, the sections in `LearnLayout`, the hero, and the pocket guide collection |
+| `index.tsx` | `LearnHome`: SEO, the sections in `LearnLayout`, and the pocket guide collection |
 | `LearnSidebar.tsx` | The sidebar items, `LearnSidebar`, and `LearnLayout` (the Learn window), and `withLearnSidebar`, `useHasLearnSidebar`, and `useLearnSidebar` for pages from elsewhere on the site. It is a small file, because those pages import it |
+| `HomeLanding.tsx` | The Home section at `/learn`: the hero and the home sections, each easing in as it scrolls into view |
+| `Corkboard/` | The Learn with friends corkboard on the Learn home: `index.tsx` is the board and its frame, `layout.ts` the arrangement (`PLACES`), `ink.tsx` the shared monoline, shadow, and pins, and `pieces/` one file per piece |
+| `Show/` | The Learn sting: `index.tsx` draws the show, `showFrame.ts` works out every frame from the time, `HeroTv.tsx` is the hero's TV with the play button, `WaveStatic.tsx` its static, `show.css` has the Permanent Marker font and the reveal styles, `art/` has the font (the TV is on Cloudinary) |
 | `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
 | `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
 | `LearnDiscord.tsx` | The Discord page: a hero with the invite button and the online and member counts (`useDiscordLive`), then `LiveOnDiscord`, `MemberSpotlight`, then `RecentDiscordConvos`. Never show usernames, avatars, attendee lists, or the Discord widget. Counts and conversation titles from the chosen public channels are fine: members were told in the server and in the terms |
 | `LiveOnDiscord.tsx` | The section has a handwritten "Get in there!" note with an arrow in place of a heading. The server card (a looping clip of the server) and the coworking voice channel, from `useDiscordLive`. The room card always lists the next 3 session dates from `useDiscordSessions` and the calendar subscribe link. When someone is in voice, a live banner (the headcount, a blinking "On air" sign, and a join button) sits on top. People in voice show only as a number, never names or avatars |
 | `MemberSpotlight.tsx` | Discorder of the week, from `contents/learn/discorder-of-the-week.json`: one Discord member, the project they are building, and why the team picked them. Spotlights are opt in: get the member's OK, avatar, and project words before you publish one |
+| `LearnHogpatch.tsx` | The Hogpatch page content, rendered by `src/pages/hogpatch.tsx`. It reads `contents/learn/hogpatch.json`. See [Hogpatch](#hogpatch) |
 | `RecentDiscordConvos.tsx` | Up to 5 recent conversation titles (the bot's limit) from the bot's chosen public channels (`useDiscordLive`), filtered by channel, in a glass card with a "Join the server" footer. Titles only: the first line of a message or a forum post title, with mentions hidden. No names or avatars |
 | `LearnForum.tsx` | The forum page, built from the shared UI library (`components/UI`). One `useQuestions` read of threads active in the last 30 days (pages of 100, up to 10, so the month is complete), with their replies, feeds the hero, Talk of the town, Trending for you, and Top repliers this month. The hero counts the builders, replies, and threads of the last 7 days, and Talk of the town lists the 3 threads with the most of those replies, each with its repliers, its reply count, and its last reply time, so every face and count in the hero traces to a thread below. It counts community replies (no staff, no thread authors), and all replies only when there are none. Each thread quotes its newest reply of 80 characters or more, else its newest reply, in full for the top thread and cut to 2 lines for the others. Trending for you shows up to 4 other threads: first replied threads from the last 14 days with the questions forum tag (`hasQuestionsTag`) of a guide the reader started (this browser's progress), then threads with the most community replies this week, leaving out the threads Talk of the town lists. Every count and card leaves out PostHog AI (`GATSBY_AI_PROFILE_ID`). Question of the month comes from `contents/learn/forum-picks.json` (permalink, reply ids, and quotes), so a monthly swap is a content change, and it shows only while that file's `month` is the month of the build (`site.buildTime`, so the server HTML and hydration agree); a second small read fills in the names and avatars. Top repliers this month ranks the 3 members with the most replies in the same 30-day read, leaving out staff, PostHog AI, and replies on their own threads. The answer of the month is always the number 1 replier's: their reply that resolved its thread (`resolvedBy`) first, then one of 80 characters or more, then the one on the thread with the most replies, newest on a tie. The Solved badge shows only for a resolving reply. Every avatar, person chip, and top replier name shows the forum's profile card (`ProfileCard` from `Squeak/components/References`) on hover. |
-| `forum/rules.ts` | The forum rules of the forum page: who counts as community, which reply to quote, how threads and repliers rank, and the thresholds they use. Pure functions, so `forum/rules.test.ts` runs them with `node --test` |
 | `LearnWordmark.tsx` | The PostHog logomark and a page title, for the heroes of the Forum and Creators pages |
+| `forum/rules.ts` | The forum rules of the forum page and Thank you: who counts as community, which reply to quote, how threads and repliers rank, and the thresholds they use. Pure functions, so `forum/rules.test.ts` runs them with `node --test` |
 | `forum/queries.ts` | The reply and staff fields the forum reads populate |
-| `LearnWithFriends.tsx` | The Learn with friends section: the heading, the Discord card, Shipping & learning, open forum conversations, and Cracked contributors, in one column |
-| `OpenConversations.tsx` | Open forum conversations, below Shipping & learning on `/learn/friends` |
 | `YourLearning.tsx` | The Your learning section. |
-| `ShippingAndLearning.tsx` | The Shipping & learning section below the Discord card on `/learn/friends` |
-| `Helpers.tsx` | The Cracked contributors section, below open forum conversations on `/learn/friends` |
-| `LiveSessions.tsx` | The Live sessions section on `/learn/friends`, between the Discord card and Shipping & learning: one admission ticket per upcoming Discord event |
-| `NextLiveSession.tsx` | The "Next live session" strip in the hero, under the start links |
+| `WaysIn.tsx` | The Learn home's Read, Watch, Prompt, and Play row: an icon and word that match the sidebar, and one line each |
+| `Helpers.tsx` | Thank you, the last section of the Learn home, under the corkboard: up to four `ThankYouCard`s for the newest community answers |
 | `useDiscordSessions.ts` | The shared `useSWR` hook for `/api/discord-sessions`, and the time labels in the reader's time zone |
 
 ## Sidebar
@@ -61,6 +63,7 @@ The sidebar is a `TreeMenu` with `appearance="sidebar"`.
 
 - **Videos** links to `/learn/videos`.
 - The groups follow the "Sidenav v2" frame in the Learn-platform Figma file (`2060:165`): Learn, Learn with friends, Founders and builders, and For you.
+- **Home** sits above the groups, with no heading.
 - Most items link to a page under `/learn`, Forum and Discord included. Like other Learn pages, they are in the sitemap, and search engines index them.
 - **Founders hub** links to the existing `/founders` page. Learn does not have its own Founders hub.
 - **Profile** opens your community profile page with `?sidenav=learn` (`/community/profiles/<your id>?sidenav=learn`). With that query, the profile page shows its normal layout in the Learn window (`ProfileFrame` in `src/pages/community/profiles/[id].tsx`) on an opaque panel with the profile's background image. The panel fills the area beside the sidebar, because `LearnLayout` gets `padding={false}` and `hideScrollFade`. Signed out, it opens `/community/profiles/me?sidenav=learn`, which shows the sign-in prompt in the Learn window and keeps the query.
@@ -73,36 +76,25 @@ Each section has its own search on the page, so a reader searches only that sect
 
 The search matches each volume's title and description. The collection is one grid. When there are more volumes, group them into shelves by topic.
 
-## Open forum conversations
-
-Up to five open forum threads where one more reply still helps, as forum feed rows (`Forum/PostRow`) with the topic shown. A thread shows when all of these are true:
-
-- It is from the last 30 days, is not resolved, archived, or locked, and has 3 replies or fewer.
-- It is not in #introductions or #shipping-and-learning.
-- Staff did not start it. Staff is a profile with a team or a `startDate`.
-- No profile other than the author's has replied, except staff.
-
-`useQuestions` applies every rule except the last one, because a Strapi filter cannot compare a reply's profile with the thread's author. The query gets the 20 threads with the fewest replies, newest first, and the section removes the threads with a community reply. While it loads, the section shows 5 placeholder rows with the same geometry as the rows, so nothing moves when the threads arrive. When no thread qualifies or the request fails, the section keeps that geometry and shows one line in place of the rows.
-
-## Shipping & learning
-
-The newest 6 posts of the `shipping-and-learning` forum topic, newest published first, as they are: no staff filter and no title filter. The posts are pinned to a board, the physical-object style of the Learn home (the Prompts frame of the Learn Figma file). A post without an image is a sticky note. Its paper is one of the 12 `lighter` brand colors of `@posthog/brand` (the 300 shades of brand.posthog.com), picked by the post id, so a post keeps its color. The text stays black, because the paper is light in both color modes. A post whose body has an https markdown image is a polaroid of the first one. Notes and polaroids have no pins or tape. Both forms have one footprint: a 2-line title, one 16:9 slot (the excerpt on a note, the photo on a polaroid), and one meta line (avatar and name, then the comment count). So every item in a row has the same height, whatever its title, excerpt, or image. The excerpt fills its slot: a container query sets its line clamp to the number of lines the slot holds at its width. Notes tilt by less than 1 degree.
-
-- **Images.** The photo fills the slot (`object-cover`). A Cloudinary image is requested at 800x450, twice the widest slot, and an animated GIF as its first frame only (`pg_1`). The alt text is the markdown alt, or the post subject when that alt is empty or a file name, which the forum editor writes for every upload. An image that fails to load turns its polaroid into a note of the same size.
-- **No layout shift.** While the posts load, the section shows 6 placeholder notes with the final geometry, and the heading keeps its line height. The "Share yours" text reserves 2 lines, so the web font swap does not change the row height.
-- The title links to the thread, and the whole item is its click target. The heading is the topic's label from the posts, so a renamed topic renames the section. "Share yours" opens `/forum/new` with the topic selected. It is a disabled button until the posts load, because the new post form needs the topic id and the posts carry it. With no posts, or when the request fails, the section keeps the geometry of the placeholder notes and shows one line in their place. Featured builds and structured fields are not built yet.
-
-Both forum sections decide their state at the first settle of their request. SWR retries a failed request with `isLoading` set again, so a section that followed `isFirstLoad` would bring its placeholders back on every retry and remove them again.
-
-## Live sessions
+## Discord sessions feed
 
 Discord scheduled events that start in the next 7 days, from the `discord_upcoming_sessions` PostHog Endpoint (project 2) through the Gatsby function `src/api/discord-sessions.ts`. The function groups the rows by event id, so a weekly series is one session with its next start times. The edge caches the feed for 15 minutes and can serve it stale for one more hour, so the hook drops each start time one hour after it starts, sorts the sessions again by their next start, and removes the Live stamp from an event whose next start is still ahead. A clock store, read with `useSyncExternalStore`, ticks once a minute, so this also happens while the page stays open. The hook fetches the feed again every 5 minutes, so a session that a host starts after the page loads gets its Live stamp.
 
 - **Calendar.** `?format=ics` returns the same feed as an iCalendar file, one event per start, for the Subscribe link on `/learn/discord`. The link points at `/calendar/discord.ics`, a rewrite in `vercel.json`, so a rename of the function does not break subscriptions. Only Vercel applies the rewrite: on the Gatsby dev server, test the file at `/api/discord-sessions?format=ics`. The text escapes `\`, `;`, `,`, and line breaks, so an event name cannot add calendar lines. The session length and timestamp format come from `src/lib/discordCalendar.ts`, which the Add to calendar link also uses.
 - **Untrusted text.** The function treats the event text as untrusted. It normalizes each `url` and keeps a row only when the url is a PostHog Discord event link (`https://discord.com/events/<server id>/<event id>`, with `POSTHOG_DISCORD_SERVER_ID` from `src/lib/discord.ts`, which the live feed also uses), and drops an occurrence id from the end of the url, so Join opens the event for every start, the name, channel, and location are each 100 characters or fewer (Discord's own limits), and the start time is valid. One bad row does not hide the other sessions. When a column is missing from the Endpoint, or when no row passes these checks, the function returns a 502. The components render all text as plain text and link only to `url`. Keep these rules.
-- **Loading.** The server render has no reader time zone, so the skeleton prints fixed placeholder text (`PLACEHOLDER_TIME_LABELS`) in place of a formatted date. The skeleton has the final geometry, so nothing moves when the feed arrives.
-- **Empty or failed feed.** The section never collapses. It shows one ticket at the same geometry: "Nothing scheduled right now" for an empty feed, or "Sessions didn't load" for a failed one. Its stub links to the Discord invite (accessible name "Join the PostHog Discord"). A failed feed never says that nothing is scheduled.
-- **Ticket.** The tear-off stub is the only link: label "Join", accessible name "Join <event> on Discord", new tab. Hover and focus tear it 3px without a transition, and it eases back on leave. With reduced motion, the perforation darkens instead. An active event has a blue "Live" stamp.
+
+## Your learning
+
+The page is private to the reader. Progress is the chapter progress saved in this browser together with the `learnProgress` of the signed-in profile. A chapter counts when it is a numbered page of `useBookPages`. Below the heading the page is empty during the server render and hydration, because the browser progress cannot be read yet. After hydration the covers show from the progress known so far, and the profile progress joins it when `useUser` finishes. The covers do not wait for `useUser`, because `isValidating` stays `true` when the profile request fails. The no-guides line, the sign-in line, and the questions wait until `isValidating` is `false`, so a returning reader never sees the no-guides line before their covers. The questions are last, so nothing moves when they arrive.
+
+- **Covers.** One `Cover` per guide in progress, with a progress bar and the chapter count under each. The bar uses the volume's `token`, the product color of the cover's spine, so the two always match. The `your_learning` placement hides the guide count on the cover, because the chapter count under it is the number that matters here. The grid fills each row with covers at least `9.5rem` wide, so all seven guides fit in two rows in a wide window. A cover opens the next unread chapter. Guides the reader has not started are left out, because the shelf at `/learn` lists them. A fully read guide keeps its cover, with a "Mark as completed" button in place of the chapter count. The button plays the site confetti, stamps the cover "Completed", and the cover flies off while the other covers slide into its place (`framer-motion` exit and layout animations, reduced to fades when the reader asks for reduced motion). It saves the volume id under the `_completed` key of the chapter progress, so it syncs to the profile with the chapters. A completed guide is left out of the grid only while it has no unread chapter, so a chapter added later brings its cover back. Only a click plays the stamp and the fly-off; a completion that arrives with the profile from another device removes the cover at once. Completed guides still count as started for the questions. With no guide left in the grid, one line links to the shelf, and it says whether the reader completed every guide they started or has not started one.
+- **Questions you can help with.** Up to three open forum questions that have the forum tag of a product whose guide the reader started, as forum feed rows (`Forum/PostRow`). Signed-in readers only. The group is absent when there are no questions. A signed-out reader sees one sign-in line in its place.
+
+## Thank you
+
+Up to four thank-yous to community members who recently answered other members' forum questions. `ThankYou` reads the threads active in the last 30 days with `useQuestions`, with only those days' replies populated, and groups them with `thankYouList` from `forum/rules.ts`. It counts the same replies as squeak-strapi PR #286: published replies on threads that are not archived, leaving out staff (a team or a `startDate`), PostHog AI (`GATSBY_AI_PROFILE_ID`), replies to the member's own thread, and #introductions. It keeps replies of 80 characters or more, so a one-line follow-up does not earn a card; when no reply is that long, it keeps them all, so the section still shows the latest members. Each card names up to two members the person helped, quotes their reply that resolved a thread (with a Solved it stamp) or else their latest reply, and links to that thread. The four cards whose quoted reply is newest show, newest first, with no counts, so no card reads as a score. The section renders nothing until the read settles, when it fails, or when 30 days have no counted replies; it is the last section of the Learn home, under the corkboard, so nothing shifts. The read loads up to ten pages of 100 threads and stops at the first short page.
+
+Members appear without opting in. An opt-out is not built yet.
 
 ## Discord live feed
 
@@ -110,28 +102,65 @@ Discord scheduled events that start in the next 7 days, from the `discord_upcomi
 
 `MemberSpotlight` (Discorder of the week) reads `contents/learn/discorder-of-the-week.json`, so a weekly swap is a content PR. Before you publish a member, get their OK, their avatar, and their words, and set `sample` to `false` to hide the "Sample data" badge. Put the avatar on Cloudinary and use its URL. Role colors are keys (`teal`, `tangerine`, `violet`, `blue`, `yellow`, `green`, `coral`), not class names. Reactions are set by hand.
 
-## Hero
+## Hogpatch
 
-- `LearnLogo` is the "PostHog Learn" lockup: the hedgehog logomark from `@posthog/brand/logo`, then "PostHog Learn" in RoundHog (`font-rounded`). The mark size, gap, and baseline follow the brand's landscape lockup. Dark mode uses the mono white mark, the same as the homepage.
-- "data and agents" uses the same highlight classes as the homepage headline (`Home/HeroCopy`).
-- The start links open the Product Analytics pocket guide and the Product Analytics starter prompt.
-- `NextLiveSession` shows the Discord session that is live now, or else the soonest one, from the same feed as Live sessions. It has "Join on Discord" and "Add to calendar" (a Google Calendar template with a one-hour length). It keeps its height in every state. When the feed is empty or fails, it shows the same copy as the fallback ticket, "Join on Discord" opens the Discord invite, and "Add to calendar" stays in place but is disabled.
+`LearnHogpatch` reads its photos from `contents/learn/hogpatch.json`, so a photo swap is a content PR. The copy is in the component and comes from the [Hogpatch handbook page](/handbook/people/hogpatch). When that page changes, change this one too.
 
-## Your learning
-
-The page is private to the reader, and the hero is not shown on it. Progress is the chapter progress saved in this browser together with the `learnProgress` of the signed-in profile. A chapter counts when it is a numbered page of `useBookPages`. Below the heading the page is empty during the server render and hydration, because the browser progress cannot be read yet. After hydration the covers show from the progress known so far, and the profile progress joins it when `useUser` finishes. The covers do not wait for `useUser`, because `isValidating` stays `true` when the profile request fails. The no-guides line, the sign-in line, and the questions wait until `isValidating` is `false`, so a returning reader never sees the no-guides line before their covers. The questions are last, so nothing moves when they arrive.
-
-- **Covers.** One `Cover` per guide in progress, with a progress bar and the chapter count under each. The bar uses the volume's `token`, the product color of the cover's spine, so the two always match. The `your_learning` placement hides the guide count on the cover, because the chapter count under it is the number that matters here. The grid fills each row with covers at least `9.5rem` wide, so all seven guides fit in two rows in a wide window. A cover opens the next unread chapter. Guides the reader has not started are left out, because the shelf at `/learn` lists them. A fully read guide keeps its cover, with a "Mark as completed" button in place of the chapter count. The button plays the site confetti, stamps the cover "Completed", and the cover flies off while the other covers slide into its place (`framer-motion` exit and layout animations, reduced to fades when the reader asks for reduced motion). It saves the volume id under the `_completed` key of the chapter progress, so it syncs to the profile with the chapters. A completed guide is left out of the grid only while it has no unread chapter, so a chapter added later brings its cover back. Only a click plays the stamp and the fly-off; a completion that arrives with the profile from another device removes the cover at once. Completed guides still count as started for the questions. With no guide left in the grid, one line links to the shelf, and it says whether the reader completed every guide they started or has not started one.
-- **Questions you can help with.** Up to three open forum questions that have the forum tag of a product whose guide the reader started, as forum feed rows (`Forum/PostRow`). Signed-in readers only. The group is absent when there are no questions. A signed-out reader sees one sign-in line in its place.
-
-## Cracked contributors
-
-A thank-you to community members who answered other members' forum questions in the current UTC month. `sourceForumContributors` in `gatsby/sourceNodes.ts` reads the month's replies from the public `GET /api/replies` at build time and creates one `ForumContributor` node per member, so the data is as fresh as the last build and the section has no loading state. It applies the same rule as squeak-strapi PR #286: it counts published replies on published questions that are not archived, and leaves out staff (a team or a `startDate`), the AI profile (`GATSBY_AI_PROFILE_ID`), replies to the member's own question, and #introductions. The public API cannot filter on a blocked user; blocking a user unpublishes their replies, so they do not count. The build keeps the eight members with the most replies. The section sorts them by first name and shows no reply counts, so no card reads as a rank or a score. Each card links the name to the profile and the member's top forum topic to that topic. The section is not rendered when the build made no nodes: no `GATSBY_SQUEAK_API_HOST`, a failed fetch, or a month with no replies yet.
-
-Members appear without opting in. An opt-out is not built yet.
+- Order matters: the first photo is the hero. The rest go in the mosaic in order: the first one is large, 5 show at first, and the others show when a reader clicks See all photos.
+- The mosaic is the shared `UI/Gallery` component, so a click on any photo opens its lightbox. The arrows and arrow keys go through every photo, including the hero, which comes last. CSS classes on the `Gallery` (`MOSAIC` and `COLLAPSED` in `LearnHogpatch.tsx`) turn its grid into 4 columns where the first photo spans 2 columns and 2 rows, and hide the photos after the fifth. They depend on the `Gallery` markup: a group `div` of `figure`s inside its outer `div`.
+- Each photo has a Cloudinary `src` and `alt` text. Set `position` to `top` when the subject is near the top of a tall photo, so the crop keeps it.
+- The page adds a width to each Cloudinary URL (`c_limit,w_<n>`), so the browser loads a photo no bigger than it shows.
+- Don't add photos that show the street address, such as the front door or the hanging sign. Founders get the address on their wallet pass, and the handbook keeps it off the public site.
+- The page leaves out the operations details for PostHog teammates (parking, the intercom, housekeeping). Those stay in the [Hogpatch operations](/handbook/people/hogpatch-operations) handbook page.
 
 ## Analytics
 
 - A copy in the prompt library sends `learn_prompt_copied` with `surface: 'prompt_library'`, the volume, and the prompt's `resource`.
 - The Your learning link next to the Pocket guides heading sends `pocket_guide_interaction` with `kind: 'your_learning_link_click'` and `placement: 'learn_home'`, the same event as the shelf link on `/docs`.
 - Explore Twig sends `learn_resource_selected` with `surface: 'learn_home'`, then hands off to Twig with `handOffToTwig`.
+
+## Home
+
+`/learn` loads straight into the home. The hero's TV plays the Learn sting when someone presses play.
+
+### The Learn sting
+
+The hero's TV (`Show/HeroTv.tsx`) shows analog static (`Show/WaveStatic.tsx`): wavy grey bands with noise and scanlines, drawn on a 96×72 canvas at about 12 fps and scaled up with hard pixels. A big yellow play button (brand yellow, `#FFA81C`) sits on the screen. Pressing it starts the show (`Show/index.tsx`), over the whole Reader view, sidebar included:
+
+1. The page dims and the camera pushes into the TV's screen until the static fills the window. As it does, the "How to PostHog" tape loads into the slot and the door shuts behind it.
+2. The Learn sting plays full window, with sound (hosted on Wistia, media `yw2fwhga4x`, learn-bumper, `STING_SRC` in `Show/index.tsx`, 1080p, 11.95 s, a placeholder for the intro video). The click starts and stops the video at once, so the browser lets it play with sound a moment later.
+3. The camera pulls back to the whole TV in the page's own colour, and the "How to PostHog" tape ejects again.
+4. The TV glides back to its spot in the hero: quick off the mark, then a glide to a stop, on a slight arc, with a small lean. The hero's own TV hides while the show runs and takes over when it lands, drawn exactly the same, so neither hand-over shows. It can be played again.
+
+Timing, in `Show/showFrame.ts`: push-in 0.9 s, static 0.3 s, video 11.95 s (`VIDEO_MS`, the sting's own length), pull-back 1.2 s, eject 0.8 s, a 0.3 s beat, landing 0.8 s. To swap in another video, upload it to Wistia, set `STING_SRC` to its 1080p mp4 address (see the comment on `STING_SRC`), and set `VIDEO_MS` to its length in ms.
+
+- **Over the window.** The show is portaled into the Reader view it's in (`[data-app="ReaderView"]`) and stays hidden there until play is pressed. Outside a Reader view it covers the page.
+- **Loading.** The sting is about 7 MB, so its video loads only its metadata at first. When the pointer moves onto play, or play gets keyboard focus, the video starts to load in full (`warm`). A reader who never goes near play does not download it.
+- **Colour.** The room around the TV is the page's own background (the first ancestor with an opaque background colour).
+- **Camera moves.** The push-in, the pull-back, and the landing move the screen's centre and change the scale evenly in log space, so each reads as one camera move. The push-in and pull-back use smootherstep. The landing uses `cubic-bezier(0.3, 0, 0.1, 1)`, adds an arc of 8% of the distance and a lean of up to 5°, and never overshoots. The show measures the hero TV when play is pressed, and again as the TV heads home.
+- **Motion rules.** The TV, the tape, and the flap are rigid: they never squash, stretch, or bounce. Everything eases out.
+- **Skip** jumps to the end of the video; the camera still pulls back and the TV still lands. With reduced motion the static is still, and the sting plays without the camera moves.
+- **Art.** The TV (`TV_SRC` in `Show/HeroTv.tsx`) is on Cloudinary, with no transformations, so its outlines stay sharp when the push-in enlarges it. It has the screen and the slot cut out, so the screen and the slot can be drawn behind them. The tape's label is Permanent Marker (`Show/art/PermanentMarker-latin.woff2`, Apache License 2.0), which stays in the repo.
+
+### The home sections
+
+Each section eases in as it scrolls into view (`.learn-reveal` in `Show/show.css`).
+
+- **The hero:** "Learn to build better products", with "build better" in the same highlight as the homepage headline, and the TV on its right.
+- **Read, Watch, Prompt, Play** (`WaysIn.tsx`): the four ways into Learn's content, in one compact row. Each is a word with the same icon and colour as its sidebar item and one line, and links to its section.
+- **Learn with friends** (`Corkboard/`): a corkboard drawn to the Hoglitos illustration guide (the Hoglitos Figma file, "illustration guide" page), like the TV:
+    - One monoline: every outline is black and 1.5px, which matches the TV's lines at the size the hero shows it.
+    - Flat colours and no highlights. Shadows are black at 24% opacity, drawn as flat shapes.
+    - The board and pins are the guide's own, from the corkboard in its examples ("2025 looking back"): a square wood frame (`#C58645`) around rounded cork (`#E39F5C`) with a fine brown grain and no shadow, and pushpins drawn as two outlined circles, the lighter on top and the darker behind, with a grey needle. The pins come in the guide's blue, red, and orange, plus a yellow one for the sign. The board and pins keep the guide's heavier line, 3px at the size the page shows the board; the pieces keep the 1.5px monoline.
+    - No CTAs on the pieces: each whole piece is the link, and lifts on hover.
+    - Builder events, as a pinned roll ticket: admit one, a serial number, and a perforated stub with a notch cut at each end. The ticket's paper is an SVG path, so the notches are real holes in every browser. It links to `/events?sidenav=learn`.
+    - There's one of each piece: each is a way into its section of the site, not a list of what's in it.
+    - The title: "Community", handwritten in Permanent Marker on a hand-cut strip of white paper (`CommunitySign`), pinned at the top of the cork with the yellow pin. It's the board's `h2`.
+    - The community checklist (`CommunityChecklist`): a to-do list on a corn blue notepad (`#ABE1F2`, with the next sheet peeking out behind), pinned at the bottom of the cork and hanging off the frame. It reads the signed-in profile from `useUser`. "Visit PostHog.com" is always ticked. "Create community profile" is ticked once someone is signed in, and under it the board says hi by first name. "Post in the forum" is ticked once the profile has a forum post or reply (`useHasForumActivity`: a one-row `/api/questions` count, fetched only when signed in). "Connect Discord" is ticked once a Discord account is connected to the profile (`profile.discordId`, the same check as Connected accounts). The ticks and the hello are red marker (coral `darker`, `#F00008`). Until it's done, "Create community profile" is a button that opens sign in. The forum and Discord steps aren't links, because the sticky note and the personals ad already are.
+    - The forum, advertised on a square sticky note (lemon paper) with its bottom right corner curled, and two short paragraphs. It links to `/community/forum`, the Learn forum page.
+    - Build mode, the newsletter, as a tear-off flyer in Build mode's brand (the real Build mode logo from `BuildMode/Masthead.tsx`, grid paper `#DBEFF4`, and the orange `#F2490C` on the peach highlight `#FFE1D2`, from the Newsletter Graphics Figma file), with the far right tab already gone. Clicking it tears off another tab, then opens `/newsletter?sidenav=learn`.
+    - The startup program, as a clipped coupon on teal paper: $50,000 of PostHog for 12 months, with the real eligibility from `/startups` as its fine print, and a barcode. Pinned, and it links to `/startups?sidenav=learn`.
+    - The Discord, as a personals ad ("Lonely hog seeks builders") clipped from a newspaper's classifieds: newsprint, serif type, scissor-cut edges, the Discord logo (`IconDiscord` from `OSIcons`), and taped up. It links to `/community/discord`, the Learn Discord page, which has the invite.
+    - PostHog on campus, as a felt college pennant: one colour of cobalt felt, "POSTHOG STUDENTS" in big white lettering, a white binding along the wide end, and ribbon ties. It links to `/students?sidenav=learn`.
+    - Hogpatch, as a map clipping (`HogpatchMap`): the streets around it drawn as city blocks, so the roads are the white gaps, plus the bay, a park, and one pin labelled HOGPATCH, with no street names or landmarks. A coral scribble circles the pin, fixed rather than animated, in the handwriting style of the site's `RoughAnnotation`. It's drawn inside the map's SVG, not with rough-notation, because rough-notation measures the page and the board is scaled. Pinned, and it links to `/hogpatch?sidenav=learn`.
+    - Layout: one fixed arrangement (`PLACES` in `Corkboard/layout.ts`, in px at an 820 × 628 design size), from the "Corkboard – Community" design on the Learn v2 page of the Learn platform Figma file, scaled to the board's full width, so zooming or resizing scales everything together and nothing moves. Top: the sign. Then the pennant with the map on it, the flyer, and the Discord ad. Bottom: the sticky note, the coupon, and the ticket on the coupon's edge. The pennant, map, sticky note, coupon, flyer, and ad are drawn 10% bigger than their own size (`PIECE_SCALE`); the sign, ticket (364px wide), and checklist are not. The checklist hangs `CHECKLIST_OVERHANG` px below the board, and the board leaves that much room under it. Nothing covers what another piece says. On a board narrower than 480px (`STACK_BELOW`), the pieces stack instead, with the sign first and the checklist last.
