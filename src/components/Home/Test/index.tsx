@@ -203,8 +203,19 @@ const HeroExperimentVariant = ({ variant }: { variant: HeroExperimentVariant }) 
             heading="How PostHog works"
             showScale={false}
         />
-        <ScaleSection title="Scaling is our problem, not yours" subtitle={HERO_EXPERIMENT_SCALE_INTRO} />
-        <Customers title="Here are some logos (of real users)" subtitle="Join 500,000+ teams shipping with PostHog" />
+        {/* Match the gap above the Shameless CTA (48px from the wrapper + its heading's 56px top margin). */}
+        <ScaleSection
+            className="pt-14"
+            title="Scaling is our problem, not yours"
+            subtitle={HERO_EXPERIMENT_SCALE_INTRO}
+        />
+        {/* `flow-root` keeps the heading's top margin from collapsing into the wrapper's gap. */}
+        <div className="flow-root">
+            <Customers
+                title="Here are some logos (of real users)"
+                subtitle="Join 500,000+ teams shipping with PostHog"
+            />
+        </div>
         <ShamelessCTASection />
     </>
 )
