@@ -738,7 +738,7 @@ curl -X POST https://us.posthog.com/api/agentic/provisioning/deep_links \
   }'
 ```
 
-Authenticate with the `access_token` you got from [Step 2](#step-2-exchange-the-code-for-tokens) – the same Bearer credential you use for `/resources`. The token is scoped to a single team, so the resulting deep link lands the user in the correct project.
+Authenticate with the `access_token` you got from [Step 2](#step-2-exchange-the-code-for-tokens), the same `Bearer` token you use for `/resources`. Without a `path`, the link lands on the project the connection started with, even if the token also covers projects your app provisioned later. To open a specific project, set `path` to a page in it, such as `/project/12345`, using the `id` from [Step 3](#step-3-provision-a-project).
 
 **Request fields:**
 
