@@ -31,6 +31,8 @@ The `artifacts` and `repositories` tables work with any authenticated token that
 
 The `artifact_properties` table is off by default because it reads every artifact again to fetch its properties. The `xray_licenses` table is off by default because it requires JFrog Xray.
 
+The `docker_images` and `docker_tags` tables require Artifactory Pro or JFrog Container Registry. They read the images in your local and federated Docker repositories. The `docker_tags` table is off by default because it reads the tags of every image, so large registries sync slowly.
+
 You'll be asked for:
 
 - **Platform URL**: for example `https://mycompany.jfrog.io`.
