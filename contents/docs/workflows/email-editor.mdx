@@ -55,7 +55,7 @@ To show a block to only some people, go to **Who sees it** and click **Show only
 ## Check it before it sends
 
 - **Preview** shows the email on desktop or a phone. Pick a person to fill in the variables.
-- **HTML** shows the HTML that sends, so you can copy it.
+- **HTML** shows the HTML that sends, so you can copy or [edit it](#bring-your-own-html).
 - **Plain text** shows the plain-text version, which PostHog writes for you from the email.
 
 Send a test to yourself from the transactional email, broadcast, or automation.
@@ -69,3 +69,9 @@ To get a first draft, ask [PostHog AI](/docs/posthog-ai) or your coding agent ov
 ## Bring your own HTML
 
 Add a **Custom HTML** block for a piece of HTML that the blocks can't make. An email whose HTML comes from outside the editor, such as a template that you import from another tool or create over the API, sends exactly as written. To write the email in code instead, use [React Email](/docs/workflows/transactional/send-from-code#react-email) and send it from your [server](/docs/workflows/installation/quick-start).
+
+To write the whole email in HTML in the editor, go to **HTML**:
+
+- In an empty email, click **Write or paste HTML**.
+- In an email that has blocks, click **Edit as HTML**. The whole email becomes one Custom HTML block, so you can no longer edit its text, images, and buttons separately. To get your blocks back, use Undo before you leave the editor.
+- In an email that is already one Custom HTML block, click **Edit HTML**.
