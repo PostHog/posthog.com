@@ -1,16 +1,12 @@
 import useSWR from 'swr'
+import { fetchJson } from 'lib/discord'
 import type { DiscordLiveFeed } from '../../../api/discord-live'
 
 const FEED_URL = '/api/discord-live'
-const FETCH_TIMEOUT_MS = 8000
 // The edge caches the feed for 30 seconds, so polling faster gets nothing new.
 const FEED_REFRESH_MS = 30 * 1000
 
-const fetchFeed = async (url: string): Promise<DiscordLiveFeed> => {
-    const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
-    if (!response.ok) throw new Error(`${url} returned ${response.status}`)
-    return response.json()
-}
+const fetchFeed = (url: string): Promise<DiscordLiveFeed> => fetchJson<DiscordLiveFeed>(url)
 
 export type DiscordLiveStatus = 'loading' | 'loaded' | 'failed'
 

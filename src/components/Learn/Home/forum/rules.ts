@@ -60,13 +60,14 @@ export function threadUrl(post: ForumPost): string {
     return `/forum/p/${post.attributes.permalink}`
 }
 
-export function quoteOf(body: string): string {
+/** A reply as plain text, with mentions as @name, cut to `length` characters at a word. */
+export function quoteOf(body: string, length = QUOTE_LENGTH): string {
     const plainText = removeMarkdown(body.slice(0, QUOTE_SOURCE_LENGTH), { useImgAltText: false })
         .replace(MENTION_ID, '@$1')
         .replace(/\s+/g, ' ')
         .trim()
-    if (plainText.length <= QUOTE_LENGTH) return plainText
-    return `${plainText.slice(0, QUOTE_LENGTH).replace(/\s+\S*$/, '')}…`
+    if (plainText.length <= length) return plainText
+    return `${plainText.slice(0, length).replace(/\s+\S*$/, '')}…`
 }
 
 /** Every reply on the threads, newest first, leaving out PostHog AI (`aiProfileId`) and replies with no profile. */

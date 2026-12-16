@@ -1,4 +1,5 @@
 import { GatsbyFunctionRequest, GatsbyFunctionResponse } from 'gatsby'
+import { POSTHOG_DISCORD_SERVER_ID } from '../lib/discord'
 
 // The Discord bot's public status feed (PostHog/discord-bot, src/publicStatus.ts). It is public and has no auth.
 const BOT_URL = process.env.DISCORD_BOT_URL || 'https://discord-bot.prod-us.posthog.dev'
@@ -7,7 +8,7 @@ const EDGE_CACHE = 'public, s-maxage=30, stale-while-revalidate=30'
 const FAILURE_CACHE = 'public, s-maxage=30'
 const BOT_TIMEOUT_MS = 8000
 // Text from Discord is untrusted: a conversation passes only with a link into the PostHog community server.
-const POSTHOG_DISCORD_CHANNEL_PATH = /^\/channels\/1465397904901673123\/\d+(\/\d+)?$/
+const POSTHOG_DISCORD_CHANNEL_PATH = new RegExp(`^/channels/${POSTHOG_DISCORD_SERVER_ID}/\\d+(/\\d+)?$`)
 const MAX_TEXT_LENGTH = 200
 
 export interface DiscordConvo {

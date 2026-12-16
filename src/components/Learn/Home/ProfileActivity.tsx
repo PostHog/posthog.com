@@ -2,11 +2,11 @@ import React, { useState } from 'react'
 import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime'
 import qs from 'qs'
-import removeMarkdown from 'remove-markdown'
 import useSWR from 'swr'
 import { IconMessage, IconPerson, IconQuestion } from '@posthog/icons'
 import Link from 'components/Link'
 import { YourGuides } from './YourLearning'
+import { quoteOf } from './forum/rules'
 
 dayjs.extend(relativeTime)
 
@@ -101,12 +101,6 @@ async function readStats(profileId: number): Promise<Stats> {
     }
 }
 
-function quoteOf(body: string): string {
-    const plainText = removeMarkdown(body, { useImgAltText: false }).replace(/\s+/g, ' ').trim()
-    if (plainText.length <= QUOTE_LENGTH) return plainText
-    return `${plainText.slice(0, QUOTE_LENGTH).replace(/\s+\S*$/, '')}…`
-}
-
 // The newest questions and replies, merged. It reads `limit` of each, so the merged list is right up to `limit` items.
 async function readRecent(profileId: number, limit: number): Promise<{ items: RecentItem[]; hasMore: boolean }> {
     const [questions, replies] = await Promise.all([
@@ -144,7 +138,7 @@ async function readRecent(profileId: number, limit: number): Promise<{ items: Re
                 createdAt: attributes.createdAt,
                 subject: thread.subject,
                 url: postUrl(thread.permalink),
-                quote: quoteOf(attributes.body ?? ''),
+                quote: quoteOf(attributes.body ?? '', QUOTE_LENGTH),
                 // Strapi keeps which reply solved a thread, but not when, so a solution is a label on the reply
                 isSolution: thread.resolvedBy?.data?.id === id,
             },

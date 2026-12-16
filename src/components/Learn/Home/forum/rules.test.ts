@@ -319,3 +319,12 @@ test('trendingForYou lists guide threads first, then busy threads, leaving out h
     )
     assert.equal(picks[1].replies.length, 2)
 })
+
+test('quoteOf takes a shorter length, still strips mention ids, and cuts at a word', () => {
+    const body = '@ann/42 ' + 'word '.repeat(60)
+    const quote = quoteOf(body, 140)
+    assert.ok(quote.startsWith('@ann word'))
+    assert.ok(quote.endsWith('…'))
+    assert.ok(quote.length <= 141, `quote is ${quote.length} characters`)
+    assert.equal(quoteOf(body), quoteOf(body, 220))
+})

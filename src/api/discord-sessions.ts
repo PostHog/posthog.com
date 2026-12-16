@@ -1,4 +1,5 @@
 import { GatsbyFunctionRequest, GatsbyFunctionResponse } from 'gatsby'
+import { POSTHOG_DISCORD_SERVER_ID } from '../lib/discord'
 import { SESSION_LENGTH_MS, toCalendarTimestamp } from '../lib/discordCalendar'
 
 const ENDPOINT_URL = 'https://us.posthog.com/api/environments/2/endpoints/discord_upcoming_sessions/run'
@@ -7,7 +8,7 @@ const FAILURE_CACHE = 'public, s-maxage=60'
 const ENDPOINT_TIMEOUT_MS = 8000
 const REQUIRED_COLUMNS = ['id', 'name', 'status', 'starts_at', 'channel_name', 'location', 'url', 'is_recurring']
 // Event text is untrusted: rows pass only with a link to a PostHog Discord event and text within Discord's own 100 character limits.
-const POSTHOG_DISCORD_EVENT_PATH = /^(\/events\/1465397904901673123\/\d+)(\/\d+)?$/
+const POSTHOG_DISCORD_EVENT_PATH = new RegExp(`^(/events/${POSTHOG_DISCORD_SERVER_ID}/\\d+)(/\\d+)?$`)
 const MAX_TEXT_LENGTH = 100
 // RFC 5545 3.1: content lines fold at 75 octets.
 const MAX_CALENDAR_LINE_OCTETS = 75
