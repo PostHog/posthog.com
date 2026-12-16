@@ -391,6 +391,34 @@ export default function BlogPost({ data, pageContext, location, mobile = false }
             ? featuredImage.publicURL
             : `${process.env.GATSBY_CLOUDFRONT_OG_URL}/${fields.slug.replace(/\//g, '')}.jpeg`
 
+    // Gatsby returns null for missing fields: leave them out rather than emit nulls or an empty author list
+    const description = seo?.metaDescription || excerpt
+    const datePublished = postData?.frontmatter?.datePublished
+    const dateModified = postData?.parent?.fields?.dateModified || datePublished
+    const authors = (contributors || [])
+        .map(({ name, profile, profile_id }) => {
+            const authorName = [profile?.firstName, profile?.lastName].filter(Boolean).join(' ') || name
+            if (!authorName) return null
+            return {
+                '@type': 'Person',
+                name: authorName,
+                ...(profile_id && { url: `https://posthog.com/community/profiles/${profile_id}` }),
+            }
+        })
+        .filter(Boolean)
+    const structuredData = {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: title,
+        image: ogImageUrl,
+        publisher: { '@type': 'Organization', name: 'PostHog', url: 'https://posthog.com' },
+        mainEntityOfPage: `https://posthog.com${fields.slug}`,
+        ...(description && { description }),
+        ...(datePublished && { datePublished }),
+        ...(dateModified && { dateModified }),
+        ...(authors.length > 0 && { author: authors }),
+    }
+
     return (
         <>
             <SEO
@@ -399,6 +427,7 @@ export default function BlogPost({ data, pageContext, location, mobile = false }
                 article
                 image={ogImageUrl}
                 imageType="absolute"
+                structuredData={structuredData}
                 // Standard.site document rkey (only for /blog posts; this template is shared with other sections)
                 documentRkey={
                     fields?.slug?.startsWith('/blog/')
@@ -492,6 +521,7 @@ export const query = graphql`
             }
             frontmatter {
                 date(formatString: "MMM DD, YYYY")
+                datePublished: date(formatString: "YYYY-MM-DD")
                 title
                 sidebar
                 showTitle
@@ -534,6 +564,7 @@ export const query = graphql`
                     category
                     fields {
                         gitLogLatestDate(formatString: "MMM DD, YYYY")
+                        dateModified: gitLogLatestDate(formatString: "YYYY-MM-DD")
                     }
                 }
             }
