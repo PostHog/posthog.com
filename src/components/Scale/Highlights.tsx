@@ -163,7 +163,13 @@ function HighlightsContent({
                 className="not-prose relative z-10 hidden @3xl:col-start-1 @3xl:block @3xl:row-span-2 @3xl:row-start-1"
             />
             <div className="not-prose flex flex-col gap-3 @3xl:col-span-2 @3xl:col-start-1 @3xl:row-start-2 @3xl:ml-48 @3xl:self-start">
-                <Panels shown={shown} next={next} swapClass={swapClass} onNext={() => select(next)} />
+                <Panels
+                    shown={shown}
+                    next={next}
+                    swapClass={swapClass}
+                    onNext={() => select(next)}
+                    dayInHeading={Boolean(title)}
+                />
                 <p className="m-0 text-sm text-secondary @3xl:pl-[12.5rem]">
                     Running PostHog at serious scale?{' '}
                     <Link to="/enterprise" state={{ newWindow: true }} className={`font-semibold ${dottedUnderline}`}>
