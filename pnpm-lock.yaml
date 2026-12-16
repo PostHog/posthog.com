@@ -739,6 +739,9 @@ importers:
       takumi-js:
         specifier: 2.14.0
         version: 2.14.0(csstype@3.1.3)(preact@10.28.1)(react@18.3.1)
+      thread-loader:
+        specifier: 4.0.4
+        version: 4.0.4(webpack@5.101.3)
       webpack:
         specifier: '5'
         version: 5.101.3
@@ -16180,6 +16183,12 @@ packages:
 
   throttleit@1.0.1:
     resolution: {integrity: sha512-vDZpf9Chs9mAdfY046mcPt8fg5QSZr37hEH4TXYBnDF+izxgrbRGUAAaBvIk/fJm9aOFCGFd1EsNg5AZCbnQCQ==}
+
+  thread-loader@4.0.4:
+    resolution: {integrity: sha512-tXagu6Hivd03wB2tiS1bqvw345sc7mKei32EgpYpq31ZLes9FN0mEK2nKzXLRFgwt3PsBB0E/MZDp159rDoqwg==}
+    engines: {node: '>= 16.10.0'}
+    peerDependencies:
+      webpack: ^5.0.0
 
   through2@2.0.5:
     resolution: {integrity: sha512-/mrRod8xqpA+IHSLyGCQ2s8SPHiCDEeQJSep1jqLYeEUClOFG2Qsh+4FU6G9VeqpZnGW/Su8LQGc4YKni5rYSQ==}
@@ -38778,6 +38787,14 @@ snapshots:
   throat@6.0.2: {}
 
   throttleit@1.0.1: {}
+
+  thread-loader@4.0.4(webpack@5.101.3):
+    dependencies:
+      json-parse-better-errors: 1.0.2
+      loader-runner: 4.3.0
+      neo-async: 2.6.2
+      schema-utils: 4.3.2
+      webpack: 5.101.3
 
   through2@2.0.5:
     dependencies:
