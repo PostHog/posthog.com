@@ -1,10 +1,7 @@
 import React, { useState } from 'react'
-import { IconBadge, IconBook, IconCode, IconPlay, IconRocket, IconVideoCamera } from '@posthog/icons'
+import { IconBook, IconCode } from '@posthog/icons'
 import { Logo } from '@posthog/brand/logo'
-import { IconDiscord } from 'components/OSIcons'
 import Link from 'components/Link'
-import ReaderView from 'components/ReaderView'
-import { TreeMenu } from 'components/TreeMenu'
 import SEO from 'components/seo'
 import { SearchInput } from 'components/UI/SearchInput'
 import ShelfCover from 'components/Learn/PocketGuides/ShelfCover'
@@ -17,6 +14,7 @@ import LearnWithFriends from './LearnWithFriends'
 import NextLiveSession from './NextLiveSession'
 import YourLearning from './YourLearning'
 import VideoLibrary from '../LearnTV/VideoLibrary'
+import { LearnLayout } from './LearnSidebar'
 
 export type LearnHomeSection = 'pocket-guides' | 'videos' | 'prompts' | 'playground' | 'friends' | 'you'
 
@@ -28,7 +26,7 @@ const SECTIONS: Record<LearnHomeSection, { title: string; description: string }>
     },
     videos: {
         title: 'Videos – Learn – PostHog',
-        description: 'Short lessons about PostHog products. For your viewing pleasure.',
+        description: 'Short videos, one concept each. Grab a tape and press play. Be kind, rewind.',
     },
     prompts: {
         title: 'Prompts for your agent – Learn – PostHog',
@@ -49,25 +47,6 @@ const SECTIONS: Record<LearnHomeSection, { title: string; description: string }>
         description: 'Your pocket guide progress and forum questions you can answer.',
     },
 }
-
-// Founders hub is the existing /founders page.
-const NAV_ITEMS = [
-    { name: 'Learn' },
-    { name: 'Pocket guides', url: '/learn', icon: <IconBook className="text-brand-purple" /> },
-    { name: 'Videos', url: '/learn/videos', icon: <IconVideoCamera className="text-brand-tangerine" /> },
-    { name: 'Prompts', url: '/learn/prompts', icon: <IconCode className="text-brand-blue" /> },
-    { name: 'Playground', url: '/learn/playground', icon: <IconPlay className="text-brand-teal" /> },
-    {
-        name: 'Learn with friends',
-        url: '/learn/friends',
-        // Stroke the filled brand path so it matches the outline icons around it (same as the taskbar menu)
-        icon: <IconDiscord className="text-blue" fill="none" stroke="currentColor" strokeWidth={1.2} />,
-    },
-    { name: 'You' },
-    { name: 'Your learning', url: '/learn/you', icon: <IconBadge className="text-brand-green" /> },
-    { name: 'Building a company?' },
-    { name: 'Founders hub', url: '/founders', external: true, icon: <IconRocket className="text-primary" /> },
-]
 
 const START_LINKS = [
     {
@@ -191,26 +170,15 @@ export default function LearnHome({ section }: { section: LearnHomeSection }): J
     return (
         <>
             <SEO title={title} description={description} image="/images/og/default.png" />
-            <ReaderView
-                title="Learn"
-                hideTitle
-                hideRightSidebar
-                hideSidebarSearch
-                hideMarkdownActions
-                showQuestions={false}
-                proseSize="base"
-                leftSidebar={<TreeMenu items={NAV_ITEMS} appearance="sidebar" />}
-            >
-                <div className="@container not-prose">
-                    {section !== 'you' && <Hero />}
-                    {section === 'pocket-guides' && <PocketGuideCollection />}
-                    {section === 'videos' && <VideoLibrary />}
-                    {section === 'prompts' && <PromptLibrary />}
-                    {section === 'playground' && <PlaygroundPreview />}
-                    {section === 'friends' && <LearnWithFriends />}
-                    {section === 'you' && <YourLearning />}
-                </div>
-            </ReaderView>
+            <LearnLayout>
+                {section !== 'you' && <Hero />}
+                {section === 'pocket-guides' && <PocketGuideCollection />}
+                {section === 'videos' && <VideoLibrary />}
+                {section === 'prompts' && <PromptLibrary />}
+                {section === 'playground' && <PlaygroundPreview />}
+                {section === 'friends' && <LearnWithFriends />}
+                {section === 'you' && <YourLearning />}
+            </LearnLayout>
         </>
     )
 }
