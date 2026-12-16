@@ -176,6 +176,7 @@ The hero's TV (`Show/HeroTv.tsx`) shows analog static (`Show/WaveStatic.tsx`): w
 Timing, in `Show/showFrame.ts`: push-in 0.9 s, static 0.3 s, video 11.95 s (`VIDEO_MS`, the sting's own length), pull-back 1.2 s, eject 0.8 s, a 0.3 s beat, landing 0.8 s. To swap in another video, upload it to Wistia, set `STING_SRC` to its 1080p mp4 address (see the comment on `STING_SRC`), and set `VIDEO_MS` to its length in ms.
 
 - **Over the window.** The show is portaled into the Reader view it's in (`[data-app="ReaderView"]`) and stays hidden there until play is pressed. Outside a Reader view it covers the page.
+- **Loading.** The sting is about 7 MB, so its video loads only its metadata at first. When the pointer moves onto play, or play gets keyboard focus, the video starts to load in full (`warm`). A reader who never goes near play does not download it.
 - **Colour.** The room around the TV is the page's own background (the first ancestor with an opaque background colour).
 - **Camera moves.** The push-in, the pull-back, and the landing move the screen's centre and change the scale evenly in log space, so each reads as one camera move. The push-in and pull-back use smootherstep. The landing uses `cubic-bezier(0.3, 0, 0.1, 1)`, adds an arc of 8% of the distance and a lean of up to 5°, and never overshoots. The show measures the hero TV when play is pressed, and again as the TV heads home.
 - **Motion rules.** The TV, the tape, and the flap are rigid: they never squash, stretch, or bounce. Everything eases out.

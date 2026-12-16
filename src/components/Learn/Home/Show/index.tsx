@@ -30,6 +30,8 @@ const STING_SRC = 'https://embed-ssl.wistia.com/deliveries/55a489c390d49afacaf09
 export interface LearnShowHandle {
     /** Plays the sting. Call it in the click itself: a browser only lets a page play sound after a click. */
     play: () => void
+    /** Starts to load the sting, so it is ready by the time play is pressed. Call it on hover or focus of play. */
+    warm: () => void
 }
 
 const prefersStill = (): boolean => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
@@ -98,6 +100,13 @@ const LearnShow = forwardRef<
     useImperativeHandle(
         ref,
         () => ({
+            warm: () => {
+                const video = videoRef.current
+                if (!video || video.preload === 'auto' || playingRef.current) return
+                // Chrome keeps a paused video's metadata-only load as it is, so load it again with the new setting
+                video.preload = 'auto'
+                video.load()
+            },
             play: () => {
                 if (playingRef.current) return
                 const video = videoRef.current
@@ -235,7 +244,8 @@ const LearnShow = forwardRef<
                             ref={videoRef}
                             src={STING_SRC}
                             playsInline
-                            preload="auto"
+                            // The sting is about 7 MB: load only its metadata until someone points at play (`warm`)
+                            preload="metadata"
                             aria-label="The Learn sting"
                             className="h-full w-full object-cover"
                         />

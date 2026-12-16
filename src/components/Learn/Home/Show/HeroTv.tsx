@@ -114,7 +114,9 @@ export function EjectedTape({ eject, tvHeight }: { eject: number; tvHeight: numb
                 ...onTv(SLOT),
                 visibility: eject > 0 ? 'inherit' : 'hidden',
                 transformOrigin: '50% 50%',
-                transform: `translateY(${lerp(-30, 8, eject).toFixed(2)}%) scale(${lerp(0.92, 1.18, eject).toFixed(4)})`,
+                transform: `translateY(${lerp(-30, 8, eject).toFixed(2)}%) scale(${lerp(0.92, 1.18, eject).toFixed(
+                    4
+                )})`,
                 filter: `brightness(${lerp(0.35, 1, Math.min(1, eject * 1.6)).toFixed(3)})`,
                 boxSizing: 'border-box',
                 background: 'linear-gradient(180deg, #2B2B2B, #1E1E1E)',
@@ -123,7 +125,9 @@ export function EjectedTape({ eject, tvHeight }: { eject: number; tvHeight: numb
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: `0 ${(spineH * 0.25).toFixed(1)}px ${(spineH * 0.4).toFixed(1)}px rgba(0,0,0,${(0.3 * eject).toFixed(3)})`,
+                boxShadow: `0 ${(spineH * 0.25).toFixed(1)}px ${(spineH * 0.4).toFixed(1)}px rgba(0,0,0,${(
+                    0.3 * eject
+                ).toFixed(3)})`,
             }}
         >
             <div
@@ -151,17 +155,20 @@ export function EjectedTape({ eject, tvHeight }: { eject: number; tvHeight: numb
 
 /**
  * The TV in the Learn home hero: static on the screen, the tape out of the slot, and a big yellow play button on
- * the screen. Pressing it plays the Learn sting (`onPlay`). It draws exactly what the show's TV draws at the start
- * and end of the show, so the hand-overs don't show. `width` is in px.
+ * the screen. Pressing it plays the Learn sting (`onPlay`). Pointing at it or focusing it starts to load the sting
+ * (`onWarm`). It draws exactly what the show's TV draws at the start and end of the show, so the hand-overs don't
+ * show. `width` is in px.
  */
 export default function HeroTv({
     width,
     hidden = false,
     onPlay,
+    onWarm,
 }: {
     width: number
     hidden?: boolean
     onPlay: () => void
+    onWarm?: () => void
 }): JSX.Element {
     const height = (width * TV_ART.height) / TV_ART.width
     // The button is most of the screen's height.
@@ -182,6 +189,8 @@ export default function HeroTv({
             <button
                 type="button"
                 onClick={onPlay}
+                onPointerEnter={onWarm}
+                onFocus={onWarm}
                 aria-label="Play the Learn sting"
                 className="flex items-center justify-center border-0 bg-transparent p-0"
                 style={{ ...onTv(SCREEN), cursor: 'pointer' }}

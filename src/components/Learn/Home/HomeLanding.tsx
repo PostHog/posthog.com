@@ -44,6 +44,7 @@ export default function HomeLanding(): JSX.Element {
     const heroTvRef = useRef<HTMLDivElement>(null)
     const showRef = useRef<LearnShowHandle>(null)
     const play = useCallback(() => showRef.current?.play(), [])
+    const warm = useCallback(() => showRef.current?.warm(), [])
     const onStart = useCallback(() => setShowing(true), [])
     const onLanded = useCallback(() => setShowing(false), [])
 
@@ -65,7 +66,7 @@ export default function HomeLanding(): JSX.Element {
                     </p>
                 </Reveal>
                 <div ref={heroTvRef} className="mx-auto shrink-0">
-                    <HeroTv width={340} hidden={showing} onPlay={play} />
+                    <HeroTv width={340} hidden={showing} onPlay={play} onWarm={warm} />
                 </div>
             </div>
 
