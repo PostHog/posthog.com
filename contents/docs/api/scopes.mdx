@@ -22,39 +22,6 @@ Write access includes read access, so `feature_flag:write` already covers everyt
 
 Grant only the scopes a key or app needs. A request that needs a scope the key or app doesn't have fails with a `403` error that names the missing scope.
 
-## Scope groups
-
-An OAuth app can request a group of scopes with one name instead of listing each scope:
-
-- `group.<group>:read` grants read access to every scope in the group.
-- `group.<group>:write` grants read and write access to every scope in the group.
-- `all:read` and `all:write` do the same for every scope.
-
-Add `:read` or `:write` to a name from this table, for example `group.session_replay:read`. The groups match the sections of the list below.
-
-| Group | Name to request |
-| --- | --- |
-| Product analytics | `group.product_analytics` |
-| Web, marketing & revenue analytics | `group.web_analytics` |
-| Events, people & data model | `group.data_model` |
-| Session replay | `group.session_replay` |
-| Feature flags, experiments & surveys | `group.feature_flags` |
-| Error tracking, logs & tracing | `group.observability` |
-| Developer experience | `group.developer_experience` |
-| LLM & MCP analytics | `group.llm_analytics` |
-| Data warehouse & pipelines | `group.data_warehouse` |
-| Messaging | `group.messaging` |
-| AI & context management tools | `group.ai_tools` |
-| Customers & support | `group.customers` |
-| Setup & data management | `group.setup` |
-| Organization & account | `group.organization` |
-
-PostHog replaces a group with the scopes it covers when it issues a token. The consent screen, the token response, and the token itself list those scopes, not the group name. A scope added to a group later isn't added to tokens issued before that.
-
-A group never includes the scopes that only PostHog can grant. Your app still gets only the scopes it declares and the person approves.
-
-Groups work for OAuth apps only. Personal API keys and project secret API keys list individual scopes.
-
 ## Scopes
 
 <ScopeReference />
@@ -69,9 +36,11 @@ PostHog grants some scopes only through its own admin tools, so an OAuth app tha
 </details>
 
 <details>
-<summary id="scopes-supported-groups">Why does `scopes_supported` list groups instead of every scope?</summary>
+<summary id="scope-groups">Can my OAuth app request many scopes at once?</summary>
 
-It keeps the list short. Some clients, such as MCP clients, request every scope the metadata lists, and some identity providers limit how many scopes an app can request. Your app can still request any scope on this page by name.
+Yes, if you'd rather not list every scope. `all:read` and `all:write` request every scope at that level. `group.<group>:read` and `group.<group>:write` request every scope in one section of the list above, such as `group.session_replay:read`. The `scopes_supported` field in the [authorization server metadata](/docs/api/oauth#oauth-server-endpoints) lists every group name.
+
+PostHog replaces these names with the individual scopes when it issues the token, so the consent screen and the token response list each scope. They never include scopes that only PostHog can grant. Personal API keys don't accept them.
 
 </details>
 

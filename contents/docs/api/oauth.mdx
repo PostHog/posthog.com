@@ -125,7 +125,7 @@ OAuth clients and MCP-style agents discover this endpoint automatically through 
 
 </CalloutBox>
 
-The `scopes_supported` field of the metadata documents lists the sign-in scopes (`openid`, `profile`, `email`) and the [scope groups](/docs/api/scopes#scope-groups), not each scope. Your app can request a group or any scope on the [API scopes](/docs/api/scopes) page by name. The token response lists the individual scopes PostHog granted.
+Your app can request any scope on the [API scopes](/docs/api/scopes) page by name. To keep the metadata short, `scopes_supported` lists [scope groups](/docs/api/scopes#scope-groups) rather than every scope, and your app can request those too, as well as `all:read` and `all:write`.
 
 Request only the scopes your app needs. This is a security best practice, and it keeps the authorization screen short.
 
