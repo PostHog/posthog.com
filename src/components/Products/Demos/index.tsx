@@ -1,5 +1,4 @@
 import React from 'react'
-import { ProductCTAs } from 'components/Products/ProductHero/CTAs'
 import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
 import { SectionHeading } from 'components/Products/ReaderViewProduct/helpers'
 import { RoughAnnotation } from 'components/UI/RoughAnnotation'
@@ -8,7 +7,7 @@ import DemoStack from './DemoStack'
 const short = new Intl.NumberFormat('en-US', { notation: 'compact' })
 
 export default function Demos(): JSX.Element | null {
-    const { freeLimit, unit, wizardCommand, webAction } = useCurrentProduct() ?? {}
+    const { freeLimit, unit, webAction } = useCurrentProduct() ?? {}
     if (!freeLimit || !unit || !webAction) return null
     return (
         <div>
@@ -24,9 +23,6 @@ export default function Demos(): JSX.Element | null {
                 </RoughAnnotation>
             </SectionHeading>
             <DemoStack />
-            <div className="mt-8">
-                <ProductCTAs wizardCommand={wizardCommand} links={[]} />
-            </div>
         </div>
     )
 }

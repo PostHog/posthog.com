@@ -2,7 +2,7 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import './annotations.css'
 
-const PEN = { fontFamily: "'Reenie Beanie', cursive" }
+const PEN = { fontFamily: "'Sam Script', cursive" }
 const DRAW = { initial: { pathLength: 0 }, animate: { pathLength: 1 }, transition: { duration: 0.6 } }
 const INK = {
     fill: 'none',

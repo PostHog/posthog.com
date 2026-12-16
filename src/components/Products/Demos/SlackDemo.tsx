@@ -105,7 +105,13 @@ export default function SlackDemo(): JSX.Element {
     const threadOpen = elapsed >= THREAD_AT
     const lines = wrap(message, threadOpen ? 26 : 60)
     const threadLines = wrap(message, 26)
-    const messageY = COMPOSER_Y - 108
+    const channelBottom = threadOpen
+        ? 60 + lines.length * 16
+        : elapsed >= REACT_AT
+        ? 40 + lines.length * 16
+        : sent
+        ? Math.max(32, 18 + lines.length * 16)
+        : -34
     const channelRight = threadOpen ? THREAD_X : SCENE.width
 
     return (
@@ -151,57 +157,58 @@ export default function SlackDemo(): JSX.Element {
             <line x1={MAIN_X} x2={SCENE.width} y1={HEADER_HEIGHT} y2={HEADER_HEIGHT} {...rule} />
 
             <g ref={ref}>
-                <Block x={MAIN_X + 20} y={messageY - 80} width={32} height={32} rx={6} />
-                <Block x={MAIN_X + 64} y={messageY - 78} width={88} height={9} />
-                <Block x={MAIN_X + 64} y={messageY - 58} width={180} height={8} />
-                <Block x={MAIN_X + 64} y={messageY - 42} width={120} height={8} />
+                <motion.g
+                    initial={false}
+                    animate={{ y: COMPOSER_Y - 16 - channelBottom }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 32 }}
+                >
+                    <Block x={MAIN_X + 20} y={-80} width={32} height={32} rx={6} />
+                    <Block x={MAIN_X + 64} y={-78} width={88} height={9} />
+                    <Block x={MAIN_X + 64} y={-58} width={180} height={8} />
+                    <Block x={MAIN_X + 64} y={-42} width={120} height={8} />
 
-                <AnimatePresence>
-                    {sent && (
-                        <motion.g
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.25 }}
-                        >
-                            <PersonMessage x={MAIN_X + 20} y={messageY} lines={lines} />
-                            {elapsed >= REACT_AT && (
-                                <motion.g initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
-                                    <rect
+                    <AnimatePresence>
+                        {sent && (
+                            <motion.g
+                                initial={{ opacity: 0, y: 8 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0 }}
+                                transition={{ duration: 0.25 }}
+                            >
+                                <PersonMessage x={MAIN_X + 20} y={0} lines={lines} />
+                                {elapsed >= REACT_AT && (
+                                    <motion.g initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
+                                        <rect
+                                            x={MAIN_X + 64}
+                                            y={20 + lines.length * 16}
+                                            width={40}
+                                            height={20}
+                                            rx={10}
+                                            className="fill-[#1D9BD1]/10 stroke-[#1D9BD1]"
+                                            vectorEffect="non-scaling-stroke"
+                                        />
+                                        <text x={MAIN_X + 72} y={34 + lines.length * 16} fontSize={11} className={LINK}>
+                                            👀 1
+                                        </text>
+                                    </motion.g>
+                                )}
+                                {threadOpen && (
+                                    <motion.text
+                                        initial={{ opacity: 0 }}
+                                        animate={{ opacity: 1 }}
                                         x={MAIN_X + 64}
-                                        y={messageY + 20 + lines.length * 16}
-                                        width={40}
-                                        height={20}
-                                        rx={10}
-                                        className="fill-[#1D9BD1]/10 stroke-[#1D9BD1]"
-                                        vectorEffect="non-scaling-stroke"
-                                    />
-                                    <text
-                                        x={MAIN_X + 72}
-                                        y={messageY + 34 + lines.length * 16}
+                                        y={60 + lines.length * 16}
                                         fontSize={11}
+                                        fontWeight={700}
                                         className={LINK}
                                     >
-                                        👀 1
-                                    </text>
-                                </motion.g>
-                            )}
-                            {threadOpen && (
-                                <motion.text
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    x={MAIN_X + 64}
-                                    y={messageY + 60 + lines.length * 16}
-                                    fontSize={11}
-                                    fontWeight={700}
-                                    className={LINK}
-                                >
-                                    1 reply
-                                </motion.text>
-                            )}
-                        </motion.g>
-                    )}
-                </AnimatePresence>
+                                        1 reply
+                                    </motion.text>
+                                )}
+                            </motion.g>
+                        )}
+                    </AnimatePresence>
+                </motion.g>
 
                 <motion.rect
                     x={MAIN_X + 20}
