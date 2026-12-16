@@ -131,7 +131,9 @@ OAuth clients and MCP-style agents discover this endpoint automatically through 
 
 </CalloutBox>
 
-The scopes available through OAuth are listed in the `scopes_supported` field of the metadata document and mirror the scopes available for [personal API keys in our REST API](/docs/api). Request only the scopes your application actually needs – this is a security best practice and reduces friction for users on the authorization screen.
+Your app can request any scope on the [API scopes](/docs/api/scopes) page by name. To keep the metadata short, `scopes_supported` lists [scope groups](/docs/api/scopes#scope-groups) rather than every scope, and your app can request those too, as well as `all:read` and `all:write`.
+
+Request only the scopes your app needs. This is a security best practice, and it keeps the authorization screen short.
 
 ## Going live and getting verified
 
@@ -185,6 +187,8 @@ Declare the OAuth scopes your app needs in the `com.posthog` namespace of your m
 Every scope in `scopes` is required. People who authorize your app see these scopes locked on the consent screen. Put scopes for features they can decline in `optional_scopes`. They can then authorize your app without those features.
 
 Both lists form the scope ceiling, which is the maximum set of scopes a token for your app can carry. Each scope still requires user consent. Check the scopes in the token response before using a feature that needs an optional scope.
+
+Both lists accept [scope group](/docs/api/scopes#scope-groups) names. PostHog replaces each group with the scopes it covers every time it reads your document.
 
 `optional_scopes` requires a non-empty `scopes` list. PostHog drops scopes that people can't grant to CIMD clients. If PostHog drops every entry in `scopes`, it rejects the metadata document. An `optional_scopes` list that becomes empty remains valid.
 

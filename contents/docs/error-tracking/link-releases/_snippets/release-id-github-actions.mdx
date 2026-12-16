@@ -34,7 +34,7 @@ jobs:
         run: ./deploy.sh
 ```
 
-The action installs [hog](/docs/cli), finds the release for this commit, or creates it, and puts its ID in the `release-id` output. hog logs in with the job's [OIDC token](/docs/api/oidc), so you don't store a PostHog key in GitHub. Run `hog ci setup --scope error_tracking:write` once in the repository, and an organization admin approves it in PostHog. It names the release after the repository and uses the commit SHA as the version. If the same workflow also uploads source maps with that name and version, both steps use the same release.
+The action installs [hog](/docs/cli), finds the release for this commit, or creates it, and puts its ID in the `release-id` output. hog logs in with the job's [OIDC token](/docs/workload-identity), so you don't store a PostHog key in GitHub. Run `hog ci setup --scope error_tracking:write` once in the repository, and an organization admin approves it in PostHog. It names the release after the repository and uses the commit SHA as the version. If the same workflow also uploads source maps with that name and version, both steps use the same release.
 
 <div className="overflow-x-hidden">
 

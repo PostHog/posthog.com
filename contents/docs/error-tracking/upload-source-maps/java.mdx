@@ -1,0 +1,193 @@
+---
+title: Upload sources for Java
+showStepsToc: true
+---
+
+import CLIDownload from "../_snippets/cli/hog-install.mdx"
+import CLIAuthenticate from "../_snippets/cli/hog-authenticate.mdx"
+
+The [Java SDK](/docs/error-tracking/installation/java) sends readable stack traces, but not your source code. When you upload your Java and Kotlin sources, PostHog shows the code around each frame and the release that each exception comes from. For builds that ProGuard or R8 obfuscated, PostHog also deobfuscates the frames.
+
+The PostHog Gradle and Maven plugins upload the sources with [hog](/docs/cli), PostHog's CLI. They package a `posthog-meta.properties` file with your app, and the SDK sends its IDs with each exception.
+
+<CalloutBox icon="IconInfo" title="Requirements" type="action">
+
+- `posthog-server` 2.30.0 or later, with no `releaseIdentifier` set in your code
+- hog 1.2.0 or later
+- For Gradle: Gradle 8.12 or later, running on Java 17 or later
+
+</CalloutBox>
+
+<Steps>
+
+<Step title="Install hog" badge="required">
+
+<CLIDownload />
+
+Install hog on every machine that builds your app for production, such as your CI runners.
+
+</Step>
+
+<Step title="Authenticate" badge="required">
+
+<CLIAuthenticate />
+
+</Step>
+
+<Step title="Add the build plugin" badge="required">
+
+Add the plugin to the module that packages your app:
+
+<MultiLanguage selector="tabs">
+
+```kotlin file=Gradle (Kotlin)
+// settings.gradle.kts
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+// build.gradle.kts
+plugins {
+    // Keep your existing plugins, such as application or org.springframework.boot
+    id("com.posthog.jvm") version "1.10.0"
+}
+```
+
+```groovy file=Gradle (Groovy)
+// settings.gradle
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+// build.gradle
+plugins {
+    // Keep your existing plugins, such as application or org.springframework.boot
+    id 'com.posthog.jvm' version '1.10.0'
+}
+```
+
+```xml file=Maven
+<!-- pom.xml -->
+<plugin>
+    <groupId>com.posthog</groupId>
+    <artifactId>posthog-maven-plugin</artifactId>
+    <version>0.1.0</version>
+    <executions>
+        <execution>
+            <goals>
+                <goal>upload-sources</goal>
+            </goals>
+        </execution>
+    </executions>
+</plugin>
+```
+
+</MultiLanguage>
+
+The Gradle plugin is published to Maven Central, so `pluginManagement` must list `mavenCentral()`.
+
+The upload runs in every build that compiles your app, such as `./gradlew build` or `mvn package`. By default, only CI builds upload, and a build that can't upload shows a warning and continues. To make the build fail instead, pass `-Pposthog.requireUpload=true` to Gradle or `-Dposthog.requireUpload=true` to Maven. A required upload also runs outside CI.
+
+</Step>
+
+<Step title="Upload from CI" badge="required">
+
+In GitHub Actions, GitLab.com, and Depot CI, hog uses the job's OIDC token after you run `hog ci setup`. For example, in GitHub Actions:
+
+```yaml
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # lets hog get an OIDC token for PostHog
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: PostHog/setup-hog@v1
+      - run: ./gradlew build -Pposthog.requireUpload=true # or ./mvnw -B package -Dposthog.requireUpload=true
+```
+
+In other CI providers, set `HOG_PERSONAL_API_KEY` and `HOG_PROJECT_ID` as secrets of the build job.
+
+Each upload creates a release, named after your project and the git commit. To skip the upload in builds that you don't deploy, such as pull request builds, pass `-Pposthog.skip=true` to Gradle or `-Dposthog.skip=true` to Maven.
+
+</Step>
+
+<Step title="Check your packaging" badge="recommended">
+
+The plugin puts `posthog-meta.properties` with your compiled classes, so the `jar`, `bootJar`, `shadowJar`, and `war` archives include it. Check these cases:
+
+- **Docker:** If `docker build` compiles your app, pass `HOG_PERSONAL_API_KEY` to it as a [build secret](https://docs.docker.com/build/building/secrets/), and set `CI=true` on the build command. The CI job's OIDC token doesn't reach the build.
+- **Jib:** Set `containerizingMode = "packaged"`. With Maven, run `mvn package jib:build`.
+- **Multi-module builds:** Add the plugin only to the module that packages your app. To include the code of other modules, add their source folders with `additionalSourceDirs` in Gradle or `additionalSourceRoots` in Maven.
+
+</Step>
+
+<Step title="Upload the mapping of an obfuscated build" badge="optional">
+
+When ProGuard or R8 obfuscates your jar, give the plugin the mapping:
+
+<MultiLanguage selector="tabs">
+
+```kotlin file=Gradle (Kotlin)
+posthog {
+    proguardTask = "proguard"
+    proguardMapping = layout.buildDirectory.file("proguard/mapping.txt")
+    proguardJar = layout.buildDirectory.file("libs/app-obfuscated.jar")
+}
+```
+
+```xml file=Maven
+<!-- Declare this plugin after the plugin that runs ProGuard -->
+<execution>
+    <phase>package</phase>
+    <goals>
+        <goal>upload-sources</goal>
+    </goals>
+    <configuration>
+        <proguardMapping>${project.build.directory}/proguard_map.txt</proguardMapping>
+    </configuration>
+</execution>
+```
+
+</MultiLanguage>
+
+Keep the line numbers with `-keepattributes SourceFile,LineNumberTable`, and leave the SDK's `inAppIncludes` empty.
+
+</Step>
+
+<Step title="Use another build tool" badge="optional">
+
+Run hog after you compile, and add the folder it writes to your app's classpath:
+
+```bash
+hog error-tracking process src/main/java --kind jvm --meta-out build/posthog-meta
+```
+
+Pass each source folder of your app, such as `src/main/kotlin` too. Every folder must exist.
+
+</Step>
+
+<Step title="Test it end-to-end" badge="optional">
+
+Build your app with a required upload, start it, and capture a test exception:
+
+```java
+posthog.captureException(new IllegalStateException("This is a test exception from Java"));
+```
+
+In [error tracking](https://app.posthog.com/error_tracking), the frames of your code show the code around them, and the issue shows the release. The upload is listed under [symbol sets](https://app.posthog.com/error_tracking/configuration#selectedSetting=error-tracking-symbol-sets). If the code doesn't show, check that your archive contains `posthog-meta.properties`.
+
+</Step>
+
+</Steps>

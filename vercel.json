@@ -231,6 +231,36 @@
     ],
     "redirects": [
         {
+            "source": "/docs/api/oidc:ext(\\.md)?",
+            "destination": "/docs/workload-identity:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/oidc/github-actions:ext(\\.md)?",
+            "destination": "/docs/workload-identity/github-actions:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/oidc/gitlab:ext(\\.md)?",
+            "destination": "/docs/workload-identity/gitlab:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/oidc/depot:ext(\\.md)?",
+            "destination": "/docs/workload-identity/depot:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/oidc/claude-managed-agents:ext(\\.md)?",
+            "destination": "/docs/workload-identity/claude-managed-agents:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/oidc/custom-issuer:ext(\\.md)?",
+            "destination": "/docs/workload-identity/custom-issuer:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/nothing-to-see-here",
             "destination": "https://youtu.be/dQw4w9WgXcQ",
             "statusCode": 302
