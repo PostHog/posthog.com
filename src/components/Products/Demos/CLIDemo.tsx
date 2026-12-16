@@ -31,9 +31,6 @@ export default function CLIDemo(): JSX.Element {
     return (
         <Scene>
             <rect width={SCENE.width} height={SCENE.height} className="fill-[#0E0E0E]" />
-            {['fill-[#FF5F57]', 'fill-[#FEBC2E]', 'fill-[#28C840]'].map((color, index) => (
-                <circle key={color} cx={20 + index * 20} cy={TITLE_HEIGHT / 2} r={6} className={color} />
-            ))}
             <text
                 x={SCENE.width / 2}
                 y={TITLE_HEIGHT / 2 + 4}

@@ -26,6 +26,7 @@ import { applications, keyFeatures } from './product_analytics/slides'
 import ProductAnalyticsVisual from 'components/Products/ProductHero/ProductAnalytics'
 import {
     ProductAnalyticsCLIDemo,
+    ProductAnalyticsMCPDemo,
     ProductAnalyticsSlackDemo,
     ProductAnalyticsWebDemo,
 } from 'components/Products/Demos/ProductAnalytics'
@@ -145,6 +146,7 @@ export const productAnalytics = {
     webDemo: <ProductAnalyticsWebDemo />,
     slackDemo: <ProductAnalyticsSlackDemo />,
     cliDemo: <ProductAnalyticsCLIDemo />,
+    mcpDemo: <ProductAnalyticsMCPDemo />,
     overview: {
         title: 'Product analytics with autocapture',
         description: '"Show me retention for users who completed onboarding"',

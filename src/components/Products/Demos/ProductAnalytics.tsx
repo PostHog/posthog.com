@@ -4,6 +4,7 @@ import { Block, Card } from './Skeleton'
 import { WEB_BODY } from './WebDemo'
 import { Mention, PANE_TEXT, SLACK_BODY } from './SlackDemo'
 import { CLI_BODY, Output, Prompt, TERMINAL_MUTED, TERMINAL_RULE, TERMINAL_TEXT } from './CLIDemo'
+import { CLAUDE_BUBBLE, CLAUDE_CARD, CLAUDE_STROKE, CLAUDE_TEXT, MCP_BODY } from './MCPDemo'
 
 const { width, height, padding } = WEB_BODY
 const RIGHT = width - padding
@@ -154,6 +155,115 @@ export function ProductAnalyticsCLIDemo(): JSX.Element {
             <Prompt y={rowsBottom + 40}>
                 <rect x={0} y={rowsBottom + 28} width={8} height={15} className="fill-[#EDEDED]" />
             </Prompt>
+        </>
+    )
+}
+
+const TOOLS_Y = 56
+const TOOL_WIDTHS = [120, 96]
+const APP_Y = TOOLS_Y + 28 + TOOL_WIDTHS.length * 24 + 12
+const CHART_TOP = APP_Y + 32
+const CHART_HEIGHT = 92
+const BAR_WIDTH = 120
+
+export function ProductAnalyticsMCPDemo(): JSX.Element {
+    const current = useCurrentProduct()
+    const CurrentIcon = current?.Icon
+    const appBottom = CHART_TOP + CHART_HEIGHT + 38
+
+    return (
+        <>
+            <rect x={MCP_BODY.width - 290} y={12} width={290} height={32} rx={12} className={CLAUDE_BUBBLE} />
+            <text x={MCP_BODY.width - 276} y={32} fontSize={13} className={CLAUDE_TEXT}>
+                Build a signup funnel for last week
+            </text>
+
+            <rect
+                y={TOOLS_Y}
+                width={MCP_BODY.width}
+                height={28 + TOOL_WIDTHS.length * 24 + 4}
+                rx={8}
+                fill="none"
+                className={CLAUDE_STROKE}
+                vectorEffect="non-scaling-stroke"
+            />
+            {CurrentIcon && (
+                <CurrentIcon x={12} y={TOOLS_Y + 7} width={14} height={14} className={`text-${current.color}`} />
+            )}
+            <text x={32} y={TOOLS_Y + 18} fontSize={12} className={CLAUDE_TEXT}>
+                <tspan fontWeight={600}>PostHog</tspan>
+                <tspan className="opacity-60"> · 2 of 2 tools used</tspan>
+            </text>
+            <line
+                x2={MCP_BODY.width}
+                y1={TOOLS_Y + 28}
+                y2={TOOLS_Y + 28}
+                className={CLAUDE_STROKE}
+                vectorEffect="non-scaling-stroke"
+            />
+            {TOOL_WIDTHS.map((toolWidth, index) => {
+                const y = TOOLS_Y + 28 + index * 24
+                return (
+                    <g key={index}>
+                        <Block x={12} y={y + 9} width={toolWidth} height={8} />
+                        <path
+                            d={`M${MCP_BODY.width - 24} ${y + 13} l3 3 l6 -6`}
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth={2}
+                            className="text-green"
+                        />
+                    </g>
+                )
+            })}
+
+            <rect
+                y={APP_Y}
+                width={MCP_BODY.width}
+                height={appBottom - APP_Y}
+                rx={12}
+                className={CLAUDE_CARD}
+                vectorEffect="non-scaling-stroke"
+            />
+            <Block x={12} y={APP_Y + 12} width={120} height={8} />
+            {FUNNEL_STEPS.map(({ conversion }, index) => {
+                const x = 24 + index * (BAR_WIDTH + 40)
+                const barHeight = (CHART_HEIGHT * parseInt(conversion)) / 100
+                return (
+                    <g key={index}>
+                        <Block x={x} y={CHART_TOP} width={BAR_WIDTH} height={CHART_HEIGHT} rx={2} />
+                        <rect
+                            x={x}
+                            y={CHART_TOP + CHART_HEIGHT - barHeight}
+                            width={BAR_WIDTH}
+                            height={barHeight}
+                            rx={2}
+                            fill="currentColor"
+                            className={`text-${current?.color}`}
+                        />
+                    </g>
+                )
+            })}
+            <line
+                x2={MCP_BODY.width}
+                y1={appBottom - 26}
+                y2={appBottom - 26}
+                className={CLAUDE_STROKE}
+                vectorEffect="non-scaling-stroke"
+            />
+            <text
+                x={MCP_BODY.width - 12}
+                y={appBottom - 9}
+                fontSize={11}
+                textAnchor="end"
+                textDecoration="underline"
+                className={`${CLAUDE_TEXT} opacity-80`}
+            >
+                View in PostHog
+            </text>
+
+            <Block x={0} y={appBottom + 14} width={360} height={8} />
+            <Block x={0} y={appBottom + 30} width={240} height={8} />
         </>
     )
 }

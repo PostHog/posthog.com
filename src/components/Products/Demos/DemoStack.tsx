@@ -4,12 +4,13 @@ import { IconMCP, IconSlack } from 'components/OSIcons'
 import WebDemo from './WebDemo'
 import SlackDemo from './SlackDemo'
 import CLIDemo from './CLIDemo'
+import MCPDemo from './MCPDemo'
 
 const SURFACES: { name: string; Icon: typeof IconBrowser; Demo?: () => JSX.Element }[] = [
     { name: 'Web', Icon: IconBrowser, Demo: WebDemo },
     { name: 'Slack', Icon: IconSlack, Demo: SlackDemo },
     { name: 'CLI', Icon: IconTerminal, Demo: CLIDemo },
-    { name: 'MCP', Icon: IconMCP },
+    { name: 'MCP', Icon: IconMCP, Demo: MCPDemo },
 ]
 
 // The stacked card must be exactly two grid cards in size, so a demo has the same shape (and crop) in
@@ -60,7 +61,7 @@ export default function DemoStack(): JSX.Element {
                         aria-pressed={stacked && rank === 0}
                         onClick={() => select(index)}
                         style={{ zIndex: SURFACES.length - rank }}
-                        className={`absolute overflow-hidden rounded-lg border border-primary bg-primary text-left shadow-md transition-[inset,transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-lg focus-visible:-translate-y-1 focus-visible:shadow-lg ${
+                        className={`absolute overflow-hidden rounded-md border border-primary bg-primary text-left shadow-md transition-[inset,transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-lg focus-visible:-translate-y-1 focus-visible:shadow-lg ${
                             stacked ? STACKED[rank] : SPREAD[index]
                         }`}
                     >
