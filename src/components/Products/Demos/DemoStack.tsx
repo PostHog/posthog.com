@@ -3,11 +3,12 @@ import { IconBrowser, IconTerminal } from '@posthog/icons'
 import { IconMCP, IconSlack } from 'components/OSIcons'
 import WebDemo from './WebDemo'
 import SlackDemo from './SlackDemo'
+import CLIDemo from './CLIDemo'
 
 const SURFACES: { name: string; Icon: typeof IconBrowser; Demo?: () => JSX.Element }[] = [
     { name: 'Web', Icon: IconBrowser, Demo: WebDemo },
     { name: 'Slack', Icon: IconSlack, Demo: SlackDemo },
-    { name: 'CLI', Icon: IconTerminal },
+    { name: 'CLI', Icon: IconTerminal, Demo: CLIDemo },
     { name: 'MCP', Icon: IconMCP },
 ]
 

@@ -3,6 +3,7 @@ import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
 import { Block, Card } from './Skeleton'
 import { WEB_BODY } from './WebDemo'
 import { Mention, PANE_TEXT, SLACK_BODY } from './SlackDemo'
+import { CLI_BODY, Output, Prompt, TERMINAL_MUTED, TERMINAL_RULE, TERMINAL_TEXT } from './CLIDemo'
 
 const { width, height, padding } = WEB_BODY
 const RIGHT = width - padding
@@ -92,6 +93,67 @@ export function ProductAnalyticsSlackDemo(): JSX.Element {
             <Block x={MESSAGE_X + 12} y={REPLY_Y + 54} width={120} height={10} />
             <Block x={MESSAGE_X + 12} y={REPLY_Y + 74} width={376} height={166} />
             <Block x={MESSAGE_X} y={REPLY_Y + 260} width={96} height={20} rx={4} />
+        </>
+    )
+}
+
+const TABLE_TOP = 64
+const ROW_HEIGHT = 24
+const USERS_RIGHT = CLI_BODY.padding + 300
+const CONVERSION_RIGHT = CLI_BODY.padding + 440
+const FUNNEL_STEPS = [
+    { width: 96, users: '4,210', conversion: '100%' },
+    { width: 120, users: '2,610', conversion: '62%' },
+    { width: 88, users: '1,431', conversion: '34%' },
+]
+
+export function ProductAnalyticsCLIDemo(): JSX.Element {
+    const rowsBottom = TABLE_TOP + 46 + (FUNNEL_STEPS.length - 1) * ROW_HEIGHT
+
+    return (
+        <>
+            <Prompt y={32}>
+                <text x={0} y={32} fontSize={13} className={TERMINAL_TEXT}>
+                    hog query run
+                </text>
+                <Output x={112} y={23} width={240} />
+            </Prompt>
+
+            <text x={CLI_BODY.padding} y={TABLE_TOP + 12} fontSize={13} className={TERMINAL_MUTED}>
+                step
+            </text>
+            <text x={USERS_RIGHT} y={TABLE_TOP + 12} fontSize={13} textAnchor="end" className={TERMINAL_MUTED}>
+                users
+            </text>
+            <text x={CONVERSION_RIGHT} y={TABLE_TOP + 12} fontSize={13} textAnchor="end" className={TERMINAL_MUTED}>
+                conversion
+            </text>
+            <line
+                x1={CLI_BODY.padding}
+                x2={CONVERSION_RIGHT}
+                y1={TABLE_TOP + 22}
+                y2={TABLE_TOP + 22}
+                className={TERMINAL_RULE}
+                vectorEffect="non-scaling-stroke"
+            />
+            {FUNNEL_STEPS.map(({ width, users, conversion }, index) => {
+                const y = TABLE_TOP + 46 + index * ROW_HEIGHT
+                return (
+                    <g key={index}>
+                        <Output x={CLI_BODY.padding} y={y - 9} width={width} />
+                        <text x={USERS_RIGHT} y={y} fontSize={13} textAnchor="end" className={TERMINAL_TEXT}>
+                            {users}
+                        </text>
+                        <text x={CONVERSION_RIGHT} y={y} fontSize={13} textAnchor="end" className={TERMINAL_TEXT}>
+                            {conversion}
+                        </text>
+                    </g>
+                )
+            })}
+
+            <Prompt y={rowsBottom + 40}>
+                <rect x={0} y={rowsBottom + 28} width={8} height={15} className="fill-[#EDEDED]" />
+            </Prompt>
         </>
     )
 }
