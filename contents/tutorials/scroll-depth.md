@@ -61,8 +61,7 @@ npm install posthog-js
 
 Add your project token and host (from your [project settings](https://app.posthog.com/project/settings)) to a `.env.local` file in the root of your project:
 
-```shell
-# .env.local
+```shell file=.env.local
 NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN=<ph_project_token>
 NEXT_PUBLIC_POSTHOG_HOST=<ph_client_api_host>
 ```
