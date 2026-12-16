@@ -16,11 +16,9 @@ You’ll need to do this for each of the products. You can also remove limits by
 
 ## Grace period after you reach a limit
 
-When you reach a billing limit, PostHog may keep ingesting your data for a short grace period, so you don't lose data while you decide whether to raise the limit. How long it lasts depends on your account and the product. During the grace period, data is stored but you aren't charged for it, as long as your limit stays where it is.
+When you reach a billing limit, PostHog may keep ingesting data for a short grace period while you decide whether to raise it. The length depends on your account and the product.
 
-If you raise the limit later in the same billing period, the data stored during the grace period becomes billable first, up to your new limit. So a new limit only leaves room for new data once it's higher than your spend so far, including that grace period data.
-
-To avoid this, either raise your limit before you reach it, or set the new limit to your current spend plus the budget you want for new data. Once the billing period resets, grace period data from the previous period is no longer billed.
+Grace period data is free unless you raise the limit in the same billing period. If you do, it's billed first, up to the new limit. To leave room for new data, set the new limit to your current spend plus your extra budget.
 
 ## Billing alerts
 
