@@ -8585,6 +8585,7 @@ export const docsMenu = {
                         { name: 'Mailgun', url: '/docs/workflows/migrate/mailgun' },
                         { name: 'Mailchimp', url: '/docs/workflows/migrate/mailchimp' },
                         { name: 'Brevo', url: '/docs/workflows/migrate/brevo' },
+                        { name: 'Loops', url: '/docs/workflows/migrate/loops' },
                     ],
                 },
                 {

@@ -1,0 +1,104 @@
+---
+title: Move from Loops
+sidebar: Docs
+showTitle: true
+---
+
+import MCPInstallCTA from "components/MCPInstallCTA"
+import { CopyPrompt } from '../_snippets/switch-prompt'
+
+PostHog imports your Loops mailing lists, transactional emails, and campaign emails in one background import.
+
+Or let your agent do it. Connect the [PostHog MCP](/docs/workflows/mcp):
+
+<div className="not-prose my-4">
+  <MCPInstallCTA showDesktopLink={false} className="w-full" />
+</div>
+
+Then ask:
+
+<CopyPrompt prompt="Move our email from Loops to PostHog." skill="migrating-from-email-providers" />
+
+## What moves
+
+| From Loops | In PostHog |
+| --- | --- |
+| Public mailing lists | Marketing [categories](/docs/workflows/email/opt-outs). Private lists stay in Loops. |
+| Transactional emails | Templates, with the Loops transactional ID as the key. **Protect sensitive data** is on for each. |
+| Campaign emails | Templates you can send as a [broadcast](/docs/workflows/broadcasts) |
+
+Loops doesn't share contacts, unsubscribes, its suppression list, loops, audience segments, or sending domains through its API, so they stay in Loops. Rebuild loops as [automations](/docs/workflows/automations).
+
+## Run the import
+
+1. Create an API key in [Loops](https://app.loops.so/settings?page=api). Loops has no read-only keys, so PostHog only reads, and deletes the key when the import ends. To import emails, turn on the content API for your Loops team.
+2. Go to [**Messaging** > **Opt-outs**](https://app.posthog.com/workflows/opt-outs) and click **Import from another tool**.
+3. Pick **Loops** and paste the key.
+4. Pick what to import, and click **Start import**.
+
+Loops shares about 30 emails a minute, so a large account takes a while. If an import stops early, import again with the same key to continue.
+
+## Bring over your contacts
+
+1. Export your audience from Loops as a CSV file.
+2. Upload the unsubscribed contacts on the [**Opt-outs**](https://app.posthog.com/workflows/opt-outs) tab, so they don't get marketing email.
+3. Upload the rest to a [cohort](/docs/data/cohorts) to create your people.
+
+## Switch your sending
+
+### 1. Set up your domain
+
+[Set up your domain](/docs/workflows/domain) in PostHog, and publish its DNS records. PostHog needs its own records, even for a domain that already sends through Loops. Keep Loops' records until nothing sends through it.
+
+### 2. Move your transactional email
+
+Change your code one email at a time, starting with a low-risk one. You need a [project secret API key](/docs/workflows/transactional/send-from-code#create-an-api-key). These examples use Node.js. Each [SDK page](/docs/workflows/installation/quick-start#install-an-sdk) has the same send in its language.
+
+Open the imported email in the [email library](/docs/workflows/email/library), [make it transactional](/docs/workflows/transactional/templates#use-an-existing-template), and copy its template ID from its **API** tab. The values you sent in `dataVariables` become its variables. Loops fills contact properties such as `firstName` from the contact, and PostHog doesn't, so pass them under `contact`.
+
+Before, with Loops:
+
+```js
+await fetch("https://app.loops.so/api/v1/transactional", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.LOOPS_API_KEY}`, "content-type": "application/json" },
+    body: JSON.stringify({
+        transactionalId: "clfq6dinn000yl70fgwwyp82l",
+        email: "jane@example.com",
+        dataVariables: { resetLink: "https://hedgebox.net/reset?token=abc" },
+    }),
+})
+```
+
+After, with PostHog:
+
+```js
+import { PostHog } from "posthog-node"
+
+const posthog = new PostHog("<ph_project_token>", {
+    host: "<ph_client_api_host>",
+    secretKey: process.env.POSTHOG_PROJECT_SECRET_API_KEY,
+})
+
+const { error } = await posthog.emails.send({
+    to: "jane@example.com",
+    templateId: "<template_id>",
+    templateData: {
+        resetLink: "https://hedgebox.net/reset?token=abc",
+        contact: { firstName: "Jane" },
+    },
+    distinctId: userId,
+})
+```
+
+A send to an address on the [suppression list](/docs/workflows/email/suppression) fails with `recipient_suppressed`. Don't retry it.
+
+### Watch for
+
+- **Sensitive data:** imported transactional emails have **Protect sensitive data** on, so PostHog keeps no copy of what each email contained. Turn it off on the email's **API** tab for an email without sign-in codes or reset links. See [sensitive data and tracking](/docs/workflows/transactional/sensitive-data).
+- **Drafts:** an email that isn't published in Loops comes over as its current draft, and its notes say so.
+- **Senders:** Loops doesn't share its sending domain, so PostHog picks the sender whose address starts with the same name, and notes it on the email. Check each one, and choose a sender where it found none.
+- **Contact properties in campaigns:** `firstName` and `lastName` read the `first_name` and `last_name` person properties, and other properties read the person property with the same name. Send them to PostHog for your people.
+- **Mailing lists:** when you send an imported campaign, choose the category of the list it went to in Loops, so people who left that list don't get it.
+
+See [switch over safely](/docs/workflows/migrate#switch-over-safely) for the full checklist.
