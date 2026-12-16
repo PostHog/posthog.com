@@ -1,0 +1,106 @@
+{
+    "featured": [
+        {
+            "youtubeId": "sWs_qAgEEdI",
+            "title": "I got my first 10 users (and what I did next)",
+            "creator": "Chris Raroque",
+            "channel": "https://www.youtube.com/@raroque",
+            "avatar": "https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/creator_chris_raroque_21b0b13d24.png",
+            "note": "A solo app developer on what he did after his first 10 users signed up.",
+            "socials": [
+                {
+                    "platform": "youtube",
+                    "handle": "raroque"
+                },
+                {
+                    "platform": "x",
+                    "handle": "raroque"
+                },
+                {
+                    "platform": "tiktok",
+                    "handle": "chris.raroque"
+                },
+                {
+                    "platform": "instagram",
+                    "handle": "chris.raroque"
+                }
+            ]
+        },
+        {
+            "youtubeId": "SHOhr_IXrtw",
+            "title": "Why you should be using PostHog",
+            "creator": "Nathan Covey",
+            "channel": "https://www.youtube.com/@nathancovey",
+            "avatar": "https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/creator_nathan_covey_90fb372d2a.png",
+            "socials": [
+                {
+                    "platform": "youtube",
+                    "handle": "nathancovey"
+                }
+            ]
+        },
+        {
+            "youtubeId": "xm0MCftqncA",
+            "title": "How senior engineers build 3D e-commerce stores with Claude Code",
+            "creator": "JavaScript Mastery",
+            "channel": "https://www.youtube.com/@javascriptmastery",
+            "avatar": "https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/creator_javascript_mastery_95ffb598a4.png",
+            "socials": [
+                {
+                    "platform": "youtube",
+                    "handle": "javascriptmastery"
+                }
+            ]
+        }
+    ],
+    "more": [
+        {
+            "youtubeId": "aAr9SCbPYdw",
+            "title": "How to use PostHog (2026 guide)",
+            "creator": "AJ Tech Tutorials",
+            "channel": "https://www.youtube.com/channel/UC0i5BasxTkRx8n8WLW5KwaQ"
+        },
+        {
+            "youtubeId": "nzaRoe32Ki8",
+            "title": "PostHog MCP: I gave Claude Code my product analytics",
+            "creator": "Eric Tech",
+            "channel": "https://www.youtube.com/@EricWTech"
+        },
+        {
+            "youtubeId": "XLPb_CnG0k8",
+            "title": "PostHog demo (2026) for marketers and product teams",
+            "creator": "Vision Labs",
+            "channel": "https://www.youtube.com/@Vision-Labs"
+        },
+        {
+            "youtubeId": "0eHyEkZV2wY",
+            "title": "PostHog tutorial: from analytics to self-fixing code",
+            "creator": "The Data and AI Guy",
+            "channel": "https://www.youtube.com/@thedataandaiguy"
+        },
+        {
+            "youtubeId": "deGFK_CPRV0",
+            "title": "Master PostHog cohorts and groups: the complete guide",
+            "creator": "Vision Labs",
+            "channel": "https://www.youtube.com/@Vision-Labs"
+        },
+        {
+            "youtubeId": "l1Hh0eY3BMw",
+            "title": "PostHog tutorial: everything you need to know in 2025",
+            "creator": "Ruben Ugarte",
+            "channel": "https://www.youtube.com/@rubenugarte"
+        },
+        {
+            "youtubeId": "bddwtGnUUC8",
+            "title": "Claude Code + MCP + PostHog is a dream for product managers",
+            "creator": "Joe Cotellese",
+            "channel": "https://www.youtube.com/@JoeCotellese"
+        },
+        {
+            "youtubeId": "NSYMRM4H0AA",
+            "title": "Getting started with PostHog: setup, integration, and first event logged",
+            "creator": "Kieryn",
+            "channel": "https://www.youtube.com/@KierynM"
+        }
+    ]
+}

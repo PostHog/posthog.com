@@ -10,6 +10,7 @@ import PlaygroundPreview from './PlaygroundPreview'
 import PromptLibrary from './PromptLibrary'
 import LearnDiscord from './LearnDiscord'
 import LearnForum from './LearnForum'
+import LearnCreators from './LearnCreators'
 import YourLearning from './YourLearning'
 import HomeLanding from './HomeLanding'
 import VideoLibrary from '../LearnTV/VideoLibrary'
@@ -23,6 +24,7 @@ export type LearnHomeSection =
     | 'playground'
     | 'forum'
     | 'discord'
+    | 'creators'
     | 'you'
 
 const SECTIONS: Record<LearnHomeSection, { title: string; description: string }> = {
@@ -55,6 +57,10 @@ const SECTIONS: Record<LearnHomeSection, { title: string; description: string }>
     discord: {
         title: 'Discord – Learn with friends – Learn – PostHog',
         description: 'Live sessions with the PostHog team and other builders on Discord, and where to ask what.',
+    },
+    creators: {
+        title: 'Creators – Learn with friends – Learn – PostHog',
+        description: 'Videos about PostHog from builders who make content, picked by the PostHog team.',
     },
     you: {
         title: 'Your learning – Learn – PostHog',
@@ -128,6 +134,7 @@ export default function LearnHome({ section }: { section: LearnHomeSection }): J
                 {section === 'playground' && <PlaygroundPreview />}
                 {section === 'forum' && <LearnForum />}
                 {section === 'discord' && <LearnDiscord />}
+                {section === 'creators' && <LearnCreators />}
                 {section === 'you' && <YourLearning />}
             </LearnLayout>
         </>
