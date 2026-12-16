@@ -29,7 +29,7 @@ In rare cases where your own reverse proxy has been added to a block list, you c
 
 The PostHog browser client (`posthog-js` 1.288.0 or later) supports a [`flags_api_host`](/docs/libraries/js/1.x.x#property-flags_api_host) configuration option for this purpose.
 
-**Important**: PostHog Cloud doesn't have a separate domain for feature flags. Both `api_host` and `flags_api_host` must point to [reverse proxies](/docs/advanced/proxy) on your own domain(s).
+> **Important**: PostHog Cloud doesn't have a separate domain for feature flags. Both `api_host` and `flags_api_host` must point to [reverse proxies](/docs/advanced/proxy) on your own domain(s).
 
 Separating feature flag requests from analytics provides several benefits:
 
