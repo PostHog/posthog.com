@@ -74,6 +74,42 @@ function lineAfter(key: LineKey): LineKey {
     return lines[(lines.findIndex((line) => line.key === key) + 1) % lines.length].key
 }
 
+/**
+ * "Yesterday, we read 136 trillion rows", one line per stat, stacked in one grid cell so the
+ * longest line sets the size. Only the shown line is visible, and it swaps with the panels.
+ */
+function RotatingLines({
+    shown,
+    swapClass,
+    inline = false,
+}: {
+    shown: LineKey
+    swapClass: string
+    inline?: boolean
+}): JSX.Element {
+    const { relativeDay, totals } = useScaleData()
+    return (
+        <>
+            {lines.map((line) => {
+                const active = line.key === shown
+                const swap = active ? swapClass : ''
+                return (
+                    <span key={line.key} className={`[grid-area:1/1] whitespace-nowrap ${active ? '' : 'invisible'}`}>
+                        {relativeDay}, we <span className={`inline-block ${swap}`}>{line.verb}</span>
+                        {inline && ' '}
+                        <span className={`${inline ? 'inline-block' : 'block'} ${swap}`}>
+                            <Emphasis>
+                                {formatCount(totals[line.key])} {line.noun}
+                            </Emphasis>
+                        </span>
+                        {inline && '.'}
+                    </span>
+                )
+            })}
+        </>
+    )
+}
+
 function HighlightsContent({
     Heading,
     title,
@@ -83,7 +119,7 @@ function HighlightsContent({
     title?: React.ReactNode
     subtitle?: React.ReactNode
 }): JSX.Element {
-    const { relativeDay, totals } = useScaleData()
+    const { relativeDay } = useScaleData()
     const [selected, setSelected] = useState<LineKey>('rowsRead')
     const [rotating, setRotating] = useState(true)
     const [firstTurn, setFirstTurn] = useState(true)
@@ -98,6 +134,10 @@ function HighlightsContent({
             {title ? (
                 <header className="@3xl:col-start-2 @3xl:row-start-1">
                     <Heading className="mt-0 mb-3">{title}</Heading>
+                    {/* Narrow layouts already show this line on top of each panel. */}
+                    <p className="m-0 hidden @3xl:grid">
+                        <RotatingLines shown={shown} swapClass={swapClass} inline />
+                    </p>
                     {subtitle && <p className="m-0">{subtitle}</p>}
                 </header>
             ) : (
@@ -105,23 +145,7 @@ function HighlightsContent({
                     <Heading className="m-0 text-3xl font-bold @3xl:hidden">{relativeDay} at PostHog:</Heading>
                     <header className="hidden flex-col gap-6 @container @3xl:col-start-2 @3xl:row-start-1 @3xl:flex">
                         <Heading className="m-0 grid text-[1.75rem] font-bold leading-[1.15] @[26.5rem]:text-[2rem] @[30rem]:text-[2.25rem] @[36.5rem]:text-[2.75rem] @[43rem]:text-[3.25rem]">
-                            {lines.map((line) => {
-                                const active = line.key === shown
-                                const swap = active ? swapClass : ''
-                                return (
-                                    <span
-                                        key={line.key}
-                                        className={`[grid-area:1/1] whitespace-nowrap ${active ? '' : 'invisible'}`}
-                                    >
-                                        {relativeDay}, we <span className={`inline-block ${swap}`}>{line.verb}</span>
-                                        <span className={`block ${swap}`}>
-                                            <Emphasis>
-                                                {formatCount(totals[line.key])} {line.noun}
-                                            </Emphasis>
-                                        </span>
-                                    </span>
-                                )
-                            })}
+                            <RotatingLines shown={shown} swapClass={swapClass} />
                         </Heading>
                         <p className="m-0 max-w-prose text-lg text-secondary">Here are the receipts.</p>
                     </header>
