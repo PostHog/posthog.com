@@ -96,19 +96,15 @@ export const generateApiSpecMarkdown = (spec: any) => {
     console.log('Generating API endpoint markdown files...')
 
     const apiSpecDir = path.join(process.cwd(), 'public', 'docs', 'open-api-spec')
-    if (!fs.existsSync(apiSpecDir)) {
-        fs.mkdirSync(apiSpecDir, { recursive: true })
-    }
-
-    let totalEndpoints = 0
+    fs.mkdirSync(apiSpecDir, { recursive: true })
+    const methods = new Set(['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace'])
+    const written = new Set<string>()
 
     // Iterate through all paths in the OpenAPI spec
     Object.entries(spec.paths || {}).forEach(([pathName, pathData]: [string, any]) => {
         // Iterate through all HTTP methods for this path
         Object.entries(pathData).forEach(([method, operation]: [string, any]) => {
-            if (typeof operation === 'object' && operation.operationId) {
-                totalEndpoints++
-
+            if (methods.has(method) && operation?.operationId) {
                 // Create a safe filename from the operation ID
                 const filename = `${operation.operationId}.md`
                 const filePath = path.join(apiSpecDir, filename)
@@ -129,24 +125,10 @@ export const generateApiSpecMarkdown = (spec: any) => {
                 }
                 findRefs(operation)
 
-                // Recursively find nested component references
-                const findNestedRefs = (schemaName: string, visited = new Set<string>()) => {
-                    if (visited.has(schemaName) || !spec.components?.schemas?.[schemaName]) {
-                        return
-                    }
-                    visited.add(schemaName)
-
-                    const schema = spec.components.schemas[schemaName]
-                    findRefs(schema)
-
-                    // Find any new references that were added and recursively process them
-                    const newRefs = Array.from(referencedComponents).filter((ref) => !visited.has(ref))
-                    newRefs.forEach((ref) => findNestedRefs(ref, visited))
-                }
-
-                // Process all initially found references to find their nested references
-                const initialRefs = Array.from(referencedComponents)
-                initialRefs.forEach((ref) => findNestedRefs(ref))
+                referencedComponents.forEach((name) => {
+                    const schema = spec.components?.schemas?.[name]
+                    if (schema) findRefs(schema)
+                })
 
                 // Build components object with only referenced schemas
                 const components: any = {}
@@ -188,12 +170,24 @@ ${jsonContent}
 
                 // Write the file
                 fs.writeFileSync(filePath, withAgentSignpost(markdownContent), 'utf8')
-                console.log(`Generated: open-api-spec/${filename}`)
+                written.add(filename)
             }
         })
     })
 
-    console.log(`✅ Generated ${totalEndpoints} API endpoint markdown files in /docs/open-api-spec/`)
+    const staleFiles = new Set(fs.readdirSync(apiSpecDir).filter((file) => file.endsWith('.md')))
+    const renamedFiles = new Map<string, string>()
+    written.forEach((file) => {
+        if (!staleFiles.delete(file)) renamedFiles.set(file.toLowerCase(), file)
+    })
+    staleFiles.forEach((file) => {
+        const oldPath = path.join(apiSpecDir, file)
+        const newName = renamedFiles.get(file.toLowerCase())
+        if (newName) fs.renameSync(oldPath, path.join(apiSpecDir, newName))
+        else fs.unlinkSync(oldPath)
+    })
+
+    console.log(`✅ Generated ${written.size} API endpoint markdown files in /docs/open-api-spec/`)
 }
 
 // Function to generate llms.txt file according to spec

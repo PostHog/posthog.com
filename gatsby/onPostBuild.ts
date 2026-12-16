@@ -4,8 +4,6 @@ import fs from 'fs'
 import { BuildArgs, GatsbyNode } from 'gatsby'
 import {
     generateRawMarkdownPages,
-    generateApiSpecMarkdown,
-    generateOpenApiSpec,
     generateChangelogMd,
     generateLlmsTxt,
     generatePricingMd,
@@ -63,30 +61,9 @@ const getMarkdownPagePaths = async (graphql: BuildArgs['graphql']) => {
     return Array.from(slugById.values()).flatMap((slug) => pathBySlug.get(slug) ?? [])
 }
 
-const generateMarkdownArtifacts = async (graphql: BuildArgs['graphql']) => {
-    // Generate API spec markdown files first
-    try {
-        const openApiSpecUrl = process.env.POSTHOG_OPEN_API_SPEC_URL || 'https://app.posthog.com/api/schema/'
-        const spec = await fetch(openApiSpecUrl, {
-            headers: {
-                Accept: 'application/json',
-            },
-        }).then((res) => res.json())
-
-        generateOpenApiSpec(spec)
-        generateApiSpecMarkdown(spec)
-    } catch (error) {
-        console.error('Failed to generate API spec markdown:', error)
-    }
-
+const generateMarkdownArtifacts = async (graphql: BuildArgs['graphql'], billingProducts: any[]) => {
     // Generate pricing.md from billing API data. llms.txt and the product .md pages state the free tiers from it too.
-    let billingProducts: any[] = []
     try {
-        const billingUrl = `${process.env.BILLING_SERVICE_URL}/api/products-v2?display_friendly=true`
-        const billingData = await fetch(billingUrl, {
-            headers: { 'Content-Type': 'application/json' },
-        }).then((res) => res.json())
-        billingProducts = billingData.products
         generatePricingMd(billingProducts)
     } catch (error) {
         console.error('Failed to generate pricing.md:', error)
@@ -167,15 +144,21 @@ const generateMarkdownArtifacts = async (graphql: BuildArgs['graphql']) => {
     }
 }
 
-export const onPostBuild: GatsbyNode['onPostBuild'] = async ({ graphql }) => {
+export const onPostBuild: GatsbyNode['onPostBuild'] = async ({ graphql, getNode, createNodeId }) => {
     if (process.env.GATSBY_MINIMAL === 'true') return
 
-    await generateMarkdownArtifacts(graphql)
+    const products = getNode(createNodeId('posting-product-data'))?.products
+    await Promise.all([
+        generateMarkdownArtifacts(graphql, Array.isArray(products) ? products : []),
+        generatePostBuildData(graphql),
+    ])
 
     // Publish/update Standard.site document records for blog posts.
     // Self-gates on env (STANDARD_SITE_SYNC) and BSKY_APP_PASSWORD; safe no-op otherwise.
     await syncStandardSiteDocuments(graphql)
+}
 
+const generatePostBuildData = async (graphql: BuildArgs['graphql']) => {
     // Strapi sync + OG image generation run in GitHub Actions from this JSON.
     const { data } = await graphql(`
         query {
