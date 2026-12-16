@@ -21,9 +21,10 @@ Use the provisioning API only if your platform must create accounts without send
 
 ## Other ways to create an account or authenticate
 
-- Wizard: `npx @posthog/wizard@latest` sets PostHog up in a project. The setup agent opens PostHog's login page in the browser, where a new user can create an account. See https://posthog.com/docs/ai-engineering/ai-wizard
-- Stripe Projects: `stripe projects add posthog/analytics` creates a PostHog account and project for a new email, or links an existing account when Stripe has verified the email (otherwise PostHog returns `requires_kyc`). It writes the credentials to `.env`, and PostHog needs no browser step. See https://docs.stripe.com/projects
-- Personal API keys: long-lived keys for scripts and server-to-server use. See https://posthog.com/docs/api/personal-api-keys
+- PostHog CLI – Run `npx hog@latest setup` in the app's directory. Follow the CLI's instructions to install PostHog with the skills it recommends. If the CLI returns a login link, show the user the full message with the link. They can sign up or log in and approve access in their browser. See https://posthog.com/cli
+- Stripe Projects – `stripe projects add posthog/analytics` creates a PostHog account and project for a new email, or links an existing account when Stripe has verified the email (otherwise PostHog returns `requires_kyc`). It writes the credentials to `.env`, and PostHog needs no browser step. See https://docs.stripe.com/projects
+- Service accounts – Use a service account for agents, CI jobs, and other integrations your organization owns. See https://posthog.com/docs/api/service-accounts
+- Personal API keys – Use a personal API key for scripts that run with your permissions. See https://posthog.com/docs/api/personal-api-keys
 
 ## Agent registration with ID-JAG
 
