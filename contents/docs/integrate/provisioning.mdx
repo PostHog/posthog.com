@@ -663,7 +663,7 @@ curl -X POST https://us.posthog.com/api/agentic/oauth/token \
 ```
 
 Authorization codes expire after 5 minutes and can only be used once.
-Access tokens expire after 1 hour. Use the refresh token to get new tokens.
+The access token in this response expires after 1 hour. Use the refresh token to get new tokens.
 
 Store the `connection_id`. It identifies the user's connection to your app, and you need it to [mint tokens](#mint-tokens) and to [end the connection](#end-a-connection). If PostHog turned on minting for your app, the response has no `refresh_token`, and you don't need to store tokens. [Mint one](#mint-tokens) whenever you need to act for the user.
 
@@ -793,7 +793,7 @@ The response has the same shape as the project provisioning response and include
 
 ### Refresh tokens
 
-Access tokens expire after 1 hour. Use the refresh token, with a new client assertion, to get new credentials:
+Access tokens from a code exchange or refresh expire after 1 hour. Use the refresh token, with a new client assertion, to get new credentials:
 
 ```bash
 curl -X POST https://us.posthog.com/api/agentic/oauth/token \
