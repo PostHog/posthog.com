@@ -1,20 +1,20 @@
 import useSWR from 'swr'
+import { fetchJson } from 'lib/discord'
 import { useSyncExternalStore } from 'components/UI/utils'
 import type { DiscordSession, DiscordSessionsFeed } from '../../../api/discord-sessions'
+import { SESSION_LENGTH_MS } from 'lib/discordCalendar'
 
 const FEED_URL = '/api/discord-sessions'
-const FETCH_TIMEOUT_MS = 8000
 const DAY_MS = 24 * 60 * 60 * 1000
 const DAYS_IN_WEEK = 7
-export const SESSION_LENGTH_MS = 60 * 60 * 1000
 const CLOCK_TICK_MS = 60 * 1000
 const FEED_REFRESH_MS = 5 * 60 * 1000
 
-const fetchFeed = async (url: string): Promise<DiscordSessionsFeed> => {
-    const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
-    if (!response.ok) throw new Error(`${url} returned ${response.status}`)
-    return response.json()
-}
+const fetchFeed = (url: string): Promise<DiscordSessionsFeed> => fetchJson<DiscordSessionsFeed>(url)
+
+// LiveSessions and NextLiveSession, on /learn/friends, import these from here: SESSION_LENGTH_MS, PLACEHOLDER_SESSION,
+// PLACEHOLDER_TIME_LABELS, and describePlace. Remove them with those components.
+export { SESSION_LENGTH_MS }
 
 export const POSTHOG_DISCORD_INVITE_URL = 'https://discord.gg/QE2gACdXXa'
 

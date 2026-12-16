@@ -1,9 +1,10 @@
-import React from 'react'
-import { IconBadge, IconBook, IconCode, IconPlay, IconRocket, IconVideoCamera } from '@posthog/icons'
+import React, { useMemo } from 'react'
+import { IconBook, IconCode, IconMessage, IconPlay, IconRocket, IconUser, IconVideoCamera } from '@posthog/icons'
 import { IconDiscord } from 'components/OSIcons'
 import ReaderView from 'components/ReaderView'
 import { TreeMenu } from 'components/TreeMenu'
 import { useSyncExternalStore } from 'components/UI/utils'
+import { useUser } from 'hooks/useUser'
 import { useWindow } from '../../../context/Window'
 
 // Kept apart from the Learn home: pages outside /learn import this file to show the Learn sidebar, so it must stay small.
@@ -18,28 +19,38 @@ const LEARN_SIDENAV = 'learn'
 /** A link to a page outside /learn that opens it with the Learn sidebar. */
 export const withLearnSidebar = (path: string): string => `${path}?${SIDENAV_PARAM}=${LEARN_SIDENAV}`
 
-// Founders hub is the existing /founders page.
-const NAV_ITEMS = [
+/**
+ * The sidebar items. Profile opens your profile in the Learn window. Signed out, it opens `/community/profiles/me`,
+ * which asks you to sign in, then opens your profile. Founders hub is the existing /founders page.
+ */
+const navItems = (profileUrl: string) => [
     { name: 'Learn' },
     { name: 'Pocket guides', url: '/learn', icon: <IconBook className="text-brand-purple" /> },
     { name: 'Videos', url: '/learn/videos', icon: <IconVideoCamera className="text-brand-tangerine" /> },
     { name: 'Prompts', url: '/learn/prompts', icon: <IconCode className="text-brand-blue" /> },
     { name: 'Playground', url: '/learn/playground', icon: <IconPlay className="text-brand-teal" /> },
+    { name: 'Learn with friends' },
+    { name: 'Forum', url: '/community/forum', icon: <IconMessage className="text-green" /> },
     {
-        name: 'Learn with friends',
-        url: '/learn/friends',
+        name: 'Discord',
+        url: '/community/discord',
         // Stroke the filled brand path so it matches the outline icons around it (same as the taskbar menu)
         icon: <IconDiscord className="text-blue" fill="none" stroke="currentColor" strokeWidth={1.2} />,
     },
-    { name: 'You' },
-    { name: 'Your learning', url: '/learn/you', icon: <IconBadge className="text-brand-green" /> },
-    { name: 'Building a company?' },
+    { name: 'Founders and builders' },
     { name: 'Founders hub', url: '/founders', external: true, icon: <IconRocket className="text-primary" /> },
+    { name: 'For you' },
+    { name: 'Profile', url: profileUrl, icon: <IconUser className="text-green" /> },
 ]
 
 /** The Learn sidebar: the Learn home and its sections, and the pages from elsewhere on the site that it links to. */
 export default function LearnSidebar(): JSX.Element {
-    return <TreeMenu items={NAV_ITEMS} appearance="sidebar" />
+    const profileId = useUser().user?.profile?.id
+    const items = useMemo(
+        () => navItems(withLearnSidebar(profileId ? `/community/profiles/${profileId}` : '/community/profiles/me')),
+        [profileId]
+    )
+    return <TreeMenu items={items} appearance="sidebar" />
 }
 
 const subscribe = () => () => undefined
