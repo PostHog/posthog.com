@@ -56,23 +56,18 @@ Although autocapture is a great way to get started, it can be limiting for more 
 
 In addition to autocapture, PostHog enables you to set up custom events in your product. This enables you to capture whatever data you want wherever in your codebase. This ensures correct and comprehensive event tracking.
 
-To set up custom events, first you need to install the SDK for the language you are using. We have built SDKs for a range of languages and frameworks including [Node](/docs/libraries/node), [Python](/docs/libraries/python), [iOS](/docs/libraries/ios), [Android](/docs/libraries/android), and more. You can even use our [event capture API](/docs/api/capture) directly.
+Once PostHog is set up with the wizard or snippet, you can capture custom events by calling `posthog.capture()` with the event name and properties:
 
-For example, with Python (and frameworks like [Django](/docs/libraries/django) or [Flask](/docs/libraries/flask)), setting up custom events starts with installing the PostHog with `pip` (or your package manager of choice).
+<MultiLanguage>
 
-```bash
-pip install "posthog>=8,<9"
+```js
+function moviePlayed(movie) {
+  posthog.capture('movie_played', {
+    movie_id: movie.id,
+    category: movie.category
+  })
+}
 ```
-
-Second, with the SDK you chose, you need to configure PostHog. This includes adding your project token and host. You can get these in [your project settings](https://app.posthog.com/settings/project).
-
-```python
-from posthog import Posthog
-
-posthog = Posthog('<ph_project_token>', host='<ph_client_api_host>')
-```
-
-Third, once the SDK is installed and configured, you can capture events by calling library methods with the event name, user distinct ID, and properties. For example, in Python a capture call might look like this:
 
 ```python
 def movie_played(user_id, movie):
@@ -85,6 +80,10 @@ def movie_played(user_id, movie):
         }
     )
 ```
+
+</MultiLanguage>
+
+To capture events from your server, install one of our SDKs like [Node](/docs/libraries/node), [Python](/docs/libraries/python), or [Go](/docs/libraries/go), or use the [capture API](/docs/api/capture) directly. Server-side SDKs require you to pass the user's distinct ID with each event.
 
 Adding more of these capture calls in the right places in your codebase creates a flow of event tracking data into PostHog.
 
