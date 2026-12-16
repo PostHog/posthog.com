@@ -190,6 +190,8 @@ Please refer to the [data pipeline docs](/docs/data-pipelines/sources) for more 
 
 Define conversion goals by selecting events, actions, or Data Warehouse tables. These goals are used to track and analyze user conversions in your Marketing Analytics.
 
+A conversion goal can also count as revenue. For a revenue goal, you can choose the currency of its amounts. See [revenue goal currency](#revenue-goal-currency).
+
 To configure conversion goals, select:
 
 | Configuration Field                   | Description                                                                                                                                     |
@@ -206,6 +208,18 @@ For Data Warehouse table conversion goals, you'll need to map the following requ
 | UTM Source Name              | Maps to the `utm_source` parameter for attribution   |
 | Timestamp Field              | Date/time field for the conversion event             |
 | Distinct ID Field (optional) | User identifier for conversion tracking              |
+
+#### Revenue goal currency
+
+When you select **Revenue** for a conversion goal, choose the currency of the goal's amounts:
+
+| Option | What PostHog does |
+| --- | --- |
+| Project currency | Reads the amounts as your base currency and does not convert them. This is the default. |
+| One currency | You select a currency code. PostHog converts each amount to your base currency at the exchange rate of the day of the conversion. |
+| Currency from an event property, or from a column for Data Warehouse tables | You select the property or column that holds a 3-letter currency code, such as `EUR`. PostHog converts each amount to your base currency at the exchange rate of the day of the conversion. If a row has no code, PostHog reads the amount as your base currency. |
+
+If you select **Currency from an event property** or **Currency from a column**, you must select the property or column before you can save the goal.
 
 ### Advanced settings
 
@@ -288,3 +302,5 @@ This is particularly useful when:
 />
 
 PostHog converts currency values for the entire team to the base currency you set in [your project settings](https://app.posthog.com/settings/project#base-currency) before displaying them. If we can't properly detect your currency from the source data, we'll assume it's in the base currency as well.
+
+For revenue conversion goals, you can set the currency of the amounts. See [revenue goal currency](#revenue-goal-currency).
