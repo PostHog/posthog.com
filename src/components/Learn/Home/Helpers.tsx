@@ -1,56 +1,27 @@
 import React, { useState } from 'react'
 import Link from 'components/Link'
 import { ProfileAvatar } from 'components/Forum/PostRow'
-import { feedFields, feedPopulate } from 'components/Forum/hooks'
+import { AI_PROFILE_ID, feedFields, feedPopulate } from 'components/Forum/hooks'
 import { useQuestions } from 'hooks/useQuestions'
+import { replyPopulate } from './forum/queries'
 import {
-    communityRepliesByReplier,
+    helpedLine,
     humanReplies,
-    isAnswerOf,
-    isCommunityReply,
-    isSubstantive,
+    MAX_THREAD_PAGES,
     quoteOf,
-    replyPopulate,
-    Replier,
-    ReplyOnThread,
-} from './LearnForum'
-
-const THREADS_PER_PAGE = 100
-const MAX_THREAD_PAGES = 10
-const NAMED_HELPED_LIMIT = 2
-const WINDOW_DAYS = 30
-const THANKS_LIMIT = 4
-const EXCLUDED_TOPIC_SLUG = 'introductions'
-
-type Thanks = { replier: Replier; helpedNames: string[]; quotedReply: ReplyOnThread; isAnswer: boolean }
-
-function thanksFor(replierReplies: ReplyOnThread[]): Thanks {
-    const namedAskers = replierReplies.map(({ post }) => post.attributes.profile?.data?.attributes.firstName ?? '')
-    const askerNames = [...namedAskers.filter(Boolean), ...namedAskers.filter((name) => !name).map(() => 'a member')]
-    const quotedReply = replierReplies.find(isAnswerOf) ?? replierReplies[0]
-    return {
-        replier: quotedReply.replier,
-        helpedNames: Array.from(new Set(askerNames)),
-        quotedReply,
-        isAnswer: isAnswerOf(quotedReply),
-    }
-}
-
-function helpedLine(helpedNames: string[]): string {
-    if (helpedNames.length <= NAMED_HELPED_LIMIT) return helpedNames.join(' and ')
-    return `${helpedNames.slice(0, NAMED_HELPED_LIMIT).join(', ')}, and ${helpedNames.length - NAMED_HELPED_LIMIT} more`
-}
-
-function isOutsideIntroductions({ post }: ReplyOnThread): boolean {
-    return post.attributes.forumTopic?.data?.attributes.slug !== EXCLUDED_TOPIC_SLUG
-}
+    Thanks,
+    thankYouList,
+    threadUrl,
+    THREADS_PER_PAGE,
+    WINDOW_DAYS,
+} from './forum/rules'
 
 function ThankYouCard({ thanks }: { thanks: Thanks }): JSX.Element {
     const { replier, helpedNames, quotedReply, isAnswer } = thanks
     return (
         <li className="relative flex flex-col rounded-md border border-primary bg-primary p-4 hover:border-secondary">
             <Link
-                to={`/forum/p/${quotedReply.post.attributes.permalink}`}
+                to={threadUrl(quotedReply.post)}
                 className="truncate text-[15px] font-bold leading-snug !text-primary !no-underline after:absolute after:inset-0"
             >
                 Thank you, {replier.attributes.firstName || 'friend'}
@@ -94,12 +65,7 @@ export default function ThankYou(): JSX.Element | null {
     // SWR retries a failed request with isLoading true again, so the first settle decides the state.
     const [hasSettled, setHasSettled] = useState(false)
     if (!isFirstLoad && !hasFailed && !hasSettled) setHasSettled(true)
-    const eligibleReplies = humanReplies(questions.data).filter(isOutsideIntroductions).filter(isCommunityReply)
-    const substantiveReplies = eligibleReplies.filter(isSubstantive)
-    const thanksList = communityRepliesByReplier(substantiveReplies.length > 0 ? substantiveReplies : eligibleReplies)
-        .map(thanksFor)
-        .sort((first, second) => second.quotedReply.createdAt.localeCompare(first.quotedReply.createdAt))
-        .slice(0, THANKS_LIMIT)
+    const thanksList = thankYouList(humanReplies(questions.data, AI_PROFILE_ID))
     if (!hasSettled || thanksList.length === 0) return null
     return (
         <section>

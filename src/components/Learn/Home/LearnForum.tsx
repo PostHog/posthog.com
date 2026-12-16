@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import dayjs from 'dayjs'
 import { graphql, useStaticQuery } from 'gatsby'
-import removeMarkdown from 'remove-markdown'
 import { IconArrowRight, IconPlus } from '@posthog/icons'
 import { AI_PROFILE_ID, feedFields, feedPopulate } from 'components/Forum/hooks'
 import { ProfileAvatar } from 'components/Forum/PostRow'
@@ -9,8 +8,6 @@ import { hasQuestionsTag, questionsTagPopulate } from 'components/Forum/question
 import Link from 'components/Link'
 import OSButton from 'components/OSButton'
 import { useQuestions } from 'hooks/useQuestions'
-import { QuestionData, StrapiRecord } from 'lib/strapi'
-import { isStaff, StaffMarkers, staffMarkerPopulate } from './OpenConversations'
 import { timeAgo } from './RecentDiscordConvos'
 import { PUBLISHED_POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
 // Debate of the month lives in contents/learn/forum-picks.json, so a swap is a content change.
@@ -22,33 +19,37 @@ import {
     volumesWithForumTags,
     WithGuideProgress,
 } from './YourLearning'
+import { replyPopulate } from './forum/queries'
+import {
+    ActiveThread,
+    activeThreads,
+    answerOfTheMonth,
+    ForumPost,
+    humanReplies,
+    isAnswerOf,
+    MAX_THREAD_PAGES,
+    quotedReplyOf,
+    quoteOf,
+    rankedWeekReplies,
+    Replier,
+    repliesSince,
+    ReplyOnThread,
+    threadUrl,
+    THREADS_PER_PAGE,
+    topRepliers,
+    trendingForYou,
+    TrendingThread,
+    uniqueRepliers,
+    WEEK_DAYS,
+    WINDOW_DAYS,
+} from './forum/rules'
 
-type ForumPost = StrapiRecord<QuestionData>
-export type Replier = StrapiRecord<
-    StaffMarkers & {
-        firstName?: string | null
-        lastName?: string | null
-        gravatarURL?: string | null
-        avatar?: { data?: unknown }
-    }
->
-export type ReplyOnThread = { replyId: number; createdAt: string; body: string; replier: Replier; post: ForumPost }
-
-const THREAD_LIMIT = 100
-const MAX_THREAD_PAGES = 10
-const WINDOW_DAYS = 30
-const WEEK_DAYS = 7
 const FACE_LIMIT = 8
 const ACTIVE_THREAD_LIMIT = 3
-const QUOTE_LENGTH = 220
-const MIN_REPLY_LENGTH = 80
-const QUOTE_SOURCE_LENGTH = 2000
-const TRENDING_LIMIT = 4
 const DEBATE_SIDE_TAPES = [
     'bg-brand-coral-lighter text-brand-coral-darker -rotate-2',
     'bg-brand-teal-lighter text-brand-teal-darker rotate-1',
 ]
-const TRENDING_GUIDE_DAYS = 14
 const TRENDING_VOICE_LIMIT = 3
 const TAPES = [
     'bg-brand-yellow-lighter text-brand-yellow-darker -rotate-2',
@@ -56,22 +57,6 @@ const TAPES = [
     'bg-brand-coral-lighter text-brand-coral-darker -rotate-1',
     'bg-brand-purple-lighter text-brand-purple-darker rotate-2',
 ]
-
-const MENTION_ID = /@([\w-]+)\/\d+/g
-
-export const replyPopulate = {
-    fields: ['createdAt', 'body'],
-    populate: {
-        profile: {
-            fields: ['firstName', 'lastName', 'color', 'gravatarURL', ...staffMarkerPopulate.fields],
-            populate: { avatar: { fields: ['url'] }, ...staffMarkerPopulate.populate },
-        },
-    },
-}
-
-function threadUrl(post: ForumPost): string {
-    return `/forum/p/${post.attributes.permalink}`
-}
 
 function firstName(replier: Replier): string {
     return replier.attributes.firstName || 'Anonymous'
@@ -81,142 +66,15 @@ function hasPhoto(replier: Replier): boolean {
     return !!replier.attributes.gravatarURL || !!replier.attributes.avatar?.data
 }
 
-export function quoteOf(body: string): string {
-    const plainText = removeMarkdown(body.slice(0, QUOTE_SOURCE_LENGTH), { useImgAltText: false })
-        .replace(MENTION_ID, '@$1')
-        .replace(/\s+/g, ' ')
-        .trim()
-    if (plainText.length <= QUOTE_LENGTH) return plainText
-    return `${plainText.slice(0, QUOTE_LENGTH).replace(/\s+\S*$/, '')}…`
-}
-
-export function humanReplies(posts: ForumPost[]): ReplyOnThread[] {
-    return posts
-        .flatMap((post) =>
-            (post.attributes.replies?.data ?? []).map(({ id, attributes }) => ({
-                replyId: id,
-                createdAt: attributes.createdAt,
-                body: attributes.body ?? '',
-                replier: attributes.profile?.data as Replier | undefined,
-                post,
-            }))
-        )
-        .filter((reply): reply is ReplyOnThread => !!reply.replier && reply.replier.id !== AI_PROFILE_ID)
-        .sort((first, second) => second.createdAt.localeCompare(first.createdAt))
-}
-
-// lib/strapi leaves resolvedBy out of QuestionData; the API returns it when populated.
-type ResolverMarker = { resolvedBy?: { data?: { id: number } | null } }
-
-export function isAnswerOf(reply: ReplyOnThread): boolean {
-    return (reply.post.attributes as ResolverMarker).resolvedBy?.data?.id === reply.replyId
-}
-
-export function isSubstantive({ body }: ReplyOnThread): boolean {
-    return quoteOf(body).length >= MIN_REPLY_LENGTH
-}
-
-export function isCommunityReply({ replier, post }: ReplyOnThread): boolean {
-    return !isStaff(replier.attributes) && replier.id !== post.attributes.profile?.data?.id
-}
-
-function repliesSince(replies: ReplyOnThread[], sinceIso: string): ReplyOnThread[] {
-    return replies.filter(({ createdAt }) => createdAt >= sinceIso)
-}
-
-function uniqueRepliers(replies: ReplyOnThread[]): Replier[] {
-    const replierById = new Map<number, Replier>()
-    replies.forEach(({ replier }) => replierById.set(replier.id, replier))
-    return Array.from(replierById.values())
-}
-
-type ActiveThread = { post: ForumPost; replies: ReplyOnThread[] }
-
-function activeThreads(rankedReplies: ReplyOnThread[]): ActiveThread[] {
-    return Array.from(repliesByPostId(rankedReplies).values())
-        .map((threadReplies) => ({ post: threadReplies[0].post, replies: threadReplies }))
-        .sort((first, second) => second.replies.length - first.replies.length)
-}
-
-function rankedWeekReplies(weekReplies: ReplyOnThread[]): ReplyOnThread[] {
-    const communityReplies = weekReplies.filter(isCommunityReply)
-    return communityReplies.length > 0 ? communityReplies : weekReplies
-}
-
-function quotedReplyOf(thread: ActiveThread): ReplyOnThread {
-    return thread.replies.find(isSubstantive) ?? thread.replies[0]
-}
-
-function isBetterAnswer(candidate: ReplyOnThread, current: ReplyOnThread): boolean {
-    if (isAnswerOf(candidate) !== isAnswerOf(current)) return isAnswerOf(candidate)
-    if (isSubstantive(candidate) !== isSubstantive(current)) return isSubstantive(candidate)
-    return (candidate.post.attributes.numReplies ?? 0) > (current.post.attributes.numReplies ?? 0)
-}
-
-function answerOfTheMonth(replierReplies: ReplyOnThread[]): ReplyOnThread {
-    let answer = replierReplies[0]
-    replierReplies.forEach((reply) => {
-        if (isBetterAnswer(reply, answer)) answer = reply
-    })
-    return answer
-}
-
-type TrendingThread = { post: ForumPost; reason: string; replies: ReplyOnThread[] }
-
-function repliesByPostId(replies: ReplyOnThread[]): Map<number, ReplyOnThread[]> {
-    const groupedReplies = new Map<number, ReplyOnThread[]>()
-    replies.forEach((reply) => {
-        const threadReplies = groupedReplies.get(reply.post.id)
-        if (threadReplies) {
-            threadReplies.push(reply)
-            return
-        }
-        groupedReplies.set(reply.post.id, [reply])
-    })
-    return groupedReplies
-}
-
 function startedGuideTags(guides: GuideProgress[]): VolumeWithForumTag[] {
     return volumesWithForumTags(
         guides.filter(({ readChapterCount }) => readChapterCount > 0).map(({ volume }) => volume)
     )
 }
 
-function trendingForYou(
-    posts: ForumPost[],
-    replies: ReplyOnThread[],
-    guideTags: VolumeWithForumTag[],
-    hiddenPostIds: Set<number>
-): TrendingThread[] {
-    const allRepliesByPostId = repliesByPostId(replies)
-    const weekCommunityRepliesByPostId = repliesByPostId(
-        repliesSince(replies, dayjs().subtract(WEEK_DAYS, 'day').toISOString()).filter(isCommunityReply)
-    )
-    const guideSince = dayjs().subtract(TRENDING_GUIDE_DAYS, 'day').toISOString()
-    const shownPosts = posts.filter(
-        (post) => !hiddenPostIds.has(post.id) && !!post.attributes.subject?.trim() && allRepliesByPostId.has(post.id)
-    )
-    const byReplyCount = (countByPost: Map<number, ReplyOnThread[]>) => (first: ForumPost, second: ForumPost) =>
-        (countByPost.get(second.id)?.length ?? 0) - (countByPost.get(first.id)?.length ?? 0)
-
-    const guidePicks = shownPosts
-        .filter((post) => post.attributes.activeAt >= guideSince)
-        .flatMap((post) => {
-            const guideTag = guideTags.find(({ forumTag }) =>
-                hasQuestionsTag(post.attributes.forumTags?.data as Parameters<typeof hasQuestionsTag>[0], forumTag)
-            )
-            return guideTag ? [{ post, reason: guideTag.volume.title }] : []
-        })
-        .sort((first, second) => byReplyCount(allRepliesByPostId)(first.post, second.post))
-    const pickedPostIds = new Set(guidePicks.map(({ post }) => post.id))
-    const busyPicks = shownPosts
-        .filter((post) => !pickedPostIds.has(post.id) && weekCommunityRepliesByPostId.has(post.id))
-        .sort(byReplyCount(weekCommunityRepliesByPostId))
-        .map((post) => ({ post, reason: 'Builders are talking' }))
-
-    return [...guidePicks, ...busyPicks]
-        .slice(0, TRENDING_LIMIT)
-        .map((pick) => ({ ...pick, replies: allRepliesByPostId.get(pick.post.id) ?? [] }))
+/** Whether a thread has a guide's questions tag, for Trending for you. */
+function hasGuideTag(post: ForumPost, forumTag: string): boolean {
+    return hasQuestionsTag(post.attributes.forumTags?.data as Parameters<typeof hasQuestionsTag>[0], forumTag)
 }
 
 function Avatar({ replier, size = 'size-6' }: { replier: Replier; size?: string }): JSX.Element {
@@ -391,7 +249,7 @@ function TrendingForYou({
     hiddenPostIds: Set<number>
     isLoaded: boolean
 }): JSX.Element | null {
-    const threads = trendingForYou(posts, replies, startedGuideTags(guides), hiddenPostIds)
+    const threads = trendingForYou(posts, replies, startedGuideTags(guides), hiddenPostIds, hasGuideTag)
     if (isLoaded && threads.length === 0) return null
     return (
         <section className="mt-12">
@@ -510,31 +368,11 @@ function AnswerOfTheMonth({ answer }: { answer: ReplyOnThread }): JSX.Element {
     )
 }
 
-const PODIUM_SIZE = 3
 const PODIUM_STEPS = [
     { place: 2, height: 'h-16', color: 'bg-brand-teal-lighter text-brand-teal-darker' },
     { place: 1, height: 'h-24', color: 'bg-brand-yellow-lighter text-brand-yellow-darker' },
     { place: 3, height: 'h-12', color: 'bg-brand-coral-lighter text-brand-coral-darker' },
 ]
-
-type TopReplier = { replier: Replier; replies: ReplyOnThread[] }
-
-export function communityRepliesByReplier(replies: ReplyOnThread[]): ReplyOnThread[][] {
-    const repliesByReplierId = new Map<number, ReplyOnThread[]>()
-    replies
-        .filter(isCommunityReply)
-        .forEach((reply) =>
-            repliesByReplierId.set(reply.replier.id, [...(repliesByReplierId.get(reply.replier.id) ?? []), reply])
-        )
-    return Array.from(repliesByReplierId.values())
-}
-
-function topRepliers(replies: ReplyOnThread[]): TopReplier[] {
-    return communityRepliesByReplier(replies)
-        .map((replierReplies) => ({ replier: replierReplies[0].replier, replies: replierReplies }))
-        .sort((first, second) => second.replies.length - first.replies.length)
-        .slice(0, PODIUM_SIZE)
-}
 
 function TopRepliers({ replies, isLoaded }: { replies: ReplyOnThread[]; isLoaded: boolean }): JSX.Element | null {
     const ranked = topRepliers(replies)
@@ -619,7 +457,7 @@ function Briefing({
 export default function LearnForum(): JSX.Element {
     const activeSince = dayjs().subtract(WINDOW_DAYS, 'day').startOf('day').toISOString()
     const { questions, isFirstLoad, hasFailed } = useQuestions({
-        limit: THREAD_LIMIT,
+        limit: THREADS_PER_PAGE,
         initialPages: MAX_THREAD_PAGES,
         sort: ['activeAt:desc', 'id:desc'],
         fields: feedFields,
@@ -651,7 +489,7 @@ export default function LearnForum(): JSX.Element {
     `)
     const isDebateCurrent = forumPicks.month === dayjs(site.buildTime).format('YYYY-MM')
     const isHydrated = useIsHydrated()
-    const replies = humanReplies(questions.data)
+    const replies = humanReplies(questions.data, AI_PROFILE_ID)
     const weekReplies = repliesSince(replies, dayjs().subtract(WEEK_DAYS, 'day').toISOString())
     const shownThreadIds = new Set(
         activeThreads(rankedWeekReplies(weekReplies))
