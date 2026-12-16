@@ -36,16 +36,16 @@ You might not expect us to come to email's defense, but we are and we'll explain
 3. An increasing number of our users [barely use our UI](/blog/how-ai-changes-posthog). They're AI-pilled and interact with PostHog through agents, our [MCP server](/docs/model-context-protocol), and other AI tools instead. It's reasonable to expect these users to do something similar with email. 
 4. We have a [Workflows product](/docs/workflows) that's all about sending emails, and it was one of our fastest growing products this quarter. Emails sent went up 113% in November compared to October. Demand for it is _not_ slowing down.
 
-All of this sets us up with a lot of signals to tell if email is dying or not. Based on those signals, it's not. 
+All of this sets us up with a lot of ways to tell if email is dying or not. Based on those signals, it's not. 
 
 ## We still rely on email because it works
 
 Although we don't send any internal emails, it's still one of the most important channels we use to communicate with users (and potential users):
 
 - We've roughly doubled the [emails we send](/newsletter/every-product-needs-email) since June, to 5.88M in November. And people actually find them useful – 42% were opened and 1.4% were clicked. That's roughly 2.5M more times people read about PostHog and 80K more visits.
-- It reaches people who have gone quiet. 14,166 clickers hadn't opened the app in the previous 30 days.
+- It reaches people who have gone quiet. 14,166 email clickers hadn't opened the app in the previous 30 days.
 - It's not single team or flow either. 241 different workflows sent emails from teams like marketing, [error tracking](/docs/error-tracking), [data warehouse](/docs/data-warehouse), billing, and support. Emails are a part of a [product engineer's toolkit](/product-engineer/skills). 
-- [build mode](/newsletter), our newsletter, remains a key channel for our content with its 85k subscribers. Posts got 1.42M views over the year. 
+- [build mode](/newsletter), our newsletter, remains a key channel for our content with its 85K subscribers. Posts got 1.42M views over the year. 
 
 Email is one of the only direct communication channels products have with their customers. Social media and search require constant upkeep while being inconsistent and opaque. An algorithm or product change like AI summaries can take your reach away from you. Ads require paying all the time for access. Text messages are expensive and limited. Email remains special as an owned communication channel. 
 
@@ -70,6 +70,6 @@ But bad email isn't what you should be worrying about anyways. You should aspire
 
 For example, no one subscribes to a newsletter because they think it is bad. No one is upset about an email that actually is helpful and funny. We know because we get [plenty](https://twitter.com/TheCapHimself/status/2113262014571381172) [of](https://www.linkedin.com/feed/update/urn:li:share:7490418833556586496/) [compliments](https://x.com/_ldsstudio/status/2127447577524068395) about ours. 
 
-If AI and agents are accelerating anything, it's the death of bad email. To this I say: good riddance. Good email will continue to exist and get read because it is valuable.
+If AI and agents are accelerating anything, it's the death of bad email. To this I say: good riddance.
 
 ![Always have been](https://res.cloudinary.com/dmukukwp6/image/upload/w_2000,c_limit,q_auto,f_auto/bademails_1fc1fc0246.jpg)
