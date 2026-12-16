@@ -48,7 +48,7 @@
         "evals": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON evals/run.ts",
         "test:evals": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test evals/evals.test.ts",
         "test:twig-integration": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/components/Learn/TwigExhibits/twigIntegration.test.ts",
-        "test:pocket-guides": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/components/Learn/PocketGuides/pocketGuides.test.ts",
+        "test:pocket-guides": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/components/Learn/PocketGuides/pocketGuides.test.ts src/components/Learn/Home/Show/showFrame.test.ts src/components/Learn/Home/forum/rules.test.ts",
         "check-links-post-build": "node scripts/check-links-post-build.js",
         "check-src-links": "node scripts/check-src-links.js",
         "check-product-changelogs": "node scripts/check-product-changelogs.js",
