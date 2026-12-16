@@ -1,6 +1,7 @@
 import path from 'path'
 import fs from 'fs/promises'
 import { GatsbyNode } from 'gatsby'
+import { shouldGenerateEngines } from 'gatsby/dist/utils/engines-helpers'
 const axios = require('axios')
 
 export { createPages } from './gatsby/createPages'
@@ -188,6 +189,7 @@ export const onCreateWebpackConfig: GatsbyNode['onCreateWebpackConfig'] = ({ sta
     }
 
     if (stage === 'build-html') {
+        const chunkMap = path.relative(getConfig().output.path, path.resolve('public/chunk-map.json'))
         actions.setWebpackConfig({
             optimization: {
                 concatenateModules: false,
@@ -199,6 +201,7 @@ export const onCreateWebpackConfig: GatsbyNode['onCreateWebpackConfig'] = ({ sta
                 },
             },
             externals: [
+                ...(shouldGenerateEngines() ? [] : [{ '../public/chunk-map.json': `commonjs ${chunkMap}` }]),
                 ({ request }: { request?: string }, callback: (err?: Error | null, result?: string) => void) =>
                     request?.startsWith('node:') ? callback(null, `commonjs ${request}`) : callback(),
             ],
