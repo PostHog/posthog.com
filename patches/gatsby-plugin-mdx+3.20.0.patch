@@ -51,23 +51,215 @@ index 10a4ededb4..1abbe97e06 100644
 diff --git a/node_modules/gatsby-plugin-mdx/gatsby/create-schema-customization.js b/node_modules/gatsby-plugin-mdx/gatsby/create-schema-customization.js
 --- a/node_modules/gatsby-plugin-mdx/gatsby/create-schema-customization.js
 +++ b/node_modules/gatsby-plugin-mdx/gatsby/create-schema-customization.js
-@@ -18,1 +18,3 @@
- const genMDX = require(`../utils/gen-mdx`)
-+const mdx = require(`@mdx-js/mdx`)
-+const grayMatter = require(`gray-matter`)
-@@ -205,1 +207,2 @@
+@@ -8,3 +8,2 @@
+ const remove = require(`unist-util-remove`)
+-const toString = require(`mdast-util-to-string`)
+ const generateTOC = require(`mdast-util-toc`)
+@@ -203,11 +202,3 @@
+         async resolve(mdxNode, { depth }) {
+-          // TODO: change this to operate on html instead of mdast
 -          const { mdast } = await processMDX({ node: mdxNode })
-+          const { content } = grayMatter(mdxNode.rawBody, options)
-+          const mdast = mdx.createMdxAstCompiler(options).parse(content)
+-          let headings = []
+-          visit(mdast, `heading`, heading => {
+-            headings.push({
+-              value: toString(heading),
+-              depth: heading.depth,
+-            })
+-          })
++          let headings = mdxNode.headings || genMDX.parseMetadata(mdxNode.rawBody, options).headings
+           if (headingsMdx.includes(depth)) {
+@@ -226,2 +217,6 @@
+           try {
++            if (process.env.NODE_ENV === "production") {
++              const render = require(path.resolve(".cache/page-ssr/routes/mdx-html.js")).default
++              return render(body)
++            }
+             if (!mdxHTMLLoader) {
 diff --git a/node_modules/gatsby-plugin-mdx/loaders/mdx-loader.js b/node_modules/gatsby-plugin-mdx/loaders/mdx-loader.js
 --- a/node_modules/gatsby-plugin-mdx/loaders/mdx-loader.js
 +++ b/node_modules/gatsby-plugin-mdx/loaders/mdx-loader.js
-@@ -7,1 +7,2 @@
+@@ -7,2 +7,3 @@
  const { createRequireFromPath, slash } = require(`gatsby-core-utils`)
 +const filesByCompilation = new WeakMap()
-@@ -131,1 +132,4 @@
+
+@@ -130,7 +131,7 @@
+
 -  let fileNode = getNodes().find(
+-    node =>
+-      node.internal.type === `File` &&
+-      node.absolutePath === slash(this.resourcePath)
+-  )
 +  if (!filesByCompilation.has(this._compilation)) {
-+    filesByCompilation.set(this._compilation, getNodesByType(`File`))
++    const files = getNodesByType(`File`)
++    filesByCompilation.set(this._compilation, new Map(files.map(file => [file.absolutePath, file])))
 +  }
-+  let fileNode = filesByCompilation.get(this._compilation).find(
++  let fileNode = filesByCompilation.get(this._compilation).get(slash(this.resourcePath))
+   let isFakeFileNode = false
+@@ -151,3 +152,3 @@
+     if (options.lessBabel) {
+-      ;({ mdxNode } = await createMdxNodeLessBabel({
++      ;({ mdxNode } = createMdxNodeLessBabel({
+         id: `fakeNodeIdMDXFileABugIfYouSeeThis`,
+@@ -156,4 +157,2 @@
+         options,
+-        getNodesByType,
+-        getNode: rawGetNode,
+       }))
+@@ -182,3 +181,3 @@
+   // check needs to happen first.
+-  if (!hasDefaultExport(content, options) && !!defaultLayout) {
++  if (defaultLayout && !hasDefaultExport(content, options)) {
+     debug(`inserting default layout`, defaultLayout)
+diff --git a/node_modules/gatsby-plugin-mdx/utils/gen-mdx.js b/node_modules/gatsby-plugin-mdx/utils/gen-mdx.js
+--- a/node_modules/gatsby-plugin-mdx/utils/gen-mdx.js
++++ b/node_modules/gatsby-plugin-mdx/utils/gen-mdx.js
+@@ -3,2 +3,4 @@
+ const mdx = require(`@mdx-js/mdx`)
++const visit = require(`unist-util-visit`)
++const toString = require(`mdast-util-to-string`)
+ const objRestSpread = require(`@babel/plugin-proposal-object-rest-spread`)
+@@ -106,3 +108,3 @@
+   const compiler = mdx.createMdxAstCompiler(options)
+-  results.mdast = compiler.parse(content)
++  if (!isLoader) results.mdast = compiler.parse(content)
+
+@@ -281,51 +283,9 @@
+
+-async function findImportsExports({
+-  mdxNode,
+-  rawInput,
+-  absolutePath = null,
+-  options,
+-  getNode,
+-  getNodes,
+-  getNodesByType,
+-  reporter,
+-  cache,
+-  pathPrefix,
+-  ...helpers
+-}) {
++function parseMetadata(rawInput, options) {
+   const { data: frontmatter, content } = grayMatter(rawInput, options)
+-
+-  const gatsbyRemarkPluginsAsRemarkPlugins =
+-    await getSourcePluginsAsRemarkPlugins({
+-      gatsbyRemarkPlugins: options.gatsbyRemarkPlugins,
+-      mdxNode,
+-      getNode,
+-      getNodes,
+-      getNodesByType,
+-      reporter,
+-      cache,
+-      pathPrefix,
+-      compiler: {
+-        parseString: () => compiler.parse.bind(compiler),
+-        generateHTML: ast => mdx(ast, options),
+-      },
+-      ...helpers,
+-    })
+-
+-  const compilerOptions = {
+-    filepath: absolutePath,
+-    ...options,
+-    remarkPlugins: [
+-      ...options.remarkPlugins,
+-      ...gatsbyRemarkPluginsAsRemarkPlugins,
+-    ],
+-  }
+-  const compiler = mdx.createCompiler(compilerOptions)
+-
+-  const fileOpts = { contents: content }
+-  if (absolutePath) {
+-    fileOpts.path = absolutePath
+-  }
+-
+-  let mdast = await compiler.parse(fileOpts)
+-  mdast = await compiler.run(mdast, fileOpts)
++  const mdast = mdx.createMdxAstCompiler(options).parse(content)
++  const headings = []
++  visit(mdast, `heading`, heading => {
++    headings.push({ value: toString(heading), depth: heading.depth })
++  })
+
+@@ -357,2 +317,3 @@
+     frontmatter,
++    headings,
+     scopeImports: imports,
+@@ -363,2 +324,2 @@
+
+-module.exports.findImportsExports = findImportsExports
++module.exports.parseMetadata = parseMetadata
+diff --git a/node_modules/gatsby-plugin-mdx/utils/create-mdx-node.js b/node_modules/gatsby-plugin-mdx/utils/create-mdx-node.js
+--- a/node_modules/gatsby-plugin-mdx/utils/create-mdx-node.js
++++ b/node_modules/gatsby-plugin-mdx/utils/create-mdx-node.js
+@@ -5,3 +5,3 @@
+
+-const { findImportsExports } = require(`../utils/gen-mdx`)
++const { parseMetadata } = require(`../utils/gen-mdx`)
+
+@@ -52,10 +52,5 @@
+
+-async function createMdxNodeLessBabel({ id, node, content, ...helpers }) {
+-  const { frontmatter, scopeImports, scopeExports, scopeIdentifiers } =
+-    await findImportsExports({
+-      mdxNode: node,
+-      rawInput: content,
+-      absolutePath: node.absolutePath,
+-      ...helpers,
+-    })
++function createMdxNodeLessBabel({ id, node, content, options }) {
++  const { frontmatter, headings, scopeImports, scopeExports, scopeIdentifiers } =
++    parseMetadata(content, options)
+
+@@ -77,2 +72,3 @@
+   mdxNode.excerpt = frontmatter.excerpt
++  mdxNode.headings = headings
+   mdxNode.exports = scopeExports
+diff --git a/node_modules/gatsby-plugin-mdx/gatsby/on-create-node.js b/node_modules/gatsby-plugin-mdx/gatsby/on-create-node.js
+--- a/node_modules/gatsby-plugin-mdx/gatsby/on-create-node.js
++++ b/node_modules/gatsby-plugin-mdx/gatsby/on-create-node.js
+@@ -110,15 +110,3 @@
+   content,
+-  {
+-    node,
+-    loadNodeContent,
+-    actions,
+-    createNodeId,
+-    getNode,
+-    getNodes,
+-    getNodesByType,
+-    reporter,
+-    cache,
+-    pathPrefix,
+-    ...helpers
+-  },
++  { node, actions, createNodeId, cache },
+   options
+@@ -126,21 +114,9 @@
+   const { createNode, createParentChildLink } = actions
+-
+-  const { mdxNode, scopeIdentifiers, scopeImports } =
+-    await createMdxNodeLessBabel({
+-      id: createNodeId(`${node.id} >>> Mdx`),
+-      node,
+-      content,
+-      getNode,
+-      getNodes,
+-      getNodesByType,
+-      reporter,
+-      cache,
+-      pathPrefix,
+-      options,
+-      loadNodeContent,
+-      actions,
+-      createNodeId,
+-      ...helpers,
+-    })
++  const { mdxNode, scopeIdentifiers, scopeImports } = createMdxNodeLessBabel({
++    id: createNodeId(`${node.id} >>> Mdx`),
++    node,
++    content,
++    options,
++  })
+
+   createNode(mdxNode)
