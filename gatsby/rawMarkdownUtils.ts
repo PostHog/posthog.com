@@ -50,22 +50,33 @@ export const generateRawMarkdownPages = async (pageSlugs: string[]) => {
 
     const filteredSlugs = pageSlugs.filter((slug) => !excludeTerms.some((term) => slug.includes(term)))
     const uniqueSlugs = Array.from(new Set(filteredSlugs))
-    const workerCount = Math.min(16, availableParallelism(), uniqueSlugs.length)
-    const batches = Array.from({ length: workerCount }, (): string[] => [])
-    uniqueSlugs.forEach((slug, index) => batches[index % workerCount].push(slug))
+    const batchSize = 4
+    const batchCount = Math.ceil(uniqueSlugs.length / batchSize)
+    const batches = Array.from({ length: batchCount }, (): string[] => [])
+    uniqueSlugs.forEach((slug, index) => batches[index % batchCount].push(slug))
 
-    const conversions = batches.map(
+    const titles = new Map<string, string>()
+    const workerCount = Math.min(16, availableParallelism(), batchCount)
+    let nextBatch = workerCount
+    const conversions = batches.slice(0, workerCount).map(
         (slugs) =>
-            new Promise<Array<[string, string]>>((resolve, reject) => {
+            new Promise<void>((resolve, reject) => {
                 const worker = new Worker(path.resolve('gatsby/markdownWorker.ts'), {
                     workerData: { slugs, publicPath, signpost: AGENT_SIGNPOST, docsSignpost: DOCS_AGENT_SIGNPOST },
                 })
-                worker.once('message', resolve)
+                worker.on('message', (pages: Array<[string, string]>) => {
+                    for (const [slug, title] of pages) titles.set(slug, title)
+                    worker.postMessage(batches[nextBatch++] ?? null)
+                })
                 worker.once('error', reject)
+                worker.once('exit', (code) => {
+                    if (code === 0) resolve()
+                    else reject(new Error(`Markdown worker exited with code ${code}`))
+                })
             })
     )
 
-    const titles = new Map((await Promise.all(conversions)).flat())
+    await Promise.all(conversions)
     return uniqueSlugs.flatMap((slug) => {
         const title = titles.get(slug)
         return title ? [{ slug, title, url: `https://posthog.com${slug}.md` }] : []
