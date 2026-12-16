@@ -3239,11 +3239,16 @@
         },
         {
             "source": "/product-features/self-hosted",
-            "destination": "/product-os"
+            "destination": "/warehouse"
         },
         {
             "source": "/product-features/event-autocapture",
-            "destination": "/product-os"
+            "destination": "/warehouse"
+        },
+        {
+            "source": "/product-os",
+            "destination": "/warehouse",
+            "statusCode": 301
         },
         {
             "source": "/product-features/trends",
@@ -4673,7 +4678,7 @@
         },
         {
             "source": "/product-os/features",
-            "destination": "/product-os"
+            "destination": "/warehouse"
         },
         {
             "source": "/docs/integrate/webhooks:ext(\\.md)?",
