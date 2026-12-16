@@ -109,6 +109,8 @@ export default function FeaturedHoggieCallout({
     hoggieSide = 'left',
     interactive = true,
     hoggieLines = [],
+    hoggieLinesOnly = false,
+    boxColor = 'bg-lemon-lighter',
     tight = false,
 }: FeaturedHoggieCalloutProps): JSX.Element {
     const side = SIDES[hoggieSide]
@@ -154,7 +156,7 @@ export default function FeaturedHoggieCallout({
 
     // A random line that is not the line the hog just said.
     const poke = () => {
-        const lines = [...STANDARD_LINES, ...hoggieLines]
+        const lines = hoggieLinesOnly && hoggieLines.length > 0 ? hoggieLines : [...STANDARD_LINES, ...hoggieLines]
         const fresh = lines.filter((line) => line !== lastLine.current)
         const line = fresh[Math.floor(Math.random() * fresh.length)] ?? lines[0]
         lastLine.current = line
@@ -174,7 +176,7 @@ export default function FeaturedHoggieCallout({
             className={`@container not-prose ${tight ? 'mt-8 mb-6' : 'mt-12 mb-8'} ${className}`}
         >
             <div
-                className={`relative flex flex-col rounded-[8px] border border-solid border-primary bg-lemon-lighter dark:bg-accent text-primary ${
+                className={`relative flex flex-col rounded-[8px] border border-solid border-primary ${boxColor} dark:bg-accent text-primary ${
                     tight
                         ? 'p-4 @md:pl-[136px] @md:min-h-[136px] @md:justify-center'
                         : `p-5 @xl:py-7 @4xl:justify-center ${side.box} ${sizedBox}`

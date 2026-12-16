@@ -1,4 +1,6 @@
 import React from 'react'
+import { HedgehogSelfie } from '@posthog/brand/hoggies'
+import HoggieCallout from 'components/HoggieCallout'
 import Link from 'components/Link'
 import { IconInstagram, IconLinkedIn, IconXNotTwitter, IconYouTube, type IconProps } from 'components/OSIcons'
 import creators from '../../../../contents/learn/creators.json'
@@ -13,6 +15,25 @@ type FeaturedVideo = Video & { avatar?: string; note?: string; socials?: Social[
 
 const FEATURED = creators.featured as FeaturedVideo[]
 const MORE = creators.more as Video[]
+
+// The "Hit us up" callout at the end of the page opens an email to the creators inbox.
+const CREATORS_EMAIL = 'creators@posthog.com'
+
+// What the selfie hog says when poked. 24 characters or fewer (see the HoggieCallout README).
+const CREATOR_HOG_LINES = [
+    'Smash that like button!',
+    'Like and subscribe!',
+    'Hit the bell!',
+    'Link in bio.',
+    'Wait, are we live?',
+    'Let me get my good angle',
+    'Ring light: on.',
+    'Take 47. Action!',
+    'Hog vlog, day 1.',
+    'Doing my thumbnail face',
+    'Chapters in description',
+    'Content, but make it hog',
+]
 
 // The TikTok note, in currentColor so it matches the dark X icon. Only this page uses it, so it lives here.
 const IconTikTok = ({ className = '', ...props }: IconProps): JSX.Element => (
@@ -233,6 +254,21 @@ export default function LearnCreators(): JSX.Element {
                     <MoreVideo key={video.youtubeId} video={video} />
                 ))}
             </ul>
+            <HoggieCallout
+                layout="featured"
+                tight
+                hoggie={HedgehogSelfie}
+                hoggieTitle="A hedgehog taking a selfie"
+                ariaLabel="Make videos building products?"
+                title="Make videos building products?"
+                description="We'd love to see what you make and maybe feature it here."
+                buttonLabel="Hit us up"
+                to={`mailto:${CREATORS_EMAIL}`}
+                hoggieLines={CREATOR_HOG_LINES}
+                hoggieLinesOnly
+                boxColor="bg-brand-purple-lighter"
+                className="!mt-16"
+            />
         </section>
     )
 }
