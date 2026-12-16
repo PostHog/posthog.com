@@ -16,7 +16,7 @@ const CursorMark = ({ className }: { className?: string }) => (
 
 export const CLAUDE_CLAY = '#D97757'
 
-const AppTile = ({ className, children }: { className: string; children: React.ReactNode }) => (
+export const AppTile = ({ className, children }: { className: string; children: React.ReactNode }) => (
     <span
         className={cn(
             'relative flex size-full items-center justify-center overflow-hidden rounded-[22%] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.25),0_1px_2px_rgba(0,0,0,0.25)]',
