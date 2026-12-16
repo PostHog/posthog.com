@@ -18,7 +18,7 @@ const usePageVisible = (): boolean => {
 }
 
 export function useEventClock(
-    ref: RefObject<HTMLElement>,
+    ref: RefObject<Element>,
     {
         loopMs,
         boundaries,

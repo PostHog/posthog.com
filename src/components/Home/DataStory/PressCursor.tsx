@@ -66,14 +66,10 @@ export const PressCursor = ({
     )
 }
 
+export const POINTER_PATH = 'M1 1 L1 16 L5 12 L8 19 L11 18 L8 11 L14 11 Z'
+
 export const PointerGlyph = () => (
     <svg viewBox="0 0 16 20" className="block size-full">
-        <path
-            d="M1 1 L1 16 L5 12 L8 19 L11 18 L8 11 L14 11 Z"
-            fill="black"
-            stroke="white"
-            strokeWidth="1.4"
-            strokeLinejoin="round"
-        />
+        <path d={POINTER_PATH} fill="black" stroke="white" strokeWidth="1.4" strokeLinejoin="round" />
     </svg>
 )
