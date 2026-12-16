@@ -18,7 +18,11 @@ At PostHog, we offer two ways to track events: [autocapture](/docs/product-analy
 
 Unlike other tools, PostHog doesn't require you to pre-define or set up events. We can autocapture them for you. This makes it easy to start capturing data like pageviews, clicks, and form submissions.
 
-The fastest way to set up autocapture is to copy the snippet below and paste it into your site’s HTML in the `<head>` tags. This should be an HTML page that acts as a base or template page (with other scripts your page loads) to ensure all possible events are captured.
+The fastest way to set up autocapture is to run the [AI wizard](/docs/ai-engineering/ai-wizard) in your project directory. It detects your framework, installs PostHog, and configures your app:
+
+<WizardCommand />
+
+If you aren't using a framework, copy the snippet below and paste it into your site’s HTML in the `<head>` tags. This should be an HTML page that acts as a base or template page (with other scripts your page loads) to ensure all possible events are captured.
 
 ```html
 <script>
