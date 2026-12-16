@@ -159,7 +159,7 @@ Members appear without opting in. An opt-out is not built yet.
 
 ### The Learn sting
 
-The hero's TV (`Show/HeroTv.tsx`) shows analog static (`Show/WaveStatic.tsx`): wavy bands in brand colours with noise and scanlines, drawn on a 96×72 canvas at about 24 fps and scaled up with hard pixels. A big yellow play button (brand yellow, `#FFA81C`) sits on the screen. Pressing it starts the show (`Show/index.tsx`), over the whole Reader view, sidebar included:
+The hero's TV (`Show/HeroTv.tsx`) shows analog static (`Show/WaveStatic.tsx`): wavy grey bands with noise and scanlines, drawn on a 96×72 canvas at about 12 fps and scaled up with hard pixels. A big yellow play button (brand yellow, `#FFA81C`) sits on the screen. Pressing it starts the show (`Show/index.tsx`), over the whole Reader view, sidebar included:
 
 1. The page dims and the camera pushes into the TV's screen until the static fills the window. As it does, the "How to PostHog" tape loads into the slot and the door shuts behind it.
 2. The Learn sting plays full window, with sound (hosted on Wistia, media `yw2fwhga4x`, learn-bumper, `STING_SRC` in `Show/index.tsx`, 1080p, 11.95 s, a placeholder for the intro video). The click starts and stops the video at once, so the browser lets it play with sound a moment later.
