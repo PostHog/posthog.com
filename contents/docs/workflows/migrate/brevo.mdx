@@ -78,6 +78,7 @@ import { PostHog } from "posthog-node"
 const posthog = new PostHog("<ph_project_token>", {
     host: "<ph_client_api_host>",
     secretKey: process.env.POSTHOG_PROJECT_SECRET_API_KEY,
+    enableLocalEvaluation: false,
 })
 
 const { error } = await posthog.emails.send({
@@ -117,7 +118,7 @@ const { error } = await posthog.emails.send({
 })
 ```
 
-A send to an address on the [suppression list](/docs/workflows/email/suppression) fails with `recipient_suppressed`. Don't retry it.
+A send fails with `recipient_suppressed` when the address came over from Brevo's blocked contacts, or has hard-bounced since. Don't retry it. A spam complaint after the move blocks only marketing email. See [suppression list](/docs/workflows/email/suppression).
 
 ### Watch for
 

@@ -41,8 +41,8 @@ Loops shares about 30 emails a minute, so a large account takes a while. If an i
 ## Bring over your contacts
 
 1. Export your audience from Loops as a CSV file.
-2. Upload the unsubscribed contacts on the [**Opt-outs**](https://app.posthog.com/workflows/opt-outs) tab with **Import CSV**, so they don't get marketing email.
-3. Add the addresses Loops suppressed for bounces or spam complaints to the [suppression list](/docs/workflows/email/suppression) before your first send, with **Add address** or in bulk with the [suppressions API](/docs/api/email-subscriptions-2), and leave them out of your cohort.
+2. Upload the unsubscribed contacts on the [**Opt-outs**](https://app.posthog.com/workflows/opt-outs) tab with **Import CSV**, so they don't get marketing email. For a contact who left one mailing list but is still subscribed, add a row with that list's category key in a `category_key` column. Imported list keys start with `loops_`.
+3. Add the addresses Loops suppressed for bounces or spam complaints to the [suppression list](/docs/workflows/email/suppression) before your first send, with **Add address** or in bulk with the [suppressions API](/docs/api/email-subscriptions-2), and leave them out of your cohort. Add bounces with the reason `bounce`, so they block transactional email too.
 4. Upload the rest to a [cohort](/docs/data/cohorts). A cohort only matches people PostHog already has, so first send PostHog any contact it doesn't know yet, with their email as a person property.
 
 ## Switch your sending
@@ -79,6 +79,7 @@ import { PostHog } from "posthog-node"
 const posthog = new PostHog("<ph_project_token>", {
     host: "<ph_client_api_host>",
     secretKey: process.env.POSTHOG_PROJECT_SECRET_API_KEY,
+    enableLocalEvaluation: false,
 })
 
 const { error } = await posthog.emails.send({
@@ -92,7 +93,7 @@ const { error } = await posthog.emails.send({
 })
 ```
 
-A send to an address on the [suppression list](/docs/workflows/email/suppression) fails with `recipient_suppressed`. Don't retry it.
+A send to an address that hard-bounced fails with `recipient_suppressed`. Don't retry it. Spam complaints block only marketing email. See [suppression list](/docs/workflows/email/suppression).
 
 ### Watch for
 
@@ -100,6 +101,6 @@ A send to an address on the [suppression list](/docs/workflows/email/suppression
 - **Drafts:** an email that isn't published in Loops comes over as its current draft, and its notes say so.
 - **Senders:** Loops doesn't share its sending domain, so PostHog picks the sender whose address starts with the same name, and notes it on the email. Check each one, and choose a sender where it found none.
 - **Contact properties in campaigns:** `firstName` and `lastName` read the `first_name` and `last_name` person properties, and other properties read the person property with the same name. Send them to PostHog for your people.
-- **Mailing lists:** when you send an imported campaign, choose the category of the list it went to in Loops, so people who left that list don't get it.
+- **Mailing lists:** when you send an imported campaign, choose the category of the list it went to in Loops. The import creates the category but not who left the list, so add those opt-outs first, as in [bring over your contacts](#bring-over-your-contacts).
 
 See [switch over safely](/docs/workflows/migrate#switch-over-safely) for the full checklist.
