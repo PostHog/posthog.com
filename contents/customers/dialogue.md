@@ -18,13 +18,13 @@ He can describe it now, and in just one word: "metrics". Even better, the key me
 
 Dialogue runs an AI-moderated user and market research platform used by companies such as Google, Meta, TikTok, and Wayfair. Its AI interviewer, George, talks to participants, asks follow-ups, and watches them click through websites in usability tests.
 
-Behind the product is a small, seed-stage team, and PostHog helps them cover a lot of ground: [Destinations](/docs/data-pipelines/destinations/slack) pipe customer feedback into Slack, [Session Replay](/session-replay) shows where users get stuck, [Feature Flags](/feature-flags) gate releases, and [AI Observability](/ai-observability) traces George's tool calls and responses. And PostHog's Slack agent brings all of this together into their everyday conversations.
+Behind the product is a small, seed-stage team, and PostHog helps them cover a lot of ground: [Real time destinations](/docs/data-pipelines/destinations/slack) pipe customer feedback into Slack, [Session Replay](/session-replay) shows where users get stuck, [Feature Flags](/feature-flags) gate releases, and [AI Observability](/ai-observability) traces George's tool calls and responses. And PostHog's Slack agent brings all of this together into their everyday conversations.
 
 ## On call with @PostHog
 
 Like many engineering teams, Dialogue's devs take turns on call. "This week I'm the shield," Aaron says. "I protect the other engineers' time and let them work on their projects."
 
-On call, Aaron watches two main Slack channels. One carries infrastructure alerts from Google Cloud. The other, #product-logs, is where customer feedback lands, and it gets there through PostHog destinations. The team didn't build the destinations by hand. They used the [PostHog MCP](/mcp) and had Claude do the setup.
+On call, Aaron watches two main Slack channels. One carries infrastructure alerts from Google Cloud. The other, #product-logs, is where customer feedback lands, and it gets there through PostHog real time destinations. The team didn't build the destinations by hand. They used the [PostHog MCP](/mcp) and had Claude do the setup.
 
 When feedback lands in #product-logs, the on-call engineer replies in the thread and [tags PostHog](/docs/slack), often with a simple prompt like "look at the replay, help me triage this". The bot reads the whole thread before responding, so the feedback report itself is all the context PostHog needs to find the session, watch the replay, work out what happened, and report back in the thread.
 
