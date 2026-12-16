@@ -60,40 +60,31 @@ const generateMarkdownArtifacts = async (graphql: any) => {
                     fields {
                         slug
                     }
-                    frontmatter {
-                        title
-                    }
                 }
             }
             allSdkMarkdownReference {
                 nodes {
                     slug
-                    title
                 }
             }
         }
     `)) as {
         data: {
-            allMdx: { nodes: Array<{ fields: { slug: string }; frontmatter: { title: string } }> }
-            allSdkMarkdownReference: { nodes: Array<{ slug: string; title: string }> }
+            allMdx: { nodes: Array<{ fields: { slug: string } }> }
+            allSdkMarkdownReference: { nodes: Array<{ slug: string }> }
         }
     }
 
     const filteredPages = await generateRawMarkdownPages([
-        ...docsQuery.data.allMdx.nodes.map((node) => ({
-            ...node,
-            fields: { ...node.fields, slug: pocketGuideDestination(node.fields.slug) },
-        })),
+        ...docsQuery.data.allMdx.nodes.map((node) => pocketGuideDestination(node.fields.slug)),
         // SDK references from Strapi aren't MDX (gatsby/sdkMarkdownReferences.js), but get a .md copy like the docs.
-        ...docsQuery.data.allSdkMarkdownReference.nodes.map(({ slug, title }) => ({
-            fields: { slug },
-            frontmatter: { title },
-        })),
+        ...docsQuery.data.allSdkMarkdownReference.nodes.map(({ slug }) => slug),
     ])
     // Include product documentation and learning pages, excluding the handbook.
-    const docsPages = filteredPages.filter((page) => /^\/(docs|learn)\//.test(page.fields.slug))
+    const docsPages = filteredPages.filter((page) => /^\/(docs|learn)\//.test(page.slug))
+    if (docsPages.length === 0) throw new Error('No documentation or learning pages were exported to Markdown')
     // Comparison pages get their own llms.txt section, for agents asked how PostHog compares with other tools.
-    const comparePages = filteredPages.filter((page) => page.fields.slug.startsWith('/compare/'))
+    const comparePages = filteredPages.filter((page) => page.slug.startsWith('/compare/'))
     generateLlmsTxt(docsPages, comparePages, billingProducts)
 
     // Generate the self-driving platform overview + per-product markdown for LLMs/agents

@@ -9,6 +9,15 @@ require('dotenv').config({
     path: `.env.${process.env.NODE_ENV}`,
 })
 
+if (process.env.NODE_ENV === 'production') {
+    const cpus = module.require('node:os').availableParallelism()
+    if (cpus > 10) process.env.GATSBY_CPU_COUNT ??= String(Math.ceil(cpus / 2))
+
+    if (process.env.GATSBY_WORKER_POOL_WORKER) {
+        module.require('gatsby/dist/utils/cache-lmdb').default.getStore()
+    }
+}
+
 module.exports = {
     developMiddleware: (app) => {
         ;['luma-events', 'notion-events', 'posthog-desktop-pricing'].forEach((route) => {
