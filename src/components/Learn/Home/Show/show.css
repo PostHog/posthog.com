@@ -1,0 +1,21 @@
+/* The tape's handwritten label. Permanent Marker, Apache License 2.0 (art/PermanentMarker-LICENSE.txt). */
+@font-face {
+    font-family: 'Permanent Marker';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./art/PermanentMarker-latin.woff2') format('woff2');
+}
+
+/* Home sections ease in as they scroll into view. With reduced motion they are simply there. */
+@media (prefers-reduced-motion: no-preference) {
+    .learn-reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.5s ease-out, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .learn-reveal.is-revealed {
+        opacity: 1;
+        transform: none;
+    }
+}
