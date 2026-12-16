@@ -215,15 +215,7 @@ const TeamRow = React.memo(function TeamRow({ team, index, count, isActive, onSe
     const crest = getImage(team.miniCrest)
     const label = (
         <>
-            {crest ? (
-                <GatsbyImage image={crest} alt="" className="size-8 shrink-0" />
-            ) : (
-                <CloudinaryImage
-                    alt=""
-                    className="size-8 shrink-0"
-                    src="https://res.cloudinary.com/dmukukwp6/image/upload/crest_mini_default_def12aa14a.png"
-                />
-            )}
+            <span className="size-8 shrink-0" />
             <span className="group-hover:underline">{team.name}</span>
         </>
     )
@@ -235,6 +227,17 @@ const TeamRow = React.memo(function TeamRow({ team, index, count, isActive, onSe
             className="group absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-2 px-4 will-change-transform hover:!opacity-100"
             style={{ height: ROW_HEIGHT, ...rowStyle(wrappedOffset(index, count)) }}
         >
+            <span className="pointer-events-none absolute left-4 top-1/2 size-8 -translate-y-1/2">
+                {crest ? (
+                    <GatsbyImage image={crest} alt="" className="size-8" />
+                ) : (
+                    <CloudinaryImage
+                        alt=""
+                        className="size-8"
+                        src="https://res.cloudinary.com/dmukukwp6/image/upload/crest_mini_default_def12aa14a.png"
+                    />
+                )}
+            </span>
             {isActive ? (
                 <PreviewLink
                     to={`/teams/${team.slug}`}
