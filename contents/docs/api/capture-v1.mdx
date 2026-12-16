@@ -28,7 +28,7 @@ Capture v1 has two endpoints: one for analytics events and one for AI events. Bo
 
 Use `https://us.i.posthog.com` for US Cloud and `https://eu.i.posthog.com` for EU Cloud. Both endpoints accept POST only.
 
-Self-hosted (hobby) instances serve both endpoints from PostHog commit `1d6f4d0` (October 21, 2026) onward. [Upgrade your instance](/docs/self-host#upgrading) before you move an SDK to capture v1. An older instance doesn't serve one or both endpoints. Server SDKs on capture v1 drop events that still get a `404` after their retries.
+Self-hosted (hobby) instances serve both endpoints from PostHog commit `1d6f4d0` (October 21, 2026) onward. [Upgrade your instance](/docs/self-host#upgrading) before you move an SDK to capture v1. An older instance doesn't serve one or both endpoints. Server SDKs on capture v1 drop events that still get a `404` after their retries. Mobile SDKs keep those events queued and retry them. Events stored on the device are sent once your instance serves the endpoint, unless the queue fills up first. Events kept only in memory, such as with React Native's `persistence: 'memory'`, are lost if the app closes before then.
 
 If you send through a reverse proxy, update it before you move an SDK to capture v1. See the [proxy reference](/docs/advanced/proxy/proxy-reference) for the full checklist. The proxy must:
 
@@ -51,7 +51,7 @@ Every request needs these headers. A missing or malformed header rejects the who
 
 | Header | Required | Value |
 |---|---|---|
-| `Authorization` | Yes | `Bearer <ph_project_token>`, using your [project token](https://app.posthog.com/project/settings). A personal API key (`phx_…`) is refused. |
+| `Authorization` | Yes | `Bearer <ph_project_token>`, using your [project token](https://app.posthog.com/project/settings). A personal API key (`phx_…`) or another secret key, such as a project secret API key (`phs_…`), is refused. |
 | `Content-Type` | Yes | `application/json` |
 | `User-Agent` | Yes | Any value that identifies your client |
 | `PostHog-Sdk-Info` | Yes | `<library>/<version>`, for example `my-backend/1.2.0`. PostHog uses it to fill in `$lib` and `$lib_version` on events that don't set them. See [library name and version](#library-name-and-version). |
@@ -139,7 +139,7 @@ Options control how PostHog processes an event. They replace the legacy option p
 
 | Option | Type | What it does | Replaces |
 |---|---|---|---|
-| `process_person_profile` | Boolean | `false` sends an [anonymous event](/docs/data/anonymous-vs-identified-events) that doesn't create or update a person profile | `$process_person_profile` |
+| `process_person_profile` | Boolean | `false` doesn't create or update a person profile. If the distinct ID doesn't belong to a person yet, the event is an [anonymous event](/docs/data/anonymous-vs-identified-events). If it does, the event is still linked to that person and, unless PostHog has turned off person processing for your project, billed as an identified event | `$process_person_profile` |
 | `cookieless_mode` | Boolean | `true` processes the event with [cookieless tracking](/tutorials/cookieless-tracking) | `$cookieless_mode` |
 | `disable_skew_correction` | Boolean | `true` keeps your `timestamp` as sent instead of [correcting for clock skew](#timestamps-and-clock-skew), unless it's more than 23 hours in the future | `$ignore_sent_at` |
 | `product_tour_id` | String | Links the event to a product tour. You rarely need it | `$product_tour_id` |
@@ -202,7 +202,7 @@ PostHog SDKs always send these types. If you change an event in a hook such as `
 | `uuid` repeated in one request | Each UUID once | The first event is kept, later copies are dropped and counted in `duplicates_dropped` |
 | `created_at` | Present, RFC 3339 | `400`, nothing stored: `request_parsing_error` if missing or `null`, `invalid_batch` if not RFC 3339 |
 | Required headers | All present ([headers](#headers)) | `400` `missing_required_headers`; `401` `missing_authorization` for `Authorization` |
-| `Authorization` | `Bearer <ph_project_token>` | `400` `invalid_header_value` without `Bearer`; `401` `invalid_api_token` for a malformed token or a personal API key |
+| `Authorization` | `Bearer <ph_project_token>` | `400` `invalid_header_value` without `Bearer`; `401` `invalid_api_token` for a malformed token, a personal API key, or another secret key |
 | `PostHog-Request-Id`, `PostHog-Attempt`, `PostHog-Request-Timestamp` | A UUID, a whole number from 1, and an RFC 3339 time | `400` `invalid_header_value` |
 | `Content-Type` | `application/json` | `415` `unsupported_content_type` |
 | `Content-Encoding` | None, or `gzip`, `deflate`, `br`, or `zstd` (not `identity`) | `415` `unsupported_encoding` |
@@ -242,7 +242,7 @@ The request body limits above are for PostHog Cloud. On a self-hosted instance, 
 |---|---|---|
 | `200` | PostHog read the batch. Check the [result for each event](#per-event-results). | Only events with result `retry` |
 | `400` | The whole request is invalid, for example a missing header, bad JSON, an empty batch, or an invalid `uuid`. Nothing was stored. | No. Fix the request. |
-| `401` | The project token is missing or malformed, or you used a personal API key. A well-formed token that doesn't match a project still gets `200`, with `ok` for every event, but nothing is stored. | No |
+| `401` | The project token is missing or malformed, or you used a personal API key or another secret key. A well-formed token that doesn't match a project still gets `200`, with `ok` for every event, but nothing is stored. | No |
 | `402` | Nothing in this request is stored, and the response has no per-event results. You get it when billing quotas leave no event in the request to store. Exception, survey, and AI events count only against their own product's quota, not your product analytics event [billing limit](/docs/billing/limits-alerts). If some events in the request can still be stored, you get `200` instead, and only the events over a quota are dropped. | No. Raise or remove the limit. |
 | `404` | Nothing serves this path, for example a self-hosted instance that predates capture v1 or a proxy that doesn't forward it | Yes. If it keeps failing, check the host, your proxy, and your instance version. |
 | `408` | The request timed out while PostHog read it | Yes |

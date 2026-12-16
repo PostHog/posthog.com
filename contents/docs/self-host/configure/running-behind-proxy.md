@@ -49,6 +49,7 @@ If you're setting up a proxy to protect your PostHog instance and prevent access
 | `/static/recorder-v2.js`| Frontend javascript code that loads recordings v2 in `posthog-js`.                      |
 | `/static/recorder.js`| Frontend javascript code that loads recordings in `posthog-js`.                            |
 | `/static/surveys.js`| Frontend javascript code that loads surveys in `posthog-js`.                                |
+| `/static/web-experiments.js`| Frontend javascript code that sanitizes text and HTML changes in no-code web experiments in `posthog-js`. |
 | `/track`           | Endpoint for ingesting/capturing events.                                                     |
 
 ## NGINX config (Recommended)

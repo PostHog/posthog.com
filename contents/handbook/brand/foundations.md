@@ -98,14 +98,14 @@ Beyond literally communicating what PostHog is and what it does, we want to [equ
 - We provide all the tools developers need to build successful products. All of them are powerful, but require expertise to use effectively. Some don't even know these tools exist. We help build this expertise by providing world-class docs, tutorials, and technical content.
 - Anyone can build successful products. Developers don't need product managers or data analysts to tell them what to build. Formerly "non-technical" people don't need developers to write code for them. With the right tools and knowledge, anyone is capable of making product decisions themselves.
 - Talking to users, shipping what they want fast, debugging and fixing issues, measuring impact, and iterating is the core loop of building successful products.
-- PostHog aims to do "the right thing" for our users. We're self-serve with usage-based pricing. We don't have loss leaders and are in it for the long haul. We don't do sleazy marketing or sales tactics. We're open source and transparent. We don't want to be another boring B2B SaaS company, even if that is "optimal for the creation of shareholder value."
+- PostHog aims to do "the right thing" for our users. We're self-serve with usage-based pricing. We only have a loss leader if we lose less on it than our other products bring in from the same customer over time, and we're in it for the long haul. We don't do sleazy marketing or sales tactics. We're open source and transparent. We don't want to be another boring B2B SaaS company, even if that is "optimal for the creation of shareholder value."
 
 ## Why people pick PostHog
 
 - We help engineers build better products, faster.
 - PostHog already has all the data about how people use your product and how your product performs, like usage analytics, error tracking, session replays, logs, traces, and more. This lets you discover and understand issues and their context, but also feeds your self-driving loop.
 - We have all the products and context in one. This means less time spent patching separate services together and paying for them all separately. When builders (and their agents) need a new capability, they can just use PostHog.
-- Our team is technical and speaks the language of developers. Our engineers talk with customers to figure out what to build. Our support team are all former engineers and get into the nitty-gritty of issues. Our sales and CS teams are very technical too. They focus more on your use cases and implementation than steak dinners.
+- Our team is technical and speaks the language of developers. Our engineers talk with customers to figure out what to build. Our <SmallTeam slug="support">support team</SmallTeam> are all former engineers and get into the nitty-gritty of issues. Our sales and CS teams are very technical too. They focus more on your use cases and implementation than steak dinners.
 - We want engineers to self-serve. They can sign up and use all of the features of PostHog for free.
 
 > See [Why buy PostHog](/handbook/growth/sales/why-buy-posthog) and [How we make users happy](/handbook/making-users-happy).

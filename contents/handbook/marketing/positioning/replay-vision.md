@@ -12,7 +12,7 @@ Replay Vision is batch AI analysis of your session replays. Point a scanner at a
 
 There are several YC startups that do this to a much smaller extent as a separate tool, making them quite limited. They also don't have the full data platform and other engineering tools PostHog has. Replay Vision lets you write the criteria, run your scanners continuously, and use the output anywhere in PostHog.
 
-2,500 credits free every month, which is 500 standard observations (or 1,250 lite ones), no credit card. After that, it's a flat $0.01 per credit, roughly $0.02 to $0.15 per observation depending on the model, with no tier upgrade or add-on to buy.
+1,000 credits free every month, which is 200 standard observations (or 500 lite ones), no credit card. After that, it's a flat $0.01 per credit, roughly $0.02 to $0.15 per observation depending on the model, with no tier upgrade or add-on to buy.
 
 ## The unique belief (in terms of Replay Vision)
 
@@ -80,16 +80,16 @@ Any of these can be the champion. The common thread is someone drowning in recor
 
 ## Battle cards
 
-### vs FullStory (StoryAI)
+### vs Fullstory (StoryAI)
 
-**Their approach:** Summaries, Opportunities, and Ask StoryAI. Gemini-powered. The most mature offering, but locked inside FullStory's platform and pricing.
+**Their approach:** Summaries, Opportunities, and Ask StoryAI. Gemini-powered. The most mature offering, but locked inside Fullstory's platform and pricing.
 
 **Where PostHog wins:**
 - No per-run cap. StoryAI analyzes 10 recordings per run; PostHog points a scanner at any filtered set of recordings.
 - Everything past the basics is API-only for them, and gated to Enterprise/Advanced: custom prompts, yes/no monitors, arbitrary labels, scoring on your own criteria. In PostHog all four are in the UI on every plan.
 - Their UI classifier does sentiment and nothing else.
-- Findings come back as queryable events you can chart over time and feed into experiments and cohorts. FullStory returns AI output via API and stops there.
-- Scheduled and continuous runs, plus sampling and coverage controls. FullStory has fixed jobs and no sampling controls.
+- Findings come back as queryable events you can chart over time and feed into experiments and cohorts. Fullstory returns AI output via API and stops there.
+- Scheduled and continuous runs, plus sampling and coverage controls. Fullstory has fixed jobs and no sampling controls.
 - Usage-based pricing against their tier-plus-add-on.
 
 **Where they win, say so:** natural-language search, deep-link citations, mobile replay AI, and proactive alerts are all table stakes both of us have. The maturity argument is real; the lock-in and the 10-per-run ceiling are the openings.
@@ -143,11 +143,11 @@ Any of these can be the champion. The common thread is someone drowning in recor
 - Two bills, one of them for storage you're already paying us for.
 - Session data leaves your platform and lands with a vendor you haven't diligenced.
 - Their output can't come back as events, so nothing charts, nothing feeds an experiment, nothing reaches your Inbox.
-- $0.02 to $0.15 per observation with 500 free every month is hard to beat by adding a vendor.
+- $0.02 to $0.15 per observation with 200 free every month is hard to beat by adding a vendor.
 
 ## Objections
 
-### "We already pay for FullStory, and StoryAI is included."
+### "We already pay for Fullstory, and StoryAI is included."
 
 **Answer:** StoryAI is the most mature product in this space. The ceiling is the opening: 10 recordings per run, and custom prompts, yes/no monitors, arbitrary labels, and scoring on your own criteria are all API-only on Enterprise and Advanced. Their UI classifier does sentiment. So the person with the question usually can't run it, and the run is too small to answer it anyway. On PostHog, scanners cover any filtered set, in the UI, on every plan.
 

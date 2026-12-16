@@ -122,7 +122,7 @@ Here are the SQL queries behind my study. Re-run each one through the PostHog MC
 Then, for each query, three ways to visualize it. Different chart types, one line on what each gets across. Rough is fine.
 ```
 
-Once you're happy with the options, file an Art Request with the Graphics team to polish them. Attach the PNGs, the data behind each one, and a line on what the study is about and what each chart is meant to show.
+Once you're happy with the options, file an Art Request with the <SmallTeam slug="graphics">Graphics team</SmallTeam> to polish them. Attach the PNGs, the data behind each one, and a line on what the study is about and what each chart is meant to show.
 
 ### 6. Review and ship
 
@@ -142,8 +142,8 @@ post killed in review. Be ruthless.
 Sort by how embarrassing it is if it ships. Don't tell me it's good.
 ```
 
-Once you're happy, open the PR on `posthog.com` and tag the Editorial team for review, along with whichever product team owns the data.
+Once you're happy, open the PR on `posthog.com` and tag the <SmallTeam slug="editorial">Editorial team</SmallTeam> for review, along with whichever product team owns the data.
 
 ### 7. Distribute
 
-Flag to the Editorial team for social distribution (make their life easier by linking the Art Request and giving any necessary context).
+Flag to the <SmallTeam slug="editorial">Editorial team</SmallTeam> for social distribution (make their life easier by linking the Art Request and giving any necessary context).

@@ -13,7 +13,7 @@ import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import SyncModes from "../\_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The Semaphore (Semaphore CI) connector syncs workflows, pipelines, and deployment targets into the PostHog data warehouse, so you can analyze your CI/CD data alongside your product data.
+The Semaphore (Semaphore CI) connector syncs workflows, pipelines, deployment targets, organization and project members, deployment history, and flaky test data into the PostHog Data Warehouse, so you can analyze your CI/CD data alongside your product data.
 
 ## Prerequisites
 
@@ -30,9 +30,9 @@ You can generate a personal API token under **Settings** in your [Semaphore acco
 
 You'll be asked for:
 
-- **API token** - Your personal API token from Semaphore account settings
-- **Organization subdomain** - Your organization's subdomain (e.g., `example` for `example.semaphoreci.com`)
-- **Project ID** - The UUID of the project you want to import (find this in your Semaphore project settings)
+- **API token**: Your personal API token from Semaphore account settings
+- **Organization subdomain**: Your organization's subdomain (e.g. `example` for `example.semaphoreci.com`)
+- **Project ID**: The UUID of the project you want to import (find this in your Semaphore project settings)
 
 Each connection imports one project. To import multiple projects, create multiple source connections.
 
@@ -40,13 +40,19 @@ Each connection imports one project. To import multiple projects, create multipl
 
 <SyncModes />
 
-| Table                | Sync mode                   |
-| -------------------- | --------------------------- |
-| `workflows`          | Incremental or full refresh |
-| `pipelines`          | Full refresh                |
-| `deployment_targets` | Full refresh                |
+| Table                    | Sync mode                   |
+| ------------------------ | --------------------------- |
+| `workflows`              | Incremental or full refresh |
+| `pipelines`              | Full refresh                |
+| `deployment_targets`     | Full refresh                |
+| `members`                | Full refresh                |
+| `project_members`        | Full refresh                |
+| `deployment_history`     | Full refresh                |
+| `flaky_tests`            | Full refresh                |
+| `flaky_test_disruptions` | Full refresh                |
+| `flaky_test_history`     | Incremental or full refresh |
 
-The `workflows` table supports incremental sync using the `created_at` timestamp. Pipelines and deployment targets use full refresh, as their states may change after initial creation.
+The `workflows` table supports incremental sync using the `created_at` timestamp. The `flaky_test_history` table supports incremental sync using the `date` field. Each incremental sync reads the last synced day again and merges its updated count into the existing row. The `pipelines`, `deployment_targets`, `members`, `project_members`, `deployment_history`, `flaky_tests`, and `flaky_test_disruptions` tables use full refresh. The `members` table covers the organization. The `project_members`, `deployment_history`, `flaky_tests`, `flaky_test_disruptions`, and `flaky_test_history` tables cover the selected project.
 
 ## Configuration
 

@@ -35,7 +35,9 @@ You'll be asked for:
 
 <SyncModes />
 
-All Hub Planner tables are full refresh. Each sync replaces the contents of the table.
+The `bookings` and `time_entries` tables support incremental sync on `updatedDate`. Each incremental sync fetches only the rows that changed since the last sync. Full refresh is also available for these two tables.
+
+All other Hub Planner tables are full refresh. Each sync replaces the contents of the table.
 
 ## Configuration
 

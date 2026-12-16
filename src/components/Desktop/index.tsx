@@ -16,6 +16,7 @@ import {
     TRASH_SILHOUETTE,
     MCP_SILHOUETTE,
     MCP_VIEWBOX,
+    CLI_SILHOUETTE,
 } from 'components/OSIcons/glyphs'
 import { AppItem } from 'components/OSIcons/AppIcon'
 import ContextMenu from 'components/RadixUI/ContextMenu'
@@ -27,6 +28,7 @@ import NotificationsPanel from 'components/NotificationsPanel'
 import Wallpapers, { getWallpaperGlow } from './Wallpapers'
 import HedgeHogModeEmbed from 'components/HedgehogMode'
 import ReactConfetti from 'react-confetti'
+import { useCopyConfettiZIndex } from 'components/PlatformInstall/confetti'
 import { useToast } from '../../context/Toast'
 import { navigate } from 'gatsby'
 import useDesktopBadges from '../../hooks/useDesktopBadges'
@@ -53,6 +55,12 @@ export const useProductLinks = () => {
                 label: 'MCP',
                 Icon: <GlassIcon path={MCP_SILHOUETTE} viewBox={MCP_VIEWBOX} />,
                 url: '/mcp',
+                source: 'desktop',
+            },
+            {
+                label: 'CLI',
+                Icon: <GlassIcon path={CLI_SILHOUETTE} fillRule="evenodd" />,
+                url: '/cli',
                 source: 'desktop',
             },
             {
@@ -386,29 +394,35 @@ function Desktop() {
                 <HedgeHogModeEmbed />
             </ContextMenu>
             <NotificationsPanel />
-            {confetti && (
-                <div className="fixed inset-0 pointer-events-none">
-                    <ReactConfetti
-                        onConfettiComplete={() => setConfetti(false)}
-                        recycle={false}
-                        numberOfPieces={1200}
-                        gravity={0.12}
-                        initialVelocityY={20}
-                        initialVelocityX={10}
-                        tweenDuration={200}
-                    />
-                    <ReactConfetti
-                        recycle={false}
-                        numberOfPieces={800}
-                        confettiSource={{ x: 0, y: 0, w: window.innerWidth, h: window.innerHeight }}
-                        initialVelocityY={-8}
-                        initialVelocityX={5}
-                        gravity={0.15}
-                        tweenDuration={1}
-                    />
-                </div>
-            )}
+            {confetti && <ConfettiOverlay onComplete={() => setConfetti(false)} />}
         </>
+    )
+}
+
+// useCopyConfettiZIndex subscribes to the full app context, so only this mounted-while-shown child may call it.
+function ConfettiOverlay({ onComplete }: { onComplete: () => void }) {
+    const confettiZIndex = useCopyConfettiZIndex()
+    return (
+        <div className="fixed inset-0 pointer-events-none" style={{ zIndex: confettiZIndex }}>
+            <ReactConfetti
+                onConfettiComplete={onComplete}
+                recycle={false}
+                numberOfPieces={1200}
+                gravity={0.12}
+                initialVelocityY={20}
+                initialVelocityX={10}
+                tweenDuration={200}
+            />
+            <ReactConfetti
+                recycle={false}
+                numberOfPieces={800}
+                confettiSource={{ x: 0, y: 0, w: window.innerWidth, h: window.innerHeight }}
+                initialVelocityY={-8}
+                initialVelocityX={5}
+                gravity={0.15}
+                tweenDuration={1}
+            />
+        </div>
     )
 }
 

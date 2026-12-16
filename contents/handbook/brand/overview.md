@@ -7,7 +7,7 @@ showTitle: true
 It's one of the four major reasons people get recommended PostHog so directly helps us grow. Everyone else is largely terrible at it so it's a massive opportunity to build a long term advantage as a company, and frankly it's fun. It's every interaction we have with our users and comes from how the company itself is designed. It's more than hedgehogs:
 
 * How our [pricing](/blog/session-replay-pricing) works
-* The way we [word](/handbook/content/writing-for-posthog) our emails
+* The way we [word](/handbook/content) our emails
 * The vibe on [sales](/sales) calls
 * _You get it by now_
 
@@ -44,4 +44,4 @@ Be helpful to other companies. We are here to increase the number of successful 
 - [Brand assets (logos, downloads)](/handbook/brand/assets)
 - [Brand foundations](/handbook/brand/foundations)
 - [Requesting artwork](/handbook/brand/art-requests)
-- [Writing for PostHog](/handbook/content/writing-for-posthog)
+- [Writing for PostHog](/handbook/content)

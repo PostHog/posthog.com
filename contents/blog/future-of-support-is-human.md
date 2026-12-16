@@ -34,7 +34,7 @@ The deeper customers go into AI, the more problems call for a human on the other
 
 ## Why "AI as blocker" was always a bad idea
 
-As our support team lead, I've been asked plenty of times what I think of putting AI in front of our support queue. I've always said no. Not because AI isn't useful, but because there's a difference between AI as a tool and AI as a gate.
+As our <SmallTeam slug="support">support team</SmallTeam> lead, I've been asked plenty of times what I think of putting AI in front of our support queue. I've always said no. Not because AI isn't useful, but because there's a difference between AI as a tool and AI as a gate.
 
 A gate is something you have to get past, and it frustrates customers. Support chatbots only handle the simple stuff – the questions already answered in the docs – so anyone with a harder problem learns to type "agent" or "human" three times to reach actual help. No one is trying to be deliberately frustrating, it's just what happens when a harder problem runs into a wall built for easy ones. 
 
@@ -86,7 +86,7 @@ So where do we put AI, if not in front of support? Just about everywhere else. W
 
 The one place it doesn't belong is between a customer and support. The alternative to a gate isn't no AI – it's optional AI. Let people reach for it when it's the fastest path to an answer, and reach a human the moment they'd prefer one. Same powerful tools, no wall.
 
-The people on our support team are engineers. The job is to understand a problem well enough to fix it yourself, and to be just as good at talking to the human who has it. If a support engineer can create the PR or update the docs, they do – they don't pass that off to an engineering team. That's [the version of support that's worked for us for years](/newsletter/engineers-do-support), and it's the bit I'm least willing to give up.
+The people on our <SmallTeam slug="support">support team</SmallTeam> are engineers. The job is to understand a problem well enough to fix it yourself, and to be just as good at talking to the human who has it. If a support engineer can create the PR or update the docs, they do – they don't pass that off to an engineering team. That's [the version of support that's worked for us for years](/newsletter/engineers-do-support), and it's the bit I'm least willing to give up.
 
 What's changing is how we *use* AI inside this team. We're moving our support workflow to [PostHog's own support product](/docs/support/start-here), and the value isn't AI-as-frontline – it's AI-as-context.
 

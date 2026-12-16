@@ -11,16 +11,16 @@ This is a build-time and CI surface rather than a place you read issues. You tri
 ## Before you start
 
 1. **Set up Error Tracking** – [install exception capture in your app](/docs/error-tracking/installation) so exceptions reach PostHog.
-2. **Install the CLI** – [install and authenticate `posthog-cli`](/docs/cli) with a personal API key.
+2. **Install the CLI** – [install and authenticate `hog`](/docs/cli).
 
 ## What you can do here
 
 - **Upload source maps** – inject and upload JavaScript source maps so minified frames resolve to your real code. See [Upload source maps with the CLI](/docs/error-tracking/upload-source-maps/cli).
 - **Upload native debug symbols** – Apple dSYM, Hermes for React Native, and Proguard/R8 mappings for Android, so native and mobile crashes symbolicate too. See [Android mappings](/docs/error-tracking/upload-mappings/android).
 - **Manage symbol sets** – list and download the symbol sets already uploaded to your project.
-- **Tag releases** – uploads made with `posthog-cli sourcemap upload` automatically create [release](/docs/error-tracking/releases) information, so you can tie an exception back to the deploy that introduced it.
+- **Tag releases** – uploads made with `hog error-tracking upload` automatically create [release](/docs/error-tracking/releases) information, so you can tie an exception back to the deploy that introduced it.
 
-Uploads need a personal API key with the `error_tracking:write` scope. See the [CLI docs](/docs/cli) for installation and authentication.
+Uploads need the `error_tracking:write` scope. On your machine, `hog auth login` asks for it. In GitHub Actions, GitLab.com, and Depot CI, the job logs in with its [OIDC token](/docs/api/oidc), so you don't store a key. See the [CLI docs](/docs/cli) for installation and authentication.
 
 ## Run it in CI
 

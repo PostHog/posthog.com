@@ -69,10 +69,10 @@ export type InstallSchema = {
 
 const iconClass = 'size-4'
 
-// Displayed clean (`npx @posthog/wizard mcp add`); copied with `-y` and `@latest` pinned but hidden
-// from view, matching the inline command.
+// hog's own MCP command. Displayed clean, and copied with `-y` and `@latest`, like the inline command.
 const { displayCommand: wizardCommand, copyCommand: wizardCommandCopy } = buildWizardCommand({
-    subcommand: 'mcp add',
+    fullCommand: 'npx hog mcp add',
+    copyOverride: 'npx -y hog@latest mcp add',
 })
 
 // Deep-link install URLs ported from src/components/Products/MCPInstall.tsx
@@ -502,21 +502,6 @@ export const mcpInstallSchema: InstallSchema = {
     defaultCopyCommand: wizardCommandCopy,
     supports: supportsFrameworks,
     platforms: installPlatforms,
-}
-
-// Display shows a clean command; the copy pins `-y` (auto-confirm) and `@latest` (freshness).
-const { displayCommand: cliWizardCommand, copyCommand: cliWizardCommandCopy } = buildWizardCommand({
-    subcommand: 'cli add',
-})
-
-export const cliInstallSchema: InstallSchema = {
-    title: 'Install the PostHog CLI',
-    defaultCommand: cliWizardCommand,
-    defaultCopyCommand: cliWizardCommandCopy,
-    supports: <>Installs the CLI and adds instructions to your coding agent</>,
-    // No per-client picker: CLI install is the same global binary everywhere. The manual
-    // npm fallback and per-agent setup live in the surrounding docs.
-    platforms: [],
 }
 
 export const wizardInstallSchema: InstallSchema = {

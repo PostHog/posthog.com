@@ -32,7 +32,7 @@ Sales at PostHog isn't like most other software companies! These are some of the
 
 ### Day 1
 
-- Meet with [Ben](/community/profiles/32367) who will run through this plan and answer any questions you may have.  In addition, come equipped to talk about any nuances around how you prefer to work (e.g. schedules, family time etc.).
+- Meet with <TeamMember name="Ben Bradley" showOnlyFirstName /> who will run through this plan and answer any questions you may have.  In addition, come equipped to talk about any nuances around how you prefer to work (e.g. schedules, family time etc.).
 - Setup relevant [Sales & CS Tools](/handbook/growth/sales/sales-and-cs-tools)
 - If you start on a Monday, join your first PostHog All Hands (at 4.30pm UK/8.30am PT) and be prepared to have a strong opinion on whether pineapple belongs on pizza.
 - If you start on a Monday, join your first Sales standup.
@@ -44,8 +44,8 @@ Sales at PostHog isn't like most other software companies! These are some of the
  - Check out some Buildbetter calls and add yourself to a bunch of Slack channels - get immersed in what our customers are saying.
  - Learn and practise a [demo](https://youtu.be/1FZji2L-LmM) of PostHog.
  - Read all of the Sales section in the Handbook, and update it as you learn more.
- - Meet with [Ben](/community/profiles/30205), the lead responsible for Sales, CS, and Onboarding.
- - Meet with [Simon](/community/profiles/28895), Sales Lead
+ - Meet with <TeamMember name="Ben White" showOnlyFirstName />, the lead responsible for Sales, CS, and Onboarding.
+ - Meet with <TeamMember name="Simon Fisher" showOnlyFirstName />, Sales Lead
  - PostHog integration exercise - by the end of week 1:
    - Find/build a blank app which doesn’t yet have PostHog integrated.  You should be able to vibe code something simple with React using Cursor or Lovable.dev
    - Once you’ve got your app up and running get PostHog deployed and capturing events and replays.  Default config is fine.
@@ -62,7 +62,7 @@ Sales at PostHog isn't like most other software companies! These are some of the
 - Get comfortable with the PostHog [Docs](/docs) around our main products.
 - We'll start routing new Salesforce Leads to you at the end of week 1.  Start to review these and reach out, using a shared booking link with someone else from your region so they can back you up in the first few weeks. This is a great option to practise and fail.
 - Make sure you're comfortable with the Shared Processes section of the Handbook
-- Once you start getting leads / accounts, ping [Simon](/community/profiles/28895) to be added to the <PrivateLink url="https://us.posthog.com/project/2/dashboard/498582">TAM quota tracker</PrivateLink>.
+- Once you start getting leads / accounts, ping <TeamMember name="Simon Fisher" showOnlyFirstName /> to be added to the <PrivateLink url="https://us.posthog.com/project/2/dashboard/498582">TAM quota tracker</PrivateLink>.
 
 ### In-person onboarding
 
@@ -99,7 +99,7 @@ By the end of month 3:
 
 ### Day 1
 
-- Meet with [Landon](/community/profiles/33186) or [Tyler](/community/profiles/34069) who will run through this plan and answer any questions you may have.  In addition, come equipped to talk about any nuances around how you prefer to work (e.g. schedules, family time etc.).
+- Meet with <TeamMember name="Landon DePasquale" showOnlyFirstName /> or <TeamMember name="Tyler Crandall" showOnlyFirstName /> who will run through this plan and answer any questions you may have.  In addition, come equipped to talk about any nuances around how you prefer to work (e.g. schedules, family time etc.).
 - Setup relevant [Sales & CS Tools](/handbook/growth/sales/sales-and-cs-tools)
 - If you start on a Monday, join your first PostHog All Hands (at 4.30pm UK/8.30am PT) and be prepared to have a strong opinion on whether pineapple belongs on pizza.
 - If you start on a Monday, join your first Sales standup.
@@ -111,9 +111,9 @@ By the end of month 3:
  - Check out some Buildbetter calls and add yourself to a bunch of Slack channels - get immersed in what our customers are saying.
  - Learn and practice a [demo](https://youtu.be/1FZji2L-LmM) of PostHog.
  - Read all of the Sales section in the Handbook, and update it as you learn more.
- - Meet with [Ben](/community/profiles/30205), the lead responsible for Sales, CS, and Onboarding.
- - Meet with [Simon](/community/profiles/28895), CSM Lead
- - Meet with [Alex](/community/profiles/33387), TAE Lead
+ - Meet with <TeamMember name="Ben White" showOnlyFirstName />, the lead responsible for Sales, CS, and Onboarding.
+ - Meet with <TeamMember name="Simon Fisher" showOnlyFirstName />, CSM Lead
+ - Meet with <TeamMember name="Alex McKee" showOnlyFirstName />, TAE Lead
  - PostHog integration exercise - by the end of week 1:
    - Find/build a blank app which doesn’t yet have PostHog integrated.  You should be able to vibe code something simple with React using Cursor or Lovable.dev
    - Once you’ve got your app up and running get PostHog deployed and capturing events and replays.  Default config is fine.

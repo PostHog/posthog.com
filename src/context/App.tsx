@@ -914,22 +914,6 @@ const appSettings: AppSettings = {
             center: true,
         },
     },
-    '/context-warehouse': {
-        size: {
-            min: {
-                width: 750,
-                height: 500,
-            },
-            max: {
-                width: 1000,
-                height: 1000,
-            },
-            fixed: false,
-        },
-        position: {
-            center: true,
-        },
-    },
     '/signup': {
         size: {
             min: {
@@ -941,6 +925,23 @@ const appSettings: AppSettings = {
                 height: 750,
             },
             fixed: true,
+        },
+    },
+    '/connect/discord': {
+        size: {
+            min: {
+                width: 470,
+                height: 299,
+            },
+            max: {
+                width: 470,
+                height: 299,
+            },
+            fixed: true,
+            autoHeight: true,
+        },
+        position: {
+            center: true,
         },
     },
     '/connect/posthog/redirect': {
@@ -1605,9 +1606,6 @@ const appSettings: AppSettings = {
     '/forum/t/:topic': { toolbar: true },
     '/forum/t/:topic/tags': { toolbar: true },
     '/forum/p/:permalink': { toolbar: true },
-    '/hog': {
-        toolbar: true,
-    },
     '/changelog': {
         toolbar: true,
     },

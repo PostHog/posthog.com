@@ -114,6 +114,7 @@ server {
         proxy_set_header Host $posthog_api_host;
         proxy_set_header Cookie "";
         proxy_set_header Authorization $posthog_authorization;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_ssl_server_name on;
         proxy_ssl_name $posthog_api_host;
         proxy_ssl_verify on;
@@ -132,6 +133,7 @@ Here's what each directive does:
 - `proxy_set_header Host`: Sets the Host header sent to PostHog. Without this, PostHog receives your domain and can't route the request, causing 401 errors.
 - `map` and `proxy_set_header Authorization`: Forward the `Authorization` header only when its value starts with `Bearer phc_`, `Bearer phs_` or `Bearer phx_`. Capture v1 SDKs send the project token as `Authorization: Bearer <token>`. Keys created before these prefixes need their exact `Bearer <key>` value allowed too. nginx does not send a header whose value is empty, so other credentials never reach PostHog. The asset locations always clear the header, because asset requests don't need it.
 - `proxy_set_header Cookie`: Clears the browser's cookies before the request goes to PostHog.
+- `proxy_set_header X-Forwarded-For`: Adds the client's IP address to the `X-Forwarded-For` header. Without this, PostHog can see your server's IP address instead of the user's, and geolocate users to your server's location.
 - `proxy_ssl_server_name on`: Enables Server Name Indication (SNI) for the upstream SSL connection. Required because PostHog uses virtual hosting.
 - `proxy_ssl_name`: The hostname to use for SNI. Must match the upstream domain.
 - `proxy_ssl_verify on`: Verifies that the upstream certificate is valid for the hostname in `proxy_ssl_name`.
@@ -311,6 +313,7 @@ http {
             proxy_set_header Host $posthog_api_host;
             proxy_set_header Cookie "";
             proxy_set_header Authorization $posthog_authorization;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
             proxy_ssl_server_name on;
             proxy_ssl_name $posthog_api_host;
             proxy_ssl_verify on;

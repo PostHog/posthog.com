@@ -33,7 +33,14 @@ You'll be asked for:
 
 <SyncModes />
 
-All Hyros tables are full refresh. Each sync replaces the contents of the table.
+Most Hyros tables use full refresh. Each sync replaces the contents of the table. The following tables also support incremental sync:
+
+- `Leads` on `lastUpdatedDate`
+- `Sales` and `Calls` on `creationDate`
+- `Subscriptions` on `startDate`
+- `SaleConversionPaths` and `CallConversionPaths` on `creationDate`
+
+All other tables are full refresh only, including `LeadConversionPaths`, `LeadClicks`, `LeadJourneys`, and `Carts`.
 
 ## Configuration
 

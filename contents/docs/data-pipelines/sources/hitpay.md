@@ -34,7 +34,7 @@ You'll be asked for:
 
 <SyncModes />
 
-All HitPay tables are full refresh. Each sync replaces the contents of the table.
+Most HitPay tables are full refresh. Each sync replaces the contents of the table. The `charges` table syncs incrementally on `created_at`, and the `balance_transactions` table syncs incrementally on `datetime`.
 
 ## Configuration
 

@@ -5,243 +5,174 @@ showTitle: true
 author:
   - ian-vanagas
   - yakko-majuri
-date: 2024-06-11
-featuredVideo: 'https://www.youtube-nocookie.com/embed/I_WJc8T5lL8'
+date: 2026-12-10
+seo:
+  metaTitle: How to track SPA pageviews in Next.js, React, Vue, and more
+  metaDescription: Capture every pageview in your single-page app with PostHog. Setup steps for Next.js, React Router, Vue, Svelte, and Angular.
 tags:
   - configuration
   - events
   - product analytics
 ---
 
-A single-page application (or SPA) dynamically loads content for new pages using JavaScript instead of loading new pages from the server. Ideally, this enables users to navigate around the app without waiting for new pages to load, providing a seamless user experience.
+A single-page application (or SPA) dynamically loads content for new pages using JavaScript instead of loading new pages from the server. Ideally, this enables users to navigate the app without waiting for new pages to load, providing a seamless user experience.
 
 PostHog's JavaScript Web SDK automatically captures pageview events on page load. The problem with SPAs is that **page loads don't happen beyond the initial one**. This means user navigation in your SPA isn't tracked.
 
-Luckily, you can opt-in to tracking this behavior by setting the `defaults` config option to the most recent date when initializing PostHog. Recent defaults set `capture_pageview: 'history_change'`, which captures SPA navigation using the browser [history API](https://developer.mozilla.org/en-US/docs/Web/API/History_API) 
+Luckily, you can opt in to tracking this behavior by setting the `defaults` config option when initializing PostHog. Any `defaults` date from `2025-05-24` onward sets `capture_pageview: 'history_change'`, which captures SPA navigation using the browser [history API](https://developer.mozilla.org/en-US/docs/Web/API/History_API).
 
-This tutorial shows you how to follow the recommended approach for the most popular SPA frameworks like [Next.js](#tracking-pageviews-in-nextjs-app-router), [Vue](#tracking-pageviews-in-vue), [Svelte](#tracking-pageviews-in-svelte), and [Angular](#tracking-pageviews-in-angular). 
+> **Note:** `history_change` captures a pageview when the URL path changes. It doesn't capture a pageview when only the query string or hash changes, such as `/products?page=2` or `/docs#install`. If your router navigates like this, set `capture_pageview: { path: true, search: true, hash: true }` instead.
+
+This tutorial shows you how to automatically capture pageviews following the recommended approach with the updated defaults for the most popular SPA frameworks like [Next.js](#tracking-pageviews-in-nextjs-app-router), [React Router](#tracking-pageviews-in-react-router-v7-and-later), [Vue](#tracking-pageviews-in-vue), [Svelte](#tracking-pageviews-in-svelte), and [Angular](#tracking-pageviews-in-angular). 
 
 > **Prerequisite:** Each of these requires you to have an app created and PostHog installed. To install the [PostHog JavaScript Web SDK](/docs/libraries/js), run the following command for the package manager of your choice:
 >
 > ```bash
-> yarn add posthog-js@1 @posthog/react@1
+> yarn add posthog-js@1
 > # or
-> npm install --save posthog-js@1 @posthog/react@1
+> npm install --save posthog-js@1
 > # or
-> pnpm add posthog-js@1 @posthog/react@1
+> pnpm add posthog-js@1
 > # or
-> bun add posthog-js@1 @posthog/react@1
+> bun add posthog-js@1
 > ```
+>
+> The React Router sections also use the `PostHogProvider` component, so for those, install `@posthog/react@1` too.
 
 ## Tracking pageviews in Next.js (app router)
 
-To add PostHog to your [Next.js app](/docs/libraries/next-js) use it to capture pageviews, we create a `PostHogProvider` component in the `app` folder, initialize PostHog with our project token and host (from your [project settings](https://us.posthog.com/project/settings)). PostHog will automatically capture pageviews if initialized with updated defaults.
+To add PostHog to your [Next.js app](/docs/libraries/next-js) and use it to capture pageviews, create an `instrumentation-client.js` file in the root of your project (Next.js 15.3 or later). Initialize PostHog in it with your project token and host (from your [project settings](https://us.posthog.com/project/settings)).
 
 ```js
-// app/providers.js
-'use client'
+// instrumentation-client.js
 import posthog from 'posthog-js'
-import { PostHogProvider } from '@posthog/react'
-import { useEffect } from 'react'
 
-export function PHProvider({ children }) {
-  useEffect(() => {
-    posthog.init('<ph_project_token>', {
-      api_host: '<ph_client_api_host>',
-      defaults: '<ph_posthog_js_defaults>',
-    })
-  }, []);
-  
-  return <PostHogProvider client={posthog}>{children}</PostHogProvider>
-}
+posthog.init('<ph_project_token>', {
+  api_host: '<ph_client_api_host>',
+  defaults: '<ph_posthog_js_defaults>',
+})
 ```
 
-We import this and use it in the `app/layout.js` file.
+Next.js runs this file in the browser before your app renders, so you don't need a provider component or any changes to `app/layout.js`.
 
-```js
-// app/layout.js
-import "./globals.css";
-import { PHProvider } from './providers'
+## Tracking pageviews in React Router v7 and later
 
-export default function RootLayout({ children }) {
-  return (
-    <html lang="en">
-      <PHProvider>
-        <body>
-          {children}
-        </body>
-      </PHProvider>
-    </html>
-  );
-}
-```
-
-## Tracking pageviews in React Router v7
-
-If you are using [React Router](https://reactrouter.com/en/main), start by setting `posthog-js` and `@posthog/react` as external packages in your `vite.config.ts` file.
+If you are using [React Router](https://reactrouter.com/) in framework mode, start by adding `posthog-js` and `@posthog/react` to `ssr.noExternal` in your `vite.config.ts` file. This makes Vite bundle them for server-side rendering.
 
 ```ts file=vite.config.ts
 // ... imports
 
 export default defineConfig({
-  plugins: [tailwindcss(), reactRouter(), tsconfigPaths()],
+  // ... existing config
   ssr: {
     noExternal: ['posthog-js', '@posthog/react']
   }
 });
 ```
 
-Next, create a `providers.tsx` file in the `app` folder. PostHog will automatically track pageviews if initialized with updated defaults.
+Next, initialize PostHog in `app/entry.client.tsx` and pass it to your app with the `PostHogProvider` component. If you don't have this file yet, run `npx react-router reveal entry.client` to create it.
 
-```ts
-// app/providers.tsx
+```tsx
+// app/entry.client.tsx
+import { startTransition, StrictMode } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { HydratedRouter } from "react-router/dom";
 import posthog from 'posthog-js'
 import { PostHogProvider } from '@posthog/react'
 
-if (typeof window !== 'undefined') {
-  posthog.init('<ph_project_token>', {
-    api_host: '<ph_client_api_host>',
-    defaults: "<ph_posthog_js_defaults>",
-  })
-}
+posthog.init('<ph_project_token>', {
+  api_host: '<ph_client_api_host>',
+  defaults: '<ph_posthog_js_defaults>',
+})
 
-export function PHProvider({ children }: { children: React.ReactNode }) {
-  return <PostHogProvider client={posthog}>{children}</PostHogProvider>
-} 
-```
-
-Finally, import the `PHProvider` component in the `app/root.tsx` file.
-
-```ts
-// app/root.tsx
-// ... imports
-import { PHProvider } from "./provider";
-
-// ... links, meta, etc.
-
-export function Layout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <Meta />
-        <Links />
-      </head>
-      <body>
-        <PHProvider>
-          {children}
-          <ScrollRestoration />
-          <Scripts />
-        </PHProvider>
-      </body>
-    </html>
+startTransition(() => {
+  hydrateRoot(
+    document,
+    <PostHogProvider client={posthog}>
+      <StrictMode>
+        <HydratedRouter />
+      </StrictMode>
+    </PostHogProvider>
   );
-}
-// ... rest of the file
+});
 ```
 
-## Tracking pageviews in React Router (v6 or below)
+## Tracking pageviews in React Router v6
 
-If you are using React Router v6 or below AKA `react-router-dom`, start by adding the `PostHogProvider` component in the `app` folder.
+If you are using React Router v6 (`react-router-dom`) in a Vite app, initialize PostHog in `src/main.jsx` and wrap your router in the `PostHogProvider` component. 
 
 ```js
-// app/providers.js
-'use client'
+// src/main.jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
 import posthog from 'posthog-js'
 import { PostHogProvider } from '@posthog/react'
+import App from './App'
 
-if (typeof window !== 'undefined') {
-  posthog.init('<ph_project_token>', {
-    api_host: '<ph_client_api_host>',
-    defaults: '<ph_posthog_js_defaults>',
-  })
-}
+posthog.init('<ph_project_token>', {
+  api_host: '<ph_client_api_host>',
+  defaults: '<ph_posthog_js_defaults>',
+})
 
-export function PHProvider({ children }) {
-  return <PostHogProvider client={posthog}>{children}</PostHogProvider>
-}
-```
-
-We then import this and use it in the `app/layout.js` file.
-
-```js
-import * as React from 'react';
-import { PHProvider } from './providers'
-
-function App() {
-  return (
-    <html lang="en">
-      <PHProvider>
-        <body>
-          {children}
-        </body>
-      </PHProvider>
-    </html>
-  );
-}
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <PostHogProvider client={posthog}>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </PostHogProvider>
+  </StrictMode>,
+)
 ```
 
 ## Tracking pageviews in Vue
 
-After creating a [Vue app](/docs/libraries/vue-js) and setting up the `vue-router`, create a new folder in the `src/components` named `plugins`. In this folder, create a file named `posthog.js`. If PostHog is initialized with updated defaults, it automatically tracks pageviews.
-
-```js
-// src/plugins/posthog.js
-import posthog from "posthog-js";
-
-export default {
-  install(app) {
-    app.config.globalProperties.$posthog = posthog.init("<ph_project_token>", {
-      api_host: "<ph_client_api_host>",
-      defaults: "<ph_posthog_js_defaults>",
-    });
-  },
-};
-```
-
-After this, you can add the plugin to the `main.js` file and use it along with the router to capture pageviews `afterEach` route change.
+After creating a [Vue app](/docs/libraries/vue-js) and setting up the `vue-router`, initialize PostHog in your `src/main.js` file **before** you mount your app. 
 
 ```js
 // src/main.js
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
-import posthogPlugin from '../plugins/posthog';
+import posthog from 'posthog-js'
 
-const app = createApp(App);
-app.use(posthogPlugin).use(router).mount('#app');
+const app = createApp(App)
+
+posthog.init('<ph_project_token>', {
+  api_host: '<ph_client_api_host>',
+  defaults: '<ph_posthog_js_defaults>',
+})
+
+app.use(router)
+app.mount('#app')
 ```
 
 ## Tracking pageviews in Svelte
 
-If you haven't already, start by creating a `+layout.js` file for [your Svelte app](/docs/libraries/svelte) in your `src/routes` folder. PostHog automatically tracks your pageviews once initialized with updated defaults.
+If you haven't already, start by creating a `hooks.client.js` file for [your SvelteKit app](/docs/libraries/svelte) in your `src` folder. SvelteKit runs its `init` function once when your app starts in the browser.
 
 ```js
-// src/routes/+layout.js
+// src/hooks.client.js
 import posthog from 'posthog-js'
-import { browser } from '$app/environment';
 
-export const load = async () => {
-  if (browser) {
-    posthog.init('<ph_project_token>', {
-      api_host: '<ph_client_api_host>',
-      defaults: '<ph_posthog_js_defaults>',
-    })
-  }
-
-  return
-};
+export function init() {
+  posthog.init('<ph_project_token>', {
+    api_host: '<ph_client_api_host>',
+    defaults: '<ph_posthog_js_defaults>',
+  })
+}
 ```
 
 ## Tracking pageviews in Angular
 
-To start tracking pageviews in [Angular](/docs/libraries/angular), begin by initializing PostHog in `src/main.ts`. PostHog automatically tracks your pageviews when initialized with updated defaults.
+To start tracking pageviews in [Angular](/docs/libraries/angular), begin by initializing PostHog in `src/main.ts`.
 
-```js
+```ts
+// src/main.ts
 import { bootstrapApplication } from '@angular/platform-browser';
 import { appConfig } from './app/app.config';
-import { AppComponent } from './app/app.component';
+import { App } from './app/app';
 import posthog from 'posthog-js';
 
 posthog.init('<ph_project_token>', {
@@ -249,9 +180,13 @@ posthog.init('<ph_project_token>', {
   defaults: "<ph_posthog_js_defaults>",
 });
 
-bootstrapApplication(AppComponent, appConfig)
+bootstrapApplication(App, appConfig)
   .catch((err) => console.error(err));
 ```
+
+If your app is on Angular 19 or earlier, the root component is `AppComponent` in `./app/app.component` instead.
+
+> **Note:** If you already set up PostHog with the `PosthogService` from the [Angular docs](/docs/libraries/angular), don't add this code to `main.ts` too. PostHog ignores a second `posthog.init()` call. Instead, set `defaults` in the `posthog.init()` call in your service.
 
 ## Further reading
 

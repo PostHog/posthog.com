@@ -44,7 +44,7 @@ You can see most of these items in Customer Analytics or in a read-only imperson
 
 - Owners and admins can see every key with access to the organization in [**Settings** > **Organization** > **Security**](https://app.posthog.com/settings/organization-security#organization-personal-api-keys). Look for keys that the champion owns and that were used recently.
 - A [personal API key](/docs/api/personal-api-keys) belongs to a user. When the customer removes the champion from the organization, any script or service that uses the champion's key stops working.
-- The most common example is [feature flag local evaluation](/docs/feature-flags/local-evaluation). Move it to a [project secret API key](/docs/api/project-secret-api-keys/overview), which does not belong to a person. For scopes that project secret API keys do not support yet, the customer must make a new personal API key with a person who stays.
+- The most common example is [feature flag local evaluation](/docs/feature-flags/local-evaluation). Move it to a [project secret API key](/docs/api/project-secret-api-keys), which does not belong to a person. For scopes that project secret API keys do not support yet, the customer must make a new personal API key with a person who stays.
 
 ### Integrations and data warehouse sources
 

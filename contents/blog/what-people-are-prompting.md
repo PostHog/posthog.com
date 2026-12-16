@@ -110,7 +110,7 @@ This does not include PostHog AI in Slack or the prompts that people send to the
 
 * Test scripts. 315 accounts sent the single word "hi" 100 or more times, about 157,000 times in total. One of them said hi 1,613 times in 15 days. We removed every message that was only "hi" just to be safe.  
 * All prompts from PostHog employees. We use PostHog AI all day, so our messages might skew important things like [pineapple on pizza](/blog/using-posthog#4-gather-user-feedback) prompt volume.  
-* Identifiable information. The source data has person IDs, but totals are anonymous. For each quote, we removed names, company names, emails, web addresses and IDs. We kept the spelling mistakes. We did not use a quote if it could identify a person or a company (but if it was [Joe](/community/profiles/29070), I’d definitely tell you).
+* Identifiable information. The source data has person IDs, but totals are anonymous. For each quote, we removed names, company names, emails, web addresses and IDs. We kept the spelling mistakes. We did not use a quote if it could identify a person or a company (but if it was <TeamMember name="Joe Black" showOnlyFirstName />, I’d definitely tell you).
 
 **Limits:**
 

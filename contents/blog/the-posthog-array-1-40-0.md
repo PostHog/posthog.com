@@ -25,7 +25,7 @@ Want to know more about what we're up to? [Subscribe to our new newsletter](http
 
 - New: [Redesigned calendar and date components](#new-redesigned-calendar-and-date-components)
 - New: [Overhauled annotations](#new-overhauled-annotations)
-- New: [Revamped persons modals](#new-revamped-persons-modal)
+- New: [Revamped persons modals](#new-revamped-persons-modals)
 - New: [Recordings domain settings](#new-recordings-domain-settings)
 - Improved: [Retention insight update](#improved-retention-insight-update)
 
@@ -39,7 +39,7 @@ The 1.40.0 update is all about visual polish, and we're starting with new cal
 
 ![annotation](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/array/1-40-0-annotation-modal.png)
 
-We've overhauled [annotations](/manual/annotations) with a new look and interface. This change resolves several layout and interaction issues that had previously been impacting annotations. We've also touched up the annotations page to highlight important information better!
+We've overhauled [annotations](/docs/data/annotations) with a new look and interface. This change resolves several layout and interaction issues that had previously been impacting annotations. We've also touched up the annotations page to highlight important information better!
 
 ### New: Revamped persons modals
 

@@ -46,7 +46,7 @@ The credit expiry date comes from the customer's metadata in Stripe (`annual_pla
 
 Check the order form dates against <PrivateLink url="https://billing.posthog.com/admin/">billing admin</PrivateLink> or Stripe when you start a renewal. If they don't match, you own the cleanup as the account owner:
 
-1. Ask the revops team in #team-revops which date is correct, and ask them to correct the metadata if the order form is right.
+1. Ask the <SmallTeam slug="revops">revops team</SmallTeam> in #team-revops which date is correct, and ask them to correct the metadata if the order form is right.
 2. Add a comment on the opportunity that records both dates, the confirmed date, and the reason they differ. The next person on the account must not have to repeat the investigation.
 3. Update the renewal opportunity dates to the confirmed dates, including the close date and the contract start date.
 

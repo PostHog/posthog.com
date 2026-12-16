@@ -81,7 +81,7 @@ Also, while on the topic of session recording, have you been keeping up with the
 
 ![New Actions UX Screenshot](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/array/actions-ux.png)
 
-This might not be news to all of you, since we have been experimenting with our actions UX using [feature flags](/docs/user-guides/feature-flags). However, we're now rolling out a new UX for creating actions to all PostHog users, so try it out let us know what you think!
+This might not be news to all of you, since we have been experimenting with our actions UX using [feature flags](/docs/feature-flags). However, we're now rolling out a new UX for creating actions to all PostHog users, so try it out let us know what you think!
 
 
 ### [New operations for numerical properties](https://github.com/PostHog/posthog/pull/2630)
@@ -137,7 +137,7 @@ In addition to the highlights listed above, we also merged a bunch of PRs improv
 - Showcase Feature Flag in HogFlix [\#2750](https://github.com/PostHog/posthog/pull/2750) ([yakkomajuri](https://github.com/yakkomajuri))
 - Update to posthog-js@1.8.0 [\#2749](https://github.com/PostHog/posthog/pull/2749) ([macobo](https://github.com/macobo))
 - Insights link on event list [\#2748](https://github.com/PostHog/posthog/pull/2748) ([paolodamico](https://github.com/paolodamico))
-- Monitor clickhouse parts counts by table [\#2747](https://github.com/PostHog/posthog/pull/2747) ([fuziontech](https://github.com/fuziontech))
+- Monitor warehouse parts counts by table [\#2747](https://github.com/PostHog/posthog/pull/2747) ([fuziontech](https://github.com/fuziontech))
 - Revert "Add autocapture to selection properties" [\#2746](https://github.com/PostHog/posthog/pull/2746) ([yakkomajuri](https://github.com/yakkomajuri))
 - Plugin editor [\#2743](https://github.com/PostHog/posthog/pull/2743) ([mariusandra](https://github.com/mariusandra))
 - Make active feature flags more obvious [\#2742](https://github.com/PostHog/posthog/pull/2742) ([timgl](https://github.com/timgl))
@@ -182,7 +182,7 @@ In addition to the highlights listed above, we also merged a bunch of PRs improv
 - Fix \#2632 \(save dashboards modal\) [\#2673](https://github.com/PostHog/posthog/pull/2673) ([paolodamico](https://github.com/paolodamico))
 - Fix 404 [\#2671](https://github.com/PostHog/posthog/pull/2671) ([yakkomajuri](https://github.com/yakkomajuri))
 - Actions Table filtering, search and sorting [\#2670](https://github.com/PostHog/posthog/pull/2670) ([timgl](https://github.com/timgl))
-- Add clickhouse query for people breakdown [\#2669](https://github.com/PostHog/posthog/pull/2669) ([EDsCODE](https://github.com/EDsCODE))
+- Add warehouse query for people breakdown [\#2669](https://github.com/PostHog/posthog/pull/2669) ([EDsCODE](https://github.com/EDsCODE))
 - New Persons Page [\#2667](https://github.com/PostHog/posthog/pull/2667) ([paolodamico](https://github.com/paolodamico))
 - Debug CH queries [\#2666](https://github.com/PostHog/posthog/pull/2666) ([timgl](https://github.com/timgl))
 - Fix nan values [\#2665](https://github.com/PostHog/posthog/pull/2665) ([timgl](https://github.com/timgl))

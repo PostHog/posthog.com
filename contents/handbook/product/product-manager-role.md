@@ -87,7 +87,7 @@ At this stage, it’s typically the team lead’s job to decide:
 2. When to release the first version  
 3. How to charge for it  
 
-...with feedback and guidance from the Blitzscale team.
+...with feedback and guidance from the <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam>.
 
 There are a few exceptions:  
 When a team is working on an infrastructure-heavy product, it’s more important that the team lead has strong engineering and infra skills than product skills.  
@@ -96,7 +96,7 @@ In that case, it can make sense to add a PM early who can focus on product direc
 In most cases, though, we add a PM **after a product has launched and started generating revenue (stage 3)**.  
 Once a product is live, product opportunities multiply, and it becomes the PM’s job to surface what matters most, connect user feedback with metrics, and ensure the team’s effort goes where it has the biggest impact.
 
-Ultimately, it’s up to the Blitzscale team to decide when adding a PM will help the team ship faster and focus more effectively. When that becomes true, it’s time to bring in a PM.
+Ultimately, it’s up to the <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam> to decide when adding a PM will help the team ship faster and focus more effectively. When that becomes true, it’s time to bring in a PM.
 
 ---
 
