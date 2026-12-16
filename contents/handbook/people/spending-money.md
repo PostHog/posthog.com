@@ -221,11 +221,11 @@ To get access to a team or company tool, request it in 1Password SaaS Manager. S
 
 To get access to a team or company tool, request it in the 1Password SaaS Manager app in Slack. Don't ask in a channel or a DM.
 
-1. Open the 1Password SaaS Manager app in Slack. It has no slash command yet.
-2. Search for the tool you need. Add any details about the license level or type that you need.
+1. Open the 1Password SaaS Manager app in Slack. Find it under **Apps** in the Slack sidebar, or search for it by name. It has no slash command yet.
+2. Search for the tool you need. Add any details about the license level or type that you need. To see every tool you can request, and the tools you already have, open the <PrivateLink url="https://posthog.trelica.app/Catalog">app catalog</PrivateLink> in your browser.
 3. Submit the request.
 
-Every admin of that tool gets your request, so the first one who is free can give you access. When they do, you get a confirmation. Then you get an email invite, or you log in with SSO, depending on the tool. SaaS Manager also has an <PrivateLink url="https://posthog.trelica.app/Catalog">app catalog</PrivateLink> that shows every tool you can request and the tools you already have.
+Every admin of that tool gets your request, so the first one who is free can give you access. When they do, you get a confirmation. Then you get an email invite, or you log in with SSO, depending on the tool.
 
 Requests in channels and DMs are easy to miss, and they reach only the person you ask. If the tool you need isn't in SaaS Manager, post in <PrivateLink url="https://posthog.slack.com/archives/C017WDX3BFZ">#team-people-and-ops</PrivateLink>. It may be a team tool that we don't manage yet, and we'll set it up.
 
