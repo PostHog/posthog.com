@@ -743,7 +743,7 @@ const PocketGuidesSection = (): JSX.Element | null => {
                 placement="self_driving_page"
                 volume={volume}
                 count={guides.length}
-                to="/pocket-guides"
+                to="/learn/pocket-guides"
                 ctaLabel="Read the pocket guides"
                 description="A quick overview of self-driving, plus real use cases. Each one walks through the report a scout files, the pull request it becomes, and the scout itself. You can also add each use case as a custom scout to your own product."
             />
@@ -772,7 +772,7 @@ const QuestionsSection = (): JSX.Element => {
                         </p>
                     </li>
                     <li className="list-decimal">
-                        <Link to="/pocket-guides" state={{ newWindow: true }} className="font-bold underline">
+                        <Link to="/learn/pocket-guides" state={{ newWindow: true }} className="font-bold underline">
                             Read a pocket guide
                         </Link>
                         <p className="m-0 mt-1 text-base text-secondary">
