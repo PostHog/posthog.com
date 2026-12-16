@@ -329,7 +329,9 @@ capture([
 
 ## Identifying and aliasing users
 
-You can also send `$identify` events to add more details about those users. The API has no concept of state so the user information is not added as properties unless you send it in a request. It is not automatically created or included in the request like it is in the [JavaScript](/docs/libraries/js) library. The `$identify` event below only updates person properties. To also link an anonymous distinct ID to the user, like `identify()` in the JavaScript library does, add a `$anon_distinct_id` property with the anonymous ID. PostHog then merges the anonymous user into the identified one, so their earlier events belong to the same person.
+You can also send `$identify` events to add more details about those users. The API has no concept of state so the user information is not added as properties unless you send it in a request. It is not automatically created or included in the request like it is in the [JavaScript](/docs/libraries/js) library. 
+
+The `$identify` event below only updates person properties. To also link an anonymous distinct ID to the user, like `identify()` in the JavaScript library does, add a `$anon_distinct_id` property with the anonymous ID. PostHog then merges the anonymous user into the identified one, so their earlier events belong to the same person.
 
 Use `$set` in `properties` to set the person properties you want.
 
