@@ -53,9 +53,9 @@ Two things follow from that one line:
   carries name, description, and body, and deliberately no config**. A scout created from the
   encoded link gets the default schedule and none of the template's tags, so it never appears on
   the AI observability tab the guide just taught. The app's own copy carries both.
-- **The scout file is fetched from the monorepo at build time**, by
-  `gatsby/utils/fetchScoutSkills.ts` (same shape as `fetchMCPTools.ts`: raw from `refs/heads/master`,
-  15s timeout, written to a gitignored `src/data/scout-skills.json`). The monorepo file at
+- **The build fetches the scout file from the monorepo.** Like the MCP tools, it uses
+  `GATSBY_POSTHOG_BRANCH` and defaults to `master`. `gatsby/utils/fetchScoutSkills.ts` uses a
+  15-second timeout and writes to the gitignored `src/data/scout-skills.json`. The monorepo file at
   `products/ai_observability/backend/scouts/<name>.md` is the only copy – the app imports it too.
 
 This is what stops a guide describing a scout the button doesn't create. Hand-writing a second copy
