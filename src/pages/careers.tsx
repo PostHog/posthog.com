@@ -31,8 +31,8 @@ const careersTableOfContents = [
     { url: '#unexpected-benefits', value: 'Unexpected benefits', depth: 0 },
     { url: '#benefits', value: 'The boring benefits', depth: 0 },
     { url: '#transparency', value: 'Transparency', depth: 0 },
-    { url: '#fun-stuff', value: 'Fun stuff', depth: 0 },
     { url: '#team-quotes', value: 'Team quotes', depth: 0 },
+    { url: '#fun-stuff', value: 'Fun stuff', depth: 0 },
     { url: '#handbook', value: 'Company handbook', depth: 0 },
 ]
 
