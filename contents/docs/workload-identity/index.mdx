@@ -38,23 +38,21 @@ GitHub Actions, GitLab.com and Depot CI are built-in providers. Every other issu
 4. PostHog checks the token's signature, issuer, audience and expiry. It finds the project's trust policy that matches the token's claims, and returns a PostHog access token.
 5. The workload calls the PostHog API with that token. When the token expires, the workload exchanges a new OIDC token.
 
-A workload token acts as the policy's [service account](#act-as-a-service-account). If the policy has no service account, the token acts as the oldest owner of the project's organization. In both cases, the token works only on that project and only with the policy's scopes.
+A workload token acts as the policy's [service account](#act-as-a-service-account). The token works only on that project and only with the policy's scopes.
 
 The activity log shows changes that a workload token makes under the workload. The entry names the workload with the claims its provider records, such as the repository, workflow, and run. The entry links to the trust policy. On GitHub Actions and GitLab.com, it also links to the run.
 
 ## Act as a service account
 
-A trust policy can name a [service account](/docs/api/service-accounts). Its tokens then act as that service account, not as the organization's oldest owner. We recommend a service account for every policy:
+Every trust policy names a [service account](/docs/api/service-accounts), and its tokens act as that account:
 
-- **Least privilege**: an owner can reach every project and do anything in the organization. A token that acts as an owner is limited only by the policy's scopes. A service account is a member. It reaches only the projects that members can reach. It can't do anything that needs admin access, even with a scope that allows it.
-- **Attribution**: insights, dashboards and other objects that the workload creates show the service account as their creator, not the organization owner.
-- **Independence from people**: tokens that act as an owner stop working when that person leaves the organization or stops being an owner. A service account stays when people join or leave.
+- **Least privilege**: a service account is a member. It reaches only the projects that members can reach. It can't do anything that needs admin access, even with a scope that allows it.
+- **Attribution**: insights, dashboards and other objects that the workload creates show the service account as their creator.
+- **Independence from people**: a service account stays when people join or leave the organization.
 
 The service account needs access to the project. If the project uses [access control](/docs/settings/access-control) to keep members out, the policy's tokens can't reach it.
 
 The policy's tokens stop working when its service account is disabled, deleted, or removed from the organization. New exchanges fail with [`workload_service_account_unavailable`](/docs/workload-identity/token-exchange#workload_service_account_unavailable) until an admin selects another account for the policy.
-
-A policy without a service account continues to act as the organization's oldest owner. To move it to a service account, edit the policy and select one.
 
 ## Trusted workloads and the token exchange
 
