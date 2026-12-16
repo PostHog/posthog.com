@@ -11,9 +11,12 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
 | `/learn/friends` | `src/pages/learn/friends.tsx` | Learn with friends: a Discord card, then Shipping & learning, then open forum conversations, then Cracked contributors |
+| `/community/forum` | `src/pages/community/forum.tsx` | Forum: Debate of the month, Live on the forum (this week's replies and its 3 busiest threads), Top repliers this month (with the leader's answer of the month), and Trending for you. It reads the forum and posts nothing |
+| `/community/discord` | `src/pages/community/discord.tsx` | Discord: Live on Discord (or Up next when nobody is in voice), Discorder of the week, then Recent convos |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
+| `/community/profiles/<id>?sidenav=learn` | `src/pages/community/profiles/[id].tsx` | Your own community profile in the Learn window, with Activity in place of the profile tabs. See [Profile](#profile) |
 
-Each page renders `<LearnHome section="..." />`. Every section shows the same sidebar. Every section except Your learning shows the hero.
+Each page renders `<LearnHome section="..." />`. Every section shows the same sidebar. Every section except Forum, Discord, and Your learning shows the hero.
 
 ### Pages from elsewhere on the site
 
@@ -36,9 +39,17 @@ To add a page, call `useLearnSidebar()` in it and link to it with `withLearnSide
 | `LearnSidebar.tsx` | The sidebar items, `LearnSidebar`, and `LearnLayout` (the Learn window), and `withLearnSidebar`, `useHasLearnSidebar`, and `useLearnSidebar` for pages from elsewhere on the site. It is a small file, because those pages import it |
 | `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
 | `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
+| `LearnDiscord.tsx` | The Discord section: `LiveOnDiscord`, `MemberSpotlight`, then `RecentDiscordConvos`. Never show usernames, avatars, attendee lists, or the Discord widget. Counts and conversation titles from the chosen public channels are fine: members were told in the server and in the terms |
+| `LiveOnDiscord.tsx` | The server card (a looping clip of the server, online and member counts) and the coworking voice channel, from `useDiscordLive`. The room card always lists the next 3 session dates from `useDiscordSessions` and the calendar subscribe link. When someone is in voice, a live banner (the headcount, a blinking "On air" sign, and a join button) sits on top. People in voice show only as a number, never names or avatars |
+| `MemberSpotlight.tsx` | Discorder of the week, from `contents/learn/discorder-of-the-week.json`: one Discord member, the project they are building, and why the team picked them. Spotlights are opt in: get the member's OK, avatar, and project words before you publish one |
+| `RecentDiscordConvos.tsx` | Up to 10 recent conversation titles from the bot's chosen public channels (`useDiscordLive`), filtered by channel. Titles only: the first line of a message or a forum post title, with mentions hidden. No names or avatars |
+| `LearnForum.tsx` | Live on the forum. One `useQuestions` read of threads active in the last 30 days (pages of 100, up to 10, so the month is complete), with their replies, feeds Live on the forum, Trending for you, and Top repliers this month. This week counts the builders, replies, and threads of the last 7 days, then lists the 3 threads with the most of those replies, each with its repliers, its reply count, and its last reply time, so every face and count in the header traces to a thread below. It counts community replies (no staff, no thread authors), and all replies only when there are none. Each thread quotes its newest reply of 80 characters or more, else its newest reply, in full for the top thread and cut to 2 lines for the others. Trending for you shows up to 4 other threads: first replied threads from the last 14 days with the questions forum tag (`hasQuestionsTag`) of a guide the reader started (this browser's progress), then threads with the most community replies this week, leaving out the threads This week lists. Every count and card leaves out PostHog AI (`GATSBY_AI_PROFILE_ID`). Avatars without a photo show a silhouette (`ProfileAvatar` `photoOnly`). Debate of the month comes from `contents/learn/forum-picks.json` (permalink, reply ids, and quotes), so a monthly swap is a content change, and it shows only while that file's `month` is the month of the build (`site.buildTime`, so the server HTML and hydration agree); a second small read fills in the names and avatars. Top repliers this month ranks the 3 members with the most replies in the same 30-day read, leaving out staff, PostHog AI, and replies on their own threads. The answer of the month is always the number 1 replier's: their reply that resolved its thread (`resolvedBy`) first, then one of 80 characters or more, then the one on the thread with the most replies, newest on a tie. The Solved stamp shows only for a resolving reply. |
+| `forum/rules.ts` | The forum rules of the forum page: who counts as community, which reply to quote, how threads and repliers rank, and the thresholds they use. Pure functions, so `forum/rules.test.ts` runs them with `node --test` |
+| `forum/queries.ts` | The reply and staff fields the forum reads populate |
 | `LearnWithFriends.tsx` | The Learn with friends section: the heading, the Discord card, Shipping & learning, open forum conversations, and Cracked contributors, in one column |
 | `OpenConversations.tsx` | Open forum conversations, below Shipping & learning on `/learn/friends` |
-| `YourLearning.tsx` | The Your learning section |
+| `YourLearning.tsx` | The Your learning section. `YourGuides` is its covers and progress without the heading. The profile's Activity section passes `helpQuestions={false}` to leave out the forum questions |
+| `ProfileActivity.tsx` | The Activity section on your own profile in the Learn view: the forum counts, your recent posts, and your pocket guide progress. See [Profile](#profile) |
 | `ShippingAndLearning.tsx` | The Shipping & learning section below the Discord card on `/learn/friends` |
 | `Helpers.tsx` | The Cracked contributors section, below open forum conversations on `/learn/friends` |
 | `LiveSessions.tsx` | The Live sessions section on `/learn/friends`, between the Discord card and Shipping & learning: one admission ticket per upcoming Discord event |
@@ -50,8 +61,29 @@ To add a page, call `useLearnSidebar()` in it and link to it with `withLearnSide
 The sidebar is a `TreeMenu` with `appearance="sidebar"`.
 
 - **Videos** links to `/learn/videos`.
-- **Learn with friends** links to `/learn/friends`. It keeps the Discord icon, and the Discord invite is the card at the top of that page.
+- The groups follow the "Sidenav v2" frame in the Learn-platform Figma file (`2060:165`): Learn, Learn with friends, Founders and builders, and For you.
+- Most items link to a page under `/learn`. Forum and Discord live under `/community` (`src/pages/community/`), and render the same Learn window. `/community/*` sends `X-Robots-Tag: noindex` and is left out of the sitemap (see `vercel.json` and `gatsby-config.js`), so search engines do not index these pages.
 - **Founders hub** links to the existing `/founders` page. Learn does not have its own Founders hub.
+- **Profile** opens your community profile in the Learn window (`/community/profiles/<your id>?sidenav=learn`). Signed out, it opens `/community/profiles/me?sidenav=learn`, which opens the sign-in popup, then your profile. See [Profile](#profile).
+
+## Profile
+
+The Learn sidebar's **Profile** item opens the community profile page (`src/pages/community/profiles/[id].tsx`) with `?sidenav=learn`. The page renders in the Learn window (`LearnLayout`). `ProfileActivity` takes the place of the Bio, Discussions, Posts, and Points tabs, at the top of the right column, and the team block is left out. A See full profile link (with an arrow) under Achievements and Links opens the full profile, without the Learn sidebar, in the same window.
+
+- The Learn view shows only your own profile. On someone else's profile, the page drops the query and opens the profile without the Learn sidebar. Signed out, it opens the sign-in popup.
+- Without the query, the profile page does not change.
+- The layout: the profile picture, Details, and Achievements over Links share a top row, and Activity takes the full width under it. It uses container queries on the profile's content: three columns from `@3xl` (the picture at 12.5rem, then Details and the Achievements column at 1.4 to 1), two from `@xl` (the picture and Details, then Achievements and Links side by side), and one column below that. The picture card stretches to the height of its row, and the photo grows to fill it (`fill` on `AvatarBlock`), so it lines up with Details. The Learn view is its own component, `LearnProfileView`, in the same file. `ProfileFrame` shows it in the Learn window in place of the full profile, so the full profile keeps its own layout.
+- The edit bar at the bottom of the profile stays, so you can edit your profile from the Learn view.
+
+`ProfileActivity` reads the public forum API (`GATSBY_SQUEAK_API_HOST`):
+
+| Part | Data |
+| --- | --- |
+| Tiles | Replies, questions, and solutions are one count request each. A solution is a reply that a thread names as its `resolvedBy`. Replies have no upvote count, so the upvotes tile reads every reply with its `upvoteProfiles`, 100 at a time. It stops after 10 requests and shows the total as a floor, such as "1,200+". All counts leave out archived threads |
+| Recent posts | Your newest questions and replies, merged by date, 3 at a time, with Show more activity. It leaves out replies with no `createdAt` (a few old ones), because a newest-first sort puts them first. Strapi keeps which reply solved a thread but not when, so a solution is a label on the reply. Your join date (`createdAt` on the profile) ends the list |
+| Pocket guides | `YourGuides` from `YourLearning.tsx`: the guides you started, as covers with their progress, from this browser and `learnProgress` on your profile. Only you can read your progress, so it shows only on your own profile |
+
+These are not tracked, so the section leaves them out: a monthly top replier rank, when you earned an achievement, video plays, copied prompts, event RSVPs, merch orders, and when you read a chapter.
 
 ## Search
 
@@ -84,12 +116,19 @@ Both forum sections decide their state at the first settle of their request. SWR
 
 ## Live sessions
 
-Upcoming Discord scheduled events, from the `discord_upcoming_sessions` PostHog Endpoint (project 2) through the Gatsby function `src/api/discord-sessions.ts`. The function groups the rows by event id, so a weekly series is one session with its next start times. The edge caches the feed for 15 minutes and can serve it stale for one more hour, so the hook drops each start time one hour after it starts, sorts the sessions again by their next start, and removes the Live stamp from an event whose next start is still ahead. A clock store, read with `useSyncExternalStore`, ticks once a minute, so this also happens while the page stays open. The hook fetches the feed again every 5 minutes, so a session that a host starts after the page loads gets its Live stamp.
+Discord scheduled events that start in the next 7 days, from the `discord_upcoming_sessions` PostHog Endpoint (project 2) through the Gatsby function `src/api/discord-sessions.ts`. The function groups the rows by event id, so a weekly series is one session with its next start times. The edge caches the feed for 15 minutes and can serve it stale for one more hour, so the hook drops each start time one hour after it starts, sorts the sessions again by their next start, and removes the Live stamp from an event whose next start is still ahead. A clock store, read with `useSyncExternalStore`, ticks once a minute, so this also happens while the page stays open. The hook fetches the feed again every 5 minutes, so a session that a host starts after the page loads gets its Live stamp.
 
-- **Untrusted text.** The function treats the event text as untrusted. It normalizes each `url` and keeps a row only when the url is a PostHog Discord event link (`https://discord.com/events/1465397904901673123/<event id>`), and drops an occurrence id from the end of the url, so Join opens the event for every start, the name, channel, and location are each 100 characters or fewer (Discord's own limits), and the start time is valid. One bad row does not hide the other sessions. When a column is missing from the Endpoint, or when no row passes these checks, the function returns a 502. The components render all text as plain text and link only to `url`. Keep these rules.
+- **Calendar.** `?format=ics` returns the same feed as an iCalendar file, one event per start, for the Subscribe link on `/community/discord`. The link points at `/calendar/discord.ics`, a rewrite in `vercel.json`, so a rename of the function does not break subscriptions. Only Vercel applies the rewrite: on the Gatsby dev server, test the file at `/api/discord-sessions?format=ics`. The text escapes `\`, `;`, `,`, and line breaks, so an event name cannot add calendar lines. The session length and timestamp format come from `src/lib/discordCalendar.ts`, which the Add to calendar link also uses.
+- **Untrusted text.** The function treats the event text as untrusted. It normalizes each `url` and keeps a row only when the url is a PostHog Discord event link (`https://discord.com/events/<server id>/<event id>`, with `POSTHOG_DISCORD_SERVER_ID` from `src/lib/discord.ts`, which the live feed also uses), and drops an occurrence id from the end of the url, so Join opens the event for every start, the name, channel, and location are each 100 characters or fewer (Discord's own limits), and the start time is valid. One bad row does not hide the other sessions. When a column is missing from the Endpoint, or when no row passes these checks, the function returns a 502. The components render all text as plain text and link only to `url`. Keep these rules.
 - **Loading.** The server render has no reader time zone, so the skeleton prints fixed placeholder text (`PLACEHOLDER_TIME_LABELS`) in place of a formatted date. The skeleton has the final geometry, so nothing moves when the feed arrives.
 - **Empty or failed feed.** The section never collapses. It shows one ticket at the same geometry: "Nothing scheduled right now" for an empty feed, or "Sessions didn't load" for a failed one. Its stub links to the Discord invite (accessible name "Join the PostHog Discord"). A failed feed never says that nothing is scheduled.
 - **Ticket.** The tear-off stub is the only link: label "Join", accessible name "Join <event> on Discord", new tab. Hover and focus tear it 3px without a transition, and it eases back on leave. With reduced motion, the perforation darkens instead. An active event has a blue "Live" stamp.
+
+## Discord live feed
+
+`useDiscordLive` reads `/api/discord-live` (`src/api/discord-live.ts`), which proxies the Discord bot's public status feed (`GET /public/discord-live` in PostHog/discord-bot) and caches it at the edge for 30 seconds. The bot reads the voice headcount fresh on every request; counts and titles are cached in the bot for a minute. The feed has the online and member counts, the headcount in the coworking voice channel, and recent conversation titles. The bot picks the voice channel and the conversation channels with `PUBLIC_VOICE_CHANNEL_ID` and `PUBLIC_CONVO_CHANNEL_IDS` in its Kubernetes config (PostHog/charts, `apps/discord-bot/values.yaml`). Set `DISCORD_BOT_URL` to point the route at another bot. When the bot does not answer, the route returns empty counts and no convos, and the page hides the counts and shows the schedule.
+
+`MemberSpotlight` (Discorder of the week) reads `contents/learn/discorder-of-the-week.json`, so a weekly swap is a content PR. Before you publish a member, get their OK, their avatar, and their words, and set `sample` to `false` to hide the "Sample data" badge. Put the avatar on Cloudinary and use its URL. Role colors are keys (`teal`, `tangerine`, `violet`, `blue`, `yellow`, `green`, `coral`), not class names. Reactions are set by hand.
 
 ## Hero
 

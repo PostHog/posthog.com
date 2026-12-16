@@ -24,7 +24,7 @@ import {
 
 const HELP_QUESTION_LIMIT = 3
 
-type GuideProgress = {
+export type GuideProgress = {
     volume: PocketGuideVolume
     chapterCount: number
     readChapterCount: number
@@ -45,7 +45,7 @@ function nextChapterPath({ volume, nextChapter }: GuideProgress): string {
 }
 
 // useBookPages reads one volume per call, so each volume gets its own component instead of a hook in a loop.
-function WithGuideProgress({
+export function WithGuideProgress({
     volumes,
     guidesSoFar = [],
     children,
@@ -226,9 +226,9 @@ export const notArchivedOrResolved = [
     { $or: [{ archived: { $null: true } }, { archived: { $eq: false } }] },
 ]
 
-type VolumeWithForumTag = { volume: PocketGuideVolume; forumTag: string }
+export type VolumeWithForumTag = { volume: PocketGuideVolume; forumTag: string }
 
-function volumesWithForumTags(volumes: PocketGuideVolume[]): VolumeWithForumTag[] {
+export function volumesWithForumTags(volumes: PocketGuideVolume[]): VolumeWithForumTag[] {
     return volumes.flatMap((volume) => {
         const forumTag = questionsTagForLabel(volume.docsProduct?.replace(/-/g, ' '))
         return forumTag ? [{ volume, forumTag }] : []
@@ -314,10 +314,12 @@ function LearningSections({
     guides,
     profileId,
     isProfileSettled,
+    helpQuestions,
 }: {
     guides: GuideProgress[]
     profileId?: number
     isProfileSettled: boolean
+    helpQuestions: boolean
 }): JSX.Element {
     const startedGuides = guides.filter((guide) => guide.readChapterCount > 0)
     const completedGuideIds = useCompletedGuideIds()
@@ -330,7 +332,7 @@ function LearningSections({
                 <NoGuidesLine hasCompletedGuides={startedGuides.length > 0} />
             )}
             {isProfileSettled && !profileId && <SignInLine />}
-            {isProfileSettled && profileId && (
+            {isProfileSettled && profileId && helpQuestions && (
                 <QuestionsToHelp profileId={profileId} startedVolumes={startedGuides.map(({ volume }) => volume)} />
             )}
         </MotionConfig>
@@ -342,7 +344,7 @@ function subscribeToNothing(): () => void {
 }
 
 // The server snapshot is false, so a hydrating render cannot read this browser's stored progress yet.
-function useIsHydrated(): boolean {
+export function useIsHydrated(): boolean {
     return useSyncExternalStore(
         subscribeToNothing,
         () => true,
@@ -350,21 +352,33 @@ function useIsHydrated(): boolean {
     )
 }
 
-export default function YourLearning(): JSX.Element {
+/**
+ * The guides the reader started, as covers with their progress, then forum questions they can help with. The Activity
+ * section on your profile (`ProfileActivity`) passes `helpQuestions={false}` to show only the covers.
+ */
+export function YourGuides({ helpQuestions = true }: { helpQuestions?: boolean }): JSX.Element | null {
     const { user, isValidating } = useUser()
     const isHydrated = useIsHydrated()
-    const profileId = user?.profile?.id
+    if (!isHydrated) return null
+    return (
+        <WithGuideProgress volumes={PUBLISHED_POCKET_GUIDE_VOLUMES}>
+            {(guides) => (
+                <LearningSections
+                    guides={guides}
+                    profileId={user?.profile?.id}
+                    isProfileSettled={!isValidating}
+                    helpQuestions={helpQuestions}
+                />
+            )}
+        </WithGuideProgress>
+    )
+}
 
+export default function YourLearning(): JSX.Element {
     return (
         <section>
             <h2 className="m-0 text-xl font-bold">Your learning</h2>
-            {isHydrated && (
-                <WithGuideProgress volumes={PUBLISHED_POCKET_GUIDE_VOLUMES}>
-                    {(guides) => (
-                        <LearningSections guides={guides} profileId={profileId} isProfileSettled={!isValidating} />
-                    )}
-                </WithGuideProgress>
-            )}
+            <YourGuides />
         </section>
     )
 }
