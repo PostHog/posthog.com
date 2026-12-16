@@ -70,34 +70,31 @@ To capture events, all we need is the project token, the data we want to send, a
 
 The body has a `created_at` time and a `batch` of events. Each event needs an `event` name, a `uuid`, a `distinct_id`, and a `timestamp`. A [UUIDv7](/docs/api/capture-v1#event-uuids) works best for the `uuid`, but any UUID works, so the examples use the UUIDv4 functions built into each language.
 
-Because every request shares the same headers, we start by writing a small `capture` function, then use it to send a `request` event:
+Every curl example below is a complete request you can run on its own. In Python and Node, every request shares the same headers, so we start by writing a small `capture` function, then use it to send a `request` event:
 
 <MultiLanguage>
 
 ```bash
 # curl
-now() { date -u +%Y-%m-%dT%H:%M:%S.000Z; }
-
-capture() {
-  curl -sS -w "\n" -X POST "<ph_client_api_host>/i/v1/analytics/events" \
-    -H "Authorization: Bearer <ph_project_token>" \
-    -H "Content-Type: application/json" \
-    -H "User-Agent: my-backend/1.0.0" \
-    -H "PostHog-Sdk-Info: my-backend/1.0.0" \
-    -H "PostHog-Request-Id: $(uuidgen)" \
-    -H "PostHog-Attempt: 1" \
-    -H "PostHog-Request-Timestamp: $(now)" \
-    -d "{\"created_at\": \"$(now)\", \"batch\": $1}"
-}
-
-capture '[
-  {
-    "event": "request",
-    "uuid": "'$(uuidgen)'",
-    "distinct_id": "ian@posthog.com",
-    "timestamp": "'$(now)'"
-  }
-]'
+curl -sS -X POST "<ph_client_api_host>/i/v1/analytics/events" \
+  -H "Authorization: Bearer <ph_project_token>" \
+  -H "Content-Type: application/json" \
+  -H "User-Agent: my-backend/1.0.0" \
+  -H "PostHog-Sdk-Info: my-backend/1.0.0" \
+  -H "PostHog-Request-Id: $(uuidgen)" \
+  -H "PostHog-Attempt: 1" \
+  -H "PostHog-Request-Timestamp: $(date -u +%Y-%m-%dT%H:%M:%S.000Z)" \
+  -d '{
+    "created_at": "'$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'",
+    "batch": [
+      {
+        "event": "request",
+        "uuid": "'$(uuidgen)'",
+        "distinct_id": "ian@posthog.com",
+        "timestamp": "'$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'"
+      }
+    ]
+  }'
 ```
 
 ```python
@@ -172,7 +169,7 @@ capture([
 
 </MultiLanguage>
 
-In the curl version, `'$(uuidgen)'` and `'$(now)'` close the single quotes, so the shell fills in a new UUID and the current time. The Python and Node versions add a `uuid` and `timestamp` to each event that doesn't have one.
+In the curl version, `uuidgen` is a command built into macOS and most Linux distributions that prints a new random UUID, and `date -u` prints the current time. Wrapping them as `'$(uuidgen)'` closes the single quotes around the JSON, so the shell runs the command and puts its output in the body. The Python and Node versions add a `uuid` and `timestamp` to each event that doesn't have one.
 
 PostHog responds with a result for each event, keyed by its UUID:
 
@@ -197,18 +194,29 @@ You can also add arbitrary properties to an event, and set its `timestamp` to wh
 <MultiLanguage>
 
 ```bash
-capture '[
-  {
-    "event": "big_request",
-    "uuid": "'$(uuidgen)'",
-    "distinct_id": "ian@posthog.com",
-    "timestamp": "2026-12-10T09:03:11.913Z",
-    "properties": {
-      "request_size": "big",
-      "api_request": true
-    }
-  }
-]'
+curl -sS -X POST "<ph_client_api_host>/i/v1/analytics/events" \
+  -H "Authorization: Bearer <ph_project_token>" \
+  -H "Content-Type: application/json" \
+  -H "User-Agent: my-backend/1.0.0" \
+  -H "PostHog-Sdk-Info: my-backend/1.0.0" \
+  -H "PostHog-Request-Id: $(uuidgen)" \
+  -H "PostHog-Attempt: 1" \
+  -H "PostHog-Request-Timestamp: $(date -u +%Y-%m-%dT%H:%M:%S.000Z)" \
+  -d '{
+    "created_at": "'$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'",
+    "batch": [
+      {
+        "event": "big_request",
+        "uuid": "'$(uuidgen)'",
+        "distinct_id": "ian@posthog.com",
+        "timestamp": "2026-12-10T09:03:11.913Z",
+        "properties": {
+          "request_size": "big",
+          "api_request": true
+        }
+      }
+    ]
+  }'
 ```
 
 ```python
@@ -246,26 +254,37 @@ You can also batch events together by adding more of them to the `batch` list. T
 <MultiLanguage>
 
 ```bash
-capture '[
-  {
-    "event": "batched_event",
-    "uuid": "'$(uuidgen)'",
-    "distinct_id": "ian@posthog.com",
-    "timestamp": "'$(now)'",
-    "properties": {
-      "number_in_batch": 1
-    }
-  },
-  {
-    "event": "batched_event",
-    "uuid": "'$(uuidgen)'",
-    "distinct_id": "ian@posthog.com",
-    "timestamp": "'$(now)'",
-    "properties": {
-      "number_in_batch": 2
-    }
-  }
-]'
+curl -sS -X POST "<ph_client_api_host>/i/v1/analytics/events" \
+  -H "Authorization: Bearer <ph_project_token>" \
+  -H "Content-Type: application/json" \
+  -H "User-Agent: my-backend/1.0.0" \
+  -H "PostHog-Sdk-Info: my-backend/1.0.0" \
+  -H "PostHog-Request-Id: $(uuidgen)" \
+  -H "PostHog-Attempt: 1" \
+  -H "PostHog-Request-Timestamp: $(date -u +%Y-%m-%dT%H:%M:%S.000Z)" \
+  -d '{
+    "created_at": "'$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'",
+    "batch": [
+      {
+        "event": "batched_event",
+        "uuid": "'$(uuidgen)'",
+        "distinct_id": "ian@posthog.com",
+        "timestamp": "'$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'",
+        "properties": {
+          "number_in_batch": 1
+        }
+      },
+      {
+        "event": "batched_event",
+        "uuid": "'$(uuidgen)'",
+        "distinct_id": "ian@posthog.com",
+        "timestamp": "'$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'",
+        "properties": {
+          "number_in_batch": 2
+        }
+      }
+    ]
+  }'
 ```
 
 ```python
@@ -317,20 +336,31 @@ Use `$set` in `properties` to set the person properties you want.
 <MultiLanguage>
 
 ```bash
-capture '[
-  {
-    "event": "$identify",
-    "uuid": "'$(uuidgen)'",
-    "distinct_id": "ian@posthog.com",
-    "timestamp": "'$(now)'",
-    "properties": {
-      "$set": {
-        "email": "ian@posthog.com",
-        "is_cool": true
+curl -sS -X POST "<ph_client_api_host>/i/v1/analytics/events" \
+  -H "Authorization: Bearer <ph_project_token>" \
+  -H "Content-Type: application/json" \
+  -H "User-Agent: my-backend/1.0.0" \
+  -H "PostHog-Sdk-Info: my-backend/1.0.0" \
+  -H "PostHog-Request-Id: $(uuidgen)" \
+  -H "PostHog-Attempt: 1" \
+  -H "PostHog-Request-Timestamp: $(date -u +%Y-%m-%dT%H:%M:%S.000Z)" \
+  -d '{
+    "created_at": "'$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'",
+    "batch": [
+      {
+        "event": "$identify",
+        "uuid": "'$(uuidgen)'",
+        "distinct_id": "ian@posthog.com",
+        "timestamp": "'$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'",
+        "properties": {
+          "$set": {
+            "email": "ian@posthog.com",
+            "is_cool": true
+          }
+        }
       }
-    }
-  }
-]'
+    ]
+  }'
 ```
 
 ```python
@@ -372,17 +402,28 @@ If you want to link another distinct ID to the same user, you can use a `$create
 <MultiLanguage>
 
 ```bash
-capture '[
-  {
-    "event": "$create_alias",
-    "uuid": "'$(uuidgen)'",
-    "distinct_id": "ian@posthog.com",
-    "timestamp": "'$(now)'",
-    "properties": {
-      "alias": "ian2@posthog.com"
-    }
-  }
-]'
+curl -sS -X POST "<ph_client_api_host>/i/v1/analytics/events" \
+  -H "Authorization: Bearer <ph_project_token>" \
+  -H "Content-Type: application/json" \
+  -H "User-Agent: my-backend/1.0.0" \
+  -H "PostHog-Sdk-Info: my-backend/1.0.0" \
+  -H "PostHog-Request-Id: $(uuidgen)" \
+  -H "PostHog-Attempt: 1" \
+  -H "PostHog-Request-Timestamp: $(date -u +%Y-%m-%dT%H:%M:%S.000Z)" \
+  -d '{
+    "created_at": "'$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'",
+    "batch": [
+      {
+        "event": "$create_alias",
+        "uuid": "'$(uuidgen)'",
+        "distinct_id": "ian@posthog.com",
+        "timestamp": "'$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'",
+        "properties": {
+          "alias": "ian2@posthog.com"
+        }
+      }
+    ]
+  }'
 ```
 
 ```python
@@ -429,51 +470,62 @@ Here's an example of how to capture an error:
 <MultiLanguage>
 
 ```bash
-capture '[
-  {
-    "event": "$exception",
-    "uuid": "'$(uuidgen)'",
-    "distinct_id": "ian@posthog.com",
-    "timestamp": "'$(now)'",
-    "properties": {
-      "$exception_list": [{
-        "type": "ScriptError",
-        "value": "Command not found: fake_command",
-        "mechanism": {
-          "handled": true,
-          "synthetic": false
-        },
-        "stacktrace": {
-          "type": "raw",
-          "frames": [
-            {
-              "platform": "custom",
-              "lang": "bash",
-              "function": "main",
-              "filename": "basic-exception.sh",
-              "lineno": 15,
-              "colno": 1,
-              "module": "script_execution",
-              "resolved": true,
-              "in_app": true
+curl -sS -X POST "<ph_client_api_host>/i/v1/analytics/events" \
+  -H "Authorization: Bearer <ph_project_token>" \
+  -H "Content-Type: application/json" \
+  -H "User-Agent: my-backend/1.0.0" \
+  -H "PostHog-Sdk-Info: my-backend/1.0.0" \
+  -H "PostHog-Request-Id: $(uuidgen)" \
+  -H "PostHog-Attempt: 1" \
+  -H "PostHog-Request-Timestamp: $(date -u +%Y-%m-%dT%H:%M:%S.000Z)" \
+  -d '{
+    "created_at": "'$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'",
+    "batch": [
+      {
+        "event": "$exception",
+        "uuid": "'$(uuidgen)'",
+        "distinct_id": "ian@posthog.com",
+        "timestamp": "'$(date -u +%Y-%m-%dT%H:%M:%S.000Z)'",
+        "properties": {
+          "$exception_list": [{
+            "type": "ScriptError",
+            "value": "Command not found: fake_command",
+            "mechanism": {
+              "handled": true,
+              "synthetic": false
             },
-            {
-              "platform": "custom",
-              "lang": "bash",
-              "function": "execute_command",
-              "filename": "utils.sh",
-              "lineno": 42,
-              "colno": 5,
-              "module": "command_handler",
-              "resolved": true,
-              "in_app": true
+            "stacktrace": {
+              "type": "raw",
+              "frames": [
+                {
+                  "platform": "custom",
+                  "lang": "bash",
+                  "function": "main",
+                  "filename": "basic-exception.sh",
+                  "lineno": 15,
+                  "colno": 1,
+                  "module": "script_execution",
+                  "resolved": true,
+                  "in_app": true
+                },
+                {
+                  "platform": "custom",
+                  "lang": "bash",
+                  "function": "execute_command",
+                  "filename": "utils.sh",
+                  "lineno": 42,
+                  "colno": 5,
+                  "module": "command_handler",
+                  "resolved": true,
+                  "in_app": true
+                }
+              ]
             }
-          ]
+          }]
         }
-      }]
-    }
-  }
-]'
+      }
+    ]
+  }'
 ```
 
 ```python
