@@ -24,7 +24,7 @@ import { MAX_PRODUCT_ANALYTICS, MILLION, TEN_MILLION } from 'components/Pricing/
 import { features } from './product_analytics/features'
 import { applications, keyFeatures } from './product_analytics/slides'
 import ProductAnalyticsVisual from 'components/Products/ProductHero/ProductAnalytics'
-import { ProductAnalyticsWebDemo } from 'components/Products/Demos/ProductAnalytics'
+import { ProductAnalyticsSlackDemo, ProductAnalyticsWebDemo } from 'components/Products/Demos/ProductAnalytics'
 import {
     CorrelationChart,
     FunnelChart,
@@ -139,6 +139,7 @@ export const productAnalytics = {
     },
     webAction: 'Build funnels',
     webDemo: <ProductAnalyticsWebDemo />,
+    slackDemo: <ProductAnalyticsSlackDemo />,
     overview: {
         title: 'Product analytics with autocapture',
         description: '"Show me retention for users who completed onboarding"',

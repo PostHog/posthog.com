@@ -1,7 +1,10 @@
 import React from 'react'
-import { BODY, Block, Card } from './WebDemo'
+import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
+import { Block, Card } from './Skeleton'
+import { WEB_BODY } from './WebDemo'
+import { Mention, PANE_TEXT, SLACK_BODY } from './SlackDemo'
 
-const { width, height, padding } = BODY
+const { width, height, padding } = WEB_BODY
 const RIGHT = width - padding
 const TAB_WIDTHS = [64, 80, 48, 96, 56]
 const GRID_TOP = 56
@@ -48,6 +51,47 @@ export function ProductAnalyticsWebDemo(): JSX.Element {
                 width={RIGHT - CHART_X - 16}
                 height={height - GRID_TOP - padding - 44}
             />
+        </>
+    )
+}
+
+const MESSAGE_X = SLACK_BODY.padding + 44
+const REPLY_Y = 84
+
+export function ProductAnalyticsSlackDemo(): JSX.Element {
+    const current = useCurrentProduct()
+    const CurrentIcon = current?.Icon
+
+    return (
+        <>
+            <Block x={SLACK_BODY.padding} y={16} width={32} height={32} rx={6} />
+            <Block x={MESSAGE_X} y={18} width={72} height={9} />
+            <Mention x={MESSAGE_X} y={44} width={62}>
+                @PostHog
+            </Mention>
+            <Block x={MESSAGE_X + 66} y={35} width={200} height={10} />
+            <Block x={MESSAGE_X} y={52} width={140} height={10} />
+
+            <Block x={SLACK_BODY.padding} y={REPLY_Y} width={32} height={32} rx={6} />
+            {CurrentIcon && (
+                <CurrentIcon
+                    x={SLACK_BODY.padding + 6}
+                    y={REPLY_Y + 6}
+                    width={20}
+                    height={20}
+                    className={`text-${current.color}`}
+                />
+            )}
+            <text x={MESSAGE_X} y={REPLY_Y + 12} fontSize={12} fontWeight={700} className={PANE_TEXT}>
+                PostHog
+            </text>
+            <Block x={MESSAGE_X + 56} y={REPLY_Y + 2} width={26} height={12} rx={2} />
+            <Block x={MESSAGE_X} y={REPLY_Y + 22} width={220} height={10} />
+
+            <Card x={MESSAGE_X} y={REPLY_Y + 42} width={400} height={210} rx={6} />
+            <Block x={MESSAGE_X + 12} y={REPLY_Y + 54} width={120} height={10} />
+            <Block x={MESSAGE_X + 12} y={REPLY_Y + 74} width={376} height={166} />
+            <Block x={MESSAGE_X} y={REPLY_Y + 260} width={96} height={20} rx={4} />
         </>
     )
 }
