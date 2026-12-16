@@ -1,0 +1,121 @@
+---
+title: Use workload identity on Kubernetes
+sidebar: Docs
+showTitle: true
+---
+
+import { CalloutBox } from 'components/Docs/CalloutBox'
+
+<CalloutBox icon="IconInfo" title="Not available to everyone yet" type="fyi">
+
+This guide uses a [custom OIDC issuer](/docs/workload-identity/custom-issuer). Custom issuers require the [Scale or Enterprise plan](/platform-packages), and they're behind a feature flag while we roll them out. To turn them on for your organization, [contact support](https://app.posthog.com/#panel=support).
+
+</CalloutBox>
+
+A pod can call PostHog without a stored API key. Kubernetes issues each pod a service account token, which is an OIDC token signed by the cluster. PostHog trusts your cluster as a custom issuer and exchanges that token for a short-lived PostHog token.
+
+This guide sets up [feature flag local evaluation](/docs/workload-identity/server-sdks) in a server SDK. Any other code in the pod can use the same token with the [token exchange](/docs/workload-identity/token-exchange).
+
+## What you need
+
+- A cluster whose OIDC discovery document and keys are on the public internet. EKS, GKE and AKS can serve them. See [Find your cluster's issuer](#find-your-clusters-issuer).
+- Admin access to your PostHog organization, to add the trusted workload.
+- A [server SDK that supports workload identity](/docs/workload-identity/server-sdks#sdk-support).
+
+## Find your cluster's issuer
+
+Read the issuer from the cluster:
+
+```bash
+kubectl get --raw /.well-known/openid-configuration | jq -r .issuer
+```
+
+PostHog must be able to read `<issuer>/.well-known/openid-configuration` from the public internet, without a redirect. See [what your issuer needs](/docs/workload-identity/custom-issuer#what-your-issuer-needs).
+
+| Platform | Issuer | How to get it |
+| --- | --- | --- |
+| Amazon EKS | `https://oidc.eks.<region>.amazonaws.com/id/<id>` | `aws eks describe-cluster --name <cluster> --query "cluster.identity.oidc.issuer" --output text` |
+| Google GKE | `https://container.googleapis.com/v1/projects/<project>/locations/<location>/clusters/<cluster>` | The `kubectl` command above |
+| Azure AKS | `https://<region>.oic.prod-aks.azure.com/<tenant>/<id>/` | Turn on the OIDC issuer with `az aks update --enable-oidc-issuer`. Then run `az aks show --name <cluster> --resource-group <group> --query "oidcIssuerProfile.issuerUrl" --output tsv` |
+
+A self-managed cluster uses `https://kubernetes.default.svc.cluster.local` by default, which PostHog can't reach. Set the API server's `--service-account-issuer` to a public HTTPS URL, and serve the discovery document and the keys at that URL.
+
+## Mount a token for PostHog
+
+Add a projected service account token to the pod. Set its audience to the address you open PostHog at, such as `https://us.posthog.com` or `https://eu.posthog.com`:
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-api
+  namespace: payments
+spec:
+  template:
+    spec:
+      serviceAccountName: billing-api
+      containers:
+        - name: app
+          image: example.com/billing-api:latest
+          volumeMounts:
+            - name: posthog-token
+              mountPath: /var/run/secrets/posthog
+              readOnly: true
+      volumes:
+        - name: posthog-token
+          projected:
+            sources:
+              - serviceAccountToken:
+                  path: token
+                  audience: https://us.posthog.com
+                  expirationSeconds: 3600
+```
+
+- `expirationSeconds` must be 3600 or less. PostHog refuses a custom issuer's token that lives longer than 1 hour.
+- Kubernetes writes a new token to the file before the old one expires. The SDK reads the file on every exchange.
+
+## Add a trusted workload
+
+A service account token has the subject `system:serviceaccount:<namespace>:<name>`. The service account's UID is in the nested claim `kubernetes.io.serviceaccount.uid`. A required claim that starts with `/` points into nested claims. See [nested claims](/docs/workload-identity/custom-issuer#nested-claims).
+
+Get the service account's UID:
+
+```bash
+kubectl get serviceaccount billing-api --namespace payments -o jsonpath='{.metadata.uid}'
+```
+
+1. In your project settings, go to **Trusted workloads** and click **Add trusted workload**.
+2. Under **Provider**, select **Custom OIDC issuer**.
+3. Enter your cluster's issuer as the **Issuer URL**.
+4. Enter `system:serviceaccount:payments:billing-api` as the **Subject**.
+5. Under **Required claims**, add `/kubernetes.io/serviceaccount/uid` with the UID from the command above.
+6. Enter a **Name**. Under **Scopes**, select `feature_flag:read`.
+7. Under **Service account**, select the PostHog [service account](/docs/workload-identity#act-as-a-service-account) that the pod acts as.
+8. Click **Add trusted workload**.
+
+The UID never changes. If someone deletes the service account and creates a new one with the same name, the new one gets a new UID and doesn't match. Add `/kubernetes.io/namespace` as a second required claim if you want to name the namespace too.
+
+## Configure the SDK
+
+In Go, read the token file with `FileSubjectToken`:
+
+```go
+client, err := posthog.NewWithConfig("<ph_project_token>", posthog.Config{
+	Endpoint: "https://us.i.posthog.com",
+	WorkloadIdentity: &posthog.WorkloadIdentity{
+		ProjectID:    12345,
+		SubjectToken: posthog.FileSubjectToken("/var/run/secrets/posthog/token"),
+	},
+})
+```
+
+See [server SDKs](/docs/workload-identity/server-sdks) for every option.
+
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| [`subject_token_unavailable`](/docs/workload-identity/server-sdks#error-codes) | The token file is missing or empty. Check the volume and the `mountPath`. |
+| [`workload_issuer_not_allowed`](/docs/workload-identity/token-exchange#workload_issuer_not_allowed) | Check that the token's `aud` is the address you open PostHog at, that `expirationSeconds` is 3600 or less, and that the policy's subject is the service account's full subject. |
+| [`workload_no_matching_policy`](/docs/workload-identity/token-exchange#workload_no_matching_policy) | A policy has the token's subject, but a required claim has another value. Check the service account's UID. |
+| The trusted workload doesn't save | PostHog can't read your cluster's discovery document or keys. Run `curl <issuer>/.well-known/openid-configuration` from outside the cluster. |

@@ -11,6 +11,8 @@ The recommended pattern:
 - Release on shutdown, but only if you own the lock
 - Let locks expire if a process crashes, so another instance can take over
 
+The PHP SDK doesn't poll, so this pattern needs adapting there. See [when definitions refresh](#when-definitions-refresh) in the PHP section.
+
 #### Redis example
 
 Complete working examples written in Python using Redis with distributed locking are available in the PostHog Python repository:
@@ -28,6 +30,8 @@ Some storage backends like Cloudflare KV don't support atomic locking operations
 2. Request handlers read from the cache and evaluate flags locally, with no API calls
 
 This separates the concerns entirely. One process writes, all others read.
+
+Only the writer needs a secret API key. In the Node.js, PHP, Ruby, JVM, Elixir, and Go SDKs, an instance with a cache provider and no secret API key only reads from the cache. It never calls the provider's fetch decision or store methods, and never fetches definitions from PostHog. The Python SDK requires a secret API key, so readers there need a key and a provider whose fetch decision returns `false`.
 
 #### Cloudflare Workers example
 

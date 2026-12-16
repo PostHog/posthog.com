@@ -33,13 +33,19 @@ When the SDK fetches flag definitions from the API, it passes a JSON-compatible 
 {
     "flags": [],
     "group_type_mapping": {},
-    "cohorts": {}
+    "cohorts": {},
+    "minimal_flag_called_events": false,
+    "property_matching_version": 1
 }
 ```
 
 - `flags`: Feature flag definitions
 - `group_type_mapping`: Group type index to name mapping
 - `cohorts`: Cohort definitions for local evaluation
+- `minimal_flag_called_events`: Whether to send minimal `$feature_flag_called` events
+- `property_matching_version`: Property matching rules the definitions use
+
+Store the whole array and return it unchanged. Don't rebuild it from a subset of fields. If `property_matching_version` is dropped, instances that read the cache fall back to legacy property matching and can evaluate some flags differently.
 
 > **Note:** The PHP SDK also accepts `groupTypeMapping` when reading cached data, which helps if you share cache data written by a camelCase integration.
 
@@ -47,16 +53,32 @@ When the SDK fetches flag definitions from the API, it passes a JSON-compatible 
 
 | Method | Purpose | Return value |
 | :----- | :------ | :----------- |
-| `getFlagDefinitions()` | Retrieve cached definitions. Called during initialization or `loadFlags()` when `shouldFetchFlagDefinitions()` returns `false`. | Cached data, or `null` if cache is empty |
-| `shouldFetchFlagDefinitions()` | Decide if this instance should fetch. Use for distributed coordination (e.g., locks). | `true` to fetch from PostHog and store the result, `false` to read from cache |
+| `getFlagDefinitions()` | Retrieve cached definitions. Called during initialization or `loadFlags()` when this instance doesn't fetch from PostHog. | Cached data, or `null` if cache is empty |
+| `shouldFetchFlagDefinitions()` | Decide if this instance should fetch. Use for distributed coordination (e.g., locks). Only called when a secret API key is configured. | `true` to fetch from PostHog and store the result, `false` to read from cache |
 | `onFlagDefinitionsReceived(data)` | Store definitions after a successful API fetch. | void |
 | `shutdown()` | Release locks, close connections, and clean up resources. | void |
 
 > **Note:** Provider methods may throw errors. The SDK catches and logs provider errors: failed `shouldFetchFlagDefinitions()` calls fall back to fetching from PostHog when a secret API key is configured, failed cache reads fall back to the API when no definitions are loaded and a secret API key is configured, and failed writes or shutdowns do not stop flag evaluation.
 
+### When definitions refresh
+
+The PHP SDK doesn't poll in the background. It loads definitions once, when the client is created, unless you pass `loadFeatureFlags: false` to the `Client` constructor. After that, definitions only change when you call `loadFlags()`:
+
+```php
+PostHog::getClient()->loadFlags();
+```
+
+In PHP-FPM and other request-scoped setups, each request creates a new client, so each request loads definitions again, from the cache or from PostHog. Long-running workers, such as queue consumers or Swoole and RoadRunner servers, keep their client, so call `loadFlags()` on your own schedule to pick up flag changes.
+
+Because there's no polling cycle, `shouldFetchFlagDefinitions()` is called once per load, and the lock pattern under [common patterns](#common-patterns) doesn't apply as written. A process can't hold a lock for its lifetime and refresh it on every poll. Instead, return `true` from `shouldFetchFlagDefinitions()` only when the cached definitions are missing or older than the refresh interval you want, and use a short-lived lock so only one request fetches at a time.
+
+### Read-only instances
+
+In PHP SDK 4.14.3 and later, you can configure a cache provider without a secret API key. The instance then only reads from the cache. It never calls `shouldFetchFlagDefinitions()` or `onFlagDefinitionsReceived()`, and never fetches definitions from PostHog. Run a separate process with a secret API key, such as a cron job, to write definitions to the cache.
+
 ## Using your cache provider
 
-Pass your cache provider when initializing PostHog:
+Pass your cache provider when initializing PostHog. `secretKey` requires PHP SDK 4.10.0 or later. Older versions use `personalAPIKey`, which remains a deprecated alias in newer versions.
 
 ```php
 $cache = new YourCacheProvider();
@@ -67,7 +89,7 @@ PostHog::init(
         'host' => '<ph_client_api_host>',
         'flag_definition_cache_provider' => $cache,
     ],
-    personalAPIKey: 'your secret API key'
+    secretKey: 'your secret API key' // Leave out for read-only instances
 );
 ```
 

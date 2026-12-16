@@ -1,0 +1,198 @@
+---
+title: Connect ChatGPT with enterprise-managed authorization
+sidebarTitle: ChatGPT
+sidebar: Docs
+showTitle: true
+---
+
+import { CalloutBox } from 'components/Docs/CalloutBox'
+
+ChatGPT supports [enterprise-managed authorization](/docs/model-context-protocol/enterprise-managed-authorization) for the PostHog app. ChatGPT calls it **managed authentication**. An admin connects PostHog once, and members can use the PostHog MCP server in ChatGPT without signing in to PostHog themselves.
+
+<CalloutBox icon="IconStar" title="Scale and Enterprise add-ons" type="action">
+
+Enterprise-managed authorization is available to organizations on the Scale or Enterprise [platform add-on](/platform-packages).
+
+</CalloutBox>
+
+## Before you start
+
+- **In ChatGPT:** a workspace plan with apps, such as Business or Enterprise, and admin access to the workspace.
+- **In PostHog:** the Scale or Enterprise platform add-on, and admin access to your PostHog organization.
+- **Matching email addresses.** PostHog connects each ChatGPT member to the PostHog user with the same email address. A member works only if they already have a PostHog account in your organization under the email they use in ChatGPT. PostHog does not create accounts, so [invite members](/docs/settings/organizations#adding-new-members) or provision them with SSO or [SCIM](/docs/settings/authentication/scim) first.
+
+## Choose an identity source
+
+ChatGPT offers two identity sources. If your organization signs in to ChatGPT through Okta, both work.
+
+| | [OpenAI-issued](#openai-issued-identity) | [IdP-issued through Okta](#idp-issued-identity-through-okta) |
+| --- | --- | --- |
+| **Who vouches for the user** | OpenAI, under an issuer URL unique to your ChatGPT workspace | Your Okta org |
+| **What you need** | No identity provider or SSO | Okta with Cross App Access, and ChatGPT sign-in through Okta |
+| **Where access is controlled** | ChatGPT roles, and PostHog membership | Okta assignments and scopes, and PostHog membership |
+| **Setup effort** | A few minutes: copy one URL from ChatGPT into PostHog | Longer, in Okta, ChatGPT, and PostHog |
+
+## OpenAI-issued identity
+
+With OpenAI-issued identity, OpenAI tells PostHog which member of your ChatGPT workspace is signed in. PostHog must trust your workspace's issuer URL. ChatGPT doesn't offer [automatic setup](/docs/model-context-protocol/enterprise-managed-authorization#automatic-setup), so you copy the issuer URL from ChatGPT into PostHog yourself.
+
+### 1. Copy the issuer URL from ChatGPT
+
+1. In ChatGPT, open your workspace settings and select the **PostHog** app.
+2. Next to **Managed authentication**, click **Manage**.
+3. Under **Choose identity source**, choose **OpenAI**.
+4. On the **Configure authentication** step, copy the **Issuer URL**. It looks like `https://auth.openai.com/issuers/<id>` and is unique to your ChatGPT workspace.
+
+Leave this screen open. You come back to it in step 3.
+
+<ProductScreenshot
+    imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/chatgpt_ema_issuer_url_1f0075a439.png"
+    alt="ChatGPT managed authentication setup that shows the issuer URL to add in PostHog and an optional tenant ID"
+    classes="rounded"
+/>
+
+### 2. Trust the issuer in PostHog
+
+1. In PostHog, go to [**Organization settings → Authentication**](https://app.posthog.com/settings/organization-authentication).
+2. Under **Authentication domains**, add and verify your email domain if it isn't verified yet. See the [SSO docs](/docs/settings/authentication/sso) for the steps.
+3. Find **XAA authentication** and click **Configure**.
+4. Under **Identity source**, choose **ChatGPT**. PostHog names the configuration `ChatGPT`, and hides the fields that ChatGPT doesn't need.
+5. Paste the issuer URL from ChatGPT into **Identity provider issuer URL**.
+6. Under **Domains**, choose the domains your ChatGPT members use.
+7. Click **Save configuration**.
+
+You only need to fill in the issuer URL and the domains. PostHog finds OpenAI's signing keys from the issuer URL. If the URL doesn't start with `https://auth.openai.com/issuers/`, PostHog shows a warning.
+
+<ProductScreenshot
+    imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/xaa_chatgpt_preset_light_014bc79bd3.png"
+    imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/xaa_chatgpt_preset_dark_89f9f652d2.png"
+    alt="PostHog XAA configuration form with ChatGPT chosen as the identity source"
+    classes="rounded"
+/>
+
+### 3. Test and enable in ChatGPT
+
+1. Back in ChatGPT, leave **Tenant ID** empty. PostHog picks your organization from the issuer URL and the member's email domain.
+2. Click **Run test**. ChatGPT runs four checks and shows which one failed, if any, with what PostHog returned.
+3. Click **Continue**, and choose which roles get the PostHog app.
+
+<ProductScreenshot
+    imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/chatgpt_ema_test_connection_fdf0336578.png"
+    alt="ChatGPT test results for the PostHog app with all four checks passed and the connection status Connected"
+    classes="rounded"
+/>
+
+When setup is done, the PostHog app shows **Managed authentication** as **Enabled**.
+
+<ProductScreenshot
+    imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/chatgpt_ema_enabled_cb50a7c943.png"
+    alt="PostHog app settings in ChatGPT with managed authentication enabled"
+    classes="rounded"
+/>
+
+## IdP-issued identity through Okta
+
+With IdP-issued identity, your Okta org decides which members can use the PostHog MCP server in ChatGPT, and with which scopes. Okta uses Cross App Access (XAA) for this. Your members must sign in to ChatGPT through Okta.
+
+PostHog isn't in the Okta Integration Network yet, so you use the PostHog app you created in Okta for SSO. Before you start, you need:
+
+- **In Okta:** an org with SSO and Cross App Access, and the super admin role.
+- **A PostHog app in Okta for SSO.** Cross App Access builds on SSO, so set up [SAML](/docs/settings/authentication/saml) or [OIDC](/docs/settings/authentication/oidc) with Okta first.
+
+### 1. Turn on Cross App Access for your PostHog app in Okta
+
+1. In the Okta Admin Console, go to **Applications → Applications** and select your PostHog app.
+2. Open the **Machine Assignments** tab. In the **Callers** tile, click **Edit** next to **Cross App Access (XAA)**.
+3. Select **Enable**, then fill in:
+   - **Issuer URL:** `https://oauth.posthog.com`
+   - **Audience/tenant ID:** `https://oauth.posthog.com`
+   - **Scopes:** the PostHog scopes members may use. See [choosing scopes](#choosing-scopes).
+4. Click **Save**.
+
+### 2. Register ChatGPT as an AI agent in Okta
+
+1. In ChatGPT, open the **PostHog** app in your workspace settings and click **Manage** next to **Managed authentication**.
+2. Under **Choose identity source**, choose Okta, and follow ChatGPT's setup guide. It shows the values that Okta needs.
+3. In Okta, go to **Directory → AI agents**, click **Register AI agent**, and link it to the app your members use to sign in to ChatGPT. Activate the agent when you're done.
+
+### 3. Connect ChatGPT to PostHog in Okta
+
+1. In **Directory → AI agents**, select the ChatGPT agent and open **Resource connections**.
+2. Click **Add resource connection**, then set:
+   - **Application instance:** your PostHog app.
+   - **Client ID:** the client ID ChatGPT uses with PostHog, which ChatGPT's setup guide shows.
+   - **Resource identifier:** `https://mcp.posthog.com/mcp`, or `https://mcp-eu.posthog.com/mcp` if you pin the EU region.
+   - **Scopes:** **Allow specific scopes**, and select the scopes from step 1. See [choosing scopes](#choosing-scopes).
+3. Click **Add**.
+4. On the agent's **User access** tab, assign the users or groups who should get PostHog in ChatGPT.
+
+### 4. Trust your Okta org in PostHog
+
+1. In PostHog, go to [**Organization settings → Authentication**](https://app.posthog.com/settings/organization-authentication).
+2. Under **Authentication domains**, make sure your email domain is verified.
+3. Find **XAA authentication** and click **Configure**, then choose **Other identity provider** under **Identity source**.
+4. Set **Identity provider issuer URL** to your Okta org URL, for example `https://acme.okta.com`. Use the org authorization server, not a custom one such as `/oauth2/default`, because Okta issues these assertions from the org server.
+5. Under **Domains**, choose your email domain, then click **Save configuration**.
+
+As with OpenAI-issued identity, you only need to fill in the issuer URL and the domains. Leave **JWKS URL** and **Allowed client IDs** empty.
+
+If you already trust your Okta org for Claude, you don't need a second configuration. One XAA configuration covers every client that gets ID-JAGs from that Okta org, as long as you leave **Allowed client IDs** empty.
+
+### 5. Test and enable in ChatGPT
+
+1. Back in ChatGPT's setup, leave **Tenant ID** empty.
+2. Click **Run test**. ChatGPT shows which check failed, if any, with what Okta and PostHog returned.
+3. Click **Continue**, and choose which roles get the PostHog app.
+
+### Okta limits
+
+Okta limits SSO-based Cross App Access to 250 ID-JAGs per user, per resource app, per month. ChatGPT requests a new ID-JAG each time its PostHog access token expires, which is every 2 hours, so heavy daily use can reach that limit. Okta for AI Agents raises it.
+
+## Choosing scopes
+
+Start with the [recommended scopes](/docs/settings/authentication/id-jag#which-scopes-should-i-grant). They're the ones the PostHog MCP server grants by default when someone connects with OAuth. [API scopes](/docs/api/scopes) explains what each one covers.
+
+With Okta, enter the scopes on the PostHog app in step 1, and allow them in the resource connection in step 3. The access token gets only the scopes that both Okta granted and ChatGPT asked for. To add a scope later, add it in both places. Members get it with their next token, within 2 hours.
+
+<CalloutBox icon="IconWarning" title="Okta allows 100 scopes per app" type="action">
+
+PostHog offers more than 100 scopes, so you can't list all of them in Okta. The recommended scopes are fewer than 100.
+
+</CalloutBox>
+
+## What members see
+
+The next time a member uses PostHog in ChatGPT, ChatGPT connects for them. They don't see a PostHog sign-in prompt. Each connection acts as that member in PostHog, with their own permissions, limited to the granted scopes.
+
+## Revoking access
+
+- **In ChatGPT:** removing a member from your workspace stops new tokens.
+- **In Okta:** unassign a user from the agent, or remove the resource connection. ChatGPT can't get new tokens for them.
+- **In PostHog:** removing a member from your PostHog organization, or deactivating them, stops their access on the next request.
+- **For everyone:** turn off managed authentication for the PostHog app in ChatGPT, or delete the XAA configuration in PostHog.
+
+A token that ChatGPT already has stays valid for up to 2 hours, unless you remove the member in PostHog.
+
+## Troubleshooting
+
+ChatGPT's test runs four checks. When one fails, open it to see what PostHog or Okta returned.
+
+| Error | Where | What to check |
+| --- | --- | --- |
+| `invalid_target` | Okta | The resource identifier ChatGPT requested doesn't match the resource connection. |
+| `unauthorized_client` | Okta | A scope ChatGPT requested isn't allowed in the resource connection. |
+| `invalid_grant` (`ID-JAG could not be verified`) | PostHog | The issuer URL in PostHog doesn't match the ChatGPT issuer URL or your Okta org URL, or the member's email domain isn't selected under **Domains**. |
+| `invalid_grant` (`ID-JAG sub is not an active member…`) | PostHog | The member's email in ChatGPT or Okta doesn't match a member of your PostHog organization. |
+| `invalid_grant` (`ID-JAG client_id doesn't match the authenticating client`) | PostHog | With Okta, the client ID in the resource connection isn't the client ID ChatGPT uses with PostHog. |
+| `invalid_client` | PostHog | ChatGPT couldn't authenticate to PostHog. [Contact us](/talk-to-a-human). |
+| `access_denied` | PostHog | Your PostHog organization doesn't have the Scale or Enterprise add-on. |
+| `insufficient_scope` | PostHog MCP server | The connection is missing `user:read`, `organization:read`, `project:read`, or a scope a tool needs. |
+
+For every PostHog error code and what PostHog checks, see the [ID-JAG reference](/docs/settings/authentication/id-jag).
+
+## Further reading
+
+- [Enterprise-managed authorization overview](/docs/model-context-protocol/enterprise-managed-authorization)
+- [Connect Claude with enterprise-managed authorization](/docs/model-context-protocol/claude-managed-authorization)
+- [ID-JAG (XAA) reference](/docs/settings/authentication/id-jag)
+- [Okta: Cross App Access for AI agents](https://developer.okta.com/docs/guides/xaa-agent-to-app/main/)

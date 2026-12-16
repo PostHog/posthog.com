@@ -601,7 +601,7 @@ export const posthog = {
         cdp: {
             available: true,
             features: {
-                number_of_integrations: '200+',
+                number_of_integrations: '1,400+',
                 realtime_streaming: true,
                 custom_transformations: true,
                 no_code_setup: true,

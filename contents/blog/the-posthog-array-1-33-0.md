@@ -35,7 +35,7 @@ For Enterprise customers, we've also added the ability to set granular permissio
 
 -   [Experimentation](#new-experimentation)
 -   [Dashboard permissions](#new-dashboard-permissions)
--   [Altinity Cloud support](#new-altitiny-cloud-support)
+-   [Altinity Cloud support](#new-altinity-cloud-support)
 -   [Instance configuration UI](#new-instance-configuration-ui)
 
 ### New: Experimentation
@@ -44,7 +44,7 @@ PostHog now offers a full, [open source end-to-end A/B testing](/compare/best-op
 
 <img src="https://posthog-static-files.s3.us-east-2.amazonaws.com/Website-Assets/Array/1_33_0-experiments.png" alt="Screenshot: Experiments view" />
 
-With [Experimentation](/docs/user-guides/experimentation), you can now test multiple variants to optimize for a specific metric, or even conversion rate for a funnel. This enables you to ship product changes confidently while maintaining speed.
+With [Experimentation](/docs/experiments), you can now test multiple variants to optimize for a specific metric, or even conversion rate for a funnel. This enables you to ship product changes confidently while maintaining speed.
 
 <img src="https://posthog-static-files.s3.us-east-2.amazonaws.com/Website-Assets/Array/1_33_0-experiments-2.png" alt="Screenshot: Experiments with a funnel conversion rate target metric" />
 

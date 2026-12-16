@@ -70,14 +70,14 @@ Funnels with breakdowns just got a lot better. This new view enables you to quic
 
 ### Other improvements & fixes
 
--   Set friendly names to your groups (from [Group Analytics](/docs/user-guides/group-analytics)). Now instead of seeing `org` (as you may call it in your code), you can rename it to see "Organization" in PostHog's UI. Further, you can now set the plural version as well to improve readability. [PR](https://github.com/PostHog/posthog/pull/7974).
+-   Set friendly names to your groups (from [Group Analytics](/docs/product-analytics/group-analytics)). Now instead of seeing `org` (as you may call it in your code), you can rename it to see "Organization" in PostHog's UI. Further, you can now set the plural version as well to improve readability. [PR](https://github.com/PostHog/posthog/pull/7974).
 -   Simplified dashboard grid that makes it more responsive and consistent across multiple screen sizes.
 -   Toolbar launch page. When navigating to toolbar on the sidebar you'll now see a simplified experience to launch it. Plus, we've improved how authorized domains are managed.
 -   Significant performance improvements to the Actions page. When viewing an action, we'll now show you the most recent events (~6 months ago) without constant polling. This should make it easy and faster to debug actions.
 -   Lifecycle query just got faster! We've also clarified how each of the groups (new, returning, resurrecting and dormant) in lifecycle are defined. [Read more](https://github.com/PostHog/posthog/pull/8021) on this.
 -   When your users are in multiple tabs, we'll now properly separate recordings so you can see what users were doing on each tab. Previously this could lead with a botched experience when playing back recordings.
 -   To improve query performance, the "All time" filter will now only consider events from 2015 onwards. We realized some instances had events with incorrect timestamps (frequently UNIX epoch [Jan 1, 1970]), which would lead to performance issues and hard to parse graphs.
--   [Multivariate Feature Flags](/docs/user-guides/feature-flags#multivariate-feature-flags) are now out of Beta and generally available. This is a premium feature.
+-   [Multivariate Feature Flags](/docs/feature-flags/creating-feature-flags#step-3-choose-a-feature-flag-type-required) are now out of Beta and generally available. This is a premium feature.
 -   Fixed a bug when if a user joined an organization with private projects, they would get a broken experience (from being assigned to a project to which they don't have access).
 -   Improved performance and increase execution size for complex retention queries.
 -   Newly design Preflight page to update with our latest brand.

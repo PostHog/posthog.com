@@ -221,7 +221,7 @@ function NoGuidesLine({ hasCompletedGuides }: { hasCompletedGuides: boolean }): 
     )
 }
 
-const notArchivedOrResolved = [
+export const notArchivedOrResolved = [
     { $or: [{ resolved: { $null: true } }, { resolved: { $eq: false } }] },
     { $or: [{ archived: { $null: true } }, { archived: { $eq: false } }] },
 ]

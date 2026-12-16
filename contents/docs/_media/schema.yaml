@@ -1126,7 +1126,7 @@ paths:
     /api/projects/{project_id}/annotations/:
         get:
             operationId: annotations_list
-            description: Create, Read, Update and Delete annotations. [See docs](/docs/user-guides/annotations)
+            description: Create, Read, Update and Delete annotations. [See docs](/docs/data/annotations)
                 for more information on annotations.
             parameters:
                 - name: limit
@@ -1159,7 +1159,7 @@ paths:
                     description: ''
         post:
             operationId: annotations_create
-            description: Create, Read, Update and Delete annotations. [See docs](/docs/user-guides/annotations)
+            description: Create, Read, Update and Delete annotations. [See docs](/docs/data/annotations)
                 for more information on annotations.
             parameters:
                 - in: path
@@ -1192,7 +1192,7 @@ paths:
     /api/projects/{project_id}/annotations/{id}/:
         get:
             operationId: annotations_retrieve
-            description: Create, Read, Update and Delete annotations. [See docs](/docs/user-guides/annotations)
+            description: Create, Read, Update and Delete annotations. [See docs](/docs/data/annotations)
                 for more information on annotations.
             parameters:
                 - in: path
@@ -1219,7 +1219,7 @@ paths:
                     description: ''
         put:
             operationId: annotations_update
-            description: Create, Read, Update and Delete annotations. [See docs](/docs/user-guides/annotations)
+            description: Create, Read, Update and Delete annotations. [See docs](/docs/data/annotations)
                 for more information on annotations.
             parameters:
                 - in: path
@@ -1257,7 +1257,7 @@ paths:
                     description: ''
         patch:
             operationId: annotations_partial_update
-            description: Create, Read, Update and Delete annotations. [See docs](/docs/user-guides/annotations)
+            description: Create, Read, Update and Delete annotations. [See docs](/docs/data/annotations)
                 for more information on annotations.
             parameters:
                 - in: path
@@ -1295,7 +1295,7 @@ paths:
                     description: ''
         delete:
             operationId: annotations_destroy
-            description: Create, Read, Update and Delete annotations. [See docs](/docs/user-guides/annotations)
+            description: Create, Read, Update and Delete annotations. [See docs](/docs/data/annotations)
                 for more information on annotations.
             parameters:
                 - in: path
@@ -2157,7 +2157,7 @@ paths:
     /api/projects/{project_id}/feature_flags/:
         get:
             operationId: feature_flags_list
-            description: Create, read, update and delete feature flags. [See docs](/docs/user-guides/feature-flags)
+            description: Create, read, update and delete feature flags. [See docs](/docs/feature-flags)
                 for more information on feature flags.
             parameters:
                 - name: limit
@@ -2190,7 +2190,7 @@ paths:
                     description: ''
         post:
             operationId: feature_flags_create
-            description: Create, read, update and delete feature flags. [See docs](/docs/user-guides/feature-flags)
+            description: Create, read, update and delete feature flags. [See docs](/docs/feature-flags)
                 for more information on feature flags.
             parameters:
                 - in: path
@@ -2224,7 +2224,7 @@ paths:
     /api/projects/{project_id}/feature_flags/{id}/:
         get:
             operationId: feature_flags_retrieve
-            description: Create, read, update and delete feature flags. [See docs](/docs/user-guides/feature-flags)
+            description: Create, read, update and delete feature flags. [See docs](/docs/feature-flags)
                 for more information on feature flags.
             parameters:
                 - in: path
@@ -2251,7 +2251,7 @@ paths:
                     description: ''
         put:
             operationId: feature_flags_update
-            description: Create, read, update and delete feature flags. [See docs](/docs/user-guides/feature-flags)
+            description: Create, read, update and delete feature flags. [See docs](/docs/feature-flags)
                 for more information on feature flags.
             parameters:
                 - in: path
@@ -2290,7 +2290,7 @@ paths:
                     description: ''
         patch:
             operationId: feature_flags_partial_update
-            description: Create, read, update and delete feature flags. [See docs](/docs/user-guides/feature-flags)
+            description: Create, read, update and delete feature flags. [See docs](/docs/feature-flags)
                 for more information on feature flags.
             parameters:
                 - in: path
@@ -2328,7 +2328,7 @@ paths:
                     description: ''
         delete:
             operationId: feature_flags_destroy
-            description: Create, read, update and delete feature flags. [See docs](/docs/user-guides/feature-flags)
+            description: Create, read, update and delete feature flags. [See docs](/docs/feature-flags)
                 for more information on feature flags.
             parameters:
                 - in: path
@@ -2352,7 +2352,7 @@ paths:
     /api/projects/{project_id}/feature_flags/my_flags/:
         get:
             operationId: feature_flags_my_flags_retrieve
-            description: Create, read, update and delete feature flags. [See docs](/docs/user-guides/feature-flags)
+            description: Create, read, update and delete feature flags. [See docs](/docs/feature-flags)
                 for more information on feature flags.
             parameters:
                 - in: path

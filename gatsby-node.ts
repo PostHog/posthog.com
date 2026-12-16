@@ -134,6 +134,13 @@ export const onCreateWebpackConfig: GatsbyNode['onCreateWebpackConfig'] = ({ sta
                     'Docs',
                     'OnboardingContentWrapper.tsx'
                 ),
+                'scenes/settings/environment/OnboardingDocsContentWrapper': path.resolve(
+                    __dirname,
+                    'src',
+                    'components',
+                    'Docs',
+                    'OnboardingContentWrapper.tsx'
+                ),
             },
         },
     })
@@ -161,6 +168,19 @@ export const onCreateWebpackConfig: GatsbyNode['onCreateWebpackConfig'] = ({ sta
 
     if (stage === 'build-javascript' || stage === 'build-html') {
         const config = getConfig()
+        const typescriptRule = config.module.rules.find(
+            (rule: { test?: RegExp }) => rule.test?.source === /\.tsx?$/.source
+        )
+        typescriptRule.include = /node_modules/
+        if (stage === 'build-javascript' && process.env.GATSBY_MINIMAL === 'true') {
+            config.optimization.realContentHash = false
+        }
+
+        const cpus = module.require('node:os').availableParallelism()
+        const workers = Math.min(10, cpus, Number(process.env.GATSBY_CPU_COUNT) || 4)
+        const pool = { loader: 'thread-loader', options: { workers, poolTimeout: 5000, poolRespawn: true } }
+        config.module.rules.unshift({ test: /\.[jt]sx?$/, exclude: /node_modules/, ...pool })
+
         config.resolve.plugins = config.resolve.plugins.filter(
             (plugin) => plugin.constructor.name !== 'GatsbyThemeComponentShadowingResolverPlugin'
         )

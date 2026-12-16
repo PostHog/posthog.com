@@ -17,7 +17,9 @@ The Octolens connector syncs mentions, keywords, feeds, searches, search results
 
 ## Prerequisites
 
-Credentials that can read the data you want to sync. PostHog only reads data, so read access is enough.
+An Octolens API key with the `read` scope. PostHog only reads data, so read access is enough for most tables.
+
+The agency tables, `agency_workspaces` and `agency_workspace_members`, also need an agency master API key. Only Octolens agency accounts have this key.
 
 ## Adding a data source
 
@@ -25,7 +27,9 @@ Credentials that can read the data you want to sync. PostHog only reads data, so
 
 Enter your Octolens API key to pull your brand and keyword mentions.
 
-Create a key under **Settings → API** in Octolens. A key with the `read` scope is enough for every table this source syncs.
+Create a key under **Settings → API** in Octolens. A key with the `read` scope is enough for every table except the agency tables.
+
+To sync `agency_workspaces` and `agency_workspace_members`, use an agency master API key. These tables list the client workspaces of your agency and the members of each workspace. If you do not use an agency account, do not sync these tables.
 
 You'll be asked for:
 

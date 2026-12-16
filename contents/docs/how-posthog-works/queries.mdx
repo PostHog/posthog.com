@@ -8,7 +8,7 @@ This page provides a high-level overview of how internal queries run when creati
 
 ## Insights counting unique persons
 
-PostHog determines unique persons in insights like [trends](/manual/trends) and [funnels](/manual/funnels) by counting the total number of unique `person_id`'s on events that match your filters.
+PostHog determines unique persons in insights like [trends](/docs/product-analytics/trends/overview) and [funnels](/docs/product-analytics/funnels) by counting the total number of unique `person_id`'s on events that match your filters.
 
 As an example, let's say that we have the following list of events:
 
@@ -80,7 +80,7 @@ To achieve this, we filter based on the `Subscription plan` person property, whi
 You may have noticed that user `3` actually upgraded from the `free` plan to the `enterprise` plan over this period. Despite this, the event they sent for when they viewed the docs still reflects that they were on the `free` plan at the time, and is thus filtered out.
 
 In most cases, this is exactly what we want, as it means that we can update the properties for a person without worrying about messing up our past data points.
-However, if instead you do want to filter based on a person's current properties, you can do so by using `pdi.person.properties.<property>` in SQL or creating a [cohort](/manual/cohorts). Note that this is slower than filtering on person properties.
+However, if instead you do want to filter based on a person's current properties, you can do so by using `pdi.person.properties.<property>` in SQL or creating a [cohort](/docs/data/cohorts). Note that this is slower than filtering on person properties.
 
 ### Filtering with cohorts
 

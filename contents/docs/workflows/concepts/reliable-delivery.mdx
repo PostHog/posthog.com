@@ -49,7 +49,7 @@ Recovery has a cost. If a worker crashes in the short time after SES accepts an 
 
 The email queue has two lanes:
 
-- **Fast lane:** transactional email, including transactional API sends without a marketing category and any workflow or broadcast email with a transactional category.
+- **Fast lane:** transactional email, including transactional API sends and any workflow or broadcast email with a transactional category.
 - **Bulk lane:** marketing email and email with no category.
 
 Workers always take fast-lane jobs first. Without lanes, a broadcast to 100,000 people would put a password reset behind 100,000 marketing emails from the same project. With lanes, the password reset goes first, even while the broadcast is still in the queue.

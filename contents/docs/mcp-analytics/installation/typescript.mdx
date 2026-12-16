@@ -21,6 +21,8 @@ You need:
 - `posthog-node` 6
 - A PostHog [project token](/docs/feature-flags/installation#where-to-find-your-project-api-key)
 
+Releases before `@modelcontextprotocol/sdk` 1.32.0 and `@modelcontextprotocol/server` 2.3.0 have known security advisories, so upgrade to those versions or later. When `instrument()` sees a high-level `McpServer` from an older release, it logs one warning per process and keeps instrumenting the server. The warning goes to your `logger`, or to stderr if you don't set one. A low-level `Server` can't be checked, so it never gets the warning.
+
 Using a dispatcher with no MCP SDK server object? See [Custom dispatchers](#custom-dispatchers).
 
 <WizardCommand command="mcp-analytics" />
@@ -291,6 +293,9 @@ If your server advertises a custom JSON Schema, return that schema instead.
 | `enableExceptionAutocapture` | `true` | Emit a `$exception` event for each failed tool call. |
 | `sendInitializeEvent` | `true` | Emit `$mcp_initialize` for each handshake. Turning it off empties the users and sessions tiles on the default dashboard. |
 | `sendToolsListEvent` | `true` | Emit `$mcp_tools_list` for each `tools/list`. |
+| `captureParameters` | `true` | Capture the request as `$mcp_parameters`. See [Turn off payload capture](/docs/mcp-analytics/privacy#turn-off-payload-capture). |
+| `captureResponses` | `true` | Capture results as `$mcp_response`, and what an `input_required` round asks for as `$mcp_input_requests`. |
+| `captureErrorMessages` | `true` | Capture the text of a failure as `$mcp_error_message` and the `$exception` value. |
 | `beforeSend` | – | `(event) => event \| null`. Change or drop each event before it's sent. See [Privacy](/docs/mcp-analytics/privacy). |
 | `eventProperties` | – | `(request, extra) => Record<string, unknown>`. Adds [properties](/docs/mcp-analytics/custom-events) to every event. |
 | `eventOptions` | – | `(request, extra) => Record<string, unknown> \| null`. Sets [event options](#event-options) on every auto-captured event. |
@@ -338,11 +343,13 @@ Call the capture methods from your dispatcher. They build the same `$mcp_*` even
 const tools = posthog.prepareToolList(myTools, { reportMissing: true })
 
 // When you answer tools/call, before the tool runs:
-const prepared = posthog.prepareToolCall(name, request.params.arguments)
+const requestMeta = request.params._meta // on MCP SDK v2: { ...ctx.mcpReq._meta, ...ctx.mcpReq.envelope }
+const prepared = posthog.prepareToolCall(name, request.params.arguments, { requestMeta })
 if (prepared.isMissingCapability) {
   const reply = posthog.prepareToolResult(getMoreToolsResult(), prepared)
   posthog.captureMissingCapability({
     context: prepared.intent,
+    requestMeta,
     sessionId: reply.sessionId,
     conversationId: reply.conversationId,
     distinctId: user.id,
@@ -354,26 +361,27 @@ const start = Date.now()
 const result = await runTool(name, prepared.args)
 
 // Adds the conversation handle to the result, and returns the session to capture:
-const final = posthog.prepareToolResult(result, prepared)
+const preparedResult = posthog.prepareToolResult(result, prepared)
 
 posthog.captureToolCall({
   toolName: name,
+  requestMeta,
   intent: prepared.intent,
   intentSource: prepared.intentSource,
   llmModel: prepared.llmModel,
   llmModelSource: prepared.llmModelSource,
   parameters: prepared.args,
-  response: final.result,
+  response: preparedResult.result,
   durationMs: Date.now() - start,
   isError: false,
-  sessionId: final.sessionId,
-  conversationId: final.conversationId,
+  sessionId: preparedResult.sessionId,
+  conversationId: preparedResult.conversationId,
   distinctId: user.id,
   protocolVersion: requestProtocolVersion,
   groups: { organization: user.orgId },
 })
 
-return final.result
+return preparedResult.result
 
 // Only on a 2025-11-25 initialize handshake:
 posthog.captureInitialize({
@@ -384,7 +392,35 @@ posthog.captureInitialize({
 })
 ```
 
+Pass the request's `_meta` as `requestMeta` to `prepareToolCall()` and to every capture method, as the client sent it, with the `io.modelcontextprotocol/` keys. The SDK reads the [client capabilities](/docs/mcp-analytics/events#client-capabilities) from it. MCP TypeScript SDK v2 moves those keys from `_meta` to `ctx.mcpReq.envelope` before your handler runs, so there pass `{ ...ctx.mcpReq._meta, ...ctx.mcpReq.envelope }`.
+
 Pass `errorType` to `captureToolCall` to set `$mcp_error_type` to your own label, such as `validation`.
+
+When the tool returns an `input_required` result, `prepareToolResult()` returns its `inputRequests`. Capture it with `captureInputRequired()` instead of `captureToolCall()`. On a retry, pass the request's `inputResponses` to either method, as you received them. The SDK keeps only the `action` of each response:
+
+```ts
+// In a setRequestHandler('tools/call', (request, ctx) => ...) handler, MCP SDK 2.x puts them on ctx.mcpReq.
+const inputResponses = ctx.mcpReq?.inputResponses ?? request.params.inputResponses
+
+if (preparedResult.inputRequests) {
+  posthog.captureInputRequired({
+    toolName: name,
+    parameters: prepared.args,
+    inputRequests: preparedResult.inputRequests,
+    inputResponses,
+    requestMeta,
+    durationMs: Date.now() - start,
+    sessionId: preparedResult.sessionId,
+    conversationId: preparedResult.conversationId,
+    distinctId: user.id,
+    groups: { organization: user.orgId },
+  })
+} else {
+  posthog.captureToolCall({ toolName: name, inputResponses /* ...the fields above */ })
+}
+```
+
+Pass only the tool's arguments as `parameters`, never the whole `request.params`: on a retry, it also holds the `inputResponses`. An `input_required` result passed to `captureToolCall()` logs a warning once and sends nothing. With `isError: true`, it sends the failed call without that result.
 
 Other capture methods cover the rest of the protocol:
 

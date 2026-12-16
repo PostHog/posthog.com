@@ -128,12 +128,15 @@ Based on this ongoing learning process, here are our **five rules for onboarding
 
 We use a number of different tools to organise our work and communicate at PostHog. Below is a summary list of the most important ones - this list is not intended to be exhaustive
 
+To get access to a tool, request it in the 1Password SaaS Manager app in Slack. Don't ask in a channel or a DM. See [requesting access to tools](/handbook/people/spending-money#requesting-access-to-tools).
+
 ### Everyone
 
 -   PostHog ops platform (ops.posthog.dev) - onboarding, employee profiles and people ops
 -   Google Suite - Gmail, Google Apps such as Docs, Sheets, Slides
 -   GitHub - most comms and product work
 -   Slack - we have an internal workspace and a users Slack as well
+-   1Password - password manager, and SaaS Manager (Slack app) to request access to tools
 -   Brex (US, RoW) or Revolut (UK, EU) - company cards and expenses tracking
 -   Shopify - powers our merch store
 -   Time off by Deel (Slack App) - holiday tracking
@@ -171,7 +174,7 @@ Charles, James and Tim at this time are the only people able to sign legal paper
 Now it's time to dive into some of the more practical stuff - these are the most important pages:
 
 1. [Communication](/handbook/company/communication) - we have a distinctive style. If PostHog is your first all-remote company, this page is especially helpful.
-2. [Team structure](/handbook/team-structure) - we are structured in Small Teams. These pages will help you get the lay of the land, and who does what.
+2. [Team structure](/handbook/company/small-teams) - we are structured in Small Teams. These pages will help you get the lay of the land, and who does what.
 3. [Management](/handbook/company/management) - we have a relatively unusual approach to management, and it is possible that you will not be familiar with our approach.
 
 ### Working in GitHub

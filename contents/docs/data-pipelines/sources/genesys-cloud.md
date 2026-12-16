@@ -13,7 +13,7 @@ import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import SyncModes from "../\_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The Genesys Cloud connector syncs your contact center data – conversations, calls, participants, users, user status history, queues, queue members, quality evaluations, evaluation forms, presence definitions, flows, outbound campaigns, wrap-up codes, skills, divisions, teams, groups, external contacts, and external organizations – into PostHog, so you can analyze support and contact center activity alongside your product data.
+The Genesys Cloud connector syncs your contact center data – conversations, calls, participants, users, user status history, queues, queue members, quality evaluations, evaluation forms, presence definitions, flows, outbound campaigns, wrap-up codes, skills, divisions, roles, teams, team members, groups, group members, external contacts, external contact notes, and external organizations – into PostHog, so you can analyze support and contact center activity alongside your product data.
 
 ## Prerequisites
 
@@ -42,22 +42,23 @@ When linking Genesys Cloud, you'll need:
 
 Each table requires a specific permission. Assign these to the role used by your OAuth client:
 
-| Table                              | Required permission                          |
-| ---------------------------------- | -------------------------------------------- |
-| conversations, calls, participants | `analytics:conversationDetail:view`          |
-| user_status_history                | `analytics:userDetail:view`                  |
-| queues, queue_members              | `routing:queue:view`                         |
-| wrapup_codes                       | `routing:wrapupCode:view`                    |
-| skills                             | `routing:skill:view`                         |
-| teams                              | `groups:team:view`                           |
-| external_contacts                  | `externalContacts:contact:view`              |
-| external_organizations             | `externalContacts:externalOrganization:view` |
-| evaluations                        | `quality:evaluation:view`                    |
-| evaluation_forms                   | `quality:evaluationForm:view`                |
-| presence_definitions               | `presence:presenceDefinition:view`           |
-| flows                              | `architect:flow:view`                        |
-| outbound_campaigns                 | `outbound:campaign:view`                     |
-| users, divisions, groups           | No specific permission required              |
+| Table                                     | Required permission                          |
+| ----------------------------------------- | -------------------------------------------- |
+| conversations, calls, participants        | `analytics:conversationDetail:view`          |
+| user_status_history                       | `analytics:userDetail:view`                  |
+| queues, queue_members                     | `routing:queue:view`                         |
+| wrapup_codes                              | `routing:wrapupCode:view`                    |
+| skills                                    | `routing:skill:view`                         |
+| roles                                     | `authorization:role:view`                    |
+| teams, team_members                       | `groups:team:view`                           |
+| external_contacts, external_contact_notes | `externalContacts:contact:view`              |
+| external_organizations                    | `externalContacts:externalOrganization:view` |
+| evaluations                               | `quality:evaluation:view`                    |
+| evaluation_forms                          | `quality:evaluationForm:view`                |
+| presence_definitions                      | `presence:presenceDefinition:view`           |
+| flows                                     | `architect:flow:view`                        |
+| outbound_campaigns                        | `outbound:campaign:view`                     |
+| users, divisions, groups, group_members   | No specific permission required              |
 
 ## Sync modes
 
@@ -68,7 +69,7 @@ The following tables support incremental syncing:
 - **conversations**, **calls**, **participants** – use `conversationStart` as the replication key
 - **user_status_history** – uses `startTime` as the replication key
 
-All other tables (users, queues, queue_members, wrapup_codes, skills, divisions, teams, groups, external_organizations, external_contacts, evaluations, evaluation_forms, flows, presence_definitions, outbound_campaigns) use full table refresh because the Genesys Cloud API doesn't support server-side time filtering for these endpoints.
+All other tables (users, queues, queue_members, wrapup_codes, skills, divisions, roles, teams, team_members, groups, group_members, external_organizations, external_contacts, external_contact_notes, evaluations, evaluation_forms, flows, presence_definitions, outbound_campaigns) use full table refresh because the Genesys Cloud API doesn't support server-side time filtering for these endpoints.
 
 ## Configuration
 

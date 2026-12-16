@@ -30,7 +30,7 @@ In this guide, I'll cover:
 - How to measure churn rate and retention
 - Industry benchmarks for churn and retention rates
 
-And... [how to reduce customer churn](#how-to-improve-retention-and-reduce-churn).
+And... [how to reduce customer churn](#9-ways-improve-retention-and-reduce-churn-).
 
 ## Churn rate formula explained 📉
 
@@ -42,9 +42,9 @@ Where:
 
 > **Churned customers** = (Customers at the start of the period - Customers at the end of the period) + New customers acquired in that period
 
-The majority of companies should track churn monthly and/or annually. Those interested in tracking churn daily or weekly are better off using a [cohort retention table](#how-to-read-and-use-a-cohort-retention-table). More on those later.
+The majority of companies should track churn monthly and/or annually. Those interested in tracking churn daily or weekly are better off using a [cohort retention table](#how-to-read-cohort-retention-tables). More on those later.
 
-🚨 **Important:** Do not confuse monthly and annual churn rates. Monthly churn compounds into annual churn – i.e. a monthly churn rate of 5% equals a massive 46% annual churn rate. You can't just multiply your monthly churn rate by 12 to get your annual number, either. See [how to convert monthly churn to annual](#converting-monthly-churn-into-annual-churn-and-vice-versa) in the appendix.
+🚨 **Important:** Do not confuse monthly and annual churn rates. Monthly churn compounds into annual churn – i.e. a monthly churn rate of 5% equals a massive 46% annual churn rate. You can't just multiply your monthly churn rate by 12 to get your annual number, either. See [how to convert monthly churn to annual](#converting-monthly-churn-into-annual-churn) in the appendix.
 
 ### Why should you care about your churn rate?
 

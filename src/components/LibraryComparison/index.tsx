@@ -4,7 +4,7 @@ import CheckIcon from '../../images/check.svg'
 import XIcon from '../../images/x.svg'
 import Link from '../Link'
 import OSTable from '../OSTable'
-import { PUBLISHED_SDK_LIST } from '../SdkReferences/utils'
+import { PUBLISHED_SDK_LIST } from 'lib/sdkReferences'
 
 type LibraryNode = {
     fields: {

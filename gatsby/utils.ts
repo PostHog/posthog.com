@@ -1,6 +1,11 @@
 // Replacing '/' would result in empty string which is invalid
 export const replacePath = (path: string) => (path === `/` ? path : path.replace(/\/$/, ``))
 
+export function getPostHogRawUrl(path: string, branch = process.env.GATSBY_POSTHOG_BRANCH || 'master'): string {
+    const ref = branch.split('/').map(encodeURIComponent).join('/')
+    return `https://raw.githubusercontent.com/PostHog/posthog/${ref}/${path}`
+}
+
 export function flattenMenu(items, breadcrumb = []) {
     return items.reduce((acc, item) => {
         if (item.url) {

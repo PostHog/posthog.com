@@ -71,24 +71,38 @@ When the SDK fetches flag definitions from the API, it passes a JSON-compatible 
 {
     "flags": [],
     "group_type_mapping": {},
-    "cohorts": {}
+    "cohorts": {},
+    "property_matching_version": 1
 }
 ```
 
 - `flags`: Feature flag definitions
 - `group_type_mapping`: Group type index to name mapping
 - `cohorts`: Cohort definitions for local evaluation
+- `property_matching_version`: Property matching rules the definitions use
+
+Store the whole map and return it unchanged. Don't rebuild it from a subset of fields. If `property_matching_version` is dropped, instances that read the cache fall back to legacy property matching and can evaluate some flags differently.
 
 ### Method details
 
 | Method | Purpose | Return value |
 | :----- | :------ | :----------- |
-| `getFlagDefinitions()` / `getFlagDefinitionsBlocking()` | Retrieve cached definitions. Called when the poller refreshes and `shouldFetchFlagDefinitions()` returns `false`. | Cached data, or `null` if cache is empty |
-| `shouldFetchFlagDefinitions()` / `shouldFetchFlagDefinitionsBlocking()` | Decide if this instance should fetch. Use for distributed coordination (e.g., locks). | `true` to fetch from PostHog and store the result, `false` to read from cache |
+| `getFlagDefinitions()` / `getFlagDefinitionsBlocking()` | Retrieve cached definitions. Called when the poller refreshes and this instance doesn't fetch from PostHog. | Cached data, or `null` if cache is empty |
+| `shouldFetchFlagDefinitions()` / `shouldFetchFlagDefinitionsBlocking()` | Decide if this instance should fetch. Use for distributed coordination (e.g., locks). Only called when a personal API key is configured. | `true` to fetch from PostHog and store the result, `false` to read from cache |
 | `onFlagDefinitionsReceived(data)` / `onFlagDefinitionsReceivedBlocking(data)` | Store definitions after a successful API fetch. | void |
 | `shutdown()` / `shutdownBlocking()` | Release locks, close connections, and clean up resources. | void |
 
-> **Note:** Provider methods may throw errors or complete exceptionally. The SDK catches and logs provider errors: failed `shouldFetchFlagDefinitions()` calls fall back to fetching from PostHog, failed cache reads fall back to the API when no definitions are loaded, and failed writes or shutdowns do not stop flag evaluation. Async provider calls are waited on by the SDK and time out after 10 seconds.
+> **Note:** Provider methods may throw errors or complete exceptionally. The SDK catches and logs provider errors:
+>
+> - Failed `shouldFetchFlagDefinitions()` calls fall back to fetching from PostHog.
+> - Failed cache reads keep any definitions already in memory. If no definitions are loaded yet and a personal API key is configured, the SDK fetches from PostHog.
+> - Failed writes or shutdowns don't stop flag evaluation.
+>
+> The SDK waits up to 10 seconds for each `CompletionStage` a provider returns. This limit only applies to work the provider does asynchronously. Methods of `PostHogBlockingFlagDefinitionCacheProvider` run on the SDK's thread before a `CompletionStage` exists, so they aren't limited. Set timeouts on your cache client.
+
+### Read-only instances
+
+In `posthog-server` 2.21.2 and later, you can configure a cache provider without `personalApiKey`, as long as `localEvaluation(true)` is set. The instance then only reads from the cache. It never calls `shouldFetchFlagDefinitions()` or `onFlagDefinitionsReceived()`, and never fetches definitions from PostHog. Run at least one instance with a personal API key to write definitions to the cache.
 
 ## Using your cache provider
 
@@ -105,7 +119,7 @@ PostHogFlagDefinitionCacheProvider cache = new YourCacheProvider();
 PostHogConfig config = PostHogConfig
     .builder("<ph_project_token>")
     .host("<ph_client_api_host>")
-    .personalApiKey("<ph_personal_api_key>")
+    .personalApiKey("<ph_personal_api_key>") // Leave out for read-only instances
     .localEvaluation(true)
     .flagDefinitionCacheProvider(cache)
     .build();

@@ -15,7 +15,7 @@ We recommend using the same PostHog project across your product to ensure accura
 
 ## Cross subdomain tracking with automatic first-party cookies
 
-If you are using the [JavaScript snippet](/docs/getting-started/install?tab=snippet) or [`posthog-js`](/docs/libraries/js#option-2-install-via-package-manager), PostHog automatically sets a first-party cookie that works between subdomains. For example, the same cookie would work for `posthog.com`, `us.posthog.com`, and `merch.posthog.com`. If you initialize `posthog-js` or the snippet with either `localStorage+cookie` (the default) or just `cookie`, you don’t need to do more work to make this happen.
+If you are using the [JavaScript snippet](/docs/libraries/js) or [`posthog-js`](/docs/libraries/js#option-2-install-via-package-manager), PostHog automatically sets a first-party cookie that works between subdomains. For example, the same cookie would work for `posthog.com`, `us.posthog.com`, and `merch.posthog.com`. If you initialize `posthog-js` or the snippet with either `localStorage+cookie` (the default) or just `cookie`, you don’t need to do more work to make this happen.
 
 If you set the `defaults` config option to `2026-08-29` or later, the shared cookie also wins over stale values in each subdomain's `localStorage`. This keeps the identity and session in sync when a user is identified on one subdomain while a tab is open on another.
 
