@@ -26,7 +26,7 @@ config.sessionReplay = true;
 config.sessionReplayConfig.captureNetworkTelemetry = true;
 ```
 
-The SDK loads your project's replay settings when it starts. On iOS, requests your app makes before those settings load aren't recorded. On Android, they are recorded.
+The SDK loads your project's replay settings when it starts and caches them for later launches. Until they first load, usually on the first launch, iOS doesn't record requests, and Android records them even if **Capture network requests** is off.
 
 ## Dio
 
