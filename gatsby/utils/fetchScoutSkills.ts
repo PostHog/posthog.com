@@ -1,5 +1,6 @@
 import path from 'path'
 import fs from 'fs'
+import { getPostHogRawUrl } from '../utils'
 
 /**
  * Scout templates PostHog ships in the app. The `SKILL.md` in the monorepo is the only copy: the
@@ -14,9 +15,6 @@ const SCOUT_SKILLS: Record<string, string> = {
     'costly-users': 'signals-scout-ai-observability-costly-users',
     'error-patterns': 'signals-scout-ai-observability-error-patterns',
 }
-
-const SCOUTS_BASE_URL =
-    'https://raw.githubusercontent.com/PostHog/posthog/refs/heads/master/products/ai_observability/backend/scouts'
 
 const FETCH_TIMEOUT_MS = 15000
 
@@ -61,12 +59,13 @@ function readFrontmatterFields(raw: string): { name: string; description: string
 }
 
 export async function fetchScoutSkills(): Promise<ScoutSkillsData> {
+    const scoutsUrl = getPostHogRawUrl('products/ai_observability/backend/scouts')
     try {
         const entries = await Promise.all(
             Object.entries(SCOUT_SKILLS).map(async ([key, name]) => {
                 const controller = new AbortController()
                 const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS)
-                const response = await fetch(`${SCOUTS_BASE_URL}/${name}.md`, {
+                const response = await fetch(`${scoutsUrl}/${name}.md`, {
                     signal: controller.signal as any,
                 })
                 clearTimeout(timeoutId)

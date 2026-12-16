@@ -161,6 +161,7 @@ curl -X POST "https://us.posthog.com/api/messaging/send/email/" \
 | `tracking` | No | Turn opens, clicks, and engagement events on or off. |
 | `headers` | No | Up to 8 email headers to add, such as `{"X-Entity-Ref-ID": "order-1234"}`. See [headers and tags](#headers-and-tags). |
 | `tags` | No | Up to 10 names and values, such as `{"plan": "pro"}`, to break down the email's events by. See [headers and tags](#headers-and-tags). |
+| `scheduled_at` | No | When to send it, up to 7 days ahead, on PostHog Cloud. See [schedule an email](/docs/workflows/transactional/scheduling). |
 | `Idempotency-Key` header | No | Send one so a retry never sends the email twice. Send it as a header, not in the body. See [retries and errors](/docs/workflows/transactional/retries-and-errors). |
 
 A request has `template_id` or `template_key`, not both. A project can have up to 1,000 keys, so use one key for each kind of email, never one for each recipient.
@@ -219,7 +220,7 @@ PostHog sends nothing when one of these checks fails. Each returns `400`.
 | --- | --- |
 | `sender_not_verified` | The project has no verified sender, no verified sender can send from `from`, or the default sender isn't verified. |
 | `sender_required` | There's no `from` and no default sender, and the project has more than one verified sender. Send `from`, or set a default sender. |
-| `sandbox_fields_unsupported` | The project has no verified domain, so the [test sender](/docs/workflows/email/test-sender) sends the email, and the send has `cc`, `bcc`, `attachments`, `headers`, `tags`, reply headers, or a marketing `category`. |
+| `sandbox_fields_unsupported` | The project has no verified domain, so the [test sender](/docs/workflows/email/test-sender) sends the email, and the send has `cc`, `bcc`, `attachments`, `headers`, `tags`, or reply headers. |
 | `sensitive_template` | The send has `"sensitive": false`, but a sensitive template has the same key. |
 | `too_many_keys` | The project has 1,000 keys, and this `template_key` is new. |
 | `invalid_request` | `cc`, `bcc`, or `attachments` breaks a rule above. `attr` names the field. |
@@ -269,5 +270,7 @@ await posthog.emails.send({
 ## Next
 
 - [Templates in PostHog](/docs/workflows/transactional/templates)
+- [Schedule an email](/docs/workflows/transactional/scheduling)
+- [Send to many recipients](/docs/workflows/transactional/batch)
 - [Retries and errors](/docs/workflows/transactional/retries-and-errors)
 - [Examples](/docs/workflows/transactional/examples): sign-in codes, invites, and receipts with a PDF.

@@ -127,6 +127,17 @@ test('serves the Slack app brief when /slack is asked for as Markdown', async (t
     assert.equal(String(fetch.mock.calls[0].arguments[0]), 'https://posthog.com/slack.md')
 })
 
+test('serves the CLI brief to agents that fetch /cli for a user', async (t) => {
+    const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('# hog, the PostHog CLI'))
+
+    assert.ok(config.matcher.includes('/cli'))
+    const response = await middleware(
+        new Request('https://posthog.com/cli', { headers: { 'user-agent': 'Claude-User' } })
+    )
+    assert.equal(await response?.text(), '# hog, the PostHog CLI')
+    assert.equal(String(fetch.mock.calls[0].arguments[0]), 'https://posthog.com/cli.md')
+})
+
 test('serves the FAQ and the pricing page as Markdown to agents that fetch them for a user', async (t) => {
     const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('# Page'))
 

@@ -3,8 +3,8 @@ import { Card } from 'components/UI/Card'
 import type { CardAppearance } from 'components/UI/Card'
 
 const appearances: { appearance: CardAppearance; title: string; description: string }[] = [
-    { appearance: 'glass', title: 'Glass', description: 'The default. Use it for most content.' },
-    { appearance: 'solid', title: 'Solid', description: 'Opaque. Use it behind dense data.' },
+    { appearance: 'solid', title: 'Solid', description: 'The default. Use it for most content.' },
+    { appearance: 'glass', title: 'Glass', description: 'Translucent. Use it when the wallpaper should show through.' },
     { appearance: 'dashed', title: 'Dashed', description: 'Use it for a later or optional step.' },
 ]
 

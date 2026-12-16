@@ -200,7 +200,7 @@ Now our Ruby on Rails app is ready to integrate with PostHog. There are two ways
 
 This tutorial uses the JavaScript snippet. This provides autocapture of events, pageviews, session recordings, and more.
 
-To set it up, [copy the code snippet from the PostHog docs](/docs/getting-started/install?tab=snippet) and add it to `views/layouts/application.html.erb`. With no other changes, this file looks like this:
+To set it up, [copy the code snippet from the PostHog docs](/docs/libraries/js) and add it to `views/layouts/application.html.erb`. With no other changes, this file looks like this:
 
 ```html
 <!DOCTYPE html>

@@ -11,6 +11,8 @@ Once [research](/docs/self-driving/inbox/research) is complete and a report is m
 
 ## Sandboxed execution
 
+The first repository pick is provisional. Research can confirm it or switch to another connected repository that the report evidence points to, and the agent works in that verified repository. If a person selected the repository, their choice always wins.
+
 The agent clones your repository into a secure, sandboxed environment. It then:
 
 1. Creates a new git branch (for example, `ai-fix/billing-null-check`).
@@ -36,11 +38,13 @@ Sending or copying the prompt does not start a PostHog implementation task. Revi
 
 ## Choose how pull requests open
 
-Self-driving pull requests open as drafts by default. In the self-driving settings, project admins can choose **Draft** or **Ready for review** as the project default. Reviewers can set their own preference for reports that suggest them as reviewers.
+Self-driving pull requests open as drafts by default. In [**Settings > Self-driving**](https://app.posthog.com/settings/environment-self-driving#self-driving-autonomy), project admins can choose **Draft** or **Ready for review** as the project default. Reviewers can set their own preference for reports that suggest them as reviewers.
 
 ## Stacked pull requests
 
 Research can split a large change into dependent layers. PostHog creates a child report and pull request for each layer. A layer starts after its dependency has a pull request. PostHog sets the base of the layer's pull request when the layer starts. If the dependency pull request is open, the base is the dependency branch. If the dependency already merged, the base is the repository's base branch.
+
+Research can name a different repository for each layer. A layer whose repository research couldn't verify waits instead of starting, while independent layers can proceed.
 
 Review and merge the layers in order. PostHog does not change the base after a dependency merges. After you merge a layer, delete its branch so that GitHub changes the base of the next pull request automatically. If you keep the branch, change the base of the next pull request yourself before you merge it.
 

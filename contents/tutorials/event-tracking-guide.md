@@ -118,7 +118,7 @@ Identifying users enables you to track users across sessions and devices as well
 
 Properties are additional data added to events. They are used to segment users, filter events, break down event data, and more.
 
-Properties are sent along with the distinct ID and event. They can include as much data as you like. Common [data formats](/manual/events#event-filtering) such as booleans, dates, numerics, and more can be handled and utilized within PostHog to filter or adjust data when analyzing.
+Properties are sent along with the distinct ID and event. They can include as much data as you like. Common [data formats](/docs/data/events#event-properties) such as booleans, dates, numerics, and more can be handled and utilized within PostHog to filter or adjust data when analyzing.
 
 <MultiLanguage>
 

@@ -45,7 +45,7 @@ The owning team maintains your code after it merges, so they review it as their 
 
 -   Say what you prefer. If a PR doesn't meet your bar, or you'd rather get an issue than a PR, tell the author.
 -   Close an outside PR that conflicts with your team's direction, and say why. The author then gives you context instead.
--   Write your preferences down where agents read them. Many outside PRs start with an agent, so put your conventions, your bar, and when you'd rather get an issue in an `AGENTS.md` file next to the code you own. For an example, see the [Issue or PR?](https://github.com/PostHog/posthog.com/blob/master/AGENTS.md#issue-or-pr) section of the posthog.com `AGENTS.md`.
+-   Write your preferences down where agents read them. Many outside PRs start with an agent, so put your conventions, your bar, and when you'd rather get an issue in an `AGENTS.md` file next to the code you own. For an example, see the [Changes that need website team approval](https://github.com/PostHog/posthog.com/blob/master/AGENTS.md#changes-that-need-website-team-approval) section of the posthog.com `AGENTS.md`.
 
 Expect that the owning team may close your PR and build the change their own way. That's a normal outcome, not a judgment of your work.
 

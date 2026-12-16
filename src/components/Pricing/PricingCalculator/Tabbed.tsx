@@ -163,7 +163,7 @@ export const TabContent = ({
                     setAddons,
                     addons,
                 }) ||
-                    (activeProduct.billedWith ? (
+                    (activeProduct.billedWith || activeProduct.alwaysFree ? (
                         <div className="bg-accent border border-primary rounded-md px-4 py-3 mb-2 text-sm">
                             {activeProduct.billingDescription || (
                                 <>
@@ -372,7 +372,7 @@ export default function Tabbed({ defaultProducts = DEFAULT_PRODUCT_TYPES }: Tabb
                     // A billed-with product belongs in the list even when it has no rate yet.
                     // Marketing analytics inherits Sources' unit. Data modeling and Endpoints
                     // do not: the data warehouse rate is not final.
-                    (!!product.unit || !!product.billedWith) &&
+                    (!!product.unit || !!product.billedWith || !!product.alwaysFree) &&
                     !product.hideFromPricingTableAndCalculator &&
                     !product.hideFromCalculator
             )
@@ -756,6 +756,7 @@ export default function Tabbed({ defaultProducts = DEFAULT_PRODUCT_TYPES }: Tabb
                                                     startsAt,
                                                     unit,
                                                     billedWith,
+                                                    alwaysFree,
                                                 }) => (
                                                     <button
                                                         key={type}
@@ -778,6 +779,8 @@ export default function Tabbed({ defaultProducts = DEFAULT_PRODUCT_TYPES }: Tabb
                                                         <span className="text-secondary shrink-0">
                                                             {billedWith
                                                                 ? `via ${billedWith}`
+                                                                : alwaysFree
+                                                                ? 'Free'
                                                                 : startsAt && unit
                                                                 ? `$${startsAt}/${unit}`
                                                                 : null}

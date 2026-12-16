@@ -360,17 +360,6 @@ const formSections = [
                 placeholder: 'https://x.com/{username}',
                 type: 'url',
             },
-            discord: {
-                label: 'Discord',
-                placeholder: 'https://discord.com/users/{id}',
-                type: 'url',
-                tooltip: (
-                    <p className="max-w-72 text-sm m-0 leading-normal">
-                        To get your ID, enable <strong>Developer Mode</strong> in Discord's advanced settings, then
-                        right-click your name and choose <strong>Copy User ID</strong>.
-                    </p>
-                ),
-            },
         },
     },
     {
@@ -470,7 +459,6 @@ const ValidationSchema = Yup.object().shape({
     github: Yup.string().url('Invalid URL').nullable(),
     linkedin: Yup.string().url('Invalid URL').nullable(),
     twitter: Yup.string().url('Invalid URL').nullable(),
-    discord: Yup.string().url('Invalid URL').nullable(),
     biography: Yup.string().max(3000, 'Please limit your bio to 3,000 characters, you wordsmith!').nullable(),
     avatar: Yup.mixed()
         .nullable()

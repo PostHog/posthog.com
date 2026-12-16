@@ -20,7 +20,7 @@ This is a build-time and CI surface rather than a place you read issues. You tri
 - **Manage symbol sets** – list and download the symbol sets already uploaded to your project.
 - **Tag releases** – uploads made with `hog error-tracking upload` automatically create [release](/docs/error-tracking/releases) information, so you can tie an exception back to the deploy that introduced it.
 
-Uploads need the `error_tracking:write` scope. On your machine, `hog auth login` asks for it. In GitHub Actions, GitLab.com, and Depot CI, the job logs in with its [OIDC token](/docs/api/oidc), so you don't store a key. See the [CLI docs](/docs/cli) for installation and authentication.
+Uploads need the `error_tracking:write` scope. On your machine, `hog auth login` asks for it. In GitHub Actions, GitLab.com, and Depot CI, the job logs in with its [OIDC token](/docs/workload-identity), so you don't store a key. See the [CLI docs](/docs/cli) for installation and authentication.
 
 ## Run it in CI
 
