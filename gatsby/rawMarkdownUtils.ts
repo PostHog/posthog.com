@@ -66,7 +66,7 @@ export const generateRawMarkdownPages = async (pageSlugs: string[]) => {
     )
 
     const titles = new Map((await Promise.all(conversions)).flat())
-    return filteredSlugs.flatMap((slug) => {
+    return uniqueSlugs.flatMap((slug) => {
         const title = titles.get(slug)
         return title ? [{ slug, title, url: `https://posthog.com${slug}.md` }] : []
     })
