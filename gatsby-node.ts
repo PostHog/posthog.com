@@ -176,6 +176,11 @@ export const onCreateWebpackConfig: GatsbyNode['onCreateWebpackConfig'] = ({ sta
             config.optimization.realContentHash = false
         }
 
+        const cpus = module.require('node:os').availableParallelism()
+        const workers = Math.min(10, cpus, Number(process.env.GATSBY_CPU_COUNT) || 4)
+        const pool = { loader: 'thread-loader', options: { workers, poolTimeout: 5000, poolRespawn: true } }
+        config.module.rules.unshift({ test: /\.[jt]sx?$/, exclude: /node_modules/, ...pool })
+
         config.resolve.plugins = config.resolve.plugins.filter(
             (plugin) => plugin.constructor.name !== 'GatsbyThemeComponentShadowingResolverPlugin'
         )
