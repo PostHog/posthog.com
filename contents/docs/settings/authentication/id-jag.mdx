@@ -74,13 +74,21 @@ Go to [**Organization settings → Authentication**](https://app.posthog.com/set
 
 ### 2. Configure the trusted IdP
 
-On the same settings page, find **XAA authentication** and click **Configure**. You need to be an organization admin. Fill in:
+On the same settings page, find **XAA authentication** and click **Configure**. You need to be an organization admin.
+
+When you create a configuration, first choose the **Identity source**: **Claude** or **ChatGPT** if that client issues the ID-JAGs, or **Other identity provider** for your IdP. Then fill in:
 
 | Field | Required | Description |
 | --- | --- | --- |
 | **Identity provider issuer URL** | Yes | Your IdP's issuer URL, e.g. `https://idp.example.com`. Your IdP shows it in its OIDC or authorization server settings. |
 | **JWKS URL (optional)** | No | Where PostHog fetches your IdP's public keys. Leave it empty unless your IdP publishes its keys somewhere other than its OIDC discovery document. |
 | **Allowed client IDs (optional)** | No | Limits which client apps can use this IdP. Leave it empty to allow any registered client. |
+
+If you choose **Claude** or **ChatGPT**:
+
+- PostHog names the configuration `Claude` or `ChatGPT`, unless you already gave it a different name.
+- PostHog hides **JWKS URL** and **Allowed client IDs** until you click **Show JWKS URL and allowed client IDs**.
+- PostHog shows a warning if the issuer URL doesn't start with the client's issuer prefix: `https://identity.anthropic.com/issuers/` for Claude, or `https://auth.openai.com/issuers/` for ChatGPT.
 
 Under **Domains**, choose **All domains** to cover every verified domain in your organization, or **Selected domains** to pick specific ones. Then click **Save configuration**.
 
