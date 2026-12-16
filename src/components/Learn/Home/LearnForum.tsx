@@ -7,6 +7,8 @@ import { ProfileAvatar } from 'components/Forum/PostRow'
 import { hasQuestionsTag, questionsTagPopulate } from 'components/Forum/questionTags'
 import Link from 'components/Link'
 import OSButton from 'components/OSButton'
+import Tape from 'components/PostsIndex/Tape'
+import { RoughAnnotation } from 'components/UI/RoughAnnotation'
 import { useQuestions } from 'hooks/useQuestions'
 import { timeAgo } from './RecentDiscordConvos'
 import { PUBLISHED_POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
@@ -46,17 +48,20 @@ import {
 
 const FACE_LIMIT = 8
 const ACTIVE_THREAD_LIMIT = 3
+// Labels on masking tape, with text in a brand color. The debate is red team against blue team
+// (coral and blue), with yellow under the question.
 const DEBATE_SIDE_TAPES = [
-    'bg-brand-coral-lighter text-brand-coral-darker -rotate-2',
-    'bg-brand-teal-lighter text-brand-teal-darker rotate-1',
+    { ink: 'text-brand-coral', tilt: '-rotate-2' },
+    { ink: 'text-brand-blue', tilt: 'rotate-1' },
 ]
 const TRENDING_VOICE_LIMIT = 3
 const TAPES = [
-    'bg-brand-yellow-lighter text-brand-yellow-darker -rotate-2',
-    'bg-brand-teal-lighter text-brand-teal-darker rotate-1',
-    'bg-brand-coral-lighter text-brand-coral-darker -rotate-1',
-    'bg-brand-purple-lighter text-brand-purple-darker rotate-2',
+    { ink: 'text-brand-yellow-darker', tilt: '-rotate-2' },
+    { ink: 'text-brand-teal-darker', tilt: 'rotate-1' },
+    { ink: 'text-brand-coral-darker', tilt: '-rotate-1' },
+    { ink: 'text-brand-purple-darker', tilt: 'rotate-2' },
 ]
+type TapeInk = (typeof TAPES)[number]
 
 function firstName(replier: Replier): string {
     return replier.attributes.firstName || 'Anonymous'
@@ -195,20 +200,19 @@ function ThisWeek({ weekReplies }: { weekReplies: ReplyOnThread[] }): JSX.Elemen
     )
 }
 
-function TrendingCard({ thread, tape }: { thread: TrendingThread; tape: string }): JSX.Element {
+function TrendingCard({ thread, tape }: { thread: TrendingThread; tape: TapeInk }): JSX.Element {
     const voices = uniqueRepliers(thread.replies).slice(0, TRENDING_VOICE_LIMIT)
     const [latestReply] = thread.replies
     return (
         <li className="grid">
             <Link
                 to={threadUrl(thread.post)}
-                className="relative flex h-full flex-col rounded-md border border-primary bg-primary p-4 pt-5 !text-primary !no-underline hover:border-secondary"
+                className="relative flex h-full flex-col rounded-md border border-primary bg-primary p-4 pt-6 !text-primary !no-underline hover:border-secondary"
             >
-                <span
-                    className={`absolute -top-3 left-3 max-w-[calc(100%-1.5rem)] truncate px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider shadow-sm ${tape}`}
-                >
+                {/* Taped over the card's top edge. */}
+                <Tape className={`!absolute -top-3.5 left-3 max-w-[calc(100%-1.5rem)] ${tape.ink} ${tape.tilt}`}>
                     {thread.reason}
-                </span>
+                </Tape>
                 <span className="line-clamp-2 min-h-[2lh] text-[15px] font-bold leading-snug">
                     {thread.post.attributes.subject}
                 </span>
@@ -257,7 +261,11 @@ function TrendingForYou({
             <ul className={trendingGridClassName}>
                 {!isLoaded &&
                     TAPES.map((tape) => (
-                        <li key={tape} aria-hidden className="flex flex-col rounded-md border border-primary p-4 pt-5">
+                        <li
+                            key={tape.ink}
+                            aria-hidden
+                            className="flex flex-col rounded-md border border-primary p-4 pt-6"
+                        >
                             <span className="block min-h-[2lh] text-[15px] leading-snug" />
                             <span className="mt-1 block min-h-[2lh] text-sm leading-snug" />
                             <span className="block h-10" />
@@ -300,11 +308,11 @@ function DebateOfTheMonth({ post }: { post?: ForumPost }): JSX.Element {
         <section className="mb-12">
             <h2 className="m-0 text-xl font-bold">Debate of the month</h2>
             <div className="mt-4">
-                {/* Brand highlighter: the lighter tone behind, the darker tone for the text */}
+                {/* A hand-drawn underline, drawn when the page loads: on scroll, it can miss a question near the top of the window. */}
                 <p className="m-0 px-5 pb-2 text-center text-xl font-bold leading-relaxed">
-                    <span className="box-decoration-clone bg-brand-yellow-lighter px-2 py-0.5 text-brand-yellow-darker">
+                    <RoughAnnotation type="underline" color="yellow" animateOnScroll={false} padding={[0, 0, 2, 0]}>
                         {debate.title}
-                    </span>
+                    </RoughAnnotation>
                 </p>
                 <div className="group/debate relative grid @2xl:grid-cols-2">
                     {sides.map(({ label, quote, replier }, position) => (
@@ -313,11 +321,11 @@ function DebateOfTheMonth({ post }: { post?: ForumPost }): JSX.Element {
                             to={threadPath}
                             className="group/side flex h-full flex-col gap-4 p-5 !text-primary !no-underline transition-opacity duration-200 ease-out group-hover/debate:opacity-60 hover:!opacity-100 motion-reduce:transition-none @2xl:px-10 @2xl:py-6"
                         >
-                            <span
-                                className={`self-start px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider shadow-sm ${DEBATE_SIDE_TAPES[position]}`}
+                            <Tape
+                                className={`self-start ${DEBATE_SIDE_TAPES[position].ink} ${DEBATE_SIDE_TAPES[position].tilt}`}
                             >
                                 {label}
-                            </span>
+                            </Tape>
                             <span className="text-lg font-bold leading-snug">&ldquo;{quote}&rdquo;</span>
                             <span className="mt-auto flex items-center justify-between gap-3">
                                 <Byline replier={replier} />
@@ -349,7 +357,7 @@ function AnswerOfTheMonth({ answer }: { answer: ReplyOnThread }): JSX.Element {
             className="relative flex h-full flex-col p-5 !text-primary !no-underline hover:bg-accent"
         >
             <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-secondary">
-                <span className="flex size-5 items-center justify-center rounded-sm border border-primary bg-brand-yellow-lighter text-xs text-brand-yellow-darker">
+                <span className="flex size-5 items-center justify-center rounded-sm border border-primary bg-brand-yellow/10 text-xs text-brand-yellow-darker dark:bg-brand-yellow/20">
                     1
                 </span>
                 {firstName(replier)}&rsquo;s answer of the month
@@ -369,9 +377,9 @@ function AnswerOfTheMonth({ answer }: { answer: ReplyOnThread }): JSX.Element {
 }
 
 const PODIUM_STEPS = [
-    { place: 2, height: 'h-16', color: 'bg-brand-teal-lighter text-brand-teal-darker' },
-    { place: 1, height: 'h-24', color: 'bg-brand-yellow-lighter text-brand-yellow-darker' },
-    { place: 3, height: 'h-12', color: 'bg-brand-coral-lighter text-brand-coral-darker' },
+    { place: 2, height: 'h-16', color: 'bg-brand-teal/10 dark:bg-brand-teal/20 text-brand-teal-darker' },
+    { place: 1, height: 'h-24', color: 'bg-brand-yellow/10 dark:bg-brand-yellow/20 text-brand-yellow-darker' },
+    { place: 3, height: 'h-12', color: 'bg-brand-coral/10 dark:bg-brand-coral/20 text-brand-coral-darker' },
 ]
 
 function TopRepliers({ replies, isLoaded }: { replies: ReplyOnThread[]; isLoaded: boolean }): JSX.Element | null {
