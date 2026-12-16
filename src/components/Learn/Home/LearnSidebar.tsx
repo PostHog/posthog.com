@@ -6,6 +6,7 @@ import {
     IconHome,
     IconMapPin,
     IconMessage,
+    IconNewspaper,
     IconRocket,
     IconUser,
     IconVideoCamera,
@@ -31,7 +32,7 @@ export const withLearnSidebar = (path: string): string => `${path}?${SIDENAV_PAR
 
 /**
  * The sidebar items. Profile opens your profile in the Learn window. Signed out, it opens `/community/profiles/me`,
- * which asks you to sign in, then opens your profile. Founders hub is the existing /founders page.
+ * which asks you to sign in, then opens your profile.
  */
 const navItems = (profileUrl: string) => [
     { name: 'Home', url: '/learn', icon: <IconHome className="text-primary" /> },
@@ -48,8 +49,17 @@ const navItems = (profileUrl: string) => [
         // Stroke the filled brand path so it matches the outline icons around it (same as the taskbar menu)
         icon: <IconDiscord className="text-blue" fill="none" stroke="currentColor" strokeWidth={1.2} />,
     },
+    {
+        name: 'Newsletter',
+        url: withLearnSidebar('/newsletter'),
+        icon: <IconNewspaper className="text-brand-tangerine" />,
+    },
     { name: 'Founders and builders' },
-    { name: 'Founders hub', url: '/founders', external: true, icon: <IconRocket className="text-primary" /> },
+    {
+        name: 'Startup credits',
+        url: withLearnSidebar('/startups'),
+        icon: <IconRocket className="text-brand-tangerine" />,
+    },
     { name: 'Hogpatch', url: withLearnSidebar('/hogpatch'), icon: <IconMapPin className="text-purple" /> },
     { name: 'For you' },
     { name: 'Profile', url: profileUrl, icon: <IconUser className="text-green" /> },

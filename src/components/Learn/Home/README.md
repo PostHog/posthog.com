@@ -14,14 +14,14 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | `/community/forum` | `src/pages/community/forum.tsx` | Forum: a hero (wordmark, calls to action, and this week's builders, replies, and threads), Talk of the town (the 3 busiest threads of the week), Question of the month, then Top repliers this month (with the leader's answer of the month) beside Trending for you. It reads the forum and posts nothing |
 | `/community/discord` | `src/pages/community/discord.tsx` | Discord: a hero (wordmark, the invite button, and the online and member counts), Live on Discord (or Up next when nobody is in voice), Discorder of the week, then Recent convos |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
-| `/hogpatch?sidenav=learn` | The page itself | A page from elsewhere on the site, with the Learn sidebar. See [Pages from elsewhere on the site](#pages-from-elsewhere-on-the-site) |
+| `/newsletter?sidenav=learn`, `/startups?sidenav=learn`, `/hogpatch?sidenav=learn` | The pages themselves | Pages from elsewhere on the site, with the Learn sidebar. See [Pages from elsewhere on the site](#pages-from-elsewhere-on-the-site) |
 | `/hogpatch` | `src/pages/hogpatch.tsx` | Hogpatch, its own page outside `/learn`, with the Learn sidebar on `?sidenav=learn`: a split hero, the Inside Hogpatch photo mosaic (any photo opens a lightbox of every photo), What's inside, How it works, and Questions. See [Hogpatch](#hogpatch) |
 
 Each page renders `<LearnHome section="..." />`. Every page shows the same sidebar.
 
 ### Pages from elsewhere on the site
 
-The sidebar also links to `/hogpatch`. Such pages keep their own URLs, so they keep their search ranking, and analytics count them as one page. With `?sidenav=learn` in the URL, they show the Learn sidebar:
+The sidebar also links to `/newsletter`, `/startups`, and `/hogpatch`. These pages keep their own URLs, so they keep their search ranking, and analytics count them as one page. With `?sidenav=learn` in the URL, they show the Learn sidebar:
 
 - `withLearnSidebar(path)` (in `LearnSidebar.tsx`) makes the link. The sidebar and the corkboard use it.
 - `useLearnSidebar()` returns `<LearnSidebar />` when the window's URL has the query, or undefined. The page passes it to its `ReaderView` as `leftSidebar`, with `hideLeftSidebar={!learnSidebar}`. A page without a `ReaderView` can check `useHasLearnSidebar()` and render its content in `LearnLayout` (the Learn window).
@@ -65,7 +65,6 @@ The sidebar is a `TreeMenu` with `appearance="sidebar"`.
 - The groups follow the "Sidenav v2" frame in the Learn-platform Figma file (`2060:165`): Learn, Learn with friends, Founders and builders, and For you.
 - **Home** sits above the groups, with no heading.
 - Most items link to a page under `/learn`. Forum and Discord live under `/community` (`src/pages/community/`), and render the same Learn window. `/community/*` sends `X-Robots-Tag: noindex` and is left out of the sitemap (see `vercel.json` and `gatsby-config.js`), so search engines do not index these pages.
-- **Founders hub** links to the existing `/founders` page. Learn does not have its own Founders hub.
 - **Profile** opens your community profile page with `?sidenav=learn` (`/community/profiles/<your id>?sidenav=learn`). With that query, the profile page shows its normal layout in the Learn window (`ProfileFrame` in `src/pages/community/profiles/[id].tsx`) on an opaque panel with the profile's background image. The panel fills the area beside the sidebar, because `LearnLayout` gets `padding={false}` and `hideScrollFade`. Signed out, it opens `/community/profiles/me?sidenav=learn`, which shows the sign-in prompt in the Learn window and keeps the query.
 
 ## Search
