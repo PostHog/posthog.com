@@ -26,10 +26,10 @@ Then ask:
 | Hard bounces, spam complaints, and addresses your team blocked | [Suppression list](/docs/workflows/email/suppression). Blocks all email. |
 | Unsubscribes and blocklisted contacts | Opted out of all marketing email |
 | Consent groups, and who left each | Marketing [categories](/docs/workflows/email/opt-outs) and opt-outs |
-| Transactional templates | Templates, converted to Liquid |
+| Transactional templates | Templates, converted to Liquid. **Protect sensitive data** is on for each. |
 | Email campaigns | Draft templates, converted to Liquid. None of them send on their own. |
 | Contacts and lists | People matched by email, a cohort of all your contacts, and one for each list |
-| Blocked domains | Contacts at those domains, and their subdomains, are blocked for all email |
+| Blocked domains | Contacts the import brings over at those domains, and their subdomains, are blocked for all email |
 | Sending domains | Added to PostHog if you pick **Add sending domains**, otherwise a list of what to set up |
 
 Automations, SMS and WhatsApp campaigns, webhooks, send history, and stats stay in Brevo.
@@ -122,6 +122,8 @@ A send to an address on the [suppression list](/docs/workflows/email/suppression
 ### Watch for
 
 - **Contact attributes:** Brevo fills `{{ contact.FIRSTNAME }}` from the contact. PostHog reads the person property of the same name, and `first_name` and `last_name` for `FIRSTNAME` and `LASTNAME`. The **Contacts** step fills these in, so send them to PostHog for people who join later.
+- **Contact attributes in transactional email:** a send from your code gets no person properties, so a contact attribute in a template you make transactional prints nothing. Before you make one transactional, change each contact attribute to a variable, such as `{{ variables.first_name }}`, and pass the value in `templateData`.
+- **Sensitive data:** imported transactional templates have **Protect sensitive data** on, so PostHog keeps no copy of what each email contained. Turn it off on the email's **API** tab for an email without sign-in codes or reset links. See [sensitive data and tracking](/docs/workflows/transactional/sensitive-data).
 - **Consent groups:** when you send an imported campaign, choose the category of the consent group it went to in Brevo, so people who left that group don't get it.
 - **Tracking:** open and click tracking choices don't carry over, so check the tracking setting on each template before you send it.
 - **Images:** imported templates still load images from Brevo, so copy them into PostHog before you close your Brevo account.

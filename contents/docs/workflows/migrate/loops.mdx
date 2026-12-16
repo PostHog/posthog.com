@@ -41,8 +41,9 @@ Loops shares about 30 emails a minute, so a large account takes a while. If an i
 ## Bring over your contacts
 
 1. Export your audience from Loops as a CSV file.
-2. Upload the unsubscribed contacts on the [**Opt-outs**](https://app.posthog.com/workflows/opt-outs) tab, so they don't get marketing email.
-3. Upload the rest to a [cohort](/docs/data/cohorts) to create your people.
+2. Upload the unsubscribed contacts on the [**Opt-outs**](https://app.posthog.com/workflows/opt-outs) tab with **Import CSV**, so they don't get marketing email.
+3. Add the addresses Loops suppressed for bounces or spam complaints to the [suppression list](/docs/workflows/email/suppression) before your first send, and leave them out of your cohort.
+4. Upload the rest to a [cohort](/docs/data/cohorts). A cohort only matches people PostHog already has, so first send PostHog any contact it doesn't know yet, with their email as a person property.
 
 ## Switch your sending
 
