@@ -6216,6 +6216,10 @@ export const docsMenu = {
                             url: '/docs/error-tracking/installation/go',
                         },
                         {
+                            name: 'Java',
+                            url: '/docs/error-tracking/installation/java',
+                        },
+                        {
                             name: 'PHP',
                             url: '/docs/error-tracking/installation/php',
                         },
@@ -6291,6 +6295,10 @@ export const docsMenu = {
                         {
                             name: 'iOS',
                             url: '/docs/error-tracking/upload-source-maps/ios',
+                        },
+                        {
+                            name: 'Java',
+                            url: '/docs/error-tracking/upload-source-maps/java',
                         },
                         {
                             name: 'Kotlin Multiplatform',
