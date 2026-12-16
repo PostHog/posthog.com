@@ -251,20 +251,21 @@ Do these steps in order: publish your keys, update your metadata document, call 
 3. Call the [registration endpoint](#register-your-app), on both `us.posthog.com` and `eu.posthog.com` if you use both regions. It re-reads your document and switches your app over in the same request. The response shows `"token_endpoint_auth_method": "private_key_jwt"`, and its `jwks` check lists the key IDs PostHog found at your `jwks_uri`. If that check fails, fix it right away: your app has already switched, so signed requests fail until PostHog can read your keys.
 4. Start signing the requests below.
 
-Until the switch applies, every provisioning request fails with a 401, because PostHog doesn't have your keys yet. Once it applies, unsigned requests fail. Without step 3, the switch waits until PostHog's cached copy of your document expires and a later account request triggers a background refresh. Token calls and `Bearer` requests never trigger one.
+Until the switch applies, every provisioning request fails with a 401, because PostHog doesn't have your keys yet. Once it applies, unsigned requests fail. Without step 3, the switch waits until PostHog's cached copy of your document expires and a later request from your app triggers a background refresh. Code exchanges and refreshes never trigger one.
 
 #### Which requests to sign
 
-| Request                                                             | Assertion                            |
-| ------------------------------------------------------------------- | ------------------------------------ |
-| `POST /api/agentic/provisioning/account_requests`                   | Required                             |
-| `POST /api/agentic/oauth/token`, for both code exchange and refresh | Required                             |
-| `POST /api/agentic/provisioning/limits`                             | Optional, instead of an access token |
-| `POST /api/agentic/provisioning/client_registration`                | Optional, to check your setup        |
+| Request                                                                                         | Assertion                            |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------ |
+| `POST /api/agentic/provisioning/account_requests`                                               | Required                             |
+| `POST /api/agentic/oauth/token`, for code exchange, refresh, and [minting](#mint-access-tokens) | Required                             |
+| `POST /api/agentic/oauth/revoke`                                                                | Required                             |
+| `POST /api/agentic/provisioning/limits`                                                         | Optional, instead of an access token |
+| `POST /api/agentic/provisioning/client_registration`                                            | Optional, to check your setup        |
 
 Endpoints that take your access token as a `Bearer` header, such as `/resources` and `/deep_links`, don't take an assertion.
 
-Send the assertion as two fields next to the request's other fields, as form fields at the token endpoint and `/limits`, and as JSON fields for account requests and registration:
+Send the assertion as two fields next to the request's other fields, as form fields at the token and revoke endpoints and `/limits`, and as JSON fields for account requests and registration:
 
 - `client_assertion_type` - always `urn:ietf:params:oauth:client-assertion-type:jwt-bearer`
 - `client_assertion` - the signed JWT
@@ -445,7 +446,7 @@ async function refreshTokens(refreshToken) {
 
 #### Troubleshoot assertion errors
 
-Account requests and `/limits` return a 401 `unauthorized`, and the token endpoint returns a 401 `invalid_client`. The message names the problem:
+Account requests and `/limits` return a 401 `unauthorized`, and the token and revoke endpoints return a 401 `invalid_client`. The message names the problem:
 
 | Message                                                             | What to check                                                                                                                                                                                                                                                                                                                                                                                   |
 | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -651,6 +652,7 @@ curl -X POST https://us.posthog.com/api/agentic/oauth/token \
   "access_token": "pha_abc123...",
   "refresh_token": "phr_def456...",
   "expires_in": 3600,
+  "connection_id": "0193f2c4-7a1e-7c3b-9d2f-5b8e4a6c1d70",
   "account": {
     "id": "01234567-89ab-cdef-0123-456789abcdef",
     "payment_credentials": "orchestrator",
@@ -668,6 +670,8 @@ curl -X POST https://us.posthog.com/api/agentic/oauth/token \
 
 Authorization codes expire after 5 minutes and can only be used once.
 Access tokens expire after 1 hour. Use the refresh token to get new tokens.
+
+Store the `connection_id` with the user's tokens. It identifies the user's connection to your app, and you need it to [mint access tokens](#mint-access-tokens) and to [end the connection](#end-a-connection). If PostHog turned on minting for your app, the response has no `refresh_token`. Mint a new access token when this one expires.
 
 **Token endpoint errors** use the standard OAuth 2.0 format:
 
@@ -768,9 +772,11 @@ The returned `url` is valid for 10 minutes and can only be opened once, so don't
 
 #### Requires a trusted partner record
 
-This endpoint is gated on the `provisioning_can_issue_deep_links` flag on your partner record, which is only enabled for partners admin-onboarded by PostHog. If you get a `deep_links_not_enabled` 403, ask PostHog to enable it for your CIMD app.
+This endpoint is gated on the `provisioning_can_issue_deep_links` flag on your partner record, which is only enabled for partners admin-onboarded by PostHog. If you get a `deep_links_not_enabled` 403 with the message `Deep links are not enabled for this partner`, ask PostHog to enable it for your CIMD app.
 
 Deep links also require `private_key_jwt` client authentication. A public client, identified only by a client_id anyone can send, has no deep-link budget because a deep link mints a full PostHog session.
+
+A deep link needs an access token that came with a refresh token, so that your signing key alone can't log in as your users. A token you [mint](#mint-access-tokens) can't create a deep link. After PostHog turns on minting for your app, new connections have no refresh token, so they can't create deep links. These requests get a `deep_links_not_enabled` 403 with the message `Deep links are not available for an access token that has no refresh token`. Asking PostHog to enable deep links doesn't change this. For a connection that has a refresh token, create deep links with the access token from its latest code exchange or [refresh](#refresh-tokens).
 
 ### Rotate project credentials
 
@@ -815,11 +821,107 @@ curl -X POST https://us.posthog.com/api/agentic/oauth/token \
   "token_type": "bearer",
   "access_token": "pha_new_token...",
   "refresh_token": "phr_new_refresh...",
-  "expires_in": 3600
+  "expires_in": 3600,
+  "connection_id": "0193f2c4-7a1e-7c3b-9d2f-5b8e4a6c1d70"
 }
 ```
 
 Each refresh token is single-use. The response includes a new refresh token for subsequent refreshes. Refreshing can only keep or narrow a token's scopes, never add them. To grant additional scopes, request them in a new account request; they apply to connections provisioned afterward.
+
+A connection that has a refresh token keeps it after PostHog turns on [minting](#mint-access-tokens) for your app. You can keep refreshing it, or mint tokens for it instead. Only an access token from a code exchange or refresh can create a [deep link](#deep-linking). If you mint instead of refreshing, PostHog deletes the refresh token about 60 days after the last refresh, and the connection can't create deep links after that.
+
+### Mint access tokens
+
+Your app can get a 10-minute access token for any of its connections by signing a request with its key, so it doesn't have to store a refresh token for each user.
+
+Minting is off until PostHog turns it on for your app. Before you ask for it, prepare your app:
+
+1. Store the `connection_id` from every code exchange and refresh response. If you don't have a connection's `connection_id` yet, refresh the connection once to get it.
+2. Accept a code exchange response that has no `refresh_token`. Once minting is on, new connections don't get one.
+3. Make sure your app doesn't need [deep links](#deep-linking) for new connections. A connection with no refresh token can't create them.
+
+Then open a [support request](https://app.posthog.com/#panel=support%3Asupport%3Alogin%3A%3Atrue) in the app and ask PostHog to turn on minting for your app in each region you use. Until it's on in a region, code exchanges there still return a refresh token, and mints there get `unauthorized_client`.
+
+To mint a token, call the token endpoint with the `client_credentials` grant, the connection's `connection_id`, and a new client assertion:
+
+```bash
+curl -X POST https://us.posthog.com/api/agentic/oauth/token \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -H "API-Version: 0.1d" \
+  -d "grant_type=client_credentials" \
+  -d "connection_id=0193f2c4-7a1e-7c3b-9d2f-5b8e4a6c1d70" \
+  -d "client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer" \
+  -d "client_assertion=$CLIENT_ASSERTION"
+```
+
+**Request fields:**
+
+| Field                   | Type   | Required | Description                                                        |
+| ----------------------- | ------ | -------- | ------------------------------------------------------------------ |
+| `grant_type`            | string | Yes      | Must be `"client_credentials"`                                     |
+| `connection_id`         | string | Yes      | The `connection_id` from a code exchange or refresh response       |
+| `client_assertion_type` | string | Yes      | Always `urn:ietf:params:oauth:client-assertion-type:jwt-bearer`    |
+| `client_assertion`      | string | Yes      | A new signed JWT. See [build the assertion](#build-the-assertion). |
+
+**Response** (HTTP 200):
+
+```json
+{
+  "token_type": "bearer",
+  "access_token": "pha_ghi789...",
+  "expires_in": 600,
+  "connection_id": "0193f2c4-7a1e-7c3b-9d2f-5b8e4a6c1d70",
+  "scope": "project:read query:read"
+}
+```
+
+Use the token as a `Bearer` token until it expires, then mint another. Mints have their own [budget](#budgets). The token gets the connection's scopes, minus any that your app can no longer request, and the connection keeps the narrower set. The token covers the connection's original project and every other project your app provisioned in that organization that the user can access. A minted token can't create [deep links](#deep-linking).
+
+Store the region you set in `configuration.region` in [step 1](#step-1-create-an-account) with the `connection_id`, and send each mint to that region.
+
+A connection ends after 60 days with no code exchange, refresh, or mint. If a mint fails:
+
+| Error                 | Status | Meaning and next step                                                                                                                                                                                                                                                                                                                                              |
+| --------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `invalid_grant`       | 400    | The connection can't get tokens anymore, for example because the user disconnected your app, the connection went 60 days without use, or the user lost access to the connection's original project. Check that you sent the mint to the user's region. If you did, stop using the connection, and connect the user again from [step 1](#step-1-create-an-account). |
+| `unauthorized_client` | 400    | PostHog hasn't turned on minting for your app in this region, or your app can't provision right now. The `error_description` says which. If minting is off, ask PostHog to turn it on. Otherwise, fix what `error_description` names, for example [link your app to an organization](#link-your-partner-app-to-a-posthog-organization).                            |
+| `invalid_request`     | 400    | `connection_id` is missing or isn't a UUID. Send the `connection_id` from a code exchange or refresh response.                                                                                                                                                                                                                                                     |
+| `invalid_client`      | 401    | PostHog couldn't verify your assertion. See [assertion errors](#troubleshoot-assertion-errors).                                                                                                                                                                                                                                                                    |
+| `access_blocked`      | 403    | PostHog refused this request for the user's account. Don't retry it. Contact PostHog support and quote the code `access_blocked`.                                                                                                                                                                                                                                  |
+| `rate_limited`        | 429    | You used up your mint [budget](#budgets). Unlike the other errors here, the body uses the provisioning [error format](#error-handling). Wait the number of seconds in the `Retry-After` header, then mint again.                                                                                                                                                   |
+
+### End a connection
+
+When a user disconnects PostHog in your app, end their connection so PostHog stops issuing tokens for it. Sign the request as you do at the token endpoint:
+
+```bash
+curl -X POST https://us.posthog.com/api/agentic/oauth/revoke \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -H "API-Version: 0.1d" \
+  -d "connection_id=0193f2c4-7a1e-7c3b-9d2f-5b8e4a6c1d70" \
+  -d "client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer" \
+  -d "client_assertion=$CLIENT_ASSERTION"
+```
+
+**Response** (HTTP 200):
+
+```json
+{
+  "connection_id": "0193f2c4-7a1e-7c3b-9d2f-5b8e4a6c1d70",
+  "revoked": true
+}
+```
+
+Ending a connection revokes its access and refresh tokens. It also deletes the personal API keys your app provisioned for the user, unless another of the user's connections with your app still grants them. If your app [registered itself](#register-your-app), ending one connection ends all of the user's connections with your app.
+
+This endpoint works whether or not minting is on, even after PostHog declines or blocks your app. A request for a connection that already ended succeeds too, so you can repeat a request whose response you lost. Once PostHog deletes the connection, the request gets `invalid_grant`.
+
+| Error             | Status | Meaning and next step                                                                                                                                                                                                             |
+| ----------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `invalid_grant`   | 400    | PostHog has no connection with this ID for your app. PostHog deletes a connection 30 days after it ends, or after 60 days without use. If you sent an ID from a code exchange or refresh response, treat the connection as ended. |
+| `invalid_request` | 400    | `connection_id` is missing or isn't a UUID. Send the `connection_id` from a code exchange or refresh response.                                                                                                                    |
+| `invalid_client`  | 401    | PostHog couldn't verify your assertion. See [assertion errors](#troubleshoot-assertion-errors).                                                                                                                                   |
+| `proxy_failed`    | 502    | PostHog couldn't reach the region that holds the connection, so the connection can still be live. Try again.                                                                                                                      |
 
 ### Available scopes
 
@@ -859,7 +961,7 @@ Provisioning endpoints (account_requests, resources) return errors in this forma
 }
 ```
 
-The token endpoint uses the standard OAuth 2.0 error format instead:
+The token and revoke endpoints use the standard OAuth 2.0 error format instead, except for a `rate_limited` 429 from the token endpoint, which uses the format above:
 
 ```json
 {
@@ -879,12 +981,14 @@ Common error codes:
 | `access_blocked`             | 403         | PostHog blocked this account                                                                                                  |
 | `suspicious_attempt_blocked` | 403         | PostHog's signup risk checks blocked this email, so no account was created                                                    |
 | `expired`                    | 400         | Account request has expired                                                                                                   |
-| `invalid_grant`              | 400         | Authorization code is invalid or expired (token endpoint)                                                                     |
-| `invalid_client`             | 401         | Client authentication failed (token endpoint). See [assertion errors](#troubleshoot-assertion-errors)                         |
+| `invalid_grant`              | 400         | The authorization code, refresh token, or connection can't be used (token and revoke endpoints)                               |
+| `invalid_client`             | 401         | Client authentication failed (token and revoke endpoints). See [assertion errors](#troubleshoot-assertion-errors)             |
+| `unauthorized_client`        | 400         | Your app can't use this grant, for example [minting](#mint-access-tokens) before PostHog turns it on (token endpoint)         |
 | `invalid_label_prefix`       | 400         | `label_prefix` is not a string, is longer than 25 characters after trimming, or contains control or Unicode format characters |
 | `invalid_path`               | 400         | Deep-link `path` is not a relative, same-origin in-app path beginning with a single `/`                                       |
 | `invalid_scope`              | 400         | Unrecognized scope requested                                                                                                  |
 | `rate_limited`               | 429         | Rate limit exceeded. The `Retry-After` header says how many seconds to wait. See [rate limits](#rate-limits).                 |
+| `proxy_failed`               | 502         | PostHog couldn't reach the other region to complete the request (account requests and revoke endpoint). Try again.            |
 | `account_creation_failed`    | 500         | Server error during account creation                                                                                          |
 
 ## Rate limits
@@ -903,17 +1007,20 @@ Every provisioning app [signs its requests](#when-signing-is-required), which gi
 
 The base budgets, which your [tier](#your-tier) multiplies:
 
-| Endpoints                                                   | Burst   | Refill   |
-| ----------------------------------------------------------- | ------- | -------- |
-| Account requests                                            | 5       | 10/hour  |
-| Token exchange                                              | 10      | 20/hour  |
-| Project provisioning (`/resources`)                         | 10      | 30/hour  |
-| Deep links                                                  | 30      | 120/hour |
-| Everything else (token refresh, reads, credential rotation) | 30      | 120/hour |
+| Endpoints                                                                       | Burst | Refill   |
+| ------------------------------------------------------------------------------- | ----- | -------- |
+| Account requests                                                                | 5     | 10/hour  |
+| Token exchange                                                                  | 10    | 20/hour  |
+| Project provisioning (`/resources`)                                             | 10    | 30/hour  |
+| Deep links                                                                      | 30    | 120/hour |
+| Token mints                                                                     | 60    | 720/hour |
+| Everything else (token refresh, connection revokes, reads, credential rotation) | 30    | 120/hour |
 
 So account requests, the tightest budget, run at 100 per hour for a linked app, or 50 for an unlinked app PostHog set up, and token exchanges at 200 or 100. Token refreshes have their own budget, separate from token exchanges, so keeping many users' tokens alive never competes with onboarding new ones.
 
 Deep links run at 300 burst and 1,200/hour for a linked app, or 150 burst and 600/hour for an unlinked one.
+
+Token mints run at 600 burst and 7,200/hour for a linked app, or 300 burst and 3,600/hour for an unlinked one.
 
 Limits are per region: US and EU count separately.
 
