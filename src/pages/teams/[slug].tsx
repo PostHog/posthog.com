@@ -41,6 +41,7 @@ import {
 } from 'components/Stickers/Index'
 import TeamFeatures from 'components/TeamFeatures'
 import SpiritAnimal from 'components/Team/SpiritAnimal'
+import EmojiPicker, { useSlackEmojis } from 'components/Team/EmojiPicker'
 import SmallTeam from 'components/SmallTeam'
 import { normalizeSlug } from 'components/Team/utils'
 import NotFoundPage from 'components/NotFoundPage'
@@ -172,6 +173,7 @@ export default function TeamPage(props: TeamPageProps) {
         teamImage,
         miniCrest,
         slackChannel,
+        emojis,
     } = (team as any)?.attributes || {}
 
     const data = useStaticQuery(graphql`
@@ -335,6 +337,7 @@ export default function TeamPage(props: TeamPageProps) {
             miniCrest: miniCrest?.data ? { file: null, objectURL: miniCrest?.data?.attributes?.url } : undefined,
             spiritAnimal: team?.attributes?.spiritAnimal,
             slackChannel: slackChannel ?? '',
+            emojis: emojis ?? [],
         },
         onSubmit: async ({
             name,
@@ -349,6 +352,7 @@ export default function TeamPage(props: TeamPageProps) {
             miniCrest,
             spiritAnimal,
             slackChannel: submittedSlackChannel,
+            emojis: submittedEmojis,
             ...other
         }) => {
             const jwt = await getJwt()
@@ -397,6 +401,7 @@ export default function TeamPage(props: TeamPageProps) {
                 ...(teamLeads ? { leadProfiles: teamLeads.map(({ id }: any) => ({ id })) } : {}),
                 ...(uploadedMiniCrestImage ? { miniCrest: uploadedMiniCrestImage.id } : {}),
                 slackChannel: submittedSlackChannel.trim() || null,
+                emojis: submittedEmojis,
             }
             if (!team) {
                 await createTeam(updatedTeam)
@@ -576,7 +581,22 @@ export default function TeamPage(props: TeamPageProps) {
             Math.round(hedgehogImageWidth * (heightToHedgehogs - Math.floor(heightToHedgehogs)))) ||
         0
 
-    const teamEmojis = teamData?.emojis?.filter((emoji) => !!emoji?.name && !!emoji?.localFile?.publicURL)
+    // Only a moderator who edits the team loads the full Slack emoji list.
+    const { emojis: slackEmojis, failed: slackEmojisFailed } = useSlackEmojis(editing)
+    // Names come from Strapi, so a saved change shows at once. Images come from the build, or from the Slack
+    // emoji list when this session loaded it. Other visitors see a new emoji after the next build.
+    const builtEmojiUrls = useMemo(
+        () =>
+            Object.fromEntries(
+                (teamData?.emojis || [])
+                    .filter((emoji: any) => emoji?.name && emoji?.localFile?.publicURL)
+                    .map((emoji: any) => [emoji.name, emoji.localFile.publicURL])
+            ),
+        [teamData?.emojis]
+    )
+    const teamEmojis = ((emojis ?? teamData?.emojis?.map((emoji: any) => emoji?.name) ?? []) as string[])
+        .map((name) => ({ name, url: builtEmojiUrls[name] ?? slackEmojis?.[name] }))
+        .filter((emoji) => emoji.url)
     // Matches when the column beside the stats shows something; TeamImage renders nothing without a photo.
     const hasTeamImage = loading || editing || slug === 'platform-features' || !!teamImage?.image?.data
 
@@ -776,21 +796,36 @@ export default function TeamPage(props: TeamPageProps) {
                                 setFieldValue={setFieldValue}
                             />
 
-                            {teamEmojis?.length > 0 && (
+                            {editing ? (
                                 <Fieldset legend="Custom emojis">
-                                    <ul className="list-none m-0 p-0 mt-2 flex flex-wrap gap-2">
-                                        {teamEmojis?.map(({ name, localFile }) => (
-                                            <li key={name}>
-                                                <Tooltip
-                                                    trigger={<img className="h-8" src={localFile?.publicURL} />}
-                                                    delay={0}
-                                                >
-                                                    :{name}:
-                                                </Tooltip>
-                                            </li>
-                                        ))}
-                                    </ul>
+                                    <p className="text-sm text-secondary mt-0 mb-2">
+                                        Pick the team's emojis from the PostHog Slack. Visitors see changes after the
+                                        next deploy.
+                                    </p>
+                                    <EmojiPicker
+                                        emojis={slackEmojis}
+                                        failed={slackEmojisFailed}
+                                        value={values.emojis}
+                                        onChange={(next) => setFieldValue('emojis', next)}
+                                    />
                                 </Fieldset>
+                            ) : (
+                                teamEmojis.length > 0 && (
+                                    <Fieldset legend="Custom emojis">
+                                        <ul className="list-none m-0 p-0 mt-2 flex flex-wrap gap-2">
+                                            {teamEmojis.map(({ name, url }) => (
+                                                <li key={name}>
+                                                    <Tooltip
+                                                        trigger={<img className="h-8" src={url} alt={`:${name}:`} />}
+                                                        delay={0}
+                                                    >
+                                                        :{name}:
+                                                    </Tooltip>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </Fieldset>
+                                )
                             )}
                         </div>
 
