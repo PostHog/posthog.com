@@ -1,4 +1,5 @@
 {
+    "buildCommand": "gatsby clean && NODE_OPTIONS=\"--network-family-autoselection-attempt-timeout=5000 $NODE_OPTIONS\" pnpm build && test -s public/llms-full.txt",
     "git": {
         "deploymentEnabled": {
             "master": true,

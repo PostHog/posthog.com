@@ -27,11 +27,9 @@ const HOG_SKILLS_LINE =
 const AGENT_SIGNPOST = `${AGENT_SIGNPOST_LINES.join('\n')}\n\n`
 const DOCS_AGENT_SIGNPOST = `${[...AGENT_SIGNPOST_LINES, HOG_SKILLS_LINE].join('\n')}\n\n`
 
-const withAgentSignpost = (markdown: string, signpost = AGENT_SIGNPOST): string => `${signpost}${markdown}`
+const withAgentSignpost = (markdown: string): string => AGENT_SIGNPOST + markdown
 
-export const generateRawMarkdownPages = async (
-    docsNodes: Array<{ fields: { slug: string }; frontmatter: { title: string } }>
-) => {
+export const generateRawMarkdownPages = async (pageSlugs: string[]) => {
     const publicPath = path.resolve(__dirname, '../public')
 
     const excludeTerms = [
@@ -50,46 +48,36 @@ export const generateRawMarkdownPages = async (
         '/example-components',
     ]
 
-    const filteredNodes = docsNodes.filter((node) => {
-        return !excludeTerms.some((term) => node.fields.slug.includes(term))
-    })
+    const filteredSlugs = pageSlugs.filter((slug) => !excludeTerms.some((term) => slug.includes(term)))
+    const uniqueSlugs = Array.from(new Set(filteredSlugs))
+    const batchSize = 4
+    const batchCount = Math.ceil(uniqueSlugs.length / batchSize)
+    const batches = Array.from({ length: batchCount }, (): string[] => [])
+    uniqueSlugs.forEach((slug, index) => batches[index % batchCount].push(slug))
 
-    const processedPages: Array<{ slug: string; title: string }> = []
-    const batchSize = Math.max(1, Math.ceil(filteredNodes.length / Math.min(30, availableParallelism())))
-    const batches = Array.from(
-        { length: Math.ceil(filteredNodes.length / batchSize) },
-        (_, index) =>
-            new Promise<Array<{ slug: string; title: string; markdown: string }>>((resolve, reject) => {
+    const titles: Record<string, string> = {}
+    const workerCount = Math.min(16, availableParallelism(), batchCount)
+    let nextBatch = workerCount
+    const conversions = batches.slice(0, workerCount).map(
+        (slugs) =>
+            new Promise<void>((resolve, reject) => {
                 const worker = new Worker(path.resolve('gatsby/markdownWorker.ts'), {
-                    workerData: { nodes: filteredNodes.slice(index * batchSize, (index + 1) * batchSize), publicPath },
+                    workerData: { slugs, publicPath, signpost: AGENT_SIGNPOST, docsSignpost: DOCS_AGENT_SIGNPOST },
                 })
-                worker.once('message', resolve)
+                worker.on('message', (pages: Array<[string, string]>) => {
+                    for (const [slug, title] of pages) titles[slug] = title
+                    worker.postMessage(batches[nextBatch++] ?? null)
+                })
                 worker.once('error', reject)
+                worker.once('exit', (code) => {
+                    if (code === 0) resolve()
+                    else reject(new Error(`Markdown worker exited with code ${code}`))
+                })
             })
     )
 
-    for (const { slug, title, markdown } of (await Promise.all(batches)).flat()) {
-        try {
-            const outputPath = path.join(publicPath, `${slug}.md`)
-            const dirPath = path.dirname(outputPath)
-
-            if (!fs.existsSync(dirPath)) {
-                fs.mkdirSync(dirPath, { recursive: true })
-            }
-
-            const signpost = slug.startsWith('/docs/') ? DOCS_AGENT_SIGNPOST : AGENT_SIGNPOST
-            fs.writeFileSync(outputPath, withAgentSignpost(markdown, signpost), 'utf8')
-            console.log(`Generated: ${slug}.md`)
-            processedPages.push({ slug, title })
-        } catch (error) {
-            continue
-        }
-    }
-
-    return processedPages.map((page) => ({
-        fields: { slug: page.slug },
-        frontmatter: { title: page.title },
-    }))
+    await Promise.all(conversions)
+    return uniqueSlugs.map((slug) => ({ slug, title: titles[slug], url: `https://posthog.com${slug}.md` }))
 }
 
 // Publish the OpenAPI document itself, alongside the per-operation markdown below.
@@ -904,26 +892,15 @@ ${bodies.join('\n')}`
     }
 }
 
-export const generateLlmsTxt = (
-    pages,
-    comparePages: Array<{ fields: { slug: string }; frontmatter: { title: string } }> = [],
-    billingProducts: any[] = []
-) => {
+export const generateLlmsTxt = (pages: LlmsTxtPage[], comparePages: LlmsTxtPage[], billingProducts: any[]) => {
     const freeTier = freeTierMarkdown(billingProducts)
     console.log('Generating llms.txt file...')
 
-    const compareLlmsTxtPages = comparePages.map(({ fields: { slug }, frontmatter: { title } }) => ({
-        title,
-        slug,
-        url: `https://posthog.com${slug}.md`,
-    }))
-
     // Group pages by their first URL segment
-    const pagesBySection = {}
+    const pagesBySection: Record<string, LlmsTxtPage[]> = {}
 
-    for (const doc of pages) {
-        const { slug } = doc.fields
-        const { title } = doc.frontmatter
+    for (const page of pages) {
+        const { slug } = page
 
         // Filter out auto-generated API endpoint pages but allow specific API subdirectories
         const segments = slug.split('/').filter(Boolean)
@@ -945,11 +922,7 @@ export const generateLlmsTxt = (
             pagesBySection[section] = []
         }
 
-        pagesBySection[section].push({
-            title,
-            slug,
-            url: !slug || slug === '/' ? 'https://posthog.com/llms.txt' : `https://posthog.com${slug}.md`,
-        })
+        pagesBySection[section].push(page)
     }
 
     // Add API spec files to docs-api-reference section
@@ -1066,7 +1039,7 @@ Each line links the overview page of a docs section, and one file with the full 
         llmsTxtContent += `- ${line}\n`
     }
     llmsTxtContent += `
-${llmsTxtCompareSection(compareLlmsTxtPages, false)}
+${llmsTxtCompareSection(comparePages, false)}
 ## Agent resources
 
 - [Platform overview](https://posthog.com/platform.md): every PostHog product and tool, and how they fit together
@@ -1108,7 +1081,7 @@ ${LLMS_TXT_SEARCH_DOCS}`
         llmsFullTxtContent += '\n'
     }
 
-    const fullCompareSection = llmsTxtCompareSection(compareLlmsTxtPages, true)
+    const fullCompareSection = llmsTxtCompareSection(comparePages, true)
     llmsFullTxtContent += fullCompareSection ? `${fullCompareSection}\n` : ''
 
     // Add API Reference as Optional section (per llms.txt spec, can be skipped for shorter context)

@@ -177,6 +177,9 @@ importers:
       deepmerge:
         specifier: ^4.3.1
         version: 4.3.1
+      domino:
+        specifier: npm:@mixmark-io/domino@2.2.0
+        version: '@mixmark-io/domino@2.2.0'
       dotenv:
         specifier: ^10.0.0
         version: 10.0.0
