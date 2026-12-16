@@ -36,7 +36,7 @@ To start, it is useful to understand who growth engineers are as people. When co
 
 4. **Curious.** Although it sounds a bit cliche, curiosity enables growth engineers to discover new opportunities, grasp new technologies, and figure out whatever they need to drive growth. They work with more tools and technologies than traditional engineers do. This means more learning, and being unafraid to dive into new subjects.
 
-At PostHog, we find these characteristics often arise in former technical founders, and that means our growth team has always been entirely made up of them. Founders understand what it takes to build a product, have a combination of engineering and business skills, and are willing to figure out anything to drive growth.
+At PostHog, we find these characteristics often arise in former technical founders, and that means our <SmallTeam slug="growth">growth team</SmallTeam> has always been entirely made up of them. Founders understand what it takes to build a product, have a combination of engineering and business skills, and are willing to figure out anything to drive growth.
 
 ## What skills does a growth engineer need?
 
@@ -98,13 +98,13 @@ At PostHog, our growth engineers are key to how we onboard, deal with pricing, d
 
 ### Billing
 
-Billing is a major focus recently because we believe we can provide a better offering to users if we [charge for separate products](/handbook/engineering/feature-pricing). This leads to growth across the signup, usage, and revenue metrics the growth team cares about. Implementing it is on the growth team’s plate, and it’s a big task.
+Billing is a major focus recently because we believe we can provide a better offering to users if we [charge for separate products](/handbook/engineering/feature-pricing). This leads to growth across the signup, usage, and revenue metrics the <SmallTeam slug="growth">growth team</SmallTeam> cares about. Implementing it is on the <SmallTeam slug="growth">growth team</SmallTeam>’s plate, and it’s a big task.
 
 It includes creating a [billing service](https://github.com/PostHog/posthog/pull/11986) enabling different pricing for different plans and [products](https://github.com/PostHog/posthog/pull/15035/files) such as session replays. It also means improving the billing page both on the [website](https://github.com/PostHog/posthog.com/pull/5181) and [in-app](https://github.com/PostHog/posthog/pull/14652) to work with this service.
 
 ### Signup and activation
 
-Our growth team are improving the signup funnel by running A/B tests of options like [single sign on buttons](https://github.com/PostHog/posthog/pull/13234), [verifying emails](https://github.com/PostHog/posthog/pull/13632), and adding two-factor authentication.
+Our <SmallTeam slug="growth">growth team</SmallTeam> are improving the signup funnel by running A/B tests of options like [single sign on buttons](https://github.com/PostHog/posthog/pull/13234), [verifying emails](https://github.com/PostHog/posthog/pull/13632), and adding two-factor authentication.
 
 ![Experiment example](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/what-is-a-growth-engineer/experiment.png)
 <Caption>An example of the pricing call to action experiment.</Caption>
@@ -125,7 +125,7 @@ Our team has set up [in-app messaging](https://github.com/PostHog/posthog/pull/1
 
 Growth engineers help your overall business by helping all products grow faster. Growth metrics like signups and activation have downstream consequences on metrics other teams care about like feature usage and revenue.
 
-We've seen this from our growth team. Building cross-product features, like billing, has improved our overall business and user experience. These features don't fit into a specific product team's responsibility and would be missed out on if growth engineers didn't exist.
+We've seen this from our <SmallTeam slug="growth">growth team</SmallTeam>. Building cross-product features, like billing, has improved our overall business and user experience. These features don't fit into a specific product team's responsibility and would be missed out on if growth engineers didn't exist.
 
 Growth engineers likely won't help you find traction, they need products to connect and optimize to thrive. Once you have traction, it might be the right time to hire a [growth engineer](/newsletter/think-like-a-growth-engineer) to fuel rapid growth.
 

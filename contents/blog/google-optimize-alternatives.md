@@ -36,7 +36,7 @@ If this sounds like bad news to you, consider one of following six Google Optimi
 - **Unlimited experiments:** <span className="text-green text-lg">✔</span>
 - **Best for:** Product and engineering teams
 
-[PostHog](https://posthog.com/) is a comprehensive [Google Optimize](/blog/optimize-to-posthog) and [GA4 alternative](/compare/ga4-alternatives) that integrates A/B and [multivariate testing](/product-engineers/what-is-multivariate-testing-examples) with event-based analytics, session recording, and feature flags.
+[PostHog](https://posthog.com/) is a comprehensive [Google Optimize](/blog/optimize-to-posthog) and [GA4 alternative](/compare/best-ga4-alternatives) that integrates A/B and [multivariate testing](/product-engineers/what-is-multivariate-testing-examples) with event-based analytics, session recording, and feature flags.
 
 PostHog supports A/B and multivariate experiments that target by geography, device, source, cohort, or limitless other person properties. It tracks metric improvement goals for success, secondary goals, and estimates how long it takes to get a statistically significant result. PostHog's experimentation suite is built on its feature flag functionality, making it easy to rollout winning variants.
 
@@ -52,7 +52,7 @@ PostHog offers **unlimited experiments** on PostHog Cloud, which includes 1 mill
 
 - **Y Combinator:** Startup accelerator – [read how they increased engagement by 40%](/customers/ycombinator)
 - **Pry:** Financial planning software – [read how they boosted registrations by 30%](/customers/pry)
-- **Lovable:** AI web app builder – [read their customer story](/customers/lovable)
+- **Exa:** Search API for AI products – [read their customer story](/customers/exa)
 - **Joybird:** Furniture e-commerce store
 
 ## 2. Unbounce

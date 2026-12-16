@@ -6,19 +6,13 @@ showStepsToc: true
 
 import { Steps, Step } from 'components/Docs/Steps'
 
-<CalloutBox icon="IconFlask" title="Beta SDK" type="fyi">
-
-Python MCP Analytics is in beta, so its API may change. Pin your `posthog` version during the beta.
-
-</CalloutBox>
-
 MCP Analytics for Python ships inside the [`posthog`](/docs/libraries/python) package as `posthog.mcp`. It instruments:
 
-- `FastMCP` and the low-level `Server` from the official [`mcp`](https://github.com/modelcontextprotocol/python-sdk) package, 1.x (`mcp>=1.26`)
-- `MCPServer`, FastMCP's new name on `mcp` 2.x, and the 2.x low-level `Server`
+- `FastMCP` and the low-level `Server` from the official [`mcp`](https://github.com/modelcontextprotocol/python-sdk) package, 1.x (`mcp>=1.30`)
+- `MCPServer`, FastMCP's new name on `mcp` 2.x, and the 2.x low-level `Server` (`mcp>=2.2`)
 - [jlowin's standalone FastMCP](https://github.com/jlowin/fastmcp) (the `fastmcp` package)
 
-The SDK handles both the `2025-11-25` and `2026-07-28` protocol revisions. You need Python 3.10+ and a PostHog [project token](/docs/feature-flags/installation#where-to-find-your-project-api-key). Using a dispatcher with no server object? See [Custom dispatchers](#custom-dispatchers).
+The SDK handles both the `2025-11-25` and `2026-07-28` protocol revisions. You need Python 3.10+, `posthog` 8.0 or later, and a PostHog [project token](/docs/feature-flags/installation#where-to-find-your-project-api-key). Using a dispatcher with no server object? See [Custom dispatchers](#custom-dispatchers).
 
 <WizardCommand command="mcp-analytics" />
 
@@ -29,10 +23,18 @@ The [wizard](/blog/envoy-wizard-llm-agent) installs the package and adds `instru
 <Step title="Install the package" badge="required">
 
 ```bash
-pip install "posthog<8"
+pip install "posthog>=8,<9"
 ```
 
 `instrument()` needs `mcp` or `fastmcp` at runtime. You already have one, because you built your server with it.
+
+On the official `mcp` package, use 2.2 or later on 2.x, or 1.30 or later on 1.x:
+
+```bash
+pip install "mcp>=2.2,<3"  # or "mcp>=1.30,<2" for the 1.x line
+```
+
+`instrument()` logs a warning to the [`logger`](#configuration) option when the installed `mcp` is older than 1.30 on the 1.x line or 2.2 on the 2.x line, because older releases have known security advisories. It does not stop instrumentation. This warning needs `posthog` 8.15.5 or later.
 
 </Step>
 
@@ -98,7 +100,7 @@ def identify(request, extra):
 
 A stateless server creates a new instance for each request, often on a different pod. Without correlation, each request gets its own `$session_id`, and events after `initialize` lose the client name and version.
 
-On `2025-11-25` traffic, the SDK fixes this without a shared store or sticky routing. At `initialize`, it puts a token with the session ID and client metadata in the `Mcp-Session-Id` response header. Clients send the header back, so any pod reads the same values. This works with JSON and SSE responses. The `2026-07-28` revision has no `initialize`, so use [conversation IDs](/docs/mcp-analytics/conversation-id) there.
+On `2025-11-25`, the SDK carries the session and client name in a token on the `Mcp-Session-Id` header, so any pod reads the same values. On `2026-07-28`, use [conversation IDs](/docs/mcp-analytics/conversation-id).
 
 On `FastMCP` and jlowin's `fastmcp`, `instrument()` wraps `streamable_http_app()`, `sse_app()`, and fastmcp 2.x's `http_app()`, which `run()` also uses. Set the server to stateless mode:
 
@@ -130,8 +132,6 @@ instrument(server, posthog, MCPAnalyticsOptions(
 ))
 ```
 
-The SDK removes only PostHog-owned arguments. A listing served on the same server instance has priority over this callback.
-
 ## Configuration
 
 Pass options as `MCPAnalyticsOptions`:
@@ -156,19 +156,33 @@ instrument(server, posthog, MCPAnalyticsOptions(
 | `report_missing` | `False` | Add the `get_more_tools` tool for [missing capabilities](/docs/mcp-analytics/missing-capability). |
 | `missing_capability_tool_name` | `"get_more_tools"` | Renames the `report_missing` tool. |
 | `enable_exception_autocapture` | `True` | Emit a `$exception` event for each failed tool call. |
-| `send_initialize_event` | `True` | Emit `$mcp_initialize` for each `initialize` handshake. Set to `False` to stop it. Other events keep their sessions and client names. MCP onboarding and the default dashboard's users and sessions tiles then show no data. |
-| `send_tools_list_event` | `True` | Emit `$mcp_tools_list` for each `tools/list`. Set to `False` to stop it. Tools keep their injected arguments. |
+| `send_initialize_event` | `True` | Emit `$mcp_initialize` for each handshake. Turning it off empties the users and sessions tiles on the default dashboard. |
+| `send_tools_list_event` | `True` | Emit `$mcp_tools_list` for each `tools/list`. |
 | `before_send` | – | `(event) -> event \| None`. Change or drop each event before it's sent. See [Privacy](/docs/mcp-analytics/privacy). |
 | `event_properties` | – | `(request, extra) -> dict`. Adds [properties](/docs/mcp-analytics/custom-events) to every event. |
+| `event_options` | – | `(request, extra) -> dict \| None`, sync or async. Sets [event options](#event-options) on every event. |
 | `server_build` | – | An immutable build ID, such as a Git SHA, sent as `$mcp_server_build`. 1 to 256 characters. |
 | `should_record_input_key` | declared names | Decides which argument names `$mcp_input_keys` records. Other names become one `[redacted]` entry. |
 | `resolve_input_aliases` | – | `(tool_name) -> aliases`. Lists alternative argument names, recorded as `$mcp_input_aliases_used`. |
 | `resolve_original_tool` | – | `(tool_name) -> tool \| None`. Resolves argument ownership on a fresh low-level server. See [Resolve tool arguments on fresh low-level servers](#resolve-tool-arguments-on-fresh-low-level-servers). |
 | `logger` | no-op | `(message: str) -> None`. A stdio-safe sink for SDK warnings. |
 
-MCP events report `$lib: "posthog-python-mcp"`. Because `$lib` belongs to the client, `instrument()` relabels every event the client you pass in sends. If your app also captures other events, give MCP analytics its own `Posthog` client.
-
 On raw low-level servers and standalone FastMCP, the SDK advertises the injected `context` and `llm_model` arguments as optional, not required. On standalone FastMCP with `mcp` 1.x, middleware that overrides tool listing or dispatch turns off `llm_model` injection. Model capture from client metadata still works.
+
+## Event options
+
+Set [event options](/docs/api/capture-v1#event-options), such as `cookieless_mode` or `process_person_profile`, on MCP events with `event_options`. Pass it in `MCPAnalyticsOptions` for every event `instrument()` captures, or per call to `analytics.capture()` and the `PostHogMCP` `capture_*` methods:
+
+```python
+instrument(server, posthog, MCPAnalyticsOptions(
+    event_options=lambda request, extra: {"cookieless_mode": True},
+))
+
+await analytics.capture("report_exported", event_options={"cookieless_mode": True})
+
+# On a custom dispatcher, where posthog is a PostHogMCP client:
+posthog.capture_tool_call("search_docs", distinct_id="user-1", event_options={"cookieless_mode": True})
+```
 
 ## Custom dispatchers
 
@@ -184,16 +198,17 @@ posthog = PostHogMCP(os.environ["POSTHOG_PROJECT_TOKEN"], host="https://us.i.pos
 # When you answer tools/list:
 tools = posthog.prepare_tool_list(my_tools, report_missing=True)
 
-def handle_tools_call(request, name, arguments):
+def handle_tools_call(request, name, arguments, meta):
     common = dict(
         distinct_id=user_id,
         client_user_agent=request.headers.get("user-agent"),
         vendor_client=request.headers.get("x-anthropic-client"),
         groups={"organization": org_id},
+        request_meta=meta,  # the request's params["_meta"], as the client sent it
     )
 
     # Before the tool runs: reads intent and the model, and removes the SDK's arguments.
-    prepared = posthog.prepare_tool_call(name, arguments)
+    prepared = posthog.prepare_tool_call(name, arguments, request_meta=meta)
     if prepared.is_missing_capability:
         posthog.capture_missing_capability(context=prepared.intent, **common)
         return get_more_tools_result()
@@ -213,7 +228,7 @@ def handle_tools_call(request, name, arguments):
         raise
 
     # Adds the conversation handle to the result, and returns the session to capture.
-    final = posthog.prepare_tool_result(result, prepared)
+    prepared_result = posthog.prepare_tool_result(result, prepared)
     posthog.capture_tool_call(
         name,
         intent=prepared.intent,
@@ -221,25 +236,52 @@ def handle_tools_call(request, name, arguments):
         llm_model=prepared.llm_model,
         llm_model_source=prepared.llm_model_source,
         parameters=prepared.args,
-        response=final.result,
+        response=prepared_result.result,
         duration_ms=(time.monotonic() - start) * 1000,
-        session_id=final.session_id,
-        conversation_id=final.conversation_id,
+        session_id=prepared_result.session_id,
+        conversation_id=prepared_result.conversation_id,
         **common,
     )
-    return final.result
+    return prepared_result.result
 ```
 
-Capture the handshake and the tool listing the same way. Only send `capture_initialize` for a `2025-11-25` handshake, because `2026-07-28` has none:
+Capture the handshake and the tool listing the same way, with `request_meta` from that request's own `_meta`. Only send `capture_initialize` for a `2025-11-25` handshake, because `2026-07-28` has none:
 
 ```python
 posthog.capture_initialize(client_name="claude-code", client_version="1.2.3", **common)
 posthog.capture_tools_list(tool_names=[t["name"] for t in tools], **common)
 ```
 
-`PostHogMCP` also takes `capture_model`, `enable_conversation_id`, `server_build`, `missing_capability_tool_name`, and `mcp_exception_autocapture`. The `instrument()` hooks (`identify`, `intent_fallback`, `event_properties`) don't run on this path. Pass identity on each `capture_*` call. On a stateless server, pass the tool's descriptor as `original_tool=` to `prepare_tool_call`, so a process that didn't serve `tools/list` still knows which arguments it added. `PostHogMCP` is a `posthog` client, so call `flush()` or `shutdown()` yourself.
+`PostHogMCP` also takes `capture_model`, `capture_error_messages`, `enable_conversation_id`, `server_build`, `missing_capability_tool_name`, and `mcp_exception_autocapture`. The `instrument()` hooks (`identify`, `intent_fallback`, `event_properties`, `event_options`) don't run on this path. Pass identity on each `capture_*` call. On a stateless server, pass the tool's descriptor as `original_tool=` to `prepare_tool_call`. Call `flush()` or `shutdown()` yourself.
 
-The two transport headers in `common` matter. `clientInfo.name` reports `claude-code` for the CLI, Agent SDK, VS Code extension, and desktop app. `client_user_agent` tells those builds apart, and `vendor_client` separates Anthropic's products, such as Claude.ai and Claude Design. `instrument()` reads both headers for you. Leave them unset on stdio.
+Error text has its own switch, `PostHogMCP(..., capture_error_messages=False)`, in `posthog` 8.15.0 or later. Older releases raise a `TypeError` for it. With it off, `capture_tool_call(error=exc)` sends `Tool <name> returned an error` and `capture_tools_list(error=exc)` sends `tools/list returned an error` as the error text. Both keep the exception's type and stack. `capture_tool_call` also keeps `$mcp_error_status`.
+
+When the tool returns an `input_required` result, `prepare_tool_result()` sets its `input_requests`. Capture it with `capture_input_required()` instead of `capture_tool_call()`. On a retry, pass the request's `inputResponses` to either method, as you received them. The SDK keeps only the `action` of each response:
+
+```python
+input_responses = params.get("inputResponses")  # from the tools/call request
+
+prepared_result = posthog.prepare_tool_result(result, prepared)
+if prepared_result.input_requests is not None:
+    posthog.capture_input_required(
+        name,
+        parameters=prepared.args,
+        input_requests=prepared_result.input_requests,
+        input_responses=input_responses,
+        duration_ms=(time.monotonic() - start) * 1000,
+        session_id=prepared_result.session_id,
+        conversation_id=prepared_result.conversation_id,
+        **common,
+    )
+else:
+    posthog.capture_tool_call(name, input_responses=input_responses, **common)  # and the fields above
+```
+
+Pass only the tool's arguments as `parameters`, never the whole request `params`: on a retry, they also hold the `inputResponses`. An `input_required` result passed to `capture_tool_call()` logs a warning once and sends nothing. With `is_error=True`, it sends the failed call without that result.
+
+Pass the request's `_meta` as `request_meta`, as the client sent it, with the `io.modelcontextprotocol/` keys. The SDK reads the [client capabilities](/docs/mcp-analytics/events#client-capabilities) from it. Every `capture_*` method takes `request_meta`.
+
+Pass `client_user_agent` and `vendor_client` from the request headers on HTTP. They tell apart clients that report the same name. Leave them unset on stdio.
 
 ### Recover the session on a stateless dispatcher
 

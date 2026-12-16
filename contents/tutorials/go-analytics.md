@@ -166,7 +166,7 @@ Run `go run main.go` and navigate to `http://localhost:8000` to see our app in a
 
 With our app set up, it’s time to install and set up PostHog. If you don't have a PostHog instance, you can [sign up for free](https://us.posthog.com/signup).
 
-Run `go get github.com/posthog/posthog-go` to add [PostHog's Go SDK](/docs/libraries/go) as a dependency. Then, initialize PostHog in the `main()` method in `main.go`.
+Run `go get github.com/posthog/posthog-go/v2` to add [PostHog's Go SDK](/docs/libraries/go) as a dependency. Then, initialize PostHog in the `main()` method in `main.go`.
 
 To do this, you need your project token and instance address from [your project settings](https://us.posthog.com/project/settings). You also need to [create a personal API key](https://us.posthog.com/settings/user-api-keys). Use these values to initialize your client using `posthog.NewWithConfig()`: 
 
@@ -178,7 +178,7 @@ import (
 	"net/http"
 
 	"github.com/gorilla/sessions"
-	"github.com/posthog/posthog-go"
+	"github.com/posthog/posthog-go/v2"
 )
 
 var (
@@ -210,7 +210,7 @@ With this set up, we're ready to capture events.
 
 ## 3. Implement the event capture code
 
-To show how to capture events with PostHog, we capture an event when the button on the `dashboard` page is clicked. To do this, we call [`posthog.Capture`](/docs/libraries/go#capturing-events):
+To show how to capture events with PostHog, we capture an event when the button on the `dashboard` page is clicked. To do this, we call [`posthog.Capture`](/docs/libraries/go#capture):
 
 ```go file=main.go
 func apiDashboardHandler(w http.ResponseWriter, r *http.Request) {
@@ -286,7 +286,7 @@ In the above example, we create a group type `company`, and then set the value a
 
 Restart your app and capture events using different inputs in the `login` page. This will capture events for different users and companies and enable us to show the power of PostHog insights.
 
-Next, go to the [Product analytics](https://us.posthog.com/insights) tab in PostHog and click the **+ New insight** button. PostHog supports many different types of insights, such as [trends](/docs/user-guides/trends), [funnels](/docs/user-guides/funnels), [paths](/docs/user-guides/paths) and more.
+Next, go to the [Product analytics](https://us.posthog.com/insights) tab in PostHog and click the **+ New insight** button. PostHog supports many different types of insights, such as [trends](/docs/product-analytics/trends/overview), [funnels](/docs/product-analytics/funnels), [paths](/docs/product-analytics/paths) and more.
 
 In this tutorial, we create a simple trend insight:
 

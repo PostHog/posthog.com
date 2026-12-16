@@ -19,7 +19,7 @@ tags:
 
 We just launched our Experimentation suite, and there's a ton we learned about running successful experiments.
 
-It was a no brainer product decision: Since you're already analysing your data in PostHog, and you're already using [Feature Flags](/product/feature-flags) to roll out new features, why not have the capability to test how well these features are doing? Plus, what is the world without a [great open-source A/B testing tool](/blog/best-open-source-ab-testing-tools)?
+It was a no brainer product decision: Since you're already analysing your data in PostHog, and you're already using [Feature Flags](/product/feature-flags) to roll out new features, why not have the capability to test how well these features are doing? Plus, what is the world without a [great open-source A/B testing tool](/compare/best-open-source-ab-testing-tools)?
 
 Experiments allow you to choose a target metric, choose specific people to run this experiment on, and set how long the experiment runs for.
 
@@ -29,7 +29,7 @@ Thanks to Feature Flags, you can then easily validate whether each variant looks
 
 ![PostHog - Experiment Results](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/experimentation/experiment-results.png)
 
-It's a powerful tool for building great products, but that's enough about how experiments work for now. If you're interested in the technical details, check out the [Experimentation user guide](/docs/user-guides/experimentation).  
+It's a powerful tool for building great products, but that's enough about how experiments work for now. If you're interested in the technical details, check out the [Experimentation user guide](/docs/experiments).  
 
 Instead, I'm going to share the three key things we've learned about running effective A/B tests so you can get the most out of this new feature.
 
@@ -111,8 +111,8 @@ We built this into our product. Peeking is fun, almost addictive, when you can s
 
 To solve the Taking-action-without-enough-information problem, we made it clear in our UI when it was okay to end an experiment. Specifically, this is when results become significant, or the pre-determined duration for peeking has passed.[^1] This changed the conversation from 'peeking early and ending experiment if results look good' to 'waiting for the green light to switch on', and led to an overall much better experience.
 
-[^1]: If you're looking for how we calculate this, see the [user guide](/docs/user-guides/experimentation)
+[^1]: If you're looking for how we calculate this, see the [user guide](/docs/experiments)
 
-That's all for this post, we'd love to have you start your own experiments and tell us what you learn. Feel free to open an issue in [our Github repo](https://github.com/PostHog/posthog), join us directly for a [call](https://calendly.com/posthog-feedback) with our Product & Engineering team, or [submit a ticket](https://app.posthog.com/home#supportModal) if you have feedback to share.
+That's all for this post, we'd love to have you start your own experiments and tell us what you learn. Feel free to open an issue in [our GitHub repo](https://github.com/PostHog/posthog), join us directly for a [call](https://calendly.com/posthog-feedback) with our Product & Engineering team, or [submit a ticket](https://app.posthog.com/home#supportModal) if you have feedback to share.
 
 <NewsletterForm />

@@ -4,12 +4,12 @@ sidebar: Handbook
 showTitle: true
 ---
 
-> This page covers more of the operational detail of how the Technical Account Manager team generally works - for a broader overview of roles and responsibilities, visit the [overview page](/handbook/growth/sales/overview). If you're looking for how the New Business Sales team (Technical Account Executives and BDRs) works, see [their How we work page](/handbook/growth/sales/new-business-how-we-work).
+> This page covers more of the operational detail of how the Technical Account Manager team generally works - for a broader overview of roles and responsibilities, visit the [overview page](/handbook/growth/sales/overview). If you're looking for how the <SmallTeam slug="sales-cs">New Business Sales team</SmallTeam> (Technical Account Executives and BDRs) works, see [their How we work page](/handbook/growth/sales/new-business-how-we-work).
 
 ## Roles
 
 We have three types of roles:
-- Technical Account Executives - closing new business from [inbound](/handbook/growth/sales/inbound-sales) and [outbound](/handbook/growth/sales/outbound-sales) leads and expanding their usage of PostHog in the next 12 months
+- Technical Account Executives - closing new business from [inbound](/handbook/growth/sales/new-sales) and [outbound](/handbook/growth/sales/outbound-sales) leads and expanding their usage of PostHog in the next 12 months
 - Technical Account Managers - [expansion](/handbook/growth/sales/expansion-and-retention) from existing customers, closing new business from [product-led leads](/handbook/growth/sales/product-led-sales)
 - Business Development Reps, aka BDRs - generating leads for new business, including via [cold outbound](/handbook/growth/sales/outbound-sales)
 
@@ -116,7 +116,7 @@ Example: With a flat quota of $250,000 and 3 fully ramped people, and 1 ramping,
 
 ## Travel to see customers
 
-You are likely to need to travel a lot more than the typical PostHog team member in order to meet customers. Please make sure that you follow our company [travel policy](/handbook/people/spending-money) and act in PostHog's best interests. We trust you to do the right thing here and won't pre-approve your travel plans, but we do keep track of what people are spending and the Ops team will follow up with you if it looks like you are wasting money here. We are not a giant company that pays for fancy flights, accommodation, and meals so please be sensible.
+You are likely to need to travel a lot more than the typical PostHog team member in order to meet customers. Please make sure that you follow our company [travel policy](/handbook/people/spending-money) and act in PostHog's best interests. We trust you to do the right thing here and won't pre-approve your travel plans, but we do keep track of what people are spending and the <SmallTeam slug="people">Ops team</SmallTeam> will follow up with you if it looks like you are wasting money here. We are not a giant company that pays for fancy flights, accommodation, and meals so please be sensible.
 
 As a TAM, we want you to get in front of customers in person on a regular cadence. As a baseline:
 

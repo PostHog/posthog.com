@@ -9,15 +9,13 @@ availability:
 sourceId: TwitterAds
 ---
 
-import SourceSetupIntro from "../_snippets/source-setup-intro.mdx"
-import SyncModes from "../_snippets/sync-modes.mdx"
-import TroubleshootingLink from "../_snippets/dw-troubleshooting-link.mdx"
+import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
+import SyncModes from "../\_snippets/sync-modes.mdx"
+import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The X Ads connector syncs one X ad account's campaigns, line items, promoted posts and daily performance stats into PostHog. Use it to put ad spend next to the signups and revenue it produced, instead of reading the two in separate tools.
+The X Ads connector syncs one X ad account's details, campaigns, line items, promoted posts, promoted accounts, targeting criteria and daily performance stats into PostHog. Use it to put ad spend next to the signups and revenue it produced, instead of reading the two in separate tools.
 
 For organic account data such as posts, mentions and followers, use the Twitter (X) source instead.
-
-This source is rolling out gradually. If you do not see X Ads in the source list, [contact support](https://us.posthog.com/#panel=support%3Asupport%3Adata_warehouse%3A%3Atrue) to be enabled.
 
 ## Prerequisites
 
@@ -43,7 +41,9 @@ To sync more than one ad account, add one source per account and give each a dif
 
 The two stats tables, `campaign_stats` and `line_item_stats`, sync incrementally on `date`. Each run re-reads the last three days as well as any new ones, because X keeps revising recent figures as it reconciles billing. A row that changes inside that window is corrected in place.
 
-The five entity tables, `campaigns`, `line_items`, `promoted_tweets`, `funding_instruments` and `media_creatives`, are full refresh. They are small, and X offers no reliable change timestamp on them.
+The entity tables, `accounts`, `campaigns`, `line_items`, `promoted_tweets`, `promoted_accounts`, `targeting_criteria`, `funding_instruments`, `media_creatives` and `lead_forms`, are full refresh. They are small, and X offers no reliable change timestamp on them.
+
+The `accounts` table contains only the ad account you selected during setup, not every ad account the connected X user can access. `targeting_criteria` is read for each line item in the ad account, so its sync time grows with the number of line items.
 
 The first sync of a stats table walks from the ad account's creation date to today, one week at a time, so a long-running account takes a while to backfill. Later runs only cover new days plus the three-day window.
 

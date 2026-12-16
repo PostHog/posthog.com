@@ -4,7 +4,6 @@ import {
     IconTrends,
     IconLifecycle,
     IconUserPaths,
-    IconCorrelationAnalysis,
     IconRetention,
     IconStickiness,
     IconDatabase,
@@ -155,37 +154,6 @@ export const features = {
             },
         ],
     },
-    correlation_analysis: {
-        title: 'Correlation Analysis',
-        headline: 'Discover factors affecting conversion',
-        description: 'Automatically identify significant factors that impact user behavior and conversion rates.',
-        icon: <IconCorrelationAnalysis />,
-        color: 'red',
-        images: [
-            {
-                src: 'https://res.cloudinary.com/dmukukwp6/image/upload/v1716387676/posthog.com/contents/Screenshot_2024-05-22_at_3.20.17_PM.png',
-                alt: 'Correlation analysis visualization',
-            },
-        ],
-        features: [
-            {
-                title: 'Automatic detection',
-                description: 'Automatically highlight significant factors affecting conversion',
-            },
-            {
-                title: 'Property analysis',
-                description: 'Analyze how different user properties impact behavior',
-            },
-            {
-                title: 'Event correlation',
-                description: 'Discover which events are most strongly correlated with success',
-            },
-            {
-                title: 'Cohort creation',
-                description: 'Create cohorts based on correlation analysis results',
-            },
-        ],
-    },
     retention: {
         title: 'Retention',
         headline: 'Track user return rates',
@@ -315,7 +283,7 @@ export const features = {
         title: 'MCP',
         headline: 'Analyze product usage from your editor',
         description:
-            'Query trends, funnels, retention, and usage metrics from Cursor, Claude Code, VS Code, or any MCP-compatible agent.',
+            'Query trends, funnels, retention, and usage metrics from Claude Code, Codex, Grok Build, VS Code, or any MCP-compatible agent.',
         icon: <IconPlug />,
         color: 'blue',
         features: [
@@ -381,7 +349,6 @@ export const features = {
         ],
         children: (
             <p className="mb-0">
-                MCP Analytics is in beta.{' '}
                 <Link to="/docs/mcp-analytics" state={{ newWindow: true }}>
                     Read the docs
                 </Link>{' '}

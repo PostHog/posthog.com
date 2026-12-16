@@ -1,10 +1,16 @@
 /** The volumes on the shelf. Data only, so `gatsby/` can import it in Node at build time. */
 
-/** Spine colours. Limited to safelisted tokens, since the spine is built as `bg-<token>`. */
-export type PocketGuideToken = 'orange' | 'purple' | 'blue' | 'yellow' | 'red'
+/**
+ * Spine colors. Each volume's `token` must equal its product's color in `PRODUCT_COLORS`
+ * (src/constants/productColors.ts), the color of the product's icon in the Products menu, so a book
+ * matches its product. It is a copy because this file has no imports (`node --test` and `gatsby/` load
+ * it directly); pocketGuides.test.ts fails if they differ. Limited to safelisted tokens, since the spine
+ * is built as `bg-<token>`.
+ */
+export type PocketGuideToken = 'blue' | 'purple' | 'yellow' | 'seagreen' | 'orange' | 'red'
 
 /** Optional pages under a Learn hub, at /learn/<product>/<page>. */
-export type LearnHubPage = 'agent-prompts-and-mcp' | 'live-playground'
+export type LearnHubPage = 'videos' | 'agent-prompts-and-mcp' | 'live-playground'
 
 /** A page nested under a hub page, at /learn/<product>/<page>/<slug>. Its src/pages file must exist. The hub page link opens the first one. */
 export interface LearnHubSubpage {
@@ -72,7 +78,7 @@ export const POCKET_GUIDE_VOLUMES: PocketGuideVolume[] = [
         productHandle: 'ai_observability',
         learnPath: '/learn/ai-observability/pocket-guide',
         learnHub: {
-            pages: ['agent-prompts-and-mcp', 'live-playground'],
+            pages: ['videos', 'agent-prompts-and-mcp', 'live-playground'],
             subpages: {
                 'live-playground': [
                     { slug: 'twig', name: 'Twig.com' },
@@ -86,7 +92,7 @@ export const POCKET_GUIDE_VOLUMES: PocketGuideVolume[] = [
         title: 'Data Stack',
         description:
             'Model revenue, conversion, activation, and usage once, so every dashboard and downstream model reuses the same definition.',
-        token: 'blue',
+        token: 'purple',
         volume: 3,
         docsProduct: 'data-warehouse',
         productHandle: 'data_warehouse',
@@ -107,7 +113,7 @@ export const POCKET_GUIDE_VOLUMES: PocketGuideVolume[] = [
         id: 'feature-flags',
         title: 'Feature Flags',
         description: 'Ship code turned off, then decide from PostHog who gets it – and turn it back off in seconds.',
-        token: 'orange',
+        token: 'seagreen',
         volume: 6,
         docsProduct: 'feature-flags',
         productHandle: 'feature_flags',
@@ -118,7 +124,7 @@ export const POCKET_GUIDE_VOLUMES: PocketGuideVolume[] = [
         id: 'self-driving',
         title: 'Self-driving',
         description: 'Scouts that watch your product and open a pull request when something breaks.',
-        token: 'orange',
+        token: 'red',
         volume: 1,
         docsProduct: 'self-driving',
         learnPath: '/docs/self-driving/pocket-guide',
@@ -127,18 +133,54 @@ export const POCKET_GUIDE_VOLUMES: PocketGuideVolume[] = [
         id: 'error-tracking',
         title: 'Error Tracking',
         description: 'Catch what breaks, measure who it hurts, and hand the fix to an agent.',
-        token: 'red',
+        token: 'orange',
         volume: 7,
         docsProduct: 'error-tracking',
         productHandle: 'error_tracking',
         learnPath: '/learn/error-tracking/pocket-guide',
         learnHub: { pages: ['agent-prompts-and-mcp'], selfDrivingSection: 'Self-drive' },
     },
+    {
+        id: 'data-pipelines',
+        title: 'Data Pipelines',
+        description: 'Move data from sources through transformations to destinations.',
+        token: 'blue',
+        volume: 8,
+        docsProduct: 'data-pipelines',
+        productHandle: 'data_pipelines',
+        learnPath: '/learn/data-pipelines/pocket-guide',
+        learnHub: { pages: ['agent-prompts-and-mcp'] },
+        comingSoon: true,
+    },
 ]
+
+export const PUBLISHED_POCKET_GUIDE_VOLUMES = POCKET_GUIDE_VOLUMES.filter((volume) => !volume.comingSoon)
+
+/** The Learn fields a product's data can set. */
+export interface LearnProduct {
+    slug?: string
+    /** Volume id; the volume's `learnHub` decides the hub pages. */
+    pocketGuideVolume?: string
+}
+
+/** The hub a product's Learn tab shows, including hubs for coming-soon guides. */
+export function learnHubFor(product?: LearnProduct | null): PocketGuideVolume['learnHub'] | undefined {
+    return product?.pocketGuideVolume ? volumeById(product.pocketGuideVolume)?.learnHub : undefined
+}
+
+/** True when a product has a Learn tab for a published or coming-soon guide. */
+export function hasLearnTab(product?: LearnProduct | null): boolean {
+    return Boolean(product?.pocketGuideVolume)
+}
+
+/** The `volume` property on Learn events uses the registered ID, including for coming-soon guides. */
+export function learnTrackingVolume(product?: LearnProduct | null): string | undefined {
+    return product?.pocketGuideVolume ?? product?.slug
+}
 
 /** The volume that teaches a product, if one does. Drives `GuidesForProduct` on tool docs pages. */
 export function volumeForProduct(docsProduct: string): PocketGuideVolume | undefined {
-    return POCKET_GUIDE_VOLUMES.find((v) => v.docsProduct === docsProduct && !v.comingSoon)
+    return PUBLISHED_POCKET_GUIDE_VOLUMES.find((v) => v.docsProduct === docsProduct)
 }
 
 export function volumeById(id: string): PocketGuideVolume | undefined {
@@ -185,7 +227,13 @@ export function pocketGuideSourceVolume(sourceSlug: string): PocketGuideVolume |
 /** Shared by full and preview builds. Skills, starters, and unordered drafts aren't pages. */
 export function pocketGuidePageContext(sourceSlug: string, order?: number | null) {
     const volume = pocketGuideSourceVolume(sourceSlug)
-    if (!volume || typeof order !== 'number' || sourceSlug.endsWith('/SKILL') || /\/_/.test(sourceSlug))
+    if (
+        !volume ||
+        volume.comingSoon ||
+        typeof order !== 'number' ||
+        sourceSlug.endsWith('/SKILL') ||
+        /\/_/.test(sourceSlug)
+    )
         return undefined
     const publicPath = pocketGuideDestination(sourceSlug).replace(/\/$/, '')
     return {

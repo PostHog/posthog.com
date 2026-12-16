@@ -35,12 +35,12 @@ PostHog 1.34.0 focuses on supporting collaboration and helping you to find and s
 
 **Release highlights:**
 
--   [Project homepages](#new-homepage)
+-   [Project homepages](#new-project-homepages)
 -   [Data Management](#new-data-management)
 -   [Property group filtering](#new-property-group-filtering)
 -   [Smart insight naming](#improvement-smart-insight-naming)
--   [Staff user controls](#new-staff-users)
--   [Sharding and replication support for ClickHouse](#new-sharding-and-replication-support-for-clickhouse)
+-   [Staff user controls](#new-staff-user-controls)
+-   [Sharding and replication support for the warehouse](#new-sharding-and-replication-support-for-the-warehouse)
 
 ### New: Project homepages
 
@@ -56,7 +56,7 @@ Best of all, if your team uses [Session Recording](/product/session-recording), 
 
 We've also added a new Data Management system! This new tool helps you organize your PostHog data in-house through event definitions, definition tagging and many more features. This is especially useful in large teams, where it can sometimes be difficult to know if your insights are using the right events.
 
-Check out our [blogpost which explains more about Data Management on PostHog](/blog/data-management-feature) or dive straight into the [Data Management docs](/docs/user-guides/data-management) for more information.
+Check out our [blogpost which explains more about Data Management on PostHog](/blog/data-management-feature) or dive straight into the [Data Management docs](/docs/data) for more information.
 
 > 🎁 Definition creation, tagging, and volume metrics are premium features which require a PostHog Scale or Enterprise license. [Learn more](/pricing).
 
@@ -80,11 +80,11 @@ Self-hosted users can now manage staff users on their instance settings. Staff u
 
 You can manage staff users either via the PostHog UI, or the API if you prefer - check out [the staff user docs](/docs/self-host/configure/instance-settings#staff-users) for more information.
 
-### New: Sharding and replication support for ClickHouse
+### New: Sharding and replication support for the warehouse
 
-Self-hosted users can now shard and replicate their data on ClickHouse to scale horizontally. This can help improve fault tolerance and improve query performance in certain situations.
+Self-hosted users can now shard and replicate their warehouse data to scale horizontally. This can help improve fault tolerance and improve query performance in certain situations.
 
-Check out the [horizontal scaling runbook](/docs/runbook/services/clickhouse/sharding-and-replication) for more information.
+Check out the [self-hosting docs](/docs/self-host) for more information.
 
 ### Other improvements & fixes
 

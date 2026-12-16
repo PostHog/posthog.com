@@ -43,7 +43,7 @@ For our participants, we will choose users, and then use regex to filter for one
 
 ![Select participants](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/tutorials/new-user-experiments/select-participant.png)
 
-We could also choose organizations or other groups here (if they are set up). This would allow us to provide a consistent experience to every member of an organization and see how their usage differed at an organizational level. To learn more about group analytics, see our [product manual](/manual/group-analytics).
+We could also choose organizations or other groups here (if they are set up). This would allow us to provide a consistent experience to every member of an organization and see how their usage differed at an organizational level. To learn more about group analytics, see our [product manual](/docs/product-analytics/group-analytics).
 
 Next, for goal type, we’ll choose funnel. We want the number of new users uploading files (getting further in the funnel) to increase significantly. 
 
@@ -181,7 +181,7 @@ export default Upload;
 Once we’ve made these changes, the next steps are to:
 
 1. launch the experiment in PostHog
-2. ensure the flags are working locally with our [toolbar](/manual/toolbar)
+2. ensure the flags are working locally with our [toolbar](/docs/toolbar)
 3. merge changes (behind feature flags) in production
 4. start to gather results from real, new users
 
@@ -191,7 +191,7 @@ Once results start to show up in PostHog, we can say we’ve successfully set up
 
 ## Further reading
 
-If you’re looking to learn more about feature flags, check out our [product manual](/manual/experimentation) to learn all about their features.
+If you’re looking to learn more about feature flags, check out our [product manual](/docs/experiments) to learn all about their features.
 
 You can also learn about how to run Experiments without feature flags in [this tutorial](/docs/experiments/running-experiments-without-feature-flags).
 

@@ -18,7 +18,7 @@ tags:
 
 So, you’ve installed your snippet and started tracking data in PostHog. What’s next? 
 
-Before forging ahead into the heady world of [insights](/manual/funnels), [session recordings](/manual/recordings), [experimentation](/manual/experimentation) and [feature flags](/manual/feature-flags), we suggest taking a second to invite your teammates to join you. After all, PostHog is better with friends and the more collaborators you have, the more value you can get from your data!
+Before forging ahead into the heady world of [insights](/docs/product-analytics/funnels), [session recordings](/docs/session-replay/installation), [experimentation](/docs/experiments) and [feature flags](/docs/feature-flags), we suggest taking a second to invite your teammates to join you. After all, PostHog is better with friends and the more collaborators you have, the more value you can get from your data!
 
 [Inviting teammates to join you](/docs/settings/organizations#adding-new-members) is easy, but because the data you’re dealing with may be sensitive it’s worth taking a second to learn about organizations, projects and user permissions first…
 
@@ -55,7 +55,7 @@ Each organization can only have one owner, and new users are added as members by
 | Inviting new members                                                                  | ✅                  | ✅            | ✅    |
 | Billing management                                                                    | ✅                  | ✅            | ✅    |
 | Project creation and deletion                                                         | ❌                  | ✅            | ✅    |
-| Project settings management (incl. [project-specific memberships](#private-projects)) | ❌                  | ✅            | ✅    |
+| Project settings management (incl. [project-specific memberships](#how-to-create-private-projects)) | ❌                  | ✅            | ✅    |
 | Organization settings management (incl. memberships)                                  | ❌                  | ✅            | ✅    |
 | Leaving the organization                                                              | ✅                  | ✅            | ❌    |
 | Transferring ownership                                                                | ❌                  | ❌            | ✅    |

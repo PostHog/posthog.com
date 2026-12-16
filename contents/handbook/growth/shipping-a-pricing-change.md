@@ -39,8 +39,8 @@ For existing customers, grandfather the old pricing. For beta-to-GA price change
 Get a mix. At minimum:
 
 - Your team: they have usage and customer context.
-- Someone from the [billing team](/teams/billing): they understand what's possible with the current billing architecture and whether changes are worth the engineering time.
-- Someone from [Blitzscale](/teams/blitzscale): whoever has the most industry context on your product and/or pricing experience.
+- Someone from the <SmallTeam slug="billing">billing team</SmallTeam>: they understand what's possible with the current billing architecture and whether changes are worth the engineering time.
+- Someone from <SmallTeam slug="blitzscale">Blitzscale</SmallTeam>: whoever has the most industry context on your product and/or pricing experience.
 - If it's your first pricing RFC, your onboarding buddy PM.
 
 ### Review process
@@ -52,7 +52,7 @@ You do not need full consensus. You are ultimately the driver but each reasonabl
 Once you've decided to move ahead with your new pricing scheme, you can begin implementing. Implementing a pricing change can often feel like juggling because you're working across a few teams with a single launch date. Communicating publicly and early helps.
 
 The moment you have a launch date (mentioned below), tell everyone who has to do work:
-- Your PMM, or the Developer Marketing team if you don't have one
+- Your PMM, or the <SmallTeam slug="developer-marketing">Developer Marketing team</SmallTeam> if you don't have one
 - TAMs, AEs, CSMs, and support
 - Paid ads
 
@@ -97,6 +97,8 @@ If the price is going up, the email should say so plainly. Don't talk around it.
 
 Build it in [Workflows](/docs/workflows): an email step, a static cohort of the grandfathered orgs' owners and admins, and a batch trigger filtered on that cohort. Exclude managed accounts. Those customers are getting a conversation instead.
 
+To design the email in our house style, follow the advice on the [Building Emails in Workflows](/handbook/marketing/email-comms#building-emails-in-workflows) page.
+
 You can schedule the send or send it manually on the day, once you know the migration went fine.
 
 The email should come from you or the PMM, not a generic address.
@@ -126,7 +128,7 @@ The [paid ads team](/handbook/growth/marketing/paid) runs ads with your price in
 - Create the grandfathering tab with the `building-usage-and-revenue-dataset` skill
 - Send billing the org IDs to grandfather
 - Notify TAMs, AEs, CSMs, and support
-- Notify the Developer Marketing team
+- Notify the <SmallTeam slug="developer-marketing">Developer Marketing team</SmallTeam>
 - Notify the paid ads team
 - Ask #team-workflows to add you (or the PMM) as an email sender
 - Create the static cohort of owner and admin emails

@@ -52,7 +52,7 @@ To set up custom events, first you need to install the SDK for the language you 
 For example, with Python (and frameworks like [Django](/docs/libraries/django) or [Flask](/docs/libraries/flask)), setting up custom events starts with installing the PostHog with `pip` (or your package manager of choice).
 
 ```bash
-pip install "posthog<8"
+pip install "posthog>=8,<9"
 ```
 
 Second, with the SDK you chose, you need to configure PostHog. This includes adding your project’s API key and host. You can get these in [your project settings](https://us.posthog.com/settings/project).
@@ -118,7 +118,7 @@ Identifying users enables you to track users across sessions and devices as well
 
 Properties are additional data added to events. They are used to segment users, filter events, break down event data, and more.
 
-Properties are sent along with the distinct ID and event. They can include as much data as you like. Common [data formats](/manual/events#event-filtering) such as booleans, dates, numerics, and more can be handled and utilized within PostHog to filter or adjust data when analyzing.
+Properties are sent along with the distinct ID and event. They can include as much data as you like. Common [data formats](/docs/data/events#event-properties) such as booleans, dates, numerics, and more can be handled and utilized within PostHog to filter or adjust data when analyzing.
 
 <MultiLanguage>
 

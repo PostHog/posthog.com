@@ -7,7 +7,7 @@ import TabbedCarousel from 'components/TabbedCarousel'
 import { CallToAction } from 'components/CallToAction'
 import Link from 'components/Link'
 import WizardCommand from 'components/WizardCommand'
-import CloudinaryImage from 'components/CloudinaryImage'
+import HoggieImage from 'components/HoggieImage'
 import CustomerLogo from 'components/CustomerLogo'
 import SlotMachineText from 'components/SlotMachineText'
 import { Accordion } from 'components/RadixUI/Accordion'
@@ -29,6 +29,8 @@ import {
     IconVideoCamera,
     IconWarning,
 } from '@posthog/icons'
+import hedgehogNoir4Png from 'hoggies/noir-4.png'
+import hedgehogNoir5Png from 'hoggies/noir-5.png'
 
 // Paid-search landing page for "session replay" ads that point at Replay Vision.
 // Built on the /slack page template (centered ReaderView column, highlighted
@@ -36,16 +38,15 @@ import {
 // and a small version of the /mcp terminal. Not in the nav, so it's noindex.
 
 const TITLE = 'The AI that watches your product for you'
-const FREE_TIER = '5,000 recordings and 2,500 Replay Vision credits free every month.'
+const FREE_TIER = '5,000 recordings and 1,000 Replay Vision credits free every month.'
 const SIGNUP_URL = 'https://app.posthog.com/signup'
 
 // Same customers as the /r/session-replay ad page.
 const CUSTOMER_SLUGS = ['elevenlabs', 'kilocode', 'juicebox', 'exa']
 
 const IMAGES = {
-    projectorHog: 'https://res.cloudinary.com/dmukukwp6/image/upload/projector_movie_noir_b2dd613e79.png',
-    monitorsHog:
-        'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/noir_desk_relax_surveillance_computer_4d8e09a4f0.png',
+    projectorHog: hedgehogNoir4Png,
+    monitorsHog: hedgehogNoir5Png,
 } as const
 
 // ─────────────────────────────────────────────
@@ -121,11 +122,11 @@ const HeroSection = () => {
                     <p className="text-sm text-secondary mt-3 mb-0">5,000 recordings free every month, forever.</p>
                 </div>
                 <div className="w-full max-w-xs mx-auto @md/reader-content:mx-0 @md/reader-content:w-[32%] @md/reader-content:max-w-none @4xl/reader-content:w-[38%]">
-                    <CloudinaryImage
+                    <HoggieImage
                         src={IMAGES.monitorsHog}
                         alt="A detective relaxing at a desk while watching three product monitors"
+                        crop={[44, 192, 912, 616]}
                         className="w-full"
-                        imgClassName="w-full h-auto"
                     />
                 </div>
             </div>
@@ -214,8 +215,8 @@ const steps: CarouselSlideType[] = [
         description: (
             <>
                 <p>
-                    Scanned sessions lead to observations, verdicts, scores, tags, or summaries. Track observations as <code>$recording_observed</code> events, so you can chart them,
-                    build cohorts, or trigger alerts.
+                    Scanned sessions lead to observations, verdicts, scores, tags, or summaries. Track observations as{' '}
+                    <code>$recording_observed</code> events, so you can chart them, build cohorts, or trigger alerts.
                 </p>
                 <SlideCallout>
                     We do this ourselves. One of our scanners caught a visitor hunting for our changelog RSS feed, and
@@ -531,8 +532,8 @@ const faqs = [
                     .
                 </p>
                 <p className="m-0">
-                    Replay Vision gives you 2,500 credits free every month. One credit is $0.01, and each observation
-                    costs 2, 5, or 15 credits depending on the model. On the default model, 2,500 credits cover 500
+                    Replay Vision gives you 1,000 credits free every month. One credit is $0.01, and each observation
+                    costs 2, 5, or 15 credits depending on the model. On the default model, 1,000 credits cover 200
                     observations a month. See{' '}
                     <Link to="/replay-vision/pricing" className="underline" state={{ newWindow: true }}>
                         Replay Vision pricing
@@ -692,7 +693,7 @@ export default function ReplayVisionLanding(): JSX.Element {
                             <div>
                                 <WizardCommand command="mcp add" variant="bordered" slim />
                                 <p className="text-sm text-secondary mt-2 mb-0">
-                                    Works in Cursor, Claude Code, Codex, VS Code, Windsurf, and other MCP clients.
+                                    Works in Claude Code, Codex, Grok Build, VS Code, and other MCP clients.
                                 </p>
                             </div>
                         </div>
@@ -717,11 +718,11 @@ export default function ReplayVisionLanding(): JSX.Element {
                                 </p>
                                 <CTAButtons />
                             </div>
-                            <CloudinaryImage
+                            <HoggieImage
                                 src={IMAGES.projectorHog}
                                 alt=""
+                                crop={[43, 171, 914, 658]}
                                 className="hidden @lg/reader-content:block pointer-events-none select-none"
-                                imgClassName="w-full h-auto"
                             />
                         </div>
                     </div>

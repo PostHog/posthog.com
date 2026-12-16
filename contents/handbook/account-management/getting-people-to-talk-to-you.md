@@ -74,7 +74,7 @@ _Note:_ ask MCP to ignore weekend events — weekend dips create false positives
 
 ## Pick your reason
 
-Apply the [rules of thumb](#rules-of-thumb) to whichever you pick. If you have other examples, add them here!
+Apply the [rules of thumb](#outreach-rules-of-thumb) to whichever you pick. If you have other examples, add them here!
 
 ### SDK health — flag outdated SDKs
 
@@ -174,10 +174,12 @@ When something happens in the wider market that could cost the customer money �
 
 **Suggested cadence:** Opportunistic — keep an eye on competitor news so you're not the last to know.
 
-**Suggested wording:**
+**Suggested wording**
+
+Replace `URL_TO_PRICING_ANNOUNCEMENT` with the URL of the competitor’s pricing announcement.
 
 > Hey @engineer1 and @engineer2,
-> i know you're using [competitor] for feature flags — we heard at [event] that the [pricing changes]([link]) are causing bill shocks, so if you're doing any sort of internal review, lemme know and i'll do the heavy lifting of the comparison from our side.
+> i know you're using [competitor] for feature flags — we heard at [event] that the `[pricing changes](URL_TO_PRICING_ANNOUNCEMENT)` are causing bill shocks, so if you're doing any sort of internal review, lemme know and i'll do the heavy lifting of the comparison from our side.
 > p.s. please lemme know if i should tag anyone specific
 
 **Follow-up pattern that worked:**
@@ -202,7 +204,7 @@ Getting the reason right is only half of it — most failed outreach dies becaus
 - **Their language.** If the customer's main language isn't English, that alone can make them hesitant to engage over Slack or email. Try writing your message in their language – but AI translation can read as unnatural depending on the language, so use it with discretion, ideally where you can spot-check the result. Better still, pull in a teammate who speaks the language (credit to Steven) – they don't need to own the account, just to remove the friction. (<PrivateLink url="https://posthog.slack.com/archives/C08M011SBCM/p1781285664051099?thread_ts=1781285664.051099&amp;cid=C08M011SBCM">Slack discussion</PrivateLink>)
 - **Ask the wider team for help** - we have to get creative here! You'd be surprised how often somebody knows someone...
 
-Ideally you want to get multiple people into a [shared Slack channel](/handbook/growth/sales/new-sales#4-product-evaluation), as we've found this enables the best communication and allows us to provide them with great support. Just adding a bunch people to the Slack channel is also a legit tactic - forgiveness, not permission.
+Ideally you want to get multiple people into a [shared Slack channel](/handbook/growth/sales/new-sales#5-product-evaluation), as we've found this enables the best communication and allows us to provide them with great support. Just adding a bunch people to the Slack channel is also a legit tactic - forgiveness, not permission.
 
 ## Crafting the message
 

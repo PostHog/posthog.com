@@ -41,7 +41,7 @@ Measuring feature success at PostHog is a multi-step process that goes hand-in-h
 3. **Personal experience** – Dog fooding is old advice, but [good advice](/newsletter/how-i-get-good-advice).
 
 In this case, Yakko decided to work on data sampling because:
-1. Slow results on complex queries were causing frustrations for large customers. This ties to the <SmallTeam slug="product-analytics" /> objective of "[make PostHog performance frustration free for our 10 largest customers](/teams/product-analytics#objective-2-make-posthog-performance-frustration-free-for-our-10-largest-customers)."
+1. Slow results on complex queries were causing frustrations for large customers. This ties to the product analytics team objective of "[make PostHog performance frustration free for our 10 largest customers](/teams/product-analytics#objective-2-make-posthog-performance-frustration-free-for-our-10-largest-customers)."
 
 2. Sampling felt like a simple solution that could be implemented quickly.
 
@@ -95,7 +95,7 @@ In Yakko’s case, he:
 
 - created a key metrics dashboard that he would dig into a few times a day.
 - watched [session replays](/tutorials/explore-insights-session-recordings) of the feature to see if it was having the intended impact or causing any confusion (he fixed a few visual regressions as a result of this).
-- used the [user interview app](/docs/apps/user-interview) to prompt users who tried sampling for a user interview.
+- used the user interview app to prompt users who tried sampling for a user interview.
 
 ![Dashboard](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/measuring-feature-success/dashboard.png)
 

@@ -27,6 +27,8 @@ However, this is also the hardest use case to sell into. Data teams are skeptica
 - **[Product Analytics](/docs/product-analytics)** — The query engine for unified data. Once external data is in the Data Warehouse, Product Analytics becomes the interface for querying across all of it. HogQL gives SQL access to everything. Dashboards combine product events with business metrics.
 - **[Endpoints](/docs/endpoints) (*beta*)** — Turn any saved insight or SQL query into a stable, authenticated, cached HTTP endpoint. This is the answer to "we need this data inside our own product / internal tool / customer-facing dashboard" — previously a custom backend job. Optionally materialize for latency. ([Positioning](/handbook/marketing/positioning/endpoints))
 - **[Semantic layer](/docs/semantic-layer) (*beta*)** — Define metrics and dimensions once so every query, dashboard, and agent uses the same definition. The governance answer for data teams who've been burned by six versions of "active user."
+- **[Warehouse](/docs/data-warehouse/warehouse) (*beta*, waitlist):** A full analytical database that PostHog provisions and runs for the customer, with its own hostname and credentials. Their PostHog data and connected sources land in it, and BI tools like Metabase or Superset connect directly. This is the step from "PostHog can query my data" to "PostHog is my data warehouse." Not open to everyone yet, so don't promise access.
+- **[Data quality checks](/docs/data-warehouse/data-quality) (*beta*):** Assertions that PostHog reruns against warehouse tables, views, and semantic layer metrics. They catch what SQL won't error on: a source that stopped updating, a null join key, duplicate rows.
 - **[self-driving](/docs/self-driving)** — Scouts watch the data infrastructure itself: failing warehouse syncs, broken materialized views, data pipeline errors, ingestion warnings. Pipeline breakage is exactly the kind of unglamorous maintenance that sits in a data team's backlog for weeks. External sources also connect *through* the warehouse, so a data team that's wired up their sources has also wired up the inbox.
  
 ## Adoption path and expansion path
@@ -73,16 +75,16 @@ Usually **Data Warehouse** or **Batch Exports**. Two common patterns:
 | Product Ops / BizOps | Product Ops, RevOps, BizOps | Unified view of product and business data, self-serve dashboards | "Can I see product usage next to Stripe revenue and HubSpot pipeline without asking the data team?" |
 | Founder (early stage) | CTO, technical founder, first data hire | Not building a data warehouse yet. Wants unified analytics without a complex stack. | "Can I query my Stripe data alongside PostHog events without setting up Snowflake?" |
  
-## Signals in Vitally & PostHog
+## Signals in Customer Analytics & PostHog
  
-### Vitally indicators this use case is relevant
+### Customer Analytics indicators this use case is relevant
  
 | Signal | Where to Find It | What It Means |
 |---|---|---|
-| Active batch exports | `active_batch_exports` in Vitally traits | They're already exporting data. The Data Warehouse (bringing data in) is the natural next step, and they're likely not thinking of PostHog being their data warehouse. |
-| Active external data schemas | `active_external_data_schemas` in Vitally traits | They've connected external data sources. They're using PostHog as a data platform, not just analytics. |
-| High rows synced (30 day) | `rowsSyncedLast30DaysIfSendingData` | Significant data movement. Data Infrastructure is an active use case. |
-| Customer mentions Fivetran, Snowflake, or "data warehouse" in notes | Vitally notes / conversations | Data team is involved. This use case may be relevant. |
+| Active batch exports | `Usage dashboard` link in Customer Analytics | They're already exporting data. The Data Warehouse (bringing data in) is the natural next step, and they're likely not thinking of PostHog being their data warehouse. |
+| Active external data schemas | `Usage dashboard` link in Customer Analytics | They've connected external data sources. They're using PostHog as a data platform, not just analytics. |
+| High rows synced | `Usage dashboard` link in Customer Analytics | Significant data movement. Data Infrastructure is an active use case. |
+| Customer mentions Fivetran, Snowflake, or "data warehouse" in notes | `Tech Stack Signals` and account notes in Customer Analytics | Data team is involved. This use case may be relevant. |
 | HogQL usage is high | Usage metrics | Power users writing SQL. They're likely to want to query across external data too, or have more complex analytics needs/capabilities. |
  
 ### PostHog usage signals
@@ -172,9 +174,9 @@ Usually **Data Warehouse** or **Batch Exports**. Two common patterns:
  
 | Pain Point | Impact | Workaround / Solution |
 |---|---|---|
-| Data Warehouse query performance at very large scale | Teams with billions of rows in external sources may hit performance limits | PostHog's Data Warehouse is optimized for product analytics query patterns, not general-purpose warehousing. For very large datasets, batch exports to Snowflake/BigQuery may be more appropriate. |
+| Data Warehouse query performance at very large scale | Teams with billions of rows in external sources may hit performance limits | PostHog's Data Warehouse is optimized for product analytics query patterns, not general-purpose warehousing. For very large datasets, batch exports to Snowflake/BigQuery may be more appropriate. The [Warehouse](/docs/data-warehouse/warehouse) (*beta*, waitlist) is where heavier, isolated workloads are headed. |
 | Source connector coverage doesn't match Fivetran | Some niche data sources may not be supported | Check [available sources](/docs/data-pipelines/sources). For unsupported sources, the API and S3/GCS import paths can bridge the gap. |
-| Data engineering teams may not trust PostHog as a warehouse | Credibility gap: "you're an analytics tool, not a data platform" | Don't oversell. Position as a complement to their existing stack (batch exports out, key sources in) rather than a full replacement. Demonstrate HogQL query capability with their actual data to build credibility. |
+| Data engineering teams may not trust PostHog as a warehouse | Credibility gap: "you're an analytics tool, not a data platform" | Don't oversell. Position as a complement to their existing stack (batch exports out, key sources in) rather than a full replacement. Demonstrate HogQL query capability with their actual data to build credibility. The [Warehouse](/docs/data-warehouse/warehouse) beta helps here (a real database endpoint on open Parquet files), but it's waitlist only, so don't lead with it. |
 | Batch export latency may not meet real-time requirements | Teams needing sub-minute data freshness in their warehouse | Batch exports are periodic (hourly default). For real-time needs, use Realtime Destinations instead. Set expectations on latency during evaluation. |
  
 ## Getting a customer started
@@ -184,7 +186,7 @@ Usually **Data Warehouse** or **Batch Exports**. Two common patterns:
 - **Scope:** Connect one external data source (usually Stripe or their primary database) to PostHog Data Warehouse. Set up one batch export to their warehouse if they have one. Build a dashboard that joins PostHog events with external data.
 - **Timeline:** 1 to 3 days to connect sources and exports. 1 week to build meaningful unified dashboards.
 - **Success criteria:** Can you query across PostHog events and external data in HogQL? Can you build a dashboard showing "retention by Stripe plan" or "engagement by CRM stage"? Is the batch export reliably delivering data to their warehouse?
-- **PostHog investment:** Data Warehouse free tier covers 1M rows/month + free historical syncs. Batch Exports free tier covers 1M rows/month.
+- **PostHog investment:** Data Warehouse free tier covers 1M rows/month, and historical syncs are free for a new source's first 7 days. Batch Exports free tier covers 1M rows/month.
 - **Key requirement:** They need API credentials for the external data sources they want to connect. For batch exports, they need write access to their warehouse.
  
 ### Onboarding checklist
@@ -208,14 +210,16 @@ Usually **Data Warehouse** or **Batch Exports**. Two common patterns:
 | Data Warehouse + Product Analytics | Product Intelligence (for the product team) | They're doing unified data analysis. The product team should be using the full analytics suite. | "Your data team is doing advanced queries. Are your PMs using funnels, retention, and session replay for product decisions?" |
 | Data team in PostHog | Any use case for other teams | Data team is in PostHog and advocates for it. Expand to product, engineering, or growth. | "Your data team loves PostHog. Which other teams could benefit? Product? Engineering? Growth?" |
 | Warehouse + insights, hand-rolled internal APIs | Endpoints | They've built a backend service to serve saved queries to another app | "Who maintains the API that serves these numbers to your internal tool? Endpoints does that without the service." |
+| Batch exports to Snowflake or BigQuery mostly to run BI | Warehouse (*beta*, waitlist) | They're running a second warehouse so Metabase can reach PostHog data | "What's in Snowflake besides your PostHog export? If it's mostly that, we can host it and your BI tool connects directly." |
 | Warehouse sources connected | self-driving | Sources are already the hard part of setup, and failing syncs are a real recurring pain | "When a sync breaks, how long before someone notices? There's a scout that watches for exactly that and files it with the fix." |
  
 ## Internal resources
  
-- **Data Warehouse docs:** [Data Warehouse](/docs/data-warehouse) · [Sources](/docs/data-pipelines/sources) · [SQL](/docs/data-warehouse/sql)
+- **Data Warehouse docs:** [Data Warehouse](/docs/data-warehouse) · [Sources](/docs/data-pipelines/sources) · [SQL](/docs/data-warehouse/sql) · [Warehouse](/docs/data-warehouse/warehouse) · [Data quality](/docs/data-warehouse/data-quality)
 - **Endpoints docs:** [Endpoints](/docs/endpoints) · [Positioning](/handbook/marketing/positioning/endpoints)
 - **Semantic layer docs:** [Semantic layer](/docs/semantic-layer)
 - **Context warehouse positioning:** [Handbook](/handbook/marketing/positioning/data-warehouse) · [What is a context warehouse?](/blog/what-is-a-context-warehouse)
+- **Selling the data stack:** [Data stack positioning](/handbook/growth/sales/data-stack-positioning) · [Data foundations](/handbook/growth/sales/data-foundations)
 - **self-driving:** [How to pitch self-driving](/handbook/growth/sales/how-to-pitch-self-driving) · [Docs](/docs/self-driving)
 - **Data Pipelines docs:** [CDP overview](/docs/data-pipelines) · [Batch exports](/docs/data-pipelines/batch-exports) · [Realtime destinations](/docs/data-pipelines/destinations) · [Transformations](/docs/data-pipelines/transformations)
 - **External data source guides:** [Stripe](/docs/data-pipelines/sources/stripe) · [HubSpot](/docs/data-pipelines/sources/hubspot) · [Salesforce](/docs/data-pipelines/sources/salesforce) · [Postgres](/docs/data-pipelines/sources/postgres)

@@ -32,7 +32,7 @@ export const plausible = {
                 pageviews: true,
                 pre_configured_dashboards: true,
                 real_time_reporting: true,
-                revenue_tracking: false,
+                revenue_tracking: 'Business plan',
                 search_tools: 'Keywords',
                 script_size: '<1 kB',
                 session_and_duration_tracking: true,
@@ -46,7 +46,7 @@ export const plausible = {
             },
         },
         product_analytics: {
-            available: false,
+            available: 'Limited',
             features: {
                 advertising_analytics: false,
                 autocapture: 'Pageviews',
@@ -66,7 +66,7 @@ export const plausible = {
                     available: 'Business plan only',
                     features: {
                         correlation_analysis: false,
-                        conversion_funnels: true,
+                        conversion_funnels: 'Business plan',
                     },
                 },
                 retention: {
@@ -181,7 +181,7 @@ export const plausible = {
         },
         pricing: {
             free_tier: false,
-            self_serve: 'Trial only',
+            self_serve: true,
             transparent_pricing: true,
             usage_based_pricing: true,
         },
@@ -189,7 +189,7 @@ export const plausible = {
             bot_blocking: true,
             cookieless_tracking: true,
             data_anonymization: true,
-            data_retention: '3 years',
+            data_retention: 'No limit',
             gdpr_ready: true,
             hipaa_ready: false,
             reverse_proxy: true,

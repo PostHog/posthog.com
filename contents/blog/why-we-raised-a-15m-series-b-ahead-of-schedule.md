@@ -22,7 +22,7 @@ Last week we proudly announced we’d successfully raised $15 million in a Serie
 
 What made this funding round different from most is that we hadn’t actually planned to raise a Series B yet. So, why did we?
 
-Over the last 12 months we’ve made huge improvements to our platform, including [introducing ClickHouse](https://posthog.com/blog/the-posthog-array-1-15-0) and [deciding to give away 100x more free events on PostHog Cloud](https://posthog.com/blog/the-posthog-array-1-25-0). This has led to a sustained surge in interest, to the point that we’ve been literally unable to keep up with demand. This is even despite doubling our headcount since the start of the year. 
+Over the last 12 months we’ve made huge improvements to our platform, including [introducing our new analytics warehouse](/blog/the-posthog-array-1-15-0) and [deciding to give away 100x more free events on PostHog Cloud](https://posthog.com/blog/the-posthog-array-1-25-0). This has led to a sustained surge in interest, to the point that we’ve been literally unable to keep up with demand. This is even despite doubling our headcount since the start of the year. 
 
 In some ways this is a nice position to be in. However, when we started to receive interest from investors again we saw an opportunity to address this bottleneck. We didn’t strictly need the money to continue as we were, but we realized raising funds ahead of schedule would enable us to grow quicker, build faster and to better support our growing community.
 

@@ -14,15 +14,19 @@ tags:
 crosspost:
   - Founders
   - Blog
+seo:
+  metaTitle: 'What is the AARRR framework? Pirate metrics explained'
+  metaDescription: >-
+    The AARRR framework, or pirate metrics, is a five-stage customer funnel: acquisition, activation, retention, revenue, and referral. Here's how to use it.
 ---
-
-> **Want to build an AARRR funnel in PostHog?** Use our [AARRR dashboard template](/templates/aarrr-dashboard) to set one up quickly and easily.
 
 ## What is the AARRR framework?
 
 The AARRR framework, also known as "pirate metrics" or the AARRR funnel, is a classic framework for understanding customer behavior. It was originally [devised](https://www.slideshare.net/dmc500hats/startup-metrics-for-pirates-nov-2010) by startup guru Dave McClure in 2007. 
 
 It's useful for marketers, product managers, and growth hackers at startups, and applicable to any kind of online business, such as a B2B SaaS product, e-commerce website, or direct-to-consumer product.
+
+> **Want to build an AARRR funnel in PostHog?** Use our [AARRR dashboard template](/templates/aarrr-dashboard) to set one up quickly and easily.
 
 In this guide, you'll learn:
 
@@ -77,7 +81,7 @@ So those are the fundamentals of the pirate metrics framework, but why should yo
 
 So you're sold on the AARRR framework, how do you get started?
 
-It all starts with how you track user behavior in your product. While you can use Google Analytics to track some pirate metrics, it's best to use a product analytics tool like PostHog, [Amplitude](/compare/posthog-vs-amplitude) or [Mixpanel](/blog/posthog-vs-mixpanel).
+It all starts with how you track user behavior in your product. While you can use Google Analytics to track some pirate metrics, it's best to use a product analytics tool like PostHog, [Amplitude](/compare/posthog-vs-amplitude) or [Mixpanel](/compare/posthog-vs-mixpanel).
 
 > ☠️ **Try our AARRR dashboard template:** PostHog users can use our [customizable AARRR pirate metrics template](/templates/aarrr-dashboard) to get started. Simply input your events and tweak as you require.
 
@@ -113,7 +117,7 @@ Some users create accounts but never use your product. Tracking activation helps
 
 Don't be afraid to go deep here. Good [activation metrics](/newsletter/wtf-is-activation) capture the "aha" moment a user has when they get value from your product.
 
-> 💡 **PostHog Tip:** It's a good idea to double check your chosen activation metric leads to increased retention. To do so, [create a cohort of activated users](/docs/user-guides/cohorts) and check you retain them significantly better than non-activated but signed-up users. If your retention doesn't change, you need to rethink your activation metric.
+> 💡 **PostHog Tip:** It's a good idea to double check your chosen activation metric leads to increased retention. To do so, [create a cohort of activated users](/docs/data/cohorts) and check you retain them significantly better than non-activated but signed-up users. If your retention doesn't change, you need to rethink your activation metric.
 
 ### 3. Retention
 
@@ -126,7 +130,7 @@ For most products, measuring retention means defining a usage interval – i.e. 
 
 You can also track unbounded retention, where you track if/how often users return without a specific interval.
 
-> 💡 **PostHog Tip:** There are two ways to track retention in PostHog. Create a [retention insight](/docs/user-guides/retention) for tracking the percentage of users who performed an event within a given time period; use a [stickiness insight](/docs/user-guides/stickiness) to track how many times an activated user returned and performed an action. And, whatever you're measuring, make sure you're tracking activated users and not 'all users'.
+> 💡 **PostHog Tip:** There are two ways to track retention in PostHog. Create a [retention insight](/docs/product-analytics/retention) for tracking the percentage of users who performed an event within a given time period; use a [stickiness insight](/docs/product-analytics/stickiness) to track how many times an activated user returned and performed an action. And, whatever you're measuring, make sure you're tracking activated users and not 'all users'.
 
 ### 4. Revenue    
 

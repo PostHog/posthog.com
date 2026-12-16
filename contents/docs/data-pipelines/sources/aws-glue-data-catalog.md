@@ -50,13 +50,30 @@ When linking AWS Glue Data Catalog, you'll need:
         "glue:GetTables",
         "glue:GetPartitions",
         "glue:GetTableVersions",
+        "glue:GetTable",
+        "glue:GetColumnStatisticsForTable",
         "glue:GetJobs",
         "glue:GetJobRuns",
         "glue:GetCrawlers",
         "glue:ListCrawls",
+        "glue:GetCrawlerMetrics",
+        "glue:GetClassifiers",
         "glue:ListWorkflows",
         "glue:GetWorkflowRuns",
-        "glue:ListDataQualityResults"
+        "glue:BatchGetWorkflows",
+        "glue:ListDataQualityResults",
+        "glue:ListDataQualityResultsV2",
+        "glue:ListDataQualityRulesets",
+        "glue:ListDataQualityRulesetEvaluationRuns",
+        "glue:GetTriggers",
+        "glue:GetConnections",
+        "glue:ListRegistries",
+        "glue:ListSchemas",
+        "glue:ListSchemaVersions",
+        "glue:ListTableOptimizerRuns",
+        "glue:ListSessions",
+        "glue:GetUserDefinedFunctions",
+        "glue:DescribeIntegrations"
       ],
       "Resource": "*"
     }
@@ -66,13 +83,29 @@ When linking AWS Glue Data Catalog, you'll need:
 
 You can scope this down to only the permissions you need:
 
-| Tables                                                | Required permissions                                                                 |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `databases`, `tables`, `partitions`, `table_versions` | `glue:GetDatabases`, `glue:GetTables`, `glue:GetPartitions`, `glue:GetTableVersions` |
-| `jobs`, `job_runs`                                    | `glue:GetJobs`, `glue:GetJobRuns`                                                    |
-| `crawlers`, `crawls`                                  | `glue:GetCrawlers`, `glue:ListCrawls`                                                |
-| `workflow_runs`                                       | `glue:ListWorkflows`, `glue:GetWorkflowRuns`                                         |
-| `data_quality_results`                                | `glue:ListDataQualityResults`                                                        |
+| Tables                                                | Required permissions                                                                       |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `databases`, `tables`, `partitions`, `table_versions` | `glue:GetDatabases`, `glue:GetTables`, `glue:GetPartitions`, `glue:GetTableVersions`       |
+| `jobs`, `job_runs`                                    | `glue:GetJobs`, `glue:GetJobRuns`                                                          |
+| `crawlers`, `crawls`                                  | `glue:GetCrawlers`, `glue:ListCrawls`                                                      |
+| `crawler_metrics`                                     | `glue:GetCrawlerMetrics`                                                                   |
+| `classifiers`                                         | `glue:GetClassifiers`                                                                      |
+| `workflow_runs`                                       | `glue:ListWorkflows`, `glue:GetWorkflowRuns`                                               |
+| `workflows`                                           | `glue:ListWorkflows`, `glue:BatchGetWorkflows`                                             |
+| `data_quality_results`                                | `glue:ListDataQualityResults`                                                              |
+| `data_quality_results_v2`                             | `glue:ListDataQualityResultsV2`                                                            |
+| `data_quality_rulesets`                               | `glue:ListDataQualityRulesets`                                                             |
+| `data_quality_ruleset_evaluation_runs`                | `glue:ListDataQualityRulesetEvaluationRuns`                                                |
+| `triggers`                                            | `glue:GetTriggers`                                                                         |
+| `connections`                                         | `glue:GetConnections`                                                                      |
+| `schema_registries`                                   | `glue:ListRegistries`                                                                      |
+| `schemas`                                             | `glue:ListSchemas`                                                                         |
+| `schema_versions`                                     | `glue:ListSchemaVersions`                                                                  |
+| `column_statistics`                                   | `glue:GetDatabases`, `glue:GetTables`, `glue:GetTable`, `glue:GetColumnStatisticsForTable` |
+| `table_optimizer_runs`                                | `glue:GetDatabases`, `glue:GetTables`, `glue:ListTableOptimizerRuns`                       |
+| `sessions`                                            | `glue:ListSessions`                                                                        |
+| `user_defined_functions`                              | `glue:GetUserDefinedFunctions`                                                             |
+| `integrations`                                        | `glue:DescribeIntegrations`                                                                |
 
 3. Create an access key for the user under **Security credentials** > **Access keys**.
 4. Copy the **Access key ID** and **Secret access key** – you'll need both when linking the source in PostHog.

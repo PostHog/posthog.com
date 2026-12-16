@@ -6,7 +6,7 @@ showTitle: true
 
 The [PostHog MCP server](/docs/model-context-protocol) gives your AI coding agent direct access to your analytics. Query trends, funnels, retention, and custom SQL, and create or update saved insights and dashboards – all from your code editor.
 
-This works in any MCP client: Cursor, Codex, Claude Code, Windsurf, VS Code, and others.
+This works in any MCP client: Claude Code, Codex, Grok Build, VS Code, and others.
 
 ## Before you start
 
@@ -93,6 +93,7 @@ When creating or updating SQL-backed insights, you can configure per-series disp
 | `trendLine`     | `true`, `false`               | Draw a linear trend line for the series.                                                            |
 | `label`         | string                        | Custom label shown in the legend and tooltips instead of the column name.                           |
 | `color`         | hex string (e.g. `#1d4aff`)   | Custom color for the series.                                                                        |
+| `description`   | string                        | Explanatory text for the column, shown via an info icon in the table header.                        |
 
 **Number formatting** – set on each Y-axis column under `settings.formatting`:
 

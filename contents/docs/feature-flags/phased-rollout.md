@@ -14,7 +14,7 @@ To get accurate feature flag targeting and user cohorts, we must set up user ide
 
 Feature flags check the distinct ID of the user to decide if they should return `true` or `false`. This distinct ID connects to person and group properties, which you can set to whatever you like.
 
-The [snippet](/docs/getting-started/install?tab=snippet) or [JavaScript Web SDK](/docs/libraries/js) automatically generates a distinct ID, and PostHog automatically generates some properties like [GeoIP](/docs/product-analytics/person-properties#geoip-properties). You can modify the distinct ID or add properties by [identifying users](/docs/getting-started/identify-users). You can also add users to a group using [the `group()` function](/docs/getting-started/group-analytics). 
+The [snippet](/docs/libraries/js) or [JavaScript Web SDK](/docs/libraries/js) automatically generates a distinct ID, and PostHog automatically generates some properties like [GeoIP](/docs/product-analytics/person-properties#geoip-properties). You can modify the distinct ID or add properties by [identifying users](/docs/getting-started/identify-users). You can also add users to a group using [the `group()` function](/docs/product-analytics/group-analytics). 
 
 ## Phased rollout with feature flags
 
@@ -73,7 +73,7 @@ To create a cohort, go to the [cohorts tab](https://app.posthog.com/cohorts) and
 
 Once created, repeat for the rest of your phases. You can then use the cohorts as the release conditions in feature flags and swap them out as the phased rollout progresses.
 
-> **Note:** You cannot use dynamic behavioral or lifecycle cohorts (based on completed events) with feature flags. Read more details in the [feature flag documentation](/docs/feature-flags/troubleshooting#why-cant-i-use-a-cohort-with-behavioral-or-lifecycle-filters-in-my-feature-flag). [Realtime cohorts](/docs/data/realtime-cohorts) lift this limit for cohorts built from simple event criteria, but they're in early beta and aren't available in most projects yet.
+> **Note:** You cannot use dynamic behavioral or lifecycle cohorts (based on completed events) with feature flags. Read more details in the [feature flag documentation](/docs/feature-flags/troubleshooting#why-cant-i-use-a-cohort-with-behavioral-or-lifecycle-filters-in-my-feature-flag). [Real-time cohorts](/docs/data/realtime-cohorts#join-the-beta) lift this limit for cohorts built from simple event criteria.
 
 ## Further reading
 

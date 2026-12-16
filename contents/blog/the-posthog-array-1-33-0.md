@@ -11,7 +11,7 @@ featuredImageType: full
 ogImage: generated
 excerpt: >-
   Introducing a full multivariate Experimentation suite, granular permissions on
-  dashboards, Altinity Cloud support for ClickHouse, configuring your instance
+  dashboards, Altinity Cloud support, configuring your instance
   from the PostHog UI and 290+ improvements/fixes.
 category: PostHog news
 tags:
@@ -19,7 +19,7 @@ tags:
   - Release notes
 ---
 
-PostHog 1.33.0 introduces a full Experimentation suite, enabling you to run multivariate experiments to ensure you maximize value for your end users. Introducing also support for a managed ClickHouse infrastructure through Altinity Cloud, insight legends and insight permalinks. Plus, there are over 290+ improvements and bugfixes included!
+PostHog 1.33.0 introduces a full Experimentation suite, enabling you to run multivariate experiments to ensure you maximize value for your end users. Introducing also support for managed warehouse infrastructure through Altinity Cloud, insight legends and insight permalinks. Plus, there are over 290+ improvements and bugfixes included!
 
 For Enterprise customers, we've also added the ability to set granular permissions on dashboards.
 
@@ -35,16 +35,16 @@ For Enterprise customers, we've also added the ability to set granular permissio
 
 -   [Experimentation](#new-experimentation)
 -   [Dashboard permissions](#new-dashboard-permissions)
--   [Altinity Cloud support](#new-altitiny-cloud-support)
+-   [Altinity Cloud support](#new-altinity-cloud-support)
 -   [Instance configuration UI](#new-instance-configuration-ui)
 
 ### New: Experimentation
 
-PostHog now offers a full, [open source end-to-end A/B testing](/blog/best-open-source-ab-testing-tools) suite! Previously you could use [Feature Flags](/product/feature-flags) to run experiments, but it took a lot of manual work to setup and interpret. We wanted to fix that. This new experimentation suite will help you plan tests by selecting users, sample sizes and run times, then track results and let you know when results are statistically significant.
+PostHog now offers a full, [open source end-to-end A/B testing](/compare/best-open-source-ab-testing-tools) suite! Previously you could use [Feature Flags](/product/feature-flags) to run experiments, but it took a lot of manual work to setup and interpret. We wanted to fix that. This new experimentation suite will help you plan tests by selecting users, sample sizes and run times, then track results and let you know when results are statistically significant.
 
 <img src="https://posthog-static-files.s3.us-east-2.amazonaws.com/Website-Assets/Array/1_33_0-experiments.png" alt="Screenshot: Experiments view" />
 
-With [Experimentation](/docs/user-guides/experimentation), you can now test multiple variants to optimize for a specific metric, or even conversion rate for a funnel. This enables you to ship product changes confidently while maintaining speed.
+With [Experimentation](/docs/experiments), you can now test multiple variants to optimize for a specific metric, or even conversion rate for a funnel. This enables you to ship product changes confidently while maintaining speed.
 
 <img src="https://posthog-static-files.s3.us-east-2.amazonaws.com/Website-Assets/Array/1_33_0-experiments-2.png" alt="Screenshot: Experiments with a funnel conversion rate target metric" />
 
@@ -74,7 +74,7 @@ It's now possible to granularly control team members' access to dashboards – b
 
 ### New: Altinity Cloud support
 
-We've partnered with Altinity to offer a worry-free managed ClickHouse database. Altinity is an expert in ClickHouse and data infrastructure and helps large organizations to deploy, manage and scale their PostHog instance. If you need to self-host PostHog, but don't want to manage the deployment yourself then Altinity is the solution for you.
+We've partnered with Altinity to offer a worry-free managed warehouse database. Altinity is an expert in data infrastructure and helps large organizations to deploy, manage and scale their PostHog instance. If you need to self-host PostHog, but don't want to manage the deployment yourself then Altinity is the solution for you.
 
 <br />
 

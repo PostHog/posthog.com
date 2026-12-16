@@ -210,7 +210,7 @@ First, add the [PostHog Android SDK](/docs/libraries/android) as a dependency in
 
 ```gradle_kotlin file=app/build.gradle
 dependencies {
-    implementation("com.posthog:posthog-android:3.+")
+    implementation("com.posthog:posthog-android:4.+")
     //... other dependencies
 }
 ```
@@ -228,7 +228,7 @@ import com.posthog.android.PostHogAndroidConfig
 
 class MyAndroidAnalyticsApplication : Application() {
     companion object {
-        private const val POSTHOG_API_KEY = "<ph_project_token>"
+        private const val POSTHOG_PROJECT_TOKEN = "<ph_project_token>"
         // usually 'https://us.i.posthog.com' or 'https://eu.i.posthog.com'
         private const val POSTHOG_HOST = "<ph_client_api_host>"
     }
@@ -236,7 +236,7 @@ class MyAndroidAnalyticsApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         val config = PostHogAndroidConfig(
-            apiKey = POSTHOG_API_KEY,
+            projectToken = POSTHOG_PROJECT_TOKEN,
             host = POSTHOG_HOST
         )
         PostHogAndroid.setup(this, config)
@@ -271,7 +271,7 @@ To check your setup, build and run your app. Click your button a few times. You 
 
 ## 3. Implement the event capture code
 
-To show how to capture events with PostHog, we capture an event when the submit button on the home page is clicked. To do this, we call [PostHog.capture()](/docs/libraries/android#capturing-events):
+To show how to capture events with PostHog, we capture an event when the submit button on the home page is clicked. To do this, we call [PostHog.capture()](/docs/libraries/android#capture):
 
 ```kotlin file=HomeActivity.kt
 // rest of your imports
@@ -322,7 +322,7 @@ class HomeActivity : AppCompatActivity() {
 
 ### Identifying users
 
-Linking events to specific users enables you to build a full picture of how they're using your product across different sessions, devices, and platforms. To link events from anonymous to specific users, we call [`PostHog.identify()`](/docs/libraries/android#identifying-users) with a `distinctId` argument. The `distinctId` must be a unique identifier for the user – usually their email or database ID.
+Linking events to specific users enables you to build a full picture of how they're using your product across different sessions, devices, and platforms. To link events from anonymous to specific users, we call [`PostHog.identify()`](/docs/libraries/android#identify) with a `distinctId` argument. The `distinctId` must be a unique identifier for the user – usually their email or database ID.
 
 To show you an example, update the code for the login button to the following:
 
@@ -354,7 +354,7 @@ To test this, press logout, fill the form in and press login. Then, in the home 
   classes="rounded"
 />
 
-Lastly, when the user logs out, you should call [`PostHog.reset()`](/docs/libraries/android#reset-after-logout). This resets the PostHog ID and ensures that events are associated to the correct user.
+Lastly, when the user logs out, you should call [`PostHog.reset()`](/docs/libraries/android#reset). This resets the PostHog ID and ensures that events are associated to the correct user.
 
 ```kotlin file=HomeActivity.kt
         logoutButton.setOnClickListener {
@@ -376,7 +376,7 @@ Lastly, when the user logs out, you should call [`PostHog.reset()`](/docs/librar
 
 To enable group analytics, you'll need to [upgrade](https://us.posthog.com/organization/billing) your PostHog account to include them. This requires entering your credit card, but don't worry, we have a [generous free tier](/pricing) of 1 million events per month – so you won't be charged anything yet.
 
-To create groups in PostHog, simply include them in your code by calling [`PostHog.group()`](/docs/libraries/android#group-analytics):
+To create groups in PostHog, simply include them in your code by calling [`PostHog.group()`](/docs/libraries/android#group):
 
 ```kotlin file=MainActivity.kt
 class MainActivity : AppCompatActivity() {
@@ -404,7 +404,7 @@ In the above example, we create a group type `company`, and then set the value a
 
 Restart your app and capture events using different inputs in the `login` screen. This will capture events for different users and companies and enable us to show the power of PostHog insights.
 
-Next, go to the [Product analytics](https://us.posthog.com/insights) tab in PostHog and click the **+ New insight** button. PostHog supports many different types of insights, such as [trends](/docs/user-guides/trends), [funnels](/docs/user-guides/funnels), [paths](/docs/user-guides/paths) and more.
+Next, go to the [Product analytics](https://us.posthog.com/insights) tab in PostHog and click the **+ New insight** button. PostHog supports many different types of insights, such as [trends](/docs/product-analytics/trends/overview), [funnels](/docs/product-analytics/funnels), [paths](/docs/product-analytics/paths) and more.
 
 In this tutorial, we create a simple trend insight:
 

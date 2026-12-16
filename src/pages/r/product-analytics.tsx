@@ -92,9 +92,9 @@ export default function ProductAnalyticsLanding(): JSX.Element {
                     <div>
                         <h1 className="text-3xl md:text-5xl !mb-4">Meet your users without leaving your editor</h1>
                         <p className="text-lg md:text-xl mb-6 text-secondary">
-                            PostHog MCP plugs your product data directly into Claude Code, Cursor, Codex, and Windsurf.
-                            Ask why sign-ups dropped, build a funnel, or write a retention query. All from the same
-                            tools you ship with. No dashboard spelunking required.
+                            PostHog MCP plugs your product data directly into Claude Code, Codex, and Grok Build. Ask
+                            why sign-ups dropped, build a funnel, or write a retention query. All from the same tools
+                            you ship with. No dashboard spelunking required.
                         </p>
                         <div className="flex flex-wrap gap-2 mb-6">
                             <CallToAction type="primary" size="md" to="https://app.posthog.com/signup">
@@ -119,7 +119,7 @@ export default function ProductAnalyticsLanding(): JSX.Element {
                             <Link to="/docs/model-context-protocol" state={{ newWindow: true }}>
                                 PostHog MCP
                             </Link>{' '}
-                            to Cursor, Claude Code, Codex, or Windsurf and query your product data without leaving your
+                            to Claude Code, Codex, or Grok Build and query your product data without leaving your
                             editor. First 1M events/month are free. No credit card, no per-seat pricing.
                         </p>
                     </div>
@@ -175,10 +175,7 @@ export default function ProductAnalyticsLanding(): JSX.Element {
                             <p>
                                 Call <code>posthog.capture()</code> for custom events, or define events retroactively
                                 using{' '}
-                                <Link
-                                    to="/docs/product-analytics/autocapture#combining-events-into-actions"
-                                    state={{ newWindow: true }}
-                                >
+                                <Link to="/docs/data/actions" state={{ newWindow: true }}>
                                     actions
                                 </Link>{' '}
                                 — no re-deploy needed.
@@ -223,7 +220,7 @@ export default function ProductAnalyticsLanding(): JSX.Element {
                         >
                             <p>
                                 <strong>MCP (Model Context Protocol)</strong> connects your AI coding agent directly to
-                                your PostHog data. Point Claude Code, Cursor, Zed, or Windsurf at the{' '}
+                                your PostHog data. Point Claude Code, Codex, Grok Build, or Zed at the{' '}
                                 <Link to="/docs/model-context-protocol" state={{ newWindow: true }}>
                                     PostHog MCP server
                                 </Link>{' '}
@@ -345,15 +342,13 @@ export default function ProductAnalyticsLanding(): JSX.Element {
                         >
                             <p>
                                 PostHog ships the full analytics toolkit: funnels, retention, user paths, lifecycle
-                                charts, correlation analysis, stickiness, and HogQL. Pick the right lens for any
-                                question.
+                                charts, stickiness, and HogQL. Pick the right lens for any question.
                             </p>
 
                             <h3>Funnels</h3>
                             <p>
-                                See exactly where users drop off. Correlation analysis automatically surfaces what makes
-                                users convert — without you having to guess. Jump directly from any funnel step to watch
-                                session recordings for those exact users.
+                                See exactly where users drop off. Jump directly from any funnel step to watch session
+                                recordings for those exact users.
                             </p>
                             <ProductScreenshot
                                 imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/posthog.com/src/components/Products/Slider/images/funnel-basic.png"
@@ -527,12 +522,12 @@ export default function ProductAnalyticsLanding(): JSX.Element {
                                     },
                                     {
                                         question: "What's my churn rate and how can I reduce it?",
-                                        answer: 'Build a retention chart and define what "return" means for your product. Correlation analysis automatically surfaces what churned users did differently — no guesswork.',
+                                        answer: 'Build a retention chart and define what "return" means for your product. Then watch session recordings of churned users to see what they did differently.',
                                         url: '/tutorials/churn-rate',
                                     },
                                     {
                                         question: 'Which features increase user retention?',
-                                        answer: 'Filter your retention chart by feature usage events and compare cohorts. You can also use correlation analysis on retained users to find which actions predict long-term engagement.',
+                                        answer: 'Filter your retention chart by feature usage events and compare cohorts.',
                                         url: '/tutorials/feature-retention',
                                     },
                                     {

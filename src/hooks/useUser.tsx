@@ -1,7 +1,13 @@
 import { useContext } from 'react'
-import React, { createContext, useEffect, useState } from 'react'
+import React, { createContext, useEffect, useRef, useState } from 'react'
 import qs from 'qs'
 import { ProfileData, SQUEAK_HOST, Wallet } from 'lib/strapi'
+import {
+    forgetLocalChaptersSavedIn,
+    hasChaptersMissingFrom,
+    readLocalProgress,
+    type ReadChapterSlugsByVolume,
+} from 'lib/learnProgress'
 import usePostHog from './usePostHog'
 import Link from 'components/Link'
 import { useToast } from '../context/Toast'
@@ -13,15 +19,29 @@ const COOKIELESS_SENTINEL_VALUE = '$posthog_cookieless'
 // the sign-in page on an unbounded spinner with no way out.
 const RESOLVE_TIMEOUT_MS = 15000
 
-// Shared POST + JSON-parse + Strapi error extraction for the /api/auth/posthog/*
+const DISCORD_CHANGE_UNCONFIRMED =
+    'The connection did not finish in time. Reload the page to see if the change went through.'
+
+const settleDiscordChangeWithinDeadline = (
+    change: Promise<{ ok: true } | { error: string }>
+): Promise<{ ok: true } | { error: string }> => {
+    let deadlineTimer: ReturnType<typeof setTimeout> | undefined
+    const deadline = new Promise<{ error: string }>((resolve) => {
+        deadlineTimer = setTimeout(() => resolve({ error: DISCORD_CHANGE_UNCONFIRMED }), RESOLVE_TIMEOUT_MS)
+    })
+    return Promise.race([change, deadline]).finally(() => clearTimeout(deadlineTimer))
+}
+
+// Shared POST + JSON-parse + Strapi error extraction for the /api/auth/<provider>/*
 // endpoints. Returns the parsed body plus a normalized `error` string; callers
 // handle the success shape (jwt vs ok). Throws only on network/JSON failure.
-const postPosthogAuth = async (
+const postSqueakAuth = async (
+    provider: 'posthog' | 'discord',
     path: string,
     body: Record<string, unknown>,
     token?: string | null
 ): Promise<{ ok: boolean; data: any; error?: string }> => {
-    const res = await fetch(`${SQUEAK_HOST}/api/auth/posthog/${path}`, {
+    const res = await fetch(`${SQUEAK_HOST}/api/auth/${provider}/${path}`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -64,6 +84,8 @@ export type User = {
     // True when a PostHog OAuth identity is linked to this account.
     hasPosthogLogin?: boolean
     distinctId?: string | null
+    // Undefined until the Strapi `me` override returns it; null means nothing saved yet.
+    learnProgress?: ReadChapterSlugsByVolume | null
 }
 
 export type DisambiguationResult = {
@@ -93,6 +115,8 @@ type UserContextValue = {
     }) => Promise<User | null | { error: string }>
     linkCurrent: (args: { accessToken: string }) => Promise<{ ok: true } | { error: string }>
     unlinkProvider: () => Promise<{ ok: true } | { error: string }>
+    linkDiscord: (args: { code: string; state: string; nonce: string }) => Promise<{ ok: true } | { error: string }>
+    unlinkDiscord: () => Promise<{ ok: true } | { error: string }>
     logout: () => Promise<void>
     signUp: (args: {
         email: string
@@ -126,6 +150,7 @@ type UserContextValue = {
     addBookmark: (args: { url: string; title: string; description: string }) => Promise<void>
     removeBookmark: (args: { url: string; title: string; description: string }) => Promise<void>
     reportSpam: (type: 'reply' | 'question', id: number) => Promise<void>
+    syncLocalLearnProgress: (signedInUser: User) => void
 }
 
 export const UserContext = createContext<UserContextValue>({
@@ -144,6 +169,8 @@ export const UserContext = createContext<UserContextValue>({
     linkExisting: async () => null,
     linkCurrent: async () => ({ error: '' }),
     unlinkProvider: async () => ({ error: '' }),
+    linkDiscord: async () => ({ error: '' }),
+    unlinkDiscord: async () => ({ error: '' }),
     logout: async () => {
         // noop
     },
@@ -159,6 +186,7 @@ export const UserContext = createContext<UserContextValue>({
     addBookmark: async () => undefined,
     removeBookmark: async () => undefined,
     reportSpam: async () => undefined,
+    syncLocalLearnProgress: () => undefined,
 })
 
 type UserProviderProps = {
@@ -169,6 +197,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     const [isLoading, setIsLoading] = useState(false)
     const [isValidating, setIsValidating] = useState(true)
     const [user, setUser] = useState<User | null>(null)
+    const learnProgressSaveQueue = useRef<Promise<void>>(Promise.resolve())
     const [jwt, setJwt] = useState<string | null>(null)
     const [notifications, setNotifications] = useState<any>([])
     const { addToast } = useToast()
@@ -177,11 +206,14 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
 
     const validateUser = async () => {
         const jwt = localStorage.getItem('jwt')
-        if (jwt && (await fetchUser(jwt))) {
-            setJwt(jwt)
-        } else {
+        const validatedUser = jwt ? await fetchUser(jwt) : null
+        if (!validatedUser) {
             clearUser()
+            setIsValidating(false)
+            return
         }
+        setJwt(jwt)
+        syncLocalLearnProgress(validatedUser)
         setIsValidating(false)
     }
 
@@ -205,6 +237,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
 
         localStorage.setItem('jwt', token)
         setJwt(token)
+        syncLocalLearnProgress(user)
 
         // Fire-and-forget: the achievements check does not gate sign-in.
         // `.catch` keeps a failed request from surfacing as an unhandled rejection.
@@ -295,10 +328,13 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
             const timeout = setTimeout(() => controller.abort(), RESOLVE_TIMEOUT_MS)
             let res: Response
             try {
-                res = await fetch(
-                    `${SQUEAK_HOST}/api/auth/posthog/resolve?access_token=${encodeURIComponent(accessToken)}`,
-                    { signal: controller.signal }
-                )
+                // Send the token in the body, not the query string.
+                res = await fetch(`${SQUEAK_HOST}/api/auth/posthog/resolve`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ accessToken }),
+                    signal: controller.signal,
+                })
             } finally {
                 clearTimeout(timeout)
             }
@@ -375,7 +411,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         pendingToken: string
     }): Promise<User | null | { error: string }> => {
         try {
-            const { ok, data, error } = await postPosthogAuth('create', { pendingToken })
+            const { ok, data, error } = await postSqueakAuth('posthog', 'create', { pendingToken })
             if (!ok) {
                 return { error: error || 'Could not create account.' }
             }
@@ -400,7 +436,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         password: string
     }): Promise<User | null | { error: string }> => {
         try {
-            const { ok, data, error } = await postPosthogAuth('link', { pendingToken, identifier, password })
+            const { ok, data, error } = await postSqueakAuth('posthog', 'link', { pendingToken, identifier, password })
             if (!ok) {
                 return { error: error || 'Could not link account.' }
             }
@@ -415,7 +451,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     const linkCurrent = async ({ accessToken }: { accessToken: string }): Promise<{ ok: true } | { error: string }> => {
         try {
             const token = await getJwt()
-            const { ok, error } = await postPosthogAuth('link-current', { accessToken }, token)
+            const { ok, error } = await postSqueakAuth('posthog', 'link-current', { accessToken }, token)
             if (!ok) {
                 return { error: error || 'Could not connect PostHog.' }
             }
@@ -430,7 +466,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
     const unlinkProvider = async (): Promise<{ ok: true } | { error: string }> => {
         try {
             const token = await getJwt()
-            const { ok, error } = await postPosthogAuth('unlink', {}, token)
+            const { ok, error } = await postSqueakAuth('posthog', 'unlink', {}, token)
             if (!ok) {
                 return { error: error || 'Could not disconnect PostHog.' }
             }
@@ -442,9 +478,56 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         }
     }
 
+    const linkDiscord = async (args: {
+        code: string
+        state: string
+        nonce: string
+    }): Promise<{ ok: true } | { error: string }> => settleDiscordChangeWithinDeadline(requestDiscordLink(args))
+
+    const requestDiscordLink = async ({
+        code,
+        state,
+        nonce,
+    }: {
+        code: string
+        state: string
+        nonce: string
+    }): Promise<{ ok: true } | { error: string }> => {
+        try {
+            const token = await getJwt()
+            if (!token) return { error: 'Sign in to connect Discord.' }
+            const { ok, error } = await postSqueakAuth('discord', 'link-current', { code, state, nonce }, token)
+            if (!ok) return { error: error || 'Could not connect Discord.' }
+            const refreshedUser = await fetchUser(token)
+            if (!refreshedUser)
+                return { error: 'Discord is connected, but your profile did not refresh. Reload the page.' }
+            return { ok: true }
+        } catch {
+            return { error: 'Could not connect Discord. Please try again.' }
+        }
+    }
+
+    const unlinkDiscord = (): Promise<{ ok: true } | { error: string }> =>
+        settleDiscordChangeWithinDeadline(requestDiscordUnlink())
+
+    const requestDiscordUnlink = async (): Promise<{ ok: true } | { error: string }> => {
+        try {
+            const token = await getJwt()
+            const { ok, error } = await postSqueakAuth('discord', 'unlink', {}, token)
+            if (!ok) return { error: error || 'Could not disconnect Discord.' }
+            const refreshedUser = await fetchUser(token)
+            if (!refreshedUser)
+                return { error: 'Discord is disconnected, but your profile did not refresh. Reload the page.' }
+            return { ok: true }
+        } catch {
+            return { error: 'Could not disconnect Discord. Please try again.' }
+        }
+    }
+
     const clearUser = async (): Promise<void> => {
         localStorage.removeItem('jwt')
         localStorage.removeItem('user')
+        if (user && user.learnProgress !== undefined) forgetLocalChaptersSavedIn(user.learnProgress)
 
         setUser(null)
         setJwt(null)
@@ -505,6 +588,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
 
             localStorage.setItem('jwt', userData.jwt)
             setJwt(userData.jwt)
+            if (user) syncLocalLearnProgress(user)
 
             posthog?.capture('squeak signup success', {
                 email,
@@ -825,6 +909,46 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         })
     }
 
+    const sendLearnProgress = async (progress: ReadChapterSlugsByVolume, signedInUser: User): Promise<void> => {
+        try {
+            const token = await getJwt()
+            const res = await fetch(`${SQUEAK_HOST}/api/profiles/${signedInUser.profile.id}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({ data: { learnProgress: progress } }),
+            })
+            if (!res.ok) throw new Error(`Saving Learn progress failed with ${res.status}`)
+            const savedProgress: ReadChapterSlugsByVolume | undefined = (await res.json())?.data?.attributes
+                ?.learnProgress
+            if (!savedProgress) return
+            setUser((currentUser) =>
+                currentUser?.profile?.id === signedInUser.profile.id
+                    ? { ...currentUser, learnProgress: savedProgress }
+                    : currentUser
+            )
+        } catch (error) {
+            console.error(error)
+        }
+    }
+
+    // One save at a time: the server only grows the map, so in-order responses never replace a newer one with an older one.
+    const saveLearnProgress = (progress: ReadChapterSlugsByVolume, signedInUser: User): Promise<void> => {
+        learnProgressSaveQueue.current = learnProgressSaveQueue.current.then(() =>
+            sendLearnProgress(progress, signedInUser)
+        )
+        return learnProgressSaveQueue.current
+    }
+
+    const syncLocalLearnProgress = (signedInUser: User): void => {
+        if (signedInUser.learnProgress === undefined) return
+        const localProgress = readLocalProgress()
+        if (!hasChaptersMissingFrom(localProgress, signedInUser.learnProgress)) return
+        void saveLearnProgress(localProgress, signedInUser)
+    }
+
     const voteReply = async (id: number, vote: 'up' | 'down', user: User) => {
         const profileID = user?.profile?.id
         if (!profileID) return
@@ -934,6 +1058,8 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         linkExisting,
         linkCurrent,
         unlinkProvider,
+        linkDiscord,
+        unlinkDiscord,
         logout,
         signUp,
         fetchUser,
@@ -948,6 +1074,7 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
         addBookmark,
         removeBookmark,
         reportSpam,
+        syncLocalLearnProgress,
     }
 
     return <UserContext.Provider value={contextValue}>{children}</UserContext.Provider>

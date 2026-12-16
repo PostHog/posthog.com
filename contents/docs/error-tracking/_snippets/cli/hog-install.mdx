@@ -1,0 +1,28 @@
+Install [hog](/docs/cli), PostHog's CLI:
+
+<MultiLanguage>
+
+```bash file=macOS/Linux
+curl -fsSL https://posthog.com/install.sh | sh
+```
+
+```bash file=Windows
+# PowerShell. In WSL, use the macOS/Linux command
+irm https://posthog.com/install.ps1 | iex
+```
+
+```bash file=Homebrew
+brew install posthog/tap/hog
+```
+
+```bash file=npm
+npm install -g hog
+```
+
+</MultiLanguage>
+
+In GitHub Actions, install hog with the [`PostHog/setup-hog`](https://github.com/PostHog/setup-hog) action:
+
+```yaml
+- uses: PostHog/setup-hog@v1
+```

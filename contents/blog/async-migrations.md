@@ -13,7 +13,6 @@ featuredImageType: full
 ogImage: generated
 category: Engineering
 tags:
-  - ClickHouse
   - Product updates
 ---
 
@@ -25,7 +24,7 @@ However, not all migrations are made equal.
 
 Some are simple, others are complex. Some run quickly, others take a long time.
 
-For example, consider the following three scenarios that we've encountered at PostHog when updating table schemas in ClickHouse (our analytics database):
+For example, consider the following three scenarios that we've encountered at PostHog when updating table schemas in our warehouse (our analytics database):
 
 > Note: These scenarios are based on non-replicated tables.
 
@@ -35,11 +34,11 @@ This is reasonably simple. We can modify the table in place with an `ALTER TABLE
 
 **2. Changing the engine of a table**
 
-Here things start to get a bit more complicated. ClickHouse does not support changing table engines via `ALTER TABLE`, so we cannot modify the table in place.
+Here things start to get a bit more complicated. Our warehouse does not support changing table engines via `ALTER TABLE`, so we cannot modify the table in place.
 
 Instead, we need to create a new table with the same schema, except for the engine change, and insert data from the old table into it.
 
-Luckily, ClickHouse provides a nice way to do this. With `ATTACH PARTITION`, we can "copy the data" from the old table to the new table reasonably quickly, by simply "attaching" the existing partition(s) to the new table. In reality, no data gets "copied", but rather new hard links are created to point to the existing data.
+Luckily, our warehouse provides a nice way to do this. With `ATTACH PARTITION`, we can "copy the data" from the old table to the new table reasonably quickly, by simply "attaching" the existing partition(s) to the new table. In reality, no data gets "copied", but rather new hard links are created to point to the existing data.
 
 So while we do need to get data from a table to another, this isn't very problematic.
 
@@ -47,7 +46,7 @@ So while we do need to get data from a table to another, this isn't very problem
 
 This is where things get hairy.
 
-ClickHouse tables using engines in the `MergeTree` family [store data on disk in sorted parts following a "sorting key"](https://clickhouse.com/docs/en/development/architecture/#merge-tree).
+Warehouse tables using engines in the `MergeTree` family store data on disk in sorted parts following a "sorting key".
 
 This is defined by the `ORDER BY` clause at table creation.
 
@@ -55,7 +54,7 @@ Now, say you've done some analysis on the most common queries you run and determ
 
 Well, tough luck - can't do that.
 
-While a `MODIFY ORDER BY` statement [does exist on ClickHouse](https://clickhouse.com/docs/en/sql-reference/statements/alter/order-by/), the docs specifically note that "you cannot add expressions containing existing columns to the sorting key".
+While a `MODIFY ORDER BY` statement does exist, the docs specifically note that "you cannot add expressions containing existing columns to the sorting key".
 
 The reason for this is that adding a column to the sorting key would require rewriting all parts on disk, as they should now be sorted differently.
 

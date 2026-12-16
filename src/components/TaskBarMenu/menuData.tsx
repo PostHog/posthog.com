@@ -18,7 +18,7 @@ import { useAppSettings } from '../../context/App'
 import { IconChevronDown } from '@posthog/icons'
 import { navigate } from 'gatsby'
 import { PRODUCT_CATEGORIES, buildProductMenuItems } from 'constants/productNavigation'
-import { TWIG_URL } from '../../constants'
+import { PRODUCT_COLORS } from 'constants/productColors'
 
 interface DocsMenuItem {
     name: string
@@ -56,7 +56,7 @@ const docsMenuItems: MenuItemType[] = [
         type: 'item',
         label: 'Self-driving',
         link: '/docs/self-driving',
-        icon: <Icons.IconFlag className="size-4 text-red" />,
+        icon: <Icons.IconFlag className={`size-4 text-${PRODUCT_COLORS.self_driving}`} />,
     },
     { type: 'separator' },
     { type: 'label', label: 'Products' },
@@ -177,14 +177,13 @@ const docsMenuItems: MenuItemType[] = [
     {
         type: 'item',
         label: 'Playground',
-        link: TWIG_URL,
-        external: true,
+        link: '/learn/playground',
         icon: <Icons.IconPlay className="size-4 text-orange" />,
     },
     {
         type: 'item',
         label: 'Pocket guides',
-        link: '/pocket-guides',
+        link: '/learn',
         icon: <Icons.IconCompass className="size-4 text-blue" />,
     },
     {
@@ -256,7 +255,7 @@ export function useMenuData(): MenuType[] {
                     type: 'item',
                     label: 'Self-driving',
                     link: '/self-driving',
-                    icon: <Icons.IconFlag className="size-4 text-red" />,
+                    icon: <Icons.IconFlag className={`size-4 text-${PRODUCT_COLORS.self_driving}`} />,
                 },
                 {
                     type: 'item',

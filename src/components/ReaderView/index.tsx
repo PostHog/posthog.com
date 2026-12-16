@@ -44,6 +44,8 @@ import { Questions } from 'components/Squeak'
 import { DocsPageSurvey } from 'components/DocsPageSurvey'
 import AskAIInput from 'components/AskAIInput'
 import MarkdownActions from 'components/MarkdownActions'
+import ReportDocsIssue from 'components/ReportDocsIssue'
+import { RenderInClient } from 'components/RenderInClient'
 const CustomerMetadata = React.lazy(() => import('./CustomerMetadata'))
 import { getVideoClasses } from '../../constants'
 import AboutPostHog from 'components/AboutPostHog'
@@ -96,7 +98,6 @@ interface ReaderViewProps {
     hideTitle?: boolean
     belowTitle?: React.ReactNode
     tableOfContents?: any
-    hideMobileTableOfContents?: boolean
     mdxComponents?: any
     renderMdx?: (content: string) => React.ReactNode
     commits?: any[]
@@ -105,6 +106,8 @@ interface ReaderViewProps {
     leftSidebar?: React.ReactNode
     hideLeftSidebar?: boolean
     hideRightSidebar?: boolean
+    /** Hides the search box at the top of the left sidebar, for pages that put their own search in the content. */
+    hideSidebarSearch?: boolean
     contentMaxWidthClass?: string
     padding?: boolean
     proseSize?: 'sm' | 'base' | 'lg'
@@ -118,6 +121,12 @@ interface ReaderViewProps {
      * its existence check resolves. Defaults to false.
      */
     hideMarkdownActions?: boolean
+    /**
+     * Remove the fade at the top and bottom edges of the scroll area. For pages
+     * with a sticky bar at an edge (e.g. `/cli`), which the fade would hide.
+     * Defaults to false.
+     */
+    hideScrollFade?: boolean
     isEditing?: boolean
     onSearch?: (query: string) => void
     showSurvey?: boolean
@@ -438,7 +447,6 @@ export default function ReaderView({
     hideTitle = false,
     belowTitle,
     tableOfContents,
-    hideMobileTableOfContents = false,
     mdxComponents,
     renderMdx,
     commits,
@@ -447,12 +455,14 @@ export default function ReaderView({
     leftSidebar,
     hideLeftSidebar = false,
     hideRightSidebar = false,
+    hideSidebarSearch = false,
     contentMaxWidthClass,
     padding = true,
     proseSize = 'sm',
     rightActionButtons,
     hideAppOptions = false,
     hideMarkdownActions = false,
+    hideScrollFade = false,
     isEditing,
     onSearch,
     showSurvey = false,
@@ -479,7 +489,6 @@ export default function ReaderView({
                 hideTitle={hideTitle}
                 belowTitle={belowTitle}
                 tableOfContents={tableOfContents}
-                hideMobileTableOfContents={hideMobileTableOfContents}
                 mdxComponents={mdxComponents}
                 renderMdx={renderMdx}
                 commits={commits}
@@ -487,12 +496,14 @@ export default function ReaderView({
                 leftSidebar={leftSidebar}
                 hideLeftSidebar={hideLeftSidebar}
                 hideRightSidebar={hideRightSidebar}
+                hideSidebarSearch={hideSidebarSearch}
                 contentMaxWidthClass={contentMaxWidthClass}
                 padding={padding}
                 proseSize={proseSize}
                 rightActionButtons={rightActionButtons}
                 hideAppOptions={hideAppOptions}
                 hideMarkdownActions={hideMarkdownActions}
+                hideScrollFade={hideScrollFade}
                 isEditing={isEditing}
                 onSearch={onSearch}
                 showSurvey={showSurvey}
@@ -1450,7 +1461,6 @@ function ReaderViewContent({
     hideTitle = false,
     belowTitle,
     tableOfContents,
-    hideMobileTableOfContents = false,
     mdxComponents,
     renderMdx,
     commits,
@@ -1459,12 +1469,14 @@ function ReaderViewContent({
     leftSidebar,
     hideLeftSidebar = false,
     hideRightSidebar = false,
+    hideSidebarSearch = false,
     contentMaxWidthClass,
     padding = true,
     proseSize,
     rightActionButtons,
     hideAppOptions = false,
     hideMarkdownActions = false,
+    hideScrollFade = false,
     isEditing,
     onSearch,
     showSurvey = false,
@@ -1484,6 +1496,10 @@ function ReaderViewContent({
     const { hash, pathname } = useLocation()
     const contentRef = useRef<HTMLDivElement>(null)
     const articleColumnRef = useRef<HTMLDivElement>(null)
+    const posthog = usePostHog()
+    const pagePath = appWindow?.path ?? pathname
+    const isFeedbackExperimentPage = showSurvey && !hideMarkdownActions && pagePath.startsWith('/docs/')
+    const isFeedbackButtonArm = () => posthog?.getFeatureFlag('docs-feedback-placement') === 'test'
 
     // Check if this is a customer page and get customer key
     const isCustomerPage = appWindow?.path?.startsWith('/customers/')
@@ -1712,11 +1728,13 @@ function ReaderViewContent({
                         hideAppOptions={hideAppOptions}
                         productSelect={productSelect}
                         inlineSearch={
-                            <InlineSearch
-                                contentRef={onSearch ? undefined : contentRef}
-                                onSearch={onSearch}
-                                currentPath={appWindow?.path}
-                            />
+                            hideSidebarSearch ? undefined : (
+                                <InlineSearch
+                                    contentRef={onSearch ? undefined : contentRef}
+                                    onSearch={onSearch}
+                                    currentPath={appWindow?.path}
+                                />
+                            )
                         }
                         menuTabs={menuTabs}
                         contentRef={onSearch ? undefined : contentRef}
@@ -1774,7 +1792,9 @@ function ReaderViewContent({
                         <ScrollArea
                             dataScheme="primary"
                             isScrollRoot={focusedWindow === appWindow}
-                            className={`flex-1 min-w-0 min-h-0 relative ${isMobile ? '' : SCROLL_EDGE_FADE_MASK}`}
+                            className={`flex-1 min-w-0 min-h-0 relative ${
+                                isMobile || hideScrollFade ? '' : SCROLL_EDGE_FADE_MASK
+                            }`}
                         >
                             <article
                                 className={`reader-view-content-container @container/reader-content-container ${getProseClasses(
@@ -1807,7 +1827,7 @@ function ReaderViewContent({
                                     }`}
                                 >
                                     {body?.featuredImage && !body?.featuredVideo && (
-                                        <div className="not-prose mb-6 relative">
+                                        <div className={`not-prose mb-6 relative transition-all ${contentWidthClass}`}>
                                             <div className="text-center">
                                                 <GatsbyImage
                                                     image={getImage(body.featuredImage)}
@@ -1826,10 +1846,22 @@ function ReaderViewContent({
                                         Self-hides on pages with no generated .md counterpart —
                                         see components/MarkdownActions/README.md. */}
                                     {!hideMarkdownActions && (
-                                        <MarkdownActions
-                                            pageUrl={appWindow?.path ?? pathname}
-                                            className={`mb-2 transition-all ${contentWidthClass}`}
-                                        />
+                                        <div
+                                            className={`not-prose mb-2 flex items-center justify-end gap-px transition-all empty:hidden ${contentWidthClass}`}
+                                        >
+                                            {isFeedbackExperimentPage && (
+                                                <RenderInClient
+                                                    render={() =>
+                                                        isFeedbackButtonArm() ? (
+                                                            <ReportDocsIssue path={pagePath} />
+                                                        ) : (
+                                                            <></>
+                                                        )
+                                                    }
+                                                />
+                                            )}
+                                            <MarkdownActions pageUrl={pagePath} />
+                                        </div>
                                     )}
                                     {title && !hideTitle && (
                                         <h1
@@ -1886,28 +1918,6 @@ function ReaderViewContent({
                                             )}
                                         </div>
                                     )}
-                                    {tableOfContents &&
-                                        tableOfContents.length > 0 &&
-                                        !hideMobileTableOfContents &&
-                                        !hideRightSidebar && (
-                                            <div
-                                                id="mobile-toc"
-                                                data-scheme="secondary"
-                                                className={`@4xl/app-reader:hidden mt-4 transition-all ${
-                                                    fullWidthContent || body?.type !== 'mdx'
-                                                        ? 'max-w-full'
-                                                        : contentMaxWidthClass
-                                                        ? contentMaxWidthClass
-                                                        : 'mx-auto max-w-2xl'
-                                                }`}
-                                            >
-                                                <TableOfContents
-                                                    tableOfContents={tableOfContents}
-                                                    contentRef={contentRef}
-                                                    title="Contents"
-                                                />
-                                            </div>
-                                        )}
                                     {body?.featuredVideo && (
                                         <iframe
                                             src={body.featuredVideo}

@@ -5,11 +5,13 @@ sidebar: Docs
 showTitle: true
 ---
 
-import { CallToAction } from 'components/CallToAction'
+import { CallToAction } from "components/CallToAction";
 
 Once [research](/docs/self-driving/inbox/research) is complete and a report is marked **Actionable**, an implementation agent builds the change and opens a pull request for you to review.
 
 ## Sandboxed execution
+
+The first repository pick is provisional. Research can confirm it or switch to another connected repository that the report evidence points to, and the agent works in that verified repository. If a person selected the repository, their choice always wins.
 
 The agent clones your repository into a secure, sandboxed environment. It then:
 
@@ -36,17 +38,25 @@ Sending or copying the prompt does not start a PostHog implementation task. Revi
 
 ## Choose how pull requests open
 
-Self-driving pull requests open as drafts by default. In the self-driving settings, project admins can choose **Draft** or **Ready for review** as the project default. Reviewers can set their own preference for reports that suggest them as reviewers.
+Self-driving pull requests open as drafts by default. In [**Settings > Self-driving**](https://app.posthog.com/settings/environment-self-driving#self-driving-autonomy), project admins can choose **Draft** or **Ready for review** as the project default. Reviewers can set their own preference for reports that suggest them as reviewers.
 
 ## Stacked pull requests
 
 Research can split a large change into dependent layers. PostHog creates a child report and pull request for each layer. A layer starts after its dependency has a pull request. PostHog sets the base of the layer's pull request when the layer starts. If the dependency pull request is open, the base is the dependency branch. If the dependency already merged, the base is the repository's base branch.
 
+Research can name a different repository for each layer. A layer whose repository research couldn't verify waits instead of starting, while independent layers can proceed.
+
 Review and merge the layers in order. PostHog does not change the base after a dependency merges. After you merge a layer, delete its branch so that GitHub changes the base of the next pull request automatically. If you keep the branch, change the base of the next pull request yourself before you merge it.
+
+## When PostHog closes a pull request
+
+If **Close inactive reports** is on in [**Self-driving** > **Settings**](https://app.posthog.com/inbox/settings) and a report goes 14 days without [activity](/docs/self-driving/reports#inactive-reports), PostHog dismisses the report and closes the open pull requests it opened for it, with a comment on each pull request explaining why. Pull requests stay open if they come from work a person claimed (including tasks a person started), a person attached them, or an external agent linked them – the report is still dismissed. To get the change back, restore the report in PostHog and reopen the pull request. PostHog closes at most 50 reports per project per hour, so a large backlog closes gradually after you turn the setting on. A stacked layer closed this way leaves its parent plan open.
 
 ## Reviewing and merging
 
 Your job is to review the code the same way you would any other pull request, then click **Merge** when you're happy with it. If something needs tweaking, you can chat with the implementation agent directly and it'll make the changes you ask for.
+
+You can also leave inline review comments directly on the diff inside PostHog. Click a line number to start a new thread, reply to existing threads, and add reactions – all synced to the pull request on GitHub. This requires connecting your personal GitHub account in [**Settings** > **Personal integrations**](https://app.posthog.com/settings/user-personal-integrations). Comments are posted under your own GitHub identity, so the PR thread stays in one place whether you review in PostHog or on GitHub.
 
 Nothing ships without you. The inbox is where you stay in control of what self-driving does.
 

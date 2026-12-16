@@ -63,7 +63,7 @@ In July, for example, we discovered a tracking bug between 'posthog.com' and 'ap
 
 As you can see (above), our first iteration was a pretty dramatic failure. Users visiting the pricing page and "showing intent" (we'll get into what this means later) declined from ~25% down to ~10%. It was also obvious from watching session recordings that our new pricing wizard was simply confusing people.
 
-This lead our Website & Docs team to iterate several new versions, which they then tested using feature flags and experiments. Conversions have since returned to normal and we've simplified our pricing as a result.
+This lead our <SmallTeam slug="website">Website & Docs team</SmallTeam> to iterate several new versions, which they then tested using feature flags and experiments. Conversions have since returned to normal and we've simplified our pricing as a result.
 
 > 💡 **PostHog Tip:** Try using filters on dashboards! You can apply global filters to any dashboard based on event properties, person properties, feature flags, and cohorts. This is a great way to drill down into specific audiences (e.g. users by country, city, continent).
 
@@ -166,7 +166,7 @@ Beyond this top-level metric, the Content Marketing Effectiveness dashboard (yes
 
 ![session funnel](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/posthog-marketing/os-session-recording.png)
 
-Above is a funnel analysis for one of our most successful blog posts, a guide to [open-source session recording tools](/blog/best-open-source-session-replay-tools). It converts to intent at nearly 23%, which is awesome.
+Above is a funnel analysis for one of our most successful blog posts, a guide to [open-source session recording tools](/compare/best-open-source-session-replay-tools). It converts to intent at nearly 23%, which is awesome.
 
 At other end of the spectrum, we have our guide to [GDPR-compliant analytics tools](/compare/best-gdpr-compliant-analytics-tools). It only converts 6.3% of the time – perhaps the launch of [PostHog Cloud EU](https://eu.posthog.com/signup) will increase that figure? 🤔
 

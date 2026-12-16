@@ -48,9 +48,9 @@ For example, consider you're in the build phase. You've come up with a solution,
 
 ## How feedback loops helped make PostHog better – an example
 
-Here's a concrete example. [Experimentation](/docs/user-guides/experimentation) is a new feature we've been building that allows users to run A/B tests. We have feature flags, and you can use these in your code to show A & B variants of a website, and we automatically measure results like significance, and whether you should switch or not.
+Here's a concrete example. [Experimentation](/docs/experiments) is a new feature we've been building that allows users to run A/B tests. We have feature flags, and you can use these in your code to show A & B variants of a website, and we automatically measure results like significance, and whether you should switch or not.
 
-We decided to allow users to reuse an existing [Feature Flag](/docs/user-guides/feature-flags) to do experiments. This made sense because people would create the feature flag, test the A/B versions look alright, and then use that same Feature Flag in an experiment, without having to do any code changes.
+We decided to allow users to reuse an existing [Feature Flag](/docs/feature-flags) to do experiments. This made sense because people would create the feature flag, test the A/B versions look alright, and then use that same Feature Flag in an experiment, without having to do any code changes.
 
 However, during implementation I found that this made variant distribution very tricky. Making things work like this meant the results would not be 100% accurate, unless I go through several technical hoops to guarantee distribution.[^2] This would've taken much longer.
 

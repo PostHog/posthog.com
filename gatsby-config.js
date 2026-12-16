@@ -1,7 +1,5 @@
 const algoliaConfig = require('./gatsby/algoliaConfig')
 const { isNoindexSdkReference, isSdkReferenceFile } = require('./gatsby/sdkMarkdownReferences')
-const qs = require('qs')
-const pLimit = require('p-limit')
 
 require('dotenv').config({
     path: `.env.${process.env.NODE_ENV}.local`,
@@ -10,54 +8,6 @@ require('dotenv').config({
 require('dotenv').config({
     path: `.env.${process.env.NODE_ENV}`,
 })
-
-const getQuestionPages = async (base) => {
-    const limit = pLimit(3)
-
-    const fetchQuestions = async (page) => {
-        // Only need permalink for the sitemap — avoid populate:* payload
-        const questionQuery = qs.stringify({
-            fields: ['permalink'],
-            filters: { forumTopic: { id: { $notNull: true } } },
-            pagination: {
-                page,
-                pageSize: 100,
-            },
-        })
-
-        for (let attempt = 1; attempt <= 3; attempt++) {
-            try {
-                const response = await fetch(`${process.env.GATSBY_SQUEAK_API_HOST}/api/questions?${questionQuery}`)
-
-                if (!response.ok) {
-                    throw new Error(`HTTP error! Status: ${response.status}, Text: ${await response.text()}`)
-                }
-
-                return response.json()
-            } catch (error) {
-                if (attempt === 3) {
-                    console.error(`Failed to fetch questions after 3 attempts: ${error.message}`)
-                    throw error
-                }
-                console.log(`Attempt ${attempt} failed: ${error.message}. Retrying...`)
-                await new Promise((resolve) => setTimeout(resolve, 1000 * attempt))
-            }
-        }
-    }
-
-    const initialResponse = await fetchQuestions(1)
-    const totalPages = initialResponse.meta.pagination.pageCount
-
-    const allResponses = await Promise.all(
-        Array.from({ length: totalPages }, (_, i) => limit(() => fetchQuestions(i + 1)))
-    )
-
-    const questions = allResponses.flatMap((response) =>
-        response.data.map((question) => ({ path: `${base}/forum/p/${question.attributes.permalink}` }))
-    )
-
-    return questions
-}
 
 module.exports = {
     developMiddleware: (app) => {
@@ -140,6 +90,7 @@ module.exports = {
         {
             resolve: 'gatsby-plugin-mdx',
             options: {
+                lessBabel: true,
                 shouldBlockNodeFromTransformation: (node) =>
                     // SDK references from Strapi render as plain Markdown, never as MDX (gatsby/sdkMarkdownReferences.js).
                     isSdkReferenceFile(node) ||
@@ -239,11 +190,15 @@ module.exports = {
                     return site.siteMetadata.siteUrl
                 },
                 resolvePages: async ({ allSitePage: { nodes: allPages }, site }) => {
-                    // Versioned SDK reference pages age out of the build, so keep them out of the sitemap.
-                    const VERSIONED_SDK_REFERENCE = /^\/docs\/references\/[a-z0-9-]+-(\d|latest)/
+                    // Forum, legacy questions and community pages send X-Robots-Tag: noindex (see vercel.json).
+                    const NOINDEX_APP_PAGE = /^\/(forum|questions|community)(\/|$)/
 
                     const transformedPages = allPages
-                        .filter(({ path }) => !VERSIONED_SDK_REFERENCE.test(path) && !isNoindexSdkReference(path))
+                        .filter(
+                            ({ path }) =>
+                                // File system route templates (e.g. /startups/[...slug]) are not real pages
+                                !path.includes('[') && !NOINDEX_APP_PAGE.test(path) && !isNoindexSdkReference(path)
+                        )
                         .map(({ path }) => {
                             return {
                                 path: `${site.siteMetadata.siteUrl}${path}`,
@@ -264,9 +219,7 @@ module.exports = {
                         path: `${site.siteMetadata.siteUrl}/plugins/` + plugin.name.toLowerCase().replace(/ /g, '-'),
                     }))
 
-                    const questionPages = await getQuestionPages(site.siteMetadata.siteUrl)
-
-                    return [...transformedPages, ...questionPages, ...plugins]
+                    return [...transformedPages, ...plugins]
                 },
                 serialize: async ({ path }) => {
                     let changefreq = 'monthly'

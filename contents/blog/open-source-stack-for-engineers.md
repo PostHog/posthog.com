@@ -37,7 +37,7 @@ Of course, [PostHog](https://posthog.com) may not be the _only_ open source soft
 
 PostHog’s all-in-one suite of dev tools that is direct alternative to expensive, proprietary tools such as Amplitude, Mixpanel or Heap. It’s entirely self-serve, can be self-hosted or deployed in the cloud, and offers everything from funnel analytics and path analysis to cohort creation and user tracking. Best of all, because PostHog can be deployed on-prem, it’s more suitable for teams worried about [GDPR compliance](/docs/privacy/gdpr-compliance) and [HIPAA compliance](/docs/privacy/hipaa-compliance).
 
-Unlike proprietary platforms such as Amplitude however, PostHog offers far more than just core analytics. Features such as session recording, feature flags and experimentation mean it can also act as an [open-source alternative to LaunchDarkly](/compare/best-open-source-feature-flag-tools), [HotJar](/blog/best-open-source-session-replay-tools), [VWO](/blog/best-open-source-ab-testing-tools) and more. This means PostHog isn’t just useful to engineers, but also to product managers and other teams which work closely with engineering.
+Unlike proprietary platforms such as Amplitude however, PostHog offers far more than just core analytics. Features such as session recording, feature flags and experimentation mean it can also act as an [open-source alternative to LaunchDarkly](/compare/best-open-source-feature-flag-tools), [HotJar](/compare/best-open-source-session-replay-tools), [VWO](/compare/best-open-source-ab-testing-tools) and more. This means PostHog isn’t just useful to engineers, but also to product managers and other teams which work closely with engineering.
  
 ### Strengths
 - All-in-one product analytics
@@ -148,11 +148,9 @@ Going beyond this, Netdata also offers more advanced anomaly detection issues fo
 
 ![ClickHouse - open source database for engineers](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/open-source-engineers/clickhouse-open-source.png)
 
-- **Useful for:** Database management, powering PostHog<br/>
+- **Useful for:** Database management<br/>
 - **Alternative to:** Redshift, Bigquery, Snowflake<br/>
 - **License:** [Apache 2.0](https://github.com/ClickHouse/ClickHouse/blob/master/LICENSE)<br/>
-
-We’re such big fans of ClickHouse that we not only partner with the team through [the PostHog Marketplace](/marketplace), we also [use it to power our own product](/blog/clickhouse-announcement)!
 
 ClickHouse is a database system which is so quick that it’s an order of magnitude faster than other systems, such as Postgres, while also featuring a columnar structure which offers easy scaling (as long as you’re managing your tables correctly). It’s also popular with early-stage projects because of how efficient it is in terms of system resources, meaning that you can use less costly hardware and avoid more expensive software options. 
 

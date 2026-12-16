@@ -91,7 +91,10 @@ export async function handle({ event, resolve }) {
 }
 
 export function handleError({ error, event, message }) {
-  posthog.captureException(error, event.locals.posthogError?.distinctId, event.locals.posthogError?.properties);
+  posthog.captureException(error, {
+    distinctId: event.locals.posthogError?.distinctId,
+    properties: event.locals.posthogError?.properties,
+  });
   return { message };
 }
 ```
@@ -102,20 +105,17 @@ Work that the request starts keeps its IDs after `resolve(event)` settles. Pass 
 
 ## Feature flags
 
-To use client-side feature flags, import PostHog into your Svelte component and check if the feature is enabled (while ensuring the code only runs in the browser).
+To use client-side feature flags, import PostHog into your Svelte component and check if the feature is enabled in `onMount`, which only runs in the browser.
 
 ```js file=routes/+page.svelte
 <script>
   import posthog from 'posthog-js'
-  import { browser } from '$app/environment'
   import { onMount } from 'svelte'
   
   let coolFeature = $state(false)
   
   onMount(() => {
-    if (browser) {
-      coolFeature = posthog.isFeatureEnabled('cool-feature')
-    }
+    coolFeature = posthog.isFeatureEnabled('cool-feature')
   })
 </script>
 
@@ -143,7 +143,7 @@ export async function load() {
 }
 ```
 
-See our [JavaScript Web](/docs/libraries/js/usage#feature-flags) and [Node](/docs/libraries/node#feature-flags) docs for more details.
+See our [JavaScript Web](/docs/libraries/js/usage#feature-flags) and [Node](/docs/libraries/node#get-feature-flag) docs for more details.
 
 ## Configuring session replay for server-side rendered apps
 

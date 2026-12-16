@@ -24,6 +24,7 @@ import { IconDay, IconLaptop, IconNight } from '@posthog/icons'
 import { themeOptions } from '../hooks/useTheme'
 import qs from 'qs'
 import usePostHog from '../hooks/usePostHog'
+import { LEARN_VIDEOS, learnVideoUrl } from '../components/Learn/LearnTV/videos'
 
 declare global {
     interface Window {
@@ -499,6 +500,29 @@ export interface AppSettings {
     [key: string]: AppSetting
 }
 
+// Learn TV videos open like the /demo video, tall enough for the details and transcript under the player.
+const LEARN_TV_WINDOW: AppSetting = {
+    toolbar: true,
+    size: {
+        min: {
+            width: 960,
+            height: 1000,
+        },
+        max: {
+            width: 960,
+            height: 1000,
+        },
+        fixed: true,
+        autoHeight: true,
+    },
+    position: {
+        center: true,
+    },
+    modal: {
+        type: 'standard',
+    },
+}
+
 const appSettings: AppSettings = {
     '/': {
         size: {
@@ -890,22 +914,6 @@ const appSettings: AppSettings = {
             center: true,
         },
     },
-    '/context-warehouse': {
-        size: {
-            min: {
-                width: 750,
-                height: 500,
-            },
-            max: {
-                width: 1000,
-                height: 1000,
-            },
-            fixed: false,
-        },
-        position: {
-            center: true,
-        },
-    },
     '/signup': {
         size: {
             min: {
@@ -917,6 +925,23 @@ const appSettings: AppSettings = {
                 height: 750,
             },
             fixed: true,
+        },
+    },
+    '/connect/discord': {
+        size: {
+            min: {
+                width: 470,
+                height: 299,
+            },
+            max: {
+                width: 470,
+                height: 299,
+            },
+            fixed: true,
+            autoHeight: true,
+        },
+        position: {
+            center: true,
         },
     },
     '/connect/posthog/redirect': {
@@ -1014,22 +1039,6 @@ const appSettings: AppSettings = {
             center: true,
         },
     },
-    '/vibe-check': {
-        size: {
-            min: {
-                width: 750,
-                height: 575,
-            },
-            max: {
-                width: 750,
-                height: 575,
-            },
-            fixed: true,
-        },
-        position: {
-            center: true,
-        },
-    },
     'research-talk': {
         size: {
             min: {
@@ -1071,6 +1080,8 @@ const appSettings: AppSettings = {
             type: 'standard',
         },
     },
+    // One window entry for each Learn TV video, built from the video list.
+    ...Object.fromEntries(LEARN_VIDEOS.map((video) => [learnVideoUrl(video), LEARN_TV_WINDOW])),
     '/changelog-video': {
         size: {
             min: {
@@ -1595,9 +1606,6 @@ const appSettings: AppSettings = {
     '/forum/t/:topic': { toolbar: true },
     '/forum/t/:topic/tags': { toolbar: true },
     '/forum/p/:permalink': { toolbar: true },
-    '/hog': {
-        toolbar: true,
-    },
     '/changelog': {
         toolbar: true,
     },

@@ -196,7 +196,12 @@ test('Twig clicks use current consent and SDK, and create profiles only for a ha
     // Every Learn overview shares LearnLanding, which owns the Explore Twig handoff.
     const Landing = component('./LearnLanding.tsx', window, {
         '@posthog/brand/hoggies': { HedgehogEinstein: () => null, HedgehogRobot: () => null },
-        '@posthog/icons': { IconBook: () => null, IconPlay: () => null, IconTerminal: () => null },
+        '@posthog/icons': {
+            IconBook: () => null,
+            IconPlay: () => null,
+            IconTerminal: () => null,
+            IconVideoCamera: () => null,
+        },
         'components/OSButton': Button,
         'components/Products/ReaderViewProduct': { PRODUCT_SURFACE_H1: '' },
         '../../constants': { TWIG_URL: twigUrl },
@@ -204,6 +209,8 @@ test('Twig clicks use current consent and SDK, and create profiles only for a ha
         '../../hooks/usePocketGuideCounts': () => ({}),
         '../../hooks/usePostHog': () => window.posthog,
         './PocketGuides/Cover': () => null,
+        './LearnTV/VideoCard': () => null,
+        './LearnTV/videos': { LEARN_VIDEOS: [] },
         './PocketGuides/bookOpening': { openPocketGuide: () => undefined },
         './PocketGuides/bookModel': { learnChapterPath: (base: string) => base, useBookPages: () => [] },
     })
@@ -253,16 +260,22 @@ for (const initiallyAvailable of [false, true]) {
     } at mount) once`, (t) => {
         const { window, root } = browser(t)
         const snippetCalls: unknown[] = []
+        const chaptersMarkedRead: unknown[][] = []
         window.posthog = initiallyAvailable ? { capture: (...args: unknown[]) => snippetCalls.push(args) } : undefined
-        let reachedEnd: (entries: Array<{ isIntersecting: boolean }>) => void = () =>
-            assert.fail('The chapter observer must mount')
+        type Intersection = { target: Element; isIntersecting: boolean }
+        let intersect: (entries: Intersection[]) => void = () => assert.fail('The chapter observer must mount')
+        let observed: Element[] = []
+        const show = (sentinel: 'halfway' | 'end') =>
+            intersect([{ target: observed[sentinel === 'halfway' ? 0 : 1], isIntersecting: true }])
         let disconnected = false
         window.IntersectionObserver = class {
-            constructor(callback: typeof reachedEnd) {
-                reachedEnd = callback
+            constructor(callback: typeof intersect) {
+                intersect = callback
+                observed = []
             }
             observe(target: Element) {
                 assert.ok(target.isConnected)
+                observed.push(target)
             }
             disconnect() {
                 disconnected = true
@@ -283,12 +296,19 @@ for (const initiallyAvailable of [false, true]) {
                 useStaticQuery: () => ({ pages: { nodes: [{ body: 'chapter', fields: { slug: '/chapter' } }] } }),
             },
             'gatsby-plugin-mdx': { MDXRenderer: passthrough },
-            'lucide-react': { BookOpen: () => null },
+            'lucide-react': { BookOpen: () => null, Check: () => null },
             'components/Link': passthrough,
             'components/OSButton': passthrough,
             '../../../hooks/usePocketGuideCounts': () => ({}),
             './Cover': () => null,
             './bookOpening': { openPocketGuide: () => undefined },
+            './chapterProgress': {
+                useMarkChapterRead:
+                    () =>
+                    (...args: unknown[]) =>
+                        chaptersMarkedRead.push(args),
+                useReadChapterSlugs: () => new Set(),
+            },
             './bookContext': { useEntry: () => ({}) },
             '../../../context/App': { useAppWindows: () => ({ windows }) },
             '../../../constants/pocketGuides': {
@@ -310,13 +330,16 @@ for (const initiallyAvailable of [false, true]) {
                 React.createElement(Surface, { volumeId: 'product-analytics', chapter: '101', basePath: '/learn' })
             )
         )
-        reachedEnd([{ isIntersecting: true }])
         const tick = (seconds: number) => {
             for (let second = 0; second < seconds; second++) {
                 for (const callback of [...timers]) callback()
             }
         }
         tick(initiallyAvailable ? 9 : 11)
+        assert.equal(chaptersMarkedRead.length, 0)
+        show('halfway')
+        assert.deepEqual(chaptersMarkedRead, [['product-analytics', '101']])
+        show('end')
         const captures: unknown[][] = []
         window.posthog = { capture: (...args: unknown[]) => captures.push(args) }
         assert.equal(captures.length, 0)
@@ -327,7 +350,7 @@ for (const initiallyAvailable of [false, true]) {
             )
         )
         tick(10)
-        reachedEnd([{ isIntersecting: true }])
+        show('end')
         assert.equal(captures.length, 1)
         assert.equal(captures[0][0], 'learn_chapter_engaged')
         assert.deepEqual(JSON.parse(JSON.stringify(captures[0][1])), {
@@ -335,6 +358,7 @@ for (const initiallyAvailable of [false, true]) {
             chapter: '101',
             threshold: '10_visible_seconds_and_end_reached',
         })
+        assert.deepEqual(chaptersMarkedRead, [['product-analytics', '101']])
         assert.deepEqual(snippetCalls, [])
         assert.equal(timers.size, 0)
         act(() => root.unmount())

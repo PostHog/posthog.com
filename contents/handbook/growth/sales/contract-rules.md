@@ -37,17 +37,18 @@ Beyond optimization, we offer discounts based on three levers:
 - **$500-999k:** 40% base discount
 - **$1M+:** Contact us for custom pricing
 
-> Two things to be clear on when working out which tier applies:
+> Three things to be clear on when working out which tier applies:
 >
 > - **It's credit value, not cash.** The tier is set by the amount of credit the customer receives (the pre-discount, list-price value), not the amount they pay us after discounts.
 > - **It's per contract year, not per term.** On a multi-year deal, use the credit allocated for a single contract year. A 2-year deal with $250k of credit a year sits in the $250-499k tier at 35%, not the $500-999k tier at 40% — the reward for paying for more of the term upfront is the timing of cash lever below, not a bigger volume tier.
+> - **The credit purchase must be sized in good faith to cover the customer's forecasted usage for the full contract year.** A purchase that clearly covers only part of the year doesn't qualify for a volume discount.
 
 #### 2. Timing of cash discount (additive)
 - **Net 30 (our standard):** No additional discount
 - **Multi-year deals:** +2.5% per additional year paid upfront (+2.5% for 2 years, +5% for 3 years. capped at +5%)
 - **Extended payment terms:** -2.5% for every 15 days beyond Net 30 (e.g., Net 60 = -5% from total discount)
 
-> Note: We require upfront payment for all discounted contracts. Quarterly or split payment terms are not available as they impact our cash flow and add administrative overhead. If the full projected amount exceeds budget, customers can purchase fewer credits upfront at the corresponding discount tier and then add more later. 
+> Note: We require upfront payment for all discounted contracts. Quarterly or split payment terms are not available as they impact our cash flow and add administrative overhead. If the full projected amount exceeds budget, customers can stay on monthly billing, or buy credits sized to a lower but credible 12-month forecast. A credible forecast starts from the customer's current run rate, annualized. A lower amount only qualifies if we've agreed a concrete plan with them to [bring usage down](/docs/billing/estimating-usage-costs) (the specific changes, the saving from each, and when they'll make them).
 
 #### 3. Ability to forecast - mutual commitment to timing (additive)
 
@@ -69,6 +70,8 @@ Beyond optimization, we offer discounts based on three levers:
 **If timelines change:** We will handle these on a case by case basis, but the default is to withdraw the additional discount if the customer does not sign an order form by the time that was originally agreed. 
 
 > You shouldn't offer discounts above the levels outlined here. If you go outside of these rules without clearing it with <TeamMember name="Ben Bradley" showOnlyFirstName photo /> (TAEs or TAMs) or <TeamMember name="Simon Fisher" showOnlyFirstName photo /> (CSMs), you should assume by default that the deal will not count toward your quota.
+>
+> The numbers on this page are also kept as data in <PrivateLink url="https://github.com/PostHog/deal-desk/blob/main/contract-rules.json">contract-rules.json</PrivateLink> (PostHog team only). When you change a rule on this page, change it in that file at the same time.
 
 ### Contract term length
 
@@ -84,7 +87,7 @@ One-off free credits appear on order forms in three cases: [contract buyouts](#c
 
 ### Why we require up-front payment for credit purchases
 
-We've found that split payment terms create friction for both teams – customers chasing internal approvals, us chasing invoices, nobody focused on delivering value. When customers pay quarterly or monthly, they often consume credits faster than they pay for them, effectively turning us into a line of credit. We are vendors, not lenders. Our focus is on [building the best product](/handbook/how-we-make-money), not managing accounts receivable. Up-front payments keep everyone focused on customer success and let us invest cash immediately into building features and support. If a customer needs payment flexibility, we're happy to adjust the credit amount and discount, per guidelines above, to fit their budget while maintaining up-front payment.
+We've found that split payment terms create friction for both teams – customers chasing internal approvals, us chasing invoices, nobody focused on delivering value. When customers pay quarterly or monthly, they often consume credits faster than they pay for them, effectively turning us into a line of credit. We are vendors, not lenders. Our focus is on [building the best product](/handbook/how-we-make-money), not managing accounts receivable. Up-front payments keep everyone focused on customer success and let us invest cash immediately into building features and support. If a customer can't pay for a full year up front, they can stay on monthly billing, or buy credits sized to a lower but credible 12-month forecast at whatever tier that amount qualifies for. We don't split payments, and we don't discount a purchase that only covers part of the year.
 
 ### Credit for case studies
 
@@ -172,7 +175,7 @@ If you believe you have a customer who falls into one of these categories and wo
 
 ## Additional credit purchase
 
-It's often difficult to right-size the credit needed for a longer term plan, so customers can buy additional credit in the first half of a contract term (e.g. 6 months for an annual plan). See [when they don't have enough credit to cover their term](#when-they-dont-have-enough-credit-to-cover-their-term) for how those purchases are priced. Within the first 6 months given our billing usage reports we should be able to predict whether the customer is going to run out of credit or not. There are also alerts set up in `#sales-alerts` to help notify account owners about this.
+It's often difficult to right-size the credit needed for a longer term plan, so customers can buy additional credit in the first half of their full contract term. On an annual plan, that is the first 6 months. On a multi-year contract that is paid up front, it is the first half of the whole term, not of each contract year. For example, on a 3-year contract that was paid up front, the customer can buy additional credit until the end of month 18. For multi-year contracts paid yearly, see [paid yearly](#paid-yearly). See [when they don't have enough credit to cover their term](#when-they-dont-have-enough-credit-to-cover-their-term) for how those purchases are priced. Within the first 6 months given our billing usage reports we should be able to predict whether the customer is going to run out of credit or not. There are also alerts set up in `#sales-alerts` to help notify account owners about this.
 
 ## Price guarantees & lock-ins
 
@@ -202,7 +205,7 @@ The dates for the subsequent invoices are in the `Contract Setup` Google calenda
 
 If a customer wishes to use subsequent year's credit early they must agree to pay the invoice for that year early before the credit is transferred.
 
-The additional credit purchase applies to each year separately, e.g. they can purchase additional credits at the same discount level in the first 6 months of each year.
+If a customer on a contract paid yearly needs more credit, ask them to pay the next year's invoice early. Do not offer an additional credit purchase order form as the first option. The [additional credit purchase](#additional-credit-purchase) window (the first half of the full term) is for multi-year contracts paid up front.
 
 You can see a signed multi-year contract set up in this way by navigating to Documents -> Examples (folder) inside of [PandaDoc](https://app.pandadoc.com).
 
@@ -243,6 +246,16 @@ Confirm ahead of the customer signing the order form that they are happy and set
 Do not change the payment terms or the payment method on the order form to allow credit card.
 
 > We absolutely do not allow payment by check. This is made clear on order forms. 
+
+### Payment currency
+
+We invoice in USD and only accept bank transfer payments in USD. We do not accept non-USD bank transfers for credits bought via an order form. This is because:
+
+- PostHog Inc is a US entity, and our billing system is USD-only.
+- A non-USD bank transfer needs manual Stripe reconciliation, and no team owns that process today.
+- Any FX risk on a non-USD payment falls on PostHog.
+
+If a customer can't pay in USD by bank transfer, they can stay on (or move to) a monthly self-serve plan and pay by credit card in their local currency. 
 
 ## Contract buyouts
 

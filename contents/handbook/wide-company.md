@@ -8,7 +8,7 @@ Part of our strategy is to provide all the tools in one for evaluating feature s
 
 ## Speed
 
-This means we need to ship a _lot_ of products into one platform. We can see a need for at least 20. That's a lot of engineering work.
+This means we need to ship a _lot_ of products into one platform. We can see a need for at least 20. That's a lot of engineering work. Right now we are focused on making our existing products better rather than adding new ones, but we will build more products in the future (see [deciding which products we build](/handbook/which-products)).
 
 After we'd started hiring, we asked ourselves a question – how could we structure the company to optimize for speed above everything else? 
 
@@ -33,7 +33,7 @@ We deliberately keep the number of levels and people managers at PostHog to the 
 
 This means that, if you need something or need to flag an issue, you are strongly encouraged to communicate _directly_ with the person or team working on the thing you care about. We want to avoid people going up and down the org chart via managers as much as possible. 90% of the time, this approach means you'll get what you need faster. 10% of the time, this might cause a tiny bit of confusion if what you are asking for doesn't beautifully align with that team's objectives. We believe that trade-off is ok - we'll figure it out. 
 
-We have a tiny exec team - this is what they are responsible for:
+We have a tiny <SmallTeam slug="blitzscale">exec team</SmallTeam> - this is what they are responsible for:
 - Set the overall direction and strategy for PostHog
 - Decide which products to build
 - Make key people decisions (e.g. who to hire, pay, disciplinary issues)

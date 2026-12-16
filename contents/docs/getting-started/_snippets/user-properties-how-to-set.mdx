@@ -27,8 +27,8 @@ client.setPersonProperties({
 
 ```python
 posthog.capture(
-    'distinct_id',
-    event='$set',
+    '$set',
+    distinct_id='distinct_id',
     properties={
         '$set': {'name': 'Max Hedgehog'},
         '$set_once': {'initial_url': '/blog'}
@@ -96,7 +96,7 @@ posthog.capture("distinct_id", "$set", new HashMap<String, Object>() {
 
 ```rust
 use std::collections::HashMap;
-use posthog_rs::Event;
+use posthog::Event;
 
 let mut event = Event::new("$set", "distinct_id");
 

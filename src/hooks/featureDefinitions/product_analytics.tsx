@@ -43,7 +43,7 @@ export const productAnalyticsFeatures = {
             description: 'Track purchase value, LTV, and other revenue metrics',
         },
         predictive_insights: {
-            name: 'Predictive insights',
+            name: 'AI-powered metric alerts',
             description: 'AI-powered alerts when metrics change',
         },
         real_time_view: {
@@ -280,7 +280,7 @@ export const productAnalyticsFeatures = {
         summary: {
             name: 'Group analytics',
             description: 'Track metrics at a company and account level',
-            url: '/profiles',
+            url: '/docs/product-analytics/group-analytics',
             docsUrl: '/docs/product-analytics/group-analytics',
         },
         features: {

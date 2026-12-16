@@ -39,6 +39,7 @@ Add the plan as an account note in PostHog Customer Analytics on the account's p
 7. **Who are the key players?** List the stakeholders – champions, budget holders, technical evaluators, and end-users – and where you stand with each.
 
 #### Ongoing updates
+
 1. What did you do with them last week.
 2. Any risks to flag or opportunities you are working
 3. Who are you talking to
@@ -61,8 +62,9 @@ These aren't emergencies yet, but they should make you pay closer attention. Man
 | Product turned off because of cost | Contraction often comes before churn |
 | Champion changed roles or left | Your internal advocate is gone |
 | Support tickets spiking | Something is broken or frustrating |
-| Single product usage | Low switching cost, easy to replace |
-| Data exported to external warehouse only | PostHog becomes a pipe, not a destination |
+| Single product usage, especially 85%+ of MRR in one product on a B2C account | Low switching cost; a cost review only has to beat the one thing |
+| Data exported to external warehouse only, or a third-party CDP (Rudderstack, Segment, mParticle, Hightouch) in front of ingestion | PostHog becomes a pipe, not a destination. Nobody owns the CDP mapping, so our numbers drift and we lose the source-of-truth argument before the renewal |
+| Replay (or any product) trial ran but never converted to paid | A trial that failed tells us the platform ceiling is lower than we thought. Treat it as a whole-account signal, not a product-adoption miss |
 
 When you notice any of these, don't wait. Reach out, dig in, and address it before it compounds.
 
@@ -104,9 +106,9 @@ If a customer expresses interest in reducing their PostHog spend, view it as an 
 Tag the account `cost optimizing` in PostHog Customer Analytics while you work on it – see [cost optimization](/handbook/customer-success/cost-optimization) for what the tag is for and how we share these with the team.
 
 - **First, help them do what they asked, fast.** At this point, the customer already decided that they need to cut costs, so don't lead with discovery questions that may suggest an effort to talk them out of that decision. Take action on their request first. Gather context along the way or after.
-- **Give them actionable ways to reduce spend.** This is where your product expertise comes into play - what are the concrete levers they can pull to reduce spend? [Customer health check](/handbook/customer-success/health-checks#are-they-paying-for-things-they-dont-need) is a good starting point to identify opportunities to reduce billing waste.
+- **Give them actionable ways to reduce spend.** This is where your product expertise comes into play - what are the concrete levers they can pull to reduce spend? [Customer health check](/handbook/customer-success/health-checks#are-they-paying-for-things-they-dont-need) is a good starting point to identify opportunities to reduce billing waste. If their engineers will make the changes, [hand them a doc they can implement from](/handbook/customer-success/cost-optimization#when-engineers-will-make-the-changes).
 - **Be transparent about trade-offs, but frame them as information, not as warnings.** The goal is to help them make an informed decision, not to reopen the question. For example, if they don't want to pay for Product Analytics, let them know we'll stop ingesting events past the free tier. Frame this as "here's what to expect" rather than "are you sure?" Proactively flag non-obvious dependencies between products too; if you’re not sure, do some digging - use <PrivateLink url="https://posthog.slack.com/archives/C07TQR0V16U">#ask-max</PrivateLink>, PostHog AI, ask the rest of the sales team, or ask the relevant product team in Slack (and [add some commentary](/handbook/customer-success/how-we-work#working-with-engineering-teams) so they can better assist you).
-- **Consider proposing a target spend.** Once you've acted on their initial request, consider aligning on a target monthly spend. You can then work backwards from that goal to improve their implementation and shape how you support them going forward.
+- **Agree on a target monthly spend.** Once you've acted on their initial request, ask what budget they have in mind, or propose a target if they don't have one. Without a specific number, you can't tell if your changes are enough or if they still plan to cut further. Work backwards from that target to improve their implementation and shape how you support them going forward.
 - **Pause any cross-selling or expansion work until they're at their target monthly spend.** You make the call on when the relationship is stable enough to recommend increased adoption of our products, but it's a safe bet to pause on this while they're in the process of lowering their spend.
 
 **Billing waste:**
@@ -135,13 +137,14 @@ Most churn follows predictable patterns. See [common churn reasons](/handbook/cu
 
 | Churn scenario | De-risking strategy |
 |----------------|---------------------|
-| **Champion leaves** | Multi-thread relationships across teams. The more users actively in PostHog, the less one departure matters. |
+| **Champion leaves** | Multi-thread relationships across teams. The more users actively in PostHog, the less one departure matters. When it happens, follow the [champion leaves playbook](/handbook/customer-success/champion-leaves). |
 | **Your contact is a coach, not a champion** | Identify and build a relationship with a [champion](/handbook/growth/sales/customer-journey#champions-and-coaches) who can make change happen. Your coach can help with introductions. |
-| **Customer builds internally or switches to competitor** | Drive multi-product adoption. Harder to replace five products than one. |
+| **Customer builds internally or switches to competitor** | Drive multi-product adoption. Harder to replace five products than one. A narrow footprint is the highest-risk shape: a B2C account that pays mostly for one product is one cost review from a cut, because the replacement calculation only has to beat the one thing. |
 | **Poor customer experience** | Stay on top of open issues proactively. Circle back before they have to follow up. Rebuild trust through responsiveness. |
 | **Customer can't extract value** | Offer workshops, training, or hands-on help building specific insights. Don't wait for them to ask. |
+| **Product trial that didn't convert** | A customer who tried a product (replay most commonly) and walked away has told us the platform's ceiling is lower than we thought. Treat it as a whole-account signal, not a product-adoption miss. Pull the thread on what the trial missed, and factor the lower ceiling into the renewal conversation. |
 | **Missing critical feature** | Loop in the relevant PM and engineering team. Be transparent about what we can and can't do. Make sure the request is also [tracked in Customer Analytics](/handbook/customer-success/feature-requests) |
-| **PostHog isn't trusted as source of truth** | Dig into data discrepancies. Often an implementation issue. If they're exporting everything to another tool, they're one step from leaving. |
+| **PostHog isn't trusted as source of truth** | Dig into data discrepancies. Often an implementation issue. If they're exporting everything to another tool, they're one step from leaving. Watch for a third-party CDP (Rudderstack, Segment, mParticle, Hightouch) sitting in front of PostHog: nobody at the customer owns the mapping, numbers drift, and we lose the source-of-truth argument before the renewal conversation starts. |
 | **Privacy/compliance concerns** | Help them understand [data controls](/docs/privacy/data-collection), [masking](https://posthog.com/docs/data-pipelines/transformations/template-url-masking), [privacy controls](/docs/session-replay/privacy), [cookieless tracking](/tutorials/cookieless-tracking), and [data deletion](/docs/privacy/data-storage#data-deletion) options. Often they assume they can't use features when they actually can. |
 
 For scenarios outside our control (acquisition, company shuts down, not ICP fit), document what happened and share learnings with the team. There's usually something we can learn even when we couldn't have changed the outcome.
@@ -164,6 +167,9 @@ Add the **Churn Risk** tag to the account in PostHog Customer Analytics if any o
 - Health score has been "Poor" for 4+ consecutive weeks
 - Contract is up for renewal in <90 days with negative engagement signals
 - They're not using PostHog as source of truth (all analysis happens externally)
+- A product trial (replay most commonly) ran during their tenure and didn't convert to paid
+- A third-party CDP (Rudderstack, Segment, mParticle, Hightouch) sits in front of PostHog on a narrow-footprint account
+- A single product accounts for 85%+ of their MRR on a B2C account with 2 or fewer billable products
 
 **When in doubt, flag it.** It's easier to remove a flag than to explain why we didn't see a churn coming.
 
@@ -180,6 +186,20 @@ When you flag an account as at risk, add the **Churn Risk** tag to the account i
 - What you are doing to mitigate the churn
 
 Adding the tag triggers a PostHog workflow that automatically posts to the #customer-churn Slack channel. This keeps the team informed and surfaces accounts that might need additional support or visibility.
+
+**Set the Churn competitive solution property**
+
+On the same account, also set the **Churn competitive solution** property. It records where the customer plans to go instead of PostHog Cloud, and why. Pick the closest option from what you know:
+
+| Option | Use when the customer plans to move to |
+|--------|----------------------------------------|
+| Self-hosted PostHog | Our open-source, self-hosted deployment |
+| NoHog | A solution they build and manage themselves |
+| Other Vendor | A competitor product |
+
+Each option has a reason attached: **cost**, **data residency**, or **other security/privacy**. If you don't know the full answer yet, make your best guess and update it as you learn more. Confirm it when the account churns.
+
+We use this property to see which alternatives we lose customers to and why, across all at-risk and churned accounts. A single note tells us about one account. This property lets us spot patterns and share those with the wider PostHog.
 
 **2. Weekly at-risk account review**
 
@@ -219,7 +239,7 @@ Once flagged, your job is to diagnose and act:
 
 ### When churn happens
 
-Not every at-risk account can be saved. When a customer churns, write a retro and share it in #customer-churn as soon as possible while the details are fresh. See [learn from churn](/handbook/customer-success/customer-churn-retros) for the template and guidance.
+Not every at-risk account can be saved. When a customer churns, write a retro and share it in #customer-churn as soon as possible while the details are fresh. See [learn from churn](/handbook/customer-success/customer-churn-retros) for the template and guidance. Make sure the [Churn competitive solution](#internal-process) property on the account shows where they went and why.
 
 ---
 
@@ -237,5 +257,3 @@ Not every at-risk account can be saved. When a customer churns, write a retro an
 | Churn retros in #customer-churn | Within 1 week of churn |
 
 The best churn prevention is never needing to prevent churn. Build the habits, check implementation health, drive behavioral product adoption, and catch problems early.
-
-

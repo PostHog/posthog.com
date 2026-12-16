@@ -46,7 +46,7 @@ The credit expiry date comes from the customer's metadata in Stripe (`annual_pla
 
 Check the order form dates against <PrivateLink url="https://billing.posthog.com/admin/">billing admin</PrivateLink> or Stripe when you start a renewal. If they don't match, you own the cleanup as the account owner:
 
-1. Ask the revops team in #team-revops which date is correct, and ask them to correct the metadata if the order form is right.
+1. Ask the <SmallTeam slug="revops">revops team</SmallTeam> in #team-revops which date is correct, and ask them to correct the metadata if the order form is right.
 2. Add a comment on the opportunity that records both dates, the confirmed date, and the reason they differ. The next person on the account must not have to repeat the investigation.
 3. Update the renewal opportunity dates to the confirmed dates, including the close date and the contract start date.
 
@@ -59,6 +59,12 @@ Do this as soon as you find the mismatch. The renewal dates drive the ping in #s
 If a customer has a balance when their contract ends, the credits expire and they move to monthly payments. We have [rules](/handbook/growth/sales/contract-rules#when-they-will-end-the-contract-term-with-credit-remaining) to let customers carry over credits on a flat renewal or higher.
 
 If you spot a customer trending this way, reach out early to explain the credit expiry and the options. Use the call to explore projected growth and other use cases. Start the renewal conversation 3 months out so you have time to explore new features and figure out if the carry-over is worth it for them.
+
+### Customers moving to monthly
+
+If a customer moves to monthly payments at the end of their contract, even for one month, set the renewal opportunity to Closed - Lost. Set the Loss Reason to `Moved to monthly`.
+
+When you start to move them back to credits, do not reopen the old renewal opportunity. Create a new opportunity with the record type "Existing - Convert to Annual" and the type "Annual Contract" (see [opportunity record types](/handbook/growth/sales/crm#opportunity-record-types)). When this opportunity is Closed Won, Salesforce creates the next renewal opportunity automatically.
 
 ### Customers with irregular contracts
 

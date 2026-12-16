@@ -5,7 +5,7 @@ import usePostHog from '../../../hooks/usePostHog'
 
 import { Logo } from '@posthog/brand/logo'
 
-import { PocketGuideVolume, pocketGuideUrl } from '../../../constants/pocketGuides'
+import { POCKET_GUIDE_VOLUMES, PocketGuideVolume, pocketGuideUrl } from '../../../constants/pocketGuides'
 
 import { volumeArt } from './volumeArt'
 import { openPocketGuide } from './bookOpening'
@@ -15,7 +15,7 @@ interface CoverProps {
     /** Guides inside it (the 101 isn't counted), printed the way a series prints its contents. */
     count: number
     /** Which surface this cover sits on. Required so every open is attributable. */
-    placement: 'shelf' | 'self_driving_page' | 'product_docs'
+    placement: 'shelf' | 'self_driving_page' | 'product_docs' | 'your_learning'
     /** Override the volume entry route when linking directly into its reader. */
     to?: string
     /** Optional extra tracking for a cover used as a Learn resource choice. */
@@ -37,14 +37,16 @@ function Frame({ token, children }: { token: string; children: React.ReactNode }
     )
 }
 
-// Fit the longest word without losing the cover’s proportional type scale.
+// Every cover title uses one size, so short titles don't look bigger than long ones. The size is 2.4em, or smaller
+// if the longest word on any cover (today "Observability") would not fit the cover's width at 2.4em.
 const TITLE_EM_PER_CHAR = 0.62
+const LONGEST_TITLE_WORD = Math.max(
+    ...POCKET_GUIDE_VOLUMES.flatMap((volume) => volume.title.split(/\s+/).map((word) => word.length))
+)
+const TITLE_FONT_SIZE = `min(2.4em, ${(100 / (LONGEST_TITLE_WORD * TITLE_EM_PER_CHAR)).toFixed(2)}cqi)`
 
 function Masthead({ title }: { title: string }): JSX.Element {
     // All dimensions share the cover's scale, independent of the surrounding page's type size.
-    const long = title.length > 12
-    const longestWord = Math.max(...title.split(/\s+/).map((word) => word.length))
-    const fit = `${(100 / (longestWord * TITLE_EM_PER_CHAR)).toFixed(2)}cqi`
     return (
         <header>
             {/* Wordmark only, pinned black: the cover is white stock in both themes. */}
@@ -54,7 +56,7 @@ function Masthead({ title }: { title: string }): JSX.Element {
             </p>
             <h3
                 className="font-bold leading-tight text-black [hyphens:none] [overflow-wrap:normal]"
-                style={{ margin: '0.25em 0 0', fontSize: `min(${long ? '2.4em' : '3em'}, ${fit})` }}
+                style={{ margin: '0.25em 0 0', fontSize: TITLE_FONT_SIZE }}
             >
                 {title}
             </h3>
@@ -74,7 +76,11 @@ function ComingSoonSash(): JSX.Element {
     )
 }
 
-function CoverBody({ volume, count }: Omit<CoverProps, 'placement'>): JSX.Element {
+function CoverBody({
+    volume,
+    count,
+    isCountShown = true,
+}: Omit<CoverProps, 'placement'> & { isCountShown?: boolean }): JSX.Element {
     const Art = volumeArt(volume.id)
     return (
         <Frame token={volume.token}>
@@ -95,7 +101,7 @@ function CoverBody({ volume, count }: Omit<CoverProps, 'placement'>): JSX.Elemen
                 className="flex shrink-0 items-baseline justify-end gap-2 uppercase tracking-wider text-gray"
                 style={{ fontSize: '1.1em' }}
             >
-                {!volume.comingSoon && (
+                {!volume.comingSoon && isCountShown && (
                     <span className="tabular-nums">
                         {count} {count === 1 ? 'guide' : 'guides'}
                     </span>
@@ -147,7 +153,7 @@ export default function Cover({ volume, count, placement, to, onOpen }: CoverPro
                 className="relative [transform-origin:left_center] [transform-style:preserve-3d] [backface-visibility:hidden]"
             >
                 <div className="transition-transform duration-300 ease-out [transform-origin:left_center] [transform-style:preserve-3d] motion-safe:group-hover:[transform:rotateY(-9deg)_translateY(-4px)] motion-safe:group-hover:drop-shadow-2xl">
-                    <CoverBody volume={volume} count={count} />
+                    <CoverBody volume={volume} count={count} isCountShown={placement !== 'your_learning'} />
                 </div>
             </div>
         </Link>

@@ -3,6 +3,7 @@ import { QuestionData, StrapiRecord } from 'lib/strapi'
 import useSWR from 'swr'
 import { useUser } from 'hooks/useUser'
 import usePostHog from 'hooks/usePostHog'
+import { HeldForReviewError, throwIfHeldForReview } from '../heldForReview'
 
 type UseQuestionOptions = {
     data?: StrapiRecord<QuestionData>
@@ -209,7 +210,7 @@ export const useQuestion = (id: number | string, options?: UseQuestionOptions) =
                 mutate(optimisticData, false)
             }
 
-            const data = await fetch(`${process.env.GATSBY_SQUEAK_API_HOST}/api/replies`, {
+            const res = await fetch(`${process.env.GATSBY_SQUEAK_API_HOST}/api/replies`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -231,7 +232,14 @@ export const useQuestion = (id: number | string, options?: UseQuestionOptions) =
                         },
                     },
                 }),
-            }).then((res) => res.json())
+            })
+            const data = await res.json()
+            throwIfHeldForReview(data)
+            if (!res.ok) {
+                throw new Error(
+                    data?.error?.message || data?.message || 'The reply could not be posted. Please try again.'
+                )
+            }
 
             posthog?.capture('squeak reply', {
                 questionId: questionID,
@@ -243,6 +251,11 @@ export const useQuestion = (id: number | string, options?: UseQuestionOptions) =
 
             return data
         } catch (error) {
+            if (error instanceof HeldForReviewError) {
+                mutate(questionData, false)
+                throw error
+            }
+
             posthog?.capture('squeak error', {
                 source: 'useQuestion.reply',
                 questionId: questionID,

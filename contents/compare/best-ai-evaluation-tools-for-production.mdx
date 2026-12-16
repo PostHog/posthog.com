@@ -47,9 +47,9 @@ PostHog captures [traces](/docs/ai-observability/traces), [generations](/docs/ai
 
 | | |
 |---|---|
-| **Eval types** | LLM-as-judge with five ready templates (relevance, helpfulness, jailbreak, hallucination, toxicity), code-based checks, and local sentiment analysis |
+| **Eval types** | LLM-as-judge with a [library of templates](/docs/ai-evals/judge-methods#built-in-templates) for answer quality, safety, agent behavior, user insights, cost, speed, code-based checks, and local sentiment analysis |
 | **Observability** | Scores stored as events next to traces, replays, and flags – query them with SQL, put quality next to retention or conversion |
-| **CI/CD** | An [MCP server](/mcp) to create and run evals from Claude Code, Cursor, or any agent |
+| **CI/CD** | An [MCP server](/mcp) to create and run evals from Claude Code, Codex, Grok Build, or any agent |
 | **Pricing** | Free tier of 100K AI observability events/mo; judge evals use your own model key; $0.00035/event after (with volume discounts) |
 | **License** | Open source (MIT) |
 
@@ -181,7 +181,7 @@ PostHog captures [traces](/docs/ai-observability/traces), [generations](/docs/ai
 <details>
 <summary>How is PostHog different from other LLM evaluation tools?</summary>
 
-Every other tool stops at the trace. PostHog stores eval scores as the same events that power [product analytics](/product-analytics), [session replay](/session-replay), [AI observability](/ai-observability), [error tracking](/error-tracking), [APM](/logs), [flags](/feature-flags), and more – so a quality drop points straight at the users who hit it and the release that caused it.
+Every other tool stops at the trace. PostHog stores eval scores as the same events that power [product analytics](/product-analytics), [session replay](/session-replay), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [error tracking](/error-tracking), [APM](/logs), [flags](/feature-flags), and more – so a quality drop points straight at the users who hit it and the release that caused it.
 
 It's also the direction PostHog is built around: a **self-driving product** that acts on its own data. [Scouts](/blog/what-is-a-scout) read across your traces, evals, and product data, sort signal from noise, and an agent picks up what's worth fixing and opens a PR for you to review and merge. 
 

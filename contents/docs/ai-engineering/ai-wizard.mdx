@@ -4,7 +4,7 @@ title: AI wizard
 
 import WizardInstall from "getting-started/_snippets/wizard.mdx";
 
-The PostHog wizard is an agentic CLI tool that uses AI to set up and manage PostHog in your codebase. By default, it installs and instruments PostHog for you with a single command: `npx -y @posthog/wizard@latest`.
+The PostHog wizard is an agentic CLI tool that uses AI to set up and manage PostHog in your codebase. By default, it installs and instruments PostHog for you with a single command: `npx hog@latest wizard`, which runs it through [hog](/cli), the PostHog CLI.
 
 It does more than installation, though. The wizard can also audit an existing integration, migrate you from another vendor, upload source maps, set up Revenue Analytics, and diagnose configuration issues – so it's just as useful after you're up and running as it is on day one.
 
@@ -35,7 +35,7 @@ When it's done, your project is onboarded with:
 
 Running the wizard automatically:
 
-1. Authenticates your PostHog account
+1. Logs in to your PostHog account in the browser, or lets you create one if you don't have an account yet
 2. Installs the relevant **PostHog SDKs**
 3. Scans your codebase and app architecture
 4. Creates **custom events** based on real product flows
@@ -68,7 +68,7 @@ For the full walkthrough, see the [self-driving setup guide](/docs/self-driving/
 
 ## Commands
 
-Running `npx @posthog/wizard` starts the default integration flow. The wizard also supports the following commands:
+Running `npx hog@latest wizard` starts the default integration flow. The wizard also supports the following commands:
 
 | Command                                                        | What it does                                                                                                                                     |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -91,7 +91,7 @@ Running `npx @posthog/wizard` starts the default integration flow. The wizard al
 
 ### Audit subcommands
 
-`@npx @posthog/wizard audit` on its own runs the `events` audit. Pass a subcommand to run a specific one.
+`npx hog@latest wizard audit` on its own runs the `events` audit. Pass a subcommand to run a specific one.
 
 | Command                       | What it does                                   |
 | ----------------------------- | ---------------------------------------------- |

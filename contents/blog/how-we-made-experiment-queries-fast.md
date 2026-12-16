@@ -24,7 +24,7 @@ By September, p95 was down to 4 seconds and those failures were 14 times rarer, 
 
 [PostHog Experiments](/experiments) first shipped in December 2021 as a very minimal tool. Built on top of our [Feature Flags](/feature-flags), it was initially just a simple wrapper around [Product Analytics](/product-analytics) – a single funnel query with some statistical calculations on top.
 
-Over time, it evolved into a mature experimentation product. Today, we support many different metric types and aggregations, [Data Warehouse](/data-warehouse) sources, Bayesian and frequentist statistics, CUPED for variance reduction, winsorization for handling outliers, and holdout groups for measuring long-term effects of experimentation. If you need a mature experimentation tool, it's all here under one roof in PostHog.
+Over time, it evolved into a mature experimentation product. Today, we support many different metric types and aggregations, [Data Warehouse](/warehouse) sources, Bayesian and frequentist statistics, CUPED for variance reduction, winsorization for handling outliers, and holdout groups for measuring long-term effects of experimentation. If you need a mature experimentation tool, it's all here under one roof in PostHog.
 
 As our product grew, our customers did too. From a handful of small customers, we've grown to serve [some of the fastest-growing startups in the world](/customers). Some of them send hundreds of millions of events per day, with individual metric queries scanning terabytes of data.
 
@@ -34,7 +34,7 @@ By early this year, our system was choking on the load, and many of our largest 
 
 **Author** <TeamMember name="Robbie Coomber" photo />
 
-Our first step was to spin off a query performance team with the aim of improving query performance across the entire PostHog platform. We quickly built an MVP of query precomputation: [a library](https://github.com/PostHog/posthog/tree/master/products/analytics_platform/backend/lazy_computation) that different teams could use to precompute their queries.
+Our first step was to spin off a <SmallTeam slug="query-performance">query performance team</SmallTeam> with the aim of improving query performance across the entire PostHog platform. We quickly built an MVP of query precomputation: [a library](https://github.com/PostHog/posthog/tree/master/products/analytics_platform/backend/lazy_computation) that different teams could use to precompute their queries.
 
 There are different kinds of queries, but the kind this applies to best is a timeseries query – a series of time buckets over some range of time, which is exactly what experiments use.
 
@@ -80,11 +80,11 @@ We did this progressively and incrementally. There are many moving parts, and pa
 
 The biggest issue we ran into: a pilot customer had a metric return three different results in quick succession – in one case, the results were 35.2%, 41.6%, and 56.9%, just seconds apart. They had this correctness problem for several days, and we only found out after they complained.
 
-The issue was with ClickHouse, which we use as the cache. ClickHouse is a distributed database: data lives spread across several nodes. When you insert, one node accepts the rows and then forwards them to the nodes that store them – and by default, that forwarding happens asynchronously.
+The issue was with our warehouse, which we use as the cache. Our warehouse is a distributed database: data lives spread across several nodes. When you insert, one node accepts the rows and then forwards them to the nodes that store them – and by default, that forwarding happens asynchronously.
 
 So, we wrote the data, got an acknowledgment back, and marked the cache as ready, while the rows were still on their way to the other nodes. A read that followed immediately saw only part of the data, so it returned a lower number. As the remaining rows arrived, each following read saw more of the data, which is why the number kept changing.
 
-[The fix in this case was simple](https://github.com/PostHog/posthog/pull/62854): make the insert synchronous, so the write only returns once the nodes storing the data confirm they have it. This is a [configuration change](https://clickhouse.com/docs/en/operations/settings/settings#insert_distributed_sync), not a code change. But it was a wake-up call. We had missed the issue because our integration tests run on a single ClickHouse instance, where these problems cannot appear. We knew we couldn't rely on tests alone going forward.
+[The fix in this case was simple](https://github.com/PostHog/posthog/pull/62854): make the insert synchronous, so the write only returns once the nodes storing the data confirm they have it. This is a configuration change (`insert_distributed_sync`), not a code change. But it was a wake-up call. We had missed the issue because our integration tests run on a single warehouse instance, where these problems cannot appear. We knew we couldn't rely on tests alone going forward.
 
 We caught other issues, too. Cached buckets were aligned to calendar days in UTC, so an experiment started mid-day pulled in events from before its start, and some users ended up misclassified. 
 
@@ -139,7 +139,7 @@ These exposure events are roughly a tenth of the volume of flag events, giving e
 
 **Author** <TeamMember name="Rodrigo Iloro" photo />
 
-Until recently, when you opened an experiment with 30 metrics, your browser issued API calls for all 30 results at once. This is a problem, as we only allow a team 10 concurrent queries – a limitation designed to protect our ClickHouse cluster.
+Until recently, when you opened an experiment with 30 metrics, your browser issued API calls for all 30 results at once. This is a problem, as we only allow a team 10 concurrent queries – a limitation designed to protect our warehouse cluster.
 
 The remaining 20 would keep retrying until slots freed up, but that waiting counted toward their timeouts. Refreshing the page could then submit the same 30 queries again while the first batch was still running.
 
@@ -167,7 +167,7 @@ A system like this generates a constant stream of small questions:
 - Why did the canary flag this metric?
 - Why is this team suddenly reading ten times more data than last week?
 
-The answers are almost always somewhere in Grafana, or in the ClickHouse query log, but digging them out by hand is slow.
+The answers are almost always somewhere in Grafana, or in the warehouse query log, but digging them out by hand is slow.
 
 So we connected AI agents to these tools. Now we describe the problem in a prompt and get an investigation back minutes later. When the nightly canary flags a divergence, an agent pulls the logs and reconstructs which experiment and metric went wrong, and how. 
 

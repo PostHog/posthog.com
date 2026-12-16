@@ -38,7 +38,7 @@ James found Marius via a [hobby project](https://github.com/mariusandra/insights
 
 It didn’t take long to realize they should hire Marius full time. “Just from watching him do some actual work with us, it was really clear that he was very talented.”
 
-Today, Marius leads our <SmallTeam slug="product-analytics" />. He’s been instrumental in refactoring all our insights to use [SQL](/docs/sql), which fixes whole classes of bugs, and enables engineers to do [cool things in PostHog using SQL](/tutorials/hogql-sum-aggregation).
+Today, Marius leads our product analytics team. He’s been instrumental in refactoring all our insights to use [SQL](/docs/sql), which fixes whole classes of bugs, and enables engineers to do [cool things in PostHog using SQL](/tutorials/hogql-sum-aggregation).
 
 > **What we learned:** Great people will find ways to shine if you give them the chance. Contract work is a great way to do this, especially for early-stage companies. This initial trial with Marius was the genesis of our [SuperWeek / SuperDay process](/handbook/people/hiring-process#4-posthog-superday), which we use to make final decision on potential hires.
 
@@ -70,7 +70,7 @@ On a call, Jams explained Uber had built a bunch of internal tools like PostHog 
 
 James on Jams: “It was obvious. We were learning tons from him around how to make the platform more scalable. He'd worked at a ton of really impressive places, but we didn't go outbound looking for him. He was someone who'd used the project, or he thought it was cool, so he was already qualified, just being interested.”
 
-Jams masterminded our [migration from Postgres to Clickhouse](/blog/how-we-turned-clickhouse-into-our-eventmansion), and scaling PostHog, so it can handle billions of events. He remains one of our infrastructure gurus while he works on building our data warehouse with Eric.
+Jams masterminded our migration from Postgres to our own analytics warehouse, and scaling PostHog, so it can handle billions of events. He remains one of our infrastructure gurus while he works on building our data warehouse with Eric.
 
 > **What we learned:** Don’t just rely on job ads, especially early on. Your first users could be your best hires because they likely understand the problem you’re trying to solve. Many of our best hires have come from recommendations, communities, and serendipitous connections.
 

@@ -33,7 +33,9 @@ You'll be asked for:
 
 <SyncModes />
 
-All easybill tables are full refresh. Each sync replaces the contents of the table.
+The `documents` table supports incremental sync on `edited_at`. easybill updates `edited_at` each time a document changes, so each incremental sync fetches only the documents that changed after the last sync. You can also select full refresh for this table. The sync mode depends on your selection.
+
+The other tables (`document_payments`, `incoming_documents`, `customers`, `positions`, `projects`, `customer_groups`, `customer_contacts`, `time_trackings`, `tasks`, and `sepa_payments`) use full refresh. Their easybill endpoints don't have a filter on the last edit, so each sync replaces the contents of these tables.
 
 ## Configuration
 

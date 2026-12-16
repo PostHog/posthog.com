@@ -55,7 +55,7 @@ It was obvious we'd outgrown the export apps and needed a reliable, transparent,
 
 ## Temporal to the rescue
 
-Early in 2023, one of our engineers, [James Greenhill](/community/profiles/30174), opened an [RFC recommending using Temporal at PostHog](https://github.com/PostHog/meta/pull/99). Temporal is a workflow engine abstracting away the details of failure modes, retry logic, and timeouts. This enables developers to build and deploy rock-solid business logic. It's used by companies like Uber, Coinbase, Doordash, and Hashicorp, which have large data flows.
+Early in 2023, one of our engineers, <TeamMember name="James Greenhill" />, opened an [RFC recommending using Temporal at PostHog](https://github.com/PostHog/meta/pull/99). Temporal is a workflow engine abstracting away the details of failure modes, retry logic, and timeouts. This enables developers to build and deploy rock-solid business logic. It's used by companies like Uber, Coinbase, Doordash, and Hashicorp, which have large data flows.
 
 In Q2, we set a goal of "rock solid-batch processing" and [chose Temporal](https://github.com/PostHog/meta/pull/99) to build it because it helped solve issues like:
 
@@ -84,12 +84,12 @@ With this structure in place, we began working on improving reliability, transpa
 
 We prioritized improving reliability. As mentioned, Temporal supports retry and timeout logic per activity and workflow, which makes a big difference. All we needed was to tune this for our system and destinations. We did this in four main areas:
 
-**ClickHouse** 
+**Warehouse** 
 
 - [Spaced out retries](https://github.com/PostHog/posthog/pull/15558) when reconnecting to prevent failures if in use by another query.
 - Retry [connection errors](https://github.com/PostHog/posthog/pull/16574) which are likely network failures rather than outages.
-- Use [offline ClickHouse cluster](https://github.com/PostHog/posthog/pull/16470) to improve performance and allowable query length.
-- Sacrificed some performance to [de-duplicate batches](https://github.com/PostHog/posthog/pull/16354) by adding the `DISTINCT ON` clause because ClickHouse handles de-duplication asynchronously so it isn’t guaranteed at query time.
+- Use [offline warehouse cluster](https://github.com/PostHog/posthog/pull/16470) to improve performance and allowable query length.
+- Sacrificed some performance to [de-duplicate batches](https://github.com/PostHog/posthog/pull/16354) by adding the `DISTINCT ON` clause because our warehouse handles de-duplication asynchronously so it isn’t guaranteed at query time.
 
 **Postgres** 
 
@@ -140,7 +140,7 @@ The work to make exports transparent required us to improve encryption, too. Thi
 
 Finally, with improved reliability, we can put effort into improving performance. Based on our work so far, we’re confident there are many potential gains here. We know this because we repeatedly bumped up the timeout time or number of retries during development. We learned some exports took longer than initially expected ([over 30 minutes](https://github.com/PostHog/posthog/pull/16507)).
 
-A big performance gain was [implementing our own ClickHouse async client](https://github.com/PostHog/posthog/pull/16583), and then streaming results in Apache Arrow format. This helped us move away from the inefficient `JSONEachRow` form which takes ClickHouse 25-30 minutes to stream 800k rows (total of 5GB). The same 800k rows stream in 300MB and less than a minute with Apache Arrow.
+A big performance gain was [implementing our own warehouse async client](https://github.com/PostHog/posthog/pull/16583), and then streaming results in Apache Arrow format. This helped us move away from the inefficient `JSONEachRow` form which takes our warehouse 25-30 minutes to stream 800k rows (total of 5GB). The same 800k rows stream in 300MB and less than a minute with Apache Arrow.
 
 Other improvements also include running `BatchExportRuns` [simultaneously](https://github.com/PostHog/posthog/pull/16678) by scheduling them together and buffering backfills to prevent larger ones from starving all other workflows.
 
@@ -172,6 +172,5 @@ You can keep up with our progress and **provide feedback on our roadmap** in the
 
 - [How PostHog built an app server (from MVP to billions of events)](/blog/how-we-built-an-app-server)
 - [The modern data stack sucks](/blog/modern-data-stack-sucks)
-- [In-depth: ClickHouse vs Snowflake](/blog/clickhouse-vs-snowflake)
 
 <NewsletterForm />

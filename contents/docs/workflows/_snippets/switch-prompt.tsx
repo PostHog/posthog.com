@@ -1,0 +1,94 @@
+import React, { useEffect, useRef, useState } from 'react'
+import { IconCopy, IconSparkles } from '@posthog/icons'
+import OSButton from 'components/OSButton'
+import Link from 'components/Link'
+import {
+    createCopyController,
+    formatPromptForClipboard,
+    writeClipboardText,
+    type CopyController,
+    type CopyStatus,
+} from './copyPromptState'
+
+// The providers that the MCP's provider-import tools can move a team from
+const providers = ['Resend', 'Postmark', 'SendGrid', 'Mailgun', 'Mailchimp', 'Customer.io']
+
+type CopyPromptProps = {
+    prompt: string
+    skill?: string
+    label?: string
+}
+
+// The one box the Workflows docs use for "your agent can do this", so readers spot it on every page
+export function CopyPrompt({ prompt, skill, label = 'Ask your agent' }: CopyPromptProps): JSX.Element {
+    const [status, setStatus] = useState<CopyStatus>('idle')
+    const controllerRef = useRef<CopyController | null>(null)
+
+    useEffect(() => {
+        const controller = createCopyController({
+            writeText: (text) => writeClipboardText(text),
+            onStatusChange: setStatus,
+        })
+        controllerRef.current = controller
+        return () => {
+            controller.dispose()
+            controllerRef.current = null
+        }
+    }, [])
+
+    const textToCopy = formatPromptForClipboard(prompt, skill)
+    const buttonLabel = status === 'copied' ? 'Copied' : status === 'failed' ? 'Copy failed' : 'Copy'
+
+    return (
+        <div className="not-prose my-3 rounded border border-primary">
+            <div className="flex items-center gap-1.5 whitespace-nowrap rounded-t border-b border-primary bg-accent px-3 py-1.5 text-sm">
+                <IconSparkles className="size-4 shrink-0 text-purple" />
+                <span className="font-semibold text-purple">{label}</span>
+                <span className="hidden text-secondary @md:inline">
+                    with the <Link to="/docs/workflows/mcp">PostHog MCP</Link>
+                </span>
+                {skill && (
+                    <span className="ml-auto min-w-0 truncate font-code text-xs text-secondary">
+                        <Link to="/docs/workflows/skills" title={`Uses the ${skill} skill`}>
+                            {skill}
+                        </Link>
+                    </span>
+                )}
+            </div>
+            <div className="flex items-start gap-2 rounded-b bg-primary px-3 py-2">
+                <span className="flex-1 pt-0.5 font-code text-sm">“{prompt}”</span>
+                <OSButton size="sm" icon={<IconCopy />} onClick={() => controllerRef.current?.copy(textToCopy)}>
+                    {buttonLabel}
+                </OSButton>
+            </div>
+        </div>
+    )
+}
+
+export default function SwitchPrompt(): JSX.Element {
+    const [provider, setProvider] = useState(providers[0])
+    return (
+        <div className="not-prose my-4">
+            <div className="mb-2 flex flex-wrap gap-1.5">
+                {providers.map((p) => (
+                    <button
+                        key={p}
+                        type="button"
+                        aria-pressed={provider === p}
+                        onClick={() => setProvider(p)}
+                        className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                            provider === p ? 'border-red bg-red text-white' : 'border-primary text-secondary'
+                        }`}
+                    >
+                        {p}
+                    </button>
+                ))}
+            </div>
+            <CopyPrompt
+                key={provider}
+                prompt={`Move our email from ${provider} to PostHog.`}
+                skill={provider === 'Customer.io' ? 'migrating-from-customer-io' : 'migrating-from-email-providers'}
+            />
+        </div>
+    )
+}

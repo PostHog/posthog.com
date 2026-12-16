@@ -18,7 +18,7 @@ export const fathom = {
                 conversions: true,
                 cookieless_tracking: true,
                 custom_channel_types: false,
-                entry_exit_paths: 'Entry only',
+                entry_exit_paths: true,
                 first_party_cookies: false,
                 hipaa_compliance: false,
                 integration_with_feature_flags: false,
@@ -34,7 +34,7 @@ export const fathom = {
                 revenue_tracking: false,
                 script_size: '<2 kB',
                 search_tools: false,
-                session_and_duration_tracking: false,
+                session_and_duration_tracking: true,
                 sessions: false,
                 snippet_install: true,
                 traffic_breakdown: true,
@@ -64,7 +64,7 @@ export const fathom = {
                 funnels: {
                     available: false,
                     features: {
-                        conversion_funnels: true,
+                        conversion_funnels: false,
                         correlation_analysis: false,
                     },
                 },
@@ -129,7 +129,7 @@ export const fathom = {
             built_in_analytics: false,
         },
         deployment: {
-            eu_hosting: true,
+            eu_hosting: false,
             open_source: false,
             reverse_proxy: false,
             self_host: false,
@@ -151,7 +151,7 @@ export const fathom = {
             datadog: false,
             exports: true,
             email_reports: true,
-            google_search_console: false,
+            google_search_console: true,
             hubspot: false,
             sentry: false,
             slack: false,
@@ -163,7 +163,7 @@ export const fathom = {
         },
         pricing: {
             free_tier: false,
-            self_serve: 'Trial only',
+            self_serve: true,
             // You can see up to 25,000,000 pageviews
             transparent_pricing: true,
             usage_based_pricing: true,

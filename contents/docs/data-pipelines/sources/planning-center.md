@@ -9,7 +9,7 @@ availability:
 sourceId: PlanningCenter
 ---
 
-The Planning Center connector syncs your church management data – people, groups, giving, check-ins, services, and calendars – into the PostHog data warehouse.
+The Planning Center connector syncs your church management data – people, groups, giving, check-ins, services, calendars, registrations, and publishing – into the PostHog data warehouse.
 
 ## Prerequisites
 
@@ -32,26 +32,28 @@ Once the syncs are complete, you can start using Planning Center data in PostHog
 Planning Center tables sync in one of two modes depending on whether the underlying API supports filtering by `updated_at`:
 
 - **Incremental sync** – Tables that support `updated_at` filtering sync only new or modified records on each run. These tables use merge-only sync (not append) because the inclusive timestamp filter re-reads rows at the watermark boundary. Merge on the primary key removes these duplicates.
-- **Full refresh sync** – Tables without `updated_at` support (including all Groups tables) reload all data on each sync.
+- **Full refresh sync** – Tables without `updated_at` support (including all Groups, Registrations, and Publishing tables) reload all data on each sync.
 
 ### Incremental tables
 
-`people`, `emails`, `phone_numbers`, `households`, `lists`, `workflows`, `campuses`, `field_data`, `notes`, `donations`, `batches`, `batch_groups`, `in_kind_donations`, `check_ins`, `event_times`, `headcounts`, `plans`, `calendar_events`, `event_instances`, `resources`, `resource_bookings`, `calendar_tags`
+`people`, `emails`, `phone_numbers`, `households`, `lists`, `workflows`, `campuses`, `field_data`, `notes`, `form_submissions`, `note_categories`, `list_categories`, `workflow_steps`, `donations`, `batches`, `batch_groups`, `in_kind_donations`, `check_ins`, `event_times`, `headcounts`, `plans`, `calendar_events`, `event_instances`, `resources`, `resource_bookings`, `calendar_tags`
 
 ### Full refresh tables
 
-`addresses`, `forms`, `field_definitions`, `groups`, `group_types`, `group_memberships`, `group_events`, `group_applications`, `funds`, `recurring_donations`, `pledge_campaigns`, `payment_sources`, `check_in_events`, `stations`, `service_types`, `songs`, `teams`, `series`, `calendars`
+`addresses`, `field_definitions`, `forms`, `form_fields`, `marital_statuses`, `membership_types`, `inactive_reasons`, `name_prefixes`, `school_options`, `workflow_cards`, `groups`, `group_types`, `group_memberships`, `group_events`, `group_applications`, `funds`, `recurring_donations`, `pledge_campaigns`, `payment_sources`, `donation_designations`, `donation_refunds`, `check_in_events`, `stations`, `check_in_labels`, `attendance_types`, `service_types`, `plan_items`, `songs`, `arrangements`, `team_positions`, `teams`, `series`, `schedules`, `calendars`, `signups`, `registrations`, `attendees`, `episodes`, `publishing_series`, `channels`, `speakers`
 
 ## Available tables
 
-| Product   | Tables                                                                                                                                                |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| People    | `people`, `emails`, `phone_numbers`, `addresses`, `households`, `lists`, `workflows`, `campuses`, `field_definitions`, `field_data`, `notes`, `forms` |
-| Groups    | `groups`, `group_types`, `group_memberships`, `group_events`, `group_applications`                                                                    |
-| Giving    | `donations`, `funds`, `batches`, `batch_groups`, `recurring_donations`, `pledge_campaigns`, `in_kind_donations`, `payment_sources`                    |
-| Check-Ins | `check_ins`, `check_in_events`, `event_times`, `headcounts`, `stations`                                                                               |
-| Services  | `service_types`, `plans`, `songs`, `teams`, `series`                                                                                                  |
-| Calendar  | `calendar_events`, `event_instances`, `resources`, `resource_bookings`, `calendars`, `calendar_tags`                                                  |
+| Product | Tables |
+| --- | --- |
+| People | `people`, `emails`, `phone_numbers`, `addresses`, `households`, `lists`, `workflows`, `campuses`, `field_definitions`, `field_data`, `notes`, `forms`, `form_submissions`, `form_fields`, `marital_statuses`, `membership_types`, `inactive_reasons`, `name_prefixes`, `school_options`, `note_categories`, `list_categories`, `workflow_steps`, `workflow_cards` |
+| Groups | `groups`, `group_types`, `group_memberships`, `group_events`, `group_applications` |
+| Giving | `donations`, `funds`, `batches`, `batch_groups`, `recurring_donations`, `pledge_campaigns`, `in_kind_donations`, `payment_sources`, `donation_designations`, `donation_refunds` |
+| Check-Ins | `check_ins`, `check_in_events`, `event_times`, `headcounts`, `stations`, `check_in_labels`, `attendance_types` |
+| Services | `service_types`, `plans`, `plan_items`, `songs`, `arrangements`, `team_positions`, `teams`, `series`, `schedules` |
+| Calendar | `calendar_events`, `event_instances`, `resources`, `resource_bookings`, `calendars`, `calendar_tags` |
+| Registrations | `signups`, `registrations`, `attendees` |
+| Publishing | `episodes`, `publishing_series`, `channels`, `speakers` |
 
 ## Permissions
 
@@ -59,7 +61,7 @@ Planning Center grants API access per product. When you connect a source, PostHo
 
 - **People** – Most Planning Center users have People access by default.
 - **Giving** – Requires a user with Giving permissions in Planning Center.
-- **Groups, Check-Ins, Services, Calendar** – Require the token's user to have access to each product.
+- **Groups, Check-Ins, Services, Calendar, Registrations, Publishing** – Require the token's user to have access to each product.
 
 If your token's user can't read a product, either give them access in Planning Center or deselect those tables.
 

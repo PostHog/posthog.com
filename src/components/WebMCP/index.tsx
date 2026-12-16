@@ -8,6 +8,7 @@ import type { AgentSkill } from 'hooks/skills'
 import { algoliaIndexName, algoliaSearchClient } from 'lib/algoliaSearch'
 import { getMarkdownUrl } from 'components/MarkdownActions'
 import { buildWizardCommand } from 'components/PlatformInstall/buildCommand'
+import { AGENT_PROMPT } from 'components/CLIPage/install'
 import { MARKDOWN_CONTENT_PATHS, MCP_SERVER_URL, isMarkdownContentPath } from '../../constants'
 import { isSafeInternalPath } from 'lib/internalPath'
 
@@ -55,9 +56,9 @@ const SKILL_RAW_BASE = 'https://raw.githubusercontent.com/PostHog/posthog/master
 const SKILL_SOURCE_BASE = 'https://github.com/PostHog/posthog/tree/master'
 
 // The two install paths the docs give people, see contents/docs/ai-observability/skills.mdx.
-const SKILLS_PLUGIN_URL = 'https://github.com/PostHog/ai-plugin'
+const SKILLS_MCP_URL = 'https://posthog.com/docs/model-context-protocol'
 const SKILLS_RELEASE_URL = 'https://github.com/PostHog/posthog/releases/tag/agent-skills-latest'
-const SKILLS_INSTALL_LINE = `Install: the PostHog AI plugin (${SKILLS_PLUGIN_URL}) bundles every PostHog skill for Claude Code, Codex, Cursor, and Gemini CLI. Or download skills.zip from ${SKILLS_RELEASE_URL} and copy a skill folder into the agent's skills directory, for example .claude/skills/.`
+const SKILLS_INSTALL_LINE = `Install: every PostHog skill ships with the PostHog MCP server (${SKILLS_MCP_URL}), so a connected agent loads the one it needs when a task calls for it. Or download skills.zip from ${SKILLS_RELEASE_URL} and copy a skill folder into the agent's skills directory, for example .claude/skills/.`
 
 const NO_INPUT_SCHEMA = { type: 'object', properties: {} }
 
@@ -277,7 +278,7 @@ function buildTools(deps: MutableRefObject<ToolDeps>): WebMCPTool[] {
         {
             name: 'get_mcp_connection_info',
             description:
-                'Explain how to connect an MCP (Model Context Protocol) client, such as Claude Code, Cursor, or Codex, to the hosted PostHog MCP server. Returns the server URL, the authentication method, and the setup command.',
+                'Explain how to connect an MCP (Model Context Protocol) client, such as Claude Code, Codex, or Grok Build, to the hosted PostHog MCP server. Returns the server URL, the authentication method, and the setup command.',
             inputSchema: NO_INPUT_SCHEMA,
             annotations: { readOnlyHint: true },
             execute: async () =>
@@ -298,20 +299,18 @@ function buildTools(deps: MutableRefObject<ToolDeps>): WebMCPTool[] {
         {
             name: 'get_install_instructions',
             description:
-                'Explain how to install PostHog in a codebase. Returns the PostHog wizard command that the developer runs locally, and what the wizard does.',
+                'Explain how to install PostHog in a codebase. Returns the prompt that sets up PostHog, for the coding agent that works in the repository.',
             inputSchema: NO_INPUT_SCHEMA,
             annotations: { readOnlyHint: true },
             execute: async () =>
                 textResult(
                     [
-                        'To add PostHog to a project, run the PostHog wizard on the developer machine, in the root directory of the project:',
-                        `  ${buildWizardCommand({}).copyCommand}`,
+                        'To add PostHog to a project, give this prompt to the coding agent that works in the repository, such as Claude Code, Codex, or Cursor:',
+                        `  ${AGENT_PROMPT}`,
                         '',
-                        'The wizard is an agentic CLI. It analyzes the codebase, installs and configures the correct SDK, adds custom events, and creates dashboards. It asks the developer to log in or sign up in the browser, so no API key is needed first.',
+                        'The agent installs hog, the PostHog CLI, and runs its setup one step at a time. The developer logs in or signs up in the browser, so no API key is needed first.',
                         '',
-                        'Run it in a terminal, this is a TUI. It cannot run inside this browser. It needs Node.js and access to the repository via the filesystem.',
-                        '',
-                        `About the wizard and the supported frameworks: ${origin()}/wizard`,
+                        `About hog: ${origin()}/cli`,
                         `Manual installation for every SDK: ${origin()}/docs/getting-started/install`,
                     ].join('\n')
                 ),

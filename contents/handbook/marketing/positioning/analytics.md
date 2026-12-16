@@ -8,7 +8,7 @@ showTitle: true
 
 ## Elevator pitch
 
-PostHog Analytics covers funnels, retention, trends, user paths, correlation analysis, and SQL – with autocapture so you never miss the event that mattered. Every graph links directly to the session recordings and feature flag states behind it. And because analytics is built into the same platform as replay, flags, experiments, and the data warehouse, agents can query it mid-loop without switching tools.
+PostHog Analytics covers funnels, retention, trends, user paths, and SQL – with autocapture so you never miss the event that mattered. Every graph links directly to the session recordings and feature flag states behind it. And because analytics is built into the same platform as replay, flags, experiments, and the data warehouse, agents can query it mid-loop without switching tools.
 
 Amplitude and Mixpanel tell you what happened. PostHog tells you what happened *and* lets you act on it.
 
@@ -58,7 +58,7 @@ Analytics is the memory of everything users have done. Self-driving development 
 
 ### Message 3: One platform – analytics, replay, flags, experiments, warehouse
 
-**Problem:** Amplitude + FullStory + LaunchDarkly + Optimizely + Segment = five vendors, five bills, five contracts, five sets of data that don't talk to each other without custom integrations.
+**Problem:** Amplitude + Fullstory + LaunchDarkly + Optimizely + Segment = five vendors, five bills, five contracts, five sets of data that don't talk to each other without custom integrations.
 
 **Solution:** PostHog covers the full product intelligence loop in one platform. Every metric links to the sessions behind it. Every experiment is built on feature flags. Every flag state is queryable alongside product events.
 
