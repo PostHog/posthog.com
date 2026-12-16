@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createPortal, flushSync } from 'react-dom'
-import { IconBrowser, IconTerminal, IconX } from '@posthog/icons'
+import { IconBrowser, IconExpand45Chevrons, IconTerminal, IconX } from '@posthog/icons'
 import { IconMCP, IconSlack } from 'components/OSIcons'
 import OSButton from 'components/OSButton'
 import { useApp, useAppSettings } from '../../../context/App'
@@ -16,9 +16,16 @@ const SURFACES: { name: string; windowTitle: string; Icon: typeof IconBrowser; D
     { name: 'MCP', windowTitle: 'Claude', Icon: IconMCP },
 ]
 
+const NUDGE = [
+    'group-hover:-translate-x-1 group-hover:-translate-y-1 group-focus-visible:-translate-x-1 group-focus-visible:-translate-y-1',
+    'group-hover:translate-x-1 group-hover:-translate-y-1 group-focus-visible:translate-x-1 group-focus-visible:-translate-y-1',
+    'group-hover:-translate-x-1 group-hover:translate-y-1 group-focus-visible:-translate-x-1 group-focus-visible:translate-y-1',
+    'group-hover:translate-x-1 group-hover:translate-y-1 group-focus-visible:translate-x-1 group-focus-visible:translate-y-1',
+]
+
 const EXPANDED_ATTRIBUTE = 'data-demos-expanded'
 
-const TRANSITION_NAME = 'demos-window'
+const transitionName = (index: number): string => `demos-surface-${index}`
 
 const CANVAS = { width: 960, height: 600 }
 
@@ -63,14 +70,11 @@ export default function Breakout(): JSX.Element {
     const { isMobile } = useAppSettings()
     const [mounted, setMounted] = useState(false)
     const [open, setOpen] = useState(false)
-    const [active, setActive] = useState(0)
     const canExpand = mounted && !isMobile
-    const surface = SURFACES[active]
 
     useEffect(() => setMounted(true), [])
 
-    const toggle = (next: boolean, index = active) => {
-        flushSync(() => setActive(index))
+    const toggle = (next: boolean) => {
         const update = () => {
             document.documentElement.toggleAttribute(EXPANDED_ATTRIBUTE, next)
             flushSync(() => setOpen(next))
@@ -92,26 +96,34 @@ export default function Breakout(): JSX.Element {
 
     return (
         <>
-            <div className="grid w-full gap-3 @md:grid-cols-2">
-                {SURFACES.map((card, index) => {
-                    const expanded = open && index === active
-                    return (
-                        <button
-                            key={card.name}
-                            type="button"
-                            disabled={!canExpand}
-                            aria-label={canExpand ? `Expand the ${card.name} demo` : undefined}
-                            onClick={() => toggle(true, index)}
-                            style={{ viewTransitionName: index === active && !open ? TRANSITION_NAME : undefined }}
-                            className={`relative block aspect-[8/5] overflow-hidden rounded-lg border border-primary bg-primary text-left transition-[transform,box-shadow] duration-300 ease-out enabled:cursor-pointer enabled:hover:-translate-y-1 enabled:hover:shadow-md enabled:focus-visible:-translate-y-1 enabled:focus-visible:shadow-md ${
-                                expanded ? 'invisible' : ''
-                            }`}
-                        >
-                            {!expanded && <Preview {...card} />}
-                        </button>
-                    )
-                })}
-            </div>
+            <button
+                type="button"
+                disabled={!canExpand}
+                aria-label={canExpand ? 'Expand all four demos into windows' : undefined}
+                onClick={() => toggle(true)}
+                className="group relative grid w-full gap-3 rounded-lg text-left @md:grid-cols-2 enabled:cursor-pointer"
+            >
+                {SURFACES.map((surface, index) => (
+                    <span
+                        key={surface.name}
+                        style={{ viewTransitionName: open ? undefined : transitionName(index) }}
+                        className={`block aspect-[8/5] overflow-hidden rounded-lg border border-primary bg-primary transition-[transform,box-shadow] duration-300 ease-out ${
+                            canExpand ? `group-hover:shadow-md group-focus-visible:shadow-md ${NUDGE[index]}` : ''
+                        } ${open ? 'invisible' : ''}`}
+                    >
+                        {!open && <Preview {...surface} />}
+                    </span>
+                ))}
+                {canExpand && (
+                    <span
+                        data-scheme={WINDOW_SCHEME}
+                        className="pointer-events-none absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 scale-90 items-center gap-1.5 rounded-full border border-primary bg-primary px-3 py-1.5 text-sm font-semibold text-primary opacity-0 shadow-md transition-[opacity,transform] duration-200 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+                    >
+                        <IconExpand45Chevrons className="size-4.5" />
+                        Expand
+                    </span>
+                )}
+            </button>
             {canExpand &&
                 createPortal(
                     <div aria-hidden={!open} className={`fixed inset-0 z-[45] ${open ? '' : 'invisible'}`}>
@@ -121,33 +133,37 @@ export default function Breakout(): JSX.Element {
                             onClick={() => toggle(false)}
                         />
                         <div
-                            className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-center p-6 [container-type:size]"
+                            className="pointer-events-none absolute inset-x-0 bottom-0 grid grid-cols-2 grid-rows-2 gap-3 p-3"
                             style={{ top: taskbarHeight }}
                         >
-                            <div
-                                role="dialog"
-                                aria-label={surface.windowTitle}
-                                data-scheme={WINDOW_SCHEME}
-                                style={{
-                                    viewTransitionName: open ? TRANSITION_NAME : undefined,
-                                    width: `min(100cqw, 100cqh * 8 / 5, ${CANVAS.width * 1.2}px)`,
-                                }}
-                                className="pointer-events-auto relative aspect-[8/5] overflow-hidden rounded-lg border border-primary bg-primary shadow-md"
-                            >
-                                <Preview {...surface} />
+                            {SURFACES.map((surface, index) => (
                                 <div
-                                    data-scheme="tertiary"
-                                    className="absolute right-1 top-1 z-20 py-0.5 pl-1.5 pr-0.5 opacity-40 transition-opacity duration-100 hover:opacity-75"
+                                    key={surface.name}
+                                    role="dialog"
+                                    aria-label={surface.windowTitle}
+                                    data-scheme={WINDOW_SCHEME}
+                                    style={{ viewTransitionName: open ? transitionName(index) : undefined }}
+                                    className="pointer-events-auto flex min-h-0 flex-col overflow-hidden rounded-lg border border-primary bg-primary shadow-md"
                                 >
-                                    <OSButton
-                                        windowButton
-                                        size="md"
-                                        aria-label={`Close ${surface.windowTitle}`}
-                                        onClick={() => toggle(false)}
-                                        icon={<IconX />}
-                                    />
+                                    <div className="flex items-center bg-primary px-1 py-0.5">
+                                        <p className="my-0 ml-1.5 line-clamp-1 flex-1 text-sm font-semibold text-primary">
+                                            {surface.windowTitle}
+                                        </p>
+                                        <div className="py-0.5 pl-1.5 pr-0.5 opacity-40 transition-opacity duration-100 hover:opacity-75">
+                                            <OSButton
+                                                windowButton
+                                                size="md"
+                                                aria-label={`Close ${surface.windowTitle}`}
+                                                onClick={() => toggle(false)}
+                                                icon={<IconX />}
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="min-h-0 flex-1">
+                                        <Preview {...surface} />
+                                    </div>
                                 </div>
-                            </div>
+                            ))}
                         </div>
                     </div>,
                     document.body
