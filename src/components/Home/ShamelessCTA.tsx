@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import hedgehogHahaBizznissPng from 'hoggies/haha-bizzniss.png'
 
-export const ShamelessCTA = () => {
+export const ShamelessCTA = ({ cardClassName }: { cardClassName?: string }) => {
     const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true })
 
     return (
@@ -23,7 +23,7 @@ export const ShamelessCTA = () => {
                         <HoggieImage src={hedgehogHahaBizznissPng} className="w-full" />
                     </motion.div>
                 </div>
-                <CTA headline={false} card />
+                <CTA headline={false} card cardClassName={cardClassName} />
             </div>
         </>
     )
