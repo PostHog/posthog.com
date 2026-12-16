@@ -16,8 +16,9 @@ type FeaturedVideo = Video & { avatar?: string; note?: string; socials?: Social[
 const FEATURED = creators.featured as FeaturedVideo[]
 const MORE = creators.more as Video[]
 
-// TODO: where creators get in touch. There is no creator program page or inbox yet.
-const GET_IN_TOUCH_URL = '#'
+// TODO: where creators get in touch. There is no creator program page or inbox yet, so the "Hit us up" callout at the
+// end of the page stays hidden until this is set.
+const GET_IN_TOUCH_URL: string | null = null
 
 // What the selfie hog says when poked. 24 characters or fewer (see the HoggieCallout README).
 const CREATOR_HOG_LINES = [
@@ -254,21 +255,23 @@ export default function LearnCreators(): JSX.Element {
                     <MoreVideo key={video.youtubeId} video={video} />
                 ))}
             </ul>
-            <HoggieCallout
-                layout="featured"
-                tight
-                hoggie={HedgehogSelfie}
-                hoggieTitle="A hedgehog taking a selfie"
-                ariaLabel="Make videos building products?"
-                title="Make videos building products?"
-                description="We'd love to see what you make and maybe feature it here."
-                buttonLabel="Hit us up"
-                to={GET_IN_TOUCH_URL}
-                hoggieLines={CREATOR_HOG_LINES}
-                hoggieLinesOnly
-                boxColor="bg-brand-purple-lighter"
-                className="!mt-16"
-            />
+            {GET_IN_TOUCH_URL && (
+                <HoggieCallout
+                    layout="featured"
+                    tight
+                    hoggie={HedgehogSelfie}
+                    hoggieTitle="A hedgehog taking a selfie"
+                    ariaLabel="Make videos building products?"
+                    title="Make videos building products?"
+                    description="We'd love to see what you make and maybe feature it here."
+                    buttonLabel="Hit us up"
+                    to={GET_IN_TOUCH_URL}
+                    hoggieLines={CREATOR_HOG_LINES}
+                    hoggieLinesOnly
+                    boxColor="bg-brand-purple-lighter"
+                    className="!mt-16"
+                />
+            )}
         </section>
     )
 }
