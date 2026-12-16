@@ -46,7 +46,7 @@ Yes, you can set a billing limit for most of PostHog's products in your organiza
 
 ## Are events or replays dropped when I reach billing limits?
 
-Yes, PostHog drops data after you go over your billing limit, once any [grace period](/docs/billing/limits-alerts#grace-period-after-you-reach-a-limit) has ended. Data stored during the grace period becomes billable if you raise the limit later in the same billing period. To capture more during the current billing period, you need to raise your billing limits. For future billing periods, you can tune your PostHog implementation to limit the number of [events](/tutorials/fewer-unwanted-events) or [session replays](/tutorials/limit-session-recordings) you capture.
+Yes, PostHog drops data after you go over your billing limit and any [grace period](/docs/billing/limits-alerts#grace-period-after-you-reach-a-limit) ends. Data stored during the grace period becomes billable if you raise the limit later in the same billing period. To capture more during the current billing period, you need to raise your billing limits. For future billing periods, you can tune your PostHog implementation to limit the number of [events](/tutorials/fewer-unwanted-events) or [session replays](/tutorials/limit-session-recordings) you capture.
 
 ## What does each product bill for?
 
