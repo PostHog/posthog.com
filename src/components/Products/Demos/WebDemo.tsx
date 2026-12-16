@@ -2,16 +2,24 @@ import React from 'react'
 import { Logo } from '@posthog/brand/logo'
 import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
 
+const SCENE = { width: 800, height: 500 }
+const SIDEBAR_WIDTH = 176
+
+/** The space a product's `webDemo` draws in, in scene units. */
+export const BODY = { width: SCENE.width - SIDEBAR_WIDTH, height: SCENE.height, padding: 20 }
+
 const LIST_LENGTH = 14
 const CURRENT_POSITION = 5
-const BAR_WIDTHS = ['w-16', 'w-20', 'w-12', 'w-24', 'w-14', 'w-20', 'w-10']
+const BAR_WIDTHS = [64, 80, 48, 96, 56, 80, 40]
 
-export const Block = ({ className = '' }: { className?: string }): JSX.Element => (
-    <span className={`block rounded bg-accent ${className}`} />
+type RectProps = { x: number; y: number; width: number; height: number; className?: string }
+
+export const Block = ({ className = '', ...rect }: RectProps): JSX.Element => (
+    <rect rx={4} className={`fill-accent ${className}`} {...rect} />
 )
 
-export const Card = ({ className = '', children }: { className?: string; children?: React.ReactNode }): JSX.Element => (
-    <div className={`rounded border border-primary p-2 ${className}`}>{children}</div>
+export const Card = (rect: RectProps): JSX.Element => (
+    <rect rx={4} fill="none" className="stroke-border" vectorEffect="non-scaling-stroke" {...rect} />
 )
 
 export default function WebDemo(): JSX.Element {
@@ -19,39 +27,42 @@ export default function WebDemo(): JSX.Element {
     const CurrentIcon = current?.Icon
 
     return (
-        <div
+        <svg
+            viewBox={`0 0 ${SCENE.width} ${SCENE.height}`}
+            preserveAspectRatio="xMidYMid slice"
             data-scheme="primary"
-            className="flex h-full flex-col overflow-hidden bg-primary text-left text-[13px] text-primary"
+            aria-hidden
+            className="block size-full bg-primary"
         >
-            <div className="flex min-h-0 flex-1">
-                <div
-                    data-scheme="tertiary"
-                    className="flex w-52 shrink-0 flex-col gap-1 border-r border-primary bg-primary p-4"
-                >
-                    <span className="mb-2 px-1.5 py-1">
-                        <Logo className="h-5 w-auto" width="auto" />
-                    </span>
-                    {Array.from({ length: LIST_LENGTH }, (_, index) =>
-                        index === CURRENT_POSITION && CurrentIcon ? (
-                            <span
-                                key={index}
-                                className="flex items-center gap-2 rounded bg-accent px-1.5 py-1 font-semibold"
-                            >
-                                <CurrentIcon className={`size-4 shrink-0 text-${current.color}`} />
-                                <span className="truncate">{current.name}</span>
-                            </span>
-                        ) : (
-                            <span key={index} className="flex items-center gap-2 px-1.5 py-1.5">
-                                <Block className="size-3.5 shrink-0 rounded-sm" />
-                                <Block className={`h-2.5 ${BAR_WIDTHS[index % BAR_WIDTHS.length]}`} />
-                            </span>
-                        )
-                    )}
-                </div>
-                <main className="flex min-w-0 flex-1 flex-col">
-                    <div className="flex min-h-0 flex-1 flex-col gap-3 p-5">{current?.webDemo}</div>
-                </main>
-            </div>
-        </div>
+            <g data-scheme="tertiary">
+                <rect width={SIDEBAR_WIDTH} height={SCENE.height} className="fill-[rgb(var(--bg))]" />
+                <line
+                    x1={SIDEBAR_WIDTH}
+                    x2={SIDEBAR_WIDTH}
+                    y2={SCENE.height}
+                    className="stroke-border"
+                    vectorEffect="non-scaling-stroke"
+                />
+                <Logo x={20} y={18} width={103} height={18} />
+                {Array.from({ length: LIST_LENGTH }, (_, index) => {
+                    const y = 52 + index * 26
+                    return index === CURRENT_POSITION && CurrentIcon ? (
+                        <g key={index}>
+                            <Block x={12} y={y} width={152} height={24} />
+                            <CurrentIcon x={20} y={y + 5} width={14} height={14} className={`text-${current.color}`} />
+                            <text x={42} y={y + 16} fontSize={12} fontWeight={600} className="fill-primary">
+                                {current.name}
+                            </text>
+                        </g>
+                    ) : (
+                        <g key={index}>
+                            <Block x={20} y={y + 6} width={12} height={12} />
+                            <Block x={40} y={y + 8} width={BAR_WIDTHS[index % BAR_WIDTHS.length]} height={8} />
+                        </g>
+                    )
+                })}
+            </g>
+            <g transform={`translate(${SIDEBAR_WIDTH} 0)`}>{current?.webDemo}</g>
+        </svg>
     )
 }

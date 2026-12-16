@@ -3,7 +3,7 @@ import { ProductCTAs } from 'components/Products/ProductHero/CTAs'
 import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
 import { SectionHeading } from 'components/Products/ReaderViewProduct/helpers'
 import { RoughAnnotation } from 'components/UI/RoughAnnotation'
-import Breakout from './Breakout'
+import DemoStack from './DemoStack'
 
 const short = new Intl.NumberFormat('en-US', { notation: 'compact' })
 
@@ -23,7 +23,7 @@ export default function Demos(): JSX.Element | null {
                     anywhere
                 </RoughAnnotation>
             </SectionHeading>
-            <Breakout />
+            <DemoStack />
             <div className="mt-8">
                 <ProductCTAs wizardCommand={wizardCommand} links={[]} />
             </div>

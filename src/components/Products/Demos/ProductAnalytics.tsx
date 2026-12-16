@@ -1,50 +1,53 @@
 import React from 'react'
-import { Block, Card } from './WebDemo'
+import { BODY, Block, Card } from './WebDemo'
 
-const TAB_WIDTHS = ['w-16', 'w-20', 'w-12', 'w-24', 'w-14']
+const { width, height, padding } = BODY
+const RIGHT = width - padding
+const TAB_WIDTHS = [64, 80, 48, 96, 56]
+const GRID_TOP = 56
+const LEFT_WIDTH = 228
+const CHART_X = padding + LEFT_WIDTH + 12
 
 export function ProductAnalyticsWebDemo(): JSX.Element {
     return (
         <>
-            <div className="flex gap-5 border-b border-primary">
-                <span className="border-b-2 border-red pb-2">
-                    <Block className="h-2.5 w-12" />
-                </span>
-                {TAB_WIDTHS.map((width, index) => (
-                    <Block key={index} className={`mb-2.5 h-2.5 ${width}`} />
-                ))}
-            </div>
-            <div className="grid min-h-0 flex-1 grid-cols-[2fr_3fr] gap-3">
-                <div className="flex flex-col gap-2">
-                    <Card className="flex flex-col gap-2.5">
-                        <Block className="h-2.5 w-14" />
-                        <span className="flex gap-2">
-                            <Block className="size-5 rounded-full bg-blue" />
-                            <Block className="h-5 w-24" />
-                            <Block className="h-5 w-16" />
-                        </span>
-                        <Block className="h-2.5 w-12" />
-                    </Card>
-                    <Card>
-                        <Block className="h-2.5 w-12" />
-                    </Card>
-                    <Card>
-                        <Block className="h-2.5 w-16" />
-                    </Card>
-                    <Card>
-                        <Block className="h-2.5 w-24" />
-                    </Card>
-                </div>
-                <Card className="flex min-h-0 flex-col gap-3">
-                    <span className="flex gap-2">
-                        <Block className="h-5 w-20" />
-                        <Block className="h-5 w-12" />
-                        <Block className="h-5 w-28" />
-                        <Block className="ml-auto h-5 w-20" />
-                    </span>
-                    <Block className="min-h-0 flex-1" />
-                </Card>
-            </div>
+            <Block x={padding} y={20} width={48} height={8} />
+            {TAB_WIDTHS.map((tabWidth, index) => (
+                <Block
+                    key={index}
+                    x={padding + 68 + TAB_WIDTHS.slice(0, index).reduce((sum, w) => sum + w + 20, 0)}
+                    y={20}
+                    width={tabWidth}
+                    height={8}
+                />
+            ))}
+            <line x1={padding} x2={RIGHT} y1={40} y2={40} className="stroke-border" vectorEffect="non-scaling-stroke" />
+            <rect x={padding} y={38} width={48} height={2} className="fill-red" />
+
+            <Card x={padding} y={GRID_TOP} width={LEFT_WIDTH} height={84} />
+            <Block x={padding + 8} y={GRID_TOP + 10} width={56} height={8} />
+            <circle cx={padding + 18} cy={GRID_TOP + 39} r={10} className="fill-blue" />
+            <Block x={padding + 36} y={GRID_TOP + 29} width={96} height={20} />
+            <Block x={padding + 140} y={GRID_TOP + 29} width={64} height={20} />
+            <Block x={padding + 8} y={GRID_TOP + 64} width={48} height={8} />
+            {[48, 64, 96].map((barWidth, index) => (
+                <g key={index}>
+                    <Card x={padding} y={GRID_TOP + 92 + index * 36} width={LEFT_WIDTH} height={28} />
+                    <Block x={padding + 8} y={GRID_TOP + 102 + index * 36} width={barWidth} height={8} />
+                </g>
+            ))}
+
+            <Card x={CHART_X} y={GRID_TOP} width={RIGHT - CHART_X} height={height - GRID_TOP - padding} />
+            <Block x={CHART_X + 8} y={GRID_TOP + 8} width={80} height={20} />
+            <Block x={CHART_X + 96} y={GRID_TOP + 8} width={48} height={20} />
+            <Block x={CHART_X + 152} y={GRID_TOP + 8} width={96} height={20} />
+            <Block x={RIGHT - 88} y={GRID_TOP + 8} width={80} height={20} />
+            <Block
+                x={CHART_X + 8}
+                y={GRID_TOP + 36}
+                width={RIGHT - CHART_X - 16}
+                height={height - GRID_TOP - padding - 44}
+            />
         </>
     )
 }
