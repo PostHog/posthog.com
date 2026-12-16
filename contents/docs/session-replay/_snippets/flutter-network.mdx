@@ -16,7 +16,7 @@ The SDK records a request only when all of the following are true:
 - [Session replay](/docs/session-replay/installation/flutter) is enabled and a recording is active.
 - **Capture network requests** is on under **Network capture** in your [session replay settings](https://app.posthog.com/settings/project-replay#replay-network).
 - `captureNetworkTelemetry` is `true` in your SDK config. This is the default.
-- Your app is running on Android or iOS. On other platforms, the adapters do nothing.
+- Your app is running on Android or iOS. On other platforms, the adapters and `captureNetworkRequest` do nothing.
 
 ```dart
 final config = PostHogConfig('<ph_project_token>');
@@ -26,7 +26,7 @@ config.sessionReplay = true;
 config.sessionReplayConfig.captureNetworkTelemetry = true;
 ```
 
-The SDK loads your project's replay settings when it starts. Requests your app makes before those settings load might not be recorded.
+The SDK loads your project's replay settings when it starts and caches them for later launches. Until they first load, usually on the first launch, iOS doesn't record requests, and Android records them even if **Capture network requests** is off.
 
 ## Dio
 
@@ -158,7 +158,7 @@ Future<HttpClientResponse> getRecorded(HttpClient client, Uri url) async {
 }
 ```
 
-Pass a null `statusCode` when there was no response, and a null `transferSize` when the size is unknown. The call never throws and doesn't block the caller.
+Pass a null `statusCode` when there was no response, and a null `transferSize` when the size is unknown. A `transferSize` of `0` is also treated as unknown. The call never throws and doesn't block the caller.
 
 ## What gets recorded
 
