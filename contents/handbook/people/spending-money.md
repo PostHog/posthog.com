@@ -204,18 +204,30 @@ The cost of introducing new collaborative software is that it creates another pl
 Individual software is down to your personal preference, and we encourage you to share cool software.
 - There are some tools used by team members individually - if they become more widely adopted, it makes sense to have a company account. Talk to <TeamMember name="Tara Alcantarilla-Howard" showOnlyFirstName /> on <PrivateLink url="https://posthog.slack.com/archives/C017WDX3BFZ">#team-people-and-ops</PrivateLink>
 
-You can ask for access to team/company tools by submitted a request in Slack. Find the Zluri app in Slack. type: /accessrequest and press enter. You'll get a pop up that allows you to search for the app you'd like access to. Add any specific information about license level/type if necessary. The request will then be sent to the team member who owns/manages access to the plaftorm. Once they have provided access to the platform, they'll confirm via the Zluri task and you'll also receive confirmation. You should then receive an email invite, or be able to login via SSO depending on the tool. If you do not see a tool in the app that you believe is centrally managed, drop a line in the [#team-people-and-ops] channel
+To get access to a team or company tool, request it in 1Password SaaS Manager. See [requesting access to tools](#requesting-access-to-tools).
 
 - Some tools that you might find useful to know about:
-  - [Loom](https://www.loom.com): you'll be added as a _Creator Lite_ which allows you to record 25 videos/mo at up to 5 minutes in length. If you need a full Creator account (unlimited videos, advanced features), specify in your Zluri access request
-  - [Zoom](https://www.zoom.us): we use Google Meet by default, but you can use Zoom for free (up to 40-minute calls). Should you need longer meetings, please specify in your Zluri access request (But does anyone _really_ need longer meetings?)
+  - [Loom](https://www.loom.com): you'll be added as a _Creator Lite_ which allows you to record 25 videos/mo at up to 5 minutes in length. If you need a full Creator account (unlimited videos, advanced features), say so in your access request
+  - [Zoom](https://www.zoom.us): we use Google Meet by default, but you can use Zoom for free (up to 40-minute calls). Should you need longer meetings, say so in your access request (But does anyone _really_ need longer meetings?)
   - [Superhuman](https://superhuman.com): everyone has their own favorite email app, but Superhuman users will make sure you don’t forget theirs. We have a team plan to keep those folks happy with inbox zero and inner peace.
   - [Granola](https://granola.ai): It’s absolutely okay to use AI note-takers so you can stay engaged in meetings without writing everything down. Feel free to choose your own but please be aware of who the sub-processors are to ensure they do not use a competitor for analytics.
 - IDEs: Visual Studio, VIM and PyCharm are the most popular within our team. IDEs range widely in cost; best in class IDE suites can cost up to $700, which is not a great value proposition for most engineers.
 
 - AI coding tools (Cursor, Claude Code, etc.) are encouraged, but usage-based pricing can climb fast. Most engineers' monthly spend lands around a single max-tier subscription (~$200/month). If yours is running several times higher, that's usually a misconfiguration or inefficient workflow rather than a genuine need – compare setups with your teammates and ask in <PrivateLink url="https://posthog.slack.com/archives/C017WDX3BFZ">#team-people-and-ops</PrivateLink> if you're unsure.
-  - [Claude](https://claude.ai) (including Claude Code): you need to be invited to our team plan – logging in with SSO doesn't add you automatically. Request an invite yourself with the `/accessrequest` command in Slack.
-  - [ChatGPT](https://chatgpt.com) (including Codex): use the company workspace instead of a personal account, and ask in <PrivateLink url="https://posthog.slack.com/archives/C08U0ERMESF">#chat-gpt-team</PrivateLink> for a seat. Each seat has a small weekly allowance and then runs on workspace credits – see your usage in [Codex analytics](https://chatgpt.com/codex/cloud/settings/analytics), and ask in the channel if you need a higher limit.
+  - [Claude](https://claude.ai) (including Claude Code): you need to be invited to our team plan – logging in with SSO doesn't add you automatically. Request an invite in [1Password SaaS Manager](#requesting-access-to-tools).
+  - [ChatGPT](https://chatgpt.com) (including Codex): use the company workspace instead of a personal account, and request a seat in [1Password SaaS Manager](#requesting-access-to-tools). Each seat has a small weekly allowance and then runs on workspace credits – see your usage in [Codex analytics](https://chatgpt.com/codex/cloud/settings/analytics), and ask in <PrivateLink url="https://posthog.slack.com/archives/C08U0ERMESF">#chat-gpt-team</PrivateLink> if you need a higher limit.
+
+### Requesting access to tools
+
+To get access to a team or company tool, request it in the 1Password SaaS Manager app in Slack. Don't ask in a channel or a DM.
+
+1. Open the 1Password SaaS Manager app in Slack. It has no slash command yet.
+2. Search for the tool you need. Add any details about the license level or type that you need.
+3. Submit the request.
+
+Every admin of that tool gets your request, so the first one who is free can give you access. When they do, you get a confirmation. Then you get an email invite, or you log in with SSO, depending on the tool. SaaS Manager also has a catalog that shows every tool you can request and the tools you already have.
+
+Requests in channels and DMs are easy to miss, and they reach only the person you ask. If the tool you need isn't in SaaS Manager, post in <PrivateLink url="https://posthog.slack.com/archives/C017WDX3BFZ">#team-people-and-ops</PrivateLink>. It may be a team tool that we don't manage yet, and we'll set it up.
 
 ### Coworking
 - If there's a WeWork where you are, use it – we have a company All Access account, so default to that rather than paying for another coworking space. Ask <TeamMember name="Kendal Ijeh" showOnlyFirstName /> in <PrivateLink url="https://posthog.slack.com/archives/C017WDX3BFZ">#team-people-and-ops</PrivateLink> for access.
