@@ -98,8 +98,8 @@ You don't need to write code to calculate these. Once you initialize PostHog, it
 | --- | --- |
 | `$prev_pageview_pathname` | The page the scroll depth is for. |
 | `$prev_pageview_max_content` | Maximum depth in pixels: the viewport height plus the furthest the user scrolled. |
-| `$prev_pageview_max_content_percentage` | Maximum depth in percentage, from 0 to 1. It is 1 when the user reached the bottom of the page, and always 1 on a page that fits in the viewport. |
-| `$prev_pageview_max_scroll` | How far the user scrolled in pixels, without the viewport height. It is 0 when the user didn't scroll at all. |
+| `$prev_pageview_max_content_percentage` | Maximum depth in percentage, from 0 to 1. 1 when the user reached the bottom of the page. Always 1 on a page that fits  the viewport. |
+| `$prev_pageview_max_scroll` | How far the user scrolled in pixels, without the viewport height. 0 when the user didn't scroll at all. |
 | `$prev_pageview_max_scroll_percentage` | How far the user scrolled as a percentage of how far they could scroll, from 0 to 1. |
 | `$prev_pageview_last_content`, `$prev_pageview_last_content_percentage`, `$prev_pageview_last_scroll`, `$prev_pageview_last_scroll_percentage` | The same depths at the moment the user left the page, instead of the maximum. |
 
