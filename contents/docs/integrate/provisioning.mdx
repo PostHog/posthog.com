@@ -18,7 +18,7 @@ Your application is identified by a metadata document hosted on your domain.
 
 ```
 1. POST /account_requests  →  authorization code
-2. POST /oauth/token        →  access + refresh tokens
+2. POST /oauth/token        →  tokens + connection_id
 3. POST /resources          →  project token + host
 ```
 
@@ -31,7 +31,7 @@ sequenceDiagram
     PH-->>P: authorization code
 
     P->>PH: POST /oauth/token (code, code_verifier, client_assertion)
-    PH-->>P: access_token + refresh_token
+    PH-->>P: access_token + connection_id + refresh_token (unless minting is on)
 
     P->>PH: POST /resources (Bearer token)
     PH-->>P: project token + host
@@ -68,6 +68,7 @@ Most of the provisioning API is self-serve. The rest needs PostHog to turn it on
 | Create accounts and organizations for your users                               | Self-serve. [Register your app](#register-your-app), [link it to an organization](#link-your-partner-app-to-a-posthog-organization), pass the [review](#how-posthog-reviews-your-app), and [sign your requests](#sign-requests-with-a-key).                        |
 | Provision projects and [rotate their credentials](#rotate-project-credentials) | Self-serve, once you register, [link your app](#link-your-partner-app-to-a-posthog-organization), and [sign your requests](#sign-requests-with-a-key).                                                                                                 |
 | [Deep links](#deep-linking) that log users into their project                  | Ask PostHog. Your app must also sign its requests.                                                                                                                                 |
+| [Mint access tokens](#mint-access-tokens) instead of storing refresh tokens    | Ask PostHog. Your app must also sign its requests.                                                                                                                                 |
 | Paying for your users' PostHog usage                                           | Needs a partner agreement. See [pay for your users' usage](#pay-for-your-users-usage).                                                                                             |
 | Custom rate limits                                                             | Ask PostHog, if the top [tier](#your-tier) isn't enough.                                                                                                                           |
 | A Verified badge                                                               | Ask PostHog.                                                                                                                                                                       |
@@ -613,7 +614,7 @@ sequenceDiagram
     PH->>P: redirect with authorization code
 
     P->>PH: POST /oauth/token (code, code_verifier, client_assertion)
-    PH-->>P: access_token + refresh_token
+    PH-->>P: access_token + connection_id + refresh_token (unless minting is on)
 
     P->>PH: POST /resources (Bearer token)
     PH-->>P: project token + host
@@ -877,18 +878,18 @@ curl -X POST https://us.posthog.com/api/agentic/oauth/token \
 
 Use the token as a `Bearer` token until it expires, then mint another. Mints have their own [budget](#budgets). The token gets the connection's scopes, minus any that your app can no longer request, and the connection keeps the narrower set. The token covers the connection's original project and every other project your app provisioned in that organization that the user can access. A minted token can't create [deep links](#deep-linking).
 
-Store the region you set in `configuration.region` in [step 1](#step-1-create-an-account) with the `connection_id`, and send each mint to that region.
+Store the user's region with the `connection_id`: the `configuration.region` you sent in [step 1](#step-1-create-an-account), or US if you left it out. Send each mint to that region.
 
 A connection ends after 60 days with no code exchange, refresh, or mint. If a mint fails:
 
-| Error                 | Status | Meaning and next step                                                                                                                                                                                                                                                                                                                                              |
-| --------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `invalid_grant`       | 400    | The connection can't get tokens anymore, for example because the user disconnected your app, the connection went 60 days without use, or the user lost access to the connection's original project. Check that you sent the mint to the user's region. If you did, stop using the connection, and connect the user again from [step 1](#step-1-create-an-account). |
-| `unauthorized_client` | 400    | PostHog hasn't turned on minting for your app in this region, or your app can't provision right now. The `error_description` says which. If minting is off, ask PostHog to turn it on. Otherwise, fix what `error_description` names, for example [link your app to an organization](#link-your-partner-app-to-a-posthog-organization).                            |
-| `invalid_request`     | 400    | `connection_id` is missing or isn't a UUID. Send the `connection_id` from a code exchange or refresh response.                                                                                                                                                                                                                                                     |
-| `invalid_client`      | 401    | PostHog couldn't verify your assertion. See [assertion errors](#troubleshoot-assertion-errors).                                                                                                                                                                                                                                                                    |
-| `access_blocked`      | 403    | PostHog refused this request for the user's account. Don't retry it. Contact PostHog support and quote the code `access_blocked`.                                                                                                                                                                                                                                  |
-| `rate_limited`        | 429    | You used up your mint [budget](#budgets). Unlike the other errors here, the body uses the provisioning [error format](#error-handling). Wait the number of seconds in the `Retry-After` header, then mint again.                                                                                                                                                   |
+| Error                 | Status | Meaning and next step                                                                                                                                                                                                                                                                                                                                                                                 |
+| --------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `invalid_grant`       | 400    | The connection can't get tokens anymore, for example because the user disconnected your app, the connection went 60 days without use, or the user lost access to the connection's original project. Check that you sent the mint to the user's region. If you did, stop using the connection, and connect the user again from [step 1](#step-1-create-an-account).                                    |
+| `unauthorized_client` | 400    | PostHog hasn't turned on minting for your app in this region, or your app can't provision right now. The `error_description` says which. If minting is off, first check that you sent the mint to the user's region, then ask PostHog to turn it on. Otherwise, fix what `error_description` names, for example [link your app to an organization](#link-your-partner-app-to-a-posthog-organization). |
+| `invalid_request`     | 400    | `connection_id` is missing or isn't a UUID. Send the `connection_id` from a code exchange or refresh response.                                                                                                                                                                                                                                                                                        |
+| `invalid_client`      | 401    | PostHog couldn't verify your assertion. See [assertion errors](#troubleshoot-assertion-errors).                                                                                                                                                                                                                                                                                                       |
+| `access_blocked`      | 403    | PostHog refused this request for the user's account. Don't retry it. Contact PostHog support and quote the code `access_blocked`.                                                                                                                                                                                                                                                                     |
+| `rate_limited`        | 429    | You used up your mint [budget](#budgets). Unlike the other errors here, the body uses the provisioning [error format](#error-handling). Wait the number of seconds in the `Retry-After` header, then mint again.                                                                                                                                                                                      |
 
 ### End a connection
 
@@ -921,6 +922,7 @@ This endpoint works whether or not minting is on, even after PostHog declines or
 | `invalid_grant`   | 400    | PostHog has no connection with this ID for your app. PostHog deletes a connection 30 days after it ends, or after 60 days without use. If you sent an ID from a code exchange or refresh response, treat the connection as ended. |
 | `invalid_request` | 400    | `connection_id` is missing or isn't a UUID. Send the `connection_id` from a code exchange or refresh response.                                                                                                                    |
 | `invalid_client`  | 401    | PostHog couldn't verify your assertion. See [assertion errors](#troubleshoot-assertion-errors).                                                                                                                                   |
+| `rate_limited`    | 429    | You used up your [budget](#budgets) for connection revokes. Wait the number of seconds in the `Retry-After` header, then try again.                                                                                               |
 | `proxy_failed`    | 502    | PostHog couldn't reach the region that holds the connection, so the connection can still be live. Try again.                                                                                                                      |
 
 ### Available scopes
@@ -961,7 +963,7 @@ Provisioning endpoints (account_requests, resources) return errors in this forma
 }
 ```
 
-The token and revoke endpoints use the standard OAuth 2.0 error format instead, except for a `rate_limited` 429 from the token endpoint, which uses the format above:
+The token and revoke endpoints use the standard OAuth 2.0 error format instead, except for a `rate_limited` 429 for your app's [budget](#budgets) at the token endpoint, which uses the format above:
 
 ```json
 {
@@ -981,9 +983,9 @@ Common error codes:
 | `access_blocked`             | 403         | PostHog blocked this account                                                                                                  |
 | `suspicious_attempt_blocked` | 403         | PostHog's signup risk checks blocked this email, so no account was created                                                    |
 | `expired`                    | 400         | Account request has expired                                                                                                   |
-| `invalid_grant`              | 400         | The authorization code, refresh token, or connection can't be used (token and revoke endpoints)                               |
+| `invalid_grant`              | 400         | Unusable authorization code, refresh token, or connection. See [mints](#mint-access-tokens) and [revokes](#end-a-connection)  |
 | `invalid_client`             | 401         | Client authentication failed (token and revoke endpoints). See [assertion errors](#troubleshoot-assertion-errors)             |
-| `unauthorized_client`        | 400         | Your app can't use this grant, for example [minting](#mint-access-tokens) before PostHog turns it on (token endpoint)         |
+| `unauthorized_client`        | 400         | Your app can't [mint access tokens](#mint-access-tokens) in this region. The `error_description` says why                     |
 | `invalid_label_prefix`       | 400         | `label_prefix` is not a string, is longer than 25 characters after trimming, or contains control or Unicode format characters |
 | `invalid_path`               | 400         | Deep-link `path` is not a relative, same-origin in-app path beginning with a single `/`                                       |
 | `invalid_scope`              | 400         | Unrecognized scope requested                                                                                                  |
@@ -1201,6 +1203,7 @@ async function provisionPostHogAccount(email, name) {
     projectId: resource.id,
     accessToken: tokens.access_token,
     refreshToken: tokens.refresh_token,
+    connectionId: tokens.connection_id,
   };
 }
 ```
