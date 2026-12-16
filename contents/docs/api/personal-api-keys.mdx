@@ -16,6 +16,10 @@ import ObtainPersonalAPIKey from "../integrate/_snippets/obtain-personal-api-key
 
 <ObtainPersonalAPIKey />
 
+## Give a key all access with the API
+
+When you create or update a key with the API, the `scopes` field accepts `*` for all access. PostHog saves `*` as the explicit list of every scope that doesn't need a separate grant, so the key's `scopes` show that list and not `*`. A scope that needs a separate grant isn't in that list. To give the key that scope, add it to `scopes` yourself.
+
 ## How to authenticate using the personal API key
 
 There are two options:
@@ -45,7 +49,7 @@ The table lists every member's key that can reach the organization – including
 
 - **Owner** – The member's name and email
 - **Masked value** – A display-safe hint (e.g., `phx_***1234`) that matches what the owner sees in their own settings
-- **Scopes** – The API scopes granted to the key (e.g., `insight:read`), or **All access** when the key has every available scope
+- **Scopes** – The API scopes granted to the key (e.g., `insight:read`), or **All access** when the key has every scope that doesn't need a separate grant
 - **Access scope** – Whether the key applies organization-wide, to specific projects, or to all projects (unscoped)
 - **Last used** – When the key was last used to authenticate
 - **Created** – When the key was created
