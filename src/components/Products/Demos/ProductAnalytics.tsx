@@ -7,7 +7,7 @@ import { Background, Block, Card, Chevron, Rule } from './Skeleton'
 import { arrow, Note } from './Annotations'
 import { Pointer } from './Pointer'
 import { WEB_BODY } from './WebDemo'
-import { Mention, PANE_TEXT, SLACK_BODY } from './SlackDemo'
+import { PANE_MUTED, PANE_RULE, PANE_TEXT, SLACK_REPLY } from './SlackDemo'
 import { CLI_BODY, Output, Prompt, TERMINAL_MUTED, TERMINAL_RULE, TERMINAL_TEXT } from './CLIDemo'
 import { CLAUDE_BUBBLE, CLAUDE_CARD, CLAUDE_STROKE, CLAUDE_TEXT, MCP_BODY } from './MCPDemo'
 
@@ -30,12 +30,10 @@ const FUNNEL_STEPS = [
     dropped: index > 0 ? steps[index - 1].users - step.users : 0,
 }))
 
-const LOOP_MS = 12000
-const RESTING_MS = 9000
-const FADE_OUT_AT = 11500
+const END_MS = 9000
 const CURSOR_HIDES_AT = 7600
 const DROP_NOTE_AT = 7800
-const BOUNDARIES = ticks(0, LOOP_MS, 100)
+const BOUNDARIES = ticks(0, END_MS, 100)
 
 // Each step after the first is added, then its event is searched for and picked, as in the funnel docs.
 const PICKS = [
@@ -70,7 +68,7 @@ export function ProductAnalyticsWebDemo(): JSX.Element {
     const current = useCurrentProduct()
     const ref = useRef<SVGGElement>(null)
     const hatchId = `funnel-drop-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
-    const elapsed = useEventClock(ref, { loopMs: LOOP_MS, boundaries: BOUNDARIES, restingMs: RESTING_MS })
+    const elapsed = useEventClock(ref, { loopMs: END_MS, boundaries: BOUNDARIES, restingMs: END_MS, loop: false })
 
     const rows = 1 + PICKS.filter(({ add }) => elapsed >= add + 100).length
     const picked = PICKS.filter(({ pick }) => elapsed >= pick + 100).length
@@ -82,7 +80,7 @@ export function ProductAnalyticsWebDemo(): JSX.Element {
     const colorClass = `text-${current?.color}`
 
     return (
-        <motion.g ref={ref} animate={{ opacity: elapsed >= FADE_OUT_AT ? 0 : 1 }} transition={{ duration: 0.4 }}>
+        <g ref={ref}>
             <defs>
                 <pattern
                     id={hatchId}
@@ -428,47 +426,88 @@ export function ProductAnalyticsWebDemo(): JSX.Element {
                 visible={elapsed >= 600 && elapsed < CURSOR_HIDES_AT}
                 className={colorClass}
             />
-        </motion.g>
+        </g>
     )
 }
 
-const MESSAGE_X = SLACK_BODY.padding + 44
-const REPLY_Y = 84
+const REPLY_BARS_TOP = 48
+const REPLY_BARS_HEIGHT = 120
+const REPLY_COLUMN = 56
+const REPLY_GAP = 18
 
-export function ProductAnalyticsSlackDemo(): JSX.Element {
+/** PostHog's reply in the Slack thread: a line of text, the funnel as a chart, and what it shows. */
+export function ProductAnalyticsSlackReply(): JSX.Element {
     const current = useCurrentProduct()
-    const CurrentIcon = current?.Icon
+    const { width: replyWidth } = SLACK_REPLY
+    const barsBottom = REPLY_BARS_TOP + REPLY_BARS_HEIGHT
+    const last = FUNNEL_STEPS[FUNNEL_STEPS.length - 1]
 
     return (
         <>
-            <Block x={SLACK_BODY.padding} y={16} width={32} height={32} rx={6} />
-            <Block x={MESSAGE_X} y={18} width={72} height={9} />
-            <Mention x={MESSAGE_X} y={44} width={62}>
-                @PostHog
-            </Mention>
-            <Block x={MESSAGE_X + 66} y={35} width={200} height={10} />
-            <Block x={MESSAGE_X} y={52} width={140} height={10} />
-
-            <Block x={SLACK_BODY.padding} y={REPLY_Y} width={32} height={32} rx={6} />
-            {CurrentIcon && (
-                <CurrentIcon
-                    x={SLACK_BODY.padding + 6}
-                    y={REPLY_Y + 6}
-                    width={20}
-                    height={20}
-                    className={`text-${current.color}`}
+            <motion.text initial={{ opacity: 0 }} animate={{ opacity: 1 }} y={12} fontSize={12} className={PANE_TEXT}>
+                Here&apos;s the signup funnel, last 7 days
+            </motion.text>
+            <motion.g initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+                <rect
+                    y={22}
+                    width={replyWidth}
+                    height={194}
+                    rx={6}
+                    fill="none"
+                    className={PANE_RULE}
+                    vectorEffect="non-scaling-stroke"
                 />
-            )}
-            <text x={MESSAGE_X} y={REPLY_Y + 12} fontSize={12} fontWeight={700} className={PANE_TEXT}>
-                PostHog
-            </text>
-            <Block x={MESSAGE_X + 56} y={REPLY_Y + 2} width={26} height={12} rx={2} />
-            <Block x={MESSAGE_X} y={REPLY_Y + 22} width={220} height={10} />
-
-            <Card x={MESSAGE_X} y={REPLY_Y + 42} width={400} height={210} rx={6} />
-            <Block x={MESSAGE_X + 12} y={REPLY_Y + 54} width={120} height={10} />
-            <Block x={MESSAGE_X + 12} y={REPLY_Y + 74} width={376} height={166} />
-            <Block x={MESSAGE_X} y={REPLY_Y + 260} width={96} height={20} rx={4} />
+                <text x={12} y={40} fontSize={11} fontWeight={700} className={PANE_TEXT}>
+                    Signup funnel
+                </text>
+                {FUNNEL_STEPS.map((step, index) => {
+                    const x = 16 + index * (REPLY_COLUMN + REPLY_GAP)
+                    const barHeight = REPLY_BARS_HEIGHT * step.share
+                    return (
+                        <g key={step.name}>
+                            <rect
+                                x={x}
+                                y={REPLY_BARS_TOP}
+                                width={REPLY_COLUMN}
+                                height={REPLY_BARS_HEIGHT}
+                                rx={2}
+                                fill="currentColor"
+                                opacity={0.15}
+                                className={`text-${current?.color}`}
+                            />
+                            <motion.rect
+                                x={x}
+                                width={REPLY_COLUMN}
+                                rx={2}
+                                fill="currentColor"
+                                className={`text-${current?.color}`}
+                                initial={{ y: barsBottom, height: 0 }}
+                                animate={{ y: barsBottom - barHeight, height: barHeight }}
+                                transition={{ type: 'spring', stiffness: 120, damping: 18, delay: 0.5 + index * 0.25 }}
+                            />
+                            <text x={x} y={barsBottom + 16} fontSize={9} fontWeight={600} className={PANE_TEXT}>
+                                {step.name}
+                            </text>
+                            <text x={x} y={barsBottom + 30} fontSize={9} className={PANE_MUTED}>
+                                {step.users.toLocaleString('en-US')} ({step.conversion})
+                            </text>
+                        </g>
+                    )
+                })}
+            </motion.g>
+            <motion.text
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.6 }}
+                y={238}
+                fontSize={12}
+                className={PANE_TEXT}
+            >
+                <tspan fontWeight={700}>{last.conversion}</tspan> of visitors made it to {last.name}.
+                <tspan x={0} dy={16}>
+                    Most drop off before {FUNNEL_STEPS[1].name}.
+                </tspan>
+            </motion.text>
         </>
     )
 }

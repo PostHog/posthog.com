@@ -27,7 +27,7 @@ import ProductAnalyticsVisual from 'components/Products/ProductHero/ProductAnaly
 import {
     ProductAnalyticsCLIDemo,
     ProductAnalyticsMCPDemo,
-    ProductAnalyticsSlackDemo,
+    ProductAnalyticsSlackReply,
     ProductAnalyticsWebDemo,
 } from 'components/Products/Demos/ProductAnalytics'
 import {
@@ -144,7 +144,7 @@ export const productAnalytics = {
     },
     webAction: 'Build funnels',
     webDemo: <ProductAnalyticsWebDemo />,
-    slackDemo: <ProductAnalyticsSlackDemo />,
+    slackDemo: { prompt: 'build a signup funnel for last week', reply: <ProductAnalyticsSlackReply /> },
     cliDemo: <ProductAnalyticsCLIDemo />,
     mcpDemo: <ProductAnalyticsMCPDemo />,
     overview: {
