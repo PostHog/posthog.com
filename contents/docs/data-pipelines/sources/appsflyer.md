@@ -9,7 +9,7 @@ availability:
 sourceId: AppsFlyer
 ---
 
-Enter your AppsFlyer credentials to pull aggregate reports, raw data reports, reinstall reports, postback reports, the Master API report, and the SKAN performance report into the PostHog Data Warehouse. Each source connects to a single AppsFlyer app.
+Enter your AppsFlyer credentials to pull aggregate reports, raw data reports, reinstall reports, postback reports, the Master API report, the SKAN performance and postbacks reports, and the account audit logs into the PostHog Data Warehouse. Each source connects to a single AppsFlyer app.
 
 ## Adding a data source
 
@@ -22,7 +22,7 @@ Enter your AppsFlyer credentials to pull aggregate reports, raw data reports, re
 
 Once the syncs are complete, you can start using AppsFlyer data in PostHog.
 
-The raw data tables and the `master_report` table need an AppsFlyer subscription that includes them. The Protect360 tables (`blocked_installs`, `blocked_in_app_events`, and `post_attribution_installs`) need the Protect360 add-on. The `skan_performance_report` table needs the SKAN add-on and is only available for iOS apps. All of these tables start unselected.
+The raw data tables and the `master_report` table need an AppsFlyer subscription that includes them. The Protect360 tables (`blocked_installs`, `blocked_in_app_events`, and `post_attribution_installs`) need the Protect360 add-on. The `skan_performance_report` and `skan_postbacks_report` tables need the SKAN add-on and are only available for iOS apps. The `audit_logs` table needs an AppsFlyer premium account. All of these tables start unselected.
 
 ## Sync behavior
 
@@ -57,6 +57,24 @@ The `skan_performance_report` table syncs Apple SKAdNetwork (SKAN) postback data
 - AppsFlyer finalizes SKAN data about 3 days after the UTC day, so the sync window ends 3 days before today.
 - SKAN postbacks can arrive up to 45 days after install. Each incremental sync re-reads the last 45 days.
 - AppsFlyer returns a maximum of 250,000 rows per request. If a 30-day window exceeds this, the table is missing rows for that window.
+
+### SKAN postbacks report
+
+The `skan_postbacks_report` table syncs SKAN postback counts for iOS apps, grouped by the day each postback arrived at AppsFlyer rather than by install day. It syncs incrementally on the `arrival_date` field in 30-day windows.
+
+- The first sync can pull up to 365 days of history.
+- The sync window ends yesterday. Each incremental sync re-reads the last 3 arrival days.
+- AppsFlyer returns a maximum of 200,000 rows per request. If a 30-day window exceeds this, the table is missing rows for that window.
+- The table holds SKAN 4 postbacks. SKAN 3 postbacks have empty SKAN 4 columns.
+
+### Audit logs
+
+The `audit_logs` table syncs the audit log of the AppsFlyer account, such as logins and changes to settings. The entries belong to the account, not to one app, so each source for the same account syncs the same entries. It syncs incrementally on the `date_time` field.
+
+- AppsFlyer refuses requests that reach more than 180 days back, so the first sync reads about the last 180 days.
+- The connector requests one day at a time. Each incremental sync fetches the last day again.
+- AppsFlyer returns a maximum of 10,000 entries for each day. If a day has more entries than this, the table is missing entries for that day.
+- If the account is not a premium account, AppsFlyer returns HTTP `403`.
 
 ### Master API report
 
