@@ -1,67 +1,57 @@
-### Q4 2026 objectives
+### Q1 2027 objectives
 
-#### Objective 1: Finish the UI redesign <TeamMember name="Carlos Marchal" photo />
+Whether you're in PostHog or working with a coding agent, it should be easy to find out what went wrong, how often it happens, and whether your fix worked.
 
-**Motivation:** Every tab in the core tracing product should help users find issues with their AI agents and features. The redesign will make these tabs more useful and provide a consistent experience across the product.
+#### Objective 1: Make evaluations feel like one product <TeamMember name="Bernat Torres" photo />
 
-**What we'll ship:**
+We built online evals, offline evals, datasets, and manual reviews at different times. We need them to feel cohesive.
 
-- **UI redesign** – redesign all tabs in the core tracing product around finding issues with AI agents and features, with consistent navigation and interactions
-- **Matching MCP tools and skills** – add tools and skills that mirror the new UI pages, so coding agents can find the same high-priority issues with AI agents and features through MCP
+- **Connect the eval journeys** – make it easy to review a production trace, add it to a dataset, compare fixes offline, and monitor the result in production
+- **User feedback** – let teams bring in the feedback they already collect, such as thumbs up and thumbs down, and use it alongside other eval results
+- **Behavioral evals** – explore whether teams can use Product Analytics events to tell if an agent helped a user complete a task
+- **Data model and infrastructure** – investigate what our evals can share and how to reduce the cost of running them at scale
 
-#### Objective 2: Roll out offline evals <TeamMember name="Radu Raicea" photo />
+#### Objective 2: Build observability for agents
 
-**Motivation:** Offline evals shipped internally in Q3. We now need to roll them out to external users, iterate on their feedback, and reach general availability.
+Much of AI Observability assumes you're building a chatbot. When an agent delegates work to subagents or runs several tools in parallel, it can be hard to tell where a run went wrong.
 
-**What we'll ship:**
+- **Agent tracing** – study how customers instrument and debug agents, then use real examples to improve how we capture and display branching, tool calls, and subagents
 
-- **External rollout and iteration** – roll out offline evals to external users and improve the experience based on their feedback
-- **Billing and data retention** – add billing support and apply data retention policies to offline evaluation data
-- **General availability** – bring offline evals to general availability after the external rollout and iteration
+#### Objective 3: - Make sense of traces at scale
 
-#### Objective 3: Multimodal general availability <TeamMember name="Carlos Marchal" photo />
+We're good at showing a single trace. Finding the right traces among thousands is harder.
 
-**Motivation:** Multimodal ingestion and trace views are available. We need to make them generally available with clear limits and pricing, and support large text content too.
+- **Use cases and quick filters** – finish grouping traces by agent or use case and make it easy to filter them by eval results <TeamMember name="Bernat Torres" photo />
+- **Evolving Patterns** – show which problems are new, which are getting worse, and which are going away <TeamMember name="Radu Raicea" photo />
+- **Query performance** – optimize how we store and query data in ClickHouse to keep session lookups and trace filters fast as data volume grows <TeamMember name="Carlos Marchal" photo />
 
-**What we'll ship:**
+#### Objective 4: Make onboarding delightful <TeamMember name="Sarah Sanders" photo /> <TeamMember name="Marco Gancitano" photo />
 
-- **General availability** – finalize the cap and pricing for multimodal content
-- **Large text content** – extend multimodal storage and ingestion support to large text inputs and outputs
+Today, we give new users a wizard command and leave them to figure out what to do next. We want to help them get from a fresh install to learning something useful about their application.
 
-#### Objective 4: Query and loading optimization
+- **Understand where people get stuck** – follow users from discovering AI Observability through setup to their first useful trace, and measure where they drop off
+- **Improve instrumentation** – fix friction in the SDKs, and the PostHog Wizard, and flag missing or broken instrumentation
+- **Guide the next step** – once data arrives, help users investigate a real trace and choose a first eval based on what they find
 
-**Motivation:** Slow queries and loading times make investigations frustrating. We need improvements in both the UI and the underlying queries.
+#### Objective 5: Make AI Observability exceptional to use through coding agents
 
-**What we'll ship:**
+Many customers use AI Observability almost exclusively through MCP. We need to make sure their experience is frictionless.
 
-- **UI optimizations** – improve loading performance in the UI <TeamMember name="Carlos Marchal" photo />
-- **Query performance investigation** – investigate lower-level speedups for slow queries <TeamMember name="Radu Raicea" photo />
+- **Test complete workflows** – identify the tasks people rely on most and build repeatable tests to catch regressions
+- **Guide coding agents** – improve our tools and skills so an agent changing a prompt can find production examples, run a comparison, and flag regressions
+- **Bring results into the coding environment** – make it easier to inspect trace trees, charts, and comparisons without leaving the conversation (MCP Apps)
 
-#### Objective 5: Useful clusters <TeamMember name="Radu Raicea" photo />
 
-**Motivation:** Clusters need to surface useful, actionable findings, and their cost needs to make sense for the product.
+TODO for Marco and Juliana:
 
-**What we'll ship:**
+- Multimodal pricing
+- Resource based pricing
 
-- **Opt-in clusters** – make clustering opt-in
-- **Customizable summarization prompts** – give teams control over how their traces are summarized for clustering
-- **Richer cluster centroids** – enrich centroids with evaluation results and show how they evolve over time
-- **Pricing exploration** – explore pricing that makes clustering sustainable
-
-#### Objective 6: Online evals improvements <TeamMember name="Bernat Torres" photo />
-
-**Motivation:** Teams need evaluations that go beyond boolean results, work with multimodal content, and make the results easy to understand.
-
-**What we'll ship:**
-
-- **More output types** – support categorical, multi-categorical, and numerical evaluation results
-- **Multimodal evaluations** – evaluate multimodal content
-- **Results reporting** – improve the UI for reporting evaluation results
-
-#### Objective 7: Use case / agent primitive <TeamMember name="Bernat Torres" photo />
-
-**Motivation:** Teams need to distinguish between the different use cases and agents in their product to understand their behavior.
-
-**What we'll ship:**
-
-- **Use case / agent primitive** – introduce a way to organize AI Observability data by use case or agent
+- New landing
+- "GA" campaign
+- Academy of fine airts
+- Sales enablement + support
+- Influencers
+- Engineering blog posts
+- Monthly "benchmarks"?
+- ...
