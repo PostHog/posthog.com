@@ -43,7 +43,7 @@ To add a page, call `useLearnSidebar()` in it and link to it with `withLearnSide
 | `LearnSidebar.tsx` | The sidebar items, `LearnSidebar`, and `LearnLayout` (the Learn window), and `withLearnSidebar`, `useHasLearnSidebar`, and `useLearnSidebar` for pages from elsewhere on the site. It is a small file, because those pages import it |
 | `HomeLanding.tsx` | The Home section at `/learn`: the hero and the home sections, each easing in as it scrolls into view |
 | `Corkboard/` | The Learn with friends corkboard on the Learn home: `index.tsx` is the board and its frame, `layout.ts` the arrangement (`PLACES`), `ink.tsx` the shared monoline, shadow, and pins, and `pieces/` one file per piece |
-| `Show/` | The Learn sting: `index.tsx` draws the show, `showFrame.ts` works out every frame from the time, `HeroTv.tsx` is the hero's TV with the play button, `WaveStatic.tsx` its static, `show.css` has the Permanent Marker font and the reveal styles, `art/` has the TV and the font |
+| `Show/` | The Learn sting: `index.tsx` draws the show, `showFrame.ts` works out every frame from the time, `HeroTv.tsx` is the hero's TV with the play button, `WaveStatic.tsx` its static, `show.css` has the Permanent Marker font and the reveal styles, `art/` has the font (the TV is on Cloudinary) |
 | `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
 | `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
 | `LearnDiscord.tsx` | The Discord section: `LiveOnDiscord`, `MemberSpotlight`, then `RecentDiscordConvos`. Never show usernames, avatars, attendee lists, or the Discord widget. Counts and conversation titles from the chosen public channels are fine: members were told in the server and in the terms |
@@ -132,7 +132,7 @@ Members appear without opting in. An opt-out is not built yet.
 - `channel` (every video): the creator's channel. The creator's name and avatar link to it. Titles and thumbnails always link to the video.
 - `more`: videos with only the id, the title, the creator, and the channel, in two columns. The page shows every one.
 - Thumbnails come from YouTube (`i.ytimg.com/vi/<id>/hqdefault.jpg`). Titles and thumbnails link to `youtube.com/watch?v=<id>`. When PostHog comes up partway through a long video, add `&t=<seconds>` to the link in code, or add a field for it.
-- Put titles in sentence case. Put avatars in `static/images/learn/` (or on Cloudinary) and use the path. Without an avatar, the creator's first letter shows.
+- Put titles in sentence case. Put avatars on Cloudinary and use the URL. Without an avatar, the creator's first letter shows.
 - A `HoggieCallout` (the selfie hoggie) that asks creators to get in touch can end the page. It stays hidden until `GET_IN_TOUCH_URL` in `LearnCreators.tsx` is set, because there is no creator inbox or page yet. Set it to show the callout.
 - If PostHog pays a creator for a video, label it as sponsored before you publish it.
 
@@ -174,7 +174,7 @@ Timing, in `Show/showFrame.ts`: push-in 0.9 s, static 0.3 s, video 11.95 s (`VID
 - **Camera moves.** The push-in, the pull-back, and the landing move the screen's centre and change the scale evenly in log space, so each reads as one camera move. The push-in and pull-back use smootherstep. The landing uses `cubic-bezier(0.3, 0, 0.1, 1)`, adds an arc of 8% of the distance and a lean of up to 5°, and never overshoots. The show measures the hero TV when play is pressed, and again as the TV heads home.
 - **Motion rules.** The TV, the tape, and the flap are rigid: they never squash, stretch, or bounce. Everything eases out.
 - **Skip** jumps to the end of the video; the camera still pulls back and the TV still lands. With reduced motion the static is still, and the sting plays without the camera moves.
-- **Art.** `Show/art/`, imported by the component so the bundler serves it. `tv.png` has the screen and the slot cut out, so the screen and the slot can be drawn behind them. The tape's label is Permanent Marker (`PermanentMarker-latin.woff2`, Apache License 2.0). Move the art to Cloudinary before merging.
+- **Art.** The TV (`TV_SRC` in `Show/HeroTv.tsx`) is on Cloudinary, with no transformations, so its outlines stay sharp when the push-in enlarges it. It has the screen and the slot cut out, so the screen and the slot can be drawn behind them. The tape's label is Permanent Marker (`Show/art/PermanentMarker-latin.woff2`, Apache License 2.0), which stays in the repo.
 
 ### The home sections
 

@@ -13,8 +13,10 @@ import { useDiscordLive } from './useDiscordLive'
 // as a number, never names or avatars.
 const SERVER = { name: 'PostHog Builders', established: 'Jan 2026' }
 
-// TODO: Move the clip to Cloudinary like the site's other videos. It is 30% faster than the original recording.
-const ACTIVITY_VIDEO = '/videos/learn-discord-activity'
+// The server clip, 30% faster than the original recording, and its first frame as the poster.
+const ACTIVITY_VIDEO = 'https://res.cloudinary.com/dmukukwp6/video/upload/learn_discord_activity_37aebf0342.mp4'
+const ACTIVITY_POSTER =
+    'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/learn_discord_activity_c160252ae6.jpg'
 const CALENDAR_PATH = '/calendar/discord.ics'
 const BLINK_MS = 700
 
@@ -291,8 +293,8 @@ function ServerCard({
             {/* The clip grows to fill any extra height, so the card never has empty space under the button. */}
             <div className="relative min-h-64 flex-1 overflow-hidden bg-dark">
                 <Video
-                    src={`${ACTIVITY_VIDEO}.mp4`}
-                    poster={`${ACTIVITY_VIDEO}.jpg`}
+                    src={ACTIVITY_VIDEO}
+                    poster={ACTIVITY_POSTER}
                     label="Messages scrolling by in the PostHog Builders Discord"
                     frame={false}
                     loading="eager"

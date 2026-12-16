@@ -2,10 +2,9 @@ import React from 'react'
 import { SCREEN, SLOT, TV_ART } from './showFrame'
 import WaveStatic from './WaveStatic'
 import './show.css'
-// The TV with its screen and its tape slot cut out, so the screen and the slot can be drawn behind it.
-import tvArt from './art/tv.png'
-
-export const TV_SRC = String(tvArt)
+// The TV with its screen and its tape slot cut out, so the screen and the slot can be drawn behind it. No Cloudinary
+// transformations: the push-in enlarges it, and q_auto would soften its outlines.
+export const TV_SRC = 'https://res.cloudinary.com/dmukukwp6/image/upload/tv_84627434a2.png'
 
 const pct = (v: number): string => `${(v * 100).toFixed(2)}%`
 

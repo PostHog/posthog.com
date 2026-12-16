@@ -5,7 +5,7 @@
             "title": "I got my first 10 users (and what I did next)",
             "creator": "Chris Raroque",
             "channel": "https://www.youtube.com/@raroque",
-            "avatar": "/images/learn/creator-chris-raroque.png",
+            "avatar": "https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/creator_chris_raroque_21b0b13d24.png",
             "note": "A solo app developer on what he did after his first 10 users signed up.",
             "socials": [
                 {
@@ -31,7 +31,7 @@
             "title": "Why you should be using PostHog",
             "creator": "Nathan Covey",
             "channel": "https://www.youtube.com/@nathancovey",
-            "avatar": "/images/learn/creator-nathan-covey.png",
+            "avatar": "https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/creator_nathan_covey_90fb372d2a.png",
             "socials": [
                 {
                     "platform": "youtube",
@@ -44,7 +44,7 @@
             "title": "How senior engineers build 3D e-commerce stores with Claude Code",
             "creator": "JavaScript Mastery",
             "channel": "https://www.youtube.com/@javascriptmastery",
-            "avatar": "/images/learn/creator-javascript-mastery.png",
+            "avatar": "https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/creator_javascript_mastery_95ffb598a4.png",
             "socials": [
                 {
                     "platform": "youtube",

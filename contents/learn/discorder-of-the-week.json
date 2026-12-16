@@ -3,7 +3,7 @@
     "week": "2026-12-07",
     "displayName": "Karlo",
     "username": "karloaldrete",
-    "avatar": "/images/learn/spotlight-karlo.png",
+    "avatar": "https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/spotlight_karlo_1daecd7fca.png",
     "roles": [
         { "name": "Champion", "color": "tangerine" },
         { "name": "Arakun", "color": "teal" },
