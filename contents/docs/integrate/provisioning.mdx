@@ -817,7 +817,7 @@ Each refresh token is single-use. The response includes a new refresh token for 
 
 ### End a connection
 
-When a user disconnects PostHog in your app, end their connection so PostHog stops issuing tokens for it. Sign the request as you do at the token endpoint:
+When a user disconnects PostHog in your app, end their connection so PostHog stops issuing tokens for it. If you don't have the connection's `connection_id` yet, [refresh the connection](#refresh-tokens) once to get it. Sign the request as you do at the token endpoint:
 
 ```bash
 curl -X POST https://us.posthog.com/api/agentic/oauth/revoke \
