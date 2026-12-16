@@ -1,7 +1,7 @@
 import path from 'path'
 import fs from 'fs'
 
-import { GatsbyNode } from 'gatsby'
+import { BuildArgs, GatsbyNode } from 'gatsby'
 import {
     generateRawMarkdownPages,
     generateApiSpecMarkdown,
@@ -17,10 +17,53 @@ import {
     generateScaleMd,
 } from './rawMarkdownUtils'
 import { MARKDOWN_CONTENT_PATHS } from '../src/constants'
-import { pocketGuideDestination } from '../src/constants/pocketGuides'
 import { syncStandardSiteDocuments } from './standardSite'
 
-const generateMarkdownArtifacts = async (graphql: any) => {
+const getMarkdownPagePaths = async (graphql: BuildArgs['graphql']) => {
+    const markdownPathsRegex = `/^/(${MARKDOWN_CONTENT_PATHS.map((p) => p.replace('/', '')).join('|')})/`
+    const { data, errors } = await graphql<{
+        allMdx: { nodes: Array<{ id: string; fields: { slug: string } }> }
+        allSdkMarkdownReference: { nodes: Array<{ id: string; slug: string }> }
+        allSitePage: { nodes: Array<{ path: string; searchContentId: string | null }> }
+    }>(`
+        query {
+            allMdx(filter: { fields: { slug: { regex: "${markdownPathsRegex}" } } }) {
+                nodes {
+                    id
+                    fields {
+                        slug
+                    }
+                }
+            }
+            allSdkMarkdownReference {
+                nodes {
+                    id
+                    slug
+                }
+            }
+            allSitePage {
+                nodes {
+                    path
+                    searchContentId
+                }
+            }
+        }
+    `)
+    if (errors || !data) throw errors ?? new Error('Missing Markdown page data')
+
+    const slugById = new Map<string, string>()
+    for (const { id, fields } of data.allMdx.nodes) slugById.set(id, fields.slug)
+    for (const { id, slug } of data.allSdkMarkdownReference.nodes) slugById.set(id, slug)
+
+    const pathBySlug = new Map<string, string>()
+    for (const { path, searchContentId } of data.allSitePage.nodes) {
+        const slug = searchContentId && slugById.get(searchContentId)
+        if (slug) pathBySlug.set(slug, path)
+    }
+    return Array.from(slugById.values()).flatMap((slug) => pathBySlug.get(slug) ?? [])
+}
+
+const generateMarkdownArtifacts = async (graphql: BuildArgs['graphql']) => {
     // Generate API spec markdown files first
     try {
         const openApiSpecUrl = process.env.POSTHOG_OPEN_API_SPEC_URL || 'https://app.posthog.com/api/schema/'
@@ -49,37 +92,8 @@ const generateMarkdownArtifacts = async (graphql: any) => {
         console.error('Failed to generate pricing.md:', error)
     }
 
-    // Generate markdown files for llms.txt file and LLM ingestion (after pages are built)
-    // Convert HTML files to markdown using turndown
-    // Build regex from MARKDOWN_CONTENT_PATHS constant (e.g., "/^/(docs|handbook)/")
-    const markdownPathsRegex = `/^/(${MARKDOWN_CONTENT_PATHS.map((p) => p.replace('/', '')).join('|')})/`
-    const docsQuery = (await graphql(`
-        query {
-            allMdx(filter: { fields: { slug: { regex: "${markdownPathsRegex}" } } }) {
-                nodes {
-                    fields {
-                        slug
-                    }
-                }
-            }
-            allSdkMarkdownReference {
-                nodes {
-                    slug
-                }
-            }
-        }
-    `)) as {
-        data: {
-            allMdx: { nodes: Array<{ fields: { slug: string } }> }
-            allSdkMarkdownReference: { nodes: Array<{ slug: string }> }
-        }
-    }
-
-    const filteredPages = await generateRawMarkdownPages([
-        ...docsQuery.data.allMdx.nodes.map((node) => pocketGuideDestination(node.fields.slug)),
-        // SDK references from Strapi aren't MDX (gatsby/sdkMarkdownReferences.js), but get a .md copy like the docs.
-        ...docsQuery.data.allSdkMarkdownReference.nodes.map(({ slug }) => slug),
-    ])
+    const pagePaths = await getMarkdownPagePaths(graphql)
+    const filteredPages = await generateRawMarkdownPages(pagePaths)
     // Include product documentation and learning pages, excluding the handbook.
     const docsPages = filteredPages.filter((page) => /^\/(docs|learn)\//.test(page.slug))
     if (docsPages.length === 0) throw new Error('No documentation or learning pages were exported to Markdown')

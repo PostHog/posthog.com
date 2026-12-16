@@ -55,7 +55,7 @@ export const generateRawMarkdownPages = async (pageSlugs: string[]) => {
     const batches = Array.from({ length: batchCount }, (): string[] => [])
     uniqueSlugs.forEach((slug, index) => batches[index % batchCount].push(slug))
 
-    const titles = new Map<string, string>()
+    const titles: Record<string, string> = {}
     const workerCount = Math.min(16, availableParallelism(), batchCount)
     let nextBatch = workerCount
     const conversions = batches.slice(0, workerCount).map(
@@ -65,7 +65,7 @@ export const generateRawMarkdownPages = async (pageSlugs: string[]) => {
                     workerData: { slugs, publicPath, signpost: AGENT_SIGNPOST, docsSignpost: DOCS_AGENT_SIGNPOST },
                 })
                 worker.on('message', (pages: Array<[string, string]>) => {
-                    for (const [slug, title] of pages) titles.set(slug, title)
+                    for (const [slug, title] of pages) titles[slug] = title
                     worker.postMessage(batches[nextBatch++] ?? null)
                 })
                 worker.once('error', reject)
@@ -77,10 +77,7 @@ export const generateRawMarkdownPages = async (pageSlugs: string[]) => {
     )
 
     await Promise.all(conversions)
-    return uniqueSlugs.flatMap((slug) => {
-        const title = titles.get(slug)
-        return title ? [{ slug, title, url: `https://posthog.com${slug}.md` }] : []
-    })
+    return uniqueSlugs.map((slug) => ({ slug, title: titles[slug], url: `https://posthog.com${slug}.md` }))
 }
 
 // Publish the OpenAPI document itself, alongside the per-operation markdown below.

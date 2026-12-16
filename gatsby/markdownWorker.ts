@@ -5,15 +5,8 @@ import { convertHtmlToAgentMarkdown, extractTitleFromHtml } from './turndownServ
 
 const { slugs, publicPath, signpost, docsSignpost } = workerData
 
-const convertPage = (slug: string): [string, string] | undefined => {
-    let html: string
-    try {
-        html = fs.readFileSync(path.join(publicPath, slug, 'index.html'), 'utf8')
-    } catch (error) {
-        if ((error as NodeJS.ErrnoException).code === 'ENOENT') return
-        throw error
-    }
-
+const convertPage = (slug: string): [string, string] => {
+    const html = fs.readFileSync(path.join(publicPath, slug, 'index.html'), 'utf8')
     const title = extractTitleFromHtml(html)
     const header = slug.startsWith('/docs/') ? docsSignpost : signpost
     const markdown = convertHtmlToAgentMarkdown(html, title, slug)
@@ -23,8 +16,7 @@ const convertPage = (slug: string): [string, string] | undefined => {
 
 const convertBatch = (batch: string[] | null) => {
     if (batch === null) return parentPort!.close()
-    const pages = batch.map(convertPage).filter((page) => page !== undefined)
-    parentPort!.postMessage(pages)
+    parentPort!.postMessage(batch.map(convertPage))
 }
 
 parentPort!.on('message', convertBatch)
