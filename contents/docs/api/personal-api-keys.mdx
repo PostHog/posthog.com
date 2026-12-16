@@ -10,6 +10,8 @@ Personal API keys authenticate requests to PostHog's private `GET`, `POST`, `PAT
 
 > **Setting up an integration for your organization?** Use a [service account](/docs/api/service-accounts) so it keeps working when people leave. Organization admins and owners see this suggestion before they create a personal API key, and can [move an existing key](/docs/api/service-accounts#move-a-personal-api-key-to-a-service-account) to a service account.
 
+> **Running in CI, Kubernetes or a cloud platform?** Use [workload identity](/docs/workload-identity) to get a short-lived token from your platform's identity, with no key to store or rotate.
+
 import ObtainPersonalAPIKey from "../integrate/_snippets/obtain-personal-api-key.mdx";
 
 <ObtainPersonalAPIKey />

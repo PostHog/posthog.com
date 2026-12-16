@@ -1,0 +1,100 @@
+---
+title: Workload identity
+sidebar: Docs
+showTitle: true
+---
+
+A workload can call PostHog without a stored API key. A workload is code that runs without a person, such as a CI job, a server, a scheduled job, or an agent. The platform it runs on issues it an OpenID Connect (OIDC) token that proves who it is. PostHog exchanges that token for a PostHog token that works on one project for at most 10 minutes. You store no PostHog secret on the platform, so you have no long-lived key to leak or rotate.
+
+The general name for this is workload identity federation. Other platforms use other names for it:
+
+- Azure: federated identity credential
+- AWS: role trust policy
+- Google Cloud: workload identity provider
+- PyPI and npm: trusted publishing
+
+PostHog's trust policies use the same OIDC model: an issuer, a subject, and conditions on the token's claims. In PostHog settings, this feature is **Trusted workloads**.
+
+## Where it works
+
+| Workload | Issuer | Guide |
+| --- | --- | --- |
+| GitHub Actions | `https://token.actions.githubusercontent.com` | [GitHub Actions](/docs/workload-identity/github-actions) |
+| GitLab.com | `https://gitlab.com` | [GitLab.com](/docs/workload-identity/gitlab) |
+| Depot CI | `https://identity.depot.dev` | [Depot CI](/docs/workload-identity/depot) |
+| Feature flag local evaluation in a server SDK | Your platform's issuer | [Server SDKs](/docs/workload-identity/server-sdks) |
+| Kubernetes | Your cluster's issuer, as a custom issuer | [Kubernetes](/docs/workload-identity/kubernetes) |
+| Google Cloud | `https://accounts.google.com`, as a custom issuer | [Google Cloud](/docs/workload-identity/google-cloud) |
+| Claude Managed Agents | Your Claude organization's issuer | [Claude Managed Agents](/docs/workload-identity/claude-managed-agents) |
+| Your own services | Your identity provider, as a custom issuer | [Custom OIDC issuer](/docs/workload-identity/custom-issuer), and [your own token source](/docs/workload-identity/server-sdks#use-your-own-token-source) in a server SDK |
+
+GitHub Actions, GitLab.com and Depot CI are built-in providers. Every other issuer is a [custom OIDC issuer](/docs/workload-identity/custom-issuer). Custom issuers need the Scale or Enterprise plan, and aren't available to everyone yet.
+
+## How it works
+
+1. An organization admin adds a **trusted workload** to a project. This creates a trust policy. The policy names the provider, the workload's subject, the conditions a token must meet, and the scopes the tokens get. A condition can be a branch or an environment.
+2. The workload gets an OIDC token from its provider. The token's audience is your PostHog instance.
+3. The workload sends that token and the project to PostHog's token endpoint.
+4. PostHog checks the token's signature, issuer, audience and expiry. It finds the project's trust policy that matches the token's claims, and returns a PostHog access token.
+5. The workload calls the PostHog API with that token. When the token expires, the workload exchanges a new OIDC token.
+
+A workload token acts as the policy's [service account](#act-as-a-service-account). If the policy has no service account, the token acts as the oldest owner of the project's organization. In both cases, the token works only on that project and only with the policy's scopes.
+
+The activity log shows changes that a workload token makes under the workload. The entry names the workload with the claims its provider records, such as the repository, workflow, and run. The entry links to the trust policy. On GitHub Actions and GitLab.com, it also links to the run.
+
+## Act as a service account
+
+A trust policy can name a [service account](/docs/api/service-accounts). Its tokens then act as that service account, not as the organization's oldest owner. We recommend a service account for every policy:
+
+- **Least privilege**: an owner can reach every project and do anything in the organization. A token that acts as an owner is limited only by the policy's scopes. A service account is a member. It reaches only the projects that members can reach. It can't do anything that needs admin access, even with a scope that allows it.
+- **Attribution**: insights, dashboards and other objects that the workload creates show the service account as their creator, not the organization owner.
+- **Independence from people**: tokens that act as an owner stop working when that person leaves the organization or stops being an owner. A service account stays when people join or leave.
+
+The service account needs access to the project. If the project uses [access control](/docs/settings/access-control) to keep members out, the policy's tokens can't reach it.
+
+The policy's tokens stop working when its service account is disabled, deleted, or removed from the organization. New exchanges fail with [`workload_service_account_unavailable`](/docs/workload-identity/token-exchange#workload_service_account_unavailable) until an admin selects another account for the policy.
+
+A policy without a service account continues to act as the organization's oldest owner. To move it to a service account, edit the policy and select one.
+
+## Trusted workloads and the token exchange
+
+- [Trusted workloads](/docs/workload-identity/trusted-workloads): what a trust policy holds, how conditions match, which scopes a workload can get, and how to ask an admin for a policy.
+- [How the token exchange works](/docs/workload-identity/token-exchange): the exchange request, rate limits, and every error code.
+
+## Use it in CI with hog
+
+[`hog`](https://github.com/PostHog/hog) is PostHog's command line. In a CI job, hog gets the OIDC token from the provider, exchanges it, and renews it before it expires. The job only runs hog commands. On your computer, `hog ci setup` asks PostHog to trust your repository and prints the job config.
+
+Install hog with one of these commands:
+
+```bash
+curl -fsSL https://posthog.com/install.sh | sh   # macOS, Linux and WSL, into ~/.local/bin
+irm https://posthog.com/install.ps1 | iex        # Windows PowerShell
+brew install posthog/tap/hog                     # Homebrew
+npm install -g hog                               # npm, or pnpm add -g, bun add -g
+```
+
+In GitHub Actions and Depot CI, add the [`PostHog/setup-hog`](https://github.com/PostHog/setup-hog) action to the job. It installs hog, checks the download against the release checksums, and puts hog on `PATH`:
+
+```yaml
+- uses: PostHog/setup-hog@v1
+```
+
+In other CI providers, use the install script. A Node.js project that has hog in its `package.json` already has hog in the job.
+
+## Error codes
+
+A refused exchange returns an `error_code`. Each code links to its full description:
+
+- [`workload_invalid_request`](/docs/workload-identity/token-exchange#workload_invalid_request)<span id="workload_invalid_request" />
+- [`workload_issuer_not_allowed`](/docs/workload-identity/token-exchange#workload_issuer_not_allowed)<span id="workload_issuer_not_allowed" />
+- [`workload_token_invalid`](/docs/workload-identity/token-exchange#workload_token_invalid)<span id="workload_token_invalid" />
+- [`workload_audience_mismatch`](/docs/workload-identity/token-exchange#workload_audience_mismatch)<span id="workload_audience_mismatch" />
+- [`workload_provider_unavailable`](/docs/workload-identity/token-exchange#workload_provider_unavailable)<span id="workload_provider_unavailable" />
+- [`workload_no_matching_policy`](/docs/workload-identity/token-exchange#workload_no_matching_policy)<span id="workload_no_matching_policy" />
+- [`workload_policy_request_pending`](/docs/workload-identity/token-exchange#workload_policy_request_pending)<span id="workload_policy_request_pending" />
+- [`workload_no_usable_scopes`](/docs/workload-identity/token-exchange#workload_no_usable_scopes)<span id="workload_no_usable_scopes" />
+- [`workload_rate_limited`](/docs/workload-identity/token-exchange#workload_rate_limited)<span id="workload_rate_limited" />
+- [`workload_service_account_unavailable`](/docs/workload-identity/token-exchange#workload_service_account_unavailable)<span id="workload_service_account_unavailable" />
+- [`workload_no_owner`](/docs/workload-identity/token-exchange#workload_no_owner)<span id="workload_no_owner" />
+- [`workload_not_configured`](/docs/workload-identity/token-exchange#workload_not_configured)<span id="workload_not_configured" />
