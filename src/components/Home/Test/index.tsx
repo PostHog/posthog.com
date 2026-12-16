@@ -160,7 +160,7 @@ function Hero(): JSX.Element {
 // up to the top of the page. The slot is everything below the hero copy and CTAs.
 const HERO_EXPERIMENT_FLAG = 'homepage-data-story-hero'
 const HERO_EXPERIMENT_EXPOSURE_EVENT = 'homepage data story hero slot viewed'
-const HERO_EXPERIMENT_VARIANTS = ['four-step', 'three-step'] as const
+const HERO_EXPERIMENT_VARIANTS = ['four-step', 'three-step', 'four-step-logos-first'] as const
 type HeroExperimentVariant = (typeof HERO_EXPERIMENT_VARIANTS)[number]
 
 const isHeroExperimentVariant = (value: unknown): value is HeroExperimentVariant =>
@@ -191,25 +191,31 @@ const Control = () => (
     </>
 )
 
-const HeroExperimentVariant = ({ variant }: { variant: HeroExperimentVariant }) => (
-    <>
-        <StepsSection
-            steps={variant === 'three-step' ? HERO_EXPERIMENT_STEPS.slice(0, 3) : HERO_EXPERIMENT_STEPS}
-            heading="How PostHog works"
-            showScale={false}
-        />
-        {/* Match the gap above the Shameless CTA (48px from the wrapper + its heading's 56px top margin). */}
-        <ScaleSection className="pt-14" title="Scaling is our problem, not yours" />
-        {/* `flow-root` keeps the heading's top margin from collapsing into the wrapper's gap. */}
+const HeroExperimentVariant = ({ variant }: { variant: HeroExperimentVariant }) => {
+    // Match the gap above the Shameless CTA (48px from the wrapper + its heading's 56px top margin).
+    const scale = <ScaleSection className="pt-14" title="Scaling is our problem, not yours" />
+    // `flow-root` keeps the heading's top margin from collapsing into the wrapper's gap.
+    const logos = (
         <div className="flow-root">
             <Customers
                 title="Here are some logos (of real users)"
                 subtitle="Join 500,000+ teams shipping with PostHog"
             />
         </div>
-        <ShamelessCTASection />
-    </>
-)
+    )
+    return (
+        <>
+            <StepsSection
+                steps={variant === 'three-step' ? HERO_EXPERIMENT_STEPS.slice(0, 3) : HERO_EXPERIMENT_STEPS}
+                heading="How PostHog works"
+                showScale={false}
+            />
+            {variant === 'four-step-logos-first' ? logos : scale}
+            {variant === 'four-step-logos-first' ? scale : logos}
+            <ShamelessCTASection />
+        </>
+    )
+}
 
 // Both arms render inside this wrapper, so the exposure event fires under the same condition in each:
 // once per page view, when the top of the slot scrolls into view.
@@ -240,6 +246,7 @@ const HERO_EXPERIMENT_PREVIEW_OPTIONS = [
     { label: 'Control', value: 'control' },
     { label: 'V1: 4 steps', value: 'four-step' },
     { label: 'V2: 3 steps', value: 'three-step' },
+    { label: 'V3: 4 steps, logos first', value: 'four-step-logos-first' },
 ]
 
 const isPreviewHost = () => typeof window !== 'undefined' && !/(^|\.)posthog\.com$/.test(window.location.hostname)
