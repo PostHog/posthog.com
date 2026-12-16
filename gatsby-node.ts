@@ -182,6 +182,16 @@ export const onCreateWebpackConfig: GatsbyNode['onCreateWebpackConfig'] = ({ sta
         const pool = { loader: 'thread-loader', options: { workers, poolTimeout: 5000, poolRespawn: true } }
         config.module.rules.unshift({ test: /\.[jt]sx?$/, exclude: /node_modules/, ...pool })
 
+        if (stage === 'build-javascript') {
+            const { oneOf } = config.module.rules.find((rule: { oneOf?: unknown[] }) => rule.oneOf)
+            const cssRule = oneOf.find((rule: { test?: RegExp }) => rule.test?.source === /\.css$/.source)
+            const [extract, css, postcss] = cssRule.use
+            oneOf.unshift({
+                test: /[\\/]global\.css$/,
+                use: [extract, css, pool, './gatsby/stripCssAst.js', postcss],
+            })
+        }
+
         config.resolve.plugins = config.resolve.plugins.filter(
             (plugin) => plugin.constructor.name !== 'GatsbyThemeComponentShadowingResolverPlugin'
         )
