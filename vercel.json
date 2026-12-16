@@ -237,6 +237,11 @@
     ],
     "redirects": [
         {
+            "source": "/community",
+            "destination": "/learn",
+            "statusCode": 301
+        },
+        {
             "source": "/pocket-guides",
             "destination": "/learn/pocket-guides",
             "statusCode": 301
