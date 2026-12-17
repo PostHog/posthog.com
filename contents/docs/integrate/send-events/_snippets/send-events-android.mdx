@@ -26,6 +26,36 @@ PostHog.capture(
 )
 ```
 
+### Capturing App Functions
+
+> **Note:** Requires `posthog-android` 4.4.0 or later.
+
+Gemini and other agents can call your app through [App Functions](https://developer.android.com/ai/appfunctions) without opening your UI. PostHog can't capture these calls automatically, so wrap the body of each function with `captureAppFunction`:
+
+```kotlin
+import com.posthog.PostHog
+import com.posthog.android.appfunctions.captureAppFunction
+
+@AppFunctionDeclaration
+suspend fun createNote(title: String): Note =
+    PostHog.captureAppFunction(NotesAppFunctionService.FUNCTION_ID_CREATE_NOTE) {
+        notes.create(title)
+    }
+```
+
+If you implement the platform's `AppFunctionService` (API 36+) instead of using `androidx.appfunctions`, wrap the callback and report the result to the one you get back:
+
+```kotlin
+val captured = PostHog.captureAppFunction(request, callingPackage, callback)
+captured.onResult(response)
+```
+
+Each call sends one `$app_action_invoked` event with the function's ID, its outcome (`success`, `error`, or `cancelled`), and how long it took. iOS sends the same event for App Intents, so one insight can cover both platforms.
+
+Parameter values aren't sent unless you pass them in `parameters`, because they can contain what the user typed or said.
+
+Set up PostHog in `Application.onCreate`. The system can start your app's process for a call without opening an activity, and calls that run before setup aren't captured.
+
 ### Autocapture 
 
 PostHog autocapture automatically tracks the following events for you:
