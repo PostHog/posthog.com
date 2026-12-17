@@ -86,7 +86,7 @@ Nobody becomes the account's Onboarding specialist. The stage and the tag alread
 
 The second path has no automated email. The `Onboarding:: Survey responses` scout runs every weekday and reads the last 14 days of answers to our in-app product surveys (NPS, satisfaction, and feedback surveys). An answer needs a person when it has a low score (1 or 2 out of 5, 0 to 6 out of 10), when the text reports a bug, a blocker, a missing feature they need, confusion about cost, a plan to leave, or a strong negative feeling, or when they ask for contact.
 
-This path covers the same accounts as the billing signals, except that it doesn't check for a Growth TAM. For each answer that needs a person:
+This path covers the same accounts as the billing signals. For each answer that needs a person:
 
 1. The scout writes a summary and a draft reply.
 2. The <PrivateLink url="https://us.posthog.com/project/2/workflows/01a2408a-b596-0000-b85c-94aab7624992/workflow">survey pings workflow</PrivateLink> reads the account again and posts a ping to `#team-scaled-customer-success`: what they said, who they are, what they were doing before they answered, why it matters, and a link to the account. The draft reply goes in the ping's thread.
