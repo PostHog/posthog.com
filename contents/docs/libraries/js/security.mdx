@@ -11,6 +11,8 @@ The [JavaScript SDK](/docs/libraries/js) runs with the same access to your page 
 
 If you need to review SDK changes before deployment, follow [snippet versioning](/docs/libraries/js/config#html-snippet-and-script-versioning) for CDN installations or the [package-manager lockfile guidance](/docs/health-checks/keeping-sdks-current#npm-and-package-manager-lockfiles) for npm installations. Use an exact dependency version, commit the lockfile, and enforce frozen installs in CI.
 
+The `posthog-js` npm package is published with [provenance](https://docs.npmjs.com/generating-provenance-statements), which links each release to the PostHog CI workflow that built it. Run `npm audit signatures` in CI to check the registry signatures and provenance of your installed packages.
+
 Version pins and [versioned feature scripts](/docs/libraries/js/config#html-snippet-and-script-versioning) select releases; they don't verify the bytes returned by a CDN or proxy. The token-specific `/array/<token>/config.js` script isn't pinned by `strict_script_versioning`. From `posthog-js` 1.451.0, the SDK only loads it when [JS snippets](/docs/js-snippets) are enabled with `opt_in_site_apps: true`.
 
 Review and deploy updates regularly so pins don't prevent security fixes from reaching your users. See [keeping SDKs current](/docs/health-checks/keeping-sdks-current).
@@ -112,6 +114,8 @@ Set `disable_external_dependency_loading: true` at the first initialization of e
 Don't combine this setup with the snippet, tag-manager installations, or another permissively configured SDK copy. No-external builds don't remove a shared loader or renderer already registered by another bundle.
 
 Preventing script downloads doesn't sanitize remote HTML or disable bundled renderers. Review remotely configured UI separately. This setup doesn't isolate the SDK from your page or protect against a compromised package or build pipeline.
+
+Once bundled, the SDK is part of your own static files, so protect them the same way. Serve them from versioned URLs and add `integrity` and `crossorigin` to their `<script>` tags. Most bundlers can generate these hashes with an SRI plugin. This blocks files that are changed on your CDN or host after deployment, but not code that was compromised before or during your build.
 
 ## Review data access and verify your installation
 
