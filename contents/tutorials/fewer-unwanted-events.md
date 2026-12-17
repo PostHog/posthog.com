@@ -26,7 +26,7 @@ PostHog provides options to capture fewer events and limit the number of unwante
 
 ## Finding what creates your events
 
-Before you cut anything, find out which events make up your volume. The [billable usage dashboard template](/templates/posthog-billable-usage) breaks your usage down by event, SDK library, and product. You can ask PostHog AI or run this query in the [SQL editor](https://us.posthog.com/sql) to see your top events and the hosts they come from:
+Before you cut anything, find out which events make up your volume. The [billable usage dashboard template](/templates/posthog-billable-usage) breaks your usage down by event, SDK library, and product. You can ask PostHog AI or run this query in the [SQL editor](https://app.posthog.com/sql) to see your top events and the hosts they come from:
 
 ```sql
 SELECT event, properties.$host AS host, count() AS events
@@ -60,7 +60,7 @@ You can also disable `pageview` and `pageleave` with the `capture_pageview` opti
 
 Disabling these options still enables you to use other PostHog features such as `posthog.capture()` calls or feature flags. If limiting unwanted events is what is important for you, disabling autocapture and using capture calls gives you more control.
 
-If you'd rather keep autocapture but limit where it runs, set [allow and ignore lists](/docs/product-analytics/autocapture#configuring-interaction-autocapture) for URLs, elements, and CSS selectors. You can also turn autocapture off without a code change by disabling **Enable autocapture for web** in your [autocapture settings](https://us.posthog.com/settings/environment-autocapture).
+If you'd rather keep autocapture but limit where it runs, set [allow and ignore lists](/docs/product-analytics/autocapture#configuring-interaction-autocapture) for URLs, elements, and CSS selectors. You can also turn autocapture off without a code change by disabling **Enable autocapture for web** in your [autocapture settings](https://app.posthog.com/settings/environment-autocapture).
 
 ### Adding the no capture class
 
@@ -85,7 +85,7 @@ posthog.init("<ph_project_token>", {
   capture_pageleave: false, // $pageleave, used for bounce rate and time on page
   capture_heatmaps: false, // $$heatmap, used for heatmaps
   capture_dead_clicks: false, // $dead_click
-  capture_performance: false, // $web_vitals
+  capture_performance: { web_vitals: false }, // $web_vitals
 });
 ```
 
@@ -160,7 +160,7 @@ PostHog has [transformations](/docs/data-pipelines/transformations) that modify 
 
 The transformation to use is [Drop events](/docs/data-pipelines/transformations/drop-events). It drops events that match the event names and property filters you choose, such as events from `localhost` or a staging domain.
 
-To set it up, go to [Transformations](https://us.posthog.com/data-management/transformations) in PostHog. Search for **Drop events** and click **+ Create**. Choose the events you want to drop under **Match events**, add property filters to narrow them down, and press **Create & enable**.
+To set it up, go to [Transformations](https://app.posthog.com/data-management/transformations) in PostHog. Search for **Drop events** and click **+ Create**. Choose the events you want to drop under **Match events**, add property filters to narrow them down, and press **Create & enable**.
 
 You can track how it is working in the transformation's **Metrics** and **Logs** tabs.
 
