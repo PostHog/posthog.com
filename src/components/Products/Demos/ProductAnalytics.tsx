@@ -84,6 +84,7 @@ export function ProductAnalyticsWebDemo(): JSX.Element {
     const open = PICKS[openIndex]
     const typed = open ? open.query.slice(0, Math.max(0, Math.floor((elapsed - open.typeAt) / 100) + 1)) : ''
     const panelHeight = 32 + rows * ROW_PITCH + 36
+    const addHovered = PICKS.some(({ add }) => elapsed >= add - 500 && elapsed < add + 100)
     const colorClass = `text-${current?.color}`
 
     return (
@@ -177,17 +178,26 @@ export function ProductAnalyticsWebDemo(): JSX.Element {
                     </motion.g>
                 )
             })}
-            <motion.text
-                x={padding + 14}
+            <motion.g
                 initial={false}
                 animate={{ y: addStepY(rows) + 4 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                fontSize={12}
-                fontWeight={600}
-                className="fill-primary"
             >
-                + Add step
-            </motion.text>
+                <motion.rect
+                    x={padding + 6}
+                    y={-16}
+                    width={84}
+                    height={24}
+                    rx={4}
+                    className="fill-accent"
+                    initial={false}
+                    animate={{ opacity: addHovered ? 1 : 0 }}
+                    transition={{ duration: 0.15 }}
+                />
+                <text x={padding + 14} fontSize={12} fontWeight={600} className="fill-primary">
+                    + Add step
+                </text>
+            </motion.g>
 
             <Card x={CHART_X} y={GRID_TOP} width={RIGHT - CHART_X} height={height - GRID_TOP - padding} rx={6} />
             <Card x={CHART_X + 12} y={GRID_TOP + 12} width={92} height={24} />

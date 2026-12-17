@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { IconSlack } from 'components/OSIcons'
+import React, { useEffect, useState } from 'react'
+import { Slack } from 'components/Icons'
 import { AppTile, ClaudeAppIcon, PostHogAIIcon } from 'components/Home/DataStory/Query/appIcons'
 import { Chip } from 'components/UI/Chip'
 import { cn } from '../../../utils'
@@ -11,7 +11,7 @@ import MCPDemo from './MCPDemo'
 
 const SlackAppIcon = () => (
     <AppTile className="bg-white">
-        <IconSlack className="w-[62%] text-[#4A154B]" />
+        <Slack className="h-auto w-[62%]" />
     </AppTile>
 )
 
@@ -19,6 +19,68 @@ const TerminalAppIcon = () => (
     <AppTile className="items-start justify-start bg-gradient-to-b from-[#3A3A3C] to-[#1C1C1E] p-[16%]">
         <span className="font-code text-[0.5em] font-bold leading-none text-[#30D158]">&gt;_</span>
     </AppTile>
+)
+
+const ShowAllIcon = () => (
+    <AppTile className="bg-gradient-to-b from-[#3A3A3C] to-[#1C1C1E]">
+        <span className="grid w-[62%] grid-cols-2 gap-[3px]">
+            {[0, 1, 2, 3].map((index) => (
+                <span key={index} className="aspect-[5/4] rounded-[2px] bg-white/80" />
+            ))}
+        </span>
+    </AppTile>
+)
+
+const StackIcon = () => (
+    <AppTile className="bg-gradient-to-b from-[#3A3A3C] to-[#1C1C1E]">
+        <span className="relative aspect-[5/4] w-[62%]">
+            {['#6A6A6E', '#9A9A9E', '#D4D4D6'].map((color, index) => {
+                const offset = `${(2 - index) * 12}%`
+                return (
+                    <span
+                        key={color}
+                        style={{ left: offset, top: offset, backgroundColor: color }}
+                        className="absolute h-[76%] w-[76%] rounded-[2px] shadow-sm"
+                    />
+                )
+            })}
+        </span>
+    </AppTile>
+)
+
+const DockButton = ({
+    label,
+    open,
+    lift = true,
+    onClick,
+    children,
+}: {
+    label: string
+    open?: boolean
+    lift?: boolean
+    onClick: () => void
+    children: React.ReactNode
+}): JSX.Element => (
+    <button type="button" aria-label={label} onClick={onClick} className="group relative flex items-center">
+        <span
+            className={cn(
+                'absolute -right-[7px] size-1 rounded-full bg-black/60 transition-opacity dark:bg-white/70',
+                open ? 'opacity-100' : 'opacity-0'
+            )}
+        />
+        <span
+            className={cn(
+                'block size-10 text-base transition-transform duration-200 ease-out group-active:brightness-75',
+                lift &&
+                    'group-hover:-translate-x-1.5 group-hover:scale-110 group-focus-visible:-translate-x-1.5 group-focus-visible:scale-110'
+            )}
+        >
+            {children}
+        </span>
+        <span className="pointer-events-none absolute right-full z-10 mr-3 whitespace-nowrap rounded-md bg-primary px-2 py-0.5 text-sm font-semibold text-primary opacity-0 shadow-sm transition duration-200 ease-out group-hover:-translate-x-1.5 group-hover:opacity-100 group-focus-visible:-translate-x-1.5 group-focus-visible:opacity-100">
+            {label}
+        </span>
+    </button>
 )
 
 const SURFACES: { name: string; Icon: () => JSX.Element; Demo: () => JSX.Element }[] = [
@@ -44,18 +106,28 @@ const SPREAD = [
     'bottom-0 right-0 top-[calc(50%+0.75rem)] left-[calc(50%+0.75rem)]',
 ]
 
+const DEPTH = [
+    '',
+    'scale-[0.985] brightness-[0.97]',
+    'scale-[0.97] brightness-[0.94]',
+    'scale-[0.955] brightness-[0.91]',
+]
+
 export default function DemoStack(): JSX.Element {
     const [stacked, setStacked] = useState(true)
     const [order, setOrder] = useState(SURFACES.map((_, index) => index))
+
     const bringToFront = (index: number) => {
         setOrder([index, ...order.filter((other) => other !== index)])
         setStacked(true)
     }
 
-    const select = (index: number) => {
-        if (stacked && order[0] === index) return setStacked(false)
-        bringToFront(index)
-    }
+    useEffect(() => {
+        if (stacked) return
+        const close = (event: KeyboardEvent) => event.key === 'Escape' && setStacked(true)
+        window.addEventListener('keydown', close)
+        return () => window.removeEventListener('keydown', close)
+    }, [stacked])
 
     return (
         <div className="flex items-center gap-4">
@@ -67,12 +139,14 @@ export default function DemoStack(): JSX.Element {
                         <button
                             key={name}
                             type="button"
-                            aria-label={`${name} demo`}
-                            aria-pressed={stacked && rank === 0}
-                            onClick={() => select(index)}
+                            aria-label={`Show ${name} demo`}
+                            disabled={stacked}
+                            onClick={() => bringToFront(index)}
                             style={{ zIndex: SURFACES.length - rank }}
-                            className={`absolute overflow-hidden border border-primary bg-primary text-left shadow-md transition-[inset,transform,box-shadow,border-radius] duration-300 ease-out hover:-translate-y-1 hover:shadow-lg focus-visible:-translate-y-1 focus-visible:shadow-lg ${
-                                stacked ? `rounded-lg ${STACKED[rank]}` : `rounded-md ${SPREAD[index]}`
+                            className={`absolute origin-bottom-right overflow-hidden border border-primary bg-primary text-left shadow-md transition-[inset,transform,box-shadow,border-radius,filter] duration-300 ease-out ${
+                                stacked
+                                    ? `rounded-lg ${STACKED[rank]} ${DEPTH[rank]}`
+                                    : `rounded-md ${SPREAD[index]} hover:-translate-y-1 hover:shadow-lg focus-visible:-translate-y-1 focus-visible:shadow-lg active:scale-[0.98]`
                             }`}
                         >
                             <DemoActive.Provider value={active}>
@@ -96,27 +170,23 @@ export default function DemoStack(): JSX.Element {
             </div>
             <div className="flex shrink-0 flex-col items-center gap-2 rounded-2xl border border-primary bg-accent p-2.5 shadow-lg">
                 {SURFACES.map(({ name, Icon }, index) => (
-                    <button
+                    <DockButton
                         key={name}
-                        type="button"
-                        aria-label={`Show ${name} demo`}
+                        label={name}
+                        open={stacked && order[0] === index}
                         onClick={() => bringToFront(index)}
-                        className="group relative flex items-center"
                     >
-                        <span
-                            className={cn(
-                                'absolute -right-[7px] size-1 rounded-full bg-black/60 transition-opacity dark:bg-white/70',
-                                stacked && order[0] === index ? 'opacity-100' : 'opacity-0'
-                            )}
-                        />
-                        <span className="block size-10 text-base transition-transform duration-200 ease-out group-hover:-translate-x-1.5 group-hover:scale-110 group-focus-visible:-translate-x-1.5 group-focus-visible:scale-110">
-                            <Icon />
-                        </span>
-                        <span className="pointer-events-none absolute right-full z-10 mr-3 whitespace-nowrap rounded-md bg-primary px-2 py-0.5 text-sm font-semibold text-primary opacity-0 shadow-sm transition duration-200 ease-out group-hover:-translate-x-1.5 group-hover:opacity-100 group-focus-visible:-translate-x-1.5 group-focus-visible:opacity-100">
-                            {name}
-                        </span>
-                    </button>
+                        <Icon />
+                    </DockButton>
                 ))}
+                <span className="w-full border-t border-primary" />
+                <DockButton
+                    lift={false}
+                    label={stacked ? 'Show all windows' : 'Stack windows'}
+                    onClick={() => setStacked(!stacked)}
+                >
+                    {stacked ? <ShowAllIcon /> : <StackIcon />}
+                </DockButton>
             </div>
         </div>
     )
