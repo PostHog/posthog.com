@@ -62,7 +62,7 @@ You can leave **JWKS URL** and **Allowed client IDs** empty. PostHog finds the s
 
 A client that issues its own ID-JAGs can register its issuer URL for you, so you don't paste it. The client sends you to a PostHog consent screen, where an organization admin approves it. PostHog then creates a read-only XAA configuration for all of the organization's verified domains, tagged with the client's name. To stop trusting the client, delete that configuration.
 
-Only clients that PostHog approves can request this, with the `ema_issuer:manage` scope. Claude is the first: click **Connect PostHog** in Claude's setup guide for the PostHog connector. See [Claude automatic setup](/docs/model-context-protocol/claude-managed-authorization#automatic-setup).
+Only clients that PostHog approves can request this, with the `ema_issuer:manage` scope. Claude is the first: click **Connect PostHog** in Claude's setup guide for the PostHog connector. See [Claude automatic setup](/docs/model-context-protocol/claude-managed-authorization#automatic-setup). ChatGPT doesn't offer automatic setup yet, so you [set it up manually](/docs/model-context-protocol/chatgpt-managed-authorization#manual-setup).
 
 If you build an MCP client and want to offer automatic setup, see [automatic setup for clients](/docs/model-context-protocol/enterprise-managed-authorization-for-clients).
 
