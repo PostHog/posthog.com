@@ -118,18 +118,18 @@ export const HANDBOOK_SILHOUETTE: GlyphPart[] = [
     },
 ]
 
-// Newsletter (newspaper). Redrawn from IconNewspaper in @posthog/icons. Two parts: the
-// exposed strip of a back sheet with a rolled corner, and a front page with a photo and
-// text lines cut out (fillRule evenodd). The parts must not overlap: GlassIcon bevels
-// every part's full outline through the translucent glass, so a hidden edge shows. Keep
-// the cut-outs thin, as the hover glow shines through them. 36×36 canvas — default viewBox.
+// Newsletter (envelope with a new-mail dot). Two parts: the envelope, with its flap as a
+// thin chevron cut-out (fillRule evenodd) and its top-right corner notched around the dot,
+// and the dot. The parts must not overlap: GlassIcon bevels every part's full outline
+// through the translucent glass, so a hidden edge shows. Keep cut-outs thin, as the hover
+// glow shines through them. 36×36 canvas — default viewBox.
 export const NEWSLETTER_SILHOUETTE: GlyphPart[] = [
     {
-        d: 'M25.7 12H29.3A2.2 2.2 0 0 1 31.5 14.2V26.4A3.6 3.6 0 0 1 27.9 30H25.7A1 1 0 0 1 24.7 29V13A1 1 0 0 1 25.7 12Z',
+        d: 'M7.5 10.3H22.53A5 5 0 0 0 28 15.77V25.8A3 3 0 0 1 25 28.8H7.5A3 3 0 0 1 4.5 25.8V13.3A3 3 0 0 1 7.5 10.3ZM9.9 15.9A0.95 0.95 0 0 0 10.08 17.23L16.25 21.89L22.42 17.23A0.95 0.95 0 0 0 22.6 15.9L22.6 15.9A0.95 0.95 0 0 0 21.27 15.72L16.25 19.51L11.23 15.72A0.95 0.95 0 0 0 9.9 15.9Z',
+        fillRule: 'evenodd',
     },
     {
-        d: 'M7.1 6H20.9A2.6 2.6 0 0 1 23.5 8.6V27.4A2.6 2.6 0 0 1 20.9 30H7.1A2.6 2.6 0 0 1 4.5 27.4V8.6A2.6 2.6 0 0 1 7.1 6ZM9.3 9.8H12.5A1.3 1.3 0 0 1 13.8 11.1V14.3A1.3 1.3 0 0 1 12.5 15.6H9.3A1.3 1.3 0 0 1 8 14.3V11.1A1.3 1.3 0 0 1 9.3 9.8ZM16.85 9.8H18.95A1.05 1.05 0 0 1 20 10.85V10.85A1.05 1.05 0 0 1 18.95 11.9H16.85A1.05 1.05 0 0 1 15.8 10.85V10.85A1.05 1.05 0 0 1 16.85 9.8ZM16.85 13.5H18.95A1.05 1.05 0 0 1 20 14.55V14.55A1.05 1.05 0 0 1 18.95 15.6H16.85A1.05 1.05 0 0 1 15.8 14.55V14.55A1.05 1.05 0 0 1 16.85 13.5ZM9.05 19H18.95A1.05 1.05 0 0 1 20 20.05V20.05A1.05 1.05 0 0 1 18.95 21.1H9.05A1.05 1.05 0 0 1 8 20.05V20.05A1.05 1.05 0 0 1 9.05 19ZM9.05 23.4H15.45A1.05 1.05 0 0 1 16.5 24.45V24.45A1.05 1.05 0 0 1 15.45 25.5H9.05A1.05 1.05 0 0 1 8 24.45V24.45A1.05 1.05 0 0 1 9.05 23.4Z',
-        fillRule: 'evenodd',
+        d: 'M23.7 10.8A3.8 3.8 0 1 0 31.3 10.8A3.8 3.8 0 1 0 23.7 10.8Z',
     },
 ]
 
