@@ -42,7 +42,7 @@ export default function HelpWantedAd(): JSX.Element {
         <Link
             to="/community/discord"
             aria-label="Personals: lonely hog seeks builders. The PostHog Discord"
-            className="relative flex w-52 shrink-0 rotate-[2.5deg] flex-col px-4 pb-4 pt-3 !text-black !no-underline transition-transform duration-200 ease-out hover:-translate-y-1"
+            className="relative flex w-52 shrink-0 rotate-[2.5deg] flex-col px-4 pb-4 pt-3 !text-black !no-underline learn-board-piece"
             style={{ fontFamily: SERIF }}
         >
             <span ref={ref} aria-hidden="true" className="absolute inset-0">

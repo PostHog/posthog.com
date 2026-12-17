@@ -36,7 +36,7 @@ export default function CampusPennant(): JSX.Element {
         <Link
             to={withLearnSidebar('/students')}
             aria-label="PostHog on campus"
-            className="relative block shrink-0 -rotate-[4deg] !no-underline transition-transform duration-200 ease-out hover:-translate-y-1"
+            className="relative block shrink-0 -rotate-[4deg] !no-underline learn-board-piece"
             style={{ width: TIES + w, height: h }}
         >
             <svg aria-hidden="true" className="absolute inset-0 overflow-visible" width={TIES + w} height={h}>

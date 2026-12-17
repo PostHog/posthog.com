@@ -129,7 +129,7 @@ export default function BuildModeFlyer(): JSX.Element {
             to={NEWSLETTER_URL}
             onClick={tearOff}
             aria-label="Build mode, the PostHog newsletter"
-            className="relative block shrink-0 -rotate-[1.5deg] !text-black !no-underline transition-transform duration-200 ease-out hover:-translate-y-1"
+            className="relative block shrink-0 -rotate-[1.5deg] !text-black !no-underline learn-board-piece"
             style={{ width: FLYER_WIDTH, height: FLYER_BODY + FLYER_TAB_LENGTH }}
         >
             <svg

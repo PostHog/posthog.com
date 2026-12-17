@@ -24,7 +24,7 @@ export default function ForumStickyNote(): JSX.Element {
     return (
         <Link
             to="/community/forum"
-            className="relative flex aspect-square w-[173px] shrink-0 rotate-[2deg] flex-col gap-2 p-3.5 !text-black !no-underline transition-transform duration-200 ease-out hover:-translate-y-1"
+            className="relative flex aspect-square w-[173px] shrink-0 rotate-[2deg] flex-col gap-2 p-3.5 !text-black !no-underline learn-board-piece"
         >
             <span ref={ref} aria-hidden="true" className="absolute inset-0">
                 <svg className="absolute inset-0 overflow-visible" width={w} height={h} viewBox={`0 0 ${w} ${h}`}>

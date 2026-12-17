@@ -49,7 +49,14 @@ export type ReplyOnThread = { replyId: number; createdAt: string; body: string; 
 export type ActiveThread = { post: ForumPost; replies: ReplyOnThread[] }
 export type TrendingThread = { post: ForumPost; reason: string; replies: ReplyOnThread[] }
 export type TopReplier = { replier: Replier; replies: ReplyOnThread[] }
-export type Thanks = { replier: Replier; helpedNames: string[]; quotedReply: ReplyOnThread; isAnswer: boolean }
+export type Asker = NonNullable<NonNullable<ForumPost['attributes']['profile']>['data']>
+export type Thanks = {
+    replier: Replier
+    helpedNames: string[]
+    helpedProfiles: Asker[]
+    quotedReply: ReplyOnThread
+    isAnswer: boolean
+}
 
 /** A PostHog team member: on a team, or with a start date. */
 export function isStaff(profileAttributes: StaffMarkers): boolean {
@@ -227,9 +234,15 @@ export function thanksFor(replierReplies: ReplyOnThread[]): Thanks {
     const namedAskers = replierReplies.map(({ post }) => post.attributes.profile?.data?.attributes.firstName ?? '')
     const askerNames = [...namedAskers.filter(Boolean), ...namedAskers.filter((name) => !name).map(() => 'a member')]
     const quotedReply = replierReplies.find(isAnswerOf) ?? replierReplies[0]
+    const namedAskerById = new Map<number, Asker>()
+    replierReplies.forEach(({ post }) => {
+        const asker = post.attributes.profile?.data
+        if (asker?.attributes.firstName) namedAskerById.set(asker.id, asker)
+    })
     return {
         replier: quotedReply.replier,
         helpedNames: Array.from(new Set(askerNames)),
+        helpedProfiles: Array.from(namedAskerById.values()),
         quotedReply,
         isAnswer: isAnswerOf(quotedReply),
     }

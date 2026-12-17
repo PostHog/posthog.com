@@ -1,13 +1,20 @@
 import React, { useState } from 'react'
 import Link from 'components/Link'
-import { ProfileAvatar } from 'components/Forum/PostRow'
+import getAvatarURL from 'components/Squeak/util/getAvatar'
+import { Avatar } from 'components/UI/Avatar'
+import { Badge } from 'components/UI/Badge'
+import { Card } from 'components/UI/Card'
+import { Carousel } from 'components/UI/Carousel'
+import { Chip } from 'components/UI/Chip'
+import { Emphasis } from 'components/UI/Emphasis'
+import { RoughAnnotation } from 'components/UI/RoughAnnotation'
 import { AI_PROFILE_ID, feedFields, feedPopulate } from 'components/Forum/hooks'
 import { useQuestions } from 'hooks/useQuestions'
 import { replyPopulate } from './forum/queries'
 import {
-    helpedLine,
     humanReplies,
     MAX_THREAD_PAGES,
+    NAMED_HELPED_LIMIT,
     quoteOf,
     Thanks,
     thankYouList,
@@ -16,32 +23,78 @@ import {
     WINDOW_DAYS,
 } from './forum/rules'
 
-function ThankYouCard({ thanks }: { thanks: Thanks }): JSX.Element {
-    const { replier, helpedNames, quotedReply, isAnswer } = thanks
+const NAME_COLORS = ['blue', 'tangerine', 'green', 'purple', 'teal', 'coral'] as const
+
+const nameColor = (profileId: number) => NAME_COLORS[profileId % NAME_COLORS.length]
+
+function HelpedMembers({ thanks }: { thanks: Thanks }): JSX.Element {
+    const { helpedNames, helpedProfiles } = thanks
+    const shownNames = helpedNames.slice(0, NAMED_HELPED_LIMIT)
+    const hiddenCount = helpedNames.length - shownNames.length
     return (
-        <li className="relative flex flex-col rounded-md border border-primary bg-primary p-4 hover:border-secondary">
-            <Link
-                to={threadUrl(quotedReply.post)}
-                className="truncate text-[15px] font-bold leading-snug !text-primary !no-underline after:absolute after:inset-0"
-            >
-                Thank you, {replier.attributes.firstName || 'friend'}
-            </Link>
-            <p className="m-0 mt-1 line-clamp-3 min-h-[3lh] text-sm leading-snug text-secondary">
-                &ldquo;{quoteOf(quotedReply.body)}&rdquo;
-            </p>
-            <span className="mt-3 flex h-6 items-center gap-2 text-xs">
-                <ProfileAvatar profile={replier} className="size-6" photoOnly />
-                <span className="min-w-0 flex-1 truncate text-secondary">
-                    helped <strong className="text-primary">{helpedLine(helpedNames)}</strong> on{' '}
-                    {quotedReply.post.attributes.subject || 'a thread'}
+        <>
+            {shownNames.map((name, index) => {
+                const profile = helpedProfiles.find(({ attributes }) => attributes.firstName === name)
+                return (
+                    <React.Fragment key={name}>
+                        {index > 0 && (hiddenCount > 0 ? ', ' : ' and ')}
+                        {profile ? (
+                            <Chip
+                                size="inline"
+                                color={nameColor(profile.id)}
+                                appearance="soft"
+                                href={`/community/profiles/${profile.id}`}
+                                image={getAvatarURL(profile)}
+                                className="relative z-[1] [&>img]:bg-white"
+                            >
+                                {name}
+                            </Chip>
+                        ) : (
+                            name
+                        )}
+                    </React.Fragment>
+                )
+            })}
+            {hiddenCount > 0 && `, and ${hiddenCount} more`}
+        </>
+    )
+}
+
+function ThankYouCard({ thanks }: { thanks: Thanks }): JSX.Element {
+    const { replier, quotedReply, isAnswer } = thanks
+    const firstName = replier.attributes.firstName || 'friend'
+    const photo = getAvatarURL({ ...replier, id: 0 } as Parameters<typeof getAvatarURL>[0])
+    return (
+        <Card.Root
+            padding="none"
+            className="group relative h-full transition-[filter] duration-150 ease-out hover:brightness-[0.97]"
+        >
+            <div className="flex flex-1 flex-col gap-3 p-4">
+                <div className="flex items-center gap-3">
+                    <Avatar.Root size="lg">
+                        <Avatar.Image src={photo} alt="" />
+                        <Avatar.Fallback>{firstName[0]}</Avatar.Fallback>
+                    </Avatar.Root>
+                    <Card.Title className="min-w-0 flex-1 truncate text-lg">
+                        <Link
+                            to={threadUrl(quotedReply.post)}
+                            className="!text-primary !no-underline after:absolute after:inset-0 group-hover:!underline group-hover:decoration-dotted"
+                        >
+                            Thank you, <Emphasis color={nameColor(replier.id)}>{firstName}</Emphasis>
+                        </Link>
+                    </Card.Title>
+                    {isAnswer && <Badge color="green">Solved it</Badge>}
+                </div>
+                <Card.Description className="line-clamp-3 min-h-[3lh] text-15 leading-snug">
+                    &ldquo;{quoteOf(quotedReply.body)}&rdquo;
+                </Card.Description>
+            </div>
+            <Card.StatusBar>
+                <span className="min-w-0 flex-1 truncate">
+                    helped <HelpedMembers thanks={thanks} /> on {quotedReply.post.attributes.subject || 'a thread'}
                 </span>
-                {isAnswer && (
-                    <span className="shrink-0 rounded-full bg-green/15 px-2 py-0.5 font-semibold text-green">
-                        Solved it
-                    </span>
-                )}
-            </span>
-        </li>
+            </Card.StatusBar>
+        </Card.Root>
     )
 }
 
@@ -69,13 +122,18 @@ export default function ThankYou(): JSX.Element | null {
     if (!hasSettled || thanksList.length === 0) return null
     return (
         <section>
-            <h2 className="m-0 text-xl font-bold">Cracked contributors</h2>
+            <h2 className="relative m-0 text-xl font-bold">
+                <RoughAnnotation type="underline" color="brand">
+                    Cracked
+                </RoughAnnotation>{' '}
+                contributors
+            </h2>
             <p className="mb-0 mt-1 text-secondary">Shoutout to these users for sharing advice with other builders</p>
-            <ul className="m-0 mt-4 grid list-none grid-cols-1 gap-4 p-0 @2xl:grid-cols-2">
+            <Carousel label="Cracked contributors" slidesPerView={2} peek="both" arrows className="mt-4">
                 {thanksList.map((thanks) => (
                     <ThankYouCard key={thanks.replier.id} thanks={thanks} />
                 ))}
-            </ul>
+            </Carousel>
         </section>
     )
 }

@@ -95,7 +95,7 @@ export default function HogpatchMap(): JSX.Element {
         <Link
             to={withLearnSidebar('/hogpatch')}
             aria-label="Hogpatch, the PostHog hacker house in San Francisco"
-            className="relative block -rotate-[2deg] transition-transform duration-200 ease-out hover:-translate-y-1"
+            className="relative block -rotate-[2deg] learn-board-piece"
             style={{ width: MAP_WIDTH, height: MAP_HEIGHT }}
         >
             <svg
