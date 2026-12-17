@@ -20,7 +20,7 @@ We recommend using the same PostHog project across your product to ensure accura
 
 If you are using the [JavaScript snippet](/docs/libraries/js) or [`posthog-js`](/docs/libraries/js#option-2-install-via-package-manager), PostHog automatically sets a first-party cookie that works between subdomains. For example, the same cookie would work for `posthog.com`, `us.posthog.com`, and `merch.posthog.com`. If you initialize `posthog-js` or the snippet with either `localStorage+cookie` (the default) or just `cookie`, you don’t need to do more work to make this happen.
 
-If you set the `defaults` config option to `2026-08-29` or later, the shared cookie also wins over stale values in each subdomain's `localStorage`. This keeps the identity and session in sync when a user is identified on one subdomain while a tab is open on another.
+If you set the `defaults` config option to `2026-08-29` or later, the [shared cookie also wins over stale values](/docs/libraries/js/persistence#synchronize-identity-and-sessions-across-subdomains) in each subdomain's `localStorage`. This keeps the identity and session in sync when a user is identified on one subdomain while a tab is open on another.
 
 First-party cookies ensure you get the most data possible, as third-party cookies often get blocked or removed. Similarly, you can [set up a reverse proxy to send events from your domain](/docs/advanced/proxy) so they aren’t intercepted by tracking blockers.
 
@@ -34,7 +34,7 @@ A few things to know about cross subdomain tracking:
 
 ## Cross website tracking by passing IDs across domains
 
-Tracking users across different domains, like `posthog.com` and `hogflix.com`, requires some extra work. You need to pass users' `distinct_id` and `session_id` between PostHog initializations to ensure they are connected. This not only ensures tracking is accurate and consistent, but [session replays](/docs/session-replay/installation#how-to-record-sessions-across-different-domains) and [feature flag evaluations](/docs/feature-flags/bootstrapping) work across domains too.
+Tracking users across different domains, like `posthog.com` and `hogflix.com`, requires some extra work. You need to pass users' `distinct_id` and `session_id` between PostHog initializations to ensure they are connected. This not only ensures tracking is accurate and consistent, but [session replays](/docs/data/sessions) and [feature flag evaluations](/docs/feature-flags/bootstrapping) work across domains too.
 
 If you are using anonymous events, call `posthog.identify()` or `posthog.createPersonProfile()` before leaving the first site, to make sure that initial person properties like `$initial_referrer` are set correctly.
 
