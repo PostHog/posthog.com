@@ -1,0 +1,33 @@
+Add the `posthog-ruby` and `posthog-rails` gems to your Gemfile:
+
+```ruby file=Gemfile
+gem "posthog-ruby", "~> 3.0"
+gem "posthog-rails", "~> 3.0"
+```
+
+Then run:
+
+```bash file=Terminal
+bundle install
+```
+
+### Generate the initializer
+
+Run the install generator to create the PostHog initializer:
+
+```bash file=Terminal
+rails generate posthog:install
+```
+
+This will create `config/initializers/posthog.rb` with sensible defaults and documentation.
+
+### Configure PostHog
+
+Update `config/initializers/posthog.rb` with your project token and host:
+
+```ruby file=config/initializers/posthog.rb
+PostHog.init do |config|
+  config.api_key = '<ph_project_token>'
+  config.host = '<ph_client_api_host>'
+end
+```

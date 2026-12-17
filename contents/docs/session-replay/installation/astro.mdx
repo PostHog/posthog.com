@@ -4,16 +4,32 @@ platformLogo: astro
 showStepsToc: true
 ---
 
-<!--
-This page imports shared onboarding content from the main PostHog repo.
-Source: https://github.com/PostHog/posthog/blob/master/docs/onboarding/session-replay/astro.tsx
-See the docs runbook for more info: https://posthog.com/handbook/wizard-and-docs/onboarding-docs
--->
-
-import { SRAstroInstallationWrapper } from './_snippets/sr-installation-wrapper.tsx'
-
+import { Steps, Step } from 'components/Docs/Steps'
+import AstroInstall from '../../integrate/_snippets/install-astro.mdx'
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+import SrNextSteps from './_snippets/sr-next-steps.mdx'
+import StepWatchRecordings from './_snippets/step-watch-recordings.mdx'
 
 <AgentIntegrationSection framework="Astro" />
 
-<SRAstroInstallationWrapper />
+<Steps>
+
+<Step title="Install PostHog in your Astro app" badge="required">
+
+<AstroInstall />
+
+</Step>
+
+<Step title="Watch session recordings" badge="recommended">
+
+<StepWatchRecordings />
+
+</Step>
+
+<Step title="Next steps" badge="recommended">
+
+<SrNextSteps />
+
+</Step>
+
+</Steps>
