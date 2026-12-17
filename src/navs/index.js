@@ -1550,6 +1550,10 @@ export const handbookSidebar = [
                         url: '/handbook/scaled-customer-success/data',
                     },
                     {
+                        name: 'Scaled CS intervention',
+                        url: '/handbook/scaled-customer-success/scaled-cs-intervention',
+                    },
+                    {
                         name: 'Conversations playbook',
                         url: '/handbook/scaled-customer-success/conversations-playbook',
                     },
