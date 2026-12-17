@@ -51,14 +51,14 @@ In App Store Connect, the **App Privacy** section asks what data your app and it
 | User ID | If you call `identify()` with an account ID or similar | Analytics |
 | Coarse Location | If your project uses [GeoIP enrichment](/docs/data-pipelines/transformations/template-geoip), which is on by default | Analytics |
 | Crash Data | If you use Error Tracking | App Functionality |
-| Other Diagnostic Data | If you use Error Tracking or Logs, or record console logs or network requests | App Functionality |
-| Contact info and other personal data | If you send it in events or person properties, or leave it unmasked in recordings | Depends on your use |
+| Other Diagnostic Data | If you use Error Tracking or Logs, or your recordings include console logs or network requests (check your SDK config and [replay settings](https://app.posthog.com/settings/project-replay)) | App Functionality |
+| Any other type, such as Contact Info or Other User Content | If you send it in events or person properties, or leave it unmasked in recordings | Depends on your use |
 
 The mobile SDKs don't read the device's location or IP address. With GeoIP enrichment on, PostHog's servers estimate a location from the IP address each request comes from.
 
 For each type, Apple also asks:
 
-- **Is it linked to the user?** Answer yes if you identify users. If you don't, check Apple's [definition of linked data](https://developer.apple.com/app-store/app-privacy-details/).
+- **Is it linked to the user?** Answer yes if you identify users, even though the SDK's privacy manifest says no. If you don't, check Apple's [definition of linked data](https://developer.apple.com/app-store/app-privacy-details/).
 - **Is it used for tracking?** Apple means linking your data with other companies' data for advertising, or sharing it with data brokers. PostHog's [data processing agreement](/dpa) says we don't sell or share personal data you send us. Answer yes if you use the data for tracking yourself, for example by sending it from PostHog to an ad platform.
 
 The table covers PostHog only. Add the data that your app and your other SDKs collect.
@@ -67,17 +67,19 @@ The table covers PostHog only. Add the data that your app and your other SDKs co
 
 The [Data safety form](https://support.google.com/googleplay/android-developer/answer/10787469) covers the same data. Declare these for PostHog:
 
-- **App interactions** - Screen views, taps, and recordings.
-- **Device or other IDs** - The SDK generates a random ID for each app install. Google counts per-install IDs in this category.
+- **App interactions** – Screen views, taps, and recordings.
+- **Device or other IDs** – The SDK generates a random ID for each app install. Google counts per-install IDs in this category.
 
 The conditions in the App Store table also apply here, under Google's own category names.
+
+The form also asks if you share the data. Google doesn't count sending it to a service provider that processes it for you as sharing.
 
 PostHog's mobile SDKs don't collect advertising IDs on either platform.
 
 ### Check the consent rules
 
-- **Apple** - [Guideline 2.5.14](https://developer.apple.com/app-store/review/guidelines/#software-requirements) requires explicit user consent and a clear visual or audible indication when an app records user activity. Guideline 5.1.1(ii) requires consent to collect usage data, even if it's anonymous.
-- **Google** - The [User Data policy](https://support.google.com/googleplay/android-developer/answer/10144311) requires an in-app disclosure and consent when an app collects personal and sensitive data in a way users may not reasonably expect.
+- **Apple** – [Guideline 2.5.14](https://developer.apple.com/app-store/review/guidelines/#software-requirements) requires explicit user consent and a clear visual or audible indication when an app records user activity. Guideline 5.1.1(ii) requires consent to collect usage data, even if it's anonymous.
+- **Google** – The [User Data policy](https://support.google.com/googleplay/android-developer/answer/10144311) requires an in-app disclosure and consent when an app collects personal and sensitive data in a way users may not reasonably expect.
 
 How these rules apply depends on your app, its audience, and what you record. The SDK doesn't show a consent prompt or a recording indicator, so if you need them, add them to your app.
 
@@ -88,7 +90,9 @@ How these rules apply depends on your app, its audience, and what you record. Th
 3. Start recording when the user agrees, and on each later launch while their consent stands.
 4. Stop recording if they withdraw consent.
 
-See [programmatic start and stop controls](/docs/session-replay/how-to-control-which-sessions-you-record#programmatic-start-and-stop-controls) for the methods on each platform. To stop all capture and not only recordings, use [opt out](/docs/privacy/data-collection#asking-for-opt-out).
+See [programmatic start and stop controls](/docs/session-replay/how-to-control-which-sessions-you-record#programmatic-start-and-stop-controls) for the methods on each platform.
+
+These steps only hold back recordings. The SDK still sends events, such as screen views, from the first launch. To hold those back too, [start opted out](/docs/privacy/data-collection#opting-out-by-default) and opt in when the user agrees. To stop all capture later, use [opt out](/docs/privacy/data-collection#asking-for-opt-out).
 
 ## Next steps
 
