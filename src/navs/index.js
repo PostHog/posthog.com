@@ -2531,6 +2531,10 @@ const posthogMcpNav = [
         url: '/docs/model-context-protocol/faq',
     },
     {
+        name: 'Gateway tool policies',
+        url: '/docs/model-context-protocol/gateway-tool-policies',
+    },
+    {
         name: 'Enterprise-managed authorization',
         url: '/docs/model-context-protocol/enterprise-managed-authorization',
         children: [
