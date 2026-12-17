@@ -14,7 +14,6 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | `/community/forum` | `src/pages/community/forum.tsx` | Forum: a hero (wordmark, calls to action, and this week's builders, replies, and threads), Talk of the town (the 3 busiest threads of the week), Question of the month, then Top repliers this month (with the leader's answer of the month) beside Trending for you. It reads the forum and posts nothing |
 | `/community/discord` | `src/pages/community/discord.tsx` | Discord: a hero (wordmark, the invite button, and the online and member counts), Live on Discord (or Up next when nobody is in voice), Discorder of the week, then Recent convos |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
-| `/community/profiles/<id>?sidenav=learn` | `src/pages/community/profiles/[id].tsx` | Your own community profile in the Learn window, with Activity in place of the profile tabs. See [Profile](#profile) |
 
 Each page renders `<LearnHome section="..." />`. Every section shows the same sidebar. Every section except Forum, Discord, and Your learning shows the hero.
 
@@ -48,8 +47,7 @@ To add a page, call `useLearnSidebar()` in it and link to it with `withLearnSide
 | `forum/queries.ts` | The reply and staff fields the forum reads populate |
 | `LearnWithFriends.tsx` | The Learn with friends section: the heading, the Discord card, Shipping & learning, open forum conversations, and Cracked contributors, in one column |
 | `OpenConversations.tsx` | Open forum conversations, below Shipping & learning on `/learn/friends` |
-| `YourLearning.tsx` | The Your learning section. `YourGuides` is its covers and progress without the heading. The profile's Activity section passes `helpQuestions={false}` to leave out the forum questions |
-| `ProfileActivity.tsx` | The Activity section on your own profile in the Learn view: the forum counts, your recent posts, and your pocket guide progress. See [Profile](#profile) |
+| `YourLearning.tsx` | The Your learning section. |
 | `ShippingAndLearning.tsx` | The Shipping & learning section below the Discord card on `/learn/friends` |
 | `Helpers.tsx` | The Cracked contributors section, below open forum conversations on `/learn/friends` |
 | `LiveSessions.tsx` | The Live sessions section on `/learn/friends`, between the Discord card and Shipping & learning: one admission ticket per upcoming Discord event |
@@ -64,26 +62,7 @@ The sidebar is a `TreeMenu` with `appearance="sidebar"`.
 - The groups follow the "Sidenav v2" frame in the Learn-platform Figma file (`2060:165`): Learn, Learn with friends, Founders and builders, and For you.
 - Most items link to a page under `/learn`. Forum and Discord live under `/community` (`src/pages/community/`), and render the same Learn window. `/community/*` sends `X-Robots-Tag: noindex` and is left out of the sitemap (see `vercel.json` and `gatsby-config.js`), so search engines do not index these pages.
 - **Founders hub** links to the existing `/founders` page. Learn does not have its own Founders hub.
-- **Profile** opens your community profile in the Learn window (`/community/profiles/<your id>?sidenav=learn`). Signed out, it opens `/community/profiles/me?sidenav=learn`, which opens the sign-in popup, then your profile. See [Profile](#profile).
-
-## Profile
-
-The Learn sidebar's **Profile** item opens the community profile page (`src/pages/community/profiles/[id].tsx`) with `?sidenav=learn`. The page renders in the Learn window (`LearnLayout`). `ProfileActivity` takes the place of the Bio, Discussions, Posts, and Points tabs, at the top of the right column, and the team block is left out. A See full profile link (with an arrow) under Achievements and Links opens the full profile, without the Learn sidebar, in the same window.
-
-- The Learn view shows only your own profile. On someone else's profile, the page drops the query and opens the profile without the Learn sidebar. Signed out, it opens the sign-in popup.
-- Without the query, the profile page does not change.
-- The layout: the profile picture, Details, and Achievements over Links share a top row, and Activity takes the full width under it. It uses container queries on the profile's content: three columns from `@3xl` (the picture at 12.5rem, then Details and the Achievements column at 1.4 to 1), two from `@xl` (the picture and Details, then Achievements and Links side by side), and one column below that. The picture card stretches to the height of its row, and the photo grows to fill it (`fill` on `AvatarBlock`), so it lines up with Details. The Learn view is its own component, `LearnProfileView`, in the same file. `ProfileFrame` shows it in the Learn window in place of the full profile, so the full profile keeps its own layout.
-- The edit bar at the bottom of the profile stays, so you can edit your profile from the Learn view.
-
-`ProfileActivity` reads the public forum API (`GATSBY_SQUEAK_API_HOST`):
-
-| Part | Data |
-| --- | --- |
-| Tiles | Replies, questions, and solutions are one count request each. A solution is a reply that a thread names as its `resolvedBy`. Replies have no upvote count, so the upvotes tile reads every reply with its `upvoteProfiles`, 100 at a time. It stops after 10 requests and shows the total as a floor, such as "1,200+". All counts leave out archived threads |
-| Recent posts | Your newest questions and replies, merged by date, 3 at a time, with Show more activity. It leaves out replies with no `createdAt` (a few old ones), because a newest-first sort puts them first. Strapi keeps which reply solved a thread but not when, so a solution is a label on the reply. Your join date (`createdAt` on the profile) ends the list |
-| Pocket guides | `YourGuides` from `YourLearning.tsx`: the guides you started, as covers with their progress, from this browser and `learnProgress` on your profile. Only you can read your progress, so it shows only on your own profile |
-
-These are not tracked, so the section leaves them out: a monthly top replier rank, when you earned an achievement, video plays, copied prompts, event RSVPs, merch orders, and when you read a chapter.
+- **Profile** opens your community profile page with `?sidenav=learn` (`/community/profiles/<your id>?sidenav=learn`). With that query, the profile page shows its normal layout in the Learn window (`ProfileFrame` in `src/pages/community/profiles/[id].tsx`) on an opaque panel with the profile's background image. The panel fills the area beside the sidebar, because `LearnLayout` gets `padding={false}`. Signed out, it opens `/community/profiles/me?sidenav=learn`, which asks you to sign in and keeps the query.
 
 ## Search
 

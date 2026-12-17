@@ -314,12 +314,10 @@ function LearningSections({
     guides,
     profileId,
     isProfileSettled,
-    helpQuestions,
 }: {
     guides: GuideProgress[]
     profileId?: number
     isProfileSettled: boolean
-    helpQuestions: boolean
 }): JSX.Element {
     const startedGuides = guides.filter((guide) => guide.readChapterCount > 0)
     const completedGuideIds = useCompletedGuideIds()
@@ -332,7 +330,7 @@ function LearningSections({
                 <NoGuidesLine hasCompletedGuides={startedGuides.length > 0} />
             )}
             {isProfileSettled && !profileId && <SignInLine />}
-            {isProfileSettled && profileId && helpQuestions && (
+            {isProfileSettled && profileId && (
                 <QuestionsToHelp profileId={profileId} startedVolumes={startedGuides.map(({ volume }) => volume)} />
             )}
         </MotionConfig>
@@ -352,23 +350,15 @@ export function useIsHydrated(): boolean {
     )
 }
 
-/**
- * The guides the reader started, as covers with their progress, then forum questions they can help with. The Activity
- * section on your profile (`ProfileActivity`) passes `helpQuestions={false}` to show only the covers.
- */
-export function YourGuides({ helpQuestions = true }: { helpQuestions?: boolean }): JSX.Element | null {
+/** The guides the reader started, as covers with their progress, then forum questions they can help with. */
+function YourGuides(): JSX.Element | null {
     const { user, isValidating } = useUser()
     const isHydrated = useIsHydrated()
     if (!isHydrated) return null
     return (
         <WithGuideProgress volumes={PUBLISHED_POCKET_GUIDE_VOLUMES}>
             {(guides) => (
-                <LearningSections
-                    guides={guides}
-                    profileId={user?.profile?.id}
-                    isProfileSettled={!isValidating}
-                    helpQuestions={helpQuestions}
-                />
+                <LearningSections guides={guides} profileId={user?.profile?.id} isProfileSettled={!isValidating} />
             )}
         </WithGuideProgress>
     )
