@@ -171,7 +171,7 @@ To remove one person and keep emailing the rest of the account, [add their addre
 
 #### Failed payments
 
-`Onboarding:: Automated Payment Failed` runs once a day and emails accounts at stage 1 or 2 whose payment failed. An account gets at most one email every 30 days. It skips accounts with a CSM, AE or TAM, a referral tag or no admin emails, and it ignores **Onboarding opted out** on purpose, because it's about billing rather than onboarding.
+`Onboarding:: Automated Payment Failed` runs once a day and emails accounts at stage 1 or 2 whose payment failed. An account gets at most one email every 30 days. It skips accounts with a CSM, AE, TAM, or Growth TAM, a referral tag, or no admin emails, and it ignores **Onboarding opted out** on purpose, because it's about billing rather than onboarding.
 
 We may still see a failed payment on a customer we haven't engaged with yet. In this case, since we're unsure whether the customer is going to stay with us, we don't have to do a deep account analysis. It's enough to remind them to settle the invoice, offer help, and briefly point out obvious spikes and main drivers of the bill. 
 
