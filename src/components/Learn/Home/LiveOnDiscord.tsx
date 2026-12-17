@@ -1,9 +1,8 @@
 import { Video } from 'components/UI/Video'
 import React, { useEffect, useState } from 'react'
 import { IconCalendar, IconCoffee, IconMicrophone, IconRocket } from '@posthog/icons'
-import { Logo } from '@posthog/brand/logo'
-import OSButton from 'components/OSButton'
-import { IconButton } from 'components/UI/Button'
+import { Button, ButtonLink } from 'components/UI/Button'
+import { Card } from 'components/UI/Card'
 import { Menu } from 'components/UI/Menu'
 import { FALLBACK_COPY, POSTHOG_DISCORD_INVITE_URL, labelSessionTime, useDiscordSessions } from './useDiscordSessions'
 import type { DiscordSession } from '../../../api/discord-sessions'
@@ -17,10 +16,11 @@ const SERVER = { name: 'PostHog Builders', established: 'Jan 2026' }
 const ACTIVITY_VIDEO = 'https://res.cloudinary.com/dmukukwp6/video/upload/learn_discord_activity_37aebf0342.mp4'
 const ACTIVITY_POSTER =
     'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/learn_discord_activity_c160252ae6.jpg'
+export const sectionHeading = 'm-0 text-2xl font-bold leading-tight tracking-tight text-primary'
 const CALENDAR_PATH = '/calendar/discord.ics'
 const BLINK_MS = 700
 
-function LiveDot({ className = 'bg-brand-green' }: { className?: string }): JSX.Element {
+export function LiveDot({ className = 'bg-brand-green' }: { className?: string }): JSX.Element {
     return (
         <span className="relative flex size-2.5 shrink-0" aria-hidden="true">
             <span
@@ -199,7 +199,7 @@ function subscribeInGoogleCalendar(): void {
 function Room({ hogs, channelName }: { hogs: number; channelName: string | null }): JSX.Element {
     const isLive = hogs > 0
     return (
-        <div className="flex flex-col overflow-hidden rounded-md border border-primary bg-primary">
+        <Card.Root padding="none" className="overflow-hidden">
             {isLive && (
                 <div className="border-b border-primary">
                     <div className={HAZARD_TAPE} aria-hidden="true" />
@@ -217,8 +217,7 @@ function Room({ hogs, channelName }: { hogs: number; channelName: string | null 
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-4">
                         <span className="text-sm font-bold">Come hang with other builders</span>
-                        <OSButton
-                            asLink
+                        <ButtonLink
                             external
                             to={POSTHOG_DISCORD_INVITE_URL}
                             variant="primary"
@@ -226,7 +225,7 @@ function Room({ hogs, channelName }: { hogs: number; channelName: string | null 
                             icon={<IconMicrophone />}
                         >
                             Pull up a chair
-                        </OSButton>
+                        </ButtonLink>
                     </div>
                 </div>
             )}
@@ -244,55 +243,34 @@ function Room({ hogs, channelName }: { hogs: number; channelName: string | null 
                     </p>
                 )}
                 <UpNext />
-                <div className="mt-auto flex justify-end pt-1">
-                    <Menu.Root>
-                        <Menu.Trigger
-                            render={
-                                <IconButton
-                                    size="sm"
-                                    appearance="outline"
-                                    icon={<IconCalendar className="size-4" />}
-                                    aria-label="Add the schedule to your calendar"
-                                />
-                            }
-                        />
-                        <Menu.Popup align="end">
-                            <Menu.Item onClick={subscribeInGoogleCalendar}>Google Calendar</Menu.Item>
-                            <Menu.Item onClick={subscribeToCalendar}>Apple or Outlook calendar</Menu.Item>
-                            <Menu.LinkItem href={CALENDAR_PATH} download="posthog-discord.ics">
-                                Download .ics file
-                            </Menu.LinkItem>
-                        </Menu.Popup>
-                    </Menu.Root>
-                </div>
             </div>
-        </div>
+            <Card.StatusBar className="justify-between gap-3 px-4 py-2.5">
+                <span>Your time zone</span>
+                <Menu.Root>
+                    <Menu.Trigger
+                        render={
+                            <Button size="sm" icon={<IconCalendar />}>
+                                Add to calendar
+                            </Button>
+                        }
+                    />
+                    <Menu.Popup align="end">
+                        <Menu.Item onClick={subscribeInGoogleCalendar}>Google Calendar</Menu.Item>
+                        <Menu.Item onClick={subscribeToCalendar}>Apple or Outlook calendar</Menu.Item>
+                        <Menu.LinkItem href={CALENDAR_PATH} download="posthog-discord.ics">
+                            Download .ics file
+                        </Menu.LinkItem>
+                    </Menu.Popup>
+                </Menu.Root>
+            </Card.StatusBar>
+        </Card.Root>
     )
 }
 
-const formatCount = (count: number | null | undefined): string =>
-    typeof count === 'number' ? count.toLocaleString('en-US') : '–'
-
-function ServerCard({
-    online,
-    members,
-    isLoading,
-}: {
-    online?: number | null
-    members?: number | null
-    isLoading: boolean
-}): JSX.Element {
-    const shownStats = [
-        { label: 'online', count: online, marker: <LiveDot /> },
-        {
-            label: 'members',
-            count: members,
-            marker: <span className="size-2.5 rounded-full bg-current opacity-40" aria-hidden="true" />,
-        },
-    ].filter(({ count }) => isLoading || typeof count === 'number')
+function ServerCard(): JSX.Element {
     return (
-        <div className="flex flex-col overflow-hidden rounded-md border border-primary bg-primary">
-            {/* The clip grows to fill any extra height, so the card never has empty space under the button. */}
+        <Card.Root padding="none" className="overflow-hidden">
+            {/* The clip grows to fill any extra height, so the card never has empty space under it. */}
             <div className="relative min-h-64 flex-1 overflow-hidden bg-dark">
                 <Video
                     src={ACTIVITY_VIDEO}
@@ -305,69 +283,50 @@ function ServerCard({
                     className="aspect-auto size-full object-cover object-left-top"
                 />
             </div>
-            <div className="-mt-7 flex flex-col gap-1.5 px-4 pb-4">
-                <div className="relative z-10 flex aspect-square size-14 shrink-0 items-center justify-center self-start rounded-full border-4 border-white bg-white shadow-lg dark:border-dark">
-                    <Logo layout="logomark" size={30} title="PostHog" />
-                </div>
-                <p className="m-0 mt-1 text-xs text-secondary">Discord server · Est. {SERVER.established}</p>
-                <h3 className="m-0 text-xl font-bold">
-                    <span className="-mx-1 rounded-sm bg-brand-lemon/50 px-1 [box-decoration-break:clone]">
-                        {SERVER.name}
-                    </span>
-                </h3>
-                {shownStats.length > 0 && (
-                    <dl className="m-0 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                        {shownStats.map(({ label, count, marker }) => (
-                            <div key={label} className="flex items-center gap-1.5">
-                                {marker}
-                                <dd className="m-0 font-bold tabular-nums">{formatCount(count)}</dd>
-                                <dt className="text-secondary">{label}</dt>
-                            </div>
-                        ))}
-                    </dl>
-                )}
-                <p className="m-0 text-sm text-secondary">
-                    Where PostHog builders hang out. Share what you're shipping, find testers, and learn from other
-                    builders.
-                </p>
-                <OSButton
-                    asLink
-                    external
-                    to={POSTHOG_DISCORD_INVITE_URL}
-                    variant="primary"
-                    size="md"
-                    width="full"
-                    className="mt-1.5"
-                >
+            <Card.StatusBar className="justify-between gap-3 px-4 py-2.5">
+                <span>
+                    <strong className="font-semibold text-primary">{SERVER.name}</strong> · Est. {SERVER.established}
+                </span>
+                <ButtonLink external to={POSTHOG_DISCORD_INVITE_URL} size="sm">
                     Go to the server
-                </OSButton>
-            </div>
-        </div>
+                </ButtonLink>
+            </Card.StatusBar>
+        </Card.Root>
     )
 }
 
 /** A live view of the Discord server: online and member counts, and who is in the coworking voice channel. */
 export default function LiveOnDiscord(): JSX.Element {
-    const { feed, status } = useDiscordLive()
+    const { feed } = useDiscordLive()
     const hogs = feed?.voice.count ?? 0
 
     return (
-        <section className="@container mb-12">
-            <h2 className="m-0 text-xl font-bold">Live on Discord</h2>
-            {hogs > 0 && (
-                <p className="m-0 mt-2 flex items-center gap-2 text-secondary">
-                    <LiveDot className="bg-brand-coral" />
-                    <span>
-                        <strong className="text-primary">
-                            {hogs} {hogs === 1 ? 'hog is' : 'hogs are'}
-                        </strong>{' '}
-                        in voice right now. Come say hi.
+        <section className="-mt-10">
+            <div className="grid gap-x-4 gap-y-4 @3xl:grid-cols-[3fr_2fr] @3xl:gap-y-1">
+                <h2 className="m-0 flex items-end justify-end gap-2 pr-6 text-primary">
+                    <svg
+                        aria-hidden
+                        viewBox="0 0 64 48"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-12 w-16 opacity-75"
+                    >
+                        <path d="M60 12c-20-9-44-2-46 30" />
+                        <path d="M25 33c-4 3-8 6-11 10-2-5-5-9-9-13" />
+                    </svg>
+                    <span className="rotate-3 whitespace-nowrap pb-3 text-4xl font-normal leading-none [font-family:'Reenie_Beanie',cursive]">
+                        Get in there!
                     </span>
-                </p>
-            )}
-            <div className="mt-4 grid gap-4 @3xl:grid-cols-[3fr_2fr]">
-                <ServerCard online={feed?.online} members={feed?.members} isLoading={status === 'loading'} />
-                <Room hogs={hogs} channelName={feed?.voice.channelName ?? null} />
+                </h2>
+                <div className="grid @3xl:col-start-1 @3xl:row-start-2">
+                    <ServerCard />
+                </div>
+                <div className="grid @3xl:col-start-2 @3xl:row-start-2">
+                    <Room hogs={hogs} channelName={feed?.voice.channelName ?? null} />
+                </div>
             </div>
         </section>
     )

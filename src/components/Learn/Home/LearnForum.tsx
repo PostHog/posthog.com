@@ -269,7 +269,7 @@ function Hero({
     hasFailed: boolean
 }): JSX.Element {
     return (
-        <header className="grid items-center gap-x-10 gap-y-8 @3xl:grid-cols-[minmax(0,1fr)_auto]">
+        <header className="grid items-start gap-x-10 gap-y-8 @3xl:grid-cols-[minmax(0,1fr)_auto]">
             <div>
                 <ForumWordmark />
                 <p className="m-0 mt-5 max-w-[48ch] text-pretty text-lg leading-snug text-secondary">
@@ -292,7 +292,7 @@ function Hero({
             </div>
             <HedgehogCodingGroup
                 title="Four hedgehogs talking over their laptops"
-                className="hidden h-auto w-72 shrink-0 @3xl:block @5xl:w-80"
+                className="hidden h-auto w-72 shrink-0 self-center @3xl:block @5xl:w-80"
             />
         </header>
     )

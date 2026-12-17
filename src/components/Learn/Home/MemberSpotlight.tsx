@@ -1,6 +1,7 @@
 import React from 'react'
 import { Logo } from '@posthog/brand/logo'
 import { Badge } from 'components/UI/Badge'
+import { sectionHeading } from './LiveOnDiscord'
 import { POSTHOG_DISCORD_INVITE_URL } from './useDiscordSessions'
 
 // The member and the copy live in contents/learn/discorder-of-the-week.json, so a weekly swap is a content
@@ -22,7 +23,7 @@ const ROLE_DOT: Record<string, string> = {
 interface Spotlight {
     /** True while the file holds placeholder copy. Shows the "Sample data" badge. */
     sample: boolean
-    /** The Monday of the spotlight week (YYYY-MM-DD). Not shown; it tells editors which week the file is for. */
+    /** The Monday of the spotlight week (YYYY-MM-DD). Shown as the date of the team's message. */
     week: string
     displayName: string
     username: string
@@ -34,6 +35,11 @@ interface Spotlight {
 }
 
 const SPOTLIGHT: Spotlight = spotlight
+const WEEK_LABEL = new Date(`${SPOTLIGHT.week}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+})
 
 /** A small uppercase label, like the section labels in a Discord profile. */
 function SectionLabel({ children }: { children: React.ReactNode }): JSX.Element {
@@ -47,12 +53,12 @@ function TeamMessage(): JSX.Element {
             <SectionLabel>Why {SPOTLIGHT.displayName}?</SectionLabel>
             <div className="mt-2 flex gap-3">
                 <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white">
-                    <Logo layout="logomark" size={26} title="PostHog" />
+                    <Logo layout="logomark" variant="print" size={26} title="PostHog" />
                 </div>
                 <div className="min-w-0">
                     <p className="m-0">
                         <span className="font-bold text-brand-yellow">PostHog</span>
-                        <span className="ml-2 text-sm text-white/50">Today at 9:00 AM</span>
+                        <span className="ml-2 text-sm text-white/50">Week of {WEEK_LABEL}</span>
                     </p>
                     <p className="m-0 mt-0.5 text-lg text-white/90">{SPOTLIGHT.why}</p>
                     <ul className="m-0 mt-2 flex list-none flex-wrap gap-1 p-0">
@@ -80,9 +86,9 @@ function TeamMessage(): JSX.Element {
  */
 export default function MemberSpotlight(): JSX.Element {
     return (
-        <section className="@container mb-12">
+        <section>
             <div className="flex flex-wrap items-center gap-2">
-                <h2 className="m-0 text-xl font-bold">Discorder of the week</h2>
+                <h2 className={sectionHeading}>Discorder of the week</h2>
                 {SPOTLIGHT.sample && (
                     <Badge color="lemon" appearance="soft">
                         Sample data
@@ -100,9 +106,6 @@ export default function MemberSpotlight(): JSX.Element {
                                 alt=""
                                 className="size-24 rounded-full border-[6px] border-dark object-cover"
                             />
-                            <span className="absolute bottom-1 right-1 size-6 rounded-full border-4 border-dark bg-brand-green">
-                                <span className="sr-only">Online</span>
-                            </span>
                         </div>
                         <p className="m-0 mt-2 text-xl font-bold">{SPOTLIGHT.displayName}</p>
                         <p className="m-0 text-sm text-white/70">{SPOTLIGHT.username}</p>
@@ -126,7 +129,7 @@ export default function MemberSpotlight(): JSX.Element {
                                 href={SPOTLIGHT.project.url ?? POSTHOG_DISCORD_INVITE_URL}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="font-bold !text-white/70 underline"
+                                className="font-bold !text-white underline decoration-dotted underline-offset-4 hover:decoration-solid"
                             >
                                 {SPOTLIGHT.project.name}
                             </a>
