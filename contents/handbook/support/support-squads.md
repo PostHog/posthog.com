@@ -4,9 +4,11 @@ sidebar: Handbook
 showTitle: true
 ---
 
-Answering tickets well will always come first for us. But as the team grows, "everyone does a bit of everything" stops working, and a lot of support now happens outside our queue: in PostHog AI, through customers' own agents, and in problems we could spot before anyone writes in. Squads are how we split the team up to work on that.
+Our team is responsible for the support experience our customers receive. This means tickets, but also increasingly the quality of support customers receive via AI, and the tools and processes our team depends on.
 
-Every support engineer is in one squad. Each squad owns a direction for support and keeps it from quarter to quarter, so the thinking doesn't get dropped when a quarter ends. Like [SME areas](/handbook/support/support-smes), squads are a split inside the support team rather than separate teams, but they work a lot like PostHog's small teams: each one drives its own direction.
+As the team has grown, an 'everything does a bit of everything' approach hasn't scaled. Squads are how we split the team up to focus on different parts of what makes support at PostHog great.
+
+Every support engineer is in one squad. Squads are a split within the support team rather than separate teams, but they work a lot like PostHog's [small teams](handbook/company/small-teams). They do their own quarterly and sprint planning, set their own goals, and drive their own direction. Squads are based on a shared goal, not timezone.
 
 ## Our squads
 
@@ -21,7 +23,7 @@ Every squad mixes EU and US people. Squads are about direction, not timezone.
 
 ### AI support quality
 
-Around a third of PostHog AI conversations are support questions, and more customers now ask their own agents for help through the PostHog MCP server. This squad looks after the quality of those answers, and makes sure that when a human is needed, the handoff to us is a good one.
+Around a third of PostHog AI conversations are support questions, and more customers now ask their own agents for help through the PostHog MCP server. This squad looks after the quality of those answers, and makes sure that when a human is needed, the handoff is a good experience for the customer and gives us the context we need to provide great support.
 
 The squad works on:
 
@@ -84,7 +86,7 @@ The squads overlap on purpose, so it helps to know who owns what:
 
 - **Anyone can be proactive, but how outreach works sits with Proactive support.** If the AI support quality squad spots customers we should reach out to as part of their day-to-day work, they just do it. If it's outreach we want to automate or repeat, they work with Proactive support on how it fits into the proactive model.
 - **Accounts and billing does proactive work for billing.** Proactive support looks at the whole product; Accounts and billing does the same for billing and platform features. Where they meet, the two squads work it out together.
-- **If an account has a CSM or TAM, they own the outreach,** even when the problem was spotted by us.
+- **If an account has a CSM or TAM,** they should generally own the outreach where possible.
 - **Support tooling and AI support quality both work on the MCP server, from different sides.** Support tooling owns how customers receive support from us through it, including what our replies look like when they arrive in their own AI tools. AI support quality owns how well it helps customers' agents find the right answer when they ask questions themselves.
 - **Tickets still go into the queue like always.** They're handled on an SME basis, not by squad.
 
@@ -106,9 +108,6 @@ The queue comes first. Squad work is real work, though, and ticket pressure is w
 
 Squads don't reset each quarter, but their goals do. Each quarter every squad sets one overarching goal, and everyone in it has their own goals within that. If you finish yours, there's always more to pick up from the squad's direction.
 
-### Staying in sync
-
-Squads work async first: short written updates, and a call when it's useful. Queue rules, SLAs, and standards are the same in every squad.
 
 ## Squads and SME areas
 
