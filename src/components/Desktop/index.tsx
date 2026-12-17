@@ -9,7 +9,6 @@ import {
     DOCS_SILHOUETTE,
     TALK_TO_A_HUMAN_SILHOUETTE,
     WHY_POSTHOG_SILHOUETTE,
-    CHANGELOG_SILHOUETTE,
     HANDBOOK_SILHOUETTE,
     STORE_SILHOUETTE,
     WORK_HERE_SILHOUETTE,
@@ -88,12 +87,6 @@ export const useProductLinks = () => {
                 url: '/demo',
                 source: 'desktop',
             },
-            {
-                label: 'Talk to a human',
-                Icon: <GlassIcon path={TALK_TO_A_HUMAN_SILHOUETTE} />,
-                url: '/talk-to-a-human',
-                source: 'desktop',
-            },
         ],
         []
     )
@@ -101,15 +94,15 @@ export const useProductLinks = () => {
 
 export const apps: AppItem[] = [
     {
-        label: 'About us',
-        Icon: <GlassIcon path={WHY_POSTHOG_SILHOUETTE} />,
-        url: '/about',
+        label: 'Talk to a human',
+        Icon: <GlassIcon path={TALK_TO_A_HUMAN_SILHOUETTE} />,
+        url: '/talk-to-a-human',
         source: 'desktop',
     },
     {
-        label: 'Changelog',
-        Icon: <GlassIcon path={CHANGELOG_SILHOUETTE} />,
-        url: '/changelog',
+        label: 'About us',
+        Icon: <GlassIcon path={WHY_POSTHOG_SILHOUETTE} />,
+        url: '/about',
         source: 'desktop',
     },
     // {
