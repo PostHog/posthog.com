@@ -46,24 +46,26 @@ Don't also call `captureException` in the `error` handler of `Bun.serve`. Your c
 
 <Step title="Capture errors your framework handles" badge="required">
 
-Hono and Elysia answer errors themselves, so the errors never reach `Bun.serve`. Capture them in the error hook:
+Hono and Elysia answer errors themselves, so the errors never reach `Bun.serve`. Capture them in the error hook, skipping client errors such as 404s:
 
 <MultiLanguage>
 
 ```ts file=Hono
 app.onError((err, c) => {
-    if (err instanceof HTTPException) return err.getResponse()
-    posthog.captureException(err, {
-        distinctId: c.req.header('x-posthog-distinct-id'),
-        properties: { $session_id: c.req.header('x-posthog-session-id') },
-    })
-    return c.text('Internal Server Error', 500)
+    const isHttp = err instanceof HTTPException
+    if (!isHttp || err.status >= 500) {
+        posthog.captureException(err, {
+            distinctId: c.req.header('x-posthog-distinct-id'),
+            properties: { $session_id: c.req.header('x-posthog-session-id') },
+        })
+    }
+    return isHttp ? err.getResponse() : c.text('Internal Server Error', 500)
 })
 ```
 
 ```ts file=Elysia
-app.onError(({ code, error, request }) => {
-    if (code !== 'UNKNOWN') return
+app.onError(({ error, request }) => {
+    if ('status' in error && Number(error.status) < 500) return
     posthog.captureException(error, {
         distinctId: request.headers.get('x-posthog-distinct-id') ?? undefined,
         properties: { $session_id: request.headers.get('x-posthog-session-id') },
