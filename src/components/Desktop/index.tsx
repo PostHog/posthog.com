@@ -9,7 +9,6 @@ import {
     DOCS_SILHOUETTE,
     TALK_TO_A_HUMAN_SILHOUETTE,
     WHY_POSTHOG_SILHOUETTE,
-    CHANGELOG_SILHOUETTE,
     HANDBOOK_SILHOUETTE,
     NEWSLETTER_SILHOUETTE,
     STORE_SILHOUETTE,
@@ -135,12 +134,6 @@ export const apps: AppItem[] = [
         label: 'Store',
         Icon: <GlassIcon path={STORE_SILHOUETTE} />,
         url: '/merch',
-        source: 'desktop',
-    },
-    {
-        label: 'Changelog',
-        Icon: <GlassIcon path={CHANGELOG_SILHOUETTE} />,
-        url: '/changelog',
         source: 'desktop',
     },
     {
