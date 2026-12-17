@@ -1,49 +1,39 @@
-### Q4 2026 Objectives
+### Q1 2027 Objectives
 
-#### Self-driving experiment loop (TBD)
-We start with the health layer (below) so self-driving has good inputs. The self-driving offsite may bring architectural changes, so we wait for that context before we pick the self-driving feature to build in Q4.
+#### Rework the experiments UI <TeamMember name="Marcel Poelker" photo />
+Simplify the whole experiments UI and rebuild it on Quill.
+1. **Information architecture.** Rethink how the experiment page is organized: what goes where, and what people need to see first.
+2. **AI summary card.** A clear headline at the top: where the experiment stands in a couple of sentences, plus one button for the next step.
+3. **Results table.** Remove duplicate information. Say plainly when it is too soon to tell, and how long to wait.
+4. **Surprising results.** Explain results that look wrong but are expected, like a difference in an A/A test.
+5. **Health layer.** Keep improving it, for example with pre-launch checks and errors per variant.
+6. **Settings.** Consolidate settings into a single place. Explain which setting fits which use case, such as Bayesian or frequentist.
+7. **Timeline view.** Show all experiments an org is running: how they overlap and how they change over time.
+
+<TeamMember name="Ruby Childs" photo /> runs user interviews to guide this work.
 
 #### Feature flags v2 <TeamMember name="Anders Asheim Hennum" photo />
-Continue the rollout of the new config format (v2).
-- Stretch goal: everything specced in the RFC rolled out for internal testing.
+Finish flags v2 and make it the default for new flags.
+- **SDK coverage.** Add rules v2 to local evaluation in the Go, Ruby, Java, PHP, .NET and Rust SDKs.
+- **Testing.** Compare v1 and v2 results on real flags before switching anyone over.
+- **Migration.** Give existing v1 flags a way to move to v2.
+- **Stretch goal.** Implement mutually exclusive experiments (layers), or at least lay the groundwork.
 
-#### Health layer <TeamMember name="Marcel Poelker" photo />
-Experiments can be complex to configure, especially since since we serve a wide audience from humans to agents with varying degree of familiarity. Understanding issues an experiment has in one central layer is the foundation needed to proactively fix issues, and feeding good inputs into the creation workflow.
+#### Simplify result calculation <TeamMember name="Rodrigo Iloro" photo />
+Untangle how experiment results are calculated, stored and refreshed.
+- **Timeseries**
+  - Results from reloads, scheduled runs and agents don't show up in the chart. Make every calculated result a point in the timeseries.
+  - The agent and the AI summary run their own queries. Make them read the stored results.
+- **Scheduling**
+  - Calculations are triggered by opening the page, two daily jobs, an hourly scheduler, backfills and agents, each with its own limits. Use one scheduler with the same limits for all.
+  - Most teams run at the default 02:00 UTC, and that run is now too big to finish. Spread teams across the day to keep the load on the cluster even.
+- **Edits.** Editing a metric, dates or exposure settings wipes the chart's history, and only edits made on the experiment page trigger a recalculation. Decide what each edit should do, and handle it on the backend.
+- **Cleanup.** Remove leftover feature flags, old workflow code and different special conditions.
 
-#### MCP as the primary surface <TeamMember name="Ruby Childs" photo />
-Treat MCP as the main way people use experiments:
-- Interview customers who use experiments through agents. Learn why they still come to the UI. (Ruby)
-- Roast the MCP experience: run through it ourselves and fix what is broken or awkward. (Ruby)
-- Build MCP apps that show experiment results, config, and summaries in a rich way inside the agent. (Rodrigo)
-
-#### Replay vision in experiment results <TeamMember name="Marcel Poelker" photo />
-Replay vision can watch the recordings from an experiment and describe how users behaved. Show what the AI sees per variant in the experiment UI, so users can compare behavior between variants, not just the numbers.
-
-#### Warehouse-native experiments <TeamMember name="Juraj Majerik" photo />
-Let customers run experiments on data in their own warehouse.
-- Talk to the customers who asked for this.
-- Build a working prototype against one warehouse.
-- Add simple pricing for it.
-- Use AI to help the user write the metric query.
-
-#### Optimize compute costs <TeamMember name="Rodrigo Iloro" photo />
-- Stop recomputing results daily for every experiment. (Juraj)
-- Add a cooldown period before manual refreshes. (Rodrigo)
-
-#### Prompts <TeamMember name="Juraj Majerik" photo />
-- Keep adding the most requested features. Make sure power users have a great experience.
-- Improve the Playground. Get it to feature parity with relevant competitors.
-
-#### Prompt experiments: find out why traction is low <TeamMember name="Ruby Childs" photo />
-Prompts are growing fast, but few users run experiments on them. Research what is blocking adoption before we build more.
-
-#### Positioning: sell experiments better <TeamMember name="Ruby Childs" photo />
-We build a lot but we do not tell the story well. Improve how we present experiments to the outside world:
-- Improve the experiments pages on our website.
-- Explore a dedicated surface for experiments to capture direct demand, since AEO changes take months to show effect.
-
-#### Onboarding experience <TeamMember name="Ruby Childs" photo />
-Make it appealing and easy to set up your first experiment, with a strongly AI-driven wizard. This could drive growth.
-
-#### Results reading <TeamMember name="Juraj Majerik" photo />
-Summarize results during recomputation and show the summary proactively, instead of waiting for the user to ask for it.
+#### Warehouse-native experiments: general availability <TeamMember name="Juraj Majerik" photo />
+Turn the warehouse-native beta into a complete product.
+- **More warehouses.** Add sources beyond BigQuery.
+- **Design partners.** Find customers to run real experiments on it.
+- **MCP.** Full MCP support.
+- **Pricing.** Decide on pricing.
+- **Launch.** Release it as generally available, with docs and a product page.
