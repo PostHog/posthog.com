@@ -65,6 +65,7 @@ final dio = Dio()
 Things to know:
 
 - Replacing `dio.httpClientAdapter` after `addPostHog()` stops the recording. Casting it to a concrete adapter, such as `IOHttpClientAdapter`, throws.
+- Calling `addPostHog()` again on the same `Dio` does nothing.
 - The order of your interceptors doesn't matter.
 - Each attempt that reaches the adapter is recorded, so retries show up as separate requests. Requests that an interceptor answers from a cache, or stops before they're sent, aren't recorded.
 
@@ -186,7 +187,8 @@ For each request, the SDK records the URL, method, status code, duration, and tr
 
 - **URLs** – Credentials in the URL (`user:password@`) are removed. The query string is kept. The adapters also remove the fragment (`#...`), but `captureNetworkRequest` keeps it.
 - **Duration** – The adapters stop timing when the response headers arrive. Reading and decoding the body isn't included.
-- **Failed requests** – A request that fails with no response is recorded without a status code.
+- **Failed requests** – A request that fails with no response is recorded without a status code. This includes a Dio request that you cancel and a `dart:io` request that you abort.
+- **Transfer size** – The adapters add the `Content-Length` of the request and of the response. If neither is known, the transfer size isn't recorded. For a `HEAD` request or a `304` response, the response counts as `0`.
 - **Redirects** – A redirect that the client follows inside one request is recorded as one request, with the original URL and the final status code.
 - **PostHog requests** – The SDK's own requests to PostHog don't go through these adapters, so they aren't recorded.
 
