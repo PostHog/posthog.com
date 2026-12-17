@@ -1,6 +1,6 @@
 ---
 title: How to sync and query Supabase data in PostHog
-date: 2026-12-10
+date: 2026-12-16
 seo:
   metaTitle: How to query Supabase data with SQL in PostHog
   metaDescription: Link your Supabase database to PostHog's data warehouse, then query users, tables, and pg_stat_statements with SQL alongside your product analytics events.
