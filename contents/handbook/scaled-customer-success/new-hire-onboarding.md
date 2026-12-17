@@ -18,31 +18,30 @@ Below is a rough plan for your first month - use it as a guide, not a contract. 
 
 - Familiarize yourself with [how we work at PostHog](/handbook/company/culture).
 - Meet with <TeamMember name="Magda Olszewska" showOnlyFirstName />, who will run through this plan and answer any questions you may have. In addition, come equipped to talk about any nuances around how you prefer to work (e.g., schedules, family time, etc.).
-- Setup relevant [tools](/handbook/growth/sales/sales-and-cs-tools) and check out [tools](/handbook/scaled-customer-success/scaled-customer-success-team#tooling) specific for the <SmallTeam slug="scaled-customer-success">Scaled Customer Success team</SmallTeam>.
+- Set up relevant [tools](/handbook/growth/sales/sales-and-cs-tools) and check out [tools](/handbook/scaled-customer-success/scaled-customer-success-team#tooling) specific for the <SmallTeam slug="scaled-customer-success">Scaled Customer Success team</SmallTeam>.
 - If you start on a Monday, join your first PostHog All Hands (at 4.30 pm UK/8.30 am PT) and be prepared to have a strong opinion on whether pineapple belongs on pizza.
 - If you start on a Monday, join your first sprint planning.
-  - We each add our update as a comment on the weekly <PrivateLink url="https://github.com/PostHog/company-internal/issues?q=is%3Aissue+%22%5BSPRINT%5D+Scaled+CS%22">`[SPRINT] Scaled CS` GitHub issue</PrivateLink> before this meeting, so we are prepared for the discussion topics. Magda will add your GitHub handle to the issue.
+  - Before the meeting, we each post our update as a comment on the weekly <PrivateLink url="https://github.com/PostHog/company-internal/issues?q=is%3Aissue+%22%5BSPRINT%5D+Scaled+CS%22">`[SPRINT] Scaled CS` GitHub issue</PrivateLink>, so we are prepared for the discussion topics. Magda will assign you to it.
 
 ## Rest of week 1
 
 This week is about getting set up and learning how we talk about PostHog. You'll feel extremely unproductive, and that's fine - the aim is to set yourself up for in-person onboarding. Read everything you can, work through the product fundamentals, and gather questions we can work through together.
 
- - Confirm that you have been added as a member to the [PostHog organization in GitHub](https://github.com/PostHog?view_as=member). <TeamMember name="Fraser Hopper" showOnlyFirstName /> can add you if you haven't.
+ - Confirm that you have been added as a member to the [PostHog organization in GitHub](https://github.com/PostHog?view_as=member). Ask People & Ops in your onboarding channel if you haven't.
  - Work your way through your onboarding checklist that a member of the <SmallTeam slug="people" /> should have created and sent a link to.
  - Ask team members in your region to be invited to some customer calls so you can gain an understanding of how we work with customers.
  - Check out some <PrivateLink url="https://us-26000.app.gong.io/library/company?workspace-id=8823646477612786274&amp;folder-id=5690024503570726123">Gong</PrivateLink> calls and add yourself to a bunch of Slack channels - get immersed in what our customers are saying.
-   - New calls are recorded in Gong, and <PrivateLink url="https://app.buildbetter.app/">BuildBetter</PrivateLink> is where the older ones are stored. There are a few BuildBetter playlists to start with: <PrivateLink url="https://app.buildbetter.app/folders/15381">customer training calls</PrivateLink>, <PrivateLink url="https://app.buildbetter.app/folders/14593">PostHog knowledge calls</PrivateLink>, <PrivateLink url="https://app.buildbetter.app/folders/14521">onboarding specialist calls</PrivateLink>, add to them as you listen!
+   - New calls are recorded in Gong. Older ones are in <PrivateLink url="https://app.buildbetter.app/">BuildBetter</PrivateLink>, where these playlists are a good start: <PrivateLink url="https://app.buildbetter.app/folders/15381">customer training calls</PrivateLink>, <PrivateLink url="https://app.buildbetter.app/folders/14593">PostHog knowledge calls</PrivateLink>, and <PrivateLink url="https://app.buildbetter.app/folders/14521">onboarding specialist calls</PrivateLink>.
  - Learn and practice a [demo](https://youtu.be/1FZji2L-LmM) of PostHog.
    - For familiarization and self-led training, follow the [product framework](https://posthog.com/handbook/customer-success/new-hire-onboarding#learning-posthog). You work through this with the <PrivateLink url="https://us.posthog.com/project/99423/dashboard">HogFlix Demo 3000 project</PrivateLink>, which is already populated with data. Alternatively, you can create a new [project](/docs/settings/projects) in either the [US](https://us.posthog.com/) or [EU](https://eu.posthog.com/) PostHog instances and [hook it up](/docs/getting-started/install) to your own app or [HogFlix instance](https://github.com/PostHog/posthog-demo-3000).
- - Read all of the `Sales, CS & Onboarding` section in the Handbook, and [update it as you learn more](/handbook/company/new-to-github#creating-a-pull-request).
+ - Read all of the `Sales & Customer Success` section in the Handbook, and [update it as you learn more](/handbook/company/new-to-github#creating-a-pull-request).
  - Explore Slack. We're public by default, so Slack is one of the richest resources you have.
- - Meet with <TeamMember name="Simon Fisher" showOnlyFirstName />, who manages our team along with the Customer Success teams.
  - Meet with Ben Bradley, who's responsible for GTM teams.
 
 ## Week 2
 
 - Shadow more live calls and listen to more <PrivateLink url="https://us-26000.app.gong.io/home?workspace-id=8823646477612786274">Gong</PrivateLink> recordings. Check out our <PrivateLink url="https://app.buildbetter.app/folders/14521">Onboarding folder</PrivateLink> in BuildBetter for older calls, where you can also find sessions on productivity and workflows.
-- Explore Customer Analytics and the customer usage dashboard, which you open from the `Usage dashboard` property on an account. It replaced the Metabase dashboard, and the [Metabase account analysis playbook](/handbook/onboarding/metabase-account-analysis) is still the guide to what to look for. Take note of any questions you have to go through during in-person onboarding.
+- Explore Customer Analytics and the usage dashboard, which you open from the `Usage dashboard` property on an account. It replaced the Metabase dashboard. The [Metabase account analysis playbook](/handbook/onboarding/metabase-account-analysis#what-to-pay-attention-to) was written for Metabase, but its list of what to look for still applies. Take note of any questions you have to go through during in-person onboarding.
 - Try running through the [onboarding exercise](/handbook/customer-success/new-hire-onboarding-exercise) that <TeamMember name="Kaya Thomas" showOnlyFirstName /> designed to test your skills for working with customer accounts.
 - Towards the end of the week, schedule a demo and feedback session with Magda. We might need to do a couple of iterations over the next few weeks as you take on board feedback, don't worry if that's the case!
 - Get comfortable with the PostHog [Docs](/docs) around our main products.
@@ -60,7 +59,7 @@ Ideally, this will happen in Week 2-3, with the company of a few colleagues (dep
 
 - Demo practice session with the team.
 - The data we track on customers in PostHog and some hands-on exercises to get you comfortable using PostHog itself.
-- Deep dive on Customer Analytics and Metabase, i.e., seeing how the systems we use come together day-to-day.
+- Deep dive on Customer Analytics and the usage dashboard, i.e., seeing how the systems we use come together day-to-day.
 - Toolkit and internal processes.
 - No stupid questions session.
 
@@ -76,7 +75,7 @@ This is when you start working with your customers. Reach out, take the first ca
 - Focus on taking more and more ownership on calls so that team members are just there as a safety net.  
 - Continue to meet with customers - very quickly, you should be doing these solo. The customers you are working with will mostly just be getting started, so you'll see a lot of very familiar patterns emerge.
 - Evaluate implementations as you go - is the customer set up well, are they getting value? The [basic implementation review](https://posthog.com/handbook/customer-success/foundation-check) and [health check](https://posthog.com/handbook/customer-success/health-checks) are the structured ways to do this.
-- Set up a call with <TeamMember name="Daniel Danilov" showOnlyFirstName /> to get a "soft intro" to how we use Customer Analytics (workflows, tags, the shared onboarding view, and the `onboarding_accounts_v8` model that computes eligibility) and our internal metrics. It's not a deep-dive - just getting familiar.
+- Set up a call with <TeamMember name="Daniel Danilov" showOnlyFirstName /> to get a "soft intro" to how we use Customer Analytics (our workflows, tags, and the shared onboarding view) and our internal metrics. The [Data](/handbook/scaled-customer-success/data) page has the detail. It's not a deep-dive - just getting familiar.
 - Keep working on your product knowledge. You can find a couple of [exercises here](/handbook/scaled-customer-success/scaled-customer-success-team#how-to-deepen-your-knowledge).
 
 ## How do I know if I'm on track?
@@ -120,7 +119,7 @@ Our customers are always central to our work. There’s time and space to work o
 **Communication and ownership**
 
 - Make sure you read the Handbook page on [Communication](https://posthog.com/handbook/company/communication). Always answer pings, even if it’s just to say “I’ll look into it later”. Emoji reactions can be helpful to indicate that you acknowledged or completed the task.
-- Read the Handbook page on [Feedback](https://posthog.com/handbook/people/feedback)) Share and ask for feedback, take it with grace. Remember that it should be kind and factual, not based on assumptions.
+- Read the Handbook page on [Feedback](/handbook/people/feedback). Share and ask for feedback, and take it with grace. Remember that it should be kind and factual, not based on assumptions.
 - Publish your Sprint planning update on time. It should be done on Monday at the latest, so that others have time to read it before the Sprint planning call.
 - Be yourself and stay human. Don’t send AI-generated emails to customers. 
 - Set an autoresponder in your inbox whenever you take a longer time off, and direct your customers to `onboarding@posthog.com` so that we can pick up your conversations.
@@ -134,14 +133,14 @@ Our customers are always central to our work. There’s time and space to work o
 
 Everything at PostHog changes really fast. That's how to keep up as a start:
 
-- Follow `#team-scaled-customer-success` daily, it's our team channel.
+- Follow `#team-scaled-customer-success`, our team channel, daily.
 - Follow #tell-posthog-anything and #demo-posthog-anything daily for general announcements.
 - Follow #group-cs-sales-support channel daily - it's crucial for all folks in customer-facing roles.
 - Stay on top of the #incidents channel to know what’s going on and be able to inform customers.
-- From time to time, it’s worth taking a look at `#team-customer-success`, #team-new-business-sales, #team-product-led-sales to get inspired by new ideas that other customer-facing folks implement, and what’s going on in general 
-- `#posthog-changelog` channel to stay up to date with newly released products and features.
+- From time to time, it’s worth taking a look at `#team-customer-success`, `#team-new-business-sales`, and `#team-product-led-sales` to get inspired by new ideas that other customer-facing folks implement, and what’s going on in general 
+- Read the [changelog](/changelog) to stay up to date with newly released products and features.
 - `#today-i-learned` set up by Daniel, great for sharing and learning new things.
 - Attend All-hands calls, and if you skip them for any reason, catch up with the recording. It lets you stay on top of the new features we release and our direction.
-- Set a Slack matcher for specific keywords (e.g, "Referral from onboarding team" if you want to see leads we pass to Sales in `#sales-leads`).
+- Join `#sales-leads` and set a Slack keyword notification for "Referral from onboarding team" to see the leads we pass to Sales.
 - Slack also has a cool AI Recap feature - it might be helpful, same as using Slackbot to find relevant conversations.
 - Don’t let your product knowledge get stale - check docs, use the product.
