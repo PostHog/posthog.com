@@ -36,7 +36,7 @@ All technical support engineers, regardless of SME ownership, work on:
 - **Analytics products** - work for this product group is shared as it represents the highest proportion of our tickets.
 - **Unclassified tickets** - where possible, these tickets should be tagged with the correct engineering team.
 
-Beyond that, we have SMEs who own specific product groups. We aim for an SME in EU, NA East, and NA West for every product group, so each group is covered across the day:
+Beyond that, we have SMEs who own specific product groups. We spread each group's SMEs across timezones, so the group has cover at different points in the day:
 
 | Product group | EU | NA East | NA West |
 |---|---|---|---|
