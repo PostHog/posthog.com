@@ -87,7 +87,7 @@ If the account has no Onboarding specialist, the teammate in From becomes it, th
 
 | Rule | Email 1 | Email 2 | Last chance | Graduation |
 | -------- | -------- | -------- | -------- | -------- |
-| Has a CSM, AE, or TAM | Skips | Skips | Skips | Skips |
+| Has a CSM, AE, TAM, or Growth TAM | Skips | Skips | Skips | Skips |
 | Has a tag containing `referral` | Skips | Skips | Skips | Skips |
 | **Onboarding opted out** is Yes | Skips | Skips | Skips | Skips |
 | Nobody to email | Skips | Skips | Skips | Skips |
@@ -109,7 +109,7 @@ Email 2, last chance, and graduation only go to an account the team has emailed 
 | -------- | -------- |
 | Eligible | **Onboarding Eligibility** reads `Eligible`. The account has a next bill date, at least $500 forecasted MRR, 3 billed months or fewer, no CSM, AE, or TAM, no active trial, isn't deactivated, and hasn't canceled. Because of the $500 floor, "under $600" in practice means $500 to $600. Once the account reaches stage 2 it reads `In progress`. |
 | Forecasted MRR | The billing forecast of this month's bill in dollars, in the **Forecasted MRR** property. Email 1 shows it to the customer. |
-| Owner | A CSM, Account executive, or TAM relationship on the account. An Onboarding specialist isn't an owner. |
+| Owner | A CSM, Account executive, TAM, or Growth TAM relationship on the account. An Onboarding specialist isn't an owner. |
 | Referral tag | Any tag with `referral` in it, like `ae referral`. `Onboarding:: Stage reactor` also moves these accounts to `Sales Handoff`. |
 | Opted out | **Onboarding opted out** is set to Yes. |
 | Someone to email | **Admins + power users by activity** isn't empty. The list only holds current members, and it leaves out bots and anything on the Workflows suppression list. |
