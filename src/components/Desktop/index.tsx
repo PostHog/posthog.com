@@ -119,15 +119,15 @@ export const apps: AppItem[] = [
         source: 'desktop',
     },
     {
-        label: 'Store',
-        Icon: <GlassIcon path={STORE_SILHOUETTE} />,
-        url: '/merch',
-        source: 'desktop',
-    },
-    {
         label: 'Careers',
         Icon: <GlassIcon path={WORK_HERE_SILHOUETTE} />,
         url: '/careers',
+        source: 'desktop',
+    },
+    {
+        label: 'Store',
+        Icon: <GlassIcon path={STORE_SILHOUETTE} />,
+        url: '/merch',
         source: 'desktop',
     },
     {
