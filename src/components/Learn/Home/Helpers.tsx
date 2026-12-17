@@ -25,6 +25,17 @@ import {
 
 const NAME_COLORS = ['blue', 'tangerine', 'green', 'purple', 'teal', 'coral'] as const
 
+const SHOUTOUTS: [beforeName: string, afterName: string][] = [
+    ['Thank you, ', ''],
+    ["You're a LEGEND, ", '!'],
+    ['we <3 u, ', ''],
+    ['Nice, ', ''],
+    ['Hats off, ', '!'],
+    ['Big brain move, ', ''],
+    ['Absolute hero, ', '!'],
+    ['You rock, ', '!'],
+]
+
 const nameColor = (profileId: number) => NAME_COLORS[profileId % NAME_COLORS.length]
 
 function HelpedMembers({ thanks }: { thanks: Thanks }): JSX.Element {
@@ -60,9 +71,10 @@ function HelpedMembers({ thanks }: { thanks: Thanks }): JSX.Element {
     )
 }
 
-function ThankYouCard({ thanks }: { thanks: Thanks }): JSX.Element {
+function ThankYouCard({ thanks, shoutout }: { thanks: Thanks; shoutout: (typeof SHOUTOUTS)[number] }): JSX.Element {
     const { replier, quotedReply, isAnswer } = thanks
     const firstName = replier.attributes.firstName || 'friend'
+    const [beforeName, afterName] = shoutout
     const photo = getAvatarURL({ ...replier, id: 0 } as Parameters<typeof getAvatarURL>[0])
     return (
         <Card.Root
@@ -80,7 +92,9 @@ function ThankYouCard({ thanks }: { thanks: Thanks }): JSX.Element {
                             to={threadUrl(quotedReply.post)}
                             className="!text-primary !no-underline after:absolute after:inset-0 group-hover:!underline group-hover:decoration-dotted"
                         >
-                            Thank you, <Emphasis color={nameColor(replier.id)}>{firstName}</Emphasis>
+                            {beforeName}
+                            <Emphasis color={nameColor(replier.id)}>{firstName}</Emphasis>
+                            {afterName}
                         </Link>
                     </Card.Title>
                     {isAnswer && <Badge color="green">Solved it</Badge>}
@@ -118,6 +132,7 @@ export default function ThankYou(): JSX.Element | null {
     // SWR retries a failed request with isLoading true again, so the first settle decides the state.
     const [hasSettled, setHasSettled] = useState(false)
     if (!isFirstLoad && !hasFailed && !hasSettled) setHasSettled(true)
+    const [firstShoutout] = useState(() => Math.floor(Math.random() * SHOUTOUTS.length))
     const thanksList = thankYouList(humanReplies(questions.data, AI_PROFILE_ID))
     if (!hasSettled || thanksList.length === 0) return null
     return (
@@ -130,8 +145,12 @@ export default function ThankYou(): JSX.Element | null {
             </h2>
             <p className="mb-0 mt-1 text-secondary">Shoutout to these users for sharing advice with other builders</p>
             <Carousel label="Cracked contributors" slidesPerView={2} peek="both" arrows className="mt-4">
-                {thanksList.map((thanks) => (
-                    <ThankYouCard key={thanks.replier.id} thanks={thanks} />
+                {thanksList.map((thanks, position) => (
+                    <ThankYouCard
+                        key={thanks.replier.id}
+                        thanks={thanks}
+                        shoutout={SHOUTOUTS[(firstShoutout + position) % SHOUTOUTS.length]}
+                    />
                 ))}
             </Carousel>
         </section>
