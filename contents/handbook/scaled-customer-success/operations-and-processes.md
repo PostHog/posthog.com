@@ -31,7 +31,7 @@ The program is guided by a few key principles:
 
 The view is automatically sorted by Onboarding Priority. The formula weights MRR, renewal date, when we last contacted the account, and more, so you mostly work from the top to the bottom of the queue. Since our role is focused on proactively providing users with value and setting them up for success, we’ve found it’s best to contact them ~14 days before their bill renews. This gives them enough time to see our email, schedule a call, and implement potential improvements in their setup.
 
-**Onboarding Eligibility** is calculated for you, so you never set it by hand. An account is `Eligible` when it has a next bill date, at least $500 forecasted MRR, three billed months or fewer, no CSM, AE, or TAM, no active trial, and isn't canceled or deactivated. Once it reaches `2. Onboarding Initiated` it reads `In progress`, and when it's finished it reads `Done`. An account at `1. New Account` that stops qualifying drops to `Not eligible` on its own. The view only shows `Eligible` and `In progress` accounts at stage 1 or 2, so it then drops out of the view.
+**Onboarding Eligibility** is calculated for you, so you never set it by hand. An account is `Eligible` when it has a next bill date, at least $500 forecasted MRR, three billed months or fewer, no CSM, AE, TAM, or Growth TAM, no active trial, and isn't canceled or deactivated. Once it reaches `2. Onboarding Initiated` it reads `In progress`, and when it's finished it reads `Done`. An account at `1. New Account` that stops qualifying drops to `Not eligible` on its own. The view only shows `Eligible` and `In progress` accounts at stage 1 or 2, so it then drops out of the view.
 
 **Onboarding Priority** runs from 0 to 100 and only has a value on `Eligible` and `In progress` accounts. It's built from how soon the next bill is (0 to 14 days scores highest), the strongest usage or billing signal, forecasted MRR and a small ICP fit bump. Anything the team emailed in the last 13 days scores 0, so you don't double up on a teammate.
 
@@ -79,7 +79,7 @@ The complete Onboarding Journey runs in `Onboarding:: Email sequence`. The days 
 
 When you write to a `1. New Account` from your own inbox, `Onboarding:: Set "Onboarding Initiated" when contacted by OS` moves it to stage 2 for you, and the sequence picks it up at the day 14 step. Your email reaches the account through the email sync, which can take a few hours to show up in the queue.
 
-Every automated email skips an account that has a CSM, AE or TAM, carries any tag containing `referral`, has no admin emails, has a call booked, or has **Onboarding opted out** set to Yes. From email 2 on, it also skips anyone the team emailed in the last 7 days, and email 1 also skips an account someone else at PostHog emailed in the last 30 days.
+Every automated email skips an account that has a CSM, AE, TAM, or Growth TAM, carries any tag containing `referral`, has no admin emails, has a call booked, or has **Onboarding opted out** set to Yes. From email 2 on, it also skips anyone the team emailed in the last 7 days, and email 1 also skips an account someone else at PostHog emailed in the last 30 days.
 
 Last chance prompts users to surface unanswered questions and book a session with us, and the Graduation email is a nice way to conclude the journey and point out other avenues where users can get help. It's also where we ask for feedback about our Onboarding.
 
