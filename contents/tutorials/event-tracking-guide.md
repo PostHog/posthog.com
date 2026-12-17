@@ -99,7 +99,7 @@ Once you send some custom events, it's time to refine those events to capture th
 
 3. Ensure captured data is being captured successfully and in the right format.
 
-To make sure your data is correct and useful, there are few areas you should pay attention to:
+To make sure your data is correct and useful, there are a few areas you should pay attention to:
 
 ### 1. Identifying users
 
