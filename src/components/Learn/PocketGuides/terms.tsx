@@ -152,11 +152,11 @@ export const TERMS = {
         description: 'A collection of captured traces set aside for human review using defined review questions.',
         slug: '/docs/ai-observability/trace-reviews',
     },
-    clusters: {
-        title: 'Clusters',
+    patterns: {
+        title: 'Patterns',
         description:
-            'Groups of similar AI traces or generations, with volume, cost, and latency to help find recurring patterns.',
-        slug: '/docs/ai-observability/clusters',
+            'Groups of similar AI traces or generations, with volume, cost, and latency to help find recurring topics and problems.',
+        slug: '/docs/ai-observability/patterns',
     },
     'test runner': {
         title: 'Test runner',
