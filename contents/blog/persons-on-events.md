@@ -18,7 +18,7 @@ In [a previous product update](/blog/the-posthog-array-1-39-0) we announced a be
 
 > **Need to upgrade a self-hosted instance?** We've explained how to upgrade to 1.41.0 and run the necessary async migrations in [our 1.41.0 release highlights](/blog/the-posthog-array-1-41-0). 
 
-This change combines [persons](/manual/persons) and [events](/manual/events) into a single warehouse table, adding person IDs and properties _onto_ events.
+This change combines [persons](/docs/data/persons) and [events](/docs/data/events) into a single warehouse table, adding person IDs and properties _onto_ events.
 
 You won’t see any UI changes — persons will still have their own Persons & Groups section on the sidebar, for example — and there’ll be no loss of functionality, but here are some changes you may see:
 

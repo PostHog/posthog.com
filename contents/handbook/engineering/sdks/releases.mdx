@@ -133,6 +133,24 @@ The org-wide Security Audit ruleset requires the Semgrep workflow on the default
 
 > **Check for classic branch protection too.** The steps above exempt the app in a ruleset, but a repository can also have classic branch protection under **Settings** → **Branches** → **Branch protection rules**, which GitHub enforces alongside rulesets and which has its own separate bypass list. If a classic rule requires pull requests, the release still fails with `protected branch 'main' check failed: Changes must be made through a pull request` even after the ruleset exemption. Remove the classic rule, since the ruleset already covers it, or add the app to its bypass settings as well. Older repos are most likely to have this; newer ones tend to be rulesets-only.
 
+#### Tag protection ruleset
+
+Do this step only if users install or download the SDK from Git tags, such as the Go SDK, which Go modules resolve from tags. A changed or deleted tag changes what users install, so only the release app can create, update, or delete release tags.
+
+1. In your SDK repository settings, go to **Rules** → **Rulesets**
+2. Click **New ruleset** → **New tag ruleset** (see the [posthog-go tags ruleset](https://github.com/PostHog/posthog-go/settings/rules/29483491) as an example)
+3. Set **Ruleset name** to `tags` and **Enforcement status** to **Active**
+4. Under **Bypass list**, click **Add bypass** and add:
+   1. The **Bypasser** repository role, then click the three-dot menu and choose **Exempt**
+   2. Your GitHub App (`Releaser (<sdk_name>)`), and keep the bypass mode as **Always allow** so that GitHub records each bypass in the audit log
+5. Under **Target tags**, click **Add target** → **Include by pattern**, and add the pattern of the release tags, such as `v[0-9]*`. Add one pattern for each tag prefix that the repository releases, such as `otel/v[0-9]*` for a Go submodule
+6. Under **Rules**, select:
+   - **Restrict creations**
+   - **Restrict updates**
+   - **Restrict deletions**
+   - **Block force pushes**
+7. Click **Create**
+
 ### 5. Grant access to organization secrets
 
 The release workflow needs access to shared organization secrets. Grant your SDK repository access to the below organization secrets in the [organization settings](https://github.com/organizations/PostHog/settings/secrets/actions):

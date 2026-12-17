@@ -1,40 +1,56 @@
-## Q4 2026 objectives
+## Q1 2027 objectives
 
-Last quarter we launched and started building self-driving on our own server. This quarter is about closing the loop: turning what agents and customers tell us into fixes, getting more teams onto the product, and getting ready for GA. We're moving fast, so expect these to change as we learn.
+Say you ask an agent, "How's retention looking for my product?" It writes a bunch of SQL, runs it, and gives you a very convincing answer. The SQL runs just fine. It's also not how you calculate retention.
+
+We have a tool for this! Why didn't the agent use it? What would it tell us if we asked? And if we change the tool description, how do we know we made things any better?
+
+That's the sort of thing we want you to be able to figure out with MCP analytics this quarter.
 
 ### Turn agent feedback into fixes (Driver: <TeamMember name="Georgis Andonis" />)
 
-**Motivation:** Agents tell us what's broken and what's missing, but today that feedback is hard to see and harder to act on. Customers fix things with coding agents, so errors and feedback should turn into fixes their coding agent can ship, without us in the middle.
+If you read our goals last quarter, you'll recognize this one. We went GA (yay!), which took a bit more work than we expected, and agent feedback ended up taking a back seat. This quarter, we're closing the loop, and we want it to run on its own.
 
-* Build agent feedback into the product: the UI, insights, and sessions
-* Expose MCP tools so agents can explore agent feedback too
-* Find sessions with errors or feedback, and make them easy for customers to find (<TeamMember name="Lucas Faria" />)
-* Turn agent feedback into PRs, giving the coding agent the context it needs to ship the fix
-* Deprecate missing capabilities, since agent feedback covers it
-* Migrate our own MCP server to agent feedback
-* Check whether customers ship a fix and come back to use the handoff again (<TeamMember name="Lucas Faria" />)
+The idea is simple: agents using your MCP server can tell you what's missing, what's broken, and what's working well. We want to take that feedback, make sense of it, and turn it into fixes without you having to do all the legwork.
 
-**We'll know it worked when** agent feedback and errors regularly turn into merged fixes, on our own MCP server and for customers.
+* Give agent feedback a proper home in the product. Build a rich UI with meaningful insights to help you understand what agents are telling you, spot recurring problems, and drill down into the sessions behind them. Positive feedback matters too. We want you to know what's working well and whether your fixes are making things better.
+* Group similar feedback together. Fifty agents saying the same thing in fifty different ways should be one thing to look at, not fifty.
+* Make feedback actionable. Add a triage workflow where you can set statuses, leave notes, and link feedback to issues in Linear or GitHub. You've [already asked for this](https://github.com/PostHog/posthog/issues/130951), and it should save you from maintaining a spreadsheet.
+* Expose agent feedback through our MCP server. Everything you can learn from the feedback in the UI should be accessible to your agents too.
+* Turn feedback into fixes with [self-driving](/docs/self-driving). Give coding agents the feedback, relevant sessions, and tool context they need to understand the problem and open a PR for you to review.
+* Dogfood agent feedback on our own MCP server. We're still collecting feedback our own way. If we're not using what we're building for you, we're missing out on a lot of learning.
+* Deprecate missing capabilities. A missing tool is just another piece of feedback. There's no good reason to have two separate places for it.
 
-### Prepare MCP analytics for GA (Driver: <TeamMember name="Georgis Andonis" />)
+We'll know it worked when agent feedback regularly turns into merged PRs, both on our own MCP server and on yours, and we can see whether those fixes actually made things better.
 
-**Motivation:** To go GA we need numbers customers can trust and a pricing model we're ready to bill on. This one is a stretch for the quarter.
+### MCP evals (Driver: <TeamMember name="Lucas Faria" />)
 
-* Count events properly, so usage and billing line up
-* Track how MCP analytics is doing as a business
-* Pick up the rest of the work on our GA checklist
-* Evaluate whether MCP analytics is ready for GA (<TeamMember name="Mike Warren" />)
-* Prepare MCP analytics pricing for GA (<TeamMember name="Mike Warren" />)
+I've been doing a lot of this locally. I'll change something on our MCP, run the same scenario against my local version and the one we have in production, and compare the two.
 
-**We'll know it worked when** we have a clear yes or no on GA readiness, and pricing and billing are ready to switch on.
+Coming up with the scenarios is surprisingly hard. Can we use the feedback we just got for that?
 
-### Help more teams start using MCP analytics (Driver: <TeamMember name="Lucas Faria" />)
+* Take a session where we got it wrong and turn it into an eval. I want to be able to run it again, see it fail on the old version and pass on the new one.
+* Now we've shipped it. Are agents still trying to write that SQL? Check how often we see the same problem in production.
 
-**Motivation:** Plenty of teams run MCP servers, but many don't know what MCP analytics can do for them, or get stuck setting it up.
+### What are people using my MCP for? (Driver: <TeamMember name="Lucas Faria" />)
 
-* Publish an engineering post showing a concrete use case
-* Help teams connect servers that don't have an official SDK
-* Fix setup blockers, and check whether new teams keep using the product
-* Check whether the PostHog wizard's onboarding detects MCP servers
+Back to the retention example. If you look at the tool calls alone, you might come away thinking people really like running SQL.
 
-**We'll know it worked when** more new teams send MCP events and are still using the product a few weeks later.
+I tried a little experiment where I took a bunch of tool calls, removed `user_intent` and asked an LLM what the user was trying to do. It sort of worked. I'm curious how much better we can do if we look at the whole session.
+
+* Cluster sessions by intent. Let people go through the sessions in a cluster and see if we got it right. Leave the ones we can't figure out unclassified.
+* Run the experiment again, this time with entire sessions. If "figure out retention" was one of the most common use cases before we took out `user_intent`, does it still show up? If so, there's our next eval.
+
+### Getting more people to use MCP analytics (Drivers: <TeamMember name="Lucas Faria" /> and <TeamMember name="Georgis Andonis" />, with support from <TeamMember name="Juliana Meyer" />)
+
+I had a goal to write a blog post last quarter. I didn't write it. I'm putting it here again so you can hold me to it 😅
+
+One thing Juliana brought up during planning that I really liked was that we could do a lot of this in the docs themselves. We tell you how to turn on agent feedback. Why would you want to do that? What have we actually fixed on our MCP because of it?
+
+* Write about one of those fixes, include the eval we used to test it, and walk through how to do the same on your own server in the docs. (<TeamMember name="Lucas Faria" />, with help from <TeamMember name="Juliana Meyer" />)
+* Find out which teams using AI observability also have an MCP server. Try showing them the example there and see if it gets them to try MCP analytics. (<TeamMember name="Lucas Faria" />)
+* Share what agents told us about our own MCP server. What do they complain about most, what do they like, and what did we not expect? We have the data, so we should show it. (<TeamMember name="Georgis Andonis" />, with help from <TeamMember name="Juliana Meyer" />)
+* Add a "why" page to the agent feedback docs. It shows what you get a week after you turn feedback on, with our own server as the example. (<TeamMember name="Georgis Andonis" />, with help from <TeamMember name="Juliana Meyer" />)
+
+We'd be very happy if a bunch of people read these posts. What we'd be a lot happier about is if they set this up, looked at their data and came back the next day to do it again.
+
+So we'll look at the share of new teams who send data on two or more days and query it on two or more days in their first week. We'd like that to go up, and for more of those teams to still be sending us data in week four.

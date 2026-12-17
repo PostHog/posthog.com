@@ -2569,6 +2569,10 @@ const posthogMcpNav = [
                 url: '/docs/model-context-protocol/claude-managed-authorization',
             },
             {
+                name: 'ChatGPT',
+                url: '/docs/model-context-protocol/chatgpt-managed-authorization',
+            },
+            {
                 name: 'For client developers',
                 url: '/docs/model-context-protocol/enterprise-managed-authorization-for-clients',
             },
@@ -3589,36 +3593,6 @@ export const docsMenu = {
                             url: '/docs/api/oauth',
                         },
                         {
-                            name: 'CI authentication with OIDC',
-                            url: '/docs/api/oidc',
-                            children: [
-                                {
-                                    name: 'Overview',
-                                    url: '/docs/api/oidc',
-                                },
-                                {
-                                    name: 'GitHub Actions',
-                                    url: '/docs/api/oidc/github-actions',
-                                },
-                                {
-                                    name: 'GitLab.com',
-                                    url: '/docs/api/oidc/gitlab',
-                                },
-                                {
-                                    name: 'Depot CI',
-                                    url: '/docs/api/oidc/depot',
-                                },
-                                {
-                                    name: 'Claude Managed Agents',
-                                    url: '/docs/api/oidc/claude-managed-agents',
-                                },
-                                {
-                                    name: 'Custom OIDC issuer',
-                                    url: '/docs/api/oidc/custom-issuer',
-                                },
-                            ],
-                        },
-                        {
                             name: 'API scopes',
                             url: '/docs/api/scopes',
                         },
@@ -3850,6 +3824,87 @@ export const docsMenu = {
             ],
         },
         {
+            name: 'Workload identity',
+            icon: 'IconShieldLock',
+            color: 'green',
+            url: '/docs/workload-identity',
+            description: 'Call PostHog from CI, servers and agents without a stored key',
+            children: [
+                {
+                    name: 'Workload identity',
+                    url: '/docs/workload-identity',
+                    icon: 'IconShieldLock',
+                    children: [
+                        {
+                            name: 'Overview',
+                            url: '/docs/workload-identity',
+                        },
+                        {
+                            name: 'Trusted workloads',
+                            url: '/docs/workload-identity/trusted-workloads',
+                        },
+                        {
+                            name: 'Token exchange',
+                            url: '/docs/workload-identity/token-exchange',
+                        },
+                    ],
+                },
+                {
+                    name: 'CI',
+                    url: '/docs/workload-identity/github-actions',
+                    icon: 'IconShieldLock',
+                    children: [
+                        {
+                            name: 'GitHub Actions',
+                            url: '/docs/workload-identity/github-actions',
+                        },
+                        {
+                            name: 'GitLab.com',
+                            url: '/docs/workload-identity/gitlab',
+                        },
+                        {
+                            name: 'Depot CI',
+                            url: '/docs/workload-identity/depot',
+                        },
+                    ],
+                },
+                {
+                    name: 'Servers and SDKs',
+                    url: '/docs/workload-identity/server-sdks',
+                    icon: 'IconShieldLock',
+                    children: [
+                        {
+                            name: 'Server SDKs',
+                            url: '/docs/workload-identity/server-sdks',
+                        },
+                        {
+                            name: 'Kubernetes',
+                            url: '/docs/workload-identity/kubernetes',
+                        },
+                        {
+                            name: 'Google Cloud',
+                            url: '/docs/workload-identity/google-cloud',
+                        },
+                    ],
+                },
+                {
+                    name: 'Agents and other issuers',
+                    url: '/docs/workload-identity/claude-managed-agents',
+                    icon: 'IconShieldLock',
+                    children: [
+                        {
+                            name: 'Claude Managed Agents',
+                            url: '/docs/workload-identity/claude-managed-agents',
+                        },
+                        {
+                            name: 'Custom OIDC issuer',
+                            url: '/docs/workload-identity/custom-issuer',
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             name: 'Self-host & deploy',
             icon: 'IconStack',
             color: 'salmon',
@@ -3867,12 +3922,8 @@ export const docsMenu = {
                         },
                         {
                             name: 'Configure',
-                            url: '/docs/self-host/configure/instance-settings',
+                            url: '/docs/self-host/configure/environment-variables',
                             children: [
-                                {
-                                    name: 'Instance settings',
-                                    url: '/docs/self-host/configure/instance-settings',
-                                },
                                 {
                                     name: 'Environment variables',
                                     url: '/docs/self-host/configure/environment-variables',
@@ -6168,6 +6219,10 @@ export const docsMenu = {
                             url: '/docs/error-tracking/installation/node',
                         },
                         {
+                            name: 'Bun',
+                            url: '/docs/error-tracking/installation/bun',
+                        },
+                        {
                             name: '.NET',
                             url: '/docs/error-tracking/installation/dotnet',
                         },
@@ -6246,6 +6301,10 @@ export const docsMenu = {
                             url: '/docs/error-tracking/installation/go',
                         },
                         {
+                            name: 'Java',
+                            url: '/docs/error-tracking/installation/java',
+                        },
+                        {
                             name: 'PHP',
                             url: '/docs/error-tracking/installation/php',
                         },
@@ -6303,6 +6362,10 @@ export const docsMenu = {
                             url: '/docs/error-tracking/upload-source-maps/node',
                         },
                         {
+                            name: 'Bun',
+                            url: '/docs/error-tracking/upload-source-maps/bun',
+                        },
+                        {
                             name: 'React Native',
                             url: '/docs/error-tracking/upload-source-maps/react-native',
                         },
@@ -6321,6 +6384,10 @@ export const docsMenu = {
                         {
                             name: 'iOS',
                             url: '/docs/error-tracking/upload-source-maps/ios',
+                        },
+                        {
+                            name: 'Java',
+                            url: '/docs/error-tracking/upload-source-maps/java',
                         },
                         {
                             name: 'Kotlin Multiplatform',
@@ -7815,11 +7882,11 @@ export const docsMenu = {
                     color: 'purple',
                 },
                 {
-                    name: 'Clusters',
+                    name: 'Patterns',
                 },
                 {
-                    name: 'Clusters overview',
-                    url: '/docs/ai-observability/clusters',
+                    name: 'Patterns overview',
+                    url: '/docs/ai-observability/patterns',
                     icon: 'IconCompass',
                     color: 'salmon',
                 },

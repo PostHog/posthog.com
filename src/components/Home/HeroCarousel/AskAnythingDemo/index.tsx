@@ -165,7 +165,7 @@ export default function AskAnythingDemo() {
                             <IconShield className="text-green" /> Auto <IconChevronDown />
                         </span>
                         <span className="ai-demo-select border border-primary inline-flex items-center gap-[0.8cqw] whitespace-nowrap leading-none font-semibold bg-primary p-[1cqw] rounded-[0.7cqw] text-[2.5cqw] [&>svg:last-child]:!w-[0.7em] [&>svg:last-child]:ml-[0.5cqw]">
-                            Default · Claude Sonnet 5 High <IconChevronDown />
+                            Default · Claude Sonnet 5.5 High <IconChevronDown />
                         </span>
                         <span className="ai-demo-send border border-yellow text-secondary flex items-center justify-center ml-auto w-[7.6cqw] h-[6.1cqw] rounded-[1.3cqw] shadow-[0_0.55cqw_0_rgb(var(--input-border))] [&_svg]:!size-[3.6cqw] group-data-[submitting=true]/composer:bg-yellow group-data-[submitting=true]/composer:text-black">
                             <IconArrowRight />

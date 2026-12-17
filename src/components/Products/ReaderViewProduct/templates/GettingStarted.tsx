@@ -3,8 +3,7 @@ import { SignupCTA } from 'components/SignupCTA'
 import ScriptInstallCallout from 'components/ScriptInstallCallout'
 import WizardFrameworksTeaser from 'components/WizardFrameworksTeaser'
 import type { SectionComponentProps } from '../types'
-
-const INSTALL_COMMAND = 'npx -y @posthog/wizard@latest'
+import { buildWizardCommand } from 'components/PlatformInstall/buildCommand'
 
 /** Renders `productData.compatibility` (e.g. supported platforms on Session Replay). */
 const Compatibility = ({ productData }: { productData: any }) => {
@@ -25,9 +24,7 @@ const Compatibility = ({ productData }: { productData: any }) => {
 }
 
 const GettingStarted = ({ id, productData }: SectionComponentProps) => {
-    const installCommand = productData?.wizardCommand
-        ? `${INSTALL_COMMAND} ${productData.wizardCommand}`
-        : INSTALL_COMMAND
+    const installCommand = buildWizardCommand({ subcommand: productData?.wizardCommand })
     return (
         <section id={id} className="scroll-mt-20 not-prose mb-20">
             <h2 className="text-3xl font-bold text-primary mt-0 mb-3">Get started – free</h2>
@@ -64,7 +61,8 @@ const GettingStarted = ({ id, productData }: SectionComponentProps) => {
                 <ScriptInstallCallout
                     title="Install with AI"
                     description="Run this command in your terminal or AI editor."
-                    command={installCommand}
+                    command={installCommand.displayCommand}
+                    copyCommand={installCommand.copyCommand}
                     footer={<WizardFrameworksTeaser rows={productData?.wizardSupports} />}
                 />
                 <div className="border border-primary rounded p-5 bg-primary">
