@@ -4,7 +4,7 @@ sidebar: Handbook
 showTitle: true
 ---
 
-> **Note:** The same breakdown is now also a dashboard in PostHog, <PrivateLink url="https://us.posthog.com/project/2/dashboard/2422017">Customer usage breakdown</PrivateLink>. Open it from the **Usage dashboard** property on the account in Customer Analytics, which picks the US or EU copy by the organization's region and fills in the organization and its projects for you. It has the charts described under "What to pay attention to" below, plus data Metabase doesn't have, like member activity and who changed billing limits. What to look for in each chart still applies there, but the screenshots on this page show Metabase. The last two sections, on the Metabase billing breakdown and on operational billing actions, haven't changed.
+> **Note:** This breakdown now also lives in PostHog as the Customer usage breakdown dashboard. Open it from the **Usage dashboard** property on the account in Customer Analytics, which picks the US or EU copy and fills in the organization and its projects. Don't press "Save filters" there, because that saves this customer's IDs for everyone. It has every chart under "What to pay attention to" below, plus member activity and billing limit changes, which Metabase doesn't have. The screenshots on this page still show Metabase.
 
 ### Summary
 
@@ -12,7 +12,7 @@ Metabase dashboards mirror a customer’s PostHog usage so we can diagnose billi
 
 - <PrivateLink url="https://app.buildbetter.app/call/314774">Metabase overview recording</PrivateLink>
 
-On an account in Customer Analytics, the **Metabase url** property opens the Metabase dashboard for that account. Some accounts also have **Metabase url (onboarding)**, which opens the same dashboard filtered to all of the organization's projects.
+On an account in Customer Analytics, the **Metabase url** property opens the Metabase dashboard for that organization, in the right region and filtered to its projects.
 
 There are two Metabase instances, US and EU, that correspond with the PostHog instance that the customer is on. There might be some visual differences, but accessible data should be roughly the same:
 
@@ -34,7 +34,7 @@ Refunds are also visible with a red bar:
 
 ![Refunds as they would appear in Metabase](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/5_Refunded_amount_as_shown_in_metabase_0ae83dc8c8.png)
 
-The account in Customer Analytics has its own forecast of this month's MRR in the **Forecasted MRR** property. If you're interested in how much has been incurred so far, check the invoice in Stripe, which you can open from the account's **Stripe url** property.
+The **Forecasted MRR** property on the account in Customer Analytics shows this month's forecast. To see how much has been incurred so far, open the customer in Stripe from the **Stripe url** property and check the current invoice.
 
 
 #### 2. Forecasted bill breakdown by product (all projects)
@@ -61,7 +61,7 @@ Session replay controls must be added for each project separately.
 
 #### 5. Org membership permission level
 
-We use `all_admins_owners` to send our outreach emails on the <SmallTeam slug="scaled-customer-success">Scaled Customer Success team</SmallTeam>. You can copy all of them for your first email, and if the list gets too long, you can compare it with the **Admins by activity** property on the account in Customer Analytics, which lists the admins and owners with the most active over the last 30 days first, to see who might see your email. After a while, if you haven't heard back, next time you can experiment with emailing recently active users as well, from the **Power users by activity** property (the account's five most active users over the last 30 days).
+We use `all_admins_owners` to send our outreach emails on the <SmallTeam slug="scaled-customer-success">Scaled Customer Success team</SmallTeam>. You can copy all of them for your first email. If the list gets too long, compare it with the **Admins by activity** property on the account in Customer Analytics. It lists the admins and owners, most active in the last 30 days first, so you can see who is likely to read your email. If you haven't heard back after a while, try recently active users too. The **Power users by activity** property lists the account's five most active users over the last 30 days.
 
 ![Metabase admin owner member emails](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/9_Metabase_admin_and_owner_emails_a97b599cef.png)
 
@@ -95,7 +95,7 @@ You should also check whether they are using batch exports or [data warehouse](h
 
 ### Billing Deep Dive dashboard
 
-Open it from the **Billing deep dive (onboarding)** property on the account in Customer Analytics. The link is already filtered to that organization. It always opens in the US Metabase instance, for EU organizations too. Not every account has this property.
+Open it from the **Billing deep dive (onboarding)** property on the account in Customer Analytics. The link is already filtered to that organization and always opens in the US Metabase instance, for EU organizations too. Not every account has this property.
 
 This dashboard is extremely helpful to dive deeper into the usage of Feature Flags and Session Replay, which is not that clear and easily accessible in the default Metabase dashboard. It gives you more insight into mobile vs. standard web reply, or decide vs. local evaluation requests for feature flags.
 
