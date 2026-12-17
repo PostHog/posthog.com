@@ -115,7 +115,6 @@ For an account in onboarding (stage 1 or 2) there is no Slack ping. `Onboarding:
 
 ## Where to see it
 
-- The <PrivateLink url="https://us.posthog.com/project/2/dashboard/2401112">Scaled CS v1 · 3. Signals program dashboard</PrivateLink> shows emails per week by signal, replies, bookings, calls, handoffs to sales, and what the scout flagged and the workflow skipped.
 - In Customer Analytics, filter accounts by **Onboarding Pipeline** = `Onboarding Intervention`, or by the `onboarding intervention` tag.
 - Links in the emails carry `utm_source=onboarding`, `utm_medium=email`, and a campaign per signal: `onb_billing_visits`, `onb_billing_spike`, `onb_billing_limit`, and `onb_billing_limit_hit`. The booking link in a survey draft reply carries `onb_survey_response`.
 
