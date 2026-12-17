@@ -182,6 +182,12 @@ processors:
 
 Set both values: the collector refuses to start if `send_batch_max_size` is below `send_batch_size`, which defaults to 8192. Both settings count spans rather than bytes, so a batch of a few very large spans can pass the count and still exceed 4MB. Pick values that match your span sizes. Keep `send_batch_max_size` at or below 100: the endpoint also rejects any export containing more than 100 AI spans. For a single span that is too large on its own, capture it with [`capture_ai`](#calling-capture_ai-directly) instead.
 
+If you send spans with the `PostHogSpanProcessor` or `PostHogTraceExporter` from `posthog.ai.otel` in posthog-python, the SDK handles the export cap for you:
+
+- **Requests are split by size.** The SDK splits requests by size as well as by span count, so one large span no longer fails the others.
+- **Content is removed from a span too large for one request.** The span is sent without its content instead of failing the whole request. The SDK removes the same content as [privacy mode](/docs/ai-observability/privacy-mode), and tool definitions too, but keeps metadata such as the model and token counts. It sets `$ai_content_removal_reason` to `event_too_large` and `$ai_event_bytes_before_removal` to the span's estimated size before removal.
+- **A span still too large is dropped.** If the span is still too large without its content, the SDK drops it with a warning.
+
 ## Limits
 
 Events up to **8MB** are accepted for now. The SDKs drop larger events before sending them, and log or report the drop instead. The limit will increase as the beta continues.
