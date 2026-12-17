@@ -10,9 +10,9 @@ We work from [Customer Analytics](/docs/customer-analytics/start-here) in PostHo
 
 ## The model behind the queue
 
-<PrivateLink url="https://us.posthog.com/project/2/sql?open_view=01a08188-1e74-0000-cf2e-eaf49c7da9e1"><code>onboarding_accounts_v8</code></PrivateLink> is a saved view in the project's SQL editor with one row per organization (`org_id`). It holds every organization that has been billed at least once, plus those forecast to pay $500 or more a month and any that already have an onboarding stage. The onboarding account properties, such as **Onboarding Priority** and **Onboarding Eligibility**, read their values from it.
+The queue reads from <PrivateLink url="https://us.posthog.com/project/2/sql?open_view=01a08188-1e74-0000-cf2e-eaf49c7da9e1">`onboarding_accounts_v8`</PrivateLink>, a saved view in the project's SQL editor with one row per organization (`org_id`). It holds every organization that has been billed at least once, plus those forecast to pay $500 or more a month and any that already have an onboarding stage. The onboarding account properties, such as **Onboarding Priority** and **Onboarding Eligibility**, read their values from it.
 
-It rebuilds every 15 minutes. The tables underneath sync on their own schedule, and invoices sync every 6 hours, so billing columns can be up to 6 hours behind.
+It rebuilds every 15 minutes. The tables underneath sync on their own schedule, and invoices sync every 6 hours and a sync takes a while, so billing columns can be 6 hours or more behind.
 
 | Group | Example columns |
 |-------|-----------------|
@@ -27,14 +27,14 @@ It rebuilds every 15 minutes. The tables underneath sync on their own schedule, 
 
 | View | What it holds |
 |------|---------------|
-| `onboarding_signals` | One row per organization: usage, usage spikes, billing limits, support tickets, and the emails our team sent. The model reads it. |
-| `onboarding_meetings_detail` | One row per calendar meeting matched to an account: who organized it, who attended, and whether it was held |
-| `onboarding_workflow_runs` | One row per run of an `Onboarding::` workflow over about the last 90 days: its state, the exit it took and why, and the emails it sent |
+| `onboarding_signals` | One row per organization: usage, usage spikes, billing limits, support tickets, and the emails our team sent. `onboarding_accounts_v8` is built on it. |
+| `onboarding_meetings_detail` | One row per non-recurring calendar meeting matched to an account: who organized it, who was invited, and whether it was held |
+| `onboarding_workflow_runs` | One row per run of the `Onboarding::` workflows it tracks, over about the last 90 days: its state, the exit it took and why, and the emails it sent |
 | `onboarding_team_members` | The team's email addresses, which the other views use to pick out our emails and meetings |
 
 ## Data architecture overview
 
-The views above are built on three main sources:
+The views above are built mainly on these sources:
 
 **Billing Postgres**
 <PrivateLink url="https://billing.posthog.com/admin/"><em>admin panel view</em></PrivateLink>
@@ -51,24 +51,26 @@ The views above are built on three main sources:
 - Product settings and feature flags
 - Customer Analytics accounts, property values, relationships, and meetings
 
-**Warehouse**
+**Production ClickHouse**
 - Event and person data for all teams (projects)
 - person to distinct_id mappings
+
+**PostHog's own project warehouse**
 - Copies of the billing and production Postgres tables, queryable in the project's SQL editor
 
 ### Query capabilities
 
-- **The SQL editor in PostHog's own project** reads the Postgres copies for every organization, so you can query billing and usage volumes across customers and join them with the views above. Its `events` table only holds PostHog's own events.
+- **The SQL editor in PostHog's own project** reads the billing copies for every organization and the production copies for US, with EU in `eu_postgres_*` tables, so you can query billing and usage volumes across customers and join them with the views above. Its `events` table only holds PostHog's own events.
 - **A customer's own events** (library usage, event volume by project, implementation checks) are in the usage dashboard below, which reads them from production ClickHouse.
-- **Metabase** queries production databases directly but cannot combine Postgres and warehouse data in a single query
+- **Metabase** queries production databases directly but cannot combine Postgres and warehouse data in a single query.
 
 ### Usage dashboard
 
-The <PrivateLink url="https://us.posthog.com/project/2/dashboard/2422017">Customer usage breakdown</PrivateLink> dashboard shows one customer's billing, event volume by project, libraries, and each product's usage. It's built on the customer usage dashboard in Metabase. Open it from the **Usage dashboard** property on the account, which fills in the organization and its projects and picks the US or EU copy. Don't press "Save filters" on it, that saves your customer's IDs for everyone.
+The <PrivateLink url="https://us.posthog.com/project/2/dashboard/2422017">Customer usage breakdown</PrivateLink> dashboard shows one customer's billing, event volume by project, libraries, and each product's usage. It's a rebuild of the customer usage dashboard in Metabase. Open it from the **Usage dashboard** property on the account, which fills in the organization and its projects and picks the US or EU copy. Don't press "Save filters" on it, because that saves your customer's IDs for everyone.
 
 ## Key data tables
 
-For onboarding analysis, these tables provide essential data, named as the SQL editor names them:
+These are the tables we query most, under the names the SQL editor uses:
 
 | Table | Purpose | Key fields |
 |-------|---------|------------|
@@ -80,7 +82,8 @@ For onboarding analysis, these tables provide essential data, named as the SQL e
 
 ## Query traps
 
-- `onboarding_stage` holds the Onboarding Pipeline values (`1. New Account`, `2. Onboarding Initiated`). To filter the queue, use `onboarding_eligibility`, which is `Eligible`, `In progress`, `Done`, or `Not eligible`.
+- `onboarding_stage` holds the Onboarding Pipeline value, such as `1. New Account` or `Sales Handoff`. Its `Not Eligible` is a stage, not the eligibility value `Not eligible`. To filter the queue, use `onboarding_eligibility`, which is `Eligible`, `In progress`, `Done`, or `Not eligible`.
 - The `convo_*` columns count messages from anyone at PostHog, not only our team. For what our team did, use the `onboarding_*` columns, such as `onboarding_outbound` next to `convo_outbound`.
-- Usage columns are daily. `usage_as_of` is the last day they cover.
-- Some production Postgres copies hold other projects' rows too, `postgres.customer_analytics_account` for one. Filter on `team_id = 2`.
+- Usage columns are daily. `usage_as_of` is the last day they cover for that organization, and it can be old.
+- Some production Postgres copies hold other projects' rows too, such as `postgres.customer_analytics_account`. Filter on `team_id = 2`.
+- `postgres.posthog_organization` and `postgres.posthog_team` are US only. EU rows are in `eu_postgres_posthog_organization` and `eu_postgres_posthog_team`.
