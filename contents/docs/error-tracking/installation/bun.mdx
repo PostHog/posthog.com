@@ -64,8 +64,8 @@ app.onError((err, c) => {
 ```
 
 ```ts file=Elysia
-app.onError(({ code, error, request }) => {
-    if (code === 'NOT_FOUND' || code === 'VALIDATION' || code === 'PARSE') return
+app.onError(({ error, request }) => {
+    if ('status' in error && Number(error.status) < 500) return
     posthog.captureException(error, {
         distinctId: request.headers.get('x-posthog-distinct-id') ?? undefined,
         properties: { $session_id: request.headers.get('x-posthog-session-id') },
