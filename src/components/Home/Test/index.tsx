@@ -267,6 +267,7 @@ const renderHeroExperimentSlot = () => {
 export default function HomeTest() {
     const { appWindow } = useWindow()
     const { setWindowTitle } = useApp()
+
     useEffect(() => {
         if (appWindow) {
             setWindowTitle(appWindow, 'home.mdx')

@@ -110,15 +110,7 @@ function RotatingLines({
     )
 }
 
-function HighlightsContent({
-    Heading,
-    title,
-    subtitle,
-}: {
-    Heading: HeadingLevel
-    title?: React.ReactNode
-    subtitle?: React.ReactNode
-}): JSX.Element {
+function HighlightsContent({ Heading, title }: { Heading: HeadingLevel; title?: React.ReactNode }): JSX.Element {
     const { relativeDay } = useScaleData()
     const [selected, setSelected] = useState<LineKey>('rowsRead')
     const [rotating, setRotating] = useState(true)
@@ -138,7 +130,6 @@ function HighlightsContent({
                     <p className="m-0 hidden @3xl:grid">
                         <RotatingLines shown={shown} swapClass={swapClass} inline />
                     </p>
-                    {subtitle && <p className="m-0">{subtitle}</p>}
                 </header>
             ) : (
                 <>
@@ -185,19 +176,17 @@ export default function Highlights({
     data,
     headingLevel = 'h1',
     title,
-    subtitle,
     className = '',
 }: {
     data: ScaleData
     headingLevel?: HeadingLevel
     title?: React.ReactNode
-    subtitle?: React.ReactNode
     className?: string
 }): JSX.Element {
     return (
         <div className={`@container ${title ? '' : 'not-prose'} ${className}`}>
             <ScaleDataContext.Provider value={data}>
-                <HighlightsContent Heading={headingLevel} title={title} subtitle={subtitle} />
+                <HighlightsContent Heading={headingLevel} title={title} />
             </ScaleDataContext.Provider>
         </div>
     )

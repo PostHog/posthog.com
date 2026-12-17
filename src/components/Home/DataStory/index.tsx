@@ -64,9 +64,9 @@ const STEPS: Step[] = [
     },
 ]
 
-// Copy for the `homepage-data-story-hero` experiment variants (issue #23512). Variants 3 and 4
-// drop the last step. The scenes are the same as in STEPS. Remove STEPS or this list when the
-// experiment ends.
+// Copy for the `homepage-data-story-hero` experiment variants (issue #23512). The `three-step`
+// variant drops the last step. The scenes are the same as in STEPS. Remove STEPS or this list
+// when the experiment ends.
 export const HERO_EXPERIMENT_STEPS: Step[] = [
     {
         title: "We collect and organize your product's context",
@@ -114,18 +114,10 @@ export const HERO_EXPERIMENT_STEPS: Step[] = [
     },
 ]
 
-export const ScaleSection = ({
-    className,
-    title,
-    subtitle,
-}: {
-    className?: string
-    title?: string
-    subtitle?: string
-}): JSX.Element | null => {
+export const ScaleSection = ({ className, title }: { className?: string; title?: string }): JSX.Element | null => {
     const scaleData = useStaticScaleData()
     if (!scaleData) return null
-    return <Highlights data={scaleData} headingLevel="h2" title={title} subtitle={subtitle} className={className} />
+    return <Highlights data={scaleData} headingLevel="h2" title={title} className={className} />
 }
 
 export const StepsSection = ({
