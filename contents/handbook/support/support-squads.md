@@ -19,7 +19,6 @@ Every support engineer is in one squad. Squads are a split within the support te
 | [Support tooling](#support-tooling) | Build and run the tools support works in, and shape how customers receive human support | <TeamMember name="Ben Lea" photo /> <TeamMember name="Chris Shine" photo /> <TeamMember name="Phillip Ramirez" photo /> |
 | [Accounts and billing](#accounts-and-billing) | Make billing and accounts something customers rarely need to contact us about | <TeamMember name="Eleftheria Trivyzaki" photo /> <TeamMember name="Ben Haynes" photo /> |
 
-Every squad mixes EU and US people. Squads are about direction, not timezone.
 
 ### AI support quality
 
