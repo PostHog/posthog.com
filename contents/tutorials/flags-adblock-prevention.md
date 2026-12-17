@@ -2,7 +2,7 @@
 title: How to prevent feature flags from being blocked
 sidebar: Docs
 showTitle: true
-date: 2026-12-10
+date: 2026-12-17
 seo:
   metaTitle: How to stop ad blockers from blocking PostHog feature flags
   metaDescription: Keep PostHog feature flags working when ad blockers block analytics. Route flag requests through a reverse proxy and a dedicated flags_api_host.
@@ -40,6 +40,8 @@ Separating feature flag requests from analytics provides several benefits:
 ### Configuration
 
 First, [set up two reverse proxies](/docs/advanced/proxy) on separate subdomains, such as `e.yourdomain.com` and `f.yourdomain.com`, each proxying to PostHog Cloud. You can create each one as a [managed reverse proxy](/docs/advanced/proxy/managed-reverse-proxy) or [deploy your own](/docs/advanced/proxy#deploy-your-own-proxy).
+
+If you deploy your own proxy, you can also use one subdomain with a separate path for flags, such as `flags_api_host: 'https://e.yourdomain.com/f'`. Your proxy must remove the `/f` prefix before it forwards the request. This doesn't help if a block list has the whole subdomain.
 
 Choose neutral subdomain names. Ad blockers target words like `analytics`, `tracking`, `telemetry`, `posthog`, and `ph`.
 
