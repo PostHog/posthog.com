@@ -43,6 +43,10 @@ The time axis uses clock-friendly intervals (e.g. 15s, 30s, 1m, 2m). For deeply 
 
 The waterfall also appears in the session view's steps drawer when inspecting a specific trace.
 
+### View a step's recording
+
+When you select a step in the trace, its details show a **View recording** button if the step's event has a `$session_id` property. The `$session_id` names the browser session the event was captured in, so the button takes you to that session's recording. To send `$session_id` with your LLM events, see [Link session replay](/docs/ai-observability/link-session-replay).
+
 ## Conversation display options
 
 When viewing a trace, you can control how conversation messages are displayed using the display options dropdown. The available options are:
