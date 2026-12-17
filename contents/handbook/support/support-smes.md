@@ -36,16 +36,16 @@ All technical support engineers, regardless of SME ownership, work on:
 - **Analytics products** - work for this product group is shared as it represents the highest proportion of our tickets.
 - **Unclassified tickets** - where possible, these tickets should be tagged with the correct engineering team.
 
-Beyond that, we have SMEs who own specific product groups. Each product group has at least one SME in EU and one in NA to maintain timezone coverage:
+Beyond that, we have SMEs who own specific product groups. We aim for an SME in EU, NA East, and NA West for every product group, so each group is covered across the day:
 
-| Product group | EU | NA |
-|---|---|---|
-| Data pipelines and warehouse | <TeamMember name="Chris Shine" photo /> | <TeamMember name="Kyle Swank" photo /> |
-| Workflows and messaging | <TeamMember name="Ben Lea" photo /> | |
-| Replay, flags, and experiments | <TeamMember name="Christian Rafferty" photo /> | <TeamMember name="Phillip Ramirez" photo /> |
-| AI, observability, and SDKs | | <TeamMember name="Steven Shults" photo /> |
-| Analytics | <TeamMember name="Xander Jones" photo />, <TeamMember name="Alin-emanuel Cîciu" photo /> | |
-| Accounts and billing | <TeamMember name="Eleftheria Trivyzaki" photo /> | <TeamMember name="Ben Haynes" photo /> |
+| Product group | EU | NA East | NA West |
+|---|---|---|---|
+| Data pipelines and warehouse | <TeamMember name="Chris Shine" photo /> | <TeamMember name="Kyle Swank" photo /> | |
+| Workflows and messaging | <TeamMember name="Ben Lea" photo /> | | |
+| Replay, flags, and experiments | <TeamMember name="Christian Rafferty" photo /> | | <TeamMember name="Phillip Ramirez" photo /> |
+| AI, observability, and SDKs | | | <TeamMember name="Steven Shults" photo /> |
+| Analytics | <TeamMember name="Xander Jones" photo />, <TeamMember name="Alin-emanuel Cîciu" photo /> | | |
+| Accounts and billing | <TeamMember name="Eleftheria Trivyzaki" photo /> | <TeamMember name="Ben Haynes" photo /> | |
 
 
 ## What SMEs actually do
@@ -90,7 +90,7 @@ Start your day with your SME views. Build your knowledge. Get really good at you
 
 ### Coverage and coordination
 
-You and your SME counterpart in the other timezone should work together to:
+You and your SME counterparts in the other timezones should work together to:
 - Share knowledge, patterns, and themes you're seeing in tickets
 - Coordinate on holiday planning - can you stagger time off to maintain coverage?
 - Call out when your SME queue is especially busy and you need help
