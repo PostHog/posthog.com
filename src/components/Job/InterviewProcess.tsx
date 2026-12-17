@@ -6,7 +6,7 @@ interface IInterviewProcess {
     badge: string
 }
 
-const defaultInterviewProcess: IInterviewProcess[] = [
+export const defaultInterviewProcess: IInterviewProcess[] = [
     {
         title: 'Application',
         description: "We're looking to see how your skills and experience align with our needs.",

@@ -1,0 +1,92 @@
+---
+title: Bun Error Tracking installation
+platformIconName: IconCode
+showStepsToc: true
+---
+
+import { Steps, Step } from 'components/Docs/Steps'
+
+import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+
+<AgentIntegrationSection framework="Bun" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
+
+<Steps>
+
+<Step title="Install the Node.js SDK" badge="required">
+
+Bun apps use the [Node.js SDK](/docs/libraries/node), version 6.9.0 or later:
+
+```bash
+bun add posthog-node@^6.9.0
+```
+
+</Step>
+
+<Step title="Initialize the client" badge="required">
+
+```ts file=src/posthog.ts
+import { PostHog } from 'posthog-node'
+
+export const posthog = new PostHog(process.env.POSTHOG_PROJECT_TOKEN!, {
+    host: '<ph_client_api_host>',
+    enableExceptionAutocapture: true,
+})
+
+process.on('SIGTERM', async () => {
+    await posthog.shutdown()
+    process.exit(0)
+})
+```
+
+This captures uncaught exceptions, unhandled rejections, and errors that `Bun.serve` handlers throw. Bun loads `.env` for you. `shutdown()` sends the last events before the process exits.
+
+Don't also call `captureException` in the `error` handler of `Bun.serve`. Your call replaces the automatic one, which has the request's method and the person from the `X-POSTHOG-*` headers.
+
+</Step>
+
+<Step title="Capture errors your framework handles" badge="required">
+
+Hono and Elysia answer errors themselves, so the errors never reach `Bun.serve`. Capture them in the error hook:
+
+<MultiLanguage>
+
+```ts file=Hono
+app.onError((err, c) => {
+    if (err instanceof HTTPException) return err.getResponse()
+    posthog.captureException(err, {
+        distinctId: c.req.header('x-posthog-distinct-id'),
+        properties: { $session_id: c.req.header('x-posthog-session-id') },
+    })
+    return c.text('Internal Server Error', 500)
+})
+```
+
+```ts file=Elysia
+app.onError(({ code, error, request }) => {
+    if (code !== 'UNKNOWN') return
+    posthog.captureException(error, {
+        distinctId: request.headers.get('x-posthog-distinct-id') ?? undefined,
+        properties: { $session_id: request.headers.get('x-posthog-session-id') },
+    })
+})
+```
+
+</MultiLanguage>
+
+Do the same in a `try`/`catch` when Bun starts your server from `export default { fetch }`, which doesn't go through `Bun.serve`.
+
+</Step>
+
+<Step checkpoint title="Verify error tracking" badge="recommended">
+
+Trigger an error, then [check for exceptions in PostHog](https://app.posthog.com/activity/explore).
+
+</Step>
+
+<Step title="Upload source maps" badge="optional">
+
+If you build with `bun build`, [upload source maps](/docs/error-tracking/upload-source-maps/bun) to see your original code. If you run your source with `bun run`, stack traces are already readable.
+
+</Step>
+
+</Steps>

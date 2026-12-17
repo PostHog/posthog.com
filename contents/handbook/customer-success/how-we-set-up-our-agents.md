@@ -11,7 +11,8 @@ Two other pages cover the rest. [Analyzing customer issues](/handbook/customer-s
 ## Before you start
 
 - **Claude:** Request an invite to our team plan with the 1Password SaaS Manager app in Slack. SSO does not add you.
-- **ChatGPT and Codex:** Ask for a seat in <PrivateLink url="https://posthog.slack.com/archives/C08U0ERMESF">#chat-gpt-team</PrivateLink>. SSO does not add you here either.
+- **ChatGPT and Codex:** Request a seat with the 1Password SaaS Manager app in Slack. SSO does not add you here either.
+- **Any other company tool your agent needs:** Request access with the 1Password SaaS Manager app in Slack, not in a channel or a DM. The steps are in [Requesting access to tools](/handbook/people/spending-money#requesting-access-to-tools).
 - **Gemini and other tools:** We do not have a company plan for these. Sign up with your `@posthog.com` email, and pay with your Brex card. The full rules are in [Spending money](/handbook/people/spending-money#software).
 
 ## The parts of a setup

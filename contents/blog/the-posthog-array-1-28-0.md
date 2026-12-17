@@ -57,7 +57,7 @@ You can now better analyze engagement among your users by understanding casual a
 
 ### SAML support
 
-Users with a PostHog Scale license can now enable SAML authentication and automatic user provisioning in their instance. If your company uses a centralized identity provider (IdP), this is a great way to reduce IT overhead and improve compliance. Head over to our [SAML docs](/docs/user-guides/sso#saml) for details on how to enable this.
+Users with a PostHog Scale license can now enable SAML authentication and automatic user provisioning in their instance. If your company uses a centralized identity provider (IdP), this is a great way to reduce IT overhead and improve compliance. Head over to our [SAML docs](/docs/settings/authentication/saml) for details on how to enable this.
 
 ### Advanced funnel building
 

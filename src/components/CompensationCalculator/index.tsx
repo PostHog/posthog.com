@@ -10,17 +10,18 @@ import { currencyData } from './compensation_data/currency'
 import { IconInfo, IconMultiply } from '@posthog/icons'
 import Tooltip from 'components/RadixUI/Tooltip'
 
-const formatCur = (val: number, currency = 'USD') => {
+const formatCur = (val: number, currency = 'USD', notation: Intl.NumberFormatOptions['notation'] = 'standard') => {
     currency = currencyData[currency] ? currency : 'USD'
     const formatter = new Intl.NumberFormat('en-US', {
         style: 'currency',
         currency,
+        notation,
     })
 
     return formatter.format(Math.round(val * (currencyData[currency] || 1))).replace('.00', '')
 }
 
-const regionsFor = (country: string) =>
+export const regionsFor = (country: string) =>
     locationFactor
         .filter((location) => location.country === country)
         .map((location) => location.area)
@@ -81,28 +82,7 @@ const Factor: React.FC = (props) => {
     )
 }
 
-export const CompensationCalculator = ({
-    hideFormula = false,
-    hideRole = false,
-    initialJob,
-    descriptions = {
-        role: null,
-        location: 'The benchmark for each role we are hiring for is based on the market rate in San Francisco.',
-        level: 'We pay more experienced team members a greater amount since it is reasonable to expect this correlates with an increase in skill',
-        step: "We hire into the Established step by default and believe there's a place to have incremental steps to allow for more flexibility.",
-    },
-}: {
-    hideFormula?: boolean
-    hideRole?: boolean
-    initialJob?: undefined | null | string
-    descriptions?: {
-        role?: string | null
-        location?: string | null
-        level?: string | null
-        step?: string | null
-    }
-}) => {
-    const breakpoints = useBreakpoint()
+export const useCompensation = (initialJob?: string | null) => {
     const [job, setJob] = React.useState<string | null>(initialJob || 'Product Engineer')
     const [country, setCountry] = React.useState<string | null>('United States')
     const [region, setRegion] = React.useState<string | null>('California: San Francisco')
@@ -182,8 +162,47 @@ export const CompensationCalculator = ({
     }
 
     const currentLocation = findLocation(country, region)
+    const countries = Array.from(new Set(locationFactor.map((l) => l.country))).sort()
+    const formatSalaryRange = (notation?: Intl.NumberFormatOptions['notation']) =>
+        job && currentLocation && level && step
+            ? stepModifier[step].map((modifier: number) =>
+                  formatCur(
+                      sfBenchmark[job] * currentLocation.locationFactor * levelModifier[level] * modifier,
+                      currentLocation.currency,
+                      notation
+                  )
+              )
+            : null
+    const salaryRange = formatSalaryRange()
+    const compactSalaryRange = formatSalaryRange('compact')
 
-    const countries = Array.from(new Set(locationFactor.map((l) => l.country)))
+    return { job, country, region, level, step, setItem, currentLocation, countries, salaryRange, compactSalaryRange }
+}
+
+export const CompensationCalculator = ({
+    hideFormula = false,
+    hideRole = false,
+    initialJob,
+    descriptions = {
+        role: null,
+        location: 'The benchmark for each role we are hiring for is based on the market rate in San Francisco.',
+        level: 'We pay more experienced team members a greater amount since it is reasonable to expect this correlates with an increase in skill',
+        step: "We hire into the Established step by default and believe there's a place to have incremental steps to allow for more flexibility.",
+    },
+}: {
+    hideFormula?: boolean
+    hideRole?: boolean
+    initialJob?: undefined | null | string
+    descriptions?: {
+        role?: string | null
+        location?: string | null
+        level?: string | null
+        step?: string | null
+    }
+}) => {
+    const breakpoints = useBreakpoint()
+    const { job, country, region, level, step, setItem, currentLocation, countries, salaryRange } =
+        useCompensation(initialJob)
     return (
         <div className="@container ph-no-capture space-y-3 mb-4">
             {!hideRole && (
@@ -202,7 +221,7 @@ export const CompensationCalculator = ({
                         hideLabel
                         value={country}
                         onChange={setItem('country')}
-                        options={countries.sort()}
+                        options={countries}
                     />
                     <Combobox
                         label="Region"
@@ -302,23 +321,7 @@ export const CompensationCalculator = ({
                                     hideFormula ? 'gap-1 items-baseline' : 'flex-col justify-end text-right'
                                 }`}
                             >
-                                <span className="font-bold">
-                                    {formatCur(
-                                        sfBenchmark[job] *
-                                            currentLocation.locationFactor *
-                                            levelModifier[level] *
-                                            stepModifier[step][0],
-                                        currentLocation.currency
-                                    ) +
-                                        ' - ' +
-                                        formatCur(
-                                            sfBenchmark[job] *
-                                                currentLocation.locationFactor *
-                                                levelModifier[level] *
-                                                stepModifier[step][1],
-                                            currentLocation.currency
-                                        )}
-                                </span>
+                                <span className="font-bold">{salaryRange?.join(' - ')}</span>
                                 <span>+ significant equity</span>
                             </span>
                         </div>

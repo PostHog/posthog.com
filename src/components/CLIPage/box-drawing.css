@@ -1,0 +1,8 @@
+@font-face {
+    font-family: 'Source Code Pro Box';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('~@fontsource/source-code-pro/files/source-code-pro-all-400-normal.woff') format('woff');
+    unicode-range: U+2500-257F, U+2713;
+}

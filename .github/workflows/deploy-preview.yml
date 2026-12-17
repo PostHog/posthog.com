@@ -10,6 +10,7 @@ concurrency:
 
 env:
     NODE_OPTIONS: '--max_old_space_size=12288'
+    PUPPETEER_SKIP_DOWNLOAD: '1'
 
 jobs:
     build-and-deploy:
