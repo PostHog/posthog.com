@@ -82,6 +82,8 @@ PostHog features become more powerful when used together (e.g., funnels/error tr
 
 A very powerful way to engage the customer and provide value is to run an account audit prompt on their account and save the findings as a notebook for them. The prompt creates a readable, easy-to-follow guide on the areas the customer might not have thought about before. This also works really well as an additional post-meeting resource!
 
+The onboarding email sequence already does this for emails 1 and 2. Before each one, it runs an audit skill in the customer's project (`onboarding-setup-audit` for email 1, `onboarding-value-audit` for email 2) and links the notebook in the email when it's ready. The prompt below is a separate one, for when you run an audit yourself.
+
 <details>
 <summary>Account audit prompt</summary>
 
@@ -198,9 +200,9 @@ You can also draw inspiration from the [Customer Success team's tactics](https:/
 
 **Start from a health check**
 
-Use Customer Analytics and [Metabase](https://posthog.com/handbook/onboarding/metabase-account-analysis) to understand the customer’s current setup. For easier access, you can pin the "Engagement Metric Dashboard" custom trait in Customer Analytics, where you can take a closer look at power users in the organization, the usage of AI or error tracking, and more. 
+Use Customer Analytics to understand the customer’s current setup. The **Usage dashboard** property on the account opens the customer usage breakdown dashboard in PostHog, and the [Metabase primer](/handbook/onboarding/metabase-account-analysis) explains the Metabase dashboard it's built on. For easier access, you can pin the **Engagement metrics dashboard** property in Customer Analytics, where you can take a closer look at power users in the organization, the usage of AI or error tracking, and more. 
 
-You can supplement Metabase analysis with the <PrivateLink url="https://github.com/PostHog/hogspy/releases/tag/v1.0.0">HogSpy extension</PrivateLink> to audit the implementation of identify, flags, and experiments.
+You can supplement this analysis with the <PrivateLink url="https://github.com/PostHog/hogspy/releases/tag/v1.0.0">HogSpy extension</PrivateLink> to audit the implementation of identify, flags, and experiments.
 
 Then zoom out to learn about their business, their product, and the rest of their stack. The better your context, the faster you’ll get to relevant recommendations.
 
