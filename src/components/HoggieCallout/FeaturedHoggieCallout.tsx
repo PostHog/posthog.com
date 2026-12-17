@@ -5,15 +5,10 @@
  * - `@xl`: a hog column next to the copy, with the button under the description
  * - `@4xl`: one row, with the button after the copy
  */
-import React, { useEffect, useRef, useState } from 'react'
+import React from 'react'
 import OSButton from 'components/OSButton'
-import SpeechBubble from 'components/SpeechBubble'
-import { focusRing } from 'components/UI/styles'
 import type { FeaturedHoggieCalloutProps, HoggieAlign, HoggieSize } from './index'
-import { MAX_LINE_LENGTH, STANDARD_LINES } from './lines'
-
-// How long the bubble stays up after a poke.
-const BUBBLE_MS = 1800
+import PokeableHoggie from './PokeableHoggie'
 
 // The outer padding on the side without the hog, and the hog's distance from its edge. `hogOut` is for
 // a centered hog that breaks out: it goes 16px past the side border.
@@ -121,55 +116,6 @@ export default function FeaturedHoggieCallout({
     const sizedBox = `${outToSide ? (hoggieSide === 'left' ? size.leftOut : size.rightOut) : size[hoggieSide]} ${
         MIN_HEIGHTS[mode][hoggieAlign][hoggieSize]
     }`
-    const [nudging, setNudging] = useState(false)
-    // Each poke mounts a new bouncing element, so a poke during a bounce starts the bounce again.
-    const [pokes, setPokes] = useState(0)
-    const [bouncing, setBouncing] = useState(false)
-    const [saying, setSaying] = useState('')
-    const lastLine = useRef('')
-    const bubbleTimer = useRef<ReturnType<typeof setTimeout>>()
-
-    const linesKey = hoggieLines.join('\n')
-    useEffect(() => {
-        if (process.env.NODE_ENV !== 'production') {
-            hoggieLines
-                .filter((line) => line.length > MAX_LINE_LENGTH)
-                .forEach((line) =>
-                    console.warn(
-                        `HoggieCallout: "${line}" is longer than ${MAX_LINE_LENGTH} characters. It may not fit the speech bubble.`
-                    )
-                )
-        }
-    }, [linesKey])
-
-    useEffect(
-        () => () => {
-            clearTimeout(bubbleTimer.current)
-        },
-        []
-    )
-
-    // A springy hop on hover. It does not play while the hog bounces from a poke.
-    const nudge = () => {
-        if (!bouncing) setNudging(true)
-    }
-
-    // A random line that is not the line the hog just said.
-    const poke = () => {
-        const lines = hoggieLinesOnly && hoggieLines.length > 0 ? hoggieLines : [...STANDARD_LINES, ...hoggieLines]
-        const fresh = lines.filter((line) => line !== lastLine.current)
-        const line = fresh[Math.floor(Math.random() * fresh.length)] ?? lines[0]
-        lastLine.current = line
-        setSaying(line)
-        setNudging(false)
-        setPokes((count) => count + 1)
-        setBouncing(true)
-        clearTimeout(bubbleTimer.current)
-        bubbleTimer.current = setTimeout(() => setSaying(''), BUBBLE_MS)
-    }
-
-    const hog = <Hoggie title={hoggieTitle} className="block h-full w-auto max-w-none" />
-
     return (
         <aside
             aria-label={ariaLabel}
@@ -192,51 +138,14 @@ export default function FeaturedHoggieCallout({
                     }`}
                 >
                     {interactive ? (
-                        <>
-                            <div
-                                role="status"
-                                className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-3 w-max max-w-[11rem] -translate-x-1/2"
-                            >
-                                {saying && (
-                                    <SpeechBubble
-                                        key={saying}
-                                        className="px-3 py-2 text-center text-sm font-medium motion-safe:animate-hog-bubble"
-                                    >
-                                        {saying}
-                                    </SpeechBubble>
-                                )}
-                            </div>
-                            <button
-                                type="button"
-                                aria-label="Poke the hog"
-                                onClick={poke}
-                                onPointerEnter={nudge}
-                                className={`h-full cursor-pointer rounded-sm ${focusRing}`}
-                            >
-                                {/* Both spans pivot near the hog's feet. The bounce's animationend also
-                                    reaches the outer span, so the outer span checks the target. */}
-                                <span
-                                    onAnimationEnd={(event) =>
-                                        event.target === event.currentTarget && setNudging(false)
-                                    }
-                                    className={`block h-full origin-[50%_92%] ${
-                                        nudging ? 'motion-safe:animate-hog-nudge' : ''
-                                    }`}
-                                >
-                                    <span
-                                        key={pokes}
-                                        onAnimationEnd={() => setBouncing(false)}
-                                        className={`block h-full origin-[50%_92%] ${
-                                            bouncing ? 'motion-safe:animate-hog-poke' : ''
-                                        }`}
-                                    >
-                                        {hog}
-                                    </span>
-                                </span>
-                            </button>
-                        </>
+                        <PokeableHoggie
+                            hoggie={Hoggie}
+                            hoggieTitle={hoggieTitle}
+                            hoggieLines={hoggieLines}
+                            hoggieLinesOnly={hoggieLinesOnly}
+                        />
                     ) : (
-                        hog
+                        <Hoggie title={hoggieTitle} className="block h-full w-auto max-w-none" />
                     )}
                 </div>
                 <div

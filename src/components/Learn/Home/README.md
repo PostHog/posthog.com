@@ -113,7 +113,7 @@ Members appear without opting in. An opt-out is not built yet.
 - `more`: videos with only the id, the title, the creator, and the channel, in two columns. The page shows every one.
 - Thumbnails come from YouTube (`i.ytimg.com/vi/<id>/hqdefault.jpg`). Titles and thumbnails link to `youtube.com/watch?v=<id>`. When PostHog comes up partway through a long video, add `&t=<seconds>` to the link in code, or add a field for it.
 - Put titles in sentence case. Put avatars on Cloudinary and use the URL. Without an avatar, the creator's first letter shows.
-- The page ends with a `HoggieCallout` (the selfie hoggie) that asks creators to get in touch. Its button opens an email to the creators inbox (`CREATORS_EMAIL` in `LearnCreators.tsx`).
+- The page ends with a "Your video here?" card (`YourVideoHere`) that asks creators to get in touch. It has the shape of a featured video card, and the selfie hoggie in it is a `PokeableHoggie` from `components/HoggieCallout`. Its button opens an email to the creators inbox (`CREATORS_EMAIL` in `LearnCreators.tsx`).
 - If PostHog pays a creator for a video, label it as sponsored before you publish it.
 
 ## Hogpatch

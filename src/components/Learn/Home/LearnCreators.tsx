@@ -1,8 +1,12 @@
 import React from 'react'
 import { HedgehogSelfie } from '@posthog/brand/hoggies'
-import HoggieCallout from 'components/HoggieCallout'
+import { Logo } from '@posthog/brand/logo'
+import PokeableHoggie from 'components/HoggieCallout/PokeableHoggie'
 import Link from 'components/Link'
 import { IconInstagram, IconLinkedIn, IconXNotTwitter, IconYouTube, type IconProps } from 'components/OSIcons'
+import { ButtonLink } from 'components/UI/Button'
+import { Card } from 'components/UI/Card'
+import { sectionHeading } from './LiveOnDiscord'
 import creators from '../../../../contents/learn/creators.json'
 
 // The videos live in contents/learn/creators.json, so a swap is a content change. Titles and thumbnails link to the
@@ -116,7 +120,7 @@ function Title({ video, className = '' }: { video: Video; className?: string }):
         <Link
             to={videoUrl(video)}
             externalNoIcon
-            className={`line-clamp-2 font-bold !text-primary !no-underline hover:!underline ${className}`}
+            className={`line-clamp-2 font-bold !text-primary !no-underline decoration-dotted underline-offset-4 hover:!underline ${className}`}
         >
             {video.title}
         </Link>
@@ -177,42 +181,39 @@ function Socials({ socials = [] }: { socials?: Social[] }): JSX.Element | null {
 
 function Banner({ video }: { video: FeaturedVideo }): JSX.Element {
     return (
-        <article className="flex flex-col overflow-hidden rounded-md border border-primary bg-primary @2xl:flex-row">
-            {/* At least 16:9 at its width, so it sets the banner's height unless the text is taller. Then the image
-            covers the extra height and crops a little from its sides, with no black bars. */}
-            <Thumbnail video={video} fill sharp className="aspect-video @2xl:w-[55%]" />
-            <div className="flex flex-1 flex-col gap-3 p-5">
-                <Title video={video} className="text-xl leading-snug" />
-                {video.note && <p className="m-0 text-sm text-secondary">{video.note}</p>}
-                {/* mt-auto pushes the creator to the bottom of the card */}
-                <div className="mt-auto flex flex-col gap-3 pt-2">
+        <Card.Root padding="none" className="overflow-hidden @2xl:flex-row">
+            <Thumbnail video={video} fill sharp className="aspect-video @2xl:w-[58%]" />
+            <div className="flex flex-1 flex-col gap-3 p-6">
+                <Title video={video} className="text-2xl leading-tight tracking-tight" />
+                {video.note && <p className="m-0 text-pretty text-base leading-snug text-secondary">{video.note}</p>}
+                <div className="mt-auto flex flex-col gap-3 pt-4">
                     <Byline video={video} size="lg" />
                     <Socials socials={video.socials} />
                 </div>
             </div>
-        </article>
+        </Card.Root>
     )
 }
 
-function Card({ video }: { video: FeaturedVideo }): JSX.Element {
+function FeaturedCard({ video }: { video: FeaturedVideo }): JSX.Element {
     return (
-        <article className="flex overflow-hidden rounded-md border border-primary bg-primary">
-            <Thumbnail video={video} fill className="min-h-[5.625rem] w-40 @3xl:w-44" />
-            <div className="flex min-w-0 flex-1 flex-col gap-2 p-3">
-                <Title video={video} className="text-sm leading-snug" />
-                <div className="mt-auto flex flex-col gap-2 pt-1">
+        <Card.Root padding="none" className="!flex-row overflow-hidden">
+            <Thumbnail video={video} fill className="min-h-28 w-44 @3xl:w-52" />
+            <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
+                <Title video={video} className="text-base leading-snug" />
+                <div className="mt-auto flex flex-col gap-2 pt-2">
                     <Byline video={video} size="sm" />
                     <Socials socials={video.socials} />
                 </div>
             </div>
-        </article>
+        </Card.Root>
     )
 }
 
 function MoreVideo({ video }: { video: Video }): JSX.Element {
     return (
         <li className="flex items-center gap-3">
-            <Thumbnail video={video} className="w-28 rounded" />
+            <Thumbnail video={video} className="w-36 rounded" />
             <div className="min-w-0">
                 <Title video={video} className="text-sm leading-snug" />
                 {video.channel ? (
@@ -231,44 +232,90 @@ function MoreVideo({ video }: { video: Video }): JSX.Element {
     )
 }
 
+function YourVideoHere(): JSX.Element {
+    return (
+        <Card.Root
+            padding="none"
+            role="complementary"
+            aria-label="Make videos building products?"
+            className="@2xl:flex-row"
+        >
+            <div className="relative flex h-44 shrink-0 items-end justify-center rounded-t-[inherit] bg-light-blue pt-6 dark:bg-blue/20 @2xl:h-auto @2xl:w-72 @2xl:rounded-l-[inherit] @2xl:rounded-tr-none">
+                <span className="absolute left-3 top-3 rounded-sm bg-red px-1.5 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
+                    Rec
+                </span>
+                <div className="relative h-40">
+                    <PokeableHoggie
+                        hoggie={HedgehogSelfie}
+                        hoggieTitle="A hedgehog taking a selfie"
+                        hoggieLines={CREATOR_HOG_LINES}
+                        hoggieLinesOnly
+                    />
+                </div>
+            </div>
+            <div className="flex flex-1 flex-col items-start justify-center gap-2 p-6">
+                <h2 className={sectionHeading}>Your video here?</h2>
+                <p className="m-0 max-w-[44ch] text-pretty text-base leading-snug text-secondary">
+                    Make videos building products? We&apos;d love to see what you make and maybe feature it here.
+                </p>
+                <ButtonLink variant="primary" size="lg" to={`mailto:${CREATORS_EMAIL}`} className="mt-3">
+                    Hit us up
+                </ButtonLink>
+            </div>
+        </Card.Root>
+    )
+}
+
+function Hero(): JSX.Element {
+    const logoSize = 'h-10 w-[74px]'
+    return (
+        <header>
+            <div>
+                <div className="flex items-center gap-3.5">
+                    <Logo layout="logomark" className={`${logoSize} dark:hidden`} width="auto" title="PostHog" />
+                    <Logo
+                        layout="logomark"
+                        variant="mono"
+                        color="white"
+                        className={`hidden ${logoSize} dark:block`}
+                        width="auto"
+                        title="PostHog"
+                    />
+                    <h1 className="m-0 text-4xl font-bold leading-none tracking-tight">Creators</h1>
+                </div>
+                <p className="m-0 mt-5 max-w-[48ch] text-pretty text-lg leading-snug text-secondary">
+                    Builders who create content and build products with PostHog.
+                </p>
+            </div>
+        </header>
+    )
+}
+
 /** The Creators page at `/community/creators`: one banner video, two featured cards, then more videos in two columns. */
 export default function LearnCreators(): JSX.Element {
     const [banner, ...cards] = FEATURED
     return (
-        <section>
-            <h1 className="m-0 text-xl font-bold">Creators</h1>
-            <p className="mb-0 mt-1 text-secondary">Builders who create content and build products with PostHog</p>
-            <div className="mt-6 flex flex-col gap-4">
+        <div className="flex flex-col gap-16 pb-8 pt-2 leading-normal @2xl:pt-6">
+            <Hero />
+            <section aria-label="Featured videos" className="-mt-6 flex flex-col gap-4">
                 {banner && <Banner video={banner} />}
                 {cards.length > 0 && (
                     <div className="grid grid-cols-1 gap-4 @2xl:grid-cols-2">
                         {cards.map((video) => (
-                            <Card key={video.youtubeId} video={video} />
+                            <FeaturedCard key={video.youtubeId} video={video} />
                         ))}
                     </div>
                 )}
-            </div>
-            <h2 className="m-0 mt-8 text-xl font-bold">More</h2>
-            <ul className="m-0 mt-4 grid list-none grid-cols-1 gap-4 p-0 @2xl:grid-cols-2">
-                {MORE.map((video) => (
-                    <MoreVideo key={video.youtubeId} video={video} />
-                ))}
-            </ul>
-            <HoggieCallout
-                layout="featured"
-                tight
-                hoggie={HedgehogSelfie}
-                hoggieTitle="A hedgehog taking a selfie"
-                ariaLabel="Make videos building products?"
-                title="Make videos building products?"
-                description="We'd love to see what you make and maybe feature it here."
-                buttonLabel="Hit us up"
-                to={`mailto:${CREATORS_EMAIL}`}
-                hoggieLines={CREATOR_HOG_LINES}
-                hoggieLinesOnly
-                boxColor="bg-light-blue"
-                className="!mt-16"
-            />
-        </section>
+            </section>
+            <section>
+                <h2 className={`${sectionHeading} mb-5`}>More from creators</h2>
+                <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-5 p-0 @2xl:grid-cols-2">
+                    {MORE.map((video) => (
+                        <MoreVideo key={video.youtubeId} video={video} />
+                    ))}
+                </ul>
+            </section>
+            <YourVideoHere />
+        </div>
     )
 }
