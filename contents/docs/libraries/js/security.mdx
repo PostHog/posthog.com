@@ -15,6 +15,8 @@ The `posthog-js` npm package is published with [provenance](https://docs.npmjs.c
 
 Version pins and [versioned feature scripts](/docs/libraries/js/config#html-snippet-and-script-versioning) select releases; they don't verify the bytes returned by a CDN or proxy. The token-specific `/array/<token>/config.js` script isn't pinned by `strict_script_versioning`. From `posthog-js` 1.451.0, the SDK only loads it when [JS snippets](/docs/js-snippets) are enabled with `opt_in_site_apps: true`.
 
+JS snippets run JavaScript that's configured in your PostHog project rather than in your code. A change in PostHog reaches your pages without a deploy, and you can't pin it with SRI. Leave `opt_in_site_apps` off on pages that handle payment details or other sensitive input. To keep JS snippets off for an SDK instance even if `opt_in_site_apps` is set, use [`require_subresource_integrity: true`](#require-integrity-for-extension-scripts).
+
 Review and deploy updates regularly so pins don't prevent security fixes from reaching your users. See [keeping SDKs current](/docs/health-checks/keeping-sdks-current).
 
 ## Use Subresource Integrity with a pinned script
