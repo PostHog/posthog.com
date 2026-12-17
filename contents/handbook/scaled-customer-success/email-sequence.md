@@ -107,7 +107,7 @@ Email 2, last chance, and graduation only go to an account the team has emailed 
 
 | Term | What it means |
 | -------- | -------- |
-| Eligible | **Onboarding Eligibility** reads `Eligible`. The account has a next bill date, at least $500 forecasted MRR, 3 billed months or fewer, no CSM, AE, or TAM, no active trial, isn't deactivated, and hasn't canceled. Because of the $500 floor, "under $600" in practice means $500 to $600. Once the account reaches stage 2 it reads `In progress`. |
+| Eligible | **Onboarding Eligibility** reads `Eligible`. The account has a next bill date, at least $500 forecasted MRR, 3 billed months or fewer, no CSM, AE, TAM, or Growth TAM, no active trial, isn't deactivated, and hasn't canceled. Because of the $500 floor, "under $600" in practice means $500 to $600. Once the account reaches stage 2 it reads `In progress`. |
 | Forecasted MRR | The billing forecast of this month's bill in dollars, in the **Forecasted MRR** property. Email 1 shows it to the customer. |
 | Owner | A CSM, Account executive, TAM, or Growth TAM relationship on the account. An Onboarding specialist isn't an owner. |
 | Referral tag | Any tag with `referral` in it, like `ae referral`. `Onboarding:: Stage reactor` also moves these accounts to `Sales Handoff`. |
