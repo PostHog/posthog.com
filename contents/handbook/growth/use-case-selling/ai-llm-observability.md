@@ -232,7 +232,7 @@ Usually **AI Observability** or **Product Analytics**. Two common patterns:
 
 ## Internal resources
 
-- **AI Observability docs:** [Overview](/docs/ai-observability) · [Installation](/docs/ai-observability/installation) · [Traces](/docs/ai-observability/traces) · [Clusters](/docs/ai-observability/clusters)
+- **AI Observability docs:** [Overview](/docs/ai-observability) · [Installation](/docs/ai-observability/installation) · [Traces](/docs/ai-observability/traces) · [Patterns](/docs/ai-observability/patterns)
 - **AI Evals docs:** [Evaluations](/docs/ai-evals) · [Offline evals](/docs/ai-evals/offline-evals)
 - **Prompt management docs:** [Prompt management](/docs/prompt-management)
 - **MCP Analytics docs:** [MCP Analytics](/docs/mcp-analytics)
