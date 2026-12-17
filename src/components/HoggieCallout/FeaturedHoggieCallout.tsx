@@ -104,8 +104,6 @@ export default function FeaturedHoggieCallout({
     hoggieSide = 'left',
     interactive = true,
     hoggieLines = [],
-    hoggieLinesOnly = false,
-    boxColor = 'bg-lemon-lighter',
     tight = false,
 }: FeaturedHoggieCalloutProps): JSX.Element {
     const side = SIDES[hoggieSide]
@@ -122,7 +120,7 @@ export default function FeaturedHoggieCallout({
             className={`@container not-prose ${tight ? 'mt-8 mb-6' : 'mt-12 mb-8'} ${className}`}
         >
             <div
-                className={`relative flex flex-col rounded-[8px] border border-solid border-primary ${boxColor} dark:bg-accent text-primary ${
+                className={`relative flex flex-col rounded-[8px] border border-solid border-primary bg-lemon-lighter dark:bg-accent text-primary ${
                     tight
                         ? 'p-4 @md:pl-[136px] @md:min-h-[136px] @md:justify-center'
                         : `p-5 @xl:py-7 @4xl:justify-center ${side.box} ${sizedBox}`
@@ -138,12 +136,7 @@ export default function FeaturedHoggieCallout({
                     }`}
                 >
                     {interactive ? (
-                        <PokeableHoggie
-                            hoggie={Hoggie}
-                            hoggieTitle={hoggieTitle}
-                            hoggieLines={hoggieLines}
-                            hoggieLinesOnly={hoggieLinesOnly}
-                        />
+                        <PokeableHoggie hoggie={Hoggie} hoggieTitle={hoggieTitle} hoggieLines={hoggieLines} />
                     ) : (
                         <Hoggie title={hoggieTitle} className="block h-full w-auto max-w-none" />
                     )}

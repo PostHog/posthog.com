@@ -1,11 +1,12 @@
 import React from 'react'
 import { HedgehogSelfie } from '@posthog/brand/hoggies'
-import { Logo } from '@posthog/brand/logo'
 import PokeableHoggie from 'components/HoggieCallout/PokeableHoggie'
 import Link from 'components/Link'
 import { IconInstagram, IconLinkedIn, IconXNotTwitter, IconYouTube, type IconProps } from 'components/OSIcons'
+import { Badge } from 'components/UI/Badge'
 import { ButtonLink } from 'components/UI/Button'
 import { Card } from 'components/UI/Card'
+import LearnWordmark from './LearnWordmark'
 import { sectionHeading } from './LiveOnDiscord'
 import creators from '../../../../contents/learn/creators.json'
 
@@ -198,7 +199,7 @@ function Banner({ video }: { video: FeaturedVideo }): JSX.Element {
 function FeaturedCard({ video }: { video: FeaturedVideo }): JSX.Element {
     return (
         <Card.Root padding="none" className="!flex-row overflow-hidden">
-            <Thumbnail video={video} fill className="min-h-28 w-44 @3xl:w-52" />
+            <Thumbnail video={video} fill className="min-h-28 w-32 @md:w-44 @2xl:w-32 @3xl:w-52" />
             <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
                 <Title video={video} className="text-base leading-snug" />
                 <div className="mt-auto flex flex-col gap-2 pt-2">
@@ -241,9 +242,9 @@ function YourVideoHere(): JSX.Element {
             className="@2xl:flex-row"
         >
             <div className="relative flex h-44 shrink-0 items-end justify-center rounded-t-[inherit] bg-light-blue pt-6 dark:bg-blue/20 @2xl:h-auto @2xl:w-72 @2xl:rounded-l-[inherit] @2xl:rounded-tr-none">
-                <span className="absolute left-3 top-3 rounded-sm bg-red px-1.5 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
+                <Badge color="coral" className="absolute left-3 top-3">
                     Rec
-                </span>
+                </Badge>
                 <div className="relative h-40">
                     <PokeableHoggie
                         hoggie={HedgehogSelfie}
@@ -267,26 +268,12 @@ function YourVideoHere(): JSX.Element {
 }
 
 function Hero(): JSX.Element {
-    const logoSize = 'h-10 w-[74px]'
     return (
         <header>
-            <div>
-                <div className="flex items-center gap-3.5">
-                    <Logo layout="logomark" className={`${logoSize} dark:hidden`} width="auto" title="PostHog" />
-                    <Logo
-                        layout="logomark"
-                        variant="mono"
-                        color="white"
-                        className={`hidden ${logoSize} dark:block`}
-                        width="auto"
-                        title="PostHog"
-                    />
-                    <h1 className="m-0 text-4xl font-bold leading-none tracking-tight">Creators</h1>
-                </div>
-                <p className="m-0 mt-5 max-w-[48ch] text-pretty text-lg leading-snug text-secondary">
-                    Builders who create content and build products with PostHog.
-                </p>
-            </div>
+            <LearnWordmark title="Creators" />
+            <p className="m-0 mt-5 max-w-[48ch] text-pretty text-lg leading-snug text-secondary">
+                Builders who create content and build products with PostHog.
+            </p>
         </header>
     )
 }

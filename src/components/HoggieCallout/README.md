@@ -15,7 +15,6 @@ The button opens its link in a new window, with `state={{ newWindow: true }}` on
 | --- | --- | --- |
 | `MCPLeaderboardCallout` | `compact` | `/mcp-analytics` (the leaderboard section) |
 | `EvalsPlaygroundCallout` | `featured`, `tight` | `/docs/ai-evals` and `/docs/ai-evals/offline-evals` |
-| `Learn/Home/LearnCreators.tsx` | `featured`, `tight` | `/community/creators` (the end of the page) |
 | `contents/handbook/wizard-and-docs/mdx-and-components.mdx` | `featured` | `/handbook/wizard-and-docs/mdx-and-components` (the live example) |
 | `contents/customers/synthflow.mdx` | `featured` | `/customers/synthflow` (the end of the story) |
 
@@ -65,9 +64,7 @@ export default function MCPLeaderboardCallout({ className = '' }: { className?: 
 | `layout` | `'compact'` or `'featured'` | `featured` turns on the featured layout and the hog interactions. Defaults to `compact`. |
 | `hoggieSide` | `'left'` or `'right'` | Featured only. The side the hog sits on in a medium or wide container. In a narrow container, the hog is always centered. Defaults to `left`. |
 | `interactive` | `boolean` | Featured only. Turns on the hover nudge and the poke. Defaults to `true`. |
-| `hoggieLines` | `string[]` | Featured only. Extra speech bubble lines for the chosen hog. They are added to the standard lines, not used instead of them, unless `hoggieLinesOnly` is set. |
-| `boxColor` | `string` | Featured only. The box's light-mode background, as a full Tailwind color class, such as `bg-pale-blue` or `bg-brand-purple-lighter`. Write the whole class name, so Tailwind finds it. Dark mode always uses `bg-accent`. Defaults to `bg-lemon-lighter`. |
-| `hoggieLinesOnly` | `boolean` | Featured only. The hog says only `hoggieLines`, for a page with its own theme (such as the creators page). Defaults to `false`. |
+| `hoggieLines` | `string[]` | Featured only. Extra speech bubble lines for the chosen hog. They are added to the standard lines, not used instead of them. |
 | `tight` | `boolean` | Featured only. A shorter box with a smaller hog next to the copy. See [Tight box](#tight-box). Defaults to `false`. |
 
 ## Hoggie size and placement
@@ -173,13 +170,13 @@ A tight box has 16px padding, a smaller title, and a margin of 32px above and 24
 When `interactive` is `true`:
 
 - **Hover nudge:** when the pointer enters the hog, the hog hops 8px with a 1.5° tilt and springs back (`animate-hog-nudge`, 520ms). The nudge does not play while the hog bounces from a poke.
-- **Poke:** the hog is a button labeled "Poke the hog". A click or tap plays a squash-and-stretch bounce (`animate-hog-poke`, 560ms): the hog squashes, hops 12px, and settles. Each poke starts the bounce again. The hog pivots near its feet. The poke also shows a speech bubble above the hog for 1.8 seconds, which springs in (`animate-hog-bubble`). The bubble says a random line from the standard lines and `hoggieLines` (or only `hoggieLines`, with `hoggieLinesOnly`). It never says the same line two times in a row. Screen readers announce the line through `role="status"`.
+- **Poke:** the hog is a button labeled "Poke the hog". A click or tap plays a squash-and-stretch bounce (`animate-hog-poke`, 560ms): the hog squashes, hops 12px, and settles. Each poke starts the bounce again. The hog pivots near its feet. The poke also shows a speech bubble above the hog for 1.8 seconds, which springs in (`animate-hog-bubble`). The bubble says a random line from the standard lines and `hoggieLines`. It never says the same line two times in a row. Screen readers announce the line through `role="status"`.
 - With `prefers-reduced-motion`, the hog does not move, but the bubble still shows.
 - The interactions do not move the copy or the button.
 
 With `interactive={false}`, the hog is a plain image, and there is no button or bubble.
 
-`PokeableHoggie.tsx` holds these interactions. A page that needs the hog in a different box can render `PokeableHoggie` in a `relative` element with a set height (see `YourVideoHere` in `components/Learn/Home/LearnCreators.tsx`).
+`PokeableHoggie.tsx` holds these interactions. A page that needs the hog in a different box can render `PokeableHoggie` in a `relative` element with a set height (see `YourVideoHere` in `components/Learn/Home/LearnCreators.tsx`). Its `hoggieLinesOnly` prop makes the hog say only `hoggieLines`, without the standard lines.
 
 ### Standard lines
 
