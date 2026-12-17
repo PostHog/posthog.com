@@ -31,7 +31,7 @@ When linking FileMaker, provide:
 
 1. **Server URL**: the address of your FileMaker Server, for example `https://fms.example.com`. Enter the server address only, without a path.
 2. **Authentication method**: choose **Username and password** for a FileMaker account, or **OttoFMS API key** for an OttoFMS Data API key. With an OttoFMS key, PostHog sends its requests through the OttoFMS proxy.
-3. **Database**: pick the database from the list. The list shows the databases that your credentials can open, without the `.fmp12` extension. If the list is empty, type the database name.
+3. **Database**: the name of the database, without the `.fmp12` extension.
 
 PostHog then lists every table occurrence in the database that your account can see.
 
