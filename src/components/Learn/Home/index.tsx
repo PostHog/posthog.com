@@ -93,7 +93,6 @@ function PocketGuideCollection(): JSX.Element {
             <SearchInput
                 value={query}
                 onValueChange={setQuery}
-                appearance="pill"
                 placeholder="Search pocket guides"
                 aria-label="Search pocket guides"
                 className="mt-5 w-full @md:w-80"
