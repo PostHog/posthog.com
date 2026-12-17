@@ -95,7 +95,7 @@ The squads overlap on purpose, so it helps to know who owns what:
 
 Each squad owns its direction. That means looking at its area as a whole, deciding what's best for how it works, and driving the changes. It works the same way PostHog's small teams own their products: they share concepts where they overlap and fix things all over the product, but each one drives its own direction. Sometimes that means a squad saying "no, this is how we're going to do this, because…"
 
-Everyone else is still welcome in. We want feedback, ideas, and contributions on every squad's area from the whole team, whether that's a comment in Slack, something written up, or "here's a PR I made to do this thing." The squad that owns the area makes the call.
+Owning a direction doesn't mean nobody else gets a say. If you have feedback, an idea, or a PR for another squad's area, bring it to them: a comment in Slack, something written up, or "here's a PR I made to do this thing." It's on you to speak up, not on the squad to ask around. The squad listens, then makes the call.
 
 Most of your time and energy outside tickets goes on your own squad. Squads take on big projects, and they only move if the people in them focus there. We put people in the squad they're most passionate about, and we trust every squad to make great decisions for the whole team.
 
