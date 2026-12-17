@@ -34,19 +34,19 @@ Install the PostHog Nuxt module using your package manager:
 <MultiLanguage>
 
 ```bash file=npm
-npm install @posthog/nuxt@2
+npm install @posthog/nuxt@3
 ```
 
 ```bash file=Yarn
-yarn add @posthog/nuxt@2
+yarn add @posthog/nuxt@3
 ```
 
 ```bash file=pnpm
-pnpm add @posthog/nuxt@2
+pnpm add @posthog/nuxt@3
 ```
 
 ```bash file=Bun
-bun add @posthog/nuxt@2
+bun add @posthog/nuxt@3
 ```
 
 </MultiLanguage>
@@ -107,7 +107,7 @@ posthog?.capture('button_clicked', { button_name: 'signup' })
 
 ### Lazy load the client
 
-By default, the module bundles `posthog-js` into your app's entry chunk and initializes it before hydration. To keep it out of the entry chunk, set `clientLoading` to `'lazy'`. The module then loads `posthog-js` in a separate chunk once the app is ready. This requires `@posthog/nuxt` 2.1.0 or later.
+By default, the module bundles `posthog-js` into your app's entry chunk and initializes it before hydration. To keep it out of the entry chunk, set `clientLoading` to `'lazy'`. The module then loads `posthog-js` in a separate chunk once the app is ready. This requires `@posthog/nuxt` 3.1.0 or later.
 
 ```typescript file=nuxt.config.ts
 export default defineNuxtConfig({
