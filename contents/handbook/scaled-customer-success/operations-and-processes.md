@@ -79,7 +79,7 @@ The complete Onboarding Journey runs in `Onboarding:: Email sequence`. The days 
 
 When you write to a `1. New Account` from your own inbox, `Onboarding:: Set "Onboarding Initiated" when contacted by OS` moves it to stage 2 for you, and the sequence picks it up at the day 14 step. Your email reaches the account through the email sync, which can take a few hours to show up in the queue.
 
-Every automated email skips an account that has a CSM, AE, TAM, or Growth TAM, carries any tag containing `referral`, has no admin emails, has a call booked, or has **Onboarding opted out** set to Yes. From email 2 on, it also skips anyone the team emailed in the last 7 days, and email 1 also skips an account someone else at PostHog emailed in the last 30 days.
+Every automated email skips an account that has a CSM, AE or TAM, carries any tag containing `referral`, has no admin emails, has a call booked, or has **Onboarding opted out** set to Yes. From email 2 on, it also skips anyone the team emailed in the last 7 days, and email 1 also skips an account someone else at PostHog emailed in the last 30 days.
 
 Last chance prompts users to surface unanswered questions and book a session with us, and the Graduation email is a nice way to conclude the journey and point out other avenues where users can get help. It's also where we ask for feedback about our Onboarding.
 
