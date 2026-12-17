@@ -23,7 +23,6 @@ import {
     IconBolt,
     IconCheckCircle,
     IconCode,
-    IconCoffee,
     IconCompass,
     IconLock,
     IconPeople,
@@ -524,26 +523,6 @@ const workSurfaces: {
     copy: React.ReactNode
     cta?: React.ReactNode
 }[] = [
-    {
-        Icon: IconCoffee,
-        iconColor: 'text-brown dark:text-brown-dark',
-        label: (
-            <span className="inline-flex items-center gap-2">
-                <Link to="/desktop" state={{ newWindow: true }} className="font-bold text-primary">
-                    PostHog Desktop
-                </Link>
-                <span className="inline-flex items-center rounded-sm bg-yellow/15 px-1 py-0.5 text-xs font-bold text-yellow">
-                    Beta
-                </span>
-            </span>
-        ),
-        copy: 'A desktop app for driving parallel agents to edit your product. The same Inbox and reports live here.',
-        cta: (
-            <CallToAction to="/desktop" state={{ newWindow: true }} type="secondary" size="md">
-                Get the app
-            </CallToAction>
-        ),
-    },
     {
         Icon: IconBolt,
         iconColor: 'text-red',
