@@ -105,6 +105,42 @@ posthog?.capture('button_clicked', { button_name: 'signup' })
 
 > **Note:** `usePostHog()` returns `undefined` on the server side during SSR, so use optional chaining `?.` when calling methods.
 
+### Lazy load the client
+
+By default, the module bundles `posthog-js` into your app's entry chunk and initializes it before hydration. To keep it out of the entry chunk, set `clientLoading` to `'lazy'`. The module then loads `posthog-js` in a separate chunk once the app is ready. This requires `@posthog/nuxt` 3.1.0 or later.
+
+```typescript file=nuxt.config.ts
+export default defineNuxtConfig({
+  modules: ['@posthog/nuxt'],
+  posthogConfig: {
+    publicKey: process.env.NUXT_PUBLIC_POSTHOG_KEY,
+    host: process.env.NUXT_PUBLIC_POSTHOG_HOST,
+    clientLoading: 'lazy', // Optional: defaults to 'eager'
+  },
+})
+```
+
+The trade-off is that PostHog misses anything that happens before `posthog-js` loads:
+
+- **Autocapture, exception autocapture, and Session Replay** start when `posthog-js` loads, so earlier clicks, errors, and page changes aren't captured. The first `$pageview` is captured at that point too.
+- **`usePostHog()`** returns `undefined` until then, so calls like `posthog?.capture()` are skipped. Call `usePostHog()` when you need the client, such as inside an event handler, instead of storing the result during component setup.
+- **Feature flag composables** return `undefined` until then, and update once flags load. In route middleware and Nuxt plugins, they return the current value and don't update.
+
+To run code as soon as the client is available, such as identifying a logged-in user, watch for it:
+
+```vue file=app/app.vue
+<script setup>
+const nuxtApp = useNuxtApp()
+const userId = 'user_123' // Replace with your logged-in user's ID
+
+watch(
+  () => nuxtApp.$posthog?.(),
+  (posthog) => posthog?.identify(userId),
+  { immediate: true }
+)
+</script>
+```
+
 ## Usage on the server side
 
 Reuse the server client initialized by the module. The Node-only `@posthog/nuxt/server` accessor returns that client after its Nitro plugin starts and returns `undefined` before startup or after shutdown:
@@ -218,7 +254,7 @@ For a detailed error tracking installation guide, including automatic exception 
 
 **TypeScript errors in posthog config:** Remove the `.nuxt` directory and rebuild your project to regenerate config types.
 
-**PostHog not capturing events:** Ensure you're using optional chaining (`posthog?.capture()`) since `usePostHog()` returns `undefined` during server-side rendering.
+**PostHog not capturing events:** Ensure you're using optional chaining (`posthog?.capture()`) since `usePostHog()` returns `undefined` during server-side rendering. If you set `clientLoading: 'lazy'`, calls made before `posthog-js` loads are skipped. See [lazy load the client](#lazy-load-the-client).
 
 ## Next steps
 
