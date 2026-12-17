@@ -18,6 +18,7 @@ The `@posthog/nuxt` module provides:
 - Auto-imported composables for PostHog and feature flags
 - Automatic exception capture for error tracking
 - Source map configuration and upload for error tracking
+- Optional lazy loading of `posthog-js` to keep it out of your app's entry chunk
 
 For server-side event capture, reuse the module's Node client as shown below.
 
@@ -103,7 +104,7 @@ posthog?.capture('button_clicked', { button_name: 'signup' })
 </script>
 ```
 
-> **Note:** `usePostHog()` returns `undefined` on the server side during SSR, so use optional chaining `?.` when calling methods.
+> **Note:** `usePostHog()` returns `undefined` on the server side during SSR. If you [lazy load the client](#lazy-load-the-client), it also returns `undefined` on the client until `posthog-js` loads. Use optional chaining `?.` when calling methods.
 
 ### Lazy load the client
 
@@ -211,6 +212,8 @@ The Node setup covers Nitro 2's H3 handler and Nitro 3's fetch handler. Work tha
 ## Feature flags
 
 The module provides auto-imported composables for feature flags. All composables return reactive refs that automatically update when flags are loaded or changed.
+
+The refs update when you call the composables in a component, a Pinia store, or another Vue effect scope. Outside of these, such as in route middleware or a Nuxt plugin, they return the value at that moment and don't update.
 
 ```vue
 <script setup>
