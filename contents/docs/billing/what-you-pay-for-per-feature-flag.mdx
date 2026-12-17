@@ -20,7 +20,7 @@ You pay per request, not per flag. A request is one call to our `/flags` endpoin
 
 <Pricing productType="feature_flags" />
 
-A request is charged if your project has any active, billable flag, even if your code doesn't ask for that flag. The `$feature_flag_called` events your SDK sends for usage charts aren't flag requests either. [Cutting feature flag costs](/docs/feature-flags/cutting-costs#understanding-your-bill) explains what counts.
+A request is charged if your project has any active, billable flag, even if your code doesn't ask for that flag. Requests from SDKs set to [only evaluate survey flags](/docs/feature-flags/cutting-costs#reducing-client-side-feature-flag-requests) aren't charged. The `$feature_flag_called` events your SDK sends for usage charts aren't flag requests either. [Cutting feature flag costs](/docs/feature-flags/cutting-costs#understanding-your-bill) explains what counts.
 
 [Local evaluation](/docs/feature-flags/local-evaluation) on your servers bills differently. Each time a server downloads your flag definitions, it counts as 10 requests – or as 1 request if nothing changed since the last download and your [SDK version sends ETags](/docs/feature-flags/cutting-costs#reducing-local-evaluation-costs). The flag checks your server then makes in memory are free. A check that falls back to a `/flags` request is billed like any other request.
 
