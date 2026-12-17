@@ -70,7 +70,7 @@ The sidebar is a `TreeMenu` with `appearance="sidebar"`.
 
 ## Search
 
-Each section has its own search on the page, so a reader searches only that section. `LearnHome` passes `hideSidebarSearch` to `ReaderView`, so the sidebar has no search box. Search fields use the `pill` appearance of `UI/SearchInput`. The prompt library filters by product with a `RadixUI/Select` next to the search, the same pattern as the integrations library.
+Each section has its own search on the page, so a reader searches only that section. `LearnHome` passes `hideSidebarSearch` to `ReaderView`, so the sidebar has no search box. Search fields use the default appearance of `UI/SearchInput`. The prompt library filters by product with a row of `UI/Toggle` buttons under the search.
 
 ## Pocket guides
 
