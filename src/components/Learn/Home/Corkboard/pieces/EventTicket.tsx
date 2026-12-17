@@ -60,7 +60,7 @@ export default function EventTicket(): JSX.Element {
             <Link
                 to={withLearnSidebar('/events')}
                 aria-label="Builder events"
-                className="relative flex w-full rotate-[2deg] !text-black !no-underline transition-transform duration-200 ease-out hover:-translate-y-1"
+                className="relative flex w-full rotate-[2deg] !text-black !no-underline learn-board-piece"
                 style={{ height: TICKET_HEIGHT }}
             >
                 <svg

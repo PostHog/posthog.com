@@ -1,6 +1,7 @@
 import React from 'react'
 import { IconBook, IconCode, IconCursorClick, IconVideoCamera } from '@posthog/icons'
 import Link from 'components/Link'
+import { Card } from 'components/UI/Card'
 
 interface Way {
     word: string
@@ -42,15 +43,25 @@ const LEARN_WAYS: Way[] = [
  */
 export default function WaysIn(): JSX.Element {
     return (
-        <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-7 p-0 @md:grid-cols-2 @3xl:grid-cols-4">
+        <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 @md:grid-cols-2 @3xl:-mb-5 @3xl:grid-cols-4 @3xl:px-6">
             {LEARN_WAYS.map((way) => (
-                <li key={way.word}>
-                    <Link to={way.to} className="group flex flex-col gap-2 !text-primary !no-underline">
-                        <span className="flex items-center gap-2 [&_svg]:size-6">
-                            {way.icon}
-                            <span className="text-xl font-bold leading-tight group-hover:underline">{way.word}</span>
-                        </span>
-                        <span className="min-h-[2lh] text-base leading-snug text-secondary">{way.line}</span>
+                <li
+                    key={way.word}
+                    className="transition-transform duration-150 ease-out motion-reduce:transition-none @3xl:hover:-translate-y-2"
+                >
+                    <Link
+                        to={way.to}
+                        wrapperClassName="block h-full"
+                        className="group block h-full !text-primary !no-underline"
+                    >
+                        <Card.Root appearance="glass" className="h-full gap-2 hover:[--ui-card-edge:0.4] @3xl:pb-9">
+                            <Card.TitleBar icon={way.icon}>
+                                <span className="decoration-dotted group-hover:underline">{way.word}</span>
+                            </Card.TitleBar>
+                            <Card.Description className="min-h-[2lh] text-base leading-snug">
+                                {way.line}
+                            </Card.Description>
+                        </Card.Root>
                     </Link>
                 </li>
             ))}

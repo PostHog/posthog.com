@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useRef } from 'react'
+import { usePinnedCardSwing } from 'hooks/usePinnedCardSwing'
 import { useUser } from 'hooks/useUser'
 import { BOARD_INK, CORK, CORK_GRAIN, WOOD } from './ink'
 import {
@@ -25,6 +26,17 @@ import HogpatchMap from './pieces/HogpatchMap'
 import StartupCoupon from './pieces/StartupCoupon'
 import '../Show/show.css'
 
+const PINNED_PIECES: PieceId[] = ['map', 'coupon', 'ticket']
+
+function SwingFromPin({ id, children }: { id: PieceId; children: React.ReactNode }): JSX.Element {
+    const index = PINNED_PIECES.indexOf(id)
+    return (
+        <div data-card-index={index} style={{ rotate: `var(--tilt-${index}, 0deg)`, transformOrigin: '50% 0' }}>
+            {children}
+        </div>
+    )
+}
+
 /**
  * The Learn with friends corkboard on the Learn home: the frame, and the pieces in one fixed arrangement
  * (`layout.ts`). Each piece is a file in `pieces/`, drawn with the shared monoline, shadow, and pins in `ink.tsx`.
@@ -42,6 +54,8 @@ export default function Corkboard(): JSX.Element {
     })
     const isScaled = availableWidth - FRAME_CHROME >= STACK_BELOW
     const scale = isScaled ? (availableWidth - FRAME_CHROME) / DESIGN_WIDTH : 1
+    const arrangementRef = useRef<HTMLDivElement>(null)
+    usePinnedCardSwing(arrangementRef, PINNED_PIECES.length)
     /** A piece's place in the arrangement. Stacked, pieces just flow. */
     const place = (id: PieceId): React.CSSProperties | undefined =>
         isScaled
@@ -68,6 +82,7 @@ export default function Corkboard(): JSX.Element {
                 >
                     <div className="relative" style={isScaled ? { height: DESIGN_HEIGHT * scale } : undefined}>
                         <div
+                            ref={arrangementRef}
                             className={isScaled ? 'relative' : 'flex flex-col items-center gap-10'}
                             style={
                                 isScaled
@@ -87,16 +102,22 @@ export default function Corkboard(): JSX.Element {
                                 <CampusPennant />
                             </div>
                             <div className="relative" style={place('map')}>
-                                <HogpatchMap />
+                                <SwingFromPin id="map">
+                                    <HogpatchMap />
+                                </SwingFromPin>
                             </div>
                             <div className="relative" style={place('coupon')}>
-                                <StartupCoupon />
+                                <SwingFromPin id="coupon">
+                                    <StartupCoupon />
+                                </SwingFromPin>
                             </div>
                             <div className="relative" style={place('sticky')}>
                                 <ForumStickyNote />
                             </div>
                             <div className="relative w-full" style={{ maxWidth: TICKET_MAX_WIDTH, ...place('ticket') }}>
-                                <EventTicket />
+                                <SwingFromPin id="ticket">
+                                    <EventTicket />
+                                </SwingFromPin>
                             </div>
                             <div className="relative" style={place('ad')}>
                                 <HelpWantedAd />

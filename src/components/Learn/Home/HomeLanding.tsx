@@ -84,16 +84,16 @@ export default function HomeLanding(): JSX.Element {
                 </div>
             </div>
 
-            <Reveal>
-                <WaysIn />
-            </Reveal>
+            <div className="flex flex-col gap-14 @3xl:gap-0">
+                <Reveal>
+                    <WaysIn />
+                </Reveal>
 
-            <Reveal>
                 {/* Learn with friends: the community, on a corkboard. */}
-                <section aria-label="Learn with friends">
+                <section aria-label="Learn with friends" className="relative z-10">
                     <Corkboard />
                 </section>
-            </Reveal>
+            </div>
 
             {/* Thank you: community members who helped others, under the board, a little closer than other sections. */}
             <Reveal className="-mt-6">

@@ -54,7 +54,7 @@ To add a page, call `useLearnSidebar()` in it and link to it with `withLearnSide
 | `forum/queries.ts` | The reply and staff fields the forum reads populate |
 | `YourLearning.tsx` | The Your learning section. |
 | `WaysIn.tsx` | The Learn home's Read, Watch, Prompt, and Play row: an icon and word that match the sidebar, and one line each |
-| `Helpers.tsx` | Thank you, the last section of the Learn home, under the corkboard: up to four `ThankYouCard`s for the newest community answers |
+| `Helpers.tsx` | Thank you, the last section of the Learn home, under the corkboard: up to four `ThankYouCard`s for the newest community answers, in the UI library's `Carousel` with a peek on both sides, built from its `Card`, `Avatar`, and `Badge`. The heading's underline is the library's `RoughAnnotation`, and each name is in its `Emphasis` |
 | `useDiscordSessions.ts` | The shared `useSWR` hook for `/api/discord-sessions`, and the time labels in the reader's time zone |
 
 ## Sidebar
@@ -147,12 +147,12 @@ Timing, in `Show/showFrame.ts`: push-in 0.9 s, static 0.3 s, video 11.95 s (`VID
 Each section eases in as it scrolls into view (`.learn-reveal` in `Show/show.css`).
 
 - **The hero:** "Learn to build better products", with "build better" in the same highlight as the homepage headline, and the TV on its right.
-- **Read, Watch, Prompt, Play** (`WaysIn.tsx`): the four ways into Learn's content, in one compact row. Each is a word with the same icon and colour as its sidebar item and one line, and links to its section.
+- **Read, Watch, Prompt, Play** (`WaysIn.tsx`): the four ways into Learn's content, in one compact row. Each is a word with the same icon and colour as its sidebar item and one line, and links to its section. Each is a `Card` from the UI library. In a window wide enough for four columns, the cards are one height and their bottom edges sit behind the corkboard, and a card rises on hover.
 - **Learn with friends** (`Corkboard/`): a corkboard drawn to the Hoglitos illustration guide (the Hoglitos Figma file, "illustration guide" page), like the TV:
     - One monoline: every outline is black and 1.5px, which matches the TV's lines at the size the hero shows it.
     - Flat colours and no highlights. Shadows are black at 24% opacity, drawn as flat shapes.
     - The board and pins are the guide's own, from the corkboard in its examples ("2025 looking back"): a square wood frame (`#C58645`) around rounded cork (`#E39F5C`) with a fine brown grain and no shadow, and pushpins drawn as two outlined circles, the lighter on top and the darker behind, with a grey needle. The pins come in the guide's blue, red, and orange, plus a yellow one for the sign. The board and pins keep the guide's heavier line, 3px at the size the page shows the board; the pieces keep the 1.5px monoline.
-    - No CTAs on the pieces: each whole piece is the link, and lifts on hover.
+    - No CTAs on the pieces: each whole piece is the link, and glows on hover, like the handbook on /careers (`.learn-board-piece` in `Show/show.css`). The pinned link pieces (map, coupon, ticket) also swing from their pin when the cursor enters them (`usePinnedCardSwing`, the same hook as the pinned cards on /careers and /newsletter). The sign, the checklist, and taped pieces do not swing.
     - Builder events, as a pinned roll ticket: admit one, a serial number, and a perforated stub with a notch cut at each end. The ticket's paper is an SVG path, so the notches are real holes in every browser. It links to `/events?sidenav=learn`.
     - There's one of each piece: each is a way into its section of the site, not a list of what's in it.
     - The title: "Community", handwritten in Permanent Marker on a hand-cut strip of white paper (`CommunitySign`), pinned at the top of the cork with the yellow pin. It's the board's `h2`.

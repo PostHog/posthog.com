@@ -46,7 +46,7 @@ export default function StartupCoupon(): JSX.Element {
         <Link
             to={withLearnSidebar('/startups')}
             aria-label="Startup program: $50,000 in PostHog credits"
-            className="relative block w-[19rem] shrink-0 -rotate-[2deg] !text-black !no-underline transition-transform duration-200 ease-out hover:-translate-y-1"
+            className="relative block w-[19rem] shrink-0 -rotate-[2deg] !text-black !no-underline learn-board-piece"
         >
             <span
                 className={`relative block rounded-[3px] p-1.5 ${INK}`}
