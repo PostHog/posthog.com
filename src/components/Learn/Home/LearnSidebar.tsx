@@ -56,7 +56,13 @@ export default function LearnSidebar(): JSX.Element {
 const subscribe = () => () => undefined
 
 /** The Learn window: a `ReaderView` with the Learn sidebar. The Learn home renders in it. */
-export function LearnLayout({ children }: { children: React.ReactNode }): JSX.Element {
+export function LearnLayout({
+    children,
+    padding = true,
+}: {
+    children: React.ReactNode
+    padding?: boolean
+}): JSX.Element {
     return (
         <ReaderView
             title="Learn"
@@ -64,6 +70,8 @@ export function LearnLayout({ children }: { children: React.ReactNode }): JSX.El
             hideRightSidebar
             hideSidebarSearch
             hideMarkdownActions
+            padding={padding}
+            hideScrollFade={!padding}
             showQuestions={false}
             proseSize="base"
             leftSidebar={<LearnSidebar />}
