@@ -19,7 +19,7 @@ Here's how PMMs are currently assigned.
 - <TeamMember name="Joe Black" /> owns Lifecycle marketing, Workflows
 - <TeamMember name="Sara Miteva" /> owns Session Replay, Replay Vision, Logs (APM), Error Tracking
 - <TeamMember name="Cleo Lant" /> owns PostHog MCP, PostHog Slack, PostHog AI, PostHog Mobile
-- <TeamMember name="Lizzie Epton" /> owns Data Pipelines, Data Warehouse, Data Modeling
+- <TeamMember name="Lizzie Epton" /> owns Data Stack products (incl. Warehouse, Modelling, Pipelines)
 - <TeamMember name="Juliana Meyer" /> owns AI Observability, MCP Analytics
 
 **Cross-functional areas**
