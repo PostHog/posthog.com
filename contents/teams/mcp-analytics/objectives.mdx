@@ -28,8 +28,8 @@ I've been doing a lot of this locally. I'll change something on our MCP, run the
 
 Coming up with the scenarios is surprisingly hard. Can we use the feedback we just got for that?
 
-* Take a session where we got it wrong and turn it into an eval. I want to be able to run it again, see it fail on the old version and pass on the new one. (<TeamMember name="Lucas Faria" />)
-* Now we've shipped it. Are agents still trying to write that SQL? Check how often we see the same problem in production. (<TeamMember name="Lucas Faria" />)
+* Take a session where we got it wrong and turn it into an eval. I want to be able to run it again, see it fail on the old version and pass on the new one.
+* Now we've shipped it. Are agents still trying to write that SQL? Check how often we see the same problem in production.
 
 ### What are people using my MCP for? (Driver: <TeamMember name="Lucas Faria" />)
 
@@ -37,10 +37,10 @@ Back to the retention example. If you look at the tool calls alone, you might co
 
 I tried a little experiment where I took a bunch of tool calls, removed `user_intent` and asked an LLM what the user was trying to do. It sort of worked. I'm curious how much better we can do if we look at the whole session.
 
-* Cluster sessions by intent. Let people go through the sessions in a cluster and see if we got it right. Leave the ones we can't figure out unclassified. (<TeamMember name="Lucas Faria" />)
-* Run the experiment again, this time with entire sessions. If "figure out retention" was one of the most common use cases before we took out `user_intent`, does it still show up? If so, there's our next eval. (<TeamMember name="Lucas Faria" />)
+* Cluster sessions by intent. Let people go through the sessions in a cluster and see if we got it right. Leave the ones we can't figure out unclassified.
+* Run the experiment again, this time with entire sessions. If "figure out retention" was one of the most common use cases before we took out `user_intent`, does it still show up? If so, there's our next eval.
 
-### Getting more people to use MCP analytics (Driver: <TeamMember name="Lucas Faria" />)
+### Getting more people to use MCP analytics (Drivers: <TeamMember name="Lucas Faria" /> and <TeamMember name="Georgis Andonis" />, with support from <TeamMember name="Juliana Meyer" />)
 
 I had a goal to write a blog post last quarter. I didn't write it. I'm putting it here again so you can hold me to it 😅
 
