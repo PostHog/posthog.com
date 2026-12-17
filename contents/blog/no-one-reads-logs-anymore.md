@@ -1,5 +1,5 @@
 ---
-title: "No one reads logs anymore (but your agents do)"
+title: Five prompts to make your logs agent ready
 date: 2026-12-08
 author:
   - sara-verdi 
@@ -12,40 +12,48 @@ tags:
   - AI
   - Logs
 seo:
-    metaTitle: "How to write logs your agent can actually read"
-    metaDescription: "The first reader of your logs is now an agent. Here's how to write logs an agent can read in one pass, with real examples from PostHog's own incident agent."
+    metaTitle: "How to make your logs agent-friendly"
+    metaDescription: "The first reader of your logs is now an agent. We'll explore how to write agent-friendly logs in this post."
 crosspost:
   - Blog
 ---
 
 When an alert fires at PostHog, the first thing to read the logs usually isn't a human.
  
-[Keelan](https://posthog.com/community/profiles/44485), who works on our Cloud Platform team, hasn't opened our Logs UI since around August. He doesn't really need to—when an alert fires, our in-house incident agent, Sherlock, has already picked it up and started reading the logs.
+[Keelan](https://posthog.com/community/profiles/44485), who works on our Cloud Platform team, hasn't opened our Logs UI since around August. He doesn't really need to – when an alert fires, our in-house incident agent, Sherlock, has already picked it up, queried the logs, and started analyzing.
  
-Just because an agent is doing the busywork doesn't mean we can ignore traditional logging practices, though. It's still important to write structured logs with short, readable event names anyone can understand. The only thing that's changed is *who* does the work.
- 
-Cleaning up logging is a chore, and an agent will do it in an afternoon (without complaining). Since agents are now the ones reading the logs, they have a pretty good idea of what needs to be fixed. So, here are a few prompts we've run to make our logs more agent-friendly.
+While this is a huge help, agents read logs differently than humans do. But luckily, agents are also good at telling you where your logs failed them, as well as what needs to be fixed. So, here are a few prompts we've run to make our logs more agent-friendly.
  
 ## #1. Ask your agent where it got stuck
  
 ```
-Read the traces for [agent] from the last 30 days. Find the tool calls that
-returned more than you could read, returned nothing, were retried straight away,
-or used a field name that came back null. For each one, tell me the cause and the
-smallest fix.
+Read the traces for [agent] from the last 30 days. Find the tool calls that returned more than you could read, returned nothing, were retried straight away, or used a field name that came back null. For each one, tell me the cause and the smallest fix.
 ```
  
-A trace lets you follow an investigation pretty closely, right down to the search the agent ran, and what it did with the results. [Jon](https://posthog.com/community/profiles/38376), from our APM team, asked a second agent to go through a month's worth of traces to see where Sherlock kept running into trouble. Here's what he found:
+[Jon](https://posthog.com/community/profiles/38376), from our APM team, asked a second agent to go through a month's worth of traces to see where Sherlock kept running into trouble. He uncovered three problems:
  
-- **Over 30% of log searches returned more than the agent could read.** You'd think that agents are crazy good at skimming large files, but they aren't. That's because agents have fixed budgets for these kinds of things. Every word of a result has to fit inside the model's fixed context window, and, in this case, the results didn't. So, Claude Code just saved those results to a file that Sherlock never read. And most of the time, Sherlock ran the same search again.
-- **Some fields came back with unreadable names.** The agent asked for `team_id`, but got a hash like `col_6c24016445c8` instead. Why does that break the agent? Because it's technically unreliable data, which is about as useful as no data. A human wouldn't hit this error because the Logs UI does its own name rendering. The MCP path was the only one that fumbled.
-- **Lookups searched the wrong time window.** Every log search needs a time window because there are often too many logs to process. So, since there was never a specified time range, every search defaulted to a one-hour window. If an alert was older than that, Sherlock missed the logs from when it fired.
+- **Over 30% of log searches returned more than the agent could read.** Log rows hold way more metadata than the message, like timestamps, IDs, and details on where the log came from. For example, Sherlock asked for a number of lines, rather than an amount of text. But agents can't see a result's size until it comes back. In this case, since the result was too large, the agent's harness (Claude Code) saved the results to a file that Sherlock didn't read. So Sherlock just ran the same search again.
+
+- - **Field names came back as codes.** Sherlock asked for `team_id` and for 19 out of 30 requests, it got back `col_6c24016445c8`. The data was technically all there, but the label was unreadable because the agent didn't have the key to translate that code into proper names.  
+
+- **Lookups only checked the past hour.** 
+Every log search needs a time window because there are often too many logs to process. Sherlock never set a time range on its lookups, so the search defaulted to a one-hour window. For any alert older than that, Sherlock missed it. 
  
-Thanks to the agent investigation, two fixes were merged that same day. The MCP now returns the field names, and it asks agents to pass the incident's date range.
+Jon's agent investigation led to two fixes he merged that same day. Before, the agent tripped up on too much data, unreadable names, and inadequate time ranges. Now it can return real field names and set date ranges, too. 
+
+You can reduce the large problem on the logging side as well:
+
+- Keep messages short.
+- Do not log full request or response bodies.
+- Leave out unnecessary information.
+
+Analytics events have this problem less, because they are structured and counted, rather than read line by line.
  
-## #2. Move values out of the message and into attributes
+## #2. Put values into attributes, not the message
  
-A log line has two parts: the message and the attributes. Most code will just toss everything into the message, which is fine if a human reads it. But message-only logging is like cramming hundreds of lines of data into one singular cell in a spreadsheet. This prompt, which Jon dubs a classic, splits the two apart to make the values query-able:
+Log lines consist of the message and the attributes. Most code will just toss everything into the message, which is fine if a human reads it. But message-only logging is like cramming hundreds of lines of data into one cell in a spreadsheet. 
+
+This prompt, which Jon dubs a classic, splits the two apart to make the values queryable:
  
 ```
 These logs from [service] are sending plaintext/JSON in the body only. Can we
@@ -64,7 +72,9 @@ In your log viewer, that'll come out as:
 Query to db-3 took 4523ms (timeout 5000ms), retrying (attempt 2/3) for team 1234
 ```
  
-A human can read that in one pass, but the agent can't query it because the numbers are hypothetically stuffed into one cell, so there's nothing to filter, group, or count on. After the prompt, the message becomes one fixed name and the values are fields:
+That's easy enough for a human to read, but since all the numbers are hypothetically crammed into a single cell, the agent can't filter, group, or count on. It would have to search the text or write a regex to find the right info.  
+
+After the prompt, the message becomes one fixed name and the values are fields:
  
 ```python
 logger.warning("db_query_slow_retrying", host=host, duration_ms=duration_ms,
@@ -72,7 +82,14 @@ logger.warning("db_query_slow_retrying", host=host, duration_ms=duration_ms,
                team_id=team_id)
 ```
  
-This includes all of the same information, but now the agent can answer things more directly.
+This includes all of the same information, but now the agent can easily find queries close to timing out, check whether it's one slow host or all of them, and count how often it occurs. 
+
+To see this in practice, I ran a quick test on 404 errors from a single service two different ways: 
+
+- A regex on the message.
+- A filter on the status code attribute. 
+
+The regex on the message missed about 1 in 18 errors because one service logs them two different ways. Filtering on an attribute caught all of them. Since regex only shows you what it matched, the agent got a count of 6,102. It had no idea that 358 lines were missing. We only caught it because the attribute filter came back with 6,460.
  
 ## #3. Give every event one fixed name
  
@@ -82,9 +99,11 @@ call because a variable is baked into it. Replace each one with a fixed event na
 and move the variable into its own field.
 ```
  
-This builds off point #2. In structured logging, the event name is the part of the record that's supposed to stay constant because everything downstream relies on it—filters match it, dashboards group by it, alert rules subscribe to it. Include a value in the name and that identity breaks. So while the log may look structured and pass in code review, the value snuck into the one place that's supposed to remain fixed.
+The event name is part of the log that should never change because everything else depends on it — filters match it, dashboards group by it, and alert rules subscribe to it. If you put a value in the name, it's no longer constant. So while the log looks structured, the part that's never supposed to change will now change every time. 
  
-We fixed [one of these](https://github.com/PostHog/posthog/pull/47402): the event name was built with an f-string, `f"duckling_{table}_partitioning_set"`, which meant every table produced a differently named event. The change kept one fixed name and moved `table` into a field. As the PR put it, a changing event name makes filtering and alerting unreliable. You can't alert on an event if it has a different name every time it fires because the agents don't understand what a name means, they only know whether it's spelled right or looks the same.
+We fixed [one of these](https://github.com/PostHog/posthog/pull/47402): the event name was built with an f-string, `f"duckling_{table}_partitioning_set"`, which meant every table produced a differently named event. The change kept a fixed name and moved `table` into a field. 
+
+If an event name keeps changing, filters and alerts become unreliable. They match names letter for letter, and if the same event shows up under a different name each time, they'll completely miss it.
  
 Now, every partitioning event shares one name, so one alert watching for that fixed name catches all of them.
  
@@ -97,11 +116,11 @@ and a reason field (a short enum, not free text). Keep other fields to IDs and
 counts.
 ```
  
-Logs are typically created around actions, but when "nothing" happens, that typically goes unlogged. Why is this a problem? Because a job that skipped looks like the job went on, business as usual. And since that's not documented, an agent performing an investigation will conclude that nothing went wrong.
+Logs are typically created around actions, but when "nothing" happens, that often goes unlogged. Why is this a problem? Because a job that skipped looks like the job went on, business as usual. And since that's not documented, an agent performing an investigation will conclude that nothing went wrong.
  
-For example, the PostHog Knowledge Writer keeps an eye out for merged PRs and decides whether our docs should be updated or not. When the Writer failed to publish something, sometimes the failure went to error tracking, but it never made it to the logs.
+For example, the PostHog Knowledge Writer keeps an eye out for merged PRs and decides whether our docs should be updated or not. When the Writer failed to publish something, sometimes the failure went to error tracking, and other times the skips weren't recorded anywhere. In this case, five different failure causes all logged the same reason, and a missed merge could not be differentiated from a correct skip. 
  
-[John](https://posthog.com/community/profiles/48388), from the Docs & Wizard team, clocked this and [put up a PR](https://github.com/PostHog/posthog/pull/133161) to add a new log line to fix those silent paths. Now, each path has a reason and the agent can filter for skips, group by reason, and report back something like, "12 merges were skipped because the writer team wasn't configured," instead of saying nothing at all.
+[John](https://posthog.com/community/profiles/48388), from the Docs & Wizard team, clocked this and [put up a PR](https://github.com/PostHog/posthog/pull/133161) to add a new log line to fix those silent paths. Now, each path has a reason so the agent can filter for skips, group by reason, and report back something like, "12 merges were skipped because of xyz," instead of saying nothing at all. 
  
 ## #5. Tell your agents how to log before they start
  
@@ -109,8 +128,7 @@ Agents write a ton of new code, including log lines, and they follow whatever ru
  
 ```markdown
 ## Logging
- 
-- Log messages are short event names in snake_case (1–3 words). Put
+ - Log messages are short event names in snake_case (1–3 words). Put
 everything else in attributes.
 - Use these attribute names exactly: team_id, user_id, distinct_id,
 session_id, trace_id, span_id.
@@ -122,10 +140,11 @@ attribute.
 - Never return an empty result to hide a failure. Raise, or return
 an explicit error.
 ```
+If you don't have a section like this yet, you can ask your agent to write it based on these rules.  
+
+We took a similar approach with the PostHog Wizard. [Edwin](https://posthog.com/community/profiles/33938) on the Docs & Wizard team had it create a dedicated logger and send only a handful of example lines, because he didn't want anyone "unintentionally sending PII or huge volume of logs from the start." A few lines of simple instruction up front are a heck of a lot easier than cleaning up hundreds of log lines or wrangling agents who can't complete their jobs. 
  
-We took a similar approach with the PostHog Wizard. [Edwin](https://posthog.com/community/profiles/33938) on the Docs & Wizard team had it create a dedicated logger and send only a handful of example lines, because he didn't want anyone "unintentionally sending PII or huge volume of logs from the start." A few lines of simple instruction up front are a heck of a lot cheaper than cleaning up a huge mess of logs afterward.
- 
-## Change is good `:)`
+## Give your agents a leg up with PostHog
  
 Keelan probably still hasn't opened our Logs UI—and that's okay! Our logs are now better suited for when Sherlock steps in. Yours will be for your agents, too. Just run prompt #1 and work through the rest from there.
  
