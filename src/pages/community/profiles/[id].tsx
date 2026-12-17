@@ -1261,7 +1261,7 @@ function ProfileFrame({
     if (hasLearnSidebar) {
         return (
             <div className="min-h-0 flex-1">
-                <LearnLayout padding={false}>
+                <LearnLayout padding={false} hideScrollFade>
                     <div
                         data-scheme="secondary"
                         className="-mt-12 bg-primary pb-4 pt-12 shadow-[0_0_0_100vh_rgb(var(--bg))]"
