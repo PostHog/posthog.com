@@ -36,6 +36,7 @@ This week is about getting set up and learning how we talk about PostHog. You'll
    - For familiarization and self-led training, follow the [product framework](https://posthog.com/handbook/customer-success/new-hire-onboarding#learning-posthog). You work through this with the <PrivateLink url="https://us.posthog.com/project/99423/dashboard">HogFlix Demo 3000 project</PrivateLink>, which is already populated with data. Alternatively, you can create a new [project](/docs/settings/projects) in either the [US](https://us.posthog.com/) or [EU](https://eu.posthog.com/) PostHog instances and [hook it up](/docs/getting-started/install) to your own app or [HogFlix instance](https://github.com/PostHog/posthog-demo-3000).
  - Read all of the `Sales & Customer Success` section in the Handbook, and [update it as you learn more](/handbook/company/new-to-github#creating-a-pull-request).
  - Explore Slack. We're public by default, so Slack is one of the richest resources you have.
+ - Meet with Simon Fisher, who manages the team.
  - Meet with Ben Bradley, who's responsible for GTM teams.
 
 ## Week 2
