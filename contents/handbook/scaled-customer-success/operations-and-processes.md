@@ -107,32 +107,11 @@ The live email templates are in the Workflows <PrivateLink url="https://us.posth
 
 ### How this is organized in Workflows
 
-All onboarding automation lives in the `Onboarding::` <PrivateLink url="https://us.posthog.com/project/2/workflows">workflows</PrivateLink>:
-
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a05810-fb1c-0000-5c4d-7ae187210c4d/workflow">Enter queue</PrivateLink>** - Every day, moves eligible accounts with no onboarding stage to `1. New Account` and adds the `onboarding lead` tag.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c9f0-60a6-0000-af22-9cd658e27d6c/workflow">Email sequence</PrivateLink>** - Sends all four onboarding emails (first outreach, second outreach, last chance, and graduation) and moves the account through the stages. It skips accounts that have an owner, a referral tag, a booked call, no admin emails, or that opted out.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c9ee-f490-0000-4f72-e7640fd225e1/workflow">Stage reactor</PrivateLink>** - Keeps the tags, stage dates, and Onboarding specialist in step with the stage. It also moves referral accounts to `Sales Handoff`.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a12061-1ad1-0000-2b7e-9f88bc570da1/workflow">Set &quot;Onboarding Initiated&quot; when contacted by OS</PrivateLink>** - Moves an account from `1. New Account` to `2. Onboarding Initiated` when someone on the team emails it from their own inbox.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a11b55-55c2-0000-ecfc-d8c471e18ffb/workflow">Automated 'check-in' status removal</PrivateLink>** - Clears the Check-in status after a specialist emails the account.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a0859c-b295-0000-9509-e7e282dc9f20/workflow">Check in after the meeting</PrivateLink>** - Creates a task for the Onboarding specialist 14 days after a meeting.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a11165-4311-0000-eec5-642052e6944c/workflow">Consider referring to Sales</PrivateLink>** - Every week, creates a task for high-spend accounts that can be a good fit for Sales.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c97d-358a-0000-6ee6-d8b989c088a3/workflow">Close out finished sequences</PrivateLink>** - Every day, moves accounts that finished the sequence from `2. Onboarding Initiated` to `3. Onboarding Completed`.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a07bfe-b0f8-0000-7687-9575eeec3b0f/workflow">Automated Payment Failed</PrivateLink>** - Emails accounts in stage 1 or 2 when a payment fails.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a1165b-7003-0000-42c5-4e13f3d663dc/workflow">Gong call summaries to account notes</PrivateLink>** - Every hour, adds a summary note to the account for each new Gong call.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a0ab7a-3d0a-0000-f90b-fa73ccc51695/workflow">Create customer tasks from scout reports</PrivateLink>** - Creates a "Review onboarding brief" task for each onboarding research report from the scout.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/019ae005-7196-0000-2099-ab41737ab9f6/workflow">User orders an onboarding consultation from the merch store</PrivateLink>** - Sets the account to `Purchased Onboarding Call`, emails the buyer the booking link, and tells the team.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a162bb-966b-0000-2224-b7f2d51da219/workflow">Consultation workflow failure monitor</PrivateLink>** - Every week, posts failed runs of the merch store workflow to `#team-onboarding`, so someone can set the purchase up by hand.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a158f0-d5c4-0000-f2bb-2373069d6ba1/workflow">Scaled CS intervention</PrivateLink>** - Emails unmanaged accounts above $20k ARR when the `Onboarding:: Scaled CS signals` scout spots a billing moment, moves them to `Onboarding Intervention`, and makes the sender their Onboarding specialist for 30 days.
+All onboarding automation lives in the `Onboarding::` workflows. [Workflows](/handbook/scaled-customer-success/workflows) lists every one of them, with when it runs and what it does.
 
 ### Tags
 
-Stage reactor keeps these in step with the stage, so you rarely add or remove them by hand:
-
-- `onboarding lead` - On every account at `1. New Account` or `2. Onboarding Initiated`.
-- `onboarding completed` - Replaces `onboarding lead` at `3. Onboarding Completed` or `Sales Handoff`, so other teams can see the Onboarding has been completed.
-- `onboarding intervention` - Added on top of the account's other tags when it reaches `Onboarding Intervention`.
-
-Any tag containing `referral` (like `ae referral`) stops every onboarding email and moves the account to `Sales Handoff`. See [Sales handover](/handbook/scaled-customer-success/sales-handover#lead-creation).
+`Onboarding:: Stage reactor` keeps the `onboarding lead`, `onboarding completed`, and `onboarding intervention` tags in step with the stage. See [Tags](/handbook/scaled-customer-success/workflows#tags) for what each one means and what a `referral` tag does.
 
 ### Alerts and revenue tracking
 
