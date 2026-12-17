@@ -180,11 +180,7 @@ export default function DemoStack(): JSX.Element {
                     </DockButton>
                 ))}
                 <span className="w-full border-t border-primary" />
-                <DockButton
-                    lift={false}
-                    label={stacked ? 'Show all windows' : 'Stack windows'}
-                    onClick={() => setStacked(!stacked)}
-                >
+                <DockButton lift={false} label={stacked ? 'Show all' : 'Stack'} onClick={() => setStacked(!stacked)}>
                     {stacked ? <ShowAllIcon /> : <StackIcon />}
                 </DockButton>
             </div>

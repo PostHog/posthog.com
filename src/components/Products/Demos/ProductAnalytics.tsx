@@ -168,13 +168,13 @@ export function ProductAnalyticsWebDemo(): JSX.Element {
                         >
                             {index + 1}
                         </text>
-                        <Card x={padding + 36} y={y + 5} width={148} height={26} />
+                        <Card x={padding + 36} y={y + 5} width={143} height={26} />
                         <text x={padding + 46} y={y + 22} fontSize={12} className="fill-primary">
                             {name}
                         </text>
-                        <Chevron x={padding + 168} y={y + 16} />
-                        <Block x={padding + 194} y={y + 12} width={12} height={12} />
-                        <Block x={padding + 210} y={y + 12} width={12} height={12} />
+                        <Chevron x={padding + 163} y={y + 16} />
+                        <Block x={padding + 189} y={y + 12} width={12} height={12} />
+                        <Block x={padding + 205} y={y + 12} width={12} height={12} />
                     </motion.g>
                 )
             })}
