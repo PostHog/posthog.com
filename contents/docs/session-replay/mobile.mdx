@@ -54,7 +54,7 @@ In App Store Connect, the **App Privacy** section asks what data your app and it
 | Other Diagnostic Data | If you use Error Tracking or Logs, or your recordings include console logs or network requests (check your SDK config and [replay settings](https://app.posthog.com/settings/project-replay)) | App Functionality |
 | Any other type, such as Contact Info or Other User Content | If you send it in events or person properties, or leave it unmasked in recordings | Depends on your use |
 
-The mobile SDKs don't read the device's location or IP address. With GeoIP enrichment on, PostHog's servers estimate a location from the IP address each request comes from.
+The mobile SDKs don't read the device's location or IP address. With GeoIP enrichment on, PostHog's servers estimate a location from the IP address each request comes from. Separately, the SDKs send the device's time zone, such as `Europe/Vienna`.
 
 For each type, Apple also asks:
 

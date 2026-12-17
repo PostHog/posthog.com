@@ -12,46 +12,30 @@ import FlutterPrivacy from "./_snippets/flutter-privacy.mdx"
 PostHog offers a range of controls to limit what data is captured by session recordings. Our privacy controls run in the browser or mobile app. So, masked data is never sent over the network to PostHog.
 
 <Tab.Group tabs={['Web', 'Android', 'iOS', 'React Native', 'Flutter']}>
-
-<Tab.List>
-
-<Tab>Web</Tab>
-<Tab>Android</Tab>
-<Tab>iOS</Tab>
-<Tab>React Native</Tab>
-<Tab>Flutter</Tab>
-
-</Tab.List>
-<Tab.Panels>
-
-<Tab.Panel>
-
-<WebPrivacy />
-
-</Tab.Panel>
-<Tab.Panel>
-
-<AndroidPrivacy />
-
-</Tab.Panel>
-<Tab.Panel>
-
-<IOSPrivacy />
-
-</Tab.Panel>
-<Tab.Panel>
-
-<ReactNativePrivacy />
-
-</Tab.Panel>
-<Tab.Panel>
-
-<FlutterPrivacy />
-
-</Tab.Panel>
-
-</Tab.Panels>
-
+    <Tab.List>
+        <Tab>Web</Tab>
+        <Tab>Android</Tab>
+        <Tab>iOS</Tab>
+        <Tab>React Native</Tab>
+        <Tab>Flutter</Tab>
+    </Tab.List>
+    <Tab.Panels>
+        <Tab.Panel>
+            <WebPrivacy />
+        </Tab.Panel>
+        <Tab.Panel>
+            <AndroidPrivacy />
+        </Tab.Panel>
+        <Tab.Panel>
+            <IOSPrivacy />
+        </Tab.Panel>
+        <Tab.Panel>
+            <ReactNativePrivacy />
+        </Tab.Panel>
+        <Tab.Panel>
+            <FlutterPrivacy />
+        </Tab.Panel>
+    </Tab.Panels>
 </Tab.Group>
 
 ## Mobile masking in project settings
