@@ -168,7 +168,7 @@ PostHog responds with a result for each event, keyed by its UUID:
 {"results":{"0b8e3f1a-5c2d-4f6e-9a7b-1c2d3e4f5a6b":{"result":"ok"}}}
 ```
 
-`ok` means PostHog stored the event. If the result is `drop`, the `details` field says why. See [per-event results](/docs/api/capture-v1#per-event-results) for every result and when to retry.
+`ok` means PostHog accepted the event. It doesn't check that your token matches a project: a token with a typo still gets `ok` for every event, but PostHog stores nothing. If events don't show up, check your project token. If the result is `drop`, the `details` field says why. See [per-event results](/docs/api/capture-v1#per-event-results) for every result and when to retry.
 
 Once you've done that, you should see the event in your PostHog project's [activity tab](https://app.posthog.com/activity/explore).
 
