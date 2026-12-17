@@ -4,6 +4,7 @@ If you've set the [`personProfiles` config](/docs/libraries/android#posthogconfi
 - [`alias()`](/docs/product-analytics/identify#alias-assigning-multiple-distinct-ids-to-the-same-user)
 - [`group()`](/docs/product-analytics/group-analytics)
 - [`setPersonProperties()`](/docs/product-analytics/person-properties)
+- `capture()` when you pass `userProperties`, `userPropertiesSetOnce`, or `groups`
 
 When you call any of these functions, it creates a [person profile](/docs/data/persons) for the user. Once this profile is created, all subsequent events for this user will be captured as identified events, until you call `reset()`. This is also true for anonymous users who never log in.
 
