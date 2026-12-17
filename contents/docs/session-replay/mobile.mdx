@@ -4,7 +4,7 @@ title: Mobile session replay
 
 > **Note:** Mobile session replay is generally available on [Android](/docs/session-replay/installation/android), [iOS](/docs/session-replay/installation/ios), [React Native](/docs/session-replay/installation/react-native), and [Flutter](/docs/session-replay/installation/flutter).
 
-Mobile session replay enables you to record user sessions in mobile apps. This includes screen recordings, network requests, logs, and touches. This data can then be used to understand how users are interacting with your app and to identify bugs and issues.
+Mobile session replay enables you to record user sessions in mobile apps. This includes snapshots of your app's screens, network requests, logs, and touches. This data can then be used to understand how users are interacting with your app and to identify bugs and issues.
 
 ## How it works
 
@@ -33,6 +33,62 @@ To record screenshots on these versions, set `screenshot` (Android) or `screensh
 Below is an example of a screen captured in wireframe mode in Android:
 
 ![Wireframe mode in mobile replay](https://res.cloudinary.com/dmukukwp6/image/upload/v1722436140/posthog.com/contents/Screenshot_2024-07-31_at_3.27.44_PM.png)
+
+## App Store and Google Play requirements
+
+Apple and Google hold your app responsible for the data it collects, including data collected by SDKs like PostHog. This section covers what to check before you release an app with Session Replay. It isn't legal advice, and store rules change, so check the linked policies too.
+
+The PostHog iOS SDK includes an Apple [privacy manifest](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files), which declares the system APIs it uses and the usage data it collects. The manifest doesn't fill in your store listing or ask your users for consent. Those are up to you.
+
+### Fill in your App Store privacy details
+
+In App Store Connect, the **App Privacy** section asks what data your app and its SDKs collect. Use this table as a starting point for the data PostHog collects:
+
+| Apple data type | Declare it? | Purpose |
+| --- | --- | --- |
+| Product Interaction | Yes | Analytics |
+| Other Usage Data | Yes | Analytics |
+| User ID | If you call `identify()` with an account ID or similar | Analytics |
+| Coarse Location | If your project uses [GeoIP enrichment](/docs/data-pipelines/transformations/template-geoip), which is on by default | Analytics |
+| Crash Data | If you use Error Tracking | App Functionality |
+| Other Diagnostic Data | If you use Error Tracking or Logs, or record console logs or network requests | App Functionality |
+| Contact info and other personal data | If you send it in events or person properties, or leave it unmasked in recordings | Depends on your use |
+
+The mobile SDKs don't read the device's location or IP address. With GeoIP enrichment on, PostHog's servers estimate a location from the IP address each request comes from.
+
+For each type, Apple also asks:
+
+- **Is it linked to the user?** Answer yes if you identify users. If you don't, check Apple's [definition of linked data](https://developer.apple.com/app-store/app-privacy-details/).
+- **Is it used for tracking?** Apple means linking your data with other companies' data for advertising, or sharing it with data brokers. PostHog's [data processing agreement](/dpa) says we don't sell or share personal data you send us. Answer yes if you use the data for tracking yourself, for example by sending it from PostHog to an ad platform.
+
+The table covers PostHog only. Add the data that your app and your other SDKs collect.
+
+### Fill in the Google Play Data safety form
+
+The [Data safety form](https://support.google.com/googleplay/android-developer/answer/10787469) covers the same data. Declare these for PostHog:
+
+- **App interactions** - Screen views, taps, and recordings.
+- **Device or other IDs** - The SDK generates a random ID for each app install. Google counts per-install IDs in this category.
+
+The conditions in the App Store table also apply here, under Google's own category names.
+
+PostHog's mobile SDKs don't collect advertising IDs on either platform.
+
+### Check the consent rules
+
+- **Apple** - [Guideline 2.5.14](https://developer.apple.com/app-store/review/guidelines/#software-requirements) requires explicit user consent and a clear visual or audible indication when an app records user activity. Guideline 5.1.1(ii) requires consent to collect usage data, even if it's anonymous.
+- **Google** - The [User Data policy](https://support.google.com/googleplay/android-developer/answer/10144311) requires an in-app disclosure and consent when an app collects personal and sensitive data in a way users may not reasonably expect.
+
+How these rules apply depends on your app, its audience, and what you record. The SDK doesn't show a consent prompt or a recording indicator, so if you need them, add them to your app.
+
+### Record only after a user agrees
+
+1. Set `sessionReplay` (`enableSessionReplay` in React Native) to `false` in your SDK config, so recording doesn't start automatically.
+2. Ask for consent in your app and save the answer.
+3. Start recording when the user agrees, and on each later launch while their consent stands.
+4. Stop recording if they withdraw consent.
+
+See [programmatic start and stop controls](/docs/session-replay/how-to-control-which-sessions-you-record#programmatic-start-and-stop-controls) for the methods on each platform. To stop all capture and not only recordings, use [opt out](/docs/privacy/data-collection#asking-for-opt-out).
 
 ## Next steps
 
