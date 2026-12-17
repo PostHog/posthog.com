@@ -2,7 +2,7 @@
 title: How to prevent feature flags from being blocked
 sidebar: Docs
 showTitle: true
-date: 2026-12-17
+date: 2026-12-16
 seo:
   metaTitle: How to stop ad blockers from blocking PostHog feature flags
   metaDescription: Keep PostHog feature flags working when ad blockers block analytics. Route flag requests through a reverse proxy and a dedicated flags_api_host.
