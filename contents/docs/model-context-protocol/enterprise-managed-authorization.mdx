@@ -51,11 +51,12 @@ To create the XAA configuration yourself:
 1. Go to [**Organization settings → Authentication**](https://app.posthog.com/settings/organization-authentication). You need to be an organization admin.
 2. Under **Authentication domains**, add and verify your email domain if it isn't verified yet. See the [SSO docs](/docs/settings/authentication/sso) for the steps.
 3. Find **XAA authentication** and click **Configure**.
-4. Set **Identity provider issuer URL** to the issuer of your identity source.
-5. Under **Domains**, choose the domains your members use.
-6. Click **Save configuration**.
+4. Under **Identity source**, choose **Claude** or **ChatGPT** for client-issued identity, or **Other identity provider** for an identity provider such as Okta.
+5. Set **Identity provider issuer URL** to the issuer of your identity source.
+6. Under **Domains**, choose the domains your members use.
+7. Click **Save configuration**.
 
-You can leave **JWKS URL** and **Allowed client IDs** empty. PostHog finds the signing keys from the issuer URL. The [ID-JAG reference](/docs/settings/authentication/id-jag#2-configure-the-trusted-idp) explains each field.
+You can leave **JWKS URL** and **Allowed client IDs** empty. PostHog finds the signing keys from the issuer URL. If you choose **Claude** or **ChatGPT**, PostHog hides these two fields until you click **Show JWKS URL and allowed client IDs**. The [ID-JAG reference](/docs/settings/authentication/id-jag#2-configure-the-trusted-idp) explains each field.
 
 ### Automatic setup
 
