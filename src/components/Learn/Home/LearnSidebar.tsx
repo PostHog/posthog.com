@@ -59,9 +59,11 @@ const subscribe = () => () => undefined
 export function LearnLayout({
     children,
     padding = true,
+    hideScrollFade = false,
 }: {
     children: React.ReactNode
     padding?: boolean
+    hideScrollFade?: boolean
 }): JSX.Element {
     return (
         <ReaderView
@@ -71,7 +73,7 @@ export function LearnLayout({
             hideSidebarSearch
             hideMarkdownActions
             padding={padding}
-            hideScrollFade={!padding}
+            hideScrollFade={hideScrollFade}
             showQuestions={false}
             proseSize="base"
             leftSidebar={<LearnSidebar />}

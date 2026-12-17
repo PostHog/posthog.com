@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import dayjs from 'dayjs'
 import { graphql, useStaticQuery } from 'gatsby'
 import { HedgehogCodingGroup } from '@posthog/brand/hoggies'
-import { Logo } from '@posthog/brand/logo'
 import { IconArrowRight, IconCheck, IconPlus, IconTrending } from '@posthog/icons'
 import { AI_PROFILE_ID, feedFields, feedPopulate } from 'components/Forum/hooks'
 import { hasQuestionsTag, questionsTagPopulate } from 'components/Forum/questionTags'
@@ -28,6 +27,7 @@ import { useQuestions } from 'hooks/useQuestions'
 import { PUBLISHED_POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
 // Debate of the month lives in contents/learn/forum-picks.json, so a swap is a content change.
 import forumPicks from '../../../../contents/learn/forum-picks.json'
+import LearnWordmark from './LearnWordmark'
 import {
     GuideProgress,
     useIsHydrated,
@@ -241,24 +241,6 @@ function WeekSummary({ weekReplies, isLoaded }: { weekReplies: ReplyOnThread[]; 
     )
 }
 
-function ForumWordmark(): JSX.Element {
-    const logoSize = 'h-10 w-[74px]'
-    return (
-        <div className="flex items-center gap-3.5">
-            <Logo layout="logomark" className={`${logoSize} dark:hidden`} width="auto" title="PostHog" />
-            <Logo
-                layout="logomark"
-                variant="mono"
-                color="white"
-                className={`hidden ${logoSize} dark:block`}
-                width="auto"
-                title="PostHog"
-            />
-            <h1 className="m-0 text-4xl font-bold leading-none tracking-tight">Forum</h1>
-        </div>
-    )
-}
-
 function Hero({
     weekReplies,
     isLoaded,
@@ -271,7 +253,7 @@ function Hero({
     return (
         <header className="grid items-start gap-x-10 gap-y-8 @3xl:grid-cols-[minmax(0,1fr)_auto]">
             <div>
-                <ForumWordmark />
+                <LearnWordmark title="Forum" />
                 <p className="m-0 mt-5 max-w-[48ch] text-pretty text-lg leading-snug text-secondary">
                     Come on in, the water&apos;s fine. Share your thoughts, hot takes, and questions; anything goes, so
                     long as it isn&apos;t pineapple on pizza.
