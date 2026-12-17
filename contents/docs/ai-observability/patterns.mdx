@@ -14,7 +14,7 @@ Patterns group similar [traces](/docs/ai-observability/traces) and [generations]
 - **Monitor trends** – Daily runs show how usage patterns evolve over time.
 - **Surface outliers** – Items that don't fit any pattern are flagged as unusual behavior.
 
-## Enable Patterns
+## Enable patterns
 
 Before you start, [capture LLM events](/docs/ai-observability/installation) and enable AI data processing for your organization, as required for [trace summarization](/docs/ai-observability/summarization).
 
@@ -71,7 +71,7 @@ Each configuration has the following settings:
 
 ### Steer patterns with a focus
 
-The focus is a plain-language description of what items in the same pattern should have in common. For example, "the product feature the user asked about" groups traces by feature, even when the conversations look different.
+The focus is a plain-language description of what items in the same pattern should have in common. For example, a focus of "the product feature each request is about" groups traces by feature, even when the conversations look different.
 
 PostHog uses the focus to write each item's summary and to name each pattern. Leave the focus blank to group items by overall similarity.
 
