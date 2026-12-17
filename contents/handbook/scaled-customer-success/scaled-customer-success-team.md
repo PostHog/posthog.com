@@ -65,7 +65,7 @@ The team-specific tools for this team are:
 
 - Onboarding hub in PostHog Customer Analytics, and <PrivateLink url="https://us.posthog.com/project/2/customer_analytics/accounts?view=01a11d0a-3430-73f3-be27-777e0b6c904b">comprehensive onboarding view</PrivateLink> with Onboarding accounts.
 - PostHog <PrivateLink url="https://us.posthog.com/project/2/workflows">Workflows</PrivateLink>, where everything named `Onboarding::` sends our automated emails and keeps the pipeline up to date.
-- The team dashboards, listed under [Reporting](#reporting).
+- The Impact dashboard, described under [Reporting](#reporting).
 - [Skills](/handbook/scaled-customer-success/skills), the Claude skills we've built for work we do over and over, like researching an account.
 - The weekly <PrivateLink url="https://github.com/PostHog/company-internal/issues?q=is%3Aissue+in%3Atitle+%22%5BSPRINT%5D+Scaled+CS%22">`[SPRINT] Scaled CS` issue</PrivateLink> in the `company-internal` repo, where each of us adds a retro and next week's plan as a comment.
 - [Shared Calendly link](https://calendly.com/posthog-onboarding-team) - make sure to add buffer to your schedule to avoid having calls back-to-back.
@@ -77,16 +77,7 @@ The team-specific tools for this team are:
 
 Magda posts a weekly update in `#team-scaled-customer-success` every Monday. It covers the week before: Scaled CS numbers, onboarding account coverage, customer engagement, sales handoffs, and what each of us worked on. To get your work into it, add your comment to the sprint issue by end of day Friday, and post what you shipped in the channel.
 
-The numbers live on four dashboards in our internal PostHog project:
-
-| Dashboard | What it shows |
-|---|---|
-| <PrivateLink url="https://us.posthog.com/project/2/dashboard/2401110">Impact</PrivateLink> | What the team did each month and what came of it, with the north star metric at the top |
-| <PrivateLink url="https://us.posthog.com/project/2/dashboard/2401111">Onboarding pipeline</PrivateLink> | The onboarding program day to day: accounts by stage, customers waiting on a reply, billing problems, and the email sequence |
-| <PrivateLink url="https://us.posthog.com/project/2/dashboard/2401112">Signals program</PrivateLink> | The Scaled CS intervention: emails by signal, replies, calls, and sales handoffs |
-| <PrivateLink url="https://us.posthog.com/project/2/dashboard/2401113">Manager view</PrivateLink> | Where the team's time goes: emails, calls, tasks, and stage moves per teammate. People are listed alphabetically, not ranked |
-
-Each dashboard has a "How to read this" section at the bottom with its definitions.
+The numbers live on the <PrivateLink url="https://us.posthog.com/project/2/dashboard/2401110">Impact dashboard</PrivateLink> in our internal PostHog project. It shows what the team did each month and what came of it, with the north star metric at the top. The "How to read this" section at the bottom has its definitions.
 
 ## How to succeed
 
