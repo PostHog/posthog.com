@@ -14,7 +14,7 @@ We're rolling this out slowly to all accounts. If **Claude Managed Agents** isn'
 
 A Claude Managed Agents session can use the PostHog MCP server without a PostHog API key in its vault. For each session, Claude sends PostHog a workload authorization grant: a short-lived token, signed by your Claude organization's issuer, that names the agent. PostHog checks it against a trusted workload in your project and returns a short-lived PostHog token for that project. You store no PostHog secret in Claude, so there is no long-lived key to leak or rotate.
 
-This works like the [OIDC exchange for CI jobs](/docs/api/oidc): a trust policy names the issuer, the conditions a token must meet, and the scopes it gets. The difference is that Claude does the exchange for you, so the agent needs no PostHog code or config.
+This works like [workload identity](/docs/workload-identity) for CI jobs and servers: a trust policy names the issuer, the conditions a token must meet, and the scopes it gets. The difference is that Claude does the exchange for you, so the agent needs no PostHog code or config.
 
 ## What you need
 
@@ -105,9 +105,9 @@ Pass the vault's ID in `vault_ids` when you create a session. Claude asks you to
 
 | Problem | Likely cause | What to do |
 | --- | --- | --- |
-| [`workload_no_matching_policy`](/docs/api/oidc#workload_no_matching_policy) | No trusted workload in the project matches the agent, or `aud_tenant` names another project | Check the Issuer ID, the workspace or agent ID, and the project ID in `aud_tenant`. |
-| [`workload_token_invalid`](/docs/api/oidc#workload_token_invalid) | The grant expired, its signature doesn't verify, or it names a different project than `aud_tenant` | Start a new session. Claude sends a fresh grant for each exchange. |
+| [`workload_no_matching_policy`](/docs/workload-identity/token-exchange#workload_no_matching_policy) | No trusted workload in the project matches the agent, or `aud_tenant` names another project | Check the Issuer ID, the workspace or agent ID, and the project ID in `aud_tenant`. |
+| [`workload_token_invalid`](/docs/workload-identity/token-exchange#workload_token_invalid) | The grant expired, its signature doesn't verify, or it names a different project than `aud_tenant` | Start a new session. Claude sends a fresh grant for each exchange. |
 | `workload_service_account_unavailable` | The policy's service account is disabled or was removed from the organization | Enable the service account, or pick another one in the trusted workload. |
 | A tool call fails with `403` | The policy doesn't grant the scope the tool needs, or the service account has no access to the resource | Add the scope to the trusted workload, or give the service account access. |
 
-See [errors](/docs/api/oidc#errors) in the OIDC overview for every error code.
+See [errors](/docs/workload-identity/token-exchange#errors) for every error code.

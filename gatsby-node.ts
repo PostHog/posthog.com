@@ -1,6 +1,7 @@
 import path from 'path'
 import fs from 'fs/promises'
 import { GatsbyNode } from 'gatsby'
+import { shouldGenerateEngines } from 'gatsby/dist/utils/engines-helpers'
 const axios = require('axios')
 
 export { createPages } from './gatsby/createPages'
@@ -168,6 +169,29 @@ export const onCreateWebpackConfig: GatsbyNode['onCreateWebpackConfig'] = ({ sta
 
     if (stage === 'build-javascript' || stage === 'build-html') {
         const config = getConfig()
+        const typescriptRule = config.module.rules.find(
+            (rule: { test?: RegExp }) => rule.test?.source === /\.tsx?$/.source
+        )
+        typescriptRule.include = /node_modules/
+        if (stage === 'build-javascript' && process.env.GATSBY_MINIMAL === 'true') {
+            config.optimization.realContentHash = false
+        }
+
+        const cpus = module.require('node:os').availableParallelism()
+        const workers = Math.min(10, cpus, Number(process.env.GATSBY_CPU_COUNT) || 4)
+        const pool = { loader: 'thread-loader', options: { workers, poolTimeout: 5000, poolRespawn: true } }
+        config.module.rules.unshift({ test: /\.[jt]sx?$/, exclude: /node_modules/, ...pool })
+
+        if (stage === 'build-javascript') {
+            const { oneOf } = config.module.rules.find((rule: { oneOf?: unknown[] }) => rule.oneOf)
+            const cssRule = oneOf.find((rule: { test?: RegExp }) => rule.test?.source === /\.css$/.source)
+            const [extract, css, postcss] = cssRule.use
+            oneOf.unshift({
+                test: /[\\/]global\.css$/,
+                use: [extract, css, pool, './gatsby/stripCssAst.js', postcss],
+            })
+        }
+
         config.resolve.plugins = config.resolve.plugins.filter(
             (plugin) => plugin.constructor.name !== 'GatsbyThemeComponentShadowingResolverPlugin'
         )
@@ -175,6 +199,7 @@ export const onCreateWebpackConfig: GatsbyNode['onCreateWebpackConfig'] = ({ sta
     }
 
     if (stage === 'build-html') {
+        const chunkMap = path.relative(getConfig().output.path, path.resolve('public/chunk-map.json'))
         actions.setWebpackConfig({
             optimization: {
                 concatenateModules: false,
@@ -186,6 +211,7 @@ export const onCreateWebpackConfig: GatsbyNode['onCreateWebpackConfig'] = ({ sta
                 },
             },
             externals: [
+                ...(shouldGenerateEngines() ? [] : [{ '../public/chunk-map.json': `commonjs ${chunkMap}` }]),
                 ({ request }: { request?: string }, callback: (err?: Error | null, result?: string) => void) =>
                     request?.startsWith('node:') ? callback(null, `commonjs ${request}`) : callback(),
             ],

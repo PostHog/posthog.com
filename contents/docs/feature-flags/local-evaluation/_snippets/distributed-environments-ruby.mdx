@@ -49,13 +49,19 @@ When the SDK fetches flag definitions from the API, it passes a hash to `on_flag
 {
   flags: [],
   group_type_mapping: {},
-  cohorts: {}
+  cohorts: {},
+  minimal_flag_called_events: false,
+  property_matching_version: 1
 }
 ```
 
 - `flags`: Feature flag definitions
 - `group_type_mapping`: Group type index to name mapping
 - `cohorts`: Cohort definitions for local evaluation
+- `minimal_flag_called_events`: Whether to send minimal `$feature_flag_called` events
+- `property_matching_version`: Property matching rules the definitions use
+
+Store the whole hash and return it unchanged. Don't rebuild it from a subset of fields. If `property_matching_version` is dropped, instances that read the cache fall back to legacy property matching and can evaluate some flags differently.
 
 The SDK accepts either symbol or string keys for this hash, so returning data parsed from JSON is supported.
 
@@ -63,18 +69,22 @@ The SDK accepts either symbol or string keys for this hash, so returning data pa
 
 | Method | Purpose | Return value |
 | :----- | :------ | :----------- |
-| `flag_definitions` | Retrieve cached definitions. Called when the poller refreshes and `should_fetch_flag_definitions?` returns `false`. | Cached data, or `nil` if cache is empty |
-| `should_fetch_flag_definitions?` | Decide if this process should fetch. Use for distributed coordination (e.g., locks). | `true` to fetch from PostHog and store the result, `false` to read from cache |
+| `flag_definitions` | Retrieve cached definitions. Called when the poller refreshes and this process doesn't fetch from PostHog. | Cached data, or `nil` if cache is empty |
+| `should_fetch_flag_definitions?` | Decide if this process should fetch. Use for distributed coordination (e.g., locks). Only called when `secret_key` is configured. | `true` to fetch from PostHog and store the result, `false` to read from cache |
 | `on_flag_definitions_received(data)` | Store definitions after a successful API fetch. | void |
 | `shutdown` | Release locks, close connections, and clean up resources. | void |
 
-> **Note:** Provider methods may raise errors. The SDK catches and logs provider errors: failed `should_fetch_flag_definitions?` calls fall back to fetching from PostHog, failed cache reads fall back to the API, and failed writes or shutdowns do not stop flag evaluation or shutdown. If `flag_definitions` returns `nil` before the first successful load, the SDK fetches from PostHog; if definitions are already loaded, it keeps the in-memory definitions.
+> **Note:** Provider methods may raise errors. The SDK catches and logs provider errors: failed `should_fetch_flag_definitions?` calls fall back to fetching from PostHog, failed cache reads fall back to the API when `secret_key` is configured, and failed writes or shutdowns do not stop flag evaluation or shutdown. If `flag_definitions` returns `nil` before the first successful load and `secret_key` is configured, the SDK fetches from PostHog; if definitions are already loaded, it keeps the in-memory definitions.
 
-The provider is used by local evaluation polling, so configure `personal_api_key`. Without it, the Ruby SDK disables local evaluation and doesn't poll flag definitions. Provider methods can run during client initialization and from the background polling task, so implementations should be safe to call repeatedly. If your cache uses TTLs, use a TTL longer than the polling interval; `on_flag_definitions_received(data)` is called only after modified API responses, not after `304 Not Modified` responses.
+Provider methods can run during client initialization and from the background polling task, so implementations should be safe to call repeatedly. If your cache uses TTLs, use a TTL longer than the polling interval; `on_flag_definitions_received(data)` is called only after modified API responses, not after `304 Not Modified` responses.
+
+### Read-only instances
+
+In posthog-ruby 3.27.1 and later, you can configure a cache provider without `secret_key`. The process then only reads from the cache on each poll. It never calls `should_fetch_flag_definitions?` or `on_flag_definitions_received(data)`, and never fetches definitions from PostHog. Run at least one process with `secret_key` to write definitions to the cache. Without `secret_key` or a cache provider, the Ruby SDK disables local evaluation.
 
 ## Using your cache provider
 
-Pass your cache provider when initializing PostHog:
+Pass your cache provider when initializing PostHog. `secret_key` requires posthog-ruby 3.18.0 or later. Older versions use `personal_api_key`, which remains a deprecated alias in newer versions.
 
 ```ruby
 require 'posthog'
@@ -84,7 +94,7 @@ cache = YourCacheProvider.new
 posthog = PostHog::Client.new({
   api_key: '<ph_project_token>',
   host: '<ph_client_api_host>',
-  personal_api_key: '<ph_personal_api_key>',
+  secret_key: '<ph_personal_api_key>', # or your project secret API key. Leave out for read-only processes
   flag_definition_cache_provider: cache
 })
 ```

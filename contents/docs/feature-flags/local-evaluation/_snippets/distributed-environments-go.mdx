@@ -1,0 +1,103 @@
+## Installation
+
+External flag definition caches are available in `posthog-go` 1.27.0 and later. Reading from the cache without a secret API key requires 1.35.1 or later.
+
+The cache provider API is experimental and may change in a minor version.
+
+```go
+import "github.com/posthog/posthog-go/v2"
+```
+
+## The interface
+
+To create a custom cache, implement the `posthog.FlagDefinitionCacheProvider` interface:
+
+```go
+type FlagDefinitionCacheProvider interface {
+	// Retrieve cached flag definitions, or nil when nothing is cached
+	GetFlagDefinitions(ctx context.Context) (json.RawMessage, error)
+
+	// Determine if this instance should fetch new definitions
+	ShouldFetchFlagDefinitions(ctx context.Context) (bool, error)
+
+	// Store definitions after a successful fetch
+	OnFlagDefinitionsReceived(ctx context.Context, data json.RawMessage) error
+
+	// Clean up resources on shutdown
+	Shutdown(ctx context.Context) error
+}
+```
+
+For example, a provider backed by a shared cache and a distributed lock:
+
+```go
+type YourCacheProvider struct {
+	cache SharedCache     // Redis, a database, or another shared store
+	lock  DistributedLock // Lock that expires if its owner stops refreshing it
+}
+
+func (p *YourCacheProvider) GetFlagDefinitions(ctx context.Context) (json.RawMessage, error) {
+	// Return nil, nil when the cache is empty
+	return p.cache.Get(ctx, "posthog:flag-definitions")
+}
+
+func (p *YourCacheProvider) ShouldFetchFlagDefinitions(ctx context.Context) (bool, error) {
+	// Return true if this instance owns the fetch lock
+	return p.lock.AcquireOrRefresh(ctx, "posthog:flag-definitions:lock")
+}
+
+func (p *YourCacheProvider) OnFlagDefinitionsReceived(ctx context.Context, data json.RawMessage) error {
+	// Store the JSON unchanged
+	return p.cache.Set(ctx, "posthog:flag-definitions", data)
+}
+
+func (p *YourCacheProvider) Shutdown(ctx context.Context) error {
+	// Release the lock if this instance owns it, and close cache clients
+	return p.lock.ReleaseIfOwned(ctx, "posthog:flag-definitions:lock")
+}
+```
+
+When the SDK fetches flag definitions from PostHog, it passes the response body to `OnFlagDefinitionsReceived()` as raw JSON. Store it unchanged and return the same bytes from `GetFlagDefinitions()`. The payload contains `flags`, `group_type_mapping`, `cohorts`, and other fields, such as `property_matching_version`, that change how flags are evaluated. Don't rebuild the payload from a subset of fields.
+
+The SDK validates cached data before using it. Invalid JSON, a payload without `flags`, or a flag without a key counts as a cache miss.
+
+### Method details
+
+| Method | Purpose | Return value |
+| :----- | :------ | :----------- |
+| `GetFlagDefinitions(ctx)` | Retrieve cached definitions. Called when the poller refreshes and this instance doesn't fetch from PostHog. | Cached JSON, or `nil` if the cache is empty |
+| `ShouldFetchFlagDefinitions(ctx)` | Decide if this instance should fetch. Use for distributed coordination, such as locks. Only called when a secret API key is configured. | `true` to fetch from PostHog and store the result, `false` to read from the cache |
+| `OnFlagDefinitionsReceived(ctx, data)` | Store definitions after a fetch from PostHog. Also called after a `304 Not Modified` response, so a cache entry with a TTL doesn't expire while definitions stay the same. | `error` |
+| `Shutdown(ctx)` | Release locks, close connections, and clean up resources. Called from `Close()`. | `error` |
+
+> **Note:** Provider methods may return errors. The SDK logs them and keeps going:
+>
+> - If `ShouldFetchFlagDefinitions()` fails, the SDK fetches from PostHog.
+> - If a cache read fails or the cache is empty, the SDK keeps any definitions it already has in memory. If no definitions are loaded yet and a secret API key is configured, it fetches from PostHog.
+> - Failed writes and shutdowns don't stop flag evaluation or `Close()`.
+>
+> Provider methods aren't given a timeout by the SDK. Honor `ctx` cancellation and set timeouts on your cache client, so a slow cache doesn't stall polling or `Close()`.
+
+### Read-only instances
+
+If you configure a cache provider without `SecretKey`, the instance only reads from the cache. It never calls `ShouldFetchFlagDefinitions()` or `OnFlagDefinitionsReceived()`, and never fetches definitions from PostHog. Use this for the split read/write pattern described below, where one process with a secret API key writes to the cache and the others only read.
+
+## Using your cache provider
+
+Pass your cache provider when initializing PostHog:
+
+```go
+client, err := posthog.NewWithConfig("<ph_project_token>", posthog.Config{
+	Endpoint:                    "<ph_client_api_host>",
+	SecretKey:                   "<ph_personal_api_key>", // or your project secret API key
+	FlagDefinitionCacheProvider: &YourCacheProvider{},
+})
+if err != nil {
+	// handle error
+}
+defer client.Close()
+```
+
+Definitions are refreshed every `DefaultFeatureFlagsPollingInterval`, which defaults to 5 minutes. If your cache or lock uses a TTL, make it longer than the polling interval.
+
+A complete example that shares definitions between processes is available in the [posthog-go repository](https://github.com/PostHog/posthog-go/blob/main/examples/flag_definition_cache.go).
