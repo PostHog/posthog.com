@@ -1,0 +1,36 @@
+::view-transition-group(.demo-pop) {
+    animation-duration: 0.5s;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* The stack and carousel cards are not exactly the same shape, so fill the group to land on the card without a jump. */
+::view-transition-old(.demo-pop),
+::view-transition-new(.demo-pop) {
+    height: 100%;
+}
+
+/* Both snapshots show the same scene, so show only where the card lands instead of a crossfade. */
+::view-transition-old(.demo-pop) {
+    display: none;
+}
+
+::view-transition-new(.demo-pop) {
+    animation: none;
+}
+
+/* Each card rises off the page partway through the move, then settles into place. The snapshot already has the card's own shadow, so the lift adds none at the ends. */
+::view-transition-image-pair(.demo-pop) {
+    animation: demo-lift 0.5s cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes demo-lift {
+    0%,
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 0 rgb(0 0 0 / 0));
+    }
+    40% {
+        transform: scale(1.04);
+        filter: drop-shadow(0 32px 48px rgb(0 0 0 / 0.3));
+    }
+}

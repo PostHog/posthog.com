@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react'
+import React, { CSSProperties, useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Slack } from 'components/Icons'
 import { AppTile, ClaudeAppIcon, PostHogAIIcon } from 'components/Home/DataStory/Query/appIcons'
 import { Chip } from 'components/UI/Chip'
@@ -7,6 +8,7 @@ import WebDemo from './WebDemo'
 import SlackDemo from './SlackDemo'
 import CLIDemo from './CLIDemo'
 import { DemoActive } from './active'
+import DemoCarousel, { POP_TRANSITION, WINDOW_EDGE, popName } from './DemoCarousel'
 import MCPDemo from './MCPDemo'
 
 const SlackAppIcon = () => (
@@ -113,21 +115,42 @@ const DEPTH = [
     'scale-[0.955] brightness-[0.91]',
 ]
 
+type ViewTransitionDocument = Document & { startViewTransition?: (update: () => void) => unknown }
+
+// Moves the windows into the carousel or back with a View Transition, where the browser supports it.
+const transition = (update: () => void) => {
+    const { startViewTransition } = document as ViewTransitionDocument
+    if (!startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) update()
+    else startViewTransition.call(document, () => flushSync(update))
+}
+
 export default function DemoStack(): JSX.Element {
     const [stacked, setStacked] = useState(true)
     const [order, setOrder] = useState(SURFACES.map((_, index) => index))
+    const [open, setOpen] = useState<number | null>(null)
+    const toFront = (index: number) => setOrder((current) => [index, ...current.filter((other) => other !== index)])
+
+    // The stack follows the carousel, so each window lands in its place when the carousel closes.
+    const showSlide = (index: number) => {
+        toFront(index)
+        setOpen(index)
+    }
+
+    const openCarousel = (index: number) => transition(() => showSlide(index))
 
     const bringToFront = (index: number) => {
-        setOrder([index, ...order.filter((other) => other !== index)])
+        toFront(index)
         setStacked(true)
     }
 
+    const closeCarousel = () => transition(() => setOpen(null))
+
     useEffect(() => {
-        if (stacked) return
+        if (stacked || open !== null) return
         const close = (event: KeyboardEvent) => event.key === 'Escape' && setStacked(true)
         window.addEventListener('keydown', close)
         return () => window.removeEventListener('keydown', close)
-    }, [stacked])
+    }, [stacked, open])
 
     return (
         <div className="flex items-center gap-4">
@@ -139,19 +162,27 @@ export default function DemoStack(): JSX.Element {
                         <button
                             key={name}
                             type="button"
-                            aria-label={`Show ${name} demo`}
-                            disabled={stacked}
-                            onClick={() => bringToFront(index)}
-                            style={{ zIndex: SURFACES.length - rank }}
-                            className={`absolute origin-bottom-right overflow-hidden border border-primary bg-primary text-left shadow-md transition-[inset,transform,box-shadow,border-radius,filter] duration-300 ease-out ${
-                                stacked
-                                    ? `rounded-lg ${STACKED[rank]} ${DEPTH[rank]}`
-                                    : `rounded-md ${SPREAD[index]} hover:-translate-y-1 hover:shadow-lg focus-visible:-translate-y-1 focus-visible:shadow-lg active:scale-[0.98]`
-                            }`}
+                            aria-label={`Open ${name} demo`}
+                            onClick={() => openCarousel(index)}
+                            // While the carousel is open, its slides have these names, so the windows give them up.
+                            style={
+                                {
+                                    zIndex: SURFACES.length - rank,
+                                    viewTransitionName: open === null ? popName(index) : undefined,
+                                    viewTransitionClass: POP_TRANSITION,
+                                } as CSSProperties
+                            }
+                            className={`absolute origin-bottom-right overflow-hidden ${WINDOW_EDGE} bg-primary text-left shadow-md transition-[inset,transform,box-shadow,border-radius,filter] duration-300 ease-out ${
+                                stacked ? `rounded-lg ${STACKED[rank]} ${DEPTH[rank]}` : `rounded-md ${SPREAD[index]}`
+                            } ${
+                                open !== null ? 'invisible' : ''
+                            } hover:-translate-y-1 hover:shadow-lg focus-visible:-translate-y-1 focus-visible:shadow-lg active:scale-[0.98]`}
                         >
-                            <DemoActive.Provider value={active}>
-                                <Demo key={String(active)} />
-                            </DemoActive.Provider>
+                            {open === null && (
+                                <DemoActive.Provider value={active}>
+                                    <Demo key={String(active)} />
+                                </DemoActive.Provider>
+                            )}
                         </button>
                     )
                 })}
@@ -161,7 +192,7 @@ export default function DemoStack(): JSX.Element {
                         className={cn(
                             'pointer-events-none absolute z-10 flex items-end justify-center transition-opacity duration-200',
                             SPREAD[index],
-                            stacked ? 'opacity-0' : 'opacity-100 delay-200'
+                            stacked || open !== null ? 'opacity-0' : 'opacity-100 delay-200'
                         )}
                     >
                         <Chip className="translate-y-1/2 shadow-sm">{name}</Chip>
@@ -184,6 +215,15 @@ export default function DemoStack(): JSX.Element {
                     {stacked ? <ShowAllIcon /> : <StackIcon />}
                 </DockButton>
             </div>
+            {open !== null && (
+                <DemoCarousel
+                    slides={SURFACES}
+                    order={order}
+                    index={open}
+                    onSelect={showSlide}
+                    onClose={closeCarousel}
+                />
+            )}
         </div>
     )
 }
