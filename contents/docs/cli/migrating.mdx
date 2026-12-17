@@ -309,7 +309,13 @@ iOS apps on CocoaPods and React Native apps on `@posthog/react-native-plugin` 2.
 To keep posthog-cli while hog is installed, set `postHogExecutable = "posthog-cli"` in the Android Gradle plugin.
 With OIDC, remove `postHogApiKey` from the Android Gradle plugin config.
 
-The plugins still read posthog-cli's environment variables, such as `POSTHOG_RELEASE_MODE`, and print a warning to rename each one, as in [the table below](#environment-variables).
+The current major versions of `@posthog/nextjs-config`, `@posthog/webpack-plugin`, `@posthog/rollup-plugin` and `@posthog/nuxt` drop the posthog-cli compatibility paths:
+
+- They no longer read posthog-cli's environment variables. Rename each one, as in [the table below](#environment-variables).
+- A build that turns `POSTHOG_CLI_DRY_RUN` on without setting `HOG_DRY_RUN` fails, so it can't upload by mistake. Values posthog-cli read as false, such as `0` or `false`, are ignored. The other old names are ignored without a warning.
+- A `cliBinaryPath` that points at posthog-cli fails the build. Point it at hog, or remove it to use the hog the plugin installs.
+- `envId`, `sourcemaps.project` and `sourcemaps.version` are removed. Use `projectId`, `sourcemaps.releaseName` and `sourcemaps.releaseVersion`.
+- Every PostHog Cloud build uploads to the app host (`us.posthog.com` or `eu.posthog.com`). If your build's network only allows `us.i.posthog.com` or `eu.i.posthog.com`, allow the app host for your region before you upgrade.
 
 </Step>
 
