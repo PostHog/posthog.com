@@ -4,7 +4,7 @@ import { useAppActions, useAppSettings, useAppUIState } from '../../context/App'
 import { GlassIcon, PricingIcon, DemoIcon } from 'components/OSIcons'
 import {
     HOME_SILHOUETTE,
-    SELF_DRIVING_SILHOUETTE,
+    SCALE_SILHOUETTE,
     DOWNLOAD_SILHOUETTE,
     DOCS_SILHOUETTE,
     TALK_TO_A_HUMAN_SILHOUETTE,
@@ -64,9 +64,9 @@ export const useProductLinks = () => {
                 source: 'desktop',
             },
             {
-                label: 'Self-driving',
-                Icon: <GlassIcon path={SELF_DRIVING_SILHOUETTE} />,
-                url: '/self-driving',
+                label: 'Scale',
+                Icon: <GlassIcon path={SCALE_SILHOUETTE} />,
+                url: '/scale',
                 source: 'desktop',
             },
             {
