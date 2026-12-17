@@ -8,7 +8,7 @@ Our team is responsible for the support experience our customers receive. This m
 
 As the team has grown, an 'everything does a bit of everything' approach hasn't scaled. Squads are how we split the team up to focus on different parts of what makes support at PostHog great.
 
-Every support engineer is in one squad. Squads are a split within the support team rather than separate teams, but they work a lot like PostHog's [small teams](handbook/company/small-teams). They do their own quarterly and sprint planning, set their own goals, and drive their own direction. Squads are based on a shared goal, not timezone.
+Every support engineer is in one squad. Squads are a split within the support team rather than separate teams, but they work a lot like PostHog's [small teams](/handbook/company/small-teams). They do their own quarterly and sprint planning, set their own goals, and drive their own direction. Squads are based on a shared goal, not timezone.
 
 ## Our squads
 
