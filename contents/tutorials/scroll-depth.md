@@ -92,7 +92,7 @@ There are multiple ways to measure scroll depth:
 
 ## How PostHog captures scroll depth
 
-You don't need to write code to calculate these. Once you initialize PostHog, it tracks how far users scroll on each page. When they leave the page, it adds the results to the next event as properties that start with `$prev_pageview_`:
+You don't need to write code to calculate these. Once you initialize PostHog, it tracks how far users scroll on each page. When they leave the page, it adds the results to the next `$pageview` or `$pageleave` event as properties that start with `$prev_pageview_`:
 
 | Property | What it measures |
 | --- | --- |
