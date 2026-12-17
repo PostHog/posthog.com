@@ -2543,6 +2543,10 @@ const posthogMcpNav = [
                 url: '/docs/model-context-protocol/claude-managed-authorization',
             },
             {
+                name: 'ChatGPT',
+                url: '/docs/model-context-protocol/chatgpt-managed-authorization',
+            },
+            {
                 name: 'For client developers',
                 url: '/docs/model-context-protocol/enterprise-managed-authorization-for-clients',
             },
@@ -5314,10 +5318,20 @@ export const docsMenu = {
                     color: 'salmon',
                 },
                 {
-                    name: 'Mobile recording modes',
+                    name: 'Mobile recording',
                     url: '/docs/session-replay/mobile',
                     icon: 'IconPhone',
                     color: 'blue',
+                    children: [
+                        {
+                            name: 'Overview',
+                            url: '/docs/session-replay/mobile',
+                        },
+                        {
+                            name: 'Wireframe mode (deprecated)',
+                            url: '/docs/session-replay/wireframe-mode',
+                        },
+                    ],
                 },
                 {
                     name: 'Privacy and retention',
@@ -6189,6 +6203,10 @@ export const docsMenu = {
                             url: '/docs/error-tracking/installation/node',
                         },
                         {
+                            name: 'Bun',
+                            url: '/docs/error-tracking/installation/bun',
+                        },
+                        {
                             name: '.NET',
                             url: '/docs/error-tracking/installation/dotnet',
                         },
@@ -6326,6 +6344,10 @@ export const docsMenu = {
                         {
                             name: 'Node.js',
                             url: '/docs/error-tracking/upload-source-maps/node',
+                        },
+                        {
+                            name: 'Bun',
+                            url: '/docs/error-tracking/upload-source-maps/bun',
                         },
                         {
                             name: 'React Native',
@@ -7844,11 +7866,11 @@ export const docsMenu = {
                     color: 'purple',
                 },
                 {
-                    name: 'Clusters',
+                    name: 'Patterns',
                 },
                 {
-                    name: 'Clusters overview',
-                    url: '/docs/ai-observability/clusters',
+                    name: 'Patterns overview',
+                    url: '/docs/ai-observability/patterns',
                     icon: 'IconCompass',
                     color: 'salmon',
                 },

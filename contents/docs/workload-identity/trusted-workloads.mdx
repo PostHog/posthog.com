@@ -18,7 +18,7 @@ Each trust policy has:
 - **Subject** and **name**: the ID and the readable name of the workload. For GitHub Actions and Depot CI, these are the `repository_id` and `repository` claims. For GitLab.com, they're `project_id` and `project_path`. Both must match. The ID never changes, so a new repository with the name of a deleted one doesn't match. For a [custom OIDC issuer](/docs/workload-identity/custom-issuer), the subject is the token's `sub`.
 - **Conditions**: claims the token must have, each with an exact value, such as a branch or an environment.
 - **Scopes**: every token from the policy gets all of these scopes, and no others.
-- **Service account**: the [service account](/docs/workload-identity#act-as-a-service-account) that the policy's tokens act as. Without one, they act as the organization's oldest owner.
+- **Service account**: the [service account](/docs/workload-identity#act-as-a-service-account) that the policy's tokens act as. Every policy has one.
 
 ## How conditions match
 
@@ -49,18 +49,20 @@ A workload can never get privileged and hidden scopes, such as `llm_gateway`. A 
 
 - `workload_trust_policy` and `workload_trust_policy_request`.
 - `project:write`, which can rotate the project's secret token.
-- `user:write`, which changes the account of the service account or organization owner that the token acts as.
+- `user:write`, which changes the account of the service account that the token acts as.
 - `task:write`, `conversation:write`, `signal_scout:write`, `business_knowledge:write`, `autoresearch:write` and `hog_flow:write`. These start agent runs with their own tokens, which last longer. A workflow can create a task.
 - `streamlit_app`, which gives out a one-hour token for a running app.
-- `webhook:write`, `batch_export:write` and `subscription:write`. These set up data feeds or emails that continue after the token expires.
+- `webhook:write`, `batch_export:write`, `subscription:write`, `hog_function:write` and `plugin:write`. These set up data feeds, destinations or emails that continue after the token expires.
 - `sharing_configuration`, because a public sharing link continues to work after the token expires.
-- `conversation:read` and `task:read`. A workload token without a service account acts as an organization owner, and these scopes read that person's private PostHog AI conversations and tasks.
+- `conversation:read` and `task:read`, which read private PostHog AI conversations and tasks.
+
+A policy saved before one of these scopes joined the list keeps working, but its tokens don't get that scope.
 
 ## Asking an admin for a trusted workload
 
 Any project member can ask for a trusted workload. A request grants nothing. It gives you an approval link to send to an organization admin or owner.
 
-The admin opens the link and reviews the policy and who asked for it. For a request made with an OAuth token, the page also shows the app. The admin then approves or rejects the request. Approval creates the trust policy without a service account. To make its tokens act as a [service account](/docs/workload-identity#act-as-a-service-account), edit the policy in settings and select one.
+The admin opens the link and reviews the policy and who asked for it. For a request made with an OAuth token, the page also shows the app. The admin then approves or rejects the request. Approval creates the trust policy and a new [service account](/docs/workload-identity#act-as-a-service-account) for its tokens to act as. The account is named after the policy and its provider.
 
 - A request expires after 24 hours.
 - You can't edit a request.

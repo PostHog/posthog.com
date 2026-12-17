@@ -3,27 +3,13 @@ title: GitHub
 platformLogo: github
 ---
 
-import Tab from 'components/Tab'
-
 The PostHog GitHub App connects your GitHub organization or account to PostHog. Several products build on it:
 
-- **Self-driving and PostHog Desktop** run agents against your repositories, open pull requests, and post review comments.
+- **Self-driving** runs agents against your repositories, open pull requests, and post review comments.
 - **Error tracking** creates GitHub issues from errors and links pull requests back to them.
 - **Data warehouse** syncs issues, pull requests, and commits from your repositories as tables.
 
-You can connect GitHub from the PostHog web app or from PostHog Desktop. Both use the same installation, so a connection made in one shows up in the other. Pick where you're connecting from:
-
-<Tab.Group tabs={['Web', 'Desktop']}>
-
-<Tab.List>
-
-<Tab>Web</Tab>
-<Tab>Desktop</Tab>
-
-</Tab.List>
-<Tab.Panels>
-
-<Tab.Panel>
+You connect GitHub from the PostHog web app.
 
 ### Where GitHub lives in the web app
 
@@ -67,56 +53,6 @@ Connecting GitHub for a project needs admin access. Without it, the GitHub integ
 
 Read [What disconnecting does](#what-disconnecting-does) before you confirm.
 
-</Tab.Panel>
-<Tab.Panel>
-
-### Where GitHub lives in PostHog Desktop
-
-Open **Settings** → **GitHub**. The page has two sections:
-
-- **Project connection** is the installation this project uses for Self-driving and cloud tasks. Project admins manage it.
-- **Your GitHub account** lists the personal installations linked to your PostHog user, which agents use to act as you.
-
-**Advanced settings in PostHog** at the bottom of the page opens the same integration in the web app.
-
-<!-- TODO(screenshot): Settings → GitHub in PostHog Desktop showing the project connection and personal account sections -->
-
-### Connect the app
-
-1. Under **Project connection**, click **Connect GitHub**.
-2. GitHub asks which organization or account to install the app on, and which repositories it can access.
-3. After you approve, GitHub sends you back to PostHog Desktop. The row shows the account name and its repository access, and **Manage** opens the installation on GitHub.
-
-Connecting as a project admin also links your personal account to the same installation, so you don't need to connect twice.
-
-To add a personal connection on its own, click **Connect GitHub** in the **Your GitHub account** section. Members who aren't project admins only get a personal connection this way. The project stays unconnected until an admin connects it.
-
-### If the app is already installed on GitHub
-
-The app installs once per organization, so a second PostHog project can't install it again. Click **Advanced settings in PostHog** to open the web app, where the integration card offers **Connect to [project]** for an installation PostHog can already see.
-
-### If you're not an organization owner
-
-GitHub only lets organization owners install apps. If you're a member, GitHub records an install request and notifies the owners instead of installing.
-
-Back in PostHog Desktop, the **Project connection** section shows a notice that GitHub sent your request to your organization owners, with **Copy message for your org owner** so you can nudge one. Once an owner approves, the notice changes and you click **Finish connecting** to link the installation to your project.
-
-<!-- TODO(screenshot): the waiting-for-approval notice in PostHog Desktop with the copy-message button -->
-
-### If you're not a project admin
-
-Connecting GitHub for a project needs admin access. Without it, the **Project connection** section shows a short form instead of a connect button. Write why you need it and click **Ask a project admin**. Your project admins get an email and can connect it for you.
-
-### Disconnect
-
-Each connection row has a **Disconnect** button, in both the **Project connection** and **Your GitHub account** sections. Read [What disconnecting does](#what-disconnecting-does) before you confirm.
-
-</Tab.Panel>
-
-</Tab.Panels>
-
-</Tab.Group>
-
 ## All repositories or selected repositories
 
 GitHub asks whether the app can see **all repositories** in the account or **only select repositories**. PostHog shows which one you picked:
@@ -126,7 +62,7 @@ GitHub asks whether the app can see **all repositories** in the account or **onl
 
 <!-- TODO(screenshot): a connection row showing "All repositories in PostHog (706)" -->
 
-To change the selection later, open the installation on GitHub (**Manage on GitHub** in the web app, **Manage** in PostHog Desktop). PostHog picks up the change on the next refresh.
+To change the selection later, open the installation on GitHub (**Manage on GitHub** in the web app). PostHog picks up the change on the next refresh.
 
 The app requests read access to metadata and read and write access to code, issues, and pull requests. GitHub shows the exact list on the install screen.
 

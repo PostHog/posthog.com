@@ -1,0 +1,42 @@
+.careers-handbook-cover {
+    transition: filter 300ms ease-out;
+}
+
+a:hover .careers-handbook-cover,
+a:focus-visible .careers-handbook-cover {
+    filter: brightness(1.06) drop-shadow(0 0 16px rgb(255 255 255 / 0.45));
+}
+
+@keyframes careers-handbook-float {
+    from {
+        transform: translate3d(0, 0, 0) rotate(-0.5deg);
+    }
+    to {
+        transform: translate3d(0, -12px, 0) rotate(0.5deg);
+    }
+}
+
+@keyframes careers-handbook-drift {
+    from {
+        transform: translate3d(-5px, 0, 0) rotate(0.01deg);
+    }
+    to {
+        transform: translate3d(5px, 0, 0) rotate(0.01deg);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .careers-handbook-cover {
+        animation: careers-handbook-float 3.6s ease-in-out infinite alternate;
+    }
+
+    .careers-handbook-drift {
+        animation: careers-handbook-drift 5.8s ease-in-out infinite alternate;
+    }
+
+    .careers-handbook-cover,
+    .careers-handbook-drift {
+        will-change: transform;
+        backface-visibility: hidden;
+    }
+}

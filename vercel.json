@@ -1,4 +1,6 @@
 {
+    "installCommand": "PUPPETEER_SKIP_DOWNLOAD=1 pnpm install --frozen-lockfile",
+    "buildCommand": "gatsby clean && NODE_OPTIONS=\"--network-family-autoselection-attempt-timeout=5000 $NODE_OPTIONS\" pnpm build && test -s public/llms-full.txt",
     "git": {
         "deploymentEnabled": {
             "master": true,
@@ -578,6 +580,11 @@
         {
             "source": "/pocket-guides/ai-observability/prompts-and-offline-evaluations.md",
             "destination": "/learn/ai-observability/pocket-guide/offline-evaluations.md",
+            "permanent": true
+        },
+        {
+            "source": "/docs/ai-observability/clusters:ext(\\.md)?",
+            "destination": "/docs/ai-observability/patterns:ext?",
             "permanent": true
         },
         {
@@ -3237,11 +3244,16 @@
         },
         {
             "source": "/product-features/self-hosted",
-            "destination": "/product-os"
+            "destination": "/warehouse"
         },
         {
             "source": "/product-features/event-autocapture",
-            "destination": "/product-os"
+            "destination": "/warehouse"
+        },
+        {
+            "source": "/product-os",
+            "destination": "/warehouse",
+            "statusCode": 301
         },
         {
             "source": "/product-features/trends",
@@ -4671,7 +4683,7 @@
         },
         {
             "source": "/product-os/features",
-            "destination": "/product-os"
+            "destination": "/warehouse"
         },
         {
             "source": "/docs/integrate/webhooks:ext(\\.md)?",

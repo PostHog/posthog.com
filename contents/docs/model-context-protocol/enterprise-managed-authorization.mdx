@@ -22,6 +22,7 @@ Enterprise-managed authorization is available to organizations on the Scale or E
 ## Client guides
 
 - [Claude](/docs/model-context-protocol/claude-managed-authorization): Claude-issued identity, or IdP-issued identity through Okta.
+- [ChatGPT](/docs/model-context-protocol/chatgpt-managed-authorization): OpenAI-issued identity, or IdP-issued identity through Okta.
 
 For another client, follow its enterprise-managed authorization docs, together with [Set up PostHog](#set-up-posthog) and [Set up your MCP client](#set-up-your-mcp-client) on this page.
 
@@ -30,7 +31,7 @@ For another client, follow its enterprise-managed authorization docs, together w
 The identity source signs an ID-JAG that tells PostHog who the signed-in user is. PostHog supports two kinds:
 
 - **IdP-issued:** your identity provider, such as Okta, issues the ID-JAG. You control access with the assignments and scopes in your identity provider.
-- **Client-issued:** the MCP client issues the ID-JAG itself, under an issuer URL that is unique to your organization in that client. You don't need an identity provider or SSO. Claude supports this as **Claude-issued** identity.
+- **Client-issued:** the MCP client issues the ID-JAG itself, under an issuer URL that is unique to your organization in that client. You don't need an identity provider or SSO. Claude supports this as **Claude-issued** identity, and ChatGPT as **OpenAI-issued** identity.
 
 PostHog handles both kinds the same way. It trusts the issuer URL in your XAA configuration, whether you enter it yourself or the client registers it with [automatic setup](#automatic-setup).
 
@@ -50,17 +51,18 @@ To create the XAA configuration yourself:
 1. Go to [**Organization settings → Authentication**](https://app.posthog.com/settings/organization-authentication). You need to be an organization admin.
 2. Under **Authentication domains**, add and verify your email domain if it isn't verified yet. See the [SSO docs](/docs/settings/authentication/sso) for the steps.
 3. Find **XAA authentication** and click **Configure**.
-4. Set **Identity provider issuer URL** to the issuer of your identity source.
-5. Under **Domains**, choose the domains your members use.
-6. Click **Save configuration**.
+4. Under **Identity source**, choose **Claude** or **ChatGPT** for client-issued identity, or **Other identity provider** for an identity provider such as Okta.
+5. Set **Identity provider issuer URL** to the issuer of your identity source.
+6. Under **Domains**, choose the domains your members use.
+7. Click **Save configuration**.
 
-You can leave **JWKS URL** and **Allowed client IDs** empty. PostHog finds the signing keys from the issuer URL. The [ID-JAG reference](/docs/settings/authentication/id-jag#2-configure-the-trusted-idp) explains each field.
+You can leave **JWKS URL** and **Allowed client IDs** empty. PostHog finds the signing keys from the issuer URL. If you choose **Claude** or **ChatGPT**, PostHog hides these two fields until you click **Show JWKS URL and allowed client IDs**. The [ID-JAG reference](/docs/settings/authentication/id-jag#2-configure-the-trusted-idp) explains each field.
 
 ### Automatic setup
 
 A client that issues its own ID-JAGs can register its issuer URL for you, so you don't paste it. The client sends you to a PostHog consent screen, where an organization admin approves it. PostHog then creates a read-only XAA configuration for all of the organization's verified domains, tagged with the client's name. To stop trusting the client, delete that configuration.
 
-Only clients that PostHog approves can request this, with the `ema_issuer:manage` scope. Claude is the first: click **Connect PostHog** in Claude's setup guide for the PostHog connector. See [Claude automatic setup](/docs/model-context-protocol/claude-managed-authorization#automatic-setup).
+Only clients that PostHog approves can request this, with the `ema_issuer:manage` scope. Claude is the first: click **Connect PostHog** in Claude's setup guide for the PostHog connector. See [Claude automatic setup](/docs/model-context-protocol/claude-managed-authorization#automatic-setup). ChatGPT doesn't offer automatic setup yet, so you [set it up manually](/docs/model-context-protocol/chatgpt-managed-authorization#manual-setup).
 
 If you build an MCP client and want to offer automatic setup, see [automatic setup for clients](/docs/model-context-protocol/enterprise-managed-authorization-for-clients).
 
@@ -106,6 +108,7 @@ Your users never see a PostHog authorization prompt. For what PostHog checks, ho
 ## Further reading
 
 - [Connect Claude with enterprise-managed authorization](/docs/model-context-protocol/claude-managed-authorization)
+- [Connect ChatGPT with enterprise-managed authorization](/docs/model-context-protocol/chatgpt-managed-authorization)
 - [ID-JAG (XAA) authentication](/docs/settings/authentication/id-jag) – the reference for the PostHog side
 - [MCP Enterprise-Managed Authorization extension](https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization)
 - [MCP server overview](/docs/model-context-protocol)

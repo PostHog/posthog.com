@@ -13,6 +13,7 @@ export type CarouselProps = {
     label: string
     slidesPerView?: 1 | 2 | 3 | 4
     peek?: boolean | 'both'
+    peekWidth?: string
     autoplay?: number
     dots?: boolean
     arrows?: boolean
@@ -68,6 +69,7 @@ export function Carousel({
     label,
     slidesPerView = 1,
     peek = false,
+    peekWidth = PEEK_WIDTH,
     autoplay = 0,
     dots = true,
     arrows = false,
@@ -308,7 +310,7 @@ export function Carousel({
                     style={
                         {
                             '--carousel-gap': SLIDE_GAP,
-                            '--carousel-peek': PEEK_WIDTH,
+                            '--carousel-peek': peekWidth,
                             '--carousel-peeks': peeks,
                         } as CSSProperties
                     }

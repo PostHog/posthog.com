@@ -93,12 +93,12 @@ Leave this screen open. You come back to it in step 3.
 1. In PostHog, go to [**Organization settings → Authentication**](https://app.posthog.com/settings/organization-authentication).
 2. Under **Authentication domains**, add and verify your email domain if it isn't verified yet. See the [SSO docs](/docs/settings/authentication/sso) for the steps.
 3. Find **XAA authentication** and click **Configure**.
-4. Give the configuration a name, such as `Claude MCP connector`.
+4. Under **Identity source**, choose **Claude**. PostHog names the configuration `Claude`, and hides the fields that Claude doesn't need.
 5. Paste the issuer URL from Claude into **Identity provider issuer URL**.
 6. Under **Domains**, choose **Selected domains** and pick the domain your Claude members use.
 7. Click **Save configuration**.
 
-You only need to fill in the issuer URL and the domains. Leave **JWKS URL** and **Allowed client IDs** empty. PostHog finds Claude's signing keys from the issuer URL.
+You only need to fill in the issuer URL and the domains. PostHog finds Claude's signing keys from the issuer URL. If the URL doesn't start with `https://identity.anthropic.com/issuers/`, PostHog shows a warning.
 
 <ProductScreenshot
     imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/pasted_image_2026_11_12_T22_03_21_255_Z_8cce077df5.png"
