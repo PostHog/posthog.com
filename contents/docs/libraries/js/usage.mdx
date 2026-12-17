@@ -176,6 +176,14 @@ Session Replay records DOM changes automatically when enabled in your project se
 posthog.startSessionRecording()
 ```
 
+Sessions and session replay only count clicks, key presses, scrolls, and touches as activity. If users interact without DOM input, for example by voice, call [markUserActivity](/docs/libraries/js/1.x.x#posthogmarkuseractivity) while they are engaged. It keeps the session from timing out, and while replay records, it wakes an idle recording:
+
+```js-web
+speechToText.on('partial_transcript', () => posthog.markUserActivity('user_speech'))
+```
+
+The SDK ignores calls while the page is not visible and calls less than a second apart. The optional label shows on the recording timeline. It must be up to 64 letters, digits, `_`, `.`, or `-`, or the SDK drops it. Replay masking does not apply to the label, so pass a fixed label, never what the user said or who they are.
+
 See [Session Replay docs](/docs/session-replay), [privacy controls](/docs/session-replay/privacy), and [Session replay](/docs/libraries/js/1.x.x#session-replay) in the reference.
 
 <span id="error-tracking" />
