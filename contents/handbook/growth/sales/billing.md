@@ -76,7 +76,7 @@ In either of the above scenarios the account owner needs to take action to ensur
 
 You can find a list of failed and overdue payments <PrivateLink url='https://us.posthog.com/project/2/insights/qEt5N1xg'>in PostHog</PrivateLink>
 
-> The <SmallTeam slug="finance" /> owns collections and failed payment recovery. Finance decides how and when we chase an unpaid invoice. The steps below are the default process. If a customer asks for a different plan, ask finance before you agree to it. RevOps still owns refunds and credits, but billing support issues credit notes on overdue pay-as-you-go invoices.
+> The <SmallTeam slug="finance" /> owns collections and failed payment recovery. Finance decides how and when we chase an unpaid invoice. The steps below are the default process. If a customer asks for a different plan, ask finance before you agree to it. RevOps still owns refunds and credits.
 
 #### Automated reminders and alerts
 
