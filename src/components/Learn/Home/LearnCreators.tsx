@@ -266,7 +266,7 @@ export default function LearnCreators(): JSX.Element {
                 to={`mailto:${CREATORS_EMAIL}`}
                 hoggieLines={CREATOR_HOG_LINES}
                 hoggieLinesOnly
-                boxColor="bg-brand-purple-lighter"
+                boxColor="bg-light-blue"
                 className="!mt-16"
             />
         </section>
