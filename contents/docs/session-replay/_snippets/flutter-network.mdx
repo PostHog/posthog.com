@@ -4,7 +4,7 @@ Flutter doesn't capture network requests automatically. To record them, add one 
 
 | Your app uses | Add | Package |
 | --- | --- | --- |
-| [Dio](https://pub.dev/packages/dio) | `PostHogDioInterceptor` | `posthog_dio` |
+| [Dio](https://pub.dev/packages/dio) | `dio.addPostHog()` | `posthog_dio` |
 | [`package:http`](https://pub.dev/packages/http) | `PostHogHttpClient` | `posthog_http` |
 | Several clients, or packages you don't control | `PostHogHttpOverrides` | `posthog_http` |
 | A client none of these cover | `Posthog().captureNetworkRequest()` | `posthog_flutter` |
@@ -36,18 +36,37 @@ Install the package:
 flutter pub add posthog_dio
 ```
 
-Then add `PostHogDioInterceptor` to your `Dio` instance:
+Then call `addPostHog()` on your `Dio` instance:
 
 ```dart
 import 'package:dio/dio.dart';
 import 'package:posthog_dio/posthog_dio.dart';
 
-final dio = Dio()..interceptors.add(PostHogDioInterceptor());
+final dio = Dio()..addPostHog();
 ```
 
-Add the interceptor last. Interceptors added after it run their request work inside the measured time.
+`addPostHog()` wraps the current `httpClientAdapter`. Call it last, after you set or configure that adapter, for example for a proxy or certificate pinning:
 
-The recorded duration ends when Dio has read and decoded the response body.
+```dart
+import 'dart:io';
+
+import 'package:dio/dio.dart';
+import 'package:dio/io.dart';
+import 'package:posthog_dio/posthog_dio.dart';
+
+final dio = Dio()
+  ..httpClientAdapter = IOHttpClientAdapter(
+    createHttpClient: () =>
+        HttpClient()..findProxy = (uri) => 'PROXY localhost:8888',
+  )
+  ..addPostHog();
+```
+
+Things to know:
+
+- Replacing `dio.httpClientAdapter` after `addPostHog()` stops the recording. Casting it to a concrete adapter, such as `IOHttpClientAdapter`, throws.
+- The order of your interceptors doesn't matter.
+- Each attempt that reaches the adapter is recorded, so retries show up as separate requests. Requests that an interceptor answers from a cache, or stops before they're sent, aren't recorded.
 
 ## package:http
 
@@ -85,11 +104,10 @@ Things to know:
 - `close()` also closes the inner client.
 - The measured time covers everything `inner` does, such as retries or token refreshes in a wrapping client. To time each attempt on its own, pass the plain network client as `inner`.
 - Wrap a client only once. If you install `PostHogHttpClient` with `runWithClient`, a `PostHogHttpClient()` created inside that zone wraps it again and records each request twice.
-- The recorded duration ends when the response headers arrive.
 
 ## All dart:io requests
 
-`PostHogHttpOverrides` records every `dart:io` `HttpClient` request in the current isolate with one call, so you don't have to wrap each client. It ships in the `posthog_http` package.
+`PostHogHttpOverrides` records every `dart:io` `HttpClient` request in the main isolate with one call, so you don't have to wrap each client. It ships in the `posthog_http` package.
 
 ```dart
 import 'package:flutter/material.dart';
@@ -101,25 +119,27 @@ void main() {
 }
 ```
 
-Call `install()` in `main`, before the first request. It works before or after `Posthog().setup()`. If your app sets its own `HttpOverrides`, call `install()` after it. Calling it again does nothing.
+Call `install()` in `main`, before your app or its dependencies create any HTTP client. A client created earlier, such as an `http.Client()` singleton, isn't recorded. `install()` works before or after `Posthog().setup()`. If your app sets its own `HttpOverrides`, call `install()` after it. Calling it again does nothing.
 
 It records:
 
 - `package:http` and Dio requests made with their default clients
 - Network images (`Image.network`) and `NetworkAssetBundle` requests
-- Requests from third-party Dart packages
+- Requests from third-party Dart packages that use `HttpClient`
 
-The recorded duration ends when the response headers arrive.
+> **Note:** Use the hook or an adapter (`PostHogHttpClient`, `dio.addPostHog()`), not both. Both record the same request, so it shows up twice. The exception is an adapter the hook can't see: one over a native client such as `cupertino_http` or `cronet_http`, or a Dio HTTP/2 adapter.
 
-> **Note:** Use the hook or an adapter (`PostHogHttpClient`, `PostHogDioInterceptor`), not both. Both record the same request, so it shows up twice. The exception is an adapter over a native client such as `cupertino_http` or `cronet_http`, which the hook can't see.
+> **Warning:** The hook records every URL with its query string, including URLs your own code doesn't build. A presigned `Image.network` URL or a third-party package can carry a token in the query string, and the recording keeps it. The hook has no URL filter. If your app fetches URLs that carry tokens, skip the hook and wrap only the clients that don't send them.
 
 The hook doesn't record:
 
 - Requests made by native code
 - Requests made through `cupertino_http`, `cronet_http`, the Dio native adapter, the Dio HTTP/2 adapter, or gRPC
-- Requests in other isolates – each isolate needs its own `install()`
+- Requests in other isolates, even if you call `install()` there
+- Requests from clients created before `install()`
 - Requests made after your app sets another `HttpOverrides`, which replaces this one
-- Requests inside an `HttpOverrides.runZoned` zone that sets its own `createHttpClient`
+- Requests inside an `HttpOverrides.runZoned` zone that was created before `install()` or sets its own `createHttpClient`
+- Requests inside an `HttpOverrides.runWithHttpOverrides` zone
 - The later requests of a redirect you follow by hand with `HttpClientResponse.redirect()` – only the first request is recorded
 
 ## Other HTTP clients
@@ -164,9 +184,10 @@ Pass a null `statusCode` when there was no response, and a null `transferSize` w
 
 For each request, the SDK records the URL, method, status code, duration, and transfer size. It doesn't record headers or bodies.
 
-- **URLs** - Credentials in the URL (`user:password@`) are removed. Everything else is kept, including the query string and fragment.
-- **Failed requests** - A request that fails with no response is recorded without a status code.
-- **Redirects** - A redirect that the client follows inside one request is recorded as one request, with the original URL and the final status code.
-- **PostHog requests** - The SDK's own requests to PostHog don't go through these adapters, so they aren't recorded.
+- **URLs** – Credentials in the URL (`user:password@`) are removed. The query string is kept. The adapters also remove the fragment (`#...`), but `captureNetworkRequest` keeps it.
+- **Duration** – The adapters stop timing when the response headers arrive. Reading and decoding the body isn't included.
+- **Failed requests** – A request that fails with no response is recorded without a status code.
+- **Redirects** – A redirect that the client follows inside one request is recorded as one request, with the original URL and the final status code.
+- **PostHog requests** – The SDK's own requests to PostHog don't go through these adapters, so they aren't recorded.
 
 > **Warning:** Query strings are recorded as they are. Don't put secrets, such as tokens or API keys, in query strings.
