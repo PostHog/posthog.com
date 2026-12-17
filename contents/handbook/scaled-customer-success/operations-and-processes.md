@@ -58,44 +58,7 @@ The last three are not numbered, as they happen "outside" of the regular pipelin
 
 You don't need to keep tags or dates in step by hand. `Onboarding:: Stage reactor` does it on every stage change: it adds `onboarding lead` on stages 1 and 2, swaps it for `onboarding completed` at the end, and stamps the date the account first reached each stage. The first teammate to email an unassigned stage 1 or 2 account from their own inbox becomes its **Onboarding specialist**, and the specialist is cleared when the account is completed or handed to sales.
 
-On day 14 of the journey, the email sequence sets the `Check-in` **Onboarding Status** property. It serves us as a visual helper and reminder to circle back to the account, see if our advice was followed, record a Loom video, or share some extra resources. It's a great opportunity to re-engage customers and show them some other PostHog's capabilities that they may not know about. It clears on its own once you email the account.
-
-The complete Onboarding Journey runs in `Onboarding:: Email sequence`. The days count from when the account reaches `2. Onboarding Initiated`:
-
-| When | What happens |
-| -------- | -------- |
-| Entry, under $600 forecasted MRR | Email 1 (billing and implementation) goes out automatically, and the account moves to `2. Onboarding Initiated` |
-| Entry, $600 to $1,000 | Email 1 goes out automatically 7 days before the next bill |
-| Entry, $1,000 and up | No automated email. A person writes the first outreach, and the account moves to `2. Onboarding Initiated` once that email syncs |
-| Day 14 | `Check-in` status is set. Accounts between $500 and $600 also get email 2 |
-| Day 28 | Last chance: a nudge to book a call, plus PostHog AI. Skipped if the account was ever handed to sales |
-| Day 49 | Graduation, only for accounts that had a call with us or replied. Everyone else with no call booked and no team email in the last 7 days moves to `3. Onboarding Completed` with no email |
-| Day 60 | `Onboarding:: Close out finished sequences` moves anything still at stage 2, with no onboarding email in 14 days, to `3. Onboarding Completed` |
-
-When you write to a `1. New Account` from your own inbox, `Onboarding:: Set "Onboarding Initiated" when contacted by OS` moves it to stage 2 for you, and the sequence picks it up at the day 14 step. Your email reaches the account through the email sync, which can take a few hours to show up in the queue.
-
-Every automated email skips an account that has a CSM, AE or TAM, carries any tag containing `referral`, has no admin emails, has a call booked, or has **Onboarding opted out** set to Yes. From email 2 on, it also skips anyone the team emailed in the last 7 days, and email 1 also skips an account someone else at PostHog emailed in the last 30 days.
-
-Last chance prompts users to surface unanswered questions and book a session with us, and the Graduation email is a nice way to conclude the journey and point out other avenues where users can get help. It's also where we ask for feedback about our Onboarding.
-
-#### Email link tracking
-
-Every link in the automated onboarding emails carries UTM parameters, so we can measure what customers actually click and report on notebooks created and prompts clicked rather than calls booked. The scheme is `utm_source=onboarding`, `utm_medium=email`, `utm_campaign=onb_e1` through `onb_e4` (one value per email in the sequence), and `utm_content` naming the individual link:
-
-| Email | Tracked links (`utm_content`) |
-| -------- | -------- |
-| E1 - first outreach (cost + implementation) | `audit_prompt`, `billing`, `wizard_docs`, `calendly` |
-| E2 - second outreach (adoption) | `audit_prompt`, `calendly` |
-| E3 - last chance | `ai_assistant`, `prompts`, `calendly` |
-
-Where the numbers live:
-
-- The main view is the **Onboarding email link tracking** dashboard (<PrivateLink url="https://us.posthog.com/project/2/dashboard/1946614">link</PrivateLink>): per-email sections, per-link breakdowns, and all-time totals.
-- App links (the audit prompts, PostHog AI) sit behind a login: a logged-out click bounces to the sign-in page and its UTM properties are lost. The executive **Onboarding email link clicks (E1-E4)** insight (<PrivateLink url="https://us.posthog.com/project/2/insights/TKyFrkIR">link</PrivateLink>) therefore matches the campaign tag inside the page URL, which survives the redirect in double-encoded form, so every click counts whether or not the customer was logged in. A separate insight on the dashboard isolates the login-wall bounces.
-- Calendly clicks never reach PostHog. Calendly stores the UTMs on each booking instead, so filter the Calendly Meetings page by `utm_campaign` to attribute booked calls to emails.
-- The YouTube link in E3 is deliberately untracked (YouTube ignores UTM parameters, and we cannot read its analytics).
-
-The live email templates are in the Workflows <PrivateLink url="https://us.posthog.com/project/2/workflows/library">library</PrivateLink>. The templates are the canonical copies of the audit prompts and the full tracked URLs. We avoid pasting the tracked URLs here so stray clicks from this page do not pollute the data.
+All four automated onboarding emails (first outreach, second outreach, last chance, and graduation) come from `Onboarding:: Email sequence`, which also moves the account from `1. New Account` to `2. Onboarding Initiated` and on to `3. Onboarding Completed`. On day 14 it sets the `Check-in` status, our reminder to circle back to the account, see if our advice was followed, record a Loom video, or share some extra resources. Who gets which email, when, what makes one skip, and how the links are tracked are on the [Email sequence](/handbook/scaled-customer-success/email-sequence) page.
 
 #### Account analysis for outreach and meetings
 
@@ -146,19 +109,11 @@ We occasionally shift our attention to help customers who may need more urgent a
 
 #### How to stop automation
 
-If you're actively talking to a customer and don't want the next automated email to go out:
-
-- Set **Onboarding call booked** when there's a call on the calendar. Every automated email skips an account with a booked call.
-- Move the account to `3. Onboarding Completed` or `Sales Handoff`. Leaving stage 2 ends its run in the email sequence, so nothing else goes out.
-- If the customer asks us to stop emailing them, opt the account out. See [how to remove an account or a specific email](#how-to-remove-an-account-or-a-specific-email-from-our-onboarding-email-sequence).
-
-Never disable or archive `Onboarding:: Email sequence`. Turning it off doesn't stop the accounts waiting in it right away, but any account whose wait ends while it's off has its run canceled, so it never gets the rest of the sequence. If it does get turned off, turn it back on straight away: runs that haven't woken up yet carry on as normal ([how disabling works](/docs/workflows/automations/editing-live#turn-it-off)). To change it, [edit it in place](/docs/workflows/automations/editing-live).
+Email the customer from your own inbox, move the account out of stage 2, or opt it out. Each one is explained in [how to stop automation](/handbook/scaled-customer-success/email-sequence#how-to-stop-automation) on the Email sequence page, along with why you should never disable the workflow itself.
 
 #### How to remove an account or a specific email from our onboarding email sequence
 
-To remove the whole account, set **Onboarding opted out** to Yes. Every automated onboarding email skips it, except the [failed payment email](#failed-payments). To opt it back in, clear the property. Setting it to No works too, because the workflows only skip on Yes. Don't use **Onboarding opted out** for one person, because it stops emails to the whole account.
-
-To remove one person and keep emailing the rest of the account, [add their address to the suppression list](/docs/workflows/email/suppression) in <PrivateLink url="https://us.posthog.com/project/2/workflows/suppression">Workflows > Suppression</PrivateLink>. `Admin emails` and `Power Users` leave out anything on that list, so the person drops out after the next sync, and no workflow in project 2 emails them again. If an auto-reply says they left the company, they're most likely still an admin of the customer's organization, so the cleanest fix is for the customer to remove them.
+Set **Onboarding opted out** to Yes for the whole account, or add one person's address to the suppression list. The steps are in [how to remove an account or a specific email](/handbook/scaled-customer-success/email-sequence#how-to-remove-an-account-or-a-specific-email) on the Email sequence page.
 
 #### Failed payments
 
