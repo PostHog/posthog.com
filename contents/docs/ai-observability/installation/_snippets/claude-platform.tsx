@@ -139,10 +139,10 @@ const NEXT_STEPS = [
     },
     {
         icon: <IconDirectedGraph className="size-5" />,
-        title: 'Clusters',
+        title: 'Patterns',
         description: 'Group similar conversations to see what people ask your agent most.',
         cta: 'Find patterns',
-        to: '/docs/ai-observability/clusters',
+        to: '/docs/ai-observability/patterns',
     },
     {
         icon: <IconThumbsUp className="size-5" />,

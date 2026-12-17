@@ -1,113 +1,138 @@
 ---
-title: Clusters
+title: Patterns
 ---
 
-Clusters group similar [traces](/docs/ai-observability/traces) and [generations](/docs/ai-observability/generations) so you can find recurring topics and problems.
+Patterns group similar [traces](/docs/ai-observability/traces) and [generations](/docs/ai-observability/generations) so you can find recurring topics and problems. You decide what the items in a pattern should have in common, such as what users were trying to do or where things went wrong.
 
-## Why use clusters?
+> **Note:** Patterns was previously called Clusters. The feature works the same way, with the addition of a [focus](#steer-patterns-with-a-focus) for each configuration.
+
+## Why use patterns?
 
 - **Discover usage patterns** – See what users are actually asking your LLM to do.
-- **Find problem areas** – Identify clusters with high error rates, costs, or latency.
+- **Find problem areas** – Identify patterns with high error rates, costs, or latency.
+- **Ask a specific question** – Steer grouping toward intent, outcome, issues, capability gaps, or your own question.
 - **Monitor trends** – Daily runs show how usage patterns evolve over time.
-- **Surface outliers** – Items that don't fit any cluster are flagged as unusual behavior.
+- **Surface outliers** – Items that don't fit any pattern are flagged as unusual behavior.
 
-## Enable clustering
+## Enable Patterns
 
 Before you start, [capture LLM events](/docs/ai-observability/installation) and enable AI data processing for your organization, as required for [trace summarization](/docs/ai-observability/summarization).
 
-Go to **AI Observability** > **Clusters** and enable clustering for your project. PostHog creates default clustering jobs for traces and generations. Each job defines which data to group, such as traces from a specific model or generations from one feature. Open **Manage jobs** to customize them.
+Go to **AI Observability** > **Patterns** and enable Patterns for your project. PostHog creates default configurations for traces and generations. Each configuration defines which data to group and what the items in a pattern should have in common. Click **Configurations** to customize them.
 
-Jobs run daily, so results don't appear immediately. Keep sending events after enabling clustering. PostHog doesn't automatically process your older traces when you enable it.
+Patterns runs daily, so results don't appear immediately. Keep sending events after you enable it. PostHog doesn't automatically process your older traces when you enable it.
 
-## How clusters work
+## How patterns work
 
-1. Each enabled job selects recent data that matches its analysis level and filters.
-2. Similar items are grouped together based on their content.
-3. AI generates a title and description for each cluster.
-4. Metrics like average cost, latency, token usage, and error rate are computed per cluster.
+1. Each enabled configuration selects recently sampled data that matches its scope and filters.
+2. Each item is summarized. If the configuration has a focus, the summary concentrates on it.
+3. Items with similar summaries are grouped together.
+4. AI generates a title and description for each pattern, guided by the focus.
+5. Metrics like average cost, latency, token usage, and error rate are computed per pattern.
 
-### Minimum data per job
+### Minimum data per configuration
 
-| Analysis level | Minimum                              | Analysis window |
-| -------------- | ------------------------------------ | --------------- |
-| Traces         | 10 traces                            | Last 7 days     |
-| Generations    | 10 generations from different traces | Last 7 days     |
+| Scope       | Minimum                              | Analysis window |
+| ----------- | ------------------------------------ | --------------- |
+| Traces      | 10 traces                            | Last 7 days     |
+| Generations | 10 generations from different traces | Last 7 days     |
 
 These minimums apply after filtering.
-Enough data alone doesn't guarantee a cluster: the items must also be similar enough to form groups.
+Enough data alone doesn't guarantee a pattern: the items must also be similar enough to form groups.
 
-### Before clusters appear
+### Before patterns appear
 
-If no clusters appear, open **Manage jobs** and check that a job is enabled and its filters match enough data to meet the minimum above.
+If no patterns appear, click **Configurations** and check that a configuration is enabled and its filters match enough data to meet the minimum above.
 
-You can turn clustering off from the **No clusters yet** page or the **Jobs** panel. This stops future runs and keeps existing results available.
+You can turn Patterns off with the toggle on the Patterns page. This stops future runs and keeps existing results available.
 
-## Viewing clusters
+## Pattern configurations
 
-Navigate to **AI Observability** > **Clusters** to see the overview.
+Click **Configurations** on the Patterns page to see, create, and edit configurations. You can create up to 10 configurations per project.
 
-### Managing clustering jobs
+To create one, click **New configuration**. Start from scratch or pick a suggested question:
 
-Click **Jobs** in the Clusters view, or **Manage jobs** before your first clusters appear.
+| Suggested question  | What it asks                        |
+| ------------------- | ----------------------------------- |
+| **Intent**          | What are users trying to do?        |
+| **Outcome**         | Did users get what they needed?     |
+| **Issues**          | Where did things go wrong?          |
+| **Capability gaps** | What couldn't the AI do for users?  |
 
-Each job has the following settings:
+A suggested question fills in the name and focus. You can edit both before you save.
 
-- **Name** – A label to identify the job (e.g. "Production GPT-4o")
-- **Analysis level** – Whether to cluster traces (entire conversations) or generations (individual LLM calls)
-- **Event filters** – Property filters that select the data to include (leave empty to include all eligible data)
-- **Enabled** – Toggle a job on or off without deleting it
+Each configuration has the following settings:
 
-You can create up to 10 clustering jobs per project.
-The run selector includes the job name so you can identify which job produced each run.
+- **Name** – A label to identify the configuration (e.g. "Support requests")
+- **Scope** – Whether to group traces (entire conversations) or generations (individual LLM calls)
+- **Focus** – What the items in the same pattern should have in common
+- **Filters** – Property filters that select the data to include (leave empty to include all eligible data)
+- **Configuration enabled** – Toggle a configuration on or off without deleting it
 
-### Analysis levels
+### Steer patterns with a focus
 
-Choose one analysis level for each job:
+The focus is a plain-language description of what items in the same pattern should have in common. For example, "the product feature the user asked about" groups traces by feature, even when the conversations look different.
 
-- **Traces** – Cluster entire conversations, giving you a high-level view of what users are doing.
-- **Generations** – Cluster individual LLM calls, useful for analyzing specific model interactions.
+PostHog uses the focus to write each item's summary and to name each pattern. Leave the focus blank to group items by overall similarity.
 
-PostHog no longer runs clustering on evaluation results. Results from earlier evaluation clustering runs still open from existing links.
+If you edit the focus of an existing configuration, the change applies to newly sampled items. Earlier runs keep their original focus.
 
-The analysis level is configured per job in the [jobs panel](#managing-clustering-jobs). You can also use the level toggle at the top of the Clusters page to filter which runs are displayed.
+### Scope
 
-### Scatter plot
+Choose one scope for each configuration:
 
-Click **Map** to show the interactive scatter plot beside the cluster table. Hover over a cluster row to highlight its dots.
+- **Traces** – Group entire conversations, giving you a high-level view of what users are doing.
+- **Generations** – Group individual LLM calls, useful for analyzing specific model interactions.
 
-Nearby dots represent items with similar content. The axes don't represent metrics such as cost or latency.
+PostHog no longer finds patterns in evaluation results. Results from earlier evaluation runs still open from existing links.
 
-| Feature        | Description                                                         |
-| -------------- | ------------------------------------------------------------------- |
-| Dots           | Each dot represents one trace or generation, color-coded by cluster |
-| Centroids      | Larger dots marking the center of each cluster                      |
-| Click dot      | Open the item in a drawer without leaving the cluster view          |
-| Click centroid | Navigate to the cluster detail page                                 |
-| Drag to zoom   | Zoom into a region of the plot                                      |
-| Double-click   | Reset zoom                                                          |
+## Viewing patterns
 
-### Cluster table
+Go to **AI Observability** > **Patterns** to see the overview.
 
-The table shows each cluster with:
+Use the configuration picker at the top of the page to switch between configurations. Each configuration has its own run history. Pick a run date to see the patterns from that run. Choose **All runs** to also see archived and unassigned runs.
 
-- **AI-generated title and description** summarizing the cluster's content
+Shared links to a run open the configuration that produced it.
+
+### Patterns table
+
+The table shows each pattern with:
+
+- **AI-generated title and description** summarizing the pattern's content
 - **Size** – Item count and percentage of total
 - **Metrics** – Average cost, average latency, and error rate
 
-Expand a row to preview its items. Click an item to inspect it in a drawer, or click the cluster title for the detail page.
+Expand a row to preview its items. Click an item to inspect it in a drawer, or click the pattern title for the detail page.
 
-Items that don't fit any cluster appear under **Outliers**.
+Items that don't fit any pattern appear as outliers.
 
-## Cluster detail page
+### Pattern map
 
-Click a cluster title or centroid to open the detail page. Here you'll find:
+The pattern map shows each item as a dot beside the patterns table. Expand the map for a larger view. Hover over a pattern row to highlight its dots.
 
-- **Cluster title, description, and item count** with the date range
-- **Focused scatter plot** showing only items in this cluster
+Nearby dots represent items with similar content. The axes don't represent metrics such as cost or latency.
+
+| Feature      | Description                                                         |
+| ------------ | ------------------------------------------------------------------- |
+| Dots         | Each dot represents one trace or generation, color-coded by pattern |
+| Centroids    | Larger dots marking the center of each pattern                      |
+| Click dot    | Open the item in a drawer without leaving the patterns view         |
+| Click centroid | Navigate to the pattern detail page                               |
+| Drag to zoom | Zoom into a region of the map                                       |
+| Double-click | Reset zoom                                                          |
+
+## Pattern detail page
+
+Click a pattern title or centroid to open the detail page. Here you'll find:
+
+- **Pattern title, description, and item count** with the date range
+- **Focused map** showing only items in this pattern
 - **Paginated item list** with summaries
 
-Click an item to inspect it in a drawer and move between items in the same cluster.
+Use the filters on the detail page to narrow the items shown by their properties. These filters don't change how patterns are found or affect future runs.
 
-## Clusters in trace view
+Click an item to inspect it in a drawer and move between items in the same pattern.
 
-When viewing an individual trace, the **Clusters** tab shows which cluster(s) that trace belongs to. This is useful for understanding what category a specific conversation falls into.
+## Patterns in trace view
+
+When viewing an individual trace, a chip at the top shows which pattern(s) that trace belongs to. This is useful for understanding what category a specific conversation falls into.
