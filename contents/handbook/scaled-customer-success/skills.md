@@ -12,8 +12,8 @@ These are the skills the <SmallTeam slug="scaled-customer-success">Scaled Custom
 | [Customer call follow-up](#customer-call-follow-up) | The follow-up email after a customer call | The skills store on our internal PostHog project | <TeamMember name="Magda Olszewska" showOnlyFirstName /> |
 | [Onboarding setup audit](#onboarding-setup-audit-and-value-audit) | The setup and cost notebook a new account gets with email 1 of the onboarding sequence | The skills store, run by the `Onboarding:: Email sequence` workflow | <TeamMember name="Daniel Danilov" showOnlyFirstName /> |
 | [Onboarding value audit](#onboarding-setup-audit-and-value-audit) | The notebook on getting more out of PostHog that goes with email 2 | The skills store, run by the `Onboarding:: Email sequence` workflow | <TeamMember name="Daniel Danilov" showOnlyFirstName /> |
-| [Scaled CS signals](#scouts) | Finding accounts above $20k ARR with no owner that just showed a billing moment | The skills store, run once a day by a scout | <TeamMember name="Magda Olszewska" showOnlyFirstName /> |
-| [Survey responses](#scouts) | Getting a negative product survey response from an account nobody manages in front of a person | The skills store, run every weekday by a scout | <TeamMember name="Magda Olszewska" showOnlyFirstName /> |
+| [Scaled CS signals](#scouts) | Finding unowned accounts above $20k ARR that just showed a billing moment | The skills store, run once a day by a scout | <TeamMember name="Magda Olszewska" showOnlyFirstName /> |
+| [Survey responses](#scouts) | Making sure a person sees a negative product survey response from an account nobody manages | The skills store, run every weekday by a scout | <TeamMember name="Magda Olszewska" showOnlyFirstName /> |
 
 When you build a skill the rest of the team should use, add a row and a section here.
 
@@ -83,20 +83,20 @@ mkdir -p ~/.claude/skills
 cp -r skills/skills/team/onboarding/posthog-customer-deep-dive ~/.claude/skills/
 ```
 
-Updates are never automatic. The skill checks its own version against the published one at most once a day and prints the update commands when you're behind.
+Updates are never automatic. The skill checks its own version against the published one at most once a day and prints the update commands when you're behind (`/plugin marketplace update PostHog-skills`, then `/plugin update posthog-customer-deep-dive@PostHog-skills`).
 
 ### Setup
 
 Two things are required:
 
 1. **The PostHog MCP**, signed in with your PostHog staff account. Register it with `claude mcp add --transport http posthog https://mcp.posthog.com/mcp -s user`, then run `/mcp` to log in ([docs](/docs/model-context-protocol/claude-code)).
-2. **Your own personal API keys**, one on US and one on EU, read-only is enough ([docs](/docs/api/personal-api-keys)). US and EU are separate instances, so a US key won't work on EU. Without the EU key, EU accounts still run, but their raw event reads come back as unavailable instead of measured.
+2. **Your own personal API key on US**, read-only is enough ([docs](/docs/api/personal-api-keys)), plus one on EU if you work EU accounts. US and EU are separate instances, so a US key won't work on EU. Without the EU key, EU accounts still run, but their raw event reads come back as unavailable instead of measured.
 
 Make your own keys. A personal key carries the identity of whoever created it, so using a colleague's attributes your queries to them and gives you their access instead of yours.
 
 Everything else is optional and gets skipped when it's set to `none`: Gong, your work calendar, Gmail, Clay, the GitHub CLI and Slack. On the first run the skill checks what you have, asks only for what it can't detect (your calendar ID and booking link), and writes your values to a personal config file outside the skill folder, so an update never overwrites them.
 
-The README has a numbered section for each tool, each ending with a check that proves it works.
+The README has a numbered section for each tool, most ending with a check that proves it works.
 
 ### Running it
 
@@ -134,15 +134,15 @@ A typical call-prep run looks like this:
 
 ### How it was built
 
-The first version shipped on 17 August 2026 with the rules that still hold it together: it only drafts, every number comes from a query run in that run, every product claim is checked against a live docs search, and the reads run in parallel through subagents. Prices, tiers, and where a setting lives are never written into the skill, so they can't go stale.
+The first version shipped on August 17, 2026 with the rules that still hold it together: it only drafts, every number comes from a query run in that run, every product claim is checked against a live docs search, and the reads run in parallel through subagents. Prices, tiers, and where a setting lives are never written into the skill, so they can't go stale.
 
-Version 1.1.0 added the daily version check. Version 2.0.0, on 19 October 2026, rebuilt it on PostHog alone after we left Vitally. That's when it could first see what onboarding itself had sent, and when your personal config moved outside the skill folder so an update can't overwrite it. Almost every release since has been a small fix from a real run.
+Version 1.1.0 added the daily version check. Version 2.0.0, on October 20, 2026, rebuilt it on PostHog alone after we left Vitally. That's when it could first see what onboarding itself had sent, and when your personal config moved outside the skill folder so an update can't overwrite it. Most releases since have been small fixes from real runs.
 
 ### How to maintain it
 
 - **When the data changes, the skill changes.** It reads Customer Analytics, the `onboarding_accounts_v8` model, the `Onboarding::` workflows, the email sync, and warehouse tables, so a changed stage value, property, column, or workflow step means a fix in the skill.
 - **Bump `version` in the skill's `.claude-plugin/plugin.json` in every PR.** `claude plugin update` compares that string and nothing else, so without the bump nobody's installed copy updates.
-- **Republish the store copy after a merge.** The copy the `@PostHog` Slack app runs doesn't follow `main`. The [README](https://github.com/PostHog/skills/blob/main/skills/team/onboarding/posthog-customer-deep-dive/README.md#maintaining-this-skill) has the steps.
+- **Republish the store copy after a merge.** The copy the `@PostHog` Slack app runs doesn't follow `main`. The [README](https://github.com/PostHog/skills/blob/main/skills/team/onboarding/posthog-customer-deep-dive/README.md#maintaining-this-skill) says what to publish and what to leave alone. Only the store copy's owners (Daniel, Magda, Jordan, and Mark) can publish it, so ask one of them.
 - **Say in the PR how you checked it.** Run a query or script change on real accounts first, and name what you didn't run.
 
 ### How to improve it
@@ -155,7 +155,7 @@ Run it on a real account and note what it got wrong. Fix the rule that failed, i
 
 ## Customer call follow-up
 
-The customer call follow-up skill writes the email after a call. It turns the call transcript into a recap with the recording link, answers to the open questions and the docs the customer needs, and hands it over as a page you paste into Gmail.
+The customer call follow-up skill (<PrivateLink url="https://us.posthog.com/project/2/skills/customer-call-followup">`customer-call-followup`</PrivateLink> in the skills store) writes the email after a call. It turns the call transcript into a recap with the recording link, answers to the open questions and the docs the customer needs, and hands it over as a page you paste into Gmail.
 
 ### What it does
 
@@ -186,9 +186,9 @@ The booking link, the survey link, the videos and the sign-off are Magda's, so s
 
 ## Onboarding setup audit and value audit
 
-`onboarding-setup-audit` and `onboarding-value-audit` are the two skills PostHog AI runs to write a notebook for an account in the onboarding sequence. Nobody runs them manually. The `Onboarding:: Email sequence` workflow starts the setup audit before email 1 and the value audit before email 2, waits 30 minutes, and links the notebook in the email if it's ready. If it isn't, the account gets the standard email, which links a PostHog AI prompt the customer can run themselves.
+`onboarding-setup-audit` and `onboarding-value-audit` are the two skills PostHog AI runs to write a notebook for an account in the onboarding sequence. Nobody runs them manually. The `Onboarding:: Email sequence` workflow starts the setup audit before email 1 and the value audit before email 2, waits 30 minutes, and links the notebook in the email if it's ready in time. If it isn't, or the organization hasn't approved AI data processing, the account gets the standard email, which links a PostHog AI prompt the customer can run themselves.
 
-Both run inside the customer's own project with read-only access, look at the last 30 complete days, grade each area red, yellow, or green, and save the notebook in that project.
+Both run with read-only access inside one of the customer's projects, the organization's most active one. They look at the last 30 complete days, grade each area red, yellow, or green, and save the notebook in that project.
 
 | Skill | Goes with | What it checks | What the customer gets |
 |---|---|---|---|
@@ -197,13 +197,13 @@ Both run inside the customer's own project with read-only access, look at the la
 
 Neither audit can read project settings, capture settings, ingestion warnings, or whether a feature flag is switched on, and the value audit can't read billing. Neither estimates what it can't read, and the setup audit's notebook lists what it didn't cover.
 
-[Daniel](/community/profiles/34722) owns both. They live in the skills store on our internal project (<PrivateLink url="https://us.posthog.com/project/2/skills/onboarding-setup-audit">setup audit</PrivateLink>, <PrivateLink url="https://us.posthog.com/project/2/skills/onboarding-value-audit">value audit</PrivateLink>), with a second copy on our EU project that the workflow uses for EU accounts, so a change goes to both. Keep each one a single file: the audit endpoint refuses a skill with extra files.
+[Daniel](/community/profiles/34722) owns both. They live in the skills store on our internal project (<PrivateLink url="https://us.posthog.com/project/2/skills/onboarding-setup-audit">setup audit</PrivateLink>, <PrivateLink url="https://us.posthog.com/project/2/skills/onboarding-value-audit">value audit</PrivateLink>), with a second copy on our EU project that the workflow uses for EU accounts. Publish every change to both. Keep each one a single file: the audit endpoint refuses a skill with extra files.
 
 ## Scouts
 
 A scout is an agent that PostHog runs on a schedule in our internal project. Ours only record what they find, and an `Onboarding::` workflow reads each record and acts on it. Neither scout sends an email, posts to Slack, or changes an account itself.
 
-- **Scaled CS signals** (`onboarding-scaled-cs-signals`, once a day) finds accounts above $20k ARR with a next bill above $1,000, no CSM, TAM, AE, or Growth owner, and no Startup or YC plan that just showed a billing moment: more visits to the billing page, a usage spike that is also a billing spike, a billing limit set, or a billing limit hit. It records at most one moment per account per run, and `Onboarding:: Scaled CS intervention` sends the check-in email.
-- **Survey responses** (`onboarding-survey-response-tasks`, every weekday) reads negative product survey responses from accounts with no CSM, TAM, or AE. For an account at `1. New Account` or `2. Onboarding Initiated`, `Onboarding:: Survey response tasks` creates a task for the Onboarding specialist, or for Magda when there is none. For an account above $20k ARR with a next bill above $1,000 that isn't at either stage and isn't on a Startup or YC plan, a workflow posts a summary and a draft reply in `#team-scaled-customer-success`.
+- **Scaled CS signals** (<PrivateLink url="https://us.posthog.com/project/2/skills/onboarding-scaled-cs-signals">`onboarding-scaled-cs-signals`</PrivateLink>, once a day) watches accounts above $20k ARR with a next bill above $1,000, no CSM, TAM, AE, or Growth owner, and no Startup or YC plan. It records one when the account shows a billing moment: a billing-page session where someone hit friction or changed a setting, repeated checks of their billing limits, a usage spike that is also a billing spike, a billing limit set, or a billing limit hit. It records at most one moment per account per run and never the same moment twice in 30 days. `Onboarding:: Scaled CS intervention` then sends the check-in email and moves the account to `Onboarding Intervention`.
+- **Survey responses** (<PrivateLink url="https://us.posthog.com/project/2/skills/onboarding-survey-response-tasks">`onboarding-survey-response-tasks`</PrivateLink>, every weekday) reads negative product survey responses from accounts with no CSM, TAM, or AE. For an account at `1. New Account` or `2. Onboarding Initiated`, `Onboarding:: Survey response tasks` creates a task for the Onboarding specialist, or for Magda when there is none. For an account above $20k ARR with a next bill above $1,000 that isn't at either stage and isn't on a Startup or YC plan, a second workflow posts a summary in `#team-scaled-customer-success` with a draft reply in its thread. Once one of us emails the respondent, the account moves to `Onboarding Intervention`.
 
 [Magda](/community/profiles/33065) owns both scouts. Ask in `#team-scaled-customer-success`.
