@@ -61,7 +61,7 @@ The MCP server acts as a proxy to your PostHog instance and is automatically rou
 
 Yes. The MCP server includes an `agent-feedback` MCP tool (titled "Submit PostHog feedback") that sends feedback about a PostHog product, the MCP server itself, or PostHog documentation to the PostHog team.
 
-An agent calls `agent-feedback` when you ask it to send feedback, or when it runs into a problem or experience worth reporting. In [CLI mode](#choosing-a-tool-mode), the server's instructions also ask agents to report gaps in PostHog documentation.
+An agent calls `agent-feedback` when you ask it to send feedback, or when it runs into a problem or experience worth reporting. Depending on your MCP client's permission settings, an agent can call it without asking you first. In [CLI mode](#choosing-a-tool-mode), the server's instructions also ask agents to report gaps in PostHog documentation.
 
 Each report requires a one-sentence summary and a type (`product`, `mcp`, `docs`, `scout`, or `other`). Optional fields include sentiment, product area, category, whether the task was completed, MCP tools used, friction points, a suggested improvement, a short anonymized paraphrase of your request, details, and a page URL with its query string and fragment removed before recording. Agents are instructed to leave out personal data and sensitive query content.
 
