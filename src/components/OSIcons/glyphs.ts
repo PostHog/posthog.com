@@ -118,6 +118,19 @@ export const HANDBOOK_SILHOUETTE: GlyphPart[] = [
     },
 ]
 
+// Newsletter (newspaper: a front page with a headline, photo, and text lines cut out,
+// over a back sheet with a rolled edge). Redrawn from IconNewspaper in @posthog/icons.
+// The front page has cut-outs, so it uses fillRule evenodd. 36×36 canvas — default viewBox.
+export const NEWSLETTER_SILHOUETTE: GlyphPart[] = [
+    {
+        d: 'M21 12H29.5A2 2 0 0 1 31.5 14V25.8A4.2 4.2 0 0 1 27.3 30H21V12Z',
+    },
+    {
+        d: 'M7 6H22A2.5 2.5 0 0 1 24.5 8.5V27.5A2.5 2.5 0 0 1 22 30H7A2.5 2.5 0 0 1 4.5 27.5V8.5A2.5 2.5 0 0 1 7 6ZM9.1 9.4H19.9A1.1 1.1 0 0 1 21 10.5V10.5A1.1 1.1 0 0 1 19.9 11.6H9.1A1.1 1.1 0 0 1 8 10.5V10.5A1.1 1.1 0 0 1 9.1 9.4ZM9.1 14H12.5A1.1 1.1 0 0 1 13.6 15.1V18.5A1.1 1.1 0 0 1 12.5 19.6H9.1A1.1 1.1 0 0 1 8 18.5V15.1A1.1 1.1 0 0 1 9.1 14ZM16.35 14H20.05A0.95 0.95 0 0 1 21 14.95V14.95A0.95 0.95 0 0 1 20.05 15.9H16.35A0.95 0.95 0 0 1 15.4 14.95V14.95A0.95 0.95 0 0 1 16.35 14ZM16.35 17.7H20.05A0.95 0.95 0 0 1 21 18.65V18.65A0.95 0.95 0 0 1 20.05 19.6H16.35A0.95 0.95 0 0 1 15.4 18.65V18.65A0.95 0.95 0 0 1 16.35 17.7ZM8.95 22.1H20.05A0.95 0.95 0 0 1 21 23.05V23.05A0.95 0.95 0 0 1 20.05 24H8.95A0.95 0.95 0 0 1 8 23.05V23.05A0.95 0.95 0 0 1 8.95 22.1ZM8.95 25.8H16.55A0.95 0.95 0 0 1 17.5 26.75V26.75A0.95 0.95 0 0 1 16.55 27.7H8.95A0.95 0.95 0 0 1 8 26.75V26.75A0.95 0.95 0 0 1 8.95 25.8Z',
+        fillRule: 'evenodd',
+    },
+]
+
 // Work here (a person at a desk + a sparkle). Multi-segment, all solid (nonzero):
 // two body parts + the head + a 4-point sparkle. 36×36 canvas — default viewBox.
 export const WORK_HERE_SILHOUETTE: GlyphPart[] = [

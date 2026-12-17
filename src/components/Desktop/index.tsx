@@ -11,6 +11,7 @@ import {
     WHY_POSTHOG_SILHOUETTE,
     CHANGELOG_SILHOUETTE,
     HANDBOOK_SILHOUETTE,
+    NEWSLETTER_SILHOUETTE,
     STORE_SILHOUETTE,
     WORK_HERE_SILHOUETTE,
     TRASH_SILHOUETTE,
@@ -116,6 +117,12 @@ export const apps: AppItem[] = [
         label: 'Company handbook',
         Icon: <GlassIcon path={HANDBOOK_SILHOUETTE} />,
         url: '/handbook',
+        source: 'desktop',
+    },
+    {
+        label: 'Newsletter',
+        Icon: <GlassIcon path={NEWSLETTER_SILHOUETTE} />,
+        url: '/newsletter',
         source: 'desktop',
     },
     {
