@@ -24,7 +24,7 @@ hideAnchor: false
 - **[Web Analytics](/docs/web-analytics/start-here) (core)** – Traffic, referrers, [UTM tracking](/docs/data/utm-segmentation), page performance, bounce rates. The replacement for GA4 that doesn't require a PhD to configure. First-party data collection that actually works with ad blockers. ([Dashboard overview](/docs/web-analytics/dashboard))
 - **[Marketing Analytics](/docs/web-analytics/marketing-analytics)** *beta* – Ad campaign attribution, channel performance, ROAS tracking. Connect ad spend to actual product signups and revenue events. Multi-touch attribution across channels.
 - **[Product Analytics](/docs/product-analytics/funnels)** – Conversion [funnels](/docs/product-analytics/funnels), [retention](/docs/product-analytics/retention) curves, [cohort](/docs/data/cohorts) analysis, activation metrics. The layer that connects "they visited the site" to "they became a paying customer." [Lifecycle](/docs/product-analytics/lifecycle) analysis to understand where users are in the journey.
-- **[Workflows](/docs/workflows/start-here)** – Automated engagement sequences triggered by user behavior. Lifecycle emails, re-engagement campaigns, onboarding drips, churn prevention. Act on what analytics reveals instead of just reporting on it. ([Email drip campaign guide](/docs/workflows/automations/first-automation) · [Configure channels](/docs/workflows/domain))
+- **[Workflows](/docs/workflows/start-here)** – Automated engagement sequences triggered by user behavior. Lifecycle emails, re-engagement campaigns, onboarding drips, churn prevention. Act on what analytics reveals instead of just reporting on it. Email, push, SMS, and one-off [broadcasts](/docs/workflows/broadcasts) to a cohort. The first 10,000 emails each month are free. ([Email drip campaign guide](/docs/workflows/automations/first-automation) · [Configure channels](/docs/workflows/domain) · [Migrating from another tool](/docs/workflows/migrate))
 - **[Data Pipelines](/docs/data-pipelines)** – Push conversion events and user data to ad platforms (Google, Meta, LinkedIn), CRMs (HubSpot, Salesforce), and data warehouses. Close the loop on campaign optimization by feeding real conversion data back to where it's used. ([Realtime destinations](/docs/data-pipelines/destinations) · [Batch exports](/docs/data-pipelines/batch-exports))
 - **[Surveys](/docs/surveys/creating-surveys)** – On-site feedback, exit-intent surveys, NPS, CSAT, post-purchase surveys. Capture qualitative signal at key moments in the funnel and tie responses to user behavior data.
 - **[Experiments](/docs/experiments)** – A/B test landing pages, pricing pages, onboarding flows, checkout experiences, and activation sequences against real conversion and revenue metrics. This is a key stickiness driver: once a growth team is running experiments, they need engineering to implement the variants, which pulls engineering into PostHog and creates a cross-team dependency.
@@ -88,15 +88,15 @@ Usually **Web Analytics**, **Product Analytics**, or **Experiments**. Three comm
 | Founding Growth | Founder, first growth hire at early-stage startup | All of the above. Wearing all hats. Speed, simplicity, not paying for 5 tools | "How fast can I set this up and how many tools does it replace?" |
 | Marketing Analyst | Marketing Analyst, Data Analyst (Marketing) | Data accuracy, attribution modeling, cohort analysis, reporting | "Can I trust this data? Can I build reports without engineering help?" |
 
-## Signals in Vitally & PostHog
+## Signals in Customer Analytics & PostHog
 
-### Vitally indicators this use case is relevant
+### Customer Analytics indicators this use case is relevant
 
 | Signal | Where to Find It | What It Means |
 |---|---|---|
 | Web Analytics is active but no other products adopted | Product usage data | They came in through the marketing door – there's a full expansion path waiting |
-| Customer mentions GA4, Segment, or CDP in notes | Vitally notes / conversations | They have marketing stack pain and may be open to consolidation |
-| Multiple marketing/growth team members invited | User list in Vitally | The growth team is in PostHog, not just engineering – this use case is live |
+| Customer mentions GA4, Segment, or CDP in notes | `Tech Stack Signals` and account notes in Customer Analytics | They have marketing stack pain and may be open to consolidation |
+| Multiple marketing/growth team members invited | `Admins + power users by activity` in Customer Analytics | The growth team is in PostHog, not just engineering – this use case is live |
 | Low Pipelines / Workflows usage despite high analytics usage | Product spend breakdown | They're analyzing but not acting – Workflows and Pipelines are natural next steps |
 | Experiments or Feature Flags usage initiated by growth/marketing team (not engineering) | Product usage data + user roles | The CRO/Growth PM persona is active – this is the engineering bridge moment |
 
@@ -215,8 +215,9 @@ Usually **Web Analytics**, **Product Analytics**, or **Experiments**. Three comm
 | Pain Point | Impact | Workaround / Solution |
 |---|---|---|
 | Marketing Analytics is beta – feature set is still maturing | Some customers may expect parity with GA4 or dedicated attribution tools | Set expectations during onboarding. Position as "growing fast" and highlight the advantage of attribution data living alongside product analytics. |
-| Workflows is new – not as feature-rich as mature marketing automation | Teams expecting advanced email sequencing, lead scoring, or complex branching may find gaps | Position as behavior-driven automation, not a full HubSpot replacement. For heavy email automation, PostHog complements an existing tool via [Data Pipelines](/docs/data-pipelines/destinations). |
+| Workflows is built for automation first, so it's lighter than mature marketing automation | Teams expecting lead scoring, predictive segments, or complex cross-channel campaigns may find gaps | Position as behavior-driven automation on data they already have in PostHog. It covers email, push, SMS, and broadcasts, with [migration guides](/docs/workflows/migrate) for Customer.io, Mailchimp, and SendGrid. For heavy email automation, PostHog complements an existing tool via [Data Pipelines](/docs/data-pipelines/destinations). See [who it isn't for](/handbook/growth/sales/workflows-positioning#who-this-isnt-for). |
 | No native in-app guides or tooltips | Teams with complex in-app onboarding needs may hit walls | For tooltip/modal UX, keep a dedicated tool (Appcues, Pendo) and use PostHog for analytics + experimentation. |
+| Experiments and surveys can't target behavioral cohorts out of the box | Growth teams want an audience like "viewed pricing in the last 7 days" | [Real-time cohorts](/docs/data/realtime-cohorts) (*beta*) open this up for simple event criteria, and they work as a [broadcast audience](/docs/workflows/broadcasts/audiences) in Workflows too. |
 | Pipeline destination coverage may not match Segment's breadth | Some niche destinations may not be supported | Check [available destinations](/docs/data-pipelines/destinations) before promising. Data Warehouse + [Batch Exports](/docs/data-pipelines/batch-exports) covers the most common needs. [Webhook destination](/docs/data-pipelines/destinations/webhook) can bridge gaps. |
 | Non-technical marketing users may find the UI intimidating | Adoption risk: marketing team tries PostHog, finds it too "engineering-y," and reverts to GA4 | Lead with [PostHog AI](/docs/posthog-ai/allow-access) for querying. Build pre-configured dashboards during onboarding. [Web Analytics](/docs/web-analytics/dashboard) UI is intentionally simpler – start them there. |
 
@@ -270,6 +271,7 @@ Usually **Web Analytics**, **Product Analytics**, or **Experiments**. Three comm
 | Experiments + Feature Flags (growth-driven) | Release Engineering (for the eng team) | Engineering is already implementing flags for experiments – they can use those same flags for progressive rollouts | "Your engineering team is already using feature flags for growth experiments. Have they considered using the same infrastructure for all their releases?" |
 | Web Analytics + Product Analytics | Data Pipelines | They're analyzing conversion but not feeding it back to ad platforms or CRM | "You're measuring real conversions – are you sending those back to Meta and Google so their algorithms can optimize?" |
 | Any Growth & Marketing products | Session Replay | They see a funnel drop-off but don't know *why* | "Your checkout funnel drops 40% at step 3. Want to watch what users are actually doing at that step?" |
+| Session Replay on signup or checkout, nobody watching | Replay Vision | The funnel shows the drop and the replays show why, but nobody has time to watch them | "How many checkout recordings did anyone watch last month? A scanner can read all of them and tag where people got stuck." |
 | Growth & Marketing stack established | Product Intelligence (for the product team) | Marketing/growth is in PostHog – the product team should be too | "Your growth team already uses PostHog for funnels and experiments. Has the product team seen what they can do with cohorts and retention analysis?" |
 
 ## Internal resources
@@ -277,7 +279,7 @@ Usually **Web Analytics**, **Product Analytics**, or **Experiments**. Three comm
 - **Web Analytics docs:** [Start here](/docs/web-analytics/start-here) · [Dashboard](/docs/web-analytics/dashboard)
 - **Marketing Analytics docs:** [Marketing Analytics](/docs/web-analytics/marketing-analytics)
 - **Product Analytics docs:** [Funnels](/docs/product-analytics/funnels) · [Retention](/docs/product-analytics/retention) · [Lifecycle](/docs/product-analytics/lifecycle) · [Cohorts](/docs/data/cohorts)
-- **Workflows docs:** [Getting started](/docs/workflows/start-here) · [Email drip campaigns](/docs/workflows/automations/first-automation) · [Configure channels](/docs/workflows/domain)
+- **Workflows docs:** [Getting started](/docs/workflows/start-here) · [Email drip campaigns](/docs/workflows/automations/first-automation) · [Configure channels](/docs/workflows/domain) · [Positioning](/handbook/growth/sales/workflows-positioning)
 - **Data Pipelines docs:** [CDP overview](/docs/data-pipelines) · [Realtime destinations](/docs/data-pipelines/destinations) · [Batch exports](/docs/data-pipelines/batch-exports) · [HubSpot destination](/docs/data-pipelines/destinations/hubspot)
 - **Surveys docs:** [Creating surveys](/docs/surveys/creating-surveys)
 - **Experiments docs:** [Experiments](/docs/experiments) · [Exposures](/docs/experiments/exposures)

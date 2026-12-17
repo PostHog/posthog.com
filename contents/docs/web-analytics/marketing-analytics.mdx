@@ -18,6 +18,8 @@ This feature is currently an opt-in beta. You can enable it on the [feature prev
 
 **Marketing Analytics** enables you to track marketing campaigns, costs, and performance from multiple advertising platforms in your [Marketing Analytics dashboard](https://app.posthog.com/web/marketing).
 
+On this page, an advertising platform (or ad platform) is a third-party service where you run your ads, such as Google Ads, Meta Ads, or LinkedIn Ads. PostHog is not an ad platform. You connect your ad platforms to PostHog, and PostHog combines their campaign and cost data with your PostHog event data.
+
 <CalloutBox icon="IconInfo" title="Column definitions" type="fyi">
 
 For detailed column definitions, formulas, and platform field mappings, see [Column definitions](/docs/web-analytics/marketing-analytics-schema).
@@ -81,8 +83,8 @@ The campaign breakdown table provides detailed performance metrics by individual
 
 The ad performance overview shows up to five top-line metric cards above the chart. Each card has an icon that shows where the metric comes from. Hover over it to see the source:
 
-- Ad platforms: Metrics reported by your connected ad platforms, such as impressions, clicks, cost, and CTR
-- PostHog: Your configured conversion goals and cost per conversion
+- Ad platforms: Metrics from your connected ad platforms, added up across platforms, such as impressions, clicks, and cost. Rates such as CTR and CPC are calculated from those totals, not added together
+- PostHog: Metrics that use your PostHog conversion goals, such as conversions. Cost per conversion divides your ad platform cost by these conversions
 
 By default, the overview shows up to two PostHog metrics and fills the remaining slots with ad platform metrics.
 

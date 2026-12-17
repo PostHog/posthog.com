@@ -30,22 +30,32 @@ When the SDK fetches flag definitions from the API, it passes a `FlagDefinitionC
 
 ```typescript
 interface FlagDefinitionCacheData {
-  flags: PostHogFeatureFlag[]               // Feature flag definitions
-  group_type_mapping: Record<string, string>  // Group type index to name mapping
-  cohorts: Record<string, PropertyGroup>    // Cohort definitions for local evaluation
+  flags: PostHogFeatureFlag[]                  // Feature flag definitions
+  group_type_mapping?: Record<string, string>  // Group type index to name mapping
+  cohorts: Record<string, PropertyGroup>       // Cohort definitions for local evaluation
+  minimal_flag_called_events?: boolean         // Whether to send minimal $feature_flag_called events
+  property_matching_version?: number           // Property matching rules the definitions use
+  timezone?: string                            // The project's timezone
+  // ...plus other fields, such as flags_v2, and camelCase aliases for older readers
 }
 ```
+
+Store the whole object and return it unchanged from `getFlagDefinitions()`. Don't rebuild it from a subset of fields. If `property_matching_version` is dropped, instances that read the cache fall back to legacy property matching and can evaluate some flags differently.
 
 ### Method details
 
 | Method | Purpose | Return value |
 | :----- | :------ | :----------- |
-| `getFlagDefinitions()` | Retrieve cached definitions. Called when the poller refreshes. | Cached data, or `undefined` if cache is empty |
-| `shouldFetchFlagDefinitions()` | Decide if this instance should fetch. Use for distributed coordination (e.g., locks). | `true` to fetch, `false` to skip |
+| `getFlagDefinitions()` | Retrieve cached definitions. Called when the poller refreshes and this instance doesn't fetch from PostHog. | Cached data, or `undefined` if cache is empty |
+| `shouldFetchFlagDefinitions()` | Decide if this instance should fetch. Use for distributed coordination (e.g., locks). Only called when a secret API key is configured. | `true` to fetch, `false` to skip |
 | `onFlagDefinitionsReceived(data)` | Store definitions after a successful API fetch. | void |
 | `shutdown()` | Release locks, close connections, clean up resources. | void |
 
-> **Note:** All methods may throw errors. The SDK catches and logs them gracefully, ensuring cache provider errors never break flag evaluation.
+> **Note:** All methods may throw errors. The SDK catches and logs them gracefully, ensuring cache provider errors never break flag evaluation. If a cache read fails or the cache is empty, the SDK keeps any definitions it already has in memory. If no definitions are loaded yet and a secret API key is configured, it fetches from PostHog.
+
+### Read-only instances
+
+In `posthog-node` 5.56.2 and later, you can configure a cache provider without `secretKey`. The instance then only reads from the cache. It never calls `shouldFetchFlagDefinitions()` or `onFlagDefinitionsReceived()`, and never fetches definitions from PostHog. This keeps the secret API key out of instances that only evaluate flags, such as edge request handlers.
 
 ## Using your cache provider
 
@@ -57,7 +67,7 @@ import { PostHog } from "posthog-node"
 const cache = new YourCacheProvider()
 
 const posthog = new PostHog("<ph_project_token>", {
-  secretKey: "<ph_personal_api_key>", // or your project secret API key
+  secretKey: "<ph_personal_api_key>", // or your project secret API key. Leave out for read-only instances
   enableLocalEvaluation: true,
   flagDefinitionCacheProvider: cache,
 })

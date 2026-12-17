@@ -285,7 +285,7 @@ A script that reads hog's output passes `-o text` or `-o json`, as [Output](#out
 <Step title="Update build plugins" badge="optional">
 
 When a PostHog build plugin is the only thing that runs posthog-cli, update the plugin to a version that runs hog itself.
-The plugin config stays the same.
+The plugin config stays the same on these versions. The next major versions change it, as the end of this step explains.
 
 | Plugin                                                 | First version that runs hog |
 | ------------------------------------------------------ | --------------------------- |
@@ -309,7 +309,17 @@ iOS apps on CocoaPods and React Native apps on `@posthog/react-native-plugin` 2.
 To keep posthog-cli while hog is installed, set `postHogExecutable = "posthog-cli"` in the Android Gradle plugin.
 With OIDC, remove `postHogApiKey` from the Android Gradle plugin config.
 
-The plugins still read posthog-cli's environment variables, such as `POSTHOG_RELEASE_MODE`, and print a warning to rename each one, as in [the table below](#environment-variables).
+`@posthog/nextjs-config` 2.0.0, `@posthog/webpack-plugin` 2.0.0, `@posthog/rollup-plugin` 2.0.0 and `@posthog/nuxt` 3.0.0 drop the posthog-cli compatibility paths and the options that were already deprecated. Check these before you upgrade:
+
+- They no longer read posthog-cli's environment variables. Rename each one, as in [the table below](#environment-variables).
+- A build that turns `POSTHOG_CLI_DRY_RUN` on without setting `HOG_DRY_RUN` fails, so it can't upload by mistake. Values posthog-cli read as false, such as `0` or `false`, are ignored. The other old names are ignored without a warning.
+- A `cliBinaryPath` that points at posthog-cli fails the build. The webpack, Rollup and Next.js plugins check it when they load, so `next dev` and `vite` fail too. Point it at hog, or remove it to use the hog the plugin installs.
+- `envId`, `sourcemaps.project` and `sourcemaps.version` are removed, and a config that still sets one fails when the plugin loads. Use `projectId`, `sourcemaps.releaseName` and `sourcemaps.releaseVersion`.
+- Every PostHog Cloud build uploads to the app host (`us.posthog.com` or `eu.posthog.com`). If your build's network only allows `us.i.posthog.com` or `eu.i.posthog.com`, allow the app host for your region before you upgrade.
+- `withPostHogConfig` returns an async config function, not a `NextConfig` object. Code that reads or sets fields on the result, such as `withPostHogConfig(...).webpack`, fails to compile. Spreading the result or passing it to another wrapper drops the PostHog build hooks, so make `withPostHogConfig(...)` the outermost wrapper in `next.config`.
+- When an upload fails, the Rollup plugin, which Vite builds also use, deletes the JS and CSS source maps and then fails the build, as the webpack plugin does. To log the error and continue instead, set `sourcemaps.failOnError` to `false`.
+- With `deleteAfterUpload`, the Rollup plugin also deletes `.css.map` files after an upload.
+- The Rollup plugin's options type is `PluginConfig`, not `PostHogRollupPluginOptions`. Imports of files inside the package, such as `@posthog/rollup-plugin/dist/index.js`, stop resolving, so import from `@posthog/rollup-plugin`.
 
 </Step>
 
@@ -440,7 +450,7 @@ hog doesn't read posthog-cli's variables. Rename these:
 Apps often set these for other reasons, so rename them only where they were there for posthog-cli.
 
 `HOG_HOME` moves only the `~/.posthog` folder, where `hog auth migrate` finds posthog-cli's login.
-hog keeps its own settings, and its logins when there is no keychain, in another folder, as [Credentials](https://github.com/PostHog/posthog/blob/master/hog/README.md#credentials) explains.
+hog keeps its own settings, and its logins when there is no keychain, in another folder, as [Credentials](https://github.com/PostHog/hog/blob/main/README.md#credentials) explains.
 
 A dotenv file that `--dotenv-file` names needs the new names too.
 In CI, you can set both sets of names while some jobs still run posthog-cli.

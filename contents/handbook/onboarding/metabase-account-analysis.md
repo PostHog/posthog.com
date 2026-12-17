@@ -120,7 +120,7 @@ The breakdown by “product x team_id” helps understand the usage per project 
 ### Operational billing actions
 
 #### Re-authenticate the billing admin
-Go to <PrivateLink url="https://billing.posthog.com/">billing.posthog.com</PrivateLink> with your PostHog Gmail, then <PrivateLink url="https://billing.posthog.com/admin/">billing.posthog.com/admin</PrivateLink> should load again after login.
+Connect to Tailscale and go to <PrivateLink url="https://billing.posthog.com/admin/">billing.posthog.com/admin</PrivateLink>. It redirects to the billing admin on our tailnet, which sends you to the Google login if your session has expired. Sign in with your PostHog Gmail.
 
 #### Adding credits
 Watch this video: <PrivateLink url="https://www.loom.com/share/d60dcd23c0e547ed972efe95554bc565">How to add credits (Loom)</PrivateLink>

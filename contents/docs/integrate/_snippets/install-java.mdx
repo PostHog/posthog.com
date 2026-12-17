@@ -1,6 +1,6 @@
 The best way to install the PostHog Java SDK is with a build system like Gradle or Maven. This ensures you can easily upgrade to the latest versions.
 
-Look up the latest version of [`com.posthog.posthog-server`](https://central.sonatype.com/artifact/com.posthog/posthog-server).
+The examples use version 2.30.0. Look up the latest version of [`com.posthog.posthog-server`](https://central.sonatype.com/artifact/com.posthog/posthog-server) and use it instead.
 
 #### Gradle
 
@@ -8,7 +8,7 @@ All you need to do is add the `posthog-server` module to your `build.gradle`:
 
 ```gradle_kotlin file=build.gradle
 dependencies {
-  implementation 'com.posthog:posthog-server:2.+'
+  implementation 'com.posthog:posthog-server:2.30.0'
 }
 ```
 
@@ -20,7 +20,7 @@ All you need to do is add the `posthog-server` module to your `pom.xml`:
 <dependency>
   <groupId>com.posthog</groupId>
   <artifactId>posthog-server</artifactId>
-  <version>LATEST</version>
+  <version>2.30.0</version>
 </dependency>
 ```
 

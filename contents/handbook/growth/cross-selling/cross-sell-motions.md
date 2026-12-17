@@ -218,7 +218,7 @@ We've already seen general [indicators](/handbook/growth/cross-selling/how-we-up
 ### Alerts
 What alerts would be helpful to have that would indicate good cross sell opportunities. Continue to question what would be useful to follow in order to positively influence timing.
 1. Could we use our PostHog to flag when an account's revenue is increasing on their end? (not spend with PostHog, but their actual revenue)
-2. Could we use signals in Vitally / PostHog to notify about new power users?
+2. Could we use signals in Customer Analytics / PostHog to notify about new power users?
 3. Could we get an alert when an account tries a new product for the first time?
 
 ## **Discovery through conversation**

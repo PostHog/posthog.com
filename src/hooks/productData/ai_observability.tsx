@@ -374,7 +374,7 @@ export const aiObservability = {
             },
             {
                 name: 'Traffic classification',
-                summary: 'Set up clustering jobs so recurring patterns in your traffic get grouped automatically.',
+                summary: 'Set up pattern configurations so similar traces in your traffic get grouped automatically.',
                 prefixes: ['llma-clustering-'],
             },
         ],

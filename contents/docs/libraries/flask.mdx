@@ -47,6 +47,20 @@ import IdentifyBackendCalloutPython from '../_snippets/identify-backend-callout-
 
 <IdentifyBackendCalloutPython />
 
+```python
+from flask import session
+from posthog import new_context, identify_context
+
+@app.get("/foo")
+def foo():
+    with new_context():  # Set context at the top of a route
+        user_id = session.get("user_id")
+        if user_id:
+            identify_context(str(user_id))
+        posthog.capture("foo_viewed")
+    return {"status": "ok"}
+```
+
 ## Request contexts
 
 Version `7.66.0` and later of the Python SDK includes a Flask integration that creates a fresh [context](/docs/libraries/python#posthognew_context) for every request. It adds the request URL, method, path, route, IP address, and user agent to events captured during the request.

@@ -1,4 +1,6 @@
 {
+    "installCommand": "PUPPETEER_SKIP_DOWNLOAD=1 pnpm install --frozen-lockfile",
+    "buildCommand": "gatsby clean && NODE_OPTIONS=\"--network-family-autoselection-attempt-timeout=5000 $NODE_OPTIONS\" pnpm build && test -s public/llms-full.txt",
     "git": {
         "deploymentEnabled": {
             "master": true,
@@ -166,7 +168,7 @@
             "headers": [
                 {
                     "key": "Content-Security-Policy-Report-Only",
-                    "value": "default-src 'self'; script-src 'self' https://*.posthog.com https://www.youtube.com https://fast.wistia.com https://fast.wistia.net https://import-cdn.default.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://*.posthog.com https://res.cloudinary.com https://www.gravatar.com https://raw.githubusercontent.com https://obuldanrptloktxcffvn.supabase.co https://cdn.shopify.com https://i.ytimg.com https://embed-ssl.wistia.com https://fast.wistia.com https://cdn.jsdelivr.net https://user-images.githubusercontent.com https://brandbadge.clearbit.com; font-src 'self' data: https://d27nj4tzr3d5tm.cloudfront.net https://res.cloudinary.com https://fonts.gstatic.com https://r2cdn.perplexity.ai https://fast.wistia.com https://fast.wistia.net https://use.typekit.net; connect-src 'self' https://*.posthog.com https://api.github.com https://lottie.host https://better-animal-d658c56969.strapiapp.com https://forms.default.com https://nucleus.default.com https://import-cdn.default.com https://posthog.myshopify.com https://*.algolia.net https://*.algolianet.com https://api.io.inkeep.com https://fast.wistia.net https://fast.wistia.com https://embed-cloudfront.wistia.com https://api.inkeep.com; media-src 'self' https://d1hovhsvet4m1p.cloudfront.net https://res.cloudinary.com blob:; frame-src 'self' https://www.youtube-nocookie.com https://hogwars.vercel.app https://hedgehog-mode-playground.vercel.app; worker-src 'self' blob:; child-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; report-uri https://us.i.posthog.com/report/?token=sTMFPsFhdP1Ssg&sample_rate=0.1&v=1; report-to posthog"
+                    "value": "default-src 'self'; script-src 'self' https://*.posthog.com https://www.youtube.com https://fast.wistia.com https://fast.wistia.net https://import-cdn.default.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://*.posthog.com https://res.cloudinary.com https://www.gravatar.com https://raw.githubusercontent.com https://obuldanrptloktxcffvn.supabase.co https://cdn.shopify.com https://i.ytimg.com https://embed-ssl.wistia.com https://fast.wistia.com https://cdn.jsdelivr.net https://user-images.githubusercontent.com https://brandbadge.clearbit.com; font-src 'self' data: https://d27nj4tzr3d5tm.cloudfront.net https://res.cloudinary.com https://fonts.gstatic.com https://r2cdn.perplexity.ai https://fast.wistia.com https://fast.wistia.net https://use.typekit.net; connect-src 'self' https://*.posthog.com https://api.github.com https://lottie.host https://better-animal-d658c56969.strapiapp.com https://forms.default.com https://nucleus.default.com https://import-cdn.default.com https://posthog.myshopify.com https://*.algolia.net https://*.algolianet.com https://api.io.inkeep.com https://fast.wistia.net https://fast.wistia.com https://embed-cloudfront.wistia.com https://api.inkeep.com; media-src 'self' https://d1hovhsvet4m1p.cloudfront.net https://res.cloudinary.com blob:; frame-src 'self' https://www.youtube-nocookie.com https://hedgehog-mode.hosthog.dev; worker-src 'self' blob:; child-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; report-uri https://us.i.posthog.com/report/?token=sTMFPsFhdP1Ssg&sample_rate=0.1&v=1; report-to posthog"
                 },
                 {
                     "key": "Reporting-Endpoints",
@@ -183,14 +185,6 @@
         {
             "source": "/install.ps1",
             "destination": "https://releases.posthog.com/hog/install.ps1"
-        },
-        {
-            "source": "/docs/references/:slug(.*-\\d.*).md",
-            "destination": "/docs/references/version-unavailable.md"
-        },
-        {
-            "source": "/docs/references/:slug(.*-\\d.*)",
-            "destination": "/docs/references/version-unavailable/index.html"
         },
         {
             "source": "/community/profiles/:path*",
@@ -239,6 +233,36 @@
     ],
     "redirects": [
         {
+            "source": "/docs/api/oidc:ext(\\.md)?",
+            "destination": "/docs/workload-identity:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/oidc/github-actions:ext(\\.md)?",
+            "destination": "/docs/workload-identity/github-actions:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/oidc/gitlab:ext(\\.md)?",
+            "destination": "/docs/workload-identity/gitlab:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/oidc/depot:ext(\\.md)?",
+            "destination": "/docs/workload-identity/depot:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/oidc/claude-managed-agents:ext(\\.md)?",
+            "destination": "/docs/workload-identity/claude-managed-agents:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/oidc/custom-issuer:ext(\\.md)?",
+            "destination": "/docs/workload-identity/custom-issuer:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/nothing-to-see-here",
             "destination": "https://youtu.be/dQw4w9WgXcQ",
             "statusCode": 302
@@ -247,6 +271,11 @@
             "source": "/vibe-check",
             "destination": "/sales",
             "statusCode": 301
+        },
+        {
+            "source": "/hog",
+            "destination": "/cli",
+            "statusCode": 302
         },
         {
             "source": "/docs/libraries/capture-v1:ext(\\.md)?",
@@ -551,6 +580,11 @@
         {
             "source": "/pocket-guides/ai-observability/prompts-and-offline-evaluations.md",
             "destination": "/learn/ai-observability/pocket-guide/offline-evaluations.md",
+            "permanent": true
+        },
+        {
+            "source": "/docs/ai-observability/clusters:ext(\\.md)?",
+            "destination": "/docs/ai-observability/patterns:ext?",
             "permanent": true
         },
         {
@@ -2801,6 +2835,10 @@
             "destination": "/docs/self-host:ext?"
         },
         {
+            "source": "/docs/self-host/configure/instance-settings:ext(\\.md)?",
+            "destination": "/docs/self-host#staff-users"
+        },
+        {
             "source": "/docs/configuring-posthog:ext(\\.md)?",
             "destination": "/docs/self-host/configure:ext?"
         },
@@ -3206,11 +3244,16 @@
         },
         {
             "source": "/product-features/self-hosted",
-            "destination": "/product-os"
+            "destination": "/warehouse"
         },
         {
             "source": "/product-features/event-autocapture",
-            "destination": "/product-os"
+            "destination": "/warehouse"
+        },
+        {
+            "source": "/product-os",
+            "destination": "/warehouse",
+            "statusCode": 301
         },
         {
             "source": "/product-features/trends",
@@ -4640,7 +4683,7 @@
         },
         {
             "source": "/product-os/features",
-            "destination": "/product-os"
+            "destination": "/warehouse"
         },
         {
             "source": "/docs/integrate/webhooks:ext(\\.md)?",
@@ -4739,6 +4782,10 @@
             "destination": "/docs/data-pipelines/transformations/drop-events"
         },
         {
+            "source": "/apps/first-event-today",
+            "destination": "/data-pipelines"
+        },
+        {
             "source": "/apps/first-time-event-tracker",
             "destination": "/cdp/first-time-event-tracker"
         },
@@ -4785,6 +4832,10 @@
         {
             "source": "/apps/memphis-exporter",
             "destination": "/cdp/memphis-exporter"
+        },
+        {
+            "source": "/apps/migrator-3000-\\(beta\\)",
+            "destination": "/docs/migrate/migrate-to-cloud"
         },
         {
             "source": "/apps/n8n",

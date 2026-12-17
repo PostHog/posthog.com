@@ -1,0 +1,72 @@
+--- a/node_modules/gatsby/dist/commands/build.js
++++ b/node_modules/gatsby/dist/commands/build.js
+@@ -107,2 +107,5 @@
+
++  const hasBuildState = _fsExtra.default.existsSync(_path.default.join(program.directory, ".cache", "redux")) ||
++    _fsExtra.default.existsSync(_path.default.join(publicDir, "page-data"));
++
+   if (!externalTelemetryAttributes) {
+@@ -148,2 +151,13 @@
+   });
++  let dirtyQueries;
++  let rendererHash;
++  if (process.env.GATSBY_EXPERIMENTAL_PARALLEL_QUERY_RUNNING && !hasBuildState && !(0, _enginesHelpers.shouldGenerateEngines)()) {
++    dirtyQueries = await (0, _services.calculateDirtyQueries)({ store: _redux.store });
++    rendererHash = (0, _pool.runQueriesInWorkersQueue)(workerPool, dirtyQueries.queryIds, { parentSpan: buildSpan })
++      .then(() => workerPool.single.buildRenderer())
++      .catch(error => _reporter.default.panic(error));
++  } else {
++    await db.saveState();
++  }
++
+   let closeJavascriptBundleCompilation;
+@@ -224,9 +238,14 @@
+   try {
+-    const {
+-      close,
+-      stats
+-    } = await (0, _buildHtml.buildRenderer)(program, _types.Stage.BuildHTML, buildSSRBundleActivityProgress.span);
+-    closeHTMLBundleCompilation = close;
+-    webpackSSRCompilationHash = stats.hash;
+-    await close();
++    if (rendererHash) {
++      webpackSSRCompilationHash = await rendererHash;
++      await require("../utils/webpack.config")(program, program.directory, _types.Stage.BuildHTML, null, { parentSpan: buildSSRBundleActivityProgress.span });
++    } else {
++      const {
++        close,
++        stats
++      } = await (0, _buildHtml.buildRenderer)(program, _types.Stage.BuildHTML, buildSSRBundleActivityProgress.span);
++      closeHTMLBundleCompilation = close;
++      webpackSSRCompilationHash = stats.hash;
++      await close();
++    }
+   } catch (err) {
+@@ -314,3 +333,3 @@
+     queryIds
+-  } = await (0, _services.calculateDirtyQueries)({
++  } = dirtyQueries || await (0, _services.calculateDirtyQueries)({
+     store: _redux.store
+@@ -324,5 +343,6 @@
+   if (process.env.GATSBY_EXPERIMENTAL_PARALLEL_QUERY_RUNNING) {
+-    await (0, _pool.runQueriesInWorkersQueue)(workerPool, queryIds, {
+-      parentSpan: buildSpan
+-    }); // Jobs still might be running even though query running finished
++    if (!dirtyQueries) {
++      await (0, _pool.runQueriesInWorkersQueue)(workerPool, queryIds, { parentSpan: buildSpan });
++    }
++    // Jobs still might be running even though query running finished
+
+--- a/node_modules/gatsby/dist/utils/worker/child/index.js
++++ b/node_modules/gatsby/dist/utils/worker/child/index.js
+@@ -36,2 +36,10 @@
+
++exports.buildRenderer = async () => {
++  const { program } = require("../../../redux").store.getState();
++  const { buildRenderer } = require("../../../commands/build-html");
++  const { stats, close } = await buildRenderer(program, "build-html");
++  await close();
++  return stats.hash;
++};
++
+ if (_gatsbyWorker.isWorker) {

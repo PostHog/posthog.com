@@ -55,17 +55,14 @@ On the website, the API specification is available at [`/docs/api/`](https://pos
 
 ## How the website ingests the OpenAPI spec
 
-The website ingests the OpenAPI specification during the Gatsby build process in two stages:
+Gatsby downloads the spec once in `sourceNodes`. The default URL is `https://app.posthog.com/api/schema/`. Set `POSTHOG_OPEN_API_SPEC_URL` to use a different source.
 
-1. **During `sourceNodes`**: The OpenAPI spec is fetched and parsed using `OpenAPIParser` and `MenuBuilder` from the `redoc` library. This creates a structured menu of API endpoints that's used for navigation. The menu groups endpoints and handles pagination for groups with more than 20 items.
-1. **During `onPostBuild`**: The build process fetches the OpenAPI spec from `https://app.posthog.com/api/schema/` (or from the `POSTHOG_OPEN_API_SPEC_URL` environment variable if set). The spec is then passed to `generateApiSpecMarkdown()`, which:
-   - Iterates through all paths and HTTP methods in the spec
-   - For each endpoint with an `operationId`, creates a markdown file named after the operation ID
-   - Recursively extracts all referenced component schemas for each endpoint
-   - Generates markdown files containing the endpoint's OpenAPI JSON in a code block
-   - Writes these files to `public/docs/open-api-spec/`
+Full production builds export two formats before Redoc parses the spec. Development and minimal preview builds skip these exports.
 
-The generated markdown files are then available at `/docs/open-api-spec/{operationId}.md` and are included in the documentation site's API reference section.
+- `generateOpenApiSpec` writes the complete spec to `public/openapi.json`.
+- `generateApiSpecMarkdown` writes each operation and its referenced schemas to `public/docs/open-api-spec/{operationId}.md`. It removes files for deleted operations after a successful export. The `onPostBuild` hook links to these files in `llms-full.txt`.
+
+Redoc's `OpenAPIParser` and `MenuBuilder` build the API reference menu. Gatsby splits groups of more than 20 endpoints into pages.
 
 ## How to update the OpenAPI spec
 

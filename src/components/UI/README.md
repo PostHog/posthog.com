@@ -106,7 +106,7 @@ Site windows are frosted glass, so the color behind a field changes with the wal
 
 - **Fill:** see-through white (35% in light mode, 8% in dark mode), so a field is lighter than the window behind it. Do not use a gray fill: a gray field looks disabled.
 - **Edges and tints:** borders, dividers, and hover fills use the text color at low opacity, for example `rgb(var(--text-primary)/0.16)`. They darken a light window and lighten a dark one, so they work on every wallpaper. In light mode, a sunken surface (field, checkbox box, inset card, snippet) has a darker top border and no inner shadow. In dark mode, it has a dark inner top edge. `sunkenTopEdge` in `styles.ts` sets the top border. Radio boxes, switches, and slider and progress tracks keep a soft inner shadow in both modes.
-- **Focus:** an orange border and a soft orange glow.
+- **Focus:** a darker border and a soft glow, both in the text color, like the focus ring on buttons.
 - **Disabled:** a dashed border, a hatched fill, and 70% opacity, with no inner shadow.
 - **Solid surfaces:** only floating surfaces (popups, dialogs, drawers, toasts) use the solid `bg-primary`, because they sit above other content.
 - **Dark mode:** a `data-[...]` or `focus-visible` state that changes a fill or shadow also needs a `dark:` copy, because Tailwind puts `dark:` rules after state rules.

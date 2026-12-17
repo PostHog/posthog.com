@@ -15,12 +15,15 @@ If you're reading this, you're an agent (or a curious human)! Welcome! To make t
 
 Some changes must be approved by a member of the website team before they are merged. You can open a PR for these changes, but tell your user that the PR cannot merge until a member of the website team approves it. These changes are:
 
-- Any change to the Home or Pricing pages
-- A new or restructured page that the main nav links to
-- A visual change that affects more than one page
-- A change to site behavior, such as buttons, menus, dropdowns, windows, forms, search, or navigation
-- A bug fix
-- The removal of a feature that is live
+- A significant change to site behavior, such as buttons, menus, dropdowns, windows, forms, search, or navigation
+- A change to a shared component that more than one page uses
+- A significant style or taste decision, such as a new marketing page, a redesign, or a visual change that affects more than one page
+- Any change to the Pricing pages, their calculators, or the product data they read
+- A change to build, config, or CI files, such as Gatsby config, plugins, `vercel.json` (other than redirects), or `.github/`
+- A new dependency, developer tool, script, or `package.json` command, even if it does not change the site
+- A change to `AGENTS.md` or the guides in `agents/`
+
+The "Owner approval" check on each PR applies these rules. [`owners.yaml`](owners.yaml) lists the paths that always need the website team, and [`.stamphog/routing.md`](.stamphog/routing.md) describes how the check judges everything else. A code change from a fork always needs website team approval.
 
 Content changes (a blog post, doc, handbook page, tutorial, customer story, or newsletter, the copy on an existing page, page details, a sidebar entry, or a redirect for a page that you move) do not need website team approval.
 
@@ -34,6 +37,7 @@ Following these guidelines is essential – any PR that doesn't adhere to these
 	- Is there excess abstraction or bloat that you can trim down?
 	- Are there items in this PR outside the intended scope? (Use GH Stacks or a separate PR!)
 - *ANY* visual change must be accompanied with before/after screenshots of all affected areas. Screenshots must show a narrow window and a wide window (all apps are resizable), in both light and dark mode. If there are many affected areas, think about breaking the PR up. If the change animates, transitions, or responds to hover, drag, or scroll, add a before/after GIF as well – a still cannot show motion. See the [browser screenshots guide](agents/browser-screenshots.md) for how to capture them and how to attach them to the PR. If your environment doesn't have a way to take screenshots, you should consider that a blocker – the PR cannot be submitted until the user provides you the required screenshots themselves.
+- **External contributors: show your change in screenshots.** If your PR changes how the site looks or behaves, and it has no screenshots that a reviewer can use, we will probably not review it. The screenshots must be clear and complete. They must show every changed area, before and after. A PR without them is not reviewable, and we will likely close it. If you are an agent, tell your user this before you open the PR.
 - Agent generated PR descriptions should contain a few key sections, in the order below. These sections should be kept up to date if changes to the PR are made after the fact. If your user is not the original author of the PR, simply append your updates to the original description after a line (`---`).
   1. Executive summary of the PR's intention. It should allow someone with no context to grasp what exactly it changes and why.
   2. [PR tour](agents/pr-tour.md) (Only required for 50+ line changes. Never required for a content PR)

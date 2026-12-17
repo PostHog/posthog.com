@@ -3,7 +3,9 @@ If you've set the [`personProfiles` config](/docs/libraries/flutter#posthogconfi
 - [`identify()`](/docs/product-analytics/identify)
 - [`alias()`](/docs/product-analytics/identify#alias-assigning-multiple-distinct-ids-to-the-same-user)
 - [`group()`](/docs/product-analytics/group-analytics)
+- [`setPersonProperties()`](/docs/product-analytics/person-properties)
+- `capture()` when you pass `userProperties` or `userPropertiesSetOnce` (on Android, iOS, macOS, and desktop. On Flutter web, `capture()` follows the [JavaScript Web SDK](/docs/libraries/js) and does not create a person profile.)
 
-When you call any of these functions, it creates a [person profile](/docs/data/persons) for the user. Once this profile is created, all subsequent events for this user will be captured as identified events.
+When you call any of these functions, it creates a [person profile](/docs/data/persons) for the user. Once this profile is created, all subsequent events for this user will be captured as identified events, until you call `reset()`. This is also true for anonymous users who never log in.
 
 Alternatively, you can set `personProfiles` to `PostHogPersonProfiles.always` to capture identified events by default.

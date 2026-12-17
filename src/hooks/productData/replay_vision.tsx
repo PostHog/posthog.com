@@ -352,7 +352,7 @@ export const replayVision = {
             ],
         },
         companies: [
-            { name: 'FullStory', key: 'fullstory', link: '/compare/posthog-vs-fullstory' },
+            { name: 'Fullstory', key: 'fullstory', link: '/compare/posthog-vs-fullstory' },
             { name: 'Contentsquare', key: 'contentsquare' },
             { name: 'Datadog', key: 'datadog' },
             { name: 'Mixpanel', key: 'mixpanel', link: '/compare/posthog-vs-mixpanel' },
