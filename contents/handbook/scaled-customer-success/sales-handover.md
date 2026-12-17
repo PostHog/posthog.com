@@ -55,7 +55,7 @@ Two things to know about the stage change:
 Stage reactor checks the account again 28 days after the handoff. It creates a "Sales disqualified this referral" task, due in 7 days, when all of these are true:
 
 - The account is still at `Sales Handoff`, or the Scaled CS intervention moved it to `Onboarding Intervention` since.
-- It has no CSM, AE, or TAM.
+- It has no CSM, AE, TAM, or Growth TAM.
 - Sales disqualified it in Salesforce after the handoff, for any reason except a duplicate lead.
 - It hasn't opted out, has no call booked, and has admin emails.
 
