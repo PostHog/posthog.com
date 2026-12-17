@@ -142,7 +142,7 @@ Any tag containing `referral` (like `ae referral`) stops every onboarding email 
 
 ### Alerts and revenue tracking
 
-We occasionally shift our attention to help customers who may need more urgent assistance. For these, we have tasks and properties in Customer Analytics, and a dashboard. Tasks go to the account's Onboarding specialist, or to Magda when it has none.
+We occasionally shift our attention to help customers who may need more urgent assistance. For these, we have tasks and properties in Customer Analytics. Tasks go to the account's Onboarding specialist, or to Magda when it has none.
 
 -   **Failed payments** - `Onboarding:: Automated Payment Failed` emails the customer (see [Failed payments](#failed-payments) below). The overdue alerts in `#sales-alerts` only cover a failed card payment when the account has an AE, CSM or TAM ([failed/late payments](/handbook/growth/sales/billing#failedlate-payments)), so on an onboarding account it raises no internal alert. The **Stripe delinquent** property on the account shows it. It's a good moment to reach out and offer help in figuring out their volume/billing.
 -   **Billing limits** - The **Billing Limits Hit** property on the account names the products where a billing limit is dropping the customer's data right now, or reads `None`. It can be up to about 6 hours behind.
@@ -150,7 +150,6 @@ We occasionally shift our attention to help customers who may need more urgent a
 -   **Check in after the meeting** - A task 14 days after a meeting, unless the account has finished onboarding by then.
 -   **Negative survey response** - A task for a negative product survey response from an account at stage 1 or 2, with a summary of what the customer said.
 -   **Sales disqualified this referral** - A task 28 days after a `Sales Handoff`, if sales disqualified the account in the meantime. Check whether it should come back to onboarding.
--   **Onboarding pipeline dashboard** - On the <PrivateLink url="https://us.posthog.com/project/2/dashboard/2401111">Onboarding pipeline dashboard</PrivateLink>, "Needs us now" lists the threads where a customer wrote last and the top 25 accounts by priority. "Billing problems" lists the stage 1 and 2 accounts with a billing limit dropping data, unpaid invoices, or a failed payment.
 
 ### Specific cases
 
