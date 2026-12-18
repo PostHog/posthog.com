@@ -8,4 +8,7 @@ template: team
 
 ## Responsibilities
 
-The Talent team takes full responsbility for the end-to-end recruitment cycle at PostHog. 
+The Talent team takes full responsbility for the end-to-end recruitment cycle at PostHog.
+
+- [Hiring process](/handbook/people/hiring-process)
+- [Talent handbook](/handbook/people/talent)
