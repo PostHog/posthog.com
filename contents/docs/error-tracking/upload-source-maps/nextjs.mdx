@@ -38,10 +38,15 @@ import WizardSection from './_snippets/wizard-section.mdx'
         releaseName: "my-application", // (optional) Release name, defaults to repository name
         releaseVersion: "1.0.0", // (optional) Release version, defaults to current git commit
         deleteAfterUpload: true, // (optional) Delete sourcemaps after upload, defaults to true
+        failOnError: true, // (optional) Fail the build when sourcemap upload fails, defaults to true
     },
   });
 
   ```
+
+  If the source map upload fails, the plugin fails the build. When `deleteAfterUpload` is enabled, the plugin first deletes the source maps so they don't ship. To log the error and continue the build instead, set `sourcemaps.failOnError` to `false`.
+
+  If you wrap your config with other plugins, make `withPostHogConfig(...)` the outermost wrapper. It returns an async config function, and a wrapper around it drops the PostHog build hooks.
 
   Where you should set the following environment variables:
 

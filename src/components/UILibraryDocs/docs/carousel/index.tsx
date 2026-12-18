@@ -72,6 +72,13 @@ export const doc: ComponentDoc = {
                         "Shows 10% of the next slide, from 32px to 80px, with a soft edge fade. Use 'both' to also show the previous slide and center the active slide.",
                 },
                 {
+                    name: 'peekWidth',
+                    type: 'string',
+                    defaultValue: "'clamp(2rem, 10%, 5rem)'",
+                    description:
+                        'Sets how much of each neighboring slide shows when peek is on. Accepts any CSS width.',
+                },
+                {
                     name: 'autoplay',
                     type: 'number',
                     defaultValue: '0',

@@ -10,7 +10,7 @@ A service account is an organization-owned identity for something that calls the
 
 ## When to use a service account
 
-- **Connect [Claude Managed Agents](/docs/api/oidc/claude-managed-agents) to the PostHog MCP server.** Choose a service account in **Trusted workloads**. Claude exchanges a workload authorization grant (WAG) for a short-lived token that acts as that account.
+- **Connect [Claude Managed Agents](/docs/workload-identity/claude-managed-agents) to the PostHog MCP server.** Choose a service account in **Trusted workloads**. Claude exchanges a workload authorization grant (WAG) for a short-lived token that acts as that account.
 - **Use a service account API key with the [PostHog Terraform provider](/docs/terraform).**
 - **Use a service account API key in a script.** For example, after each deployment, [create an annotation](/docs/data/annotations) in PostHog and [upload source maps](/docs/error-tracking/upload-source-maps) for Error Tracking.
 
