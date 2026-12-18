@@ -5,14 +5,17 @@ import {
     activeThreads,
     answerOfTheMonth,
     communityRepliesByReplier,
+    helpedLine,
     humanReplies,
     isCommunityReply,
+    isOutsideIntroductions,
     isStaff,
     isSubstantive,
     quoteOf,
     quotedReplyOf,
     rankedWeekReplies,
     repliesSince,
+    thankYouList,
     threadUrl,
     topRepliers,
     trendingForYou,
@@ -126,6 +129,16 @@ test('isSubstantive needs 80 characters after quoteOf', () => {
     assert.equal(isSubstantive(long), true)
 })
 
+test('isOutsideIntroductions leaves out #introductions', () => {
+    const [inIntros] = humanReplies(
+        [thread(1, { topic: 'introductions', replies: [reply(1, member(1), daysAgo(1))] })],
+        AI_ID
+    )
+    const [elsewhere] = humanReplies([thread(2, { replies: [reply(2, member(1), daysAgo(1))] })], AI_ID)
+    assert.equal(isOutsideIntroductions(inIntros), false)
+    assert.equal(isOutsideIntroductions(elsewhere), true)
+})
+
 test('repliesSince keeps replies at or after the time', () => {
     const replies = humanReplies(
         [thread(1, { replies: [reply(1, member(1), daysAgo(2)), reply(2, member(1), daysAgo(9))] })],
@@ -237,6 +250,49 @@ test('communityRepliesByReplier and topRepliers rank members by community replie
             [1, 1],
         ]
     )
+})
+
+test('thankYouList thanks substantive community replies outside #introductions, newest first, up to 4', () => {
+    const replies = humanReplies(
+        [
+            thread(1, {
+                author: member(100),
+                replies: [reply(1, member(1), daysAgo(5), LONG), reply(2, member(2), daysAgo(1), 'ok')],
+            }),
+            thread(2, {
+                author: member(101, { firstName: '' }),
+                replies: [reply(3, member(1), daysAgo(2), LONG)],
+                resolvedById: 3,
+            }),
+            thread(3, { topic: 'introductions', replies: [reply(4, member(3), daysAgo(1), LONG)] }),
+            thread(4, { replies: [reply(5, staff(4), daysAgo(1), LONG)] }),
+        ],
+        AI_ID
+    )
+    const thanks = thankYouList(replies)
+    assert.equal(thanks.length, 1)
+    assert.equal(thanks[0].replier.id, 1)
+    assert.equal(thanks[0].quotedReply.replyId, 3)
+    assert.equal(thanks[0].isAnswer, true)
+    assert.deepEqual(thanks[0].helpedNames, ['Member100', 'a member'])
+
+    const shortOnly = humanReplies([thread(5, { replies: [reply(6, member(6), daysAgo(1), 'ok')] })], AI_ID)
+    assert.equal(thankYouList(shortOnly).length, 1, 'with no substantive reply, short replies still count')
+
+    const many = humanReplies(
+        [thread(6, { replies: [1, 2, 3, 4, 5, 6].map((id) => reply(id, member(id), daysAgo(id), LONG)) })],
+        AI_ID
+    )
+    assert.deepEqual(
+        thankYouList(many).map(({ replier }) => replier.id),
+        [1, 2, 3, 4]
+    )
+})
+
+test('helpedLine names up to two members', () => {
+    assert.equal(helpedLine(['Ann']), 'Ann')
+    assert.equal(helpedLine(['Ann', 'Bo']), 'Ann and Bo')
+    assert.equal(helpedLine(['Ann', 'Bo', 'Cy', 'Di']), 'Ann, Bo, and 2 more')
 })
 
 test('trendingForYou lists guide threads first, then busy threads, leaving out hidden threads', () => {

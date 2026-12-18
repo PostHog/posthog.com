@@ -1,5 +1,15 @@
 import React, { useMemo } from 'react'
-import { IconBook, IconCode, IconMessage, IconPlay, IconRocket, IconUser, IconVideoCamera } from '@posthog/icons'
+import {
+    IconBook,
+    IconCode,
+    IconCursorClick,
+    IconHome,
+    IconMapPin,
+    IconMessage,
+    IconRocket,
+    IconUser,
+    IconVideoCamera,
+} from '@posthog/icons'
 import { IconDiscord } from 'components/OSIcons'
 import ReaderView from 'components/ReaderView'
 import { TreeMenu } from 'components/TreeMenu'
@@ -24,11 +34,12 @@ export const withLearnSidebar = (path: string): string => `${path}?${SIDENAV_PAR
  * which asks you to sign in, then opens your profile. Founders hub is the existing /founders page.
  */
 const navItems = (profileUrl: string) => [
+    { name: 'Home', url: '/learn', icon: <IconHome className="text-primary" /> },
     { name: 'Learn' },
-    { name: 'Pocket guides', url: '/learn', icon: <IconBook className="text-brand-purple" /> },
+    { name: 'Pocket guides', url: '/learn/pocket-guides', icon: <IconBook className="text-brand-purple" /> },
     { name: 'Videos', url: '/learn/videos', icon: <IconVideoCamera className="text-brand-tangerine" /> },
     { name: 'Prompts', url: '/learn/prompts', icon: <IconCode className="text-brand-blue" /> },
-    { name: 'Playground', url: '/learn/playground', icon: <IconPlay className="text-brand-teal" /> },
+    { name: 'Playground', url: '/learn/playground', icon: <IconCursorClick className="text-brand-green-darker" /> },
     { name: 'Learn with friends' },
     { name: 'Forum', url: '/learn/forum', icon: <IconMessage className="text-green" /> },
     {
@@ -39,6 +50,7 @@ const navItems = (profileUrl: string) => [
     },
     { name: 'Founders and builders' },
     { name: 'Founders hub', url: '/founders', external: true, icon: <IconRocket className="text-primary" /> },
+    { name: 'Hogpatch', url: withLearnSidebar('/hogpatch'), icon: <IconMapPin className="text-purple" /> },
     { name: 'For you' },
     { name: 'Profile', url: profileUrl, icon: <IconUser className="text-green" /> },
 ]

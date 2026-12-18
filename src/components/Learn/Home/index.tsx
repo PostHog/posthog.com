@@ -1,6 +1,4 @@
 import React, { useState } from 'react'
-import { IconBook, IconCode } from '@posthog/icons'
-import { Logo } from '@posthog/brand/logo'
 import Link from 'components/Link'
 import SEO from 'components/seo'
 import { SearchInput } from 'components/UI/SearchInput'
@@ -10,25 +8,28 @@ import usePostHog from '../../../hooks/usePostHog'
 import { PUBLISHED_POCKET_GUIDE_VOLUMES } from '../../../constants/pocketGuides'
 import PlaygroundPreview from './PlaygroundPreview'
 import PromptLibrary from './PromptLibrary'
-import LearnWithFriends from './LearnWithFriends'
 import LearnDiscord from './LearnDiscord'
 import LearnForum from './LearnForum'
-import NextLiveSession from './NextLiveSession'
 import YourLearning from './YourLearning'
+import HomeLanding from './HomeLanding'
 import VideoLibrary from '../LearnTV/VideoLibrary'
 import { LearnLayout } from './LearnSidebar'
 
 export type LearnHomeSection =
+    | 'home'
     | 'pocket-guides'
     | 'videos'
     | 'prompts'
     | 'playground'
-    | 'friends'
     | 'forum'
     | 'discord'
     | 'you'
 
 const SECTIONS: Record<LearnHomeSection, { title: string; description: string }> = {
+    home: {
+        title: 'Home – Learn – PostHog',
+        description: 'Find out which PostHog products fit what you’re building, and how to use them.',
+    },
     'pocket-guides': {
         title: 'Learn – PostHog',
         description:
@@ -47,11 +48,6 @@ const SECTIONS: Record<LearnHomeSection, { title: string; description: string }>
         description:
             'Twig is a demo vacation rental site with PostHog built in. Click around, then see the events behind it.',
     },
-    friends: {
-        title: 'Learn with friends – Learn – PostHog',
-        description:
-            'See what other builders shipped with PostHog, join their conversations, and find them on Discord.',
-    },
     forum: {
         title: 'Forum – Learn with friends – Learn – PostHog',
         description: 'Forum threads about the pocket guides, and the questions that still wait on a human answer.',
@@ -64,72 +60,6 @@ const SECTIONS: Record<LearnHomeSection, { title: string; description: string }>
         title: 'Your learning – Learn – PostHog',
         description: 'Your pocket guide progress and forum questions you can answer.',
     },
-}
-
-const START_LINKS = [
-    {
-        label: 'Read: Product Analytics',
-        to: '/learn/product-analytics/pocket-guide',
-        icon: <IconBook className="size-4 shrink-0 text-brand-purple" />,
-    },
-    {
-        label: 'Prompt: Start with your product',
-        to: '/learn/product-analytics/agent-prompts-and-mcp',
-        icon: <IconCode className="size-4 shrink-0 text-brand-blue" />,
-    },
-]
-
-/**
- * The "PostHog Learn" lockup: the hedgehog logomark from `@posthog/brand`, then "PostHog Learn" in RoundHog.
- * The sizes follow the brand's landscape lockup: the mark is 1.48x the cap height, the gap is 0.64x, and the mark's
- * bottom sits 0.27x below the baseline. At 22px RoundHog (16px caps) that is a 44px mark and a 10px gap.
- * Dark mode uses the mono white mark, the same as the homepage, because the hedgehog's head is black.
- */
-function LearnLogo(): JSX.Element {
-    return (
-        <p className="m-0 mb-6 flex items-end gap-2.5 text-primary">
-            <Logo.Logomark size={44} aria-hidden="true" className="dark:hidden" />
-            <Logo.Logomark variant="mono" color="white" size={44} aria-hidden="true" className="hidden dark:block" />
-            <span className="mb-[1.5px] font-rounded text-[22px] font-bold leading-none">PostHog Learn</span>
-        </p>
-    )
-}
-
-// These sections have their own headings, so they leave out the hero.
-const SECTIONS_WITHOUT_HERO: LearnHomeSection[] = ['forum', 'discord', 'you']
-
-function Hero(): JSX.Element {
-    return (
-        <section className="@container mb-8 flex gap-8 rounded-md border border-primary bg-white p-6 dark:bg-dark @xl:p-8">
-            <div className="min-w-0 max-w-xl flex-1">
-                <LearnLogo />
-                <h1 className="m-0 text-3xl font-bold leading-tight @xl:text-4xl">
-                    Build better products with {/* The same highlight as the homepage headline (`Home/HeroCopy`). */}
-                    <span className="rounded-md bg-blue/10 px-1 text-blue dark:bg-blue/20">data and agents</span>
-                </h1>
-                <p className="mb-0 mt-4 text-lg leading-relaxed text-secondary">
-                    Guides, videos, agent prompts, and real apps to tinker with. Learn PostHog however works best for
-                    you.
-                </p>
-                <div className="mt-6 border-t border-primary pt-5">
-                    <p className="m-0 text-sm font-bold text-secondary">New here? Start with one of these.</p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                        {START_LINKS.map(({ label, to, icon }) => (
-                            <Link
-                                key={to}
-                                to={to}
-                                className="inline-flex items-center gap-2 rounded border border-primary bg-primary px-3 py-1.5 text-sm font-bold !text-primary !no-underline hover:bg-accent"
-                            >
-                                {icon}
-                                {label}
-                            </Link>
-                        ))}
-                    </div>
-                </div>
-                <NextLiveSession />
-            </div>
-        </section>
-    )
 }
 
 function PocketGuideCollection(): JSX.Element {
@@ -163,7 +93,6 @@ function PocketGuideCollection(): JSX.Element {
             <SearchInput
                 value={query}
                 onValueChange={setQuery}
-                appearance="pill"
                 placeholder="Search pocket guides"
                 aria-label="Search pocket guides"
                 className="mt-5 w-full @md:w-80"
@@ -185,19 +114,18 @@ function PocketGuideCollection(): JSX.Element {
     )
 }
 
-/** The Learn home at `/learn` and its other sections (see the README): a sidebar, the hero (not on `SECTIONS_WITHOUT_HERO`), then one section. */
+/** The Learn home at `/learn` and its other `/learn/*` sections (see the README): a sidebar, then one section. */
 export default function LearnHome({ section }: { section: LearnHomeSection }): JSX.Element {
     const { title, description } = SECTIONS[section]
     return (
         <>
             <SEO title={title} description={description} image="/images/og/default.png" />
             <LearnLayout>
-                {!SECTIONS_WITHOUT_HERO.includes(section) && <Hero />}
+                {section === 'home' && <HomeLanding />}
                 {section === 'pocket-guides' && <PocketGuideCollection />}
                 {section === 'videos' && <VideoLibrary />}
                 {section === 'prompts' && <PromptLibrary />}
                 {section === 'playground' && <PlaygroundPreview />}
-                {section === 'friends' && <LearnWithFriends />}
                 {section === 'forum' && <LearnForum />}
                 {section === 'discord' && <LearnDiscord />}
                 {section === 'you' && <YourLearning />}

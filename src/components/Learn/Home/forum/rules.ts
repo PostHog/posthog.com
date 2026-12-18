@@ -4,12 +4,12 @@ import type { QuestionData, StrapiRecord } from 'lib/strapi'
 import type { VolumeWithForumTag } from '../YourLearning'
 
 /**
- * The forum rules of the Learn forum page (`LearnForum.tsx`): who counts as community, which reply to quote, and how
- * threads and repliers rank. They are pure functions, so `rules.test.ts` runs them with `node --test`. Keep this file
- * free of path-alias imports, which `node --test` cannot resolve.
+ * The forum rules of the Learn forum page (`LearnForum.tsx`) and Thank you (`Helpers.tsx`): who counts as community,
+ * which reply to quote, and how threads and repliers rank. They are pure functions, so `rules.test.ts` runs them with
+ * `node --test`. Keep this file free of path-alias imports, which `node --test` cannot resolve.
  */
 
-/** The forum page reads the threads active in the last 30 days, in pages of 100, up to 10 pages. */
+/** Both sections read the threads active in the last 30 days, in pages of 100, up to 10 pages. */
 export const WINDOW_DAYS = 30
 export const THREADS_PER_PAGE = 100
 export const MAX_THREAD_PAGES = 10
@@ -18,13 +18,18 @@ export const WEEK_DAYS = 7
 /** Trending for you picks threads about a guide the reader started, active in the last 14 days. */
 export const TRENDING_GUIDE_DAYS = 14
 export const TRENDING_LIMIT = 4
-/** A reply of 80 characters or more (after `quoteOf`) is substantive: it is quoted first. */
+/** A reply of 80 characters or more (after `quoteOf`) is substantive: quoted first, and the only kind Thank you thanks. */
 export const MIN_REPLY_LENGTH = 80
 /** A quote is cut to 220 characters, read from the first 2,000 of the reply. */
 export const QUOTE_LENGTH = 220
 export const QUOTE_SOURCE_LENGTH = 2000
 /** Top repliers this month shows 3. */
 export const PODIUM_SIZE = 3
+/** Thank you shows up to 4 cards, each naming up to 2 members by name. */
+export const THANKS_LIMIT = 4
+export const NAMED_HELPED_LIMIT = 2
+/** Thank you leaves out replies in #introductions. */
+export const INTRODUCTIONS_TOPIC_SLUG = 'introductions'
 
 const MENTION_ID = /@([\w-]+)\/\d+/g
 
@@ -44,6 +49,14 @@ export type ReplyOnThread = { replyId: number; createdAt: string; body: string; 
 export type ActiveThread = { post: ForumPost; replies: ReplyOnThread[] }
 export type TrendingThread = { post: ForumPost; reason: string; replies: ReplyOnThread[] }
 export type TopReplier = { replier: Replier; replies: ReplyOnThread[] }
+export type Asker = NonNullable<NonNullable<ForumPost['attributes']['profile']>['data']>
+export type Thanks = {
+    replier: Replier
+    helpedNames: string[]
+    helpedProfiles: Asker[]
+    quotedReply: ReplyOnThread
+    isAnswer: boolean
+}
 
 /** A PostHog team member: on a team, or with a start date. */
 export function isStaff(profileAttributes: StaffMarkers): boolean {
@@ -94,6 +107,10 @@ export function isSubstantive({ body }: ReplyOnThread): boolean {
 /** A reply from a member who is not staff and did not start the thread. */
 export function isCommunityReply({ replier, post }: ReplyOnThread): boolean {
     return !isStaff(replier.attributes) && replier.id !== post.attributes.profile?.data?.id
+}
+
+export function isOutsideIntroductions({ post }: ReplyOnThread): boolean {
+    return post.attributes.forumTopic?.data?.attributes.slug !== INTRODUCTIONS_TOPIC_SLUG
 }
 
 export function repliesSince(replies: ReplyOnThread[], sinceIso: string): ReplyOnThread[] {
@@ -210,4 +227,42 @@ export function topRepliers(replies: ReplyOnThread[]): TopReplier[] {
         .map((replierReplies) => ({ replier: replierReplies[0].replier, replies: replierReplies }))
         .sort((first, second) => second.replies.length - first.replies.length)
         .slice(0, PODIUM_SIZE)
+}
+
+/** One Thank you card: the members a replier helped, and their resolving reply, else their newest. */
+export function thanksFor(replierReplies: ReplyOnThread[]): Thanks {
+    const namedAskers = replierReplies.map(({ post }) => post.attributes.profile?.data?.attributes.firstName ?? '')
+    const askerNames = [...namedAskers.filter(Boolean), ...namedAskers.filter((name) => !name).map(() => 'a member')]
+    const quotedReply = replierReplies.find(isAnswerOf) ?? replierReplies[0]
+    const namedAskerById = new Map<number, Asker>()
+    replierReplies.forEach(({ post }) => {
+        const asker = post.attributes.profile?.data
+        if (asker?.attributes.firstName) namedAskerById.set(asker.id, asker)
+    })
+    return {
+        replier: quotedReply.replier,
+        helpedNames: Array.from(new Set(askerNames)),
+        helpedProfiles: Array.from(namedAskerById.values()),
+        quotedReply,
+        isAnswer: isAnswerOf(quotedReply),
+    }
+}
+
+/**
+ * The Thank you cards: community replies outside #introductions, grouped by replier. Only substantive replies count,
+ * unless there are none. The cards whose quoted reply is newest come first, up to 4.
+ */
+export function thankYouList(replies: ReplyOnThread[]): Thanks[] {
+    const eligibleReplies = replies.filter(isOutsideIntroductions).filter(isCommunityReply)
+    const substantiveReplies = eligibleReplies.filter(isSubstantive)
+    return communityRepliesByReplier(substantiveReplies.length > 0 ? substantiveReplies : eligibleReplies)
+        .map(thanksFor)
+        .sort((first, second) => second.quotedReply.createdAt.localeCompare(first.quotedReply.createdAt))
+        .slice(0, THANKS_LIMIT)
+}
+
+/** "Ann and Bo", or "Ann, Bo, and 2 more". */
+export function helpedLine(helpedNames: string[]): string {
+    if (helpedNames.length <= NAMED_HELPED_LIMIT) return helpedNames.join(' and ')
+    return `${helpedNames.slice(0, NAMED_HELPED_LIMIT).join(', ')}, and ${helpedNames.length - NAMED_HELPED_LIMIT} more`
 }
