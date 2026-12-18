@@ -17,8 +17,8 @@ Everything below is about the Expansion TAM overlay unless it says otherwise. Fo
 ## tl;dr
 
 - The CSM is the default owner on every account. The TAM is never the first line of defense.
-- Every account gets a light baseline: the customer has met both of you and knows roughly what each does (CSM: making it work and keeping it; TAM: growing it), both of you are in the customer channel, both are invited to meetings as optional, and there's a shared account map.
-- Depth beyond that depends on the kind of account. Strategic accounts get the full model: shared account plan, internal channel, monthly sync. Most accounts get the baseline and nothing more until something happens.
+- Every account gets a light baseline: the customer has met both of you and knows roughly what each does (CSM: making it work and keeping it; TAM: growing it), both of you are in the customer channel, you share an internal channel where you discuss the account in public, both are invited to meetings as optional, and there's a shared account map.
+- Depth beyond that depends on the kind of account. Strategic accounts get the full model: shared account plan and monthly sync. Most accounts get the baseline and nothing more until something happens.
 - The TAM is pulled in the moment the CSM's renewal or top-up process starts, so trials and cross-sell can be part of the commercial conversation.
 - When you're both active: TAM leads the commercial play, CSM leads the technical and relationship work, and you log what you're doing in Customer Analytics so the other can see it.
 
@@ -56,15 +56,15 @@ Over time the maps across a book should show which products accounts of a simila
 
 ### The baseline, on every account
 
-Whoever already has the relationship (usually the CSM) introduces the other, with light expectation-setting: the CSM is here to make PostHog work and keep working, the TAM is here when there's something to grow into. Both are in the customer channel. Both are on meeting invites as optional. The map exists. That's it. No internal channel, no fixed sync, no plan, unless the account is one of the kinds below.
+Whoever already has the relationship (usually the CSM) introduces the other, with light expectation-setting: the CSM is here to make PostHog work and keep working, the TAM is here when there's something to grow into. Both are in the customer channel. You share an internal channel for the account, and that's where the two of you talk about it, in public rather than in DMs. Both are on meeting invites as optional. The map exists. That's it. No fixed sync, no plan, unless the account is one of the kinds below.
 
 ### Strategic accounts (Top 40, $100k+, or named bets)
 
-The full model, unchanged from before: both people are active, there's an internal channel, a shared account plan, and a monthly sync. The CSM drives the relationship; the TAM drives the commercial plan with the CSM. Both join QBRs and renewals. Everything in "Kicking off", "Staying in sync", and "How you create value together" below applies.
+The full model, unchanged from before: both people are active, there's a shared account plan, and a monthly sync. The CSM drives the relationship; the TAM drives the commercial plan with the CSM. Both join QBRs and renewals. Everything in "Kicking off", "Staying in sync", and "How you create value together" below applies.
 
 ### Focus accounts (the TAM's working group, roughly 10–15)
 
-The TAM has a specific play in mind: a product the account should adopt, a usage pattern to grow, a contract to restructure. The CSM keeps driving the main relationship; the TAM joins the calls that the play needs and is already a known face because of the baseline. Sync as the play needs, not on a fixed cadence. The conversation between the two of you lives in Customer Analytics notes and a DM.
+The TAM has a specific play in mind: a product the account should adopt, a usage pattern to grow, a contract to restructure. The CSM keeps driving the main relationship; the TAM joins the calls that the play needs and is already a known face because of the baseline. Sync as the play needs, not on a fixed cadence. The conversation between the two of you lives in the internal channel and Customer Analytics notes, not in DMs.
 
 ### Nurture accounts (the rest of the TAM's book)
 
@@ -112,7 +112,7 @@ Churn risk is the CSM's. The TAM joins when the lever is commercial (pricing, co
 
 - The TAM is introduced with no expectation-setting and the customer starts pinging them for support, because they replied fastest once.
 - The TAM shows up for the first time at the renewal.
-- An internal channel per account that nobody reads.
+- An internal channel that nobody reads, while the real conversation about the account happens in DMs.
 - The CSM pitches a pricing change without telling the TAM; the TAM pitches a product the CSM knows the customer just said no to.
 - Cost optimization and expansion outreach land on the same inbox in the same week from two people.
 - The map is six months stale and both of you are working from memory.
@@ -126,13 +126,14 @@ Churn risk is the CSM's. The TAM joins when the lever is commercial (pricing, co
 - **Meetings:** both are invited, optional. Say in the invite who's leading. Two PostHog people on a routine call is fine if there's a reason; two people both taking notes and nobody leading is not.
 - **Responsiveness:** TAMs with 100 accounts can't match CSM response times, and shouldn't try. The expectation-setting at intro covers this.
 - **Automated comms:** scouts, nurture campaigns, and CSM check-ins can step on each other. Check Customer Analytics for what's scheduled before sending a sequence.
-- **Disagreements:** settle them in the internal channel or DM, never in front of the customer. Escalate to both leads if you can't.
+- **Disagreements:** settle them in the internal channel, never in DMs or in front of the customer. Escalate to both leads if you can't.
 
 ## Kicking off the overlay
 
 ### On every account in the TAM's book
 
 - [ ] The account map and stakeholder note exist in Customer Analytics and the CSM has verified them
+- [ ] Internal channel `#customer-[name]-internal` with both of you and both leads
 - [ ] Whoever has the relationship introduces the other in the customer channel, with one line each on what you're there for
 - [ ] Both of you are on the recurring customer meetings as optional, and every customer event has a description so the other can tell what it's about without asking
 - [ ] A joint CSM + TAM booking link exists for the pairing, and it's the one you share when a customer needs both of you (mostly renewals)
@@ -146,7 +147,6 @@ Churn risk is the CSM's. The TAM joins when the lever is commercial (pricing, co
 
 ### On strategic accounts, also
 
-- [ ] Internal channel `#customer-[name]-internal` with both of you and both leads
 - [ ] Shared account plan (org map, task list, this quarter's plan) in the channel canvas
 - [ ] A proper intro on a call, with the reason the TAM is there
 - [ ] Monthly sync on the calendar
@@ -163,8 +163,9 @@ Before touching the customer, both of you should have read the map, the last qua
 | Account notes | Customer Analytics | Both, after every customer touch |
 | Org map and task list | Internal channel canvas (strategic only) | CSM |
 | Commercial plan | Customer Analytics note or canvas | TAM |
-| Call prep and debrief | Internal channel or DM | Whoever led the call |
+| Call prep and debrief | Internal channel | Whoever led the call |
 
+- **Work in the open:** talk about the account in the internal channel, not in DMs, so the reasoning is there for whoever picks the account up later.
 - **Calendar hygiene:** every customer event gets a description. Both of you are on it as optional unless required. If a customer needs to book both of you, send the joint booking link, not two separate ones.
 - **Before a customer call:** whoever leads posts the goal and who's joining. The other adds anything they'd want said or avoided.
 - **After:** a short debrief and the next step, in the same thread, within a day.
