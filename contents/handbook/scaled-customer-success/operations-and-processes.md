@@ -8,7 +8,7 @@ The <SmallTeam slug="scaled-customer-success">Scaled Customer Success team</Smal
 
 The onboarding pipeline is high volume and high velocity. It takes all new accounts that are forecasted to spend $500 or more a month and are not otherwise engaged by Sales/CSM. Onboarding is a linear flow moving from initial outreach to confirming the product is configured properly, ending with customers who are happy paying multiple bills. We aim to keep engagements to ~8 weeks, or 2 full billing periods, but in practice, there is some spillover depending on responsiveness.
 
-The Scaled CS intervention emails unmanaged accounts above $20k ARR when they hit a billing moment, like a usage spike or a billing limit that starts dropping data. These accounts aren't at stage 1 or 2 of onboarding. Once we email one, its **Onboarding Pipeline** reads `Onboarding Intervention` (see the status list below).
+The [Scaled CS intervention](/handbook/scaled-customer-success/scaled-cs-intervention) emails unmanaged accounts above $20k ARR when they hit a billing moment, like a usage spike or a billing limit that starts dropping data. It has its own page. This one covers onboarding.
 
 ### Principles
 
@@ -57,7 +57,7 @@ For day-to-day operations, these are the statuses we use to track users in the *
 - `Not Eligible` - Where a `1. New Account` account goes after its **Onboarding Eligibility** has read `Not eligible` for 14 days, if nobody has emailed it and it has no Onboarding specialist. `Onboarding:: Leave queue when not eligible` sets it once a day, and `Onboarding:: Enter queue` brings the account back to `1. New Account` once it's eligible again.
 - `Sales Handoff` - Assigned to customers that we [hand over to sales](/handbook/scaled-customer-success/sales-handover). This can happen at any stage throughout the process.
 - `Purchased Onboarding Call` - Assigned when someone buys our consultation via the merch store. The status is applied automatically via <PrivateLink url="https://us.posthog.com/project/2/workflows/019ae005-7196-0000-2099-ab41737ab9f6/workflow">this Workflow</PrivateLink>.
-- `Onboarding Intervention` - For unmanaged accounts above $20k ARR with a next bill over $1,000 that aren't at stage 1 or 2 and aren't on a Startup or YC plan. It's set in two ways. `Onboarding:: Scaled CS intervention` sets it when it emails the account about a billing moment (more visits to the billing page, a usage spike that's also a billing spike, a billing limit set on a product, or a billing limit hit). It's also set once one of us emails the account after its negative survey response was pinged in `#team-scaled-customer-success`. Neither assigns an Onboarding specialist.
+- `Onboarding Intervention` - Set when we reach an unmanaged account above $20k ARR that isn't at stage 1 or 2, either with an automated email about a billing moment or by emailing it after a negative survey response. Nobody becomes its Onboarding specialist. See [Scaled CS intervention](/handbook/scaled-customer-success/scaled-cs-intervention).
 
 The last four are not numbered, as they happen "outside" of the regular pipeline.
 
@@ -142,7 +142,7 @@ Any tag containing `referral` (like `ae referral`) stops every onboarding email 
 
 ### Alerts and revenue tracking
 
-We occasionally shift our attention to help customers who may need more urgent assistance. For these, we have tasks and properties in Customer Analytics. Tasks go to the account's Onboarding specialist, or to Magda when it has none.
+We occasionally shift our attention to help customers who may need more urgent assistance. For these, we have tasks and properties in Customer Analytics. Tasks go to the account's Onboarding specialist, or to Magda when it has none. The one exception is "Sales disqualified this referral": a handoff clears the specialist, so that task goes to whoever held the account at handoff.
 
 -   **Failed payments** - `Onboarding:: Automated Payment Failed` emails the customer (see [Failed payments](#failed-payments) below). The overdue alerts in `#sales-alerts` only cover a failed card payment when the account has an AE, CSM or TAM ([failed/late payments](/handbook/growth/sales/billing#failedlate-payments)), so on an onboarding account it raises no internal alert. The **Stripe delinquent** property on the account shows it. It's a good moment to reach out and offer help in figuring out their volume/billing.
 -   **Billing limits** - The **Billing Limits Hit** property on the account names the products where a billing limit is dropping the customer's data right now, or reads `None`. It can be up to about 6 hours behind.
@@ -171,7 +171,7 @@ To remove one person and keep emailing the rest of the account, [add their addre
 
 #### Failed payments
 
-`Onboarding:: Automated Payment Failed` runs once a day and emails accounts at stage 1 or 2 whose payment failed. An account gets at most one email every 30 days. It skips accounts with a CSM, AE, TAM, or Growth TAM, a referral tag, or no admin emails, and it ignores **Onboarding opted out** on purpose, because it's about billing rather than onboarding.
+`Onboarding:: Automated Payment Failed` emails accounts at stage 1 or 2 whose payment failed, at most once every 30 days. [Workflows](/handbook/scaled-customer-success/workflows#emailing-customers) lists what it skips. It ignores **Onboarding opted out** on purpose, because it's about billing rather than onboarding.
 
 We may still see a failed payment on a customer we haven't engaged with yet. In this case, since we're unsure whether the customer is going to stay with us, we don't have to do a deep account analysis. It's enough to remind them to settle the invoice, offer help, and briefly point out obvious spikes and main drivers of the bill. 
 
