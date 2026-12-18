@@ -147,6 +147,8 @@ You can add both individual replays and filtered playlists of replays to noteboo
 
 Within playlists in notebooks, you can see new replays, update the filter such as countries or URLs, and pin replays to the playlist.
 
+When you apply [notebook filters](#filtering-a-notebook), they also narrow down playlists and collections. Playlists set to match any of several filters are the exception – property filters don't apply to them.
+
 If there are specific replays important to your analysis, you can save them to a notebook by clicking the "Comment" button. You can also drag and drop them from the session replay action.
 
 <ProductVideo
@@ -239,6 +241,33 @@ Flowcharts, sequence diagrams, class diagrams, and [anything else Mermaid suppor
 
 Diagrams render in view mode. In edit mode you see the raw source and can edit it directly. If your syntax is invalid, you get the source back with an error message instead of a diagram.
 
+## Filtering a notebook
+
+Notebook filters let you compare time periods or customer segments across every block at once, without editing each block. The filter bar appears at the top of a notebook when it contains at least one filterable block, like an insight, event table, person table, or replay playlist. Filters aren't available on shared notebooks or canvases.
+
+The filter bar includes:
+
+- **Date range** - Pick a preset or custom date range. Once you set one, choose **Use each block's date range** to remove it while keeping your property filters.
+- **Property filters** - Filter by event properties, person properties, and cohorts.
+- **Clear notebook filters** - Remove all notebook filters and restore the original results.
+
+Notebook filters only apply to your current view. They aren't saved to the notebook or the underlying insights, and clearing them restores the original results.
+
+| Block                            | Date range                      | Event properties          | Person properties and cohorts |
+| -------------------------------- | ------------------------------- | ------------------------- | ----------------------------- |
+| Insights                         | Replaces the block's date range | Added to existing filters | Added to existing filters     |
+| Event tables                     | Yes                             | Yes                       | Yes                           |
+| Person tables                    | No                              | No                        | Yes                           |
+| Replay playlists and collections | Yes                             | Yes                       | Yes                           |
+
+Blocks that apply the filters show a **Notebook filters applied** tag beside their title. Blocks that can't apply the full selection show their original results with a tag explaining why, such as **Notebook filters don't apply to this query**. This includes:
+
+- Web analytics overview and stats queries
+- SQL queries
+- Insights that use data warehouse series
+- Person tables when a date range or event property filter is selected
+- Replay playlists set to match any of several filters, when you add property filters
+
 ## Canvas
 
 A canvas is like a Notebook whose entire contents is persisted in the URL so that it can be easily shared with members of your organisation. Canvases support all the same content types as Notebooks but do not get persisted to the database or come with any form of history tracking. They are a great way of doing some quick explorations that you may want to share with a colleague but don't necessarily need to save for future use. The shareable link changes as you make edits, so updates to you notebook will require a new link to be shared.
@@ -254,6 +283,8 @@ Notebooks are free. [Sign up for free](https://app.posthog.com/signup) to try th
 Notebooks incorporate all the components of PostHog. Dashboards specifically focus on analytics, insights, and events.
 
 Dashboards are great for metrics you want to check repeatedly and understanding the status of your product. Notebooks are great for doing analysis and piecing data together into a narrative.
+
+Like dashboards, notebooks have [date and property filters](#filtering-a-notebook) you can apply across blocks without saving changes.
 
 ### Can I share a notebook?
 
