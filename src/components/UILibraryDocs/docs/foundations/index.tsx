@@ -253,7 +253,7 @@ export const doc: ComponentDoc = {
                         'Glass for floating controls and for dialogs. Both turn solid under reduced transparency.',
                 },
                 {
-                    name: 'statusColors, resolveColor',
+                    name: 'statusColors',
                     type: 'status → color',
                     description:
                         'Turns info, success, warning, and error into brand colors for badges, notes, and toasts.',

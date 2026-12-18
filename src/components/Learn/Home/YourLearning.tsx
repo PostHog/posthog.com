@@ -135,16 +135,13 @@ function GuideCover({
                 Completed
             </motion.span>
             <Cover placement="your_learning" volume={guide.volume} count={count} to={nextChapterPath(guide)} />
-            <Progress.Root
+            <Progress
                 value={guide.readChapterCount}
                 max={guide.chapterCount}
                 className="mt-3"
                 aria-label={`${guide.volume.title} chapters read`}
-            >
-                <Progress.Track>
-                    <Progress.Indicator className={`bg-${guide.volume.token}`} />
-                </Progress.Track>
-            </Progress.Root>
+                indicatorClassName={`bg-${guide.volume.token}`}
+            />
             {guide.nextChapter ? (
                 <span className="mt-1 block text-sm text-secondary tabular-nums">
                     {guide.readChapterCount} of {guide.chapterCount} chapters

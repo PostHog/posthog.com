@@ -54,7 +54,7 @@ function HelpedMembers({ thanks }: { thanks: Thanks }): JSX.Element {
                                 size="inline"
                                 color={nameColor(profile.id)}
                                 appearance="soft"
-                                href={`/community/profiles/${profile.id}`}
+                                to={`/community/profiles/${profile.id}`}
                                 image={getAvatarURL(profile)}
                                 className="relative z-[1] [&>img]:bg-white"
                             >

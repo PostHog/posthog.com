@@ -6,9 +6,10 @@ import AppearanceStates from './AppearanceStates'
 import appearanceStatesSource from '!!../../rawSourceLoader!./AppearanceStates.tsx?raw'
 import Basic from './Basic'
 import basicSource from '!!../../rawSourceLoader!./Basic.tsx?raw'
-
 import Sizes from './Sizes'
 import sizesSource from '!!../../rawSourceLoader!./Sizes.tsx?raw'
+import Suffix from './Suffix'
+import suffixSource from '!!../../rawSourceLoader!./Suffix.tsx?raw'
 
 export const doc: ComponentDoc = {
     slug: 'number-field',
@@ -21,9 +22,17 @@ export const doc: ComponentDoc = {
             id: 'basic',
             title: 'Basic',
             description:
-                'Group shows the input and the step arrows. Put Field.Label in ScrubArea to make the label draggable.',
+                'Use this for an exact number, such as a count or a limit. NumberField takes label, description, min, and max. The user can drag the label to change the value.',
             Component: Basic,
             source: basicSource,
+        },
+        {
+            id: 'suffix',
+            title: 'Suffix',
+            description:
+                'Set suffix when the number has a unit, such as a percentage or seconds. The unit shows after the number, inside the field.',
+            Component: Suffix,
+            source: suffixSource,
         },
         {
             id: 'sizes',
@@ -37,16 +46,15 @@ export const doc: ComponentDoc = {
             id: 'states',
             title: 'States',
             description:
-                'Use inset by default and line for light or inline editing, with one appearance per form. Set invalid or disabled on Field.Root for the other states.',
+                'Use inset by default and line for light or inline editing, with one appearance per form. Set error to show a message and the invalid state. Set disabled to block the field.',
             Component: AppearanceStates,
             source: appearanceStatesSource,
         },
     ],
     notes: [
         <>
-            Label the field with <Snippet.Inline>{'Field.Label'}</Snippet.Inline> inside{' '}
-            <Snippet.Inline>{'Field.Root'}</Snippet.Inline>. Put the label in{' '}
-            <Snippet.Inline>{'NumberField.ScrubArea'}</Snippet.Inline> to let users drag it to change the value.
+            Set <Snippet.Inline>{'label'}</Snippet.Inline> to name the field. When the field has no visible label, set{' '}
+            <Snippet.Inline>{'aria-label'}</Snippet.Inline>.
         </>,
         <>
             For a value inside a range, where position matters more than the exact number, use{' '}
@@ -55,8 +63,30 @@ export const doc: ComponentDoc = {
     ],
     props: [
         {
-            component: 'NumberField.Group',
+            component: 'NumberField',
             rows: [
+                {
+                    name: 'label',
+                    type: 'ReactNode',
+                    description: 'A visible label. The user can drag it to change the value.',
+                },
+                { name: 'description', type: 'ReactNode', description: 'Help text below the field.' },
+                {
+                    name: 'error',
+                    type: 'ReactNode',
+                    description: 'An error message. Also marks the field as invalid.',
+                },
+                {
+                    name: 'validate',
+                    type: '(value, formValues) => string | string[] | null',
+                    description:
+                        'Returns an error message, or null when the value is valid. It can be async, but an async check does not stop a submit.',
+                },
+                {
+                    name: 'suffix',
+                    type: 'ReactNode',
+                    description: 'A unit that shows after the number, for example "%".',
+                },
                 {
                     name: 'size',
                     type: "'sm' | 'md' | 'lg'",
@@ -67,39 +97,32 @@ export const doc: ComponentDoc = {
                     name: 'appearance',
                     type: "'inset' | 'line'",
                     defaultValue: "'inset'",
-                    description:
-                        'Sets the field shape. Line shows only a bottom line and no divider before the steppers.',
+                    description: 'Sets the field shape. Line shows only a bottom line.',
                 },
                 {
-                    name: 'children',
-                    type: 'ReactNode',
-                    defaultValue: '<Input /><Steppers />',
-                    description: 'The content of the field. The default is the input and a spin box.',
-                },
-            ],
-        },
-        {
-            component: 'NumberField.Steppers',
-            rows: [
-                {
-                    name: 'className',
+                    name: 'aria-label',
                     type: 'string',
-                    description: (
-                        <>
-                            Classes for the column that holds <Snippet.Inline>Increment</Snippet.Inline> and{' '}
-                            <Snippet.Inline>Decrement</Snippet.Inline>. This part is not in Base UI.
-                        </>
-                    ),
+                    description: 'The accessible name of the input. Set it when there is no label.',
                 },
-            ],
-        },
-        {
-            component: 'NumberField.ScrubAreaCursor',
-            rows: [
+                { name: 'className', type: 'string', description: 'Classes for the group, such as a width.' },
+                { name: 'name', type: 'string', description: 'The key of the value in a submitted form.' },
+                { name: 'required', type: 'boolean', description: 'Makes a value necessary to submit the form.' },
+                { name: 'disabled', type: 'boolean', description: 'Blocks the input and the step buttons.' },
                 {
-                    name: 'children',
-                    type: 'ReactNode',
-                    description: 'The cursor that shows while the user drags. The default is a left and right arrow.',
+                    name: 'value',
+                    type: 'number | null',
+                    description: 'The number. Use it with onValueChange to control the number.',
+                },
+                { name: 'defaultValue', type: 'number', description: 'The initial number.' },
+                {
+                    name: 'onValueChange',
+                    type: '(value: number | null, eventDetails) => void',
+                    description: 'Runs when the number changes. It gets null when the input is empty.',
+                },
+                {
+                    name: '...props',
+                    type: 'Base UI Number Field root props',
+                    description: 'All other props, such as min, max, and step.',
                 },
             ],
         },

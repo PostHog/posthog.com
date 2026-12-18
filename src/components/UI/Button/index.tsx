@@ -1,5 +1,7 @@
 import React from 'react'
+import { Tooltip } from '../Tooltip'
 import { Button as BaseButton } from '@base-ui/react/button'
+import { IconArrowUpRight } from '@posthog/icons'
 import { cn } from '../../../utils'
 import Link from '../../Link'
 import type { Props as LinkProps } from '../../Link'
@@ -11,10 +13,10 @@ import {
     neutralHover,
     neutralPress,
     neutralLatched,
-    toneSolid,
-    toneText,
+    dangerFill,
+    dangerText,
 } from '../styles'
-import { mergeClassName } from '../utils'
+import { mergeClassName, newWindowState, splitProps } from '../utils'
 import { Spinner } from '../Spinner'
 import { truncateTextChildren } from '../truncation'
 import './styles.css'
@@ -30,28 +32,42 @@ type ButtonLook = {
     size?: ButtonSize
 }
 
+type ButtonLayout = {
+    fullWidth?: boolean
+    align?: 'start' | 'center'
+}
+
+const layoutClassName = ({ fullWidth, align }: ButtonLayout): string =>
+    cn(fullWidth && 'w-full [&>span]:w-full', align === 'start' && '[&>span]:justify-start [&>span]:text-left')
+
+export type ButtonConfirm = {
+    title: React.ReactNode
+    description?: React.ReactNode
+    confirmLabel?: React.ReactNode
+    cancelLabel?: React.ReactNode
+}
+
 export type ButtonProps = BaseButton.Props &
-    ButtonLook & {
+    ButtonLook &
+    ButtonLayout & {
         icon?: React.ReactNode
         iconPosition?: ButtonIconPosition
         iconEnd?: React.ReactNode
         loading?: boolean
-    }
-
-export type IconButtonProps = Omit<BaseButton.Props, 'children'> &
-    ButtonLook & {
-        icon: React.ReactNode
-        loading?: boolean
-        'aria-label': string
+        tooltip?: React.ReactNode
+        confirm?: string | ButtonConfirm
+        to?: undefined
     }
 
 export type ButtonLinkProps = Pick<LinkProps, 'to' | 'state' | 'event' | 'contextMenu' | 'onClick'> &
     Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'className' | 'children' | 'href' | 'onClick'> &
-    ButtonLook & {
+    ButtonLook &
+    ButtonLayout & {
         icon?: React.ReactNode
         iconPosition?: ButtonIconPosition
         iconEnd?: React.ReactNode
         external?: boolean
+        newWindow?: boolean
         className?: string
         children?: React.ReactNode
     }
@@ -86,14 +102,14 @@ const flatTones: Record<ButtonVariant, string> = {
     secondary: `${neutralHover} ${neutralPress} ${neutralLatched}`,
     primary:
         'text-red hover:bg-orange/10 [&:not([data-disabled]):active]:bg-orange/25 data-[pressed]:bg-orange/15 data-[popup-open]:bg-orange/15 dark:text-yellow',
-    danger: `${toneText.error} hover:bg-salmon/10 [&:not([data-disabled]):active]:bg-salmon/25 data-[pressed]:bg-salmon/15 data-[popup-open]:bg-salmon/15`,
+    danger: `${dangerText} hover:bg-salmon/10 [&:not([data-disabled]):active]:bg-salmon/25 data-[pressed]:bg-salmon/15 data-[popup-open]:bg-salmon/15`,
 }
 
 const outlineTones: Record<ButtonVariant, string> = {
     secondary: `border-[rgb(var(--text-primary)/0.22)] hover:border-[rgb(var(--text-primary)/0.4)] ${neutralHover} ${neutralPress} ${neutralLatched} [&:not([data-disabled]):active]:border-[rgb(var(--text-primary)/0.5)] data-[disabled]:hover:border-[rgb(var(--text-primary)/0.22)]`,
     primary:
         'border-orange text-red hover:border-orange hover:bg-orange/10 [&:not([data-disabled]):active]:border-orange [&:not([data-disabled]):active]:bg-orange/25 data-[pressed]:border-orange data-[pressed]:bg-orange/15 data-[popup-open]:border-orange data-[popup-open]:bg-orange/15 data-[disabled]:hover:border-orange dark:text-yellow',
-    danger: `border-salmon/70 ${toneText.error} hover:border-salmon hover:bg-salmon/10 [&:not([data-disabled]):active]:border-salmon [&:not([data-disabled]):active]:bg-salmon/25 data-[pressed]:border-salmon data-[pressed]:bg-salmon/15 data-[popup-open]:border-salmon data-[popup-open]:bg-salmon/15 data-[disabled]:hover:border-salmon/70`,
+    danger: `border-salmon/70 ${dangerText} hover:border-salmon hover:bg-salmon/10 [&:not([data-disabled]):active]:border-salmon [&:not([data-disabled]):active]:bg-salmon/25 data-[pressed]:border-salmon data-[pressed]:bg-salmon/15 data-[popup-open]:border-salmon data-[popup-open]:bg-salmon/15 data-[disabled]:hover:border-salmon/70`,
 }
 
 const outlineDisabled = `${disabledHatch} [&[data-disabled]:not([aria-busy=true])]:border-dashed`
@@ -166,7 +182,7 @@ const raisedFaceBase =
     'ui-button-face relative flex min-w-0 select-none items-center justify-center font-bold [[data-disabled]:not([aria-busy=true])>&]:bg-hatch'
 
 const raisedFaces: Record<ButtonVariant, string> = {
-    danger: `border-[color:color-mix(in_srgb,color-mix(in_srgb,theme(colors.salmon)_85%,theme(colors.red))_62%,black)] ${toneSolid.error} [[data-pressed]>&]:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.1)] [[aria-pressed]:not([data-disabled]):active>&]:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.1)] [[data-popup-open]>&]:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.1)] dark:[[data-pressed]>&]:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.1)] dark:[[aria-pressed]:not([data-disabled]):active>&]:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.1)] dark:[[data-popup-open]>&]:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.1)]`,
+    danger: `border-[color:color-mix(in_srgb,color-mix(in_srgb,theme(colors.salmon)_85%,theme(colors.red))_62%,black)] ${dangerFill} text-white [[data-pressed]>&]:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.1)] [[aria-pressed]:not([data-disabled]):active>&]:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.1)] [[data-popup-open]>&]:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.1)] dark:[[data-pressed]>&]:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.1)] dark:[[aria-pressed]:not([data-disabled]):active>&]:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.1)] dark:[[data-popup-open]>&]:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.1)]`,
     primary:
         'border-button bg-orange text-black [[data-pressed]>&]:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.1)] [[aria-pressed]:not([data-disabled]):active>&]:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.1)] [[data-popup-open]>&]:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.1)] dark:border-button-dark',
     secondary:
@@ -386,8 +402,10 @@ function ButtonContent({ shape, icon, iconPosition, iconEnd, loading, children }
     )
 }
 
-type ButtonRootProps = ButtonProps & {
-    square?: boolean
+type ButtonRootProps = Omit<ButtonProps, 'confirm'>
+
+function hasOnlyAnIcon(icon: React.ReactNode, iconEnd: React.ReactNode, children: React.ReactNode): boolean {
+    return Boolean(icon) && !iconEnd && React.Children.toArray(children).length === 0
 }
 
 const ButtonRoot = React.forwardRef<HTMLElement, ButtonRootProps>(function ButtonRoot(
@@ -399,20 +417,22 @@ const ButtonRoot = React.forwardRef<HTMLElement, ButtonRootProps>(function Butto
         iconPosition = 'start',
         iconEnd,
         loading,
-        square = false,
+        fullWidth,
+        align,
         className,
         children,
         ...props
     },
     ref
 ) {
-    const shape = useButtonShape(appearance, variant, size, square)
+    const iconOnly = hasOnlyAnIcon(icon, iconEnd, children)
+    const shape = useButtonShape(appearance, variant, size, iconOnly)
     const group = React.useContext(ButtonGroupContext)
 
     return (
         <BaseButton
             ref={ref}
-            className={mergeClassName(frameClassName(shape), className)}
+            className={mergeClassName(cn(frameClassName(shape), layoutClassName({ fullWidth, align })), className)}
             {...props}
             data-segment={shape.isSegment ? '' : undefined}
             data-group-disabled={group?.disabled ? '' : undefined}
@@ -427,43 +447,136 @@ const ButtonRoot = React.forwardRef<HTMLElement, ButtonRootProps>(function Butto
     )
 })
 
-export const Button = React.forwardRef<HTMLElement, ButtonProps>(function Button(props, ref) {
-    return <ButtonRoot ref={ref} {...props} />
+type AlsoLink<LinkProps, ButtonComponent> = ((props: LinkProps & React.RefAttributes<HTMLElement>) => JSX.Element) &
+    ButtonComponent
+
+type WithTooltip<Props> = Props & { tooltip?: React.ReactNode }
+
+const LazyAlertDialog = React.lazy(() => import('../AlertDialog').then(({ AlertDialog }) => ({ default: AlertDialog })))
+
+type ConfirmButtonProps = ButtonRootProps & { confirm: string | ButtonConfirm }
+
+const ConfirmButton = React.forwardRef<HTMLElement, ConfirmButtonProps>(function ConfirmButton(
+    { confirm, onClick, ...props },
+    ref
+) {
+    const [open, setOpen] = React.useState(false)
+    const [asked, setAsked] = React.useState(false)
+    const click = React.useRef<{ args: Parameters<NonNullable<typeof onClick>>; button: HTMLElement }>()
+    const question = typeof confirm === 'string' ? { title: confirm } : confirm
+    return (
+        <>
+            <ButtonRoot
+                ref={ref}
+                {...props}
+                onClick={(...args) => {
+                    args[0].preventDefault()
+                    click.current = { args, button: args[0].currentTarget }
+                    setAsked(true)
+                    setOpen(true)
+                }}
+            />
+            {asked && (
+                <React.Suspense fallback={null}>
+                    <LazyAlertDialog
+                        open={open}
+                        onOpenChange={setOpen}
+                        variant={props.variant}
+                        confirmLabel={props.children ?? 'Confirm'}
+                        {...question}
+                        onConfirm={async () => {
+                            if (!click.current) return
+                            const { args, button } = click.current
+                            await onClick?.(...args)
+                            if (props.type === 'submit' && button instanceof HTMLButtonElement) {
+                                button.form?.requestSubmit(button)
+                            }
+                        }}
+                    />
+                </React.Suspense>
+            )}
+        </>
+    )
 })
 
-export const IconButton = React.forwardRef<HTMLElement, IconButtonProps>(function IconButton(props, ref) {
-    return <ButtonRoot ref={ref} square {...props} />
-})
+export const Button = React.forwardRef<HTMLElement, ButtonProps | WithTooltip<ButtonLinkProps>>(function Button(
+    { tooltip, ...props },
+    ref
+) {
+    const button =
+        props.to !== undefined ? (
+            <ButtonLink ref={ref} {...props} />
+        ) : props.confirm !== undefined ? (
+            <ConfirmButton ref={ref} {...props} confirm={props.confirm} />
+        ) : (
+            <ButtonRoot ref={ref} {...props} />
+        )
+    return <Tooltip content={tooltip === true ? props['aria-label'] : tooltip}>{button}</Tooltip>
+}) as unknown as AlsoLink<
+    WithTooltip<ButtonLinkProps>,
+    React.ForwardRefExoticComponent<React.PropsWithoutRef<ButtonProps> & React.RefAttributes<HTMLElement>>
+>
 
-export function ButtonLink({
-    appearance = 'raised',
-    variant = 'secondary',
-    size = 'md',
-    icon,
-    iconPosition = 'start',
-    iconEnd,
-    external = false,
-    contextMenu,
-    className,
-    children,
-    ...props
-}: ButtonLinkProps): JSX.Element {
-    const shape = useButtonShape(appearance, variant, size, false)
+const buttonPartLookNames = ['appearance', 'variant', 'size', 'icon', 'iconEnd', 'loading', 'tooltip'] as const
+
+export type ButtonPartLook = Pick<ButtonProps, (typeof buttonPartLookNames)[number]>
+
+export function asButton<Props extends { render?: unknown }>(
+    Part: React.ElementType,
+    displayName: string
+): React.ForwardRefExoticComponent<React.PropsWithoutRef<Props & ButtonPartLook> & React.RefAttributes<HTMLElement>> {
+    const ButtonPart = React.forwardRef<HTMLElement, Props & ButtonPartLook>(function ButtonPart(props, ref) {
+        const [look, partProps] = splitProps(props as ButtonPartLook & { render?: unknown }, buttonPartLookNames)
+        return <Part ref={ref} {...partProps} render={partProps.render ?? <Button {...look} />} />
+    })
+    ButtonPart.displayName = displayName
+    return ButtonPart as unknown as React.ForwardRefExoticComponent<
+        React.PropsWithoutRef<Props & ButtonPartLook> & React.RefAttributes<HTMLElement>
+    >
+}
+
+const ButtonLink = React.forwardRef<HTMLElement, ButtonLinkProps>(function ButtonLink(
+    {
+        appearance = 'raised',
+        variant = 'secondary',
+        size = 'md',
+        icon,
+        iconPosition = 'start',
+        iconEnd,
+        external = false,
+        newWindow,
+        fullWidth,
+        align,
+        state,
+        contextMenu,
+        className,
+        children,
+        ...props
+    },
+    ref
+) {
+    const iconOnly = hasOnlyAnIcon(icon, iconEnd, children)
+    const opensNewTab = external || props.target === '_blank'
+    const hasEndIcon = iconEnd !== undefined || (Boolean(icon) && iconPosition === 'end')
+    const endIcon = opensNewTab && !iconOnly && !hasEndIcon ? <IconArrowUpRight /> : iconEnd
+    const shape = useButtonShape(appearance, variant, size, iconOnly)
 
     return (
         <Link
             {...props}
+            ref={ref}
+            state={newWindowState(state, newWindow)}
             data-segment={shape.isSegment ? '' : undefined}
-            externalNoIcon={external || props.target === '_blank'}
+            externalNoIcon={opensNewTab}
             contextMenu={contextMenu ?? !shape.isSegment}
-            className={cn(frameClassName(shape), 'no-underline', className)}
+            className={cn(frameClassName(shape), layoutClassName({ fullWidth, align }), 'no-underline', className)}
         >
-            <ButtonContent shape={shape} icon={icon} iconPosition={iconPosition} iconEnd={iconEnd}>
+            <ButtonContent shape={shape} icon={icon} iconPosition={iconPosition} iconEnd={endIcon}>
                 {children}
             </ButtonContent>
         </Link>
     )
-}
+})
 
 export const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(function ButtonGroup(
     {
