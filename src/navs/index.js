@@ -2287,14 +2287,14 @@ export const productEngineerHandbookSidebar = [
 
 export const communityMenu = {
     name: 'Community',
-    url: '/community',
+    url: '/learn',
     icon: 'IconChat',
     children: [
         {
             name: 'News',
             icon: 'IconNewspaper',
             color: 'blue',
-            url: '/community',
+            url: '/learn',
         },
         {
             name: 'Posts',

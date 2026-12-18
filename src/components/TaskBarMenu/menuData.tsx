@@ -176,23 +176,10 @@ const docsMenuItems: MenuItemType[] = [
     { type: 'separator' },
     {
         type: 'item',
-        label: 'Playground',
-        link: '/learn/playground',
-        icon: <Icons.IconPlay className="size-4 text-orange" />,
-    },
-    {
-        type: 'item',
-        label: 'Pocket guides',
+        label: 'Learn',
         link: '/learn',
-        icon: <Icons.IconCompass className="size-4 text-blue" />,
+        icon: <Icons.IconGraduationCap className="size-4 text-blue" />,
     },
-    {
-        type: 'item',
-        label: 'Tutorials',
-        link: '/tutorials',
-        icon: <Icons.IconGraduationCap className="size-4 text-purple" />,
-    },
-    { type: 'item', label: 'Templates', link: '/templates', icon: <Icons.IconMagic className="size-4 text-green" /> },
 ]
 
 const docsProductIconFallbacks = {
@@ -292,6 +279,14 @@ export function useMenuData(): MenuType[] {
         {
             trigger: 'Community',
             items: [
+                // Home (the Learn home, the home of the community) sits on its own at the top, with no group label
+                {
+                    type: 'item',
+                    label: 'Home',
+                    link: '/learn',
+                    icon: <Icons.IconHome className="size-4 text-blue" />,
+                },
+                { type: 'separator' },
                 { type: 'label', label: 'Read' },
                 {
                     type: 'item',

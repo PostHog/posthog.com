@@ -9,6 +9,7 @@ import {
     DOCS_SILHOUETTE,
     TALK_TO_A_HUMAN_SILHOUETTE,
     WHY_POSTHOG_SILHOUETTE,
+    LEARN_SILHOUETTE,
     HANDBOOK_SILHOUETTE,
     NEWSLETTER_SILHOUETTE,
     STORE_SILHOUETTE,
@@ -104,6 +105,12 @@ export const apps: AppItem[] = [
         label: 'About us',
         Icon: <GlassIcon path={WHY_POSTHOG_SILHOUETTE} />,
         url: '/about',
+        source: 'desktop',
+    },
+    {
+        label: 'Learn',
+        Icon: <GlassIcon path={LEARN_SILHOUETTE} />,
+        url: '/learn',
         source: 'desktop',
     },
     // {

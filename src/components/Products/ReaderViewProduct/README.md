@@ -16,7 +16,9 @@ The tree contains direct links to Overview and Pocket guide, then the pages in `
 (Agent prompts and MCP for every hub, and Live playground where Twig has a lab). Pocket guide
 links to the introduction and has nested chapter links sourced from `useBookPages`; the shared
 TreeMenu handles expansion and selection. Learn does not use anchor links or swap menus based
-on the current route. Products without a hub retain a flat list of chapter links.
+on the current route. Products without a hub retain a flat list of chapter links. Every Learn tab,
+with a hub or without, ends with Learn more ↗ (`LEARN_HOME_ITEM`), which opens the Learn home at
+`/learn` in its own window.
 
 ---
 
