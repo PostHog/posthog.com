@@ -1,0 +1,68 @@
+---
+title: Alerts vs. workflows
+sidebar: Docs
+showTitle: true
+---
+
+[Alerts](/docs/alerts) and [Workflows](/docs/workflows) can both tell your team or your users that something happened. They solve different problems. This page helps you choose one, and shows how to use both together.
+
+## The short answer
+
+- Use an **alert** to watch a condition, such as "signups fall below 50 an hour". PostHog checks the condition on a schedule. It notifies you when the condition starts and when it ends.
+- Use a **workflow** to react to something that happened, such as "a user signed up" or "a support ticket was created". Each trigger starts a run that sends, waits, branches, and acts.
+
+Ask one question: do you need to know the state of a condition, or do you need to act on each occurrence?
+
+## Compare them
+
+| | Alerts | Workflows |
+| --- | --- | --- |
+| **Starts from** | A condition that PostHog checks on a schedule, such as an insight threshold, an anomaly, or a log count. | A trigger, such as an event, a webhook, a schedule, a survey response, or a support ticket. |
+| **Tracks state** | Yes. An alert is OK, firing, resolving, snoozed, errored, or broken. | No. Each run is separate. A run keeps its own variables, but PostHog does not track whether a condition is firing or resolved. |
+| **Notifies** | Once when the alert starts firing. Once when it resolves. A cooldown limits repeats. | Each time the trigger fires, unless you set a [frequency](/docs/workflows/automations/triggers#how-often-one-person-can-enter). |
+| **Reaches** | Your team: in-app, email, Slack, Discord, Microsoft Teams, PagerDuty, or a webhook. | Your team or your users: email, push, Slack, SMS, or a webhook. |
+| **Logic after the trigger** | Threshold, anomaly detection, and noise controls such as [datapoints to alarm](/docs/alerts#advanced-options) and snooze. | Steps for waiting, branching, [AI](/docs/workflows/automations/ai-steps), and [sending](/docs/workflows/automations/steps). |
+
+## When to use an alert
+
+Use an alert when:
+
+- The question is "is something wrong right now?"
+- You want one notification when a problem starts, and one when it ends.
+- A threshold or an anomaly on an insight, or on logs, defines the problem.
+- You do not want a message for every event while the problem continues.
+
+Examples: pageviews spike, the conversion rate drops, 404s rise above a baseline, or an expected event stops arriving.
+
+## When to use a workflow
+
+Use a workflow when:
+
+- The question is "what should happen after this event?"
+- A person or an event starts the work, and the work has more than one step.
+- You need to wait, branch, or send to your users instead of your team.
+- You want one run for each occurrence.
+
+Examples: a welcome sequence after signup, a reminder when a trial is about to end, a Slack message for each new support ticket, or a follow-up after a negative survey response.
+
+## Use them together
+
+An alert tells you that a condition changed. A workflow can then do the work that follows. To connect them:
+
+1. In the workflow, add a **Webhook** [trigger](/docs/workflows/automations/triggers#webhook-triggers) and save the workflow. Copy its **Webhook URL**.
+2. On the alert, add a [**Webhook** destination](/docs/alerts#add-slack-discord-microsoft-teams-or-webhook-notifications) with that URL.
+3. In the trigger's settings, use `request.body` to read the [alert payload](/docs/alerts#webhook-payloads). Check `posthog_event_kind` to tell `firing` from `resolved`.
+
+Each time the alert starts firing or resolves, the workflow starts one run. The alert stays the source of truth for the state of the condition. The workflow decides what happens next, such as a Slack message with context, a message to an affected group, or a webhook call to another system.
+
+<CalloutBox icon="IconInfo" title="Alert and resolve payloads are separate runs" type="fyi">
+
+The `firing` and `resolved` payloads of one alert start two separate runs. The `fingerprint` field is the same in both, so use it to match them.
+
+</CalloutBox>
+
+## Further reading
+
+- [Alerts](/docs/alerts)
+- [Workflows triggers](/docs/workflows/automations/triggers)
+- [Send error tracking alerts](/docs/error-tracking/alerts)
