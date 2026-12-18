@@ -21,7 +21,7 @@ posthog.capture('user_signed_up', {
 
 ### Capturing App Intents and App Functions
 
-> **Note:** Requires `@posthog/react-native-plugin` 3.1.0 or later.
+> **Note:** Requires `@posthog/react-native-plugin` 3.1.0 and `posthog-react-native` 5.4.0 or later.
 
 Siri, Shortcuts and Apple Intelligence can run your app's [App Intents](https://developer.apple.com/documentation/appintents), and Gemini and other agents can call its [App Functions](https://developer.android.com/ai/appfunctions), without opening your UI and often without starting JS. Capture them in native code with `captureAppIntent` on iOS and `PostHog.captureAppFunction` on Android, as shown in the [iOS](/docs/product-analytics/capture-events?tab=iOS) and [Android](/docs/product-analytics/capture-events?tab=Android) tabs. Each run sends one `$app_action_invoked` event.
 
