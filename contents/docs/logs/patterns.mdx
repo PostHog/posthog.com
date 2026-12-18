@@ -71,6 +71,8 @@ The miner replaces variable content with typed placeholders:
 
 Placeholders are highlighted in the table so you can distinguish them from literal text.
 
+If you send JSON logs, put the message text in a string field such as `message`, `fields.message`, or `fields.error`. PostHog can use that text to build pattern templates. For example, JSON logs from Rust's `tracing` library can use `fields.message` to store messages like `User abc123 not found`.
+
 ### Expand a pattern row
 
 Click any row to expand it and see:
