@@ -20,7 +20,7 @@ crosspost:
 
 When an alert fires at PostHog, the first thing to read the logs usually isn't a human.
  
- <TeamMember name="Keelan Jenkinson" />, who works on our Cloud Platform team, hasn't opened our [Logs UI](/logs) since around August. He doesn't really need to – when an alert fires, our in-house incident agent, Sherlock, has already picked it up, [queried the logs](/docs/logs/surfaces/mcp), and started analyzing.
+<TeamMember name="Keelan Jenkinson" />, who works on our Cloud Platform team, hasn't opened our [Logs UI](/logs) since around August. He doesn't really need to – when an alert fires, our in-house incident agent, Sherlock, has already picked it up, [queried the logs](/docs/logs/surfaces/mcp), and started analyzing.
  
 While this is a huge help, logs are usually written for humans and agents read logs differently. Luckily, agents are also good at telling you what they need and where your logs failed them. 
 
@@ -36,7 +36,7 @@ Read the traces for [agent] from the last 30 days. Find the tool calls that retu
  
 1. **Over 30% of log searches returned more than the agent could read.** Log rows hold way more metadata than the message, like timestamps, IDs, and details on where the log came from. For example, Sherlock asked for a number of lines, rather than an amount of text. But agents can't see a result's size until it comes back. In this case, since the result was too large, the agent's harness (Claude Code) saved the results to a file that Sherlock didn't read. So Sherlock just ran the same search again.
 
-2. **Field names came back as codes.** Sherlock asked for `team_id` and for 19 out of 30 requests, it got back `col_6c24016445c8`. The data was technically all there, but the label was unreadable because the agent didn't have the key to translate that code into proper names.  
+2. **Field names came back as codes.** Sherlock asked for `team_id` and for 19 out of 30 requests, it got back the alias `col_6c24016445c8`. The data was technically all there, but the label was unreadable because the agent didn't have the key to translate that code into proper names.  
 
 3. **Lookups only checked the past hour.** 
 Every log search needs a time window because there are often too many logs to process. Sherlock never set a time range on its lookups, so the search defaulted to a one-hour window. For any alert older than that, Sherlock missed it. 
@@ -49,7 +49,7 @@ You can also shrink oversized results on the logging side:
 - Do not log full request or response bodies.
 - Leave out unnecessary information.
 
-Analytics events have this problem less, because they are structured and counted, rather than read line by line.
+Logs must be treated differently than analytics because they are read line by line and aren't structured and counted like events. 
  
 ## #2. Put values into attributes, not the message
  
@@ -58,8 +58,7 @@ A log line has a message and attributes. Most code tosses everything into the me
 This prompt, which Jon dubs a classic, splits the two apart to make the values queryable:
  
 ```
-These logs from [service] are sending plaintext/JSON in the body only. Can we
-split the values out into attributes so we can query the logs more efficiently?
+These logs from [service] are sending plaintext/JSON in the body only. Can we split the values out into attributes so we can query the logs more efficiently?
 ```
  
 For example, say a database query is running slow and about to retry:
