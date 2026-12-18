@@ -8,7 +8,8 @@ import {
     grainSurface,
     trackSurface,
 } from '../styles'
-import { inNamedField, mergeClassName, withClassName } from '../utils'
+import { mergeClassName, withClassName } from '../utils'
+import { inNamedField } from '../Field'
 
 const RANGE_SEPARATOR = ' – '
 

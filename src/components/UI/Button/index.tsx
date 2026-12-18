@@ -452,10 +452,6 @@ type AlsoLink<LinkProps, ButtonComponent> = ((props: LinkProps & React.RefAttrib
 
 type WithTooltip<Props> = Props & { tooltip?: React.ReactNode }
 
-function withTooltip(tooltip: React.ReactNode, name: string | undefined, button: JSX.Element): JSX.Element {
-    return tooltip ? <Tooltip content={tooltip === true ? name : tooltip}>{button}</Tooltip> : button
-}
-
 const LazyAlertDialog = React.lazy(() => import('../AlertDialog').then(({ AlertDialog }) => ({ default: AlertDialog })))
 
 type ConfirmButtonProps = ButtonRootProps & { confirm: string | ButtonConfirm }
@@ -515,7 +511,7 @@ export const Button = React.forwardRef<HTMLElement, ButtonProps | WithTooltip<Bu
         ) : (
             <ButtonRoot ref={ref} {...props} />
         )
-    return withTooltip(tooltip, props['aria-label'], button)
+    return <Tooltip content={tooltip === true ? props['aria-label'] : tooltip}>{button}</Tooltip>
 }) as unknown as AlsoLink<
     WithTooltip<ButtonLinkProps>,
     React.ForwardRefExoticComponent<React.PropsWithoutRef<ButtonProps> & React.RefAttributes<HTMLElement>>

@@ -3,9 +3,9 @@ import { Radio as BaseRadio } from '@base-ui/react/radio'
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
 import { cn } from '../../../utils'
 import { disabledControl, focusRing, roundControlSurface } from '../styles'
-import { labeledControl, toOption, withClassName } from '../utils'
+import { toOption, withClassName } from '../utils'
 import type { Option } from '../utils'
-import { inGroupField } from '../Field'
+import { inGroupField, labeledControl } from '../Field'
 import type { FieldText } from '../Field'
 
 const StyledRadioGroup = withClassName(BaseRadioGroup, 'flex flex-col gap-2')

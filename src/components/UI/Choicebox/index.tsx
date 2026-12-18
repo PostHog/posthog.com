@@ -5,12 +5,12 @@ import { cn } from '../../../utils'
 import { Radio } from '../Radio'
 import { Checkbox } from '../Checkbox'
 import { cardLevels, fieldState } from '../styles'
-import { mergeClassName, withClassName } from '../utils'
+import { mergeClassName, toOption, withClassName } from '../utils'
 import type { Option } from '../utils'
 
 const MultipleContext = React.createContext<boolean | null>(null)
 
-export type ChoiceboxOption = string | (Option<string> & { description?: React.ReactNode })
+export type ChoiceboxOption = string | Option<string>
 
 export type ChoiceboxGroupProps = { options?: readonly ChoiceboxOption[] } & (
     | ({ multiple?: false } & BaseRadioGroup.Props<string>)
@@ -39,10 +39,7 @@ function splitLayout<State>({ className, style }: LayoutProps<State>) {
 
 function optionItems(options: readonly ChoiceboxOption[] | undefined): React.ReactNode {
     return options?.map((option) => {
-        const { value, label, description, disabled } =
-            typeof option === 'string'
-                ? { value: option, label: option, description: undefined, disabled: false }
-                : option
+        const { value, label, description, disabled } = toOption(option)
         return <Item key={value} value={value} title={label} description={description} disabled={disabled} />
     })
 }
