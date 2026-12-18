@@ -87,7 +87,7 @@ function Hero(): JSX.Element {
     )
 }
 
-/** The Discord page at `/community/discord`: a hero, who is live on the server (or what is up next), the Discorder of the week, then recent convos. */
+/** The Discord page at `/learn/discord`: a hero, who is live on the server (or what is up next), the Discorder of the week, then recent convos. */
 export default function LearnDiscord(): JSX.Element {
     return (
         <div className="flex flex-col gap-16 pb-8 pt-2 leading-normal @2xl:pt-6">

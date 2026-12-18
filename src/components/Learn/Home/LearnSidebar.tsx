@@ -30,10 +30,10 @@ const navItems = (profileUrl: string) => [
     { name: 'Prompts', url: '/learn/prompts', icon: <IconCode className="text-brand-blue" /> },
     { name: 'Playground', url: '/learn/playground', icon: <IconPlay className="text-brand-teal" /> },
     { name: 'Learn with friends' },
-    { name: 'Forum', url: '/community/forum', icon: <IconMessage className="text-green" /> },
+    { name: 'Forum', url: '/learn/forum', icon: <IconMessage className="text-green" /> },
     {
         name: 'Discord',
-        url: '/community/discord',
+        url: '/learn/discord',
         // Stroke the filled brand path so it matches the outline icons around it (same as the taskbar menu)
         icon: <IconDiscord className="text-blue" fill="none" stroke="currentColor" strokeWidth={1.2} />,
     },
