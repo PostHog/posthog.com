@@ -192,3 +192,23 @@ When PostHog calculates costs automatically, it sets the following metadata prop
 These properties are useful for debugging cost discrepancies or understanding which pricing was applied when using model aliases or custom configurations.
 
 You can find the code for this on [GitHub](https://github.com/PostHog/posthog/tree/master/nodejs/src/ingestion/pipelines/ai/costs).
+
+## What does an accepted summary cost?
+
+`$ai_total_cost_usd` is the cost of one generation. A reviewer can reject a summary and request another, so one accepted summary can include more than one generation.
+
+In this example, a support team requests one summary per case. A reviewer has 24 hours to accept it.
+
+| Case | Generation costs | Reviewer decision within 24 hours |
+| --- | --- | --- |
+| A | $0.02 | Accepted |
+| B | $0.03 + $0.05 | Accepted after a retry |
+| C | $0.02 | No accepted summary |
+
+Four generations cost $0.12. The average generation costs **$0.03**. Reviewers accept two summaries, so the model cost per accepted summary is **$0.06**. Omit case C and that ratio is **$0.05**. Case C still has a generation cost, and that cost stays in the total.
+
+1. Give each summary request an opaque `task_id`. Keep that ID when a retry starts a new [trace](/docs/ai-observability/traces), including a trace in another [session](/docs/ai-observability/sessions). Add the ID as a [custom property](/docs/ai-observability/custom-properties) on each [`$ai_generation`](/docs/ai-observability/generations). Send the same ID on the request-started event and the summary-accepted event that you capture.
+2. Group the requests by the day they start. After the first 24 hours, sum `$ai_total_cost_usd` for each request's generations in that window, including retries. Keep a request that has no accepted summary.
+3. Count each accepted task once inside its window. Sum cost by task and count acceptances by task before you join the two results. A repeated acceptance event then cannot multiply spend. Divide total spend by the number of accepted tasks.
+
+If any generation is missing a cost, label the result incomplete. A cost of zero is a real price. If no task is accepted, show the spend and a count of zero. The ratio is undefined.
