@@ -14,7 +14,10 @@
 export const PUSH_MS = 900
 /** Static, full window, before the video starts, in ms. */
 export const STATIC_MS = 300
-/** The Learn sting (`STING_SRC` in index.tsx, on Wistia), in ms: the video's own length. */
+/**
+ * The first video (the Learn sting, in `STINGS` in index.tsx), in ms: its own length. The show is laid out for a
+ * video of this length; `frameTime` fits other lengths to it.
+ */
 export const VIDEO_MS = 11950
 /** The camera pulls back from the screen to the whole TV, in ms. */
 export const PULL_BACK_MS = 1200
@@ -32,6 +35,22 @@ export const EJECTED = PULLED_BACK + EJECT_MS
 /** The page shows and the TV starts for the hero. */
 export const REVEAL_AT = EJECTED + HOLD_MS
 export const END_MS = REVEAL_AT + LAND_MS
+
+/** When a video of `videoMs` ends, in ms since the show started. */
+export const videoEndAt = (videoMs: number): number => VIDEO_START + videoMs
+/** When a show with a video of `videoMs` ends, in ms since the show started. */
+export const showEndAt = (videoMs: number): number => END_MS - VIDEO_MS + videoMs
+
+/**
+ * The time `showFrame` expects, for a show whose video is `videoMs` long. `showFrame` is laid out for a video of
+ * `VIDEO_MS`, so this runs the video part at the video's own pace and shifts everything after it. The camera moves
+ * before and after the video do not change.
+ */
+export function frameTime(elapsed: number, videoMs: number): number {
+    if (elapsed <= VIDEO_START) return elapsed
+    if (elapsed < videoEndAt(videoMs)) return VIDEO_START + ((elapsed - VIDEO_START) * VIDEO_MS) / videoMs
+    return elapsed - videoMs + VIDEO_MS
+}
 
 /** Art sizes, in source pixels. The proportions place the screen and the slot. */
 export const TV_ART = { width: 964, height: 804 }

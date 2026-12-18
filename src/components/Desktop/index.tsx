@@ -83,6 +83,12 @@ export const useProductLinks = () => {
                 source: 'desktop',
             },
             {
+                label: 'Learn',
+                Icon: <GlassIcon path={LEARN_SILHOUETTE} />,
+                url: '/learn',
+                source: 'desktop',
+            },
+            {
                 // Not a glass glyph — a baked light/dark isometric image (see DemoIcon).
                 label: 'Demo',
                 Icon: <DemoIcon />,
@@ -105,12 +111,6 @@ export const apps: AppItem[] = [
         label: 'About us',
         Icon: <GlassIcon path={WHY_POSTHOG_SILHOUETTE} />,
         url: '/about',
-        source: 'desktop',
-    },
-    {
-        label: 'Learn',
-        Icon: <GlassIcon path={LEARN_SILHOUETTE} />,
-        url: '/learn',
         source: 'desktop',
     },
     // {

@@ -700,7 +700,7 @@ function TrendingForYou({
     if (isLoaded && threads.length === 0) return null
     return (
         <section className={className}>
-            <SectionHeading title="Trending for you" />
+            <SectionHeading title="Trending" />
             <div className="border-y border-[rgb(var(--text-primary)/0.1)]">
                 {isLoaded ? (
                     <ul aria-label="Trending threads" className={briefRows}>

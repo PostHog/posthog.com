@@ -19,6 +19,7 @@ import { IconChevronDown } from '@posthog/icons'
 import { navigate } from 'gatsby'
 import { PRODUCT_CATEGORIES, buildProductMenuItems } from 'constants/productNavigation'
 import { PRODUCT_COLORS } from 'constants/productColors'
+import { withLearnSidebar } from 'components/Learn/Home/LearnSidebar'
 
 interface DocsMenuItem {
     name: string
@@ -297,7 +298,7 @@ export function useMenuData(): MenuType[] {
                 {
                     type: 'item',
                     label: 'Newsletter',
-                    link: '/newsletter',
+                    link: withLearnSidebar('/newsletter'),
                     icon: <Icons.IconNewspaper className="size-4 text-red" />,
                 },
                 { type: 'separator' },
@@ -305,14 +306,13 @@ export function useMenuData(): MenuType[] {
                 {
                     type: 'item' as const,
                     label: 'Forums',
-                    link: '/forum',
+                    link: '/learn/forum',
                     icon: <Icons.IconMessage className="size-4 text-green" />,
                 },
                 {
                     type: 'item',
                     label: 'Discord',
-                    link: 'https://discord.gg/t57vmkcm95',
-                    external: true,
+                    link: '/learn/discord',
                     // Stroke the filled brand path so it matches the outline icons around it
                     icon: (
                         <IconDiscord className="size-4 text-blue" fill="none" stroke="currentColor" strokeWidth={1.2} />
@@ -323,7 +323,7 @@ export function useMenuData(): MenuType[] {
                 {
                     type: 'item',
                     label: 'Events',
-                    link: '/events',
+                    link: withLearnSidebar('/events'),
                     icon: <Icons.IconCalendar className="size-4 text-red" />,
                 },
                 {
@@ -335,7 +335,7 @@ export function useMenuData(): MenuType[] {
                 {
                     type: 'item',
                     label: 'Students',
-                    link: '/students',
+                    link: withLearnSidebar('/students'),
                     icon: <Icons.IconGraduationCap className="size-4 text-blue" />,
                 },
                 {
