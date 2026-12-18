@@ -14,7 +14,7 @@ LaunchDarkly manages flags. PostHog manages flags *and* shows you the impact of 
 
 ## The unique belief (in terms of feature flags)
 
-Feature flags started as deployment safety nets – a way to ship code slowly without exposing too much to users. In the [product autonomy loop](/blog/self-driving-product), they're the mechanism through which agents ship code safely. The [VS Code extension](/docs/vscode-extension) can wrap code in a flag and shows stale flags inline in your editor. When an agent ships a fix, the flag is the rollout control.
+Feature flags started as deployment safety nets – a way to ship code slowly without exposing too much to users. In the [product autonomy loop](/blog/self-driving-product), they're the mechanism through which agents ship code safely. An agent can wrap its change in a flag and find stale flags to clean up. When an agent ships a fix, the flag is the rollout control.
 
 **Flags aren't just for humans anymore. They're the guardrails that let agents work autonomously and safely.**
 
@@ -40,10 +40,10 @@ Without flags, agents can't ship incrementally. Without incremental shipping, ag
 
 **Problem:** Coding agents that ship without feature flags are unsafe. A bad change rolls out to 100% of users with no kill switch. Evaluating whether the change worked requires manually querying separate analytics.
 
-**Solution:** The [VS Code extension](/docs/vscode-extension) detects existing flags in your codebase and shows rollout percentage, staleness status, and flag evaluation inline – without leaving your editor. Close the loop: agent ships with flag → analytics measures impact → agent evaluates → agent removes stale flag.
+**Solution:** An agent connected to the [PostHog MCP](/docs/model-context-protocol) finds existing flags in your codebase and checks their rollout percentage, staleness, and evaluation data – without leaving your editor. Close the loop: agent ships with flag → analytics measures impact → agent evaluates → agent removes stale flag.
 
 **Supporting features:**
-- VS Code extension: detects `isFeatureEnabled` calls and shows live rollout data inline
+- [PostHog MCP](/docs/model-context-protocol): gives agents live flag data, such as rollout percentage and staleness
 - Stale flag detection built into the enricher
 - MCP exposes flag state to any connected agent runtime
 
@@ -107,7 +107,7 @@ Without flags, agents can't ship incrementally. Without incremental shipping, ag
 
 ### "We're already using flags in our codebase – migration is painful"
 
-**Answer:** The PostHog [VS Code extension](/docs/vscode-extension) detects existing `isFeatureEnabled` patterns in your codebase and surfaces flag data inline. You don't need to migrate on day one. Start by connecting PostHog analytics to measure flag impact, then migrate flags incrementally as they come up for review. The extension makes the transition visible without forcing a flag-by-flag rewrite.
+**Answer:** An agent connected to the PostHog MCP finds existing `isFeatureEnabled` patterns in your codebase and pulls in the flag data for each one. You don't need to migrate on day one. Start by connecting PostHog analytics to measure flag impact, then migrate flags incrementally as they come up for review. The agent makes the transition visible without forcing a flag-by-flag rewrite.
 
 ## Selling to enterprise
 

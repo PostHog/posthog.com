@@ -2133,8 +2133,8 @@
             "statusCode": 301
         },
         {
-            "source": "/handbook/marketing/positioning/desktop",
-            "destination": "/handbook/marketing/positioning",
+            "source": "/handbook/marketing/positioning/desktop:ext(\\.md)?",
+            "destination": "/handbook/marketing/positioning:ext?",
             "statusCode": 301
         },
         {
