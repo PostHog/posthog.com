@@ -8,6 +8,8 @@ Most of us run AI agents all day. This page shows how the team sets up its agent
 
 Two other pages cover the rest. [Analyzing customer issues](/handbook/customer-success/using-ai-to-analyze-customer-issues) tells you how to check what an agent tells you. [How we use automation](/handbook/customer-success/how-we-use-automation) covers the scouts that watch your book.
 
+Agents do more of the work every quarter. The bar for what we send a customer doesn't move. Read [staying sharp](/handbook/customer-success/staying-sharp) before you start handing work to them.
+
 ## Before you start
 
 - **Claude:** Request an invite to our team plan with the 1Password SaaS Manager app in Slack. SSO does not add you.

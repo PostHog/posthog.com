@@ -1538,6 +1538,10 @@ export const handbookSidebar = [
                         url: '/handbook/customer-success/how-we-set-up-our-agents',
                     },
                     {
+                        name: 'Staying sharp',
+                        url: '/handbook/customer-success/staying-sharp',
+                    },
+                    {
                         name: 'How we use automation',
                         url: '/handbook/customer-success/how-we-use-automation',
                     },

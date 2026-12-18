@@ -39,6 +39,7 @@ This week is about getting set up and learning how we talk about PostHog. You'll
   - Learn how to use the [MCP](/docs/ai-engineering) across all products. This is increasingly how customers will interact with PostHog.
 - Exploring Slack. We're public by default, so Slack is one of the richest resources you have. You'll find outreach messages that worked, prior conversations with customers, PostHog history on decisions like pricing changes, and context that didn't make it into the handbook. Channels to join from day one: #team-customer-success (ask questions here by default), #group-cs-sales-support, #team-product-led-sales, #closed-won, #sales-alerts, #spike-detector, #project-managed-customers-consolidated-scouts, #customer-churn, and your local city/country channel. For #spike-detector, ask your team lead to add you and tag you as owner on your accounts.
 - Get your AI investigation setup running early - Claude Code and the MCPs. It quickly becomes a go-to for digging into accounts. Clone [PostHog/posthog](https://github.com/PostHog/posthog) too, so Claude Code can read the code behind a customer's problem. Some tips can be found in the [developing locally guide](/handbook/engineering/developing-locally#cloning-the-repository).
+  - Read [staying sharp](/handbook/customer-success/staying-sharp) before you start handing work to your agents.
 
 **How to think about each product.** As you go through the fundamentals, for each product you're trying to be able to answer:
 

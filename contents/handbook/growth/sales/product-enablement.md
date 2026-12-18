@@ -15,6 +15,8 @@ PostHog has a broad and growing set of products, and folks in GTM roles need to 
 
 > Rather than hiring an external sales enablement person (who would need significant time to ramp up on PostHog and wouldn't speak with customers regularly enough), we're leveraging internal expertise to build and maintain our enablement program.
 
+SME depth builds on the baseline in [staying sharp](/handbook/customer-success/staying-sharp).
+
 ## How it works
 
 ### Subject-Matter Experts (SMEs)
