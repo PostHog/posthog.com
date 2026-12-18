@@ -157,8 +157,6 @@ const GroupLabel = withClassName(BaseSelect.GroupLabel, `${menuGroupLabel} pl-8`
 
 const Separator = withClassName(BaseSelect.Separator, menuSeparator)
 
-export type SelectOption<Value> = Option<Value>
-
 export type SelectOptionGroup<Value> = { label: React.ReactNode; options: readonly (Value | Option<Value>)[] }
 
 type SelectEntry<Value> = Value | Option<Value> | SelectOptionGroup<Value> | 'separator'

@@ -3,7 +3,7 @@ import { Field as BaseField } from '@base-ui/react/field'
 import { Fieldset as BaseFieldset } from '@base-ui/react/fieldset'
 import { controlLabel, fieldAppearanceShape, fieldSizes, textInputFor } from '../styles'
 import type { FieldAppearance, FieldSize } from '../styles'
-import { inNamedField, InsideFormContext, mergeClassName, withClassName } from '../utils'
+import { InsideFormContext, mergeClassName, useId, withClassName } from '../utils'
 
 const StyledRoot = withClassName(BaseField.Root, 'flex flex-col gap-1')
 
@@ -129,4 +129,63 @@ export function inGroupField(
             </BaseFieldset.Root>
         </Field>
     )
+}
+
+const inlineLabel = 'flex items-center gap-2 text-sm text-primary has-[[data-disabled]]:text-muted'
+
+export function inNamedField(name: string | undefined, control: React.ReactElement): React.ReactElement {
+    return name ? React.createElement(BaseField.Root, { name, className: 'contents' }, control) : control
+}
+
+const describedInlineLabel = inlineLabel.replace('items-center', 'items-start')
+
+type LabelText = { label?: React.ReactNode; description?: React.ReactNode }
+
+export function labeledControl<Component extends React.ElementType>(
+    Control: Component,
+    defaultChildren: React.ReactNode
+): React.ForwardRefExoticComponent<React.ComponentPropsWithRef<Component> & LabelText> {
+    const LabeledControl = React.forwardRef<unknown, LabelText & { children?: React.ReactNode }>(
+        function LabeledControl({ label, description, children = defaultChildren, ...props }, ref) {
+            const id = useId()
+            const described = Boolean(label && description)
+            const labelId = `${id}-label`
+            const descriptionId = `${id}-description`
+            const control = React.createElement(
+                Control,
+                {
+                    ...props,
+                    ...(described && { 'aria-labelledby': labelId, 'aria-describedby': descriptionId }),
+                    ref,
+                },
+                children
+            )
+            const name = (props as { name?: string }).name
+            if (!label) return inNamedField(name, control)
+            if (!description) {
+                return inNamedField(name, React.createElement('label', { className: inlineLabel }, control, label))
+            }
+            return inNamedField(
+                name,
+                React.createElement(
+                    'label',
+                    { className: describedInlineLabel },
+                    control,
+                    React.createElement(
+                        'span',
+                        { className: 'flex flex-col' },
+                        React.createElement('span', { id: labelId }, label),
+                        React.createElement(
+                            'span',
+                            { id: descriptionId, className: 'text-13 text-secondary' },
+                            description
+                        )
+                    )
+                )
+            )
+        }
+    )
+    return LabeledControl as unknown as React.ForwardRefExoticComponent<
+        React.ComponentPropsWithRef<Component> & LabelText
+    >
 }

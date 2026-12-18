@@ -2,7 +2,8 @@ import React from 'react'
 import { Switch as BaseSwitch } from '@base-ui/react/switch'
 import { cn } from '../../../utils'
 import { disabledControl, fieldDivider, focusRing, grainSurface, trackSurface } from '../styles'
-import { labeledControl, withClassName } from '../utils'
+import { withClassName } from '../utils'
+import { labeledControl } from '../Field'
 
 const Root = withClassName(
     BaseSwitch.Root,

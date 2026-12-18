@@ -1,11 +1,11 @@
 import React from 'react'
-import { inGroupField } from '../Field'
+import { inGroupField, labeledControl } from '../Field'
 import type { FieldText } from '../Field'
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox'
 import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-group'
 import { cn } from '../../../utils'
 import { controlSurface, disabledControl, focusRing } from '../styles'
-import { labeledControl, mergeClassName, toOption, withClassName } from '../utils'
+import { mergeClassName, toOption, withClassName } from '../utils'
 import type { Option } from '../utils'
 
 const checkboxBox = cn(
