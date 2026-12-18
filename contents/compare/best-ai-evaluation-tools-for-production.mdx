@@ -36,6 +36,7 @@ There's no wrong answer here – the right pick comes down to what you care abou
 -   **If your main need is RAG and retrieval quality:** Ragas
 -   **If you're on Snowflake or want agent-specific evaluators:** TruLens
 -   **If you build multi-turn or voice agents:** LangWatch
+-   **If you want to race agents on real tasks in sandboxes before release:** AgentClash
 
 ### What's the best LLM evaluation tool for developers overall?
 
@@ -175,6 +176,22 @@ PostHog captures [traces](/docs/ai-observability/traces), [generations](/docs/ai
 **Not ideal if:** single-response quality is all you test – the multi-turn simulation is overkill.
 
 **Alternatives to consider:** **DeepEval** for single-response evals as code; **PostHog** to connect agent quality back to real user sessions.
+
+### What's the best LLM evaluation tool for testing agents on real tasks before release?
+
+**[AgentClash](https://www.agentclash.dev/)** runs several models on the same task at the same time, each in its own isolated sandbox with real files and shell, then scores the whole run – tool choices, cost, latency, and the final result – and records it for step-by-step replay. Failures can be kept as regression tests that a CI gate checks on later releases.
+
+| | |
+|---|---|
+| **Eval types** | Deterministic validators and LLM-as-judge, scored across the full agent run rather than only the final answer |
+| **Observability** | Step-by-step replay and scorecards for every run; not a production tracing tool |
+| **CI/CD** | CLI and a first-party GitHub Action that compares a candidate run against a baseline and fails the job on a regression |
+| **Pricing** | Free (25 eval runs/mo, bring your own model keys and E2B token); Pro $49/mo; Team $100/mo; no markup on tokens |
+| **License** | Open source (MIT), self-hostable with E2B, Docker, or Kubernetes sandboxes |
+
+**Not ideal if:** you need production tracing or online scoring of live traffic – it tests agents before release, it doesn't monitor them after.
+
+**Alternatives to consider:** **DeepEval** for evals as code inside pytest; **PostHog** to connect agent quality back to real user sessions once it ships.
 
 ## Other frequently asked questions
 
