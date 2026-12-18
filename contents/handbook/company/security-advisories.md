@@ -221,11 +221,16 @@ We will always proactively reach out to affected users in the event of an adviso
 
   <h4>Affected users</h4>
   <ul>
-    <li>Only users who installed one of these npm package versions were affected:
+    <li>Users who installed an affected npm package version were affected. The most used affected versions are:
       <ul>
         <li><code>posthog-node</code> 4.18.1, 5.11.3, and 5.13.3</li>
         <li><code>posthog-js</code> 1.297.3</li>
-        <li><code>posthog-react-native</code> 4.11.1</li>
+        <li><code>posthog-react-native</code> 4.11.1 and 4.12.5</li>
+        <li><code>@posthog/core</code> 1.5.6</li>
+        <li><code>@posthog/nextjs-config</code> 1.5.1</li>
+        <li><code>@posthog/nuxt</code> 1.2.9</li>
+        <li><code>@posthog/nextjs</code> 0.0.3</li>
+        <li><code>@posthog/wizard</code> 1.18.1</li>
         <li><code>posthog-docusaurus</code> 2.0.6</li>
         <li><code>posthog-react-native-session-replay</code> 1.2.2</li>
         <li><code>@posthog/agent</code> 1.24.1</li>
@@ -233,6 +238,7 @@ We will always proactively reach out to affected users in the event of an adviso
         <li><code>@posthog/cli</code> 0.5.15</li>
       </ul>
     </li>
+    <li>This list is not complete. The attacker also published malicious versions of other, less used packages in the <code>@posthog</code> npm scope and of <code>posthog-plugin-hello-world</code>.</li>
     <li>The malicious code ran on the machines that installed these packages, such as development machines, CI runners, and build servers. It did not run in the browsers of your users.</li>
     <li>Users who load PostHog with the <code>script</code> snippet were not affected.</li>
     <li>SDKs that we do not publish to npm were not affected.</li>
