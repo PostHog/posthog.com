@@ -10,9 +10,9 @@ Variables let you customize endpoint results at execution time without creating 
 
 For SQL-based endpoints, use **variables** to inject values into your query at runtime.
 
-<CalloutBox icon="IconWarning" type="caution" title="Variables are required">
+<CalloutBox icon="IconWarning" type="caution" title="Always pass your variables">
 
-If your query defines a variable, you **must** pass a value for it when executing the endpoint. Requests without required variables will fail. This is a safety feature to prevent accidentally returning unfiltered data to your customers.
+If your query defines a variable, pass a value for it every time you execute the endpoint. A request without the variable doesn't fail. It runs with the value saved with the query, which can return one customer's data to another. If the query has no saved value, the filter matches no rows.
 
 </CalloutBox>
 

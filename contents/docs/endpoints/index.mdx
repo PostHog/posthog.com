@@ -36,7 +36,7 @@ Use something else when:
 If your code calls `/api/projects/:project_id/query/`:
 
 1. Paste the SQL from your code into the [SQL editor](https://us.posthog.com/sql) and run it.
-2. Replace values your code changes on each call, like a user ID or a date, with variables: `WHERE properties.user_id = {variables.user_id}`. Then add each variable in the **Variables** tab with its type, for example `user_id` as a `String`. You can't create the endpoint while the query uses a variable that isn't defined.
+2. Replace values your code changes on each call, like a user ID or a date, with variables: `WHERE properties.user_id = {variables.user_id}`. Then add each variable from the **Variables** menu above the query, with its type, for example `user_id` as a `String`. You can't create the endpoint while the query uses a variable that isn't defined.
 3. [Create an endpoint](/docs/endpoints/start-here/create-endpoint) from the query. If it aggregates over a lot of events, turn on materialization.
 4. Get an API key with the `endpoint:read` scope. A key that only has the **Query Read** permission can't run endpoints. See [authentication](/docs/endpoints/surfaces/api#authentication) for which key type to use.
 5. In your code, replace the `/query` request with a request to the endpoint:
