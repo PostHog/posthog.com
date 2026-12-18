@@ -64,7 +64,7 @@ export const useProductLinks = () => {
                 source: 'desktop',
             },
             {
-                label: 'Scale',
+                label: 'Scalability',
                 Icon: <GlassIcon path={SCALE_SILHOUETTE} />,
                 url: '/scale',
                 source: 'desktop',
