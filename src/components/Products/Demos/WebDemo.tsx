@@ -20,7 +20,6 @@ export default function WebDemo(): JSX.Element {
         <Scene>
             <g data-scheme="tertiary">
                 <Background x={0} y={0} width={SIDEBAR_WIDTH} height={SCENE.height} />
-                <Rule x1={SIDEBAR_WIDTH} x2={SIDEBAR_WIDTH} y2={SCENE.height} />
                 <Logo x={20} y={18} width={103} height={18} />
                 {Array.from({ length: LIST_LENGTH }, (_, index) => {
                     const y = 52 + index * 26
@@ -40,6 +39,8 @@ export default function WebDemo(): JSX.Element {
                     )
                 })}
             </g>
+            {/* Outside the sidebar's scheme, so it uses the same border as the cards. */}
+            <Rule x1={SIDEBAR_WIDTH} x2={SIDEBAR_WIDTH} y2={SCENE.height} />
             <g transform={`translate(${SIDEBAR_WIDTH} 0)`}>{current?.webDemo}</g>
         </Scene>
     )
