@@ -1,59 +1,60 @@
-## Q4 2026 objectives
+## Q1 2027 objectives
 
-### Objective 1: Semantic layer (owner: <TeamMember name="Sinan Kucukkoseler" photo />)
+### Objective 1: Launch pricing for data modeling (owner: <TeamMember name="Anna Szell" photo />)
 
-**Motivation:** The biggest bottleneck for the semantic layer is getting metrics and definitions into it. Users also can't see how much of their analysis it covers, so they don't know what to add or how far to trust it.
-
-**What we'll ship:**
-- A coverage mechanism that shows how often metrics are used, what they cover, and what's missing
-- An Ossie-like spec for defining the semantic layer
-- A clear split between the semantic layer and the context layer, and what specialized agents on top of them look like
-- Exploration: a standalone semantic layer, depending on demand
-- Answer the question: how do we increase trust in data across all users?
-
-### Objective 2: Self-driving warehouse (owner: <TeamMember name="Thiago Rocha Salvatore" photo />)
-
-**Motivation:** Most people don't know which views, materialized views, Endpoints, or metrics they need. We can see what they query, so we should act as their data engineer and propose those changes to them.
+**Motivation:** Modeling runs on real compute and we give it away. Charging for it turns it into a product we can grow, and it's what pushes people toward the Trino warehouse.
 
 **What we'll ship:**
-- Recommendations on what to materialize, certify, and deprecate, and how to configure materializations
-- Metric proposals based on what users actually query
-- Query optimization and fixes for slow views and Endpoints
-- Integration with the Inbox
-- Recommendations delivered through the version control workflow for data modeling
+- Public pricing for data modeling
+- Billing and usage reporting that customers can follow
 
-### Objective 3: Modeling on the Trino warehouse (owner: <TeamMember name="Jovan Sakovic" photo />)
+### Objective 2: All modeling on Trino (owner: <TeamMember name="Jovan Sakovic" photo />)
 
-**Motivation:** We need to move data modeling workloads off our events warehouse and onto the Trino warehouse, so we can charge for modeling and give customers compute that scales with them.
+**Motivation:** We're still chasing full parity with ClickHouse, and we're still not running our own dbt project on our own modeling. Trino is where modeling should live, so we need to finish the move.
 
 **What we'll ship:**
-- PostHog's own revenue dbt project running on data modeling
-- All data models running on Trino
-- Faster modeling jobs on Trino
-- A defined transition from our events warehouse to Trino, including limits on the events warehouse and benchmarks against Snowflake and BigQuery
-- Revenue tracking for modeling downstream of the Trino warehouse
+- All new modeling workloads run on Trino
+- Existing workloads moved over from ClickHouse
+- The Billing team's revenue model running on Trino and data modeling
 
-### Objective 4: Version control (owner: <TeamMember name="Jovan Sakovic" photo />)
+### Objective 3: Version control for everyone (owner: <TeamMember name="Jovan Sakovic" photo />)
 
-**Motivation:** dbt is ahead of us on trust. To compete, data teams need versioned models and tests they can review and roll back, the same way they work today.
+**Motivation:** Version control shipped at the end of Q4. Now it needs to be the default way people and agents change their models, and we need to be the first ones using it.
 
 **What we'll ship:**
-- A git-backed, dbt-style data modeling workflow for agents and humans, including data quality checks
-- A CLI to manage the project
-- A way to take over your PostHog data modeling project and host it yourself
-- Integration with Trino
-- PostHog's own revenue dbt project managed this way
+- Version control released to all users
+- Team 2's models managed through it
 
-### Objective 5: Product metrics for the data stack are properly modeled (owner: <TeamMember name="Anna Szell" photo />)
+### Objective 4: Compatible with dbt (owner: <TeamMember name="Thiago Rocha Salvatore" photo />)
 
-**Motivation:** Currently, product metrics are all over the place, and there's no structure around how metrics are defined. Also, this is a good way to dogfood all the improvements we are making to the modeling product.
+**Motivation:** We want data teams to see us as a real dbt alternative. Moving from dbt to PostHog should mostly just work, without rewriting their project.
 
 **What we'll ship:**
-- All key metrics are modeled, have their own DAG, version-controlled, and tested
-- Write skills specifically for PMs to easily reproduce these for their own teams/products
-- Write blog post / handbook article to share more widely and document how we do data modeling for product metrics
+- Support for the dbt features people use most
+- An easy path to bring an existing dbt project into PostHog
+- Unit tests for models, run locally and in CI
 
-### Stretch: Python in the modeling lineage (owner: <TeamMember name="Sinan Kucukkoseler" photo />)
+### Objective 5: Self-driving warehouse, through version control (owner: <TeamMember name="Thiago Rocha Salvatore" photo />)
+
+**Motivation:** Warehouse suggestions are live, but few people act on them. Meeting people in the workflow they already review changes in should get more of them approved.
 
 **What we'll ship:**
-- Run a Python script as a step in a larger modeling lineage
+- Warehouse suggestions opened as changes in version control
+- Suggestions that optimize slow queries in dashboards, views, and materialized views
+
+### Objective 6: Self-driving semantic layer (owner: <TeamMember name="Sinan Kucukkoseler" photo />)
+
+**Motivation:** Most orgs without a data team have nobody who owns the semantic layer, so it stays empty. We can see what people and agents query, so we should fill it for them.
+
+**What we'll ship:**
+- Metric suggestions from query patterns, from context agents ask for and don't find, and from cases where people compute the same thing differently
+- A better entry point in the MCP so agents use the semantic layer and the rest of the context
+- Educational content on the semantic layer (<TeamMember name="Lizzie Epton" photo />)
+
+### Everyone: dogfooding (owner: <TeamMember name="Anna Szell" photo />)
+
+We use our own modeling, version control, and semantic layer for our own data, and fix what hurts.
+
+### Bonus: Template models
+
+Pre-built models for common sources, so a new customer gets useful models without writing any SQL, like Fivetran's dbt packages.
