@@ -1,12 +1,11 @@
 import React, { useContext, useRef } from 'react'
 import { useId } from 'components/UI/utils'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ticks, useEventClock } from 'components/Home/DataStory/timeline'
 import { DemoActive } from './active'
 import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
-import { Background, Block, Card, Chevron, Rule } from './Skeleton'
+import { Block, Card, Chevron, Rule } from './Skeleton'
 import { arrow, Note } from './Annotations'
-import { Pointer } from './Pointer'
 import { WEB_BODY } from './WebDemo'
 import { PANE_MUTED, PANE_RULE, PANE_TEXT, SLACK_REPLY } from './SlackDemo'
 import { CLI_BODY, Output, Prompt, TERMINAL_MUTED, TERMINAL_RULE, TERMINAL_TEXT } from './CLIDemo'
@@ -14,56 +13,123 @@ import { CLAUDE_BUBBLE, CLAUDE_CARD, CLAUDE_STROKE, CLAUDE_TEXT, MCP_BODY } from
 
 const { width, height, padding } = WEB_BODY
 const RIGHT = width - padding
-const GRID_TOP = 56
-const LEFT_WIDTH = 228
-const CHART_X = padding + LEFT_WIDTH + 12
-const TAB_WIDTHS = [44, 48, 56, 64, 60, 52]
-const CURRENT_TAB = 1
 
 const FUNNEL_STEPS = [
-    { name: 'Pageview', width: 96, users: 4210 },
-    { name: 'Signed up', width: 120, users: 2610 },
-    { name: 'Subscribed', width: 88, users: 1431 },
-].map((step, index, steps) => ({
+    { name: 'Signed up', width: 96, users: 1240 },
+    { name: 'Created project', width: 120, users: 1010 },
+    { name: 'Invited teammate', width: 88, users: 290 },
+].map((step, _, steps) => ({
     ...step,
     share: step.users / steps[0].users,
     conversion: `${Math.round((step.users / steps[0].users) * 100)}%`,
-    dropped: index > 0 ? steps[index - 1].users - step.users : 0,
 }))
 
-const END_MS = 9000
-const CURSOR_HIDES_AT = 7600
-const DROP_NOTE_AT = 7800
+type Box = { x: number; y: number; width: number; height: number }
+
+const DATE: Box = { x: RIGHT - 120, y: 14, width: 120, height: 28 }
+
+const GRID_TOP = 56
+const GAP = 12
+const MAIN_WIDTH = 360
+const SIDE_X = padding + MAIN_WIDTH + GAP
+const SIDE_WIDTH = RIGHT - SIDE_X
+const LOWER_TOP = GRID_TOP + 260 + GAP
+const LOWER_HEIGHT = height - padding - LOWER_TOP
+const TILES: Record<'funnel' | 'users' | 'signups' | 'retention' | 'pages', Box & { title: string; at: number }> = {
+    funnel: { x: padding, y: GRID_TOP, width: MAIN_WIDTH, height: 260, title: 'Signup funnel', at: 200 },
+    users: { x: SIDE_X, y: GRID_TOP, width: SIDE_WIDTH, height: 124, title: 'Weekly active users', at: 500 },
+    signups: { x: SIDE_X, y: GRID_TOP + 136, width: SIDE_WIDTH, height: 124, title: 'Signups', at: 800 },
+    retention: { x: padding, y: LOWER_TOP, width: MAIN_WIDTH, height: LOWER_HEIGHT, title: 'Retention', at: 1100 },
+    pages: { x: SIDE_X, y: LOWER_TOP, width: SIDE_WIDTH, height: LOWER_HEIGHT, title: 'Top pages', at: 1400 },
+}
+const { funnel, users, signups, retention, pages } = TILES
+
+const SIGNUPS = [0.45, 0.62, 0.56, 0.7, 0.66, 0.38, 0.42]
+const RETENTION = [
+    { week: 'Nov 16', cohort: [1, 0.42, 0.35, 0.31, 0.29] },
+    { week: 'Nov 23', cohort: [1, 0.44, 0.36, 0.32] },
+    { week: 'Nov 30', cohort: [1, 0.47, 0.38] },
+    { week: 'Dec 7', cohort: [1, 0.45] },
+]
+const PAGES = [
+    { path: '/', views: 18420 },
+    { path: '/docs', views: 9310 },
+    { path: '/pricing', views: 6250 },
+    { path: '/blog', views: 3140 },
+]
+
+const BARS_TOP = funnel.y + 56
+const BARS_HEIGHT = 140
+const BARS_BOTTOM = BARS_TOP + BARS_HEIGHT
+const columnX = (index: number): number => funnel.x + 24 + index * 108
+
+const LINE_BOTTOM = signups.y + signups.height - 16
+const LINE_HEIGHT = signups.height - 52
+const LINE_PATH = SIGNUPS.map((value, index) => {
+    const x = signups.x + 12 + (index * (signups.width - 24)) / (SIGNUPS.length - 1)
+    return `${index ? 'L' : 'M'} ${x} ${LINE_BOTTOM - value * LINE_HEIGHT}`
+}).join(' ')
+
+// After the tiles load, the notes read the dashboard one at a time, and each one stays.
+const NOTES = [
+    {
+        at: 2200,
+        x: users.x + 128,
+        y: users.y + 64,
+        rotate: -6,
+        loop: { cx: users.x + 25, cy: users.y + 92, rx: 17, ry: 8 },
+        path: arrow(
+            { x: users.x + 138, y: users.y + 74 },
+            { x: users.x + 96, y: users.y + 80 },
+            { x: users.x + 48, y: users.y + 85 }
+        ),
+        text: 'growing!',
+    },
+    {
+        at: 3400,
+        x: columnX(2) + 8,
+        y: BARS_TOP + 26,
+        rotate: -4,
+        path: arrow(
+            { x: columnX(2) + 34, y: BARS_TOP + 38 },
+            { x: columnX(2) + 52, y: BARS_TOP + 70 },
+            { x: columnX(2) + 40, y: BARS_TOP + 100 }
+        ),
+        text: 'big drop',
+    },
+    {
+        at: 4600,
+        x: retention.x + 196,
+        y: retention.y + 134,
+        rotate: -3,
+        path: arrow(
+            { x: retention.x + 262, y: retention.y + 114 },
+            { x: retention.x + 276, y: retention.y + 90 },
+            { x: retention.x + 262, y: retention.y + 76 }
+        ),
+        text: '1 in 3 stick around',
+    },
+]
+
+const END_MS = 5600
 const BOUNDARIES = ticks(0, END_MS, 100)
 
-// Each step after the first is added, then its event is searched for and picked, as in the funnel docs.
-const PICKS = [
-    { query: 'signed', add: 1500, open: 2300, typeAt: 2500, pick: 3700 },
-    { query: 'subscr', add: 5000, open: 5700, typeAt: 5900, pick: 7000 },
-]
-
-const ROWS_TOP = GRID_TOP + 32
-const ROW_PITCH = 40
-const rowY = (index: number): number => ROWS_TOP + index * ROW_PITCH
-const addStepY = (rows: number): number => rowY(rows) + 18
-const popoverY = (index: number): number => rowY(index) + 34
-
-const CURSOR_START = { x: 180, y: 300 }
-const CURSOR_MOVES = [
-    { at: 700, press: 1500, x: 64, y: addStepY(1) },
-    { at: 1900, press: 2300, x: 120, y: rowY(1) + 18 },
-    { at: 3200, press: 3700, x: 100, y: popoverY(1) + 51 },
-    { at: 4300, press: 5000, x: 64, y: addStepY(2) },
-    { at: 5300, press: 5700, x: 120, y: rowY(2) + 18 },
-    { at: 6500, press: 7000, x: 100, y: popoverY(2) + 51 },
-]
-
-const BARS_TOP = GRID_TOP + 88
-const BARS_HEIGHT = 170
-const BARS_BOTTOM = BARS_TOP + BARS_HEIGHT
-const BARS_X = CHART_X + 44
-const COLUMN_WIDTH = 80
-const columnX = (index: number): number => BARS_X + index * (COLUMN_WIDTH + 24)
+const Tile = ({
+    x,
+    y,
+    width: tileWidth,
+    height: tileHeight,
+    title,
+    children,
+}: Box & { title: string; children: React.ReactNode }) => (
+    <motion.g initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+        <Card x={x} y={y} width={tileWidth} height={tileHeight} rx={6} />
+        <text x={x + 12} y={y + 20} fontSize={11} fontWeight={600} className="fill-primary">
+            {title}
+        </text>
+        {children}
+    </motion.g>
+)
 
 export function ProductAnalyticsWebDemo(): JSX.Element {
     const current = useCurrentProduct()
@@ -77,15 +143,9 @@ export function ProductAnalyticsWebDemo(): JSX.Element {
         active: useContext(DemoActive),
     })
 
-    const rows = 1 + PICKS.filter(({ add }) => elapsed >= add + 100).length
-    const picked = PICKS.filter(({ pick }) => elapsed >= pick + 100).length
-    const bars = 1 + PICKS.filter(({ pick }) => elapsed >= pick + 400).length
-    const openIndex = PICKS.findIndex(({ open, pick }) => elapsed >= open && elapsed < pick + 100)
-    const open = PICKS[openIndex]
-    const typed = open ? open.query.slice(0, Math.max(0, Math.floor((elapsed - open.typeAt) / 100) + 1)) : ''
-    const panelHeight = 32 + rows * ROW_PITCH + 36
-    const addHovered = PICKS.some(({ add }) => elapsed >= add - 500 && elapsed < add + 100)
     const colorClass = `text-${current?.color}`
+    const shown = (tile: keyof typeof TILES) => elapsed >= TILES[tile].at
+    const pagesMax = PAGES[0].views
 
     return (
         <g ref={ref}>
@@ -103,426 +163,284 @@ export function ProductAnalyticsWebDemo(): JSX.Element {
                 </pattern>
             </defs>
 
-            {TAB_WIDTHS.map((tabWidth, index) => {
-                const x = padding + TAB_WIDTHS.slice(0, index).reduce((sum, w) => sum + w + 20, 0)
-                return index === CURRENT_TAB ? (
-                    <g key={index}>
-                        <text x={x} y={28} fontSize={12} fontWeight={600} className="fill-primary">
-                            Funnels
-                        </text>
-                        <rect x={x} y={38} width={tabWidth} height={2} className="fill-red" />
-                    </g>
-                ) : (
-                    <Block key={index} x={x} y={20} width={tabWidth} height={8} />
-                )
-            })}
-            <Rule x1={padding} x2={RIGHT} y1={40} y2={40} />
-
-            <motion.rect
-                x={padding}
-                y={GRID_TOP}
-                width={LEFT_WIDTH}
-                rx={6}
-                initial={false}
-                animate={{ height: panelHeight }}
-                transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                fill="none"
-                className="stroke-border"
-                vectorEffect="non-scaling-stroke"
-            />
-            <text x={padding + 12} y={GRID_TOP + 20} fontSize={12} fontWeight={600} className="fill-primary">
-                Query Steps
+            <text x={padding} y={33} fontSize={14} fontWeight={700} className="fill-primary">
+                Growth dashboard
             </text>
-            <Block x={LEFT_WIDTH - 60} y={GRID_TOP + 11} width={68} height={12} />
-            {Array.from({ length: rows }, (_, index) => {
-                const y = rowY(index)
-                const name = index === 0 || index <= picked ? FUNNEL_STEPS[index].name : FUNNEL_STEPS[0].name
-                const pick = PICKS[index - 1]?.pick ?? -Infinity
-                const justPicked = elapsed >= pick + 100 && elapsed < pick + 1000
-                return (
-                    <motion.g
-                        key={index}
-                        initial={{ opacity: 0, y: -6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.25 }}
-                    >
-                        <motion.rect
-                            x={padding + 4}
-                            y={y + 1}
-                            width={LEFT_WIDTH - 8}
-                            height={34}
-                            rx={4}
-                            fill="currentColor"
-                            className={colorClass}
-                            initial={false}
-                            animate={{ opacity: justPicked ? 0.12 : 0 }}
-                        />
-                        <circle cx={padding + 20} cy={y + 18} r={9} className="fill-accent" />
-                        <text
-                            x={padding + 20}
-                            y={y + 22}
-                            fontSize={10}
-                            fontWeight={600}
-                            textAnchor="middle"
-                            className="fill-primary"
-                        >
-                            {index + 1}
-                        </text>
-                        <Card x={padding + 36} y={y + 5} width={143} height={26} />
-                        <text x={padding + 46} y={y + 22} fontSize={12} className="fill-primary">
-                            {name}
-                        </text>
-                        <Chevron x={padding + 163} y={y + 16} />
-                        <Block x={padding + 189} y={y + 12} width={12} height={12} />
-                        <Block x={padding + 205} y={y + 12} width={12} height={12} />
-                    </motion.g>
-                )
-            })}
-            <motion.g
-                initial={false}
-                animate={{ y: addStepY(rows) + 4 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            >
-                <motion.rect
-                    x={padding + 6}
-                    y={-16}
-                    width={84}
-                    height={24}
-                    rx={4}
-                    className="fill-accent"
-                    initial={false}
-                    animate={{ opacity: addHovered ? 1 : 0 }}
-                    transition={{ duration: 0.15 }}
-                />
-                <text x={padding + 14} fontSize={12} fontWeight={600} className="fill-primary">
-                    + Add step
-                </text>
-            </motion.g>
-
-            <Card x={CHART_X} y={GRID_TOP} width={RIGHT - CHART_X} height={height - GRID_TOP - padding} rx={6} />
-            <Card x={CHART_X + 12} y={GRID_TOP + 12} width={92} height={24} />
-            <text x={CHART_X + 22} y={GRID_TOP + 28} fontSize={11} className="fill-primary">
+            <Card {...DATE} />
+            <text x={DATE.x + 10} y={DATE.y + 18} fontSize={11} className="fill-primary">
                 Last 7 days
             </text>
-            <Card x={RIGHT - 108} y={GRID_TOP + 12} width={96} height={24} />
-            <text x={RIGHT - 98} y={GRID_TOP + 28} fontSize={11} className="fill-primary">
-                Left to right
-            </text>
-            <Rule x1={CHART_X} x2={RIGHT} y1={GRID_TOP + 48} y2={GRID_TOP + 48} />
+            <Chevron x={DATE.x + DATE.width - 18} y={DATE.y + 12} />
 
-            {bars < 2 ? (
-                <g>
-                    <text
-                        x={(CHART_X + RIGHT) / 2}
-                        y={BARS_TOP + 60}
-                        fontSize={14}
-                        fontWeight={700}
-                        textAnchor="middle"
-                        className="fill-primary"
-                    >
-                        Add another step!
-                    </text>
-                    <Block x={(CHART_X + RIGHT) / 2 - 100} y={BARS_TOP + 74} width={200} height={8} />
-                    <Card x={(CHART_X + RIGHT) / 2 - 60} y={BARS_TOP + 96} width={120} height={28} />
-                    <text
-                        x={(CHART_X + RIGHT) / 2}
-                        y={BARS_TOP + 114}
-                        fontSize={12}
-                        textAnchor="middle"
-                        className="fill-primary"
-                    >
-                        + Add funnel step
-                    </text>
-                </g>
-            ) : (
-                <g>
-                    <text x={CHART_X + 12} y={GRID_TOP + 68} fontSize={11} className="fill-secondary">
+            {shown('funnel') && (
+                <Tile {...funnel}>
+                    <text x={funnel.x + 12} y={funnel.y + 38} fontSize={10} className="fill-secondary">
                         Total conversion rate:{' '}
                         <tspan fontWeight={700} className="fill-primary">
-                            {FUNNEL_STEPS[bars - 1].conversion}
+                            {FUNNEL_STEPS[FUNNEL_STEPS.length - 1].conversion}
                         </tspan>
                     </text>
-                    {[0, 0.5, 1].map((share) => {
-                        const y = BARS_BOTTOM - BARS_HEIGHT * share
-                        return (
-                            <g key={share}>
-                                <text x={BARS_X - 8} y={y + 3} fontSize={9} textAnchor="end" className="fill-muted">
-                                    {share * 100}%
-                                </text>
-                                <Rule x1={BARS_X} x2={RIGHT - 12} y1={y} y2={y} dashed={share > 0} />
-                            </g>
-                        )
-                    })}
-                    {FUNNEL_STEPS.slice(0, bars).map((step, index) => {
+                    {FUNNEL_STEPS.map((step, index) => {
                         const x = columnX(index)
                         const barHeight = BARS_HEIGHT * step.share
                         return (
                             <g key={step.name}>
+                                <rect x={x} y={BARS_TOP} width={80} height={BARS_HEIGHT} fill={`url(#${hatchId})`} />
                                 <motion.rect
                                     x={x}
-                                    y={BARS_TOP}
-                                    width={COLUMN_WIDTH}
-                                    height={BARS_HEIGHT - barHeight}
-                                    fill={`url(#${hatchId})`}
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    transition={{ delay: 0.4 }}
-                                />
-                                <motion.rect
-                                    x={x}
-                                    width={COLUMN_WIDTH}
+                                    width={80}
                                     rx={3}
                                     fill="currentColor"
                                     className={colorClass}
                                     initial={{ y: BARS_BOTTOM, height: 0 }}
                                     animate={{ y: BARS_BOTTOM - barHeight, height: barHeight }}
-                                    transition={{ type: 'spring', stiffness: 120, damping: 18 }}
+                                    transition={{ type: 'spring', stiffness: 120, damping: 18, delay: index * 0.1 }}
                                 />
-                                <motion.g
-                                    initial={{ opacity: 0, y: 4 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.2 }}
+                                <text
+                                    x={x}
+                                    y={BARS_BOTTOM + 18}
+                                    fontSize={11}
+                                    fontWeight={600}
+                                    className="fill-primary"
                                 >
-                                    <rect
-                                        x={x}
-                                        y={BARS_BOTTOM + 10}
-                                        width={14}
-                                        height={14}
-                                        rx={3}
-                                        className="fill-accent"
-                                    />
-                                    <text
-                                        x={x + 7}
-                                        y={BARS_BOTTOM + 21}
-                                        fontSize={9}
-                                        fontWeight={600}
-                                        textAnchor="middle"
-                                        className="fill-primary"
-                                    >
-                                        {index + 1}
-                                    </text>
-                                    <text
-                                        x={x + 19}
-                                        y={BARS_BOTTOM + 21}
-                                        fontSize={11}
-                                        fontWeight={600}
-                                        className="fill-primary"
-                                    >
-                                        {step.name}
-                                    </text>
-                                    <text x={x} y={BARS_BOTTOM + 40} fontSize={10} className="fill-secondary">
-                                        <tspan className="fill-green">→</tspan> {step.users.toLocaleString('en-US')} (
-                                        {step.conversion})
-                                    </text>
-                                    {step.dropped > 0 && (
-                                        <text x={x} y={BARS_BOTTOM + 56} fontSize={10} className="fill-secondary">
-                                            <tspan className="fill-red">↘</tspan> {step.dropped.toLocaleString('en-US')}
-                                        </text>
-                                    )}
-                                </motion.g>
+                                    {step.name}
+                                </text>
+                                <text x={x} y={BARS_BOTTOM + 34} fontSize={10} className="fill-secondary">
+                                    {step.users.toLocaleString('en-US')} ({step.conversion})
+                                </text>
                             </g>
                         )
                     })}
-                </g>
+                </Tile>
             )}
 
-            <AnimatePresence>
-                {open && (
-                    <motion.g
-                        key={openIndex}
-                        initial={{ opacity: 0, y: -4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -4 }}
-                        transition={{ duration: 0.15 }}
-                        className="drop-shadow-lg"
-                    >
-                        <Background x={padding + 36} y={popoverY(openIndex + 1)} width={196} height={116} />
-                        <Card x={padding + 36} y={popoverY(openIndex + 1)} width={196} height={116} rx={6} />
-                        <Card x={padding + 44} y={popoverY(openIndex + 1) + 8} width={180} height={24} />
-                        <circle
-                            cx={padding + 56}
-                            cy={popoverY(openIndex + 1) + 19}
-                            r={4}
-                            fill="none"
-                            strokeWidth={1.5}
-                            className="stroke-muted"
-                        />
-                        <path
-                            d={`M${padding + 59} ${popoverY(openIndex + 1) + 22} l3 3`}
-                            strokeWidth={1.5}
-                            strokeLinecap="round"
-                            className="stroke-muted"
-                        />
-                        <text
-                            x={padding + 68}
-                            y={popoverY(openIndex + 1) + 24}
-                            fontSize={12}
-                            className={typed ? 'fill-primary' : 'fill-muted'}
-                        >
-                            {typed || 'Search events'}
-                        </text>
-                        {typed.length >= 2 ? (
-                            <>
+            {shown('users') && (
+                <Tile {...users}>
+                    <text x={users.x + 12} y={users.y + 72} fontSize={32} fontWeight={700} className="fill-primary">
+                        8,214
+                    </text>
+                    <text x={users.x + 12} y={users.y + 96} fontSize={10} className="fill-secondary">
+                        <tspan fontWeight={700} className="fill-green">
+                            +12%
+                        </tspan>{' '}
+                        vs. previous period
+                    </text>
+                </Tile>
+            )}
+
+            {shown('signups') && (
+                <Tile {...signups}>
+                    <Rule x1={signups.x + 12} x2={signups.x + signups.width - 12} y1={LINE_BOTTOM} y2={LINE_BOTTOM} />
+                    <motion.path
+                        d={LINE_PATH}
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                        strokeLinejoin="round"
+                        strokeLinecap="round"
+                        className={colorClass}
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: 0.8 }}
+                    />
+                </Tile>
+            )}
+
+            {shown('retention') && (
+                <Tile {...retention}>
+                    {RETENTION.map(({ week, cohort }, row) => (
+                        <g key={week}>
+                            <text
+                                x={retention.x + 12}
+                                y={retention.y + 48 + row * 24}
+                                fontSize={10}
+                                className="fill-primary"
+                            >
+                                {week}
+                            </text>
+                            {cohort.map((value, column) => {
+                                const x = retention.x + 72 + column * 56
+                                const y = retention.y + 34 + row * 24
+                                return (
+                                    <g key={column}>
+                                        <motion.rect
+                                            x={x}
+                                            y={y}
+                                            width={52}
+                                            height={20}
+                                            rx={3}
+                                            fill="currentColor"
+                                            className={colorClass}
+                                            initial={{ opacity: 0 }}
+                                            animate={{ opacity: 0.15 + value * 0.75 }}
+                                            transition={{ duration: 0.4, delay: (row + column) * 0.04 }}
+                                        />
+                                        <text
+                                            x={x + 26}
+                                            y={y + 14}
+                                            fontSize={9}
+                                            fontWeight={600}
+                                            textAnchor="middle"
+                                            className={value > 0.5 ? 'fill-white' : 'fill-primary'}
+                                        >
+                                            {Math.round(value * 100)}%
+                                        </text>
+                                    </g>
+                                )
+                            })}
+                        </g>
+                    ))}
+                </Tile>
+            )}
+
+            {shown('pages') && (
+                <Tile {...pages}>
+                    {PAGES.map(({ path, views }, index) => {
+                        const y = pages.y + 34 + index * 26
+                        return (
+                            <g key={path}>
                                 <motion.rect
-                                    x={padding + 44}
-                                    y={popoverY(openIndex + 1) + 40}
-                                    width={180}
-                                    height={22}
-                                    rx={4}
+                                    x={pages.x + 12}
+                                    y={y}
+                                    height={20}
+                                    rx={3}
                                     fill="currentColor"
+                                    opacity={0.15}
                                     className={colorClass}
-                                    initial={false}
-                                    animate={{ opacity: elapsed >= open.pick - 300 ? 0.15 : 0 }}
+                                    initial={{ width: 0 }}
+                                    animate={{ width: ((pages.width - 24) * views) / pagesMax }}
+                                    transition={{ duration: 0.5, ease: 'easeOut' }}
                                 />
-                                <text
-                                    x={padding + 52}
-                                    y={popoverY(openIndex + 1) + 55}
-                                    fontSize={12}
-                                    className="fill-primary"
-                                >
-                                    <tspan fontWeight={700}>
-                                        {FUNNEL_STEPS[openIndex + 1].name.slice(0, typed.length)}
-                                    </tspan>
-                                    {FUNNEL_STEPS[openIndex + 1].name.slice(typed.length)}
+                                <text x={pages.x + 18} y={y + 14} fontSize={10} className="fill-primary">
+                                    {path}
                                 </text>
-                                <Block x={padding + 52} y={popoverY(openIndex + 1) + 73} width={88} height={8} />
-                            </>
-                        ) : (
-                            [96, 72, 110].map((barWidth, index) => (
-                                <Block
-                                    key={index}
-                                    x={padding + 52}
-                                    y={popoverY(openIndex + 1) + 47 + index * 22}
-                                    width={barWidth}
-                                    height={8}
-                                />
-                            ))
-                        )}
-                    </motion.g>
-                )}
-            </AnimatePresence>
+                                <text
+                                    x={pages.x + pages.width - 18}
+                                    y={y + 14}
+                                    fontSize={10}
+                                    textAnchor="end"
+                                    className="fill-secondary"
+                                >
+                                    {views.toLocaleString('en-US')}
+                                </text>
+                            </g>
+                        )
+                    })}
+                </Tile>
+            )}
 
-            <AnimatePresence>
-                {elapsed >= 300 && elapsed < 1300 && (
-                    <Note
-                        key="steps"
-                        x={padding + 44}
-                        y={addStepY(1) + 46}
-                        rotate={-4}
-                        path={arrow(
-                            { x: padding + 40, y: addStepY(1) + 36 },
-                            { x: padding + 22, y: addStepY(1) + 32 },
-                            { x: padding + 26, y: addStepY(1) + 10 }
-                        )}
-                    >
-                        add each step
-                    </Note>
-                )}
-                {elapsed >= DROP_NOTE_AT && (
-                    <Note
-                        key="drop"
-                        x={columnX(1) - 8}
-                        y={BARS_BOTTOM + 104}
-                        rotate={-3}
-                        loop={{ cx: columnX(1) + 19, cy: BARS_BOTTOM + 52, rx: 28, ry: 10 }}
-                        path={arrow(
-                            { x: columnX(1) + 4, y: BARS_BOTTOM + 86 },
-                            { x: columnX(1) + 2, y: BARS_BOTTOM + 74 },
-                            { x: columnX(1) + 10, y: BARS_BOTTOM + 65 }
-                        )}
-                    >
-                        where people drop off
-                    </Note>
-                )}
-            </AnimatePresence>
-
-            <Pointer
-                elapsed={elapsed}
-                moves={CURSOR_MOVES}
-                start={CURSOR_START}
-                visible={elapsed >= 600 && elapsed < CURSOR_HIDES_AT}
-                className={colorClass}
-            />
+            {NOTES.filter(({ at }) => elapsed >= at).map(({ at, text, ...note }) => (
+                <Note key={at} {...note}>
+                    {text}
+                </Note>
+            ))}
         </g>
     )
 }
 
-const REPLY_BARS_TOP = 48
-const REPLY_BARS_HEIGHT = 120
-const REPLY_COLUMN = 56
-const REPLY_GAP = 18
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+const BROWSERS = [
+    { name: 'Other browsers', values: [0.62, 0.65, 0.6, 0.64, 0.66, 0.58, 0.61], opacity: 0.35 },
+    { name: 'Mobile Safari', values: [0.48, 0.2, 0.06, 0.07, 0.05, 0.06, 0.05], opacity: 1 },
+]
 
-/** PostHog's reply in the Slack thread: a line of text, the funnel as a chart, and what it shows. */
+const REPLY_CHART_TOP = 56
+const REPLY_CHART_HEIGHT = 92
+
+/** PostHog's reply in the Slack thread: a line of text, signups by browser as a chart, and the cause of the drop. */
 export function ProductAnalyticsSlackReply(): JSX.Element {
     const current = useCurrentProduct()
     const { width: replyWidth } = SLACK_REPLY
-    const barsBottom = REPLY_BARS_TOP + REPLY_BARS_HEIGHT
-    const last = FUNNEL_STEPS[FUNNEL_STEPS.length - 1]
+    const chartBottom = REPLY_CHART_TOP + REPLY_CHART_HEIGHT
+    const dayX = (index: number) => 16 + (index * (replyWidth - 32)) / (DAYS.length - 1)
 
     return (
         <>
             <motion.text initial={{ opacity: 0 }} animate={{ opacity: 1 }} y={12} fontSize={12} className={PANE_TEXT}>
-                Here&apos;s the signup funnel, last 7 days
+                Here&apos;s signups by browser, last 7 days
             </motion.text>
             <motion.g initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
                 <rect
                     y={22}
                     width={replyWidth}
-                    height={194}
+                    height={180}
                     rx={6}
                     fill="none"
                     className={PANE_RULE}
                     vectorEffect="non-scaling-stroke"
                 />
                 <text x={12} y={40} fontSize={11} fontWeight={700} className={PANE_TEXT}>
-                    Signup funnel
+                    Signups
                 </text>
-                {FUNNEL_STEPS.map((step, index) => {
-                    const x = 16 + index * (REPLY_COLUMN + REPLY_GAP)
-                    const barHeight = REPLY_BARS_HEIGHT * step.share
-                    return (
-                        <g key={step.name}>
-                            <rect
-                                x={x}
-                                y={REPLY_BARS_TOP}
-                                width={REPLY_COLUMN}
-                                height={REPLY_BARS_HEIGHT}
-                                rx={2}
-                                fill="currentColor"
-                                opacity={0.15}
-                                className={`text-${current?.color}`}
-                            />
-                            <motion.rect
-                                x={x}
-                                width={REPLY_COLUMN}
-                                rx={2}
-                                fill="currentColor"
-                                className={`text-${current?.color}`}
-                                initial={{ y: barsBottom, height: 0 }}
-                                animate={{ y: barsBottom - barHeight, height: barHeight }}
-                                transition={{ type: 'spring', stiffness: 120, damping: 18, delay: 0.5 + index * 0.25 }}
-                            />
-                            <text x={x} y={barsBottom + 16} fontSize={9} fontWeight={600} className={PANE_TEXT}>
-                                {step.name}
-                            </text>
-                            <text x={x} y={barsBottom + 30} fontSize={9} className={PANE_MUTED}>
-                                {step.users.toLocaleString('en-US')} ({step.conversion})
-                            </text>
-                        </g>
-                    )
-                })}
+                <line
+                    x1={12}
+                    x2={replyWidth - 12}
+                    y1={chartBottom}
+                    y2={chartBottom}
+                    className={PANE_RULE}
+                    vectorEffect="non-scaling-stroke"
+                />
+                {BROWSERS.map(({ name, values, opacity }, index) => (
+                    <motion.path
+                        key={name}
+                        d={values
+                            .map(
+                                (value, day) =>
+                                    `${day ? 'L' : 'M'} ${dayX(day)} ${chartBottom - value * REPLY_CHART_HEIGHT}`
+                            )
+                            .join(' ')}
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                        strokeLinejoin="round"
+                        strokeLinecap="round"
+                        opacity={opacity}
+                        className={`text-${current?.color}`}
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: 0.8, delay: 0.5 + index * 0.3 }}
+                    />
+                ))}
+                {DAYS.map((day, index) => (
+                    <text
+                        key={day}
+                        x={dayX(index)}
+                        y={chartBottom + 14}
+                        fontSize={8}
+                        textAnchor="middle"
+                        className={PANE_MUTED}
+                    >
+                        {day}
+                    </text>
+                ))}
+                {BROWSERS.map(({ name, opacity }, index) => (
+                    <g key={name} transform={`translate(${12 + index * 104} ${chartBottom + 36})`}>
+                        <rect
+                            y={-6}
+                            width={10}
+                            height={4}
+                            rx={2}
+                            fill="currentColor"
+                            opacity={opacity}
+                            className={`text-${current?.color}`}
+                        />
+                        <text x={14} fontSize={9} className={PANE_TEXT}>
+                            {name}
+                        </text>
+                    </g>
+                ))}
             </motion.g>
             <motion.text
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 1.6 }}
-                y={238}
+                transition={{ delay: 1.8 }}
+                y={224}
                 fontSize={12}
                 className={PANE_TEXT}
             >
-                <tspan fontWeight={700}>{last.conversion}</tspan> of visitors made it to {last.name}.
+                <tspan fontWeight={700}>It&apos;s all mobile Safari.</tspan> Tuesday&apos;s release
                 <tspan x={0} dy={16}>
-                    Most drop off before {FUNNEL_STEPS[1].name}.
+                    changed the mobile signup form.
                 </tspan>
             </motion.text>
         </>

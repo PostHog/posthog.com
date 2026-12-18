@@ -111,7 +111,7 @@ export default function SlackDemo(): JSX.Element {
         ? 40 + lines.length * 16
         : sent
         ? Math.max(32, 18 + lines.length * 16)
-        : -34
+        : -18
     const channelRight = threadOpen ? THREAD_X : SCENE.width
 
     return (
@@ -162,10 +162,10 @@ export default function SlackDemo(): JSX.Element {
                     animate={{ y: COMPOSER_Y - 16 - channelBottom }}
                     transition={{ type: 'spring', stiffness: 260, damping: 32 }}
                 >
-                    <Block x={MAIN_X + 20} y={-80} width={32} height={32} rx={6} />
-                    <Block x={MAIN_X + 64} y={-78} width={88} height={9} />
-                    <Block x={MAIN_X + 64} y={-58} width={180} height={8} />
-                    <Block x={MAIN_X + 64} y={-42} width={120} height={8} />
+                    <Block x={MAIN_X + 20} y={-64} width={32} height={32} rx={6} />
+                    <Block x={MAIN_X + 64} y={-62} width={88} height={9} />
+                    <Block x={MAIN_X + 64} y={-42} width={180} height={8} />
+                    <Block x={MAIN_X + 64} y={-26} width={120} height={8} />
 
                     <AnimatePresence>
                         {sent && (
@@ -330,16 +330,16 @@ export default function SlackDemo(): JSX.Element {
                     {elapsed >= NOTE_AT && (
                         <Note
                             key="thread"
-                            x={MAIN_X + 24}
-                            y={128}
+                            x={MAIN_X + 72}
+                            y={180}
                             rotate={-4}
                             path={arrow(
-                                { x: MAIN_X + 232, y: 126 },
-                                { x: MAIN_X + 240, y: HEADER_HEIGHT + 112 },
-                                { x: THREAD_X + 10, y: HEADER_HEIGHT + 112 }
+                                { x: MAIN_X + 150, y: 184 },
+                                { x: MAIN_X + 156, y: HEADER_HEIGHT + 231 },
+                                { x: THREAD_X + 86, y: HEADER_HEIGHT + 231 }
                             )}
                         >
-                            it answers in the thread
+                            found the culprit
                         </Note>
                     )}
                 </AnimatePresence>

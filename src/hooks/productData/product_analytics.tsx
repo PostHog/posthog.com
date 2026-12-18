@@ -144,7 +144,7 @@ export const productAnalytics = {
     },
     webAction: 'Build funnels',
     webDemo: <ProductAnalyticsWebDemo />,
-    slackDemo: { prompt: 'build a signup funnel for last week', reply: <ProductAnalyticsSlackReply /> },
+    slackDemo: { prompt: 'why did signups drop on Tuesday?', reply: <ProductAnalyticsSlackReply /> },
     cliDemo: <ProductAnalyticsCLIDemo />,
     mcpDemo: <ProductAnalyticsMCPDemo />,
     overview: {
