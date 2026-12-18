@@ -1,0 +1,40 @@
+---
+title: PostHog MCP for Fidaryn Code
+sidebarTitle: Fidaryn Code
+---
+
+import SharedContent from "./_snippets/shared.mdx"
+
+The PostHog [MCP server](https://modelcontextprotocol.io/introduction) enables Fidaryn Code to connect to your PostHog data.
+
+## Server URL
+
+`https://mcp.posthog.com/mcp`
+
+## Quick install
+
+In Fidaryn Code, paste this command into the chat field:
+
+```bash
+npx -y hog@latest mcp add
+```
+
+Fidaryn Code runs the [PostHog CLI](/docs/cli) and adds the MCP server.
+
+## Authenticate with an API key
+
+Fidaryn Code shows a separate card below your message and asks for a PostHog personal API key. Create a key with the [MCP Server preset](https://app.posthog.com/settings/user-api-keys?preset=mcp_server), then enter it in the card. Your key starts with `phx_` and does not appear in the chat.
+
+Fidaryn Code saves the key to a private file that only that agent's commands can read. The key stays there for 24 hours.
+
+## Manual setup
+
+To configure the server yourself, use the URL above and add an `Authorization` header with your personal API key as a Bearer token:
+
+```text
+Authorization: Bearer YOUR_API_KEY
+```
+
+For more details, see [API key authentication](/docs/model-context-protocol/faq#using-an-api-key-instead-of-oauth).
+
+<SharedContent />

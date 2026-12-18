@@ -19,6 +19,11 @@ const MCPClients = () => {
             icon: 'IconTerminal',
         },
         {
+            label: 'Fidaryn Code',
+            url: '/docs/model-context-protocol/fidaryn-code',
+            icon: 'IconCode',
+        },
+        {
             label: 'Cursor',
             url: '/docs/model-context-protocol/cursor',
             icon: 'IconCode',
