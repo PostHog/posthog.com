@@ -45,7 +45,7 @@ To ensure they experience consistent behavior, check that you call `identify()` 
 Check if an ad-blocker is interfering with PostHog calls. You can fix this by:
 
 - [Deploying a reverse proxy](/docs/advanced/proxy) for your PostHog requests
-- Using the [`flags_api_host`](/docs/libraries/js/config) configuration option to separate feature flag requests from analytics requests
+- Using the [`flags_api_host`](/docs/libraries/js/1.x.x#property-flags_api_host) configuration option to separate feature flag requests from analytics requests
 
 See our guide on [preventing feature flags from being blocked](/tutorials/flags-adblock-prevention) for more details.
 
@@ -126,7 +126,7 @@ posthog.setPersonPropertiesForFlags({
 })
 ```
 
-[`setPersonProperties()`](/docs/feature-flags/property-overrides#from-setpersonproperties-calls) does both in one call: it persists the property on the person and caches it for flag evaluation. Use `setPersonPropertiesForFlags()` when you don't want to create a person profile for the user.
+[`setPersonProperties()`](/docs/feature-flags/property-overrides#from-setpersonproperties-calls) does both in one call: it persists the property on the person and caches it for flag evaluation. Use `setPersonPropertiesForFlags()` when you don't want to create a person profile for the user. For an anonymous user, a person profile makes all their later events identified events until you call `reset()`.
 
 
 

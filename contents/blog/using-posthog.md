@@ -122,11 +122,11 @@ PostHog's Experimentation suite is built atop our Feature Flag functionality, so
 
 We then run a Bayesian analysis on the data to give a probability for each variant being the best, a graph of how things are looking for each variant, and whether the results are statistically significant or not.
 
-For more info, you can read the [Experimentation user guide](/docs/user-guides/experimentation) and our [guide to running effective A/B tests](/blog/experiments).
+For more info, you can read the [Experimentation user guide](/docs/experiments) and our [guide to running effective A/B tests](/blog/experiments).
 
 ## 8. Use feature flags as kill switches
 
-[Feature flags](/docs/user-guides/feature-flags) are often used to turn new features on under certain conditions, so that you can test things with a certain [cohort](/docs/user-guides/cohorts) or user segment. But you can also use them globally, then leverage the flag as a kill switch to turn features off in the event of an emergency. 
+[Feature flags](/docs/feature-flags) are often used to turn new features on under certain conditions, so that you can test things with a certain [cohort](/docs/data/cohorts) or user segment. But you can also use them globally, then leverage the flag as a kill switch to turn features off in the event of an emergency. 
 
 When [Phantom](/customers/phantom) started using PostHog, it couldn't deploy new updates or features to all users instantly. In Phantom's case this was because the product was a browser extension. Using Feature Flags as kill switches gave them a degree of control not normally available to such products. 
 
@@ -142,13 +142,13 @@ Quoting [Pry CEO and co-founder Andy Su](https://posthog.com/customers/pry):
 
 ![correlation analysis posthog](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/using-posthog/correlation-analysis.png)
 
-Accessible via Funnel insights, [Correlation Analysis](/docs/user-guides/correlation) shows you the events and person properties that your converting users have in common. Is there an industry that really loves your product that you don't event know about? Correlation Analysis helps surface insights like these, which can change your product strategy completely.
+Accessible via Funnel insights, [Correlation Analysis](/docs/product-analytics/funnels#find-what-drives-conversion) shows you the events and person properties that your converting users have in common. Is there an industry that really loves your product that you don't event know about? Correlation Analysis helps surface insights like these, which can change your product strategy completely.
 
 It's also great for marketing and website teams. For example, we know visitors complete a specific user journey on our website are 5.0x more likely to perform the 'clicked calculate scale price' event, 8x more likely to have used docs search, and 2.9x more likely to have arrived via Google.
 
 ## 11. Track errors as events
 
-You can track any sort of event in PostHog, including failures or other sorts of errors. All you need to do is put an [action](/docs/data/actions) or [event](/docs/user-guides/events) next to the error, find some other unique identifier you can use - such as views of a /404 page.
+You can track any sort of event in PostHog, including failures or other sorts of errors. All you need to do is put an [action](/docs/data/actions) or [event](/docs/data/events) next to the error, find some other unique identifier you can use - such as views of a /404 page.
 
 Tracking errors can be enormously useful for deciding where to invest engineering time, or when to prioritize areas of your product. [Phantom](https://posthog.com/customers/phantom), for example, used this to prioritize updates to their infrastructure by tracking failure rates for payments across their platform.
 

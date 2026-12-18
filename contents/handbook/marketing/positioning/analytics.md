@@ -58,7 +58,7 @@ Analytics is the memory of everything users have done. Self-driving development 
 
 ### Message 3: One platform – analytics, replay, flags, experiments, warehouse
 
-**Problem:** Amplitude + FullStory + LaunchDarkly + Optimizely + Segment = five vendors, five bills, five contracts, five sets of data that don't talk to each other without custom integrations.
+**Problem:** Amplitude + Fullstory + LaunchDarkly + Optimizely + Segment = five vendors, five bills, five contracts, five sets of data that don't talk to each other without custom integrations.
 
 **Solution:** PostHog covers the full product intelligence loop in one platform. Every metric links to the sessions behind it. Every experiment is built on feature flags. Every flag state is queryable alongside product events.
 

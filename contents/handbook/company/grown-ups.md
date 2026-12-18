@@ -24,7 +24,7 @@ We have tried many different tactics over the years, and these are the things we
 - A culture of transparent [feedback](/handbook/people/feedback) that is constantly reinforced - this discourages gossip or playing politics, which is corrosive. 
 - [Training budget](/handbook/people/training), especially for those in roles where we don’t have lots of existing experience as a company, to help people develop.
 - Health insurance for those from countries that do not provide this freely.
-- We pay people for [SuperDays](/handbook/people/hiring-process#4-posthog-superday) because we think this is the right thing to do and it enables those who could not otherwise take a day off work to participate in our recruitment process. 
+- We pay people for [SuperDays](/handbook/people/hiring-process/interview-stages#4-posthog-superday) because we think this is the right thing to do and it enables those who could not otherwise take a day off work to participate in our recruitment process. 
 - [Unlimited vacation policy](/handbook/people/time-off) with a mandatory minimum time off - so you can fit work around your life.
 - We discourage heavy drinking at company events - you’ll need to join another company if you’re a bro, alas.
 - Political issues can be more important to people than work, and they are frequently divisive and distract from our purpose. We therefore don’t stand for any political cause and don't tolerate or allow political discussions in Slack, GitHub, or any other PostHog-owned or sponsored tools or events.

@@ -44,6 +44,8 @@ import { Questions } from 'components/Squeak'
 import { DocsPageSurvey } from 'components/DocsPageSurvey'
 import AskAIInput from 'components/AskAIInput'
 import MarkdownActions from 'components/MarkdownActions'
+import ReportDocsIssue from 'components/ReportDocsIssue'
+import { RenderInClient } from 'components/RenderInClient'
 const CustomerMetadata = React.lazy(() => import('./CustomerMetadata'))
 import { getVideoClasses } from '../../constants'
 import AboutPostHog from 'components/AboutPostHog'
@@ -119,6 +121,12 @@ interface ReaderViewProps {
      * its existence check resolves. Defaults to false.
      */
     hideMarkdownActions?: boolean
+    /**
+     * Remove the fade at the top and bottom edges of the scroll area. For pages
+     * with a sticky bar at an edge (e.g. `/cli`), which the fade would hide.
+     * Defaults to false.
+     */
+    hideScrollFade?: boolean
     isEditing?: boolean
     onSearch?: (query: string) => void
     showSurvey?: boolean
@@ -454,6 +462,7 @@ export default function ReaderView({
     rightActionButtons,
     hideAppOptions = false,
     hideMarkdownActions = false,
+    hideScrollFade = false,
     isEditing,
     onSearch,
     showSurvey = false,
@@ -494,6 +503,7 @@ export default function ReaderView({
                 rightActionButtons={rightActionButtons}
                 hideAppOptions={hideAppOptions}
                 hideMarkdownActions={hideMarkdownActions}
+                hideScrollFade={hideScrollFade}
                 isEditing={isEditing}
                 onSearch={onSearch}
                 showSurvey={showSurvey}
@@ -1466,6 +1476,7 @@ function ReaderViewContent({
     rightActionButtons,
     hideAppOptions = false,
     hideMarkdownActions = false,
+    hideScrollFade = false,
     isEditing,
     onSearch,
     showSurvey = false,
@@ -1485,6 +1496,10 @@ function ReaderViewContent({
     const { hash, pathname } = useLocation()
     const contentRef = useRef<HTMLDivElement>(null)
     const articleColumnRef = useRef<HTMLDivElement>(null)
+    const posthog = usePostHog()
+    const pagePath = appWindow?.path ?? pathname
+    const isFeedbackExperimentPage = showSurvey && !hideMarkdownActions && pagePath.startsWith('/docs/')
+    const isFeedbackButtonArm = () => posthog?.getFeatureFlag('docs-feedback-placement') === 'test'
 
     // Check if this is a customer page and get customer key
     const isCustomerPage = appWindow?.path?.startsWith('/customers/')
@@ -1777,7 +1792,9 @@ function ReaderViewContent({
                         <ScrollArea
                             dataScheme="primary"
                             isScrollRoot={focusedWindow === appWindow}
-                            className={`flex-1 min-w-0 min-h-0 relative ${isMobile ? '' : SCROLL_EDGE_FADE_MASK}`}
+                            className={`flex-1 min-w-0 min-h-0 relative ${
+                                isMobile || hideScrollFade ? '' : SCROLL_EDGE_FADE_MASK
+                            }`}
                         >
                             <article
                                 className={`reader-view-content-container @container/reader-content-container ${getProseClasses(
@@ -1810,7 +1827,7 @@ function ReaderViewContent({
                                     }`}
                                 >
                                     {body?.featuredImage && !body?.featuredVideo && (
-                                        <div className="not-prose mb-6 relative">
+                                        <div className={`not-prose mb-6 relative transition-all ${contentWidthClass}`}>
                                             <div className="text-center">
                                                 <GatsbyImage
                                                     image={getImage(body.featuredImage)}
@@ -1829,10 +1846,22 @@ function ReaderViewContent({
                                         Self-hides on pages with no generated .md counterpart —
                                         see components/MarkdownActions/README.md. */}
                                     {!hideMarkdownActions && (
-                                        <MarkdownActions
-                                            pageUrl={appWindow?.path ?? pathname}
-                                            className={`mb-2 transition-all ${contentWidthClass}`}
-                                        />
+                                        <div
+                                            className={`not-prose mb-2 flex items-center justify-end gap-px transition-all empty:hidden ${contentWidthClass}`}
+                                        >
+                                            {isFeedbackExperimentPage && (
+                                                <RenderInClient
+                                                    render={() =>
+                                                        isFeedbackButtonArm() ? (
+                                                            <ReportDocsIssue path={pagePath} />
+                                                        ) : (
+                                                            <></>
+                                                        )
+                                                    }
+                                                />
+                                            )}
+                                            <MarkdownActions pageUrl={pagePath} />
+                                        </div>
                                     )}
                                     {title && !hideTitle && (
                                         <h1

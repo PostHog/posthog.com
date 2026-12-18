@@ -1,0 +1,147 @@
+---
+title: Java Error Tracking installation
+platformLogo: java
+showStepsToc: true
+---
+
+import { Steps, Step } from 'components/Docs/Steps'
+
+import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
+
+<AgentIntegrationSection framework="Java" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
+
+This guide covers server-side Java and Kotlin apps on the JVM, such as Spring Boot or a plain `main` method. For Android apps, see the [Android installation guide](/docs/error-tracking/installation/android).
+
+<Steps>
+
+<Step title="Install the Java SDK" badge="required">
+
+Add the [PostHog Java SDK](/docs/libraries/java) to the module that builds your app. Use version 2.30.0 or later, from [Maven Central](https://central.sonatype.com/artifact/com.posthog/posthog-server).
+
+<MultiLanguage selector="tabs">
+
+```kotlin file=build.gradle.kts
+dependencies {
+    implementation("com.posthog:posthog-server:2.30.0")
+}
+```
+
+```groovy file=build.gradle
+dependencies {
+    implementation 'com.posthog:posthog-server:2.30.0'
+}
+```
+
+```xml file=pom.xml
+<dependency>
+    <groupId>com.posthog</groupId>
+    <artifactId>posthog-server</artifactId>
+    <version>2.30.0</version>
+</dependency>
+```
+
+</MultiLanguage>
+
+</Step>
+
+<Step title="Initialize the client" badge="required">
+
+Create one client when your app starts, and close it when your app stops, so it sends the events that are still in the queue.
+
+- `captureUncaughtExceptions(true)` captures every exception that ends a thread, such as a crash in `main` or in a thread that you start.
+- `inAppIncludes` lists the package prefixes of your code. PostHog uses them to tell your frames from library frames.
+
+```java
+PostHogConfig config = PostHogConfig
+    .builder("<ph_project_token>")
+    .host("<ph_client_api_host>")
+    .captureUncaughtExceptions(true)
+    .inAppIncludes(List.of("com.example"))
+    .build();
+
+PostHogInterface posthog = PostHog.with(config);
+Runtime.getRuntime().addShutdownHook(new Thread(posthog::close));
+```
+
+In Spring Boot, create the client as a bean, so Spring closes it on shutdown:
+
+```java
+@Configuration
+public class PostHogConfiguration {
+
+    @Bean(destroyMethod = "close")
+    public PostHogInterface posthog(
+        @Value("${posthog.token:}") String token,
+        @Value("${posthog.host:https://us.i.posthog.com}") String host
+    ) {
+        PostHogConfig config = PostHogConfig
+            .builder(token)
+            .host(host)
+            .captureUncaughtExceptions(true)
+            .inAppIncludes(List.of("com.example"))
+            .build();
+        return PostHog.with(config);
+    }
+}
+```
+
+Replace `com.example` with your app's base package.
+
+</Step>
+
+<Step title="Capture request exceptions" badge="required">
+
+Web frameworks catch the exceptions of a request and send an error response, so these exceptions never reach the uncaught exception handler. Capture them in the framework's error handler.
+
+In Spring Boot, call `captureException` in the `Exception` handler of your `@RestControllerAdvice`. If your app already has one, add the call to it:
+
+```java
+@RestControllerAdvice
+public class ApiExceptionHandler {
+
+    private final PostHogInterface posthog;
+
+    public ApiExceptionHandler(PostHogInterface posthog) {
+        this.posthog = posthog;
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ProblemDetail handleException(Exception e) {
+        // Expected errors, such as a 404 or a validation error, keep their status
+        if (e instanceof ErrorResponse errorResponse && errorResponse.getStatusCode().is4xxClientError()) {
+            return errorResponse.getBody();
+        }
+        posthog.captureException(e);
+        return ProblemDetail.forStatus(HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+}
+```
+
+The handler returns Spring's own response for expected errors, such as a `ResponseStatusException` with a 4xx status or a validation error, and doesn't capture them.
+
+In other frameworks, use their error handler: an `ExceptionMapper` in JAX-RS and Quarkus, an `ExceptionHandler` in Micronaut, or the `StatusPages` plugin in Ktor. To capture an exception anywhere else, call `posthog.captureException(e)`, optionally with a distinct ID and properties.
+
+To link backend exceptions to the user and the session of the request, open a [request context](/docs/libraries/java#request-context) for each request.
+
+</Step>
+
+<Step title="Upload your sources" badge="recommended">
+
+Java stack traces are readable without an upload. To also see the code around each frame, and the release of each exception, [upload your sources](/docs/error-tracking/upload-source-maps/java) with the PostHog Gradle or Maven plugin.
+
+</Step>
+
+<Step title="Verify error tracking" badge="recommended">
+
+Capture a test exception:
+
+```java
+posthog.captureException(new IllegalStateException("This is a test exception from Java"));
+posthog.flush();
+```
+
+The exception shows up as an issue in [error tracking](https://app.posthog.com/error_tracking).
+
+</Step>
+
+</Steps>

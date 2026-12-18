@@ -56,7 +56,7 @@ No per-seat charges and a $0 base price. Every product has a free tier every mon
 
 At list prices, the same volumes cost roughly 2 to 5 times more on Datadog, mostly because of log indexing and per-host APM.
 
-We don't do battle cards. For detailed comparisons, use the [compare pages](/compare): [PostHog vs Sentry](/compare/posthog-vs-sentry), [Datadog](/compare/posthog-vs-datadog), [FullStory](/compare/posthog-vs-fullstory), and [LogRocket](/compare/posthog-vs-logrocket).
+We don't do battle cards. For detailed comparisons, use the [compare pages](/compare): [PostHog vs Sentry](/compare/posthog-vs-sentry), [Datadog](/compare/posthog-vs-datadog), [Fullstory](/compare/posthog-vs-fullstory), and [LogRocket](/compare/posthog-vs-logrocket).
 
 > Find example deal sizes in the <PrivateLink url="https://www.figma.com/slides/yHjzK2vmjWdbkcNA9Ee4ph">sales training deck</PrivateLink>.
 
@@ -93,7 +93,7 @@ Error tracking is usually bought by backend and full-stack engineers, replay by 
 | Customer | Moved from | Quote |
 | --- | --- | --- |
 | [CloudPeek](/customers/cloudpeek) | Log files on the server, to PostHog logs + error tracking | "We spot an exception in Error Tracking and pivot straight into Logs to understand the full context of what went wrong." |
-| [11x](/customers/11x) | Hotjar + FullStory, to PostHog | "Now, all our engineers use PostHog replays when looking into issues like that." |
+| [11x](/customers/11x) | Hotjar + Fullstory, to PostHog | "Now, all our engineers use PostHog replays when looking into issues like that." |
 
 **Heard a great story?** Flag customers who switched from another tool, can name a result, praise us unprompted, or that other customers would recognize. Send <TeamMember name="Sara Miteva" showOnlyFirstName /> the customer, the product and what they said.
 

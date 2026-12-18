@@ -72,9 +72,9 @@ Without it, one platform renames a property, one metric quietly splits in two, a
 
 Simply put: you don't know which questions you'll need to ask next year. Your board wants to see how this year's signups compare with your first cohort. A new PM wants to know whether the redesign two years ago actually worked. You can only answer those sorts of questions if the data from back then is still there and still fast to query.
 
-**How it works at PostHog:** Events land in a sharded, replicated ClickHouse cluster, with properties compressed using ZSTD. Hot data (that which you use regularly) sits on local NVMe and [moves to cheaper tiers](/handbook/engineering/clickhouse/clusters#storage-tiers) as it ages. Every week we look at slow queries and materialize the columns that would make them fast.
+**How it works at PostHog:** Events land in a sharded, replicated warehouse cluster, with properties compressed using ZSTD. Hot data (that which you use regularly) sits on local NVMe and moves to cheaper tiers as it ages. Every week we look at slow queries and materialize the columns that would make them fast.
 
-We're also [rebuilding the storage format](/blog/changing-event-storage) so each property is stored once, with its real type, which makes common queries up to 2x faster. GDPR deletions run as batched jobs, because deleting anything from ClickHouse means rewriting whole partitions.
+We're also [rebuilding the storage format](/blog/changing-event-storage) so each property is stored once, with its real type, which makes common queries up to 2x faster. GDPR deletions run as batched jobs, because deleting anything from our warehouse means rewriting whole partitions.
 
 Paid plans [keep events for many years](/docs/data/events-retention) and free plans for one. You can set a shorter window if you need it, however.
 

@@ -53,6 +53,8 @@ Once materialized, you can query the view like any other table.
 
 Each view refreshes on its own cadence, from every 15 minutes to every 30 days. Set it with **Refresh every** on the view's **Materialization** tab. A new materialized view refreshes once a day.
 
+The fastest refresh you can pick depends on your plan: hourly on the free plan, every 30 minutes on pay-as-you-go, and every 15 minutes with the Boost, Scale or Enterprise add-on. If a view is set faster than your plan allows, it refreshes at your plan's fastest interval instead, and the view shows a note saying so.
+
 For example, if you sync your billing data to Postgres using a cron job daily and link Postgres as a source in PostHog, you could set the view built on that billing data to refresh daily as well.
 
 The cadence a view can use depends on the sources it reads and the views that read it. See [freshness and refresh cadence](/docs/data-warehouse/views/freshness).

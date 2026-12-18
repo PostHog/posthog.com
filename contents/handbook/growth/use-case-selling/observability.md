@@ -28,7 +28,7 @@ Separating this from Release Engineering is important because the buyer is often
 - **[Session Replay](/docs/session-replay)** — User impact of errors, visual reproduction. When an error fires, click through to the user's session and see exactly what happened. This is the killer differentiation vs. Sentry: you don't just see the stack trace, you see the user's actual experience.
 - **[Product Analytics](/docs/product-analytics)** — Error correlation with user behavior and business impact. Answer "how many users hit this error?" and "did this error cause drop-off in our conversion funnel?" Connect technical incidents to business outcomes.
 - **[PostHog AI](/docs/posthog-ai/allow-access)** — Natural language incident triage. "What errors spiked in the last hour and which users were affected?" without writing a query. Faster mean time to understanding during incidents. ([Example prompts](/docs/posthog-ai/example-prompts))
-- **[Logs](/docs/logs)** — Centralized log collection and search over OpenTelemetry (OTLP). Full-text search, severity and service filters, [pattern mining](/docs/logs/patterns) that collapses millions of lines into templates, [log alerts](/docs/logs/alerts), and [links from a log line to the session replay](/docs/logs/link-session-replay) it came from. Billed per GB ingested with 10GB/month free and 14-day retention (custom retention is available). ([Pricing](/docs/logs/pricing) · [Best practices](/docs/logs/best-practices))
+- **[Logs](/docs/logs)** — Centralized log collection and search over OpenTelemetry (OTLP). Full-text search, severity and service filters, [pattern mining](/docs/logs/patterns) that collapses millions of lines into templates, [log alerts](/docs/logs/alerts), and [links from a log line to the session replay](/docs/logs/link-session-replay) it came from. CloudWatch log groups ship in [through Firehose](/docs/logs/aws-cloudwatch) with no forwarder, and Grafana can query PostHog logs over a [Loki-compatible API](/docs/logs/logql-api). Billed per GB ingested with 10GB/month free and 14-day retention (custom retention is available). ([Pricing](/docs/logs/pricing) · [Best practices](/docs/logs/best-practices))
 - **[Distributed tracing](/docs/distributed-tracing)** — Follow a request across services over OpenTelemetry (OTLP). Trace waterfalls, span search by service/status/duration/attribute, latency percentiles and error rates per operation, and correlated logs inside the span inspector. No proprietary SDK: point your existing OTel exporter at PostHog. Billed with Logs on one per-GB ingestion meter, so the 10GB/month free tier is shared across both. 14-day retention by default (custom retention is available). ([Pricing](/tracing/pricing) · [Start here](/docs/distributed-tracing/start-here) · [Why you need it](/docs/distributed-tracing/basics))
 - **[Metrics](/docs/metrics)** *alpha* — Application and infrastructure metrics (counters, gauges, histograms) over the same OTLP pipeline, or recorded directly with `posthog.metrics` if the PostHog SDK is already installed. The third OTel pillar alongside logs and traces.
 - **[Web vitals](/docs/web-analytics/web-vitals)** — Core Web Vitals (LCP, INP, CLS, FCP) captured automatically by the JS SDK. The frontend-performance half of the story, which the OTel pillars don't cover.
@@ -102,16 +102,16 @@ Error Tracking tells you what's wrong. Logs show what the system was doing when 
 | Engineering Manager | EM, VP Eng, Director of Eng | Team velocity, incident metrics (MTTR, error rates), cost of observability tooling | "How does this reduce our incident response time? What does it cost vs. Sentry/Datadog?" |
 | Founder (early stage) | CTO, first engineer | Catching bugs before users complain, not paying Datadog prices | "Does this work out of the box and is it affordable?" |
 
-## Signals in Vitally & PostHog
+## Signals in Customer Analytics & PostHog
 
-### Vitally indicators this use case is relevant
+### Customer Analytics indicators this use case is relevant
 
 | Signal | Where to Find It | What It Means |
 |---|---|---|
 | Error Tracking is active but low product count | Product spend breakdown | They've started with errors. Full Observability expansion path available. |
-| Customer mentions Sentry or Datadog in notes | Vitally notes / conversations | Competitive displacement opportunity. Consolidation pitch. |
+| Customer mentions Sentry or Datadog in notes | `Tech Stack Signals` and account notes in Customer Analytics | Competitive displacement opportunity. Consolidation pitch. |
 | High Session Replay usage with error-related viewing patterns | Product usage data | They're using replay for debugging already. Error Tracking formalizes this. |
-| Engineering-heavy user base, no PM users | User list in Vitally | Engineering-first account. Observability and Release Engineering are the primary use cases. |
+| Engineering-heavy user base, no PM users | `Admins + power users by activity` in Customer Analytics | Engineering-first account. Observability and Release Engineering are the primary use cases. |
 
 ### PostHog usage signals
 
@@ -126,7 +126,7 @@ Error Tracking tells you what's wrong. Logs show what the system was doing when 
 
 | Signal | What you hear | What to pitch |
 |---|---|---|
-| They cap what they capture because of cost | "Sentry pretty much priced us out." | Error Tracking and Session Replay on usage-based pricing, with 100K exceptions and 5K recordings free each month. |
+| They cap what they capture because of cost | "Sentry pretty much priced us out." | Error Tracking and Session Replay on usage-based pricing, with 100K exceptions and 5K web recordings free each month. |
 | They want to see what the user did when it broke | "I would like to correlate a session playback with an obvious error message." | Error Tracking + Session Replay. Open an issue and play the replay attached to it. |
 | They pay for a tool nobody uses | "We're paying for Sentry and we're just not using it." | Consolidation. If they already use PostHog, Error Tracking means one fewer vendor. |
 | A renewal is coming up | "Their pricing keeps going up year after year." | Move one signal to PostHog first. A full switch can come later. |
@@ -229,7 +229,7 @@ Error Tracking tells you what's wrong. Logs show what the system was doing when 
 - **Scope:** Enable Error Tracking on their primary application. Connect Session Replay to error events. Set up alerts for critical error spikes.
 - **Timeline:** 1 to 3 days to start capturing errors. 1 week to have meaningful error data and session replay context.
 - **Success criteria:** Can you see errors grouped by type with affected user counts? Can you click from an error to the user's session replay? Can you get alerted when a new error type spikes?
-- **PostHog investment:** Error Tracking free tier covers 100K exceptions/month. Session Replay free tier covers 5K recordings.
+- **PostHog investment:** Error Tracking free tier covers 100K exceptions/month. Session Replay free tier covers 5K web recordings (mobile has its own 2,500).
 - **Key requirement:** They need to integrate the PostHog SDK or connect their existing error capture to PostHog's Error Tracking. If they're already using PostHog's SDK, Error Tracking may just need to be enabled.
 
 ### Onboarding checklist
@@ -259,6 +259,7 @@ Error Tracking tells you what's wrong. Logs show what the system was doing when 
 | Error Tracking + analytics correlation | Product Intelligence (for the product team) | They're connecting errors to user impact. The product team would benefit from the same analytics. | "You're measuring error impact on users. Has your product team seen what they can do with funnels and retention in the same platform?" |
 | Error Tracking (engineering in PostHog) | Release Engineering (same engineering team) | Engineering is in PostHog for errors. Feature flags for safe releases is a natural add. | "You're tracking errors after releases. What if you could gate features behind flags and roll back without a deploy?" |
 | Error Tracking for AI features | AI/LLM Observability | Traditional error tracking misses AI quality regressions | "You're catching exceptions, but are you catching when your model starts giving worse answers? That's a different kind of 'error.'" |
+| Distributed tracing on a product with AI features | AI/LLM Observability | Spans and LLM calls [link by trace ID](/docs/distributed-tracing/link-ai-observability), so one request shows the app work and the model calls | "When a request is slow, can you tell if it was your code or the model?" |
 
 ## Internal resources
 

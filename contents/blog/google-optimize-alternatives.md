@@ -52,7 +52,7 @@ PostHog offers **unlimited experiments** on PostHog Cloud, which includes 1 mill
 
 - **Y Combinator:** Startup accelerator – [read how they increased engagement by 40%](/customers/ycombinator)
 - **Pry:** Financial planning software – [read how they boosted registrations by 30%](/customers/pry)
-- **Lovable:** AI web app builder – [read their customer story](/customers/lovable)
+- **Exa:** Search API for AI products – [read their customer story](/customers/exa)
 - **Joybird:** Furniture e-commerce store
 
 ## 2. Unbounce

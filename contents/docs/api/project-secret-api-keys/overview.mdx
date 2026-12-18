@@ -1,4 +1,4 @@
-Project secret API keys are server-to-server credentials scoped to a single project. They're the right choice when a backend service needs scoped, project-level access without being tied to anyone's user account.
+Project secret API keys are server-to-server credentials scoped to a single project. For new server-to-server integrations, we recommend [service accounts](/docs/api/service-accounts). Their keys support more API scopes, and you can manage the account's access to resources.
 
 Unlike a [personal API key](/docs/api/personal-api-keys), a project secret API key doesn't represent a user—it isn't affected when a teammate leaves, and it only has the scopes you grant it.
 
@@ -11,6 +11,8 @@ Today, they're supported on a growing set of scopes:
 - [Offline experiment uploads](/docs/ai-evals/offline-evals#run-your-first-experiment): `offline_evaluation_ingestion:write` to create experiments, upload items and results, and complete or fail runs.
 - [Offline experiment reads and corrections](/docs/ai-evals/experiments#edit-experiment-items-and-results): `evaluation:read` to read experiments and items, or `evaluation:write` to edit accepted data and tags. Reading results and scorer summaries, changing results or their payloads, and deleting an item also require `llm_analytics:read`.
 - [Scorer definitions and versions](/docs/ai-evals/scorers) and [trace review scores](/docs/ai-observability/trace-reviews#programmatic-access): `llm_analytics:read` for reads and `llm_analytics:write` for writes, labeled **AI observability** in project key settings.
+
+For feature flag local evaluation in a server SDK, you can use [workload identity](/docs/workload-identity/server-sdks) instead of a project secret API key. The SDK gets a short-lived token from your platform's identity, so you don't store a key.
 
 <CalloutBox icon="IconInfo" title="Migrating from the feature flags secure API key" type="fyi">
 

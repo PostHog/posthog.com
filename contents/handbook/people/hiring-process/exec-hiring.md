@@ -51,7 +51,7 @@ In order to ensure speed, we aim to finish the process within 5 working days (as
 *   Strategy and long term outlook
 *   Culture fit
 
-**Day 4: [SuperDay](/handbook/people/hiring-process#4-posthog-superday) (_optional_) or meet the team (standup or informal lunch)**
+**Day 4: [SuperDay](/handbook/people/hiring-process/interview-stages#4-posthog-superday) (_optional_) or meet the team (standup or informal lunch)**
 
 **Day 4: Wrap up call with James and/or Tim -** _30 minutes_
 

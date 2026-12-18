@@ -15,12 +15,12 @@ export type BannerCloseProps = Omit<IconButtonProps, 'icon' | 'onClick' | 'aria-
     onDismiss: () => void
     'aria-label'?: string
 }
-const ColorContext = React.createContext<ColorOrStatus>('brand')
+const ColorContext = React.createContext<ColorOrStatus>('neutral')
 const InHeaderContext = React.createContext(false)
 const CollapseContext = React.createContext<(onCollapsed: () => void) => void>((onCollapsed) => onCollapsed())
 
 const Root = React.forwardRef<HTMLDivElement, BannerRootProps>(function BannerRoot(
-    { color = 'brand', children, className, ...props },
+    { color = 'neutral', children, className, ...props },
     ref
 ) {
     const parts = flattenFragments(children)
