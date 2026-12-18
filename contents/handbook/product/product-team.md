@@ -55,15 +55,6 @@ Here is a overview that shows which of our PMs currently works with which team:
 </fieldset>
 
 <fieldset>
-<legend className="bg-transparent"><TeamMember name="Abe Basu" photo /></legend>
-
--   <SmallTeam slug="batch-exports" />
--   <SmallTeam slug="apm" />
-
-
-</fieldset>
-
-<fieldset>
 <legend className="bg-transparent"><TeamMember name="Mike Warren" photo /></legend>
 
 -   <SmallTeam slug="query-performance" />
@@ -90,6 +81,14 @@ Here is a overview that shows which of our PMs currently works with which team:
 -   <SmallTeam slug="feature-flags" />
 -   <SmallTeam slug="surfaces" />
 -   <SmallTeam slug="workflows" />
+
+</fieldset>
+
+<fieldset>
+<legend className="bg-transparent">Product teams with no PM currently</legend>
+
+-   <SmallTeam slug="batch-exports" />
+-   <SmallTeam slug="apm" />
 
 </fieldset>
 
