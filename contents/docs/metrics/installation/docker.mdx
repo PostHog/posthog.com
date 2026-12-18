@@ -7,7 +7,7 @@ showStepsToc: true
 import { Steps, Step } from "components/Docs/Steps";
 import MetricsNextSteps from "./_snippets/metrics-next-steps.mdx";
 
-> **Note:** Metrics is in open alpha. Any team can turn it on — open [Metrics](https://app.posthog.com/metrics) and select **Enable metrics** in the onboarding view. Setup details, including the ingestion endpoint, may change before general availability.
+> **Note:** Metrics is in open alpha and available to every project with no opt-in – open [Metrics](https://app.posthog.com/metrics) to get started. Setup details, including the ingestion endpoint, may change before general availability.
 
 If your services already expose Prometheus-format `/metrics` endpoints, the PostHog metrics agent scrapes them and forwards everything to PostHog. One `docker run`, no application changes.
 
@@ -99,19 +99,19 @@ Don't scale with plain copies of one agent: two unsharded agents scraping the sa
 
 ## Configuration reference
 
-| Variable              | Default                    | Description                                                                  |
-| --------------------- | -------------------------- | ---------------------------------------------------------------------------- |
-| `POSTHOG_API_KEY`     | required                   | Project token (`phc_...`), sent as a bearer token                            |
-| `POSTHOG_HOST`        | `https://us.i.posthog.com` | PostHog ingestion origin. Set to `https://eu.i.posthog.com` for EU Cloud     |
-| `SCRAPE_TARGETS`      | required                   | Comma-separated `host:port` list to scrape                                   |
-| `SCRAPE_INTERVAL`     | `15s`                      | How often to scrape each target                                              |
-| `SCRAPE_METRICS_PATH` | `/metrics`                 | Metrics path on the targets                                                  |
-| `SCRAPE_JOB_NAME`     | `posthog-metrics-agent`    | Becomes `service_name` on every metric                                       |
-| `SHARD_COUNT`         | `1`                        | Fleet size. Above 1, each instance scrapes only its share of the targets     |
-| `SHARD_INDEX`         | from hostname ordinal      | This instance's shard, `0` to `SHARD_COUNT - 1`                              |
-| `PERSIST_QUEUE`       | off                        | Set to `1` to buffer undelivered batches on disk                             |
-| `QUEUE_DIR`           | `/var/lib/posthog-agent`   | Where the persistent queue is stored                                         |
-| `POSTHOG_DEBUG`       | off                        | Set to `1` to also log exported batches to stdout                            |
+| Variable              | Default                    | Description                                                              |
+| --------------------- | -------------------------- | ------------------------------------------------------------------------ |
+| `POSTHOG_API_KEY`     | required                   | Project token (`phc_...`), sent as a bearer token                        |
+| `POSTHOG_HOST`        | `https://us.i.posthog.com` | PostHog ingestion origin. Set to `https://eu.i.posthog.com` for EU Cloud |
+| `SCRAPE_TARGETS`      | required                   | Comma-separated `host:port` list to scrape                               |
+| `SCRAPE_INTERVAL`     | `15s`                      | How often to scrape each target                                          |
+| `SCRAPE_METRICS_PATH` | `/metrics`                 | Metrics path on the targets                                              |
+| `SCRAPE_JOB_NAME`     | `posthog-metrics-agent`    | Becomes `service_name` on every metric                                   |
+| `SHARD_COUNT`         | `1`                        | Fleet size. Above 1, each instance scrapes only its share of the targets |
+| `SHARD_INDEX`         | from hostname ordinal      | This instance's shard, `0` to `SHARD_COUNT - 1`                          |
+| `PERSIST_QUEUE`       | off                        | Set to `1` to buffer undelivered batches on disk                         |
+| `QUEUE_DIR`           | `/var/lib/posthog-agent`   | Where the persistent queue is stored                                     |
+| `POSTHOG_DEBUG`       | off                        | Set to `1` to also log exported batches to stdout                        |
 
 For custom Prometheus `scrape_configs` or a full OpenTelemetry Collector config, mount them into the container. The [agent README](https://github.com/PostHog/posthog/tree/master/products/metrics/agent) documents both escape hatches.
 
