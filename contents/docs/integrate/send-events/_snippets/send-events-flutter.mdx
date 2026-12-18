@@ -34,7 +34,7 @@ These events go through the native SDK, so it has to be set up before Dart runs.
 
 On Android, the plugin sets up PostHog from the manifest when the app process starts, right after `Application.onCreate`. Add `com.posthog:posthog-android` 4.4.0 or a later 4.x version to your app's dependencies to call `PostHog.captureAppFunction`. Add any `PosthogFlutterPlugin.addBeforeSend` hooks in `Application.onCreate`, so they also see events sent at process start.
 
-Background starts also set PostHog up, so they can send `Application Installed` or `Application Updated`, start a session, load remote config, and register a push token. To keep setup at Flutter engine start instead, remove the plugin's initializer in your app's manifest:
+Background starts also set PostHog up, so they can send `Application Installed` or `Application Updated`, start a session, load remote config and feature flags, and register a push token. To keep setup at Flutter engine start instead, remove the plugin's initializer in your app's manifest:
 
 ```xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
