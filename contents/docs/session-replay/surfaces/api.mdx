@@ -16,6 +16,7 @@ Authenticate with a [personal API key](/docs/api#authentication) scoped to `sess
 ## What you can do here
 
 - **List and filter recordings** – page through recordings for a project and filter them the same way the replay list does.
+- **Count matching recordings** – send up to 8 recordings queries in one request and get back how many recordings match each one, without loading them. Counting stops at 50 per query. Use it to compare variations of one search, such as the same filters over a wider date range or with one filter removed, to explain an empty list.
 - **Fetch a single recording** – get metadata for one session by ID, including duration, interaction and console log counts, viewing status, and the person it belongs to.
 - **Update recordings** – mark a recording as viewed, or update its metadata.
 - **Delete recordings** – remove a recording, or delete a batch of them for privacy and compliance requests. Deletion is permanent.
