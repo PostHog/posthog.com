@@ -1475,10 +1475,6 @@ export const handbookSidebar = [
                         url: '/handbook/growth/sales/expansion-and-retention',
                     },
                     {
-                        name: 'Product-led sales',
-                        url: '/handbook/growth/sales/product-led-sales',
-                    },
-                    {
                         name: 'PLG lead qualification',
                         url: '/handbook/growth/sales/product-led-lead-qualification',
                     },
