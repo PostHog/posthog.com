@@ -278,7 +278,7 @@ function Hero(): JSX.Element {
     )
 }
 
-/** The Creators page at `/community/creators`: one banner video, two featured cards, then more videos in two columns. */
+/** The Creators page at `/learn/creators`: one banner video, two featured cards, then more videos in two columns. */
 export default function LearnCreators(): JSX.Element {
     const [banner, ...cards] = FEATURED
     return (

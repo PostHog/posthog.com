@@ -51,7 +51,7 @@ const navItems = (profileUrl: string) => [
         // Stroke the filled brand path so it matches the outline icons around it (same as the taskbar menu)
         icon: <IconDiscord className="text-blue" fill="none" stroke="currentColor" strokeWidth={1.2} />,
     },
-    { name: 'Creators', url: '/community/creators', icon: <IconUser className="text-purple" /> },
+    { name: 'Creators', url: '/learn/creators', icon: <IconUser className="text-purple" /> },
     {
         name: 'Newsletter',
         url: withLearnSidebar('/newsletter'),

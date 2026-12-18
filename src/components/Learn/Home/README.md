@@ -13,7 +13,7 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
 | `/learn/forum` | `src/pages/learn/forum.tsx` | Forum: a hero (wordmark, calls to action, and this week's builders, replies, and threads), Talk of the town (the 3 busiest threads of the week), Question of the month, then Top repliers this month (with the leader's answer of the month) beside Trending for you. It reads the forum and posts nothing |
 | `/learn/discord` | `src/pages/learn/discord.tsx` | Discord: a hero (wordmark, the invite button, and the online and member counts), Live on Discord (or Up next when nobody is in voice), Discorder of the week, then Recent convos |
-| `/community/creators` | `src/pages/community/creators.tsx` | Creators: one banner video, two featured video cards, then more videos in two columns, from `contents/learn/creators.json`. See [Creators](#creators) |
+| `/learn/creators` | `src/pages/learn/creators.tsx` | Creators: one banner video, two featured video cards, then more videos in two columns, from `contents/learn/creators.json`. See [Creators](#creators) |
 | `/learn/you` | `src/pages/learn/you.tsx` | Your learning: the reader's guide progress and forum questions they can answer |
 | `/events?sidenav=learn` | `src/pages/events.tsx` | Events: `LearnEvents` in `LearnLayout`, instead of the map. The events as one list with Upcoming and Past tabs. Click an event to see its details in place of the list, with a map (`HogMap/EventsMap`, loaded lazily so other Learn pages never load Mapbox) under its title. The map shows only that event (`onlyEventId`). Online events have no map. Without `GATSBY_MAPBOX_TOKEN` (such as in local dev), the map is an empty box. It uses the data hook, list card, and details from `components/Events`, the same as the map page |
 | `/newsletter?sidenav=learn`, `/startups?sidenav=learn`, `/students?sidenav=learn`, `/hogpatch?sidenav=learn` | The pages themselves | Pages from elsewhere on the site, with the Learn sidebar. See [Pages from elsewhere on the site](#pages-from-elsewhere-on-the-site) |
@@ -67,7 +67,7 @@ The sidebar is a `TreeMenu` with `appearance="sidebar"`.
 - **Videos** links to `/learn/videos`.
 - The groups follow the "Sidenav v2" frame in the Learn-platform Figma file (`2060:165`): Learn, Learn with friends, Founders and builders, and For you.
 - **Home** sits above the groups, with no heading.
-- Most items link to a page under `/learn`, Forum and Discord included. Like other Learn pages, they are in the sitemap, and search engines index them.
+- Most items link to a page under `/learn`, Forum, Discord, and Creators included. Like other Learn pages, they are in the sitemap, and search engines index them.
 - **Profile** opens your community profile page with `?sidenav=learn` (`/community/profiles/<your id>?sidenav=learn`). With that query, the profile page shows its normal layout in the Learn window (`ProfileFrame` in `src/pages/community/profiles/[id].tsx`) on an opaque panel with the profile's background image. The panel fills the area beside the sidebar, because `LearnLayout` gets `padding={false}` and `hideScrollFade`. Signed out, it opens `/community/profiles/me?sidenav=learn`, which shows the sign-in prompt in the Learn window and keeps the query.
 
 ## Search
