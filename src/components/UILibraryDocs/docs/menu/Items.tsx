@@ -5,23 +5,14 @@ import { Menu } from 'components/UI/Menu'
 
 export default function MenuItems(): JSX.Element {
     return (
-        <Menu.Root>
-            <Menu.Trigger render={<Button icon={<IconGear />} />}>Options</Menu.Trigger>
-            <Menu.Popup>
-                <Menu.Item>
-                    <IconPencil className="size-4" />
-                    Rename
-                </Menu.Item>
-                <Menu.Item>
-                    <IconShare className="size-4" />
-                    Share
-                </Menu.Item>
-                <Menu.Separator />
-                <Menu.Item disabled>
-                    <IconTrash className="size-4" />
-                    Delete
-                </Menu.Item>
-            </Menu.Popup>
-        </Menu.Root>
+        <Menu
+            trigger={<Button icon={<IconGear />}>Options</Button>}
+            items={[
+                { label: 'Rename', icon: <IconPencil />, shortcut: ['meta', 'r'] },
+                { label: 'Share', icon: <IconShare /> },
+                'separator',
+                { label: 'Delete', icon: <IconTrash />, disabled: true },
+            ]}
+        />
     )
 }

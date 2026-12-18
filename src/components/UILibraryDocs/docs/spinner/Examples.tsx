@@ -14,6 +14,10 @@ export default function Examples(): JSX.Element {
             <DemoRow label="lg · 20px">
                 <Spinner size="lg" label="Loading insights" />
             </DemoRow>
+            <DemoRow label="Visible label">
+                <Spinner label="Loading replays" />
+                <Spinner label="Loading replays" showLabel />
+            </DemoRow>
             <DemoRow label="Text color">
                 <span className="flex items-center gap-2 text-brand-cobalt-darker dark:text-brand-cobalt-lighter">
                     <Spinner size="md" label="Loading replays" />

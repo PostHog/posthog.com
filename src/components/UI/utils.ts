@@ -1,4 +1,6 @@
 import React from 'react'
+import { Link as GatsbyLink } from 'gatsby'
+import { Field as BaseField } from '@base-ui/react/field'
 import { cn } from '../../utils'
 
 export const useId: () => string = (React as typeof React & { useId: () => string }).useId
@@ -43,6 +45,116 @@ export function withClassName<Component extends React.ElementType>(
     const { displayName, name } = BaseComponent as NamedComponent
     StyledComponent.displayName = displayName ?? name
     return StyledComponent as unknown as Component
+}
+
+const inlineLabel = 'flex items-center gap-2 text-sm text-primary has-[[data-disabled]]:text-muted'
+
+export function inNamedField(name: string | undefined, control: React.ReactElement): React.ReactElement {
+    return name ? React.createElement(BaseField.Root, { name, className: 'contents' }, control) : control
+}
+
+const describedInlineLabel = inlineLabel.replace('items-center', 'items-start')
+
+type LabelText = { label?: React.ReactNode; description?: React.ReactNode }
+
+export function labeledControl<Component extends React.ElementType>(
+    Control: Component,
+    defaultChildren: React.ReactNode
+): React.ForwardRefExoticComponent<React.ComponentPropsWithRef<Component> & LabelText> {
+    const LabeledControl = React.forwardRef<unknown, LabelText & { children?: React.ReactNode }>(
+        function LabeledControl({ label, description, children = defaultChildren, ...props }, ref) {
+            const id = useId()
+            const described = Boolean(label && description)
+            const labelId = `${id}-label`
+            const descriptionId = `${id}-description`
+            const control = React.createElement(
+                Control,
+                {
+                    ...props,
+                    ...(described && { 'aria-labelledby': labelId, 'aria-describedby': descriptionId }),
+                    ref,
+                },
+                children
+            )
+            const name = (props as { name?: string }).name
+            if (!label) return inNamedField(name, control)
+            if (!description) {
+                return inNamedField(name, React.createElement('label', { className: inlineLabel }, control, label))
+            }
+            return inNamedField(
+                name,
+                React.createElement(
+                    'label',
+                    { className: describedInlineLabel },
+                    control,
+                    React.createElement(
+                        'span',
+                        { className: 'flex flex-col' },
+                        React.createElement('span', { id: labelId }, label),
+                        React.createElement(
+                            'span',
+                            { id: descriptionId, className: 'text-13 text-secondary' },
+                            description
+                        )
+                    )
+                )
+            )
+        }
+    )
+    return LabeledControl as unknown as React.ForwardRefExoticComponent<
+        React.ComponentPropsWithRef<Component> & LabelText
+    >
+}
+
+export type Option<Value = string> = {
+    value: Value
+    label: React.ReactNode
+    description?: React.ReactNode
+    disabled?: boolean
+}
+
+export type TextOption<Value extends string = string> = { value: Value; label: string; disabled?: boolean }
+
+export function toOption<Value>(option: Value | Option<Value>): Option<Value> {
+    return typeof option === 'object' && option !== null && 'value' in option
+        ? option
+        : { value: option, label: String(option) }
+}
+
+export function iconSlot(icon: React.ReactNode, className?: string): React.ReactNode {
+    return icon
+        ? React.createElement(
+              'span',
+              {
+                  'aria-hidden': true,
+                  className: cn('flex size-4 shrink-0 items-center justify-center [&>svg]:size-full', className),
+              },
+              icon
+          )
+        : null
+}
+
+export const InsideFormContext = React.createContext(false)
+
+export type LinkTarget = { to?: string; newWindow?: boolean }
+
+const isInternalPath = (to: string): boolean => /^\/(?!\/)/.test(to)
+
+export function linkTargetProps(
+    to: string | undefined,
+    newWindow?: boolean
+): { render?: React.ReactElement; href?: string } {
+    if (to === undefined) return {}
+    return isInternalPath(to)
+        ? { render: React.createElement(GatsbyLink, { to, state: newWindowState(undefined, newWindow) }) }
+        : { href: to }
+}
+
+export function newWindowState<State extends Record<string, unknown>>(
+    state: State | undefined,
+    newWindow: boolean | undefined
+): State | (State & { newWindow: true }) | { newWindow: true } | undefined {
+    return newWindow ? { ...state, newWindow: true } : state
 }
 
 export const positionerPropNames = [

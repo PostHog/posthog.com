@@ -263,7 +263,7 @@ const TeamRow = React.memo(function TeamRow({ team, index, count, isActive, onSe
             )}
             {team.openRoles > 0 && (
                 <Badge
-                    href="#roles"
+                    to="#roles"
                     color="blue"
                     appearance="soft"
                     className="shrink-0"

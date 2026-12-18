@@ -1,7 +1,7 @@
 import { Video } from 'components/UI/Video'
 import React, { useEffect, useState } from 'react'
 import { IconCalendar, IconCoffee, IconMicrophone, IconRocket } from '@posthog/icons'
-import { Button, ButtonLink } from 'components/UI/Button'
+import { Button } from 'components/UI/Button'
 import { Card } from 'components/UI/Card'
 import { Menu } from 'components/UI/Menu'
 import { FALLBACK_COPY, POSTHOG_DISCORD_INVITE_URL, labelSessionTime, useDiscordSessions } from './useDiscordSessions'
@@ -217,7 +217,7 @@ function Room({ hogs, channelName }: { hogs: number; channelName: string | null 
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-4">
                         <span className="text-sm font-bold">Come hang with other builders</span>
-                        <ButtonLink
+                        <Button
                             external
                             to={POSTHOG_DISCORD_INVITE_URL}
                             variant="primary"
@@ -225,7 +225,7 @@ function Room({ hogs, channelName }: { hogs: number; channelName: string | null 
                             icon={<IconMicrophone />}
                         >
                             Pull up a chair
-                        </ButtonLink>
+                        </Button>
                     </div>
                 </div>
             )}
@@ -287,9 +287,9 @@ function ServerCard(): JSX.Element {
                 <span>
                     <strong className="font-semibold text-primary">{SERVER.name}</strong> · Est. {SERVER.established}
                 </span>
-                <ButtonLink external to={POSTHOG_DISCORD_INVITE_URL} size="sm">
+                <Button external to={POSTHOG_DISCORD_INVITE_URL} size="sm">
                     Go to the server
-                </ButtonLink>
+                </Button>
             </Card.StatusBar>
         </Card.Root>
     )

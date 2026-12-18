@@ -3,7 +3,7 @@ import { IconArrowRight } from '@posthog/icons'
 import Link from 'components/Link'
 import { LineChart } from 'components/UI/Chart'
 import { Skeleton } from 'components/UI/Skeleton'
-import { IconButton } from 'components/UI/Button'
+import { Button } from 'components/UI/Button'
 import { Badge } from 'components/UI/Badge'
 import { Card } from 'components/UI/Card'
 import type { ColorName } from 'components/UI/colors'
@@ -197,7 +197,7 @@ function LatencyPanel({
         <div className="flex h-full flex-col gap-4">
             <PanelHeader title={title}>{children}</PanelHeader>
             <LineChart
-                className="min-h-56 flex-1 [--data-color-1:var(--scale-accent)] [--data-color-2:var(--scale-accent-2)]"
+                className="h-auto min-h-56 flex-1 [--data-color-1:var(--scale-accent)] [--data-color-2:var(--scale-accent-2)]"
                 labels={labels}
                 series={[
                     { key: 'median', label: `Median (${unit})`, data: median },
@@ -580,7 +580,7 @@ export default function Panels({
                 )
             })}
             <div className="absolute right-0 top-0 @3xl:hidden">
-                <IconButton
+                <Button
                     type="button"
                     icon={<IconArrowRight />}
                     aria-label={`Next: ${lineByKey[next].item}`}

@@ -1,9 +1,12 @@
 import React from 'react'
+import { inGroupField } from '../Field'
+import type { FieldText } from '../Field'
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox'
 import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-group'
 import { cn } from '../../../utils'
 import { controlSurface, disabledControl, focusRing } from '../styles'
-import { mergeClassName, withClassName } from '../utils'
+import { labeledControl, mergeClassName, toOption, withClassName } from '../utils'
+import type { Option } from '../utils'
 
 const checkboxBox = cn(
     'group flex size-5 shrink-0 items-center justify-center rounded text-white',
@@ -87,6 +90,20 @@ function Mark({ checked, indeterminate, disabled, className }: MarkProps): JSX.E
     )
 }
 
-export const Checkbox = { Root, Indicator, Mark }
+export const Checkbox = Object.assign(labeledControl(Root, <Indicator />), { Root, Indicator, Mark })
 
-export const CheckboxGroup = withClassName(BaseCheckboxGroup, 'flex flex-col gap-2')
+const StyledCheckboxGroup = withClassName(BaseCheckboxGroup, 'flex flex-col gap-2')
+
+export type CheckboxGroupProps = BaseCheckboxGroup.Props &
+    FieldText & { options?: readonly (string | Option)[]; name?: string }
+
+export const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(function CheckboxGroup(
+    { options, label, description, error, validate, name, children, ...props },
+    ref
+) {
+    return inGroupField(
+        { label, description, error, validate, name },
+        <StyledCheckboxGroup ref={ref} {...props} />,
+        options ? options.map(toOption).map((option) => <Checkbox key={option.value} {...option} />) : children
+    )
+})
