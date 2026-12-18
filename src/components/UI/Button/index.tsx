@@ -227,6 +227,9 @@ const raisedStackedSegmentFace: Record<ButtonSize, string> = {
 const pressedSegmentShade =
     "[--shade-color:rgb(0_0_0/0.22)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:opacity-0 after:transition-[opacity,box-shadow] after:duration-150 after:[transition-timing-function:cubic-bezier(0.2,0.7,0.3,1)] after:content-[''] after:[box-shadow:var(--shade-start,inset_0_0_0_0_#0000),var(--shade-end,inset_0_0_0_0_#0000)] motion-reduce:after:transition-none [[data-pressed]>&]:after:opacity-100 [[data-popup-open]>&]:after:opacity-100 [:not([data-disabled]):active>&]:after:opacity-100 [[data-segment][data-pressed]+[data-segment]>&]:[--shade-start:inset_0_0_0_0_#0000] [[data-segment]:has(+[data-segment][data-pressed])>&]:[--shade-end:inset_0_0_0_0_#0000]"
 
+const liftedNeighborShade =
+    '[@media(hover:hover)]:[[data-segment]:not([data-disabled],:active,[data-pressed],[data-popup-open]):hover+[data-segment]:not(:active,[data-pressed],[data-popup-open])>&]:after:opacity-100 [@media(hover:hover)]:[[data-segment]:not([data-disabled],:active,[data-pressed],[data-popup-open]):hover+[data-segment]:not(:active,[data-pressed],[data-popup-open])>&]:[--shade-end:inset_0_0_0_0_#0000] [@media(hover:hover)]:[[data-segment]:not(:active,[data-pressed],[data-popup-open]):has(+[data-segment]:not([data-disabled],:active,[data-pressed],[data-popup-open]):hover)>&]:after:opacity-100 [@media(hover:hover)]:[[data-segment]:not(:active,[data-pressed],[data-popup-open]):has(+[data-segment]:not([data-disabled],:active,[data-pressed],[data-popup-open]):hover)>&]:[--shade-start:inset_0_0_0_0_#0000]'
+
 const sideBySideShade =
     '[[data-segment]~[data-segment]>&]:[--shade-start:inset_4px_0_4px_-3px_var(--shade-color)] [[data-segment]:has(~[data-segment])>&]:[--shade-end:inset_-4px_0_4px_-3px_var(--shade-color)] [[data-segment]~[data-segment]>&:dir(rtl)]:[--shade-start:inset_-4px_0_4px_-3px_var(--shade-color)] [[data-segment]:has(~[data-segment])>&:dir(rtl)]:[--shade-end:inset_4px_0_4px_-3px_var(--shade-color)]'
 
@@ -370,6 +373,7 @@ function ButtonContent({ shape, icon, iconPosition, iconEnd, loading, children }
                 isSegment
                     ? cn(
                           pressedSegmentShade,
+                          liftedNeighborShade,
                           stacked
                               ? cn(raisedStackedSegmentFace[size], stackedShade)
                               : cn(raisedSegmentFace[size], sideBySideShade)
