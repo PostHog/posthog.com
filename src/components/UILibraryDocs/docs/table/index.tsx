@@ -94,7 +94,7 @@ export const doc: ComponentDoc = {
             <Snippet.Inline>{'aria-label'}</Snippet.Inline>, and set <Snippet.Inline>{'rowHeader'}</Snippet.Inline> on
             the column that names each row.
         </>,
-        'Table sorts the rows of sortable columns. Filtering, pagination, and number formats are yours to supply.',
+        'Table sorts the rows of sortable columns, and pageSize splits them into pages. Filtering, number formats, and pages that come from a server are yours to supply.',
         <>
             Cell styles use <Snippet.Inline>{'!'}</Snippet.Inline> classes to beat prose table styles. Use{' '}
             <Snippet.Inline>{'!'}</Snippet.Inline> to override them, such as <Snippet.Inline>{'!px-0'}</Snippet.Inline>.
