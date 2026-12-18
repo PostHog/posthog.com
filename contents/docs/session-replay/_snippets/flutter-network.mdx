@@ -1,11 +1,13 @@
-Flutter doesn't capture network requests automatically. To record them, add one of the adapters below to the HTTP client your app uses. Each request then shows up in the **Network** tab of a recording.
+On Android and iOS, Flutter doesn't capture network requests automatically. To record them, add one of the adapters below to the HTTP client your app uses. Each request then shows up in the **Network** tab of a recording.
+
+On Flutter web, `posthog-js` captures browser requests itself, and `captureNetworkTelemetry` has no effect. See the **Web** tab on this page.
 
 > Requires PostHog Flutter SDK version >= [6.5.0](https://github.com/PostHog/posthog-flutter/releases), with `posthog_dio` >= 0.1.0 or `posthog_http` >= 0.1.0.
 
 | Your app uses | Add | Package |
 | --- | --- | --- |
 | [Dio](https://pub.dev/packages/dio) | `dio.addPostHog()` | `posthog_dio` |
-| [`package:http`](https://pub.dev/packages/http) | `PostHogHttpClient` | `posthog_http` |
+| [package:http](https://pub.dev/packages/http) | `PostHogHttpClient` | `posthog_http` |
 | Several clients, or packages you don't control | `PostHogHttpOverrides` | `posthog_http` |
 | A client none of these cover | `Posthog().captureNetworkRequest()` | `posthog_flutter` |
 
@@ -16,7 +18,7 @@ The SDK records a request only when all of the following are true:
 - [Session replay](/docs/session-replay/installation/flutter) is enabled and a recording is active.
 - **Capture network requests** is on under **Network capture** in your [session replay settings](https://app.posthog.com/settings/project-replay#replay-network).
 - `captureNetworkTelemetry` is `true` in your SDK config. This is the default.
-- Your app is running on Android or iOS. On other platforms, the adapters and `captureNetworkRequest` do nothing.
+- Your app is running on Android or iOS. On other platforms, the adapters and `captureNetworkRequest` don't record anything.
 
 ```dart
 final config = PostHogConfig('<ph_project_token>');
@@ -26,7 +28,7 @@ config.sessionReplay = true;
 config.sessionReplayConfig.captureNetworkTelemetry = true;
 ```
 
-The SDK loads your project's replay settings when it starts and caches them for later launches. Until they first load, usually on the first launch, iOS doesn't record requests, and Android records them even if **Capture network requests** is off.
+The SDK loads your project's replay settings when it starts and caches them for later launches. On the first launch, requests aren't recorded until the settings load. On later launches, Android can record requests before the settings reload, even if **Capture network requests** is off. To prevent this, set `captureNetworkTelemetry` to `false`. This stops all network recording from the Flutter SDK.
 
 ## Dio
 
