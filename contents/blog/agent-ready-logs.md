@@ -13,14 +13,14 @@ tags:
   - Logs
 seo:
     metaTitle: "How to make your logs agent-friendly"
-    metaDescription: "The first reader of your logs is now an agent. We'll explore how to write agent-friendly logs in this post."
+    metaDescription: "The first reader of your logs is now an agent. Here are five prompts we ran to make ours agent-friendly"
 crosspost:
   - Blog
 ---
 
 When an alert fires at PostHog, the first thing to read the logs usually isn't a human.
  
-<TeamMember name="Keelan Jenkinson" />, who works on our Cloud Platform team, hasn't opened our [Logs UI](/logs) since around August. He doesn't really need to – when an alert fires, our in-house incident agent, Sherlock, has already picked it up, [queried the logs](/docs/logs/surfaces/mcp), and started analyzing.
+<TeamMember name="Keelan Jenkinson" showOnlyFirstName />, who works on our <SmallTeam slug="cloud-platform">Cloud Platform team</SmallTeam>, hasn't opened our [Logs UI](/logs) since around August. He doesn't really need to – when an alert fires, our in-house incident agent, Sherlock, has already picked it up, [queried the logs](/docs/logs/surfaces/mcp), and started analyzing.
  
 While this is a huge help, logs are usually written for humans and agents read logs differently. Luckily, agents are also good at telling you what they need and where your logs failed them. 
 
@@ -32,7 +32,7 @@ We know because we did just this. Here are a few prompts we've run to make our l
 Read the traces for [agent] from the last 30 days. Find the tool calls that returned more than you could read, returned nothing, were retried straight away, or used a field name that came back null. For each one, tell me the cause and the smallest fix.
 ```
  
-<TeamMember name="Jon McCallum" />, from our APM team, asked a second agent to go through a month's worth of traces to see where Sherlock kept running into trouble. He uncovered three problems:
+<TeamMember name="Jon McCallum" showOnlyFirstName />, from our <SmallTeam slug="apm">APM team</SmallTeam>, asked a second agent to go through a month's worth of traces to see where Sherlock kept running into trouble. He uncovered three problems:
  
 1. **Over 30% of log searches returned more than the agent could read.** Log rows hold way more metadata than the message, like timestamps, IDs, and details on where the log came from. For example, Sherlock asked for a number of lines, rather than an amount of text. But agents can't see a result's size until it comes back. In this case, since the result was too large, the agent's harness (Claude Code) saved the results to a file that Sherlock didn't read. So Sherlock just ran the same search again.
 
@@ -114,7 +114,7 @@ Logs usually get written around actions, so when nothing happens, nothing gets l
  
 For example, we have a docs writer agent keeps an eye out for merged PRs and decides whether our docs should be updated or not. When it failed to publish something, sometimes the failure went to error tracking, and other times the skips weren't recorded anywhere. In this case, five different failure causes all logged the same reason, and a missed merge could not be differentiated from a correct skip. 
  
-<TeamMember name="John Waters" />, from the Wizard & Docs team, clocked this and [put up a PR](https://github.com/PostHog/posthog/pull/133161) to add structured log lines to those silent paths. Now, each path has a reason so the agent can filter for skips, group by reason, and report back something like, "12 merges were skipped because of xyz," instead of saying nothing at all.  
+<TeamMember name="John Waters" showOnlyFirstName />, from the <SmallTeam slug="wizard-and-docs">Wizard & Docs team</SmallTeam>, clocked this and [put up a PR](https://github.com/PostHog/posthog/pull/133161) to add structured log lines to those silent paths. Now, each path has a reason so the agent can filter for skips, group by reason, and report back something like, "12 merges were skipped because of xyz," instead of saying nothing at all. 
  
 ## #5. Tell your agents how to log before they start
  
@@ -131,8 +131,7 @@ Agents write a ton of new code, including log lines, and they follow whatever ru
 ```
 If you don't have a section like this yet, you can ask your agent to write it based on these rules.  
 
-We took a similar approach with the PostHog Wizard. [PostHog Wizard](/docs/ai-engineering/ai-wizard). 
-<TeamMember name="Edwin Lim" /> on the Wizard & Docs team had the Wizard create a dedicated logger and send only a handful of example lines, because he didn't want anyone "unintentionally sending PII or huge volume of logs from the start." A few lines of simple instruction up front are a heck of a lot easier than cleaning up hundreds of log lines or wrangling agents who can't complete their jobs. 
+We took a similar approach with the [PostHog Wizard](/docs/ai-engineering/ai-wizard). <TeamMember name="Edwin Lim" showOnlyFirstName /> on the <SmallTeam slug="wizard-and-docs">Wizard & Docs team</SmallTeam> had the Wizard create a dedicated logger and send only a handful of example lines, because he didn't want anyone "unintentionally sending PII or huge volume of logs from the start." A few lines of simple instruction up front are a heck of a lot easier than cleaning up hundreds of log lines or wrangling agents who can't complete their jobs.  
  
 ## Give your agents a leg up with PostHog
  
