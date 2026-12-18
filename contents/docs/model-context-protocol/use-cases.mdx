@@ -143,6 +143,31 @@ Review and act on pending [approval requests](/docs/settings/approvals) without 
   outcome="Records your rejection with the reason and notifies the requester."
 />
 
+### Manage Self-driving settings
+
+Read and change the [Self-driving](/docs/self-driving) settings of your project, such as automatic pull requests, the [daily report limit](/docs/self-driving/pricing#limits), and steering instructions. The agent uses `inbox-project-settings-get` to read the settings and `inbox-project-settings-update` to change them. For all the Self-driving MCP tools, see [manage instructions through MCP](/docs/self-driving/steering#manage-instructions-through-mcp).
+
+The update changes only the fields that the agent sends. The other settings keep their values. The agent reads the current settings first, confirms the change with you, and then checks the settings that the update returns. These settings apply to the whole project. To change only your own overrides, the agent uses `inbox-my-settings-update`.
+
+Automatic pull requests and the priority threshold interact. When a project sets `autostart_enabled` for the first time, PostHog also stores P2 as `default_autostart_priority`. When you set `default_autostart_priority` to P4, PostHog also sets `autostart_enabled` to true. After a change, check both fields in the returned settings.
+
+<PromptExample
+  prompt="Show me the Self-driving settings for this project."
+  outcome="Returns every project setting, including automatic pull requests, the daily report limit, and the number of reports generated today."
+/>
+<PromptExample
+  prompt="Only open pull requests automatically for P1 reports or higher."
+  outcome="Sets the priority threshold to P1 after you confirm, and returns the updated settings."
+/>
+<PromptExample
+  prompt="Stop opening pull requests automatically."
+  outcome="Turns off automatic pull requests. Reports still land in your inbox, and you can start a pull request manually."
+/>
+<PromptExample
+  prompt="Allow at most 10 new reports a day."
+  outcome="Sets the daily report limit to 10 and returns the updated settings."
+/>
+
 ### Run SQL and HogQL queries
 
 Drop into raw queries when you need precision. See the [SQL guide](/docs/data-warehouse/surfaces/mcp).
