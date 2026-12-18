@@ -26,7 +26,7 @@ Once the syncs are complete, you can start using WorkOS data in PostHog.
 | Table                      | Description                                                   | Sync method  |
 | -------------------------- | ------------------------------------------------------------- | ------------ |
 | `organizations`            | Organizations in your WorkOS account                          | Full refresh |
-| `users`                    | Users managed via WorkOS User Management                      | Full refresh |
+| `users`                    | Users managed via WorkOS User Management                      | Full refresh or incremental |
 | `connections`              | SSO connections                                               | Full refresh |
 | `directories`              | Directory Sync directories                                    | Full refresh |
 | `directory_users`          | Users synced from connected directories                       | Full refresh |
@@ -39,6 +39,8 @@ Once the syncs are complete, you can start using WorkOS data in PostHog.
 | `events`                   | Events recording activity in WorkOS and connected providers   | Incremental  |
 
 **Incremental** tables sync only new or updated records on each run. **Full refresh** tables reload all data on each sync.
+
+The `users` table uses full refresh by default. If you select incremental sync, PostHog uses the `created_at` field and syncs only the users that were created since the last sync. Incremental sync does not get changes to existing users.
 
 ## Configuration
 
