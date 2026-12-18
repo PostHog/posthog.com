@@ -240,6 +240,7 @@ Discovery can help with addressing gaps in your knowledge about a customer and m
 - Move deals forward more efficiently
 
 **Helpful docs for more learning:**
+- Running discovery on an existing account to find expansion? See [expansion discovery](/handbook/growth/sales/expansion-discovery).
 - [Overview](/handbook/growth/sales/overview)
 - [Account planning](/handbook/growth/sales/account-planning)
 - [Outbound sales](/handbook/growth/sales/outbound-sales)

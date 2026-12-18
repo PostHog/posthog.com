@@ -1437,6 +1437,10 @@ export const handbookSidebar = [
                         url: '/handbook/growth/sales/how-to-do-discovery',
                     },
                     {
+                        name: 'Expansion discovery',
+                        url: '/handbook/growth/sales/expansion-discovery',
+                    },
+                    {
                         name: 'Running trials',
                         url: '/handbook/growth/sales/running-trials',
                     },

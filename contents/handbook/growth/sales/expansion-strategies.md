@@ -10,6 +10,8 @@ Not every account grows the same way. A 30-person startup with one engineering t
 
 These four strategies are not mutually exclusive. Most accounts will involve a combination over time. But being deliberate about which one you're running right now, on this account, this quarter, makes it much easier to focus your effort and measure progress.
 
+Not sure which of the four strategies fits? Start with [expansion discovery](/handbook/growth/sales/expansion-discovery) and work backwards from what the customer cares about.
+
 ## Overview
 
 | Strategy | Core idea | Best for |

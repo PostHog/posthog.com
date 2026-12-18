@@ -75,6 +75,7 @@ Every use case playbook follows the same sections, so TAMs know where to find wh
 5. Personas to target
 6. Signals in Customer Analytics & PostHog
 7. Command of the Message (discovery, negative consequences, desired state, outcomes, metrics)
+   - For account-level discovery questions on an existing customer, see [expansion discovery](/handbook/growth/sales/expansion-discovery)
 8. Competitive positioning
 9. Pain points & known limitations
 10. Getting a customer started (evaluation scope, onboarding checklist)
