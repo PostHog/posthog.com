@@ -109,7 +109,7 @@ TAM job postings also look for quite senior people. Wiz asks for 8–12 years, Z
  
 Beyond being comfortable interacting with engineering teams without a translator, TAMs need to be builders. They should be able to script, write SQL, build sample apps, and know what dashboards are worth looking at.
 
-As for more character traits, a good way to summarize is that great TAMs are [low ego but also stubborn](/handbook/growth/sales/tam-excellence). They realize they might not know what a customer needs to succeed, but are confident that they can figure it out. They also need to have a willingness to turn around even the most disgruntled and unreasonable customer, because they'll be working with them for the long run no matter what. 
+As for more character traits, a good way to summarize is that great TAMs are [low ego but also stubborn](/handbook/growth/sales/how-to-be-an-expansion-tam#tam-excellence). They realize they might not know what a customer needs to succeed, but are confident that they can figure it out. They also need to have a willingness to turn around even the most disgruntled and unreasonable customer, because they'll be working with them for the long run no matter what. 
 
 ### What type of TAMs does PostHog look for?
 
