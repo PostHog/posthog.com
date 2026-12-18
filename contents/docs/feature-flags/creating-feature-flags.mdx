@@ -27,7 +27,7 @@ Before you can evaluate a feature flag in your application code, you need to cre
 | 2    | [The key in your code used to evaluate the feature flag](#step-2-add-feature-flag-key-and-description-required)   | Required  |
 | 3    | [The type of feature flag – boolean, multivariate, or remote config](#step-3-choose-a-feature-flag-type-required) | Required  |
 | 4    | [Additional feature flag behaviors](#step-4-configure-feature-flag-behavior-optional)                             | Optional  |
-| 5    | [Evaluation runtime and environments](#step-5-configure-evaluation-runtime-and-contexts-optional)             | Optional  |
+| 5    | [Evaluation runtime and environments](#step-5-configure-evaluation-runtime-and-contexts-optional)                 | Optional  |
 
 ## Step 1. Create a new feature flag (required)
 
@@ -160,11 +160,11 @@ Condition sets are evaluated top to bottom, in the order they appear in the UI.
 
 Say a flag has three condition sets, and your test user matches the property filters on all three:
 
-| # | Condition set | Rollout |
-| --- | --- | --- |
-| 1 | `email` contains `@example.com` | 25% |
-| 2 | `plan` equals `enterprise` | 25% |
-| 3 | Everyone | 100% |
+| #   | Condition set                   | Rollout |
+| --- | ------------------------------- | ------- |
+| 1   | `email` contains `@example.com` | 25%     |
+| 2   | `plan` equals `enterprise`      | 25%     |
+| 3   | Everyone                        | 100%    |
 
 **Off (default):** the user is evaluated against set 1, where there's a 25% chance they fall inside the rollout. If they're in the 75% that don't, they move on to set 2, then to set 3 – where they match the 100% rollout and the flag returns `true`.
 
@@ -208,9 +208,9 @@ For more sophisticated feature rollouts, you can also create **feature flag depe
 
 Learn more about [feature flag dependencies](/docs/feature-flags/dependencies).
 
-<CalloutBox icon="IconInfo" title="Limited dependencies with different run times" type="fyi">
+<CalloutBox icon="IconInfo" title="Dependencies require compatible runtimes" type="fyi">
 
-Currently, [feature flag dependencies](/docs/feature-flags/dependencies) are limited when flags have different runtime environments. Ensure dependent flags share compatible runtime settings.
+A flag can only depend on a flag set to **Both client and server** or to the same evaluation runtime. PostHog blocks saves that would create a mismatch. See [evaluation runtime compatibility](/docs/feature-flags/dependencies#evaluation-runtime-compatibility) for details.
 
 </CalloutBox>
 
@@ -301,6 +301,8 @@ If you're not sure which runtime to use, you can use the following guidelines:
    - Features that span both frontend and backend
    - Gradual rollouts that need consistent behavior across environments
    - When you're unsure or need maximum flexibility
+
+> **Note:** Changing a flag's runtime fails if it would break the flag's dependencies or an active flag that depends on it. Use **Both client and server** for flags that other flags depend on. See [evaluation runtime compatibility](/docs/feature-flags/dependencies#evaluation-runtime-compatibility).
 
 ### Evaluation contexts (optional)
 
