@@ -52,16 +52,16 @@ Who covers the account at each phase. Phases run top to bottom in the order a cu
 
 ✅ active coverage &nbsp;·&nbsp; 🟡 conditional (see notes) &nbsp;·&nbsp; blank = not involved
 
-| Phase            | BDR | TAE | CSM | TAM | Growth TAM | FDE | Onboarding |
-| ---------------- | :-: | :-: | :-: | :-: | :--------: | :-: | :--------: |
-| **Exploring**    | ✅  |     |     |     |            |     |     🟡     |
-| **Evaluating**   | 🟡  | ✅  |     |     |            |     |     🟡     |
-| **Proving**      |     | ✅  |     |     |            | 🟡  |     🟡     |
-| **Buying**       |     | ✅  | 🟡  |     |            |     |     🟡     |
-| **Implementing** |     |     | ✅  | 🟡  |     🟡     | 🟡  |     🟡     |
-| **Ramping**      |     |     | ✅  | ✅  |     ✅     | 🟡  |     🟡     |
-| **Expanding**    |     |     | ✅  | ✅  |     ✅     | 🟡  |            |
-| **Steady state** |     |     | ✅  |     |            | 🟡    |            |
+| Phase            | BDR | TAE | CSM | Expansion TAM | Growth TAM | FDE | Onboarding |
+| ---------------- | :-: | :-: | :-: | :-----------: | :--------: | :-: | :--------: |
+| **Exploring**    | ✅  |     |     |               |            |     |     🟡     |
+| **Evaluating**   | 🟡  | ✅  |     |               |            |     |     🟡     |
+| **Proving**      |     | ✅  |     |               |            | 🟡  |     🟡     |
+| **Buying**       |     | ✅  | 🟡  |               |            |     |     🟡     |
+| **Implementing** |     |     | ✅  |      🟡       |     🟡     | 🟡  |     🟡     |
+| **Ramping**      |     |     | ✅  |      ✅       |     ✅     | 🟡  |     🟡     |
+| **Expanding**    |     |     | ✅  |      ✅       |     ✅     | 🟡  |            |
+| **Steady state** |     |     | ✅  |               |            | 🟡    |            |
 
 
 Notes:

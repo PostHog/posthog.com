@@ -92,19 +92,7 @@ Use this table to find who owned an account at a given date.
 
 ## TAM book balance
 
-TAM book size is set by ARR under management. Account count follows from that. This mirrors how [CSM books](/handbook/customer-success/how-we-work) are balanced, by shape as well as total.
-
-- **Target:** Around $1.5M to $2M ARR per TAM. This usually works out to 12-18 accounts. There is a little in-quarter wiggle room, but generally TAMs should focus on a defined book of business. 
-- **Rough makeup:** 1-2 accounts around $200k ARR, 3-4 around $100k, and the rest in the $30k-$100k range.
-
-Beyond total size, a balanced book also needs:
-
-- **Billing mix.** At least 40% of book ARR on monthly billing. Annual accounts still have plenty to work: renewals, cross-sells, and expanding into more of the org. But monthly accounts are where annual conversions come from, and usage growth there turns into cash faster, so a book with little monthly billing has a thin conversion pipeline.
-- **Conversion candidates.** At least 2 accounts above $100k ARR with a realistic path to an annual conversion this year.
-- **A staggered renewal calendar.** If half your book renews in the same quarter, a single weak quarter can set back the whole year, so spread renewals across the calendar.
-- **Concentration awareness.** Two $200k accounts can be a quarter of your book. That's fine, but know what losing one does to your number. Don't stack more concentration than that.
-
-If your book is outside these bounds at quarter start, work with your team lead to rebalance.
+Expansion TAM books are 75–100 accounts, balanced on net usage growth potential, built from the FY27 Expansion TAM books sheet. Growth TAM books come from the `growth_tam_pool_score_v1` warehouse view and are not hand-balanced.
 
 ## CSM book balance
 
@@ -118,7 +106,7 @@ There is no CSM to TAM handoff anymore, because the CSM never leaves. Instead, w
 
 Anyone can flag: the CSM, a TAE, support, or automated alerts. The flag routes to a TAM in the right region for qualification.
 
-To flag an account, add the `tam overlay needed` tag to it in Customer Analytics. TAM team leads check accounts with this tag and assign them to a TAM. Before you tag an account, use the [growth potential framework](/handbook/growth/sales/evaluating-growth-potential) to check that there is a real expansion opportunity. Add a Customer Analytics note that tells the TAM what you saw.
+To flag an account, tag it in Customer Analytics and add a note that tells the TAM what you saw. The TAM decides whether it becomes a focus account. Before you tag an account, use the [growth potential framework](/handbook/growth/sales/evaluating-growth-potential) to check that there is a real expansion opportunity.
 
 The receiving TAM qualifies the opportunity using the [growth potential framework](/handbook/growth/sales/evaluating-growth-potential). If it holds up, they join the account as the overlay, open the opp, and intro themselves to the customer with the CSM's help. If it doesn't, they document why in Customer Analytics and the account stays CSM-only. A documented "no" is still useful. It stops the next person re-litigating the same idea in 3 months.
 
@@ -164,9 +152,9 @@ A [competitive renewal](#competitive-renewal) is a separate call the CSM makes a
 
 Do what you can first. Then have an answer for: **what would a TAM take on that I can't?** Show what you've done and where you've hit the limit of what you can take on alongside your retention work.
 
-If all of the above checks out, then add the `tam overlay needed` tag in Customer Analytics and add a note with the context the TAM needs to qualify the opportunity.
+If all of the above checks out, flag it: tag the account in Customer Analytics and add a note with what you're seeing. The TAM qualifies the opportunity using the [growth potential framework](/handbook/growth/sales/evaluating-growth-potential) and decides whether it becomes a focus account (tagged `tam focus`). If it doesn't, they document why in Customer Analytics.
 
-TAM team leads answer a request within two weeks: a TAM assigned, a no with the reason, or when a TAM will have room. The assigned TAM then qualifies the opportunity using the [growth potential framework](/handbook/growth/sales/evaluating-growth-potential), and either joins or documents in Customer Analytics why not.
+What exactly counts as time to flag a TAM is still being worked out. Until there's a clearer rule, also use the interim format in [when to flag a TAM](/handbook/growth/sales/csm-tam-overlay-coverage#when-to-flag-a-tam-and-what-success-looks-like): one line in the internal channel with how confident you are.
 
 Here's what your note in Customer Analytics could look like. This isn't a hard requirement - use it as a concrete way to sense check your request. 
 
@@ -219,11 +207,13 @@ The number of overlays isn't the goal. Each quarter, we look at two things:
 
 We count from Q1 2027, and only overlays a CSM requested. Accounts that already had a TAM before then are left out.
 
-The request note is the record, since the `tam overlay needed` tag comes off once a TAM is assigned. At the end of each quarter, TAM and CSM team leads review the requests together: which were taken or declined and why, what closed, and what happened to the ones declined. TAM team leads then share it in public in Slack. We change these criteria based on what that shows.
+The request note is the record. At the end of each quarter, TAM and CSM team leads review the requests together: which were taken or declined and why, what closed, and what happened to the ones declined. TAM team leads then share it in public in Slack. We change these criteria based on what that shows.
 
 ---
 
 ## Removing a TAM from an account
+
+A TAM dropping an account from their focus group is a tag change (`tam focus`), not an allocation change. The account stays in their book and nothing below applies.
 
 A TAM stays on an account through expansion until it's fully saturated, not just until the first opportunity closes. As long as there's a realistic next play to work (another cross-sell, a new team to land, an annual conversion), the TAM keeps the account and works it. They come off once expansion is genuinely exhausted. In [journey](/handbook/growth/sales/customer-journey) terms, the account moves to Steady state and the overlay is removed. The CSM stays, so the customer keeps their point of contact throughout.
 

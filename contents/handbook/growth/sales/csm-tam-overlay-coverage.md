@@ -4,321 +4,207 @@ sidebar: Handbook
 showTitle: true
 ---
 
-Some accounts have both a CSM and a TAM. The point is depth: two people sharing the load so each can focus on what they're best at, and the customer gets a better experience than one person stretched across everything.
+On accounts above $20k, the CSM is the base layer: they own the relationship, the technical health of the account, and are the first line for anything the customer raises. TAMs are an overlay. They have context on every account in their book, and go deep on the ones where there's a commercial reason to.
 
-[Account allocation](/handbook/growth/sales/account-allocation) covers why: the [CSM is the base layer](/handbook/growth/sales/account-allocation#csms-are-the-base-layer) on every $20k+ account, and a [TAM is an overlay](/handbook/growth/sales/account-allocation#tams-are-an-overlay) while there's an expansion opportunity worth working. This page is about what the two of you do once you're both on.
+From Q1 2027 there are three TAM-side roles a CSM can be paired with, and they engage differently:
 
-Both of you are expected to have a relationship with the customer, be in the Slack channel and know what's going on. The difference is _focus_, not ownership. The customer shouldn't have to work out who to contact: they message either of you, and we sort it out internally.
+- **Expansion TAM:** carries a book of 75–100 accounts and is measured on net usage growth across it. They can't go deep on all of them, so they work a focus group of roughly 10–15 closely and keep enough context on the rest to step in when an opportunity shows up without feeling like a stranger to the customer. Their accounts carry the `tam focus` tag in Customer Analytics.
+- **Growth TAM:** works accounts in their first 3–9 months of paying, mostly below $20k, from a scored pool. Usually no CSM yet. When a Growth TAM account crosses into CSM coverage, the Growth TAM hands it over rather than overlaying.
+- **TAE (Technical Account Executive):** new-business and large-deal work. Not an overlay role; if a TAE is on one of your accounts there's a deal in flight and they lead it.
 
-The structure outlined on this page should be treated as a guideline & should be tweaked as needed for different accounts:
-- A strategic account (our [Top 40](/handbook/growth/sales/account-allocation#top-40-account-management) are the clearest example) with several teams and a renewal coming needs more structure.
-- A smaller account earlier on in their trajectory with us & with fewer users probably doesn't.
+Everything below is about the Expansion TAM overlay unless it says otherwise. For how accounts get a TAM in the first place, see [account allocation](/handbook/growth/sales/account-allocation).
 
-## **What each role focuses on for overlay accounts**
+## tl;dr
 
-### tl;dr
- - TAM leads commercial conversations (adoption of new products, breaking into new teams, renewals, expansion, etc.)
- - CSM leads technical conversations (efficient implementation, existing product adoption, product training, support escalation, etc.)
- - Meet regularly (1-2x/month) to agree where each of you is focused and what's next, with a shared account plan documented
- - These roles aren't exclusive. CSMs should be able to speak to product adoption, TAMs to efficient implementation
+- The CSM is the default owner on every account. The TAM is never the first line of defense.
+- Every account gets a light baseline: the customer has met both of you and knows roughly what each does (CSM: making it work and keeping it; TAM: growing it), both of you are in the customer channel, both are invited to meetings as optional, and there's a shared account map.
+- Depth beyond that depends on the kind of account. Strategic accounts get the full model: shared account plan, internal channel, monthly sync. Most accounts get the baseline and nothing more until something happens.
+- The TAM is pulled in the moment the CSM's renewal or top-up process starts, so trials and cross-sell can be part of the commercial conversation.
+- When you're both active: TAM leads the commercial play, CSM leads the technical and relationship work, and you log what you're doing in Customer Analytics so the other can see it.
 
-### CSM
+## Who covers what
 
-- Operational health and [health score](/handbook/customer-success/health-tracking) monitoring
-- Support escalation and follow-through
-- Credit usage optimization
-- Onboarding, getting new users set up, training and adoption of products they already have
-- Day-to-day responsiveness
-- Health of the technical implementation
-- Surface cross-sell signals from product usage and conversations to TAM
+| | CSM | Expansion TAM | Growth TAM | TAE |
+|---|---|---|---|---|
+| Accounts | Every account above $20k (bigger books from Q1: ~60 US / ~45 EU) | 75–100 accounts; focus group of ~10–15 tagged `tam focus` | Accounts 3–9 months from first paid bill, from the growth pool | New business and large deals |
+| Measured on | NRR and churn on the book | Net usage growth on the book | New paid growth from the pool | Closed deals |
+| Default on the account | Yes | No | Yes, until a CSM is assigned | No |
+| Handles support and health | Yes | No | Yes, while no CSM | No |
+| Leads pricing, contracts, renewals, annual conversions | Runs the process, brings the TAM in at the start | Leads the commercial conversation once in | Yes | Yes |
+| Introduced to the customer | Always | Yes, on every account, lightly | Yes | Yes |
+| In the customer channel | Yes | Yes, active as needed | Yes | While the deal is live |
+| Invited to customer meetings | Yes | Yes, marked optional unless required | Yes | While the deal is live |
 
-### TAM
+## Every account gets a map
 
-- Cross-sell strategy and execution
-- Credit discount negotiation and deal structuring for new credit purchases, invoicing
-- Use case discovery, mapping products to problems
-- Multi-threading into new teams/stakeholders, building relationships with their senior leaders and managers
-- Account planning (updated regularly in Customer Analytics)
-- Stakeholder management
+The reason a TAM can keep context on 100 accounts is that the context is written down in one place. Every account gets a map, whether or not a TAM is assigned yet. It has three parts:
 
-### Both
+- **A use case and product-use map:** what the customer is trying to do, which products they use for it, and which they don't. Scouts can draft most of this from usage data.
+- **A stakeholder note:** who the champion is, who owns what, who to avoid emailing.
+- **The qualitative read:** the part no scout can produce, and the part the TAM most needs. Five short answers from whoever knows the account:
+  - Which products they love among the ones they use
+  - Which ones they use but are indifferent to, don't like, or have stopped using
+  - Whether you think there's appetite to expand at all
+  - What you think they'd bite on next
+  - Which long-shot, vision-style pitches could land within a year
 
-- General customer questions (whoever sees it first)
-- Implementation reviews
-- Retention (TAMs are not off the hook here - understanding health is a prerequisite for cross-selling and not something to be delegated to the CSM)
-- Renewal process
+Scouts draft the first part; a human (the CSM by default, since they know the account) verifies it and writes the other two. It lives in Customer Analytics. The TAM reads the map before they do anything on the account; the CSM updates it when something changes. If the map is wrong, that's the first thing to fix, before any outreach.
 
-<details>
-<summary>What good looks like</summary>
+Over time the maps across a book should show which products accounts of a similar shape adopt next. That's a bonus, not the job; write the map for the account in front of you.
 
-- Customer reaches out to either person and gets a fast, informed response. They never think about who to contact.
-- Both go deeper on their focus area than either could alone
-- Customer knows both people, trusts both, feels like they have a team
-- Neither person is surprised by what the other communicated
-- Both are visible in Slack, not just when they need something
-- Both are aligned on the current state of the customer, risks, opportunities and what their counterpart is working on
-- TAM and CSM alignment on the account happens in public, not DMs
+## The overlay by kind of account
 
-</details>
-<br />
-<details>
-<summary>What bad looks like</summary>
+### The baseline, on every account
 
-- Customer gets told "that's not my area, let me get [other person]"
-- Customer only hears from the TAM when PostHog wants to sell something
-- Customer gets asked "how are things going?" by both people in the same week
-- CSM discusses pricing without knowing the TAM had a deal in play
-- TAM sends a cross-sell email without knowing the customer filed 3 support tickets yesterday
-- Neither person responds because each assumed the other would
-- TAM checks out on health because "the CSM handles that now"
-- Customer has to explain the same thing twice
+Whoever already has the relationship (usually the CSM) introduces the other, with light expectation-setting: the CSM is here to make PostHog work and keep working, the TAM is here when there's something to grow into. Both are in the customer channel. Both are on meeting invites as optional. The map exists. That's it. No internal channel, no fixed sync, no plan, unless the account is one of the kinds below.
 
-</details>
+### Strategic accounts (Top 40, $100k+, or named bets)
 
-## **Where to expect overlap**
+The full model, unchanged from before: both people are active, there's an internal channel, a shared account plan, and a monthly sync. The CSM drives the relationship; the TAM drives the commercial plan with the CSM. Both join QBRs and renewals. Everything in "Kicking off", "Staying in sync", and "How you create value together" below applies.
 
-There will be overlap and you'll step on each other's toes - that's by design. The goal isn't a perfect division of work between the two roles, it's to play to your strengths and hit the goals set for the account. Where overlap shows up most:
+### Focus accounts (the TAM's working group, roughly 10–15)
 
-### Day-to-day questions
+The TAM has a specific play in mind: a product the account should adopt, a usage pattern to grow, a contract to restructure. The CSM keeps driving the main relationship; the TAM joins the calls that the play needs and is already a known face because of the baseline. Sync as the play needs, not on a fixed cadence. The conversation between the two of you lives in Customer Analytics notes and a DM.
 
-Whoever sees it first answers. If one of you has replied and the other has something better to add, chime in anyway. Two helpful answers beats one person holding back because someone got there first.
+### Nurture accounts (the rest of the TAM's book)
 
-### Renewals
+The baseline and nothing more. The CSM owns everything the customer sees. The TAM's contribution is signals (scouts, usage changes) and campaign-style outreach across the group, and they'll move an account up to "focus" when a signal fires or the CSM flags something. Don't ask the TAM to join calls here; do keep the map current so they can read it.
 
-Renewals sit with both of you for overlay accounts. The TAM leads the commercial conversation: stakeholder approval, quotes, accounting for growth and upsells, order forms. The CSM owns the value case behind it: what the customer used, what they got out of it, and where usage is heading.
+### At-risk accounts
 
-A competitor showing up before a renewal on a CSM-only account is one of the best reasons to add a TAM ([Competitive renewal](/handbook/growth/sales/account-allocation#competitive-renewal) has more details). Between both of you, coordinating the timing is important: start the renewal conversation 3 months out, since adding a TAM 30 days before is too late to shift a competitive evaluation.
+Churn risk is the CSM's. The TAM joins when the lever is commercial (pricing, contract shape, a competitive bake-off) and the CSM asks. On unengaged accounts the TAM doesn't handle support or respond to inbound at all; that's the CSM's or the support team's.
 
-### Account health
+## What the CSM focuses on
 
-The CSM owns reading the [health score](/handbook/customer-success/health-tracking) and keeping it current, but it isn't the CSM's problem alone. Both of you watching it might feel like duplicated work, but you're asking different questions despite looking at the same numbers.
+- Day-to-day relationship, support escalations, and account health
+- Instrumentation quality, cost efficiency, and adoption of what they already pay for
+- Widening the relationship: new champions, new teams, intros
+- Churn risk, early and late
+- Running renewals and top-ups, with the TAM in from the start
+- Keeping the account map and Customer Analytics current so the TAM can work from them without a call
+- Flagging growth potential to the TAM the moment you sense it, with a confidence score (see "When to flag a TAM")
 
-The score on its own also won't tell you enough, as it's only designed to answer whether an account is at risk. Product engagement makes up most of it which usually confirms something that already happened rather than warning you. Total product count, a better headroom signal for a TAM, doesn't count much towards it. And it won't show you a single team going quiet, which is most likely on strategic accounts where several teams use PostHog for different things.
+## What the TAM focuses on
 
-A few tips to help you approach this better:
+- The commercial plan on focus and strategic accounts: pricing, contracts, annual conversions, product trials and cross-sell with a dollar number attached
+- Triage across the book: who's a focus account this quarter, who's a bet, who's nurture
+- Signals and scouts across the whole book, and campaigns to the nurture group
+- Exec-level relationships on strategic accounts
+- Showing up enough on the baseline accounts (channel, the odd optional meeting) that stepping in later doesn't feel like parachuting
+- Handing a clean brief to the CSM when a play is done or an account drops out of focus
 
-- **Same numbers, different questions.** The CSM asks what's degrading and why. The TAM asks where the [headroom](/handbook/growth/sales/evaluating-growth-potential) is and which teams aren't in the usage yet.
-- **Read it together on your regular sync.** Consider pulling the account up and sharing your thoughts on account health.
-- **Watch <PrivateLink url="https://posthog.slack.com/archives/C08TDN99UNP">#spike-detector</PrivateLink>** for your accounts. It flags usage moving sharply either way, and both directions are worth a look: a jump might be a new team or a misconfiguration, a drop might be a team going quiet.
+## What both focus on
 
-### Cost efficiency vs. growth
+- One shared view of the account in Customer Analytics: the map, who's who, what's been promised, what's next
+- Agreeing on who is leading each conversation before it happens
+- Expansion that's grounded in what the customer is trying to do, not a product list. See [expansion discovery](/handbook/growth/sales/expansion-discovery).
 
-The CSM's job includes helping a customer spend less. The TAM's job includes growing the account. Some situations might make you both pull in opposite directions.
+## What good looks like
 
-At the end, efficiency should win, because a customer paying for waste has a reason to leave, and a right-sized customer expands better than a resentful one. More importantly, neither of you wants the customer to find out about this first.
+- The customer knows exactly one person to go to by default, and that person is the CSM.
+- The customer has met the TAM and can say in a sentence why they're there, even on a quiet account.
+- You can each read the other's last three notes in Customer Analytics and know what's going on.
+- A renewal conversation includes the TAM from the first internal step, not after pricing has been discussed.
+- A TAM play on a focus account ends with the CSM owning the result, not a dangling relationship the customer doesn't understand.
+- Nobody on the customer side gets two PostHog emails about the same thing in the same week.
 
-Here's how you should consider handling it:
+## What bad looks like
 
-- **Surface the suggestion before recommending.** If you're about to advise something that changes what the customer spends, say so in the internal channel first. Your counterpart may have a conversation in flight you can't see.
-- **Log the work as you do it** in the internal channel and then in the account plan. Usage moves for all sorts of reasons, and a record of what you changed and when turns an unexplained drop into a known optimization.
+- The TAM is introduced with no expectation-setting and the customer starts pinging them for support, because they replied fastest once.
+- The TAM shows up for the first time at the renewal.
+- An internal channel per account that nobody reads.
+- The CSM pitches a pricing change without telling the TAM; the TAM pitches a product the CSM knows the customer just said no to.
+- Cost optimization and expansion outreach land on the same inbox in the same week from two people.
+- The map is six months stale and both of you are working from memory.
 
-### When you disagree
+## Where to expect overlap
 
-Usually the lists above settle it: whoever's focus area it sits in makes the call. On shared ground, default to whoever is closest to the live conversation, and have them post what they decided and why.
+- **Day to day:** the customer will ask whoever they last spoke to. Redirect to the CSM unless it's commercial.
+- **Renewals and top-ups:** the CSM runs the process and brings the TAM in the moment it kicks off. The TAM leads the commercial part of the conversation. Product trials and cross-sell belong in that conversation, not a separate one.
+- **Account health:** CSM owns the read. If the TAM sees a signal the CSM hasn't, they say so in Customer Analytics, not to the customer.
+- **Cost efficiency vs. growth:** both are right. Agree on the order (usually: save them money first, then grow) before either of you says anything to the customer.
+- **Meetings:** both are invited, optional. Say in the invite who's leading. Two PostHog people on a routine call is fine if there's a reason; two people both taking notes and nobody leading is not.
+- **Responsiveness:** TAMs with 100 accounts can't match CSM response times, and shouldn't try. The expectation-setting at intro covers this.
+- **Automated comms:** scouts, nurture campaigns, and CSM check-ins can step on each other. Check Customer Analytics for what's scheduled before sending a sequence.
+- **Disagreements:** settle them in the internal channel or DM, never in front of the customer. Escalate to both leads if you can't.
 
-Two things worth keeping to:
+## Kicking off the overlay
 
-- **Work it out in the channel, not in DMs**, so the reasoning is there for whoever picks the account up later.
-- **Back your counterpart once they've committed to something** with the customer, and sort the disagreement out internally. A customer is more likely to pursue something you both agree on.
+### On every account in the TAM's book
 
-If you're stuck, bring your team leads in early. Both of you care about the customer and want to see them succeed, so it's rarely a disagreement about where you're headed.
+- [ ] The account map and stakeholder note exist in Customer Analytics and the CSM has verified them
+- [ ] Whoever has the relationship introduces the other in the customer channel, with one line each on what you're there for
+- [ ] Both of you are on the recurring customer meetings as optional, and every customer event has a description so the other can tell what it's about without asking
+- [ ] A joint CSM + TAM booking link exists for the pairing, and it's the one you share when a customer needs both of you (mostly renewals)
+- [ ] TAM adds a one-line note: focus, nurture, or bet, and why
 
-## **Kicking off the overlay**
+### On focus accounts, also
 
-When a TAM joins an account, or a CSM gets added to one that already has a TAM, use this list as a guide on how to kick things off strongly. Especially for larger/strategic accounts, try to adhere to it as much as possible, but the first three need to be followed regardless of account size:
+- [ ] TAM writes the play in Customer Analytics: what it is, what "done" looks like, when they'll need the CSM
+- [ ] CSM replies with the three things the TAM should know (last conversation, open issues, who not to email)
+- [ ] Agree on who leads the next customer conversation
 
-- [ ] Internal Slack channel created (`#customer-[customer_name]-internal`). Invite your counterpart and both the team leads. Add the FDE if they're doing active work on the account, and the PostHog Slack bot (`@PostHog`) so you can both dig into account data without leaving the channel
-- [ ] Your counterpart added to the external Slack channel (`#posthog-[customer_name]`) with a proper introduction
-- [ ] Whoever has the existing relationship writes a Customer Analytics note with the history and current state of the account
-- [ ] Whoever is joining posts their own read of the account, plus an action item they're picking up
-- [ ] Regular internal sync booked with your counterpart, if you don't already have one
-- [ ] TAM creates an account plan note in Customer Analytics once they have a read on priorities
-- [ ] Two shared artifacts accessible to everyone: a light org map of users you're actively pursuing or working with, and a running task list. These can live anywhere as long as there's an easy link in the channel: Slack canvas, Customer Analytics note, Google Doc
-- [ ] Any important dates (renewal, 6 month discount expiry, projected credit depletion) shared in the internal channel
+### On strategic accounts, also
 
-The internal channel replaces DMs about the account, and you're both responsible for making sure the other has enough context to be useful. Working in the open there also ensures that it's easy for anyone to look up historical context around decisions in the future.
+- [ ] Internal channel `#customer-[name]-internal` with both of you and both leads
+- [ ] Shared account plan (org map, task list, this quarter's plan) in the channel canvas
+- [ ] A proper intro on a call, with the reason the TAM is there
+- [ ] Monthly sync on the calendar
 
-### **Get current on the account**
+### Get current on the account
 
-#### If you're new and your counterpart has the relationship
+Before touching the customer, both of you should have read the map, the last quarter of Customer Analytics notes, the latest health check, and the open support threads. If one of you is new to the account, the other walks them through it in 20 minutes rather than letting them discover it live.
 
-Gather as much context as you can before jumping in with questions. Share what you find, and let the gaps guide what you ask.
+## Staying in sync
 
-As a CSM, treat it like your standard deep dive when [inheriting an account](/handbook/customer-success/getting-started-with-customers), pointed at where you can add value fastest:
+| Artifact | Where | Who updates it |
+|---|---|---|
+| Account map and stakeholder note | Customer Analytics | CSM verifies, both update |
+| Account notes | Customer Analytics | Both, after every customer touch |
+| Org map and task list | Internal channel canvas (strategic only) | CSM |
+| Commercial plan | Customer Analytics note or canvas | TAM |
+| Call prep and debrief | Internal channel or DM | Whoever led the call |
 
-- Are there cost optimizations to surface?
-- Opportunities to deepen value on products they're already using heavily?
-- Implementation issues?
+- **Calendar hygiene:** every customer event gets a description. Both of you are on it as optional unless required. If a customer needs to book both of you, send the joint booking link, not two separate ones.
+- **Before a customer call:** whoever leads posts the goal and who's joining. The other adds anything they'd want said or avoided.
+- **After:** a short debrief and the next step, in the same thread, within a day.
+- **Cadence:** monthly on strategic accounts; as the play needs on focus; none on nurture beyond keeping the map current.
 
-As a TAM, come at it through [use-case selling](/handbook/growth/use-case-selling/use-case-selling). Start from the job they already use PostHog for, then work out what's missing yet adjacent to what they're using:
+## When to flag a TAM, and what success looks like
 
-- Which use cases are they running today, and how deep are they?
-- Do they have gaps that can be closed by a product they aren't using yet?
-- Which adjacent use cases does the wider org care about, and who owns them?
-- Who are the senior leaders or managers in those teams, and which of them do you need a relationship with?
+**Flag the TAM** when you see growth potential you can't or shouldn't work alone: a pricing or contract conversation, a product the customer should trial with a named buyer, an exec relationship that needs someone whose job is the commercial side, or a renewal or top-up starting. Flag it by tagging the account in Customer Analytics and dropping a note with what you're seeing. The TAM decides whether it becomes a focus account.
 
-Cross-reference what you find against recent Slack threads and Customer Analytics notes. You want a current read on the account that your counterpart can sense-check.
+<CalloutBox icon="IconInfo" title="Still being worked out" type="fyi">
 
-Ideally, you come up with a recommendation for a first action item to share with the customer. Then post in the internal channel with your questions, ideas, and that action item (<PrivateLink url="https://posthog.slack.com/archives/C0B0UD92EG1/p1777424141416129">example</PrivateLink>).
+What exactly counts as "time to flag a TAM", and how early, is still being discussed between the CS and TAM leads. Until there's a clearer rule: the moment either of you feels there's an expansion opportunity, post one line in the internal channel with how confident you are. Something like:
 
-**Your goal**: create value fast while learning as much as you can about your customers' business & usage, so you can start building rapport immediately with them.
+> They were talking about making their product easier for agents to use. Probably interested in MCP analytics. Confidence: 9/10.
 
-#### If you're the one with the relationship
+Share freely at first, even the 4/10s. The point in Q1 is to build a shared sense of which flags turn out to be worth acting on and which were skippable, and you can't refine that without a pile of them. A one-line note costs nothing; a missed renewal conversation does.
 
-Share whatever's top of mind in the internal channel as a starting point. If there's context a quick call would convey better than the paper trail, do that.
+</CalloutBox>
 
-Your counterpart is already gathering context from what's written, so don't be exhaustive. Focus on:
+**Don't flag one** for churn risk without a commercial lever, for support load, or for a customer who wants an intro to "someone senior". Big and quiet is a nurture account, and the TAM already has the baseline there.
 
-- Key issues or active threads they must know about
-- Context around their business that cannot easily be deciphered from public info
-- Specifics around important relationships or stakeholders
-- Implementations in progress or recently completed
+**Success looks like:** on focus accounts, the play landed (the product is adopted and growing, the contract is signed) and the CSM owns the account again with a clear brief. On the book, net usage growth above the quarterly baseline. On every account, the customer has met both of you and could explain in one sentence why each of you is there.
 
-Add your counterpart to the external Slack channel (`#posthog-[customer_name]`). Use your judgment on when to introduce them to the wider customer team, and say what you're thinking so you stay aligned on timing.
+## How you create value together
 
-When you do introduce them, frame it positively: the customer is growing and we want to support them better by having more hands on deck, not that they're being handed off (here’s a solid <PrivateLink url="https://posthog.slack.com/archives/C090RCG671C/p1777565614828089">example</PrivateLink>).
+The overlay works when the CSM's read of the account (who's engaged, what's broken, what they're trying to do) meets the TAM's view of what's commercially possible. The failure mode is treating it as two people splitting one job. Treat it as two different jobs on the same account: one makes the customer successful, the other makes the account grow, and each tells the other what they're seeing.
 
-Run the intro past your counterpart first. They'll often spot something that makes it warmer: history with a similar customer, a specialty that lines up with what this one struggles with, or calling out their experience for clout. A customer who's excited to meet someone starts better than one politely acknowledging a new name.
+## Guidelines for stepping on toes
 
-If you know of low-hanging fruit that would land well, hand it to your counterpart and let them deliver it. It's a cheap way for them to start on a good note, and it's worth more coming from the person who needs to build the relationship.
+- If you're not sure whether something is yours, ask the other person before you do it, not after.
+- If the customer asks you something that's the other person's, answer "let me get you to the right person" and do it the same day.
+- If you disagree about the plan, the lead on that conversation decides for that conversation, and you take it to the internal channel for next time.
+- If the customer tells one of you something the other needs to know, it goes in Customer Analytics the same day.
 
-> **Your goal**: share as much helpful and relevant context as possible with your counterpart, focusing on the things that aren't easily figured out by scanning the customers' site, usage or existing notes.
+This page will keep changing as the model beds in. If something here doesn't match what's working on your accounts, open a PR.
 
-## **Staying in sync**
+## Related reading
 
-To make sure you're both on the same page and to ensure continuity if someone new takes over the account, there a few things worth maintaining:
-
-| What | Where | Why there |
-| --- | --- | --- |
-| Who's who at the customer | Org map artifact linked in the channel | One place to look, kept current |
-| Open follow-ups, action items & assignees | Task list artifact linked in the channel | The current list at a glance |
-| Per-call agenda | Thread in the internal channel | Tied to a date, and notifies you both |
-| Any info that anyone outside of you needs about this account | Account plan note in Customer Analytics | Easily searchable, and lives outside the channel |
-
-### Before a call
-
-If you're both joining, start a thread in the internal channel a few days ahead and draft the agenda together: who covers what, who leads which section, and roughly how long each part gets. Sorting that out beforehand will make for a much more impactful call.
-
-Make sure you both get at least some time to speak, even if one of you doesn't have an explicit agenda item. Two voices helps break the monotony if you're both on the call.
-
-Use this same thread to also keep in touch while on a call. While Slack can be distracting on a call, having the thread opened up in a new window can help you both coordinate while on the call.
-
-### After a call
-
-Update both artifacts: add anyone new to the org map, and add a dated section to the task list with the assigned follow-ups. Same after an async exchange that moved something along.
-
-A post-call debrief huddle or thread in the channel is worth it too: what happened, what's next, who you think should pick up what and feedback on the call. Proposing the split is easier to react to than a list of notes your counterpart has to divide up themselves.
-
-### Tracking people and tasks
-
-Either of you should be able to answer who someone is, or whether something got done, without asking the other. So each internal channel wants two links that are easy to find, pinned or bookmarked:
-
-- **A light org map.** Who you've met or who you're pursuing, what they do, and which of you has the relationship.
-- **A running task list.** Added to rather than rewritten, so you can see what got done as easily as what's outstanding. Dated sections work well: a one-line heading for what happened, then the follow-ups underneath.
-
-Use whatever you'll both keep current: a Slack canvas, a Customer Analytics note, a Google Doc. The examples below use canvases because they sit where the conversation already happens. On a smaller account, one pinned message often covers both.
-
-<details>
-<summary>Example: an org map as a canvas</summary>
-
-A canvas called `[customer_name] - People`, with a table in it:
-
-| Name | Title | Who has the relationship |
-| --- | --- | --- |
-| Ana | VP Engineering, exec sponsor | TAM |
-| Dev | Staff engineer, owns the implementation | CSM |
-| Mo | PM, heaviest Experiments user | CSM |
-| Sam | Data lead, team we haven't landed yet | TAM |
-
-You're not mapping the whole org, just keeping something easy to refer back to. Add people as you meet them.
-</details>
-<br />
-<details>
-<summary>Example: a running task list as a canvas</summary>
-
-A canvas called `[customer_name] - Tasks`. After every conversation, add a dated section at the top with a one-line heading for what happened, then a checklist of follow-ups with the CSM or TAM against each:
-
-**Sep 12, 2026 - Call with champion re: renewal prep and Experiments issues**
-
-- [x] Send the event volume breakdown ahead of the call (CSM)
-- [ ] Follow up with Sam's team on the warehouse question (TAM)
-- [ ] Get the flag naming convention written up (CSM)
-
-**Aug 28, 2026 - Implementation review with the platform team**
-
-- [x] Walk through the replay sampling config (CSM)
-- [x] Intro the TAM to the data lead (CSM)
-
-Older sections stay put. That's what makes the list useful three months later, when you're trying to remember if anyone ever answered a specific question.
-</details>
-
-Recording who has the relationship is very useful in the org map because it means they should flag if that contact goes abnormally quiet.
-
-On tasks, keep the newest ones at the top and make sure someone's assigned to each one. If something has sat unchecked for a while, have a chat in the internal channel with your counterpart on whether it's still important
-
-Neither doc is searchable the way Customer Analytics is, so roll the developments that matter into the account plan note as you go.
-
-### Sharing DMs
-
-DMs with customer contacts happen, and that's fine. What you want to avoid is the account picture living only in one person's DMs.
-
-Post a short summary in the internal channel whenever a DM changes the plan, surfaces a risk, or commits PostHog to something. Your counterpart needs to know what shifted or if there was a win in the DM, especially if there are joint follow-ups coming out of it.
-
-### Who joins which call
-
-On strategic accounts, default to both of you on most calls. We don't run many in the first place, and the context you each pick up will be very helpful even if you don't have anything to discuss.
-
-On smaller growth accounts, both of you joining every call is likely overkill. One of you running a routine check-in is fine, as long as the follow-up lands in the internal channel.
-
-Either way, the calls worth both of you being on are the ones where the relationship or the commercial picture is changing: renewals, business reviews, potential expansion conversations, competitors surfacing or anything going sideways.
-
-### Sync cadence
-
-Meet at least once a month, or more often if you need to. Either way, what comes out of it should land back in the internal channel, since most of it feeds account planning.
-
-## **How you create value together**
-
-Two people on an account buys depth *and* breadth: relationship-building, use case optimization, implementation audits, and much more. To get that, have good communication on who's doing what.
-
-A good starting point is to find the gaps in coverage and the open threads, then prioritize. Here are some questions worth working through together:
-
-- Is the customer struggling with a specific product? <PrivateLink url="https://posthog.slack.com/archives/C0B0K4EACH2/p1787237987414149">(example)</PrivateLink>
-- What frustrations have they surfaced recently?
-- What expansion opportunities are there?
-- Is their implementation healthy? Are they due for a health audit? <PrivateLink url="https://posthog.slack.com/archives/C0B0UD92EG1/p1782344320472969">(example)</PrivateLink>
-- Any cost optimization opportunities? <PrivateLink url="https://posthog.slack.com/archives/C0BAUUD4R5E/p1783969456929179">(example)</PrivateLink>
-
-Prioritize together, then explicitly assign each other paths to run with. Think of it as delegating what you'd otherwise do yourself if you were alone on the account. Give each other the work streams where you're each most likely to succeed, and if a TAM already has a warm relationship with the champion for an expansion, they should keep it rather than hand it off mid-flight.
-
-<details>
-<summary>An example of both of you creating value in separate product areas at the same time, while playing to your unique strengths as a TAM and CSM</summary>
-
-- Customer is a heavy Experiments user, and they run into a lot of issues because of their sophisticated setup. But they're concentrated on that product, so we're also thinking about expansion opportunities to derisk the account.
-- The CSM could focus on deepening the value the customer gets from Experiments by scheduling 1:1 feedback calls with power users to better understand their pain points and work on fixes.
-- The TAM can focus on a net new cross-sell opportunity into AIO with a different set of stakeholders and deepen the value from other products that have been adopted.
-- In this scenario, your parallel efforts unlock goodwill from the customer, bandwidth for the TAM to grow the account, and space for the CSM to go deep on debugging and instrumentation on their existing product adoption.
-- The net effect: customer feels supported on multiple fronts.
-
-</details>
-
-None of this is a hard rule (CSMs on instrumentation, TAMs on expansion). You'll overlap and switch at times, and be more siloed at others. Bigger accounts need the split made explicit because there's more in flight while on a smaller one, it's often obvious enough to leave alone.
-
-Here's a good way to test this: ask yourself whether you can say what your counterpart is working on right now? If not, ask in the internal channel more often. What you're avoiding is duplicative or irrelevant work, so honor each other's time by communicating clearly and often.
-
-### Guidelines for stepping on toes
-
-How can you both be the driver if there are two people in the same car? It's okay to step on toes as long as you don't stomp each others' feet or trip over each other. A few habits that protect your autonomy without blocking each other:
-
-1. **Post often in the internal channel:** what you're thinking about, who you have a call scheduled with, open questions, an opportunity you're chasing down... anything. Write as generously and freely as you would on a private scratchpad - it's the closest thing we have to a shared brain.
-2. **Document as much as you can in Customer Analytics, the artifacts and the internal channel:** details, developments, learnings and plans from your internal threads should end up as a note on the account in Customer Analytics.
-3. **Use each other to sense check:** consider a monthly call where you catch up on your shared accounts. Talking through what you're thinking often reveals parallel work streams.
-4. **Debrief after customer calls:** this is where you'll feel the superpowers that come with a CSM + TAM overlay - give each other feedback, get clear on next steps, and review how the call went. 
-5. **Tag team follow ups:** one of you plugs something in the customer channel; the other stands by to chime in with a follow-up to get a response. Works like a charm for unresponsive customers.
-
-## **Related reading**
-
-- [Account allocation](/handbook/growth/sales/account-allocation) covers [adding a TAM](/handbook/growth/sales/account-allocation#adding-a-tam-to-an-account), [removing a TAM](/handbook/growth/sales/account-allocation#removing-a-tam-from-an-account), and [keeping the context with the CSM](/handbook/growth/sales/account-allocation#keeping-the-context-with-the-csm) when the overlay ends
-- [Customer journey](/handbook/growth/sales/customer-journey#ownership-rules) for the coverage matrix by phase, and co-owned churn saves
-- [Customer health tracking](/handbook/customer-success/health-tracking) for what the score is made of
-- [Quarterly account planning](/handbook/growth/sales/risk-mitigation-and-churn-prevention#quarterly-account-planning) for the account plan note format
-- [Evaluating growth potential](/handbook/growth/sales/evaluating-growth-potential) for judging whether the headroom on an account is worth working
+- [Account allocation](/handbook/growth/sales/account-allocation)
+- [Customer journey](/handbook/growth/sales/customer-journey)
+- [Evaluating growth potential](/handbook/growth/sales/evaluating-growth-potential)
+- [Expansion discovery](/handbook/growth/sales/expansion-discovery)
+- [TAM excellence](/handbook/growth/sales/tam-excellence)
