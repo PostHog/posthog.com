@@ -1,0 +1,23 @@
+---
+title: Scout recipes
+sidebarTitle: Recipes
+sidebar: Docs
+showTitle: true
+---
+
+Looking to connect a [scout](/docs/self-driving/scouts) to another tool? These recipes walk through a specific job, with a prompt to try, the settings on both sides, and a way to check the result.
+
+<!-- To add a recipe, create a sibling MDX file and link it here. Use a test project, include a copyable example, and say what you verified and what can go wrong. Keep customer data and credentials out of examples. -->
+
+## Create a Jira issue from a scout
+
+A scout spots a problem and checks whether someone already filed it. If the search comes back empty, [PostHog Workflows](/docs/workflows) sends the finding to Jira Cloud.
+
+[Try the Jira recipe](/docs/self-driving/scout-recipes/create-jira-issue) and choose where to configure the write.
+
+| If you want to… | Use |
+| --- | --- |
+| Keep the project, work type, and field mapping in PostHog | [Jira REST API](/docs/self-driving/scout-recipes/create-jira-issue#call-the-jira-rest-api) |
+| Let Jira admins manage the rule and keep Jira API tokens out of PostHog | [Jira Automation](/docs/self-driving/scout-recipes/create-jira-issue#use-jira-automation) |
+
+For ideas about what to monitor, browse [scout examples](/docs/self-driving/scout-examples).

@@ -2729,6 +2729,10 @@ export const docsMenu = {
                             url: '/docs/self-driving/scout-examples',
                         },
                         {
+                            name: 'Recipes',
+                            url: '/docs/self-driving/scout-recipes',
+                        },
+                        {
                             name: "What's in a scout",
                             url: '/docs/self-driving/whats-in-a-scout',
                         },
