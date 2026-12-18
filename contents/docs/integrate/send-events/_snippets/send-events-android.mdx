@@ -36,7 +36,8 @@ Gemini and other agents can call your app through [App Functions](https://develo
 import com.posthog.PostHog
 import com.posthog.android.appfunctions.captureAppFunction
 
-@AppFunctionDeclaration
+/** Creates a note with the given [title]. */
+@AppFunctionDeclaration(isDescribedByKDoc = true)
 suspend fun createNote(title: String): Note =
     PostHog.captureAppFunction(NotesAppFunctionService.FUNCTION_ID_CREATE_NOTE) {
         notes.create(title)
