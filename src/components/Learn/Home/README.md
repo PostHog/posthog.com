@@ -7,7 +7,7 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 | Route | Page file | Section |
 | --- | --- | --- |
 | `/learn` | `src/pages/learn/index.tsx` | Pocket guides: one collection of every published volume |
-| `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary` with every Learn TV video, grouped by product. Each card opens the video in its own window. See [`LearnTV`](../LearnTV/README.md) |
+| `/learn/videos` | `src/pages/learn/videos/index.tsx` | Videos: `LearnTV/VideoLibrary`, a poster card for each video in groups, with a product filter. See [`LearnTV`](../LearnTV/README.md#videos-page) |
 | `/learn/prompts` | `src/pages/learn/prompts.tsx` | Prompt library: every prompt from `learnPrompts.ts`, with search and a product filter |
 | `/learn/playground` | `src/pages/learn/playground.tsx` | Tinker with Twig: an Explore Twig link and a preview of Twig with its PostHog panel |
 | `/learn/friends` | `src/pages/learn/friends.tsx` | Learn with friends: a Discord card, then Shipping & learning, then open forum conversations, then Cracked contributors |
@@ -15,11 +15,25 @@ The Learn home at `/learn`. It uses the Reader template: a docs-style sidebar on
 
 Each page renders `<LearnHome section="..." />`. Every section shows the same sidebar. Every section except Your learning shows the hero.
 
+### Pages from elsewhere on the site
+
+Pages outside `/learn` can show the Learn sidebar. They keep their own URLs, so they keep their search ranking, and analytics count them as one page. With `?sidenav=learn` in the URL, they show the Learn sidebar:
+
+- `withLearnSidebar(path)` (in `LearnSidebar.tsx`) makes the link.
+- `useLearnSidebar()` returns `<LearnSidebar />` when the window's URL has the query, or undefined. The page passes it to its `ReaderView` as `leftSidebar`, with `hideLeftSidebar={!learnSidebar}`. A page without a `ReaderView` can check `useHasLearnSidebar()` and render its content in `LearnLayout` (the Learn window).
+- The SEO component makes the canonical URL from the path only, so `/startups?sidenav=learn` has the canonical URL `/startups`.
+- The hook reads the query from the page's own window (`appWindow.location`). A window that is already open picks up the query when it comes to the front.
+- Prebuilt HTML has no query string. When a reader opens a `?sidenav=learn` link from outside the site, the page shows without the sidebar until React loads, and then the sidebar appears. Links inside the site render with the sidebar from the start.
+- Links on these pages do not keep the query, so the reader leaves Learn when they follow one.
+
+To add a page, call `useLearnSidebar()` in it and link to it with `withLearnSidebar()`.
+
 ## Files
 
 | File | Contents |
 | --- | --- |
-| `index.tsx` | `LearnHome`: SEO, the `ReaderView` shell, the sidebar items, the hero, and the pocket guide collection |
+| `index.tsx` | `LearnHome`: SEO, the sections in `LearnLayout`, the hero, and the pocket guide collection |
+| `LearnSidebar.tsx` | The sidebar items, `LearnSidebar`, and `LearnLayout` (the Learn window), and `withLearnSidebar`, `useHasLearnSidebar`, and `useLearnSidebar` for pages from elsewhere on the site. It is a small file, because those pages import it |
 | `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a `Learn/PromptSnippet`. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
 | `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
 | `LearnWithFriends.tsx` | The Learn with friends section: the heading, the Discord card, Shipping & learning, open forum conversations, and Cracked contributors, in one column |
