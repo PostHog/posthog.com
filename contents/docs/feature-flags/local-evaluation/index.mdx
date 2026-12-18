@@ -76,7 +76,19 @@ import ObtainSecretAPIKey from "../../integrate/_snippets/obtain-secret-api-key.
 
 When you initialize PostHog with your secret API key, PostHog will use the key to automatically fetch feature flag definitions. These definitions are then used to evaluate feature flags locally.
 
-By default, PostHog fetches these definitions every 30 seconds (or 5 minutes in the Go SDK). However, you can change this frequency by specifying a different value in the polling interval argument.
+By default, PostHog fetches these definitions every 30 seconds. However, you can change this frequency by specifying a different value in the polling interval argument.
+
+In the .NET, Java, Go, Rust, and Elixir SDKs, the minimum polling interval is 5 seconds. A shorter interval is raised to 5 seconds, and the SDK logs a warning. You can also disable automatic polling in these SDKs:
+
+| SDK | Polling interval option | Disable polling |
+| :-- | :---------------------- | :-------------- |
+| .NET | `FeatureFlagPollInterval` | `TimeSpan.Zero` or `Timeout.InfiniteTimeSpan` |
+| Java | `pollIntervalSeconds` | `0` |
+| Go | `DefaultFeatureFlagsPollingInterval` | `DisableFeatureFlagsPolling: true` |
+| Rust | `poll_interval_seconds` | `0` |
+| Elixir | `feature_flags_poll_interval_ms` | `0` or `nil` |
+
+With polling disabled, the SDK still loads definitions once (the .NET SDK loads them on first use), and definitions refresh only when you [reload flags](#reloading-flags). The SDK logs a warning at startup. If the first load fails, flag reads retry it with a backoff that starts at 5 seconds and doubles up to 60 seconds.
 
 > **Note:** For billing purposes, we count a request that returns the feature flag definitions as being equivalent to `10 flags` requests.
 >
@@ -353,6 +365,10 @@ posthog.load_feature_flags()
 PostHog::getClient()->loadFlags()
 ```
 
+```csharp
+await posthog.LoadFeatureFlagsAsync(CancellationToken.None);
+```
+
 ```java
 posthog.reloadFeatureFlags()
 ```
@@ -360,13 +376,11 @@ posthog.reloadFeatureFlags()
 ```rust
 // The Rust SDK automatically reloads flags in the background
 // at the interval specified by poll_interval_seconds (default: 30).
-// Manual reload is not currently supported.
+// To refresh definitions now, call reload_feature_flags on the client.
 ```
 
 ```elixir
-# The Elixir SDK automatically reloads flags in the background at the interval
-# specified by feature_flags_poll_interval_ms (default: 30_000).
-# Manual reload is not currently supported.
+:ok = PostHog.FeatureFlags.reload_feature_flags()
 ```
 
 </MultiLanguage>

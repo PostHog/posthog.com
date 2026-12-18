@@ -230,6 +230,10 @@ import LocalEvaluationIntro from "../../feature-flags/snippets/local-evaluation-
 
 <LocalEvaluationIntro />
 
+`FeatureFlagPollInterval` on `PostHogOptions` sets how often the SDK polls for flag definitions. The default is 30 seconds, and the minimum is 5 seconds. A shorter or negative value, other than `Timeout.InfiniteTimeSpan`, is raised to 5 seconds with a warning.
+
+Set `FeatureFlagPollInterval` to `TimeSpan.Zero` or `Timeout.InfiniteTimeSpan` to disable polling. Definitions still load on first use, and they refresh only when you call `LoadFeatureFlagsAsync`. If the first load fails, flag reads retry it with a backoff that starts at 5 seconds and doubles up to 60 seconds.
+
 For details on how to implement local evaluation, see our [local evaluation guide](/docs/feature-flags/local-evaluation).
 
 ## Experiments (A/B tests)
