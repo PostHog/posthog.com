@@ -108,6 +108,25 @@ Expand a row to preview its items. Click an item to inspect it in a drawer, or c
 
 Items that don't fit any pattern appear as outliers.
 
+### Evaluation results in patterns
+
+If your [evaluations](/docs/ai-evals) have results for the items in a run, an **Evaluation** picker appears above the patterns table. Trace configurations show trace and generation evaluations. Generation configurations show generation evaluations.
+
+The table then shows a column with the selected evaluation's result for each pattern, and the number of evaluated items out of all pattern members. The result depends on the evaluation type:
+
+| Evaluation type                     | Result                                                                    |
+| ----------------------------------- | ------------------------------------------------------------------------- |
+| Sentiment                           | Share of items with a negative user message                               |
+| Evaluations with a pass/fail result | Pass rate                                                                 |
+| Numeric, with no passing rule       | Mean score                                                                |
+| Categorical, with no passing rule   | Share labeled with the category that you pick in the **Category** picker  |
+
+Click a result to show only the matching items in the expanded row, such as the negative items or the items with failures. Expand a row to see a summary for each evaluation, and click one to filter the items. **View pattern details** keeps the filter on the detail page.
+
+You can sort the table by the evaluation column. Use the menu in the column header to sort by the result or by the count of matching items.
+
+For daily runs, an **Eval change** column shows how the result changed since the previous run, in percentage points or, for a mean score, in score. Click a change to see the result for each day, for up to 14 runs. A change is marked as a small sample when fewer than 30 items were evaluated in at least one of the two runs.
+
 ### Pattern map
 
 The pattern map shows each item as a dot beside the patterns table. Expand the map for a larger view. Hover over a pattern row to highlight its dots.
@@ -132,6 +151,8 @@ Click a pattern title or centroid to open the detail page. Here you'll find:
 - **Paginated item list** with summaries
 
 Use the filters on the detail page to narrow the items shown by their properties. These filters don't change how patterns are found or affect future runs.
+
+If evaluations have results for the pattern's items, the detail page shows a summary for each evaluation. Click one to show only the matching items. Click it again to show all items.
 
 Click an item to inspect it in a drawer and move between items in the same pattern.
 
