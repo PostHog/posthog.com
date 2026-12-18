@@ -24,7 +24,7 @@ We group PostHog's products by the [small team](/teams) that owns them:
 | Replay, flags, and experiments | [Replay](/teams/replay), [Feature Flags](/teams/feature-flags), [Experiments](/teams/experiments) | `support_sme_replay_flags_experiments` |
 | AI, observability, and SDKs | [Self-driving](/teams/self-driving) (PostHog AI), [Surfaces](/teams/surfaces) (including PostHog Desktop), [AI Observability](/teams/ai-observability), [AI Research](/teams/ai-research), [Context & MCP](/teams/context-and-mcp), [MCP analytics](/teams/mcp-analytics), [Wizard & Docs](/teams/wizard-and-docs), [Agent Infrastructure](/teams/agent-infrastructure) (including the AI gateway), [Error Tracking](/teams/error-tracking), [APM](/teams/apm) (logs, traces, metrics), [Client Libraries](/teams/client-libraries), [Mobile App](/teams/mobile-app) | `support_sme_observability_ai_client_libraries` |
 | Accounts and billing | [Billing](/teams/billing), [Platform features](/teams/platform-features) (login, SSO), legal documents (DPA, BAA) | `support_sme_accounts_billing` |
-| Unclassified (shared) | Tickets triage can't match to a group above, including anything tagged `support_needs_triage` | `support_sme_unknown` |
+| Unclassified (shared) | Tickets triage can't match to a group above | `support_sme_unknown` |
 
 Triage reads this table for every new ticket and adds the tag for the group that covers the ticket's team, so a change here changes routing as soon as it merges. Use team names exactly as they appear on [/teams](/teams), and don't change a tag without updating the SME views and Slack alerts that filter on it. If a team isn't listed, its tickets end up unclassified – let <TeamMember name="Abigail Richardson" photo /> know so we can add it.
 
