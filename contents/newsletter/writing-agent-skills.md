@@ -40,7 +40,7 @@ Here’s [our SQL skill](https://github.com/PostHog/posthog/tree/master/products
 ```markdown
 ---
 name: querying-posthog-data
-description: ‘Required reading before writing any HogQL/SQL or calling execute-sql against PostHog. Use whenever the user wants to search, find, or do complex aggregations PostHog entities (insights, dashboards, cohorts, feature flags, experiments, surveys, hog flows, data warehouse, persons, etc.) and query analytics data (trends, funnels, retention, lifecycle, paths, stickiness, web analytics, error tracking, logs, sessions, LLM traces). Covers HogQL syntax differences from ClickHouse SQL, system table schemas (system.*), available functions, query examples, and the schema-discovery workflow.’
+description: ‘Required reading before writing any HogQL/SQL or calling execute-sql against PostHog. Use whenever the user wants to search, find, or do complex aggregations PostHog entities (insights, dashboards, cohorts, feature flags, experiments, surveys, hog flows, data warehouse, persons, etc.) and query analytics data (trends, funnels, retention, lifecycle, paths, stickiness, web analytics, error tracking, logs, sessions, LLM traces). Covers HogQL syntax differences from standard SQL, system table schemas (system.*), available functions, query examples, and the schema-discovery workflow.’
 ---
 ```
 
@@ -148,7 +148,7 @@ Reading all this might inspire you to write skills for everything, but remember 
 
 - **You do repeatedly.** Point your agent at your last 30 days of work. Your Slack, emails, code, writing. Have it identify manual workflows worth packaging. [Kristopher Dunham](https://medium.com/@creativeaininja/when-to-make-an-ai-skill-when-not-to-and-how-to-steal-one-from-your-own-chat-02a3157bbaac) suggests asking “Have you done it three times and will you do it three more times?”
 
-- **Agents do badly by default.** Ask your agent to do the skill you’re planning to write. If it can accomplish it efficiently, it doesn’t need a skill. For example, it doesn’t really need a skill to write SQL, but it might need a skill to write ClickHouse-flavored SQL specific to PostHog.
+- **Agents do badly by default.** Ask your agent to do the skill you’re planning to write. If it can accomplish it efficiently, it doesn’t need a skill. For example, it doesn’t really need a skill to write SQL, but it might need a skill to write HogQL, the SQL dialect specific to PostHog.
 
 - **Needs context models don’t have out-of-the-box.** For example, a bunch of data like [AI observability](/ai-observability) and [logs](/logs) in PostHog have nested or non-obvious payload shapes. A skill ensures agents don’t need to rediscover this shape every conversation.
 

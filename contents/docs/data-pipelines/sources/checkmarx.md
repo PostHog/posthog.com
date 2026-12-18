@@ -37,7 +37,22 @@ You'll be asked for:
 
 <SyncModes />
 
-All Checkmarx (Checkmarx One) tables are full refresh. Each sync replaces the contents of the table.
+These Checkmarx (Checkmarx One) tables support incremental sync:
+
+| Table                  | Cursor field      |
+| ---------------------- | ----------------- |
+| `scans`                | `createdAt`       |
+| `audit_events`         | `eventDate`       |
+| `scan_results`         | `scan_created_at` |
+| `scan_results_summary` | `scan_created_at` |
+| `sast_scan_metadata`   | `scan_created_at` |
+| `sast_scan_metrics`    | `scan_created_at` |
+| `api_security_risks`   | `scan_created_at` |
+| `policy_evaluations`   | `scan_created_at` |
+
+The tables that use `scan_created_at` get data for each scan. Each incremental sync reads the scans from the last 7 days again. This gets the results of scans that were not complete at the last sync.
+
+All other tables are full refresh. Each sync replaces the contents of the table.
 
 ## Configuration
 

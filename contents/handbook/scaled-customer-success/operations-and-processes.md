@@ -4,7 +4,7 @@ sidebar: Handbook
 showTitle: true
 ---
 
-The onboarding team operates a high volume, high velocity sales pipeline with all pay-as-you-go (or YC) accounts that are forecasted to spend > $500 and are not otherwise engaged by Sales/CSM. As such, Onboarding is a linear flow moving from initial outreach to confirming the product is configured properly, ending with customers who are happy paying multiple bills. We aim to keep engagements to ~8 weeks, or 2 full billing periods, but in practice, there is some spillover depending on responsiveness.
+The <SmallTeam slug="scaled-customer-success">onboarding team</SmallTeam> operates a high volume, high velocity sales pipeline with all pay-as-you-go (or YC) accounts that are forecasted to spend > $500 and are not otherwise engaged by Sales/CSM. As such, Onboarding is a linear flow moving from initial outreach to confirming the product is configured properly, ending with customers who are happy paying multiple bills. We aim to keep engagements to ~8 weeks, or 2 full billing periods, but in practice, there is some spillover depending on responsiveness.
 
 ### Principles
 
@@ -152,13 +152,13 @@ If you're actively talking to a customer and don't want the next automated email
 - Move the account to `3. Onboarding Completed` or `Sales Handoff`. Leaving stage 2 ends its run in the email sequence, so nothing else goes out.
 - If the customer asks us to stop emailing them, opt the account out. See [how to remove an account or a specific email](#how-to-remove-an-account-or-a-specific-email-from-our-onboarding-email-sequence).
 
-Never disable or archive `Onboarding:: Email sequence`. Turning it off doesn't stop the accounts waiting in it right away, but any account whose wait ends while it's off has its run canceled, so it never gets the rest of the sequence. If it does get turned off, turn it back on straight away: runs that haven't woken up yet carry on as normal ([how disabling works](/docs/workflows/editing-live-workflows#disabling-a-workflow-doesnt-cancel-runs)). To change it, [edit it in place](/docs/workflows/editing-live-workflows).
+Never disable or archive `Onboarding:: Email sequence`. Turning it off doesn't stop the accounts waiting in it right away, but any account whose wait ends while it's off has its run canceled, so it never gets the rest of the sequence. If it does get turned off, turn it back on straight away: runs that haven't woken up yet carry on as normal ([how disabling works](/docs/workflows/automations/editing-live#turn-it-off)). To change it, [edit it in place](/docs/workflows/automations/editing-live).
 
 #### How to remove an account or a specific email from our onboarding email sequence
 
 To remove the whole account, set **Onboarding opted out** to Yes. Every automated onboarding email skips it, except the [failed payment email](#failed-payments). To opt it back in, clear the property. Setting it to No works too, because the workflows only skip on Yes. Don't use **Onboarding opted out** for one person, because it stops emails to the whole account.
 
-To remove one person and keep emailing the rest of the account, [add their address to the suppression list](/docs/workflows/opt-outs#the-suppression-list) in <PrivateLink url="https://us.posthog.com/project/2/workflows/suppression">Workflows > Suppression</PrivateLink>. `Admin emails` and `Power Users` leave out anything on that list, so the person drops out after the next sync, and no workflow in project 2 emails them again. If an auto-reply says they left the company, they're most likely still an admin of the customer's organization, so the cleanest fix is for the customer to remove them.
+To remove one person and keep emailing the rest of the account, [add their address to the suppression list](/docs/workflows/email/suppression) in <PrivateLink url="https://us.posthog.com/project/2/workflows/suppression">Workflows > Suppression</PrivateLink>. `Admin emails` and `Power Users` leave out anything on that list, so the person drops out after the next sync, and no workflow in project 2 emails them again. If an auto-reply says they left the company, they're most likely still an admin of the customer's organization, so the cleanest fix is for the customer to remove them.
 
 #### Failed payments
 
@@ -166,7 +166,7 @@ To remove one person and keep emailing the rest of the account, [add their addre
 
 We may still see a failed payment on a customer we haven't engaged with yet. In this case, since we're unsure whether the customer is going to stay with us, we don't have to do a deep account analysis. It's enough to remind them to settle the invoice, offer help, and briefly point out obvious spikes and main drivers of the bill. 
 
-It's enough to reach out just once, as the finance team monitors the payments and handles the account deactivation.
+It's enough to reach out just once, as the <SmallTeam slug="finance">finance team</SmallTeam> monitors the payments and handles the account deactivation.
 
 Keep "payment" in the subject line. The onboarding numbers ignore any email whose subject mentions payment, overdue, unpaid or outstanding, so it won't count as onboarding outreach, and `Onboarding:: Set "Onboarding Initiated" when contacted by OS` skips a delinquent account.
 

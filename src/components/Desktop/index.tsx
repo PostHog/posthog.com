@@ -4,18 +4,19 @@ import { useAppActions, useAppSettings, useAppUIState } from '../../context/App'
 import { GlassIcon, PricingIcon, DemoIcon } from 'components/OSIcons'
 import {
     HOME_SILHOUETTE,
-    SELF_DRIVING_SILHOUETTE,
+    SCALE_SILHOUETTE,
     DOWNLOAD_SILHOUETTE,
     DOCS_SILHOUETTE,
     TALK_TO_A_HUMAN_SILHOUETTE,
     WHY_POSTHOG_SILHOUETTE,
-    CHANGELOG_SILHOUETTE,
     HANDBOOK_SILHOUETTE,
+    NEWSLETTER_SILHOUETTE,
     STORE_SILHOUETTE,
     WORK_HERE_SILHOUETTE,
     TRASH_SILHOUETTE,
     MCP_SILHOUETTE,
     MCP_VIEWBOX,
+    CLI_SILHOUETTE,
 } from 'components/OSIcons/glyphs'
 import { AppItem } from 'components/OSIcons/AppIcon'
 import ContextMenu from 'components/RadixUI/ContextMenu'
@@ -27,6 +28,7 @@ import NotificationsPanel from 'components/NotificationsPanel'
 import Wallpapers, { getWallpaperGlow } from './Wallpapers'
 import HedgeHogModeEmbed from 'components/HedgehogMode'
 import ReactConfetti from 'react-confetti'
+import { useCopyConfettiZIndex } from 'components/PlatformInstall/confetti'
 import { useToast } from '../../context/Toast'
 import { navigate } from 'gatsby'
 import useDesktopBadges from '../../hooks/useDesktopBadges'
@@ -56,9 +58,15 @@ export const useProductLinks = () => {
                 source: 'desktop',
             },
             {
-                label: 'Self-driving',
-                Icon: <GlassIcon path={SELF_DRIVING_SILHOUETTE} />,
-                url: '/self-driving',
+                label: 'CLI',
+                Icon: <GlassIcon path={CLI_SILHOUETTE} fillRule="evenodd" />,
+                url: '/cli',
+                source: 'desktop',
+            },
+            {
+                label: 'Scale',
+                Icon: <GlassIcon path={SCALE_SILHOUETTE} />,
+                url: '/scale',
                 source: 'desktop',
             },
             {
@@ -80,12 +88,6 @@ export const useProductLinks = () => {
                 url: '/demo',
                 source: 'desktop',
             },
-            {
-                label: 'Talk to a human',
-                Icon: <GlassIcon path={TALK_TO_A_HUMAN_SILHOUETTE} />,
-                url: '/talk-to-a-human',
-                source: 'desktop',
-            },
         ],
         []
     )
@@ -93,15 +95,15 @@ export const useProductLinks = () => {
 
 export const apps: AppItem[] = [
     {
-        label: 'About us',
-        Icon: <GlassIcon path={WHY_POSTHOG_SILHOUETTE} />,
-        url: '/about',
+        label: 'Talk to a human',
+        Icon: <GlassIcon path={TALK_TO_A_HUMAN_SILHOUETTE} />,
+        url: '/talk-to-a-human',
         source: 'desktop',
     },
     {
-        label: 'Changelog',
-        Icon: <GlassIcon path={CHANGELOG_SILHOUETTE} />,
-        url: '/changelog',
+        label: 'About us',
+        Icon: <GlassIcon path={WHY_POSTHOG_SILHOUETTE} />,
+        url: '/about',
         source: 'desktop',
     },
     // {
@@ -117,15 +119,21 @@ export const apps: AppItem[] = [
         source: 'desktop',
     },
     {
-        label: 'Store',
-        Icon: <GlassIcon path={STORE_SILHOUETTE} />,
-        url: '/merch',
+        label: 'Newsletter',
+        Icon: <GlassIcon path={NEWSLETTER_SILHOUETTE} />,
+        url: '/newsletter',
         source: 'desktop',
     },
     {
         label: 'Careers',
         Icon: <GlassIcon path={WORK_HERE_SILHOUETTE} />,
         url: '/careers',
+        source: 'desktop',
+    },
+    {
+        label: 'Store',
+        Icon: <GlassIcon path={STORE_SILHOUETTE} />,
+        url: '/merch',
         source: 'desktop',
     },
     {
@@ -386,29 +394,35 @@ function Desktop() {
                 <HedgeHogModeEmbed />
             </ContextMenu>
             <NotificationsPanel />
-            {confetti && (
-                <div className="fixed inset-0 pointer-events-none">
-                    <ReactConfetti
-                        onConfettiComplete={() => setConfetti(false)}
-                        recycle={false}
-                        numberOfPieces={1200}
-                        gravity={0.12}
-                        initialVelocityY={20}
-                        initialVelocityX={10}
-                        tweenDuration={200}
-                    />
-                    <ReactConfetti
-                        recycle={false}
-                        numberOfPieces={800}
-                        confettiSource={{ x: 0, y: 0, w: window.innerWidth, h: window.innerHeight }}
-                        initialVelocityY={-8}
-                        initialVelocityX={5}
-                        gravity={0.15}
-                        tweenDuration={1}
-                    />
-                </div>
-            )}
+            {confetti && <ConfettiOverlay onComplete={() => setConfetti(false)} />}
         </>
+    )
+}
+
+// useCopyConfettiZIndex subscribes to the full app context, so only this mounted-while-shown child may call it.
+function ConfettiOverlay({ onComplete }: { onComplete: () => void }) {
+    const confettiZIndex = useCopyConfettiZIndex()
+    return (
+        <div className="fixed inset-0 pointer-events-none" style={{ zIndex: confettiZIndex }}>
+            <ReactConfetti
+                onConfettiComplete={onComplete}
+                recycle={false}
+                numberOfPieces={1200}
+                gravity={0.12}
+                initialVelocityY={20}
+                initialVelocityX={10}
+                tweenDuration={200}
+            />
+            <ReactConfetti
+                recycle={false}
+                numberOfPieces={800}
+                confettiSource={{ x: 0, y: 0, w: window.innerWidth, h: window.innerHeight }}
+                initialVelocityY={-8}
+                initialVelocityX={5}
+                gravity={0.15}
+                tweenDuration={1}
+            />
+        </div>
     )
 }
 

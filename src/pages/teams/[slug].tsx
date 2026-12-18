@@ -41,6 +41,7 @@ import {
 } from 'components/Stickers/Index'
 import TeamFeatures from 'components/TeamFeatures'
 import SpiritAnimal from 'components/Team/SpiritAnimal'
+import { Combobox } from 'components/OSForm'
 import SmallTeam from 'components/SmallTeam'
 import { normalizeSlug } from 'components/Team/utils'
 import NotFoundPage from 'components/NotFoundPage'
@@ -172,6 +173,7 @@ export default function TeamPage(props: TeamPageProps) {
         teamImage,
         miniCrest,
         slackChannel,
+        emojis,
     } = (team as any)?.attributes || {}
 
     const data = useStaticQuery(graphql`
@@ -239,8 +241,11 @@ export default function TeamPage(props: TeamPageProps) {
                     }
                 }
             }
-            allSlackEmoji {
-                totalCount
+            allSlackEmoji(sort: { fields: name, order: ASC }) {
+                nodes {
+                    name
+                    url
+                }
             }
             allTeamsData: allSqueakTeam(filter: { name: { ne: "Hedgehogs" }, crest: { publicId: { ne: null } } }) {
                 nodes {
@@ -279,7 +284,6 @@ export default function TeamPage(props: TeamPageProps) {
         (node: any) => node?.fields?.slug === `/teams/${slug}/objectives`
     )?.body
     const teamData = data?.allSqueakTeam?.nodes?.find((node: any) => node?.slug === slug)
-    const { totalCount: totalSlackEmojis } = data?.allSlackEmoji || {}
     const allTeams = data?.allTeamsData || { nodes: [] }
     const allAshbyJobPosting = data?.allAshbyJobPosting || { nodes: [] }
     const hasTeam = Boolean((team as any)?.id || teamData || body || objectives)
@@ -335,6 +339,7 @@ export default function TeamPage(props: TeamPageProps) {
             miniCrest: miniCrest?.data ? { file: null, objectURL: miniCrest?.data?.attributes?.url } : undefined,
             spiritAnimal: team?.attributes?.spiritAnimal,
             slackChannel: slackChannel ?? '',
+            emojis: emojis || [],
         },
         onSubmit: async ({
             name,
@@ -349,6 +354,7 @@ export default function TeamPage(props: TeamPageProps) {
             miniCrest,
             spiritAnimal,
             slackChannel: submittedSlackChannel,
+            emojis,
             ...other
         }) => {
             const jwt = await getJwt()
@@ -397,6 +403,7 @@ export default function TeamPage(props: TeamPageProps) {
                 ...(teamLeads ? { leadProfiles: teamLeads.map(({ id }: any) => ({ id })) } : {}),
                 ...(uploadedMiniCrestImage ? { miniCrest: uploadedMiniCrestImage.id } : {}),
                 slackChannel: submittedSlackChannel.trim() || null,
+                emojis: emojis || [],
             }
             if (!team) {
                 await createTeam(updatedTeam)
@@ -577,6 +584,8 @@ export default function TeamPage(props: TeamPageProps) {
         0
 
     const teamEmojis = teamData?.emojis?.filter((emoji) => !!emoji?.name && !!emoji?.localFile?.publicURL)
+    // Matches when the column beside the stats shows something; TeamImage renders nothing without a photo.
+    const hasTeamImage = loading || editing || slug === 'platform-features' || !!teamImage?.image?.data
 
     // Create a map of team names to crest data for quick lookup
     const teamCrestMap = allTeams.nodes.reduce((acc: any, team: any) => {
@@ -756,45 +765,56 @@ export default function TeamPage(props: TeamPageProps) {
                         </div>
                     )}
                     <div
-                        className={`col-span-2 grid @lg/reader-content:grid-cols-2 gap-4 @2xl/reader-content:gap-8 ${
-                            !teamImage?.image?.data && !editing ? '' : ''
+                        className={`col-span-2 grid gap-4 @2xl/reader-content:gap-8 ${
+                            hasTeamImage ? '@lg/reader-content:grid-cols-2' : ''
                         }`}
                     >
-                        <div className="@container/team-stats">
-                            <div className="grid @lg/team-stats:grid-cols-2 gap-4">
-                                <div>
-                                    <Fieldset legend="Pineapple on pizza">
-                                        <PineapplePieChart percentage={pineapplePercentage} />
-                                    </Fieldset>
-                                </div>
+                        {/* Each card grows to fill its row, so a card that wraps onto a row of its own spans the
+                            row instead of leaving an empty space beside it. content-start keeps the cards from
+                            stretching to the height of a taller team photo beside them. */}
+                        <div className="flex flex-wrap content-start gap-4 [&>*]:grow [&>*]:basis-56">
+                            <Fieldset legend="Pineapple on pizza">
+                                <PineapplePieChart percentage={pineapplePercentage} />
+                            </Fieldset>
 
-                                <TeamFeatures teamSlug={slug} />
+                            <SpiritAnimal
+                                spiritAnimal={values.spiritAnimal}
+                                editing={editing}
+                                setFieldValue={setFieldValue}
+                            />
 
-                                <SpiritAnimal
-                                    spiritAnimal={values.spiritAnimal}
-                                    editing={editing}
-                                    setFieldValue={setFieldValue}
+                            {editing && isModerator ? (
+                                <Combobox
+                                    label="Custom emojis"
+                                    description="Emoji updates will appear on the next build."
+                                    placeholder="Search emojis"
+                                    options={(data?.allSlackEmoji?.nodes || []).map((emoji) => ({
+                                        label: emoji.name,
+                                        value: emoji.name,
+                                        image: emoji.url,
+                                    }))}
+                                    value={values.emojis}
+                                    onChange={(emojis) => setFieldValue('emojis', emojis)}
+                                    allowCreate={false}
                                 />
-
-                                <div>
-                                    {teamEmojis?.length > 0 && (
-                                        <Fieldset legend="Custom emojis">
-                                            <ul className="list-none m-0 p-0 mt-2 flex flex-wrap gap-2">
-                                                {teamEmojis?.map(({ name, localFile }) => (
-                                                    <li key={name}>
-                                                        <Tooltip
-                                                            trigger={<img className="h-8" src={localFile?.publicURL} />}
-                                                            delay={0}
-                                                        >
-                                                            :{name}:
-                                                        </Tooltip>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </Fieldset>
-                                    )}
-                                </div>
-                            </div>
+                            ) : (
+                                teamEmojis?.length > 0 && (
+                                    <Fieldset legend="Custom emojis">
+                                        <ul className="list-none m-0 p-0 mt-2 flex flex-wrap gap-2">
+                                            {teamEmojis.map(({ name, localFile }) => (
+                                                <li key={name}>
+                                                    <Tooltip
+                                                        trigger={<img className="h-8" src={localFile?.publicURL} />}
+                                                        delay={0}
+                                                    >
+                                                        :{name}:
+                                                    </Tooltip>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </Fieldset>
+                                )
+                            )}
                         </div>
 
                         {loading ? (
@@ -812,6 +832,8 @@ export default function TeamPage(props: TeamPageProps) {
                             />
                         )}
                     </div>
+
+                    <TeamFeatures teamSlug={slug} className="col-span-2" />
                 </div>
 
                 <Fieldset legend="Members">

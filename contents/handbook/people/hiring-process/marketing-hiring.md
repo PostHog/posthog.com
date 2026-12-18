@@ -7,7 +7,7 @@ hideAnchor: true
 
 ## Marketing hiring at PostHog
 
-Our <SmallTeam slug="marketing" /> is small and we don't hire into this team very often. Please check our [careers page](/careers) for our open roles. 
+Our <SmallTeam slug="developer-marketing" /> is small and we don't hire into this team very often. Please check our [careers page](/careers) for our open roles. 
 
 ### What we are looking for in marketing hires
 
@@ -24,17 +24,17 @@ Beyond the specific skills listed in the job description, we always generally lo
 
 #### 1. Culture interview
 
-This is our standard culture interview with the People & Ops team. We will at this stage also ask for work samples or portfolios, to get a better feeling for the work a candidate has done in the past. 
+This is our standard culture interview with the <SmallTeam slug="people">People & Ops team</SmallTeam>. We will at this stage also ask for work samples or portfolios, to get a better feeling for the work a candidate has done in the past. 
 
 #### 2. Technical interview and portfolio review
 
-The [technical interview](/handbook/people/hiring-process#2-technical-interview-with-the-hiring-manager) round usually lasts 45-60 minutes and usually involves two of our team members. They will ask questions around background and previous experience, as well as some scenario-based questions. At the end, they will leave time to answer any open questions. 
+The [technical interview](/handbook/people/hiring-process/interview-stages#2-technical-interview-with-the-hiring-manager) round usually lasts 45-60 minutes and usually involves two of our team members. They will ask questions around background and previous experience, as well as some scenario-based questions. At the end, they will leave time to answer any open questions. 
 
 If relevant, we'll go through a candidate's portfolio. 
 
 #### 3. Marketing SuperDay
 
-The final stage of our interview process is the PostHog [SuperDay](/handbook/people/hiring-process#4-posthog-superday). This is a paid full day of work, which we can flexibly arrange around your schedule. 
+The final stage of our interview process is the PostHog [SuperDay](/handbook/people/hiring-process/interview-stages#4-posthog-superday). This is a paid full day of work, which we can flexibly arrange around your schedule. 
 
 The task will usually be actual marketing work, involving creating a piece of content or talking to customers, though we don't actually publish the work. We usually give a fairly open-ended task, where it is up to you to decide how you want to prioritize and tackle it. 
 

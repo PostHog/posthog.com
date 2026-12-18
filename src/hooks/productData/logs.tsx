@@ -36,7 +36,7 @@ export const logs = {
     // forumTopicId: /* create topic, then uncomment community menu item below */,
     color: PRODUCT_COLORS.logs,
     colorSecondary: 'green-2',
-    wizardSupport: 'Coming soon',
+    wizardSupport: true,
     includeAddonRates: true,
     // From contents/docs/logs/pricing.mdx
     pricingDescription:
@@ -240,7 +240,7 @@ export const logs = {
         title: 'MCP',
         headline: 'Debug logs from your editor',
         description:
-            'Let your coding agent query logs, mine patterns, and manage alerts from Cursor, Claude Code, VS Code, or any MCP-compatible agent.',
+            'Let your coding agent query logs, mine patterns, and manage alerts from Claude Code, Codex, Grok Build, VS Code, or any MCP-compatible agent.',
     },
     // Description from contents/docs/logs/installation/index.mdx
     installation: {

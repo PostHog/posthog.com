@@ -255,7 +255,7 @@ export const features = {
         title: 'MCP',
         headline: 'Manage surveys from your editor',
         description:
-            'Create, update, and analyze surveys from Cursor, Claude Code, VS Code, or any MCP-compatible agent.',
+            'Create, update, and analyze surveys from Claude Code, Codex, Grok Build, VS Code, or any MCP-compatible agent.',
         icon: <IconPlug />,
         color: 'salmon',
         features: [

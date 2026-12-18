@@ -1953,25 +1953,32 @@ body.light {
 .mermaid-container {
     @apply my-4;
     .messageText,
+    .labelText,
+    .loopText,
+    .titleText,
+    .state-start,
     tspan {
-        @apply dark:!fill-white;
+        @apply !fill-primary;
     }
     .sgraph rect {
         stroke-dasharray: 5;
-        stroke: #000 !important;
         fill-opacity: 0 !important;
         stroke-width: 3px !important;
+        @apply !stroke-primary;
     }
     .label,
     .label .nodeLabel,
+    .edgeLabel,
     .cluster .cluster-label .nodeLabel {
-        @apply dark:!text-white;
+        @apply !text-primary;
+    }
+    .edgeLabel,
+    .edgeLabel p,
+    .labelBkg {
+        @apply !bg-primary;
     }
     .nodes .table span {
         @apply !text-secondary;
-    }
-    .loopText {
-        @apply dark:!fill-light !stroke-light;
     }
     #flowchart-pointStart,
     #flowchart-pointEnd,
@@ -1981,18 +1988,19 @@ body.light {
     .arrowMarkerPath,
     marker,
     marker path {
-        @apply dark:!fill-light dark:!stroke-light;
+        @apply !fill-primary !stroke-primary;
     }
     path.flowchart-link,
     path.path,
+    path.transition,
     .root .clusters .cluster rect,
     line {
-        @apply dark:!stroke-light;
+        @apply !stroke-primary;
     }
-    g rect,
+    g rect:not(.task),
     g polygon,
     g.node path {
-        @apply dark:!fill-accent;
+        @apply !fill-accent !stroke-secondary;
     }
 
     line-height: 1;
@@ -2430,10 +2438,6 @@ li.squeak-left-border {
 .cursor-play {
     cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" width="45" height="45" viewBox="0 0 33 33"><g fill="%23fff" filter="url(%23a)"><path fill-rule="evenodd" d="M16.25 6.75a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm-10 8.5c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10Z" clip-rule="evenodd"/><path d="M14.25 18.054v-5.608a.5.5 0 0 1 .782-.413l4.112 2.804a.5.5 0 0 1 0 .826l-4.112 2.804a.5.5 0 0 1-.782-.413Z"/></g><defs><filter id="a" width="32" height="32" x=".25" y=".25" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" result="hardAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/><feOffset dy="1"/><feGaussianBlur stdDeviation="3"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0"/><feBlend in2="BackgroundImageFix" result="effect1_dropShadow_15894_119681"/><feBlend in="SourceGraphic" in2="effect1_dropShadow_15894_119681" result="shape"/></filter></defs></svg>'),
         auto;
-}
-
-.pizza-swiper {
-    @apply py-5 relative;
 }
 
 .swiper-wrapper {

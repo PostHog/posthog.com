@@ -3,6 +3,7 @@ import { IconCopy, IconChevronRight, IconCheck, IconArrowUpRight } from '@postho
 import { useToast } from '../../context/Toast'
 import Link from 'components/Link'
 import ZoomHover from 'components/ZoomHover'
+import Audience from 'components/Docs/Audience'
 import { useCopyConfettiZIndex, fireCopyConfetti } from './confetti'
 
 export type InlineCommandProps = {
@@ -88,15 +89,16 @@ export function InlineCommand({
                 </button>
             </ZoomHover>
             {!slim && (
-                <Link
-                    to={secondaryTo}
-                    state={{ newWindow: true }}
-                    data-md-export="skip"
-                    className="group relative -top-2 flex gap-px justify-center items-center pt-3 pr-2 pl-5 pb-1 text-xs text-secondary hover:text-primary mx-1.5 border-b border-x border-primary bg-accent/50 hover:bg-hover/100 rounded-b-md text-center"
-                >
-                    Learn more
-                    <IconArrowUpRight className="invisible group-hover:visible inline-block size-3 opacity-75 relative" />
-                </Link>
+                <Audience.Humans>
+                    <Link
+                        to={secondaryTo}
+                        state={{ newWindow: true }}
+                        className="group relative -top-2 flex gap-px justify-center items-center pt-3 pr-2 pl-5 pb-1 text-xs text-secondary hover:text-primary mx-1.5 border-b border-x border-primary bg-accent/50 hover:bg-hover/100 rounded-b-md text-center"
+                    >
+                        Learn more
+                        <IconArrowUpRight className="invisible group-hover:visible inline-block size-3 opacity-75 relative" />
+                    </Link>
+                </Audience.Humans>
             )}
         </div>
     )

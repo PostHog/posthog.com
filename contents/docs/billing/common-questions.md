@@ -22,6 +22,10 @@ It's also confidence that your data is safe, that there's a team of on-call engi
 
 Recording the session without slowing your product down, masking private data on the device, storing the recording, and playback for everyone on your team. Check our breakdown of [what you pay for per recording](/docs/billing/what-you-pay-for-per-recording) for a detailed explanation of each step.
 
+## What does the price of a feature flag include?
+
+Answering on every page load, giving each user the same answer every time, targeting on your user data, and keeping your product working when something fails. It also covers the tools your team uses to change flags and see what they did. You pay per `/flags` request, not per flag, and experiments bill as flag requests too. Check our breakdown of [what you pay for per feature flag](/docs/billing/what-you-pay-for-per-feature-flag) for a detailed explanation of each step.
+
 ## Do projects share usage and free allowances?
 
 Yes. Billing is organization-wide, so usage from all projects in an organization is combined into one bill with one free allowance. For example, if your development, staging, and production projects each send 400,000 events in a month, that counts as 1.2 million events, not three separate free tiers.
@@ -42,13 +46,13 @@ Yes, you can set a billing limit for most of PostHog's products in your organiza
 
 ## Are events or replays dropped when I reach billing limits?
 
-Yes, PostHog drops data after you go over your billing limit. To capture more during the current billing period, you need to raise your billing limits. For future billing periods, you can tune your PostHog implementation to limit the number of [events](/tutorials/fewer-unwanted-events) or [session replays](/tutorials/limit-session-recordings) you capture.
+Yes, PostHog drops data after you go over your billing limit and any [grace period](/docs/billing/limits-alerts#grace-period-after-you-reach-a-limit) ends. Data stored during the grace period becomes billable if you raise the limit later in the same billing period. To capture more during the current billing period, you need to raise your billing limits. For future billing periods, you can tune your PostHog implementation to limit the number of [events](/tutorials/fewer-unwanted-events) or [session replays](/tutorials/limit-session-recordings) you capture.
 
 ## What does each product bill for?
 
 PostHog bills only what it ingests, which means data it **receives** and **stores**. 
 
-Events that a [transformation](/docs/data-pipelines/transformations/drop-events) drops, or that arrive after you reach a [billing limit](/docs/billing/limits-alerts), are not stored, so they are free. Events that another product bills, like `$exception`, don't also bill as Product Analytics events.
+Events that a [transformation](/docs/data-pipelines/transformations/drop-events) drops, or that arrive after your [billing limit](/docs/billing/limits-alerts)'s [grace period](/docs/billing/limits-alerts#grace-period-after-you-reach-a-limit) ends, are not stored, so they are free. Events that another product bills, like `$exception`, don't also bill as Product Analytics events.
 
 | [Product Analytics](/product-analytics/pricing), billed per event | Billed |
 | --- | --- |

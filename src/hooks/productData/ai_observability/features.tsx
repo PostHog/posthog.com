@@ -155,33 +155,33 @@ export const features = {
             },
         ],
     },
-    // Copy grounded in /docs/ai-observability/clusters.
-    clusters: {
-        title: 'Clusters',
+    // Copy grounded in /docs/ai-observability/patterns.
+    patterns: {
+        title: 'Patterns',
         headline: 'Discover patterns without reading every conversation',
         description:
-            'Clusters group similar traces automatically and give each group a name, so you can see what users ask your AI to do – and where it struggles – at a glance.',
+            'Patterns group similar traces automatically and give each group a name, so you can see what users ask your AI to do – and where it struggles – at a glance. Tell PostHog what the traces in a pattern should have in common, such as user intent or where things went wrong.',
         icon: <IconSparkles />,
         color: 'purple',
         images: [
             {
                 src: 'https://res.cloudinary.com/dmukukwp6/image/upload/Screenshot_2026_08_12_at_5_18_24_PM_76f6c708fa.png',
-                alt: 'The clusters map with AI-named groups of traces and per-cluster metrics',
+                alt: 'The pattern map with AI-named groups of traces and per-pattern metrics',
             },
         ],
         features: [
             {
                 title: 'AI-written summaries',
-                description: 'Each cluster gets a generated title and description of what its traces share',
+                description: 'Each pattern gets a generated title and description of what its traces share',
             },
             {
-                title: 'Metrics per cluster',
+                title: 'Metrics per pattern',
                 description:
                     'Average cost, latency, tokens, and error rate per group – expensive or failing patterns stand out',
             },
             {
                 title: 'Outliers flagged',
-                description: 'Traces that fit no cluster are surfaced as unusual behavior',
+                description: 'Traces that fit no pattern are surfaced as unusual behavior',
             },
         ],
     },
@@ -449,7 +449,7 @@ export const features = {
         title: 'MCP',
         headline: 'Query LLM traces from your editor',
         description:
-            'Check LLM costs, monitor errors, and analyze model performance from Cursor, Claude Code, VS Code, or any MCP-compatible agent.',
+            'Check LLM costs, monitor errors, and analyze model performance from Claude Code, Codex, Grok Build, VS Code, or any MCP-compatible agent.',
         icon: <IconPlug />,
         color: 'blue',
         features: [

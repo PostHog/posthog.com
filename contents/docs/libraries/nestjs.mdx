@@ -34,7 +34,41 @@ bun add posthog-node@6
 
 The `PostHogInterceptor` is a NestJS interceptor that automatically propagates context (session ID, distinct ID, request metadata) to all `posthog.capture()` calls within a request. It uses `AsyncLocalStorage` under the hood for per-request isolation.
 
-In your `main.ts`, create a PostHog client and register the interceptor globally:
+### Create a PostHog module
+
+Use one PostHog client for the full life of your app. Create a global module that provides the client to the rest of your app and calls `shutdown()` when the app stops. `shutdown()` stops feature flag polling and sends events that are still in the queue:
+
+```ts file=posthog.module.ts
+import { Global, Module, OnApplicationShutdown } from '@nestjs/common'
+import { PostHog } from 'posthog-node'
+
+@Global()
+@Module({
+  providers: [
+    {
+      provide: PostHog,
+      useFactory: () =>
+        new PostHog('<ph_project_token>', {
+          host: '<ph_client_api_host>',
+        }),
+    },
+  ],
+  exports: [PostHog],
+})
+export class PostHogModule implements OnApplicationShutdown {
+  constructor(private readonly posthog: PostHog) {}
+
+  async onApplicationShutdown() {
+    await this.posthog.shutdown()
+  }
+}
+```
+
+Add `PostHogModule` to the `imports` of your `AppModule`.
+
+### Register the interceptor
+
+In your `main.ts`, get the PostHog client from the app and register the interceptor globally. Call `enableShutdownHooks()` so that NestJS runs `onApplicationShutdown()` when the process gets a termination signal, such as `SIGTERM`:
 
 ```ts file=main.ts
 import { NestFactory } from '@nestjs/core'
@@ -45,11 +79,10 @@ import { AppModule } from './app.module'
 async function bootstrap() {
   const app = await NestFactory.create(AppModule)
 
-  const posthog = new PostHog('<ph_project_token>', {
-    host: '<ph_client_api_host>',
-  })
+  const posthog = app.get(PostHog)
 
   app.useGlobalInterceptors(new PostHogInterceptor(posthog))
+  app.enableShutdownHooks()
 
   await app.listen(3000)
 }

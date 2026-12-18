@@ -1,11 +1,4 @@
-const algoliaConfig = require('./gatsby/algoliaConfig')
-const {
-    PUBLISHED_SDK_REFERENCES,
-    isNoindexSdkReference,
-    isSdkReferenceFile,
-} = require('./gatsby/sdkMarkdownReferences')
-const qs = require('qs')
-const pLimit = require('p-limit')
+const { isNoindexSdkReference, isSdkReferenceFile } = require('./gatsby/sdkMarkdownReferences')
 
 require('dotenv').config({
     path: `.env.${process.env.NODE_ENV}.local`,
@@ -15,52 +8,26 @@ require('dotenv').config({
     path: `.env.${process.env.NODE_ENV}`,
 })
 
-const getQuestionPages = async (base) => {
-    const limit = pLimit(3)
+if (process.env.NODE_ENV === 'production') {
+    const fileSource = module.require('gatsby-source-filesystem/create-file-node')
+    const limitFileReads = module.require('p-limit')(64)
+    const { createFileNode } = fileSource
+    fileSource.createFileNode = (...args) => limitFileReads(createFileNode, ...args)
 
-    const fetchQuestions = async (page) => {
-        // Only need permalink for the sitemap — avoid populate:* payload
-        const questionQuery = qs.stringify({
-            fields: ['permalink'],
-            filters: { forumTopic: { id: { $notNull: true } } },
-            pagination: {
-                page,
-                pageSize: 100,
-            },
-        })
+    const cpus = module.require('node:os').availableParallelism()
+    if (cpus > 10) process.env.GATSBY_CPU_COUNT ??= String(Math.ceil(cpus / 2))
 
-        for (let attempt = 1; attempt <= 3; attempt++) {
-            try {
-                const response = await fetch(`${process.env.GATSBY_SQUEAK_API_HOST}/api/questions?${questionQuery}`)
-
-                if (!response.ok) {
-                    throw new Error(`HTTP error! Status: ${response.status}, Text: ${await response.text()}`)
-                }
-
-                return response.json()
-            } catch (error) {
-                if (attempt === 3) {
-                    console.error(`Failed to fetch questions after 3 attempts: ${error.message}`)
-                    throw error
-                }
-                console.log(`Attempt ${attempt} failed: ${error.message}. Retrying...`)
-                await new Promise((resolve) => setTimeout(resolve, 1000 * attempt))
-            }
-        }
+    if (process.env.GATSBY_WORKER_POOL_WORKER) {
+        module.require('gatsby/dist/utils/cache-lmdb').default.getStore()
     }
+}
 
-    const initialResponse = await fetchQuestions(1)
-    const totalPages = initialResponse.meta.pagination.pageCount
+const algoliaConfig = require('./gatsby/algoliaConfig')
+const { appId, apiKey, indexName } = algoliaConfig.options
+const indexSearch = Boolean(appId && apiKey && indexName)
 
-    const allResponses = await Promise.all(
-        Array.from({ length: totalPages }, (_, i) => limit(() => fetchQuestions(i + 1)))
-    )
-
-    const questions = allResponses.flatMap((response) =>
-        response.data.map((question) => ({ path: `${base}/forum/p/${question.attributes.permalink}` }))
-    )
-
-    return questions
+if (!indexSearch) {
+    console.warn('No Algolia keys present in environment, skipping sending information to algolia')
 }
 
 module.exports = {
@@ -78,7 +45,7 @@ module.exports = {
     },
     flags: {
         DEV_SSR: false,
-        PARALLEL_SOURCING: process.env.NODE_ENV === 'development',
+        PARALLEL_SOURCING: true,
     },
     siteMetadata: {
         title: 'PostHog',
@@ -102,12 +69,7 @@ module.exports = {
             resolve: `gatsby-source-squeak`,
             options: {
                 apiHost: process.env.GATSBY_SQUEAK_API_HOST,
-            },
-        },
-        {
-            resolve: `gatsby-mapbox-locations`,
-            options: {
-                mapboxToken: process.env.MAPBOX_TOKEN,
+                sourceForumPosts: indexSearch,
             },
         },
         {
@@ -244,24 +206,14 @@ module.exports = {
                     return site.siteMetadata.siteUrl
                 },
                 resolvePages: async ({ allSitePage: { nodes: allPages }, site }) => {
-                    // Versioned SDK reference pages age out of the build, so keep them out of the sitemap.
-                    const VERSIONED_SDK_REFERENCE = /^\/docs\/references\/[a-z0-9-]+-(\d|latest)/
-
-                    // These SDKs' HogRef pages redirect to their Markdown references (see vercel.json).
-                    const isRedirectedSdkReference = (path) =>
-                        PUBLISHED_SDK_REFERENCES.some(
-                            (id) =>
-                                path === `/docs/references/${id}` ||
-                                path.startsWith(`/docs/references/${id}/`) ||
-                                path.startsWith(`/docs/references/${id}-`)
-                        )
+                    // Forum, legacy questions and community pages send X-Robots-Tag: noindex (see vercel.json).
+                    const NOINDEX_APP_PAGE = /^\/(forum|questions|community)(\/|$)/
 
                     const transformedPages = allPages
                         .filter(
                             ({ path }) =>
-                                !VERSIONED_SDK_REFERENCE.test(path) &&
-                                !isNoindexSdkReference(path) &&
-                                !isRedirectedSdkReference(path)
+                                // File system route templates (e.g. /startups/[...slug]) are not real pages
+                                !path.includes('[') && !NOINDEX_APP_PAGE.test(path) && !isNoindexSdkReference(path)
                         )
                         .map(({ path }) => {
                             return {
@@ -283,9 +235,7 @@ module.exports = {
                         path: `${site.siteMetadata.siteUrl}/plugins/` + plugin.name.toLowerCase().replace(/ /g, '-'),
                     }))
 
-                    const questionPages = await getQuestionPages(site.siteMetadata.siteUrl)
-
-                    return [...transformedPages, ...questionPages, ...plugins]
+                    return [...transformedPages, ...plugins]
                 },
                 serialize: async ({ path }) => {
                     let changefreq = 'monthly'
@@ -552,8 +502,6 @@ module.exports = {
         // {
         //     resolve: 'gatsby-plugin-no-sourcemaps',
         // },
-        ...(!process.env.GATSBY_ALGOLIA_APP_ID || !process.env.ALGOLIA_API_KEY || !process.env.GATSBY_ALGOLIA_INDEX_NAME
-            ? []
-            : [algoliaConfig]),
+        ...(indexSearch ? [algoliaConfig] : []),
     ],
 }

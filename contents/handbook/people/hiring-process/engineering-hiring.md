@@ -7,7 +7,7 @@ hideAnchor: true
 
 ## Engineering hiring at PostHog
 
-Engineers make up around 60% of our team, and we are almost always hiring for Engineering roles. This page provides internal documentation on our engineering hiring process, including roles and best practices for interviewers. You can find all open roles at PostHog on our [careers page](https://posthog.com/careers), in case you want to [refer](https://posthog.com/handbook/people/hiring-process#referrals) someone.
+Engineers make up around 60% of our team, and we are almost always hiring for Engineering roles. This page provides internal documentation on our engineering hiring process, including roles and best practices for interviewers. You can find all open roles at PostHog on our [careers page](https://posthog.com/careers), in case you want to [refer](https://posthog.com/handbook/people/hiring-process/referrals) someone.
 
 ### What we are looking for in engineering hires
 
@@ -33,11 +33,11 @@ You can find more information regarding the hiring process [in the handbook](htt
 
 #### Culture screen 
 
-The culture screen is handled by the Talent team. Normally this is a 20-30 min call where they make an initial assessment for the candidate's fit for the job, culture, communication style, and sort all logistics.
+The culture screen is handled by the <SmallTeam slug="talent">Talent team</SmallTeam>. Normally this is a 20-30 min call where they make an initial assessment for the candidate's fit for the job, culture, communication style, and sort all logistics.
 
 #### Technical screen
 
-The [technical interview](/handbook/people/hiring-process#2-technical-interview-with-the-hiring-manager) is an hour-long technical interview with one of our engineers. This might be architecture design or diving more into past technical experiences in more of a workshop style. No whiteboarding or brain teasers. We share our [guide to preparing for the technical screen](/handbook/people/hiring-process/engineering-tech-screen) with candidates so they know what mindset to bring.
+The [technical interview](/handbook/people/hiring-process/interview-stages#2-technical-interview-with-the-hiring-manager) is an hour-long technical interview with one of our engineers. This might be architecture design or diving more into past technical experiences in more of a workshop style. No whiteboarding or brain teasers. We share our [guide to preparing for the technical screen](/handbook/people/hiring-process/engineering-tech-screen) with candidates so they know what mindset to bring.
 
 Sometimes when you get part of the way into a technical interview it becomes clear that the person is not a fit. Because rejecting candidates needs to be done in a specific way, please continue the interview as usual and do not reject on the call. It's okay to end the interview a bit early - interviews often don't take the entire time, and it's okay to give this caveat ahead of every technical interview.
 
@@ -47,11 +47,11 @@ You should use <PrivateLink url="[https://github.com/Posthog-Interviews/superday
 
 #### Culture & motivation chat
 
-A member of our [Blitzscale](/teams/blitzscale) team – Raquel, Ben, or Paul, depending on scheduling – will meet with the candidate for a 20-25 min chat to dive deeper into culture and motivation. 
+A member of our <SmallTeam slug="blitzscale">Blitzscale</SmallTeam> team – Raquel, Ben, or Paul, depending on scheduling – will meet with the candidate for a 20-25 min chat to dive deeper into culture and motivation. 
 
 #### Engineering SuperDay
 
-The final stage of our interview process is the PostHog [SuperDay](/handbook/people/hiring-process#4-posthog-superday). This is a paid full day of work, which we can flexibly arrange around the candidate's schedule. We share our [guide to preparing for the engineering SuperDay](/handbook/people/hiring-process/engineering-superday) with candidates so they know what to expect.
+The final stage of our interview process is the PostHog [SuperDay](/handbook/people/hiring-process/interview-stages#4-posthog-superday). This is a paid full day of work, which we can flexibly arrange around the candidate's schedule. We share our [guide to preparing for the engineering SuperDay](/handbook/people/hiring-process/engineering-superday) with candidates so they know what to expect.
 
 For full-stack roles, the task involves building a small web service (both backend and frontend) over a full day. The task is designed to be _too much_ work for one person to complete in a day, in order to get a sense of their ability to prioritize (and ship!). 
 
@@ -60,10 +60,10 @@ Each engineering SuperDay will have a SuperDay buddy, this person will conduct t
 An engineering SuperDay usually looks like this (_there is a degree of flexibility due to time zone differences)_:
 
 *   An invitation to a personal Slack channel for the SuperDay, which we'll use throughout the day
-   * This will include:- the talent team, cofounders, a Blitzscale Team member or relevant Group Lead, the hiring lead, & the SuperDay buddy      
+   * This will include:- the <SmallTeam slug="talent">talent team</SmallTeam>, cofounders, a <SmallTeam slug="blitzscale" /> member or relevant Group Lead, the hiring lead, & the SuperDay buddy      
 *   Time to focus on the task
 *   An interview with the SuperDay buddy
-*   A chat with a Blitzscale Team member or relevant Group Lead
+*   A chat with a <SmallTeam slug="blitzscale" /> member or relevant Group Lead
 *   Wrapping up – at the end of the work day, they'll send us what they've built, along with a summary
 
 Usually the Superday buddy will review the output, but they can ask other engineers for input when needed, and we'll get back to the candidate with our final decision ASAP (always within a few days).
@@ -80,9 +80,9 @@ AI tools are not allowed in the debugging session. We want to see how the candid
 
 As PostHog grows and our hiring goals get bigger and bigger, to achieve that we will need more people taking interviews and assessing people in those interviews. As we scale, it's important that we maintain a calibration across interviewers by onboarding each new interviewer to the interviewing process carefully. 
 
-If you wish to get involved in interviewing, you can request so by contacting the talent team using the @talent-folks handle in Slack in the #team-talent channel. Please note, that if you are in your first 90 days at PostHog, you should not be focussing on interviewing and focus on ramping up and onboarding successfully. Even shadowing interviews can be distracting, so consider even leaving these until after your first 90 days.
+If you wish to get involved in interviewing, you can request so by contacting the <SmallTeam slug="talent">talent team</SmallTeam> using the @talent-folks handle in Slack in the #team-talent channel. Please note, that if you are in your first 90 days at PostHog, you should not be focussing on interviewing and focus on ramping up and onboarding successfully. Even shadowing interviews can be distracting, so consider even leaving these until after your first 90 days.
 
-Once you have let the talent team know, you'll work closely with a Talent Partner to get you up to speed. This will involve them scheduling you to shadow at least two live technical screens with two of our most experienced interviewers. They will also share with you the relevant watching and reading materials that should be consumed before conducting your first interview. Your very first interview will be shadowed by one of our experienced interviewers and they will give you feedback, on both their assessment of the candidate interviewed and then how you did. Based on how this goes, either you can get another interview shadowed by another engineer for more feedback, or you can go out on your own. 
+Once you have let the <SmallTeam slug="talent">talent team</SmallTeam> know, you'll work closely with a Talent Partner to get you up to speed. This will involve them scheduling you to shadow at least two live technical screens with two of our most experienced interviewers. They will also share with you the relevant watching and reading materials that should be consumed before conducting your first interview. Your very first interview will be shadowed by one of our experienced interviewers and they will give you feedback, on both their assessment of the candidate interviewed and then how you did. Based on how this goes, either you can get another interview shadowed by another engineer for more feedback, or you can go out on your own. 
 
 ### Your first interview alone
 
@@ -102,5 +102,5 @@ You should try and keep your approach relatively consistent for the first 5-10 i
 
 - Regularly shadow other interviewers, have other interviewers shadow you. Give each other feedback
 - Speak with Talent Partners, ask for their feedback
-- Ask Blitzscale Team members or relevant Group Leads why they gave specific scores about candidates you interviewed
+- Ask <SmallTeam slug="blitzscale" /> members or relevant Group Leads why they gave specific scores about candidates you interviewed
 - Keep track of how the candidates you have assessed get on in the later stages 

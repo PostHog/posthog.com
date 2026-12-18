@@ -22,7 +22,9 @@ Each run follows four steps:
 3. **Score the output** – Use code checks, an LLM judge, or your existing evaluation library.
 4. **Upload the results** – Send the items and scores to PostHog, then mark the experiment complete.
 
-A _scorer_ defines what a result means: its name, value type, and passing rule. A **reported scorer** records scores calculated by your evaluation code and reported to PostHog, such as whether your agent selected the expected tool. With a [**composite scorer**](/docs/ai-evals/scorers#combine-scores-with-a-composite-scorer), PostHog calculates a score from other reported scores for the same item.
+An **item scorer** scores one test case. For example, did the support agent look up the right order? Your code can report the result, or PostHog can [combine several checks on the same item](/docs/ai-evals/scorers#combine-scores-with-a-composite-scorer).
+
+An [**experiment scorer**](/docs/ai-evals/scorers#score-a-whole-experiment) gives the whole run a score. Use it to compare two versions of your agent on the same cases. If the score drops, open the run to see which checks got worse.
 
 ## Run your first experiment
 
@@ -656,7 +658,9 @@ Complete the experiment after the uploads succeed, or mark it as failed if the r
 <a id="read-scores-alongside-coverage"></a>
 <a id="use-results-in-your-ci"></a>
 
-See [Experiments](/docs/ai-evals/experiments) to compare runs, check coverage, and use results in your CI. After upload, you can [edit an experiment item or its reported scores](/docs/ai-evals/experiments#edit-experiment-items-and-results).
+After you change your agent, run the same cases again. In [**Experiments**](https://app.posthog.com/ai-evals/evaluations/offline/experiments), select the original run and the new run, then click **Compare experiments**. Choose the original run as your **Baseline** to see how each score changed. The [support agent example](/docs/ai-evals/experiments#compare-experiments-against-a-baseline) shows how to read the difference.
+
+You can also [check how many items have scores](/docs/ai-evals/experiments#read-scores-alongside-coverage), [edit an item or its scores](/docs/ai-evals/experiments#edit-experiment-items-and-results), or [use the results in CI](/docs/ai-evals/experiments#use-results-in-your-ci).
 
 ## Use a PostHog dataset (optional)
 
@@ -683,7 +687,7 @@ For each step, see [Create the composite](/docs/ai-evals/scorers#create-the-comp
 
 ## Use MCP
 
-Use the [PostHog MCP server](/docs/model-context-protocol) to create scorers, manage datasets, and upload experiments from your AI agent. For composites, include the pinned inputs and a `calculate: true` request for each item.
+Use the [PostHog MCP server](/docs/model-context-protocol) to create scorers, manage datasets, and upload experiments from your AI agent. For item composites, include the pinned inputs and a `calculate: true` request for each item.
 
 ## Data retention
 

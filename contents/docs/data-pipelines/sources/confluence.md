@@ -23,22 +23,32 @@ Once the syncs are complete, you can start using Confluence data in PostHog.
 
 ## Available tables
 
-| Table             | Description            | Sync method  |
-| ----------------- | ---------------------- | ------------ |
-| `spaces`          | Confluence spaces      | Full refresh |
-| `pages`           | Pages across your site | Full refresh |
-| `blogposts`       | Blog posts             | Full refresh |
-| `attachments`     | Attachments            | Full refresh |
-| `tasks`           | Tasks                  | Full refresh |
-| `labels`          | Labels                 | Full refresh |
-| `footer_comments` | Footer comments        | Full refresh |
-| `inline_comments` | Inline comments        | Full refresh |
+| Table                  | Description                                           | Sync method  |
+| ---------------------- | ----------------------------------------------------- | ------------ |
+| `spaces`               | Confluence spaces                                     | Full refresh |
+| `pages`                | Pages across your site                                | Full refresh |
+| `blogposts`            | Blog posts                                            | Full refresh |
+| `attachments`          | Attachments                                           | Full refresh |
+| `tasks`                | Tasks                                                 | Full refresh |
+| `labels`               | Labels                                                | Full refresh |
+| `footer_comments`      | Footer comments                                       | Full refresh |
+| `inline_comments`      | Inline comments                                       | Full refresh |
+| `page_permissions`     | Direct read and update restrictions on each page      | Full refresh |
+| `blogpost_permissions` | Direct read and update restrictions on each blog post | Full refresh |
+| `page_versions`        | Edit history of each page                             | Full refresh |
+| `blogpost_versions`    | Edit history of each blog post                        | Full refresh |
+| `groups`               | User groups on your site                              | Full refresh |
+| `group_members`        | Members of each user group                            | Full refresh |
+| `page_views`           | Total views of each page                              | Full refresh |
+| `page_viewers`         | Distinct viewers of each page                         | Full refresh |
 
 **Incremental** tables sync only new or updated records on each run. **Full refresh** tables reload all data on each sync.
 
 ## Sync limitations
 
-All Confluence tables are full refresh only. The Confluence Cloud v2 list endpoints do not expose a server-side timestamp filter, so each sync reloads the full collection.
+All Confluence tables are full refresh only. The Confluence Cloud REST API list endpoints do not expose a server-side timestamp filter, so each sync reloads the full collection. Most tables use the v2 API. The `groups`, `group_members`, `page_views`, and `page_viewers` tables use the v1 API, because the v2 API does not have group or analytics endpoints.
+
+The `page_permissions`, `blogpost_permissions`, `page_versions`, `blogpost_versions`, `group_members`, `page_views`, and `page_viewers` tables are off by default. Each sync makes one or more requests for every page, blog post, or group, so these tables can take a long time to sync on a large site. Enable them when you need this data.
 
 ## Configuration
 

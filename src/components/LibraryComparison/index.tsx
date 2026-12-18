@@ -4,7 +4,7 @@ import CheckIcon from '../../images/check.svg'
 import XIcon from '../../images/x.svg'
 import Link from '../Link'
 import OSTable from '../OSTable'
-import { PUBLISHED_SDK_LIST } from '../SdkReferences/utils'
+import { PUBLISHED_SDK_LIST } from 'lib/sdkReferences'
 
 type LibraryNode = {
     fields: {
@@ -35,9 +35,7 @@ const referenceSdk = (sdk: string, title: string, features: LibraryFeatures): Li
     fields: { slug: `/docs/libraries/${sdk}` },
     frontmatter: { title, features },
 })
-const REFERENCE_SDKS: LibraryNode[] = PUBLISHED_SDK_LIST.map((sdk) =>
-    referenceSdk(sdk.slug, sdk.label, sdk.features)
-)
+const REFERENCE_SDKS: LibraryNode[] = PUBLISHED_SDK_LIST.map((sdk) => referenceSdk(sdk.slug, sdk.label, sdk.features))
 
 export const LibraryComparison = () => {
     const {

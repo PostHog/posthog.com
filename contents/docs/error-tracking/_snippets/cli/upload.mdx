@@ -1,10 +1,10 @@
 ```bash
 # Upload injected sourcemaps to their release
-posthog-cli sourcemap upload --directory ./path/to/assets --release-name my-app --release-version 1.2.3 --build 42
+hog error-tracking upload ./path/to/assets --release-name my-app --release-version 1.2.3
 ```
 
-The CLI will create or reuse the [release](/docs/error-tracking/releases) for the detected or supplied release name and version. The CLI will try to detect release name and version information, but you can set them explicitly with `--release-name` and `--release-version`. We recommend setting the release name, and letting the CLI detect the version, if your project is continuously deployed (the version will be the git commit hash at build time).
+hog creates or reuses the [release](/docs/error-tracking/releases) for the detected or supplied release name and version. hog tries to detect the release name and version from Git and your CI provider, but you can set them explicitly with `--release-name` and `--release-version`. We recommend setting the release name, and letting hog detect the version, if your project is continuously deployed (the version will be the git commit hash at build time).
 
-You can also pass `--build` to record a build number (e.g. `CFBundleVersion` on iOS, `versionCode` on Android) as release metadata. This is optional — when omitted, no build info is recorded.
+You can also pass `--build` to add a build number (e.g. `CFBundleVersion` on iOS, `versionCode` on Android) to the release version, as `<version>+<build>`. This is optional.
 
-> **💡 Tip:** You can use `--delete-after` option to clean up sourcemaps after uploading them.
+> **💡 Tip:** You can use the `--delete-after` option to clean up sourcemaps after uploading them. To inject and upload in one command, use `hog error-tracking process ./path/to/assets`.

@@ -28,7 +28,7 @@ Pricing software is hard. It's a delicate balance between being affordable for y
 
 We settled on event-based pricing for two main reasons:
 
-1. Events are the main thing we store in our Clickhouse database in PostHog Cloud. The more events we store, the higher our own infrastructure costs.  It's only fair that we incorporate those running costs into our pricing.
+1. Events are the main thing we store in our warehouse in PostHog Cloud. The more events we store, the higher our own infrastructure costs.  It's only fair that we incorporate those running costs into our pricing.
 
 2. Product analytics is all about visualizing data about events which your users trigger. The more events available to you for analysis, the richer that analysis will be.
 
@@ -42,7 +42,7 @@ There are two ways to estimate your event count. One takes a bit of time but wil
 
 The most accurate way to figure out your event count is to take advantage of our [1 million event per month free tier](/pricing) on PostHog Cloud.
 
-Simply use one of our [libraries](/docs/getting-started/install?tab=sdks) to send your event data to PostHog ([autocapture](/docs/getting-started/send-events#1-set-up-autocapture) is easiest) and check your event usage on the [Billing](https://app.posthog.com/organization/billing) page in the app.
+Simply use one of our [libraries](/docs/getting-started/install?tab=manual) to send your event data to PostHog ([autocapture](/docs/getting-started/send-events#1-set-up-autocapture) is easiest) and check your event usage on the [Billing](https://app.posthog.com/organization/billing) page in the app.
 
 Once you've sent a typical week's worth of data then you can do some multiplication to project your monthly event count. 
 

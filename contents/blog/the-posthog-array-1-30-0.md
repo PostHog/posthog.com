@@ -22,7 +22,7 @@ tags:
 PostHog 1.30.0 is a milestone release! We've introduced a brand new, faster user interface, automatic conversion signal detection with correlation analysis, the ability to save insights for future use and a fully revamped recordings playback experience. And that's just for starters!
 
 <blockquote class='warning-note'>
-<b>Postgres-based deployments are now deprecated</b> in favor of ClickHouse-backed installations. It's important to migrate your installation to keep getting the latest updates and features. <a href="#deprecation--removal-notices">Read more</a> about this below.
+<b>Postgres-based deployments are now deprecated</b> in favor of warehouse-backed installations. It's important to migrate your installation to keep getting the latest updates and features. <a href="#deprecation--removal-notices">Read more</a> about this below.
 </blockquote>
 
 ## PostHog 1.30.0 release notes
@@ -58,7 +58,7 @@ In addition to the new coat of paint, we've been working on performance improvem
 
 Want to understand why users convert or churn? Presenting: Correlation analysis. This nifty new insight automatically matches funnels to any relevant conversion signals, giving you effortless correlation information such as "Users in Canada are 5x more likely to convert" or "Users in Chrome are 3x less likely to convert". This is a very powerful feature which enables you to take funnel optimization to the next level.
 
-Read more on the [Correlation analysis docs](/docs/user-guides/correlation).
+Read more on the [Correlation analysis docs](/docs/product-analytics/funnels#find-what-drives-conversion).
 
 <img src="https://posthog-static-files.s3.us-east-2.amazonaws.com/Website-Assets/Array/1_30_0-correlation.png" alt="Screenshot of correlation analysis" />
 
@@ -98,7 +98,7 @@ The recordings experience just got a lot better. We added a new recordings tab t
 
 ### Deprecation & removal notices
 
-1. This version (`1.30.0`) will be the last version where we support a Postgres-only deployment of PostHog. See [our migration guide](/docs/migrate/migrate-to-cloud) for instructions on moving over to a ClickHouse version. ClickHouse provides faster queries and is optimized for very large volumes of data, and you will also get a new lot of features.
+1. This version (`1.30.0`) will be the last version where we support a Postgres-only deployment of PostHog. See [our migration guide](/docs/migrate/migrate-to-cloud) for instructions on moving over to a warehouse-backed version. The warehouse provides faster queries and is optimized for very large volumes of data, and you will also get a new lot of features.
 2. We're now fully removing the legacy Sessions list page. Read more about it, [in this blog post](/blog/sessions-removal).
 
 ## Share your feedback

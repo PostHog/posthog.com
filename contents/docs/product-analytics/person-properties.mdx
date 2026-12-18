@@ -10,6 +10,7 @@ showTitle: true
 
 import UserPropertiesHowToSet from "../getting-started/_snippets/user-properties-how-to-set.mdx";
 import UserPropertiesSetVsSetOnce from "../getting-started/_snippets/user-properties-set-vs-set-once.mdx";
+import PersonPropertiesBeforeIdentify from "./_snippets/person-properties-before-identify.mdx";
 export const viewUserPropertiesLight =
   "https://res.cloudinary.com/dmukukwp6/video/upload/v1710055416/posthog.com/contents/images/docs/data/user-properties/view-user-properties-light-mode.mp4";
 export const viewUserPropertiesDark =
@@ -26,6 +27,8 @@ Person properties are stored on [person profiles](/docs/data/persons). When sett
 ## How to set person properties
 
 <UserPropertiesHowToSet />
+
+<PersonPropertiesBeforeIdentify />
 
 ### What is the difference between `set` and `set_once`?
 
@@ -50,8 +53,8 @@ client.unsetPersonProperties({
 
 ```python
 posthog.capture(
-    'distinct_id',
-    event='event_name',
+    'event_name',
+    distinct_id='distinct_id',
     properties={
         '$unset': ['email'],
     }
@@ -153,8 +156,8 @@ client.capture({
 
 ```python
 posthog.capture(
-    'distinct_id',
-    event='backend_enrichment',
+    'backend_enrichment',
+    distinct_id='distinct_id',
     properties={
         '$update_person_last_seen_at': False,
         '$set': {

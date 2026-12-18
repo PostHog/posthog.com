@@ -60,7 +60,6 @@ import Glow from 'components/Glow'
 import WistiaEmbed from 'components/WistiaEmbed'
 import Link from 'components/Link'
 import { IconDiscord } from 'components/OSIcons/Icons'
-import { DownloadButtons } from 'components/Code/DownloadButtons'
 import { usePrefersReducedMotion } from 'components/Code/usePrefersReducedMotion'
 import hedgehogBananaPng from 'hoggies/banana.png'
 import hedgehogFloatPng from 'hoggies/float.png'
@@ -409,8 +408,7 @@ function HeroSection() {
                         )}
                     </ul>
 
-                    <DownloadButtons />
-                    <SignupsPausedNote />
+                    <SunsetNote />
                 </div>
 
                 {/* Product shot with the glow + overhanging hog treatment the product pages
@@ -1866,14 +1864,7 @@ const CloudAgentsCallout = () => {
                     ))}
                 </div>
 
-                <OSButton
-                    asLink
-                    to="/docs/posthog-desktop/environments"
-                    state={{ newWindow: true }}
-                    variant="primary"
-                    size="md"
-                    className="mt-5"
-                >
+                <OSButton asLink to="/desktop" state={{ newWindow: true }} variant="primary" size="md" className="mt-5">
                     Set up an environment
                 </OSButton>
             </div>
@@ -2061,25 +2052,18 @@ const InboxCallout = () => {
     )
 }
 
-const DESKTOP_WAITLIST_URL = 'https://us.posthog.com/external_surveys/01a15a76-48ce-0000-a2f8-e898869707a7'
-
-// The app blocks these accounts, so say so before people download.
-const SignupsPausedNote = () => (
+const SunsetNote = () => (
     <p className="mt-3 mb-0 text-sm text-secondary">
-        New sign-ups are paused. PostHog Desktop only works with PostHog accounts created before October 1, 2026, and
-        not for organizations in the Startup or YC program or with prepaid credits. Everything else in PostHog still
-        works for every account, including the web app,{' '}
+        <strong className="text-primary">PostHog Desktop will be sunset on December 31, 2026.</strong> Its best
+        features are now in{' '}
+        <Link to="/docs/posthog-ai" state={{ newWindow: true }} className="underline">
+            PostHog AI
+        </Link>{' '}
+        in the web app, and you can still prompt in public with the{' '}
         <Link to="/slack" state={{ newWindow: true }} className="underline">
-            Slack
+            Slack app
         </Link>
-        , and{' '}
-        <Link to="/docs/model-context-protocol" state={{ newWindow: true }} className="underline">
-            MCP
-        </Link>
-        .{' '}
-        <a href={DESKTOP_WAITLIST_URL} className="underline">
-            Join the Desktop waitlist
-        </a>
+        .
     </p>
 )
 
@@ -2088,12 +2072,8 @@ const TLDR = () => {
         <section className="relative mb-12 @xl:mb-16 px-4 @xl:px-8">
             <div className="grid items-center gap-8 @2xl:grid-cols-2 @2xl:gap-12">
                 <div className="@container bg-blue/10 border border-blue rounded-md px-8 py-6 shadow-xl">
-                    <h2 className="mt-0 mb-2 text-2xl font-bold">Try it</h2>
-                    <p className="mb-4 text-base leading-loose">
-                        Download PostHog Desktop and sign in with your PostHog account.
-                    </p>
-                    <DownloadButtons />
-                    <SignupsPausedNote />
+                    <h2 className="mt-0 mb-2 text-2xl font-bold">PostHog Desktop is being sunset</h2>
+                    <SunsetNote />
                 </div>
                 <div>
                     <MeepNotification className="mb-5 flex justify-center @2xl:justify-start" />
@@ -2213,7 +2193,7 @@ const FAQ_ITEMS = [
         ),
     },
     {
-        trigger: 'Does it replace Cursor or Claude Code?',
+        trigger: 'Does it replace Claude Code, Codex, or Grok Build?',
         content: (
             <div className="space-y-3">
                 <p>
@@ -2222,7 +2202,7 @@ const FAQ_ITEMS = [
                 </p>
                 <p>
                     If you'd rather keep your existing editor, you can still get the product-data layer: the PostHog MCP
-                    server works with Cursor, Claude Code, Windsurf, and VS Code with Copilot.
+                    server works with Claude Code, Codex, Grok Build, and VS Code with Copilot.
                 </p>
             </div>
         ),
@@ -2246,7 +2226,7 @@ const FAQ_ITEMS = [
                 </p>
                 <p>
                     If you'd rather keep your existing editor, the PostHog MCP server works with any MCP-compatible
-                    agent, including Claude Code, Cursor, Windsurf, and VS Code with Copilot.
+                    agent, including Claude Code, Codex, Grok Build, and VS Code with Copilot.
                 </p>
             </div>
         ),
@@ -2279,22 +2259,6 @@ const FAQ_ITEMS = [
                     It still works. Without PostHog it's a general-purpose coding agent, and the product context is a
                     bonus on top rather than a hard requirement. You do need a PostHog account to sign in, since that's
                     what pays for model usage.
-                </p>
-                <p>
-                    New sign-ups are paused right now, so PostHog accounts created on or after October 1, 2026 can't use
-                    PostHog Desktop yet. The rest of PostHog works as normal for them, in the web app,{' '}
-                    <Link to="/slack" state={{ newWindow: true }} className="underline">
-                        Slack
-                    </Link>
-                    , and{' '}
-                    <Link to="/docs/model-context-protocol" state={{ newWindow: true }} className="underline">
-                        MCP
-                    </Link>
-                    .{' '}
-                    <a href={DESKTOP_WAITLIST_URL} className="underline">
-                        Join the Desktop waitlist
-                    </a>{' '}
-                    and we'll email you when you can use it.
                 </p>
                 <p>
                     That said, the context is the whole point. PostHog is free up to{' '}
@@ -2429,7 +2393,7 @@ const FAQ_ITEMS = [
                 <p>
                     Every organization gets a $20/month free tier to explore. Set a billing limit to control additional
                     use. Simple tasks use very few credits; larger, multi-file work uses more. See the{' '}
-                    <a href="/docs/posthog-desktop/pricing" className="underline">
+                    <a href="/desktop" className="underline">
                         pricing docs
                     </a>{' '}
                     for the full breakdown.
@@ -2477,14 +2441,6 @@ function FAQ() {
 // ─────────────────────────────────────────────
 // Page
 // ─────────────────────────────────────────────
-
-export function DownloadButton() {
-    return (
-        <div className="py-6">
-            <DownloadButtons />
-        </div>
-    )
-}
 
 export default function CodePage() {
     const [postHogWayDone, setPostHogWayDone] = useState(false)

@@ -9,7 +9,7 @@ availability:
 sourceId: MailerLite
 ---
 
-The MailerLite connector pulls your MailerLite email marketing data into the PostHog data warehouse.
+The MailerLite connector pulls your MailerLite email marketing data into the PostHog Data Warehouse.
 
 ## Adding a data source
 
@@ -21,26 +21,13 @@ The MailerLite connector pulls your MailerLite email marketing data into the Pos
 
 Once the syncs are complete, you can start using MailerLite data in PostHog.
 
-## Available tables
+## Sync methods
 
-| Table | Description | Sync method |
-| ----- | ----------- | ----------- |
-| `subscribers` | Subscribers in your account | Full refresh |
-| `campaigns` | Email campaigns | Full refresh |
-| `groups` | Subscriber groups | Full refresh |
-| `segments` | Subscriber segments | Full refresh |
-| `fields` | Custom subscriber field definitions | Full refresh |
-| `automations` | Automation workflows | Full refresh |
-| `forms_popup` | Pop-up forms | Full refresh |
-| `forms_embedded` | Embedded forms | Full refresh |
-| `forms_promotion` | Promotion forms | Full refresh |
-| `webhooks` | Configured webhooks | Full refresh |
+The MailerLite API has no server-side timestamp filter on its list endpoints. Thus, a scheduled sync of a MailerLite table is always a **full refresh**, which reloads all data on each sync.
 
-**Incremental** tables sync only new or updated records on each run. **Full refresh** tables reload all data on each sync.
+The `subscribers` table can also sync by **webhook**. When you select the webhook sync method, PostHog registers a MailerLite webhook for subscriber events with your API key. MailerLite then sends subscriber changes (for example, created, updated, unsubscribed, and group changes) to PostHog as they occur. MailerLite returns the webhook signing secret only once, when the webhook is created. If automatic registration fails, PostHog shows the steps to create the webhook manually.
 
-## Sync limitations
-
-The MailerLite API exposes no server-side timestamp filter on any list endpoint, so every table is full-refresh only.
+The [supported tables](#supported-tables) list below shows every table and the sync methods it supports.
 
 ## Configuration
 

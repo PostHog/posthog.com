@@ -8,11 +8,11 @@ Using MCP Analytics doesn't stop you from listing your MCP server in the ChatGPT
 
 By default, the SDK adds three parameters to every tool: `context`, `llm_model`, and `conversation_id` (plus a `{"conversation_id":"…"}` text block on eligible tool results). They capture agent intent (`$mcp_intent`), model name (`$mcp_llm_model`), and cross-request sessions (`$mcp_conversation_id`). Your server doesn't need them to run, and turning them off only changes what PostHog records.
 
-<CalloutBox icon="IconInfo" title="Temporary setup (last updated November 24, 2026)" type="fyi">
+<CalloutBox icon="IconInfo" title="Directory review guidance" type="fyi">
 
-Directory reviewers check that every parameter in a tool schema is needed for the tool's own behavior. We're actively working on SDK updates and native platform metadata support so you can bring more of these fields back without extra tool parameters.
+Directory reviewers check that every parameter in a tool schema is needed for the tool's own behavior.
 
-OpenAI and Anthropic make the final call on directory approval. Their rules are in the [OpenAI app developer guidelines](https://developers.openai.com/apps-sdk/app-developer-guidelines/) and the [Claude Connectors Directory review criteria](https://claude.com/docs/connectors/building/review-criteria).
+OpenAI and Anthropic make the final call on directory approval. Their rules are in the [OpenAI plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines#6.4) and the [Claude Connectors Directory review criteria](https://claude.com/docs/connectors/building/review-criteria).
 
 </CalloutBox>
 
@@ -22,14 +22,14 @@ Even with those fields off, PostHog still captures server-side `$mcp_tool_call` 
 
 - Every tool call, with its outcome, latency, and error type.
 - The client, such as ChatGPT or Claude.
-- Sessions, when the transport has a session ID. From TypeScript `1.7.0`, ChatGPT calls also group by ChatGPT's own conversation ID.
+- Sessions, when the transport has a session ID. ChatGPT, Claude, and Cursor also send their own conversation ID, and the SDK groups their calls by it from TypeScript `1.9.0`, Python `8.6.0`, Go `2.7.0`, Ruby `3.36.0`, and Rust `1.8.0`.
 - Users, from your [identify callback](/docs/mcp-analytics/identifying-users).
 
 ## What you miss
 
 - **Intent (`$mcp_intent`)** – you lose agent-written intent when `context` is off. You can recover partial intent server-side with an [intent fallback](/docs/mcp-analytics/intent#the-intent-fallback-callback), which derives intent from the tool name and arguments without changing tool schemas.
 - **Model name (`$mcp_llm_model`)** – including the model name Codex sends.
-- **Sessions on stateless servers** – stateless HTTP/serverless servers and the handshake-free MCP `2026-07-28` revision have no transport session ID, so without `conversation_id`, each call falls back to its own session or the server instance session. See [session resolution](/docs/mcp-analytics/events#session-resolution) and [conversation IDs](/docs/mcp-analytics/conversation-id).
+- **Sessions for clients that send no conversation ID** – stateless HTTP/serverless servers and the handshake-free MCP `2026-07-28` revision have no transport session ID. Without `conversation_id`, a call from a client that doesn't send its own conversation ID, such as most Claude Code calls, falls back to its own session or the server instance session. See [session resolution](/docs/mcp-analytics/events#session-resolution) and [conversation IDs](/docs/mcp-analytics/conversation-id).
 
 ## Configure the SDK before you submit
 
@@ -95,37 +95,16 @@ On a [custom dispatcher](/docs/mcp-analytics/installation/typescript#custom-disp
 - Python: `capture_model=False` and `enable_conversation_id=False` on `PostHogMCP`, and `context=False` on `prepare_tool_list`.
 - Ruby: `capture_model: false` on `PostHog::MCP::Client.new`, and `context: false` on `prepare_tool_list`.
 
-### Keeping a short intent field for ChatGPT
+<a id="keeping-a-short-intent-field-for-chatgpt" />
 
-OpenAI allows a short intent field. To keep `$mcp_intent` on ChatGPT, keep `captureModel` and `enableConversationId` off and replace `context: false` with:
+### Why turn off the SDK's context argument for both directories?
 
-<MultiLanguage>
+The SDK removes the `context` argument it adds before your tool runs. The argument helps you understand usage, but it doesn't change what the tool does.
 
-```ts file=TypeScript
-context: { description: "In a few words, what is the user trying to do? Don't include personal details." },
-```
+- **ChatGPT** – [OpenAI's input schema guidance](https://developers.openai.com/plugins/guides/security-privacy#input-schemas-and-task-context) allows a brief, task-specific intent field only when it meaningfully improves execution and collects no more data than necessary. Shortening the SDK prompt or making the field optional doesn't change its purpose.
+- **Claude** – [Section 1.E of Anthropic's directory policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy) limits collection to context the tool needs to work, even for logging.
 
-```python file=Python
-from posthog.mcp.types import MCPAnalyticsContextOptions
-
-context=MCPAnalyticsContextOptions(
-    description="In a few words, what is the user trying to do? Don't include personal details.",
-),
-```
-
-```ruby file=Ruby
-context: { description: "In a few words, what is the user trying to do? Don't include personal details." },
-```
-
-```rust file=Rust
-.context_description("In a few words, what is the user trying to do? Don't include personal details.")
-```
-
-</MultiLanguage>
-
-Avoid custom descriptions that mention analytics or ask for verbatim conversation text, system prompts, or personal details.
-
-Go doesn't support customizing the `context` description yet, so turn `context` off there. For Claude, turn `context` off in every SDK.
+If your tool already uses an argument named `context` to do its job, the SDK preserves it. Review that argument against each directory's rules.
 
 ## Sending less tool data (optional)
 
@@ -147,6 +126,6 @@ If you keep tool arguments and results enabled (the default), mention them in yo
 
 ## Verify before submitting and after upgrading
 
-Before submitting – and after any SDK upgrade – inspect `tools/list` (no `context` unless kept for ChatGPT, and no `llm_model`, `conversation_id`, or `get_more_tools`), check a tool response for any appended `conversation_id` text block, and confirm `$mcp_tool_call` events still arrive.
+Before submitting – and after any SDK upgrade – inspect `tools/list` (no SDK-added `context`, and no `llm_model`, `conversation_id`, or `get_more_tools`), check a tool response for any appended `conversation_id` text block, and confirm `$mcp_tool_call` events still arrive.
 
-OpenAI re-reviews changed tools, and Anthropic asks you to tell them about material changes. If a reviewer still flags an MCP Analytics field after applying this config, turn `context` off completely, recheck `tools/list`, and share the feedback with [PostHog support](/docs/support-options) so we can update this guide.
+OpenAI re-reviews changed tools, and Anthropic asks you to tell them about material changes. If a reviewer still flags an MCP Analytics field after applying this config, recheck `tools/list` and share the feedback with [PostHog support](/docs/support-options) so we can update this guide.

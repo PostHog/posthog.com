@@ -2,7 +2,7 @@ import React from 'react'
 import { graphql, useStaticQuery } from 'gatsby'
 import List from 'components/List'
 import { getLogo } from '../../constants/logos'
-import { PUBLISHED_SDK_LIST } from '../SdkReferences/utils'
+import { PUBLISHED_SDK_LIST } from 'lib/sdkReferences'
 
 type LibraryNode = {
     fields: {
@@ -60,39 +60,38 @@ const REFERENCE_SDKS = PUBLISHED_SDK_LIST.map((sdk) => ({
     image: getLogo(sdk.logoKey),
 }))
 
-export const SDKs = () => {
-    const { sdks } = useStaticQuery<LibraryData>(query)
+export type InstallGuide = { label: string; url: string; image?: string }
 
-    return (
-        <List
-            className="grid @sm:grid-cols-2 @xl:grid-cols-3"
-            items={[
-                ...sdks.nodes.map(({ fields: { slug }, frontmatter: { title, platformLogo, icon } }) => ({
-                    label: title,
-                    url: slug,
-                    image: platformLogo ? getLogo(platformLogo) : icon?.publicURL,
-                })),
-                ...REFERENCE_SDKS,
-            ]}
-        />
-    )
+// The library and framework install guides, as the Libraries and Framework guides lists show them.
+export const useInstallGuides = (): { sdks: InstallGuide[]; frameworks: InstallGuide[] } => {
+    const { sdks, frameworks } = useStaticQuery<LibraryData>(query)
+    return {
+        sdks: [
+            ...sdks.nodes.map(({ fields: { slug }, frontmatter: { title, platformLogo, icon } }) => ({
+                label: title,
+                url: slug,
+                image: platformLogo ? getLogo(platformLogo) : icon?.publicURL,
+            })),
+            ...REFERENCE_SDKS,
+        ],
+        frameworks: frameworks.nodes.map(
+            ({ fields: { slug }, frontmatter: { title, sidebarTitle, platformLogo, icon } }) => ({
+                label: sidebarTitle || title,
+                url: slug,
+                image: platformLogo ? getLogo(platformLogo) : icon?.publicURL,
+            })
+        ),
+    }
+}
+
+export const SDKs = () => {
+    const { sdks } = useInstallGuides()
+    return <List className="grid @sm:grid-cols-2 @xl:grid-cols-3" items={sdks} />
 }
 
 export const Frameworks = () => {
-    const { frameworks } = useStaticQuery<LibraryData>(query)
-
-    return (
-        <List
-            className="grid @sm:grid-cols-2 @xl:grid-cols-3"
-            items={frameworks.nodes.map(
-                ({ fields: { slug }, frontmatter: { title, sidebarTitle, platformLogo, icon } }) => ({
-                    label: sidebarTitle || title,
-                    url: slug,
-                    image: platformLogo ? getLogo(platformLogo) : icon?.publicURL,
-                })
-            )}
-        />
-    )
+    const { frameworks } = useInstallGuides()
+    return <List className="grid @sm:grid-cols-2 @xl:grid-cols-3" items={frameworks} />
 }
 
 const query = graphql`
@@ -102,13 +101,11 @@ const query = graphql`
                 fields: {
                     slug: {
                         in: [
-                            "/docs/libraries/js"
                             "/docs/libraries/elixir"
                             "/docs/libraries/java"
                             "/docs/libraries/kmp"
                             "/docs/libraries/php"
                             "/docs/libraries/react"
-                            "/docs/libraries/react-native"
                             "/docs/libraries/roblox"
                             "/docs/libraries/ruby"
                             "/docs/libraries/unity"
@@ -138,7 +135,8 @@ const query = graphql`
                             "/docs/libraries/gatsby"
                             "/docs/libraries/github"
                             "/docs/libraries/google-tag-manager"
-                            "/docs/libraries/laravel"
+                            "/docs/libraries/laravel-php"
+                            "/docs/libraries/laravel-rs"
                             "/docs/libraries/next-js"
                             "/docs/libraries/nuxt-js"
                             "/docs/libraries/phoenix"

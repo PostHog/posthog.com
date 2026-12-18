@@ -47,7 +47,7 @@ This version includes a subsequent patch release (1.28.1) launched on **Septembe
 
 ### Significantly revamped performance
 
-When running on OSS ClickHouse, we now automatically create (during the weekends) columns for event and person properties which pre-process some of the heaviest operations when running queries. This can speed up your slower queries 2-25x.
+When running the open-source warehouse backend, we now automatically create (during the weekends) columns for event and person properties which pre-process some of the heaviest operations when running queries. This can speed up your slower queries 2-25x.
 
 ### Advanced engagement cohorts
 
@@ -57,7 +57,7 @@ You can now better analyze engagement among your users by understanding casual a
 
 ### SAML support
 
-Users with a PostHog Scale license can now enable SAML authentication and automatic user provisioning in their instance. If your company uses a centralized identity provider (IdP), this is a great way to reduce IT overhead and improve compliance. Head over to our [SAML docs](/docs/user-guides/sso#saml) for details on how to enable this.
+Users with a PostHog Scale license can now enable SAML authentication and automatic user provisioning in their instance. If your company uses a centralized identity provider (IdP), this is a great way to reduce IT overhead and improve compliance. Head over to our [SAML docs](/docs/settings/authentication/saml) for details on how to enable this.
 
 ### Advanced funnel building
 
@@ -132,7 +132,7 @@ Join us in helping make more products successful! We're currently hiring for the
 - Developer Educator
 - Senior Software Engineer
 - Staff Software Engineer
-- Senior C++/Clickhouse Engineer
+- Senior C++/Database Engineer
 
 Don't see a role for you? We're always looking for exceptional people, so reach out to us via our [Careers page](https://posthog.com/careers) for more info.
 

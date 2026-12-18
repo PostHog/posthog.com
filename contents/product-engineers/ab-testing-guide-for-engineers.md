@@ -228,7 +228,7 @@ No, you can also use A/B tests for infrastructure changes, such as:
 
 While it can be tempting to stop a test as soon as the results appear significant, doing so can lead to false positives. This is known as the [peeking problem](/blog/ab-testing-mistakes#3-conducting-an-experiment-without-a-predetermined-duration) – i.e. the more often you check the results, the greater the chance you'll observe a false positive, a result that appears to be significant, but is actually due to random chance. 
 
-To counteract this, predetermine your test duration (based on the [sample size required](#4-has-a-sufficiently-large-sample-size-of-users)) and only make decisions based on the data collected during the entire duration.
+To counteract this, predetermine your test duration (based on the [sample size required](#4-a-sufficiently-large-sample-size-of-users)) and only make decisions based on the data collected during the entire duration.
 
 ## A/B test launch checklist
 

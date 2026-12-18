@@ -23,12 +23,13 @@ The buyer persona is distinct: AI engineers care about model-level metrics (late
 ## What PostHog products are relevant?
 
 - **[AI Observability](/docs/ai-observability) (core)** — Model performance, cost tracking, latency monitoring. Trace individual LLM calls with inputs, outputs, token counts, latency, and cost. Aggregate views by model, provider, feature, user, or organization.
-- **[AI Evals](/docs/ai-evals)** — Score and evaluate AI outputs, proactively surface quality issues and user struggles. Run automated evaluations after prompt or model changes to catch regressions that look "fine" from an error rate perspective but degrade user experience. This is a bridge product: its primary home is AI/LLM Obs, but it unlocks value in [Product Intelligence](/handbook/growth/use-case-selling/product-intelligence) (surface where users struggle based on output quality) and [Release Engineering](/handbook/growth/use-case-selling/release-engineering) (catch quality regressions after prompt/model changes).
+- **[AI Evals](/docs/ai-evals)** — Score and evaluate AI outputs, proactively surface quality issues and user struggles. Run automated evaluations after prompt or model changes to catch regressions that look "fine" from an error rate perspective but degrade user experience. This is a bridge product: its primary home is AI/LLM Obs, but it unlocks value in [Product Intelligence](/handbook/growth/use-case-selling/product-intelligence) (surface where users struggle based on output quality) and [Release Engineering](/handbook/growth/use-case-selling/release-engineering) (catch quality regressions after prompt/model changes). Online evals score production traffic, and [offline evals](/docs/ai-evals/offline-evals) run in CI before a change ships.
 - **[Product Analytics](/docs/product-analytics)** — User behavior around AI features. How do users interact with AI-generated output? Do they accept suggestions, reject them, regenerate? Which users/organizations drive the most AI usage (and cost)? Funnels and retention for AI-powered flows.
 - **[Experiments](/docs/experiments)** — A/B test prompts, models, and parameters against real user behavior metrics. "Does GPT-4o produce better outcomes than Claude for this use case?" measured not by model benchmarks but by user conversion, retention, and satisfaction.
 - **[Error Tracking](/docs/error-tracking)** — Catch model failures, hallucinations (if detectable), timeouts, rate limit errors. Traditional error tracking applied to the AI layer. When combined with AI Observability, you get both the exception and the model-level context.
 - **[Session Replay](/docs/session-replay)** — See the user experience of AI features. Watch how users interact with AI-generated content: do they read it? Copy it? Regenerate? Leave? This qualitative layer is especially valuable because AI feature UX is hard to quantify with events alone.
 - **[Prompt management](/docs/prompt-management) (*beta*)** — Version, store, and roll out prompts from PostHog rather than hardcoding them, then tie a prompt version to the generations it produced.
+- **[MCP Analytics](/docs/mcp-analytics):** For teams shipping their own MCP server. Shows how agents use it: every tool call, the intent behind it, the model, failures, and requests for tools that don't exist yet. Each call lands as a `$mcp_tool_call` event, so it's queryable next to everything else.
 - **[PostHog AI](/docs/posthog-ai/allow-access)** — Query model performance data in natural language. "Which prompts have the highest latency and cost?" or "Show me the error rate by model this week." Useful for AI engineers who want fast answers about their own AI infrastructure. ([Example prompts](/docs/posthog-ai/example-prompts))
 - **[self-driving](/docs/self-driving)** — An AI-observability scout watches generations for cost spikes, latency regressions, and quality drops on a schedule, and files an investigated report. For a team whose AI feature is the product, this is the loop applied to the thing they care most about.
 
@@ -78,16 +79,16 @@ Usually **AI Observability** or **Product Analytics**. Two common patterns:
 | AI Founder | Founder, CTO at AI-native startup | All of the above. Cost control. Speed. Not paying for 5 tools. | "How fast can I set this up and how much does it replace?" |
 | AI Product Engineer | Full-stack engineer building AI features | Instrumentation, debugging, prompt iteration cycle time | "How easy is it to instrument? Can I see trace-level detail for debugging?" |
 
-## Signals in Vitally & PostHog
+## Signals in Customer Analytics & PostHog
 
-### Vitally indicators this use case is relevant
+### Customer Analytics indicators this use case is relevant
 
 | Signal | Where to Find It | What It Means |
 |---|---|---|
 | AI Observability is active | Product usage data | AI/LLM Obs use case is live. Full expansion path available. |
 | Company tags include "AI" or "LLM" or "ML" | Company info / tags | AI-native or AI-building company. This use case is likely relevant even if they haven't adopted AI Observability yet. |
 | High Product Analytics usage + AI company | Product usage + company type | They're using analytics but haven't connected model-level metrics. AI Observability is the add. |
-| Customer mentions Langfuse, Helicone, or "LLM costs" in notes | Vitally notes / conversations | Direct signal. They're thinking about AI observability and may be using a competitor or building it in-house. |
+| Customer mentions Langfuse, Helicone, or "LLM costs" in notes | `Tech Stack Signals` and account notes in Customer Analytics | Direct signal. They're thinking about AI observability and may be using a competitor or building it in-house. |
 
 ### PostHog usage signals
 
@@ -97,6 +98,15 @@ Usually **AI Observability** or **Product Analytics**. Two common patterns:
 | High AI Observability trace volume | Product usage metrics | Active AI instrumentation. Ripe for AI Evals and Experiments. |
 | Experiments on AI-related features | Experiments list | They're already A/B testing AI features. Validate they're using LLM Obs for model-level measurement. |
 | Error Tracking exceptions from AI/model code | Error tracking events | Model failures are happening. AI Observability gives context beyond the stack trace. |
+| `$mcp_tool_call` events in their project | Activity feed, filter for `$mcp_tool_call` | They've already wired up MCP Analytics. Skip the pitch and check they capture intent and identify the user behind the agent. |
+| Custom events for tool calls (e.g., `tool_called`, `mcp_request`) | Event property explorer | They're tracking agent usage by hand. MCP Analytics gives them intent, model, and failures without the upkeep. |
+
+### External signals
+
+| Signal | Where to Look | What It Means |
+|---|---|---|
+| They ship an MCP server | Their docs, or the ChatGPT and Claude directories | The clearest MCP Analytics signal there is. If agents can call their product, they need to know what those agents do. |
+| Their marketing pushes users toward their MCP or AI tools | Their blog, changelog, and launch posts | It's a company priority right now, so someone owns the numbers. Good time to ask how they measure adoption. |
 
 ## Command of the Message
 
@@ -110,6 +120,8 @@ Usually **AI Observability** or **Product Analytics**. Two common patterns:
 - When your AI feature produces a bad output, how do you find out? User complaint? Manual testing?
 - Do you A/B test different prompts or models? How do you measure success — model benchmarks or actual user behavior?
 - How do users interact with AI-generated output in your product? Do you track acceptance rates, regeneration, or downstream actions?
+- Do you ship an MCP server, or plan to? What's it written in?
+- How do you know which tools agents call, which ones fail, and what they asked for that you don't offer?
 
 ### Negative consequences (of not solving this)
 
@@ -177,8 +189,10 @@ Usually **AI Observability** or **Product Analytics**. Two common patterns:
 | Pain Point | Impact | Workaround / Solution |
 |---|---|---|
 | AI Observability is newer than Langfuse | Teams deep in a Langfuse workflow may find specific rough edges | Be honest about track record rather than feature gaps — [prompt management](/docs/prompt-management) and [evals](/docs/ai-evals) both ship. Position the breadth of the platform (analytics, experiments, replay) as the reason to consolidate. |
-| AI Evals may not support all evaluation frameworks | Teams with custom eval pipelines may want more flexibility | Check current eval capabilities. For custom frameworks, PostHog's API and data warehouse can integrate with existing eval pipelines. |
+| Teams with an existing eval pipeline won't want to rebuild it | They already have test sets and scorers running in CI | They don't have to. [Offline evals](/docs/ai-evals/offline-evals) run in their own CI and test framework, and the SDK uploads results so they can compare runs. Online evals cover production traffic with LLM-as-a-judge, code-based checks, or sentiment. |
 | Session Replay for AI chat interfaces can be noisy | Chat-based AI products generate a lot of replay data per session | Configure sampling rules. Focus replay viewing on sessions with error events or low AI quality scores. |
+| MCP Analytics SDKs cover five languages | A team with a Java, C#, or PHP server can't just install a package | SDKs exist for TypeScript, Python, Go, Ruby, and Rust, plus WebMCP in the browser. Other languages [send the event themselves](/docs/mcp-analytics/installation/other-languages). Ask what their server is written in before you pitch it. |
+| Directory reviewers can flag the SDK's extra tool parameters | Teams submitting to the ChatGPT or Claude directories could lose a review round | The SDK adds `context`, `llm_model`, and `conversation_id` to every tool by default. Point them at the [directory review](/docs/mcp-analytics/directory-review) settings before they submit. |
 
 ## Getting a customer started
 
@@ -213,12 +227,15 @@ Usually **AI Observability** or **Product Analytics**. Two common patterns:
 | AI feature releasing changes | Release Engineering (Feature Flags) | They're changing prompts/models and want controlled rollout | "When you change your prompt, do you ship to everyone at once? Feature flags let you roll out to 5% first and measure before going wide." |
 | AI features in PostHog | Product Intelligence (for the product team) | AI team is in PostHog. The broader product team should be too. | "Your AI team uses PostHog for model metrics. Has the product team seen what they can do with funnels and retention for non-AI features?" |
 | Error Tracking for AI errors | Observability (full stack) | They're catching AI errors but not traditional application errors | "You're tracking model failures. Are you also catching the non-AI exceptions? Error Tracking works for your entire stack." |
+| LLM calls inside slow requests | Distributed tracing | Spans [link to LLM events](/docs/distributed-tracing/link-ai-observability) by trace ID, so one request shows the app work and the model calls | "When a request takes 12 seconds, how do you know if it was your code or the model?" |
+| AI product with its own MCP server | MCP Analytics | They can see what users do in the app but not what agents do through MCP | "Do you know which of your MCP tools agents actually call, and which ones fail?" |
 
 ## Internal resources
 
-- **AI Observability docs:** [Overview](/docs/ai-observability) · [Installation](/docs/ai-observability/installation) · [Traces](/docs/ai-observability/traces) · [Clusters](/docs/ai-observability/clusters)
-- **AI Evals docs:** [Evaluations](/docs/ai-evals)
+- **AI Observability docs:** [Overview](/docs/ai-observability) · [Installation](/docs/ai-observability/installation) · [Traces](/docs/ai-observability/traces) · [Patterns](/docs/ai-observability/patterns)
+- **AI Evals docs:** [Evaluations](/docs/ai-evals) · [Offline evals](/docs/ai-evals/offline-evals)
 - **Prompt management docs:** [Prompt management](/docs/prompt-management)
+- **MCP Analytics docs:** [MCP Analytics](/docs/mcp-analytics)
 - **self-driving:** [How to pitch self-driving](/handbook/growth/sales/how-to-pitch-self-driving) · [Docs](/docs/self-driving)
 - **Product Analytics docs:** [Product Analytics](/docs/product-analytics) · [Funnels](/docs/product-analytics/funnels) · [Retention](/docs/product-analytics/retention)
 - **Experiments docs:** [Experiments](/docs/experiments)
