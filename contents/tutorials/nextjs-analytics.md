@@ -1,6 +1,9 @@
 ---
 title: 'How to set up Next.js analytics, feature flags, and more'
-date: 2025-07-15
+date: 2026-12-18
+seo:
+  metaTitle: How to set up Next.js analytics and feature flags
+  metaDescription: Add PostHog to a Next.js App Router app. Capture pageviews and custom events, use feature flags, and track events from API routes with the Node SDK.
 author:
   - ian-vanagas
 showTitle: true
@@ -25,10 +28,10 @@ import { CalloutBox } from 'components/Docs/CalloutBox'
 
 ## Creating a Next.js app with the app router
 
-First, once [Node is installed](https://nodejs.dev/en/learn/how-to-install-nodejs/), create a Next.js app. Select **No** for TypeScript, **Yes** for `use app router`, and the defaults for every other option.
+First, once [Node is installed](https://nodejs.org/en/download/), create a Next.js app. Run the command below. The `--js` flag creates a JavaScript project with the App Router and uses the recommended defaults for every other option.
 
 ```bash
-npx create-next-app@latest next-app
+npx create-next-app@latest next-app --js
 ```
 
 We name our app `next-app` and can go into the newly created folder to run it.
@@ -40,7 +43,7 @@ npm run dev
 
 This opens a new page showing we are running Next.js.
 
-![Next.js app](https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2025_05_22_at_13_55_42_2x_ad54322d19.png)
+![Next.js app](https://res.cloudinary.com/dmukukwp6/image/upload/nextjs_analytics_nextjs_app_4de6e0b3c9.png)
 
 Next, we'll add a couple pages to the app. In the app folder, create a new folder named `about` and create a `page.js` file inside with a basic component.
 
@@ -50,9 +53,9 @@ import Link from 'next/link'
 
 export default function About() {
   return (
-    <main>
-      <h1>About</h1>
-      <Link href="/">Go home</Link>
+    <main className="flex flex-col items-start gap-4 p-8">
+      <h1 className="text-2xl font-bold">About</h1>
+      <Link href="/" className="underline">Go home</Link>
     </main>
   )
 }
@@ -62,33 +65,38 @@ Change our app `page.js` file to a title and a link to the new `about` page.
 
 ```js
 // app/page.js
-import styles from './page.module.css'
 import Link from 'next/link'
 
 export default function Home() {
   return (
-    <main className={styles.main}>
-      <h1>Home</h1>
-      <Link href="/about">Go to About</Link>
+    <main className="flex flex-col items-start gap-4 p-8">
+      <h1 className="text-2xl font-bold">Home</h1>
+      <Link href="/about" className="underline">Go to About</Link>
     </main>
   )
 }
 ```
 
-You can now move between the home and about pages which will be useful for testing event capture next.
+The `className` values are [Tailwind CSS](https://tailwindcss.com/) classes, which `create-next-app` sets up by default. You can now move between the home and about pages which will be useful for testing event capture next.
 
 ## Setting up PostHog on the client side
 
 First, [sign up for PostHog](https://app.posthog.com/signup) if you haven't already (it's free). 
 
-Next, we need your project token and client API host. You can get both from your [project settings](https://app.posthog.com/settings/project). Add both of these to a `.env.local` file in our base directory.
+Next, install PostHog's JavaScript Web SDK:
+
+```bash
+npm install posthog-js@1
+```
+
+We need your project token and client API host. You can get both from your [project settings](https://app.posthog.com/settings/project). Add both of these to a `.env.local` file in our base directory.
 
 ``` file=.env.local
 NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN=<ph_project_token>
 NEXT_PUBLIC_POSTHOG_HOST=<ph_client_api_host>
 ```
 
-We can now initialize PostHog. Next.js 15.3 added support for `instrumentation-client.js|ts` which we can use to initialize PostHog. Create a `instrumentation-client.js` file in the base directory and add the following code:
+We can now initialize PostHog. Next.js 15.3 added support for `instrumentation-client.js|ts` which we can use to initialize PostHog. Create an `instrumentation-client.js` file in the base directory and add the following code:
 
 ```js
 // instrumentation-client.js
@@ -100,10 +108,10 @@ posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN, {
 });
 ```
 
-After you set this up and restart your app, PostHog starts autocapturing events and pageviews. If you have enabled session replays in [your project settings](https://us.posthog.com/settings/project-replay), these will also be captured. 
+After you set this up and restart your app, PostHog starts autocapturing events and pageviews. If you have enabled session replays in [your project settings](https://app.posthog.com/settings/project-replay), these will also be captured. 
 
 <ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2025_07_15_at_13_11_31_2x_8687595a94.png"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/nextjs_analytics_events_2f04b86d0c.png"
   imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2025_07_15_at_13_12_00_2x_27d9fe2fca.png"
   alt="Events in PostHog"
   classes="rounded"
@@ -125,7 +133,6 @@ Simply, import PostHog into your `page.js` and call `posthog.capture()` when the
 ```js
 // app/page.js
 'use client'
-import styles from './page.module.css'
 import Link from 'next/link'
 import posthog from 'posthog-js'
 
@@ -138,10 +145,10 @@ export default function Home() {
   }
 
   return (
-    <main className={styles.main}>
-      <h1>Home</h1>
-      <Link href="/about">Go to About</Link>
-      <button onClick={captureButtonClick}>Click me</button>
+    <main className="flex flex-col items-start gap-4 p-8">
+      <h1 className="text-2xl font-bold">Home</h1>
+      <Link href="/about" className="underline">Go to About</Link>
+      <button onClick={captureButtonClick} className="rounded border px-4 py-2">Click me</button>
     </main>
   )
 }
@@ -151,21 +158,20 @@ export default function Home() {
 
 You can use feature flags to control what users see in your app. For example, you can show a new feature to a subset of users and then roll it out to all users over time.
 
-To set one up, go to the [feature flags page](https://us.posthog.com/feature_flags) in PostHog and create a new feature flag. Give it a key (I chose `main-cta`), make sure to roll it out to 100% of users, and click **Save**. 
+To set one up, go to the [feature flags page](https://app.posthog.com/feature_flags) in PostHog and create a new feature flag. Give it a key (I chose `main-cta`), make sure to roll it out to 100% of users, and click **Save**. 
 
 <ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2025_07_15_at_13_44_35_2x_8e7e69a22a.png"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/nextjs_analytics_flag_ui_cf0b438744.png"
   imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2025_07_15_at_13_44_15_2x_485233b39a.png"
   alt="Feature flag in PostHog"
   classes="rounded"
 />
 
-Next, we can add an `isFeatureEnabled` check to our `page.js` file to show a link to PostHog if the feature flag is enabled.
+Next, we can add an `isFeatureEnabled` check to our `page.js` file to show a new button if the feature flag is enabled. We call it inside `posthog.onFeatureFlags()`, which runs once flags have loaded, so the check doesn't run before PostHog knows the flag's value.
 
 ```js
 // app/page.js
 'use client'
-import styles from './page.module.css'
 import Link from 'next/link'
 import posthog from 'posthog-js'
 import { useState, useEffect } from 'react'
@@ -181,15 +187,17 @@ export default function Home() {
   }
 
   useEffect(() => {
-    setShowMainCTA(posthog.isFeatureEnabled('main-cta'))
+    return posthog.onFeatureFlags(() => {
+      setShowMainCTA(posthog.isFeatureEnabled('main-cta'))
+    })
   }, [])
 
   return (
-    <main className={styles.main}>
-      <h1>Home</h1>
-      <Link href="/about">Go to About</Link>
-      <button onClick={captureButtonClick}>Click me</button>
-      {showMainCTA && <button>Sign up to get rich!!!</button>}
+    <main className="flex flex-col items-start gap-4 p-8">
+      <h1 className="text-2xl font-bold">Home</h1>
+      <Link href="/about" className="underline">Go to About</Link>
+      <button onClick={captureButtonClick} className="rounded border px-4 py-2">Click me</button>
+      {showMainCTA && <button className="rounded bg-blue-600 px-4 py-2 font-bold text-white">Sign up to get rich!!!</button>}
     </main>
   )
 }
@@ -197,11 +205,11 @@ export default function Home() {
 
 When you go to the home page, you should see the new button. You can also test that disabling the feature flag removes the button.
 
-![Feature flag controls button](https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2025_07_15_at_13_52_24_2x_df1a326daa.png)
+![Feature flag controls button](https://res.cloudinary.com/dmukukwp6/image/upload/nextjs_analytics_flag_button_38fb45f808.png)
 
 ## Setting up PostHog on the server side
 
-A key part of the popularity of Next.js its is combination of client and server options. PostHog supports both, but you need to install and use the PostHog Node SDK for the server side.
+A key part of the popularity of Next.js is its combination of client and server options. PostHog supports both, but you need to install and use the PostHog Node SDK for the server side.
 
 To do this, start by installing the PostHog Node SDK.
 
@@ -221,28 +229,41 @@ export default function PostHogClient() {
     flushAt: 1,
     flushInterval: 0
   })
-  posthogClient.debug(true)
   return posthogClient
 }
 ```
 
-This can then be used in API routes and server-rendered components.
+Setting `flushAt` to `1` and `flushInterval` to `0` sends each event right away instead of batching it. This matters because Next.js server code often runs in serverless functions, which can stop as soon as the response is sent. If you run Next.js as a long-running Node server instead (for example, `next start` on your own infrastructure), create one shared client and keep the default batching.
+
+This client can then be used in API routes and server-rendered components.
 
 ## Using PostHog in API routes
 
-To show you how to add PostHog to Next.js API routes do this, we can create a simple API route that captures a custom event.
+To show you how to add PostHog to Next.js API routes, we can create a simple API route that captures a custom event.
 
-Start by creating a new `api` folder in the `app` folder, a `hello` folder inside it, and then a `route.js` file inside that. In it, import the `PostHogClient` from the `posthog.js` file, set up some code to get the `distinct_id` from the request cookies, and call `posthog.capture()` like this:
+To connect server events to the same user as client events, the server needs the user's distinct ID. PostHog's [`tracing_headers`](/docs/libraries/next-js#linking-client-and-server-events) option adds it to your app's `fetch` requests as an `X-POSTHOG-DISTINCT-ID` header. Add it to `instrumentation-client.js` with your app's hostnames:
+
+```js
+// instrumentation-client.js
+import posthog from 'posthog-js'
+
+posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN, {
+  api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+  defaults: '<ph_posthog_js_defaults>',
+  tracing_headers: ['localhost'], // add your production domain, like 'example.com'
+});
+```
+
+Next, create a new `api` folder in the `app` folder, a `hello` folder inside it, and then a `route.js` file inside that. In it, import the `PostHogClient` from the `posthog.js` file, get the distinct ID from the `x-posthog-distinct-id` header, and call `posthog.capture()`. Then call `posthog.shutdown()` inside [`after`](https://nextjs.org/docs/app/api-reference/functions/after) so pending events are sent after the response, without delaying it:
 
 ```js
 // app/api/hello/route.js
+import { after } from 'next/server'
 import posthogClient from '../../posthog'
 
 export async function GET(request) {
 
-  const cookieName = 'ph_' + process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN + '_posthog'
-  const cookieValue = request.cookies.get(cookieName)?.value
-  const distinctId = cookieValue ? JSON.parse(cookieValue).distinct_id : 'placeholder'
+  const distinctId = request.headers.get('x-posthog-distinct-id') ?? undefined
 
   const posthog = posthogClient()
 
@@ -253,35 +274,47 @@ export async function GET(request) {
       message: "Howdy!"
     }
   })
+  after(() => posthog.shutdown())
 
   return Response.json({ message: "Howdy!" });
 }
 ```
 
-Now when you go (or make a request) to `http://localhost:3000/api/hello`, you should see the event captured in PostHog.
+To test it, open your browser's developer console on your app's home page and run `fetch('/api/hello')`. You should see a `hello_world` event in PostHog with the same person as your pageviews.
 
-> **Note:** The `distinct_id` is a unique identifier for a user. We use the one from the cookie with a placeholder for now, but recommend using one from your database or authentication system.
+> **Note:** If a request has no `x-posthog-distinct-id` header (for example, a request from `curl`), the distinct ID is `undefined`. The Node SDK then captures the event without a person profile instead of grouping every such request under one person. Once users log in, use the ID from your database or authentication system instead.
+
+Server-side events create or update a person profile by default, while posthog-js only creates profiles for identified users. To capture an event without a person profile, pass `options: { process_person_profile: false }` to `posthog.capture()`.
 
 ### Setting up feature flags in API routes
 
-Feature flags are similar for API routes. Just call `posthog.isFeatureEnabled()` with the flag key and a distinct ID like this:
+Feature flags are similar for API routes. Call `posthog.evaluateFlags()` with a distinct ID, then check the flag key with `flags.isEnabled()`. Pass the same `flags` to `posthog.capture()` to add the flag values to the event, like this:
 
 ```js
 // app/api/hello/route.js
+import { after } from 'next/server'
 import posthogClient from '../../posthog'
 
 export async function GET(request) {
 
-  const cookieName = 'ph_' + process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN + '_posthog'
-  const cookieValue = request.cookies.get(cookieName)?.value
-  const distinctId = cookieValue ? JSON.parse(cookieValue).distinct_id : 'placeholder'
+  const distinctId = request.headers.get('x-posthog-distinct-id') ?? undefined
 
   const posthog = posthogClient()
 
-  const isMainCTAEnabled = await posthog.isFeatureEnabled('main-cta', distinctId)
-  console.log(isMainCTAEnabled)
+  const flags = distinctId ? await posthog.evaluateFlags(distinctId) : undefined
+  const isMainCTAEnabled = flags?.isEnabled('main-cta') ?? false
 
-  return Response.json({ message: "Howdy!" });
+  posthog.capture({
+    distinctId: distinctId,
+    event: 'hello_world',
+    properties: {
+      message: "Howdy!"
+    },
+    flags: flags
+  })
+  after(() => posthog.shutdown())
+
+  return Response.json({ message: "Howdy!", isMainCTAEnabled: isMainCTAEnabled });
 }
 ```
 
