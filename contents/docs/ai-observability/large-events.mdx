@@ -10,7 +10,7 @@ Large event capture is in public beta. The [capture v1 SDKs](/docs/libraries#sdk
 
 </CalloutBox>
 
-AI events can get big – a single generation can carry megabytes of prompt context or base64-encoded media, more than regular event capture accepts. To handle this, PostHog sends AI events like `$ai_generation` and `$ai_embedding` through a dedicated ingestion path that accepts events up to **8MB**.
+AI events can get big – a single generation can carry megabytes of prompt context or base64-encoded media, more than regular event capture accepts. To handle this, PostHog sends AI events like `$ai_generation` and `$ai_embedding` through a dedicated ingestion path that accepts events up to your project's size limit for AI events. See [Limits](#limits).
 
 On the capture v1 SDKs, the SDK integrations always use this path. On older SDK versions, this path is opt-in, and how you opt in depends on how you capture AI events today.
 
@@ -169,7 +169,7 @@ POST <ph_client_api_host>/i/v0/ai/otel
 Two size limits apply on this path, and they fail in different ways:
 
 - **4MB per export.** PostHog rejects an OTLP export body over 4MB (measured after decompression for gzipped exports) with HTTP 413 and ingests none of its spans. Your collector logs the failure but does not retry it, per the OTLP spec, so the whole export is lost. This cap is lower than the per-event ceiling, so a batch of spans can exceed it before any single span does.
-- **8MB per event.** Each span becomes one AI event, held to the same 8MB ceiling as the other paths. A span whose converted event exceeds the ceiling is dropped, but the rest of the export is ingested and the request still returns success. A failure response would only make your collector retry a span that can never fit. The only signal is a `MessageSizeTooLarge` [ingestion warning](/docs/data/ingestion-warnings): your application gets no error, and the span is lost silently.
+- **Your project's limit per event.** Each span becomes one AI event, held to the same limit as the other paths. A span whose converted event exceeds the limit is dropped, but the rest of the export is ingested and the request still returns success. A failure response would only make your collector retry a span that can never fit. The only signal is a `MessageSizeTooLarge` [ingestion warning](/docs/data/ingestion-warnings): your application gets no error, and the span is lost silently.
 
 To stay under the 4MB export cap, add the [`batch` processor](https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/batchprocessor/README.md) to your collector and lower both of its batch size settings, so it splits large batches into smaller exports:
 
@@ -190,6 +190,14 @@ If you send spans with the `PostHogSpanProcessor` or `PostHogTraceExporter` from
 
 ## Limits
 
-Events up to **8MB** are accepted for now. The SDKs drop larger events before sending them, and log or report the drop instead. The limit will increase as the beta continues.
+Each project has its own size limit for AI events. PostHog sends it in the `PostHog-Max-Event-Bytes` response header. The SDKs drop larger events before sending them, and log or report the drop instead.
 
-Over [OpenTelemetry](#sending-over-opentelemetry), a lower **4MB** per-export cap also applies: an export over it is rejected with HTTP 413, while a span whose event exceeds 8MB is dropped without an application error.
+In posthog-node, `captureAi()` checks each event against your project's limit, in bytes of its `properties`. Until PostHog sends the limit, the SDK uses 12000000 bytes. When an event is over the limit:
+
+- **Its content is removed.** The SDK sends the event without `$ai_input`, `$ai_output`, `$ai_output_choices`, `$ai_input_state`, `$ai_output_state`, and `$ai_tools`. It sets `$ai_content_removal_reason` to `event_too_large` and `$ai_event_bytes_before_removal` to the size before removal.
+- **An event still too large is dropped.** If the event is still over the limit without its content, or has none of these properties, the SDK drops it.
+- **A refused event is sent once more.** If PostHog refuses an event as too large, the SDK sends it one more time without its content, if it then fits the limit.
+
+To use a lower limit, set `captureAiMaxEventBytes`, in bytes of `properties`, from 1 to 48000000. The SDK uses the lower of this value and your project's limit, and logs one warning if your project's limit is lower. A value above 48000000 uses 48000000. A value below 1 uses the default.
+
+Over [OpenTelemetry](#sending-over-opentelemetry), a lower **4MB** per-export cap also applies: an export over it is rejected with HTTP 413, while a span whose event exceeds your project's limit is dropped without an application error.
