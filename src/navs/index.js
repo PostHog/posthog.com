@@ -2735,6 +2735,16 @@ export const docsMenu = {
                         {
                             name: 'Recipes',
                             url: '/docs/self-driving/scout-recipes',
+                            children: [
+                                {
+                                    name: 'Overview',
+                                    url: '/docs/self-driving/scout-recipes',
+                                },
+                                {
+                                    name: 'Create a Jira issue',
+                                    url: '/docs/self-driving/scout-recipes/create-jira-issue',
+                                },
+                            ],
                         },
                     ],
                 },
