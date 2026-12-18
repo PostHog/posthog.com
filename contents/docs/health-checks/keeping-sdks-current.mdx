@@ -129,6 +129,8 @@ minimum-release-age=3 days
 
 > **Note:** The Shai-Hulud attack only affected PostHog npm packages. **PostHog customers using our HTML snippet to load our web SDK were not affected**, since the worm spread via the `preinstall` step during `npm install`.
 
+> **Note:** The [SDK health check](/docs/health-checks/sdk-health#critical-updates) flags the versions that the attacker published as a **critical update**. If it flags one, follow the [security advisory](/handbook/company/security-advisories#PSA-2025-00002) to clean up and rotate credentials. You can't snooze the update warning on the SDK health page while a critical update is open.
+
 Also note that PostHog switched to **pnpm 10** after this incident, which disables `preinstall` and `postinstall` scripts by default, providing an additional layer of protection.
 
 ### Staying current manually
