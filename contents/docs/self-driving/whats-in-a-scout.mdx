@@ -1,42 +1,37 @@
 ---
-title: What's in a scout
-sidebarTitle: What's in a scout
+title: What's in a scout?
+sidebarTitle: What's in a scout?
 sidebar: Docs
 showTitle: true
 ---
 
-This page is for the curious. If you want to understand how scouts work under the hood, this page is for you.
+A scout has two parts. Its **skill** tells the agent what to investigate and how to judge the evidence. Its **configuration** controls when it runs, how much it can spend, and where its findings go.
 
-If you're authoring a scout, check these two resources out first:
-
-- Head to your [inbox](https://app.posthog.com/inbox/scouts) and on the top right, click **New scout**, then **Chat with an agent**. This starts an agent that checks your project data and builds the scout with you.
-- Any agent connected to the [PostHog MCP](/docs/model-context-protocol) can also load the **`posthog:authoring-scouts`** skill. It carries the full authoring workflow for the scout you need. That includes the anatomy below, the report contract, the memory conventions, and the cookbook of reference shapes.
-
-But if you're determined to write a scout yourself, or just want to understand how they work, read on.
+To build one, open [Scouts](https://app.posthog.com/inbox/scouts) and select **New scout** → **Chat with an agent**. If you're using an agent connected to the [PostHog MCP](/docs/model-context-protocol), ask it to load the `posthog:authoring-scouts` skill.
 
 ## The shape of a scout
 
-A scout is a set of prompts and skills that an agent executes on a schedule. The body of that prompt is a workflow with ten sections. Every line of the body is a recurring token cost on every run. Depth belongs in bundled `references/` files that the scout reads on demand.
+Imagine you want to know when a checkout error starts blocking customers. A hundred failures could mean a hundred customers are stuck, or one browser keeps retrying. The skill tells the scout how to tell those cases apart.
 
-- **Identity + discriminator**. This is how the scout distinguishes something "worth a look" from baseline. It's the single most important bit. For example, error tracking compares an error's raw count against the number of users it hit. A burst reaching many users is an incident. One user looping is not. An abuse scout checks concentration on a shared identifier paired with non-conversion. Many signups from one domain that never activate stand out. Legitimate users spread thinly across identifiers.
-- **Quick close-out**. A cheap early exit. A run with nothing to say doesn't produce noise.
-- **Orient**. Reads durable memory, the last 7 days of this scout's runs, and the project profile to understand what's going on.
-- **Save memory**. The scratchpad conventions for what to remember between runs. This helps it improve its own efficiency and accuracy between runs.
-- **Decide**. The bar for filing a report.
-- **Disqualifiers**. Known noise to skip. Dev environments, single-user quirks, allowlisted entities.
-- **MCP tools**. The tools this scout uses. No run rediscovers them.
-- **Close out**. One paragraph summarizing what was looked at, filed, and ruled out for future runs.
+1. **Check for new work.** An optional [pre-check](/docs/self-driving/scouts#run-only-when-there-is-new-work) can look for new checkout errors before a scheduled run. If the query returns no rows, PostHog skips the run without calling the model.
+2. **Investigate.** Group failures by error and count distinct customers. Compare that count with a typical hour and check whether affected customers eventually completed checkout.
+3. **Decide what to report.** If the error blocks several customers and nobody has reported it yet, file an inbox report. If an open report already covers it, add evidence when something changes, like the error spreading to a second browser. If the same browser keeps retrying, skip the duplicate.
+4. **Close out.** Summarize what the scout checked, what it ruled out, and why. That gives the next run context even when this run filed nothing.
+
+If you also want to track the impact over time, configure [structured output](/docs/self-driving/scouts#turn-a-scouts-judgment-into-a-metric). For example, record the number of affected customers per error each hour. Each record becomes a `$scout_structured_output` event you can chart in PostHog.
 
 ## Memory
 
-Scouts remember across runs through a durable scratchpad. Entries are keyed by prefix. `pattern:` is what normal looks like. `dedupe:` is what's already been filed. `noise:` and `allowlist:` are what to skip. `addressed:` is what's fixed. This is what stops a daily scout from re-filing the same finding every morning. Dedupe keys go on the stable identifier, like the issue id or the flag key. They never go on the instance of it, like the account or the day.
+A scout can save observations in a scratchpad between runs. For example, a `pattern:` entry can describe the usual checkout failure rate. A `dedupe:` entry can link an error tracking issue to its inbox report. Use the issue ID as the key so the scout recognizes the same error tomorrow.
+
+Keep instructions you need on every run in `SKILL.md`. Put longer material, like sample queries for each payment provider, in `references/` files the agent can read on demand.
 
 ## Reference shapes
 
-Every scout is a variation on a small set of shapes: anomaly watcher, liveness watcher, watchlist, warehouse-backed source, daily digest, and so on. The [scout patterns cookbook](https://github.com/PostHog/posthog/blob/master/products/signals/skills/authoring-scouts/references/scout-patterns.md) catalogs them all. It covers the discriminator, memory, and gotchas for each shape.
+The [scout patterns cookbook](https://github.com/PostHog/posthog/blob/master/products/signals/skills/authoring-scouts/references/scout-patterns.md) covers other ways to investigate a problem, from spotting a missing event to summarizing a day of support tickets.
 
 ## Testing
 
-The cheap iteration loop is to run the skill with your own agent. Give it the same PostHog tools the scout gets at runtime. This is why we recommend you author scouts with the help of PostHog AI or another agent. They will have a better idea of what's available and what patterns work.
+Try a [dry run](/docs/self-driving/scouts#dry-runs) and inspect the run history. For the checkout example, check whether the scout counted distinct customers and looked for an existing report. A dry run uses your run budget but doesn't file inbox reports or record structured output events.
 
-Once a scout exists, steer it with [notes](/docs/self-driving/scouts#steering-a-scout-with-a-note) for short-lived guidance. Reserve body edits for permanent policy.
+Once a scout exists, steer it with [notes](/docs/self-driving/scouts#steering-a-scout-with-a-note) for short-lived guidance. Edit the skill when you want the change to apply on every run.
