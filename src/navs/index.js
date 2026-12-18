@@ -561,7 +561,11 @@ export const handbookSidebar = [
         name: 'Hiring',
         url: '',
         children: [
-            { name: 'Hiring process', url: '/handbook/people/hiring-process' },
+            { name: 'How we hire', url: '/handbook/people/hiring-process' },
+            { name: 'Interview stages', url: '/handbook/people/hiring-process/interview-stages' },
+            { name: 'Where we hire', url: '/handbook/people/hiring-process/where-we-hire' },
+            { name: 'Referrals', url: '/handbook/people/hiring-process/referrals' },
+            { name: 'Opening a role', url: '/handbook/people/hiring-process/opening-a-role' },
             { name: 'How to interview', url: '/handbook/people/hiring-process/how-to-interview' },
             { name: 'Engineering hiring', url: '/handbook/people/hiring-process/engineering-hiring' },
             { name: 'Marketing hiring', url: '/handbook/people/hiring-process/marketing-hiring' },
@@ -1209,10 +1213,6 @@ export const handbookSidebar = [
                 url: '/handbook/people/finance',
             },
             {
-                name: 'Talent',
-                url: '/handbook/people/talent',
-            },
-            {
                 name: 'Hogpatch',
                 url: '/handbook/people/hogpatch',
             },
@@ -1223,6 +1223,32 @@ export const handbookSidebar = [
             {
                 name: 'Merch store',
                 url: '/handbook/company/merch-store',
+            },
+        ],
+    },
+    {
+        name: 'Talent',
+        url: '',
+        children: [
+            {
+                name: 'Overview',
+                url: '/handbook/people/talent',
+            },
+            {
+                name: 'Sourcing',
+                url: '/handbook/people/talent/sourcing',
+            },
+            {
+                name: 'Running the pipeline',
+                url: '/handbook/people/talent/running-the-pipeline',
+            },
+            {
+                name: 'Using Ashby',
+                url: '/handbook/people/talent/using-ashby',
+            },
+            {
+                name: 'Hiring post-mortems',
+                url: '/handbook/people/talent/hiring-post-mortems',
             },
         ],
     },
@@ -2695,16 +2721,30 @@ export const docsMenu = {
                             url: '/docs/self-driving/scouts',
                         },
                         {
-                            name: 'Why run a scout?',
-                            url: '/docs/self-driving/why-run-a-scout',
-                        },
-                        {
                             name: 'Examples',
                             url: '/docs/self-driving/scout-examples',
                         },
                         {
-                            name: "What's in a scout",
+                            name: 'Why run a scout?',
+                            url: '/docs/self-driving/why-run-a-scout',
+                        },
+                        {
+                            name: "What's in a scout?",
                             url: '/docs/self-driving/whats-in-a-scout',
+                        },
+                        {
+                            name: 'Recipes',
+                            url: '/docs/self-driving/scout-recipes',
+                            children: [
+                                {
+                                    name: 'Overview',
+                                    url: '/docs/self-driving/scout-recipes',
+                                },
+                                {
+                                    name: 'Create a Jira issue',
+                                    url: '/docs/self-driving/scout-recipes/create-jira-issue',
+                                },
+                            ],
                         },
                     ],
                 },
@@ -5318,10 +5358,20 @@ export const docsMenu = {
                     color: 'salmon',
                 },
                 {
-                    name: 'Mobile recording modes',
+                    name: 'Mobile recording',
                     url: '/docs/session-replay/mobile',
                     icon: 'IconPhone',
                     color: 'blue',
+                    children: [
+                        {
+                            name: 'Overview',
+                            url: '/docs/session-replay/mobile',
+                        },
+                        {
+                            name: 'Wireframe mode (deprecated)',
+                            url: '/docs/session-replay/wireframe-mode',
+                        },
+                    ],
                 },
                 {
                     name: 'Privacy and retention',
@@ -6193,6 +6243,10 @@ export const docsMenu = {
                             url: '/docs/error-tracking/installation/node',
                         },
                         {
+                            name: 'Bun',
+                            url: '/docs/error-tracking/installation/bun',
+                        },
+                        {
                             name: '.NET',
                             url: '/docs/error-tracking/installation/dotnet',
                         },
@@ -6330,6 +6384,10 @@ export const docsMenu = {
                         {
                             name: 'Node.js',
                             url: '/docs/error-tracking/upload-source-maps/node',
+                        },
+                        {
+                            name: 'Bun',
+                            url: '/docs/error-tracking/upload-source-maps/bun',
                         },
                         {
                             name: 'React Native',
@@ -7848,11 +7906,11 @@ export const docsMenu = {
                     color: 'purple',
                 },
                 {
-                    name: 'Clusters',
+                    name: 'Patterns',
                 },
                 {
-                    name: 'Clusters overview',
-                    url: '/docs/ai-observability/clusters',
+                    name: 'Patterns overview',
+                    url: '/docs/ai-observability/patterns',
                     icon: 'IconCompass',
                     color: 'salmon',
                 },

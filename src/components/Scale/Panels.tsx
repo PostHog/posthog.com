@@ -528,14 +528,17 @@ export default function Panels({
     next,
     swapClass,
     onNext,
+    dayInHeading = false,
 }: {
     shown: LineKey
     next: LineKey
     swapClass: string
     onNext: () => void
+    /** Start each narrow-layout heading with the day ("Yesterday, we…") when nothing above it names the day. */
+    dayInHeading?: boolean
 }): JSX.Element {
     const data = useScaleData()
-    const { totals } = data
+    const { totals, relativeDay } = data
     const { headingRef, stacked } = useStackedLayout()
     const tabpanel = stacked ? {} : { role: 'tabpanel', 'aria-labelledby': tabId(shown), tabIndex: 0 }
     const position = panelEntries.findIndex(([key]) => key === shown) + 1
@@ -559,7 +562,7 @@ export default function Panels({
                             className={`flex flex-col gap-1 pr-12 @3xl:hidden ${swap}`}
                         >
                             <h2 className="m-0 text-xl font-bold leading-snug">
-                                We {lineByKey[key].verb}{' '}
+                                {dayInHeading ? `${relativeDay}, we` : 'We'} {lineByKey[key].verb}{' '}
                                 <Emphasis>
                                     {formatCount(totals[key])} {lineByKey[key].noun}
                                 </Emphasis>

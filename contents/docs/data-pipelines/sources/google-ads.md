@@ -13,7 +13,9 @@ You can sync data from Google Ads reports by configuring it as a source in PostH
 
 > **Note:** The GeographicStats table is disabled by default because it can load hundreds of millions of rows for active campaigns. You can enable it manually during source configuration if you need geographic performance data.
 
-> **Note:** The SearchTermKeywordStats table is disabled by default. It provides the same search term data as SearchTermStats but additionally includes the keyword that matched each term and its match type (exact, phrase, or broad). Enable it during source configuration if you need to analyze which keywords are triggering your search terms.
+> **Note:** The SearchTermKeywordStats table is synced by default. It provides the same search term data as SearchTermStats but additionally includes the keyword that matched each term and its match type (exact, phrase, or broad).
+
+> **Note:** The campaign_criterion and ad_group_criterion tables are synced by default. They include every targeting criterion, including negative keywords and other exclusions. Filter on `campaign_criterion.negative` or `ad_group_criterion.negative` to isolate exclusions.
 
 ## Requirements
 
