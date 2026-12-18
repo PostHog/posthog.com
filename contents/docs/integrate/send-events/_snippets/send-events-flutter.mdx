@@ -24,6 +24,50 @@ await Posthog().capture(
 );
 ```
 
+### Capturing App Intents and App Functions
+
+> **Note:** Requires `posthog_flutter` 6.5.0 or later.
+
+Siri, Shortcuts and Apple Intelligence can run your app's [App Intents](https://developer.apple.com/documentation/appintents), and Gemini and other agents can call its [App Functions](https://developer.android.com/ai/appfunctions), without opening your UI and often without starting a Flutter engine. Capture them in native code with `captureAppIntent` on iOS and `PostHog.captureAppFunction` on Android, as shown in the [iOS](/docs/product-analytics/capture-events?tab=iOS) and [Android](/docs/product-analytics/capture-events?tab=Android) tabs. Each run sends one `$app_action_invoked` event.
+
+These events go through the native SDK, so it has to be set up before Dart runs. Set `com.posthog.posthog.PROJECT_TOKEN` (and `com.posthog.posthog.POSTHOG_HOST`) in `Info.plist` and `AndroidManifest.xml`, and leave `com.posthog.posthog.AUTO_INIT` on. Apps that set up PostHog only from Dart don't capture these events when no Flutter engine runs. Options passed to `Posthog().setup()` don't apply once the native SDK is set up this way.
+
+On Android, the plugin sets up PostHog from the manifest when the app process starts, right after `Application.onCreate`. Add `com.posthog:posthog-android` to your app's dependencies to call `PostHog.captureAppFunction`. Add any `PosthogFlutterPlugin.addBeforeSend` hooks in `Application.onCreate`, so they also see events sent at process start.
+
+Background starts also set PostHog up, so they can send `Application Installed` or `Application Updated`, start a session, load remote config and register a push token. To keep setup at Flutter engine start instead, remove the plugin's initializer in your app's manifest:
+
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            tools:node="merge">
+            <meta-data
+                android:name="com.posthog.flutter.PostHogFlutterInitializer"
+                tools:node="remove" />
+        </provider>
+    </application>
+</manifest>
+```
+
+On iOS, call `PosthogFlutterPlugin.initPlugin()` in `application(_:didFinishLaunchingWithOptions:)`. Apps on the UIScene lifecycle register plugins only once a scene connects, which a background App Intent launch may not do:
+
+```swift
+import posthog_flutter
+
+override func application(
+    _ application: UIApplication,
+    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
+) -> Bool {
+    PosthogFlutterPlugin.initPlugin()
+    return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+}
+```
+
+App Intents that run in an app extension, such as a widget, don't load Flutter plugins. Set up `posthog-ios` in the extension with `PostHogSDK.shared.setup(config)`, as shown in the iOS tab.
+
 ### Autocapture 
 
 PostHog autocapture automatically tracks the following events for you:
