@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import InkeepEmbeddedChat from './Inkeep'
 import { useChat } from 'hooks/useChat'
 import { IconDocument, IconX, IconCode, IconChevronDown } from '@posthog/icons'
@@ -20,6 +20,23 @@ export const ChatFrame = (): JSX.Element => {
     const dragControls = useDragControls()
     const constraintsRef = useRef<HTMLDivElement>(null)
     const [hasDragged, setHasDragged] = useState(false)
+
+    // The chat is a non-modal dialog, so Radix does not lock page scroll. On iOS Safari, a swipe
+    // inside the chat then scrolls the document behind it: the taskbar slides away and the page
+    // shows above the chat. Lock document scroll while the chat is open.
+    useEffect(() => {
+        const { documentElement: html, body } = document
+        const { overflow: htmlOverflow, overscrollBehavior } = html.style
+        const { overflow: bodyOverflow } = body.style
+        html.style.overflow = 'hidden'
+        html.style.overscrollBehavior = 'none'
+        body.style.overflow = 'hidden'
+        return () => {
+            html.style.overflow = htmlOverflow
+            html.style.overscrollBehavior = overscrollBehavior
+            body.style.overflow = bodyOverflow
+        }
+    }, [])
 
     const title = firstResponse || 'Chat with PostHog AI'
     const sortedHistory = [...(conversationHistory || [])].sort(

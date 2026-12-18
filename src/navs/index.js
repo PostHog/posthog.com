@@ -561,7 +561,11 @@ export const handbookSidebar = [
         name: 'Hiring',
         url: '',
         children: [
-            { name: 'Hiring process', url: '/handbook/people/hiring-process' },
+            { name: 'How we hire', url: '/handbook/people/hiring-process' },
+            { name: 'Interview stages', url: '/handbook/people/hiring-process/interview-stages' },
+            { name: 'Where we hire', url: '/handbook/people/hiring-process/where-we-hire' },
+            { name: 'Referrals', url: '/handbook/people/hiring-process/referrals' },
+            { name: 'Opening a role', url: '/handbook/people/hiring-process/opening-a-role' },
             { name: 'How to interview', url: '/handbook/people/hiring-process/how-to-interview' },
             { name: 'Engineering hiring', url: '/handbook/people/hiring-process/engineering-hiring' },
             { name: 'Marketing hiring', url: '/handbook/people/hiring-process/marketing-hiring' },
@@ -1209,10 +1213,6 @@ export const handbookSidebar = [
                 url: '/handbook/people/finance',
             },
             {
-                name: 'Talent',
-                url: '/handbook/people/talent',
-            },
-            {
                 name: 'Hogpatch',
                 url: '/handbook/people/hogpatch',
             },
@@ -1223,6 +1223,32 @@ export const handbookSidebar = [
             {
                 name: 'Merch store',
                 url: '/handbook/company/merch-store',
+            },
+        ],
+    },
+    {
+        name: 'Talent',
+        url: '',
+        children: [
+            {
+                name: 'Overview',
+                url: '/handbook/people/talent',
+            },
+            {
+                name: 'Sourcing',
+                url: '/handbook/people/talent/sourcing',
+            },
+            {
+                name: 'Running the pipeline',
+                url: '/handbook/people/talent/running-the-pipeline',
+            },
+            {
+                name: 'Using Ashby',
+                url: '/handbook/people/talent/using-ashby',
+            },
+            {
+                name: 'Hiring post-mortems',
+                url: '/handbook/people/talent/hiring-post-mortems',
             },
         ],
     },
