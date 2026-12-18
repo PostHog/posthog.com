@@ -44,7 +44,7 @@ suspend fun createNote(title: String): Note =
     }
 ```
 
-If you implement the platform's `AppFunctionService` (API 36+) instead of using `androidx.appfunctions`, wrap the callback and report the result to the one you get back:
+If you implement the platform's `AppFunctionService` (API 36+) instead of using `androidx.appfunctions`, wrap the callback and report each outcome to the one you get back. Report failures and cancellations with `captured.onError(...)`, or PostHog doesn't capture them as `error` or `cancelled`:
 
 ```kotlin
 val captured = PostHog.captureAppFunction(request, callingPackage, callback)
