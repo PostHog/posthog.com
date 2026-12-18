@@ -11,8 +11,11 @@ export default function Examples(): JSX.Element {
             <DemoRow label="sm · dense UI">
                 <Kbd size="sm">K</Kbd>
             </DemoRow>
-            <DemoRow label="Mac shortcut">
+            <DemoRow label="Your platform">
                 <Kbd.Shortcut keys={['meta', 'shift', 'k']} />
+            </DemoRow>
+            <DemoRow label="Mac shortcut">
+                <Kbd.Shortcut keys={['meta', 'shift', 'k']} platform="mac" />
             </DemoRow>
             <DemoRow label="Windows shortcut">
                 <Kbd.Shortcut keys={['meta', 'alt', 'arrowright']} platform="other" />

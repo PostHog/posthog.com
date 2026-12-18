@@ -7,27 +7,29 @@ import Basic from './Basic'
 import basicSource from '!!../../rawSourceLoader!./Basic.tsx?raw'
 import Density from './Density'
 import densitySource from '!!../../rawSourceLoader!./Density.tsx?raw'
+import Footer from './Footer'
+import Paginated from './Paginated'
+import paginatedSource from '!!../../rawSourceLoader!./Paginated.tsx?raw'
+import footerSource from '!!../../rawSourceLoader!./Footer.tsx?raw'
 import Interactive from './Interactive'
 import interactiveSource from '!!../../rawSourceLoader!./Interactive.tsx?raw'
 import Sortable from './Sortable'
 import sortableSource from '!!../../rawSourceLoader!./Sortable.tsx?raw'
 import StickyHeader from './StickyHeader'
 import stickyHeaderSource from '!!../../rawSourceLoader!./StickyHeader.tsx?raw'
-import Pricing from './Pricing'
-import pricingSource from '!!../../rawSourceLoader!./Pricing.tsx?raw'
 
 export const doc: ComponentDoc = {
     slug: 'table',
     importPath: 'components/UI/Table',
     importNames: ['Table'],
     sourcePath: 'src/components/UI/Table',
-    apiNote: 'Table is a site component. Its parts accept native table element props.',
+    apiNote: 'Table is a site component. It accepts native table element props.',
     examples: [
         {
             id: 'basic',
             title: 'Basic table',
             description:
-                'Use this for data in rows and columns. Use a caption and native header cells to describe the data.',
+                'Use this for data in rows and columns. Table takes columns and rows. Set caption to name the table, and set rowHeader on the column that names each row. cell renders custom content.',
             Component: Basic,
             source: basicSource,
         },
@@ -57,36 +59,42 @@ export const doc: ComponentDoc = {
         {
             id: 'sortable',
             title: 'Sortable headers',
-            description: 'Click a header to sort. The caller keeps the sort state and orders the rows.',
+            description: 'Set sortable on a column. Table sorts the rows when the user clicks the header.',
             Component: Sortable,
             source: sortableSource,
         },
         {
+            id: 'paginated',
+            title: 'Sort with pages',
+            description:
+                'Give Table all the rows and a pageSize. Table sorts all the rows first, then shows one page with a Pagination control below. Do not cut the rows into pages yourself, because the sort would then apply to one page only. For rows that a server sorts and pages, pass sort and onSortChange, and use Pagination yourself.',
+            Component: Paginated,
+            source: paginatedSource,
+        },
+        {
             id: 'sticky-header',
             title: 'Sticky header',
-            description: 'Set a maximum container height. The rows scroll below a header with a solid fill.',
+            description:
+                'Set stickyHeader and a maximum container height. The rows scroll below a header with a solid fill.',
             Component: StickyHeader,
             source: stickyHeaderSource,
         },
         {
-            id: 'pricing',
-            title: 'Numeric columns and footer',
-            description: 'Align numbers at the end of each column. Cells use tabular numerals, so digits line up.',
-            Component: Pricing,
-            source: pricingSource,
+            id: 'footer',
+            title: 'Footer',
+            description:
+                'Use a footer for totals or a summary of each column. Set footer on a column. When a column has a footer, the table shows a footer row.',
+            Component: Footer,
+            source: footerSource,
         },
     ],
     notes: [
         <>
-            To line up the columns of several tables, add <Snippet.Inline>{'table-fixed'}</Snippet.Inline> to{' '}
-            <Snippet.Inline>{'Table.Root'}</Snippet.Inline> and give each table the same{' '}
-            <Snippet.Inline>{'<colgroup>'}</Snippet.Inline> widths.
+            Name the table with <Snippet.Inline>{'caption'}</Snippet.Inline> or{' '}
+            <Snippet.Inline>{'aria-label'}</Snippet.Inline>, and set <Snippet.Inline>{'rowHeader'}</Snippet.Inline> on
+            the column that names each row.
         </>,
-        <>
-            Name the table with <Snippet.Inline>{'Caption'}</Snippet.Inline>, and set{' '}
-            <Snippet.Inline>{'scope="row"'}</Snippet.Inline> on row headers.
-        </>,
-        'The table only shows data. Sorting, filtering, pagination, and number formats are yours to supply.',
+        'Table sorts the rows of sortable columns. Filtering, pagination, and number formats are yours to supply.',
         <>
             Cell styles use <Snippet.Inline>{'!'}</Snippet.Inline> classes to beat prose table styles. Use{' '}
             <Snippet.Inline>{'!'}</Snippet.Inline> to override them, such as <Snippet.Inline>{'!px-0'}</Snippet.Inline>.
@@ -94,8 +102,44 @@ export const doc: ComponentDoc = {
     ],
     props: [
         {
-            component: 'Table.Root',
+            component: 'Table',
             rows: [
+                {
+                    name: 'columns',
+                    type: '{ key; header; align?; sortable?; rowHeader?; cell?; footer?; sortValue?; className? }[]',
+                    description: 'One entry for each column. The next table gives the fields. Required.',
+                },
+                { name: 'rows', type: 'Row[]', description: 'The data, one object for each row. Required.' },
+                {
+                    name: 'rowKey',
+                    type: 'keyof Row | (row) => Key',
+                    defaultValue: 'the row index',
+                    description: 'The React key of each row.',
+                },
+                {
+                    name: 'defaultSort',
+                    type: "{ key: string; direction: 'ascending' | 'descending' }",
+                    description: 'The sort at the start.',
+                },
+                {
+                    name: 'pageSize',
+                    type: 'number',
+                    description:
+                        'The number of rows on one page. Table sorts all rows, shows one page, and adds a Pagination control. Set rowKey when you use pages.',
+                },
+                {
+                    name: 'sort',
+                    type: "{ key: string; direction: 'ascending' | 'descending' } | null",
+                    description:
+                        'The sort that the headers show, for rows that you sort yourself, for example on a server. With sort, Table does not change the order of the rows. Pass null for no sort.',
+                },
+                {
+                    name: 'onSortChange',
+                    type: '(sort) => void',
+                    description: 'Runs when the user clicks a sortable header. It gets the new sort.',
+                },
+                { name: 'caption', type: 'ReactNode', description: 'A caption above the table.' },
+                { name: 'empty', type: 'ReactNode', description: 'Shows in one row when there are no rows.' },
                 {
                     name: 'appearance',
                     type: "'plain' | 'outlined' | 'raised'",
@@ -133,44 +177,51 @@ export const doc: ComponentDoc = {
                     description:
                         'Sets scroll container attributes, className, and style. Set its maximum height for vertical scroll.',
                 },
+                {
+                    name: '...props',
+                    type: 'TableHTMLAttributes<HTMLTableElement>',
+                    description: 'All other props, such as className and aria-label, go to the table element.',
+                },
             ],
         },
         {
-            component: 'Table.Head',
+            component: 'Table columns entry',
             rows: [
                 {
-                    name: 'align',
-                    type: "'start' | 'center' | 'end'",
-                    defaultValue: "'start'",
-                    description: 'Sets text alignment.',
-                },
-                {
-                    name: 'sort',
-                    type: "'ascending' | 'descending' | 'none'",
-                    description: 'Shows the sort carets and sets aria-sort. Omit it for a column that does not sort.',
-                },
-                {
-                    name: 'onSort',
-                    type: '() => void',
-                    description: 'Makes the header label a button. Set the next sort state in this callback.',
-                },
-                {
-                    name: 'scope',
+                    name: 'key',
                     type: 'string',
-                    defaultValue: "'col'",
-                    description: 'Identifies the cells that this header describes.',
+                    description: 'The name of the column. It is also the row field that the cell shows. Required.',
                 },
-            ],
-        },
-        {
-            component: 'Table.Cell',
-            rows: [
+                { name: 'header', type: 'ReactNode', description: 'The content of the header cell. Required.' },
                 {
                     name: 'align',
                     type: "'start' | 'center' | 'end'",
-                    defaultValue: "'start'",
-                    description: 'Sets text alignment.',
+                    description: 'Aligns the header, the cells, and the footer of the column.',
                 },
+                {
+                    name: 'sortable',
+                    type: 'boolean',
+                    description: 'Lets the user sort the rows by this column with a click on the header.',
+                },
+                {
+                    name: 'rowHeader',
+                    type: 'boolean',
+                    description: 'Makes the cells of the column row headers.',
+                },
+                {
+                    name: 'cell',
+                    type: '(row) => ReactNode',
+                    defaultValue: 'the row value at key',
+                    description: 'Renders the content of each cell.',
+                },
+                {
+                    name: 'footer',
+                    type: 'ReactNode',
+                    description:
+                        'The content of the footer cell, such as a total. When a column has a footer, the table shows a footer row.',
+                },
+                { name: 'sortValue', type: '(row) => unknown', description: 'Gives the value to sort by.' },
+                { name: 'className', type: 'string', description: 'Classes for the cells of the column.' },
             ],
         },
     ],

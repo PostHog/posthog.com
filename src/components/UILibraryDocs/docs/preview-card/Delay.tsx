@@ -7,23 +7,23 @@ export default function PreviewCardDelay(): JSX.Element {
     return (
         <p className="m-0 text-15">
             The code for this website is on{' '}
-            <PreviewCard.Root>
-                <PreviewCard.Trigger
-                    href="https://github.com/PostHog/posthog.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    delay={OPEN_DELAY_MS}
-                >
-                    GitHub
-                </PreviewCard.Trigger>
-                <PreviewCard.Popup className="w-64">
-                    <PreviewCard.Arrow />
-                    <span className="block text-15 font-bold leading-snug">PostHog/posthog.com</span>
-                    <span className="mt-1 block text-sm text-secondary">
-                        The Gatsby site, the docs, and the handbook. Anyone can open a pull request.
-                    </span>
-                </PreviewCard.Popup>
-            </PreviewCard.Root>
+            <PreviewCard
+                to="https://github.com/PostHog/posthog.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                delay={OPEN_DELAY_MS}
+                popupClassName="w-64"
+                content={
+                    <>
+                        <span className="block text-15 font-bold leading-snug">PostHog/posthog.com</span>
+                        <span className="mt-1 block text-sm text-secondary">
+                            The Gatsby site, the docs, and the handbook. Anyone can open a pull request.
+                        </span>
+                    </>
+                }
+            >
+                GitHub
+            </PreviewCard>
             .
         </p>
     )

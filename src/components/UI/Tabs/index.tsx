@@ -95,7 +95,9 @@ const List = React.forwardRef<HTMLDivElement, Omit<BaseTabs.List.Props, 'ref' | 
     )
 })
 
-const Tab = React.forwardRef<HTMLElement, Omit<BaseTabs.Tab.Props, 'ref' | 'render'>>(function TabsTab(props, ref) {
+type TabsTabProps = Omit<BaseTabs.Tab.Props, 'ref' | 'render'> & { icon?: React.ReactNode }
+
+const Tab = React.forwardRef<HTMLElement, TabsTabProps>(function TabsTab({ icon, ...props }, ref) {
     const { appearance, size } = React.useContext(LookContext)
     return (
         <BaseTabs.Tab
@@ -103,6 +105,7 @@ const Tab = React.forwardRef<HTMLElement, Omit<BaseTabs.Tab.Props, 'ref' | 'rend
             render={(tabProps, state) => (
                 <Button
                     {...tabProps}
+                    icon={icon}
                     appearance={appearance}
                     size={size}
                     data-pressed={state.active ? '' : undefined}
@@ -118,4 +121,42 @@ const Panel = withClassName(
     `grow rounded text-15 text-primary transition-opacity duration-200 ease-out data-[starting-style]:opacity-0 motion-reduce:transition-none ${focusRing}`
 )
 
-export const Tabs = { Root, List, Tab, Panel }
+export type TabsItem = {
+    value: string
+    label: React.ReactNode
+    icon?: React.ReactNode
+    content?: React.ReactNode
+    disabled?: boolean
+}
+
+export type TabsProps = Omit<TabsRootProps, 'children'> & {
+    items: readonly TabsItem[]
+    'aria-label'?: string
+}
+
+const ItemsTabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
+    { items, 'aria-label': ariaLabel, defaultValue = items[0]?.value, ...props },
+    ref
+) {
+    return (
+        <Root ref={ref} defaultValue={props.value === undefined ? defaultValue : undefined} {...props}>
+            <List aria-label={ariaLabel}>
+                {items.map((item) => (
+                    <Tab key={item.value} value={item.value} icon={item.icon} disabled={item.disabled}>
+                        {item.label}
+                    </Tab>
+                ))}
+            </List>
+            {items.map(
+                (item) =>
+                    item.content !== undefined && (
+                        <Panel key={item.value} value={item.value}>
+                            {item.content}
+                        </Panel>
+                    )
+            )}
+        </Root>
+    )
+})
+
+export const Tabs = Object.assign(ItemsTabs, { Root, List, Tab, Panel })

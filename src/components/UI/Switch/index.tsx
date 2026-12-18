@@ -2,7 +2,7 @@ import React from 'react'
 import { Switch as BaseSwitch } from '@base-ui/react/switch'
 import { cn } from '../../../utils'
 import { disabledControl, fieldDivider, focusRing, grainSurface, trackSurface } from '../styles'
-import { withClassName } from '../utils'
+import { labeledControl, withClassName } from '../utils'
 
 const Root = withClassName(
     BaseSwitch.Root,
@@ -43,4 +43,4 @@ const Thumb = withClassName(
     { children: raisedFace }
 )
 
-export const Switch = { Root, Thumb }
+export const Switch = Object.assign(labeledControl(Root, <Thumb />), { Root, Thumb })

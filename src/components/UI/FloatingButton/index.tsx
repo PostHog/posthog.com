@@ -2,23 +2,53 @@ import React from 'react'
 import { Button as BaseButton } from '@base-ui/react/button'
 import { cn } from '../../../utils'
 import { focusRing, grainSurface, iconSizes, liquidGlassSurface } from '../styles'
-import { mergeClassName } from '../utils'
+import { linkTargetProps, mergeClassName } from '../utils'
+import type { LinkTarget } from '../utils'
+import { Tooltip } from '../Tooltip'
 import { Spinner } from '../Spinner'
 
 export type FloatingButtonSize = 'sm' | 'md' | 'lg'
 
-export type FloatingButtonProps = BaseButton.Props & {
+type FloatingShared = LinkTarget & {
     size?: FloatingButtonSize
-    icon?: React.ReactNode
-    iconPosition?: 'start' | 'end'
     loading?: boolean
+    tooltip?: React.ReactNode
 }
 
-export type FloatingIconButtonProps = Omit<BaseButton.Props, 'children'> & {
-    size?: FloatingButtonSize
-    icon: React.ReactNode
-    loading?: boolean
-    'aria-label': string
+export type FloatingButtonProps = BaseButton.Props &
+    FloatingShared & {
+        icon?: React.ReactNode
+        iconPosition?: 'start' | 'end'
+        iconEnd?: React.ReactNode
+    }
+
+const FloatingRoot = React.forwardRef<HTMLElement, BaseButton.Props & LinkTarget & { loading?: boolean }>(
+    function FloatingRoot({ to, newWindow, loading, ...props }, ref) {
+        const disabled = loading || props.disabled
+        if (to === undefined || disabled) {
+            return (
+                <BaseButton
+                    ref={ref}
+                    {...props}
+                    disabled={disabled}
+                    focusableWhenDisabled={loading || props.focusableWhenDisabled}
+                    aria-busy={loading || props['aria-busy']}
+                />
+            )
+        }
+        const link = linkTargetProps(to, newWindow).render ?? (
+            <a
+                href={to}
+                target={newWindow ? '_blank' : undefined}
+                rel={newWindow ? 'noopener noreferrer' : undefined}
+            />
+        )
+        return React.cloneElement(link, { ...props, ref })
+    }
+)
+
+function withTooltip(tooltip: React.ReactNode, name: string | undefined, button: JSX.Element): JSX.Element {
+    return tooltip ? <Tooltip content={tooltip === true ? name : tooltip}>{button}</Tooltip> : button
 }
 
 export type FloatingButtonGroupProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'className'> & {
@@ -61,29 +91,34 @@ function Content({
     size,
     icon,
     iconPosition = 'start',
+    iconEnd,
     loading,
     children,
 }: {
     size: FloatingButtonSize
     icon?: React.ReactNode
     iconPosition?: 'start' | 'end'
+    iconEnd?: React.ReactNode
     loading?: boolean
     children?: React.ReactNode
 }): JSX.Element {
-    const iconSlot = icon ? (
-        <span
-            aria-hidden
-            className={cn('flex shrink-0 items-center justify-center [&>svg]:size-full', iconSizes[size])}
-        >
-            {icon}
-        </span>
-    ) : null
+    const slot = (content: React.ReactNode): React.ReactNode =>
+        content ? (
+            <span
+                aria-hidden
+                className={cn('flex shrink-0 items-center justify-center [&>svg]:size-full', iconSizes[size])}
+            >
+                {content}
+            </span>
+        ) : null
+    const iconSlot = slot(icon)
     return (
         <>
             <span className={cn('flex items-center justify-center [gap:inherit]', loading && 'opacity-0')}>
                 {iconPosition === 'start' && iconSlot}
                 {children}
                 {iconPosition === 'end' && iconSlot}
+                {slot(iconEnd)}
             </span>
             {loading && (
                 <span className="absolute inset-0 flex items-center justify-center">
@@ -95,48 +130,41 @@ function Content({
 }
 
 export const FloatingButton = React.forwardRef<HTMLElement, FloatingButtonProps>(function FloatingButton(
-    { size: ownSize = 'md', icon, iconPosition, loading, className, children, ...props },
+    {
+        size: ownSize = 'md',
+        icon,
+        iconPosition,
+        iconEnd,
+        loading,
+        tooltip,
+        to,
+        newWindow,
+        className,
+        children,
+        ...props
+    },
     ref
 ) {
     const { size, grouped } = useFloatingSize(ownSize)
-    return (
-        <BaseButton
+    const iconOnly = Boolean(icon) && !iconEnd && React.Children.toArray(children).length === 0
+    const sizes = iconOnly
+        ? (grouped ? groupedSquareSizes : squareSizes)[size]
+        : (grouped ? groupedLabelSizes : labelSizes)[size]
+    return withTooltip(
+        tooltip,
+        props['aria-label'],
+        <FloatingRoot
+            to={to}
+            newWindow={newWindow}
+            loading={loading}
             ref={ref}
-            className={mergeClassName(
-                cn(pressable, grouped ? inGroup : standalone, grouped ? groupedLabelSizes[size] : labelSizes[size]),
-                className
-            )}
+            className={mergeClassName(cn(pressable, grouped ? inGroup : standalone, sizes), className)}
             {...props}
-            disabled={loading || props.disabled}
-            focusableWhenDisabled={loading || props.focusableWhenDisabled}
-            aria-busy={loading || props['aria-busy']}
         >
-            <Content size={size} icon={icon} iconPosition={iconPosition} loading={loading}>
+            <Content size={size} icon={icon} iconPosition={iconPosition} iconEnd={iconEnd} loading={loading}>
                 {children}
             </Content>
-        </BaseButton>
-    )
-})
-
-export const FloatingIconButton = React.forwardRef<HTMLElement, FloatingIconButtonProps>(function FloatingIconButton(
-    { size: ownSize = 'md', icon, loading, className, ...props },
-    ref
-) {
-    const { size, grouped } = useFloatingSize(ownSize)
-    return (
-        <BaseButton
-            ref={ref}
-            className={mergeClassName(
-                cn(pressable, grouped ? inGroup : standalone, grouped ? groupedSquareSizes[size] : squareSizes[size]),
-                className
-            )}
-            {...props}
-            disabled={loading || props.disabled}
-            focusableWhenDisabled={loading || props.focusableWhenDisabled}
-            aria-busy={loading || props['aria-busy']}
-        >
-            <Content size={size} icon={icon} loading={loading} />
-        </BaseButton>
+        </FloatingRoot>
     )
 })
 

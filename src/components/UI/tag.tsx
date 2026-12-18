@@ -3,17 +3,18 @@ import SiteLink from 'components/Link'
 import type { Props as SiteLinkProps } from 'components/Link'
 import { cn } from '../../utils'
 import { colorSoft, colorSoftEdge, colorSolid, colorSolidEdge } from './colors'
-import type { ColorName } from './colors'
+import type { ColorOrStatus } from './colors'
 import { Popover } from './Popover'
 import { PreviewCard } from './PreviewCard'
 import { neutralTagLink, neutralTagSurface, tintedLink } from './styles'
+import { newWindowState } from './utils'
 
-export type TagColor = ColorName | 'white'
+export type TagColor = ColorOrStatus | 'white'
 
 export type TagAppearance = 'solid' | 'soft'
 
 export type TagLabelProps = Omit<React.HTMLAttributes<HTMLSpanElement>, 'color' | 'children' | 'className'> & {
-    href?: undefined
+    to?: undefined
     preview?: React.ReactNode
 }
 
@@ -21,8 +22,10 @@ export type TagLinkProps = Omit<
     React.AnchorHTMLAttributes<HTMLAnchorElement>,
     'color' | 'href' | 'target' | 'children' | 'className' | 'contextMenu' | 'onClick'
 > &
-    Pick<SiteLinkProps, 'state' | 'event' | 'externalNoIcon' | 'onClick'> & {
-        href: string
+    Pick<SiteLinkProps, 'state' | 'event' | 'onClick'> & {
+        to: string
+        external?: boolean
+        newWindow?: boolean
         preview?: React.ReactNode
     }
 
@@ -48,10 +51,17 @@ export const TagShell = React.forwardRef<HTMLSpanElement, TagShellProps>(functio
 ) {
     const interactive = cn(className, color === 'white' ? neutralTagLink : tintedLink)
 
-    if (typeof ownProps.href === 'string') {
-        const { href, preview, ...linkProps } = ownProps
+    if (typeof ownProps.to === 'string') {
+        const { to, preview, external, newWindow, state, ...linkProps } = ownProps
         const link = (
-            <SiteLink contextMenu={false} {...linkProps} to={href} className={interactive}>
+            <SiteLink
+                contextMenu={false}
+                {...linkProps}
+                to={to}
+                externalNoIcon={external}
+                state={newWindowState(state, newWindow)}
+                className={interactive}
+            >
                 {children}
             </SiteLink>
         )

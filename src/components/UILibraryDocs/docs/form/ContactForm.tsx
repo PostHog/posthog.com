@@ -1,8 +1,7 @@
 import React, { useState } from 'react'
-import { Button } from 'components/UI/Button'
-import { Field } from 'components/UI/Field'
 import { Fieldset } from 'components/UI/Fieldset'
 import { Form } from 'components/UI/Form'
+import { Input } from 'components/UI/Input'
 import { Textarea } from 'components/UI/Textarea'
 
 export default function ContactForm(): JSX.Element {
@@ -10,23 +9,18 @@ export default function ContactForm(): JSX.Element {
 
     return (
         <Form className="max-w-md" onFormSubmit={(values) => setSentFrom(String(values.email))}>
-            <Fieldset.Root>
-                <Fieldset.Legend>Contact sales</Fieldset.Legend>
-                <Field.Root name="email">
-                    <Field.Label>Work email</Field.Label>
-                    <Field.Control type="email" required placeholder="max@posthog.com" />
-                    <Field.Error />
-                </Field.Root>
-                <Field.Root name="message">
-                    <Field.Label>Message</Field.Label>
-                    <Textarea required autoExpand placeholder="What do you want to talk about?" />
-                    <Field.Error />
-                </Field.Root>
-            </Fieldset.Root>
+            <Fieldset legend="Contact sales">
+                <Input label="Work email" name="email" type="email" required placeholder="max@posthog.com" />
+                <Textarea
+                    label="Message"
+                    name="message"
+                    required
+                    autoExpand
+                    placeholder="What do you want to talk about?"
+                />
+            </Fieldset>
             <div className="flex items-center gap-3">
-                <Button type="submit" appearance="raised" variant="primary">
-                    Send
-                </Button>
+                <Form.Submit>Send</Form.Submit>
                 {sentFrom && <span className="text-sm text-secondary">Sent from {sentFrom}</span>}
             </div>
         </Form>

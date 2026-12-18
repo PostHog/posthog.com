@@ -14,13 +14,15 @@ export default function TabsAppearances(): JSX.Element {
         <DemoRows>
             {appearances.map(({ appearance, label }) => (
                 <DemoRow key={appearance} label={label}>
-                    <Tabs.Root appearance={appearance} defaultValue="trends">
-                        <Tabs.List aria-label={`${appearance} tabs`}>
-                            <Tabs.Tab value="trends">Trends</Tabs.Tab>
-                            <Tabs.Tab value="funnels">Funnels</Tabs.Tab>
-                            <Tabs.Tab value="retention">Retention</Tabs.Tab>
-                        </Tabs.List>
-                    </Tabs.Root>
+                    <Tabs
+                        appearance={appearance}
+                        aria-label={`${appearance} tabs`}
+                        items={[
+                            { value: 'trends', label: 'Trends' },
+                            { value: 'funnels', label: 'Funnels' },
+                            { value: 'retention', label: 'Retention' },
+                        ]}
+                    />
                 </DemoRow>
             ))}
         </DemoRows>

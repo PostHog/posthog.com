@@ -1,7 +1,7 @@
 import React from 'react'
 import { cn } from '../../../utils'
 import { cardLevels, tintedHeaderEdge } from '../styles'
-import { colorHeader, colorIcon, colorText, resolveColor } from '../colors'
+import { colorHeader, colorIcon, colorText } from '../colors'
 import type { ColorOrStatus } from '../colors'
 import { statusIcon } from '../toneIcons'
 import { flattenFragments } from '../utils'
@@ -47,7 +47,7 @@ const Root = React.forwardRef<HTMLDivElement, NoteRootProps>(function NoteRoot(
                             className={cn(
                                 'flex min-w-0 items-start gap-2 px-[var(--note-x)] py-[var(--note-title-y)]',
                                 tintedHeaderEdge,
-                                colorHeader[resolveColor(color)]
+                                colorHeader[color]
                             )}
                         >
                             {icon}
@@ -83,11 +83,7 @@ const Icon = React.forwardRef<HTMLSpanElement, NoteIconProps>(function NoteIcon(
             ref={ref}
             {...props}
             aria-hidden
-            className={cn(
-                'flex h-5 shrink-0 items-center [&>svg]:size-4',
-                colorIcon[resolveColor(noteColor)],
-                className
-            )}
+            className={cn('flex h-5 shrink-0 items-center [&>svg]:size-4', colorIcon[noteColor], className)}
         >
             {children === undefined ? <DefaultIcon /> : children}
         </span>
@@ -99,11 +95,7 @@ const Title = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivEleme
 ) {
     const noteColor = React.useContext(NoteColor)
     return (
-        <div
-            ref={ref}
-            {...props}
-            className={cn(wrapText, 'flex-1 font-semibold', colorText[resolveColor(noteColor)], className)}
-        />
+        <div ref={ref} {...props} className={cn(wrapText, 'flex-1 font-semibold', colorText[noteColor], className)} />
     )
 })
 const Content = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(function NoteContent(
@@ -120,4 +112,24 @@ const Action = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElem
 ) {
     return <div ref={ref} {...props} className={cn('flex max-w-full flex-wrap gap-2', className)} />
 })
-export const Note = { Root, Icon, Title, Content, Action }
+export type NoteProps = Omit<NoteRootProps, 'title'> & {
+    title?: React.ReactNode
+    icon?: React.ReactNode | false
+    action?: React.ReactNode
+}
+
+const TitledNote = React.forwardRef<HTMLDivElement, NoteProps>(function Note(
+    { title, icon, action, children, ...props },
+    ref
+) {
+    return (
+        <Root ref={ref} {...props}>
+            {icon !== false && <Icon>{icon}</Icon>}
+            {title && <Title>{title}</Title>}
+            <Content>{children}</Content>
+            {action && <Action>{action}</Action>}
+        </Root>
+    )
+})
+
+export const Note = Object.assign(TitledNote, { Root, Icon, Title, Content, Action })

@@ -20,22 +20,16 @@ export default function Surfaces(): JSX.Element {
             {(['raised', 'outlined', 'plain'] as const).map((appearance) => (
                 <div key={appearance} className="flex min-w-0 flex-col gap-2">
                     <DemoLabel>{labels[appearance]}</DemoLabel>
-                    <Table.Root appearance={appearance}>
-                        <Table.Header>
-                            <Table.Row>
-                                <Table.Head>Event</Table.Head>
-                                <Table.Head align="end">This week</Table.Head>
-                            </Table.Row>
-                        </Table.Header>
-                        <Table.Body>
-                            {events.map(({ name, count }) => (
-                                <Table.Row key={name}>
-                                    <Table.Cell>{name}</Table.Cell>
-                                    <Table.Cell align="end">{count}</Table.Cell>
-                                </Table.Row>
-                            ))}
-                        </Table.Body>
-                    </Table.Root>
+                    <Table
+                        appearance={appearance}
+                        aria-label={`${appearance} table`}
+                        rows={events}
+                        rowKey="name"
+                        columns={[
+                            { key: 'name', header: 'Event' },
+                            { key: 'count', header: 'This week', align: 'end' },
+                        ]}
+                    />
                 </div>
             ))}
         </div>

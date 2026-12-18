@@ -58,10 +58,7 @@ const posts: Post[] = [
 ]
 
 const JamesAvatar = ({ className }: { className?: string }) => (
-    <Avatar.Root size="lg" className={className}>
-        <Avatar.Image src={AVATAR} alt="" />
-        <Avatar.Fallback>JH</Avatar.Fallback>
-    </Avatar.Root>
+    <Avatar size="lg" className={className} src={AVATAR} alt="" fallback="JH" />
 )
 
 const APPLY_NUDGE = 'yo, just apply already!'

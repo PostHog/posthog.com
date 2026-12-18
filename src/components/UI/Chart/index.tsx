@@ -67,7 +67,8 @@ export type SiteChartProps<Props extends ThemedProps> = Omit<Props, 'theme' | 'c
 
 function withSiteTheme<Props extends ThemedProps>(
     QuillChart: (props: Props) => React.ReactElement | null,
-    displayName: string
+    displayName: string,
+    defaultSize = 'h-64'
 ): (props: SiteChartProps<Props>) => JSX.Element {
     function SiteChart({ theme: themeOverride, className, chartClassName, ...props }: SiteChartProps<Props>) {
         const frame = React.useRef<HTMLDivElement>(null)
@@ -78,7 +79,7 @@ function withSiteTheme<Props extends ThemedProps>(
         return (
             <div
                 ref={frame}
-                className={cn('flex min-w-0 flex-col text-primary', chartTokens, className)}
+                className={cn('flex min-w-0 flex-col text-primary', defaultSize, chartTokens, className)}
                 style={reservedHeight === undefined ? undefined : { minHeight: reservedHeight }}
             >
                 {theme && (
@@ -100,6 +101,6 @@ export const BarChart = /*#__PURE__*/ withSiteTheme(QuillBarChart, 'BarChart')
 export const ComboChart = /*#__PURE__*/ withSiteTheme(QuillComboChart, 'ComboChart')
 export const TimeSeriesLineChart = /*#__PURE__*/ withSiteTheme(QuillTimeSeriesLineChart, 'TimeSeriesLineChart')
 export const TimeSeriesBarChart = /*#__PURE__*/ withSiteTheme(QuillTimeSeriesBarChart, 'TimeSeriesBarChart')
-export const Sparkline = /*#__PURE__*/ withSiteTheme(QuillSparkline, 'Sparkline')
+export const Sparkline = /*#__PURE__*/ withSiteTheme(QuillSparkline, 'Sparkline', '')
 export const PieChart = /*#__PURE__*/ withSiteTheme(QuillPieChart, 'PieChart')
-export const BarList = /*#__PURE__*/ withSiteTheme(QuillBarList, 'BarList')
+export const BarList = /*#__PURE__*/ withSiteTheme(QuillBarList, 'BarList', '')

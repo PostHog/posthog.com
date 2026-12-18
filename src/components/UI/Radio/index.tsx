@@ -1,10 +1,14 @@
+import React from 'react'
 import { Radio as BaseRadio } from '@base-ui/react/radio'
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
 import { cn } from '../../../utils'
 import { disabledControl, focusRing, roundControlSurface } from '../styles'
-import { withClassName } from '../utils'
+import { labeledControl, toOption, withClassName } from '../utils'
+import type { Option } from '../utils'
+import { inGroupField } from '../Field'
+import type { FieldText } from '../Field'
 
-export const RadioGroup = withClassName(BaseRadioGroup, 'flex flex-col gap-2')
+const StyledRadioGroup = withClassName(BaseRadioGroup, 'flex flex-col gap-2')
 
 const Root = withClassName(
     BaseRadio.Root,
@@ -28,4 +32,17 @@ const Indicator = withClassName(
     { keepMounted: true }
 )
 
-export const Radio = { Root, Indicator }
+export const Radio = Object.assign(labeledControl(Root, <Indicator />), { Root, Indicator })
+
+export type RadioGroupProps = BaseRadioGroup.Props<string> & FieldText & { options?: readonly (string | Option)[] }
+
+export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
+    { options, label, description, error, validate, children, ...props },
+    ref
+) {
+    return inGroupField(
+        { label, description, error, validate, name: props.name },
+        <StyledRadioGroup ref={ref} {...props} />,
+        options ? options.map(toOption).map((option) => <Radio key={option.value} {...option} />) : children
+    )
+})

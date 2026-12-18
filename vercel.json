@@ -237,6 +237,11 @@
     ],
     "redirects": [
         {
+            "source": "/components/ui/button-link",
+            "destination": "/components/ui/button",
+            "statusCode": 301
+        },
+        {
             "source": "/community",
             "destination": "/learn",
             "statusCode": 301
