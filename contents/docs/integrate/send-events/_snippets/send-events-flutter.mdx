@@ -28,7 +28,7 @@ await Posthog().capture(
 
 > **Note:** Requires `posthog_flutter` 6.5.0 or later.
 
-Siri, Shortcuts and Apple Intelligence can run your app's [App Intents](https://developer.apple.com/documentation/appintents), and Gemini and other agents can call its [App Functions](https://developer.android.com/ai/appfunctions), without opening your UI and often without starting a Flutter engine. Capture them in native code with `captureAppIntent` on iOS and `PostHog.captureAppFunction` on Android, as shown in the [iOS](/docs/product-analytics/capture-events?tab=iOS) and [Android](/docs/product-analytics/capture-events?tab=Android) tabs. Each run sends one `$app_action_invoked` event.
+Siri, Shortcuts and Apple Intelligence can run your app's [App Intents](https://developer.apple.com/documentation/appintents), and Gemini and other agents can call its [App Functions](https://developer.android.com/ai/appfunctions), without opening your UI and often without starting a Flutter engine. Capture them in native code with `captureAppIntent` on iOS and `PostHog.captureAppFunction` on Android, as shown in the **iOS** and **Android** tabs. Each run sends one `$app_action_invoked` event.
 
 These events go through the native SDK, so it has to be set up before Dart runs. Set `com.posthog.posthog.PROJECT_TOKEN` (and `com.posthog.posthog.POSTHOG_HOST`) in `Info.plist` and `AndroidManifest.xml`, and leave `com.posthog.posthog.AUTO_INIT` on. Apps that set up PostHog only from Dart don't capture these events when no Flutter engine runs. Options passed to `Posthog().setup()` don't apply once the native SDK is set up this way.
 
