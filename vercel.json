@@ -2133,6 +2133,11 @@
             "statusCode": 301
         },
         {
+            "source": "/handbook/marketing/positioning/desktop",
+            "destination": "/handbook/marketing/positioning",
+            "statusCode": 301
+        },
+        {
             "source": "/handbook/marketing/how-we-position-and-sell/:path*",
             "destination": "/handbook/marketing/positioning/:path*",
             "statusCode": 301
