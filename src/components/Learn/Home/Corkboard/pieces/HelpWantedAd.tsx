@@ -40,7 +40,7 @@ export default function HelpWantedAd(): JSX.Element {
     const path = clippingPath(w, h)
     return (
         <Link
-            to="/community/discord"
+            to="/learn/discord"
             aria-label="Personals: lonely hog seeks builders. The PostHog Discord"
             className="relative flex w-52 shrink-0 rotate-[2.5deg] flex-col px-4 pb-4 pt-3 !text-black !no-underline learn-board-piece"
             style={{ fontFamily: SERIF }}

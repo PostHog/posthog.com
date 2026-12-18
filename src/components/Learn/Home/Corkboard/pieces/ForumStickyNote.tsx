@@ -23,7 +23,7 @@ export default function ForumStickyNote(): JSX.Element {
     } ${h - c - 1} ${w} ${h - c} Z`
     return (
         <Link
-            to="/community/forum"
+            to="/learn/forum"
             className="relative flex aspect-square w-[173px] shrink-0 rotate-[2deg] flex-col gap-2 p-3.5 !text-black !no-underline learn-board-piece"
         >
             <span ref={ref} aria-hidden="true" className="absolute inset-0">
