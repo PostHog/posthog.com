@@ -36,7 +36,7 @@ WHERE event = 'hedgehog_clicked'
   AND properties.user_id = {variables.user_id}
 ```
 
-In the **Variables** tab, add a variable named `user_id` with type `String`.
+Click **Variables** above the query, then **New variable** > **String**, and name it `user_id`.
 
 Create the endpoint with the name `hedgehog_clicks_by_user`.
 
@@ -99,7 +99,7 @@ const { click_count } = await response.json();
 ## Security considerations
 
 1. **Never expose API keys client-side** - Always proxy through your backend
-2. **Variables are required** - Endpoints with variables require values, preventing accidental data leaks
+2. **Always pass variables** - A request without a variable doesn't fail. It uses the value saved with the query, so pass the user's ID on every request
 3. **Validate user IDs** - In production, verify the user is authorized to query data for the requested `user_id`
 
 ## Next steps
