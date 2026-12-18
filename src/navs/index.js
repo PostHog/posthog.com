@@ -2721,20 +2721,20 @@ export const docsMenu = {
                             url: '/docs/self-driving/scouts',
                         },
                         {
-                            name: 'Why run a scout?',
-                            url: '/docs/self-driving/why-run-a-scout',
-                        },
-                        {
                             name: 'Examples',
                             url: '/docs/self-driving/scout-examples',
                         },
                         {
-                            name: 'Recipes',
-                            url: '/docs/self-driving/scout-recipes',
+                            name: 'Why run a scout?',
+                            url: '/docs/self-driving/why-run-a-scout',
                         },
                         {
                             name: "What's in a scout",
                             url: '/docs/self-driving/whats-in-a-scout',
+                        },
+                        {
+                            name: 'Recipes',
+                            url: '/docs/self-driving/scout-recipes',
                         },
                     ],
                 },
