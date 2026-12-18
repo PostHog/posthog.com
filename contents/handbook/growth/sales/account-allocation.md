@@ -3,7 +3,7 @@ title: Account allocation and handover
 sidebar: Handbook
 showTitle: true
 ---
-We have different roles who manage customers through their lifecycle. Customers typically sign up and start paying on their own, or land via a [Technical Account Executive](/handbook/growth/sales/new-business-how-we-work). Once an account hits $20k a year in usage-based spend, or is on a non-legacy Enterprise plan, a [Customer Success Manager](/handbook/customer-success/how-we-work) becomes the point of contact. A [Technical Account Manager](/handbook/growth/sales/how-we-work#technical-account-managers) is added on top only where there's a qualified growth opportunity.
+We have different roles who manage customers through their lifecycle. Customers typically sign up and start paying on their own, or land via a [Technical Account Executive](/handbook/growth/sales/new-business-how-we-work). Once an account hits $20k a year in usage-based spend, or is on a non-legacy Enterprise plan, a [Customer Success Manager](/handbook/customer-success/how-we-work) becomes the point of contact. Once an account has 9+ months of tenure and MRR above $1.6k, RevOps also assigns a [Technical Account Manager](/handbook/growth/sales/how-we-work#technical-account-managers) on top at the next quarterly book review.
 
 The [customer journey and coverage model](/handbook/growth/sales/customer-journey) covers the phases an account moves through and who covers it at each one. This page covers the operational side: book planning, how TAMs get added and removed, and handover mechanics.
 
@@ -17,13 +17,18 @@ Every account at $20k+ in usage-based ARR, or on an Enterprise plan, gets a [CSM
 
 ### TAMs are an overlay
 
-A [TAM](/handbook/growth/sales/how-we-work#technical-account-managers) joins an account only when there's a qualified expansion opportunity. That could be cross-sell, workload expansion, annual conversion, or a renewal worth actively working. How to judge whether an opportunity is real is covered in [how to evaluate an account's revenue growth potential](/handbook/growth/sales/evaluating-growth-potential). Without a qualified opportunity, the account stays CSM-only.
+A [TAM](/handbook/growth/sales/how-we-work#technical-account-managers) is added on top of the CSM. Every account with 9+ months of tenure and current MRR above $1.6k (roughly $20k+ ARR) is eligible for a TAM book. RevOps assigns eligible accounts at each quarterly book review, so that TAM coverage is close to complete after every review. There are some rare exceptions. A TAM doesn't need a qualified opportunity to be on an account.
 
-In [customer journey](/handbook/growth/sales/customer-journey) terms: a TAM is on an account while it's Expanding (or Implementing, when a deal closed with a qualified opp already attached). When the account reaches Steady state, the TAM comes off. The CSM was there the whole time, so nothing gets handed over.
+A TAM being on an account isn't the same as a TAM working it. A book is 75–100 accounts, and the TAM actively works an account only when both of these are true:
+
+- The account has the `tam focus` tag in Customer Analytics
+- The TAM and CSM have done a joint account plan, documented in Customer Analytics
+
+No tag means the TAM isn't working the account, even if their name is on it, and the CSM drives it alone. With the tag, the TAM leads the expansion work for that period, and the CSM still owns the relationship and stays close. When the TAM's work wraps up, the tag comes off and nothing changes for the CSM.
+
+TAMs don't roll off accounts. A TAM stays on an account until it leaves the book for a qualifying reason (see [removing a TAM from an account](#removing-a-tam-from-an-account)). The CSM is there the whole time.
 
 When both are on an account, who does what is covered in [CSM + TAM rules of engagement](/handbook/growth/sales/csm-tam-overlay-coverage).
-
-Where there's expansion potential but no TAM capacity yet, an account can sit CSM-only until a TAM can be added.
 
 ### A note on primary products
 
@@ -33,16 +38,16 @@ We used to route accounts between TAM and CSM based on primary product adoption 
 
 An at-risk account follows the [risk mitigation and churn prevention](/handbook/growth/sales/risk-mitigation-and-churn-prevention) playbook, same as always. Flag early with the Churn Risk tag, dig into the why, and run the save.
 
-When both a TAM and a CSM are on the account, they co-own the save. Both are responsible, and neither should assume the other is handling it.
+The CSM owns the save, unless it's one of the TAM's focus accounts. Then they work it together, and neither should assume the other is handling it.
 
-An account going at risk is also not a reason to add a TAM. Churn saves are generally not a legitimate TAM opportunity. Risk on a CSM-only account stays with the CSM unless a genuine expansion opportunity qualifies through the normal path.
+An account going at risk is also not a reason to make it a focus account. Churn saves are generally not a legitimate TAM opportunity. Risk stays with the CSM unless there's a commercial lever (pricing, contract shape, a competitive bake-off) or a genuine expansion opportunity qualifies through the normal path.
 
 
 ### Competitive renewal
 
-Accounts owned only by a CSM can benefit from TAM overlay where we know a competitor is being evaluated ahead of renewal time.  CSMs should be having renewal conversations early (3 months out from the renewal date) so that we can get a TAM involved and compete hard to win the renewal.
+Where we know a competitor is being evaluated ahead of renewal time, bring in the account's TAM. CSMs should be having renewal conversations early (3 months out from the renewal date), and the TAM joins as soon as that process starts, so we can compete hard to win the renewal.
 
-> Trying to layer in a TAM to a competitive situation 30 days from a renewal isn't enough time to meaningfully impact the competitive evaluation.
+> Bringing a TAM into a competitive situation 30 days from a renewal isn't enough time to meaningfully impact the competitive evaluation.
 
 ### Below $20k
 
@@ -70,8 +75,8 @@ Do not change the owner in Salesforce. For an account that Customer Analytics co
 
 ### Technical Account Managers
 
-- Team Leads will assign you as the TAM on the account in Customer Analytics and add the 'AM Managed' tag. 
-- The account must have the `AM Managed` tag to count toward your quota. Do not add or tag yourself. See the [TAM book of business rules](/handbook/growth/sales/how-we-work#tam-book-of-business-rules).
+- RevOps assigns you as the TAM on the account in Customer Analytics. TAMs and team leads don't set this. See the [TAM book of business rules](/handbook/growth/sales/how-we-work#tam-book-of-business-rules).
+- You add the `tam focus` tag yourself to the accounts you're actively working (see [TAMs are an overlay](#tams-are-an-overlay)).
 
 ### Technical Account Executives
 
@@ -92,7 +97,17 @@ Use this table to find who owned an account at a given date.
 
 ## TAM book balance
 
-Expansion TAM books are 75–100 accounts, balanced on net usage growth potential, built from the FY27 Expansion TAM books sheet. Growth TAM books come from the `growth_tam_pool_score_v1` warehouse view and are not hand-balanced.
+RevOps builds and balances TAM books. An account is eligible for a TAM book if it has 9+ months of tenure and current MRR above $1.6k (roughly $20k+ ARR). Books come out at roughly 75–100 accounts per TAM.
+
+RevOps assigns eligible accounts in this order:
+
+| Priority | Criterion | How it works |
+| :---- | :---- | :---- |
+| 1 | Region | EU/JAPAC accounts go to EU TAMs, NAM to NAM. Timezone preferred within the region. |
+| 2 (50% weight) | MRR band | Balance across $1.6k–3k / $3k–5k / $5k–10k / $10k+ |
+| 2 (50% weight) | Tenure band | Balance across 9–12 mo / 13–24 mo / 25+ mo |
+
+Assignments are round robin, and total beginning ARR should be roughly equal across books. TAMs and team leads can't request specific accounts. See the [TAM book of business rules](/handbook/growth/sales/how-we-work#tam-book-of-business-rules) for how a book counts toward commission.
 
 ## CSM book balance
 
@@ -102,35 +117,36 @@ If your book is outside the current target at quarter start, work with your team
 
 ## Adding a TAM to an account
 
-There is no CSM to TAM handoff anymore, because the CSM never leaves. Instead, when someone spots a growth opportunity on a CSM-covered account, they flag it for a TAM.
+There is no CSM to TAM handoff anymore, because the CSM never leaves. Most CSM accounts already have a TAM in their book (see [TAMs are an overlay](#tams-are-an-overlay)). So "adding a TAM" usually means getting the TAM who's already on the account to work it as a focus account.
 
-Anyone can flag: the CSM, a TAE, support, or automated alerts. The flag routes to a TAM in the right region for qualification.
+Anyone can flag: the CSM, a TAE, support, or automated alerts. Before you flag, use the [growth potential framework](/handbook/growth/sales/evaluating-growth-potential) to check that there is a real expansion opportunity. How you flag depends on whether the account has a TAM:
 
-To flag an account, tag it in Customer Analytics and add a note that tells the TAM what you saw. The TAM decides whether it becomes a focus account. Before you tag an account, use the [growth potential framework](/handbook/growth/sales/evaluating-growth-potential) to check that there is a real expansion opportunity.
+- **The account has a TAM.** Add a Customer Analytics note that tells the TAM what you saw, and post it in the internal channel you share with them. The TAM qualifies the opportunity and decides whether it becomes a focus account. If it does, you write the joint account plan together and the TAM adds the `tam focus` tag.
+- **The account has no TAM yet**, usually because it's under 9 months of tenure. Add the `tam overlay needed` tag and a note. RevOps reviews these at the quarterly book review. Until a TAM is assigned, the account stays CSM-only, so keep working the opportunity.
 
-The receiving TAM qualifies the opportunity using the [growth potential framework](/handbook/growth/sales/evaluating-growth-potential). If it holds up, they join the account as the overlay, open the opp, and intro themselves to the customer with the CSM's help. If it doesn't, they document why in Customer Analytics and the account stays CSM-only. A documented "no" is still useful. It stops the next person re-litigating the same idea in 3 months.
+Either way, whoever qualifies the opportunity documents the answer in Customer Analytics. A documented "no" is still useful. It stops the next person re-litigating the same idea in 3 months.
 
-We track coverage in Customer Analytics with the CSM account relationship for the base layer and the TAM assigned for the TAM overlay. An account can have both.
+We track coverage in Customer Analytics with the CSM account relationship for the base layer, the TAM field for the TAM's book, and the `tam focus` tag for the accounts the TAM is actively working.
 
 ### When to request an overlay
 
-Every $20k+ account has a CSM, so every customer has someone who knows them. On a CSM account, a TAM's job is selling expansion nobody on the customer's side is driving yet, like a new team, a new budget, or replacing a competitor. The TAM stays while there's more of that to work.
+Every $20k+ account has a CSM, so every customer has someone who knows them. On a CSM account, a TAM's job is selling expansion nobody on the customer's side is driving yet, like a new team, a new budget, or replacing a competitor. The account stays a focus account while there's more of that to work.
 
 An overlay isn't extra coverage. If an account needs more hands, ask your team lead first, then bring in another CSM, an FDE, or exec support.
 
-An account's size doesn't add a TAM on its own. [Top 40 accounts](#top-40-account-management) and [TAE handovers](#handing-over-customers) have their own rules.
+An account's size doesn't make it a focus account on its own. [Top 40 accounts](#top-40-account-management) and [TAE handovers](#handing-over-customers) have their own rules.
 
 **Who's pushing decides who works it.**
 - **The customer is pulling.** They're asking for a trial, asking how to switch, or they already want it. The CSM works it, at any size, competitor swaps included.
 - **We're making the case.** We have to find the budget, or get a new team or an exec to care. That's TAM work: multi-threading, exec relationships and deal structuring are what they do best.
 
-CSMs can and should push too. Request a TAM when the push needs more than you can give alongside your retention work, usually because it's stalled on a person or a budget rather than on the product. If it's unclear which side an opportunity sits on, flag it and let the TAM decide.
+CSMs can and should push too. Flag it to the TAM when the push needs more than you can give alongside your retention work, usually because it's stalled on a person or a budget rather than on the product. If it's unclear which side an opportunity sits on, flag it and let the TAM decide.
 
 A quick litmus test to assess whether you can carry it yourself: can the people you already work with turn this on? If yes, keep going. If it has to go up the chain or across to another team, consider a TAM.
 
-Flagging is part of the CSM role: a short note with the context. Whether it becomes an overlay is the TAM's call, and they own it.
+Flagging is part of the CSM role: a short note with the context. Whether it becomes a focus account is the TAM's call, and they own it.
 
-Request a TAM overlay when a significant expansion opportunity is qualified, and we're the ones pushing it. It's a meaningful expansion rather than a small add-on, and your retention work on the account doesn't leave enough room to drive it. It's your call: if scoped extra help on expansion is in the customer's interest, request a TAM to push it over the finish line.
+Flag a TAM when a significant expansion opportunity is qualified, and we're the ones pushing it. It's a meaningful expansion rather than a small add-on, and your retention work on the account doesn't leave enough room to drive it. It's your call: if scoped extra help on expansion is in the customer's interest, bring the TAM in to push it over the finish line.
 
 **What counts as a qualified expansion opportunity?**
 If all of the below are true:
@@ -138,7 +154,7 @@ If all of the below are true:
 - **Someone on the customer's side is interested.** The CSM has already pitched it, you know what they use today and why. If they've said no, respect it and bring it up again only when it comes up naturally.
 - **If the expansion opportunity has stalled, it's because of a person on the customer's team, not the product.**  If no one on the customer's team owns the decision to turn off an existing competitive tool, that's a good problem for a TAM to jump in. If they need a feature we don't have, that's a PR or workaround for the CSM. 
 
-**When not to request an overlay**
+**When not to flag a TAM**
 - A single cross-sell that comes up naturally, or a customer who already wants to adopt one product after you pitch it.
 - A large, risky, or very active account with no expansion opportunity. If the account needs more hands to de-risk, ask your team lead first, then bring in another CSM, an FDE, or exec support.
 - A customer who doesn't reply to the CSM. A TAM just gives them another person to ignore. Work out why they've gone quiet first.
@@ -146,20 +162,20 @@ If all of the below are true:
 - The account is being right-sized (tagged `cost optimizing`). [Pause expansion work](/handbook/growth/sales/risk-mitigation-and-churn-prevention#implementation-health) until they're at their target monthly spend.
 - You've identified other teams that could adopt PostHog, the customer uses a competitor for something we do, or they've just raised a funding round, acquired a company or gone on a hiring push. These are signals to do more discovery first. 
 
-A [competitive renewal](#competitive-renewal) is a separate call the CSM makes and doesn't need these criteria. However, it's a narrower engagement where the TAM is there to help win the renewal, not to work several expansion opportunities over the long term.
+Renewals and top-ups are separate: bring the TAM in as soon as your process starts, without these criteria. A [competitive renewal](#competitive-renewal) is the same. It's a narrower engagement where the TAM is there to help win the renewal, not to work several expansion opportunities over the long term.
 
 #### Before you tag the account
 
 Do what you can first. Then have an answer for: **what would a TAM take on that I can't?** Show what you've done and where you've hit the limit of what you can take on alongside your retention work.
 
-If all of the above checks out, flag it: tag the account in Customer Analytics and add a note with what you're seeing. The TAM qualifies the opportunity using the [growth potential framework](/handbook/growth/sales/evaluating-growth-potential) and decides whether it becomes a focus account (tagged `tam focus`). If it doesn't, they document why in Customer Analytics.
+If all of the above checks out, flag it as described in [adding a TAM](#adding-a-tam-to-an-account): a note and an internal channel post to the account's TAM, or the `tam overlay needed` tag if there's no TAM yet.
 
-What exactly counts as time to flag a TAM is still being worked out. Until there's a clearer rule, also use the interim format in [when to flag a TAM](/handbook/growth/sales/csm-tam-overlay-coverage#when-to-flag-a-tam-and-what-success-looks-like): one line in the internal channel with how confident you are.
+What exactly counts as time to flag a TAM is still being worked out. Until there's a clearer rule, use the interim format in [when to flag a TAM](/handbook/growth/sales/csm-tam-overlay-coverage#when-to-flag-a-tam-and-what-success-looks-like): one line in the internal channel with how confident you are.
 
 Here's what your note in Customer Analytics could look like. This isn't a hard requirement - use it as a concrete way to sense check your request. 
 
 ```
-Title: TAM overlay request [YYYY-MM-DD]
+Title: TAM flag [YYYY-MM-DD]
 Account: [account]
 
 Why a TAM:
@@ -186,51 +202,53 @@ Next step: what the TAM should do first
 
 #### Capacity
 
-There's no fixed number of TAMs or overlay accounts per CSM. The work comes in bursts and varies by account: number of active users, how often they engage with us, and ARR all shape the load.
+A TAM has 75–100 accounts in their book and actively works roughly 10–15 of them at a time. So a good flag won't always become a focus account straight away. If the TAM can't take it on now, they say so and say when they expect to, and the account stays with you in the meantime. Keep working the opportunity.
 
-TAM books are planned with room for mid-quarter requests, so a qualified request shouldn't have to wait for the next quarter's allocation. If no TAM has room, the request can sit CSM-only until one does, and the team lead says when that will be. Keep working the opportunities in the meantime.
+For an account with no TAM, RevOps reviews `tam overlay needed` requests at the quarterly book review, and adds accounts mid-quarter only in special cases.
 
-When the TAM joins, it might be useful to tell the customer what they're there for (for example, "joining to help explore error tracking with your platform team"), so it reads as an addition with a clear purpose, not a salesy fishing trip. See [kicking off the overlay](/handbook/growth/sales/csm-tam-overlay-coverage#kicking-off-the-overlay) for guidance on kicking off an overlay.
+When the TAM starts working the account, it might be useful to tell the customer what they're there for (for example, "joining to help explore error tracking with your platform team"), so it reads as an addition with a clear purpose, not a salesy fishing trip. See [kicking off the overlay](/handbook/growth/sales/csm-tam-overlay-coverage#kicking-off-the-overlay) for guidance on kicking off an overlay.
 
 #### What good looks like
 
-This section covers overlays a CSM requests. Accounts where the TAM was there before the CSM aren't measured here.
+This section covers flags a CSM raises. Focus accounts the TAM picked without a CSM flag aren't measured here.
 
-The number of overlays isn't the goal. Each quarter, we look at two things:
+The number of flags isn't the goal. Each quarter, we look at two things:
 
-1. **Is each overlay doing its job?** Of the overlays started, how many turned the opportunity named in the request note into closed-won expansion. Only that opportunity counts, so the overlay is judged on what it set out to do.
-2. **What happens without an overlay?** Track the requests that were declined or had to wait, and what happened to their requested overlay opportunities. There won't be many, and TAMs will naturally take the strongest ones first, so the two possible results don't mean the same thing:
-    - **The declined or waiting ones close about as often as the accepted ones.** They were the weaker requests and did just as well, so the overlay probably isn't adding much.
+1. **Is each flag doing its job?** Of the flags that became focus accounts, how many turned the opportunity named in the note into closed-won expansion. Only that opportunity counts, so the focus work is judged on what it set out to do.
+2. **What happens without a TAM working it?** Track the flags that were declined or had to wait, and what happened to their opportunities. There won't be many, and TAMs will naturally take the strongest ones first, so the two possible results don't mean the same thing:
+    - **The declined or waiting ones close about as often as the accepted ones.** They were the weaker requests and did just as well, so the TAM's focus probably isn't adding much.
     - **The accepted ones close more often.** That's a good sign, though TAMs may also have taken the best requests, so read it alongside measure 1.
 
     Either way, it doesn't prove anything on its own, but it's a useful signal for the quarterly reviews.
 
-We count from Q1 2027, and only overlays a CSM requested. Accounts that already had a TAM before then are left out.
+We count from Q1 2027, and only flags a CSM raised.
 
-The request note is the record. At the end of each quarter, TAM and CSM team leads review the requests together: which were taken or declined and why, what closed, and what happened to the ones declined. TAM team leads then share it in public in Slack. We change these criteria based on what that shows.
+The request note is the record. At the end of each quarter, TAM and CSM team leads review the flags together: which were taken or declined and why, what closed, and what happened to the ones declined. TAM team leads then share it in public in Slack. We change these criteria based on what that shows.
 
 ---
 
 ## Removing a TAM from an account
 
-A TAM dropping an account from their focus group is a tag change (`tam focus`), not an allocation change. The account stays in their book and nothing below applies.
+A TAM dropping an account from their focus group is a tag change (`tam focus`), not an allocation change. The account stays in their book, and the CSM keeps driving it.
 
-A TAM stays on an account through expansion until it's fully saturated, not just until the first opportunity closes. As long as there's a realistic next play to work (another cross-sell, a new team to land, an annual conversion), the TAM keeps the account and works it. They come off once expansion is genuinely exhausted. In [journey](/handbook/growth/sales/customer-journey) terms, the account moves to Steady state and the overlay is removed. The CSM stays, so the customer keeps their point of contact throughout.
+TAMs and team leads can't remove accounts from a TAM book. An account only leaves a book when it churns for a reason outside the TAM's control, such as:
 
-A TAM being willing to release an account is itself a decent signal the upside is gone. TAMs are paid on their book, so they don't give up real opportunities lightly. But treat it as a signal and sanity check it. Team leads should verify before agreeing. Team leads should post in public for visibility and approval before removing
+- Company shutdown
+- Acquisition by a company that isn't a PostHog customer, leading to churn
+- Account transfer following a customer acquisition
 
-Removing a TAM is usually a good outcome, and typically means a healthy, expanded customer. Inventing an opportunity to justify staying on is worse than coming off cleanly.
+At the end of each quarter, RevOps and Ben decide which accounts fall into this bucket. Contracting accounts stay in the book. See [TAM book of business rules](/handbook/growth/sales/how-we-work#tam-book-of-business-rules) for how this affects commission.
 
-TAM removals generally happen at the end of the quarter. Accounts can be added to a book at any time, but plan removals for quarter end so books stay stable and handovers get done properly rather than rushed mid-quarter.
+When a TAM leaves PostHog, accounts they actively worked are redistributed to other TAMs. Actively worked accounts that are at risk (usage down 15% month over month for two consecutive months) are reviewed by RevOps and can move to CSM-only coverage instead.
 
 ### Keeping the context with the CSM
 
-The CSM stays on, so nothing about the customer relationship changes from their side. But the TAM knows things the CSM doesn't, and that context has to land somewhere before they leave:
+When a TAM comes off an account, or a focus account goes back to the CSM, the CSM stays on, so nothing about the customer relationship changes from their side. But the TAM knows things the CSM doesn't, and that context has to land somewhere before they leave:
 
 - **A handover note in Customer Analytics** covering: what expansion plays were run and how they went, commercial context (discounts given and why, anything promised, credit terms), open threads, who the real decision makers are, and who on the customer side owns the renewal (champion or procurement, and how the last one went). Use the [handover note skill](https://github.com/PostHog/skills/tree/main/skills/team/product-led-sales/account-handover).
 - **A 15 minute call with the CSM** to cover what's not in the data. Politics, sensitivities, what you'd try next if a new opportunity shows up.
 - **The Slack channel stays open.** The CSM keeps it. Don't archive it. Channel archival only applies when an account exits managed coverage entirely.
-- **Removing the TAM in Customer Analytics.** Once the note and call are done, the team lead clears the TAM field from the account, with Ben's approval.
+- **Removing the TAM in Customer Analytics.** Once the note and call are done, RevOps clears the TAM field from the account. For a focus account going back to the CSM, the TAM removes the `tam focus` tag instead.
 
 If the same account gets a qualified opportunity later, it goes back through the normal flag and qualification path. The handover note is what lets the next TAM (maybe you) pick it up fast.
 
@@ -243,23 +261,23 @@ Low engagement or an account being difficult is not a reason to come off. That's
 - Low user activity or poor health score
 - You don't like working with them / they don't like you
 
-If an account is struggling on these dimensions, that's a signal to invest more. The saturation checks require *evidence* that the opportunity is gone; an account being hard to work is not the same as the opportunity being gone.
+If an account is struggling on these dimensions, that's a signal to invest more. Only qualifying churn removes an account from a book.
 
 ---
 
 ## Doing the allocation
 
-Each quarter, TAM and CSM team leads review coverage and rebalance books. TAM allocation requires Ben's approval; CSM allocation requires team lead approval. Accounts can still be added during the quarter when a handover or qualified growth opportunity requires it.
+Each quarter, RevOps reviews TAM books and CSM team leads review CSM coverage. RevOps makes all TAM assignment decisions; CSM allocation requires team lead approval.
 
 ### TAM allocation
 
-A TAM is added on top of CSM coverage where an opportunity qualifies. At the start of each quarter, TAM team leads, with Ben's approval, review:
+At the end of each quarter, RevOps reviews:
 
-1. **Accounts still tagged `tam overlay needed`** that are waiting for a TAM with room. New requests don't wait for this review: they get an answer within two weeks (see [before you tag the account](#before-you-tag-the-account))
-2. **TAM books outside the $1.5M-$2M ARR band** to identify which accounts to rebalance
-3. **Accounts where the TAM should be removed** because expansion is exhausted
+1. **Accounts tagged `tam overlay needed`** that are waiting for a TAM
+2. **Eligible accounts with no TAM** (9+ months tenure, MRR above $1.6k). The aim is that every eligible account has a TAM after the review, with rare exceptions.
+3. **Accounts that churned for a qualifying reason**, which RevOps and Ben remove from books
 
-Once the decision is settled, the team lead updates the tags and assigns the specific TAM in Customer Analytics. When the TAM is assigned, remove the `tam overlay needed` tag.
+Once the decision is settled, RevOps assigns the TAM in Customer Analytics and removes the `tam overlay needed` tag.
 
 To request CSM coverage, add:
 
@@ -276,21 +294,19 @@ Every $20k+ account should have a CSM. At the start of each quarter, CSM team le
 
 For accounts with no previous owner, the account's `region:` tag says which team covers it (see [Populating a new CSM's book](/handbook/growth/sales/team-leads#populating-a-new-csms-book) for the split). A <PrivateLink url="https://us.posthog.com/project/2/workflows/01a0f236-2838-0000-c88f-a93386ab224a/workflow">daily workflow</PrivateLink> tags $20k+ accounts that have no CSM and no region tag yet. For `region: multi-region` or no tag, the team lead decides. The relevant team lead then assigns the CSM in Customer Analytics. Once the CSM is assigned, a <PrivateLink url="https://us.posthog.com/project/2/workflows/01a00fc0-0f90-0000-6aa7-b78a941c08cb/workflow">workflow removes the tags automatically</PrivateLink>.
 
-To request TAM coverage for an account with a qualified growth opportunity, add the `tam overlay needed` tag in Customer Analytics.
+To request a TAM for an account that doesn't have one yet, add the `tam overlay needed` tag in Customer Analytics. If the account already has a TAM, flag it to them instead (see [adding a TAM](#adding-a-tam-to-an-account)).
 
 ### Mid-quarter TAM changes
 
-Account removals should only happen at the end of the quarter so that quota can be calculated correctly. However, accounts can be **added** to your book at any time if you're confident there's growth potential.
+TAMs can't add accounts to their book or remove them. Accounts normally enter a book at the quarterly review. RevOps adds accounts mid-quarter only in special cases, for example when a TAM leaves. An account added mid-quarter counts as though it was in the book from the start of the quarter, with no proration.
 
-If you're assigned an account with a previous owner, work with them on a proper handover. If the customer isn't in a healthy state (usage and engagement-wise), push back and ask the previous owner to get them to a good state first.
-
-> New accounts with no previous owner come with a 3 month grace period – if they churn in that initial period, they won't count against your quota. Don't ask for the TAM field to be set until you're confident there's growth potential.
+If you're assigned an account with a previous owner, work with them on a proper handover.
 
 ---
 
 ## Top 40 account management
 
-Our highest-spend customers (~Top 40 by ARR) get special consideration. Adding or removing a TAM on a Top 40 account is decided directly by Ben and team leads rather than the standard Team Lead process. The bar for change is higher here. Sometimes a TAM stays on a saturated account because the relationship is strong and there's long-term strategic value.
+Our highest-spend customers (~Top 40 by ARR) get special consideration. RevOps makes TAM assignment decisions on these accounts, the same as on every other account.
 
 ---
 
