@@ -36,7 +36,7 @@ Below is an example of a screen captured in wireframe mode in Android:
 
 ## App Store and Google Play requirements
 
-Apple and Google hold your app responsible for the data it collects, including data collected by SDKs like PostHog. This section covers what to check before you release an app with Session Replay. It isn't legal advice, and store rules change, so check the linked policies too.
+Apple and Google hold your app responsible for the data it collects, including data collected by SDKs like PostHog. This section covers what you may want to check before you release an app with Session Replay. It isn't legal advice, it's just meant to help guide your configuration. Local laws and store rules change, so always check the linked policies, as those will ultimately determine what you must do. PostHog isn't responsible for a misconfiguration or misstatements in the privacy details - that's ultimately something your team needs to work with Google and/or Apple to get correct.
 
 The PostHog iOS SDK includes an Apple [privacy manifest](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files), which declares the system APIs it uses and the usage data it collects. The manifest doesn't fill in your store listing or ask your users for consent. Those are up to you.
 
@@ -61,7 +61,7 @@ The SDKs also generate a random ID for each app install, and send it to PostHog.
 For each type, Apple also asks:
 
 - **Is it linked to the user?** Answer yes if you identify users, even though the SDK's privacy manifest says no. If you don't, check Apple's [definition of linked data](https://developer.apple.com/app-store/app-privacy-details/).
-- **Is it used for tracking?** Apple means linking your data with other companies' data for advertising, or sharing it with data brokers. PostHog's [data processing agreement](/dpa) says we don't sell or share personal data you send us. Answer yes if you use the data for tracking yourself, for example by sending it from PostHog to an ad platform.
+- **Is it used for tracking?** Apple means linking your data with other companies' data for advertising, or sharing it with data brokers. PostHog itself doesn't do this. Answer yes if you use the data for tracking yourself, for example by sending it from PostHog to an ad platform.
 
 The table covers PostHog only. Add the data that your app and your other SDKs collect.
 
@@ -74,7 +74,7 @@ The [Data safety form](https://support.google.com/googleplay/android-developer/a
 
 The conditions in the App Store table also apply here, under Google's own category names.
 
-The form also asks if you share the data. Google doesn't count sending it to a service provider that processes it for you as sharing.
+The form also asks if you share the data. Google's current policy doesn't count sending it to a service provider that processes it for you as sharing, but always check this before answering.
 
 PostHog's mobile SDKs don't collect advertising IDs on either platform.
 
