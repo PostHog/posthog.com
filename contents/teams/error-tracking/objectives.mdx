@@ -1,55 +1,74 @@
-### Q4 2026 objectives
+### Q1 2027 objectives
 
-#### Objective 1: Increase signal, reduce noise (Owner: <TeamMember name="Hugues Pouillot" />)
+We have one goal this quarter: make Error Tracking a product that customers keep using. Each objective below is one part of that goal.
 
-**Motivation:** Customers should see one issue for each underlying problem and receive alerts only when aggregated activity requires attention.
+#### Objective 1: Keep Error Tracking secure and stable (Owner: <TeamMember name="James Gill" />)
 
-**What we'll ship:**
-
-- Improve fingerprinting by using source context – <TeamMember name="Hugues Pouillot" />
-- Migrate the legacy fingerprinting algorithm to the new fingerprinting system – <TeamMember name="Hugues Pouillot" />
-- Add a post-embedding grouping step – <TeamMember name="Hugues Pouillot" />
-- Build an alert subscription model for post-ingestion processing – <TeamMember name="Hugues Pouillot" />
-- Build pull-based alerting on PostHog Alerts – <TeamMember name="Hugues Pouillot" />
-
-#### Objective 2: Automate issue triage (Owner: <TeamMember name="James Gill" />)
-
-**Motivation:** Customers and agents should know which issues matter, who owns them, and what happened without completing manual triage.
+**Motivation:** Customers trust us with their exception data. They must be able to rely on Error Tracking to keep that data safe and to stay available.
 
 **What we'll ship:**
 
-- Add automatic issue assignment – <TeamMember name="James Gill" />
-- Order issues by severity – <TeamMember name="James Gill" />
-- Generate issue summaries – <TeamMember name="James Gill" />
-- Evaluate tags for organizing and prioritizing issues – <TeamMember name="James Gill" />
+- Build an automated loop for security findings: an agent reads each new finding, writes a spec, and opens a fix, and the finding closes when the fix merges – <TeamMember name="James Gill" />
+- Add per-project limits to symbolication so that heavy load from one project does not delay other projects – <TeamMember name="James Gill" />
+- Add default server-side rules that scrub secrets and personal data from exceptions during ingestion – <TeamMember name="James Gill" />
+- Stretch: Give each Error Tracking service its own database role with only the permissions it needs – <TeamMember name="James Gill" />
 
-#### Objective 3: Make Error Tracking first-class for agents (Owner: <TeamMember name="Aleksander Błaszkiewicz" />)
-
-**Motivation:** Agents need a reliable way to set up Error Tracking and retrieve product, runtime, release, and source-code context when they investigate issues.
-
-**What we'll ship:**
-
-- Build a dashboard for agent usage across the Wizard, MCP tools, and skills – <TeamMember name="Aleksander Błaszkiewicz" />
-- Highlight events with related Session Replay, traces, logs, and AI Observability context – <TeamMember name="Aleksander Błaszkiewicz" />
-- Add agent hints that surface diagnostic issues in tool calls – <TeamMember name="Aleksander Błaszkiewicz" />
-- Make sure that every supported language and framework captures all exceptions, including exceptions thrown in non-standard ways, and add instrumentation helpers that the Wizard applies during setup – <TeamMember name="Aleksander Błaszkiewicz" />
-- Index code repositories for background analysis – <TeamMember name="Aleksander Błaszkiewicz" />
-- Add a "Pending release" issue status that resolves issues for older releases and reopens them only when they occur in a new release – <TeamMember name="Aleksander Błaszkiewicz" />
-
-#### Objective 4: Keep Error Tracking bills predictable (Owner: <TeamMember name="Cory Slater" />)
+#### Objective 2: Keep Error Tracking bills predictable (Owner: <TeamMember name="Hugues Pouillot" />)
 
 **Motivation:** Customers should not receive unexpectedly high bills after exception-volume spikes.
 
 **What we'll ship:**
 
-- Complete the design for automatic rate limiting – <TeamMember name="Cory Slater" />
-- Define subscription pricing with the APM team – <TeamMember name="Cory Slater" />
+- Turn on spike protection by default for every project, with no setup necessary – <TeamMember name="Hugues Pouillot" />
+- Add default suppression rules for known browser noise to new projects – <TeamMember name="Hugues Pouillot" />
+- Name the issue that caused the spike in spike notification emails – <TeamMember name="Hugues Pouillot" />
+- Roll out the new Error Tracking pricing to all customers – <TeamMember name="Cory Slater" />
 
-#### Objective 5: Fit enterprise workflows (Owner: <TeamMember name="Hugues Pouillot" />)
+#### Objective 3: Make the product fast and easy to use (Owner: <TeamMember name="Aleksander Błaszkiewicz" />)
 
-**Motivation:** Large customers need stronger integrations, repeatable configuration, and a clearer path from an Error Tracking issue to their existing engineering workflows.
+**Motivation:** People and agents should get an answer from Error Tracking quickly, and should find the features that help them without a search.
 
 **What we'll ship:**
 
-- Improve integrations with Linear, Jira, GitHub, and GitLab – <TeamMember name="Hugues Pouillot" />
-- Add configuration as code – <TeamMember name="Hugues Pouillot" />
+- Make a single issue load faster in the app, the API, and the MCP tools – <TeamMember name="Aleksander Błaszkiewicz" />
+- Limit issue list queries to the time range of the request, and cache repeated list requests – <TeamMember name="James Gill" />
+- Add a "changed since" read to the API and the MCP tools that returns only the issues that are new or changed after a given time – <TeamMember name="James Gill" />
+- Add alerts that fire when one issue passes a set number of occurrences or affected users in a time window – <TeamMember name="Aleksander Błaszkiewicz" />
+- Move alerts to a tab on the issue list – <TeamMember name="Hugues Pouillot" />
+- Redesign the issue page to show the issue summary, external links such as Linear tickets and GitHub pull requests, and internal links such as inbox reports in one place – <TeamMember name="Hugues Pouillot" />
+- Stretch: Pre-aggregate issue counts so that list reads do not scan raw events – <TeamMember name="James Gill" />
+
+#### Objective 4: Fit agent workflows (Owner: <TeamMember name="Hugues Pouillot" />)
+
+**Motivation:** Teams fix errors in the tools they already use. Error Tracking should connect to those tools and give agents the context they need.
+
+**What we'll ship:**
+
+- Help agents find issues that are in a different project – <TeamMember name="Hugues Pouillot" />
+- Review failed and empty MCP tool calls each week, and fix the most common causes – <TeamMember name="Hugues Pouillot" />
+- Add a scouts tab to the issue list – <TeamMember name="Hugues Pouillot" />
+- Publish recommended setups for common stacks, such as Linear, GitHub, and Slack, that an agent can follow – <TeamMember name="Hugues Pouillot" />
+
+#### Objective 5: Extend SDK coverage (Owner: <TeamMember name="Aleksander Błaszkiewicz" />)
+
+**Motivation:** Teams cannot move all their error tracking to PostHog if one of their platforms is not covered. Native, desktop, and backend gaps are the most common reason a second tool stays installed.
+
+**What we'll ship:**
+
+- Capture native crashes in Electron apps – <TeamMember name="Aleksander Błaszkiewicz" />
+- Symbolicate .NET stack traces with PDB files – <TeamMember name="Aleksander Błaszkiewicz" />
+- Publish a coverage table that shows which Error Tracking features each SDK supports – <TeamMember name="Aleksander Błaszkiewicz" />
+- Test our SDKs in CI against new releases of the frameworks and bundlers we support – <TeamMember name="Aleksander Błaszkiewicz" />
+
+We track the full list in <PrivateLink url="https://github.com/PostHog/posthog-private/issues/5882">the SDK and framework coverage requests issue</PrivateLink>.
+
+#### Objective 6: Know what works and what does not (Owner: <TeamMember name="Cory Slater" />)
+
+**Motivation:** We do not always know which of the changes we ship help customers. Features that few customers use make the product harder to learn and to maintain.
+
+**What we'll ship:**
+
+- Design scouts that monitor feature usage – <TeamMember name="Cory Slater" />
+- Build a dashboard that tracks our Q1 goal – <TeamMember name="Cory Slater" />
+- Measure feature setup and adoption – <TeamMember name="Cory Slater" />
+- Flag the features that customers do not use – <TeamMember name="Cory Slater" />
