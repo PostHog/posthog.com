@@ -4,8 +4,8 @@ sidebar: Docs
 showTitle: true
 ---
 
-import MCPInstallCTA from "components/MCPInstallCTA"
-import { CopyPrompt } from '../_snippets/switch-prompt'
+import MCPInstallCTA from "components/MCPInstallCTA";
+import { CopyPrompt } from "../_snippets/switch-prompt";
 
 PostHog imports your SendGrid suppressions, unsubscribe groups, templates, and Single Sends in one background import.
 
@@ -17,19 +17,23 @@ Or let your agent do it. Connect the [PostHog MCP](/docs/workflows/mcp):
 
 Then ask:
 
-<CopyPrompt prompt="Move our email from SendGrid to PostHog." skill="migrating-from-email-providers" />
+<CopyPrompt
+  prompt="Move our email from SendGrid to PostHog."
+  skill="migrating-from-email-providers"
+/>
 
 ## What moves
 
-| From SendGrid | In PostHog |
-| --- | --- |
-| Bounces and invalid addresses | [Suppression list](/docs/workflows/email/suppression). Blocks all email. |
-| Spam reports | Suppression list. Blocks marketing email. SendGrid blocks all email to them. |
-| Global unsubscribes | Opted out of all marketing email |
-| Unsubscribe groups, and who left each | Marketing [categories](/docs/workflows/email/opt-outs) and opt-outs |
-| Dynamic and legacy templates, and Design Library designs | Templates. Only the active version imports. |
-| Single Sends | Templates. Nothing sends, and anything scheduled stays scheduled in SendGrid. |
-| Verified senders, authenticated domains, and contact lists | A list, so you know what to set up |
+| From SendGrid                                            | In PostHog                                                                               |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Bounces and invalid addresses                            | [Suppression list](/docs/workflows/email/suppression). Blocks all email.                 |
+| Spam reports                                             | Suppression list. Blocks marketing email. SendGrid blocks all email to them.             |
+| Global unsubscribes                                      | Opted out of all marketing email                                                         |
+| Unsubscribe groups, and who left each                    | Marketing [categories](/docs/workflows/email/opt-outs) and opt-outs                      |
+| Dynamic and legacy templates, and Design Library designs | Templates. Only the active version imports.                                              |
+| Single Sends                                             | Templates. Nothing sends, and anything scheduled stays scheduled in SendGrid.            |
+| Verified senders and contact lists                       | A list, so you know what to set up                                                       |
+| Authenticated domains                                    | A list. Pick **Add sending domains** to add each verified domain to PostHog as a sender. |
 
 SendGrid's API only shares stats for automations, so rebuild them as [automations](/docs/workflows/automations). Blocks, webhooks, API keys, stats, send history, and inactive template versions stay in SendGrid.
 
@@ -48,11 +52,13 @@ SendGrid's API only shares stats for automations, so rebuild them as [automation
 
 A key belongs to one account, so import each subuser with its own key.
 
+**Add sending domains** is off by default. Pick it to add each domain SendGrid verified as a sender in PostHog, so you get the DNS records to publish. It needs `whitelabel.read`, and unverified domains stay out. Your organization can have three domains waiting for verification at a time, and PostHog warns you before the import starts if some won't fit.
+
 ## Switch your sending
 
 ### 1. Set up your domain
 
-[Set up your domain](/docs/workflows/domain) in PostHog, and publish its DNS records. PostHog needs its own records, even for a domain that already sends through SendGrid. Keep SendGrid's records until nothing sends through it.
+[Set up your domain](/docs/workflows/domain) in PostHog, and publish its DNS records. PostHog needs its own records, even for a domain that already sends through SendGrid. Keep SendGrid's records until nothing sends through it. If you picked **Add sending domains**, the import already added your domains, so publish the DNS records shown on each one.
 
 ### 2. Move your transactional email
 
@@ -63,36 +69,36 @@ If your code writes the HTML, send it as it is. Name the email with a `templateK
 Before, with SendGrid:
 
 ```js
-import sgMail from "@sendgrid/mail"
+import sgMail from "@sendgrid/mail";
 
-sgMail.setApiKey(process.env.SENDGRID_API_KEY)
+sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
 await sgMail.send({
-    from: "Hedgebox <security@hedgebox.net>",
-    to: "jane@example.com",
-    subject: "Reset your password",
-    html,
-})
+  from: "Hedgebox <security@hedgebox.net>",
+  to: "jane@example.com",
+  subject: "Reset your password",
+  html,
+});
 ```
 
 After, with PostHog:
 
 ```js
-import { PostHog } from "posthog-node"
+import { PostHog } from "posthog-node";
 
 const posthog = new PostHog("<ph_project_token>", {
-    host: "<ph_client_api_host>",
-    secretKey: process.env.POSTHOG_PROJECT_SECRET_API_KEY,
-})
+  host: "<ph_client_api_host>",
+  secretKey: process.env.POSTHOG_PROJECT_SECRET_API_KEY,
+});
 
 const { error } = await posthog.emails.send({
-    from: "Hedgebox <security@hedgebox.net>",
-    to: "jane@example.com",
-    templateKey: "password-reset",
-    subject: "Reset your password",
-    html,
-    distinctId: userId,
-})
+  from: "Hedgebox <security@hedgebox.net>",
+  to: "jane@example.com",
+  templateKey: "password-reset",
+  subject: "Reset your password",
+  html,
+  distinctId: userId,
+});
 ```
 
 If you send a SendGrid template, the import copied it into PostHog. The import doesn't make it transactional, because it can't tell which templates your app sends, and a transactional email skips opt-outs and the frequency cap. Open it in the [email library](/docs/workflows/email/library), [make it transactional](/docs/workflows/transactional/templates#use-an-existing-template), and copy its template ID from its **API** tab. The values that you sent in `dynamicTemplateData` become its variables.
@@ -101,22 +107,22 @@ Before, with SendGrid:
 
 ```js
 await sgMail.send({
-    from: "Hedgebox <hello@hedgebox.net>",
-    to: "jane@example.com",
-    templateId: "d-1a2b3c4d5e6f",
-    dynamicTemplateData: { first_name: "Jane", plan: "Pro" },
-})
+  from: "Hedgebox <hello@hedgebox.net>",
+  to: "jane@example.com",
+  templateId: "d-1a2b3c4d5e6f",
+  dynamicTemplateData: { first_name: "Jane", plan: "Pro" },
+});
 ```
 
 After, with PostHog:
 
 ```js
 const { error } = await posthog.emails.send({
-    to: "jane@example.com",
-    templateId: "<template_id>",
-    templateData: { first_name: "Jane", plan: "Pro" },
-    distinctId: userId,
-})
+  to: "jane@example.com",
+  templateId: "<template_id>",
+  templateData: { first_name: "Jane", plan: "Pro" },
+  distinctId: userId,
+});
 ```
 
 A send to an address on the [suppression list](/docs/workflows/email/suppression) fails with `recipient_suppressed`. Don't retry it.
@@ -131,6 +137,9 @@ The import doesn't bring over SendGrid automations. Rebuild each one with the im
 
 - **Images:** the import keeps each image's address. An image that SendGrid hosts stops loading once you close your SendGrid account, so copy it into PostHog first.
 
-<CopyPrompt prompt="Copy the images that SendGrid hosts in our imported templates into PostHog, and point the templates at the copies." skill="migrating-from-email-providers" />
+<CopyPrompt
+  prompt="Copy the images that SendGrid hosts in our imported templates into PostHog, and point the templates at the copies."
+  skill="migrating-from-email-providers"
+/>
 
 See [switch over safely](/docs/workflows/migrate#switch-over-safely) for the full checklist.
