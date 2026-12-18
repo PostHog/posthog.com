@@ -2729,7 +2729,7 @@ export const docsMenu = {
                             url: '/docs/self-driving/why-run-a-scout',
                         },
                         {
-                            name: "What's in a scout",
+                            name: "What's in a scout?",
                             url: '/docs/self-driving/whats-in-a-scout',
                         },
                         {
