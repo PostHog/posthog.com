@@ -49,7 +49,9 @@ In Expo, set them with the `posthog-react-native/expo` config plugin:
 
 Early setup waits until JS has run once and reported the user's consent, and then follows it on later launches. Until then, nothing is captured before JS starts. Once JS starts, native follows the JS client's identity, consent and session.
 
-A few native settings are read only at setup, so JS can't change them under early setup: `requestHeaders`, native crash autocapture, rage clicks and `flushAt`. Early setup doesn't suit apps that set these from JS, such as `requestHeaders` for an authenticated proxy. It runs on iOS and Android, not macOS.
+A few native settings are read only at setup, so JS can't change them under early setup. `debug` and the push capture flags come from native keys, not from JS. Set `com.posthog.posthog.DEBUG` to `true` for native debug logs, and set `com.posthog.posthog.CAPTURE_PUSH_NOTIFICATION_OPENED` or `com.posthog.posthog.CAPTURE_PUSH_NOTIFICATION_SUBSCRIPTIONS` to `false` to turn off native push capture. The Expo `earlyNativeSetup` option doesn't set these keys. The other settings, `requestHeaders`, native crash autocapture, rage clicks, `flushAt`, and `errorTracking.exceptionSteps`, have no keys, so they keep the native SDK's defaults. Early setup doesn't suit apps that set these from JS, such as `requestHeaders` for an authenticated proxy. It runs on iOS and Android, not macOS.
+
+If you pass `pushIdentityProvider` and your project requires identity verification, early setup subscribes to push before JS can give a token, so PostHog rejects that request. Set `com.posthog.posthog.CAPTURE_PUSH_NOTIFICATION_SUBSCRIPTIONS` to `false`, or don't use early setup.
 
 App Intents that run in an app extension, such as a widget, don't load the plugin. Set up `posthog-ios` in the extension with `PostHogSDK.shared.setup(config)`, as shown in the iOS tab.
 
