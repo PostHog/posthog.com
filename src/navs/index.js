@@ -1546,10 +1546,6 @@ export const handbookSidebar = [
                         url: '/handbook/scaled-customer-success/onboarding-program',
                     },
                     {
-                        name: 'Workflows',
-                        url: '/handbook/scaled-customer-success/workflows',
-                    },
-                    {
                         name: 'Data',
                         url: '/handbook/scaled-customer-success/data',
                     },
