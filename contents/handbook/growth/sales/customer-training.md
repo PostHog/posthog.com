@@ -54,6 +54,8 @@ So how do we help customers with this? Our semantic layer!
 
 This deserves its own session for specific users: data engineers, analytics engineers, and engineering teams. These are the folks on your customer's team who own the definitions and tables everyone else's agents query, and engineering leads who want their team's agents working from the same numbers.
 
+This is the in-session version. For the account-level checklist and how to spot agent friction over time, see [enabling your customers' agents](/handbook/growth/sales/enabling-customer-agents).
+
 | What their agents would otherwise guess                                    | Where it lives in PostHog                                                                                                                             |
 | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | What their numbers mean ("activation", "MRR", "weekly active teams")       | [Metrics](/docs/semantic-layer/metrics) in the semantic layer. Agents connected to the PostHog MCP check here first for metric questions.              |

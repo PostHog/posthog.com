@@ -1900,6 +1900,10 @@ export const handbookSidebar = [
                         url: '/handbook/growth/sales/customer-training',
                     },
                     {
+                        name: "Enabling your customers' agents",
+                        url: '/handbook/growth/sales/enabling-customer-agents',
+                    },
+                    {
                         name: 'Matching PostHog to a business type',
                         url: '/handbook/growth/sales/utilization-by-business-type',
                     },
