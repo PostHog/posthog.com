@@ -279,12 +279,12 @@ export function useMenuData(): MenuType[] {
         {
             trigger: 'Community',
             items: [
-                // Learn sits on its own at the top, with no group label
+                // Home (the Learn home, the home of the community) sits on its own at the top, with no group label
                 {
                     type: 'item',
-                    label: 'Learn',
+                    label: 'Home',
                     link: '/learn',
-                    icon: <Icons.IconGraduationCap className="size-4 text-blue" />,
+                    icon: <Icons.IconHome className="size-4 text-blue" />,
                 },
                 { type: 'separator' },
                 { type: 'label', label: 'Read' },
