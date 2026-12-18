@@ -175,7 +175,7 @@ Talk to <TeamMember name="Tara Alcantarilla-Howard" showOnlyFirstName /> who han
   - Laptop guidelines
     - For engineering roles (product, platform, & support), we buy the Macbook Pro 14-inch M5 Pro 14", with the 18-core CPU, 20-core GPU upgrade, 64GB of RAM, and a 1TB SSD.
     - For sales & CS roles, we buy the Macbook Pro 14-inch M5, with 10-core GPU, 16-core and the 32GB RAM upgrade.
-    - All other roles, we issue Macbook Pros. Wherever possible we will redistribute engineering models (Macbook Pros) no longer in use to allow you to have a more powerful machine for running PostHog Desktop.
+    - All other roles, we issue Macbook Pros. Wherever possible we will redistribute engineering models (Macbook Pros) no longer in use to allow you to have a more powerful machine.
     - We only purchase laptops with an English keyboard configuration (US, International or British is fine) - this enables us to easily pass your laptop on to someone else if you upgrade or leave.
     - In the unlikely case that you need to purchase your own laptop:
       - Check if Amazon has sales before purchasing through Apple
