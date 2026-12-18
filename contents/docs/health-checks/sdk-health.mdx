@@ -35,7 +35,7 @@ The check tries to reduce noise from our frequent releases, but still lets you k
 
 ### Critical updates
 
-We keep a list of SDK versions that have a security issue or a severe bug, such as a release that crashes apps or silently drops events. If any of your events come from one of these versions, the check flags it as a **critical update**, even when the version is recent or sends only a few events. Mobile SDKs are the exception: the version needs to send at least 2% of that SDK's events, since people keep old app versions installed long after you ship a fix.
+We keep a list of SDK versions that have a security issue or a severe bug, such as a release that crashes apps or silently drops events. If your events come from one of these versions, the check flags it as a **critical update**, even when the version is recent or sends only a small share of your events. On web and server SDKs, the version needs at least 0.1% of that SDK's events. On mobile SDKs it needs at least 2%, since people keep old app versions installed long after you ship a fix.
 
 A critical update opens its own critical issue for the SDK, and the SDK health page shows what's wrong with the version and a link to the details. You can't snooze the update warning on the SDK health page while a critical update is open.
 
