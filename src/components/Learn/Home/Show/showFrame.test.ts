@@ -12,7 +12,10 @@ import {
     VIDEO_END,
     VIDEO_MS,
     VIDEO_START,
+    frameTime,
+    showEndAt,
     showFrame,
+    videoEndAt,
 } from './showFrame.ts'
 
 const W = 1280
@@ -125,4 +128,29 @@ test('the TV lands softly: it slows to a stop with no overshoot', () => {
 
 test('with nowhere to land, the show ends when the page shows', () => {
     assert.equal(showFrame(REVEAL_AT, W, H).done, true)
+})
+
+test('frameTime leaves a show with a VIDEO_MS video as it is', () => {
+    for (const t of [0, PUSH_MS, VIDEO_START, VIDEO_START + 1000, VIDEO_END, PULLED_BACK, END_MS]) {
+        assert.equal(frameTime(t, VIDEO_MS), t)
+    }
+    assert.equal(videoEndAt(VIDEO_MS), VIDEO_END)
+    assert.equal(showEndAt(VIDEO_MS), END_MS)
+})
+
+test('frameTime runs a longer video at its own pace, and keeps the moves around it', () => {
+    const videoMs = 74900
+    // Before the video: the same push-in and static
+    assert.equal(frameTime(PUSH_MS, videoMs), PUSH_MS)
+    assert.equal(frameTime(VIDEO_START, videoMs), VIDEO_START)
+    // Halfway through the video is halfway through the video part of the show
+    assert.equal(frameTime(VIDEO_START + videoMs / 2, videoMs), VIDEO_START + VIDEO_MS / 2)
+    // When the video ends, the pull-back starts, and the show ends when the TV lands
+    assert.equal(frameTime(videoEndAt(videoMs), videoMs), VIDEO_END)
+    assert.equal(frameTime(showEndAt(videoMs), videoMs), END_MS)
+    assert.equal(showFrame(frameTime(showEndAt(videoMs), videoMs), W, H, { x: 0, y: 0, width: 300 }, room).done, true)
+    assert.equal(
+        showFrame(frameTime(videoEndAt(videoMs) - 1, videoMs), W, H, { x: 0, y: 0, width: 300 }, room).done,
+        false
+    )
 })

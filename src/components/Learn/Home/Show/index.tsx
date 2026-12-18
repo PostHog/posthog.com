@@ -1,6 +1,18 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { END_MS, LandingTarget, PUSH_MS, RGB, SCREEN, TV_ART, VIDEO_END, VIDEO_START, showFrame } from './showFrame'
+import {
+    LandingTarget,
+    PUSH_MS,
+    RGB,
+    SCREEN,
+    TV_ART,
+    VIDEO_MS,
+    VIDEO_START,
+    frameTime,
+    showEndAt,
+    showFrame,
+    videoEndAt,
+} from './showFrame'
 import { EjectedTape, SCREEN_BACKING, SlotFlap, SlotOpening, TV_SRC, TvShadow, onTv } from './HeroTv'
 import WaveStatic from './WaveStatic'
 import './show.css'
@@ -19,18 +31,31 @@ function pageColor(node: HTMLElement | null): RGB | undefined {
 }
 
 /**
- * The Learn sting, hosted on Wistia (media `yw2fwhga4x`, learn-bumper): its 1080p mp4, played straight in a video
- * element, so the show controls it frame by frame. The address changes if the video is replaced in Wistia: take the
- * new one from https://fast.wistia.com/embed/medias/yw2fwhga4x.json (the 1080p `hd_mp4_video`
- * asset, with `.bin` swapped for `/file.mp4`). Its length is `VIDEO_MS` in `showFrame.ts`.
+ * The videos the TV plays, in turn: each press of play plays the next one, and after the last it starts again from
+ * the first. Each is hosted on Wistia, as its 1080p mp4, played straight in a video element so the show controls it
+ * frame by frame. To add or replace one, take its address from https://fast.wistia.com/embed/medias/<media id>.json
+ * (the 1080p `hd_mp4_video` asset, with `.bin` swapped for `/file.mp4`), and set `ms` to its length.
  */
-const STING_SRC = 'https://embed-ssl.wistia.com/deliveries/55a489c390d49afacaf09c75cb8dcd06d2bc5b2e/file.mp4'
+const STINGS = [
+    {
+        // learn-bumper (media yw2fwhga4x), about 7 MB
+        src: 'https://embed-ssl.wistia.com/deliveries/55a489c390d49afacaf09c75cb8dcd06d2bc5b2e/file.mp4',
+        ms: VIDEO_MS,
+        label: 'The Learn sting',
+    },
+    {
+        // hoggie-jam (media c3z03s5sk6), about 27 MB
+        src: 'https://embed-ssl.wistia.com/deliveries/8cc99537a6d541792ba50728190bb101e58d934b/file.mp4',
+        ms: 74900,
+        label: 'Hoggie jam',
+    },
+]
 
 /** What the hero's play button calls. */
 export interface LearnShowHandle {
-    /** Plays the sting. Call it in the click itself: a browser only lets a page play sound after a click. */
+    /** Plays the next video. Call it in the click itself: a browser only lets a page play sound after a click. */
     play: () => void
-    /** Starts to load the sting, so it is ready by the time play is pressed. Call it on hover or focus of play. */
+    /** Starts to load the next video, so it is ready when play is pressed. Call it on hover or focus of play. */
     warm: () => void
 }
 
@@ -55,7 +80,11 @@ const LearnShow = forwardRef<
 >(function LearnShow({ onStart, onLanded, landingRef }, ref) {
     const anchorRef = useRef<HTMLSpanElement>(null)
     const stageRef = useRef<HTMLDivElement>(null)
-    const videoRef = useRef<HTMLVideoElement>(null)
+    const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
+    // The video this show plays (`current`), and the one the next press plays
+    const [current, setCurrent] = useState(0)
+    const currentRef = useRef(0)
+    const nextRef = useRef(0)
     const skipRef = useRef<HTMLButtonElement>(null)
     // The window the show covers: the Reader view it's in, or the whole page outside one.
     const [host, setHost] = useState<{ node: HTMLElement; fixed: boolean } | null>(null)
@@ -102,7 +131,7 @@ const LearnShow = forwardRef<
         ref,
         () => ({
             warm: () => {
-                const video = videoRef.current
+                const video = videoRefs.current[nextRef.current]
                 if (!video || video.preload === 'auto' || playingRef.current) return
                 // Chrome keeps a paused video's metadata-only load as it is, so load it again with the new setting
                 video.preload = 'auto'
@@ -110,7 +139,11 @@ const LearnShow = forwardRef<
             },
             play: () => {
                 if (playingRef.current) return
-                const video = videoRef.current
+                const index = nextRef.current
+                nextRef.current = (index + 1) % STINGS.length
+                currentRef.current = index
+                setCurrent(index)
+                const video = videoRefs.current[index]
                 if (video) {
                     // Start and stop the sting inside the click, so the browser lets it play with sound later on.
                     video.muted = false
@@ -134,12 +167,13 @@ const LearnShow = forwardRef<
         if (!playing) return
         const still = prefersStill()
         let frame = 0
+        const { ms } = STINGS[currentRef.current]
         startRef.current = performance.now() - (still ? PUSH_MS : 0)
         const tick = (now: number) => {
-            if (still && now - startRef.current >= VIDEO_END) startRef.current = now - END_MS
-            const next = Math.min(END_MS, now - startRef.current)
+            if (still && now - startRef.current >= videoEndAt(ms)) startRef.current = now - showEndAt(ms)
+            const next = Math.min(showEndAt(ms), now - startRef.current)
             setElapsed(next)
-            if (next < END_MS) frame = requestAnimationFrame(tick)
+            if (next < showEndAt(ms)) frame = requestAnimationFrame(tick)
         }
         frame = requestAnimationFrame(tick)
         return () => cancelAnimationFrame(frame)
@@ -147,12 +181,12 @@ const LearnShow = forwardRef<
 
     const width = size?.width ?? 1280
     const height = size?.height ?? 800
-    const f = showFrame(elapsed, width, height, target, room)
+    const f = showFrame(frameTime(elapsed, STINGS[current].ms), width, height, target, room)
 
     // The sting starts once the static fills the window, and stops when the camera pulls back.
-    const videoStarted = playing && elapsed >= VIDEO_START && elapsed < VIDEO_END
+    const videoStarted = playing && elapsed >= VIDEO_START && elapsed < videoEndAt(STINGS[current].ms)
     useEffect(() => {
-        const video = videoRef.current
+        const video = videoRefs.current[currentRef.current]
         if (!video) return
         if (!videoStarted) {
             video.pause()
@@ -189,8 +223,8 @@ const LearnShow = forwardRef<
 
     // Skip to the end of the sting: the camera still pulls back and the TV still lands.
     const skip = useCallback(() => {
-        startRef.current = Math.min(startRef.current, performance.now() - VIDEO_END)
-        videoRef.current?.pause()
+        startRef.current = Math.min(startRef.current, performance.now() - videoEndAt(STINGS[currentRef.current].ms))
+        videoRefs.current[currentRef.current]?.pause()
     }, [])
 
     const tvBox: React.CSSProperties = {
@@ -241,20 +275,25 @@ const LearnShow = forwardRef<
                         <EjectedTape eject={f.eject} tvHeight={f.tv.height} />
                     </div>
 
-                    {/* The Learn sting, full window. */}
+                    {/* The videos, full window. Only the one this show plays is shown. */}
                     <div
                         className="absolute inset-0"
                         style={{ zIndex: 5, opacity: f.video.opacity, background: '#000', pointerEvents: 'none' }}
                     >
-                        <video
-                            ref={videoRef}
-                            src={STING_SRC}
-                            playsInline
-                            // The sting is about 7 MB: load only its metadata until someone points at play (`warm`)
-                            preload="metadata"
-                            aria-label="The Learn sting"
-                            className="h-full w-full object-cover"
-                        />
+                        {STINGS.map(({ src, label }, index) => (
+                            <video
+                                key={src}
+                                ref={(video) => (videoRefs.current[index] = video)}
+                                src={src}
+                                playsInline
+                                // Load only the metadata until someone points at play (`warm`), and then only the
+                                // video that press plays
+                                preload="metadata"
+                                hidden={index !== current}
+                                aria-label={label}
+                                className="h-full w-full object-cover"
+                            />
+                        ))}
                     </div>
                 </div>
 
