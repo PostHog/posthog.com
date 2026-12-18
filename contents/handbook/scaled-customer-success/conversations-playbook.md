@@ -41,7 +41,7 @@ Use the following product signals:
   - “Event spike yesterday - need help figuring it out?”
 
 - **General value offer (audit / review)**
-  - “Quick data audit from the Onboarding team”
+  - “Quick data audit from the Scaled Customer Success team”
   - “Tracking review: 3 improvements I’d make”
   - “Want me to sanity-check your events / funnels / flags?”
   - “Data audit: 3 tracking gaps I’d fix first”
@@ -82,7 +82,7 @@ PostHog features become more powerful when used together (e.g., funnels/error tr
 
 A very powerful way to engage the customer and provide value is to run an account audit prompt on their account and save the findings as a notebook for them. The prompt creates a readable, easy-to-follow guide on the areas the customer might not have thought about before. This also works really well as an additional post-meeting resource!
 
-The onboarding email sequence already does this for emails 1 and 2. Before each one, it runs an audit skill in the customer's project (`onboarding-setup-audit` for email 1, `onboarding-value-audit` for email 2) and links the notebook in the email if it's ready in time. You'll find the notebooks on the account, in the **Onboarding audit notebook 1** and **Onboarding audit notebook 2** properties. Use the prompt below when you want to run an audit yourself.
+The onboarding email sequence already does this for the first and second outreach emails. Before each one, it runs an audit skill in the customer's project (`onboarding-setup-audit` for the first, `onboarding-value-audit` for the second) and links the notebook in the email if it's ready in time. You'll find the notebooks on the account, in the **Onboarding audit notebook 1** and **Onboarding audit notebook 2** properties. Use the prompt below when you want to run an audit yourself.
 
 <details>
 <summary>Account audit prompt</summary>
@@ -222,63 +222,7 @@ Customers respond well when we’re proactive, especially when we show them a pa
 
 AI can help you sanity-check assumptions and surface ideas you might miss. Customer-facing teams at PostHog use PostHog AI, Claude (with PostHog MCP), Cursor, or Antigravity. Use it to generate questions, identify likely “aha” moments, and draft call checklists, then apply human judgment to keep it relevant.
 
-You can also run PostHog AI on the customer instance (visible only to us, no cost incurred) to do the account audit. Prompt below.
-
-<details><summary>PostHog AI prompt</summary>
-Analyze the organization across the following dimensions using the last 30 days of data.
-
-1. Instrumentation health
-- What SDKs are sending data? (web, mobile, server-side, etc.)
-- What's the ratio of auto-captured events vs. custom events?
-- Are there any custom events that appear to be duplicates or redundant?
-- Are there events with very low volume that might be broken or deprecated?
-- Are person profiles being created?
-- What's the identified vs. anonymous user ratio?
-
-2. Feature flag usage
-- How many feature flags exist?
-- How many are active vs. stale?
-- Which flags have the most evaluations?
-- Which have the fewest?
-- Are any flags being evaluated server-side vs. client-side?
-- Can you tell?
-- Are there flags that have been at 100% rollout for more than 30 days that could be cleaned up?
-
-3. Product usage patterns
-- What are the top 20 most frequent events?
-- What are the most common user paths? (entry point to key actions)
-- What does retention look like week over week?
-- Are there obvious drop-off points in any user flows?
-- What's the DAU/WAU ratio (stickiness)?
-
-4. Session replay
-- Is session replay active?
-- How many recordings were there in the last 30 days?
-- What's the average session duration?
-- Are there minimum duration filters set, or are very short sessions being recorded?
-- What's the rage click and dead click volume?
-
-5. Underutilized PostHog features
-- Are they using experiments?
-- If not, are there flags that look like they could be experiments?
-- Is web analytics enabled and collecting data?
-- Are surveys being used?
-- Is error tracking / exception capture active?
-- Are any data warehouse sources connected?
-- Are cohorts being used?
-- How many exist?
-
-6. Cost optimization
-- What products are driving the most usage? (events, recordings, flags)
-- Are there any quick wins to reduce noise? (short session filtering, dropping low-value events at ingestion, disabling stale flags)
-
-Summarize findings with a prioritized list of recommendations:
-- what's working well
-- what needs attention
-- what untapped opportunities exist
-
-Follow-up with: Now go look at their business and domain. What should they be doing to get more use and value out of PostHog?
-</details>
+You can also run PostHog AI on the customer instance (visible only to us, no cost incurred) to do the account audit. Use the account audit prompt from [Checking in](#checking-in).
 
 ## On the call
 
