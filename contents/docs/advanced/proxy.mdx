@@ -4,11 +4,11 @@ sidebar: Docs
 showTitle: true
 ---
 
-import ProxyPlatforms from './proxy/_snippets/proxy-platforms'
-import ProxyDecisionTree from './proxy/_snippets/proxy-decision-tree'
-import ManagedReverseProxy from './proxy/_snippets/managed-reverse-proxy.mdx'
+import ProxyPlatforms from "./proxy/_snippets/proxy-platforms";
+import ProxyDecisionTree from "./proxy/_snippets/proxy-decision-tree";
+import ManagedReverseProxy from "./proxy/_snippets/managed-reverse-proxy.mdx";
 
-A reverse proxy helps you capture more complete usage data. Ad blockers maintain lists of known analytics domains and block requests to them. A reverse proxy bypasses this by routing events through your own domain, which ad blockers haven't cataloged. This typically increases event capture by 10-30% depending on your user base.
+A reverse proxy helps you capture more complete usage data. Ad blockers maintain lists of known analytics domains and block requests to them. A reverse proxy works around most of this by routing events through your own domain, which ad blockers haven't cataloged. This typically increases event capture by 10-30% depending on your user base.
 
 A reverse proxy sends events to PostHog through your own subdomain (like `e.yourdomain.com`) instead of directly to PostHog's domain.
 
@@ -50,11 +50,11 @@ Your proxy works because ad blockers haven't visited your domain to catalog your
 
 ### What about DNS uncloaking?
 
-DNS uncloaking (also called CNAME uncloaking) is a technique where a DNS resolver follows the CNAME chain of a subdomain to check whether it ultimately points to a known analytics provider. If it does, the resolver blocks the request before it ever reaches the browser.
+DNS uncloaking (also called CNAME uncloaking) checks whether a subdomain's CNAME chain points to a known analytics domain. If it does, the request is blocked.
 
-This is **only possible at the DNS level** — it requires a custom DNS resolver or network-level tool like NextDNS or Pi-hole. Browser ad blocker extensions (like uBlock Origin) cannot perform DNS lookups. They only see HTTP requests after DNS resolution has already happened, so they rely on static blocklists of known domains and URL patterns.
+DNS-level tools, such as AdGuard DNS, NextDNS, or Pi-hole, can do this. So can some browser extensions – uBlock Origin on Firefox follows CNAME records.
 
-DNS resolvers with uncloaking support maintain their own lists of known analytics domains. When your subdomain's CNAME chain resolves to one of these domains, the resolver can detect and block it. For the small percentage of users running these DNS configurations, a reverse proxy may not fully bypass blocking.
+This affects any proxy set up as a CNAME to a PostHog domain, including the [managed reverse proxy](/docs/advanced/proxy/managed-reverse-proxy). For the most reliable tracking, run a proxy on a path of your own site (for example `yourdomain.com/ingest`) using one of the options in [Deploy your own proxy](#deploy-your-own-proxy). There's no CNAME to PostHog for blockers to follow.
 
 ### Does PostHog provide static IP addresses?
 
