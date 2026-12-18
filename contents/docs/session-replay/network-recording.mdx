@@ -11,15 +11,17 @@ import WebNetwork from "./_snippets/web-network.mdx"
 import AndroidNetwork from "./_snippets/android-network.mdx"
 import IOSNetwork from "./_snippets/ios-network.mdx"
 import ReactNativeNetwork from "./_snippets/react-native-network.mdx"
+import FlutterNetwork from "./_snippets/flutter-network.mdx"
 
 Session replay allows you to capture network requests and responses, providing insights into network performance and potential issues. This feature can be particularly useful for debugging and optimizing your application's network interactions.
 
-<Tab.Group tabs={['Web', 'Android', 'iOS', 'React Native']}>
+<Tab.Group tabs={['Web', 'Android', 'iOS', 'React Native', 'Flutter']}>
     <Tab.List>
         <Tab>Web</Tab>
         <Tab>Android</Tab>
         <Tab>iOS</Tab>
         <Tab>React Native</Tab>
+        <Tab>Flutter</Tab>
     </Tab.List>
     <Tab.Panels>
         <Tab.Panel>
@@ -33,6 +35,9 @@ Session replay allows you to capture network requests and responses, providing i
         </Tab.Panel>
         <Tab.Panel>
             <ReactNativeNetwork />
+        </Tab.Panel>
+        <Tab.Panel>
+            <FlutterNetwork />
         </Tab.Panel>
     </Tab.Panels>
 </Tab.Group>
