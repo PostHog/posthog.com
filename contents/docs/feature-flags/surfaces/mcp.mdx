@@ -33,7 +33,7 @@ The MCP server provides these tools for working with feature flags:
 | ----------------------------- | ------------------------------------------------------------------------------------------------ |
 | `create-feature-flag`         | Create a new feature flag with rollout percentage, targeting rules, and optional variants.       |
 | `feature-flag-get-definition` | Get the full definition of a flag, including filters, groups, and payloads.                      |
-| `feature-flag-get-all`        | List feature flags in the current project. Supports search by flag key or name.                  |
+| `feature-flag-get-all`        | List feature flags in the current project. Supports search by flag key or name. Each row has a `rollout` summary of its release conditions: `max_rollout_percentage` (the highest percentage across them, null with no conditions), `has_targeting_conditions` (true when any of them has property filters), and `variant_count` (only for a multivariate flag). The percentage is not a share of everyone when the flag has targeting conditions. Remote config flags (`is_remote_configuration: true`) and flags that target with rules have no `rollout`. |
 | `update-feature-flag`         | Update a flag's rollout percentage, targeting rules, or variants.                                |
 | `delete-feature-flag`         | Soft-delete a feature flag.                                                                      |
 
