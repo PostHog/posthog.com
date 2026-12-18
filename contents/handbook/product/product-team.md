@@ -59,7 +59,6 @@ Here is a overview that shows which of our PMs currently works with which team:
 
 -   <SmallTeam slug="batch-exports" />
 -   <SmallTeam slug="apm" />
--   <SmallTeam slug="workflows" />
 
 
 </fieldset>
@@ -86,16 +85,11 @@ Here is a overview that shows which of our PMs currently works with which team:
 <fieldset>
 <legend className="bg-transparent"><TeamMember name="Ruby Childs" photo /></legend>
 
+-   <SmallTeam slug="conversations" />
 -   <SmallTeam slug="experiments" />
 -   <SmallTeam slug="feature-flags" />
 -   <SmallTeam slug="surfaces" />
-
-</fieldset>
-
-<fieldset>
-<legend className="bg-transparent">Product teams with no PM currently</legend>
-
--   <SmallTeam slug="conversations" />
+-   <SmallTeam slug="workflows" />
 
 </fieldset>
 
