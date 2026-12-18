@@ -53,7 +53,7 @@ A few native settings are read only at setup, so JS can't change them under earl
 
 If you pass `pushIdentityProvider` and your project requires identity verification, early setup subscribes to push before JS can give a token, so PostHog rejects that request. Set `com.posthog.posthog.CAPTURE_PUSH_NOTIFICATION_SUBSCRIPTIONS` to `false`, or don't use early setup.
 
-App Intents that run in an app extension, such as a widget, don't load the plugin. Set up `posthog-ios` in the extension with `PostHogSDK.shared.setup(config)`, as shown in the iOS tab.
+App Intents that run in an app extension, such as a widget, don't load the plugin. Set up `posthog-ios` in the extension with `PostHogSDK.shared.setup(config)`, as shown in the iOS tab. `@posthog/react-native-plugin` doesn't forward `appGroupIdentifier`, so events from the extension don't share the app's distinct ID.
 
 ### Capturing screen views
 
