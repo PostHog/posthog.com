@@ -88,18 +88,18 @@ export const useProductLinks = () => {
                 url: '/demo',
                 source: 'desktop',
             },
-            {
-                label: 'Talk to a human',
-                Icon: <GlassIcon path={TALK_TO_A_HUMAN_SILHOUETTE} />,
-                url: '/talk-to-a-human',
-                source: 'desktop',
-            },
         ],
         []
     )
 }
 
 export const apps: AppItem[] = [
+    {
+        label: 'Talk to a human',
+        Icon: <GlassIcon path={TALK_TO_A_HUMAN_SILHOUETTE} />,
+        url: '/talk-to-a-human',
+        source: 'desktop',
+    },
     {
         label: 'About us',
         Icon: <GlassIcon path={WHY_POSTHOG_SILHOUETTE} />,
