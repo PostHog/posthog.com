@@ -43,8 +43,8 @@ Beyond that, we have SMEs who own specific product groups. We spread each group'
 | Data pipelines and warehouse | <TeamMember name="Chris Shine" photo /> | <TeamMember name="Kyle Swank" photo /> | |
 | Workflows and messaging | <TeamMember name="Ben Lea" photo /> | | |
 | Replay, flags, and experiments | <TeamMember name="Christian Rafferty" photo /> | | <TeamMember name="Phillip Ramirez" photo /> |
-| AI, observability, and SDKs | | | <TeamMember name="Steven Shults" photo /> |
-| Analytics | <TeamMember name="Xander Jones" photo />, <TeamMember name="Alin-emanuel Cîciu" photo /> | | |
+| AI, observability, and SDKs | <TeamMember name="Alin-emanuel Cîciu" photo /> | | <TeamMember name="Steven Shults" photo /> |
+| Analytics | <TeamMember name="Xander Jones" photo /> | | |
 | Accounts and billing | <TeamMember name="Eleftheria Trivyzaki" photo /> | <TeamMember name="Ben Haynes" photo /> | |
 
 
