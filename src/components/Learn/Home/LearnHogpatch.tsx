@@ -9,6 +9,7 @@ import {
     IconPhone,
     IconStore,
 } from '@posthog/icons'
+import Link from 'components/Link'
 import { Accordion } from 'components/RadixUI/Accordion'
 import { Gallery, type GalleryItem } from 'components/UI/Gallery'
 import hogpatch from '../../../../contents/learn/hogpatch.json'
@@ -78,19 +79,19 @@ const AMENITIES = [
 const STEPS = [
     {
         title: 'Get the invite',
-        description: 'When space opens up, we handpick a few YC companies. There’s a waitlist, but you can’t apply.',
+        description: 'Sign up for our Bookface deal and apply. We’ll handpick a few companies once the batch starts.',
     },
     {
         title: 'Add your pass',
-        description: 'We will send you and your cofounders a digital wallet pass.',
+        description: 'We will send you and your cofounders a digital pass.',
     },
     {
         title: 'Come in anytime',
-        description: 'Scan your pass at the door. The nearest Muni stop is 20th Street. No check-in, no bookings.',
+        description: 'Scan your pass at the door. The space is open 24 hours, 7 days a week.',
     },
     {
-        title: 'Stay 3 months',
-        description: 'Each invite covers you through demo day.',
+        title: 'Stay for a while',
+        description: 'Your pass covers you through demo day.',
     },
 ]
 
@@ -105,7 +106,7 @@ const QUESTIONS = [
     },
     {
         question: 'Can I bring visitors?',
-        answer: 'Yes, bring customers, investors, or anyone else you need to meet. The space is for working, so please don’t bring friends or uninvited YC founders – and don’t host a house party.',
+        answer: 'Yes, bring customers, investors, or anyone else you need to meet. The space is for working, so please don’t bring friends or uninvited YC founders.',
     },
     {
         question: 'Who can help me while I’m there?',
@@ -113,7 +114,7 @@ const QUESTIONS = [
     },
     {
         question: 'Do I need to book a desk or phone booth?',
-        answer: 'No. There’s no booking system. Grab a spot when you arrive.',
+        answer: 'Not formally, as reservations are an honor system. Grab a spot when you arrive.',
     },
 ]
 
@@ -216,8 +217,11 @@ export default function LearnHogpatch(): JSX.Element {
                         A home base for YC founders and events
                     </h1>
                     <p className="mb-0 mt-3 text-secondary">
-                        Hogpatch is a lofty, light-filled space for builders to work in and attend events. It’s free for
-                        YC founders, invite-only, and open 24/7.
+                        <Link to="/handbook/people/hogpatch" className="text-primary underline">
+                            Hogpatch
+                        </Link>{' '}
+                        is a lofty, light-filled co-working and event space for builders. It’s free, invite-only to YC
+                        founders, and open 24/7.
                     </p>
                 </div>
                 {HERO && (
