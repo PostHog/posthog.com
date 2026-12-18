@@ -1542,10 +1542,6 @@ export const handbookSidebar = [
                         url: '/handbook/scaled-customer-success/operations-and-processes',
                     },
                     {
-                        name: 'Email sequence',
-                        url: '/handbook/scaled-customer-success/email-sequence',
-                    },
-                    {
                         name: 'Onboarding program',
                         url: '/handbook/scaled-customer-success/onboarding-program',
                     },
