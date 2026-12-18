@@ -35,3 +35,5 @@ Two examples:
 - **Real-time alerts.** Customers have wanted notifications when a visitor abandons a purchase, when a download fails, or when high-value actions happen. Each needed custom implementation work.
 
 If your champion can push these changes through, great. If not, ask for an intro to the decision maker — or reach out directly to the head of engineering or product with their quarterly goals and offer to help. Either way, showing you understand their goal helps them justify prioritizing the work internally.
+
+If the customer wants this work but their engineers don't have the time, this is the kind of custom implementation a [forward deployed engineer](/handbook/forward-deployed-engineering/how-to-get-fde-involved) can take on.

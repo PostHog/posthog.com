@@ -13,7 +13,7 @@ If that's the case, you can pass the account to Sales even **without speaking wi
 
 Before you hand off, also consider month-over-month growth. A flat $1.2k account is a very different lead from a $1k account that doubled organically last month. Growth rate matters to the Sales person deciding whether to prioritise the lead, so call it out. Here is a [useful doc](/handbook/growth/sales/evaluating-growth-potential) on evaluating growth potential.
 
-Be courteous and **leave a note in Customer Analytics** with context on the account before handing off. Include what you spotted in Metabase, any relevant billing patterns, and your read on why the spend is legitimate. The Sales person receiving the lead should be able to pick it up without having to dig.
+Be courteous and **leave a note in Customer Analytics** with context on the account before handing off. Include what you spotted in Metabase, any relevant billing patterns, and your read on why the spend is legitimate. If you saw implementation issues, note them too. When the deal closes, the AE can request an [FDE implementation audit](/handbook/forward-deployed-engineering/working-with-sales-and-cs#fde-implementation-audit-for-sales-assisted-deals). The Sales person receiving the lead should be able to pick it up without having to dig.
 
 #### Handover during onboarding - engaged customers
 

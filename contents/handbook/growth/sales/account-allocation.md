@@ -435,6 +435,7 @@ This is the most valuable part of the handover – relationship context doesn't 
 - [ ] **Known technical issues** – open bugs, workarounds, or frustrations?
 - [ ] **Integration landscape** – what else are they using? Any competitors still in play?
 - [ ] **Product gaps** – feature requests or limitations that are blockers? Note any features with committed delivery timelines from our product teams
+- [ ] **Could an FDE help unblock them?** If the customer needs more hands-on help than you or their team have time for, consider bringing in a [forward deployed engineer](/handbook/forward-deployed-engineering/overview). Besides hands-on implementation work, FDEs can also audit the customer's setup.
 - [ ] **Onboarding completeness** – per the [onboarding checklist](/handbook/growth/sales/account-allocation#product-onboarding), which products are properly onboarded?
 
 #### 4. Risks & opportunities
@@ -481,6 +482,7 @@ CSMs receive every $20k+ account, whether from a TAE at close or when a TAM come
 
 - **Core product coverage** - see [How coverage works](#how-coverage-works). Receiving accounts with only 1 core product adopted is normal. It just means the previous owner determined there isn't a realistic path to expand right now, and that reasoning should be documented.
 - **Deployment health** — if the customer doesn't have basic recommendations in place (e.g. session replay minimum duration, high identify call volume), that's a flag. Check the [customer deployment health check guide](/handbook/customer-success/health-checks) and the Metabase dashboard to assess this. The [product onboarding checklist](#product-onboarding) is also a good reference for what "properly set up" looks like.
+- **Is an FDE a fit?** Look for implementation work that is more than their team can take on, a migration from another tool, or a new use case they don't have the engineering time for. Also check if a past FDE engagement left open follow-on work. If the account needs help, see [how to get an FDE involved](/handbook/forward-deployed-engineering/how-to-get-fde-involved).
 - **Unexplained usage changes** — big spikes or drops that aren't documented, or where there's no record of a conversation with the customer about them. These can indicate problems nobody's looked into yet.
 
 ### Engagement
