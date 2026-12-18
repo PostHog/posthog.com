@@ -66,12 +66,13 @@ export default function ProductRedesign({ productHandle }: ProductRedesignProps)
             content: <AskPostHog intro={examples.intro} chats={examples.chats} />,
         },
         { slug: 'how-it-works', name: 'How it works', icon: <IconGear className="size-4" />, content: <HowItWorks /> },
-        productData.webAction && {
-            slug: 'demos',
-            name: 'Where it works',
-            icon: <IconGlobe className="size-4" />,
-            content: <Demos />,
-        },
+        productData.freeLimit &&
+            productData.unit && {
+                slug: 'demos',
+                name: 'Where it works',
+                icon: <IconGlobe className="size-4" />,
+                content: <Demos />,
+            },
         {
             slug: 'reviews',
             name: 'Customer reviews',

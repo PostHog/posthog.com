@@ -142,7 +142,6 @@ export const productAnalytics = {
         description: 'Analyze data from your product or anywhere in your stack using AI, pre-built tools, or SQL.',
         visual: <ProductAnalyticsVisual />,
     },
-    webAction: 'Build funnels',
     webDemo: <ProductAnalyticsWebDemo />,
     slackDemo: { prompt: 'why did signups drop on Tuesday?', reply: <ProductAnalyticsSlackReply /> },
     cliDemo: <ProductAnalyticsCLIDemo />,

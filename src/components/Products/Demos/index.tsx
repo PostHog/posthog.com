@@ -7,8 +7,8 @@ import DemoStack from './DemoStack'
 const short = new Intl.NumberFormat('en-US', { notation: 'compact' })
 
 export default function Demos(): JSX.Element | null {
-    const { freeLimit, unit, webAction } = useCurrentProduct() ?? {}
-    if (!freeLimit || !unit || !webAction) return null
+    const { freeLimit, unit } = useCurrentProduct() ?? {}
+    if (!freeLimit || !unit) return null
     return (
         <div>
             <SectionHeading
@@ -17,10 +17,13 @@ export default function Demos(): JSX.Element | null {
                     freeLimit
                 )} ${unit}s every month.`}
             >
-                {webAction},{' '}
-                <RoughAnnotation type="underline" color="brand" strokeWidth={3}>
-                    anywhere
-                </RoughAnnotation>
+                PostHog,{' '}
+                {/* The underline's SVG is a sibling of its text, so it takes this span's red through `gray` (`text-current`). */}
+                <span className="text-red">
+                    <RoughAnnotation type="underline" strokeWidth={3} className="text-primary">
+                        everywhere
+                    </RoughAnnotation>
+                </span>
             </SectionHeading>
             <DemoStack />
         </div>
