@@ -15,9 +15,21 @@ dayjs.extend(relativeTime)
 
 export const commentCount = (count: number) => `${count} ${count === 1 ? 'comment' : 'comments'}`
 
-export const ProfileAvatar = ({ profile, className = 'size-5' }: { profile: any; className?: string }) => (
+export const ProfileAvatar = ({
+    profile,
+    className = 'size-5',
+    photoOnly = false,
+}: {
+    profile: any
+    className?: string
+    photoOnly?: boolean
+}) => (
     <span className="inline-flex shrink-0 rounded-full ring-2 ring-primary">
-        <Avatar className={className} image={getAvatarURL(profile)} color={profile?.attributes?.color} />
+        <Avatar
+            className={className}
+            image={getAvatarURL(photoOnly ? { ...profile, id: undefined } : profile)}
+            color={profile?.attributes?.color}
+        />
     </span>
 )
 
