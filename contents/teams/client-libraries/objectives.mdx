@@ -1,39 +1,38 @@
-### Q4 2026 objectives
+### Q1 2027 objectives
 
-#### Goal 1: Improve SDK observability and diagnostics (Driver: <TeamMember name="Manoel Aranda Neto" />)
+#### Goal 1: Shared Rust core and reducing duplication (Driver: <TeamMember name="Dustin Byrne" />)
 
--   Benchmark SDK performance
+#### Goal 2: Smaller and faster SDKs (Driver: <TeamMember name="Anna Garcia" />)
+
+-   Performance benchmarks and regression prevention
+-   Bundle size
+-   CPU and memory
+-   Dependencies
+-   Startup cost
+
+#### Goal 3: SDK observability and diagnostics (Driver: <TeamMember name="Ioannis Josephides" />)
+
 -   Build dashboards to monitor SDK health and performance
 -   Capture diagnostic events to investigate SDK issues
 -   Add remote configuration support for SDK diagnostics
 -   Enable or disable diagnostics globally, per organization, or per project
 
-#### Goal 2: Expand SDK coverage and automate development with shared specifications (Driver: <TeamMember name="Dustin Byrne" />)
+#### Goal 4: Product coverage and cross-team enablement (Driver: <TeamMember name="Manoel Aranda Neto" /> and team)
 
--   Define canonical SDKs for frontend, backend, and mobile
--   Run agentic loops for bi-directional sync of SDKs and specs, verified by a shared acceptance-test harness
--   Expand first-class SDKs and integrations:
-    -   Release `@posthog/browser` v2 GA
-    -   Release `@posthog/next` v1 GA
-    -   Release `posthog-kmp` v1
-    -   Release `posthog-android-surveys-compose` v1
-    -   Release the iOS SDK v4
-    -   Add Laravel support
-    -   Add Electron support
-    -   Add Angular support
-    -   Add Flutter desktop support through a confirmed community donation
-        -   Review the donated implementation
-        -   Test Flutter desktop support
-        -   Release Flutter desktop support
+-   Improve AI observability (subtasks to be confirmed)
+-   Support APM in our SDKs:
+    -   Capture client spans for network requests in the web SDK ([posthog-js#5349](https://github.com/PostHog/posthog-js/issues/5349))
+    -   Add native logs support to the Python SDK, similar to the Node.js SDK ([posthog-python#1394](https://github.com/PostHog/posthog-python/issues/1394))
+    -   Explore automatic instrumentation for metrics and traces in mobile SDKs, such as network request latency and error rates ([posthog#40532](https://github.com/PostHog/posthog/issues/40532))
+-   Improve session replay (subtasks to be confirmed):
+    -   Optimize snapshot compression
+    -   Add GPU capture to the Android SDK
+    -   Stretch goal: Add remote config triggers for mobile screens ([posthog-ios#160](https://github.com/PostHog/posthog-ios/issues/160))
+-   Release `@posthog/browser` v2 GA
+-   Complete Capture v1:
+    -   Capture AI events through the Capture v1 pipeline
 
-#### Goal 3: Bring mobile session replay to feature parity with web (Driver: <TeamMember name="Ioannis Josephides" />)
+#### Goal 5: SDK security and supply chain hardening (Driver: <TeamMember name="Manoel Aranda Neto" />)
 
--   Remove wireframe mode from mobile session replay (done in posthog-ios 4.0 and posthog-android 4.0)
--   Add v2 session replay triggers to mobile SDKs
-
-#### Goal 4: Research how to capture product usage across agent-driven interactions (Driver: <TeamMember name="Anna Garcia" />)
-
--   Interview customers building agents, bots, MCP servers, and edge applications to understand what they need to measure, how they capture events today, and where our SDKs fall short
--   Evaluate capture options, including deriving analytics events from tool calls, capturing agent-driven interactions through WebMCP, and offering lightweight SDKs for edge runtimes and unsupported ecosystems
--   Share findings with the MCP and web teams, and recommend opportunities to test with customers
-    -   Pair with the [Analytics team](/teams/analytics) to explore their ideas and test them together where client libraries support is needed
+-   Reduce dependency and build plugin exposure
+-   Isolate releases from the build pipeline
