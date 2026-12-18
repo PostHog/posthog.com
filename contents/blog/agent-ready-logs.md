@@ -20,7 +20,7 @@ crosspost:
 
 When an alert fires at PostHog, the first thing to read the logs usually isn't a human.
  
-<TeamMember name="Keelan Jenkinson" showOnlyFirstName />, who works on our <SmallTeam slug="cloud-platform">Cloud Platform team</SmallTeam>, hasn't opened our [Logs UI](/logs) since around August. He doesn't really need to – when an alert fires, our in-house incident agent, Sherlock, has already picked it up, [queried the logs](/docs/logs/surfaces/mcp), and started analyzing.
+For example, <TeamMember name="Keelan Jenkinson" showOnlyFirstName />, who works on our <SmallTeam slug="cloud-platform">Cloud Platform team</SmallTeam>, hasn't opened our [Logs UI](/logs) since around August. He doesn't really need to – when an alert fires, our in-house incident agent, Sherlock, has already picked it up, [queried the logs](/docs/logs/surfaces/mcp), and started analyzing.
  
 While this is a huge help, logs are usually written for humans and agents read logs differently. Luckily, agents are also good at telling you what they need and where your logs failed them. 
 
@@ -32,7 +32,7 @@ We know because we did just this. Here are a few prompts we've run to make our l
 Read the traces for [agent] from the last 30 days. Find the tool calls that returned more than you could read, returned nothing, were retried straight away, or used a field name that came back null. For each one, tell me the cause and the smallest fix.
 ```
  
-<TeamMember name="Jon McCallum" showOnlyFirstName />, from our <SmallTeam slug="apm">APM team</SmallTeam>, asked a second agent to go through a month's worth of traces to see where Sherlock kept running into trouble. He uncovered three problems:
+When we tried this, <TeamMember name="Jon McCallum" showOnlyFirstName />, from our <SmallTeam slug="apm">APM team</SmallTeam>, asked a second agent to go through a month's worth of traces to see where Sherlock kept running into trouble. He uncovered three problems:
  
 1. **Over 30% of log searches returned more than the agent could read.** Log rows hold way more metadata than the message, like timestamps, IDs, and details on where the log came from. For example, Sherlock asked for a number of lines, rather than an amount of text. But agents can't see a result's size until it comes back. In this case, since the result was too large, the agent's harness (Claude Code) saved the results to a file that Sherlock didn't read. So Sherlock just ran the same search again.
 
@@ -114,7 +114,7 @@ Logs usually get written around actions, so when nothing happens, nothing gets l
  
 For example, we have a docs writer agent keeps an eye out for merged PRs and decides whether our docs should be updated or not. When it failed to publish something, sometimes the failure went to error tracking, and other times the skips weren't recorded anywhere. In this case, five different failure causes all logged the same reason, and a missed merge could not be differentiated from a correct skip. 
  
-<TeamMember name="John Waters" showOnlyFirstName />, from the <SmallTeam slug="wizard-and-docs">Wizard & Docs team</SmallTeam>, clocked this and [put up a PR](https://github.com/PostHog/posthog/pull/133161) to add structured log lines to those silent paths. Now, each path has a reason so the agent can filter for skips, group by reason, and report back something like, "12 merges were skipped because of xyz," instead of saying nothing at all. 
+Thankfully, <TeamMember name="John Waters" showOnlyFirstName />, from the <SmallTeam slug="wizard-and-docs">Wizard & Docs team</SmallTeam>, clocked this and [put up a PR](https://github.com/PostHog/posthog/pull/133161) to add structured log lines to those silent paths. Now, each path has a reason so the agent can filter for skips, group by reason, and report back something like, "12 merges were skipped because of xyz," instead of saying nothing at all. 
  
 ## #5. Tell your agents how to log before they start
  
