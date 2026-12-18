@@ -110,10 +110,10 @@ Members appear without opting in. An opt-out is not built yet.
 
 - `featured`: the first video is the banner, the next two are the cards. Each one has the YouTube video id, the title, the creator, an avatar, an optional `note` (why the team picked it, shown on the banner only), and optional `socials`. Socials show small, under the video. Platforms are `youtube`, `x`, `tiktok`, `instagram`, and `linkedin`. Check each handle on the platform before you add it.
 - `channel` (every video): the creator's channel. The creator's name and avatar link to it. Titles and thumbnails always link to the video.
-- `more`: videos with only the id, the title, the creator, and the channel, in two columns. The page shows every one.
-- Thumbnails come from YouTube (`i.ytimg.com/vi/<id>/hqdefault.jpg`). Titles and thumbnails link to `youtube.com/watch?v=<id>`. When PostHog comes up partway through a long video, add `&t=<seconds>` to the link in code, or add a field for it.
+- `more`: videos with only the id, the title, the creator, the channel, and an optional `start`, in two columns. The page shows every one.
+- Thumbnails come from YouTube (`i.ytimg.com/vi/<id>/hqdefault.jpg`). Titles and thumbnails link to `youtube.com/watch?v=<id>`. When PostHog comes up partway through a long video, set `start` to that second, and the title and thumbnail open the video there (`&t=<seconds>s`).
 - Put titles in sentence case. Put avatars on Cloudinary and use the URL. Without an avatar, the creator's first letter shows.
-- The page ends with a "Your video here?" card (`YourVideoHere`) that asks creators to get in touch. It has the shape of a featured video card, and the selfie hoggie in it is a `PokeableHoggie` from `components/HoggieCallout`. Its button opens an email to the creators inbox (`CREATORS_EMAIL` in `LearnCreators.tsx`).
+- The page ends with a "Your video here?" card (`YourVideoHere`) that asks creators to get in touch. It has the shape of a featured video card, and the selfie hoggie in it is a `PokeableHoggie` from `components/HoggieCallout`. It ends with "Hit us up at" and the creators inbox address as a `mailto:` link (`CREATORS_EMAIL` in `LearnCreators.tsx`). The address is written out, so readers without an email app can copy it.
 - If PostHog pays a creator for a video, label it as sponsored before you publish it.
 
 ## Hogpatch

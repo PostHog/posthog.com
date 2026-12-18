@@ -4,7 +4,6 @@ import PokeableHoggie from 'components/HoggieCallout/PokeableHoggie'
 import Link from 'components/Link'
 import { IconInstagram, IconLinkedIn, IconXNotTwitter, IconYouTube, type IconProps } from 'components/OSIcons'
 import { Badge } from 'components/UI/Badge'
-import { ButtonLink } from 'components/UI/Button'
 import { Card } from 'components/UI/Card'
 import LearnWordmark from './LearnWordmark'
 import { sectionHeading } from './LiveOnDiscord'
@@ -15,7 +14,8 @@ import creators from '../../../../contents/learn/creators.json'
 
 type Platform = 'youtube' | 'x' | 'tiktok' | 'instagram' | 'linkedin'
 type Social = { platform: Platform; handle: string }
-type Video = { youtubeId: string; title: string; creator: string; channel?: string }
+// `start` is the second where PostHog comes up in a long video; the link opens there.
+type Video = { youtubeId: string; title: string; creator: string; channel?: string; start?: number }
 type FeaturedVideo = Video & { avatar?: string; note?: string; socials?: Social[] }
 
 const FEATURED = creators.featured as FeaturedVideo[]
@@ -66,7 +66,8 @@ const SOCIALS: Record<Platform, { label: string; url: (handle: string) => string
     linkedin: { label: 'LinkedIn', url: (handle) => `https://www.linkedin.com/in/${handle}`, Icon: IconLinkedIn },
 }
 
-const videoUrl = ({ youtubeId }: Video): string => `https://www.youtube.com/watch?v=${youtubeId}`
+const videoUrl = ({ youtubeId, start }: Video): string =>
+    `https://www.youtube.com/watch?v=${youtubeId}${start ? `&t=${start}s` : ''}`
 // hqdefault is 4:3 with black bars; object-cover in a 16:9 box crops the bars off
 // hqdefault is 480x360 with black bands above and below the 16:9 picture, so it needs a 16:9 crop. maxresdefault is a
 // true 1280x720, with no bands, but not every video has one: YouTube then sends a 120x90 placeholder.
@@ -238,7 +239,7 @@ function YourVideoHere(): JSX.Element {
         <Card.Root
             padding="none"
             role="complementary"
-            aria-label="Make videos building products?"
+            aria-label="Make videos building in public?"
             className="@2xl:flex-row"
         >
             <div className="relative flex h-44 shrink-0 items-end justify-center rounded-t-[inherit] bg-light-blue pt-6 dark:bg-blue/20 @2xl:h-auto @2xl:w-72 @2xl:rounded-l-[inherit] @2xl:rounded-tr-none">
@@ -257,11 +258,14 @@ function YourVideoHere(): JSX.Element {
             <div className="flex flex-1 flex-col items-start justify-center gap-2 p-6">
                 <h2 className={sectionHeading}>Your video here?</h2>
                 <p className="m-0 max-w-[44ch] text-pretty text-base leading-snug text-secondary">
-                    Make videos building products? We&apos;d love to see what you make and maybe feature it here.
+                    Make videos building in public? We&apos;d love to see what you make and maybe feature it here.
                 </p>
-                <ButtonLink variant="primary" size="lg" to={`mailto:${CREATORS_EMAIL}`} className="mt-3">
-                    Hit us up
-                </ButtonLink>
+                <p className="m-0 mt-1 text-base leading-snug text-secondary">
+                    Hit us up at{' '}
+                    <Link to={`mailto:${CREATORS_EMAIL}`} className="text-primary underline">
+                        {CREATORS_EMAIL}
+                    </Link>
+                </p>
             </div>
         </Card.Root>
     )
@@ -272,7 +276,7 @@ function Hero(): JSX.Element {
         <header>
             <LearnWordmark title="Creators" />
             <p className="m-0 mt-5 max-w-[48ch] text-pretty text-lg leading-snug text-secondary">
-                Builders who create content and build products with PostHog.
+                Builders who create content and build in public with PostHog.
             </p>
         </header>
     )

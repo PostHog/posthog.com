@@ -101,6 +101,67 @@
             "title": "Getting started with PostHog: setup, integration, and first event logged",
             "creator": "Kieryn",
             "channel": "https://www.youtube.com/@KierynM"
+        },
+        {
+            "youtubeId": "I1V9YWqRIeI",
+            "title": "Next.js 16 full course: build and deploy a production-ready full stack app",
+            "creator": "JavaScript Mastery",
+            "channel": "https://www.youtube.com/@javascriptmastery"
+        },
+        {
+            "youtubeId": "4nVoLX2taFg",
+            "title": "React Native full course 2026: build, publish, and monetize a full stack mobile app",
+            "creator": "JavaScript Mastery",
+            "channel": "https://www.youtube.com/@javascriptmastery"
+        },
+        {
+            "youtubeId": "Ua__7-x6MWs",
+            "title": "TanStack Start full course 2026: build and deploy a full stack app",
+            "creator": "JavaScript Mastery",
+            "channel": "https://www.youtube.com/@javascriptmastery",
+            "start": 802
+        },
+        {
+            "youtubeId": "Q7AYc2kECDI",
+            "title": "How to actually build mobile apps with AI in 2026: a complete beginner’s tutorial",
+            "creator": "JavaScript Mastery",
+            "channel": "https://www.youtube.com/@javascriptmastery"
+        },
+        {
+            "youtubeId": "9dKA2hq4vf0",
+            "title": "How the top 1% of engineers build with AI: a full stack job platform",
+            "creator": "JavaScript Mastery",
+            "channel": "https://www.youtube.com/@javascriptmastery"
+        },
+        {
+            "youtubeId": "tz-CPq3WgeA",
+            "title": "Learn AI engineering in 2026: build full stack AI websites with agents",
+            "creator": "JavaScript Mastery",
+            "channel": "https://www.youtube.com/@javascriptmastery"
+        },
+        {
+            "youtubeId": "xEBSV-M-qFk",
+            "title": "Race 60+ free open source LLMs: build and deploy the app yourself",
+            "creator": "JavaScript Mastery",
+            "channel": "https://www.youtube.com/@javascriptmastery"
+        },
+        {
+            "youtubeId": "Nq8uOOMH9fg",
+            "title": "Docker Sandboxes: the right way to give AI agents full access",
+            "creator": "JavaScript Mastery",
+            "channel": "https://www.youtube.com/@javascriptmastery"
+        },
+        {
+            "youtubeId": "8DfvwZ812dM",
+            "title": "Build and deploy a full stack learning platform: search any video, jump to the exact second",
+            "creator": "JavaScript Mastery",
+            "channel": "https://www.youtube.com/@javascriptmastery"
+        },
+        {
+            "youtubeId": "GXbZc1sHEJY",
+            "title": "React Native full course 2026: build an Airbnb-style app with AI agents",
+            "creator": "JavaScript Mastery",
+            "channel": "https://www.youtube.com/@javascriptmastery"
         }
     ]
 }
