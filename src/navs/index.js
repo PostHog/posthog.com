@@ -1564,6 +1564,9 @@ export const handbookSidebar = [
                         url: '/handbook/scaled-customer-success/scaled-customer-success-team',
                     },
                     {
+                        name: 'Onboarding',
+                    },
+                    {
                         name: 'Operations and processes',
                         url: '/handbook/scaled-customer-success/operations-and-processes',
                     },
@@ -1572,20 +1575,41 @@ export const handbookSidebar = [
                         url: '/handbook/scaled-customer-success/onboarding-program',
                     },
                     {
-                        name: 'Data',
-                        url: '/handbook/scaled-customer-success/data',
+                        name: 'Email sequence',
+                        url: '/handbook/scaled-customer-success/email-sequence',
                     },
                     {
                         name: 'Conversations playbook',
                         url: '/handbook/scaled-customer-success/conversations-playbook',
                     },
                     {
+                        name: 'Sales handover',
+                        url: '/handbook/scaled-customer-success/sales-handover',
+                    },
+                    {
+                        name: 'Scaled CS',
+                    },
+                    {
+                        name: 'Scaled CS intervention',
+                        url: '/handbook/scaled-customer-success/scaled-cs-intervention',
+                    },
+                    {
+                        name: 'Automation & data',
+                    },
+                    {
+                        name: 'Workflows',
+                        url: '/handbook/scaled-customer-success/workflows',
+                    },
+                    {
+                        name: 'Data',
+                        url: '/handbook/scaled-customer-success/data',
+                    },
+                    {
                         name: 'Skills',
                         url: '/handbook/scaled-customer-success/skills',
                     },
                     {
-                        name: 'Sales handover',
-                        url: '/handbook/scaled-customer-success/sales-handover',
+                        name: 'New starters',
                     },
                     {
                         name: 'New hire onboarding',
