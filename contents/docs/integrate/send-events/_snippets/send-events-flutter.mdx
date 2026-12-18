@@ -66,7 +66,7 @@ override func application(
 }
 ```
 
-App Intents that run in an app extension, such as a widget, don't load Flutter plugins. Set up `posthog-ios` in the extension with `PostHogSDK.shared.setup(config)`, as shown in the iOS tab. To share the app's distinct ID with the extension, set the same `appGroupIdentifier` in both. `posthog_flutter` doesn't forward `appGroupIdentifier`, so in the app set `com.posthog.posthog.AUTO_INIT` to `false` and call `PostHogSDK.shared.setup(config)` yourself in `application(_:didFinishLaunchingWithOptions:)`.
+App Intents that run in an app extension, such as a widget, don't load Flutter plugins. Set up `posthog-ios` in the extension with `PostHogSDK.shared.setup(config)`, as shown in the iOS tab. To share the app's distinct ID with the extension, set the same `appGroupIdentifier` in both. `posthog_flutter` doesn't forward `appGroupIdentifier`, so in the app set `com.posthog.posthog.AUTO_INIT` to `false` and call `PostHogSDK.shared.setup(config)` yourself in `application(_:didFinishLaunchingWithOptions:)`. This setup skips the `posthog_flutter` defaults and its `PosthogFlutterPlugin.addBeforeSend` blocks. To match them, set `config.captureScreenViews` and `config.surveys` to `false` (and `config.sessionReplayConfig.captureNetworkTelemetry` to `false` if you use session replay), and add native hooks with `config.setBeforeSend(...)`.
 
 ### Autocapture 
 
