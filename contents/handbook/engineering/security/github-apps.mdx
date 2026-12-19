@@ -216,9 +216,10 @@ If a workflow gets the token for an app with a private key, such as the <AppValu
    - In <AppLink to="environmentsUrl">**Environments**</AppLink>, click the environment, then look under **Environment secrets**
    - In <AppLink to="secretsUrl">**Secrets and variables** → **Actions**</AppLink>, look under **Repository secrets**
 7. Remove the private key from the app. GitHub doesn't let you delete the last private key of an app, so replace it with a key that nobody keeps:
-   1. On the app's <AppLink to="appUrl">**General** page</AppLink>, under **Private keys**, click **Generate a private key**. Your browser downloads the new key
-   2. Delete all the other keys in the list
-   3. Delete the downloaded key file without opening or copying it
+   1. In the <AppLink to="appUrl">settings of the app</AppLink>, click **Credentials** in the sidebar, then click the **Key pairs** tab
+   2. Generate a new key. Your browser downloads it
+   3. Delete all the other keys in the list
+   4. Delete the downloaded key file without opening or copying it
 
 ## Troubleshooting
 
