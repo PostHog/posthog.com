@@ -26,6 +26,18 @@ git stash pop                                  # after state
 
 Wait for the rebuild between the two. Name the files so the pair is obvious: `before-<area>-<mode>-<width>.png`.
 
+## A component without the dev server
+
+`pnpm mockup` renders a real component to all four states in seconds, with no Gatsby. Write a `.tsx` file in `.mockups/` (git ignores it). Its default export renders the component with sample props. Render the before state before you change the component:
+
+```bash
+pnpm mockup .mockups/nav.tsx before      # before-nav-{light,dark}-{narrow,wide}.png
+# ... change the component ...
+pnpm mockup .mockups/nav.tsx             # after-nav-{light,dark}-{narrow,wide}.png
+```
+
+The images show the component on the page background, with no window frame. Use the dev server for a full page, a window, a menu, or a component that needs `useStaticQuery` data, kea, or App state. For those, the command stops and shows the page error.
+
 ## Open the page you changed
 
 Most pages open as a window on the desktop. **Do not navigate straight to the URL** – for a windowed page that renders the bare desktop with no window. Use the keyboard shortcut instead:
