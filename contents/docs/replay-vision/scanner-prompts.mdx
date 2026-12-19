@@ -160,6 +160,119 @@ after I choose, estimate the scanner against the remaining quota, create it safe
 
 [Design scanners with PostHog AI](https://app.posthog.com/#panel=max:read%20this%20blog%20post%3A%20https%3A%2F%2Fposthog.com%2Fblog%2Fa-scanner-that-watches-everything-sees-nothing.%20then%20inspect%20our%20product%20code%2C%20PostHog%20event%20schema%2C%20cohorts%2C%20recordings%2C%20and%20existing%20Replay%20Vision%20scanners.%0A%0Apropose%20five%20scanners%20grounded%20in%20what%20this%20product%20actually%20does.%20each%20proposal%20must%20include%3A%0A-%20one%20visible%20question%20applied%20to%20one%20recording.%0A-%20the%20scanner%20type%20and%20why%20it%20matches%20the%20output.%0A-%20a%20narrow%20recording%20query%20using%20real%20events%2C%20urls%2C%20cohorts%2C%20and%20duration%20filters.%0A-%20the%20exact%20per-recording%20output%20shape%2C%20including%20no%20or%20inconclusive%20behavior.%0A-%20the%20model%2C%20sampling%20mode%2C%20and%20estimated%20monthly%20observations%20and%20credits.%0A-%20the%20cross-observation%20question%20for%20its%20Digest%20or%20Scout.%0A-%20the%20first%20observations%20a%20human%20should%20rate.%0A%0Areject%20ideas%20that%20require%20one%20scanner%20observation%20to%20compare%20sessions%2C%20infer%20hidden%20intent%2C%20or%20discover%20what%20matters%20without%20a%20product%20question.%20do%20not%20invent%20event%20names.%0A%0Arank%20the%20five%20ideas%20by%20expected%20product%20value%20and%20evidence%20quality.%20recommend%20one.%20do%20not%20create%20anything%20until%20I%20choose.%0A%0Aafter%20I%20choose%2C%20estimate%20the%20scanner%20against%20the%20remaining%20quota%2C%20create%20it%20safely%2C%20test%20it%20against%20representative%20recordings%2C%20add%20an%20appropriate%20Digest%20or%20alert%2C%20and%20return%20the%20links.)
 
+## Find product-market fit
+
+Product-market fit doesn't show in one session. It shows in the difference between the people who stay and the people who leave. These prompts spend credits where that difference is visible, then leave the comparison to SQL, a Digest, or a scout, which cost no Replay Vision credits.
+
+To get the most from your [credits](/docs/replay-vision/quota-and-limits):
+
+- **Start with the people who decide fit.** Retained users, new signups, recently churned users, and survey respondents, not all traffic.
+- **Label with the cheapest model.** A classifier or monitor works well on the 2-credit model, so 1,000 sessions cost about $20. Keep the top-tier model for scanners where a person acts on one result.
+- **Compare outside the scanner.** A scanner judges one recording. Split `$recording_observed` by cohort to compare groups.
+- **Cap each scanner.** Set a [scanner limit](/docs/replay-vision/quota-and-limits#per-scanner-limits) or turn on [free credits only](/docs/replay-vision/quota-and-limits#free-credits-only), so one broad scanner can't spend the month's budget.
+
+### Find the jobs retained users bring to a product
+
+```text
+set up a Replay Vision scanner that maps the jobs our retained users bring to [product].
+
+first inspect the project's real events, cohorts, and retention data. find or build a cohort of users active in at least [3] of the last [4] weeks. do not invent event names. exclude employees and test accounts.
+
+create a single-label classifier on the cheapest model. classify one recording by the primary job visible in it. draft 5 to 8 job tags from the product's real workflows, plus exploring_only and inconclusive. allow a free-form tag only when the recording clearly shows a job outside the list. use concrete evidence: objects created, settings changed, queries written, and work returned to. navigation alone does not prove intent.
+
+sample at most [1 session per user per week] so heavy users don't dominate. add a daily Digest that summarizes the job mix and genuinely new free-form tags.
+
+before enabling the scanner, estimate its monthly observation volume and credit use. check the remaining quota and set a scanner limit of [n] credits. if the estimate is material, create it paused and show me the estimate. otherwise create it and return its link.
+```
+
+[Set up the retained-user job scanner in PostHog AI](https://app.posthog.com/#panel=max:set%20up%20a%20Replay%20Vision%20scanner%20that%20maps%20the%20jobs%20our%20retained%20users%20bring%20to%20%5Bproduct%5D.%0A%0Afirst%20inspect%20the%20project%27s%20real%20events%2C%20cohorts%2C%20and%20retention%20data.%20find%20or%20build%20a%20cohort%20of%20users%20active%20in%20at%20least%20%5B3%5D%20of%20the%20last%20%5B4%5D%20weeks.%20do%20not%20invent%20event%20names.%20exclude%20employees%20and%20test%20accounts.%0A%0Acreate%20a%20single-label%20classifier%20on%20the%20cheapest%20model.%20classify%20one%20recording%20by%20the%20primary%20job%20visible%20in%20it.%20draft%205%20to%208%20job%20tags%20from%20the%20product%27s%20real%20workflows%2C%20plus%20exploring_only%20and%20inconclusive.%20allow%20a%20free-form%20tag%20only%20when%20the%20recording%20clearly%20shows%20a%20job%20outside%20the%20list.%20use%20concrete%20evidence%3A%20objects%20created%2C%20settings%20changed%2C%20queries%20written%2C%20and%20work%20returned%20to.%20navigation%20alone%20does%20not%20prove%20intent.%0A%0Asample%20at%20most%20%5B1%20session%20per%20user%20per%20week%5D%20so%20heavy%20users%20don%27t%20dominate.%20add%20a%20daily%20Digest%20that%20summarizes%20the%20job%20mix%20and%20genuinely%20new%20free-form%20tags.%0A%0Abefore%20enabling%20the%20scanner%2C%20estimate%20its%20monthly%20observation%20volume%20and%20credit%20use.%20check%20the%20remaining%20quota%20and%20set%20a%20scanner%20limit%20of%20%5Bn%5D%20credits.%20if%20the%20estimate%20is%20material%2C%20create%20it%20paused%20and%20show%20me%20the%20estimate.%20otherwise%20create%20it%20and%20return%20its%20link.)
+
+### Check whether new users reach the value moment
+
+```text
+set up a Replay Vision monitor on the first session of every new signup to [product] in this PostHog project.
+
+inspect the canonical signup event. ask me what the value moment is if the project data does not make it obvious, for example [the first dashboard with real data, a successful import, or a shared report]. do not guess it from event names alone. exclude employees and test accounts.
+
+the monitor answers one question: did the user visibly reach the value moment in this recording? allow inconclusive for short or inactive sessions. for a no result, require the last meaningful state reached and the strongest blocker, naming the exact screen, control, or error, with citations.
+
+use the cheapest model. the scanner must not predict retention. after two weeks of observations, show me a SQL query that joins scanner_output_verdict to week-4 retention, so I can see whether reaching the value moment predicts that users stay.
+
+before enabling the scanner, estimate its monthly observation volume and credit use. check the remaining quota. if the estimate is material, create it paused and show me the estimate. otherwise create it and return its link.
+```
+
+[Set up the value-moment monitor in PostHog AI](https://app.posthog.com/#panel=max:set%20up%20a%20Replay%20Vision%20monitor%20on%20the%20first%20session%20of%20every%20new%20signup%20to%20%5Bproduct%5D%20in%20this%20PostHog%20project.%0A%0Ainspect%20the%20canonical%20signup%20event.%20ask%20me%20what%20the%20value%20moment%20is%20if%20the%20project%20data%20does%20not%20make%20it%20obvious%2C%20for%20example%20%5Bthe%20first%20dashboard%20with%20real%20data%2C%20a%20successful%20import%2C%20or%20a%20shared%20report%5D.%20do%20not%20guess%20it%20from%20event%20names%20alone.%20exclude%20employees%20and%20test%20accounts.%0A%0Athe%20monitor%20answers%20one%20question%3A%20did%20the%20user%20visibly%20reach%20the%20value%20moment%20in%20this%20recording%3F%20allow%20inconclusive%20for%20short%20or%20inactive%20sessions.%20for%20a%20no%20result%2C%20require%20the%20last%20meaningful%20state%20reached%20and%20the%20strongest%20blocker%2C%20naming%20the%20exact%20screen%2C%20control%2C%20or%20error%2C%20with%20citations.%0A%0Ause%20the%20cheapest%20model.%20the%20scanner%20must%20not%20predict%20retention.%20after%20two%20weeks%20of%20observations%2C%20show%20me%20a%20SQL%20query%20that%20joins%20scanner_output_verdict%20to%20week-4%20retention%2C%20so%20I%20can%20see%20whether%20reaching%20the%20value%20moment%20predicts%20that%20users%20stay.%0A%0Abefore%20enabling%20the%20scanner%2C%20estimate%20its%20monthly%20observation%20volume%20and%20credit%20use.%20check%20the%20remaining%20quota.%20if%20the%20estimate%20is%20material%2C%20create%20it%20paused%20and%20show%20me%20the%20estimate.%20otherwise%20create%20it%20and%20return%20its%20link.)
+
+### Score how strongly users pull the product into their work
+
+```text
+set up a Replay Vision scorer that rates how strongly one session shows the product pulled into the user's real work.
+
+target sessions from users active for at least [14] days, with a minimum active duration of [2] minutes. use real events and cohorts. exclude employees and test accounts.
+
+score 0 to 5. 0 means browsing or setup only. 5 means the user returns to work they made before and builds on it, shares or exports output to someone else, invites teammates, or uses the product as the step before a decision. name the strongest visible pull behavior and cite it. do not score on time spent alone. give a low score with low confidence when the session is too thin to judge.
+
+use a mid-priced model and sample [20]% of matching sessions. add a weekly Digest that groups the pull behaviors from scores of 4 and above by use case.
+
+before enabling the scanner, estimate its monthly observation volume and credit use. check the remaining quota. if the estimate is material, create it paused and show me the estimate. otherwise create it and return its link.
+```
+
+[Set up the pull scorer in PostHog AI](https://app.posthog.com/#panel=max:set%20up%20a%20Replay%20Vision%20scorer%20that%20rates%20how%20strongly%20one%20session%20shows%20the%20product%20pulled%20into%20the%20user%27s%20real%20work.%0A%0Atarget%20sessions%20from%20users%20active%20for%20at%20least%20%5B14%5D%20days%2C%20with%20a%20minimum%20active%20duration%20of%20%5B2%5D%20minutes.%20use%20real%20events%20and%20cohorts.%20exclude%20employees%20and%20test%20accounts.%0A%0Ascore%200%20to%205.%200%20means%20browsing%20or%20setup%20only.%205%20means%20the%20user%20returns%20to%20work%20they%20made%20before%20and%20builds%20on%20it%2C%20shares%20or%20exports%20output%20to%20someone%20else%2C%20invites%20teammates%2C%20or%20uses%20the%20product%20as%20the%20step%20before%20a%20decision.%20name%20the%20strongest%20visible%20pull%20behavior%20and%20cite%20it.%20do%20not%20score%20on%20time%20spent%20alone.%20give%20a%20low%20score%20with%20low%20confidence%20when%20the%20session%20is%20too%20thin%20to%20judge.%0A%0Ause%20a%20mid-priced%20model%20and%20sample%20%5B20%5D%25%20of%20matching%20sessions.%20add%20a%20weekly%20Digest%20that%20groups%20the%20pull%20behaviors%20from%20scores%20of%204%20and%20above%20by%20use%20case.%0A%0Abefore%20enabling%20the%20scanner%2C%20estimate%20its%20monthly%20observation%20volume%20and%20credit%20use.%20check%20the%20remaining%20quota.%20if%20the%20estimate%20is%20material%2C%20create%20it%20paused%20and%20show%20me%20the%20estimate.%20otherwise%20create%20it%20and%20return%20its%20link.)
+
+### Review sessions before PMF survey responses
+
+```text
+set up a retrospective Replay Vision workflow for the product-market fit survey [survey name or id] in this PostHog project.
+
+resolve the exact survey and its "how would you feel if you could no longer use [product]" question. for respondents who answered "very disappointed" during [date range], select up to [3] recordings that ended before their response. do not substitute sessions after the response. select the "not disappointed" respondents the same way as a separate group.
+
+create a paused summarizer. run it separately against each selected recording. require these labeled lines:
+- Job: the main workflow visible in this recording.
+- Depth: what the user built, configured, or returned to.
+- Friction: the strongest visible blocker, if any.
+- Evidence: citations to the decisive moments.
+
+the scanner must not see the survey answer, infer sentiment, or compare sessions. after the observations finish, use a Digest or scout to contrast the jobs and depth between the two groups, with links to the source observations.
+
+before running scans, estimate the credit use for the selected sessions and check the remaining quota. return the scanner link, the number of selected recordings in each group, and any respondents with no eligible recording.
+```
+
+[Set up the PMF survey review in PostHog AI](https://app.posthog.com/#panel=max:set%20up%20a%20retrospective%20Replay%20Vision%20workflow%20for%20the%20product-market%20fit%20survey%20%5Bsurvey%20name%20or%20id%5D%20in%20this%20PostHog%20project.%0A%0Aresolve%20the%20exact%20survey%20and%20its%20%22how%20would%20you%20feel%20if%20you%20could%20no%20longer%20use%20%5Bproduct%5D%22%20question.%20for%20respondents%20who%20answered%20%22very%20disappointed%22%20during%20%5Bdate%20range%5D%2C%20select%20up%20to%20%5B3%5D%20recordings%20that%20ended%20before%20their%20response.%20do%20not%20substitute%20sessions%20after%20the%20response.%20select%20the%20%22not%20disappointed%22%20respondents%20the%20same%20way%20as%20a%20separate%20group.%0A%0Acreate%20a%20paused%20summarizer.%20run%20it%20separately%20against%20each%20selected%20recording.%20require%20these%20labeled%20lines%3A%0A-%20Job%3A%20the%20main%20workflow%20visible%20in%20this%20recording.%0A-%20Depth%3A%20what%20the%20user%20built%2C%20configured%2C%20or%20returned%20to.%0A-%20Friction%3A%20the%20strongest%20visible%20blocker%2C%20if%20any.%0A-%20Evidence%3A%20citations%20to%20the%20decisive%20moments.%0A%0Athe%20scanner%20must%20not%20see%20the%20survey%20answer%2C%20infer%20sentiment%2C%20or%20compare%20sessions.%20after%20the%20observations%20finish%2C%20use%20a%20Digest%20or%20scout%20to%20contrast%20the%20jobs%20and%20depth%20between%20the%20two%20groups%2C%20with%20links%20to%20the%20source%20observations.%0A%0Abefore%20running%20scans%2C%20estimate%20the%20credit%20use%20for%20the%20selected%20sessions%20and%20check%20the%20remaining%20quota.%20return%20the%20scanner%20link%2C%20the%20number%20of%20selected%20recordings%20in%20each%20group%2C%20and%20any%20respondents%20with%20no%20eligible%20recording.)
+
+### Review the last sessions before users churn
+
+```text
+set up a retrospective Replay Vision summarizer for users who went inactive during [date range] in this PostHog project.
+
+define churned users from the project data: previously active in at least [3] weeks, then no activity for [30] days. ask me if no reasonable definition exists. select each person's last [2] recordings before they went inactive. exclude employees and test accounts.
+
+for each recording, return these labeled lines:
+- Job attempted: the main workflow visible in this recording.
+- Outcome: completed, abandoned, or unresolved.
+- Gap: the strongest friction, or the capability the user went looking for and did not find.
+- Evidence: citations to the decisive moments.
+
+the scanner must not claim that the session caused the churn. say inconclusive for short or inactive sessions. use the cheapest model. after the observations finish, use a scout to group repeated unfinished jobs and missing capabilities.
+
+before running scans, estimate the credit use for the selected sessions and check the remaining quota.
+```
+
+[Set up the churn review in PostHog AI](https://app.posthog.com/#panel=max:set%20up%20a%20retrospective%20Replay%20Vision%20summarizer%20for%20users%20who%20went%20inactive%20during%20%5Bdate%20range%5D%20in%20this%20PostHog%20project.%0A%0Adefine%20churned%20users%20from%20the%20project%20data%3A%20previously%20active%20in%20at%20least%20%5B3%5D%20weeks%2C%20then%20no%20activity%20for%20%5B30%5D%20days.%20ask%20me%20if%20no%20reasonable%20definition%20exists.%20select%20each%20person%27s%20last%20%5B2%5D%20recordings%20before%20they%20went%20inactive.%20exclude%20employees%20and%20test%20accounts.%0A%0Afor%20each%20recording%2C%20return%20these%20labeled%20lines%3A%0A-%20Job%20attempted%3A%20the%20main%20workflow%20visible%20in%20this%20recording.%0A-%20Outcome%3A%20completed%2C%20abandoned%2C%20or%20unresolved.%0A-%20Gap%3A%20the%20strongest%20friction%2C%20or%20the%20capability%20the%20user%20went%20looking%20for%20and%20did%20not%20find.%0A-%20Evidence%3A%20citations%20to%20the%20decisive%20moments.%0A%0Athe%20scanner%20must%20not%20claim%20that%20the%20session%20caused%20the%20churn.%20say%20inconclusive%20for%20short%20or%20inactive%20sessions.%20use%20the%20cheapest%20model.%20after%20the%20observations%20finish%2C%20use%20a%20scout%20to%20group%20repeated%20unfinished%20jobs%20and%20missing%20capabilities.%0A%0Abefore%20running%20scans%2C%20estimate%20the%20credit%20use%20for%20the%20selected%20sessions%20and%20check%20the%20remaining%20quota.)
+
+### Plan a product-market fit budget
+
+```text
+read https://posthog.com/docs/replay-vision/scanner-prompts and https://posthog.com/docs/replay-vision/quota-and-limits. then inspect our events, cohorts, surveys, existing scanners, and the remaining Replay Vision quota.
+
+i want to find product-market fit signals: which users get the most value, what job they use us for, where new users fail to reach value, and what churned users were missing.
+
+propose at most four scanners that fit within [n] credits this month. for each one, give the visible question applied to one recording, the scanner type, the model, a narrow recording query using real events and cohorts, the sample rate, the estimated observations and credits, and the cross-observation question for its Digest or scout. put cohort comparisons in SQL or scouts, never in the scanner prompt. do not invent event names.
+
+rank the scanners by how much they tell us about product-market fit per credit. do not create anything until I choose.
+```
+
+[Plan a product-market fit budget with PostHog AI](https://app.posthog.com/#panel=max:read%20https%3A%2F%2Fposthog.com%2Fdocs%2Freplay-vision%2Fscanner-prompts%20and%20https%3A%2F%2Fposthog.com%2Fdocs%2Freplay-vision%2Fquota-and-limits.%20then%20inspect%20our%20events%2C%20cohorts%2C%20surveys%2C%20existing%20scanners%2C%20and%20the%20remaining%20Replay%20Vision%20quota.%0A%0Ai%20want%20to%20find%20product-market%20fit%20signals%3A%20which%20users%20get%20the%20most%20value%2C%20what%20job%20they%20use%20us%20for%2C%20where%20new%20users%20fail%20to%20reach%20value%2C%20and%20what%20churned%20users%20were%20missing.%0A%0Apropose%20at%20most%20four%20scanners%20that%20fit%20within%20%5Bn%5D%20credits%20this%20month.%20for%20each%20one%2C%20give%20the%20visible%20question%20applied%20to%20one%20recording%2C%20the%20scanner%20type%2C%20the%20model%2C%20a%20narrow%20recording%20query%20using%20real%20events%20and%20cohorts%2C%20the%20sample%20rate%2C%20the%20estimated%20observations%20and%20credits%2C%20and%20the%20cross-observation%20question%20for%20its%20Digest%20or%20scout.%20put%20cohort%20comparisons%20in%20SQL%20or%20scouts%2C%20never%20in%20the%20scanner%20prompt.%20do%20not%20invent%20event%20names.%0A%0Arank%20the%20scanners%20by%20how%20much%20they%20tell%20us%20about%20product-market%20fit%20per%20credit.%20do%20not%20create%20anything%20until%20I%20choose.)
+
 ## What every scan already does
 
 PostHog wraps your prompt in instructions every scan follows, whatever the scanner type. Your prompt doesn't need to repeat them:
