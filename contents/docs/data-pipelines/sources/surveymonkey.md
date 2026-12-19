@@ -22,6 +22,7 @@ PostHog authenticates with SurveyMonkey using a private app access token.
    - `responses_read_detail`
    - `collectors_read`
    - `contacts_read` (only required for the contacts tables)
+   - `groups_read` (only required for the `groups` and `group_members` tables)
 4. Copy the access token — you'll paste it into PostHog in the next step.
 
 ## Linking SurveyMonkey
@@ -101,3 +102,5 @@ SurveyMonkey tables support different sync modes depending on whether the Survey
 > **Note:** The `collector_messages`, `collector_recipients`, and `collector_message_stats` tables are only available for email and SMS collectors. Weblink and popup collectors do not have these resources.
 
 > **Note:** The `contacts`, `contact_lists`, and `contact_list_contacts` tables require the `contacts_read` scope. Contact tables sync all three contact statuses: `active`, `optout`, and `bounced`.
+
+> **Note:** The `groups` and `group_members` tables require the `groups_read` scope.
