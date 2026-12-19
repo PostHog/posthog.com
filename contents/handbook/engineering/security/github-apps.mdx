@@ -1,0 +1,244 @@
+---
+title: GitHub Apps
+sidebar: Handbook
+showTitle: true
+---
+
+import {
+    AppDetailsInput,
+    AppClientIdInput,
+    AppEnvironmentInput,
+    AppWorkflowInput,
+    AppValue,
+    AppLink,
+    AppWorkflowSnippet,
+    AppPolicyValues,
+    AppEnvironmentCheck,
+} from 'components/GitHubAppSetup'
+
+Sometimes a GitHub Actions workflow needs more access than the default `GITHUB_TOKEN` gives. For example, it pushes to a protected branch, starts other workflows, or opens PRs in a different repository. For this access, we use a GitHub App. [Security best practices](/handbook/engineering/security/best-practices#authentication) explains why we don't use personal access tokens.
+
+Each app has one use case and, if possible, access to one repository. Don't add permissions to an existing app for a new use case. Create a new app instead, so that each workflow gets only the access it needs.
+
+## How it works
+
+The workflow gets a short-lived token for the app with its [GitHub Actions OIDC token](https://docs.github.com/en/actions/concepts/security/openid-connect). A [workload federation policy](https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps) on the app tells GitHub which jobs can get the token:
+
+- **One repository** and **one workflow file**
+- **One branch**, usually `main`
+- **One environment**, if you add one. The environment can require a person to approve each run before the job starts
+
+GitHub gives a token only to a job that matches every value in the policy. The app has no secret that can leak.
+
+Most of our apps release SDKs. [SDK releases](/handbook/engineering/sdks/releases) links here with the values for an SDK release app filled in.
+
+## Setting up an app
+
+Follow these steps in order. Some steps use values from an earlier step.
+
+This page fills in the names, links, and IDs of your app. When you see a box with a pencil, fill it in. Start with the box below.
+
+<AppDetailsInput />
+
+<CalloutBox title="GitHub administrator privileges required" type="fyi">
+
+Most of these steps require super administrator privileges on GitHub. Organization-level access is temporarily required to complete the setup – request it before you start, and it can be revoked once the app is in place. You can also ask in #team-security for help.
+
+</CalloutBox>
+
+### 1. Create the app
+
+1. Open the <AppLink to="createAppUrl">form to create a GitHub App</AppLink>. This link fills in the name, the description, and the webhook, permission, and visibility settings that the page knows
+2. Make sure that these fields have the correct values:
+   - **GitHub App name:** <AppValue name="appName" />
+   - **Description:** <AppValue name="appDescription" />
+   - **Homepage URL:** The docs page or the repository of the project
+   - **Webhook:** **Active** is not selected
+   - **Repository permissions:** <AppValue name="permissions" />. All other permissions are **No access**
+   - **Where can this GitHub App be installed?:** **Only on this account**. A workload federation policy works only for a private app that the PostHog organization owns
+
+   > **Note:** If your app opens PRs in other repositories and assigns teams or members as reviewers (e.g., the posthog-js upgrader opens PRs from `posthog-js` to `posthog` and assigns the `client-libraries` and `client-libraries-approvers` teams), also give it **Members: Read-only** under **Organization permissions**.
+3. Click **Create GitHub App**
+
+After you create the app:
+
+1. Upload a [hoggie](https://brand.posthog.com/hoggies) as the logo of the app. Release apps use the [star hoggie](https://brand.posthog.com/hoggies/star) ([PNG](https://brand.posthog.com/hoggies/star.png)) with the background color `#A1D3F7`
+
+   <img src="https://brand.posthog.com/hoggies/star.png" alt="Star hoggie, the logo of the release apps" width="160" />
+
+2. On the app's <AppLink to="appUrl">**General** page</AppLink>, copy the **Client ID** and paste it in the box below. The next steps use it
+
+   <AppClientIdInput />
+
+3. Go to <AppLink to="appInstallUrl">**Install App**</AppLink> in the sidebar
+4. Install the app in the PostHog organization, and select **Only select repositories** with only <AppValue name="fullRepo" />
+5. Add the client ID as an organization variable, so that the workflow can read it:
+   1. Open the <AppLink to="orgVariableUrl">form for a new organization variable</AppLink>. The link fills in the name
+   2. Make sure that **Name** is <AppValue name="clientIdVariable" />
+   3. Paste <AppValue name="clientId" /> in **Value**
+   4. Under **Repository access**, select **Selected repositories**, and add only <AppValue name="fullRepo" />
+   5. Click **Add variable**
+
+### 2. Create an environment
+
+An environment makes a person approve each run before the job gets a token. Use one for each workflow that changes what users get, such as a release. Leave the box empty only if the workflow must run with no approval, such as a scheduled sync.
+
+<AppEnvironmentInput />
+
+In the settings of the repository:
+
+1. Go to <AppLink to="environmentsUrl">**Environments**</AppLink> and create a new environment named <AppValue name="environment" />
+2. Configure protection rules:
+   - **Required reviewers:** Add only <AppValue name="approverTeams" />. Each team needs at least read access to the repository to approve a run
+   - **Prevent self-review:** **Check** this box
+   - **Allow administrators to bypass:** **Uncheck** this box
+3. Click **Save protection rules** to enforce them **before** configuring deployment branches – the deployment branches and tags settings below save on their own, and clicking "Save protection rules" afterwards resets them
+4. Configure deployment branches and tags:
+   - **Deployment branches and tags:** Select **Selected branches and tags** and add <AppValue name="branch" /> as the only selected branch or tag
+      - If the workflow must run from tags, such as to publish to pub.dev, also add the tag pattern, such as `[0-9]*.[0-9]*.[0-9]*`
+
+![Protection rules](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/pasted_image_2026_02_18_T18_21_01_089_Z_2dd8982a33.png)
+
+5. Click **Check again** below, and fix each setting that doesn't have a check mark:
+
+<AppEnvironmentCheck />
+
+### 3. Create a workload federation policy
+
+The policy lets the workflow get a token for the app. GitHub gives a token only to a job whose OIDC token matches every value in the policy. Do this step after step 2, because the policy uses the ID of the environment.
+
+Fill in the workflow that gets the token:
+
+<AppWorkflowInput />
+
+These are the values for the policy. The page fills in the environment ID after it finds the environment.
+
+<AppPolicyValues />
+
+1. Open the <AppLink to="appUrl">settings of your app</AppLink>. If the link shows a 404 error, open the [GitHub Apps page](https://github.com/organizations/PostHog/settings/apps) of the organization and click **Edit** next to your app
+2. In the sidebar, click **Credentials**, then click the **Workload federation** tab
+
+   ![The Workload federation tab of an app, with the New policy button](https://res.cloudinary.com/dmukukwp6/image/upload/w_1100,c_limit,q_auto,f_auto/pasted_image_2026_12_19_T05_22_36_902_Z_c5bedab6be.png)
+
+3. Click **New policy**
+4. Set **Name** and keep the default **Issuer**. Click **Continue**
+5. Fill in **Repository**, **Workflow file**, and **Branch**
+6. For **Trigger events**, select **Selected events**, then select the events from the list above
+7. Keep the default **Audience**
+8. If the workflow uses an environment, go to **Additional claims**, click **Claim**, select `environment_node_id`, and paste the environment ID
+9. Click **Create policy**
+
+A finished policy looks like this:
+
+![A workload federation policy for release.yml, with the environment_node_id claim](https://res.cloudinary.com/dmukukwp6/image/upload/h_800,c_limit,q_auto,f_auto/pasted_image_2026_12_19_T05_22_47_333_Z_6e9830d433.png)
+
+> **About the environment claim.** The **Claim** menu shows `environment` as "Already configured elsewhere in this form", because the **Branch** field sets the `ref` claim and GitHub accepts only one of the two. The `environment_node_id` claim restricts the policy to the environment by its ID. If someone deletes the environment and creates it again with the same name, the new environment gets a different ID, so the policy doesn't accept it.
+
+Each policy accepts one workflow file. If a different workflow in the repository also needs a token from the app, create one more policy for that workflow. An app can have a maximum of 10 policies.
+
+### 4. Get the token in the workflow
+
+Every job that gets a token for the app must:
+
+- Run in the environment from step 2, if the policy has the `environment_node_id` claim
+- Have the `id-token: write` permission, so that the job can request an OIDC token. This permission doesn't let the job change any resources
+- Use `actions/create-github-app-token` v3.5.0 or later, with the `client-id` input set to the variable from step 1
+
+<AppWorkflowSnippet />
+
+Later steps of the job use the token as `${{ steps.app-token.outputs.token }}`. Keep the other permissions that the job already has. If the job publishes to a registry with OIDC, such as npm, it already has `id-token: write`.
+
+### 5. Let the app push to protected branches
+
+Do this step only if the app pushes commits or tags to protected branches, such as a release app that commits the version bump to `main`. The app needs to bypass these protections.
+
+#### CodeQL bypass
+
+1. Access the [CodeQL ruleset](https://github.com/organizations/PostHog/settings/rules/6720674)
+2. Under **Bypass list**, click **Add bypass**
+3. Select <AppValue name="appName" />
+4. Click the three-dot menu and choose **Exempt**
+5. Save the ruleset
+
+![CodeQL bypass exemption](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/pasted_image_2025_12_29_T17_29_04_157_Z_a403522dbe.png)
+
+#### Security Audit bypass
+
+The org-wide Security Audit ruleset requires the Semgrep workflow on the default branch of every repository. The app's commits must bypass it too.
+
+1. Access the [Security Audit ruleset](https://github.com/organizations/PostHog/settings/rules/13791474)
+2. Under **Bypass list**, click **Add bypass**
+3. Select <AppValue name="appName" />
+4. Keep the bypass mode as **Always allow**, which is the mode that the other apps use
+5. Save the ruleset
+
+#### Repository PR bypass
+
+1. In the settings of the repository, go to <AppLink to="rulesetsUrl">**Rules** → **Rulesets**</AppLink>
+2. Open the ruleset that requires PRs (may have various names)
+   1. If this ruleset doesn't exist, create one that requires PRs and reviews from the code owners
+3. Under **Bypass list**, click **Add bypass**
+4. Select <AppValue name="appName" />
+5. Click the three-dot menu and choose **Exempt**
+6. Save the ruleset
+
+![Repository PR bypass](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/pasted_image_2025_12_29_T17_30_39_537_Z_a60a06feae.png)
+
+> **Don't add a Require signed commits rule at the repo level.** The [org-wide ruleset](/handbook/engineering/security/best-practices#commit-signing) already requires signed commits in every repo, and a duplicate repo rule only adds another bypass list to maintain. Note that this bypass exempts the app from the *pull request* requirement, not from signing: the org signing ruleset has no bypass actors, and workflows that create their commits through the GitHub API get them signed like any other.
+
+> **Check for classic branch protection too.** The steps above exempt the app in a ruleset, but a repository can also have classic branch protection under <AppLink to="branchesUrl">**Settings** → **Branches**</AppLink> → **Branch protection rules**, which GitHub enforces alongside rulesets and which has its own separate bypass list. If a classic rule requires pull requests, the push still fails with `protected branch 'main' check failed: Changes must be made through a pull request` even after the ruleset exemption. Remove the classic rule, since the ruleset already covers it, or add the app to its bypass settings as well.
+
+#### Tag protection ruleset
+
+Do this part only if users install or download the project from Git tags, such as the Go SDK, which Go modules resolve from tags. A changed or deleted tag changes what users install, so only the app can create, update, or delete release tags.
+
+1. In the settings of the repository, go to <AppLink to="rulesetsUrl">**Rules** → **Rulesets**</AppLink>
+2. Click **New ruleset** → **New tag ruleset** (see the [posthog-go tags ruleset](https://github.com/PostHog/posthog-go/settings/rules/29483491) as an example)
+3. Set **Ruleset name** to `tags` and **Enforcement status** to **Active**
+4. Under **Bypass list**, click **Add bypass** and add:
+   1. The **Bypasser** repository role, then click the three-dot menu and choose **Exempt**
+   2. <AppValue name="appName" />, and keep the bypass mode as **Always allow** so that GitHub records each bypass in the audit log
+5. Under **Target tags**, click **Add target** → **Include by pattern**, and add the pattern of the release tags, such as `v[0-9]*`. Add one pattern for each tag prefix that the repository releases, such as `otel/v[0-9]*` for a Go submodule
+6. Under **Rules**, select:
+   - **Restrict creations**
+   - **Restrict updates**
+   - **Restrict deletions**
+   - **Block force pushes**
+7. Click **Create**
+
+## Migrating from a private key
+
+If a workflow gets the token for an app with a private key, such as the <AppValue name="privateKeySecret" /> secret, follow these steps to move it to a workload federation policy. Fill in the details of the app at the top of [Setting up an app](#setting-up-an-app) first.
+
+1. <AppLink to="privateKeySearchUrl">Search the repository's workflows</AppLink> for `PRIVATE_KEY` to find all the workflows that use the private key
+2. Copy the app's **Client ID** from its <AppLink to="appUrl">**General** page</AppLink> and paste it in the box below:
+
+   <AppClientIdInput />
+
+   Add it as the <AppValue name="clientIdVariable" /> organization variable, as in [step 1](#1-create-the-app)
+3. Create a workload federation policy for each workflow that you found, as in [step 3](#3-create-a-workload-federation-policy). If a workflow has jobs that get the token outside the environment, move those jobs into the environment, or don't add the `environment_node_id` claim to that workflow's policy. Without the claim, the policy doesn't need an approval before it gives a token, so prefer to move the jobs
+4. Change the token steps in the workflows, as in [step 4](#4-get-the-token-in-the-workflow), and merge the change
+5. Run each workflow and make sure that every token step passes
+6. Delete the <AppValue name="appIdSecret" /> and <AppValue name="privateKeySecret" /> secrets. They can be in the environment or in the repository, so look in both:
+   - In <AppLink to="environmentsUrl">**Environments**</AppLink>, click the environment, then look under **Environment secrets**
+   - In <AppLink to="secretsUrl">**Secrets and variables** → **Actions**</AppLink>, look under **Repository secrets**
+7. Remove the private key from the app. GitHub doesn't let you delete the last private key of an app, so replace it with a key that nobody keeps:
+   1. In the <AppLink to="appUrl">settings of the app</AppLink>, click **Credentials** in the sidebar, then click the **Key pairs** tab
+   2. Generate a new key. Your browser downloads it
+   3. Delete all the other keys in the list
+   4. Delete the downloaded key file without opening or copying it
+
+## Troubleshooting
+
+### `Federated credential authentication failed` when getting the app token
+
+GitHub returns this `401` error when the OIDC token of the job doesn't match any workload federation policy of the app. The step log shows the claims of the token in the **OIDC token claims** group. Compare them with the policy:
+
+- `environment_node_id` is missing: the job doesn't have `environment:` set to the environment of the policy
+- `workflow_ref` is different: the workflow file has a different name or path than the policy. Each workflow needs its own policy
+- `ref` is different: the workflow ran from a different branch than the policy's **Branch**
+- `event_name` is different: the trigger event isn't selected in the policy's **Trigger events**
+
+### `create-github-app-token` asks for a private key
+
+The step uses the `app-id` input, or a version of `actions/create-github-app-token` earlier than v3.5.0. Use the `client-id` input with the client ID of the app, and v3.5.0 or later.
