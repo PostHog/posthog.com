@@ -24,7 +24,7 @@ We encourage the use of AI review agents (Codex, Copilot, Greptile, etc.) on PRs
 Stamphog is off for a repo until someone turns it on. Repos opt in one at a time, in two steps:
 
 1. Add the repo to the Stamphog GitHub App installation on the [PostHog org's installed apps page](https://github.com/organizations/PostHog/settings/installations/113819412). The install flow syncs the repo into Stamphog. You need org owner rights, or an org owner has to approve the request.
-2. Turn reviews on for the repo in the <PrivateLink url="https://us.posthog.com/project/2/stamphog">Stamphog scene</PrivateLink>, and pick the review mode. Ask for a review through the PostHog MCP tool `code-review-approvals-runs-create` with `repository` and `pr_number`, or comment exactly `@posthog stamp` on the PR with nothing else in the comment. The comment asks for one review of the current head, so comment again after a push. In label mode only PRs that ask are reviewed, which is what every repo uses today. In auto mode every PR is reviewed. The daily Slack digest of Stamphog-approved merges is a separate toggle, and it needs reviews on.
+2. Turn reviews on for the repo in the <PrivateLink url="https://us.posthog.com/project/2/stamphog">Stamphog scene</PrivateLink>, and pick the review mode. Ask for a review through the PostHog MCP tool `code-review-approvals-runs-create` with `repository` and `pr_number`, or comment exactly `@posthog stamp` on the PR with nothing else in the comment. In label mode only PRs that ask are reviewed, which is what every repo uses today. A request lasts across pushes: after an approval, a wait, or a failure, each push gets another review. After a refusal, a push gets a silent review that only posts if it approves, and these stop after five in a row without an approval. Ask again after a push to a fork, a gate denial, a refusal only a person can lift (protected paths or an escalation), or once a person approves or requests changes. In auto mode every PR is reviewed. The daily Slack digest of Stamphog-approved merges is a separate toggle, and it needs reviews on.
 
 Repo-level policy is optional. Stamphog reads `.stamphog/policy.yml` and `.stamphog/review-guidance.md` from the repo's default branch and layers them over hosted defaults, so a repo with no `.stamphog/` directory gets the defaults. Stamphog can never approve a change to those files. It reads them from the default branch and never from the PR head, and every edit to them routes to a human reviewer.
 
@@ -56,18 +56,18 @@ Don't spend human review cycles on syntax formatting or preferences that a forma
 
 The best way to get a fast, useful review is to make your PR easy to review.
 
-  - **Keep PRs small.** If your change touches many files or mixes unrelated concerns, break it into a stack of smaller PRs. Smaller PRs get reviewed faster and reviewed better.
-  - **Open a draft PR.** This keeps notifications quiet and lets you iterate without pinging reviewers.
-  - **Use AI reviewers** (e.g. Copilot) or your own agent review where useful, and resolve meaningful comments. Iterate until they're only leaving nit-level feedback.
-  - **Self-review your own diff.** Read through it as if you're seeing it for the first time. You'll catch obvious issues before someone else has to.
-  - **Write a clear description.** Explain what the change does and why. Link the issue. Explain important tradeoffs or approaches you considered but rejected. If there's context a reviewer needs, put it in the description so they don't have to guess.
-  - **Annotate specific lines when useful.** Leave comments on non-obvious code, risky tradeoffs, or places where extra context will help the reviewer.
-  - **Ask the right person or team.** Pick reviewers who have the context needed for the change, but avoid assigning a crowd. If multiple teams need to weigh in, be clear who should review which part.
-  - **Add screenshots or GIFs for UI changes.** A reviewer shouldn't have to pull the branch and navigate to the right page just to see what a button looks like.
-  - **Describe validation.** Say what you tested, what manual QA you did, and why tests weren't added if applicable.
-  - **Avoid unnecessary rebases once review has started.** They can orphan review comments and make it harder for reviewers to see what changed.
-  - **Make sure CI is green.** Don't ask someone to spend time reviewing code that doesn't pass checks.
-  - **Mark it ready for review.**
+- **Keep PRs small.** If your change touches many files or mixes unrelated concerns, break it into a stack of smaller PRs. Smaller PRs get reviewed faster and reviewed better.
+- **Open a draft PR.** This keeps notifications quiet and lets you iterate without pinging reviewers.
+- **Use AI reviewers** (e.g. Copilot) or your own agent review where useful, and resolve meaningful comments. Iterate until they're only leaving nit-level feedback.
+- **Self-review your own diff.** Read through it as if you're seeing it for the first time. You'll catch obvious issues before someone else has to.
+- **Write a clear description.** Explain what the change does and why. Link the issue. Explain important tradeoffs or approaches you considered but rejected. If there's context a reviewer needs, put it in the description so they don't have to guess.
+- **Annotate specific lines when useful.** Leave comments on non-obvious code, risky tradeoffs, or places where extra context will help the reviewer.
+- **Ask the right person or team.** Pick reviewers who have the context needed for the change, but avoid assigning a crowd. If multiple teams need to weigh in, be clear who should review which part.
+- **Add screenshots or GIFs for UI changes.** A reviewer shouldn't have to pull the branch and navigate to the right page just to see what a button looks like.
+- **Describe validation.** Say what you tested, what manual QA you did, and why tests weren't added if applicable.
+- **Avoid unnecessary rebases once review has started.** They can orphan review comments and make it harder for reviewers to see what changed.
+- **Make sure CI is green.** Don't ask someone to spend time reviewing code that doesn't pass checks.
+- **Mark it ready for review.**
 
 After you make changes, re-request review and leave a short comment when important feedback has been addressed, especially if the fix is not obvious from the diff.
 
@@ -76,40 +76,44 @@ If your repository needs a clearer signal that a PR is ready for review, conside
 ## Have a flick through the code changes
 
 #### What to look for:
-  - Does the code fit into our coding conventions?
-  - Is the code free of bugs?
-  - How will the solution perform at huge scale?
-    - Are the database queries scalable (do they use the right indexes)?
-    - Are the migrations safe?
-  - Are there tests and do they test the right things?
-    - Do they cover the requirement or defect, not just implementation details?
-    - Do they simulate how a user would call the API or use the UI where possible?
-    - Do they cover permissions and access control where relevant?
-    - If tests were AI-written, do the assertions prove the behavior is correct rather than only passing?
-    - Are the tests simple enough to trust, without unnecessary branching or looping?
-  - Is the solution secure?
-    - Is there no leakage of data between projects/organizations?
-  - Is the code properly instrumented for product analytics?
-  - Is there logging for changes potentially affecting infrastructure?
-  - Are analytics query changes covered by snapshot tests? Does the SQL generated make sense?
+
+- Does the code fit into our coding conventions?
+- Is the code free of bugs?
+- How will the solution perform at huge scale?
+  - Are the database queries scalable (do they use the right indexes)?
+  - Are the migrations safe?
+- Are there tests and do they test the right things?
+  - Do they cover the requirement or defect, not just implementation details?
+  - Do they simulate how a user would call the API or use the UI where possible?
+  - Do they cover permissions and access control where relevant?
+  - If tests were AI-written, do the assertions prove the behavior is correct rather than only passing?
+  - Are the tests simple enough to trust, without unnecessary branching or looping?
+- Is the solution secure?
+  - Is there no leakage of data between projects/organizations?
+- Is the code properly instrumented for product analytics?
+- Is there logging for changes potentially affecting infrastructure?
+- Are analytics query changes covered by snapshot tests? Does the SQL generated make sense?
 
 #### What _not_ to look for:
-  - Syntax formatting. If we're arguing about syntax, that means we should be using a formatter or linter rule.
+
+- Syntax formatting. If we're arguing about syntax, that means we should be using a formatter or linter rule.
 
 ## Run the code yourself
 
 #### What to look for:
-  - Does the PR actually solve an issue?
-    - Are we building the right thing? (We should be willing to throw away PRs or start over)
-    - Is there anything here we should not build?
-  - Does the change offer a good user experience?
-  - Does the UI of the change fit into our design system?
-  - Should the code be behind a feature flag?
-    - If the code is behind a feature flag, do all cases work properly? (in particular, make sure the old functionality does not break)
-  - Are all possible paths and inputs covered? (Try to break things!)
+
+- Does the PR actually solve an issue?
+  - Are we building the right thing? (We should be willing to throw away PRs or start over)
+  - Is there anything here we should not build?
+- Does the change offer a good user experience?
+- Does the UI of the change fit into our design system?
+- Should the code be behind a feature flag?
+  - If the code is behind a feature flag, do all cases work properly? (in particular, make sure the old functionality does not break)
+- Are all possible paths and inputs covered? (Try to break things!)
 
 #### What _not_ to look for:
-  - Issues unrelated to this PR. Create new, separate issues for those.
+
+- Issues unrelated to this PR. Create new, separate issues for those.
 
 The emphasis should be on getting something out quickly. Endless review cycles sap energy and enthusiasm.
 
@@ -122,20 +126,23 @@ Aim to respond to review requests within one working day. You don't have to fini
 Not every team has someone available to review your PR right away. Posting in #dev-stamp-exchange is a way to ask for a quick-turnaround review from someone outside your team. This is fine, but quick turnaround doesn't mean lower standards.
 
 #### When this is appropriate:
-  - The PR is small and self-contained (think single-digit files changed)
-  - It doesn't require deep product or architectural context to understand
-  - CI is green and any automated review comments are addressed
+
+- The PR is small and self-contained (think single-digit files changed)
+- It doesn't require deep product or architectural context to understand
+- CI is green and any automated review comments are addressed
 
 #### What's still expected from the reviewer:
-  - Actually read the diff. Don't just hit approve
-  - Consider using AI-assisted review tools (e.g. add Copilot as a reviewer) to catch things you might miss
-  - If your approval is intentionally low-context to unblock someone, say that in the review so the author knows to seek deeper help if needed
-  - Flag anything that looks off, even if you're not deeply familiar with the area
+
+- Actually read the diff. Don't just hit approve
+- Consider using AI-assisted review tools (e.g. add Copilot as a reviewer) to catch things you might miss
+- If your approval is intentionally low-context to unblock someone, say that in the review so the author knows to seek deeper help if needed
+- Flag anything that looks off, even if you're not deeply familiar with the area
 
 #### When to push back instead of approving:
-  - The PR is too large or complex to review without context
-  - There are no tests, no description, or no visual evidence of the change working
-  - You're not confident the change is safe. Say so. "I can't meaningfully review this. You need someone with more context" is always valid feedback
+
+- The PR is too large or complex to review without context
+- There are no tests, no description, or no visual evidence of the change working
+- You're not confident the change is safe. Say so. "I can't meaningfully review this. You need someone with more context" is always valid feedback
 
 ## Partial reviews
 
@@ -157,9 +164,9 @@ Remember that **Request changes** blocks the PR until you approve a later revisi
 
 Use prefixes on your review comments so the author knows what actually needs to change before merging:
 
-  - **`blocking:`** This must be fixed before merge. Use sparingly, and reserve it for bugs, security issues, or things that will break. A `blocking:` comment does not require **Request changes**; use **Comment** if **Request changes** would unnecessarily block the feedback loop.
-  - **`nit:`** A minor style or naming suggestion. Take it or leave it. If only nits remain, consider approving rather than forcing another review cycle.
-  - **`suggestion:`** A different approach worth considering, but the author's call.
-  - **`question:`** You don't understand something. Not necessarily a problem, but you'd like clarification.
+- **`blocking:`** This must be fixed before merge. Use sparingly, and reserve it for bugs, security issues, or things that will break. A `blocking:` comment does not require **Request changes**; use **Comment** if **Request changes** would unnecessarily block the feedback loop.
+- **`nit:`** A minor style or naming suggestion. Take it or leave it. If only nits remain, consider approving rather than forcing another review cycle.
+- **`suggestion:`** A different approach worth considering, but the author's call.
+- **`question:`** You don't understand something. Not necessarily a problem, but you'd like clarification.
 
 If a comment doesn't have a prefix, assume it's a suggestion. This avoids the "is this a blocker or just a thought?" ambiguity that slows reviews down.
