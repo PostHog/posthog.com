@@ -1,4 +1,5 @@
 - **The storage settings are invalid**: Make sure that the files URL is in the format that the example shows, and that the bucket name doesn't contain a wildcard.
+- **PostHog can't import from this storage location**: Make sure that the files URL doesn't include credentials or user info (like `user:password@`) or encoded characters in the host name. Enter credentials in the credential fields instead.
 - **The storage provider denied access to the bucket**: Make sure that the credentials are correct and can list and read the files in the bucket.
 - **The bucket doesn't exist**: Make sure that the bucket name in the URL is correct.
 - **No importable files were found**: Make sure that the URL matches at least one file in a [supported format](#supported-file-formats). If your files have no extension, set **File format** to the format of your files.
