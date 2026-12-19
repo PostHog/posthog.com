@@ -25,7 +25,9 @@ Credentials that can read the data you want to sync. PostHog only reads data, so
 
 Enter your Cal.com API key to pull your scheduling data.
 
-You can create an API key under **Settings → Security → API keys** in [Cal.com](https://app.cal.com/settings/developer/api-keys). The key grants read access to your bookings, attendees, event types, schedules, teams, and webhooks.
+You can create an API key under **Settings → Security → API keys** in [Cal.com](https://app.cal.com/settings/developer/api-keys). The key grants read access to your bookings, attendees, Cal Video recordings, event types, schedules, teams, and webhooks.
+
+The `booking_recordings` table has one row for each Cal Video recording of a booking's meeting. PostHog does not sync the download link or the share token of a recording. If Cal.com does not let the key read the recordings of a booking, PostHog skips that booking and continues the sync.
 
 The organization tables (memberships, users, and routing forms) need a key from a Cal.com organization admin. If your account isn't in an organization, leave those tables unselected.
 
