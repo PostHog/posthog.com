@@ -33,6 +33,8 @@ When defining your funnel metric, you only specify the events that should occur 
 
 </CalloutBox>
 
+If you add a breakdown to a funnel metric, PostHog reads the breakdown property from each user's first exposure event, not from the funnel step events. Make sure the property is set on the exposure event.
+
 ### Mean
 
 Use this to track metrics like total event count or summed values (e.g., revenue). Here's how it works:
@@ -47,6 +49,8 @@ For example:
 - If you select **average revenue**, we first compute each user's average (total revenue / number of events), then average those values across users.
 
 You can also use custom [HogQL expressions](/docs/sql/expressions) as the aggregation method. This supports both numeric functions like `sum()` and `avg()` as well as non-numeric functions like `uniqExact()` and `count()`. For example, `uniqExact(properties.category)` counts the number of unique category values per user, even when the property contains strings.
+
+The "first time for user" math from trends isn't available in experiment metrics. To measure the share of exposed users who perform an event, use a [funnel](#funnel) metric with that event as its only step.
 
 ### Percentile
 
@@ -142,7 +146,7 @@ By excluding these zeros from the percentile calculation, you can more accuratel
 
 ## Conversion windows
 
-Conversion windows restrict metric events to those that occur within a defined time window following a user's initial exposure to the experiment. Metric events outside of the conversion window aren't included in experiment calculations.
+Conversion windows restrict metric events to those that occur within a defined time window following a user's exposure to the experiment. Metric events outside of the conversion window aren't included in experiment calculations.
 
 This ensures that only relevant, post-exposure behavior is included in the analysis.
 
@@ -198,9 +202,10 @@ Mean metrics compare per-user values between variants, so there's no raw total v
 
 If you don't set a conversion window, metrics count conversions from exposure through the experiment end date with no upper bound. This means a user who converts 45 days after exposure is counted the same as one who converts in 5 minutes. Set a window that matches your product's natural conversion cycle. If users typically convert within a week, use a 7-day window.
 
-Two other behaviors to know:
+Other behaviors to know:
 
-- **Conversions count from first exposure.** The conversion window is anchored to the user's first exposure: only metric events between the first exposure and the end of the window are counted. Later re-exposures (e.g., the flag evaluated again from another SDK) don't move or extend the window.
+- **Conversions count from first exposure, except in funnels.** For mean, ratio, and percentile metrics, the conversion window is anchored to the user's first exposure: only metric events between the first exposure and the end of the window are counted. Later re-exposures (e.g., the flag evaluated again from another SDK) don't move or extend the window.
+- **Funnel windows start again at each exposure.** A funnel conversion counts if it occurs within the window after any of the user's exposures. If your exposure event is sent again and again, for example on each server-side flag evaluation, a funnel can count conversions that occur long after the first exposure.
 - **The window extends past the experiment end date.** A 7-day window on an experiment ending March 1 counts conversions through March 8 for users exposed on March 1.
 
 ## Shared metrics
