@@ -106,9 +106,9 @@ export default function SlackDemo(): JSX.Element {
     const lines = wrap(message, threadOpen ? 26 : 60)
     const threadLines = wrap(message, 26)
     const channelBottom = threadOpen
-        ? 60 + lines.length * 16
+        ? 64 + lines.length * 16
         : elapsed >= REACT_AT
-        ? 40 + lines.length * 16
+        ? 44 + lines.length * 16
         : sent
         ? Math.max(32, 18 + lines.length * 16)
         : -18
@@ -180,14 +180,14 @@ export default function SlackDemo(): JSX.Element {
                                     <motion.g initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
                                         <rect
                                             x={MAIN_X + 64}
-                                            y={20 + lines.length * 16}
+                                            y={24 + lines.length * 16}
                                             width={40}
                                             height={20}
                                             rx={10}
                                             className="fill-[#1D9BD1]/10 stroke-[#1D9BD1]"
                                             vectorEffect="non-scaling-stroke"
                                         />
-                                        <text x={MAIN_X + 72} y={34 + lines.length * 16} fontSize={11} className={LINK}>
+                                        <text x={MAIN_X + 72} y={38 + lines.length * 16} fontSize={11} className={LINK}>
                                             👀 1
                                         </text>
                                     </motion.g>
@@ -197,7 +197,7 @@ export default function SlackDemo(): JSX.Element {
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         x={MAIN_X + 64}
-                                        y={60 + lines.length * 16}
+                                        y={64 + lines.length * 16}
                                         fontSize={11}
                                         fontWeight={700}
                                         className={LINK}
@@ -320,7 +320,7 @@ export default function SlackDemo(): JSX.Element {
                                 {...rule}
                             />
                             <text x={THREAD_X + 28} y={COMPOSER_Y + 20} fontSize={12} className={PANE_MUTED}>
-                                Reply…
+                                Reply to thread…
                             </text>
                         </motion.g>
                     )}

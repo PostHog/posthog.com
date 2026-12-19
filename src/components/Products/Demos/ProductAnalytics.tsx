@@ -239,6 +239,10 @@ const BROWSERS = [
 
 const REPLY_CHART_TOP = 56
 const REPLY_CHART_HEIGHT = 92
+const LEGEND_STEP = 104
+// SVG text can't be measured before it renders, so the legend's width is estimated from the average
+// width of a character at 9 units.
+const LEGEND_CHAR_WIDTH = 4.8
 
 /** PostHog's reply in the Slack thread: a line of text, signups by browser as a chart, and the cause of the drop. */
 export function ProductAnalyticsSlackReply(): JSX.Element {
@@ -246,6 +250,9 @@ export function ProductAnalyticsSlackReply(): JSX.Element {
     const { width: replyWidth } = SLACK_REPLY
     const chartBottom = REPLY_CHART_TOP + REPLY_CHART_HEIGHT
     const dayX = (index: number) => 16 + (index * (replyWidth - 32)) / (DAYS.length - 1)
+    const lastName = BROWSERS[BROWSERS.length - 1].name
+    const legendWidth = (BROWSERS.length - 1) * LEGEND_STEP + 14 + lastName.length * LEGEND_CHAR_WIDTH
+    const legendX = (replyWidth - legendWidth) / 2
 
     return (
         <>
@@ -307,9 +314,9 @@ export function ProductAnalyticsSlackReply(): JSX.Element {
                     </text>
                 ))}
                 {BROWSERS.map(({ name, opacity }, index) => (
-                    <g key={name} transform={`translate(${12 + index * 104} ${chartBottom + 36})`}>
+                    <g key={name} transform={`translate(${legendX + index * LEGEND_STEP} ${chartBottom + 33})`}>
                         <rect
-                            y={-6}
+                            y={-2}
                             width={10}
                             height={4}
                             rx={2}
@@ -317,7 +324,7 @@ export function ProductAnalyticsSlackReply(): JSX.Element {
                             opacity={opacity}
                             className={`text-${current?.color}`}
                         />
-                        <text x={14} fontSize={9} className={PANE_TEXT}>
+                        <text x={14} fontSize={9} dominantBaseline="central" className={PANE_TEXT}>
                             {name}
                         </text>
                     </g>
