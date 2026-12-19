@@ -22,67 +22,12 @@ Below is an example of a screen captured on Android:
 
 ## App Store and Google Play requirements
 
-Apple and Google hold your app responsible for the data it collects, including data collected by SDKs like PostHog. This section covers what you may want to check before you release an app with Session Replay. It isn't legal advice, it's just meant to help guide your configuration. Local laws and store rules change, so always check the linked policies, as those will ultimately determine what you must do. PostHog isn't responsible for a misconfiguration or misstatements in the privacy details – that's ultimately something your team needs to work with Google and/or Apple to get correct.
+<a id="fill-in-your-app-store-privacy-details" />
+<a id="fill-in-the-google-play-data-safety-form" />
+<a id="check-the-consent-rules" />
+<a id="record-only-after-a-user-agrees" />
 
-The PostHog iOS SDK includes an Apple [privacy manifest](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files), which declares the system APIs it uses and the usage data it collects. The manifest doesn't fill in your store listing or ask your users for consent. Those are up to you.
-
-Please note: if you add the iOS SDK as a Swift package without turning off the `CrashReporting` trait, Xcode's privacy report also lists Crash Data and Other Diagnostic Data. Flutter and React Native apps can't turn this trait off, so their report always lists both.
-
-### Fill in your App Store privacy details
-
-In App Store Connect, the **App Privacy** section asks what data your app and its SDKs collect. Use this table as a starting point for the data PostHog collects:
-
-| Apple data type | Declare it? | Purpose |
-| --- | --- | --- |
-| Product Interaction | Yes | Analytics |
-| Other Usage Data | Yes | Analytics |
-| User ID | If you call `identify()` with an account ID or similar | Analytics |
-| Coarse Location | If your project uses [GeoIP enrichment](/docs/data-pipelines/transformations/template-geoip), which is on by default | Analytics |
-| Crash Data | If you use Error Tracking | App Functionality |
-| Other Diagnostic Data | If you use Error Tracking or Logs, or your recordings include console logs or network requests. Some SDKs capture these by default, so check your SDK config and [replay settings](https://app.posthog.com/settings/project-replay) | App Functionality |
-| Any other type, such as Contact Info or Other User Content | If you send it in events or person properties, or leave it unmasked in recordings | Depends on your use |
-
-The mobile SDKs don't read the device's location or IP address. With GeoIP enrichment on, PostHog's servers estimate a location from the IP address each request comes from. Discarding IP addresses in your project settings [doesn't turn off this estimate](/docs/privacy/data-collection#location-data-when-ips-are-discarded). Separately, the SDKs send the device's time zone, such as `Europe/Vienna`.
-
-The SDKs also generate a random ID for each app install, and send it to PostHog. This ID stays the same when you call `identify()` or `reset()`, and changes only if the app is reinstalled or its storage is cleared. They don't read hardware IDs, Apple's vendor ID, or Android's `ANDROID_ID`.
-
-For each type, Apple also asks:
-
-- **Is it linked to the user?** Answer yes if you identify users, even though the SDK's privacy manifest says no. If you don't, check Apple's [definition of linked data](https://developer.apple.com/app-store/app-privacy-details/).
-- **Is it used for tracking?** Apple means linking your data with other companies' data for advertising, or sharing it with data brokers. PostHog itself doesn't do this. Answer yes if you use the data for tracking yourself, for example by sending it from PostHog to an ad platform.
-
-The table covers PostHog only. Add the data that your app and your other SDKs collect.
-
-### Fill in the Google Play Data safety form
-
-The [Data safety form](https://support.google.com/googleplay/android-developer/answer/10787469) covers the same data. Declare these for PostHog:
-
-- **App interactions** – Screen views, taps, and recordings.
-- **Device or other IDs** – The SDK generates a random ID for each app install. Google counts per-install IDs in this category.
-
-The conditions in the App Store table also apply here, under Google's own category names.
-
-The form also asks if you share the data. Google's current policy doesn't count sending it to a service provider that processes it for you as sharing, but always check this before answering.
-
-PostHog's mobile SDKs don't collect advertising IDs on either platform.
-
-### Check the consent rules
-
-- **Apple** – [Guideline 2.5.14](https://developer.apple.com/app-store/review/guidelines/#2.5.14) requires explicit user consent and a clear visual or audible indication when an app records user activity. [Guideline 5.1.1(ii)](https://developer.apple.com/app-store/review/guidelines/#5.1.1) requires consent to collect usage data, even if it's anonymous.
-- **Google** – The [User Data policy](https://support.google.com/googleplay/android-developer/answer/10144311) requires an in-app disclosure and consent when an app collects personal and sensitive data in a way users may not reasonably expect. Its examples of common violations include "An app that records a user's screen and doesn't treat this data as personal or sensitive data subject to this policy."
-
-How these rules apply depends on your app, its audience, and what you record. The SDK doesn't show a consent prompt or a recording indicator, so if you need them, add them to your app.
-
-### Record only after a user agrees
-
-1. Set `sessionReplay` (`enableSessionReplay` in React Native) in your SDK config to the user's saved consent answer, or to `false` if they haven't answered yet.
-2. Ask for consent in your app and save the answer.
-3. Start recording when the user agrees.
-4. Stop recording if they withdraw consent.
-
-See [programmatic start and stop controls](/docs/session-replay/how-to-control-which-sessions-you-record#programmatic-start-and-stop-controls) for the methods on each platform.
-
-These steps only hold back recordings. The SDK still sends events, such as screen views, from the first launch. To hold those back too, [start opted out](/docs/privacy/data-collection#opting-out-by-default) and opt in when the user agrees. If nothing should reach the network before then, wait to set up PostHog until the user opts in. On Flutter, also remount `PostHogWidget` after `setup()`, or session replay captures no screenshots until the next app launch.
+Before you release an app with session replay, check what Apple and Google ask for. See [store privacy details](/docs/session-replay/store-privacy-details) for how to fill in your App Store privacy details and Google Play Data safety form, and how to record only after a user agrees.
 
 ## Next steps
 
@@ -90,4 +35,5 @@ These steps only hold back recordings. The SDK still sends events, such as scree
 * [iOS session replay](/docs/session-replay/installation/ios)
 * [React Native session replay](/docs/session-replay/installation/react-native)
 * [Flutter session replay](/docs/session-replay/installation/flutter)
+* [Store privacy details](/docs/session-replay/store-privacy-details)
 * [Wireframe mode (deprecated)](/docs/session-replay/wireframe-mode), for version 3 of the Android and iOS SDKs
