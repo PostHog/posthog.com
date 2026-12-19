@@ -193,6 +193,17 @@ posthog.init('<ph_project_token>', {
 </MultiLanguage>
 
 
+## Troubleshooting missing web vitals
+
+If you enabled web vitals autocapture but no `$web_vitals` events appear, check these items:
+
+- **Page protocol:** The SDK captures web vitals only on pages served over `http` or `https`.
+- **Client config:** If your `posthog.init` config sets `capture_performance: false` or `capture_performance: { web_vitals: false }`, this overrides the project setting and turns off web vitals.
+- **External script loading:** Unless your SDK bundle already includes it, the SDK loads the web vitals code as a separate script. If you set `disable_external_dependency_loading: true`, or a content security policy or ad blocker blocks the script, web vitals do not start.
+- **Debug logs:** Run `posthog.debug()` in your browser console and reload the page. The SDK then logs web vitals messages, such as script load errors, to the console.
+
+If other autocaptured events, such as `$pageview`, are also missing, check your SDK installation first.
+
 ## Pricing
 
 Web vitals (`$web_vitals`) events are charged as regular events, and the first 1M are free.
