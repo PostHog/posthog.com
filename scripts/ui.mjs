@@ -149,7 +149,8 @@ function createReader(requestedFolders) {
         }).filter((prop) => prop.type !== 'undefined')
     }
 
-    function collectDefaults(sourceFile) {
+    function collectDefaults(folder) {
+        const folderPath = path.join(uiDir, folder) + path.sep
         const seen = new Map()
         const visit = (node) => {
             if (ts.isBindingElement(node) && node.initializer && ts.isIdentifier(node.name)) {
@@ -160,7 +161,10 @@ function createReader(requestedFolders) {
             }
             ts.forEachChild(node, visit)
         }
-        visit(sourceFile)
+        program
+            .getSourceFiles()
+            .filter((sourceFile) => sourceFile.fileName.startsWith(folderPath))
+            .forEach(visit)
         const defaults = new Map()
         for (const [name, values] of seen) {
             if (values.size === 1) {
@@ -293,13 +297,13 @@ function createReader(requestedFolders) {
             const property = type && checker.getPropertyOfType(type, part)
             type = property && checker.getTypeOfSymbolAtLocation(property, sourceFile)
         }
-        const defaults = collectDefaults(sourceFile)
+        const defaults = collectDefaults(folder)
         return type ? readComponent([exportName, ...partPath].join('.'), type, sourceFile, defaults) : null
     }
 
     function readFolder(folder) {
         const sourceFile = program.getSourceFile(indexFile(folder))
-        const defaults = collectDefaults(sourceFile)
+        const defaults = collectDefaults(folder)
         const internal = loadMeta(folder).internal ?? []
         const components = []
         const functions = []
