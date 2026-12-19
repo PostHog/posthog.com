@@ -32,11 +32,13 @@ Once the syncs are complete, you can start using Synthesia data in PostHog.
 
 ## Available tables
 
-| Table       | Description                                                                                       | Sync method  |
-| ----------- | ------------------------------------------------------------------------------------------------- | ------------ |
-| `videos`    | Videos created through the Synthesia API or Studio that the API key can access.                   | Full refresh |
-| `templates` | Synthesia and workspace templates available to the API key, including their variables.            | Full refresh |
-| `webhooks`  | Active webhook subscriptions for the account that owns the API key. Signing secrets are excluded. | Full refresh |
+| Table                | Description                                                                                                     | Sync method  |
+| -------------------- | --------------------------------------------------------------------------------------------------------------- | ------------ |
+| `videos`             | Videos created through the Synthesia API or Studio that the API key can access.                                 | Full refresh |
+| `templates`          | Synthesia and workspace templates available to the API key, including their variables.                          | Full refresh |
+| `webhooks`           | Active webhook subscriptions for the account that owns the API key. Signing secrets are excluded.               | Full refresh |
+| `video_translations` | Translation status of each language for each video that the API key can access. One row per video and language. | Full refresh |
+| `credit_balance`     | Credit balance of the workspace for its current billing period. One row per sync, for the current period.       | Full refresh |
 
 All tables use **full refresh** sync, reloading all data on each run.
 
