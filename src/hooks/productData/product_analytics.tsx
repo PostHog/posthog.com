@@ -26,7 +26,7 @@ import { applications, keyFeatures } from './product_analytics/slides'
 import ProductAnalyticsVisual from 'components/Products/ProductHero/ProductAnalytics'
 import {
     ProductAnalyticsCLIDemo,
-    ProductAnalyticsMCPDemo,
+    ProductAnalyticsMCPReply,
     ProductAnalyticsSlackReply,
     ProductAnalyticsWebDemo,
 } from 'components/Products/Demos/ProductAnalytics'
@@ -145,7 +145,10 @@ export const productAnalytics = {
     webDemo: <ProductAnalyticsWebDemo />,
     slackDemo: { prompt: 'why did signups drop on Tuesday?', reply: <ProductAnalyticsSlackReply /> },
     cliDemo: <ProductAnalyticsCLIDemo />,
-    mcpDemo: <ProductAnalyticsMCPDemo />,
+    mcpDemo: {
+        prompt: 'How many people used the new search this week, by plan?',
+        reply: <ProductAnalyticsMCPReply />,
+    },
     opinions: [
         'Insights should help your agents ship',
         "Product data alone isn't enough",

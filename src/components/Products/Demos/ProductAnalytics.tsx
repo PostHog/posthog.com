@@ -3,13 +3,13 @@ import { motion } from 'framer-motion'
 import { ticks, useEventClock } from 'components/Home/DataStory/timeline'
 import { DemoActive } from './active'
 import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
-import { Block, Card, Chevron } from './Skeleton'
-import { BarList, FunnelBars, funnelColumnX, RetentionGrid, TrendLine } from './Charts'
+import { Card, Chevron } from './Skeleton'
+import { BarList, barListHeight, FunnelBars, funnelColumnX, RetentionGrid, TrendLine } from './Charts'
 import { arrow, Note } from './Annotations'
 import { WEB_BODY } from './WebDemo'
 import { PANE_MUTED, PANE_RULE, PANE_TEXT, SLACK_REPLY } from './SlackDemo'
 import { CLI_BODY, Prompt, TERMINAL_MUTED, TERMINAL_RULE, TERMINAL_TEXT } from './CLIDemo'
-import { CLAUDE_BUBBLE, CLAUDE_CARD, CLAUDE_STROKE, CLAUDE_TEXT, MCP_BODY } from './MCPDemo'
+import { CLAUDE_CARD, CLAUDE_STROKE, CLAUDE_TEXT, MCP_BODY } from './MCPDemo'
 
 const { width, height, padding } = WEB_BODY
 const RIGHT = width - padding
@@ -512,111 +512,180 @@ export function ProductAnalyticsCLIDemo(): JSX.Element {
     )
 }
 
-const TOOLS_Y = 56
-const TOOL_WIDTHS = [120, 96]
-const APP_Y = TOOLS_Y + 28 + TOOL_WIDTHS.length * 24 + 12
-const CHART_TOP = APP_Y + 32
-const CHART_HEIGHT = 92
-const BAR_WIDTH = 120
+// An engineer asks Claude how their new search feature is landing. Claude runs a trends query with the PostHog
+// connector, shows the result as an MCP app, and answers.
+const PLANS = [
+    { label: 'Team', share: 1, value: '1,120' },
+    { label: 'Free', share: 640 / 1120, value: '640' },
+    { label: 'Enterprise', share: 380 / 1120, value: '380' },
+]
+const PREAMBLE = ["I'll check your PostHog data for the new search."]
+const ANSWER = ['2,140 people used search this week. Most of them are on the Team plan.']
+const ANSWER_BOLD_WORDS = 2
+const USING_POSTHOG = 'Using PostHog: Execute PostHog command'
+const USED_POSTHOG = 'Used PostHog'
+const WORD_MS = 60
+const TOOL_AT = 700
+const TOOL_DONE_AT = 2100
+const APP_AT = 2200
+const ANSWER_AT = 2900
+const MCP_NOTE_AT = ANSWER_AT + ANSWER.join(' ').split(' ').length * WORD_MS + 500
+const MCP_END_MS = MCP_NOTE_AT + 1200
+const wordTimes = (lines: string[], at: number) =>
+    lines
+        .join(' ')
+        .split(' ')
+        .map((_, index) => at + index * WORD_MS)
+const MCP_BOUNDARIES = [
+    ...wordTimes(PREAMBLE, 0),
+    TOOL_AT,
+    TOOL_DONE_AT,
+    APP_AT,
+    ...wordTimes(ANSWER, ANSWER_AT),
+    MCP_NOTE_AT,
+    MCP_END_MS,
+]
 
-export function ProductAnalyticsMCPDemo(): JSX.Element {
+const TOOL_Y = 30
+const APP_Y = 64
+const APP_BARS_Y = APP_Y + 36
+const APP_BOTTOM = APP_BARS_Y + barListHeight(PLANS.length) + 34
+const ANSWER_Y = APP_BOTTOM + 26
+const ANSWER_LINE = 24
+const CLAUDE_SERIF = "Georgia, 'Times New Roman', serif"
+// The tool row's font is not monospaced, so the chevron's place comes from an average character width.
+const TOOL_CHAR_WIDTH = 6.4
+
+/** The words of `lines` that Claude has streamed by `elapsed`, as lines of words. */
+function streamed(lines: string[], at: number, elapsed: number): string[][] {
+    let shown = elapsed < at ? 0 : Math.floor((elapsed - at) / WORD_MS) + 1
+    return lines
+        .map((line) => {
+            const words = line.split(' ')
+            const visible = words.slice(0, Math.max(0, shown))
+            shown -= words.length
+            return visible
+        })
+        .filter((words) => words.length)
+}
+
+/** Claude's reply: a PostHog tool call, the result as an MCP app, the answer, and a note on the chart. */
+export function ProductAnalyticsMCPReply(): JSX.Element {
     const current = useCurrentProduct()
-    const CurrentIcon = current?.Icon
-    const appBottom = CHART_TOP + CHART_HEIGHT + 38
+    const colorClass = `text-${current?.color}`
+    const ref = useRef<SVGGElement>(null)
+    const elapsed = useEventClock(ref, {
+        loopMs: MCP_END_MS,
+        boundaries: MCP_BOUNDARIES,
+        restingMs: MCP_END_MS,
+        loop: false,
+        active: useContext(DemoActive),
+    })
+    const toolDone = elapsed >= TOOL_DONE_AT
+    const toolLabel = toolDone ? USED_POSTHOG : USING_POSTHOG
+    const toolX = toolDone ? 0 : 24
+    let answerWord = 0
 
     return (
-        <>
-            <rect x={MCP_BODY.width - 290} y={12} width={290} height={32} rx={12} className={CLAUDE_BUBBLE} />
-            <text x={MCP_BODY.width - 276} y={32} fontSize={13} className={CLAUDE_TEXT}>
-                Build a signup funnel for last week
-            </text>
+        <g ref={ref}>
+            {streamed(PREAMBLE, 0, elapsed).map((words, index) => (
+                <text key={index} y={14} fontSize={14} fontFamily={CLAUDE_SERIF} className={CLAUDE_TEXT}>
+                    {words.join(' ')}
+                </text>
+            ))}
 
-            <rect
-                y={TOOLS_Y}
-                width={MCP_BODY.width}
-                height={28 + TOOL_WIDTHS.length * 24 + 4}
-                rx={8}
-                fill="none"
-                className={CLAUDE_STROKE}
-                vectorEffect="non-scaling-stroke"
-            />
-            {CurrentIcon && (
-                <CurrentIcon x={12} y={TOOLS_Y + 7} width={14} height={14} className={`text-${current.color}`} />
+            {elapsed >= TOOL_AT && (
+                <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                    {!toolDone && (
+                        <>
+                            <rect y={TOOL_Y} width={16} height={16} rx={2} className="fill-[#141413] dark:fill-white" />
+                            <image
+                                href="/brand/posthog-logomark.svg"
+                                x={2}
+                                y={TOOL_Y + 2}
+                                width={12}
+                                height={12}
+                                className="brightness-0 invert dark:invert-0"
+                            />
+                        </>
+                    )}
+                    <text x={toolX} y={TOOL_Y + 12} fontSize={12} className={`${CLAUDE_TEXT} opacity-60`}>
+                        {toolLabel}
+                    </text>
+                    <path
+                        d={`M${toolX + toolLabel.length * TOOL_CHAR_WIDTH + 6} ${TOOL_Y + 4.5} l3 3.5 l-3 3.5`}
+                        fill="none"
+                        strokeWidth={1.25}
+                        className="stroke-[#141413] opacity-60 dark:stroke-[#F5F4ED]"
+                    />
+                </motion.g>
             )}
-            <text x={32} y={TOOLS_Y + 18} fontSize={12} className={CLAUDE_TEXT}>
-                <tspan fontWeight={600}>PostHog</tspan>
-                <tspan className="opacity-60"> · 2 of 2 tools used</tspan>
-            </text>
-            <line
-                x2={MCP_BODY.width}
-                y1={TOOLS_Y + 28}
-                y2={TOOLS_Y + 28}
-                className={CLAUDE_STROKE}
-                vectorEffect="non-scaling-stroke"
-            />
-            {TOOL_WIDTHS.map((toolWidth, index) => {
-                const y = TOOLS_Y + 28 + index * 24
-                return (
-                    <g key={index}>
-                        <Block x={12} y={y + 9} width={toolWidth} height={8} />
-                        <path
-                            d={`M${MCP_BODY.width - 24} ${y + 13} l3 3 l6 -6`}
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth={2}
-                            className="text-green"
-                        />
-                    </g>
-                )
-            })}
 
-            <rect
-                y={APP_Y}
-                width={MCP_BODY.width}
-                height={appBottom - APP_Y}
-                rx={12}
-                className={CLAUDE_CARD}
-                vectorEffect="non-scaling-stroke"
-            />
-            <Block x={12} y={APP_Y + 12} width={120} height={8} />
-            {FUNNEL_STEPS.map(({ conversion }, index) => {
-                const x = 24 + index * (BAR_WIDTH + 40)
-                const barHeight = (CHART_HEIGHT * parseInt(conversion)) / 100
-                return (
-                    <g key={index}>
-                        <Block x={x} y={CHART_TOP} width={BAR_WIDTH} height={CHART_HEIGHT} rx={2} />
-                        <rect
-                            x={x}
-                            y={CHART_TOP + CHART_HEIGHT - barHeight}
-                            width={BAR_WIDTH}
-                            height={barHeight}
-                            rx={2}
-                            fill="currentColor"
-                            className={`text-${current?.color}`}
-                        />
-                    </g>
-                )
-            })}
-            <line
-                x2={MCP_BODY.width}
-                y1={appBottom - 26}
-                y2={appBottom - 26}
-                className={CLAUDE_STROKE}
-                vectorEffect="non-scaling-stroke"
-            />
-            <text
-                x={MCP_BODY.width - 12}
-                y={appBottom - 9}
-                fontSize={11}
-                textAnchor="end"
-                textDecoration="underline"
-                className={`${CLAUDE_TEXT} opacity-80`}
-            >
-                View in PostHog
-            </text>
+            {elapsed >= APP_AT && (
+                <motion.g initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+                    <rect
+                        y={APP_Y}
+                        width={MCP_BODY.width}
+                        height={APP_BOTTOM - APP_Y}
+                        rx={12}
+                        className={CLAUDE_CARD}
+                        vectorEffect="non-scaling-stroke"
+                    />
+                    <text x={12} y={APP_Y + 22} fontSize={12} className={CLAUDE_TEXT}>
+                        <tspan fontWeight={600}>New search users by plan</tspan>
+                        <tspan className="opacity-60"> · This week</tspan>
+                    </text>
+                    <BarList x={12} y={APP_BARS_Y} width={MCP_BODY.width - 24} rows={PLANS} colorClass={colorClass} />
+                    <line
+                        x2={MCP_BODY.width}
+                        y1={APP_BOTTOM - 26}
+                        y2={APP_BOTTOM - 26}
+                        className={CLAUDE_STROKE}
+                        vectorEffect="non-scaling-stroke"
+                    />
+                    <text
+                        x={MCP_BODY.width - 12}
+                        y={APP_BOTTOM - 9}
+                        fontSize={11}
+                        textAnchor="end"
+                        textDecoration="underline"
+                        className={`${CLAUDE_TEXT} opacity-80`}
+                    >
+                        View in PostHog
+                    </text>
+                </motion.g>
+            )}
 
-            <Block x={0} y={appBottom + 14} width={360} height={8} />
-            <Block x={0} y={appBottom + 30} width={240} height={8} />
-        </>
+            {streamed(ANSWER, ANSWER_AT, elapsed).map((words, index) => (
+                <text
+                    key={index}
+                    y={ANSWER_Y + index * ANSWER_LINE}
+                    fontSize={14}
+                    fontFamily={CLAUDE_SERIF}
+                    className={CLAUDE_TEXT}
+                >
+                    {words.map((word) => (
+                        <tspan key={answerWord} fontWeight={answerWord++ < ANSWER_BOLD_WORDS ? 700 : 400}>
+                            {word}{' '}
+                        </tspan>
+                    ))}
+                </text>
+            ))}
+
+            {elapsed >= MCP_NOTE_AT && (
+                <Note
+                    x={-132}
+                    y={APP_BARS_Y - 8}
+                    rotate={-6}
+                    path={arrow(
+                        { x: -70, y: APP_BARS_Y + 2 },
+                        { x: -30, y: APP_BARS_Y + 22 },
+                        { x: 4, y: APP_BARS_Y + 12 }
+                    )}
+                >
+                    Team loves it
+                </Note>
+            )}
+        </g>
     )
 }
