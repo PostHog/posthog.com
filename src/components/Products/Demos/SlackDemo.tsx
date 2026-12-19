@@ -330,12 +330,12 @@ export default function SlackDemo(): JSX.Element {
                     {elapsed >= NOTE_AT && (
                         <Note
                             key="thread"
-                            x={MAIN_X + 72}
+                            x={MAIN_X + 100}
                             y={180}
                             rotate={-4}
                             path={arrow(
-                                { x: MAIN_X + 150, y: 184 },
-                                { x: MAIN_X + 156, y: HEADER_HEIGHT + 231 },
+                                { x: MAIN_X + 190, y: 184 },
+                                { x: MAIN_X + 194, y: HEADER_HEIGHT + 231 },
                                 { x: THREAD_X + 86, y: HEADER_HEIGHT + 231 }
                             )}
                         >

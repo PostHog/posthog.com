@@ -8,16 +8,16 @@ import { BarList, FunnelBars, funnelColumnX, RetentionGrid, TrendLine } from './
 import { arrow, Note } from './Annotations'
 import { WEB_BODY } from './WebDemo'
 import { PANE_MUTED, PANE_RULE, PANE_TEXT, SLACK_REPLY } from './SlackDemo'
-import { CLI_BODY, Output, Prompt, TERMINAL_MUTED, TERMINAL_RULE, TERMINAL_TEXT } from './CLIDemo'
+import { CLI_BODY, Prompt, TERMINAL_MUTED, TERMINAL_RULE, TERMINAL_TEXT } from './CLIDemo'
 import { CLAUDE_BUBBLE, CLAUDE_CARD, CLAUDE_STROKE, CLAUDE_TEXT, MCP_BODY } from './MCPDemo'
 
 const { width, height, padding } = WEB_BODY
 const RIGHT = width - padding
 
 const FUNNEL_STEPS = [
-    { name: 'Signed up', width: 96, users: 1240 },
-    { name: 'Created project', width: 120, users: 1010 },
-    { name: 'Invited teammate', width: 88, users: 290 },
+    { name: 'Signed up', users: 1240 },
+    { name: 'Created project', users: 1010 },
+    { name: 'Invited teammate', users: 290 },
 ].map((step, _, steps) => ({
     ...step,
     share: step.users / steps[0].users,
@@ -347,58 +347,168 @@ export function ProductAnalyticsSlackReply(): JSX.Element {
     )
 }
 
-const TABLE_TOP = 64
-const ROW_HEIGHT = 24
-const USERS_RIGHT = CLI_BODY.padding + 300
-const CONVERSION_RIGHT = CLI_BODY.padding + 440
+// An engineer checks from the terminal that their fix for Tuesday's checkout bug worked. The query is typed
+// inside the quotes over several lines, so each line after the first starts at the shell's `>` prompt.
+const COMMAND = [
+    'hog query run "',
+    'SELECT toDate(timestamp) AS day, count() AS checkouts',
+    'FROM events',
+    "WHERE event = 'checkout_completed'",
+    '  AND timestamp >= now() - INTERVAL 7 DAY',
+    'GROUP BY day',
+    'ORDER BY day"',
+]
+const CHECKOUTS_BY_DAY = [
+    { day: '2026-12-07', checkouts: 842 },
+    { day: '2026-12-08', checkouts: 311 },
+    { day: '2026-12-09', checkouts: 97 },
+    { day: '2026-12-10', checkouts: 104 },
+    { day: '2026-12-11', checkouts: 829 },
+    { day: '2026-12-12', checkouts: 801 },
+    { day: '2026-12-13', checkouts: 856 },
+]
+// The terminal font is monospaced, so the cursor's place comes from the character count.
+const CHAR_WIDTH = 7.8
+const TERMINAL_LINE = 20
+// The query is long, so it types faster than the Slack prompt to keep the demo close to the others' length.
+const CHAR_MS = 16
+const LINE_PAUSE_MS = 100
+/** When each character of the command is typed: one at a time, with a pause at each line break. */
+const TYPE_TIMES = COMMAND.flatMap((line, lineIndex) => {
+    const before = COMMAND.slice(0, lineIndex).join('').length
+    return line.split('').map((_, index) => 600 + (before + index) * CHAR_MS + lineIndex * LINE_PAUSE_MS)
+})
+const RUN_AT = TYPE_TIMES[TYPE_TIMES.length - 1] + 400
+const ROWS_AT = RUN_AT + 700
+const ROW_MS = 110
+const ROW_TIMES = CHECKOUTS_BY_DAY.map((_, index) => ROWS_AT + index * ROW_MS)
+const DONE_AT = ROWS_AT + CHECKOUTS_BY_DAY.length * ROW_MS
+const CLI_END_MS = DONE_AT + 3100
+
+const COMMAND_Y = 32
+const HEADER_Y = COMMAND_Y + (COMMAND.length - 1) * TERMINAL_LINE + 32
+const ROWS_Y = HEADER_Y + 32
+const ROW_STEP = 22
+const PROMPT_Y = ROWS_Y + (CHECKOUTS_BY_DAY.length - 1) * ROW_STEP + 36
+const DAY_X = CLI_BODY.padding
+const CHECKOUTS_RIGHT = DAY_X + 190
+const rowY = (index: number) => ROWS_Y + index * ROW_STEP
+
+const rowNote = (at: number, row: number, text: string) => ({
+    at,
+    x: CHECKOUTS_RIGHT + 100,
+    y: rowY(row) + 12,
+    rotate: -4,
+    path: arrow(
+        { x: CHECKOUTS_RIGHT + 92, y: rowY(row) + 6 },
+        { x: CHECKOUTS_RIGHT + 50, y: rowY(row) + 8 },
+        { x: CHECKOUTS_RIGHT + 12, y: rowY(row) - 2 }
+    ),
+    text,
+})
+const CLI_NOTES = [rowNote(DONE_AT + 600, 1, 'broke here'), rowNote(DONE_AT + 1800, 4, 'fixed it!')]
+
+const CLI_BOUNDARIES = [...TYPE_TIMES, RUN_AT, ...ROW_TIMES, DONE_AT, ...CLI_NOTES.map(({ at }) => at)]
+
+const Cursor = ({ x, y }: { x: number; y: number }) => (
+    <rect x={x} y={y - 12} width={8} height={15} className="fill-[#EDEDED]" />
+)
+
+/** The terminal session: a HogQL query typed at the prompt, its rows printed one at a time, then notes on the rows. */
 export function ProductAnalyticsCLIDemo(): JSX.Element {
-    const rowsBottom = TABLE_TOP + 46 + (FUNNEL_STEPS.length - 1) * ROW_HEIGHT
+    const ref = useRef<SVGGElement>(null)
+    const elapsed = useEventClock(ref, {
+        loopMs: CLI_END_MS,
+        boundaries: CLI_BOUNDARIES,
+        restingMs: CLI_END_MS,
+        loop: false,
+        active: useContext(DemoActive),
+    })
+
+    const typedChars = TYPE_TIMES.filter((at) => at <= elapsed).length
+    const lines = COMMAND.reduce<string[]>((typed, line) => {
+        const used = typed.join('').length
+        return used < typedChars || typed.length === 0 ? [...typed, line.slice(0, typedChars - used)] : typed
+    }, [])
+    const shownRows = ROW_TIMES.filter((at) => at <= elapsed).length
 
     return (
-        <>
-            <Prompt y={32}>
-                <text x={0} y={32} fontSize={13} className={TERMINAL_TEXT}>
-                    hog query run
-                </text>
-                <Output x={112} y={23} width={240} />
-            </Prompt>
-
-            <text x={CLI_BODY.padding} y={TABLE_TOP + 12} fontSize={13} className={TERMINAL_MUTED}>
-                step
-            </text>
-            <text x={USERS_RIGHT} y={TABLE_TOP + 12} fontSize={13} textAnchor="end" className={TERMINAL_MUTED}>
-                users
-            </text>
-            <text x={CONVERSION_RIGHT} y={TABLE_TOP + 12} fontSize={13} textAnchor="end" className={TERMINAL_MUTED}>
-                conversion
-            </text>
-            <line
-                x1={CLI_BODY.padding}
-                x2={CONVERSION_RIGHT}
-                y1={TABLE_TOP + 22}
-                y2={TABLE_TOP + 22}
-                className={TERMINAL_RULE}
-                vectorEffect="non-scaling-stroke"
-            />
-            {FUNNEL_STEPS.map(({ width, users, conversion }, index) => {
-                const y = TABLE_TOP + 46 + index * ROW_HEIGHT
+        <g ref={ref}>
+            {lines.map((line, index) => {
+                const y = COMMAND_Y + index * TERMINAL_LINE
                 return (
                     <g key={index}>
-                        <Output x={CLI_BODY.padding} y={y - 9} width={width} />
-                        <text x={USERS_RIGHT} y={y} fontSize={13} textAnchor="end" className={TERMINAL_TEXT}>
-                            {users.toLocaleString('en-US')}
+                        {index === 0 ? (
+                            <Prompt y={y} />
+                        ) : (
+                            <text x={CLI_BODY.padding} y={y} fontSize={13} className={TERMINAL_MUTED}>
+                                &gt;
+                            </text>
+                        )}
+                        <text
+                            x={CLI_BODY.padding + 16}
+                            y={y}
+                            fontSize={13}
+                            style={{ whiteSpace: 'pre' }}
+                            className={TERMINAL_TEXT}
+                        >
+                            {line}
                         </text>
-                        <text x={CONVERSION_RIGHT} y={y} fontSize={13} textAnchor="end" className={TERMINAL_TEXT}>
-                            {conversion}
-                        </text>
+                        {index === lines.length - 1 && elapsed < RUN_AT && (
+                            <Cursor x={CLI_BODY.padding + 16 + line.length * CHAR_WIDTH + 2} y={y} />
+                        )}
                     </g>
                 )
             })}
 
-            <Prompt y={rowsBottom + 40}>
-                <rect x={0} y={rowsBottom + 28} width={8} height={15} className="fill-[#EDEDED]" />
-            </Prompt>
-        </>
+            {elapsed >= RUN_AT && elapsed < ROWS_AT && (
+                <text x={DAY_X} y={HEADER_Y} fontSize={13} className={TERMINAL_MUTED}>
+                    Running query…
+                </text>
+            )}
+
+            {shownRows > 0 && (
+                <>
+                    <text x={DAY_X} y={HEADER_Y} fontSize={13} className={TERMINAL_MUTED}>
+                        day
+                    </text>
+                    <text x={CHECKOUTS_RIGHT} y={HEADER_Y} fontSize={13} textAnchor="end" className={TERMINAL_MUTED}>
+                        checkouts
+                    </text>
+                    <line
+                        x1={DAY_X}
+                        x2={CHECKOUTS_RIGHT}
+                        y1={HEADER_Y + 10}
+                        y2={HEADER_Y + 10}
+                        className={TERMINAL_RULE}
+                        vectorEffect="non-scaling-stroke"
+                    />
+                </>
+            )}
+            {CHECKOUTS_BY_DAY.slice(0, shownRows).map(({ day, checkouts }, index) => (
+                <g key={day}>
+                    <text x={DAY_X} y={rowY(index)} fontSize={13} className={TERMINAL_TEXT}>
+                        {day}
+                    </text>
+                    <text x={CHECKOUTS_RIGHT} y={rowY(index)} fontSize={13} textAnchor="end" className={TERMINAL_TEXT}>
+                        {checkouts}
+                    </text>
+                </g>
+            ))}
+
+            {elapsed >= DONE_AT && (
+                <>
+                    <Prompt y={PROMPT_Y} />
+                    <Cursor x={CLI_BODY.padding + 16} y={PROMPT_Y} />
+                </>
+            )}
+
+            {CLI_NOTES.filter(({ at }) => elapsed >= at).map(({ at, text, ...note }) => (
+                <Note key={at} {...note}>
+                    {text}
+                </Note>
+            ))}
+        </g>
     )
 }
 

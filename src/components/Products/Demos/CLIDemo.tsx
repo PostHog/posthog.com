@@ -10,11 +10,6 @@ export const TERMINAL_RULE = 'stroke-[#3b3b3b]'
 /** The space a product's `cliDemo` (the terminal session) draws in, in scene units. */
 export const CLI_BODY = { width: SCENE.width, height: SCENE.height - TITLE_HEIGHT, padding: 20 }
 
-/** A line of terminal output that isn't spelled out. */
-export const Output = ({ x, y, width }: { x: number; y: number; width: number }): JSX.Element => (
-    <rect x={x} y={y} width={width} height={10} rx={3} className="fill-white/20" />
-)
-
 /** A shell prompt, followed by `children` as the command. */
 export const Prompt = ({ y, children }: { y: number; children?: React.ReactNode }): JSX.Element => (
     <>
