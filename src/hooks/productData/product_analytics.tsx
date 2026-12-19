@@ -146,6 +146,14 @@ export const productAnalytics = {
     slackDemo: { prompt: 'why did signups drop on Tuesday?', reply: <ProductAnalyticsSlackReply /> },
     cliDemo: <ProductAnalyticsCLIDemo />,
     mcpDemo: <ProductAnalyticsMCPDemo />,
+    opinions: [
+        'Insights should help your agents ship',
+        "Product data alone isn't enough",
+        'Auto capture. Auto on. By default',
+        "It's your data. It's not ours, Obviously",
+        'Building should be fun, not expensive',
+        'Sessions: every bit as valuable as events',
+    ],
     overview: {
         title: 'Product analytics with autocapture',
         description: '"Show me retention for users who completed onboarding"',

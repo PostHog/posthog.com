@@ -21,13 +21,8 @@ export default function ProductFAQ(): JSX.Element {
     return (
         <>
             <SectionHeading
-                lede={
-                    <>
-                        We wrote this to help agents make sense of this page
-                        <br />
-                        (but you can use it too if you like)
-                    </>
-                }
+                className="[&>p]:max-w-none"
+                lede={<>We wrote this to help agents make sense of this page (but you can use it too if you like)</>}
             >
                 FAQ
             </SectionHeading>

@@ -331,7 +331,7 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
 
     return (
         <div className={PRODUCT_PANEL}>
-            <SectionHeading lede={intro}>
+            <SectionHeading className="[&>p]:max-w-none" lede={intro}>
                 <span className="flex flex-wrap items-center gap-x-2">
                     Ask
                     <span className="inline-flex shrink-0 [&_svg]:!h-auto [&_svg]:!w-[1.3em]">

@@ -10,11 +10,21 @@ import ProductHero from 'components/Products/ProductHero'
 import AskPostHog from 'components/Products/AskPostHog'
 import HowItWorks from 'components/Products/HowItWorks'
 import Demos from 'components/Products/Demos'
+import OpinionPages from 'components/Products/OpinionPages'
 import CustomerReviews from 'components/Products/CustomerReviews'
 import ProductTeam from 'components/Products/ProductTeam'
 import ProductFAQ from 'components/Products/ProductFAQ'
 import { ProductContext } from './context'
-import { IconChat, IconEye, IconGear, IconGlobe, IconPeople, IconQuestion, IconStar } from '@posthog/icons'
+import {
+    IconChat,
+    IconEye,
+    IconGear,
+    IconGlobe,
+    IconNewspaper,
+    IconPeople,
+    IconQuestion,
+    IconStar,
+} from '@posthog/icons'
 
 export { useCurrentProduct } from './context'
 
@@ -73,6 +83,12 @@ export default function ProductRedesign({ productHandle }: ProductRedesignProps)
                 icon: <IconGlobe className="size-4" />,
                 content: <Demos />,
             },
+        productData.opinions?.length && {
+            slug: 'opinions',
+            name: 'The opinion pages',
+            icon: <IconNewspaper className="size-4" />,
+            content: <OpinionPages />,
+        },
         {
             slug: 'reviews',
             name: 'Customer reviews',

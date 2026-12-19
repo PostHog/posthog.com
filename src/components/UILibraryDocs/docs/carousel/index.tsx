@@ -109,6 +109,12 @@ export const doc: ComponentDoc = {
                     description: 'Receives the zero-based index at the active scroll stop.',
                 },
                 {
+                    name: 'gap',
+                    type: 'string',
+                    defaultValue: "'1rem'",
+                    description: 'Sets the space between slides. A percentage is of the carousel width.',
+                },
+                {
                     name: 'className / slideClassName',
                     type: 'string',
                     description: 'Adds classes to the region or each slide.',

@@ -18,6 +18,7 @@ export type CarouselProps = {
     arrows?: boolean
     loop?: boolean
     align?: 'start' | 'center'
+    gap?: string
     className?: string
     slideClassName?: string
     onActiveIndexChange?: (index: number) => void
@@ -67,6 +68,7 @@ export function Carousel({
     arrows = false,
     loop = true,
     align = 'start',
+    gap = SLIDE_GAP,
     className,
     slideClassName,
     onActiveIndexChange,
@@ -307,7 +309,7 @@ export function Carousel({
                     )}
                     style={
                         {
-                            '--carousel-gap': SLIDE_GAP,
+                            '--carousel-gap': gap,
                             '--carousel-peek': peeking ? PEEK_WIDTH : '0px',
                             '--carousel-peek-gaps': peeking ? 1 : 0,
                         } as CSSProperties
