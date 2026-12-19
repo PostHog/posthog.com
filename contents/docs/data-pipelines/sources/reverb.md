@@ -13,7 +13,7 @@ import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import SyncModes from "../\_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The Reverb connector syncs orders, listings, payouts, payments, refund requests, offers, conversations, and received feedback into the PostHog data warehouse, so you can analyze them alongside your product data.
+The Reverb connector syncs orders, listings, payouts, payments, refund requests, offers, conversations, received feedback, and promotional sales into the PostHog data warehouse, so you can analyze them alongside your product data.
 
 ## Prerequisites
 
@@ -42,6 +42,8 @@ Orders, Payouts, and RefundRequests support incremental sync. All other Reverb t
 <SourceParameters />
 
 ## Supported tables
+
+The `SellerSales` table holds the promotional sales that your shop creates, whether active, upcoming, or ended. It comes from the Reverb `/api/sales/seller` endpoint and syncs with full refresh. Reverb-sponsored site-wide sales are not included.
 
 <SourceTables />
 
