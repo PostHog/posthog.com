@@ -1,7 +1,7 @@
 import React, { useContext, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ticks, useEventClock } from 'components/Home/DataStory/timeline'
-import { DemoActive } from './active'
+import { DemoActive, DemoResting } from './active'
 import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
 import { arrow, Note } from './Annotations'
 import { Block, Scene, SCENE } from './Skeleton'
@@ -98,6 +98,7 @@ export default function SlackDemo(): JSX.Element {
         restingMs: END_MS,
         loop: false,
         active: useContext(DemoActive),
+        rest: useContext(DemoResting),
     })
     const message = `${MENTION} ${current?.slackDemo?.prompt ?? ''}`
     const typed = message.slice(0, Math.max(0, Math.floor((elapsed - TYPE_AT) / 100) * CHARS_PER_TICK))

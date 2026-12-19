@@ -25,7 +25,16 @@ export function useEventClock(
         restingMs,
         loop = true,
         active = true,
-    }: { loopMs: number; boundaries: number[]; restingMs: number; loop?: boolean; active?: boolean }
+        rest = false,
+    }: {
+        loopMs: number
+        boundaries: number[]
+        restingMs: number
+        loop?: boolean
+        active?: boolean
+        /** Hold the last frame, as for reduced motion. */
+        rest?: boolean
+    }
 ): number {
     const inView = useInView(ref, { amount: 0.35 })
     const pageVisible = usePageVisible()
@@ -39,10 +48,10 @@ export function useEventClock(
             ),
         [boundaries, loopMs]
     )
-    const playing = active && inView && pageVisible && !shouldReduceMotion
+    const playing = active && inView && pageVisible && !shouldReduceMotion && !rest
 
     useEffect(() => {
-        if (shouldReduceMotion) {
+        if (shouldReduceMotion || rest) {
             setElapsed(restingMs)
             return
         }
@@ -73,7 +82,7 @@ export function useEventClock(
             window.clearTimeout(timer)
             position.current = Math.min(clockPosition(), loopMs)
         }
-    }, [playing, shouldReduceMotion, restingMs, stops, loopMs, loop])
+    }, [playing, shouldReduceMotion, rest, restingMs, stops, loopMs, loop])
 
     return elapsed
 }

@@ -1,10 +1,9 @@
 import React, { CSSProperties, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { IconArrowLeft, IconArrowRight, IconX } from '@posthog/icons'
-import { FloatingIconButton } from 'components/UI/FloatingButton'
-import { Chip } from 'components/UI/Chip'
+import { FloatingButtonGroup, FloatingIconButton } from 'components/UI/FloatingButton'
 import { cn } from '../../../utils'
-import { DemoActive } from './active'
+import { DemoActive, DemoResting } from './active'
 import './carousel.css'
 
 /** Each window and its slide share a name, so a View Transition moves every window into its place in the carousel and back. */
@@ -17,7 +16,7 @@ export const popName = (index: number): string => `${POP_TRANSITION}-${index}`
 
 type Slide = { name: string; Demo: () => JSX.Element }
 
-/** The demos, full screen. The current slide plays; the slides beside it are smaller, dim, and hold still. */
+/** The demos, full screen. The current slide plays; the slides beside it are smaller, dim, and show their last frame. */
 export default function DemoCarousel({
     slides,
     order,
@@ -49,9 +48,9 @@ export default function DemoCarousel({
             data-scheme="primary"
             aria-label={`${slides[index].name} demo`}
             onClick={(event) => event.target === event.currentTarget && onClose()}
-            className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/50"
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/75 backdrop-blur-md"
         >
-            <div className="relative aspect-[8/5] w-[min(88vw,calc(82vh*8/5))]">
+            <div className="@container relative -mt-12 aspect-[8/5] w-[min(92vw,calc(76vh*8/5))]">
                 {slides.map(({ name, Demo }, slide) => {
                     const offset = slide - index
                     const current = offset === 0
@@ -71,21 +70,42 @@ export default function DemoCarousel({
                                 } as CSSProperties
                             }
                             className={cn(
-                                'absolute inset-0 overflow-hidden rounded-lg bg-primary shadow-xl transition-[transform,opacity,filter] duration-300 ease-out',
+                                'absolute inset-0 overflow-hidden rounded-[clamp(6px,2.25cqw,20px)] shadow-xl transition-[transform,opacity,filter] duration-300 ease-out',
                                 WINDOW_EDGE,
                                 !current && 'cursor-pointer brightness-[0.7]',
                                 Math.abs(offset) > 1 && 'pointer-events-none opacity-0'
                             )}
                         >
                             <DemoActive.Provider value={current}>
-                                <Demo key={String(current)} />
+                                <DemoResting.Provider value={!current}>
+                                    <Demo key={String(current)} />
+                                </DemoResting.Provider>
                             </DemoActive.Provider>
                         </div>
                     )
                 })}
-                <Chip className="absolute left-1/2 top-full mt-4 -translate-x-1/2 border-0 shadow-sm">
-                    {slides[index].name}
-                </Chip>
+                <FloatingButtonGroup
+                    aria-label="Demos"
+                    className="absolute left-1/2 top-full mt-5 -translate-x-1/2 shadow-lg"
+                >
+                    <FloatingIconButton
+                        type="button"
+                        aria-label="Previous demo"
+                        disabled={index === 0}
+                        onClick={() => onSelect(index - 1)}
+                        icon={<IconArrowLeft />}
+                    />
+                    <span aria-live="polite" className="min-w-24 px-2 text-center text-sm font-semibold text-primary">
+                        {slides[index].name}
+                    </span>
+                    <FloatingIconButton
+                        type="button"
+                        aria-label="Next demo"
+                        disabled={index === slides.length - 1}
+                        onClick={() => onSelect(index + 1)}
+                        icon={<IconArrowRight />}
+                    />
+                </FloatingButtonGroup>
             </div>
             <FloatingIconButton
                 type="button"
@@ -95,24 +115,6 @@ export default function DemoCarousel({
                 icon={<IconX />}
                 className="absolute right-4 top-4 z-10"
             />
-            {index > 0 && (
-                <FloatingIconButton
-                    type="button"
-                    aria-label="Previous demo"
-                    onClick={() => onSelect(index - 1)}
-                    icon={<IconArrowLeft />}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 z-10"
-                />
-            )}
-            {index < slides.length - 1 && (
-                <FloatingIconButton
-                    type="button"
-                    aria-label="Next demo"
-                    onClick={() => onSelect(index + 1)}
-                    icon={<IconArrowRight />}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 z-10"
-                />
-            )}
         </div>,
         document.body
     )

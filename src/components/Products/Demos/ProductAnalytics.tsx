@@ -1,7 +1,7 @@
 import React, { useContext, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { ticks, useEventClock } from 'components/Home/DataStory/timeline'
-import { DemoActive } from './active'
+import { DemoActive, DemoResting } from './active'
 import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
 import { Card, Chevron } from './Skeleton'
 import { BarList, barListHeight, FunnelBars, funnelColumnX, RetentionGrid, TrendLine } from './Charts'
@@ -140,6 +140,7 @@ export function ProductAnalyticsWebDemo(): JSX.Element {
         restingMs: END_MS,
         loop: false,
         active: useContext(DemoActive),
+        rest: useContext(DemoResting),
     })
 
     const colorClass = `text-${current?.color}`
@@ -423,6 +424,7 @@ export function ProductAnalyticsCLIDemo(): JSX.Element {
         restingMs: CLI_END_MS,
         loop: false,
         active: useContext(DemoActive),
+        rest: useContext(DemoResting),
     })
 
     const typedChars = TYPE_TIMES.filter((at) => at <= elapsed).length
@@ -580,6 +582,7 @@ export function ProductAnalyticsMCPReply(): JSX.Element {
         restingMs: MCP_END_MS,
         loop: false,
         active: useContext(DemoActive),
+        rest: useContext(DemoResting),
     })
     const toolDone = elapsed >= TOOL_DONE_AT
     const toolLabel = toolDone ? USED_POSTHOG : USING_POSTHOG

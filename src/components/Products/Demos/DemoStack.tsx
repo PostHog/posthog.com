@@ -95,6 +95,10 @@ const SURFACES: { name: string; Icon: () => JSX.Element; Demo: () => JSX.Element
 // Every card is 8:5, like a demo, so a demo shows whole in the stack, the grid, and the carousel. A card sets only
 // its top and sides, and its height follows its width. The stacked card is exactly two grid cards in size, so the
 // grid gap (1.5rem) is three cascade steps (0.5rem).
+// A card's corners scale with its width (cqw is a percent of the stack's width), like the demo inside it. A grid card
+// is half as wide as a stacked one, so its radius is half too.
+const STACKED_RADIUS = 'rounded-[clamp(6px,2.25cqw,20px)]'
+const SPREAD_RADIUS = 'rounded-[clamp(4px,1.125cqw,10px)]'
 const STACKED = ['top-0 left-0 right-6', 'top-2 left-2 right-4', 'top-4 left-4 right-2', 'top-6 left-6 right-0']
 
 // The bottom row starts one grid card (8:5 of half the width, less half the 1.5rem gap) plus the gap down.
@@ -172,7 +176,9 @@ export default function DemoStack(): JSX.Element {
                                 } as CSSProperties
                             }
                             className={`absolute aspect-[8/5] origin-bottom-right overflow-hidden ${WINDOW_EDGE} bg-primary text-left shadow-md transition-[inset,transform,box-shadow,border-radius,filter] duration-300 ease-out ${
-                                stacked ? `rounded-lg ${STACKED[rank]} ${DEPTH[rank]}` : `rounded-md ${SPREAD[index]}`
+                                stacked
+                                    ? `${STACKED_RADIUS} ${STACKED[rank]} ${DEPTH[rank]}`
+                                    : `${SPREAD_RADIUS} ${SPREAD[index]}`
                             } ${
                                 open !== null ? 'invisible' : ''
                             } hover:-translate-y-1 hover:shadow-lg focus-visible:-translate-y-1 focus-visible:shadow-lg active:scale-[0.98]`}

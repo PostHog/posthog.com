@@ -4,7 +4,7 @@ import { ticks, useEventClock } from 'components/Home/DataStory/timeline'
 import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
 import { IconClaudeCode } from 'components/OSIcons'
 import { CLAUDE_CLAY } from 'components/Home/DataStory/Query/appIcons'
-import { DemoActive } from './active'
+import { DemoActive, DemoResting } from './active'
 import { Scene, SCENE } from './Skeleton'
 
 const TITLE_HEIGHT = 48
@@ -46,6 +46,7 @@ export default function MCPDemo(): JSX.Element {
         restingMs: endMs,
         loop: false,
         active: useContext(DemoActive),
+        rest: useContext(DemoResting),
     })
     const typed = prompt.slice(0, Math.max(0, Math.floor((elapsed - TYPE_AT) / 100) * CHARS_PER_TICK))
     const sent = elapsed >= sendAt

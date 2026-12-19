@@ -45,7 +45,7 @@ export const Scene = ({ children }: { children: React.ReactNode }): JSX.Element 
         preserveAspectRatio="xMidYMid slice"
         data-scheme="primary"
         aria-hidden
-        className="block size-full bg-primary"
+        className="block size-full"
     >
         {children}
     </svg>

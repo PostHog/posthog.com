@@ -18,6 +18,7 @@ export default function WebDemo(): JSX.Element {
 
     return (
         <Scene>
+            <Background width={SCENE.width} height={SCENE.height} />
             <g data-scheme="tertiary">
                 <Background x={0} y={0} width={SIDEBAR_WIDTH} height={SCENE.height} />
                 <Logo x={20} y={18} width={103} height={18} />
