@@ -15,7 +15,7 @@ Because Supabase uses the Postgres integration, you can also enable change data 
 
 To link Supabase:
 
-1. Go to the [Data pipeline page](https://app.posthog.com/data-management/sources) and the sources tab in PostHog
+1. Go to the [Sources page](https://app.posthog.com/data-management/sources) in PostHog
 2. Click **New source** and select Supabase
 3. Enter your Supabase connection details. To find your connection details, click **Connect** in the top bar of your Supabase dashboard, open the **Direct** tab, and pick **Session pooler** or **Direct connection** — the URL is shown at the bottom:
    - **Host:** The Session pooler hostname from Supabase, e.g. `aws-0-us-east-1.pooler.supabase.com`. Don't use the Project URL (`<ref>.supabase.co`) from your Supabase dashboard — that's the REST API endpoint, not a database host. Also avoid the direct database host (`db.<ref>.supabase.co`) which is IPv6-only and not reachable from PostHog.
@@ -33,7 +33,7 @@ To link Supabase:
    - **Require TLS through tunnel?** - Whether to require TLS encryption through the SSH tunnel. Enabled by default. Disable if your database does not support TLS.
 5. Click **Link**
 
-The data warehouse then starts syncing your Supabase data. You can see details and progress in the [sources tab](https://app.posthog.com/data-management/sources).
+The data warehouse then starts syncing your Supabase data. You can see details and progress on the [Sources page](https://app.posthog.com/data-management/sources).
 
 ## Configuration
 
@@ -49,7 +49,7 @@ By default, PostHog syncs all columns from each table. To sync only specific col
 
 You can also change column selection after setup:
 
-1. Go to the [sources tab](https://app.posthog.com/data-management/sources) and click your Supabase source.
+1. Go to the [Sources page](https://app.posthog.com/data-management/sources) and click your Supabase source.
 2. Click **Configure** next to any schema.
 3. Under **Columns**, select which columns to sync.
 
