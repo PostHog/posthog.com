@@ -1,0 +1,132 @@
+---
+title: Move from Brevo
+sidebar: Docs
+showTitle: true
+---
+
+import MCPInstallCTA from "components/MCPInstallCTA"
+import { CopyPrompt } from '../_snippets/switch-prompt'
+
+PostHog imports your Brevo blocked contacts, unsubscribes, consent groups, templates, campaigns, and contacts in one background import.
+
+Or let your agent do it. Connect the [PostHog MCP](/docs/workflows/mcp):
+
+<div className="not-prose my-4">
+  <MCPInstallCTA showDesktopLink={false} className="w-full" />
+</div>
+
+Then ask:
+
+<CopyPrompt prompt="Move our email from Brevo to PostHog." skill="migrating-from-email-providers" />
+
+## What moves
+
+| From Brevo | In PostHog |
+| --- | --- |
+| Hard bounces, spam complaints, and addresses your team blocked | [Suppression list](/docs/workflows/email/suppression). Blocks all email. |
+| Unsubscribes and blocklisted contacts | Opted out of all marketing email |
+| Consent groups, and who left each | Marketing [categories](/docs/workflows/email/opt-outs) and opt-outs |
+| Transactional templates | Templates, converted to Liquid. **Protect sensitive data** is on for each. |
+| Email campaigns | Draft templates, converted to Liquid. None of them send on their own. |
+| Contacts and lists | People matched by email, a cohort of all your contacts, and one for each list |
+| Blocked domains | Contacts the import brings over at those domains, and their subdomains, are blocked for all email |
+| Sending domains | Added to PostHog if you pick **Add sending domains**, otherwise a list of what to set up |
+
+Automations, SMS and WhatsApp campaigns, webhooks, send history, and stats stay in Brevo.
+
+## Run the import
+
+1. Create an API key in [Brevo](https://app.brevo.com/settings/keys/api). If your plan has restricted keys, give it **Read** access to **Account**, **Contacts**, **Email campaigns**, and **Transactional email**. PostHog only reads, and deletes the key when the import ends.
+2. Go to [**Messaging** > **Opt-outs**](https://app.posthog.com/workflows/opt-outs) and click **Import from another tool**.
+3. Pick **Brevo** and paste the key.
+4. Pick which **Campaigns** to import: drafts, paused and scheduled campaigns, those plus campaigns sent recently, or every campaign. Then pick what to import, and click **Start import**.
+
+The **Contacts** step needs **Blocked contacts** and **Unsubscribed contacts** in the same import, so no one who left in Brevo gets marketing email. Contacts who are blocklisted, haven't confirmed a double opt-in, or left a list stay out of its cohort. Each person the import creates or updates counts as an event on your bill.
+
+## Switch your sending
+
+### 1. Set up your domain
+
+[Set up your domain](/docs/workflows/domain) in PostHog, and publish its DNS records. PostHog needs its own records, even for a domain that already sends through Brevo. Keep Brevo's records until nothing sends through it.
+
+### 2. Move your transactional email
+
+Change your code one email at a time, starting with a low-risk one. You need a [project secret API key](/docs/workflows/transactional/send-from-code#create-an-api-key). These examples use Node.js. Each [SDK page](/docs/workflows/installation/quick-start#install-an-sdk) has the same send in its language.
+
+If your code writes the HTML, send it as it is. Name the email with a `templateKey`, so PostHog groups its metrics and logs.
+
+Before, with Brevo:
+
+```js
+await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "api-key": process.env.BREVO_API_KEY, "content-type": "application/json" },
+    body: JSON.stringify({
+        sender: { name: "Hedgebox", email: "security@hedgebox.net" },
+        to: [{ email: "jane@example.com" }],
+        subject: "Reset your password",
+        htmlContent: html,
+    }),
+})
+```
+
+After, with PostHog:
+
+```js
+import { PostHog } from "posthog-node"
+
+const posthog = new PostHog("<ph_project_token>", {
+    host: "<ph_client_api_host>",
+    secretKey: process.env.POSTHOG_PROJECT_SECRET_API_KEY,
+    enableLocalEvaluation: false,
+})
+
+const { error } = await posthog.emails.send({
+    from: "Hedgebox <security@hedgebox.net>",
+    to: "jane@example.com",
+    templateKey: "password-reset",
+    subject: "Reset your password",
+    html,
+    distinctId: userId,
+})
+```
+
+If you send a Brevo template, the import copied it into PostHog. The import doesn't make it transactional, because it can't tell which templates your app sends, and a transactional email skips opt-outs and the frequency cap. Open it in the [email library](/docs/workflows/email/library), [make it transactional](/docs/workflows/transactional/templates#use-an-existing-template), and copy its template ID from its **API** tab. The values you sent in `params` become its variables.
+
+Before, with Brevo:
+
+```js
+await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "api-key": process.env.BREVO_API_KEY, "content-type": "application/json" },
+    body: JSON.stringify({
+        to: [{ email: "jane@example.com" }],
+        templateId: 12,
+        params: { name: "Jane", plan: "Pro" },
+    }),
+})
+```
+
+After, with PostHog:
+
+```js
+const { error } = await posthog.emails.send({
+    to: "jane@example.com",
+    templateId: "<template_id>",
+    templateData: { name: "Jane", plan: "Pro" },
+    distinctId: userId,
+})
+```
+
+A send fails with `recipient_suppressed` when the address came over from Brevo's blocked contacts, or has hard-bounced since. Don't retry it. A spam complaint after the move blocks only marketing email. See [suppression list](/docs/workflows/email/suppression).
+
+### Watch for
+
+- **Contact attributes:** Brevo fills `{{ contact.FIRSTNAME }}` from the contact. PostHog reads the person property of the same name, and `first_name` and `last_name` for `FIRSTNAME` and `LASTNAME`. The **Contacts** step fills these in, so send them to PostHog for people who join later.
+- **Contact attributes in transactional email:** a send from your code gets no person properties, so a contact attribute in a template you make transactional prints nothing. Before you make one transactional, change each contact attribute to a variable, such as `{{ variables.first_name }}`, and pass the value in `templateData`.
+- **Sensitive data:** templates imported from Brevo's transactional templates have **Protect sensitive data** on, so PostHog keeps no copy of what each email contained. Turn it off on the email's **API** tab for an email without sign-in codes or reset links. See [sensitive data and tracking](/docs/workflows/transactional/sensitive-data).
+- **Consent groups:** when you send an imported campaign, choose the category of the consent group it went to in Brevo, so people who left that group don't get it.
+- **Tracking:** open and click tracking choices don't carry over, so check the tracking setting on each template before you send it.
+- **Images:** imported templates still load images from Brevo, so copy them into PostHog before you close your Brevo account.
+
+See [switch over safely](/docs/workflows/migrate#switch-over-safely) for the full checklist.
