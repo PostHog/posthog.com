@@ -24,7 +24,7 @@ If you require that certain data never reaches PostHog servers, you can use one 
 
 ## Asking for opt out
 
-Before capturing data, you may need to ask your users for consent. PostHog provides a top level switch to control data collection. 
+Before capturing data, you may need to ask your users for consent. PostHog provides a top level switch to control data collection.
 
 Opting out on a PostHog client stops it from capturing new events. This includes autocaptured events, manual captures, and session replays.
 
@@ -34,6 +34,7 @@ Opting out doesn't affect:
 - **Events captured before opting out.** Events already queued on the device can still be sent to PostHog after the user opts out.
 
 ### Opting in and out
+
 You can opt out the current device by calling `posthog.opt_out_capturing()`.
 
 import OptOutPerPerson from '../product-analytics/_snippets/multilanguage/opt-out-per-person.mdx'
@@ -58,9 +59,10 @@ import CheckOptOut from '../product-analytics/_snippets/multilanguage/check-opt-
 
 Opting out status is persisted automatically using:
 - **local storage** or **cookies** for browsers
-- **shared preferences** for Android 
+- **shared preferences** for Android
 - **`posthog.optOut`** file in your app's support directory for iOS
 - **`.posthog-rn-<token>.json`** for React Native, one per project token (`.posthog-rn.json` before 5.0)
+- the same storage as the Android, iOS, and JavaScript Web SDKs for Flutter on Android, iOS, macOS, and web, and **`posthog_data.json`** in your app's support directory for Flutter on Windows and Linux
 
 Set `opt_out_capturing_persistence_type` to `localStorage` or `cookie` to choose where the browser stores the opt out state.
 
@@ -98,7 +100,7 @@ Keep the default `localStorage` consent storage if the subdomains need separate 
 
 ### Opting out by default
 
-To opt users out by default, set `opt_out_capturing_by_default` to `true` in the `init` call.  
+To opt users out by default, set `opt_out_capturing_by_default` to `true` in the `init` call.
 
 import OptOutDefault from '../product-analytics/_snippets/multilanguage/opt-out-default.mdx'
 
@@ -196,7 +198,7 @@ PostHog has powerful autocapture features that capture data automatically on the
 
 ### Project level autocapture controls
 
-You can control autocapture behavior at the project level in **Settings** > **Project** > [**Autocapture & heatmaps**](https://us.posthog.com/settings/project-autocapture). 
+You can control autocapture behavior at the project level in **Settings** > **Project** > [**Autocapture & heatmaps**](https://us.posthog.com/settings/project-autocapture).
 
 import Tab from "components/Tab"
 import AutocaptureWeb from './_snippets/autocapture-web.mdx'
@@ -208,22 +210,34 @@ import AutocaptureReactNative from './_snippets/autocapture-react-native.mdx'
 You can also control autocapture behavior programmatically on the client side.
 
 <Tab.Group tabs={['Web', 'iOS', 'React Native']}>
-    <Tab.List>
-        <Tab>Web</Tab>
-        <Tab>iOS</Tab>
-        <Tab>React Native</Tab>
-    </Tab.List>
-    <Tab.Panels>
-        <Tab.Panel>
-            <AutocaptureWeb />
-        </Tab.Panel>
-        <Tab.Panel>
-            <AutocaptureIOS />
-        </Tab.Panel>
-        <Tab.Panel>
-            <AutocaptureReactNative />
-        </Tab.Panel>
-    </Tab.Panels>
+
+<Tab.List>
+
+<Tab>Web</Tab>
+<Tab>iOS</Tab>
+<Tab>React Native</Tab>
+
+</Tab.List>
+<Tab.Panels>
+
+<Tab.Panel>
+
+<AutocaptureWeb />
+
+</Tab.Panel>
+<Tab.Panel>
+
+<AutocaptureIOS />
+
+</Tab.Panel>
+<Tab.Panel>
+
+<AutocaptureReactNative />
+
+</Tab.Panel>
+
+</Tab.Panels>
+
 </Tab.Group>
 
 ### Hide sensitive information with autocapture
@@ -246,7 +260,7 @@ The following masking techniques are available:
 - [Masking other elements](/docs/session-replay/privacy#other-elements): Mask out any individual element from being captured.
 - [Redacting information on network captures](/docs/session-replay/network-recording#sensitive-information): Redact sensitive information from network captures.
 
-### Private by default 
+### Private by default
 
 If you have data that should never be captured, a safe way to start with PostHog is to mask all inputs and text, only selectively unmasking elements that you need to capture.
 
