@@ -34,7 +34,7 @@ Once a week, do one investigation by hand that you could have delegated: write t
 
 ### Quiz yourself on the week
 
-The `cs-weekly-recap-quiz` skill in the team skills store pulls your week (customer investigations, sprint issues, Slack messages you sent, support tickets, calls) and quizzes you on it, one question at a time, then grades you. Run it on Friday. The questions you get wrong are the things you forwarded without understanding.
+The `cs-weekly-recap-quiz` skill in the team skills store pulls your week (Slack messages you sent in customer channels, support tickets you touched, call transcripts) and writes 6–8 questions on the PostHog mechanics you had to learn on the fly. You answer in a markdown file and it grades you in place; the ones you miss come back the next week. Run it on Friday. The questions you get wrong are the things you forwarded without understanding.
 
 ### Demo one thing you learned
 
