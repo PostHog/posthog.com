@@ -118,7 +118,7 @@ PostHog::MCP.instrument(
 | `capture_responses` | `true` | Capture results as `$mcp_response`, and what an `input_required` round asks for as `$mcp_input_requests`. |
 | `capture_error_messages` | `true` | Capture the text of a failure as `$mcp_error_message` and the `$exception` value. |
 | `before_send` | – | `(payload) -> payload \| nil`. Change or drop each event before it's sent. |
-| `event_properties` | – | `(request, extra) -> Hash`. Adds properties to every event. |
+| `event_properties` | – | `(request, extra) -> Hash`. Adds properties to every event. It can't set `$mcp_client_capabilities`. |
 | `logger` | no-op | `->(message) { ... }`. A stdio-safe sink. Never writes to stdout. |
 
 Callbacks receive `extra`, a Hash with `session_id`, `request_id`, `protocol_version`, `session`, and `headers`. On HTTP transports, `headers` holds every request header, with lowercase keys (`posthog-ruby` 3.29.0 and later). On stdio, it's an empty Hash. To identify the user from a bearer token, read the `authorization` header:
@@ -252,7 +252,7 @@ Every capture method takes the same keywords. Pass them on every call:
 | `groups:` | `$groups` | `{ organization: org_id }`. |
 | `client_user_agent:`, `vendor_client:` | `$mcp_client_user_agent`, `$mcp_vendor_client` | The `User-Agent` and `X-Anthropic-Client` headers. |
 | `protocol_version:` | `$mcp_protocol_version` | `params.protocolVersion` on `initialize`, or the `MCP-Protocol-Version` header. |
-| `request_meta:` | `$mcp_client_capabilities` | The request's `_meta`, as the client sent it, with the `io.modelcontextprotocol/` keys. String or Symbol keys both work. See [client capabilities](/docs/mcp-analytics/events#client-capabilities). |
+| `request_meta:` | `$mcp_client_capabilities` | The request's `_meta`, as the client sent it, with the `io.modelcontextprotocol/` keys. String or Symbol keys both work. A `$mcp_client_capabilities` value in `properties:` is dropped. See [client capabilities](/docs/mcp-analytics/events#client-capabilities). |
 
 For `session_id:`, add `use PostHog::MCP::RackMiddleware`. When you accept an `initialize`, call the hook it leaves in `env["posthog_mcp.mint"]`:
 
