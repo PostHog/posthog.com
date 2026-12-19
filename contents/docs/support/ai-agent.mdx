@@ -10,7 +10,7 @@ The AI agent is in beta, and it is not enabled for every project. If you do not 
 
 </CalloutBox>
 
-The AI agent drafts a reply when a new ticket arrives. You decide whether that draft stays a private note for your team, or goes to the customer. It does not reply on its own until you choose **AI reply** for that channel and ticket type.
+The AI agent drafts a reply when a new ticket arrives. You decide whether that draft stays a private note for your team, or goes to the customer. It replies to a customer only on a channel and ticket type you set to **AI reply**, and only when it is confident in the answer.
 
 Replies are grounded in your [business knowledge](/docs/business-knowledge) sources: documents, links, and other context you add.
 
@@ -69,7 +69,9 @@ For each channel you enabled, set a reply mode per ticket type.
 | **Diagnostic** | Private note only | The draft can include data from your project. |
 | **Account/Billing** | Private note only | The draft can include account data. |
 
-**Private note** is the default. Only your team sees it. **AI reply** sends a safety-reviewed message to the customer. On a channel set to **AI reply**, the agent may also ask the customer one clarifying question.
+**Private note** is the default. Only your team sees it.
+
+**AI reply** lets the agent answer the customer itself. It sends a reply only when the answer is backed by your sources, it is confident the answer is right, and the reply passes a safety review. Otherwise, it posts the draft as a private note, and you can send it with **Use as reply**. On a channel set to **AI reply**, the agent may also ask the customer one clarifying question.
 
 <ProductScreenshot
     imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/Screenshot_2026_10_20_at_17_28_49_ba946a7d3b.png"
@@ -78,3 +80,21 @@ For each channel you enabled, set a reply mode per ticket type.
 />
 
 Diagnostic and Account/Billing stay private even if you would prefer a customer reply. The product enforces that. Do not paste a private note into the customer thread if it contains project data you would not send yourself.
+
+## Answer follow-up messages
+
+By default, the agent runs once per ticket, on the first customer message. To run it on later messages too, turn on **Run again when the customer adds a message** under **Follow-up messages**. The agent then runs on each new customer message until a teammate replies, up to three more times per ticket.
+
+## Check what the agent did
+
+The **AI triage** section in a ticket's sidebar shows the result of each run. The **AI status** column in the ticket list shows the same result, and you can filter by it.
+
+| Result | What happened |
+| --- | --- |
+| **Resolved** | The agent replied to the customer. |
+| **Suggested reply** | The agent posted its draft as a private note. |
+| **Asked a question** | The agent asked the customer a clarifying question. |
+| **Escalated with notes** | The agent could not answer, and left notes for your team. |
+| **Skipped, team replied** | A teammate replied before the agent ran. |
+
+In the ticket thread, an agent message with the **Private note** badge was not sent to the customer.
