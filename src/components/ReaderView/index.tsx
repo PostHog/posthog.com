@@ -1927,11 +1927,13 @@ function ReaderViewContent({
                                     <div className="reader-content-container">
                                         {body?.type === 'mdx' ? (
                                             <div
-                                                className={`@container [&>*:not(.OSTable):not(.Table)]:mx-auto [&>*:not(.OSTable):not(.Table)]:transition-all [&>span:not(.OSTable):not(.Table)]:block ${
+                                                // `Audience.Humans` can wrap a block in a `contents` div, which has no box,
+                                                // so the column width also goes to the blocks inside it.
+                                                className={`@container [&>*:not(.OSTable):not(.Table)]:mx-auto [&>*:not(.OSTable):not(.Table)]:transition-all [&>span:not(.OSTable):not(.Table)]:block [&>[data-audience]>*]:mx-auto ${
                                                     fullWidthContent || body?.type !== 'mdx'
                                                         ? '[&>*:not(.OSTable):not(.Table)]:max-w-full'
                                                         : contentMaxWidthClass ||
-                                                          '[&>*:not(.OSTable):not(.Table)]:max-w-2xl'
+                                                          '[&>*:not(.OSTable):not(.Table)]:max-w-2xl [&>[data-audience]>*]:max-w-2xl'
                                                 }`}
                                             >
                                                 {isCustomerPage && customerKey && (
