@@ -1997,6 +1997,14 @@
             "destination": "/self-driving"
         },
         {
+            "source": "/teams/demand-gen",
+            "destination": "/teams/growth-marketing"
+        },
+        {
+            "source": "/teams/demand-gen/:path*",
+            "destination": "/teams/growth-marketing/:path*"
+        },
+        {
             "source": "/teams/warehouse-sources",
             "destination": "/teams/warehouse-pipelines"
         },
