@@ -117,6 +117,9 @@ These are the values for the policy. The page fills in the environment ID after 
 
 1. Open the <AppLink to="appUrl">settings of your app</AppLink>. If the link shows a 404 error, open the [GitHub Apps page](https://github.com/organizations/PostHog/settings/apps) of the organization and click **Edit** next to your app
 2. In the sidebar, click **Credentials**, then click the **Workload federation** tab
+
+   ![The Workload federation tab of an app, with the New policy button](https://res.cloudinary.com/dmukukwp6/image/upload/w_1100,c_limit,q_auto,f_auto/pasted_image_2026_12_19_T05_22_36_902_Z_c5bedab6be.png)
+
 3. Click **New policy**
 4. Set **Name** and keep the default **Issuer**. Click **Continue**
 5. Fill in **Repository**, **Workflow file**, and **Branch**
@@ -124,6 +127,10 @@ These are the values for the policy. The page fills in the environment ID after 
 7. Keep the default **Audience**
 8. If the workflow uses an environment, go to **Additional claims**, click **Claim**, select `environment_node_id`, and paste the environment ID
 9. Click **Create policy**
+
+A finished policy looks like this:
+
+![A workload federation policy for release.yml, with the environment_node_id claim](https://res.cloudinary.com/dmukukwp6/image/upload/h_800,c_limit,q_auto,f_auto/pasted_image_2026_12_19_T05_22_47_333_Z_6e9830d433.png)
 
 > **About the environment claim.** The **Claim** menu shows `environment` as "Already configured elsewhere in this form", because the **Branch** field sets the `ref` claim and GitHub accepts only one of the two. The `environment_node_id` claim restricts the policy to the environment by its ID. If someone deletes the environment and creates it again with the same name, the new environment gets a different ID, so the policy doesn't accept it.
 
