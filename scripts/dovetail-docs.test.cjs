@@ -8,12 +8,13 @@ const DOC = fs.readFileSync(
     'utf8'
 )
 
-// Mirrors DOVETAIL_ENDPOINTS in products/warehouse_sources/sources/dovetail/settings.py in PostHog/posthog.
+// Mirrors DOVETAIL_ENDPOINTS in products/warehouse_sources/sources/dovetail/settings.py in PostHog/posthog-private.
 // Incremental tables are the ones with `incremental_fields`.
 const INCREMENTAL_TABLES = ['Data', 'Docs', 'Highlights']
 
 const FULL_REFRESH_TABLES = [
     'Projects',
+    'ProjectTemplates',
     'Tags',
     'Contacts',
     'Users',
