@@ -62,7 +62,8 @@ Opting out status is persisted automatically using:
 - **shared preferences** for Android
 - **`posthog.optOut`** file in your app's support directory for iOS
 - **`.posthog-rn-<token>.json`** for React Native, one per project token (`.posthog-rn.json` before 5.0)
-- the same storage as the Android, iOS, and JavaScript Web SDKs for Flutter on Android, iOS, macOS, and web, and **`posthog_data.json`** in your app's support directory for Flutter on Windows and Linux
+- the same storage as the Android, iOS, and JavaScript Web SDKs for Flutter on Android, iOS, macOS, and web
+- **`posthog/<token>/posthog_data.json`** in your app's support directory for Flutter on Windows and Linux, one per project token
 
 Set `opt_out_capturing_persistence_type` to `localStorage` or `cookie` to choose where the browser stores the opt out state.
 
