@@ -14,16 +14,21 @@ By allowing SMEs to own groups of PostHog products, we build the knowledge neede
 
 ### Product groups
 
-The various PostHog products have been split into the following product groups:
-- Analytics (analytics platform, customer analytics, product analytics, web analytics, growth, ingestion)
-- Unclassified (tickets tagged with `support_needs_triage`)
-- Flags (conversations, experiments, feature flags, surveys)
-- Data (batch exports, data stack, workflows, warehouse)
-- Replay (replay)
-- Observability + AI & client libraries (AI observability, error tracking, logs, mobile, PostHog AI, self-driving, SDKs/implementation)
-- Accounts & Billing (platform features, login/SSO, billing)
+We group PostHog's products by the [small team](/teams) that owns them:
 
-**A note on these groupings**: These product groups are based on current ticket volumes. As products grow or new ones launch, we'll split or reorganize them. This structure will evolve with our needs.
+| Product group | Teams and products | Tag |
+|---|---|---|
+| Analytics (shared) | [Analytics](/teams/analytics), [Dashboards and Charts](/teams/dashboards-and-charts), [Query Performance](/teams/query-performance), [Ingestion](/teams/ingestion), [Growth](/teams/growth), [Platform UX](/teams/platform-ux), [Cloud Platform](/teams/cloud-platform), [Cloud Foundations](/teams/cloud-foundations), [Developer Experience](/teams/developer-experience), [Website](/teams/website), [ClickHouse](/teams/clickhouse) (data deletion requests) | `support_sme_analytics` |
+| Data pipelines and warehouse | [Warehouse Pipelines](/teams/warehouse-pipelines) (warehouse sources), [Warehouse](/teams/warehouse), [Data modeling](/teams/data-modeling), [Data Tools](/teams/data-tools), batch exports | `support_sme_data` |
+| Workflows and messaging | [Workflows](/teams/workflows), [Conversations](/teams/conversations) (including Surveys) | `support_sme_workflows_messaging` |
+| Replay, flags, and experiments | [Replay](/teams/replay), [Feature Flags](/teams/feature-flags), [Experiments](/teams/experiments) | `support_sme_replay_flags_experiments` |
+| AI, observability, and SDKs | [Self-driving](/teams/self-driving) (PostHog AI), [Surfaces](/teams/surfaces) (including PostHog Desktop), [AI Observability](/teams/ai-observability), [AI Research](/teams/ai-research), [Context & MCP](/teams/context-and-mcp), [MCP analytics](/teams/mcp-analytics), [Wizard & Docs](/teams/wizard-and-docs), [Agent Infrastructure](/teams/agent-infrastructure) (including the AI gateway), [Error Tracking](/teams/error-tracking), [APM](/teams/apm) (logs, traces, metrics), [Client Libraries](/teams/client-libraries), [Mobile App](/teams/mobile-app) | `support_sme_observability_ai_client_libraries` |
+| Accounts and billing | [Billing](/teams/billing), [Platform features](/teams/platform-features) (login, SSO), legal documents (DPA, BAA) | `support_sme_accounts_billing` |
+| Unclassified (shared) | Tickets triage can't match to a group above | `support_sme_unknown` |
+
+Triage reads this table for every new ticket and adds the tag for the group that covers the ticket's team, so a change here changes routing as soon as it merges. Use team names exactly as they appear on [/teams](/teams), and don't change a tag without updating the SME views and Slack alerts that filter on it. If a team isn't listed, its tickets end up unclassified – let <TeamMember name="Abigail Richardson" photo /> know so we can add it.
+
+**A note on these groupings**: We rebalance these groups as products grow, new ones launch, or ticket volumes shift.
 
 ### SME ownership
 
@@ -31,25 +36,16 @@ All technical support engineers, regardless of SME ownership, work on:
 - **Analytics products** - work for this product group is shared as it represents the highest proportion of our tickets.
 - **Unclassified tickets** - where possible, these tickets should be tagged with the correct engineering team.
 
-Beyond that, we have SMEs who own specific product groups. For each product group, we select one person from EU and one from NA to maintain timezone coverage:
+Beyond that, we have SMEs who own specific product groups. We spread each group's SMEs across timezones, so the group has cover at different points in the day:
 
-**Flags**
-- EU: <TeamMember name="Ben Lea" photo />, NA: <TeamMember name="Phillip Ramirez" photo />
-
-**Data**
-- EU: <TeamMember name="Luke Belton" photo />, <TeamMember name="Chris Shine" photo />, NA: <TeamMember name="Kyle Swank" photo />
-
-**Replay**
-- EU: <TeamMember name="Christian Rafferty" photo />, NA: <TeamMember name="Ben Haynes" photo />
-
-**Observability + AI & client libraries**
-- EU: <TeamMember name="Christiaan Hendriksen" photo />, NA: <TeamMember name="Steven Shults" photo />
-
-**Analytics**
-- EU: <TeamMember name="Xander Jones" photo />, <TeamMember name="Alin-emanuel Cîciu" photo />
-
-**Accounts & Billing**
-- EU: <TeamMember name="Eleftheria Trivyzaki" photo />
+| Product group | EU | NA East | NA West |
+|---|---|---|---|
+| Data pipelines and warehouse | <TeamMember name="Chris Shine" photo /> | <TeamMember name="Kyle Swank" photo /> | |
+| Workflows and messaging | <TeamMember name="Ben Lea" photo /> | | |
+| Replay, flags, and experiments | <TeamMember name="Christian Rafferty" photo /> | | <TeamMember name="Phillip Ramirez" photo /> |
+| AI, observability, and SDKs | <TeamMember name="Alin-emanuel Cîciu" photo /> | | <TeamMember name="Steven Shults" photo /> |
+| Analytics | <TeamMember name="Xander Jones" photo /> | | |
+| Accounts and billing | <TeamMember name="Eleftheria Trivyzaki" photo /> | <TeamMember name="Ben Haynes" photo /> | |
 
 
 ## What SMEs actually do
@@ -94,7 +90,7 @@ Start your day with your SME views. Build your knowledge. Get really good at you
 
 ### Coverage and coordination
 
-You and your SME counterpart in the other timezone should work together to:
+You and your SME counterparts in the other timezones should work together to:
 - Share knowledge, patterns, and themes you're seeing in tickets
 - Coordinate on holiday planning - can you stagger time off to maintain coverage?
 - Call out when your SME queue is especially busy and you need help
