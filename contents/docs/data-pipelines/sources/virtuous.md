@@ -37,7 +37,10 @@ The following tables only support full refresh:
 
 - `gift_designations`
 - `communications`
+- `project_notes`
+- `event_contacts`
 - `volunteers`
+- `volunteer_attendance`
 - `tasks`
 - `tags`
 - `organization_groups`
@@ -68,10 +71,13 @@ The `communications` table is synced campaign by campaign. If a single campaign 
 | `campaigns`               | Fundraising efforts that group communications and segments                          | ✅               |
 | `communications`          | Fundraising communications within a campaign                                        | ❌               |
 | `projects`                | The funds, programs, and causes gifts are designated to                             | ✅               |
+| `project_notes`           | Notes recorded on projects                                                          | ❌               |
 | `events`                  | Events the organization runs, such as galas and fundraisers                         | ✅               |
 | `event_attendees`         | Invitations to events, with RSVP and attendance status                              | ✅               |
+| `event_contacts`          | Contacts linked to an event                                                         | ❌               |
 | `volunteers`              | Volunteer sign-ups for opportunities                                                | ❌               |
 | `volunteer_opportunities` | Volunteer opportunities with dates, volunteer needs, and sign-up totals             | ✅               |
+| `volunteer_attendance`    | Attendance and hours recorded for each volunteer sign-up                            | ❌               |
 | `grants`                  | Grants the organization applies for or receives                                     | ✅               |
 | `tasks`                   | Tasks assigned to users, often linked to a contact                                  | ❌               |
 | `tags`                    | Tags that can be applied to contacts                                                | ❌               |
