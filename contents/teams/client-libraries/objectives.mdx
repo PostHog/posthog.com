@@ -19,7 +19,11 @@
 
 #### Goal 4: Product coverage and cross-team enablement (Driver: <TeamMember name="Manoel Aranda Neto" /> and team)
 
--   Improve AI observability (subtasks to be confirmed)
+-   Improve AI observability:
+    -   Add a mechanism to keep our LLM provider wrappers up to date
+    -   Catch drift between the Python and JavaScript wrappers
+    -   Capture user feedback on AI responses
+    -   Redact PII in the SDKs before data is sent
 -   Support APM in our SDKs:
     -   Capture client spans for network requests in the web SDK ([posthog-js#5349](https://github.com/PostHog/posthog-js/issues/5349))
     -   Add native logs support to the Python SDK, similar to the Node.js SDK ([posthog-python#1394](https://github.com/PostHog/posthog-python/issues/1394))
