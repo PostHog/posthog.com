@@ -78,7 +78,7 @@ When you initialize PostHog with your secret API key, PostHog will use the key t
 
 By default, PostHog fetches these definitions every 30 seconds. However, you can change this frequency by specifying a different value in the polling interval argument.
 
-In the .NET, Java, Go, Rust, and Elixir SDKs, the minimum polling interval is 5 seconds. A shorter interval is raised to 5 seconds, and the SDK logs a warning. You can also disable automatic polling in these SDKs:
+In the .NET, Java, Go, Rust, Elixir, and Ruby SDKs, the minimum polling interval is 5 seconds. A shorter interval is raised to 5 seconds, and the SDK logs a warning. You can also disable automatic polling in these SDKs:
 
 | SDK | Polling interval option | Disable polling |
 | :-- | :---------------------- | :-------------- |
@@ -87,6 +87,7 @@ In the .NET, Java, Go, Rust, and Elixir SDKs, the minimum polling interval is 5 
 | Go | `DefaultFeatureFlagsPollingInterval` | `DisableFeatureFlagsPolling: true` |
 | Rust | `poll_interval_seconds` | `0` |
 | Elixir | `feature_flags_poll_interval_ms` | `0` or `nil` |
+| Ruby | `feature_flags_polling_interval` | `0` or `nil` |
 
 With polling disabled, the SDK still loads definitions once (the .NET SDK loads them on first use), and definitions refresh only when you [reload flags](#reloading-flags). The SDK logs a warning at startup. If the first load fails, flag reads retry it with a backoff that starts at 5 seconds and doubles up to 60 seconds.
 
