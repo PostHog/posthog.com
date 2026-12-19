@@ -69,7 +69,7 @@ Beyond optimization, we offer discounts based on three levers:
 
 **If timelines change:** We will handle these on a case by case basis, but the default is to withdraw the additional discount if the customer does not sign an order form by the time that was originally agreed. 
 
-> You shouldn't offer discounts above the levels outlined here. If you go outside of these rules without clearing it with <TeamMember name="Ben Bradley" showOnlyFirstName photo /> (TAEs or TAMs) or <TeamMember name="Simon Fisher" showOnlyFirstName photo /> (CSMs), you should assume by default that the deal will not count toward your quota.
+> You shouldn't offer discounts above the levels outlined here. If a customer asks for something outside these rules, you need approval from <TeamMember name="Ben Bradley" showOnlyFirstName photo /> and Finance. Finance reviews the margin with the [deal desk plugin](/handbook/growth/revops/deal-desk-plugin). If you go outside of these rules without both approvals, you should assume by default that the deal will not count toward your quota.
 >
 > The numbers on this page are also kept as data in <PrivateLink url="https://github.com/PostHog/deal-desk/blob/main/contract-rules.json">contract-rules.json</PrivateLink> (PostHog team only). When you change a rule on this page, change it in that file at the same time.
 
@@ -171,7 +171,7 @@ In exceptional circumstances, we may explore providing additional discounts whic
 
 For the avoidance of doubt, these types of deals are **very rare** (~1 per year), and not offered to customers with standard usage volumes. 
 
-If you believe you have a customer who falls into one of these categories and would like to provide additional credit/discount then in the first instance run through the opportunity details including margin calculation with your manager, who will then clear it with Simon (CSMs) or Ben (TAEs/TAMs).
+If you believe you have a customer who falls into one of these categories and would like to provide additional credit/discount then in the first instance run through the opportunity details with your manager, who will then take it to Ben and Finance for approval. Finance runs the margin check with the [deal desk plugin](/handbook/growth/revops/deal-desk-plugin).
 
 ## Additional credit purchase
 

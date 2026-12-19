@@ -1335,6 +1335,10 @@ export const handbookSidebar = [
                 url: '/handbook/growth/revops/lifecycle-analysis',
             },
             {
+                name: 'Deal desk plugin',
+                url: '/handbook/growth/revops/deal-desk-plugin',
+            },
+            {
                 name: 'Signup enrichment pipeline',
                 url: '/handbook/growth/revops/enrichment-pipeline',
             },
