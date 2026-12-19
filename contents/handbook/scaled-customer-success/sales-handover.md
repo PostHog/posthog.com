@@ -30,31 +30,54 @@ Historically, there's still a good chance that they'll talk with Sales after pas
 If there are any pending config issues that you raised before but the customer didn't respond to, just provide relevant context to the fellow AE/TAM in Customer Analytics - sometimes it might be a good conversation starter!
 
 ### Lead creation
-If you come across an account with growth potential or stable high-level spend (especially if that high spend has occurred over the past two - three months and there are no pending issues to resolve), that might benefit from an annual plan or general sales engagement, you can add the `ae referral` tag to the account in Customer Analytics. Within a few minutes, this will automatically create a Salesforce lead through the lead gateway and assign it using round-robin logic.
+If you come across an account with growth potential or stable high-level spend (especially if that high spend has occurred over the past two to three months and there are no pending issues to resolve), that might benefit from an annual plan or general sales engagement, you can add a referral tag to the account in Customer Analytics. Within a few minutes, this will automatically create a Salesforce lead through the lead gateway and assign it using round-robin logic.
+
+There are two referral tags. Each one has its own workflow, which runs as soon as the tag is added:
+
+| Tag | Workflow | Who gets the lead |
+| -------- | -------- | -------- |
+| `ae referral` | <PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c9c6-00fa-0000-bba6-29eaf141481d/workflow">Create AE referral lead in SFDC</PrivateLink> | The TAEs (new business) |
+| `am referral` | <PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c9c2-d8fd-0000-ba47-4ffc27601682/workflow">Create AM referral lead in SFDC</PrivateLink> | The TAMs (product-led sales) |
+
+For now, use `ae referral`. Sales asked us to hold off on `am referral` until the TAM changes are live.
+
+Type the tag exactly as shown. Any other tag with `referral` in it, like a typo or the old `onboarding referral`, still moves the account to `Sales Handoff` and stops the emails, but creates no lead. The lead's contact is the first address in **Admin emails**. If you've been talking to someone else, say so in your note. The [lead routing](/handbook/growth/sales/lead-scoring#lead-routing) page covers what happens to the lead on the Sales side.
 
 After a few minutes, your lead will appear in the `#sales-leads` Slack channel as a "Referral from onboarding team". As a good practice, leave a note in Customer Analytics for the Account Executive with some relevant context on the customer. You can also ping an assigned AE on Slack, if any further follow up is needed.
 
-`Onboarding:: Stage reactor` sees any tag containing `referral` and flips the Onboarding Pipeline property to `Sales Handoff`, so we have data on the leads passed and a visual indication on the account. That also stops the onboarding emails, swaps `onboarding lead` for `onboarding completed`, and clears the Onboarding specialist.
+`Onboarding:: Stage reactor` sees any tag containing `referral` and flips the Onboarding Pipeline property to `Sales Handoff`, so we have data on the leads passed and a visual indication on the account. That also stops the onboarding emails, swaps `onboarding lead` for `onboarding completed`, stamps **Onboarding sales handoff at**, and clears the Onboarding specialist. All of that is automatic. Your only manual steps are the tag and the note.
 
-28 days after the handoff it checks the account again. If it's still at `Sales Handoff` with no CSM, AE or TAM, and Salesforce shows the lead was disqualified since then, it creates a "Sales disqualified this referral" task for whoever was the Onboarding specialist at handoff, so the account doesn't fall between teams.
+Two things to know about the stage change:
+
+- It only happens when the account is at `1. New Account`, `2. Onboarding Initiated`, `3. Onboarding Completed`, `Onboarding Intervention`, or `Purchased Onboarding Call`. At any other stage, or with no stage, the stage stays as it is, but the lead is still created.
+- A handoff from `Onboarding Intervention` or `Purchased Onboarding Call` doesn't add the `onboarding completed` tag. An account that already had it keeps it.
+
+Stage reactor checks the account again 28 days after the handoff. It creates a "Sales disqualified this referral" task, due in 7 days, when all of these are true:
+
+- The account is still at `Sales Handoff`, or the Scaled CS intervention moved it to `Onboarding Intervention` since.
+- It has no CSM, AE, TAM, or Growth TAM.
+- Sales disqualified it in Salesforce after the handoff, for any reason except a duplicate lead.
+- It hasn't opted out, has no call booked, and has admin emails.
+
+The task goes to whoever was the Onboarding specialist at handoff, or to Magda if there was none, so the account doesn't fall between teams.
 
 ### Proactively looking out for opportunities
 - If you see an account with a promising, positive growth trajectory, but they may achieve the $ threshold after finishing the onboarding program, **set a task in Customer Analytics assigned to yourself** in order to circle back after some time and see if they're eligible for being passed on to Sales.
-- If you reach out to a high spender (+$1000), add a Customer Analytics task to see if the first bill came through. If it did, we could pass them on to Sales faster, without having to circle back to the account before the second bill comes up. We currently have a <PrivateLink url="https://us.posthog.com/project/2/workflows/01a11165-4311-0000-eec5-642052e6944c/workflow">playbook</PrivateLink> running that automates task creation.
+- If you reach out to a high spender (+$1000), add a Customer Analytics task to see if the first bill came through. If it did, we could pass them on to Sales faster, without having to circle back to the account before the second bill comes up. The <PrivateLink url="https://us.posthog.com/project/2/workflows/01a11165-4311-0000-eec5-642052e6944c/workflow">Consider referring to Sales workflow</PrivateLink> creates a similar task for you every Wednesday, for unmanaged accounts with a last invoice of $500 or more and forecasted MRR of $1,000 or more. [Workflows](/handbook/scaled-customer-success/workflows#tasks-and-reminders-for-the-team) has its full rules.
 
 ### Confusion about previous Sales engagement
 
 Some pointers on what to pay attention to in Customer Analytics while checking for prior Sales engagement:
 
-- Check the "Sales info" widget in the Onboarding dashboard view. It should indicate engagement or lack of engagement.
-- Tags (e.g. TAM/CSM Candidate, $20k MRR, Active Trial, Active Self-serve Trial, Annual Plan, etc.)
+- The **Temporary owner**, **Sales last disqualified at**, and **Sales disqualification reason** properties. A temporary owner means Sales is working the account. A disqualification date means Sales already looked at it, and the reason says how that ended.
+- Tags (e.g. `tam candidate`, `csm candidate`, `$20k arr`, `active trial`, `active self-serve trial`, `annual plan`, etc.)
 - Slack channel (following the naming convention `#posthog-[company name]`)
-- Check out the Relationships tab to double-check potential account ownership
-- Trial Status widget in the Onboarding dashboard
+- Check out the account's relationships (Account executive, TAM, CSM, Growth) to double-check potential account ownership
+- The **Trial status** property
 - Active Conversations and Meetings (any trace of a booked call or an ongoing conversation)
 - Notes
 
-If Sales are already engaged, there's no need to add the `ae referral` tag. 
+If Sales are already engaged, there's no need to add a referral tag. 
 
 If the account has engaged with the Sales team at some point and it's unclear where the conversation stands, ping your fellow AE to make sure you’re not overlapping efforts. 
 
