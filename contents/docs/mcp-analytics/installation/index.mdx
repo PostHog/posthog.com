@@ -40,6 +40,19 @@ Every server SDK sends the core events, `$mcp_tool_call` for each tool call and 
 | Stateless session token | Yes | Yes | No | Yes | No |
 | Support | Supported | Supported | Supported | Supported | Supported |
 
+## Capture the calling model
+
+Model capture is on by default. On each tool call, the SDK records the calling model as `$mcp_llm_model` and its source as `$mcp_llm_model_source`. The TypeScript, Python, Go, and Ruby SDKs try these sources in this order:
+
+1. **Client metadata** (`"client_metadata"`): the `model` field of an object in the request's `_meta`. The SDKs read `x-codex-turn-metadata`, which Codex sends. The Go SDK reads `io.modelcontextprotocol/aiInvocation` before it.
+2. **The `llm_model` argument** (`"self_reported"`): the model that the agent puts in the argument that the SDK adds to your tools.
+
+The SDK adds `llm_model` to each tool's input schema as an optional property of type `string`, with a description that asks the agent for its model. It does not add `llm_model` to `required`. It does not add the argument to a tool that declares its own `llm_model`, which stays your tool's data, or to a schema that uses `$ref`, `oneOf`, `allOf`, or `anyOf`.
+
+When the SDK added `llm_model` to a tool, it removes the argument from the call before your tool handler runs, so your handler does not receive it. The SDK drops a missing or blank value, and `unknown` in any letter case.
+
+To turn model capture off, use the option on your language's page. For Rust, see [Rust](/docs/mcp-analytics/installation/rust).
+
 All SDKs remove credentials and binary content from captured payloads. See [Privacy](/docs/mcp-analytics/privacy).
 
 Listing your server in the ChatGPT or Claude directory? See [Listing your MCP server in ChatGPT and Claude](/docs/mcp-analytics/directory-review).
