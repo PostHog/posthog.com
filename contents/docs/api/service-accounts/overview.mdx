@@ -112,6 +112,6 @@ Service accounts are built for API access only, so they work differently from pe
 
 - **No sign in** - a service account has no password and can't log in to the PostHog app, through SSO, with a passkey, or with any other method. Nobody can log in as it.
 - **One organization** - a service account belongs to the organization that created it. It can't be invited to another organization, and it can't create an organization.
-- **Member level only** - a service account is always a member. It can't become an organization admin or owner, or perform actions that require either level.
+- **Member level only** - a service account is always a member. It can't become an organization admin or owner, or perform actions that require either level. Scopes don't change this. A key with the `billing:read` scope can only read the billing data that a member can read, so requests for billing usage or spend usually return a `403` error.
 - **No email** - a service account has a generated email address that receives no mail, so PostHog never emails it.
 - **Listed separately** - service accounts appear under **Service accounts**, not under **Members**. SCIM doesn't manage them, and verified domain rules don't remove them.
