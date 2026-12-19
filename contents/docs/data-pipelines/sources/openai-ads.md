@@ -13,7 +13,7 @@ import SourceSetupIntro from "../_snippets/source-setup-intro.mdx"
 import SyncModes from "../_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../_snippets/dw-troubleshooting-link.mdx"
 
-The OpenAI Ads connector syncs your ChatGPT advertising data – campaigns, ad groups, ads, and daily performance insights – into the PostHog Data Warehouse, so you can analyze ad spend and delivery alongside your product data.
+The OpenAI Ads connector syncs your ChatGPT advertising data – campaigns, ad groups, ads, and daily and hourly performance insights – into the PostHog Data Warehouse, so you can analyze ad spend and delivery alongside your product data.
 
 ## Prerequisites
 
@@ -33,7 +33,9 @@ Because each key is scoped to one ad account, connect one source per ad account 
 
 <SyncModes />
 
-The insights tables sync incrementally on `start_time` and hold one row per entity per day. Each incremental sync re-reads a trailing window of recent days, since OpenAI keeps restating recent reporting as delivery data catches up; the overlap is deduplicated automatically.
+The daily insights tables sync incrementally on `start_time` and hold one row per entity per day. Each incremental sync re-reads a trailing window of recent days, since OpenAI keeps restating recent reporting as delivery data catches up; the overlap is deduplicated automatically.
+
+The `campaign_hourly_insights` table also syncs incrementally on `start_time` and holds one row per campaign per hour. Each sync reads about the last 36 hours and stops at a whole hour about 4 hours before now, because OpenAI rejects ranges that end in the future. Each incremental sync re-reads the last day, because OpenAI restates recent hours. The API doesn't keep older hours for long, so sync this table at least once a day to keep every hour.
 
 The campaigns, ad groups, and ads tables are full refresh only – the API doesn't offer a server-side date filter for them.
 
