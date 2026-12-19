@@ -6,11 +6,11 @@ showTitle: true
 
 On accounts above $20k, the CSM is the base layer: they own the relationship, the technical health of the account, and are the first line for anything the customer raises. TAMs are an overlay. They have context on every account in their book, and go deep on the ones where there's a commercial reason to.
 
-From Q1 2027 there are three TAM-side roles a CSM can be paired with, and they engage differently:
+From Q1 2027 there are three sales roles a CSM can share an account with, and they engage differently:
 
-- **Expansion TAM:** carries a book of 75–100 accounts and is measured on net usage growth across it. They can't go deep on all of them, so they work a focus group of roughly 10–15 closely and keep enough context on the rest to step in when an opportunity shows up without feeling like a stranger to the customer. Their accounts carry the `tam focus` tag in Customer Analytics.
-- **Growth TAM:** works accounts in their first 3–9 months of paying, mostly below $20k, from a scored pool. Usually no CSM yet. When a Growth TAM account crosses into CSM coverage, the Growth TAM hands it over rather than overlaying.
-- **TAE (Technical Account Executive):** new-business and large-deal work. Not an overlay role; if a TAE is on one of your accounts there's a deal in flight and they lead it.
+- **Expansion TAM:** carries a book of 75–100 accounts and is measured on net usage growth across it. They can't go deep on all of them, so they work a focus group of roughly 10–15 closely and keep enough context on the rest to step in when an opportunity shows up without feeling like a stranger to the customer. Their focus accounts carry the `tam focus` tag in Customer Analytics and have a joint TAM + CSM account plan there. No tag means the TAM isn't actively working the account, even if their name is on it.
+- **Growth TAE:** works accounts in their first 3–9 months of paying, mostly below $20k, from a scored pool. Usually no CSM yet. When a Growth TAE account crosses into CSM coverage, the Growth TAE hands it over rather than overlaying.
+- **New business TAE (Technical Account Executive):** owns accounts for their first 3 months of paying. A TAE keeps an account past month 3 only with an open opportunity in Salesforce, for up to 180 days from when they opened it. Not an overlay role; if a TAE is on one of your accounts there's a deal in flight and they lead it.
 
 Everything below is about the Expansion TAM overlay unless it says otherwise. For how accounts get a TAM in the first place, see [account allocation](/handbook/growth/sales/account-allocation).
 
@@ -24,9 +24,9 @@ Everything below is about the Expansion TAM overlay unless it says otherwise. Fo
 
 ## Who covers what
 
-| | CSM | Expansion TAM | Growth TAM | TAE |
+| | CSM | Expansion TAM | Growth TAE | New business TAE |
 |---|---|---|---|---|
-| Accounts | Every account above $20k (bigger books from Q1: ~60 US / ~45 EU) | 75–100 accounts; focus group of ~10–15 tagged `tam focus` | Accounts 3–9 months from first paid bill, from the growth pool | New business and large deals |
+| Accounts | Every account above $20k (in the Q1 bigger-books pilot, volunteer CSMs carry 60 accounts in the US and 45 in the EU) | 75–100 accounts; focus group of ~10–15 tagged `tam focus` | Accounts 3–9 months from first paid bill, from the growth pool | First 3 months of paying, longer only with an open opportunity |
 | Measured on | NRR and churn on the book | Net usage growth on the book | New paid growth from the pool | Closed deals |
 | Default on the account | Yes | No | Yes, until a CSM is assigned | No |
 | Handles support and health | Yes | No | Yes, while no CSM | No |
@@ -64,7 +64,7 @@ The full model, unchanged from before: both people are active, there's a shared 
 
 ### Focus accounts (the TAM's working group, roughly 10–15)
 
-The TAM has a specific play in mind: a product the account should adopt, a usage pattern to grow, a contract to restructure. The CSM keeps driving the main relationship; the TAM joins the calls that the play needs and is already a known face because of the baseline. Sync as the play needs, not on a fixed cadence. The conversation between the two of you lives in the internal channel and Customer Analytics notes, not in DMs.
+The TAM has a specific play in mind: a product the account should adopt, a usage pattern to grow, a contract to restructure. Before the TAM starts, the two of you write a joint account plan in Customer Analytics and the TAM adds the `tam focus` tag. When the play wraps up, the tag comes off and nothing changes for the CSM. The CSM keeps driving the main relationship; the TAM joins the calls that the play needs and is already a known face because of the baseline. Sync as the play needs, not on a fixed cadence. The conversation between the two of you lives in the internal channel and Customer Analytics notes, not in DMs.
 
 ### Nurture accounts (the rest of the TAM's book)
 
@@ -141,7 +141,8 @@ Churn risk is the CSM's. The TAM joins when the lever is commercial (pricing, co
 
 ### On focus accounts, also
 
-- [ ] TAM writes the play in Customer Analytics: what it is, what "done" looks like, when they'll need the CSM
+- [ ] TAM and CSM write a joint account plan in Customer Analytics: the play, what "done" looks like, when the TAM will need the CSM
+- [ ] TAM adds the `tam focus` tag in Customer Analytics
 - [ ] CSM replies with the three things the TAM should know (last conversation, open issues, who not to email)
 - [ ] Agree on who leads the next customer conversation
 
@@ -173,7 +174,7 @@ Before touching the customer, both of you should have read the map, the last qua
 
 ## When to flag a TAM, and what success looks like
 
-**Flag the TAM** when you see growth potential you can't or shouldn't work alone: a pricing or contract conversation, a product the customer should trial with a named buyer, an exec relationship that needs someone whose job is the commercial side, or a renewal or top-up starting. Flag it by tagging the account in Customer Analytics and dropping a note with what you're seeing. The TAM decides whether it becomes a focus account.
+**Flag the TAM** when you see growth potential you can't or shouldn't work alone: a pricing or contract conversation, a product the customer should trial with a named buyer, an exec relationship that needs someone whose job is the commercial side, or a renewal or top-up starting. Flag it with a note in Customer Analytics and a post in the internal channel that says what you're seeing. The TAM decides whether it becomes a focus account. If the account has no TAM yet, tag it `tam overlay needed` instead (see [adding a TAM to an account](/handbook/growth/sales/account-allocation#adding-a-tam-to-an-account)).
 
 <CalloutBox icon="IconInfo" title="Still being worked out" type="fyi">
 

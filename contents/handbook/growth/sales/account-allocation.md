@@ -51,7 +51,7 @@ Where we know a competitor is being evaluated ahead of renewal time, bring in th
 
 ### Below $20k
 
-Accounts below $20k don't get a CSM or TAM. The [coverage map](/handbook/growth/sales/customer-journey#coverage-map) covers who (or what) handles them, including Growth TAM coverage and automation.
+Accounts below $20k don't get a CSM or TAM. The [coverage map](/handbook/growth/sales/customer-journey#coverage-map) covers who (or what) handles them, including Growth TAE coverage and automation.
 
 ---
 
