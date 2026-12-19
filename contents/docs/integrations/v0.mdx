@@ -19,38 +19,34 @@ The PostHog MCP server is now available in your v0 chats.
 
 ## Set up PostHog in your project
 
-Once connected, give v0 this prompt to add PostHog with the Vercel Flags SDK:
+Once connected, give v0 this prompt to add PostHog analytics and feature flags with `@posthog/next`:
 
 ```text
 ## Add PostHog Analytics and Feature Flags
 
-### Packages
+### Package
 
-`posthog-js`, `flags`, `@flags-sdk/posthog`
+`@posthog/next@1`
 
-### Critical: Let the Client Own the Distinct ID
+### Environment Variables
 
-**Do NOT generate distinct IDs server-side.** The PostHog JS SDK manages its own `distinct_id` via `localStorage+cookie` persistence. If you bootstrap a server-generated ID, every server render can produce a different ID, breaking experiment attribution.
+- `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN`
+- `NEXT_PUBLIC_POSTHOG_HOST`
 
 ### Implementation Structure
 
-- `/components/posthog-provider.tsx` - Client provider that initializes `posthog-js` with `persistence: "localStorage+cookie"`. Guard against re-init with `if (posthog.__loaded) return`. No `bootstrap` option needed.
-- `/app/layout.tsx` - Wrap children in `<PostHogProvider>`. No async work or distinct ID generation needed.
-- `/lib/flags.ts` *(optional, for server-side flag evaluation)* - If you need server-side flags, read the distinct ID from PostHog's native cookie `ph_<api_key>_posthog` (JSON format: `{"distinct_id": "..."}`). **Never generate a fallback UUID** -- if the cookie doesn't exist, skip server-side evaluation and let the client handle it.
-
-
-### Reading Feature Flags Client-Side
-
-Use `posthog.onFeatureFlags()` to wait for flags to load, then `posthog.getFeatureFlag("flag-key")` to read the variant. Always wait for flags to be ready before rendering flag-dependent UI.
+- `app/layout.tsx` - Wrap children in `<PostHogProvider>` with `<PostHogPageView />` imported from `@posthog/next`. Do not create a custom `posthog-js` provider or manually parse PostHog cookies — `@posthog/next` handles client initialization, `localStorage+cookie` persistence, and identity synchronization automatically. Keep `bootstrapFlags` disabled unless you need server-evaluated flags on first render (enabling it opts routes into dynamic rendering).
+- Client components (`'use client'`) - Use `usePostHog()` from `@posthog/next` to capture events and identify users, and `useFeatureFlag("flag-key")` or `<PostHogFeature>` to read feature flags.
+- `lib/posthog.ts` *(optional, for server-side events or feature flags)* - Export `const { getPostHog } = createPostHog()` from `@posthog/next` (with `import 'server-only'`) and call `await getPostHog()` in Server Components, Route Handlers, or Server Actions. Never generate a random fallback UUID on the server — `@posthog/next` reads the client's PostHog identity automatically or resolves your auth session via `getDistinctId`.
 
 ### PostHog MCP Notes
 
-- The MCP may default to a different project than the one your API key sends events to. Use `PostHog_projects-get` to list projects and `PostHog_switch-project` to point at the correct one before querying.
+- The MCP may default to a different project than the one your project token sends events to. Use `PostHog_projects-get` to list projects and `PostHog_switch-project` to point at the correct one before querying.
 - Use `PostHog_query-run` with HogQL to verify events are flowing.
 - Experiments created via `PostHog_experiment-create` use `control` as the default variant key (not the variant name). Map `control` to your first variant in code.
 ```
 
-The agent will set up PostHog with the client owning identity via `localStorage+cookie` persistence, ensuring reliable experiment attribution.
+The agent will set up `@posthog/next` so client and server share a consistent identity for analytics, feature flags, and experiment attribution. If you specifically want to use the Vercel Flags SDK or Flags Explorer, see the [Vercel Flags SDK guide](/docs/libraries/vercel#vercel-flags-sdk).
 
 ## What you can do with the MCP
 
@@ -110,7 +106,8 @@ Try disconnecting and reconnecting the PostHog MCP server. Make sure you're logg
 
 ## Next steps
 
-- [Vercel Flags SDK docs](/docs/libraries/vercel) - Full Vercel Flags SDK setup guide
+- [Next.js docs](/docs/libraries/next-js) - Full `@posthog/next` setup guide
+- [Vercel Flags SDK docs](/docs/libraries/vercel#vercel-flags-sdk) - Set up PostHog with the Vercel Flags SDK and Flags Explorer
 - [MCP tools reference](/docs/model-context-protocol/tools#available-mcp-tools) - All available MCP tools
 - [Feature flags](/docs/feature-flags) - Set up feature flags in your code
 

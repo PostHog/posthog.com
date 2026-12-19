@@ -19,7 +19,7 @@ The SDK starts too late, more than once, or in a file that never runs.
 
 **Example: Browser init inside a component effect**
 
-**Problem.** Older posthog-js docs and most blog posts show a 'use client' PostHogProvider or _app.tsx that calls posthog.init in useEffect, often with a dynamic import to dodge SSR. Agents reproduce it from training data even when instrumentation-client.ts is available.
+**Problem.** Older posthog-js docs and most blog posts show a 'use client' PostHogProvider or _app.tsx that calls posthog.init in useEffect, often with a dynamic import to dodge SSR. Agents reproduce it from training data instead of using `@posthog/next` (or `instrumentation-client.ts` in legacy/manual `posthog-js` apps).
 
 **Impact.** Init waits for hydration, so the first pageview and captures or flag reads made before the effect runs are dropped or throw. Every caller needs init guards and flags flicker. Same for React SPAs, where init belongs at module scope in main.jsx.
 
@@ -36,7 +36,8 @@ export function PostHogInitializer() {
 ```
 
 ```ts file=Wizard
-// instrumentation-client.ts runs before any component renders
+// Recommended: @posthog/next's PostHogProvider initializes posthog-js eagerly on the client.
+// Legacy/manual posthog-js setup: instrumentation-client.ts runs before any component renders.
 import posthog from 'posthog-js'
 posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN!, {
   api_host: '/ingest',
@@ -47,10 +48,10 @@ posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN!, {
 
 **Also catches:**
 
-- Fast models write Next.js init from memory into a lib file nothing imports, with a guessed env var and no defaults. The wizard has them follow the example's instrumentation-client.ts. [init.md](https://github.com/PostHog/context-mill/blob/main/context/agents/integration-v2/init.md)
+- Fast models write Next.js init from memory into a lib file nothing imports, with a guessed env var and no defaults. For manual `posthog-js` setups, the wizard has them follow the example's `instrumentation-client.ts` (new apps can use `@posthog/next`). [init.md](https://github.com/PostHog/context-mill/blob/main/context/agents/integration-v2/init.md)
 - Same for iOS, where setup goes in a SwiftUI onAppear that runs many times and after early events. [commandments.yaml](https://github.com/PostHog/context-mill/blob/main/context/commandments.yaml)
 - Same for Flutter, where setup is not awaited before runApp, so the first frames send before the SDK is ready. [commandments.yaml](https://github.com/PostHog/context-mill/blob/main/context/commandments.yaml)
-- Older Next.js silently ignores instrumentation-client.ts, so PostHog never starts. The wizard checks the installed version and refuses Next.js below 15.3. [posthog-best-practices/description.md](https://github.com/PostHog/context-mill/blob/main/context/skills/posthog-best-practices/description.md)
+- Older Next.js silently ignores `instrumentation-client.ts`, so PostHog never starts. In manual `posthog-js` setups, the wizard checks the installed version and refuses Next.js below 15.3 (`@posthog/next` supports Next.js 13.0.0+). [posthog-best-practices/description.md](https://github.com/PostHog/context-mill/blob/main/context/skills/posthog-best-practices/description.md)
 - The instrumentation-client file gets a .tsx or .jsx extension, so Next.js may not pick it up. [instrumentation-client.ts](https://github.com/PostHog/context-mill/blob/main/example-apps/next-app-router/instrumentation-client.ts)
 - App Router providers are added to a Pages Router project, so nothing mounts them.
 - One init shape is used for every rendering mode or version, like Astro static, SSR, hybrid and view transitions, Nuxt 3.0 to 3.6 against 3.7+, or TanStack file and code routing. [integration/config.yaml](https://github.com/PostHog/context-mill/blob/main/context/skills/integration/config.yaml)
@@ -125,13 +126,13 @@ The agent adds a second copy of something the project or an earlier step already
 
 **Example: Second PostHog init beside the existing one**
 
-**Problem.** Agents add a PostHogProvider or init by reflex without searching for an existing provider or instrumentation-client.ts init, because most React examples pair init with a provider, including for flag hooks. Double init throws no error.
+**Problem.** Agents add a PostHogProvider or init by reflex without searching for an existing `@posthog/next` `PostHogProvider` or legacy `instrumentation-client.ts` init, because most React examples pair init with a provider, including for flag hooks. Double init throws no error.
 
 **Impact.** Two browser inits race to stamp $set_once properties like $initial_pathname, corrupting attribution and double-capturing pageviews. One multi-SDK customer saw about 165k blocked merges per day.
 
 **Variants.**
 
-- A second browser provider or init next to instrumentation-client.ts.
+- A second browser provider or init next to an existing `@posthog/next` `PostHogProvider` or legacy `instrumentation-client.ts`.
 - A new client built just for a feature like metrics or AI.
 - A migration that swaps an old vendor provider for a second PostHog one.
 
@@ -145,9 +146,8 @@ useEffect(() => { posthog.init(KEY, { api_host: '/ingest' }) }, [])
 ```
 
 ```tsx file=Wizard
-// instrumentation-client.ts: the one browser init
-//IMPORTANT: Never combine this approach with other client-side PostHog
-// initialization approaches, especially components like a PostHogProvider.
+// Keep one browser init per app: either @posthog/next's PostHogProvider
+// or (for legacy/manual posthog-js apps) instrumentation-client.ts — never both.
 posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN!, { api_host: '/ingest' })
 
 // components: hooks use the singleton, no provider needed
@@ -486,7 +486,7 @@ posthog.init(import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN, {
 - Same for EU projects, where the main target moves to EU but the asset rules still point at the US assets origin. [commandments.yaml](https://github.com/PostHog/context-mill/blob/main/context/commandments.yaml)
 - A hand-written proxy passes the original Host header and client IP through, so requests fail or lose geolocation. The wizard sets host and x-forwarded-for explicitly. [hooks.server.ts](https://github.com/PostHog/context-mill/blob/main/example-apps/sveltekit/src/hooks.server.ts)
 - The proxy is set only in the dev server config, so production has no /ingest route. The wizard adds the same routes to the production host config. [posthog-best-practices/description.md](https://github.com/PostHog/context-mill/blob/main/context/skills/posthog-best-practices/description.md)
-- With a proxied api_host and no ui_host, toolbar and replay links point at the proxy. The wizard always sets ui_host. [instrumentation-client.ts](https://github.com/PostHog/context-mill/blob/main/example-apps/next-app-router/instrumentation-client.ts)
+- With a proxied api_host and no ui_host, toolbar and replay links point at the proxy. The wizard always sets ui_host (`@posthog/next`'s `PostHogProvider` derives `ui_host` automatically when `NEXT_PUBLIC_POSTHOG_HOST` is set to an absolute PostHog URL). [instrumentation-client.ts](https://github.com/PostHog/context-mill/blob/main/example-apps/next-app-router/instrumentation-client.ts)
 - Existing i18n or auth middleware redirects the /ingest path, so events and flags 404. The wizard excludes the proxy path from the middleware matcher.
 - The proxy is set up on one host but not on a second site, so one domain under-reports. The wizard checks direct and proxied traffic per host. [checks.md](https://github.com/PostHog/context-mill/blob/main/context/skills/web-analytics/references/checks.md)
 - Flutter release builds have no INTERNET permission or network entitlement, so they send nothing. The wizard adds the Android permission and the macOS entitlement. [AndroidManifest.xml](https://github.com/PostHog/context-mill/blob/main/example-apps/flutter/android/app/src/main/AndroidManifest.xml)

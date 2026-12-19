@@ -1,4 +1,4 @@
-For Express, NestJS, and Next.js/Nuxt server routes, associate a distinct ID with everything captured inside a `withContext` callback.
+For Express, NestJS, and Nuxt server routes (or Next.js apps using `posthog-node` directly), associate a distinct ID with everything captured inside a `withContext` callback. If you use [`@posthog/next`](/docs/libraries/next-js#use-posthog-on-the-server), `createPostHog({ getDistinctId })` sets request-scoped context automatically.
 
 ```node
 posthog.withContext(

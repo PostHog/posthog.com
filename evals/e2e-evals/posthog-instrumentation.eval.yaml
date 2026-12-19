@@ -21,10 +21,12 @@ checks:
           shared: [builds, docs-read]
           rubrics:
               client-setup: >-
-                  {folder}/package.json lists `posthog-js`, and posthog-js is
-                  initialized in {folder}/src/instrumentation-client.ts (or .js) with
-                  the project token and host from NEXT_PUBLIC_ environment variables.
-                  Cite the file and line(s).
+                  {folder}/package.json lists `@posthog/next`, `PostHogProvider` from
+                  `@posthog/next` wraps the app in {folder}/src/app/layout.tsx (or
+                  .js/.jsx) alongside `PostHogPageView` from `@posthog/next` (or an
+                  explicit `capture_pageview` override in `clientOptions`), and the
+                  `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` and `NEXT_PUBLIC_POSTHOG_HOST`
+                  environment variables are configured. Cite the file and line(s).
               identify-signed-in-user: >-
                   The code calls posthog.identify with the signed-in user's database id
                   after a successful sign-in in {folder}/src/app/login/page.tsx. Cite

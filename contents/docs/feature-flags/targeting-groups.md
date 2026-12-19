@@ -42,18 +42,18 @@ In your app, get feature flag payloads, write logic to check the page URL, and u
 
 ```js-web
 'use client'
-import { useFeatureFlagPayload } from '@posthog/react'
+import { useFeatureFlag } from '@posthog/next'
 import { usePathname } from 'next/navigation'
 
 export default function Button() {
-
-  const payload = useFeatureFlagPayload('button-colors')
+  const flag = useFeatureFlag('button-colors')
+  const payload = flag?.payload
   const pathname = usePathname()
 
   let color = 'blue'
-  if (payload && Object.keys(payload).includes(pathname.slice(1))) {
+  if (payload && typeof payload === 'object' && Object.keys(payload).includes(pathname.slice(1))) {
     color = payload[pathname.slice(1)]
-  } 
+  }
 
   return (
     <button style={{ backgroundColor: color }}>
