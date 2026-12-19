@@ -20,10 +20,10 @@ In rough order of impact. Each one is something you can check in a customer's pr
 | **Data catalog: metrics** | One definition of "active users" or "conversion" that every agent uses | `system.information_schema.metrics`, or the Data catalog page. Empty? | Seed it with the 5–10 numbers they ask about most. The `setting-up-data-catalog` skill does the first pass. |
 | **Data catalog: certifications and relationships** | Which tables to trust and how they join, so the agent doesn't guess | Certified tables count; proposals in the review queue | Certify the core tables. Review the queue with them. |
 | **Event and property descriptions** | The agent knows what `checkout_complete` means without reading code | Data management → Events. How many have descriptions? | Have them bulk-describe their top 50 events. Their agent can draft them. |
-| **Project agent instructions** | Standing context: what the product is, what the key events are, what not to do | Project settings → Agent instructions | Draft it with them in the session. It's a page, not a project. |
+| **Project agent instructions** | Standing context: what the product is, what the key events are, what not to do | Settings → Project → AI → Agent instructions | Draft it with them in the session. It's a page, not a project. |
 | **Skills** | Repeatable procedures: "here's how we calculate activation" | Skills store | Turn their recurring questions into a skill. See [turning knowledge into agent skills](/handbook/growth/sales/turning-knowledge-into-agent-skills). |
-| **Business Knowledge** | Their docs and context readable by their own agents through a read-only key | Business Knowledge page (private beta) | Connect their internal docs. Give them the connect-your-agent docs. |
-| **Scouts and Replay Vision scanners** | Findings that arrive, instead of questions they have to think to ask | Signals inbox; scanners list | Create one of each, scoped to something they named, and leave it for them to enable. |
+| **Business Knowledge** | Their docs and context readable by their own agents through a read-only key | Business Knowledge page (private beta) | Connect their internal docs. Give them the [connect your agent](/docs/business-knowledge/connect-your-agent) docs. |
+| **Scouts and Replay Vision scanners** | Findings that arrive, instead of questions they have to think to ask | Self-driving inbox; scanners list | Create one of each, scoped to something they named, and leave it for them to enable. |
 
 ## Order of operations
 
@@ -38,10 +38,10 @@ In rough order of impact. Each one is something you can check in a customer's pr
 
 Customers rarely implement a recommendation from a doc. They do finish something you started. Things that are safe to build in a customer's project without asking first, because they change nothing the customer sees:
 
-- A draft metric in the data catalog (it's a proposal until they approve it)
+- A proposed metric in the data catalog (it stays proposed until they approve it)
 - A Replay Vision scanner or scout, left disabled
 - A saved query or insight in a folder with your name on it
-- Event descriptions as a proposal they can accept
+- Event descriptions written up in a message or doc for them to apply. There's no propose-and-accept step for descriptions, so writing them straight into the project changes what the customer sees.
 
 Things to ask about first: anything that changes billing, sends data out (destinations, batch exports), changes a flag or experiment, or touches a project with restricted access.
 
@@ -56,14 +56,14 @@ Assume every recommendation you send gets pasted into an agent. Write it so the 
 - Include the MCP tool or skill to use when there is one.
 - Keep the human explanation above it, short, so the person knows what they're asking for.
 
-Bad: "You should consider setting up a metric for activation." Good: "Ask your agent: 'Using the setting-up-data-catalog skill, create a draft metric called activated_accounts defined as accounts with ≥3 `project_created` events in their first 7 days. Don't approve it, I'll review.'"
+Bad: "You should consider setting up a metric for activation." Good: "Ask your agent: 'Using the setting-up-data-catalog skill, create a proposed metric called activated_accounts defined as accounts with ≥3 `project_created` events in their first 7 days. Don't approve it, I'll review.'"
 
 ## Agent friction is an account health signal
 
 The NoHog pattern often starts with a bad agent experience, not a pricing conversation. Watch for:
 
 - **Failing MCP tool calls**, especially the same call failing repeatedly. Usually scopes (data catalog tools need `data_catalog`; approvals need `data_catalog_approval`) or a tool that doesn't exist anymore.
-- **The same raw SQL every day** for the same number. That's a metric that should exist in the catalog. Create a draft and tell them why.
+- **The same raw SQL every day** for the same number. That's a metric that should exist in the catalog. Create a proposed metric and tell them why.
 - **Different agents getting different answers** to the same question. No certified tables, no metric definitions.
 - **Intent clusters that look like "how do I even…"** in MCP analytics. They're reading the docs through the agent and not finding it.
 - **Agent sessions that end right after an error.** Nobody came back.
