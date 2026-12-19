@@ -491,6 +491,24 @@ export const productAnalytics = {
                     explanation: 'Funnels show where people get stuck in a flow, so you know which step to fix first.',
                     docsUrl: '/docs/product-analytics/funnels',
                     visual: <FunnelChart />,
+                    followUps: {
+                        Filtering: {
+                            question: 'Can I filter a funnel?',
+                            answer: 'Yes. Filter one step or the whole funnel by a person property, an event property, a group, or a cohort.',
+                        },
+                        'Graph types': {
+                            question: 'What can a funnel show besides conversion?',
+                            answer: 'A funnel can show how people move between steps, how long each step takes, and how the conversion rate changes over time.',
+                        },
+                        'Step ordering': {
+                            question: 'Do the steps have to happen in order?',
+                            answer: 'You choose. The steps can happen in sequence, in a strict order with nothing between them, or in any order.',
+                        },
+                        'Granular controls': {
+                            question: 'What else can I control in a funnel?',
+                            answer: 'You can set a conversion window, exclude steps, choose how to attribute breakdowns, and see the conversion rate between each pair of steps.',
+                        },
+                    },
                 },
                 {
                     topic: 'trends',
@@ -503,6 +521,24 @@ export const productAnalytics = {
                         'Trends plot any event over time, and you can break them down by any property to find the cause.',
                     docsUrl: '/docs/product-analytics/trends/overview',
                     visual: <TrendChart />,
+                    followUps: {
+                        Trends: {
+                            question: 'What can I plot on a trend?',
+                            answer: 'Any event over time, such as a feature being used. You can plot more than one series on a graph, and do math with them.',
+                        },
+                        'Advanced filtering': {
+                            question: 'How much can I filter a trend?',
+                            answer: 'Add as many filters as you need, or break down by any event, person, or group property, with AND and OR logic.',
+                        },
+                        'Breakout tables': {
+                            question: 'Can I see a trend as a table?',
+                            answer: 'Yes. Break out a trend by any event property to get a table with a row for each value.',
+                        },
+                        Sampling: {
+                            question: 'What if a query is slow?',
+                            answer: 'Turn on sampling to speed up long queries across large datasets in one click.',
+                        },
+                    },
                 },
                 {
                     topic: 'retention',
@@ -515,6 +551,24 @@ export const productAnalytics = {
                         'Retention shows how many people come back after their first visit, split by any cohort.',
                     docsUrl: '/docs/product-analytics/retention',
                     visual: <RetentionChart />,
+                    followUps: {
+                        'Cohort analysis': {
+                            question: 'Can I compare retention between groups?',
+                            answer: 'Yes. Compare retention rates between any cohorts of users.',
+                        },
+                        'Time-based tracking': {
+                            question: 'What time periods can retention use?',
+                            answer: 'Track retention by hour, day, week, or month.',
+                        },
+                        'First-time vs recurring': {
+                            question: 'Does retention only count first-time users?',
+                            answer: 'No. Measure retention for first-time users, or for recurring users each time they come back.',
+                        },
+                        'Detailed breakdowns': {
+                            question: 'Can I break retention down?',
+                            answer: 'Yes. Break down retention by any user property or segment.',
+                        },
+                    },
                 },
                 {
                     topic: 'correlation',
@@ -538,6 +592,20 @@ export const productAnalytics = {
                         'Write SQL against your events, persons, and any connected data source, or let PostHog AI write it for you.',
                     docsUrl: '/docs/sql',
                     visual: <SQLResult />,
+                    followUps: {
+                        'Write custom queries': {
+                            question: 'What data can I query?',
+                            answer: 'Your product data, and any data you bring in from a warehouse. You can join them in one query.',
+                        },
+                        'Visualize data in tables, trends, charts and more': {
+                            question: 'Can I chart the results?',
+                            answer: 'Yes. Show results as a table, a trend, or a chart, and set the colors, goals, scales, and legend.',
+                        },
+                        'Get help writing SQL': {
+                            question: "What if I don't know SQL?",
+                            answer: 'Ask PostHog AI. It knows your data and can write the query for you.',
+                        },
+                    },
                 },
             ],
         },

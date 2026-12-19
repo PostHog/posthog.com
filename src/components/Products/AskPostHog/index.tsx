@@ -25,6 +25,8 @@ export interface AskPostHogChat {
     docsUrl: string
     /** Small chart for the answer, e.g. `<FunnelChart />`. */
     visual: React.ReactNode
+    /** The question and answer for a follow-up chip in this chat, by sub-feature title. A chip without one asks "What about…?" and shows the sub-feature's description. */
+    followUps?: Record<string, { question: string; answer: string }>
 }
 
 interface AskPostHogProps {
@@ -155,11 +157,12 @@ function Thread({
             </div>
             {asked.map((title, index) => (
                 <React.Fragment key={title}>
-                    <p className={USER_BUBBLE}>{followUpPrompt(title)}</p>
+                    <p className={USER_BUBBLE}>{chat.followUps?.[title]?.question ?? followUpPrompt(title)}</p>
                     <AssistantName />
                     <div className="flex flex-col items-start gap-3 text-sm">
                         <p className="m-0">
-                            {asSentence(subFeatures.find((subFeature) => subFeature.title === title)?.description)}
+                            {chat.followUps?.[title]?.answer ??
+                                asSentence(subFeatures.find((subFeature) => subFeature.title === title)?.description)}
                         </p>
                         {remaining.length === 0 && index === asked.length - 1 && (
                             <p className="m-0 mt-1 text-secondary text-sm">
