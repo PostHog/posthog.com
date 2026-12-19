@@ -57,6 +57,16 @@ PostHog connected to MongoDB but reports no collections in the selected database
 
 - **Missing read permissions** – Collection listing is filtered by authorization. Ensure your database user has a read role (such as `read` or `readAnyDatabase`) on the target database.
 
+### Secure connection failed
+
+If the TLS handshake with your cluster fails, PostHog shows this error: "PostHog couldn't open a secure connection to your MongoDB cluster."
+
+To fix it:
+
+1. Allowlist PostHog's IP addresses (listed [below](#inbound-ip-addresses)).
+2. Check the cluster's TLS certificate.
+3. Re-enable the sync.
+
 import InboundIpAddresses from '../\_snippets/inbound-ip-addresses.mdx'
 
 <InboundIpAddresses />
