@@ -6,8 +6,8 @@ import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
 import { arrow, Note } from './Annotations'
 import { Block, Scene, SCENE } from './Skeleton'
 
-const RAIL_WIDTH = 56
-const MAIN_X = RAIL_WIDTH + 168
+const RAIL_WIDTH = 50
+const MAIN_X = RAIL_WIDTH + 160
 const HEADER_HEIGHT = 48
 const THREAD_X = 480
 const COMPOSER_HEIGHT = 32
@@ -134,7 +134,7 @@ export default function SlackDemo(): JSX.Element {
                 const y = 76 + index * 26
                 return index === CURRENT_POSITION ? (
                     <g key={index}>
-                        <rect x={RAIL_WIDTH + 8} y={y} width={152} height={24} rx={6} className="fill-[#1164A3]" />
+                        <rect x={RAIL_WIDTH + 8} y={y} width={138} height={24} rx={6} className="fill-[#1164A3]" />
                         <text x={RAIL_WIDTH + 16} y={y + 16} fontSize={12} fontWeight={600} className="fill-white">
                             # general
                         </text>
@@ -254,11 +254,6 @@ export default function SlackDemo(): JSX.Element {
                                     # general
                                 </tspan>
                             </text>
-                            <path
-                                d={`M${SCENE.width - 30} 20 l10 10 m0 -10 l-10 10`}
-                                strokeWidth={1.5}
-                                className="stroke-[#616061] dark:stroke-[#ABABAD]"
-                            />
                             <line x1={THREAD_X} x2={SCENE.width} y1={HEADER_HEIGHT} y2={HEADER_HEIGHT} {...rule} />
 
                             <PersonMessage x={THREAD_X + 16} y={HEADER_HEIGHT + 16} lines={threadLines} />

@@ -8,8 +8,8 @@ const SIDEBAR_WIDTH = 176
 /** The space a product's `webDemo` draws in, in scene units. */
 export const WEB_BODY = { width: SCENE.width - SIDEBAR_WIDTH, height: SCENE.height, padding: 20 }
 
-const LIST_LENGTH = 14
-const CURRENT_POSITION = 5
+const LIST_LENGTH = 10
+const CURRENT_POSITION = 4
 const BAR_WIDTHS = [64, 80, 48, 96, 56, 80, 40]
 
 export default function WebDemo(): JSX.Element {

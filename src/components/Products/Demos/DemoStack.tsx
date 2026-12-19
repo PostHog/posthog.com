@@ -150,7 +150,7 @@ export default function DemoStack(): JSX.Element {
     }, [stacked, open])
 
     return (
-        <div className="flex items-center gap-4">
+        <div className="@container/demos flex items-center gap-4">
             <div className="@container relative min-w-0 flex-1 pb-6">
                 {/* The front card's size, plus the cascade below and to the right of it. */}
                 <div className="mr-6 aspect-[8/5]" />
@@ -198,7 +198,7 @@ export default function DemoStack(): JSX.Element {
                     </span>
                 ))}
             </div>
-            <div className="flex shrink-0 flex-col items-center gap-2 rounded-2xl border border-primary bg-accent p-2.5 shadow-lg">
+            <div className="hidden shrink-0 flex-col items-center gap-2 rounded-2xl border border-primary bg-accent p-2.5 shadow-lg @2xl/demos:flex">
                 {SURFACES.map(({ name, Icon }, index) => (
                     <DockButton
                         key={name}
