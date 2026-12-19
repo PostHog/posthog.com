@@ -27,6 +27,8 @@ Pull an experiment's configuration, its current statistical results, a timeserie
 
 Launch, pause, resume, end, and reset experiments, ship a winning variant, archive or unarchive finished ones, and freeze or unfreeze exposures when you want to [stop enrollment but keep measuring](/docs/experiments/tracking-long-term-metrics).
 
+When every release condition of the experiment's feature flag has a 0% rollout, the launch result includes `zero_rollout_warning` near its start, because no user gets a variant from PostHog. The agent tells you about it, and raises the rollout only after you agree. When the flag has more than one release condition, the agent asks which ones to raise.
+
 **Manage holdouts and shared metrics**
 
 Create, list, update, and delete [holdout](/docs/experiments/holdouts) groups and shared [metrics](/docs/experiments/metrics) so they can be reused across experiments.

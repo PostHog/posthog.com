@@ -38,6 +38,17 @@ The best way to do this is **adding an optional override** to your [release cond
 
 Once you test it works, launch your experiment.
 
+## Launch with a 0% rollout
+
+When every release condition of the experiment's feature flag has a 0% rollout, PostHog asks you to confirm before it launches the experiment. The feature flag has a 0% rollout, so no users get a variant after launch. You can choose one of these options:
+
+- **Set rollout to 100% and launch** – PostHog launches the experiment, then sets the rollout of every release condition to 100%. When the flag has more than one release condition, this button shows how many release conditions it changes.
+- **Launch at 0%** – PostHog launches the experiment and does not change the rollout.
+
+If PostHog cannot set the rollout to 100% after the launch, the experiment stays launched and its rollout stays at 0%. If a change to the flag needs approval, the experiment launches at 0% and you see a notification about the approval request.
+
+PostHog does not ask on an experiment that is linked to a feature flag rule.
+
 ## Further reading
 
 Want to learn more about how to run successful experiments in PostHog? Try these tutorials:
