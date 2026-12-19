@@ -1,10 +1,10 @@
 import React, { useContext, useRef } from 'react'
-import { useId } from 'components/UI/utils'
 import { motion } from 'framer-motion'
 import { ticks, useEventClock } from 'components/Home/DataStory/timeline'
 import { DemoActive } from './active'
 import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
-import { Block, Card, Chevron, Rule } from './Skeleton'
+import { Block, Card, Chevron } from './Skeleton'
+import { BarList, FunnelBars, funnelColumnX, RetentionGrid, TrendLine } from './Charts'
 import { arrow, Note } from './Annotations'
 import { WEB_BODY } from './WebDemo'
 import { PANE_MUTED, PANE_RULE, PANE_TEXT, SLACK_REPLY } from './SlackDemo'
@@ -60,15 +60,15 @@ const PAGES = [
 
 const BARS_TOP = funnel.y + 56
 const BARS_HEIGHT = 140
-const BARS_BOTTOM = BARS_TOP + BARS_HEIGHT
-const columnX = (index: number): number => funnel.x + 24 + index * 108
+const columnX = (index: number): number => funnelColumnX(funnel.x, index)
+const FUNNEL_BARS = FUNNEL_STEPS.map(({ name, share, users, conversion }) => ({
+    name,
+    share,
+    detail: `${users.toLocaleString('en-US')} (${conversion})`,
+}))
 
-const LINE_BOTTOM = signups.y + signups.height - 16
 const LINE_HEIGHT = signups.height - 52
-const LINE_PATH = SIGNUPS.map((value, index) => {
-    const x = signups.x + 12 + (index * (signups.width - 24)) / (SIGNUPS.length - 1)
-    return `${index ? 'L' : 'M'} ${x} ${LINE_BOTTOM - value * LINE_HEIGHT}`
-}).join(' ')
+const LINE_BOX = { x: signups.x, y: signups.y + 36, width: signups.width, height: LINE_HEIGHT }
 
 // After the tiles load, the notes read the dashboard one at a time, and each one stays.
 const NOTES = [
@@ -134,7 +134,6 @@ const Tile = ({
 export function ProductAnalyticsWebDemo(): JSX.Element {
     const current = useCurrentProduct()
     const ref = useRef<SVGGElement>(null)
-    const hatchId = `funnel-drop-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
     const elapsed = useEventClock(ref, {
         loopMs: END_MS,
         boundaries: BOUNDARIES,
@@ -149,20 +148,6 @@ export function ProductAnalyticsWebDemo(): JSX.Element {
 
     return (
         <g ref={ref}>
-            <defs>
-                <pattern
-                    id={hatchId}
-                    width={8}
-                    height={8}
-                    patternUnits="userSpaceOnUse"
-                    patternTransform="rotate(45)"
-                    className={colorClass}
-                >
-                    <rect width={8} height={8} fill="currentColor" opacity={0.08} />
-                    <rect width={3} height={8} fill="currentColor" opacity={0.22} />
-                </pattern>
-            </defs>
-
             <text x={padding} y={33} fontSize={14} fontWeight={700} className="fill-primary">
                 Growth dashboard
             </text>
@@ -180,37 +165,13 @@ export function ProductAnalyticsWebDemo(): JSX.Element {
                             {FUNNEL_STEPS[FUNNEL_STEPS.length - 1].conversion}
                         </tspan>
                     </text>
-                    {FUNNEL_STEPS.map((step, index) => {
-                        const x = columnX(index)
-                        const barHeight = BARS_HEIGHT * step.share
-                        return (
-                            <g key={step.name}>
-                                <rect x={x} y={BARS_TOP} width={80} height={BARS_HEIGHT} fill={`url(#${hatchId})`} />
-                                <motion.rect
-                                    x={x}
-                                    width={80}
-                                    rx={3}
-                                    fill="currentColor"
-                                    className={colorClass}
-                                    initial={{ y: BARS_BOTTOM, height: 0 }}
-                                    animate={{ y: BARS_BOTTOM - barHeight, height: barHeight }}
-                                    transition={{ type: 'spring', stiffness: 120, damping: 18, delay: index * 0.1 }}
-                                />
-                                <text
-                                    x={x}
-                                    y={BARS_BOTTOM + 18}
-                                    fontSize={11}
-                                    fontWeight={600}
-                                    className="fill-primary"
-                                >
-                                    {step.name}
-                                </text>
-                                <text x={x} y={BARS_BOTTOM + 34} fontSize={10} className="fill-secondary">
-                                    {step.users.toLocaleString('en-US')} ({step.conversion})
-                                </text>
-                            </g>
-                        )
-                    })}
+                    <FunnelBars
+                        x={funnel.x}
+                        y={BARS_TOP}
+                        height={BARS_HEIGHT}
+                        steps={FUNNEL_BARS}
+                        colorClass={colorClass}
+                    />
                 </Tile>
             )}
 
@@ -230,102 +191,34 @@ export function ProductAnalyticsWebDemo(): JSX.Element {
 
             {shown('signups') && (
                 <Tile {...signups}>
-                    <Rule x1={signups.x + 12} x2={signups.x + signups.width - 12} y1={LINE_BOTTOM} y2={LINE_BOTTOM} />
-                    <motion.path
-                        d={LINE_PATH}
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth={2}
-                        strokeLinejoin="round"
-                        strokeLinecap="round"
-                        className={colorClass}
-                        initial={{ pathLength: 0 }}
-                        animate={{ pathLength: 1 }}
-                        transition={{ duration: 0.8 }}
-                    />
+                    <TrendLine {...LINE_BOX} values={SIGNUPS} colorClass={colorClass} />
                 </Tile>
             )}
 
             {shown('retention') && (
                 <Tile {...retention}>
-                    {RETENTION.map(({ week, cohort }, row) => (
-                        <g key={week}>
-                            <text
-                                x={retention.x + 12}
-                                y={retention.y + 48 + row * 24}
-                                fontSize={10}
-                                className="fill-primary"
-                            >
-                                {week}
-                            </text>
-                            {cohort.map((value, column) => {
-                                const x = retention.x + 72 + column * 56
-                                const y = retention.y + 34 + row * 24
-                                return (
-                                    <g key={column}>
-                                        <motion.rect
-                                            x={x}
-                                            y={y}
-                                            width={52}
-                                            height={20}
-                                            rx={3}
-                                            fill="currentColor"
-                                            className={colorClass}
-                                            initial={{ opacity: 0 }}
-                                            animate={{ opacity: 0.15 + value * 0.75 }}
-                                            transition={{ duration: 0.4, delay: (row + column) * 0.04 }}
-                                        />
-                                        <text
-                                            x={x + 26}
-                                            y={y + 14}
-                                            fontSize={9}
-                                            fontWeight={600}
-                                            textAnchor="middle"
-                                            className={value > 0.5 ? 'fill-white' : 'fill-primary'}
-                                        >
-                                            {Math.round(value * 100)}%
-                                        </text>
-                                    </g>
-                                )
-                            })}
-                        </g>
-                    ))}
+                    <RetentionGrid
+                        x={retention.x + 12}
+                        y={retention.y + 34}
+                        rows={RETENTION.map(({ week, cohort }) => ({ label: week, cohort }))}
+                        colorClass={colorClass}
+                    />
                 </Tile>
             )}
 
             {shown('pages') && (
                 <Tile {...pages}>
-                    {PAGES.map(({ path, views }, index) => {
-                        const y = pages.y + 34 + index * 26
-                        return (
-                            <g key={path}>
-                                <motion.rect
-                                    x={pages.x + 12}
-                                    y={y}
-                                    height={20}
-                                    rx={3}
-                                    fill="currentColor"
-                                    opacity={0.15}
-                                    className={colorClass}
-                                    initial={{ width: 0 }}
-                                    animate={{ width: ((pages.width - 24) * views) / pagesMax }}
-                                    transition={{ duration: 0.5, ease: 'easeOut' }}
-                                />
-                                <text x={pages.x + 18} y={y + 14} fontSize={10} className="fill-primary">
-                                    {path}
-                                </text>
-                                <text
-                                    x={pages.x + pages.width - 18}
-                                    y={y + 14}
-                                    fontSize={10}
-                                    textAnchor="end"
-                                    className="fill-secondary"
-                                >
-                                    {views.toLocaleString('en-US')}
-                                </text>
-                            </g>
-                        )
-                    })}
+                    <BarList
+                        x={pages.x + 12}
+                        y={pages.y + 34}
+                        width={pages.width - 24}
+                        rows={PAGES.map(({ path, views }) => ({
+                            label: path,
+                            share: views / pagesMax,
+                            value: views.toLocaleString('en-US'),
+                        }))}
+                        colorClass={colorClass}
+                    />
                 </Tile>
             )}
 

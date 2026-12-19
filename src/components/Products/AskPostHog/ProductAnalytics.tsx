@@ -1,4 +1,16 @@
 import React from 'react'
+import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
+import {
+    BarList,
+    barListHeight,
+    FunnelBars,
+    funnelWidth,
+    RetentionGrid,
+    retentionHeight,
+    retentionWidth,
+    TrendLine,
+    trendPoint,
+} from 'components/Products/Demos/Charts'
 
 const FUNNEL: [string, number][] = [
     ['Signed up', 100],
@@ -24,104 +36,87 @@ WHERE event = 'signup_completed'
     WHERE event = 'project_created'
   )`
 
-/** Points for a 100×100 viewBox. */
-const toPoints = (values: number[], max: number): string =>
-    values.map((value, i) => `${(i / (values.length - 1)) * 100},${100 - (value / max) * 100}`).join(' ')
+const CHART_WIDTH = 460
+const FUNNEL_BAR = 104
+const FUNNEL_HEIGHT = 140
+const TREND = { x: -12, y: 8, width: CHART_WIDTH + 24, height: 100 }
+const RETENTION_LABEL = 130
 
-function Line({ values, max, className }: { values: number[]; max: number; className: string }) {
+const useColorClass = (): string => `text-${useCurrentProduct()?.color}`
+
+/** An SVG at its own size, which shrinks to fit a narrow window. */
+function Chart({ width, height, children }: { width: number; height: number; children: React.ReactNode }) {
     return (
-        <polyline
-            points={toPoints(values, max)}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinejoin="round"
-            vectorEffect="non-scaling-stroke"
-            className={className}
-        />
+        <svg viewBox={`0 0 ${width} ${height}`} width={width} className="block h-auto max-w-full overflow-visible">
+            {children}
+        </svg>
     )
 }
 
 export function FunnelChart(): JSX.Element {
+    const width = funnelWidth(FUNNEL.length, FUNNEL_BAR) - 48
     return (
-        <div className="grid grid-cols-4 gap-3">
-            {FUNNEL.map(([label, value]) => (
-                <div key={label} className="flex flex-col gap-1.5">
-                    <div className="relative h-32 rounded-sm bg-brand-yellow/15">
-                        <div
-                            className="absolute inset-x-0 bottom-0 rounded-sm bg-brand-yellow"
-                            style={{ height: `${value}%` }}
-                        />
-                    </div>
-                    <div className="text-xs leading-tight">
-                        <strong>{value}%</strong>
-                        <span className="block text-secondary">{label}</span>
-                    </div>
-                </div>
-            ))}
-        </div>
+        <Chart width={width} height={FUNNEL_HEIGHT + 40}>
+            <FunnelBars
+                x={-24}
+                y={0}
+                height={FUNNEL_HEIGHT}
+                barWidth={FUNNEL_BAR}
+                steps={FUNNEL.map(([name, value]) => ({ name, share: value / 100, detail: `${value}%` }))}
+                colorClass={useColorClass()}
+            />
+        </Chart>
     )
 }
 
 export function TrendChart(): JSX.Element {
-    const max = 80
+    const values = SIGNUPS.map((value) => value / 80)
+    const drop = trendPoint(TREND, values, DROP_INDEX)
     return (
-        <div className="relative h-32">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full">
-                <Line values={SIGNUPS} max={max} className="text-brand-blue" />
-            </svg>
-            <div
-                className="absolute flex -translate-x-1/2 flex-col items-center"
-                style={{
-                    left: `${(DROP_INDEX / (SIGNUPS.length - 1)) * 100}%`,
-                    top: `${100 - (SIGNUPS[DROP_INDEX] / max) * 100}%`,
-                }}
+        <Chart width={CHART_WIDTH} height={TREND.y + TREND.height + 8}>
+            <TrendLine {...TREND} values={values} colorClass={useColorClass()} />
+            <circle cx={drop.x} cy={drop.y} r={4} strokeWidth={2} className="fill-brand-coral stroke-white" />
+            <text
+                x={drop.x}
+                y={drop.y + 20}
+                fontSize={11}
+                fontWeight={600}
+                textAnchor="middle"
+                className="fill-primary"
             >
-                <span className="size-2.5 -translate-y-1/2 rounded-full border-2 border-white bg-brand-coral" />
-                <span className="text-xs font-semibold">Tue −12%</span>
-            </div>
-        </div>
+                Tue −12%
+            </text>
+        </Chart>
     )
 }
 
 export function RetentionChart(): JSX.Element {
+    const rows = [
+        { label: 'Completed onboarding', cohort: RETENTION_ONBOARDED.map((value) => value / 100) },
+        { label: 'Skipped onboarding', cohort: RETENTION_SKIPPED.map((value) => value / 100) },
+    ]
     return (
-        <div className="space-y-2">
-            <div className="relative h-32">
-                <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full">
-                    <Line values={RETENTION_ONBOARDED} max={100} className="text-brand-green" />
-                    <Line values={RETENTION_SKIPPED} max={100} className="text-muted" />
-                </svg>
-            </div>
-            <div className="flex flex-wrap gap-x-4 text-xs text-secondary">
-                <span className="flex items-center gap-1.5">
-                    <span className="size-2 rounded-full bg-brand-green" /> Completed onboarding
-                </span>
-                <span className="flex items-center gap-1.5">
-                    <span className="size-2 rounded-full bg-[rgb(var(--text-muted))]" /> Skipped onboarding
-                </span>
-            </div>
-        </div>
+        <Chart
+            width={retentionWidth(RETENTION_ONBOARDED.length, RETENTION_LABEL)}
+            height={retentionHeight(rows.length)}
+        >
+            <RetentionGrid x={0} y={0} rows={rows} labelWidth={RETENTION_LABEL} colorClass={useColorClass()} />
+        </Chart>
     )
 }
 
 export function CorrelationChart(): JSX.Element {
     const max = CORRELATIONS[0][1]
     return (
-        <ul className="m-0 list-none space-y-2 p-0 text-xs">
-            {CORRELATIONS.map(([label, lift]) => (
-                <li key={label} className="grid grid-cols-[minmax(0,10rem)_1fr_2.5rem] items-center gap-2">
-                    <span className="truncate text-secondary">{label}</span>
-                    <span className="h-3 rounded-sm bg-brand-purple/15">
-                        <span
-                            className="block h-full rounded-sm bg-brand-purple"
-                            style={{ width: `${(lift / max) * 100}%` }}
-                        />
-                    </span>
-                    <strong className="text-right">{lift}×</strong>
-                </li>
-            ))}
-        </ul>
+        <Chart width={CHART_WIDTH} height={barListHeight(CORRELATIONS.length)}>
+            <BarList
+                x={0}
+                y={0}
+                width={CHART_WIDTH}
+                rows={CORRELATIONS.map(([label, lift]) => ({ label, share: lift / max, value: `${lift}×` }))}
+                colorClass={useColorClass()}
+            />
+        </Chart>
     )
 }
 
