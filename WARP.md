@@ -5,25 +5,25 @@ This file provides guidance to WARP (warp.dev) when working with code in this re
 ## Development Commands
 
 ### Core Development
-- **Start development server**: `yarn start` (runs on port 8001)
-- **Clean and restart**: `yarn clean && yarn && yarn start` (when things get weird)
-- **Build production**: `yarn build`
+- **Start development server**: `pnpm start` (runs on port 8001)
+- **Clean and restart**: `pnpm clean && pnpm install && pnpm start` (when things get weird)
+- **Build production**: `pnpm build`
 - **Serve production build locally**: `gatsby build && gatsby serve`
 - **Clean build cache**: `pnpm clean`
 
 ### Code Quality
-- **Format code**: `yarn format` (formats all HTML, JS, TS, TSX, JSON, YML, CSS, SCSS)
-- **Format docs specifically**: `yarn format:docs` (fixes MDX formatting for changed files)
-- **Run tests**: `yarn test-redirects` (tests redirect configuration)
-- **Check links after build**: `yarn check-links-post-build`
+- **Format code**: `pnpm format` (formats all HTML, JS, TS, TSX, JSON, YML, CSS, SCSS)
+- **Format docs specifically**: `pnpm format:docs` (fixes MDX formatting for changed files)
+- **Run tests**: `pnpm test-redirects` (tests redirect configuration)
+- **Check links after build**: `pnpm check-links-post-build`
 
 ### Content & Assets
-- **Update SVG sprite**: `yarn update-sprite` (for product feature icons)
-- **Generate TypeScript types**: `yarn typegen` (for Kea logic)
+- **Update SVG sprite**: `pnpm update-sprite` (for product feature icons)
+- **Generate TypeScript types**: `pnpm typegen` (for Kea logic)
 
 ### Storybook
-- **Run Storybook**: `yarn storybook` (port 6006)
-- **Build Storybook**: `yarn build-storybook`
+- **Run Storybook**: `pnpm storybook` (port 6006)
+- **Build Storybook**: `pnpm build-storybook`
 
 ## Architecture Overview
 
@@ -61,7 +61,7 @@ PostHog.com is designed as a desktop operating system experience in the browser:
 
 ## Environment Setup
 - **Node**: Version 22.x required (use `nvm use` if available)
-- **Package Manager**: Yarn (not npm)
+- **Package Manager**: pnpm (not npm or yarn)
 - **Port**: Development server runs on 8001 (not default 8000)
 - **Apple Silicon**: May need to install vips (`brew install vips`) and remove node_modules
 
