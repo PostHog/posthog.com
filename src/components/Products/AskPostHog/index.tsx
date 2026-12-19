@@ -163,14 +163,22 @@ function Thread({
                         </p>
                         {remaining.length === 0 && index === asked.length - 1 && (
                             <p className="m-0 mt-1 text-secondary text-sm">
-                                Want to learn more? <DocsLink chat={chat} />
+                                Want to learn more?{' '}
+                                <Link
+                                    external
+                                    to="https://app.posthog.com/signup"
+                                    state={{ newWindow: true, initialTab: 'signup' }}
+                                    className="font-semibold text-red dark:text-yellow"
+                                >
+                                    Sign up
+                                </Link>
                             </p>
                         )}
                     </div>
                 </React.Fragment>
             ))}
             {remaining.length > 0 && (
-                <div className="ml-8 flex flex-wrap items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                     <span className="mr-1 text-xs text-secondary">Ask about</span>
                     {remaining.map(({ title }) => (
                         <button
@@ -523,31 +531,40 @@ export default function AskPostHog({ intro, chats }: AskPostHogProps): JSX.Eleme
                             )}
                         </div>
                         <div className="shrink-0 px-4 pb-4 pt-2 @2xl:px-6 @2xl:pb-6">
-                            <form
-                                onSubmit={ask}
-                                className="flex items-center gap-2 rounded-md border border-primary bg-primary px-3 py-1.5 text-sm focus-within:border-[rgb(var(--text-primary)/0.4)]"
-                            >
-                                <input
-                                    ref={inputRef}
-                                    value={draft}
-                                    onChange={(event) => setDraft(event.target.value)}
-                                    maxLength={MAX_QUESTION_CHARS}
-                                    disabled={chatFull}
-                                    placeholder={
-                                        chatFull ? 'This chat is full' : active ? 'Ask a follow-up…' : 'Ask a question…'
-                                    }
-                                    aria-label="Ask PostHog AI a question"
-                                    className="min-w-0 flex-1 border-0 bg-transparent p-0 py-1 text-sm text-primary outline-none placeholder:text-muted focus:ring-0"
-                                />
+                            {active ? (
                                 <button
-                                    type="submit"
-                                    disabled={!draft.trim() || openPending || chatFull}
-                                    aria-label="Send"
-                                    className="text-muted enabled:text-primary"
+                                    type="button"
+                                    onClick={startNewChat}
+                                    className="flex w-full items-center gap-2 rounded-md border border-primary bg-primary px-3 py-1.5 text-left text-sm text-muted hover:border-[rgb(var(--text-primary)/0.4)]"
                                 >
-                                    <IconSend className="size-5" />
+                                    <span className="flex-1 py-1">Ask your own question…</span>
+                                    <IconPlus className="size-5" />
                                 </button>
-                            </form>
+                            ) : (
+                                <form
+                                    onSubmit={ask}
+                                    className="flex items-center gap-2 rounded-md border border-primary bg-primary px-3 py-1.5 text-sm focus-within:border-blue focus-within:ring-1 focus-within:ring-blue"
+                                >
+                                    <input
+                                        ref={inputRef}
+                                        value={draft}
+                                        onChange={(event) => setDraft(event.target.value)}
+                                        maxLength={MAX_QUESTION_CHARS}
+                                        disabled={chatFull}
+                                        placeholder={chatFull ? 'This chat is full' : 'Ask your own question…'}
+                                        aria-label="Ask PostHog AI a question"
+                                        className="min-w-0 flex-1 border-0 bg-transparent p-0 py-1 text-sm text-primary outline-none placeholder:text-muted focus:ring-0"
+                                    />
+                                    <button
+                                        type="submit"
+                                        disabled={!draft.trim() || openPending || chatFull}
+                                        aria-label="Send"
+                                        className="text-muted enabled:text-primary"
+                                    >
+                                        <IconSend className="size-5" />
+                                    </button>
+                                </form>
+                            )}
                         </div>
                     </div>
                 </div>

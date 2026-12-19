@@ -92,20 +92,17 @@ const SURFACES: { name: string; Icon: () => JSX.Element; Demo: () => JSX.Element
     { name: 'Claude', Icon: ClaudeAppIcon, Demo: MCPDemo },
 ]
 
-// The stacked card must be exactly two grid cards in size, so a demo has the same shape (and crop) in
-// both. So the grid gap (1.5rem) is three cascade steps (0.5rem).
-const STACKED = [
-    'top-0 left-0 right-6 bottom-6',
-    'top-2 left-2 right-4 bottom-4',
-    'top-4 left-4 right-2 bottom-2',
-    'top-6 left-6 right-0 bottom-0',
-]
+// Every card is 8:5, like a demo, so a demo shows whole in the stack, the grid, and the carousel. A card sets only
+// its top and sides, and its height follows its width. The stacked card is exactly two grid cards in size, so the
+// grid gap (1.5rem) is three cascade steps (0.5rem).
+const STACKED = ['top-0 left-0 right-6', 'top-2 left-2 right-4', 'top-4 left-4 right-2', 'top-6 left-6 right-0']
 
+// The bottom row starts one grid card (8:5 of half the width, less half the 1.5rem gap) plus the gap down.
 const SPREAD = [
-    'top-0 left-0 right-[calc(50%+0.75rem)] bottom-[calc(50%+0.75rem)]',
-    'top-0 right-0 left-[calc(50%+0.75rem)] bottom-[calc(50%+0.75rem)]',
-    'bottom-0 left-0 top-[calc(50%+0.75rem)] right-[calc(50%+0.75rem)]',
-    'bottom-0 right-0 top-[calc(50%+0.75rem)] left-[calc(50%+0.75rem)]',
+    'top-0 left-0 right-[calc(50%+0.75rem)]',
+    'top-0 right-0 left-[calc(50%+0.75rem)]',
+    'top-[calc((50cqw_-_0.75rem)_*_5_/_8_+_1.5rem)] left-0 right-[calc(50%+0.75rem)]',
+    'top-[calc((50cqw_-_0.75rem)_*_5_/_8_+_1.5rem)] right-0 left-[calc(50%+0.75rem)]',
 ]
 
 const DEPTH = [
@@ -154,7 +151,9 @@ export default function DemoStack(): JSX.Element {
 
     return (
         <div className="flex items-center gap-4">
-            <div className="relative aspect-[8/5] min-w-0 flex-1">
+            <div className="@container relative min-w-0 flex-1 pb-6">
+                {/* The front card's size, plus the cascade below and to the right of it. */}
+                <div className="mr-6 aspect-[8/5]" />
                 {SURFACES.map(({ name, Demo }, index) => {
                     const rank = order.indexOf(index)
                     const active = !stacked || rank === 0
@@ -172,7 +171,7 @@ export default function DemoStack(): JSX.Element {
                                     viewTransitionClass: POP_TRANSITION,
                                 } as CSSProperties
                             }
-                            className={`absolute origin-bottom-right overflow-hidden ${WINDOW_EDGE} bg-primary text-left shadow-md transition-[inset,transform,box-shadow,border-radius,filter] duration-300 ease-out ${
+                            className={`absolute aspect-[8/5] origin-bottom-right overflow-hidden ${WINDOW_EDGE} bg-primary text-left shadow-md transition-[inset,transform,box-shadow,border-radius,filter] duration-300 ease-out ${
                                 stacked ? `rounded-lg ${STACKED[rank]} ${DEPTH[rank]}` : `rounded-md ${SPREAD[index]}`
                             } ${
                                 open !== null ? 'invisible' : ''
@@ -190,7 +189,7 @@ export default function DemoStack(): JSX.Element {
                     <span
                         key={name}
                         className={cn(
-                            'pointer-events-none absolute z-10 flex items-end justify-center transition-opacity duration-200',
+                            'pointer-events-none absolute z-10 flex aspect-[8/5] items-end justify-center transition-opacity duration-200',
                             SPREAD[index],
                             stacked || open !== null ? 'opacity-0' : 'opacity-100 delay-200'
                         )}
