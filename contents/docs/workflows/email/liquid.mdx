@@ -17,6 +17,8 @@ Every email can use [Liquid](https://shopify.github.io/liquid/) to fill in names
 
 A [transactional email](/docs/workflows/transactional/templates#variables) can't read person properties. Your code sends everything it shows.
 
+In an automation, `person.properties` holds the person's properties when the email step runs, not when the automation started. After a delay, the email shows the changes made during the wait. `event.properties` always holds the trigger event as it was when the automation started.
+
 ## Add a default
 
 A property can be missing for some people. Add a default:
@@ -62,6 +64,21 @@ PostHog adds a `currency` filter, which takes a currency code, a locale, or both
 ```liquid
 Your total is {{ variables.total | currency: 'EUR' }}.
 ```
+
+For `1234.5`, the filter shows:
+
+- `{{ 1234.5 | currency }}`: `$1,234.50`. With no argument, it uses US dollars.
+- `{{ 1234.5 | currency: 'EUR' }}`: `€1,234.50`
+- `{{ 1234.5 | currency: 'en-GB' }}`: `£1,234.50`
+- `{{ 1234.5 | currency: 'de-DE' }}`: `1.234,50 €`
+
+The filter always shows the usual decimals of the currency, such as cents for dollars. It has no option to drop them. To show whole dollars, round the value first, then remove `.00`:
+
+```liquid
+{{ person.properties.total_spent | round | currency: 'USD' | remove: '.00' }}
+```
+
+For `1234.5`, this shows `$1,235`. A value that isn't a number, or a code or locale that the filter doesn't know, shows unchanged.
 
 The [Liquid docs](https://shopify.github.io/liquid/filters/abs/) list the standard filters. PostHog turns off the filters that take an expression, such as `where_exp` and `group_by_exp`.
 
