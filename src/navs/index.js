@@ -5364,6 +5364,10 @@ export const docsMenu = {
                             url: '/docs/session-replay/mobile',
                         },
                         {
+                            name: 'Store privacy details',
+                            url: '/docs/session-replay/store-privacy-details',
+                        },
+                        {
                             name: 'Wireframe mode (deprecated)',
                             url: '/docs/session-replay/wireframe-mode',
                         },
