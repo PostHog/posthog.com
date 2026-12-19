@@ -2,7 +2,7 @@
 
 Interactive helpers for the [GitHub Apps](../../../contents/handbook/engineering/security/github-apps.mdx) handbook page.
 
-The reader fills in a repository and some settings of the app. Each field is in a box with an orange edge and a pencil icon, so that the reader sees what to fill in. The page then shows the names, links, and IDs for that app in the steps, so that the reader can copy them.
+The reader fills in a repository and some settings of the app. Each field is in a card with a title bar and a pencil icon, so that the reader sees what to fill in. The page then shows the names, links, and IDs for that app in the steps, so that the reader can copy them.
 
 ## How it works
 

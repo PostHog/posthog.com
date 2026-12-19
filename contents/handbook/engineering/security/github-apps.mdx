@@ -36,7 +36,7 @@ Most of our apps release SDKs. [SDK releases](/handbook/engineering/sdks/release
 
 Follow these steps in order. Some steps use values from an earlier step.
 
-This page fills in the names, links, and IDs of your app. When you see a box with a pencil, fill it in. Start with the box below.
+This page fills in the names, links, and IDs of your app. When you see a card with a pencil, fill it in. Start with the card below.
 
 <AppDetailsInput />
 
@@ -66,7 +66,7 @@ After you create the app:
 
    <img src="https://brand.posthog.com/hoggies/star.png" alt="Star hoggie, the logo of the release apps" width="160" />
 
-2. On the app's <AppLink to="appUrl">**General** page</AppLink>, copy the **Client ID** and paste it in the box below. The next steps use it
+2. On the app's <AppLink to="appUrl">**General** page</AppLink>, copy the **Client ID** and paste it in the card below. The next steps use it
 
    <AppClientIdInput />
 
@@ -81,7 +81,7 @@ After you create the app:
 
 ### 2. Create an environment
 
-An environment makes a person approve each run before the job gets a token. Use one for each workflow that changes what users get, such as a release. Leave the box empty only if the workflow must run with no approval, such as a scheduled sync.
+An environment makes a person approve each run before the job gets a token. Use one for each workflow that changes what users get, such as a release. Leave the environment empty only if the workflow must run with no approval, such as a scheduled sync.
 
 <AppEnvironmentInput />
 
@@ -211,7 +211,7 @@ Do this part only if users install or download the project from Git tags, such a
 If a workflow gets the token for an app with a private key, such as the <AppValue name="privateKeySecret" /> secret, follow these steps to move it to a workload federation policy. Fill in the details of the app at the top of [Setting up an app](#setting-up-an-app) first.
 
 1. <AppLink to="privateKeySearchUrl">Search the repository's workflows</AppLink> for `PRIVATE_KEY` to find all the workflows that use the private key
-2. Copy the app's **Client ID** from its <AppLink to="appUrl">**General** page</AppLink> and paste it in the box below:
+2. Copy the app's **Client ID** from its <AppLink to="appUrl">**General** page</AppLink> and paste it in the card below:
 
    <AppClientIdInput />
 

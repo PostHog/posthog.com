@@ -379,14 +379,11 @@ function StatusLine({ ok, children }: { ok: boolean; children: React.ReactNode }
     )
 }
 
-// A box around the fields that the reader fills in, so that they stand out from the text of the steps.
+// A card around the fields that the reader fills in, with the same title bar as the other cards on the page.
 function InputCard({ title, children }: { title: string; children: React.ReactNode }): JSX.Element {
     return (
-        <Card.Root className="not-prose my-5 max-w-2xl border-l-4 border-l-orange @container" padding="sm">
-            <p className="m-0 mb-3 flex items-center gap-1.5 text-15 font-semibold">
-                <IconPencil className="size-4 shrink-0 text-orange" />
-                {title}
-            </p>
+        <Card.Root className="not-prose my-5 max-w-2xl @container" padding="sm">
+            <Card.TitleBar icon={<IconPencil />}>{title}</Card.TitleBar>
             <div className="flex flex-col gap-3">{children}</div>
         </Card.Root>
     )
