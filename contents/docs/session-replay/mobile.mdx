@@ -26,7 +26,7 @@ Apple and Google hold your app responsible for the data it collects, including d
 
 The PostHog iOS SDK includes an Apple [privacy manifest](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files), which declares the system APIs it uses and the usage data it collects. The manifest doesn't fill in your store listing or ask your users for consent. Those are up to you.
 
-Please note: if you install the SDK without turning off the `CrashReporting` trait, Xcode's privacy report also lists Crash Data and Other Diagnostic Data.
+Please note: if you add the iOS SDK as a Swift package without turning off the `CrashReporting` trait, Xcode's privacy report also lists Crash Data and Other Diagnostic Data. Flutter and React Native apps can't turn this trait off, so their report always lists both.
 
 ### Fill in your App Store privacy details
 
@@ -42,7 +42,7 @@ In App Store Connect, the **App Privacy** section asks what data your app and it
 | Other Diagnostic Data | If you use Error Tracking or Logs, or your recordings include console logs or network requests. Some SDKs capture these by default, so check your SDK config and [replay settings](https://app.posthog.com/settings/project-replay) | App Functionality |
 | Any other type, such as Contact Info or Other User Content | If you send it in events or person properties, or leave it unmasked in recordings | Depends on your use |
 
-The mobile SDKs don't read the device's location or IP address. With GeoIP enrichment on, PostHog's servers estimate a location from the IP address each request comes from. Discarding IP addresses in your project settings [may not turn off this estimate](/docs/privacy/data-collection#location-data-when-ips-are-discarded). Separately, the SDKs send the device's time zone, such as `Europe/Vienna`.
+The mobile SDKs don't read the device's location or IP address. With GeoIP enrichment on, PostHog's servers estimate a location from the IP address each request comes from. Discarding IP addresses in your project settings [doesn't turn off this estimate](/docs/privacy/data-collection#location-data-when-ips-are-discarded). Separately, the SDKs send the device's time zone, such as `Europe/Vienna`.
 
 The SDKs also generate a random ID for each app install, and send it to PostHog. This ID stays the same when you call `identify()` or `reset()`, and changes only if the app is reinstalled or its storage is cleared. They don't read hardware IDs, Apple's vendor ID, or Android's `ANDROID_ID`.
 
@@ -82,7 +82,7 @@ How these rules apply depends on your app, its audience, and what you record. Th
 
 See [programmatic start and stop controls](/docs/session-replay/how-to-control-which-sessions-you-record#programmatic-start-and-stop-controls) for the methods on each platform.
 
-These steps only hold back recordings. The SDK still sends events, such as screen views, from the first launch. To hold those back too, [start opted out](/docs/privacy/data-collection#opting-out-by-default) and opt in when the user agrees. If nothing should reach the network before then, wait to set up PostHog until the user opts in.
+These steps only hold back recordings. The SDK still sends events, such as screen views, from the first launch. To hold those back too, [start opted out](/docs/privacy/data-collection#opting-out-by-default) and opt in when the user agrees. If nothing should reach the network before then, wait to set up PostHog until the user opts in. On Flutter, also remount `PostHogWidget` after `setup()`, or session replay captures no screenshots until the next app launch.
 
 ## Next steps
 
