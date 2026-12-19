@@ -57,6 +57,8 @@ When a customer sends an email to your connected address, it's forwarded to Post
 
 Tickets from email show `email` as the channel source in the [inbox](/docs/support/inbox) and can be filtered by it.
 
+If the sender's address belongs to a member of your PostHog organization, and the email passes the SPF or DKIM check for that address, PostHog stores the message as a reply from your team, not as a customer message. The ticket is not marked as unread. To test the channel as a customer, send the email from an address that is not a member of your organization.
+
 ### Outbound – you to customer
 
 When you reply to an email ticket in PostHog:
