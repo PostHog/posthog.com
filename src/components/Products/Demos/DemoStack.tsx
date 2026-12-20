@@ -111,9 +111,9 @@ const SPREAD = [
 
 const DEPTH = [
     '',
-    'scale-[0.985] brightness-[0.97]',
-    'scale-[0.97] brightness-[0.94]',
-    'scale-[0.955] brightness-[0.91]',
+    'scale-[0.985] brightness-[0.94]',
+    'scale-[0.97] brightness-[0.88]',
+    'scale-[0.955] brightness-[0.82]',
 ]
 
 type ViewTransitionDocument = Document & { startViewTransition?: (update: () => void) => unknown }
