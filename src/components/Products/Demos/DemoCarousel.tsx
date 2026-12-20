@@ -95,8 +95,17 @@ export default function DemoCarousel({
                         onClick={() => onSelect(index - 1)}
                         icon={<IconArrowLeft />}
                     />
-                    <span aria-live="polite" className="min-w-24 px-2 text-center text-sm font-semibold text-primary">
-                        {slides[index].name}
+                    {/* Every name sits in the same cell, so the pill is as wide as the longest one and does not resize. */}
+                    <span aria-live="polite" className="grid px-2 text-center text-sm font-semibold text-primary">
+                        {slides.map(({ name }, slide) => (
+                            <span
+                                key={name}
+                                aria-hidden={slide !== index}
+                                className={cn('[grid-area:1/1]', slide !== index && 'invisible')}
+                            >
+                                {name}
+                            </span>
+                        ))}
                     </span>
                     <FloatingIconButton
                         type="button"
