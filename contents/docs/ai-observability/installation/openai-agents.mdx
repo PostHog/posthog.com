@@ -51,11 +51,19 @@ import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
 <Step title="Install the PostHog SDK" badge="required">
 
-Setting up analytics starts with installing the PostHog Python SDK.
+Setting up analytics starts with installing the PostHog SDK.
 
-```bash
+<MultiLanguage>
+
+```bash file=Python
 pip install posthog~=8.0
 ```
+
+```bash file=Node
+npm install @posthog/ai@8 posthog-node@6
+```
+
+</MultiLanguage>
 
 </Step>
 
@@ -63,9 +71,19 @@ pip install posthog~=8.0
 
 Install the OpenAI Agents SDK. PostHog instruments your agent runs by registering a tracing processor. The PostHog SDK **does not** proxy your calls.
 
-```bash
+<MultiLanguage>
+
+```bash file=Python
 pip install openai-agents
 ```
+
+```bash file=Node
+npm install @openai/agents@^0.8.0 zod
+```
+
+</MultiLanguage>
+
+> **Note:** In Node, the peer dependency range of `@posthog/ai` for `@openai/agents` is `^0.8.0`. Install a `0.8.x` version of `@openai/agents`. A newer version is outside this range.
 
 <CalloutBox type="fyi" icon="IconInfo" title="Proxy note">
 
@@ -79,7 +97,9 @@ These SDKs **do not** proxy your calls. They only fire off an async call to Post
 
 Initialize PostHog with your project token and host from [your project settings](https://app.posthog.com/settings/project). Then call `instrument()` to register PostHog tracing with the OpenAI Agents SDK. This automatically captures all agent traces, spans, and LLM generations.
 
-```python
+<MultiLanguage>
+
+```python file=Python
 from posthog import Posthog
 from posthog.ai.openai_agents import instrument
 
@@ -96,6 +116,24 @@ instrument(
 )
 ```
 
+```typescript file=Node
+import { PostHog } from 'posthog-node'
+import { instrument } from '@posthog/ai/openai-agents'
+
+const posthog = new PostHog('<ph_project_token>', { host: '<ph_client_api_host>' })
+
+await instrument({
+  client: posthog,
+  distinctId: (trace) => trace.metadata?.posthog_distinct_id,
+  privacyMode: false, // optional
+  groups: { company: 'company_id_in_your_db' }, // optional
+})
+```
+
+</MultiLanguage>
+
+In Node, `instrument()` is async. Await it before you run your agents. It registers a `PostHogTracingProcessor` with `addTraceProcessor()` from `@openai/agents` and returns the processor. You can also create a `PostHogTracingProcessor` with the same options and register it yourself.
+
 > **Note:** If you want to capture LLM events anonymously, **do not** pass a distinct ID – here or per run. See our docs on [anonymous vs identified events](/docs/data/anonymous-vs-identified-events) to learn more.
 
 </Step>
@@ -104,16 +142,20 @@ instrument(
 
 Run your OpenAI agents as normal. PostHog automatically captures `$ai_generation`
 events for LLM calls and `$ai_span` events for agent execution, tool calls, and
-handoffs. Pass the user and conversation on the run's `RunConfig`:
+handoffs. In Python, pass the user and conversation on the run's `RunConfig`:
 
 - `group_id` groups the run's traces into a conversation – it becomes `$ai_session_id`.
 - `trace_metadata["posthog_distinct_id"]` attributes the run's events to a user – the
   `distinct_id` lambda from the previous step reads it off each trace. Any other
   `trace_metadata` keys land on the trace as `$ai_trace_metadata`.
 
+In Node, the processor reads the same values from each trace: the trace's `groupId` becomes `$ai_session_id`, and the `distinctId` function from the previous step reads the trace's `metadata`. Call `shutdown()` on the PostHog client before your process exits, so that it sends the queued events.
+
 The example below defines a tool and lets the agent call it.
 
-```python
+<MultiLanguage>
+
+```python file=Python
 from agents import Agent, Runner, RunConfig, function_tool
 
 @function_tool
@@ -138,6 +180,37 @@ result = Runner.run_sync(
 print(result.final_output)
 ```
 
+```typescript file=Node
+import { Agent, run, tool } from '@openai/agents'
+import { z } from 'zod'
+
+const getWeather = tool({
+  name: 'get_weather',
+  description: 'Get the weather for a city',
+  parameters: z.object({ city: z.string() }),
+  execute: async ({ city }) => `The weather in ${city} is sunny, 72F`,
+})
+
+const agent = new Agent({
+  name: 'Assistant',
+  instructions: 'You are a helpful assistant.',
+  tools: [getWeather],
+})
+
+const result = await run(agent, "What's the weather in Paris?")
+console.log(result.finalOutput)
+
+await posthog.shutdown()
+```
+
+</MultiLanguage>
+
+<CalloutBox type="caution" icon="IconWarning" title="Model and token usage in Node">
+
+In Node, PostHog receives only the traces and spans that the OpenAI Agents SDK sends to its trace processors. For model calls that use the OpenAI Responses API, PostHog reads the model, token usage, input, and output from the response data that the Agents SDK adds to each response span. If a response span does not include this data, the `$ai_generation` event has no model and its token counts are `0`.
+
+</CalloutBox>
+
 You can expect captured `$ai_generation` events to have the following properties:
 
 <NotableGenerationProperties />
@@ -149,7 +222,9 @@ You can expect captured `$ai_generation` events to have the following properties
 PostHog captures the full trace hierarchy for complex agent workflows, including
 handoffs between multiple agents.
 
-```python
+<MultiLanguage>
+
+```python file=Python
 from agents import Agent, Runner, function_tool
 
 @function_tool
@@ -171,6 +246,34 @@ triage_agent = Agent(
 
 result = Runner.run_sync(triage_agent, "What's the weather in San Francisco?")
 ```
+
+```typescript file=Node
+import { Agent, run, tool } from '@openai/agents'
+import { z } from 'zod'
+
+const getWeather = tool({
+  name: 'get_weather',
+  description: 'Get the weather for a city',
+  parameters: z.object({ city: z.string() }),
+  execute: async ({ city }) => `The weather in ${city} is sunny, 72F`,
+})
+
+const weatherAgent = new Agent({
+  name: 'WeatherAgent',
+  instructions: 'You help with weather queries.',
+  tools: [getWeather],
+})
+
+const triageAgent = new Agent({
+  name: 'TriageAgent',
+  instructions: 'Route weather questions to the weather agent.',
+  handoffs: [weatherAgent],
+})
+
+const result = await run(triageAgent, "What's the weather in San Francisco?")
+```
+
+</MultiLanguage>
 
 This captures:
 - Agent spans for `TriageAgent` and `WeatherAgent`
