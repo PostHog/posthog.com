@@ -499,7 +499,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
                     description: 'Query external data sources and add to dashboards',
                 },
                 {
-                    slug: 'notebooks',
+                    slug: getTool('notebooks').slug,
                     description: 'Do deeper analysis and link findings to dashboards',
                 },
             ],
@@ -2162,7 +2162,7 @@ export default function useProduct({ handle }: { handle?: string } = {}) {
                     description: 'Create actions from heatmap discoveries for deeper analysis',
                 },
                 {
-                    slug: 'toolbar',
+                    slug: getTool('toolbar').slug,
                     description: 'View heatmaps directly on your live site',
                 },
                 {
