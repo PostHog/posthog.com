@@ -19,7 +19,7 @@ import {
     IconChat,
     IconEye,
     IconGear,
-    IconGlobe,
+    IconPlug,
     IconNewspaper,
     IconPeople,
     IconQuestion,
@@ -79,8 +79,8 @@ export default function ProductRedesign({ productHandle }: ProductRedesignProps)
         productData.freeLimit &&
             productData.unit && {
                 slug: 'demos',
-                name: 'Where it works',
-                icon: <IconGlobe className="size-4" />,
+                name: 'In your tools',
+                icon: <IconPlug className="size-4" />,
                 content: <Demos />,
             },
         productData.opinions?.length && {
