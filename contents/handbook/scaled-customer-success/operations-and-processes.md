@@ -58,7 +58,7 @@ The last three are not numbered, as they happen "outside" of the regular pipelin
 
 You don't need to keep tags or dates in step by hand. `Onboarding:: Stage reactor` does it on every stage change: it adds `onboarding lead` on stages 1 and 2, swaps it for `onboarding completed` at the end, and stamps the date the account first reached each stage. The first teammate to email an unassigned stage 1 or 2 account from their own inbox becomes its **Onboarding specialist**, and the specialist is cleared when the account is completed or handed to sales.
 
-All four automated onboarding emails (first outreach, second outreach, last chance, and graduation) come from `Onboarding:: Email sequence`, which also moves the account from `1. New Account` to `2. Onboarding Initiated` and on to `3. Onboarding Completed`. On day 14 it sets **Check-in status**, our reminder to circle back to the account, see if our advice was followed, record a Loom video, or share some extra resources. Who gets which email, when, what makes one skip, and how the links are tracked are on the [Email sequence](/handbook/scaled-customer-success/email-sequence) page.
+See [Email sequence](/handbook/scaled-customer-success/email-sequence) for who writes the first email, when to follow up, and [how we track clicks](/handbook/scaled-customer-success/email-sequence#link-tracking).
 
 #### Account analysis for outreach and meetings
 
@@ -109,11 +109,11 @@ We occasionally shift our attention to help customers who may need more urgent a
 
 #### How to stop automation
 
-Email the customer from your own inbox, move the account out of stage 2, or opt it out. Each one is explained in [how to stop automation](/handbook/scaled-customer-success/email-sequence#how-to-stop-automation) on the Email sequence page, along with why you should never disable the workflow itself.
+See [how to stop automation for one account](/handbook/scaled-customer-success/email-sequence#how-to-stop-automation).
 
 #### How to remove an account or a specific email from our onboarding email sequence
 
-Set **Onboarding opted out** to Yes for the whole account, or add one person's address to the suppression list. The steps are in [how to remove an account or a specific email](/handbook/scaled-customer-success/email-sequence#how-to-remove-an-account-or-a-specific-email) on the Email sequence page.
+See [how to opt out an account or suppress one address](/handbook/scaled-customer-success/email-sequence#how-to-remove-an-account-or-a-specific-email).
 
 #### Failed payments
 

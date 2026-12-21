@@ -4,18 +4,22 @@ sidebar: Handbook
 showTitle: true
 ---
 
-We send up to four emails per account through <PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c9f0-60a6-0000-af22-9cd658e27d6c/workflow">`Onboarding:: Email sequence`</PrivateLink>. The workflow also updates the **Onboarding Pipeline**. Count the days below from the moment the account reaches `2. Onboarding Initiated`.
+We send up to four automated emails per account. At $500 to under $600 in forecasted MRR, the first two emails are automated. At $600 and up, start with a manual email. If nobody reaches out, the sequence can send the first email for accounts below $1,000.
+
+<PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c9f0-60a6-0000-af22-9cd658e27d6c/workflow">`Onboarding:: Email sequence`</PrivateLink> sends the emails, sets **Onboarding Pipeline** to `2. Onboarding Initiated` after an automated first email, and can mark onboarding complete on day 49. <PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c9ee-f490-0000-4f72-e7640fd225e1/workflow">`Onboarding:: Stage reactor`</PrivateLink> updates the tags and dates when the stage changes, assigns the first sender as Onboarding specialist if there's none, and moves referrals to `Sales Handoff`.
 
 To check why an email didn't go out, start with the [skip rules](#what-makes-an-email-skip) and [definitions](#definitions). If you're already talking to the customer, see [how to stop automation](#how-to-stop-automation).
 
 ## The journey at a glance
 
+Start at `1. New Account`. Count the days below from when the account reaches `2. Onboarding Initiated`, whether the first email was automated or [you sent it yourself](#when-you-email-the-account-yourself).
+
 | When | What happens |
 | -------- | -------- |
-| Entry at `1. New Account`, under $600 forecasted MRR | The first outreach (billing and setup) goes out about 30 minutes later, and the account moves to `2. Onboarding Initiated` |
-| Entry at `1. New Account`, $600 to under $1,000 | The first outreach waits until 7 days before the next bill (30 days at most), then goes out the same way, and the account moves to `2. Onboarding Initiated` |
-| Entry at `1. New Account`, $1,000 and up | No automated email. A person writes the first outreach, and the account moves to `2. Onboarding Initiated` once that email syncs |
-| Day 14 | **Check-in status** is set on every account. Accounts with forecasted MRR of $500 to under $600 can also get the second outreach (getting more out of PostHog) |
+| First outreach, $500 to under $600 | The sequence sends the billing and setup email after about 30 minutes |
+| First outreach, $600 to under $1,000 | Email the customer yourself. If the team hasn't reached out by 7 days before the next bill (30 days at most), the sequence prepares the first email |
+| First outreach, $1,000 and up | Email the customer yourself. There's no automated first email |
+| Day 14 | The sequence sets **Check-in status** on both routes. It sends the second email only at $500 to under $600. At $600 and up, follow up yourself |
 | Day 28 | Last chance: a nudge to book a call, plus PostHog AI |
 | Day 49 | Graduation, only for accounts that had a call with us or replied. Most other accounts move to `3. Onboarding Completed` with no email |
 | Day 60 | `Onboarding:: Close out finished sequences` moves anything still at stage 2, with no email from the team in 14 days, to `3. Onboarding Completed` |
@@ -28,23 +32,29 @@ Every email skips an account that has an owner, has a referral tag, is opted out
 
 ### First outreach
 
-- **Who gets it:** an account that just reached `1. New Account`, is Eligible, is forecast under $1,000, and that the team has never emailed.
-- **When:** if the forecast is under $600, we start the audit right away. From $600 to under $1,000, we wait until 7 days before the next bill or 30 days after entry, whichever comes first. In both cases, we give the [audit notebook](#the-posthog-ai-audit-notebooks) 30 minutes to finish and check the rules again before sending.
+For an `Eligible` account at `1. New Account`, check **Forecasted MRR** before you write.
+
+- **$500 to under $600.** The sequence starts the [audit notebook](#the-posthog-ai-audit-notebooks) right away.
+- **$600 and up.** Send the first email from your own inbox. From $600 to under $1,000, there's an automated fallback if nobody on the team has emailed the account. The sequence waits until 7 days before the next bill or 30 days after entry, whichever comes first, then starts the audit. At $1,000 and up there's no fallback.
+
+Before any automated first email, the sequence waits 30 minutes for the audit. It checks the rules again and skips the email if [yours has synced](#when-you-email-the-account-yourself) by then.
+
 - **What it says:** who we are, the projected bill and its date, a link to book a call, and an audit of their cost and setup.
 - **Afterward:** the account moves to `2. Onboarding Initiated`, and the 14-day wait starts.
-- **If it's skipped:** the run ends and the account stays at `1. New Account` until a person emails it. An account is queued for the first outreach only once. If it changes during the wait (gets an owner, gets an email from the team, opts out, or stops being Eligible), it doesn't get the first outreach later.
+- **If it's skipped:** the sequence queues the first email only once. It won't try again if the account gets an owner, opts out, or stops being Eligible during the wait.
 
 An email from someone else at PostHog doesn't block the first outreach. Only an email from our team does.
 
 ### Second outreach
 
-- **Who gets it:** an account still at stage 2 on day 14 with forecasted MRR of $500 to under $600. We must have emailed the account at least once, and our last email must have been at least 7 days ago.
-- **When:** day 14, after the same 30-minute notebook step and a second check of the rules.
-- **What it says:** what else their data could tell them, with an adoption audit and a link to book a call.
-- **Afterward:** nothing changes on the account. The run waits for day 28.
-- **If it's skipped:** the run moves on to day 28 anyway.
+On day 14 the sequence sets **Check-in status** for every account still at stage 2. Use the current forecast to decide who follows up, even if the first email was automated.
 
-**Check-in status** is set on day 14 whether or not the second outreach goes. It's our reminder to go back to the account, and it clears once you email the account from your own inbox.
+- **$500 to under $600.** The sequence can send the second email if we've emailed the account at least once and our last email was at least 7 days ago. It waits 30 minutes for the notebook and checks the rules again.
+- **$600 and up.** Follow up from your own inbox. There's no fallback for this email.
+
+The automated email shows what else the customer could learn from their data, with an adoption audit and a link to book a call. Whether it goes out or not, the sequence waits for day 28.
+
+**Check-in status** reminds you to go back to the account. It clears once an email from your own inbox syncs.
 
 ### Last chance
 
@@ -68,7 +78,7 @@ The graduation email says they've completed the program, points to support and P
 
 An email from your own inbox changes what the sequence does:
 
-- **At `1. New Account`:** `Onboarding:: Set "Onboarding Initiated" when contacted by OS` moves the account to `2. Onboarding Initiated`. The sequence starts at the 14-day wait and never sends the first outreach. The one exception is an account where **Stripe delinquent** is true, which stays at stage 1, because that email is most likely about the failed payment.
+- **At `1. New Account`:** <PrivateLink url="https://us.posthog.com/project/2/workflows/01a12061-1ad1-0000-2b7e-9f88bc570da1/workflow">`Onboarding:: Set "Onboarding Initiated" when contacted by OS`</PrivateLink> moves the account to `2. Onboarding Initiated`. The sequence starts at the 14-day wait and never sends the first outreach. The one exception is an account where **Stripe delinquent** is true, which stays at stage 1, because that email is most likely about the failed payment.
 - **At `2. Onboarding Initiated`:** the second outreach, last chance, and graduation skip the account for the next 7 days. On day 49, an email from you in the last 7 days keeps the account at stage 2.
 - **With Check-in status set:** the status clears.
 
@@ -96,7 +106,7 @@ To remove one person and keep emailing the rest of the account, [add their addre
 
 ## The PostHog AI audit notebooks
 
-Before the first and second outreach, the sequence starts a PostHog AI audit of the account, which writes its result as a notebook in the customer's own project. When the notebook is ready in time, the email links it, so the customer opens a finished audit.
+Only the automated first and second emails use these notebooks. Sending from your own inbox doesn't start an audit. The sequence asks PostHog AI to write the audit in the customer's own project and links to the finished notebook if it's ready in time.
 
 1. The sequence replaces any earlier notebook link on the account with a "pending" placeholder.
 2. It starts the audit in the account's region, EU or US. The first outreach runs the `onboarding-setup-audit` skill, about cost and setup. The second outreach runs `onboarding-value-audit`, about getting more out of PostHog.
@@ -133,7 +143,7 @@ If the account has no Onboarding specialist, the teammate in From becomes it, th
 | Nobody to email | Skips | Skips | Skips | Skips |
 | Isn't Eligible | Skips | Not checked | Not checked | Not checked |
 | The team emailed it before | Skips if ever | Skips if in the last 7 days, or never | Skips if in the last 7 days, or never | Skips if in the last 7 days, or never |
-| Forecasted MRR | Needs under $1,000 | Needs $500 to under $600 | Any | Any |
+| Forecasted MRR | $500 to under $1,000 | $500 to under $600 | Any | Any |
 | Has a booked call | Still sends | Still sends | Skips | Skips |
 | Was ever handed to sales | Not checked | Not checked | Skips | Not checked |
 | Stripe subscription is canceled | Skips (not Eligible) | Not checked | Skips | Not checked |
@@ -150,13 +160,13 @@ The second outreach, last chance, and graduation only go to an account the team 
 
 | Term | What it means |
 | -------- | -------- |
-| Eligible | **Onboarding Eligibility** reads `Eligible`. [Operations and processes](/handbook/scaled-customer-success/operations-and-processes#customer-analytics-view) lists what that takes. Because of the $500 floor, "under $600" in practice means $500 to under $600. Once the account reaches stage 2 it reads `In progress`. |
+| Eligible | **Onboarding Eligibility** reads `Eligible`. [Operations and processes](/handbook/scaled-customer-success/operations-and-processes#customer-analytics-view) lists what that takes, including at least $500 in forecasted MRR. Once the account reaches stage 2 it reads `In progress`. |
 | Forecasted MRR | The billing forecast of this month's bill in dollars, in the **Forecasted MRR** property. The first outreach shows it to the customer. |
 | Owner | A CSM, Account executive, TAM, or Growth TAM relationship on the account. An Onboarding specialist isn't an owner. |
 | Referral tag | Any tag with `referral` in it, like `ae referral`. `Onboarding:: Stage reactor` also moves these accounts to `Sales Handoff`. |
 | Opted out | **Onboarding opted out** is set to Yes. |
 | Someone to email | **Admins + power users by activity** isn't empty. The list only holds current members, and it leaves out bots and anything on the Workflows suppression list. |
-| The team emailed the account | Someone on our team sent the account an email from their own inbox, or the sequence sent one. **Onboarding - Days since last onboarding email** counts the days since the later of the two, and it's empty when neither ever happened. Failed-payment emails don't count. |
+| The team emailed the account | Someone on our team sent the account an email from their own inbox, or the sequence sent one. `Onboarding - Days since last onboarding email` counts the days since the later of the two, and it's empty when neither ever happened. Failed-payment emails don't count. |
 | Booked call | **Onboarding call booked** reads 1. It fills itself in while a call with one of us, not canceled, is still ahead on a synced calendar. Only calls on a teammate's connected Google Calendar count. |
 | Engaged | **Onboarding engagement** includes `call_held` (a call with one of us that took place and wasn't canceled) or `email_reply` (the customer replied in a thread after one of us wrote, sequence emails included). |
 | Handed to sales | **Onboarding sales handoff at** has a date. `Onboarding:: Stage reactor` writes it the first time the account reaches `Sales Handoff`, and it stays after that. |
