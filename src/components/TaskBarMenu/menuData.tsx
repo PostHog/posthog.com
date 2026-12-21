@@ -298,7 +298,7 @@ export function useMenuData(): MenuType[] {
                 {
                     type: 'item',
                     label: 'Newsletter',
-                    link: withLearnSidebar('/newsletter'),
+                    link: '/newsletter',
                     icon: <Icons.IconNewspaper className="size-4 text-red" />,
                 },
                 { type: 'separator' },
