@@ -91,7 +91,7 @@ We almost always pay a flat rate per video, which is the standard anyway. Format
 
 This works well for both parties because you can never really predict if someone is going to blow up. For example, with Theo, we were one of his first sponsors and we've been working with him for three years now. When we first sponsored him in 2023, he was nowhere as big as the 575K subscribers he has now.
 
-We did try another model with ambassador programs but it didn't work. Or, at least, we haven't figured them out yet. We tried a retainer model called PostHog Ambassadors: a monthly fee in exchange for four videos a month. But I killed it recently because TODO.
+We did try another model with ambassador programs but it didn't work. Or, at least, we haven't figured them out yet. We tried a retainer model called PostHog Ambassadors: a monthly fee in exchange for four videos a month. The shape of the program wasn't right, so we plan to relaunch it next year.
 
 ### 3. Longer relationships are better
 
