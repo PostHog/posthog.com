@@ -30,7 +30,8 @@ export default function DesktopIcon({ app }: DesktopIconProps) {
 
     return (
         <li data-icon-label={app.label} className="w-28 min-h-[84px] flex justify-center items-start">
-            <ZoomHover>
+            {/* Same offset as ZoomHover's hover state, so the active icon looks hovered. */}
+            <ZoomHover className={isActive ? 'top-[-.5px]' : ''}>
                 <DesktopIconLink {...app} isActive={isActive} />
             </ZoomHover>
         </li>

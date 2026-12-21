@@ -113,10 +113,10 @@ export default function GlassIcon({
             />
 
             {/* Layer A frost: real backdrop blur, clipped to the silhouette. Hidden until
-                hover so the expensive backdrop-filter doesn't tank idle perf. */}
+                hover (or active) so the expensive backdrop-filter doesn't tank idle perf. */}
             <span
                 aria-hidden
-                className="pointer-events-none absolute inset-0 hidden [@media(hover:hover)]:group-hover:block scale-[1.03]"
+                className="pointer-events-none absolute inset-0 hidden [@media(hover:hover)]:group-hover:block group-aria-[current=page]:block scale-[1.03]"
                 style={{
                     backdropFilter: `blur(${blur}px)`,
                     WebkitBackdropFilter: `blur(${blur}px)`,
@@ -129,7 +129,7 @@ export default function GlassIcon({
                 fill="none"
                 // Default preserveAspectRatio (xMidYMid meet) keeps non-square glyphs
                 // undistorted; the frost clip below uses the same aspect-preserving mapping.
-                className="relative block size-full overflow-visible transition-transform duration-200 ease-out [@media(hover:hover)]:group-hover:scale-[1.03]"
+                className="relative block size-full overflow-visible transition-transform duration-200 ease-out [@media(hover:hover)]:group-hover:scale-[1.03] group-aria-[current=page]:scale-[1.03]"
             >
                 <defs>
                     {/* Normalized clip (0–1) for the HTML frost div. Maps the glyph into the

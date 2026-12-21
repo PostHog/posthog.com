@@ -19,7 +19,7 @@ interface DemoIconProps {
 export default function DemoIcon({ className = '' }: DemoIconProps) {
     return (
         <span
-            className={`relative inline-flex items-center justify-center size-9 transition-transform duration-200 ease-out [@media(hover:hover)]:group-hover:scale-[1.03] ${className}`}
+            className={`relative inline-flex items-center justify-center size-9 transition-transform duration-200 ease-out [@media(hover:hover)]:group-hover:scale-[1.03] group-aria-[current=page]:scale-[1.03] ${className}`}
         >
             <img
                 src={DEMO_LIGHT}

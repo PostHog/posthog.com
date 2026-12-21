@@ -414,10 +414,7 @@ export const AppLink = ({
     const backgroundMatchedColors = `${baseBackgroundColors} ${themeSpecificColors}`
 
     // Only apply theme-specific background colors if source is "desktop"
-    const defaultBackground = background || (source === 'desktop' ? backgroundMatchedColors : '')
-    // Solid on the wallpapers that already put a translucent background behind every label.
-    const activeBackground = 'bg-black/50 wallpaper-hogzilla:bg-black wallpaper-startup-monopoly:bg-black'
-    const finalBackground = isActive ? activeBackground : defaultBackground
+    const finalBackground = background || (source === 'desktop' ? backgroundMatchedColors : '')
 
     const content = (
         <>
