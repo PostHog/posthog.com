@@ -56,6 +56,8 @@ As a rule of thumb, everyone interviewing must feel a genuine sense of excitemen
 
 For engineering roles only: during high-volume seasons, this round might be recorded for training purposes to help us onboard and train new interviewers faster. The candidate will, of course, have the chance to opt out by either letting their recruiter know in advance or letting the interviewer know at the start of the interview.
 
+Candidates who are unsuccessful at this stage should receive a short email with feedback.
+
 ## 3. Interview with a Blitzscale Team member or relevant Group Lead
 
 This is a call with a <SmallTeam slug="blitzscale" /> member or the relevant Group Lead, depending on the role. They will probe further on the candidate's motivation, as well as checking for alignment with PostHog's values.
