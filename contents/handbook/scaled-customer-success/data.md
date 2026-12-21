@@ -18,10 +18,12 @@ It rebuilds every 15 minutes. The tables underneath sync on their own schedule, 
 |-------|-----------------|
 | Queue | `onboarding_eligibility`, `os_priority`, `priority_reason` |
 | Billing | `forecasted_mrr`, `last_bill_mrr`, `next_bill_at` |
-| Ownership | `csm`, `account_executive`, `onboarding_specialist` |
+| Ownership | `csm`, `account_executive`, `tam`, `onboarding_specialist`, `has_owner` |
 | Usage | `active_users_30d`, `events_this_bill_period`, `product_usage_30d` |
 | What onboarding did | `onboarding_outbound`, `onboarding_replied`, `onboarding_engagement` |
 | Contacts | `admin_emails_csv`, `power_users_csv`, `onboarding_recipients_csv` |
+
+Look for `Growth` in `has_owner` to see whether an account has a Growth TAM. It can appear alongside other roles. An account with a Growth TAM isn't eligible for onboarding.
 
 ### Other views
 
