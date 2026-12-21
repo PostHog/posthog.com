@@ -77,12 +77,12 @@ Some pointers on what to pay attention to in Customer Analytics while checking f
 - Active Conversations and Meetings (any trace of a booked call or an ongoing conversation)
 - Notes
 
-If Sales are already engaged, there's no need to add a referral tag. 
-
-If the account has engaged with the Sales team at some point and it's unclear where the conversation stands, ping your fellow AE to make sure you’re not overlapping efforts. 
-
-If it’s clear there’s a duplication issue and we shouldn’t be involved, ping Mine to double-check the logic.
-
 ### What to do when Sales is involved?
 
-If an account has the `onboarding lead` tag, but there are recent Active Conversations in Customer Analytics from a TAE/TAM (or scheduled meetings), and TAE/TAM confirms they are already actively engaged with the account, add a Customer Analytics note saying: “Removing onboarding lead tag - Sales already engaged.” Then remove the tag from the account and delete both the pipeline property and the timestamp.
+If you see a recent conversation or a booked meeting, check with the sales rep before reaching out. Once they confirm they're working with the customer, leave a note in Customer Analytics with the rep's name and what they confirmed.
+
+For an account at `1. New Account` or `2. Onboarding Initiated`, set **Onboarding Pipeline** to `3. Onboarding Completed`. We didn't refer the account, so skip the referral tag and `Sales Handoff`. Stage reactor removes the `onboarding lead` tag, adds `onboarding completed`, clears the Onboarding specialist, and records the completion date if it's empty. Leave the stage and dates in place. Clearing the stage can put the account back in the queue.
+
+Check that the sales owner appears on the account. If they're missing, flag it to the rep. A completed account with no owner can still get Scaled CS outreach.
+
+If it's a duplicate lead, ask Mine to double-check the logic.
