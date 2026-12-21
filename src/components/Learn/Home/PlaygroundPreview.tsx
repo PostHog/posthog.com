@@ -1,5 +1,6 @@
 import React from 'react'
 import CloudinaryImage from 'components/CloudinaryImage'
+import Link from 'components/Link'
 import OSButton from 'components/OSButton'
 import usePostHog from 'hooks/usePostHog'
 import { TWIG_URL } from '../../../constants'
@@ -35,6 +36,13 @@ export default function PlaygroundPreview(): JSX.Element {
                 >
                     Explore Twig
                 </OSButton>
+                <p className="mb-0 mt-4">
+                    A guest booked a stay, but the confirmation email is missing.{' '}
+                    <Link className="font-semibold underline" to="/learn/workflows/live-playground">
+                        Would you send it again? Try the Workflows email playground
+                    </Link>
+                    .
+                </p>
             </div>
             <figure className="m-0 mt-5 overflow-hidden rounded-md border border-primary bg-accent">
                 <div aria-hidden="true" className="flex items-center gap-2 border-b border-primary px-3 py-2">
