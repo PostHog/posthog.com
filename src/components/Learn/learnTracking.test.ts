@@ -365,3 +365,30 @@ for (const initiallyAvailable of [false, true]) {
         assert.equal(disconnected, true)
     })
 }
+
+test('a Learn video counts each played second once, not seeks, and sends each milestone once', async () => {
+    const { addVideoPosition, newVideoWatch } = await import('./LearnTV/videoTracking.ts')
+    const watch = newVideoWatch()
+    const play = (from: number, to: number) => {
+        const reached: number[] = []
+        for (let t = from; t <= to; t += 0.25) reached.push(...addVideoPosition(watch, t, 100, true))
+        return reached
+    }
+    const seek = (to: number) => addVideoPosition(watch, to, 100, false)
+    assert.deepEqual(addVideoPosition(watch, 0, 0, true), [])
+    // A small seek while paused is not playback.
+    assert.deepEqual(seek(1), [])
+    assert.deepEqual(seek(0), [])
+    assert.deepEqual(play(0.25, 30), [0, 25])
+    // Replaying the same part adds nothing.
+    for (let i = 0; i < 3; i++) {
+        assert.deepEqual(seek(0), [])
+        assert.deepEqual(play(0.25, 30), [])
+    }
+    // A jump to the end, then a jump back, adds no watched time.
+    assert.deepEqual(seek(99), [])
+    assert.deepEqual(seek(30), [])
+    assert.deepEqual(play(30.25, 96), [50, 75, 100])
+    // Watching again sends nothing new.
+    assert.deepEqual(play(0, 100), [])
+})
