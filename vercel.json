@@ -3116,6 +3116,10 @@
             "destination": "/docs/settings/projects:ext?"
         },
         {
+            "source": "/handbook/engineering/security",
+            "destination": "/handbook/engineering/security/best-practices"
+        },
+        {
             "source": "/handbook/engineering/enterprise-prioritization",
             "destination": "/handbook/product/enterprise-features-prioritization"
         },

@@ -943,8 +943,18 @@ export const handbookSidebar = [
                 url: '/handbook/engineering/development-process',
             },
             {
-                name: 'Security best practices',
-                url: '/handbook/engineering/security',
+                name: 'Security',
+                url: '',
+                children: [
+                    {
+                        name: 'Best practices',
+                        url: '/handbook/engineering/security/best-practices',
+                    },
+                    {
+                        name: 'GitHub Apps',
+                        url: '/handbook/engineering/security/github-apps',
+                    },
+                ],
             },
             {
                 name: 'Setting up SSL locally',
