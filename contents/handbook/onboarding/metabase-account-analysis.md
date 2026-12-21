@@ -4,17 +4,17 @@ sidebar: Handbook
 showTitle: true
 ---
 
+For US accounts, you can check usage directly in **Scaled CS: product usage** in Customer Analytics. For EU accounts, open **Usage dashboard** in the account properties. That link works for both regions and opens **Customer usage breakdown** with the right organization and projects selected. You can pin it in the left sidebar. Don't click **Save filters**, because that saves this customer's IDs for everyone.
+
+The screenshots below show Metabase. You can also use the [checklist](#what-to-pay-attention-to) with the PostHog dashboard, which includes member activity and billing limit changes.
+
 ### Summary
 
 Metabase dashboards mirror a customer’s PostHog usage so we can diagnose billing, implementation quality, and quick-win optimizations. For audio and video learners:
 
 - <PrivateLink url="https://app.buildbetter.app/call/314774">Metabase overview recording</PrivateLink>
 
-While checking the account in Vitally, you can access a dedicated Metabase dashboard for this account directly from the sidebar:
-
-![Vitally Dashboard Usage Link](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/1_Usage_Dashboard_Link_in_Vitally_646e7b1b21.png)
-
-(Note that you may need to configure your properties first to see that by clicking on the "+" button next to properties)
+On an account in Customer Analytics, the **Metabase url** property opens the Metabase dashboard for that organization, in the right region and filtered to its projects.
 
 There are two Metabase instances, US and EU, that correspond with the PostHog instance that the customer is on. There might be some visual differences, but accessible data should be roughly the same:
 
@@ -36,9 +36,7 @@ Refunds are also visible with a red bar:
 
 ![Refunds as they would appear in Metabase](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/5_Refunded_amount_as_shown_in_metabase_0ae83dc8c8.png)
 
-The forecast corresponds with the forecasted MRR that you can see in Vitally’s sidebar, while if you’re interested in how much has been incurred so far, it’s something you can check directly in Stripe’s invoice:
-
-![Vitally forecasted MRR and Stripe links](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/4_Vitally_Forecasted_MRR_and_Stripe_Link_9e95af927c.png)
+The **Forecasted MRR** property on the account in Customer Analytics shows this month's forecast. To see how much has been incurred so far, open the customer in Stripe from the **Stripe url** property and check the current invoice.
 
 
 #### 2. Forecasted bill breakdown by product (all projects)
@@ -65,7 +63,7 @@ Session replay controls must be added for each project separately.
 
 #### 5. Org membership permission level
 
-We use `all_admins_owners` to send our outreach emails on the <SmallTeam slug="scaled-customer-success">onboarding team</SmallTeam>. You can copy all of them for your first email, and if the list gets too long, you can compare it with the list of active users in Vitally to see who might see your email. After a while, if you haven’t heard back, next time you can experiment with emailing recently active users from Vitally as well.
+We use `all_admins_owners` to send our outreach emails on the <SmallTeam slug="scaled-customer-success">Scaled Customer Success team</SmallTeam>. You can copy all of them for your first email. If the list gets too long, compare it with the **Admins by activity** property on the account in Customer Analytics. It lists the admins and owners, most active in the last 30 days first, so you can see who is likely to read your email. If you haven't heard back after a while, try recently active users too. The **Power users by activity** property lists the account's five most active users over the last 30 days.
 
 ![Metabase admin owner member emails](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/9_Metabase_admin_and_owner_emails_a97b599cef.png)
 
@@ -99,9 +97,7 @@ You should also check whether they are using batch exports or [data warehouse](h
 
 ### Billing Deep Dive dashboard
 
-The link is already available in our Daily view in Vitally, but make sure you also have it handy in the Account’s sidebar as well. Go to Properties > PostgreSQL> Billing Deep Dive Dash, and click on a pin icon:
-
-![Metabase billing deep dive dashboard from within vitally](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/14_Metabase_billing_deep_dive_0bb5dce08d.png)
+Open it from the **Billing deep dive (onboarding)** property on the account in Customer Analytics. The link is already filtered to that organization and always opens in the US Metabase instance, for EU organizations too. Not every account has this property.
 
 This dashboard is extremely helpful to dive deeper into the usage of Feature Flags and Session Replay, which is not that clear and easily accessible in the default Metabase dashboard. It gives you more insight into mobile vs. standard web reply, or decide vs. local evaluation requests for feature flags.
 
