@@ -44,7 +44,7 @@ This round is loosely structured into 4 different sections:
 3. Talk about the hiring process and check if the candidate has seen our compensation calculator, so we know we're roughly aligned.
 4. Answer any open questions
 
-This stage is usually a 20-minute video chat.
+This stage is usually a 20 to 30 minute video chat, depending on the role.
 
 Candidates who are unsuccessful at this stage should receive a short personalized email with feedback.
 
@@ -117,8 +117,8 @@ If we don't make an offer, it's important to clearly outline to the candidate wh
 
 Hooray!
 
-The <SmallTeam slug="people">People & Ops team</SmallTeam> will prepare the offer details. James and Tim give final sign off. We then schedule an offer call with the candidate - this might be Charles, Fraser or a member of the <SmallTeam slug="people">people & ops team</SmallTeam>.
+The <SmallTeam slug="talent">Talent team</SmallTeam> runs the full recruitment cycle, from the kick-off call with the hiring manager to the final offer. The talent partner prepares the offer details, and James and Tim give final sign off. The talent partner then schedules an offer call with the candidate.
 
 During the offer call, we'll share feedback from the interview process, and sell the opportunity here at PostHog. We will also briefly cover the offer details (salary, equity, benefits), and answer any open questions. Afterwards the person who made the offer will follow up with an offer email, outlining all the details. If a candidate is proving tricky to close, the team may escalate to James or Tim to help.
 
-Once the candidate accepts, the <SmallTeam slug="people">People & Ops team</SmallTeam> will kick off the [onboarding process](/handbook/people/onboarding) and take the role offline, after rejecting all remaining candidates.
+Once the candidate accepts, the talent partner rejects all remaining candidates, takes the role offline, and hands the new hire over to the <SmallTeam slug="people">People & Ops team</SmallTeam>. People & Ops then run the [onboarding process](/handbook/people/onboarding).
