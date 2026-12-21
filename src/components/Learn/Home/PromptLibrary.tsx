@@ -110,6 +110,8 @@ export default function PromptLibrary(): JSX.Element {
         groups.reduce((total, group) => total + group.prompts.length, 0)
     )
     const filterBy = (handle: string) => {
+        // A click on the toggle that is already on calls this with the current product.
+        if (handle === product) return
         setProduct(handle)
         posthog?.capture('learn_filter_changed', { surface: 'prompt_library', product: handle })
     }

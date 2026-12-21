@@ -82,17 +82,17 @@ export function captureLearnLinkClick(event: LinkClick, area: string): void {
 }
 
 /**
- * Send `learn_search_used` one second after the reader stops typing in a Learn search. It sends the query in lower
- * case, cut to 100 characters, and the number of results. The same query is sent once.
+ * Send `learn_search_used` one second after the reader stops typing in a Learn search. It sends the query's length and
+ * the number of results, never the text: a reader can type or paste anything. The same query is sent once.
  */
 export function useLearnSearchTracking(surface: string, query: string, results: number): void {
     const sent = useRef('')
     useEffect(() => {
-        const q = query.trim().toLowerCase().slice(0, 100)
+        const q = query.trim().toLowerCase()
         if (!q || q === sent.current) return
         const timer = window.setTimeout(() => {
             sent.current = q
-            window.posthog?.capture('learn_search_used', { surface, query: q, results })
+            window.posthog?.capture('learn_search_used', { surface, query_length: q.length, results })
         }, 1000)
         return () => window.clearTimeout(timer)
     }, [surface, query, results])

@@ -11,6 +11,7 @@ import {
     isReaderWindowActive,
     learnLinkDestination,
     twigLearnUrl,
+    useLearnSearchTracking,
 } from './learnTracking.ts'
 
 const requireDependency = createRequire(import.meta.url)
@@ -182,6 +183,24 @@ test('a link click sends its nearest area, and clicks outside a link or outside 
     assert.deepEqual(JSON.parse(JSON.stringify(captures)), [
         ['learn_link_clicked', { area: 'home', destination: '/learn/forum' }],
         ['learn_link_clicked', { area: 'corkboard', destination: '/startups' }],
+    ])
+})
+
+test('a Learn search sends its length and result count once, never its text', async (t) => {
+    const { window, root } = browser(t)
+    const captures: unknown[][] = []
+    window.posthog = { capture: (...args: unknown[]) => captures.push(args) }
+    const Search = ({ query }: { query: string }) => {
+        useLearnSearchTracking('prompt_library', query, 2)
+        return null
+    }
+    const query = ' Someone@Example.com flags '
+    act(() => root.render(React.createElement(Search, { query })))
+    await new Promise((resolve) => setTimeout(resolve, 1100))
+    act(() => root.render(React.createElement(Search, { query: query.toUpperCase() })))
+    await new Promise((resolve) => setTimeout(resolve, 1100))
+    assert.deepEqual(JSON.parse(JSON.stringify(captures)), [
+        ['learn_search_used', { surface: 'prompt_library', query_length: query.trim().length, results: 2 }],
     ])
 })
 
