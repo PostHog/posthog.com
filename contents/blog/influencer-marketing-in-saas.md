@@ -58,7 +58,7 @@ Consistency matters too. Will Wang posts at least 1 a month, which is a good pac
 
 ### 3. The "golden egg" personalities
 
-After so many years of doing this, I've noticed a few personality archetypes who naturally do well as content creators. These are who most people picture when they hear "influencers", even though they're a tiny fraction of creators:
+I've noticed a few personality archetypes who naturally do well as content creators. These are who most people picture when they hear "influencers", even though they're a tiny fraction of creators:
 
 - People who are just **naturally very energetic**. In tech, this is people like [Theo](https://www.youtube.com/@t3dotgg) or [ThePrimeagen](https://www.youtube.com/@ThePrimeagen) – unfiltered, loud, engaging, funny, sometimes controversial. They have strong opinions and are not afraid to share them, and that's exactly what draws their viewers.
 - **Subject matter experts who love to teach**, like [Fireship](https://www.youtube.com/@Fireship) and [JS Mastery](https://www.youtube.com/@javascriptmastery). Their content is high quality and easy to understand because they have so much mastery over their topic. They tend to appeal to broad audiences, so they're best for top-of-funnel awareness.
