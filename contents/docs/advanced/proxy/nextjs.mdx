@@ -153,6 +153,8 @@ posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN, {
 
 The `api_host` tells the SDK where to send events. Using a relative path ensures requests go to your domain. With `@posthog/next`, `PostHogProvider` automatically derives `ui_host` whenever `api_host` is a relative path and `NEXT_PUBLIC_POSTHOG_HOST` is set to an absolute PostHog URL; otherwise, pass `ui_host` in `clientOptions`. If you call `posthog.init()` directly, set `ui_host` to PostHog's app domain (`https://us.posthog.com` or `https://eu.posthog.com`) so features like the toolbar link correctly.
 
+The browser SDK still needs your project token, so a proxy can't supply it server-side. If `posthog.init()` gets an empty token, the SDK logs an error and doesn't start. The SDK also adds the token to each event and puts it in request paths, such as `/array/<token>/config`.
+
 </Step>
 
 <Step title="Deploy your changes">
