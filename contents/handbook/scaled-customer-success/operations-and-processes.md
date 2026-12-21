@@ -107,11 +107,11 @@ The live email templates are in the Workflows <PrivateLink url="https://us.posth
 
 ### How this is organized in Workflows
 
-All onboarding automation lives in the `Onboarding::` workflows. [Workflows](/handbook/scaled-customer-success/workflows) lists every one of them, with when it runs and what it does.
+Find the trigger and steps for each automation in [Workflows](/handbook/scaled-customer-success/workflows).
 
 ### Tags
 
-`Onboarding:: Stage reactor` keeps the `onboarding lead`, `onboarding completed`, and `onboarding intervention` tags in step with the stage. See [Tags](/handbook/scaled-customer-success/workflows#tags) for what each one means and what a `referral` tag does.
+See [which tags Stage reactor updates and when](/handbook/scaled-customer-success/workflows#tags).
 
 ### Alerts and revenue tracking
 
