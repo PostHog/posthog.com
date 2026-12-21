@@ -5,29 +5,35 @@ sidebar: Docs
 showTitle: true
 ---
 
-The MCP gateway lets you connect third-party MCP servers to your PostHog project. A tool policy controls what happens when someone in your project, or an agent, calls a tool on one of these servers.
+The MCP gateway connects third-party MCP servers, such as Linear or Notion, to PostHog. It is separate from the [PostHog MCP server](/docs/model-context-protocol), which gives your own AI client access to PostHog. In the app, the gateway is called **MCP servers**. A tool policy controls what happens when you or an agent calls a tool on one of these servers.
 
-> **Note:** The MCP gateway is behind a feature flag. It is not available to all organizations yet.
+> **Note:** The MCP gateway is in alpha on PostHog Cloud.
 
 ## Policy states
 
 Each tool has one of three policy states:
 
-- **Always allow:** The tool runs without a review.
-- **Needs approval:** The gateway stops the tool call and records it as pending.
-- **Blocked:** The tool does not run.
+- **Always allow** - The tool runs without a review.
+- **Needs approval** - The tool does not run until you approve it. PostHog AI asks you in the conversation. Other MCP clients get an error, and the audit log records the call as awaiting approval. To let those clients run the tool, change its policy to **Always allow**.
+- **Blocked** - The tool does not run.
+
+If neither you nor the team default sets a state for a tool, the tool has **Needs approval**.
+
+A team rule can also lock a tool. You cannot change a locked tool in any scope.
 
 ## Who a policy applies to
 
 To see the policies for a server, go to [**Settings** > **MCP servers**](https://app.posthog.com/settings/mcp-servers) and open the server. The **Tools** section shows your own policies. If you have access to more than one scope, use **Policy for** to select the scope that you want to change:
 
-- **Team default:** The baseline for the project. Only admins can see and change this scope.
-- **You:** Your own policies. You can always change your own policies.
-- **Agents:** Each agent that has access to the server has its own scope. You see these scopes only if you can manage agent access.
+- **Team default** - The baseline for the project. Only project admins can change this scope.
+- **You** - Your own policies. You can always change your own policies, up to the team default.
+- **Agents** - Each agent that has access to the server has its own scope. You see these scopes only if you can manage agent access. If you are not an admin, you must also share your own connection with the agent before you can change its policies.
 
 The team default is a ceiling. A member or an agent can use the same state as the team default or a stricter state. For example, if the team default for a tool is **Needs approval**, you can set it to **Needs approval** or **Blocked**, but not to **Always allow**.
 
 **Needs approval** is not available for an agent. A tool that has **Needs approval** shows as **Blocked** for an agent.
+
+Scouts can only use tools that read data. Tools that create or change data stay blocked for scouts, even if you set them to **Always allow**.
 
 ## Change many tools at the same time
 
@@ -36,13 +42,15 @@ The bulk buttons next to the policy summary change the policy for many tools in 
 - **Set all** changes all the tools on the server.
 - **Set filtered** changes only the tools that match your search.
 
-When a server has both read-only tools and tools that can write or delete data, the tool list shows two groups: **Read-only tools** and **Write or delete tools**. Each group has its own **Set group** buttons, which change only the tools in that group.
+When a server has both read-only tools and tools that can write or delete data, the tool list shows two groups: **Read-only tools** and **Write or delete tools**. Each group has its own **Set group** buttons, which change only the tools in that group. If you search the tool list, they change only the matching tools in the group.
 
 The bulk buttons skip the tools that a rule locks. For a member or an agent, they also skip the tools where the new state is less strict than the team default.
 
 ## Copy policies from a different scope
 
-Use **Copy from** to copy the policies of a different scope to the scope that you have selected. For example, select an agent and copy the policies from **Team default**. The menu shows the other scopes that you can select in **Policy for**.
+Use **Copy from** to copy the policies of a different scope to the scope that you have selected. For example, select an agent and copy the policies from **You**. The menu shows the other scopes that you can select in **Policy for**.
+
+**Team default** shows **Always allow** for tools that have no team policy. If you copy from it, those tools become **Always allow** in your selected scope, including tools that can delete data. Check the team default before you copy.
 
 If you search the tool list before you copy, the button shows **Copy filtered from**, and PostHog copies the policies for the matching tools only.
 
