@@ -66,7 +66,7 @@ The views above are built mainly on these sources:
 
 ### Usage dashboard
 
-The <PrivateLink url="https://us.posthog.com/project/2/dashboard/2422017">Customer usage breakdown</PrivateLink> dashboard shows one customer's billing, event volume by project, libraries, and each product's usage. It's a rebuild of the customer usage dashboard in Metabase. Open it from the **Usage dashboard** property on the account, which fills in the organization and its projects and picks the US or EU copy. Don't press "Save filters" on it, because that saves your customer's IDs for everyone.
+The **Customer usage breakdown** dashboard shows one customer's billing, event volume by project, libraries, and each product's usage. It's a rebuild of the customer usage dashboard in Metabase. Open it from the **Usage dashboard** property on the account, which fills in the organization and its projects and picks the US or EU copy. Don't press "Save filters" on it, because that saves your customer's IDs for everyone.
 
 ## Key data tables
 
