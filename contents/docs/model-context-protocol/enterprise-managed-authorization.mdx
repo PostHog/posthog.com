@@ -85,12 +85,6 @@ The client must also authenticate to PostHog with its own client ID. Most MCP cl
 
 A Cloudflare [MCP server portal](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/) can connect your members to PostHog when they sign in to the portal with Okta. Okta issues the ID-JAG, not Cloudflare, so PostHog must trust your Okta org.
 
-<CalloutBox icon="IconWarning" title="Not tested end to end yet" type="caution">
-
-These steps combine Cloudflare's documentation with the values PostHog needs. We haven't tested the full flow with a Cloudflare portal yet. If it doesn't work for you, [contact us](/talk-to-a-human).
-
-</CalloutBox>
-
 You need the Okta integration in Cloudflare Access. Cloudflare doesn't support this flow with its SAML or generic OIDC integrations.
 
 1. **In PostHog:** follow [Set up PostHog](#set-up-posthog). Choose **Other identity provider**, and use your Okta org URL as the issuer URL.
