@@ -111,6 +111,7 @@ Teams can choose to document their goals publicly in a number of formats, but be
 - Things we'll ship are leading indicators and can be achieved quickly
 - If you set specific targets, they should be specific and measurable if possible
 - Setting anti-goals can be helpful to clarify what you are _not_ working on
+- Security-related goals describe the outcome you want, not the gap today - see [Writing security goals](#writing-security-goals)
 
 Bear the following in mind:
 
@@ -121,6 +122,15 @@ Bear the following in mind:
 - Don't have a lot of things to ship if you can't capture everything in one - just pick the most important one or two
 - Don't set arbitrary targets that a team cannot achieve
 - Consistently hitting ambitious objectives over the long term is an important factor in the pay review process, but if you miss extremely tough objectives and still achieve great things en route, that's also fine
+
+### Writing security goals
+
+Team pages are public, so write security-related goals as outcomes, not as descriptions of how things work today. Keep them intentionally vague - say what will be better, not what is missing or where.
+
+- Do: "Secrets that are easier to manage, rotate, and audit"
+- Don't: name specific systems, tools, or weaknesses, or describe how something is currently set up
+
+The [security team's objectives](/teams/security/objectives) are a good template. If you're unsure, ask the security team to review the wording in your goals PR.
 
 ## FAQ
 
