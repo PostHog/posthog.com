@@ -100,7 +100,7 @@ When you have conducted an interview, you should leave feedback no later than th
 
 ## Managing candidates
 
-All of our candidates are managed in [Ashby](https://www.ashbyhq.com/) – all team members have access to the platform and Ashby will automate your specific level of access based on the role you play during the hiring process (i.e. hiring team lead, team member, etc.). If you need additional access, please reach out to Coua or Charles.
+All of our candidates are managed in [Ashby](https://www.ashbyhq.com/) – all team members have access to the platform and Ashby will automate your specific level of access based on the role you play during the hiring process (i.e. hiring team lead, team member, etc.). If you need additional access, please reach out to the <SmallTeam slug="talent">Talent team</SmallTeam>.
 
 We record all candidate-related comms in Ashby, so we can ensure we provide all candidates with the best experience we possibly can - even if they are unsuccessful, they should come away feeling like they had a great interaction with PostHog.
 

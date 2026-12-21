@@ -14,8 +14,6 @@ We use Pry to plan our hiring. We use the hiring forecast as a guide, but iterat
 -   6 months out – number of each type of job (e.g. 1x designer, 3x engineer)
 -   12-24 months out – number of hires overall we want to add to the team
 
-For each new role, please open a new issue on the [Ops & People project board](https://github.com/orgs/PostHog/projects/2) and add all the requested information from the <PrivateLink url="https://github.com/PostHog/company-internal/issues/new?assignees=couaphang&amp;labels=people&amp;template=new-hire-request.md&amp;title=Proposed+New+Hire+%5BROLE%5D">new hire form</PrivateLink>. Everyone will have the opportunity to give their feedback on the proposed role before we publish it.
-
 ## The role of the hiring team lead
 
 The hiring team lead is a role assigned to the person who will work most closely with the <SmallTeam slug="talent">Talent team</SmallTeam> to make a hire. Usually this is the person who will manage the new hire or is a Small Team lead.
@@ -23,13 +21,13 @@ The hiring team lead is a role assigned to the person who will work most closely
 If you are a hiring team lead for a role, you will usually:
 
 -   Give input into the job spec to make sure it's right
--   Give the <SmallTeam slug="people">People & Ops team</SmallTeam> feedback on candidates
+-   Give the <SmallTeam slug="talent">Talent team</SmallTeam> feedback on candidates
 -   Conduct the technical interview
 -   Kick off the SuperDay and be the candidate's main point of contact on the day
 
 ### How to write a great job description
 
-The <SmallTeam slug="people">People & Ops team</SmallTeam> will then write up the full job description in Ashby.
+The <SmallTeam slug="talent">Talent team</SmallTeam> then adds the final job spec to Ashby before the role goes live on our careers page.
 
 We frequently iterate on our specs, but we have a <PrivateLink url="https://github.com/PostHog/company-internal/blob/7c9c4552d26612a1241b7e6e6d5b05559b672771/recruiting/product-engineer-job-template.md">template for a product engineer</PrivateLink> role that you can use as a starting point. Generally, the "About PostHog" and "Things we care about" sections should be used in all ads, and you can adapt the other sections to your specific requirements.
 
