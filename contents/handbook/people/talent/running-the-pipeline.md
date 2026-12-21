@@ -39,3 +39,12 @@ In advance of the SuperDay, we will need to do some additional prep to ensure th
 -   (One day before the SuperDay) For non-technical roles, invite the candidate to a kickoff meeting with the hiring manager at the start of the day and send the candidate the task - aim to send this before the kick-off session so if the candidate has any questions they are able to go through them during the kick-off session. We encourage the candidate to ask questions throughout their SuperDay, but sometimes it is nice to have any questions answered in advance, so they can kick off their task appropriately.
 -   It is important for product engineer candidates to be prepped for their check-in call to do a deep dive of their progress so far with their SuperDay buddy while other non-technical roles in Sales, Onboarding, and Customer Success, the candidates will be running a demo mid-point of their SuperDay.
 -   (On the SuperDay) Give the candidate a warm welcome! Make it clear that the team is here to answer any questions, and they should feel free to reach out any time! Otherwise don't feel like we need to check in with them - let them get on with the task and trust that they will message us.
+
+## Making the offer
+
+Once we've decided to hire, the talent partner prompts the offer:
+
+-   Open the <PrivateLink url="https://ops.posthog.dev/proposed-hires">Ops platform</PrivateLink>, find the right requisition, and select **Create offer** on the right-hand side of the open role.
+-   Fill in all the required details for the offer and hit **Request review**.
+-   The rest of the <SmallTeam slug="talent">Talent team</SmallTeam> will get a Slack notification to be a second set of eyes on the offer details before it can be extended.
+-   Tim then gives final sign off, and you can schedule the offer call. See [Making the offer](/handbook/people/hiring-process/interview-stages#making-the-offer) for what happens next.
