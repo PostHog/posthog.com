@@ -120,7 +120,7 @@ When we book a meeting, we have the option of selecting a Google Meet or Zoom ca
 
 If you are involved in interviewing it is important to keep your calendar up to date. Candidates can book directly into your calendar so having your calendar blocked when you are not available to interview is important. This includes things like personal appointments, travelling, attending off-sites etc.
 
-If you have an interview booked in you cannot make, do not just respond "no" to the calendar invite, please let the <SmallTeam slug="people">ops team</SmallTeam> know asap, or even better find a replacement for your interview and let Ops know, and we can update the interview. We aim to provide a great candidate experience and moving interviews is one way to reduce the quality of that experience.
+If you have an interview booked in you cannot make, do not just respond "no" to the calendar invite, please let the <SmallTeam slug="talent">Talent team</SmallTeam> know asap – or even better, find a replacement for your interview and let Talent know, and we can update the interview. We aim to provide a great candidate experience and moving interviews is one way to reduce the quality of that experience.
 
 ### How Ashby works for interviewers
 

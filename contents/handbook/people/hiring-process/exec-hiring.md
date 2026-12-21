@@ -22,7 +22,7 @@ Before we kick-off the hiring process for a role, we make sure to have everythin
 *   Ask investors for referrals
 *   Agree on salary benchmark and equity level - this usually doesn't fit in our compensation calculator
 *   Decide on interview process - this might be bespoke (see below)
-*   The People team will build a market map and share it with the leadership team, outreach ideally coming from the founders
+*   The Talent team will build a market map and share it with the leadership team, outreach ideally coming from the founders
 
 #### Interview process
 

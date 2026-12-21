@@ -145,7 +145,7 @@ We have compared statistics in Weave against other (imperfect!) metrics that can
 
 Two things:
 - You will conduct the technical interview by default. You'll also kick off the SuperDay with candidates, and be their main point of contact in Slack. Please help us keep hiring moving by giving feedback quickly!
-- If you think your team needs someone, make a <PrivateLink url="https://github.com/PostHog/company-internal/issues/new/choose">new hire request</PrivateLink>. The exec and <SmallTeam slug="people">people team</SmallTeam> are generally on top of hiring for all teams, but this is a good approach if you think something has been missed. You'll also be asked to do one of these anyway if we're hiring for a new type of role.
+- If you think your team needs someone, make a <PrivateLink url="https://github.com/PostHog/company-internal/issues/new/choose">new hire request</PrivateLink>. The exec and <SmallTeam slug="talent">Talent team</SmallTeam> are generally on top of hiring for all teams, but this is a good approach if you think something has been missed. You'll also be asked to do one of these anyway if we're hiring for a new type of role.
 
 See the `#technical-interviewers` channel for more info here. 
 
