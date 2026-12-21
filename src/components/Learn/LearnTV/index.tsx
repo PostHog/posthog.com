@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import MediaPlayer, { type MediaPlayerHandle } from 'components/MediaPlayer'
 import OSButton from 'components/OSButton'
+import usePostHog from 'hooks/usePostHog'
 import Transcript from './Transcript'
 import { activeLineIds, useWistiaCaptions, wistiaCaptionsUrl } from './wistiaCaptions'
 import type { LearnVideo } from './videos'
@@ -11,6 +12,7 @@ import { addVideoPosition, newVideoWatch } from './videoTracking'
  * and a transcript built from the same captions. AppWindow's toolbar shows "Learn TV".
  */
 export default function LearnTV({ video }: { video: LearnVideo }): JSX.Element {
+    const posthog = usePostHog()
     const player = useRef<MediaPlayerHandle>(null)
     const [currentTime, setCurrentTime] = useState(0)
     const { lines, failed } = useWistiaCaptions(video.wistiaId)
@@ -23,7 +25,7 @@ export default function LearnTV({ video }: { video: LearnVideo }): JSX.Element {
     const trackPosition = (seconds: number, duration: number) => {
         setCurrentTime(seconds)
         for (const percent of addVideoPosition(watch.current, seconds, duration)) {
-            window.posthog?.capture('learn_video_progress', { video: video.slug, percent })
+            posthog?.capture('learn_video_progress', { resource: 'video', option: video.slug, percent })
         }
     }
 
@@ -75,15 +77,17 @@ export default function LearnTV({ video }: { video: LearnVideo }): JSX.Element {
                         lines={lines}
                         activeIds={activeIds}
                         playFrom={(seconds) => {
-                            window.posthog?.capture('learn_video_transcript_used', {
-                                video: video.slug,
+                            posthog?.capture('learn_video_transcript_used', {
+                                resource: 'video',
+                                option: video.slug,
                                 action: 'seek',
                             })
                             player.current?.playFrom(seconds)
                         }}
                         onCaptionsDownload={() =>
-                            window.posthog?.capture('learn_video_transcript_used', {
-                                video: video.slug,
+                            posthog?.capture('learn_video_transcript_used', {
+                                resource: 'video',
+                                option: video.slug,
                                 action: 'captions_download',
                             })
                         }

@@ -51,10 +51,11 @@ function CopyLinkButton({ path }: { path: string }): JSX.Element {
 }
 
 /** The preview card for the tape you point at: the poster, the length, and the way to play it. */
-function PreviewCard({ tape, onPlay }: { tape: VhsTape; onPlay: () => void }): JSX.Element {
+function PreviewCard({ id, tape, onPlay }: { id: string; tape: VhsTape; onPlay: () => void }): JSX.Element {
     const { video } = tape
     return (
         <div
+            id={id}
             className="flex w-[300px] shrink-0 flex-col overflow-hidden rounded-md border border-primary bg-primary"
             // As tall as a lifted spine, so the card's top lines up with the tape you point at.
             style={{ height: SPINE.height + LIFT }}
@@ -102,9 +103,9 @@ function PreviewCard({ tape, onPlay }: { tape: VhsTape; onPlay: () => void }): J
 /**
  * One series on a shelf: its tapes stand spine out in a row, and the last one leans a little, like a stack on a
  * shelf. Pointing at a spine (or focusing it, or tapping it) lifts it, and its preview card slides open right next
- * to it, pushing the tapes after it along. The card closes when the pointer or the focus leaves the shelf. When the
- * shelf is too narrow for that, the card opens under the tapes instead, shows the first tape until you pick one, and
- * the tapes and the card shrink together with the window.
+ * to it, pushing the tapes after it along. The card closes when the pointer leaves the tapes and the card, or the
+ * focus leaves them. When the shelf is too narrow for that, the card opens under the tapes instead, shows the first
+ * tape until you pick one, and the tapes and the card shrink together with the window.
  */
 function TapeShelf({ series }: { series: TapeSeries }): JSX.Element {
     const posthog = usePostHog()
@@ -113,7 +114,8 @@ function TapeShelf({ series }: { series: TapeSeries }): JSX.Element {
     const closeTimer = useRef<ReturnType<typeof setTimeout>>()
     useEffect(() => () => clearTimeout(closeTimer.current), [])
     const last = series.tapes.length - 1
-    // The shelf's width decides the layout. With room for the tapes and a card side by side, the card opens beside
+    const cardId = `learn-tape-card-${series.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+    // The series' width decides the layout. With room for the tapes and a card side by side, the card opens beside
     // its tape. Without it, the card has its own row under the tapes and shows the first tape until you pick one,
     // and the tapes and the card shrink together with the window.
     const shelfRef = useRef<HTMLDivElement>(null)
@@ -130,16 +132,19 @@ function TapeShelf({ series }: { series: TapeSeries }): JSX.Element {
     const zoom = narrow ? Math.max(MIN_ZOOM, Math.min(1, width / NARROW_FULL_SIZE)) : 1
     // The card stops shrinking sooner than the tapes, so its text stays easy to read.
     const cardZoom = Math.max(MIN_CARD_ZOOM, zoom)
-    const narrowTape = series.tapes[active ?? 0]
+    // The tape whose card shows. In a narrow window, the card shows the first tape until you pick one.
+    const shown = narrow ? active ?? 0 : active
+    const narrowTape = series.tapes[shown ?? 0]
     const play = (tape: VhsTape) =>
         posthog?.capture('learn_resource_selected', { resource: 'video', option: tape.slug, surface: 'learn_home' })
 
     return (
-        <div className="mt-7">
+        // Measured at full width. Hidden until then, so a narrow window doesn't show the wide layout first and jump.
+        <div ref={shelfRef} className="mt-7" style={width === null ? { visibility: 'hidden' } : undefined}>
             <h3 className="m-0 text-base font-bold">{series.title}</h3>
+            {/* As wide as the tapes and the card, so the pointer leaves the shelf when it leaves them. */}
             <div
-                ref={shelfRef}
-                className="mt-3"
+                className="mt-3 w-fit max-w-full"
                 onMouseEnter={() => clearTimeout(closeTimer.current)}
                 onMouseLeave={() => {
                     closeTimer.current = setTimeout(() => setActive(null), CLOSE_DELAY_MS)
@@ -164,11 +169,10 @@ function TapeShelf({ series }: { series: TapeSeries }): JSX.Element {
                                     type="button"
                                     className={`learn-tape-spine mr-1 block pt-3.5 ${
                                         i === last ? 'learn-tape-lean' : ''
-                                    } ${isActive ? 'is-active' : ''} ${
-                                        narrow && active === null && i === 0 ? 'is-active' : ''
-                                    }`}
+                                    } ${i === shown ? 'is-active' : ''}`}
                                     aria-label={tape.title}
-                                    aria-expanded={isActive}
+                                    aria-expanded={i === shown}
+                                    aria-controls={narrow ? cardId : `${cardId}-${i}`}
                                     onFocus={() => setActive(i)}
                                     onClick={() => setActive(i)}
                                 >
@@ -181,11 +185,12 @@ function TapeShelf({ series }: { series: TapeSeries }): JSX.Element {
                                         narrow ? 'hidden' : ''
                                     }`}
                                     style={{ width: isActive ? CARD_SLOT : 0 }}
-                                    // React 18 has no `inert` prop type. A closed card can't be focused or clicked.
-                                    {...(isActive ? {} : { inert: '' as unknown as boolean })}
+                                    // A closed card can't be focused or clicked. Set on the element: React 18 has no
+                                    // `inert` prop, and React 19 reads `inert=""` as false.
+                                    ref={(slot) => slot?.toggleAttribute('inert', !isActive)}
                                 >
                                     <div className="pb-[5px] pl-2 pr-4">
-                                        <PreviewCard tape={tape} onPlay={() => play(tape)} />
+                                        <PreviewCard id={`${cardId}-${i}`} tape={tape} onPlay={() => play(tape)} />
                                     </div>
                                 </div>
                             </li>
@@ -195,7 +200,7 @@ function TapeShelf({ series }: { series: TapeSeries }): JSX.Element {
                 {/* In a narrow window there is no room beside the tapes, so the card opens under them. */}
                 {narrow && (
                     <div className="mt-3" style={cardZoom === 1 ? undefined : { zoom: cardZoom }}>
-                        <PreviewCard tape={narrowTape} onPlay={() => play(narrowTape)} />
+                        <PreviewCard id={cardId} tape={narrowTape} onPlay={() => play(narrowTape)} />
                     </div>
                 )}
             </div>

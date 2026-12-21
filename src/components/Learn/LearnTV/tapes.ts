@@ -50,7 +50,7 @@ export const TAPE_SERIES: TapeSeries[] = [
         tapes: [
             videoTape('aio-traces', 'AI OBSERVABILITY', '4:24'),
             videoTape('aio-evals', 'AI OBSERVABILITY', '4:58'),
-            videoTape('aio-patterns', 'AI OBSERVABILITY', '4:41'),
+            videoTape('aio-patterns', 'AI OBSERVABILITY', '4:42'),
         ],
     },
 ]

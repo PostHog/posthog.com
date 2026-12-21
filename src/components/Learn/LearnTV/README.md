@@ -32,8 +32,9 @@ The video plays from Wistia in the site's `MediaPlayer`. Its captions and the tr
 
 ## Analytics
 
-- **Watching.** `LearnTV` sends `learn_video_progress` with the video's slug and `percent`: `0` on the first second played, then `25`, `50`, and `75`, and `100` at 95% of the video. It counts the seconds played, not the position, so a seek or a transcript jump adds nothing (`addVideoPosition` in `videoTracking.ts`). Each milestone is sent once per page view. `MediaPlayer` passes the duration as the second argument of `onTimeUpdate`.
-- **Transcript.** A click on a transcript line sends `learn_video_transcript_used` with `action: 'seek'`. The captions download link sends it with `action: 'captions_download'`.
+- **Watching.** `LearnTV` sends `learn_video_progress` with `resource: 'video'`, the video's slug as `option` (the same keys as `learn_resource_selected`), and `percent`: `0` when playback starts (the first position report after play, about 0.25 s in), then `25`, `50`, and `75`, and `100` at 95% of the video. It counts the seconds played, not the position, so a seek or a transcript jump adds nothing (`addVideoPosition` in `videoTracking.ts`). Each milestone is sent once per page view. `MediaPlayer` passes the duration as the second argument of `onTimeUpdate`.
+- **Autoplay.** `MediaPlayer` starts the video when the player is ready, and the browser often allows it. So `percent: 0` means "playback started", not "the reader chose to watch". Use `25` or later as the signal that someone watched.
+- **Transcript.** A click on a transcript line sends `learn_video_transcript_used` with `resource: 'video'`, the slug as `option`, and `action: 'seek'`. The captions download link sends it with `action: 'captions_download'`.
 
 To show a new video on `/learn/videos`, add it to `LEARN_VIDEOS` (see [Add a video](#add-a-video)), then in its series in `tapes.ts`, add `videoTape('<slug>', '<PRODUCT>', '<m:ss>')`, or change its coming-soon tape to one.
 
