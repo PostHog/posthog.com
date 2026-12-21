@@ -8,11 +8,14 @@ import { IconCheck, IconCopy } from '@posthog/icons'
 import { useToast } from '../../../context/Toast'
 import { Link } from 'gatsby'
 import OSButton from 'components/OSButton'
+import { buildWizardCommand } from 'components/PlatformInstall/buildCommand'
 import Unicorn from './unicorn.gif'
 import ArrowStencil from './arrow-stencil.gif'
 import ArrowBlink from './arrow-blink.gif'
 import ArrowRainbow from './arrow-rainbow.gif'
 import Confetti from 'react-confetti'
+
+const { displayCommand, copyCommand } = buildWizardCommand({})
 
 export default function GettingStartedSlide({ initialState, productName }: { initialState: any; productName: string }) {
     const coloringPageImage = StopImage
@@ -64,7 +67,7 @@ export default function GettingStartedSlide({ initialState, productName }: { ini
                     >
                         <div className="rounded p-2 bg-white text-left">
                             <div className="flex items-center gap-0.5">
-                                <code className="text-sm">npx -y @posthog/wizard@latest</code>
+                                <code className="text-sm">{displayCommand}</code>
                                 <OSButton size="xs" onClick={handleCopy} aria-label="Copy to clipboard">
                                     {justCopied ? (
                                         <IconCheck className="size-5 text-green" />
@@ -137,7 +140,7 @@ export default function GettingStartedSlide({ initialState, productName }: { ini
 
     const handleCopy = async () => {
         try {
-            await navigator.clipboard.writeText('npx -y @posthog/wizard@latest')
+            await navigator.clipboard.writeText(copyCommand)
             setJustCopied(true)
             setShowConfetti(true)
 

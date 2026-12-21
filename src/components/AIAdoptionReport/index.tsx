@@ -558,16 +558,13 @@ export default function AIAdoptionReport({ series }: { series: AdoptionSeries[] 
                 <h2 id="ai-adoption-faq" className="m-0 mb-4 text-2xl @lg:text-3xl">
                     Frequently asked questions
                 </h2>
-                <Accordion.Root>
+                <Accordion>
                     {reportQuestions(period).map(({ question, answer }) => (
-                        <Accordion.Item key={question} value={question}>
-                            <Accordion.Header>
-                                <Accordion.Trigger>{question}</Accordion.Trigger>
-                            </Accordion.Header>
-                            <Accordion.Panel>{answer}</Accordion.Panel>
+                        <Accordion.Item key={question} value={question} title={question}>
+                            {answer}
                         </Accordion.Item>
                     ))}
-                </Accordion.Root>
+                </Accordion>
             </section>
         </article>
     )

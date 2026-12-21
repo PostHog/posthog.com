@@ -53,6 +53,7 @@ import { IconDiscord, IconNoEntry, IconStrapi } from 'components/OSIcons'
 import Points from 'components/Points'
 import ConnectedAccounts from 'components/Squeak/components/ConnectedAccounts'
 import { useWindow } from '../../../context/Window'
+import { LearnLayout, useHasLearnSidebar } from 'components/Learn/Home/LearnSidebar'
 
 dayjs.extend(relativeTime)
 
@@ -1240,7 +1241,47 @@ const ValidationSchema = Yup.object().shape({
     location: Yup.string().nullable(),
 })
 
+function ProfileFrame({
+    hasLearnSidebar,
+    backgroundImage,
+    children,
+}: {
+    hasLearnSidebar: boolean
+    backgroundImage?: { url: string; backgroundSize?: string; backgroundRepeat?: string; backgroundPosition?: string }
+    children: React.ReactNode
+}) {
+    const backgroundStyle = backgroundImage
+        ? {
+              backgroundImage: `url(${backgroundImage.url})`,
+              backgroundSize: backgroundImage.backgroundSize || 'auto',
+              backgroundRepeat: backgroundImage.backgroundRepeat || 'no-repeat',
+              backgroundPosition: backgroundImage.backgroundPosition || 'center',
+          }
+        : undefined
+    if (hasLearnSidebar) {
+        return (
+            <div className="min-h-0 flex-1">
+                <LearnLayout padding={false} hideScrollFade>
+                    <div
+                        data-scheme="secondary"
+                        className="-mt-12 bg-primary pb-4 pt-12 shadow-[0_0_0_100vh_rgb(var(--bg))]"
+                        style={backgroundStyle}
+                    >
+                        {children}
+                    </div>
+                </LearnLayout>
+            </div>
+        )
+    }
+    return (
+        <ScrollArea className="min-h-0 h-full" style={backgroundStyle}>
+            {children}
+        </ScrollArea>
+    )
+}
+
 export default function ProfilePage({ params }: PageProps) {
+    const hasLearnSidebar = useHasLearnSidebar()
     const id = parseInt(params.id || params['*'])
     const posthog = usePostHog()
     const { addToast } = useToast()
@@ -1683,22 +1724,13 @@ export default function ProfilePage({ params }: PageProps) {
     }
 
     return (
-        <div data-scheme="secondary" className="pt-4 h-full bg-primary text-primary flex flex-col">
+        <div
+            data-scheme="secondary"
+            className={`${hasLearnSidebar ? '' : 'pt-4 bg-primary '}h-full text-primary flex flex-col`}
+        >
             <SEO title={`${name}'s profile - PostHog`} />
 
-            <ScrollArea
-                className="min-h-0 h-full"
-                style={
-                    values.backgroundImage
-                        ? {
-                              backgroundImage: `url(${values.backgroundImage.url})`,
-                              backgroundSize: values.backgroundImage.backgroundSize || 'auto',
-                              backgroundRepeat: values.backgroundImage.backgroundRepeat || 'no-repeat',
-                              backgroundPosition: values.backgroundImage.backgroundPosition || 'center',
-                          }
-                        : undefined
-                }
-            >
+            <ProfileFrame hasLearnSidebar={hasLearnSidebar} backgroundImage={values.backgroundImage}>
                 <div data-scheme="primary" className="mx-auto max-w-screen-xl px-4 pb-4 @container">
                     <div className="flex flex-col @2xl:flex-row gap-6 p-4">
                         <div className="@2xl:max-w-xs w-full flex-shrink-0 pb-4">
@@ -1841,7 +1873,7 @@ export default function ProfilePage({ params }: PageProps) {
                         </div>
                     </div>
                 </div>
-            </ScrollArea>
+            </ProfileFrame>
             <div className="border-primary sticky border-t bottom-0">
                 <HeaderBar
                     showCustomLeft={

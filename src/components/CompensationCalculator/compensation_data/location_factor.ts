@@ -390,7 +390,7 @@ export const locationFactor: CompensationCalculatorLocation[] = [
     {
         country: 'United States',
         area: 'Tennessee: Nashville',
-        locationFactor: 0.95,
+        locationFactor: 0.9,
         currency: 'USD',
     },
     {

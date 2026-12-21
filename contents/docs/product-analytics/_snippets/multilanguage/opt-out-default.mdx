@@ -33,4 +33,13 @@ PostHogAndroid.setup(this, config)
 </PostHogProvider>
 ```
 
-</MultiLanguage> 
+```flutter
+final config = PostHogConfig('<ph_project_token>');
+config.host = '<ph_client_api_host>';
+// On Android, iOS, and macOS, this needs a manual setup with `com.posthog.posthog.AUTO_INIT` set to `false`
+// On Flutter web, set `opt_out_capturing_by_default` in your posthog-js snippet instead
+config.optOut = true;
+await Posthog().setup(config);
+```
+
+</MultiLanguage>

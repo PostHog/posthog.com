@@ -14,6 +14,8 @@ import {
 } from '../styles'
 import type { FieldAppearance, FieldSize } from '../styles'
 import { mergeClassName, withClassName } from '../utils'
+import { Field, inField } from '../Field'
+import type { FieldText } from '../Field'
 
 const Root = withClassName(BaseNumberField.Root, 'flex flex-col gap-1')
 
@@ -145,4 +147,52 @@ const Group = React.forwardRef<HTMLDivElement, NumberFieldGroupProps>(function N
     )
 })
 
-export const NumberField = { Root, ScrubArea, ScrubAreaCursor, Group, Input, Steppers, Increment, Decrement }
+export type NumberFieldProps = Omit<BaseNumberField.Root.Props, 'children'> &
+    FieldText & {
+        size?: FieldSize
+        appearance?: FieldAppearance
+        suffix?: React.ReactNode
+        'aria-label'?: string
+    }
+
+function LabeledNumberField({
+    label,
+    description,
+    error,
+    validate,
+    size,
+    appearance,
+    suffix,
+    className,
+    'aria-label': ariaLabel,
+    ...props
+}: NumberFieldProps): JSX.Element {
+    return inField(
+        { label, description, error, validate },
+        <Root {...props}>
+            {label && (
+                <ScrubArea>
+                    <Field.Label>{label}</Field.Label>
+                    <ScrubAreaCursor />
+                </ScrubArea>
+            )}
+            <Group size={size} appearance={appearance} className={className}>
+                <Input aria-label={ariaLabel} />
+                {suffix && <span className="flex shrink-0 items-center pr-2 text-secondary">{suffix}</span>}
+                <Steppers />
+            </Group>
+        </Root>,
+        true
+    )
+}
+
+export const NumberField = Object.assign(LabeledNumberField, {
+    Root,
+    ScrubArea,
+    ScrubAreaCursor,
+    Group,
+    Input,
+    Steppers,
+    Increment,
+    Decrement,
+})

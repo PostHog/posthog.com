@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import type { ReactNode, VideoHTMLAttributes } from 'react'
 import { useApp } from '../../../context/App'
 import { IconPause, IconPlay } from '@posthog/icons'
-import { FloatingIconButton } from '../FloatingButton'
+import { FloatingButton } from '../FloatingButton'
 import { cn } from '../../../utils'
 import { cardLevels, insetFocusRing } from '../styles'
 import { useId, usePageVisible, usePrefersReducedMotion } from '../utils'
@@ -157,7 +157,7 @@ export const Video = React.forwardRef<HTMLVideoElement, VideoProps>(function Vid
                     <a href={resolvedSrc}>Download video: {label}</a>
                 </video>
                 {showPlaybackToggle && (
-                    <FloatingIconButton
+                    <FloatingButton
                         size="sm"
                         aria-label={`${isPlaying ? 'Pause' : 'Play'} video: ${label}`}
                         icon={isPlaying ? <IconPause /> : <IconPlay />}

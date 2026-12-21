@@ -1,4 +1,3 @@
-const algoliaConfig = require('./gatsby/algoliaConfig')
 const { isNoindexSdkReference, isSdkReferenceFile } = require('./gatsby/sdkMarkdownReferences')
 
 require('dotenv').config({
@@ -8,6 +7,28 @@ require('dotenv').config({
 require('dotenv').config({
     path: `.env.${process.env.NODE_ENV}`,
 })
+
+if (process.env.NODE_ENV === 'production') {
+    const fileSource = module.require('gatsby-source-filesystem/create-file-node')
+    const limitFileReads = module.require('p-limit')(64)
+    const { createFileNode } = fileSource
+    fileSource.createFileNode = (...args) => limitFileReads(createFileNode, ...args)
+
+    const cpus = module.require('node:os').availableParallelism()
+    if (cpus > 10) process.env.GATSBY_CPU_COUNT ??= String(Math.ceil(cpus / 2))
+
+    if (process.env.GATSBY_WORKER_POOL_WORKER) {
+        module.require('gatsby/dist/utils/cache-lmdb').default.getStore()
+    }
+}
+
+const algoliaConfig = require('./gatsby/algoliaConfig')
+const { appId, apiKey, indexName } = algoliaConfig.options
+const indexSearch = Boolean(appId && apiKey && indexName)
+
+if (!indexSearch) {
+    console.warn('No Algolia keys present in environment, skipping sending information to algolia')
+}
 
 module.exports = {
     developMiddleware: (app) => {
@@ -24,7 +45,7 @@ module.exports = {
     },
     flags: {
         DEV_SSR: false,
-        PARALLEL_SOURCING: process.env.NODE_ENV === 'development',
+        PARALLEL_SOURCING: true,
     },
     siteMetadata: {
         title: 'PostHog',
@@ -48,12 +69,7 @@ module.exports = {
             resolve: `gatsby-source-squeak`,
             options: {
                 apiHost: process.env.GATSBY_SQUEAK_API_HOST,
-            },
-        },
-        {
-            resolve: `gatsby-mapbox-locations`,
-            options: {
-                mapboxToken: process.env.MAPBOX_TOKEN,
+                sourceForumPosts: indexSearch,
             },
         },
         {
@@ -486,8 +502,6 @@ module.exports = {
         // {
         //     resolve: 'gatsby-plugin-no-sourcemaps',
         // },
-        ...(!process.env.GATSBY_ALGOLIA_APP_ID || !process.env.ALGOLIA_API_KEY || !process.env.GATSBY_ALGOLIA_INDEX_NAME
-            ? []
-            : [algoliaConfig]),
+        ...(indexSearch ? [algoliaConfig] : []),
     ],
 }

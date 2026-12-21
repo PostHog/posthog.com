@@ -1,4 +1,6 @@
 {
+    "installCommand": "PUPPETEER_SKIP_DOWNLOAD=1 pnpm install --frozen-lockfile",
+    "buildCommand": "gatsby clean && NODE_OPTIONS=\"--network-family-autoselection-attempt-timeout=5000 $NODE_OPTIONS\" pnpm build && test -s public/llms-full.txt",
     "git": {
         "deploymentEnabled": {
             "master": true,
@@ -225,11 +227,65 @@
             "destination": "/startups/[...slug]/index.html"
         },
         {
+            "source": "/calendar/discord.ics",
+            "destination": "/api/discord-sessions?format=ics"
+        },
+        {
             "source": "/:path(.*)\\.md",
             "destination": "/api/md-not-found?path=:path"
         }
     ],
     "redirects": [
+        {
+            "source": "/components/ui/button-link",
+            "destination": "/components/ui/button",
+            "statusCode": 301
+        },
+        {
+            "source": "/community",
+            "destination": "/learn",
+            "statusCode": 301
+        },
+        {
+            "source": "/pocket-guides",
+            "destination": "/learn/pocket-guides",
+            "statusCode": 301
+        },
+        {
+            "source": "/learn/friends",
+            "destination": "/learn",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/oidc:ext(\\.md)?",
+            "destination": "/docs/workload-identity:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/oidc/github-actions:ext(\\.md)?",
+            "destination": "/docs/workload-identity/github-actions:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/oidc/gitlab:ext(\\.md)?",
+            "destination": "/docs/workload-identity/gitlab:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/oidc/depot:ext(\\.md)?",
+            "destination": "/docs/workload-identity/depot:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/oidc/claude-managed-agents:ext(\\.md)?",
+            "destination": "/docs/workload-identity/claude-managed-agents:ext?",
+            "statusCode": 301
+        },
+        {
+            "source": "/docs/api/oidc/custom-issuer:ext(\\.md)?",
+            "destination": "/docs/workload-identity/custom-issuer:ext?",
+            "statusCode": 301
+        },
         {
             "source": "/nothing-to-see-here",
             "destination": "https://youtu.be/dQw4w9WgXcQ",
@@ -239,6 +295,11 @@
             "source": "/vibe-check",
             "destination": "/sales",
             "statusCode": 301
+        },
+        {
+            "source": "/hog",
+            "destination": "/cli",
+            "statusCode": 302
         },
         {
             "source": "/docs/libraries/capture-v1:ext(\\.md)?",
@@ -543,6 +604,11 @@
         {
             "source": "/pocket-guides/ai-observability/prompts-and-offline-evaluations.md",
             "destination": "/learn/ai-observability/pocket-guide/offline-evaluations.md",
+            "permanent": true
+        },
+        {
+            "source": "/docs/ai-observability/clusters:ext(\\.md)?",
+            "destination": "/docs/ai-observability/patterns:ext?",
             "permanent": true
         },
         {
@@ -2091,6 +2157,11 @@
             "statusCode": 301
         },
         {
+            "source": "/handbook/marketing/positioning/desktop:ext(\\.md)?",
+            "destination": "/handbook/marketing/positioning:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/handbook/marketing/how-we-position-and-sell/:path*",
             "destination": "/handbook/marketing/positioning/:path*",
             "statusCode": 301
@@ -2793,6 +2864,10 @@
             "destination": "/docs/self-host:ext?"
         },
         {
+            "source": "/docs/self-host/configure/instance-settings:ext(\\.md)?",
+            "destination": "/docs/self-host#staff-users"
+        },
+        {
             "source": "/docs/configuring-posthog:ext(\\.md)?",
             "destination": "/docs/self-host/configure:ext?"
         },
@@ -3198,11 +3273,16 @@
         },
         {
             "source": "/product-features/self-hosted",
-            "destination": "/product-os"
+            "destination": "/warehouse"
         },
         {
             "source": "/product-features/event-autocapture",
-            "destination": "/product-os"
+            "destination": "/warehouse"
+        },
+        {
+            "source": "/product-os",
+            "destination": "/warehouse",
+            "statusCode": 301
         },
         {
             "source": "/product-features/trends",
@@ -4632,7 +4712,7 @@
         },
         {
             "source": "/product-os/features",
-            "destination": "/product-os"
+            "destination": "/warehouse"
         },
         {
             "source": "/docs/integrate/webhooks:ext(\\.md)?",

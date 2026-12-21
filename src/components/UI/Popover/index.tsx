@@ -1,6 +1,7 @@
 import React from 'react'
 import { Popover as BasePopover } from '@base-ui/react/popover'
 import { contentPopup, popupArrow, positionerLayer } from '../styles'
+import { asButton } from '../Button'
 import { mergeClassName, positionerPropNames, splitProps, withClassName } from '../utils'
 import type { PositionerPropName } from '../utils'
 
@@ -37,12 +38,50 @@ const Title = withClassName(BasePopover.Title, 'm-0 text-15 font-bold leading-sn
 
 const Description = withClassName(BasePopover.Description, 'm-0 text-sm text-secondary')
 
-export const Popover = {
+const Trigger = asButton<BasePopover.Trigger.Props>(BasePopover.Trigger, 'PopoverTrigger')
+
+export type PopoverProps = Pick<BasePopover.Root.Props, 'open' | 'defaultOpen' | 'onOpenChange' | 'modal'> &
+    Pick<BasePopover.Trigger.Props, 'openOnHover' | 'delay' | 'closeDelay'> &
+    Omit<PopoverPopupProps, 'title'> & {
+        trigger: React.ReactElement
+        description?: React.ReactNode
+        arrow?: boolean
+    } & ({ title: React.ReactNode } | { title?: undefined; 'aria-label': string })
+
+function TitledPopover({
+    trigger,
+    title,
+    description,
+    arrow = true,
+    open,
+    defaultOpen,
+    onOpenChange,
+    modal,
+    openOnHover,
+    delay,
+    closeDelay,
+    children,
+    ...popupProps
+}: PopoverProps): JSX.Element {
+    return (
+        <BasePopover.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange} modal={modal}>
+            <BasePopover.Trigger render={trigger} openOnHover={openOnHover} delay={delay} closeDelay={closeDelay} />
+            <Popup {...popupProps}>
+                {arrow && <Arrow />}
+                {title && <Title>{title}</Title>}
+                {description && <Description>{description}</Description>}
+                {children}
+            </Popup>
+        </BasePopover.Root>
+    )
+}
+
+export const Popover = Object.assign(TitledPopover, {
     Root: BasePopover.Root,
-    Trigger: BasePopover.Trigger,
+    Trigger,
     Popup,
     Arrow,
     Title,
     Description,
-    Close: BasePopover.Close,
-}
+    Close: asButton<BasePopover.Close.Props>(BasePopover.Close, 'PopoverClose'),
+})

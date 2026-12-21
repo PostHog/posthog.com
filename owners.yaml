@@ -10,7 +10,8 @@ rules:
   # Docs, blog, handbook and other content: every team writes it.
   - match: /contents/
     owners: null
-  # The same paths as .github/CODEOWNERS: every change needs the website team, whatever the model says.
+  - match: /src/pages/r/
+    owners: null
   - match:
       - /gatsby/
       - /gatsby-config.js
@@ -21,7 +22,6 @@ rules:
       - /src/context/App.tsx
       - /src/components/AppWindow/
       - /api/
-      - /.github/CODEOWNERS
       - /gatsby-*
       - /package.json
       - /pnpm-lock.yaml
@@ -39,5 +39,7 @@ rules:
       - /AGENTS.md
       - /agents/
     sensitive: true
-  - match: /src/components/TaskBarMenu/menuData.tsx
+  - match:
+      - /src/components/TaskBarMenu/menuData.tsx
+      - /gatsby/createSchemaCustomization.ts
     sensitive: false

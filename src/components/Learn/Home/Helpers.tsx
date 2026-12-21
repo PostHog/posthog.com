@@ -1,100 +1,158 @@
-import React from 'react'
-import { graphql, useStaticQuery } from 'gatsby'
+import React, { useState } from 'react'
 import Link from 'components/Link'
-import TopicIcon from 'components/Forum/TopicIcon'
-import { ProfileAvatar } from 'components/Forum/PostRow'
+import getAvatarURL from 'components/Squeak/util/getAvatar'
+import { Avatar } from 'components/UI/Avatar'
+import { Badge } from 'components/UI/Badge'
+import { Card } from 'components/UI/Card'
+import { Carousel } from 'components/UI/Carousel'
+import { Chip } from 'components/UI/Chip'
+import { Emphasis } from 'components/UI/Emphasis'
+import { RoughAnnotation } from 'components/UI/RoughAnnotation'
+import { AI_PROFILE_ID, feedFields, feedPopulate } from 'components/Forum/hooks'
+import { useQuestions } from 'hooks/useQuestions'
+import { replyPopulate } from './forum/queries'
+import {
+    humanReplies,
+    MAX_THREAD_PAGES,
+    NAMED_HELPED_LIMIT,
+    quoteOf,
+    Thanks,
+    thankYouList,
+    threadUrl,
+    THREADS_PER_PAGE,
+    WINDOW_DAYS,
+} from './forum/rules'
 
-type ForumContributor = {
-    profileId: number
-    firstName: string | null
-    lastName: string | null
-    color: string | null
-    gravatarURL: string | null
-    avatarUrl: string | null
-    topTopic: { label: string; slug: string; icon: string | null } | null
-}
+const NAME_COLORS = ['blue', 'tangerine', 'green', 'purple', 'teal', 'coral'] as const
 
-function displayName({ firstName, lastName }: ForumContributor): string {
-    return [firstName, lastName].filter(Boolean).join(' ') || 'Anonymous'
-}
+const SHOUTOUTS: [beforeName: string, afterName: string][] = [
+    ['Thank you, ', ''],
+    ["You're a LEGEND, ", '!'],
+    ['we <3 u, ', ''],
+    ['Nice, ', ''],
+    ['Hats off, ', '!'],
+    ['Big brain move, ', ''],
+    ['Absolute hero, ', '!'],
+    ['You rock, ', '!'],
+]
 
-function sortByFirstName(contributors: ForumContributor[]): ForumContributor[] {
-    return [...contributors].sort((first, second) =>
-        displayName(first).localeCompare(displayName(second), 'en', { sensitivity: 'accent' })
+const nameColor = (profileId: number) => NAME_COLORS[profileId % NAME_COLORS.length]
+
+function HelpedMembers({ thanks }: { thanks: Thanks }): JSX.Element {
+    const { helpedNames, helpedProfiles } = thanks
+    const shownNames = helpedNames.slice(0, NAMED_HELPED_LIMIT)
+    const hiddenCount = helpedNames.length - shownNames.length
+    return (
+        <>
+            {shownNames.map((name, index) => {
+                const profile = helpedProfiles.find(({ attributes }) => attributes.firstName === name)
+                return (
+                    <React.Fragment key={name}>
+                        {index > 0 && (hiddenCount > 0 ? ', ' : ' and ')}
+                        {profile ? (
+                            <Chip
+                                size="inline"
+                                color={nameColor(profile.id)}
+                                appearance="soft"
+                                to={`/community/profiles/${profile.id}`}
+                                image={getAvatarURL(profile)}
+                                className="relative z-[1] [&>img]:bg-white"
+                            >
+                                {name}
+                            </Chip>
+                        ) : (
+                            name
+                        )}
+                    </React.Fragment>
+                )
+            })}
+            {hiddenCount > 0 && `, and ${hiddenCount} more`}
+        </>
     )
 }
 
-function ContributorCard({ contributor }: { contributor: ForumContributor }): JSX.Element {
-    const { profileId, color, gravatarURL, avatarUrl, topTopic } = contributor
-    const avatarProfile = { id: profileId, gravatarURL, avatar: { url: avatarUrl }, attributes: { color } }
+function ThankYouCard({ thanks, shoutout }: { thanks: Thanks; shoutout: (typeof SHOUTOUTS)[number] }): JSX.Element {
+    const { replier, quotedReply, isAnswer } = thanks
+    const firstName = replier.attributes.firstName || 'friend'
+    const [beforeName, afterName] = shoutout
+    const photo = getAvatarURL({ ...replier, id: 0 } as Parameters<typeof getAvatarURL>[0])
     return (
-        <li className="flex items-center gap-3 rounded-md border border-primary bg-primary p-4">
-            <ProfileAvatar profile={avatarProfile} className="size-10" />
-            <div className="flex min-w-0 flex-col gap-0.5">
-                <Link
-                    to={`/community/profiles/${profileId}`}
-                    className="block truncate text-base font-bold leading-6 !text-primary hover:underline"
-                >
-                    {displayName(contributor)}
-                </Link>
-                <span className="flex h-5 min-w-0 items-center text-sm leading-5">
-                    {topTopic && (
+        <Card.Root
+            padding="none"
+            className="group relative h-full transition-[filter] duration-150 ease-out hover:brightness-[0.97]"
+        >
+            <div className="flex flex-1 flex-col gap-3 p-4">
+                <div className="flex items-center gap-3">
+                    <Avatar.Root size="lg">
+                        <Avatar.Image src={photo} alt="" />
+                        <Avatar.Fallback>{firstName[0]}</Avatar.Fallback>
+                    </Avatar.Root>
+                    <Card.Title className="min-w-0 flex-1 truncate text-lg">
                         <Link
-                            to={`/forum/t/${topTopic.slug}`}
-                            wrapperClassName="flex min-w-0"
-                            className="inline-flex min-w-0 max-w-full items-center gap-1 !text-secondary hover:underline"
+                            to={threadUrl(quotedReply.post)}
+                            className="!text-primary !no-underline after:absolute after:inset-0 group-hover:!underline group-hover:decoration-dotted"
                         >
-                            <TopicIcon icon={topTopic.icon} className="size-4" />
-                            <span className="truncate">{topTopic.label}</span>
+                            {beforeName}
+                            <Emphasis color={nameColor(replier.id)}>{firstName}</Emphasis>
+                            {afterName}
                         </Link>
-                    )}
-                </span>
+                    </Card.Title>
+                    {isAnswer && <Badge color="green">Solved it</Badge>}
+                </div>
+                <Card.Description className="line-clamp-3 min-h-[3lh] text-15 leading-snug">
+                    &ldquo;{quoteOf(quotedReply.body)}&rdquo;
+                </Card.Description>
             </div>
-        </li>
+            <Card.StatusBar>
+                <span className="min-w-0 flex-1 truncate">
+                    helped <HelpedMembers thanks={thanks} /> on {quotedReply.post.attributes.subject || 'a thread'}
+                </span>
+            </Card.StatusBar>
+        </Card.Root>
     )
 }
 
-export default function CrackedContributors(): JSX.Element | null {
-    const { allForumContributor } = useStaticQuery(graphql`
-        query CrackedContributors {
-            allForumContributor {
-                nodes {
-                    profileId
-                    firstName
-                    lastName
-                    color
-                    gravatarURL
-                    avatarUrl
-                    topTopic {
-                        label
-                        slug
-                        icon
-                    }
-                }
-            }
-        }
-    `)
-    const contributors = sortByFirstName(allForumContributor.nodes)
-    if (contributors.length === 0) return null
+export default function ThankYou(): JSX.Element | null {
+    const now = new Date()
+    const windowStartIso = new Date(
+        Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - WINDOW_DAYS)
+    ).toISOString()
+    const { questions, isFirstLoad, hasFailed } = useQuestions({
+        limit: THREADS_PER_PAGE,
+        initialPages: MAX_THREAD_PAGES,
+        sort: ['activeAt:desc', 'id:desc'],
+        fields: feedFields,
+        populate: {
+            ...feedPopulate,
+            resolvedBy: { fields: ['id'] },
+            replies: { ...replyPopulate, filters: { createdAt: { $gte: windowStartIso } } },
+        },
+        filters: { activeAt: { $gte: windowStartIso } },
+    })
+    // SWR retries a failed request with isLoading true again, so the first settle decides the state.
+    const [hasSettled, setHasSettled] = useState(false)
+    if (!isFirstLoad && !hasFailed && !hasSettled) setHasSettled(true)
+    const [firstShoutout] = useState(() => Math.floor(Math.random() * SHOUTOUTS.length))
+    const thanksList = thankYouList(humanReplies(questions.data, AI_PROFILE_ID))
+    if (!hasSettled || thanksList.length === 0) return null
     return (
-        <section className="mt-12">
-            <div className="flex items-baseline justify-between gap-4">
-                <h2 className="m-0 text-xl font-bold">Cracked contributors</h2>
-                <Link
-                    to="/forum"
-                    className="shrink-0 whitespace-nowrap text-sm font-semibold text-primary hover:underline"
-                >
-                    Forum &rarr;
-                </Link>
-            </div>
-            <p className="mb-0 mt-1 text-secondary">
-                Thank you to everyone who answered another member's question in the forum this month.
-            </p>
-            <ul className="m-0 mt-5 grid list-none grid-cols-1 gap-4 p-0 @md:grid-cols-2 @3xl:grid-cols-4">
-                {contributors.map((contributor) => (
-                    <ContributorCard key={contributor.profileId} contributor={contributor} />
+        <section>
+            <h2 className="relative m-0 text-xl font-bold">
+                <RoughAnnotation type="underline" color="brand">
+                    Cracked
+                </RoughAnnotation>{' '}
+                contributors
+            </h2>
+            <p className="mb-0 mt-1 text-secondary">Shoutout to these users for sharing advice with other builders</p>
+            <Carousel label="Cracked contributors" slidesPerView={2} peek="both" arrows className="mt-4">
+                {thanksList.map((thanks, position) => (
+                    <ThankYouCard
+                        key={thanks.replier.id}
+                        thanks={thanks}
+                        shoutout={SHOUTOUTS[(firstShoutout + position) % SHOUTOUTS.length]}
+                    />
                 ))}
-            </ul>
+            </Carousel>
         </section>
     )
 }

@@ -10,7 +10,7 @@ export const sfBenchmark: Record<string, number> = {
     'Data Engineer': 285000,
     'Developer Advocate': 215700,
     'Events Manager': 165000,
-    'Finance Manager': 181680,
+    'Finance Manager': 197280,
     'Front End Developer': 240000,
     'Forward Deployed Engineer': 230000,
     'Graphic Designer': 147530,

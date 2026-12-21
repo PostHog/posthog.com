@@ -23,5 +23,16 @@ export const questionsTagFilter = (tagSlug: string) => ({
     forumTags: { slug: { $eq: tagSlug }, topic: { slug: { $eq: QUESTIONS_TOPIC_SLUG } } },
 })
 
+type PopulatedForumTag = { attributes: { slug: string; topic?: { data?: { attributes?: { slug?: string } } | null } } }
+
+export const questionsTagPopulate = { fields: ['label', 'slug'], populate: { topic: { fields: ['slug'] } } }
+
+// The client twin of questionsTagFilter; it needs the tags read with questionsTagPopulate.
+export const hasQuestionsTag = (tags: PopulatedForumTag[] | undefined, tagSlug: string) =>
+    (tags ?? []).some(
+        ({ attributes }) =>
+            attributes.slug === tagSlug && attributes.topic?.data?.attributes?.slug === QUESTIONS_TOPIC_SLUG
+    )
+
 export const questionsTagFeedPath = (tagSlug?: string) =>
     tagSlug ? `/forum/t/${QUESTIONS_TOPIC_SLUG}?tag=${tagSlug}` : '/forum'

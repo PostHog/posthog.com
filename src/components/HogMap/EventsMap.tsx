@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react'
+import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react'
 import { useEventsMapData } from './EventsLayer'
 import { useUserLocation } from '../../hooks/useUserLocation'
 type EventItem = {
@@ -58,10 +58,13 @@ export default function EventsMap({
     layers,
     onEventClick,
     selectedEventId,
+    onlyEventId,
 }: {
     layers?: string[]
     onEventClick?: (id: number) => void
     selectedEventId?: number | null
+    /** Show only this event on the map, such as on /events?sidenav=learn, which maps one event at a time. */
+    onlyEventId?: number
 }): JSX.Element {
     const [isClient, setIsClient] = useState(false)
     const [mapboxReady, setMapboxReady] = useState(false)
@@ -90,11 +93,19 @@ export default function EventsMap({
     const layersRef = useRef<string[] | undefined>(layers)
     const prevSelectedIdRef = useRef<number | null>(null)
     const skipNextSelectionTransitionRef = useRef<boolean>(false)
+    // False until the map has shown a selected event. A map that mounts with an event already selected shows it
+    // once its markers exist (see the end of renderMarkers).
+    const hasShownSelectionRef = useRef<boolean>(false)
+    const handleExternalSelectionRef = useRef<(() => void) | null>(null)
 
     const token = typeof window !== 'undefined' ? process.env.GATSBY_MAPBOX_TOKEN : undefined
     const styleUrl = 'mapbox://styles/mapbox/streets-v12'
 
-    const { events, coordsByEventId } = useEventsMapData(isClient, token)
+    const { events: allEvents, coordsByEventId } = useEventsMapData(isClient, token)
+    const events = useMemo(
+        () => (onlyEventId == null ? allEvents : allEvents.filter((event) => event.id === onlyEventId)),
+        [allEvents, onlyEventId]
+    )
 
     useEffect(() => {
         eventsRef.current = events as any[]
@@ -358,6 +369,7 @@ export default function EventsMap({
                 })
             }
             // No places or people in EventsMap
+            if (!hasShownSelectionRef.current) handleExternalSelectionRef.current?.()
         }
         renderMarkersRef.current = renderMarkers
 
@@ -438,6 +450,7 @@ export default function EventsMap({
         if (!mapRef.current || id == null) return
         const coords = jitteredCoordsByEventIdRef.current[id] || coordsByEventIdRef.current[id]
         if (!coords) return
+        hasShownSelectionRef.current = true
         const targetZoom = 8
         // If the selection originated from a map click, just ensure popup is open without camera transition
         if (skipNextSelectionTransitionRef.current) {
@@ -515,6 +528,7 @@ export default function EventsMap({
             goToTarget()
         }
     }, [selectedEventId])
+    handleExternalSelectionRef.current = handleExternalSelection
 
     // Focus a marker when an event is selected externally
     useEffect(() => {

@@ -46,13 +46,13 @@ Yes, you can set a billing limit for most of PostHog's products in your organiza
 
 ## Are events or replays dropped when I reach billing limits?
 
-Yes, PostHog drops data after you go over your billing limit. To capture more during the current billing period, you need to raise your billing limits. For future billing periods, you can tune your PostHog implementation to limit the number of [events](/tutorials/fewer-unwanted-events) or [session replays](/tutorials/limit-session-recordings) you capture.
+Yes, PostHog drops data after you go over your billing limit and any [grace period](/docs/billing/limits-alerts#grace-period-after-you-reach-a-limit) ends. Data stored during the grace period becomes billable if you raise the limit later in the same billing period. To capture more during the current billing period, you need to raise your billing limits. For future billing periods, you can tune your PostHog implementation to limit the number of [events](/tutorials/fewer-unwanted-events) or [session replays](/tutorials/limit-session-recordings) you capture.
 
 ## What does each product bill for?
 
 PostHog bills only what it ingests, which means data it **receives** and **stores**. 
 
-Events that a [transformation](/docs/data-pipelines/transformations/drop-events) drops, or that arrive after you reach a [billing limit](/docs/billing/limits-alerts), are not stored, so they are free. Events that another product bills, like `$exception`, don't also bill as Product Analytics events.
+Events that a [transformation](/docs/data-pipelines/transformations/drop-events) drops, or that arrive after your [billing limit](/docs/billing/limits-alerts)'s [grace period](/docs/billing/limits-alerts#grace-period-after-you-reach-a-limit) ends, are not stored, so they are free. Events that another product bills, like `$exception`, don't also bill as Product Analytics events.
 
 | [Product Analytics](/product-analytics/pricing), billed per event | Billed |
 | --- | --- |
