@@ -40,9 +40,9 @@ To add a page, call `useLearnSidebar()` in it and link to it with `withLearnSide
 | --- | --- |
 | `index.tsx` | `LearnHome`: SEO, the sections in `LearnLayout`, and the pocket guide collection |
 | `LearnSidebar.tsx` | The sidebar items, `LearnSidebar`, and `LearnLayout` (the Learn window), and `withLearnSidebar`, `useHasLearnSidebar`, and `useLearnSidebar` for pages from elsewhere on the site. It is a small file, because those pages import it |
-| `HomeLanding.tsx` | The Home section at `/learn`: the hero and the home sections, each easing in as it scrolls into view |
+| `HomeLanding.tsx` | The Home section at `/learn`: the hero and the home sections |
 | `Corkboard/` | The Learn with friends corkboard on the Learn home: `index.tsx` is the board and its frame, `layout.ts` the arrangement (`PLACES`), `ink.tsx` the shared monoline, shadow, and pins, and `pieces/` one file per piece |
-| `Show/` | The Learn sting: `index.tsx` draws the show, `showFrame.ts` works out every frame from the time, `HeroTv.tsx` is the hero's TV with the play button, `WaveStatic.tsx` its static, `show.css` has the Permanent Marker font and the reveal styles, `art/` has the font (the TV is on Cloudinary) |
+| `Show/` | The Learn sting: `index.tsx` draws the show, `showFrame.ts` works out every frame from the time, `HeroTv.tsx` is the hero's TV with the play button, `WaveStatic.tsx` its static, `show.css` has the Permanent Marker font and the board piece hover styles, `art/` has the font (the TV is on Cloudinary) |
 | `PromptLibrary.tsx` | The prompt library. It reads `LEARN_PROMPT_SETS` and `learnPrompts()`, so it copies the same text as the product prompt pages. Each prompt is a shared `Card` with a three-line preview, a button that shows the full text, and a "Copy prompt" button. The product filter is a row of `Toggle` buttons. Each product heading uses the product's icon and color from `useProduct()`, the same as the Products menu |
 | `PlaygroundPreview.tsx` | The Playground section. The preview is a screenshot of twig.com with the PostHog Playground open (on Cloudinary), in a browser frame. Retake it when Twig's Playground changes |
 | `LearnDiscord.tsx` | The Discord page: a hero with the invite button and the online and member counts (`useDiscordLive`), then `LiveOnDiscord`, `MemberSpotlight`, then `RecentDiscordConvos`. Never show usernames, avatars, attendee lists, or the Discord widget. Counts and conversation titles from the chosen public channels are fine: members were told in the server and in the terms |
@@ -157,8 +157,6 @@ Timing, in `Show/showFrame.ts`: push-in 0.9 s, static 0.3 s, the video at its ow
 - **Art.** The TV (`TV_SRC` in `Show/HeroTv.tsx`) is on Cloudinary, with no transformations, so its outlines stay sharp when the push-in enlarges it. It has the screen and the slot cut out, so the screen and the slot can be drawn behind them. The tape's label is Permanent Marker (`Show/art/PermanentMarker-latin.woff2`, Apache License 2.0), which stays in the repo.
 
 ### The home sections
-
-Each section eases in as it scrolls into view (`.learn-reveal` in `Show/show.css`).
 
 - **The hero:** "Learn to build better products", with "build better" in the same highlight as the homepage headline, and the TV on its right.
 - **Read, Watch, Prompt, Play** (`WaysIn.tsx`): the four ways into Learn's content, in one compact row. Each is a word with the same icon and colour as its sidebar item and one line, and links to its section. Each is a `Card` from the UI library. In a window wide enough for four columns, the cards are one height and their bottom edges sit behind the corkboard, and a card rises on hover.
