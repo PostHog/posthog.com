@@ -44,6 +44,11 @@ function FilterPill({
 /** The newest conversations from a few public channels in the Discord server. */
 export default function RecentDiscordConvos(): JSX.Element | null {
     const [channel, setChannel] = useState(ALL)
+    const filterBy = (name: string) => {
+        if (name === channel) return
+        setChannel(name)
+        window.posthog?.capture('learn_community_action', { action: 'discord_channel_filter', channel: name })
+    }
     const { feed, status } = useDiscordLive()
     const all = feed?.convos ?? []
     const channels = Array.from(new Set(all.map((convo) => convo.channelName)))
@@ -84,7 +89,7 @@ export default function RecentDiscordConvos(): JSX.Element | null {
                             label="All"
                             count={all.length}
                             isActive={channel === ALL}
-                            onClick={() => setChannel(ALL)}
+                            onClick={() => filterBy(ALL)}
                         />
                         {channels.map((name) => (
                             <FilterPill
@@ -92,7 +97,7 @@ export default function RecentDiscordConvos(): JSX.Element | null {
                                 label={`#${name}`}
                                 count={all.filter((convo) => convo.channelName === name).length}
                                 isActive={channel === name}
-                                onClick={() => setChannel(name)}
+                                onClick={() => filterBy(name)}
                             />
                         ))}
                     </div>

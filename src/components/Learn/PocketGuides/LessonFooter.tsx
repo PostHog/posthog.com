@@ -17,7 +17,19 @@ export default function LessonFooter({
         >
             {nextLabel && (
                 <div className="mb-6 flex flex-wrap items-center gap-3">
-                    <OSButton variant="primary" size="md" asLink={Boolean(nextHref)} to={nextHref} disabled={!nextHref}>
+                    <OSButton
+                        variant="primary"
+                        size="md"
+                        asLink={Boolean(nextHref)}
+                        to={nextHref}
+                        disabled={!nextHref}
+                        onClick={() =>
+                            window.posthog?.capture('pocket_guide_interaction', {
+                                kind: 'next_lesson_click',
+                                destination: nextHref,
+                            })
+                        }
+                    >
                         {nextLabel} →
                     </OSButton>
                     {!nextHref && <span className="text-sm text-secondary">Coming soon</span>}

@@ -15,6 +15,7 @@ import YourLearning from './YourLearning'
 import HomeLanding from './HomeLanding'
 import VideoLibrary from '../LearnTV/VideoLibrary'
 import { LearnLayout } from './LearnSidebar'
+import { captureLearnLinkClick, useLearnSearchTracking } from '../learnTracking'
 
 export type LearnHomeSection =
     | 'home'
@@ -76,6 +77,7 @@ function PocketGuideCollection(): JSX.Element {
     const volumes = PUBLISHED_POCKET_GUIDE_VOLUMES.filter(
         (volume) => !q || `${volume.title} ${volume.description}`.toLowerCase().includes(q)
     )
+    useLearnSearchTracking('pocket_guides', query, volumes.length)
     return (
         <section>
             <div className="flex items-baseline justify-between gap-4">
@@ -127,15 +129,17 @@ export default function LearnHome({ section }: { section: LearnHomeSection }): J
         <>
             <SEO title={title} description={description} image="/images/og/default.png" />
             <LearnLayout>
-                {section === 'home' && <HomeLanding />}
-                {section === 'pocket-guides' && <PocketGuideCollection />}
-                {section === 'videos' && <VideoLibrary />}
-                {section === 'prompts' && <PromptLibrary />}
-                {section === 'playground' && <PlaygroundPreview />}
-                {section === 'forum' && <LearnForum />}
-                {section === 'discord' && <LearnDiscord />}
-                {section === 'creators' && <LearnCreators />}
-                {section === 'you' && <YourLearning />}
+                <div className="contents" onClickCapture={(event) => captureLearnLinkClick(event, section)}>
+                    {section === 'home' && <HomeLanding />}
+                    {section === 'pocket-guides' && <PocketGuideCollection />}
+                    {section === 'videos' && <VideoLibrary />}
+                    {section === 'prompts' && <PromptLibrary />}
+                    {section === 'playground' && <PlaygroundPreview />}
+                    {section === 'forum' && <LearnForum />}
+                    {section === 'discord' && <LearnDiscord />}
+                    {section === 'creators' && <LearnCreators />}
+                    {section === 'you' && <YourLearning />}
+                </div>
             </LearnLayout>
         </>
     )

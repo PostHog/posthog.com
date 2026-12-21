@@ -19,6 +19,7 @@ import { TreeMenu } from 'components/TreeMenu'
 import { useSyncExternalStore } from 'components/UI/utils'
 import { useUser } from 'hooks/useUser'
 import { useWindow } from '../../../context/Window'
+import { captureLearnLinkClick } from '../learnTracking'
 
 // Kept apart from the Learn home: pages outside /learn import this file to show the Learn sidebar, so it must stay small.
 
@@ -81,7 +82,11 @@ export default function LearnSidebar(): JSX.Element {
         () => navItems(withLearnSidebar(profileId ? `/community/profiles/${profileId}` : '/community/profiles/me')),
         [profileId]
     )
-    return <TreeMenu items={items} appearance="sidebar" />
+    return (
+        <div className="contents" onClickCapture={(event) => captureLearnLinkClick(event, 'sidebar')}>
+            <TreeMenu items={items} appearance="sidebar" />
+        </div>
+    )
 }
 
 const subscribe = () => () => undefined

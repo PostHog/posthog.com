@@ -73,7 +73,10 @@ export default function CommunityChecklist(): JSX.Element {
         {
             label: 'Create community profile',
             isDone: !!user,
-            onClick: () => openSignIn(),
+            onClick: () => {
+                window.posthog?.capture('learn_community_action', { action: 'create_profile_click' })
+                openSignIn()
+            },
             hello: profile?.firstName ? `Hi ${profile.firstName}!` : undefined,
         },
         { label: 'Post in the forum', isDone: hasPosted },

@@ -251,7 +251,11 @@ export default function VideoLibrary(): JSX.Element {
                     placeholder="Product"
                     ariaLabel="Filter by product"
                     value={product}
-                    onValueChange={setProduct}
+                    onValueChange={(value) => {
+                        if (value === product) return
+                        setProduct(value)
+                        window.posthog?.capture('learn_filter_changed', { surface: 'video_library', product: value })
+                    }}
                     dataScheme="primary"
                 />
                 <span className="text-sm text-secondary">{count === 1 ? '1 video' : `${count} videos`}</span>
