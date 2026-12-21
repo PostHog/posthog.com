@@ -30,22 +30,12 @@ Historically, there's still a good chance that they'll talk with Sales after pas
 If there are any pending config issues that you raised before but the customer didn't respond to, just provide relevant context to the fellow AE/TAM in Customer Analytics - sometimes it might be a good conversation starter!
 
 ### Lead creation
-If you come across an account with growth potential or stable high-level spend (especially if that high spend has occurred over the past two to three months and there are no pending issues to resolve), that might benefit from an annual plan or general sales engagement, you can add a referral tag to the account in Customer Analytics. Within a few minutes, this will automatically create a Salesforce lead through the lead gateway and assign it using round-robin logic.
 
-There are two referral tags. Each one has its own workflow, which runs as soon as the tag is added:
+When an account looks ready for an annual plan or a conversation with Sales, add only the `ae referral` tag in Customer Analytics. Within a few minutes, the lead appears in Salesforce and in `#sales-leads` as a "Referral from onboarding team". See [lead routing](/handbook/growth/sales/lead-scoring#lead-routing) for how Sales assigns it.
 
-| Tag | Workflow | Who gets the lead |
-| -------- | -------- | -------- |
-| `ae referral` | <PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c9c6-00fa-0000-bba6-29eaf141481d/workflow">Create AE referral lead in SFDC</PrivateLink> | The TAEs (new business) |
-| `am referral` | <PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c9c2-d8fd-0000-ba47-4ffc27601682/workflow">Create AM referral lead in SFDC</PrivateLink> | The TAMs (product-led sales) |
+Leave a note for the AE with what the customer wants and why you're referring them. The lead uses the first address in **Admin emails**, so include your contact's name and email if you've been talking to someone else.
 
-For now, use `ae referral`. Sales asked us to hold off on `am referral` until the TAM changes are live.
-
-Type the tag exactly as shown. Any other tag with `referral` in it, like a typo or the old `onboarding referral`, still moves the account to `Sales Handoff` and stops the emails, but creates no lead. The lead's contact is the first address in **Admin emails**. If you've been talking to someone else, say so in your note. The [lead routing](/handbook/growth/sales/lead-scoring#lead-routing) page covers what happens to the lead on the Sales side.
-
-After a few minutes, your lead will appear in the `#sales-leads` Slack channel as a "Referral from onboarding team". As a good practice, leave a note in Customer Analytics for the Account Executive with some relevant context on the customer. You can also ping an assigned AE on Slack, if any further follow up is needed.
-
-`Onboarding:: Stage reactor` sees any tag containing `referral` and flips the Onboarding Pipeline property to `Sales Handoff`, so we have data on the leads passed and a visual indication on the account. That also stops the onboarding emails, swaps `onboarding lead` for `onboarding completed`, stamps **Onboarding sales handoff at**, and clears the Onboarding specialist. All of that is automatic. Your only manual steps are the tag and the note.
+Check the spelling of the tag. Any tag containing `referral` can stop the emails and move the account to `Sales Handoff`, even if a typo prevents Salesforce from getting a lead. Stage reactor records the handoff date and clears the Onboarding specialist.
 
 Two things to know about the stage change:
 
@@ -62,8 +52,8 @@ Stage reactor checks the account again 28 days after the handoff. It creates a "
 The task goes to whoever was the Onboarding specialist at handoff, or to Magda if there was none, so the account doesn't fall between teams.
 
 ### Proactively looking out for opportunities
-- If you see an account with a promising, positive growth trajectory, but they may achieve the $ threshold after finishing the onboarding program, **set a task in Customer Analytics assigned to yourself** in order to circle back after some time and see if they're eligible for being passed on to Sales.
-- If you reach out to a high spender (+$1000), add a Customer Analytics task to see if the first bill came through. If it did, we could pass them on to Sales faster, without having to circle back to the account before the second bill comes up. The <PrivateLink url="https://us.posthog.com/project/2/workflows/01a11165-4311-0000-eec5-642052e6944c/workflow">Consider referring to Sales workflow</PrivateLink> creates a similar task for you every Wednesday, for unmanaged accounts with a last invoice of $500 or more and forecasted MRR of $1,000 or more. [Workflows](/handbook/scaled-customer-success/workflows#tasks-and-reminders-for-the-team) has its full rules.
+
+If an account is growing but isn't ready for Sales yet, set yourself a task in Customer Analytics to check back after the next invoice. Check for an existing "Consider referring to sales" task first.
 
 ### Confusion about previous Sales engagement
 
