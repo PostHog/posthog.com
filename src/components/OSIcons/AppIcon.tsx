@@ -296,6 +296,8 @@ export interface AppItem {
     source?: string
     external?: boolean
     badge?: React.ReactNode
+    /** Whether this links to the page being viewed. Leave unset where that doesn't apply. */
+    isActive?: boolean
 }
 
 export const AppLink = ({
@@ -314,6 +316,7 @@ export const AppLink = ({
     source,
     external,
     badge,
+    isActive,
 }: AppItem) => {
     const posthog = usePostHog()
     const { posthogInstance } = useAppSettings()
@@ -430,7 +433,7 @@ export const AppLink = ({
             >
                 <span className={`inline-block leading-tight`}>
                     <span
-                        className={`skin-classic:underline decoration-dotted decoration-primary underline-offset-[3px] ${finalBackground}  rounded-[2px] px-0.5 py-0 ${
+                        className={`skin-classic:underline decoration-dotted decoration-primary underline-offset-[3px] ${finalBackground} group-aria-[current=page]:bg-black/50 rounded-[2px] px-0.5 py-0 ${
                             source === 'desktop' ? 'text-shadow-desktop' : ''
                         } font-medium`}
                     >
@@ -457,6 +460,8 @@ export const AppLink = ({
                 <Link
                     to={url}
                     {...(external ? { externalNoIcon: true } : { state: { newWindow: true } })}
+                    // An explicit "false" overrides the value Gatsby's Link derives from the URL.
+                    {...(isActive === undefined ? {} : { 'aria-current': isActive ? 'page' : 'false' })}
                     className={`${commonClassName} ${orientationClassName} ${shadowClassName}`}
                     onClick={(e) => {
                         if (hasDragged) {
