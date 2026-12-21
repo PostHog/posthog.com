@@ -78,7 +78,7 @@ When you initialize PostHog with your secret API key, PostHog will use the key t
 
 By default, PostHog fetches these definitions every 30 seconds. However, you can change this frequency by specifying a different value in the polling interval argument.
 
-In the .NET, Java, Go, Rust, Elixir, and Ruby SDKs, the minimum polling interval is 5 seconds. A shorter interval is raised to 5 seconds, and the SDK logs a warning. You can also disable automatic polling in these SDKs:
+In the .NET, Java, Go, Rust, Elixir, Ruby, and Python SDKs, the minimum polling interval is 5 seconds. A shorter interval is raised to 5 seconds, and the SDK logs a warning. You can also disable automatic polling in these SDKs:
 
 | SDK | Polling interval option | Disable polling |
 | :-- | :---------------------- | :-------------- |
@@ -88,8 +88,11 @@ In the .NET, Java, Go, Rust, Elixir, and Ruby SDKs, the minimum polling interval
 | Rust | `poll_interval_seconds` | `0` |
 | Elixir | `feature_flags_poll_interval_ms` | `0` or `nil` |
 | Ruby | `feature_flags_polling_interval` | `0` or `nil` |
+| Python | `poll_interval` | `0` or `None` |
 
-With polling disabled, the SDK still loads definitions once (the .NET SDK loads them on first use), and definitions refresh only when you [reload flags](#reloading-flags). The SDK logs a warning at startup. If the first load fails, flag reads retry it with a backoff that starts at 5 seconds and doubles up to 60 seconds.
+With polling disabled, the SDK still loads definitions once (the .NET and Python SDKs load them on first use), and definitions refresh only when you [reload flags](#reloading-flags). The SDK logs a warning at startup. If the first load fails, flag reads retry it with a backoff that starts at 5 seconds and doubles up to 60 seconds.
+
+In the Python SDK, using `enable_local_evaluation=False` to stop polling is deprecated. Use `poll_interval=0` instead.
 
 > **Note:** For billing purposes, we count a request that returns the feature flag definitions as being equivalent to `10 flags` requests.
 >
