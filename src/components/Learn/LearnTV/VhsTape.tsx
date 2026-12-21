@@ -1,4 +1,5 @@
-import React, { useId } from 'react'
+import React from 'react'
+import { useId } from 'components/UI/utils'
 import { TAPE_COLORS, type TapeColor } from './tapes'
 import '../Home/Show/show.css'
 
