@@ -1,6 +1,6 @@
 # OpinionPages
 
-The "The opinion pages" section of the product redesign template (`ProductRedesign`). It shows illustrated newspapers in a slider, the same carousel as the How it works section. Each newspaper has a headline that states one of the product's opinions.
+The "The opinion pages" section of the product redesign template (`ProductRedesign`). It shows illustrated newspapers in a tossed row. Each newspaper has a headline that states one of the product's opinions.
 
 The newspapers are decoration. They do not link anywhere.
 
@@ -34,4 +34,4 @@ To add a paper, upload its image to Cloudinary and add an entry to `PAPERS` in `
 
 ## Slider
 
-The newspapers sit in the shared `Carousel`: arrows, a peek of the next paper, no dots, and no looping. The gap is 1.5rem. Each paper is 19.25% of the carousel wide, the column width of the old four-across row.
+The newspapers lie as if tossed on a table. When the section is 768px wide or more, all six papers sit in one row across the full width of the section, and each paper overlaps the one before it by 2% of the row. In a narrower window, they show in a grid of three columns with a 1rem gap. Each paper has a small tilt, and the direction alternates. On hover, a paper comes to the front, lifts, and straightens. The cursor stays the default arrow over the papers, because the headline text is decoration, not text to select.

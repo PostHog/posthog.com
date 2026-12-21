@@ -2,7 +2,6 @@ import React from 'react'
 import CloudinaryImage from 'components/CloudinaryImage'
 import Link from 'components/Link'
 import { Card } from 'components/UI/Card'
-import { Carousel } from 'components/UI/Carousel'
 import { SectionHeading } from 'components/Products/ReaderViewProduct/helpers'
 import { SOURCES_URL, useSourceCountLabel } from 'components/Home/DataStory/sourceCount'
 import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
@@ -66,34 +65,31 @@ export default function HowItWorks(): JSX.Element {
     return (
         <>
             <SectionHeading>How it works</SectionHeading>
-            <Carousel
-                label="How it works"
-                peek
-                arrows
-                loop={false}
-                align="center"
-                dots={false}
-                slideClassName="!basis-80 max-w-full"
-            >
-                {steps.map(({ title, description, image }, index) => (
-                    <Card.Root key={title} className="h-full overflow-hidden">
-                        <Card.Header className="gap-2">
-                            <Card.Title>
-                                {index + 1}. {title}
-                            </Card.Title>
-                            <Card.Description className="leading-relaxed">{description}</Card.Description>
-                        </Card.Header>
-                        <div className="-mr-4 -mb-4 mt-auto flex">
-                            <CloudinaryImage
-                                src={image}
-                                alt=""
-                                className="ml-auto w-64 shrink-0"
-                                imgClassName="w-full"
-                            />
-                        </div>
-                    </Card.Root>
-                ))}
-            </Carousel>
+            <div className="@container">
+                <div
+                    className="grid gap-4 @3xl:grid-cols-[repeat(var(--steps),minmax(0,1fr))]"
+                    style={{ '--steps': steps.length } as React.CSSProperties}
+                >
+                    {steps.map(({ title, description, image }, index) => (
+                        <Card.Root key={title} className="h-full overflow-hidden">
+                            <Card.Header className="gap-2">
+                                <Card.Title>
+                                    {index + 1}. {title}
+                                </Card.Title>
+                                <Card.Description className="leading-relaxed">{description}</Card.Description>
+                            </Card.Header>
+                            <div className="-mr-4 -mb-4 mt-auto flex">
+                                <CloudinaryImage
+                                    src={image}
+                                    alt=""
+                                    className="ml-auto w-full max-w-64"
+                                    imgClassName="w-full"
+                                />
+                            </div>
+                        </Card.Root>
+                    ))}
+                </div>
+            </div>
         </>
     )
 }

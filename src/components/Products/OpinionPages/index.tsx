@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
 import { SectionHeading } from 'components/Products/ReaderViewProduct/helpers'
-import { Carousel } from 'components/UI/Carousel'
 import { cn } from '../../../utils'
 import CloudinaryImage from 'components/CloudinaryImage'
 
@@ -119,9 +118,12 @@ function Paper({ paper, headline }: { paper: (typeof PAPERS)[number]; headline: 
     )
 }
 
+const TILTS = ['-rotate-3', 'rotate-2', '-rotate-1', 'rotate-3', '-rotate-2', 'rotate-1']
+
 export default function OpinionPages(): JSX.Element | null {
     const opinions: string[] | undefined = useCurrentProduct()?.opinions
     if (!opinions?.length) return null
+    const papers = opinions.slice(0, PAPERS.length)
     return (
         <>
             <SectionHeading
@@ -130,20 +132,21 @@ export default function OpinionPages(): JSX.Element | null {
             >
                 The opinion pages
             </SectionHeading>
-            <Carousel
-                label="The opinion pages"
-                peek
-                arrows
-                loop={false}
-                align="center"
-                dots={false}
-                gap="1.5rem"
-                slideClassName="!basis-[20%]"
-            >
-                {opinions.slice(0, PAPERS.length).map((headline, index) => (
-                    <Paper key={headline} paper={PAPERS[index]} headline={headline} />
-                ))}
-            </Carousel>
+            <div className="@container cursor-default">
+                <div className="grid grid-cols-3 gap-4 py-4 @3xl:flex @3xl:gap-0">
+                    {papers.map((headline, index) => (
+                        <div
+                            key={headline}
+                            className={cn(
+                                'relative min-w-0 transition-transform duration-200 ease-out hover:z-10 hover:-translate-y-2 hover:rotate-0 @3xl:flex-1 @3xl:[&:not(:first-child)]:-ml-[2%]',
+                                TILTS[index]
+                            )}
+                        >
+                            <Paper paper={PAPERS[index]} headline={headline} />
+                        </div>
+                    ))}
+                </div>
+            </div>
         </>
     )
 }
