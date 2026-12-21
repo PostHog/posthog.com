@@ -1,6 +1,6 @@
 # Learn TV
 
-The Learn video window. Each video opens in its own Learn TV modal window, the same as the `/demo` video. A product hub's Videos page and the hub overview link to it with `VideoCard`. On `/learn/videos`, its `VideoCard` links to it.
+The Learn video window. Each video opens in its own Learn TV modal window, the same as the `/demo` video. A product hub's Videos page and the hub overview link to it with `VideoCard`. On `/learn/videos`, its tape on the shelf links to it.
 
 The video plays from Wistia in the site's `MediaPlayer`. Its captions and the transcript come from the captions uploaded to the same Wistia media, so the repo has no video or caption files.
 
@@ -13,18 +13,23 @@ The video plays from Wistia in the site's `MediaPlayer`. Its captions and the tr
 | `wistiaCaptions.ts` | `useWistiaCaptions` loads and parses a Wistia media's English WebVTT captions. Also `wistiaCaptionsUrl`, `parseVtt`, and `activeLineIds` |
 | `LearnTVPage.tsx` | `LearnTVPage`: the page for one video, by `slug`. It sets the SEO tags and the window title ("Learn TV") |
 | `videos.ts` | `LEARN_VIDEOS`, the list of videos, and the `learnVideoUrl` and `learnVideoBySlug` helpers |
-| `VideoLibrary.tsx` | The `/learn/videos` section: "Video lessons", a product filter, and a `VideoCard` for each video, in groups. See [Videos page](#videos-page) |
-| `tapes.ts` | `TAPE_GROUPS`, the tapes on `/learn/videos`: one tape for each video in `LEARN_VIDEOS`. Today that is "Traces and generations" |
-| `VideoCard.tsx` | A poster card that opens the Learn TV window. `/learn/videos`, product hub pages, and hub overviews use it. Pass `to` to link somewhere else |
+| `VideoLibrary.tsx` | The `/learn/videos` section: "Video lessons", a product filter, and a shelf of VHS tapes for each series. See [Videos page](#videos-page) |
+| `tapes.ts` | `TAPE_SERIES`, the series and their tapes on `/learn/videos`, and `TAPE_COLORS`, the label colours |
+| `VhsTape.tsx` | `VhsSpine`, a tape standing spine out, in the Hoglitos style. It matches "Learn / VHS tape spine" in the Learn platform Figma file |
+| `tapeShelf.css` | The shelf motion: a spine lifts 14 px when you point at it, a card slides open in 200 ms, and the last spine leans 1.5°. Off with reduced motion |
+| `VideoCard.tsx` | A poster card that opens the Learn TV window. Product hub pages and hub overviews use it. Pass `to` to link somewhere else |
 
 ## Videos page
 
-`/learn/videos` shows a `VideoCard` for each video: the poster with a play button, the series, the title, and the description. The cards sit in the groups from `TAPE_GROUPS` in `tapes.ts`, under the product filter and the video count. A tape with no video (a placeholder) has no card.
+`/learn/videos` shows "Video lessons", the product filter, and the video count. Under them is a shelf for each series in `TAPE_SERIES`: the series heading (e.g. "Build with AI"), then its tapes in order. The filter shows the series that have a tape for that product.
 
-- **Open.** A card opens the video's Learn TV window.
-- **Analytics.** Opening a card sends `learn_resource_selected` with `resource: 'video'`, the video's slug, and `surface: 'learn_home'`.
+- **Shelf.** The tapes stand spine out in a row, and the last one leans a little, like a stack on a shelf. No tape is open when the page loads.
+- **Preview a tape.** Pointing at a spine (or focusing it, or tapping it) lifts it, and its preview card slides open right next to it: the poster, the length, the title, the description, **Play**, and **Copy link**. The tapes after it move along to make room. When the shelf is too narrow for the tapes and a card side by side, the card opens under the tapes instead. There, the first tape's card shows from the start, and that tape stands lifted, until you pick another. The tapes and the card also shrink with the window (CSS `zoom`): the tapes down to 60%, and the card down to 80%, so its text stays easy to read. Closed cards stay in the page with no width, and are `inert`, so the opening and closing cards can slide at the same time.
+- **Coming soon.** A tape with no video shows "Coming soon" in place of the poster, and has no **Play**.
+- **Play.** **Play** opens the video's Learn TV window.
+- **Analytics.** **Play** sends `learn_resource_selected` with `resource: 'video'`, the video's slug, and `surface: 'learn_home'`.
 
-To show a new video on `/learn/videos`, add it to `LEARN_VIDEOS` (see [Add a video](#add-a-video)), then add `videoTape('<slug>', '<PRODUCT>', '<m:ss>')` to its group in `tapes.ts`.
+To show a new video on `/learn/videos`, add it to `LEARN_VIDEOS` (see [Add a video](#add-a-video)), then in its series in `tapes.ts`, add `videoTape('<slug>', '<PRODUCT>', '<m:ss>')`, or change its coming-soon tape to one.
 
 ## Add a video
 

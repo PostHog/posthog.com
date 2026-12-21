@@ -1,0 +1,37 @@
+/* The tape shelf on /learn/videos. Tapes are rigid: they slide and fade, with no bounce or overshoot. */
+
+/* The last tape leans on the one before it. */
+.learn-tape-lean {
+    transform: rotate(-1.5deg);
+    transform-origin: bottom right;
+}
+
+/* Shows the spines can be pointed at. */
+.learn-tape-spine {
+    cursor: pointer;
+}
+
+.learn-tape-spine > span {
+    transition: transform 150ms ease-out;
+}
+
+/* The tape you point at lifts out of the stack. */
+.learn-tape-spine:hover > span,
+.learn-tape-spine.is-active > span {
+    transform: translateY(-14px);
+}
+
+/* A card slides open next to its tape, and the tapes after it move along. */
+.learn-tape-card-slot {
+    transition: width 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .learn-tape-spine > span {
+        transition: none;
+    }
+
+    .learn-tape-card-slot {
+        transition: none;
+    }
+}
