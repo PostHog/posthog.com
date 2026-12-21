@@ -43,7 +43,10 @@ const LEARN_WAYS: Way[] = [
  */
 export default function WaysIn(): JSX.Element {
     return (
-        <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 @md:grid-cols-2 @3xl:-mb-5 @3xl:grid-cols-4 @3xl:px-6">
+        <ul
+            data-learn-area="ways_in"
+            className="m-0 grid list-none grid-cols-1 gap-4 p-0 @md:grid-cols-2 @3xl:-mb-5 @3xl:grid-cols-4 @3xl:px-6"
+        >
             {LEARN_WAYS.map((way) => (
                 <li
                     key={way.word}

@@ -69,7 +69,11 @@ export default function Corkboard(): JSX.Element {
 
     return (
         // Room under the board for the checklist that hangs off it.
-        <div ref={wrapRef} style={isScaled ? { paddingBottom: overhang * scale } : undefined}>
+        <div
+            ref={wrapRef}
+            data-learn-area="corkboard"
+            style={isScaled ? { paddingBottom: overhang * scale } : undefined}
+        >
             {/* The frame: wood, outlined, then cork, outlined, with its grain. No shadow, like the guide's board. */}
             <div className={`mx-auto ${BOARD_INK} p-4`} style={{ backgroundColor: WOOD }}>
                 <div

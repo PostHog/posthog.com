@@ -143,6 +143,7 @@ const LearnShow = forwardRef<
                 nextRef.current = (index + 1) % STINGS.length
                 currentRef.current = index
                 setCurrent(index)
+                window.posthog?.capture('learn_sting_played', { video: STINGS[index].label })
                 const video = videoRefs.current[index]
                 if (video) {
                     // Start and stop the sting inside the click, so the browser lets it play with sound later on.
@@ -223,6 +224,10 @@ const LearnShow = forwardRef<
 
     // Skip to the end of the sting: the camera still pulls back and the TV still lands.
     const skip = useCallback(() => {
+        window.posthog?.capture('learn_sting_skipped', {
+            video: STINGS[currentRef.current].label,
+            seconds_watched: Math.max(0, Math.round((performance.now() - startRef.current - VIDEO_START) / 1000)),
+        })
         startRef.current = Math.min(startRef.current, performance.now() - videoEndAt(STINGS[currentRef.current].ms))
         videoRefs.current[currentRef.current]?.pause()
     }, [])
