@@ -19,11 +19,11 @@ We group PostHog's products by the [small team](/teams) that owns them:
 | Product group | Teams and products | Tag |
 |---|---|---|
 | Analytics (shared) | [Analytics](/teams/analytics), [Dashboards and Charts](/teams/dashboards-and-charts), [Query Performance](/teams/query-performance), [Ingestion](/teams/ingestion), [Growth](/teams/growth), [Platform UX](/teams/platform-ux), [Cloud Platform](/teams/cloud-platform), [Cloud Foundations](/teams/cloud-foundations), [Developer Experience](/teams/developer-experience), [Website](/teams/website), [ClickHouse](/teams/clickhouse) (data deletion requests) | `support_sme_analytics` |
-| Data pipelines and warehouse | [Warehouse Pipelines](/teams/warehouse-pipelines) (warehouse sources), [Warehouse](/teams/warehouse), [Data modeling](/teams/data-modeling), [Data Tools](/teams/data-tools), batch exports | `support_sme_data` |
+| Data Pipelines and Data Warehouse | [Warehouse Pipelines](/teams/warehouse-pipelines) (warehouse sources), [Warehouse](/teams/warehouse), [Data Modeling](/teams/data-modeling), [Data Tools](/teams/data-tools), batch exports | `support_sme_data` |
 | Workflows and messaging | [Workflows](/teams/workflows), [Conversations](/teams/conversations) (including Surveys) | `support_sme_workflows_messaging` |
-| Replay, flags, and experiments | [Replay](/teams/replay), [Feature Flags](/teams/feature-flags), [Experiments](/teams/experiments) | `support_sme_replay_flags_experiments` |
-| AI, observability, and SDKs | [Self-driving](/teams/self-driving) (PostHog AI), [Surfaces](/teams/surfaces) (including PostHog Desktop), [AI Observability](/teams/ai-observability), [AI Research](/teams/ai-research), [Context & MCP](/teams/context-and-mcp), [MCP analytics](/teams/mcp-analytics), [Wizard & Docs](/teams/wizard-and-docs), [Agent Infrastructure](/teams/agent-infrastructure) (including the AI gateway), [Error Tracking](/teams/error-tracking), [APM](/teams/apm) (logs, traces, metrics), [Client Libraries](/teams/client-libraries), [Mobile App](/teams/mobile-app) | `support_sme_observability_ai_client_libraries` |
-| Accounts and billing | [Billing](/teams/billing), [Platform features](/teams/platform-features) (login, SSO), legal documents (DPA, BAA) | `support_sme_accounts_billing` |
+| Session Replay, Feature Flags, and Experiments | [Replay](/teams/replay), [Feature Flags](/teams/feature-flags), [Experiments](/teams/experiments) | `support_sme_replay_flags_experiments` |
+| AI, observability, and SDKs | [Self-Driving](/teams/self-driving) (PostHog AI), [Surfaces](/teams/surfaces) (including PostHog Desktop), [AI Observability](/teams/ai-observability), [AI Research](/teams/ai-research), [Context & MCP](/teams/context-and-mcp), [MCP Analytics](/teams/mcp-analytics), [Wizard & Docs](/teams/wizard-and-docs), [Agent Infrastructure](/teams/agent-infrastructure) (including the AI gateway), [Error Tracking](/teams/error-tracking), [APM](/teams/apm) (Logs, traces, and metrics), [Client Libraries](/teams/client-libraries), [Mobile App](/teams/mobile-app) | `support_sme_observability_ai_client_libraries` |
+| Accounts and billing | [Billing](/teams/billing), [Platform Features](/teams/platform-features) (login, SSO), legal documents (DPA, BAA) | `support_sme_accounts_billing` |
 | Unclassified (shared) | Tickets triage can't match to a group above | `support_sme_unknown` |
 
 Triage reads this table for every new ticket and adds the tag for the group that covers the ticket's team, so a change here changes routing as soon as it merges. Use team names exactly as they appear on [/teams](/teams), and don't change a tag without updating the SME views and Slack alerts that filter on it. If a team isn't listed, its tickets end up unclassified – let <TeamMember name="Abigail Richardson" photo /> know so we can add it.
@@ -40,9 +40,9 @@ Beyond that, we have SMEs who own specific product groups. We spread each group'
 
 | Product group | EU | NA East | NA West |
 |---|---|---|---|
-| Data pipelines and warehouse | <TeamMember name="Chris Shine" photo /> | <TeamMember name="Kyle Swank" photo /> | |
+| Data Pipelines and Data Warehouse | <TeamMember name="Chris Shine" photo /> | <TeamMember name="Kyle Swank" photo /> | |
 | Workflows and messaging | <TeamMember name="Ben Lea" photo /> | | |
-| Replay, flags, and experiments | <TeamMember name="Christian Rafferty" photo /> | | <TeamMember name="Phillip Ramirez" photo /> |
+| Session Replay, Feature Flags, and Experiments | <TeamMember name="Christian Rafferty" photo /> | | <TeamMember name="Phillip Ramirez" photo /> |
 | AI, observability, and SDKs | <TeamMember name="Alin-emanuel Cîciu" photo /> | | <TeamMember name="Steven Shults" photo /> |
 | Analytics | <TeamMember name="Xander Jones" photo /> | | |
 | Accounts and billing | <TeamMember name="Eleftheria Trivyzaki" photo /> | <TeamMember name="Ben Haynes" photo /> | |
