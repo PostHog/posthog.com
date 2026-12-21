@@ -2,6 +2,12 @@
 
 #### Goal 1: Shared Rust core and reducing duplication (Driver: <TeamMember name="Dustin Byrne" />)
 
+-   Design a lean, portable Rust core that shares common SDK logic while leaving platform-specific concerns (such as networking, persistence, and native extensions) in the host language
+-   Migrate high-duplication behaviors incrementally using the strangler pattern so existing SDKs keep their current APIs and behavior:
+    -   Start by moving local feature flag evaluation in server-side SDKs onto the shared Rust library
+    -   Expand over time into shared event batching, retry, and network protocol logic
+-   Explore client-side integration paths (such as mobile and game engines) to validate binary size, packaging, and host-language persistence boundaries
+
 #### Goal 2: Smaller and faster SDKs (Driver: <TeamMember name="Anna Garcia" />)
 
 -   Run performance benchmarks in CI on every pull request to prevent regressions
