@@ -47,7 +47,7 @@ export default function VideoLibrary(): JSX.Element {
                     onValueChange={(value) => {
                         if (value === product) return
                         setProduct(value)
-                        posthog?.capture('learn_filter_changed', { surface: 'video_library', product: value })
+                        window.posthog?.capture('learn_filter_changed', { surface: 'video_library', product: value })
                     }}
                     dataScheme="primary"
                 />
