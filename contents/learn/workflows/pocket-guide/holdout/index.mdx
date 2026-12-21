@@ -1,0 +1,41 @@
+---
+title: Did the reminder earn its place?
+shortTitle: Measuring impact
+subtitle: Compare bookings with and without a marketing reminder.
+pocketGuideOrder: 4
+---
+
+<RightPage>
+
+# Did the reminder earn its place?
+
+Twig sent 100 reminders. Forty guests opened the email. Eight of the 100 booked within a week. Would you keep the campaign?
+
+Twig needs to know how many guests would have booked without a reminder. Comparing people who opened the email with people who ignored it won't tell us. The people most excited about a trip might be more likely to do both.
+
+## Give the reminder a fair test
+
+At the end of the wait, Twig uses a [cohort branch](/tutorials/workflows-ab-testing) to split eligible guests at random. One group gets the reminder. The other gets no reminder. Both groups still get every booking confirmation.
+
+Twig records the group assignment on both paths before the email step. In PostHog, the team builds a funnel from that assignment event to `booking_completed` within seven days, broken down by group.
+
+| Simulated group | Guests assigned | Guests who booked |
+| --- | ---: | ---: |
+| Reminder | 100 | 8 |
+| No reminder | 100 | 8 |
+
+Both groups booked at 8%. The observed difference is zero. With so few bookings, the team could still miss a useful improvement or a drop. They keep the test limited and watch unsubscribes alongside bookings before expanding it.
+
+## Try this in your product
+
+Pick one action that should end a campaign. [Build a draft automation](/docs/workflows/automations/first-automation), then trace the paths for someone who completes that action early, someone who opts out, and someone who still needs help. Only the last person should get a reminder.
+
+[Ask your agent](/learn/workflows/agent-prompts-and-mcp) to walk through those cases with your own event names before you enable anything.
+
+<LessonFooter>
+
+<a href="/docs/workflows/metrics">Email results</a> · <a href="/docs/workflows/email/engagement-events">Email engagement events</a> · <a href="/docs/workflows/tutorials/first-broadcast">Test a broadcast draft</a>
+
+</LessonFooter>
+
+</RightPage>

@@ -1,0 +1,44 @@
+---
+title: Would you send it again?
+shortTitle: Retries and delivery
+subtitle: Follow a confirmation from a timed-out request to the receiving mail server.
+pocketGuideOrder: 2
+---
+
+<RightPage>
+
+# Would you send it again?
+
+Edgar's booking succeeded. The request to send his confirmation timed out. The engineers have a choice. Do they retry with the same key, give the email a new key, or look up the first attempt?
+
+[Try all three in the email playground](/learn/workflows/live-playground) before you read on. No email leaves the page.
+
+## One guest, two stays
+
+The engineers [look up the original key](/docs/workflows/transactional/status#find-an-email-by-its-idempotency-key). At first they get a `404`. A new status can take a few seconds to appear. When they check again, they find a message ID. PostHog had queued the email before the connection dropped.
+
+If Twig retries the same request with the same key within seven days of that accepted send, PostHog returns the original result. A fresh key could queue a duplicate.
+
+Why not use Edgar's account ID as the key? Imagine he books another stay tomorrow. His account ID is the same, but the booking details have changed. Reusing the key with different details would return a `422` error. Twig uses `booking-confirmation-B18` for the new confirmation.
+
+## How far did it get?
+
+The team follows the message ID in the [Transactional Log](/docs/workflows/transactional#see-each-send).
+
+| What Twig sees | What Twig knows |
+| --- | --- |
+| `202` from the send request | PostHog queued the email. |
+| `sent` | PostHog handed it to the email provider. |
+| `delivered` | Edgar's mail server accepted it. |
+
+Edgar finds the confirmation in spam. The last status couldn't tell Twig which folder it landed in, or whether he read it.
+
+[Send your first transactional email to yourself](/docs/workflows/tutorials/first-transactional-email). Check the sender first. In a project without a verified sender, the [PostHog test sender](/docs/workflows/email/test-sender) only reaches active organization members with verified addresses. Compare the message ID on a retry with the original, then check the Log and your inbox.
+
+<LessonFooter nextLabel="Stop a stale reminder" nextHref="/learn/workflows/pocket-guide/reminders">
+
+<a href="/docs/workflows/transactional/retries-and-errors">Retries and errors</a> · <a href="/docs/workflows/transactional/examples">Sign-in codes, invites, and receipts</a>
+
+</LessonFooter>
+
+</RightPage>

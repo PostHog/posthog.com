@@ -1,0 +1,38 @@
+---
+title: When should Twig send a confirmation?
+shortTitle: Booking confirmations
+subtitle: Choose the moment your app can safely send a transactional email.
+pocketGuideOrder: 1
+---
+
+<RightPage>
+
+# When should Twig send a confirmation?
+
+Edgar turned off marketing emails from [Twig](https://twig.com) last week. Today he books a weekend away. He wants the address, the dates, and proof that the place is his. He doesn't want "Three more stays you might like."
+
+Which of those emails would he miss if it never came?
+
+The confirmation is a **transactional email**. Twig owes it to Edgar because he booked a stay. The recommendations are **marketing**. Twig leaves them out of the confirmation and respects his decision to unsubscribe.
+
+## Two clicks, one booking
+
+Try **Book stay** in the simulation below. Compare Edgar's successful request with the next guest's failed request. When do you have enough evidence to send a confirmation?
+
+<BookingStepsFigure />
+
+Both guests clicked the same button. Only Edgar got a booking. If Twig sent the email on click, the second guest might turn up at a house someone else booked.
+
+Twig's backend saves the confirmed booking, then asks PostHog to [send the confirmation from code](/docs/workflows/transactional/send-from-code). The server keeps the secret key. It passes Edgar's `distinctId` so the email appears alongside his product activity in PostHog.
+
+Twig also sends an `idempotencyKey`, a name for this particular email. For booking B17, that's `booking-confirmation-B17`.
+
+Then the request times out. Edgar has a booking, Twig has no reply from PostHog, and his inbox is empty. Would you send it again?
+
+<LessonFooter nextLabel="Find the missing email" nextHref="/learn/workflows/pocket-guide/delivery">
+
+<a href="/docs/workflows/concepts/marketing-vs-transactional">Marketing vs. transactional email</a> · <a href="/learn/product-analytics/pocket-guide/trends-and-funnels">Twig's booking funnel</a>
+
+</LessonFooter>
+
+</RightPage>

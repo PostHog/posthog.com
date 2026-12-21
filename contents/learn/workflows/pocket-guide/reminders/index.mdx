@@ -1,0 +1,42 @@
+---
+title: Why remind someone who already booked?
+shortTitle: Marketing campaigns
+subtitle: Decide when to send a broadcast, when to wait, and when to stop.
+pocketGuideOrder: 3
+---
+
+<RightPage>
+
+# Why remind someone who already booked?
+
+A guest saves a stay on Monday and books it on Tuesday. On Wednesday, an email arrives from Twig. "Still thinking it over?"
+
+The engineers had scheduled a reminder two days after every save. What did they forget to check?
+
+<SavedStayJourneyFigure />
+
+In this simulation, a different guest saves a stay and books it five days later. At the two-day mark, what would Twig know about each guest?
+
+## Give the automation a reason to stop
+
+Twig wants to help guests make their **first booking**. The team starts an [automation](/docs/workflows/automations/first-automation) on the first `stay_saved` for guests who haven't booked yet and agreed to marketing.
+
+They set `booking_completed` as the conversion goal and turn on **Exit when conversion goal is met**. A **Wait until** step waits up to two days for that event. Only the timeout path leads to a reminder.
+
+A booking at a different house still counts. If the goal were to book that specific stay, Twig would also need to match the stay ID.
+
+What if the guest unsubscribes during the wait? Twig uses a marketing category and includes an unsubscribe link. At send time, PostHog checks [opt-outs, the suppression list, and frequency caps](/docs/workflows/sending-rules). Triggering a message with a product event doesn't make it transactional.
+
+## When would a broadcast fit?
+
+Next month Twig opens a new destination. Everyone who subscribed to destination news can hear about it on the same day. That's a [broadcast](/docs/workflows/tutorials/first-broadcast). It needs a verified sending domain and the same marketing safeguards. The reminder runs on each guest's own clock.
+
+The reminder starts getting clicks. But some of those guests might have booked anyway.
+
+<LessonFooter nextLabel="Measure the difference" nextHref="/learn/workflows/pocket-guide/holdout">
+
+<a href="/docs/workflows/automations/triggers#conversion-goal-and-exit">Conversion goals</a> · <a href="/docs/workflows/broadcasts/audiences">Broadcast audiences</a>
+
+</LessonFooter>
+
+</RightPage>
