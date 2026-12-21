@@ -1,0 +1,206 @@
+---
+title: Add automatic setup for enterprise-managed authorization to your MCP client
+sidebarTitle: For client developers
+sidebar: Docs
+showTitle: true
+---
+
+import { CalloutBox } from 'components/Docs/CalloutBox'
+
+This guide is for developers of MCP clients that issue their own ID-JAGs, as Claude does with **Claude-issued** identity. It explains how your client can register its issuer URL with a PostHog organization, so the organization's admin doesn't have to copy it into PostHog.
+
+For admins, this is the [automatic setup](/docs/model-context-protocol/enterprise-managed-authorization#automatic-setup) of [enterprise-managed authorization](/docs/model-context-protocol/enterprise-managed-authorization). The admin approves your client on one PostHog consent screen. Your client then registers its issuer URL for that organization with one API call. After that, PostHog accepts ID-JAGs from your issuer for the organization's members, and the members never see a PostHog authorization prompt.
+
+<CalloutBox icon="IconInfo" title="PostHog approves each client" type="fyi">
+
+Your client can request the `ema_issuer:manage` scope only after PostHog approves it, because a registered issuer can sign in any member of the organization. To ask for approval, [contact us](/talk-to-a-human) with your client ID. Until we approve it, `/oauth/authorize/` rejects the scope with `invalid_scope`.
+
+</CalloutBox>
+
+## Requirements
+
+- **An issuer URL for each customer.** Use one issuer URL for each workspace, organization, or tenant in your product, for example `https://auth.example.com/issuers/<workspace ID>`. It must be an `https` URL with no query, fragment, or credentials, and at most 512 characters.
+- **OIDC discovery for each issuer.** PostHog finds your signing keys at `{issuer}/.well-known/openid-configuration`, from its `jwks_uri`. Automatic setup has no field for a separate JWKS URL, so discovery must work for every issuer URL.
+- **A client that authenticates at the token endpoint.** The ID-JAG exchange works only for clients that prove who they are. Use one of these:
+  - An [OAuth app](/docs/api/oauth) with a client secret.
+  - A Client ID Metadata Document (CIMD) client, which uses a URL as its client ID. Its document must publish a `jwks_uri`, and the client signs a `private_key_jwt` assertion with a key from it. A CIMD document with `token_endpoint_auth_method: "none"` and no `jwks_uri` can't exchange ID-JAGs.
+- **Approval from PostHog** for that client ID.
+
+PostHog Cloud serves all of the endpoints below from `https://oauth.posthog.com`, which routes each request to the organization's region. Use that host, not `us.posthog.com` or `eu.posthog.com`.
+
+## How it works
+
+```mermaid
+sequenceDiagram
+    participant Admin as Organization admin
+    participant Client as Your MCP client
+    participant PostHog as PostHog<br/>(oauth.posthog.com)
+
+    Client->>PostHog: GET /.well-known/oauth-authorization-server
+    PostHog-->>Client: scopes_supported includes ema_issuer:manage
+
+    Admin->>Client: Start PostHog setup
+    Client->>PostHog: Redirect the admin to /oauth/authorize/<br/>scope=ema_issuer:manage
+    Admin->>PostHog: Choose one organization and approve
+    PostHog-->>Client: Redirect with an authorization code
+
+    Client->>PostHog: POST /oauth/token/ (code, PKCE verifier, client credentials)
+    PostHog-->>Client: Access token (5 minutes) and ema_setup_endpoint
+
+    Client->>PostHog: PUT ema_setup_endpoint {"ema_issuer": "<issuer URL>"}
+    PostHog-->>Client: {"aud_tenant": "<organization ID>"}
+    Note over Client: Store aud_tenant with the workspace
+
+    loop Every member session
+        Client->>PostHog: POST /oauth/token/ (jwt-bearer grant)<br/>ID-JAG with aud_tenant, and client credentials
+        PostHog-->>Client: Access token for the member
+    end
+```
+
+## 1. Check that PostHog supports automatic setup
+
+Read the authorization server metadata at `https://oauth.posthog.com/.well-known/oauth-authorization-server`. If its `scopes_supported` list includes `ema_issuer:manage`, you can show your setup option. PostHog lists the scope only in this document, not in the MCP server's protected resource metadata.
+
+## 2. Send the admin to the consent screen
+
+Send the admin to the authorization endpoint with a normal authorization code request:
+
+```text
+https://oauth.posthog.com/oauth/authorize/
+  ?response_type=code
+  &client_id=<your client ID>
+  &redirect_uri=<your registered redirect URI>
+  &scope=ema_issuer:manage
+  &code_challenge=<PKCE challenge>
+  &code_challenge_method=S256
+  &state=<your state value>
+```
+
+- PKCE with `S256` is required.
+- Request `ema_issuer:manage` alone. You can add `openid`, `profile`, `email`, or `introspection`. If you add any other scope, PostHog treats the request as a normal sign-in and removes `ema_issuer:manage` from it.
+
+The consent screen asks the admin to choose exactly one PostHog organization and tells them what approval turns on. PostHog disables an organization, and shows the reason next to it, when:
+
+- The person isn't an admin of the organization.
+- The organization isn't on the Scale or Enterprise [platform add-on](/platform-packages).
+- The organization has no verified domain.
+- The organization only admits emails on its verified domains, and the person signed in with another email.
+
+## 3. Exchange the code
+
+Exchange the code at `https://oauth.posthog.com/oauth/token/` with the `authorization_code` grant, your PKCE `code_verifier`, and your client credentials. The response is a normal token response with one extra field:
+
+```json
+{
+  "access_token": "...",
+  "token_type": "Bearer",
+  "expires_in": 300,
+  "scope": "ema_issuer:manage",
+  "ema_setup_endpoint": "https://oauth.posthog.com/oauth/ema/trusted-issuer/"
+}
+```
+
+- The token is valid for 5 minutes, and PostHog sends no refresh token. Call the setup endpoint right away.
+- The token can do nothing except the setup call.
+- Use the `ema_setup_endpoint` value from the response. Don't hardcode it.
+
+## 4. Register your issuer
+
+Send your issuer URL for this customer to the setup endpoint with the access token:
+
+```bash
+curl -X PUT "<ema_setup_endpoint>" \
+  -H "Authorization: Bearer <access token>" \
+  -H "Content-Type: application/json" \
+  -d '{"ema_issuer": "https://auth.example.com/issuers/ws_123"}'
+```
+
+A successful response:
+
+```json
+{
+  "aud_tenant": "0192f5c4-8d2e-7a10-b6c3-2f6a1e9d4b70"
+}
+```
+
+`aud_tenant` is the ID of the PostHog organization that the admin chose. Store it with the customer's workspace. You must put it in every ID-JAG that you issue for this organization.
+
+The setup endpoint repeats the consent screen checks, because the admin's role, the plan, or the domains can change between the two steps. The access token works for one successful call. After that, PostHog revokes it.
+
+PostHog then creates an XAA configuration in the organization. The configuration:
+
+- Trusts your issuer URL for every verified domain of the organization.
+- Has your client's name, and admins see it as read-only in [**Organization settings → Authentication**](https://app.posthog.com/settings/organization-authentication).
+- Accepts ID-JAGs from any client ID, because your issuer only signs for your own clients.
+
+### Errors
+
+Errors have the [RFC 6749](https://www.rfc-editor.org/rfc/rfc6749#section-5.2) shape, with `error` and `error_description`. PostHog writes `error_description` for the admin, so show it to them as it is.
+
+| Status | `error` | Cause |
+| --- | --- | --- |
+| 400 | `invalid_request` | The body isn't a JSON object with `ema_issuer`, or the issuer URL doesn't meet the [requirements](#requirements). |
+| 401 | `invalid_token` | The access token is missing, expired, or already used. Start again from step 2. |
+| 403 | `access_denied` | The admin no longer meets the consent screen checks, or the organization's IP restrictions block the request. |
+| 409 | `issuer_in_use` | Another XAA configuration in the organization already trusts this issuer URL, for example from a manual setup. The admin must delete that configuration in PostHog, then try again. |
+
+## 5. Issue ID-JAGs for the organization's members
+
+Issue an ID-JAG for each member session, and exchange it for a PostHog access token with the JWT Bearer grant. [How do I exchange an ID-JAG myself?](/docs/settings/authentication/id-jag#how-do-i-exchange-an-id-jag-myself) shows the request, and [what PostHog checks in an ID-JAG](/docs/settings/authentication/id-jag#what-does-posthog-check-in-an-id-jag) lists every claim. For automatic setup, these values matter most:
+
+| Part | Value |
+| --- | --- |
+| Header `typ` | `oauth-id-jag+jwt` |
+| `iss` | The issuer URL that you registered. A trailing slash makes no difference. |
+| `aud` | `https://oauth.posthog.com` |
+| `aud_tenant` | The `aud_tenant` from the setup response. PostHog rejects the ID-JAG if it's missing or names another organization. |
+| `client_id` | The client ID that authenticates in the token request |
+| `sub` | A stable identifier for the user in your product |
+| `email` | The user's email address. If you send `email_verified`, it must not be `false`. |
+| `iat`, `exp` | The ID-JAG must be valid at most 10 minutes. |
+| `jti` | A unique ID. Each ID-JAG works once. |
+
+An example payload:
+
+```json
+{
+  "iss": "https://auth.example.com/issuers/ws_123",
+  "sub": "user_8f3a2c",
+  "email": "jane@example.com",
+  "email_verified": true,
+  "aud": "https://oauth.posthog.com",
+  "aud_tenant": "0192f5c4-8d2e-7a10-b6c3-2f6a1e9d4b70",
+  "client_id": "https://client.example.com/oauth/client-metadata.json",
+  "resource": "https://mcp.posthog.com/mcp",
+  "scope": "user:read organization:read project:read",
+  "jti": "1d6f0c3e-5b7a-4e2f-9c1d-8a4b3e2f1c0d",
+  "iat": 1765450000,
+  "exp": 1765450300
+}
+```
+
+PostHog doesn't create accounts from ID-JAGs. Each user must already be a member of the organization, with an email on one of its verified domains. [How PostHog matches an ID-JAG to a user](/docs/settings/authentication/id-jag#how-does-posthog-match-an-id-jag-to-a-user) explains the matching.
+
+## Change or remove the configuration
+
+- **Run setup again.** Your client has one configuration in each PostHog organization. When it registers an issuer again for the same organization, PostHog replaces the issuer in that configuration and returns the same `aud_tenant`. ID-JAGs from the previous issuer stop working. This also applies when two of your customer's workspaces connect the same PostHog organization: the second setup replaces the first.
+- **The admin deletes the configuration.** PostHog then rejects your ID-JAGs for that organization with `invalid_grant`. To connect again, the admin runs setup again from your client.
+- **PostHog removes your client's approval.** PostHog then rejects ID-JAGs from every issuer that your client registered, in every organization. The configurations stay in place, and they work again if PostHog restores the approval.
+
+## Troubleshooting
+
+PostHog returns the same `invalid_grant` error with the description "ID-JAG could not be verified" for most ID-JAG checks. If your exchanges fail after setup succeeds, check these first:
+
+- The ID-JAG's `aud_tenant` is the value from the setup response for this organization.
+- `{issuer}/.well-known/openid-configuration` returns a `jwks_uri`, and the ID-JAG's `kid` is in that key set.
+- The token request authenticates the client, and the ID-JAG's `client_id` is that client's ID. Without client authentication, PostHog returns `invalid_client`.
+- The user is a member of the PostHog organization, with the same email.
+
+If you still can't find the cause, [contact us](/talk-to-a-human) with your client ID, the issuer URL, and the time of a failed request.
+
+## Further reading
+
+- [Enterprise-managed authorization](/docs/model-context-protocol/enterprise-managed-authorization)
+- [Connect Claude with enterprise-managed authorization](/docs/model-context-protocol/claude-managed-authorization), an example of automatic setup from the admin's side
+- [ID-JAG (XAA) authentication](/docs/settings/authentication/id-jag)
+- [MCP Enterprise-Managed Authorization extension](https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization)

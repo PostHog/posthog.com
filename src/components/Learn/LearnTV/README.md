@@ -1,6 +1,6 @@
 # Learn TV
 
-The Learn video window. Each video opens in its own Learn TV modal window, the same as the `/demo` video. `/learn/videos`, a product hub's Videos page, and the hub overview all link to it with `VideoCard`.
+The Learn video window. Each video opens in its own Learn TV modal window, the same as the `/demo` video. A product hub's Videos page and the hub overview link to it with `VideoCard`. On `/learn/videos`, its `VideoCard` links to it.
 
 The video plays from Wistia in the site's `MediaPlayer`. Its captions and the transcript come from the captions uploaded to the same Wistia media, so the repo has no video or caption files.
 
@@ -13,8 +13,18 @@ The video plays from Wistia in the site's `MediaPlayer`. Its captions and the tr
 | `wistiaCaptions.ts` | `useWistiaCaptions` loads and parses a Wistia media's English WebVTT captions. Also `wistiaCaptionsUrl`, `parseVtt`, and `activeLineIds` |
 | `LearnTVPage.tsx` | `LearnTVPage`: the page for one video, by `slug`. It sets the SEO tags and the window title ("Learn TV") |
 | `videos.ts` | `LEARN_VIDEOS`, the list of videos, and the `learnVideoUrl` and `learnVideoBySlug` helpers |
-| `VideoLibrary.tsx` | The `/learn/videos` grid, grouped by product with the same heading as the prompt library (product icon and color) |
-| `VideoCard.tsx` | A poster card that opens the Learn TV window. Pass `to` to link somewhere else |
+| `VideoLibrary.tsx` | The `/learn/videos` section: "Video lessons", a product filter, and a `VideoCard` for each video, in groups. See [Videos page](#videos-page) |
+| `tapes.ts` | `TAPE_GROUPS`, the tapes on `/learn/videos`: one tape for each video in `LEARN_VIDEOS`. Today that is "Traces and generations" |
+| `VideoCard.tsx` | A poster card that opens the Learn TV window. `/learn/videos`, product hub pages, and hub overviews use it. Pass `to` to link somewhere else |
+
+## Videos page
+
+`/learn/videos` shows a `VideoCard` for each video: the poster with a play button, the series, the title, and the description. The cards sit in the groups from `TAPE_GROUPS` in `tapes.ts`, under the product filter and the video count. A tape with no video (a placeholder) has no card.
+
+- **Open.** A card opens the video's Learn TV window.
+- **Analytics.** Opening a card sends `learn_resource_selected` with `resource: 'video'`, the video's slug, and `surface: 'learn_home'`.
+
+To show a new video on `/learn/videos`, add it to `LEARN_VIDEOS` (see [Add a video](#add-a-video)), then add `videoTape('<slug>', '<PRODUCT>', '<m:ss>')` to its group in `tapes.ts`.
 
 ## Add a video
 

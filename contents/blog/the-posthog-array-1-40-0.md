@@ -39,7 +39,7 @@ The 1.40.0 update is all about visual polish, and we're starting with new cal
 
 ![annotation](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/array/1-40-0-annotation-modal.png)
 
-We've overhauled [annotations](/manual/annotations) with a new look and interface. This change resolves several layout and interaction issues that had previously been impacting annotations. We've also touched up the annotations page to highlight important information better!
+We've overhauled [annotations](/docs/data/annotations) with a new look and interface. This change resolves several layout and interaction issues that had previously been impacting annotations. We've also touched up the annotations page to highlight important information better!
 
 ### New: Revamped persons modals
 

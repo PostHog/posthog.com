@@ -138,9 +138,9 @@ const raisedUndersideWidth = 'p-px before:border'
 const raisedFrameBase = `relative inline-block min-w-0 max-w-full text-center ${raisedUnderside} data-[disabled]:cursor-not-allowed ${disabledFade} ${busyCursor} ${focusRing}`
 
 const raisedHatchMotion: Record<ButtonSize, string> = {
-    sm: 'before:transition-[background-position] before:duration-150 before:[transition-timing-function:cubic-bezier(0.2,0.7,0.3,1)] motion-reduce:before:transition-none [&:not([data-disabled]):active]:before:[background-position:0_1px] [&[data-pressed]]:before:[background-position:0_1px] [&[data-popup-open]]:before:[background-position:0_1px]',
-    md: 'before:transition-[background-position] before:duration-150 before:[transition-timing-function:cubic-bezier(0.2,0.7,0.3,1)] motion-reduce:before:transition-none [&:not([data-disabled]):active]:before:[background-position:0_1.5px] [&[data-pressed]]:before:[background-position:0_1.5px] [&[data-popup-open]]:before:[background-position:0_1.5px]',
-    lg: 'before:transition-[background-position] before:duration-150 before:[transition-timing-function:cubic-bezier(0.2,0.7,0.3,1)] motion-reduce:before:transition-none [&:not([data-disabled]):active]:before:[background-position:0_1.5px] [&[data-pressed]]:before:[background-position:0_1.5px] [&[data-popup-open]]:before:[background-position:0_1.5px]',
+    sm: 'before:transition-[background-position] before:duration-150 before:[transition-timing-function:cubic-bezier(0.2,0.7,0.3,1)] motion-reduce:before:transition-none [&:not([data-disabled]):active]:before:[background-position:0_1px] [&[data-pressed]]:before:[background-position:0_1px] [&[data-popup-open]]:before:[background-position:0_1px] [@media(hover:hover)]:[&:not([data-disabled],:active,[data-pressed],[data-popup-open]):hover]:before:[background-position:0_-1px]',
+    md: 'before:transition-[background-position] before:duration-150 before:[transition-timing-function:cubic-bezier(0.2,0.7,0.3,1)] motion-reduce:before:transition-none [&:not([data-disabled]):active]:before:[background-position:0_1.5px] [&[data-pressed]]:before:[background-position:0_1.5px] [&[data-popup-open]]:before:[background-position:0_1.5px] [@media(hover:hover)]:[&:not([data-disabled],:active,[data-pressed],[data-popup-open]):hover]:before:[background-position:0_-1.5px]',
+    lg: 'before:transition-[background-position] before:duration-150 before:[transition-timing-function:cubic-bezier(0.2,0.7,0.3,1)] motion-reduce:before:transition-none [&:not([data-disabled]):active]:before:[background-position:0_1.5px] [&[data-pressed]]:before:[background-position:0_1.5px] [&[data-popup-open]]:before:[background-position:0_1.5px] [@media(hover:hover)]:[&:not([data-disabled],:active,[data-pressed],[data-popup-open]):hover]:before:[background-position:0_-1.5px]',
 }
 
 const raisedFrames: Record<ButtonVariant, string> = {
@@ -183,6 +183,12 @@ const raisedFaceMotion: Record<ButtonSize, string> = {
     lg: 'translate-y-[-2px] [:not([data-disabled]):active>&]:translate-y-0 [[data-disabled]>&]:translate-y-[-2px] [[data-pressed]>&]:translate-y-0 [[data-popup-open]>&]:translate-y-[-0.5px]',
 }
 
+const raisedFaceHoverLift: Record<ButtonSize, string> = {
+    sm: '[@media(hover:hover)]:[:not([data-disabled],:active,[data-pressed],[data-popup-open]):hover>&]:translate-y-[-3.5px]',
+    md: '[@media(hover:hover)]:[:not([data-disabled],:active,[data-pressed],[data-popup-open]):hover>&]:translate-y-[-4px]',
+    lg: '[@media(hover:hover)]:[:not([data-disabled],:active,[data-pressed],[data-popup-open]):hover>&]:translate-y-[-4px]',
+}
+
 const raisedFacePadding: Record<ButtonSize, string> = {
     sm: 'gap-1 px-2 py-[3px] text-xs leading-4',
     md: 'gap-1 px-2.5 py-[5px] text-13 leading-[22px]',
@@ -220,6 +226,9 @@ const raisedStackedSegmentFace: Record<ButtonSize, string> = {
 
 const pressedSegmentShade =
     "[--shade-color:rgb(0_0_0/0.22)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:opacity-0 after:transition-[opacity,box-shadow] after:duration-150 after:[transition-timing-function:cubic-bezier(0.2,0.7,0.3,1)] after:content-[''] after:[box-shadow:var(--shade-start,inset_0_0_0_0_#0000),var(--shade-end,inset_0_0_0_0_#0000)] motion-reduce:after:transition-none [[data-pressed]>&]:after:opacity-100 [[data-popup-open]>&]:after:opacity-100 [:not([data-disabled]):active>&]:after:opacity-100 [[data-segment][data-pressed]+[data-segment]>&]:[--shade-start:inset_0_0_0_0_#0000] [[data-segment]:has(+[data-segment][data-pressed])>&]:[--shade-end:inset_0_0_0_0_#0000]"
+
+const liftedNeighborShade =
+    '[@media(hover:hover)]:[[data-segment]:not([data-disabled],:active,[data-pressed],[data-popup-open]):hover+[data-segment]:not(:active,[data-pressed],[data-popup-open])>&]:after:opacity-100 [@media(hover:hover)]:[[data-segment]:not([data-disabled],:active,[data-pressed],[data-popup-open]):hover+[data-segment]:not(:active,[data-pressed],[data-popup-open])>&]:[--shade-end:inset_0_0_0_0_#0000] [@media(hover:hover)]:[[data-segment]:not(:active,[data-pressed],[data-popup-open]):has(+[data-segment]:not([data-disabled],:active,[data-pressed],[data-popup-open]):hover)>&]:after:opacity-100 [@media(hover:hover)]:[[data-segment]:not(:active,[data-pressed],[data-popup-open]):has(+[data-segment]:not([data-disabled],:active,[data-pressed],[data-popup-open]):hover)>&]:[--shade-start:inset_0_0_0_0_#0000]'
 
 const sideBySideShade =
     '[[data-segment]~[data-segment]>&]:[--shade-start:inset_4px_0_4px_-3px_var(--shade-color)] [[data-segment]:has(~[data-segment])>&]:[--shade-end:inset_-4px_0_4px_-3px_var(--shade-color)] [[data-segment]~[data-segment]>&:dir(rtl)]:[--shade-start:inset_-4px_0_4px_-3px_var(--shade-color)] [[data-segment]:has(~[data-segment])>&:dir(rtl)]:[--shade-end:inset_4px_0_4px_-3px_var(--shade-color)]'
@@ -359,10 +368,12 @@ function ButtonContent({ shape, icon, iconPosition, iconEnd, loading, children }
                 raisedFaces[variant],
                 raisedFaceBorder,
                 raisedFaceMotion[size],
+                raisedFaceHoverLift[size],
                 square ? raisedFaceSquarePadding[size] : raisedFacePadding[size],
                 isSegment
                     ? cn(
                           pressedSegmentShade,
+                          liftedNeighborShade,
                           stacked
                               ? cn(raisedStackedSegmentFace[size], stackedShade)
                               : cn(raisedSegmentFace[size], sideBySideShade)

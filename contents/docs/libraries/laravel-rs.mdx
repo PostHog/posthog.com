@@ -3,9 +3,9 @@ title: Laravel (Rust)
 platformLogo: laravel
 ---
 
-The PostHog [Rust SDK](/docs/libraries/rust) integrates with [Laravel Rust](https://laravel.com/rust) 0.1 through its optional `laravel` feature. The integration configures a shared client from `POSTHOG_*` variables, adds request context to events, captures exceptions, reads Laravel features from PostHog feature flags, and flushes queued events on shutdown.
+The PostHog [Rust SDK](/docs/libraries/rust) integrates with any [Laravel Rust](https://laravel.com/rust) 0.x release from 0.1.4 through its optional `laravel` feature. The integration configures a shared client from `POSTHOG_*` variables, adds request context to events, captures exceptions, reads Laravel features from PostHog feature flags, and flushes queued events on shutdown.
 
-> **Beta:** Laravel Rust 0.1 is in beta. The `laravel` and `laravel-opentelemetry` features follow Laravel Rust's beta, so a minor release of `posthog` may move them to a new Laravel Rust version, or change them, without a major release.
+> **Beta:** Laravel Rust is in beta. The `laravel` and `laravel-opentelemetry` features follow Laravel Rust's beta. Their API is made of Laravel Rust types, so a minor release of `posthog` may change them, or drop older Laravel Rust releases, without a major release.
 
 ## Installation
 
@@ -14,6 +14,12 @@ The `laravel` feature needs Rust 1.99 or later, as Laravel Rust does. The rest o
 ```toml file=Cargo.toml
 [dependencies]
 posthog = { version = "1", features = ["laravel"] }
+```
+
+Cargo resolves the Laravel Rust copy that `posthog` uses to the newest 0.x release, so `posthog` picks up a new Laravel Rust minor without a new release, as long as that minor stays compatible. An application on an older 0.x release, such as 0.1, can then end up with two copies of Laravel and fail to build with errors such as `PostHogServiceProvider: ServiceProvider` not satisfied. Upgrade your application to the newest Laravel Rust 0.x release where you can. Until you can upgrade, pin the copy that `posthog` uses to your application's release. Name that copy by the newer minor in your `Cargo.lock`, 0.3 in this example:
+
+```bash
+cargo update -p laravel-rust@0.3 --precise 0.1.6
 ```
 
 Register the service provider in `src/app.rs`, and add `IdentifyUser` with your user type to the middleware groups whose routes know the logged-in user:
@@ -136,7 +142,7 @@ A team and a user with the same ID are the same PostHog person, so give non-user
 | `laravel_request` | `route` (the matched pattern), `method`, `status_code`, `duration_ms` |
 | `laravel_job` | `name`, `outcome` (`success` or `failed`), `attempts`, `duration_ms` |
 
-Only routes matched in the `web` and `api` groups are captured. Laravel Rust 0.1 dispatches no login or logout events, so there are no auth events.
+Only routes matched in the `web` and `api` groups are captured. Laravel Rust 0.1 to 0.3 dispatch no login or logout events, so there are no auth events.
 
 ## Delivery
 

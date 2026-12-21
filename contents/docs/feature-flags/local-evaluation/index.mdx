@@ -8,7 +8,7 @@ availability:
   enterprise: full
 ---
 
-> **Note:** Local evaluation is only available in the [Node](/docs/libraries/node), [Ruby](/docs/libraries/ruby), [Go](/docs/libraries/go), [Python](/docs/libraries/python), [C#/.NET](/docs/libraries/dotnet), [PHP](/docs/libraries/php), [Java](/docs/libraries/java), [Rust](/docs/libraries/rust), [C/C++](/docs/libraries/c-cpp), and [Elixir](/docs/libraries/elixir) SDKs. It requires a [secret API key](#step-1-get-a-secret-api-key), which must **not** be used in the frontend or exposed to users.
+> **Note:** Local evaluation is only available in the [Node](/docs/libraries/node), [Ruby](/docs/libraries/ruby), [Go](/docs/libraries/go), [Python](/docs/libraries/python), [C#/.NET](/docs/libraries/dotnet), [PHP](/docs/libraries/php), [Java](/docs/libraries/java), [Rust](/docs/libraries/rust), [C/C++](/docs/libraries/c-cpp), and [Elixir](/docs/libraries/elixir) SDKs. It requires a [secret API key](#step-1-get-a-secret-api-key), which must **not** be used in the frontend or exposed to users. In the Go SDK, a server can use [workload identity](/docs/workload-identity/server-sdks) instead, so it stores no key.
 
 > **Note:** Creating a client for each invocation in edge/Lambda environments or stateless PHP applications loses the default in-memory flag cache between requests. This adds fetches and cold-start latency. A shared module/process client retains its cache while that runtime lives. Use an [external cache provider](/docs/feature-flags/local-evaluation/distributed-environments) to share definitions across runtimes or retain them across runtime replacement, or use regular remote flag evaluation instead.
 
@@ -68,13 +68,28 @@ import ObtainSecretAPIKey from "../../integrate/_snippets/obtain-secret-api-key.
 
 <ObtainSecretAPIKey />
 
+> **Use workload identity instead of a key:** In the [Go SDK](/docs/libraries/go), a server on Kubernetes, Google Cloud or any platform that issues OIDC tokens can fetch flag definitions with a short-lived PostHog token. You store no secret API key on the server. See [workload identity for server SDKs](/docs/workload-identity/server-sdks).
+
 <a id="step-2-initialize-posthog-with-your-feature-flags-secure-api-key" />
 
 ## Step 2: Initialize PostHog with your secret API key
 
 When you initialize PostHog with your secret API key, PostHog will use the key to automatically fetch feature flag definitions. These definitions are then used to evaluate feature flags locally.
 
-By default, PostHog fetches these definitions every 30 seconds (or 5 minutes in the Go SDK). However, you can change this frequency by specifying a different value in the polling interval argument.
+By default, PostHog fetches these definitions every 30 seconds. However, you can change this frequency by specifying a different value in the polling interval argument.
+
+In the .NET, Java, Go, Rust, Elixir, and Ruby SDKs, the minimum polling interval is 5 seconds. A shorter interval is raised to 5 seconds, and the SDK logs a warning. You can also disable automatic polling in these SDKs:
+
+| SDK | Polling interval option | Disable polling |
+| :-- | :---------------------- | :-------------- |
+| .NET | `FeatureFlagPollInterval` | `TimeSpan.Zero` or `Timeout.InfiniteTimeSpan` |
+| Java | `pollIntervalSeconds` | `0` |
+| Go | `DefaultFeatureFlagsPollingInterval` | `DisableFeatureFlagsPolling: true` |
+| Rust | `poll_interval_seconds` | `0` |
+| Elixir | `feature_flags_poll_interval_ms` | `0` or `nil` |
+| Ruby | `feature_flags_polling_interval` | `0` or `nil` |
+
+With polling disabled, the SDK still loads definitions once (the .NET SDK loads them on first use), and definitions refresh only when you [reload flags](#reloading-flags). The SDK logs a warning at startup. If the first load fails, flag reads retry it with a backoff that starts at 5 seconds and doubles up to 60 seconds.
 
 > **Note:** For billing purposes, we count a request that returns the feature flag definitions as being equivalent to `10 flags` requests.
 >
@@ -85,6 +100,20 @@ By default, PostHog fetches these definitions every 30 seconds (or 5 minutes in 
 import ConfigureSecretAPIKey from "../../integrate/_snippets/configure-secret-api-key.mdx";
 
 <ConfigureSecretAPIKey />
+
+### With workload identity
+
+In the Go SDK, set `WorkloadIdentity` instead of `SecretKey`. The SDK exchanges the platform's OIDC token for a short-lived PostHog token and uses it to fetch flag definitions. A trusted workload with the `feature_flag:read` scope must match the server. See [workload identity for server SDKs](/docs/workload-identity/server-sdks).
+
+```go
+client, err := posthog.NewWithConfig("<ph_project_token>", posthog.Config{
+    Endpoint: "<ph_client_api_host>",
+    WorkloadIdentity: &posthog.WorkloadIdentity{
+        ProjectID:    12345, // Your project ID
+        SubjectToken: posthog.FileSubjectToken("/var/run/secrets/posthog/token"), // Or posthog.GCPSubjectToken() on Google Cloud
+    },
+})
+```
 
 ## Step 3: Evaluate your feature flag
 
@@ -337,6 +366,10 @@ posthog.load_feature_flags()
 PostHog::getClient()->loadFlags()
 ```
 
+```csharp
+await posthog.LoadFeatureFlagsAsync(CancellationToken.None);
+```
+
 ```java
 posthog.reloadFeatureFlags()
 ```
@@ -344,13 +377,11 @@ posthog.reloadFeatureFlags()
 ```rust
 // The Rust SDK automatically reloads flags in the background
 // at the interval specified by poll_interval_seconds (default: 30).
-// Manual reload is not currently supported.
+// To refresh definitions now, call reload_feature_flags on the client.
 ```
 
 ```elixir
-# The Elixir SDK automatically reloads flags in the background at the interval
-# specified by feature_flags_poll_interval_ms (default: 30_000).
-# Manual reload is not currently supported.
+:ok = PostHog.FeatureFlags.reload_feature_flags()
 ```
 
 </MultiLanguage>
@@ -388,7 +419,7 @@ Local evaluation is not possible for flags that:
 
 ### Known-absent property keys
 
-> **Note:** Supported in v4.28.0 and above of our [PHP](/docs/libraries/php) SDK, v3.41.0 and above of our [Ruby](/docs/libraries/ruby) SDK, v8.9.0 and above of our [Python](/docs/libraries/python) SDK, v2.10.0 and above of our [Go](/docs/libraries/go) SDK, and v1.14.0 and above of our [Rust](/docs/libraries/rust) SDK.
+> **Note:** Supported in v4.28.0 and above of our [PHP](/docs/libraries/php) SDK, v3.41.0 and above of our [Ruby](/docs/libraries/ruby) SDK, v8.9.0 and above of our [Python](/docs/libraries/python) SDK, v2.10.0 and above of our [Go](/docs/libraries/go) SDK, v1.14.0 and above of our [Rust](/docs/libraries/rust) SDK, and v6.4.0 and above of our [Node](/docs/libraries/node) SDK.
 
 If you know a person or group doesn't have a property, pass its key as known absent. Local evaluation then treats the key as unset, even if you also pass a value for it:
 
@@ -399,6 +430,15 @@ If you know a person or group doesn't have a property, pass its key as known abs
 Listed keys are also sent with any fallback server request. Each list can hold up to 1000 keys, per group type for groups.
 
 <MultiLanguage>
+
+```node
+const flags = await client.evaluateFlags("distinct_id_of_the_user", {
+  personProperties: { plan: "pro" },
+  personPropertyKeysKnownAbsent: ["email"],
+  groups: { company: "acme" },
+  groupPropertyKeysKnownAbsent: { company: ["industry"] },
+});
+```
 
 ```python
 flags = posthog.evaluate_flags(

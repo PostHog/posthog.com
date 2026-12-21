@@ -7,6 +7,8 @@ import ZoomHover from 'components/ZoomHover'
 import IconButton from './IconButton'
 import { CopyableCommand } from './CopyableCommand'
 import { InlineCommand } from './InlineCommand'
+import Audience from 'components/Docs/Audience'
+import AgentInstallSteps from 'components/InstallPostHog/AgentInstallSteps'
 import { buildWizardCommand, buildSchemaCommand } from './buildCommand'
 import {
     mcpInstallSchema,
@@ -137,7 +139,7 @@ export interface PlatformInstallProps {
     /**
      * `card` (default) = the full/compact schema-driven card. `inline` = the bare inline command
      * button (the consolidated home of the old `WizardCommand`). Inline ignores the schema and
-     * builds `npx @posthog/wizard …` from the flag props below.
+     * builds `npx hog wizard …` from the flag props below.
      */
     variant?: 'card' | 'inline'
     /** Append the `self-driving` subcommand to the command (display + copy). */
@@ -207,7 +209,7 @@ export default function PlatformInstall({
     // from flags via the shared builder so display/copy semantics can never drift from the card.
     if (variant === 'inline') {
         const inline = buildWizardCommand({ subcommand, fullCommand, copyOverride: copyCommandOverride })
-        return (
+        const button = (
             <InlineCommand
                 displayCommand={inline.displayCommand}
                 copyCommand={inline.copyCommand}
@@ -218,10 +220,20 @@ export default function PlatformInstall({
                 onCopy={onCopy}
             />
         )
+        if (subcommand || fullCommand) return button
+        // The plain install command: agents (the Markdown export) get the setup prompt instead of the wizard.
+        return (
+            <Audience>
+                <Audience.Humans>{button}</Audience.Humans>
+                <Audience.Agents>
+                    <AgentInstallSteps />
+                </Audience.Agents>
+            </Audience>
+        )
     }
 
     // Card variant: append the subcommand to the schema's base command(s), e.g.
-    // `npx @posthog/wizard self-driving`.
+    // `npx hog wizard self-driving`.
     const { displayCommand, copyCommand } = buildSchemaCommand({
         base: schema.defaultCommand,
         copyBase: schema.defaultCopyCommand,

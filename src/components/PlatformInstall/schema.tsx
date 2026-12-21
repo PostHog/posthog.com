@@ -69,10 +69,10 @@ export type InstallSchema = {
 
 const iconClass = 'size-4'
 
-// Displayed clean (`npx @posthog/wizard mcp add`); copied with `-y` and `@latest` pinned but hidden
-// from view, matching the inline command.
+// hog's own MCP command. Displayed clean, and copied with `-y` and `@latest`, like the inline command.
 const { displayCommand: wizardCommand, copyCommand: wizardCommandCopy } = buildWizardCommand({
-    subcommand: 'mcp add',
+    fullCommand: 'npx hog mcp add',
+    copyOverride: 'npx -y hog@latest mcp add',
 })
 
 // Deep-link install URLs ported from src/components/Products/MCPInstall.tsx

@@ -218,20 +218,18 @@ export const colorIcon: Record<ColorName, string> = {
 export const colorEmphasis: Record<ColorName, string> = {
     gray: 'bg-[rgb(var(--text-primary)/0.06)] text-primary dark:bg-[rgb(var(--text-primary)/0.1)]',
     brand: 'bg-orange/15 text-[color:color-mix(in_srgb,theme(colors.orange-dark)_64%,black)] dark:bg-orange/20 dark:text-[color:color-mix(in_srgb,theme(colors.orange)_40%,white)]',
-    blue: 'bg-brand-blue/15 text-[color:color-mix(in_srgb,theme(colors.brand.blue.darker)_76%,black)] dark:bg-brand-blue/20 dark:text-[color:color-mix(in_srgb,theme(colors.brand.blue.lighter)_94%,white)]',
-    cobalt: 'bg-brand-cobalt/15 text-[color:color-mix(in_srgb,theme(colors.brand.cobalt.darker)_88%,black)] dark:bg-brand-cobalt/20 dark:text-[color:color-mix(in_srgb,theme(colors.brand.cobalt.lighter)_88%,white)]',
-    coral: 'bg-brand-coral/15 text-[color:color-mix(in_srgb,theme(colors.brand.coral.darker)_68%,black)] dark:bg-brand-coral/20 dark:text-[color:color-mix(in_srgb,theme(colors.brand.coral.lighter)_96%,white)]',
-    'corn-blue':
-        'bg-brand-corn-blue/15 text-[color:color-mix(in_srgb,theme(colors.brand.corn-blue.darker)_68%,black)] dark:bg-brand-corn-blue/20 dark:text-brand-corn-blue-lighter',
-    green: 'bg-brand-green/15 text-[color:color-mix(in_srgb,theme(colors.brand.green.darker)_58%,black)] dark:bg-brand-green/20 dark:text-brand-green-lighter',
-    lemon: 'bg-brand-lemon/15 text-[color:color-mix(in_srgb,theme(colors.brand.lemon.darker)_50%,black)] dark:bg-brand-lemon/20 dark:text-brand-lemon-lighter',
-    lime: 'bg-brand-lime/15 text-[color:color-mix(in_srgb,theme(colors.brand.lime.darker)_56%,black)] dark:bg-brand-lime/20 dark:text-brand-lime-lighter',
-    purple: 'bg-brand-purple/15 text-[color:color-mix(in_srgb,theme(colors.brand.purple.darker)_84%,black)] dark:bg-brand-purple/20 dark:text-[color:color-mix(in_srgb,theme(colors.brand.purple.lighter)_90%,white)]',
-    tangerine:
-        'bg-brand-tangerine/15 text-[color:color-mix(in_srgb,theme(colors.brand.tangerine.darker)_60%,black)] dark:bg-brand-tangerine/20 dark:text-[color:color-mix(in_srgb,theme(colors.brand.tangerine.lighter)_92%,white)]',
-    teal: 'bg-brand-teal/15 text-[color:color-mix(in_srgb,theme(colors.brand.teal.darker)_56%,black)] dark:bg-brand-teal/20 dark:text-brand-teal-lighter',
-    violet: 'bg-brand-violet/15 text-[color:color-mix(in_srgb,theme(colors.brand.violet.darker)_82%,black)] dark:bg-brand-violet/20 dark:text-[color:color-mix(in_srgb,theme(colors.brand.violet.lighter)_90%,white)]',
-    yellow: 'bg-brand-yellow/15 text-[color:color-mix(in_srgb,theme(colors.brand.yellow.darker)_56%,black)] dark:bg-brand-yellow/20 dark:text-brand-yellow-lighter',
+    blue: 'bg-brand-blue/20 text-brand-blue',
+    cobalt: 'bg-brand-cobalt/20 text-brand-cobalt',
+    coral: 'bg-brand-coral/20 text-brand-coral',
+    'corn-blue': 'bg-brand-corn-blue/20 text-brand-corn-blue-darker',
+    green: 'bg-brand-green/20 text-brand-green-darker',
+    lemon: 'bg-brand-lemon/20 text-brand-lemon-darker',
+    lime: 'bg-brand-lime/20 text-brand-lime-darker',
+    purple: 'bg-brand-purple/20 text-brand-purple',
+    tangerine: 'bg-brand-tangerine/20 text-brand-tangerine',
+    teal: 'bg-brand-teal/20 text-brand-teal-darker',
+    violet: 'bg-brand-violet/20 text-brand-violet',
+    yellow: 'bg-brand-yellow/20 text-brand-yellow-darker',
 }
 
 export const colorStroke: Record<ColorName, string> = {
@@ -254,18 +252,18 @@ export const colorStroke: Record<ColorName, string> = {
 export const colorHighlight: Record<ColorName, string> = {
     gray: 'text-[rgb(var(--text-primary)/0.15)]',
     brand: 'text-orange/30',
-    blue: 'text-brand-blue/30',
-    cobalt: 'text-brand-cobalt/30',
-    coral: 'text-brand-coral/30',
-    'corn-blue': 'text-brand-corn-blue/30',
-    green: 'text-brand-green/30',
-    lemon: 'text-brand-lemon/30',
-    lime: 'text-brand-lime/30',
-    purple: 'text-brand-purple/30',
-    tangerine: 'text-brand-tangerine/30',
-    teal: 'text-brand-teal/30',
-    violet: 'text-brand-violet/30',
-    yellow: 'text-brand-yellow/30',
+    blue: 'text-brand-blue/20',
+    cobalt: 'text-brand-cobalt/20',
+    coral: 'text-brand-coral/20',
+    'corn-blue': 'text-brand-corn-blue/20',
+    green: 'text-brand-green/20',
+    lemon: 'text-brand-lemon/20',
+    lime: 'text-brand-lime/20',
+    purple: 'text-brand-purple/20',
+    tangerine: 'text-brand-tangerine/20',
+    teal: 'text-brand-teal/20',
+    violet: 'text-brand-violet/20',
+    yellow: 'text-brand-yellow/20',
 }
 
 export const colorInk: Record<ColorName, string> = { ...colorIcon }

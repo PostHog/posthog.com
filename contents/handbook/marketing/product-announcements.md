@@ -49,7 +49,7 @@ Before you settle on a launch tier, work through the questions below. They shape
 
 **Who is this for, and what do they expect from us?** Remember that existing users have fixed notions of what PostHog is and what it's for. As we attract new users with the self-driving story, that gap will widen – so be deliberate about which story a given audience is expecting and how this launch relates.
 
-**Which surface is it for?** Should a user reach for this new thing through MCP, desktop, web, or the Slack app? Be explicit about where it's most relevant to the user based on the interface(s) they're engaged, or which interface you want them to adopt. 
+**Which surface is it for?** Should a user reach for this new thing through MCP, web, or the Slack app? Be explicit about where it's most relevant to the user based on the interface(s) they're engaged, or which interface you want them to adopt. 
 
 **What can their role actually do with it?** Match the audience to their permissions. Launches with pricing usually target owners and admins, since they make a purchase decision when enabling the new thing. Owners and admins are also the ones who have to turn on integrations before the rest of the team can use the new product or feature (as was the case with the Slack app launch). 
 
@@ -93,7 +93,7 @@ _Note: All of these are suggestions, not must-haves. It's likely that not all of
 
 - Ensure the product has a product page added to the website.
 - Ensure the product team has implemented [intent](/handbook/growth/growth-engineering/product-intents) and [activation](/handbook/growth/growth-engineering/per-product-activation) signals for the product.
-- Ensure the product has at least one customer story created for it within 3 weeks of launch. [example](/customers/lovable)
+- Ensure the product has at least one customer story created for it within 3 weeks of launch. [example](/customers/exa)
 - Ensure we publish best practice content for the product and link to it from docs. [example](/docs/product-analytics/best-practices)
 - Ensure the product has at least one tutorial created for it at launch. [example](/docs/feature-flags/tutorials)
 - Ensure launch activities (such as changelog) link clearly to the docs.

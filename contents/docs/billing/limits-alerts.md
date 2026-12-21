@@ -2,7 +2,7 @@
 title: Billing limits and alerts
 ---
 
-To help you avoid surprise bills, PostHog enables you to set billing limits for most of our products ([see the exception](#products-without-a-billing-limit)). Setting a billing limit means we will stop ingesting and processing your data so you are not charged over the set limit. In other words, if you exceed the billing limit you set, your additional data is lost forever.
+To help you avoid surprise bills, PostHog enables you to set billing limits for most of our products ([see the exception](#products-without-a-billing-limit)). Setting a billing limit means we will stop ingesting and processing your data so you are not charged over the set limit. Once you exceed the billing limit you set and any [grace period](#grace-period-after-you-reach-a-limit) ends, your additional data is lost forever.
 
 To set a billing limit:
 
@@ -13,6 +13,12 @@ To set a billing limit:
 You’ll need to do this for each of the products. You can also remove limits by following the same process and clicking “Remove limit” instead of "Save."
 
 ![billing limit image](https://res.cloudinary.com/dmukukwp6/image/upload/2024_07_12_at_09_47_11_2x_47fdd2e176.png)
+
+## Grace period after you reach a limit
+
+When you reach a billing limit, PostHog may keep ingesting data for a short grace period while you decide whether to raise it. The length depends on your account and the product.
+
+Grace period data is free unless you raise the limit in the same billing period. If you do, it's billed first, up to the new limit. To leave room for new data, set the new limit to your current spend plus your extra budget.
 
 ## Billing alerts
 

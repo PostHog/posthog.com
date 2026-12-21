@@ -38,7 +38,6 @@ import { postsMenu as menu } from '../navs/posts'
 import MenuBar from 'components/RadixUI/MenuBar'
 import slugify from 'slugify'
 import { getVideoClasses } from '../constants'
-import { WaitlistForm } from 'components/WaitlistForm'
 const A = (props) => <Link {...props} state={{ newWindow: true }} />
 
 export const Intro = ({
@@ -293,6 +292,7 @@ export default function BlogPost({ data, pageContext, location, mobile = false }
         featuredVideo,
         featuredImageType,
         ogImage,
+        hideAbout,
         contributors,
         tags,
         seo,
@@ -324,7 +324,6 @@ export default function BlogPost({ data, pageContext, location, mobile = false }
         BuiltBy,
         TeamMember,
         ImageSlider,
-        WaitlistForm,
         ...shortcodes,
     }
     const initialTag = undefined
@@ -408,7 +407,7 @@ export default function BlogPost({ data, pageContext, location, mobile = false }
 
             <ReaderView
                 showQuestions
-                showAbout
+                showAbout={!hideAbout}
                 leftSidebar={
                     <div data-sidebar-label>
                         <Filters tag={tag} setTag={setTag} sort={sort} setSort={setSort} activeMenu={activeMenu} />
@@ -500,6 +499,7 @@ export const query = graphql`
                 description
                 featuredImageType
                 ogImage
+                hideAbout
                 featuredVideo
                 featuredImage {
                     publicURL

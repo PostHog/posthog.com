@@ -17,10 +17,11 @@ import LocalEvalDistributedEnvPhpContent from "./_snippets/distributed-environme
 import LocalEvalDistributedEnvRubyContent from "./_snippets/distributed-environments-ruby.mdx"
 import LocalEvalDistributedEnvJvmContent from "./_snippets/distributed-environments-jvm.mdx"
 import LocalEvalDistributedEnvElixirContent from "./_snippets/distributed-environments-elixir.mdx"
+import LocalEvalDistributedEnvGoContent from "./_snippets/distributed-environments-go.mdx"
 
 <LocalEvalDistributedEnvIntro />
 
-<Tab.Group tabs={['Node.js', 'Python', 'PHP', 'Ruby', 'JVM (Java)', 'Elixir']}>
+<Tab.Group tabs={['Node.js', 'Python', 'PHP', 'Ruby', 'JVM (Java)', 'Elixir', 'Go']}>
     <Tab.List>
         <Tab>Node.js</Tab>
         <Tab>Python</Tab>
@@ -28,6 +29,7 @@ import LocalEvalDistributedEnvElixirContent from "./_snippets/distributed-enviro
         <Tab>Ruby</Tab>
         <Tab>JVM (Java)</Tab>
         <Tab>Elixir</Tab>
+        <Tab>Go</Tab>
     </Tab.List>
     <Tab.Panels>
         <Tab.Panel>
@@ -47,6 +49,9 @@ import LocalEvalDistributedEnvElixirContent from "./_snippets/distributed-enviro
         </Tab.Panel>
         <Tab.Panel>
             <LocalEvalDistributedEnvElixirContent />
+        </Tab.Panel>
+        <Tab.Panel>
+            <LocalEvalDistributedEnvGoContent />
         </Tab.Panel>
     </Tab.Panels>
 </Tab.Group>
