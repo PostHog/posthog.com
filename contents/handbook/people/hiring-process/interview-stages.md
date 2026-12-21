@@ -102,7 +102,7 @@ Peer team interviews are optional — hiring managers don't need to include them
 
 > We aim to make a decision within 48 hours of SuperDay - being decisive is important at this stage, as great candidates will probably be fielding multiple job offers.
 
-After a SuperDay, everyone involved in the day leaves their feedback on Ashby. This is hugely important to us in making a final decision so team members should make an effort in completing their feedback as soon as possible. If there are wildly different opinions, you should open an issue in `company-internal` to discuss.
+After a SuperDay, everyone involved in the day leaves their feedback on Ashby. This is hugely important to us in making a final decision so team members should make an effort in completing their feedback as soon as possible. If there are wildly different opinions, discuss them in the role's hiring team channel in Slack with the hiring team lead and, if needed, the <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam> member.
 
 If a decision is made to hire, the <SmallTeam slug="people">People & Ops team</SmallTeam> will open an onboarding issue once the candidate has accepted and Tim will share in our Monday All Hands Meeting a brief overview of the following:
 
@@ -117,8 +117,8 @@ If we don't make an offer, it's important to clearly outline to the candidate wh
 
 Hooray!
 
-The <SmallTeam slug="talent">Talent team</SmallTeam> runs full-cycle recruitment, from the kick-off call with the hiring team lead to extending the offer. The talent partner prepares the offer details, and the assigned Blitzscale team member signs off. The talent partner then schedules an offer call with the candidate.
+The <SmallTeam slug="talent">Talent team</SmallTeam> runs full-cycle recruitment, from the kick-off call with the hiring team lead to extending the offer. The talent partner prepares the offer details in the Ops platform, and Tim gives final sign off before the talent partner extends the offer. The talent partner then schedules an offer call with the candidate.
 
-During the offer call, we'll share feedback from the interview process, and sell the opportunity here at PostHog. We will also briefly cover the offer details (salary, equity, benefits), and answer any open questions. Afterwards the person who made the offer will follow up with an offer email, outlining all the details. If a candidate is proving tricky to close, the team may escalate to James or Tim to help.
+During the offer call, we'll share feedback from the interview process, and sell the opportunity here at PostHog. We will also briefly cover the offer details (salary, equity, benefits), and answer any open questions. Afterwards, the talent partner can copy the offer details and send them to the candidate to review. If a candidate is proving tricky to close, the team can ask the assigned <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam> member to follow up with a post-offer call.
 
 Once the candidate accepts, the talent partner rejects all remaining candidates, takes the role offline, and hands the new hire over to the <SmallTeam slug="people">People & Ops team</SmallTeam>. People & Ops then run the [onboarding process](/handbook/people/onboarding).
