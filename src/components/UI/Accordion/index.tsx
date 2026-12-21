@@ -7,8 +7,6 @@ import { wrapText } from '../truncation'
 
 const Root = withClassName(BaseAccordion.Root, 'w-full')
 
-const Item = withClassName(BaseAccordion.Item, 'border-t border-primary first:border-t-0')
-
 const Header = withClassName(BaseAccordion.Header, 'my-0 flex')
 
 const accordionTrigger = `group flex w-full flex-1 cursor-default select-none items-center gap-1 py-3 text-left text-base leading-snug text-primary data-[disabled]:text-muted ${focusRing}`
@@ -38,4 +36,30 @@ const Panel = React.forwardRef<HTMLDivElement, BaseAccordion.Panel.Props>(functi
     )
 })
 
-export const Accordion = { Root, Item, Header, Trigger, Panel }
+export type AccordionItemProps = Omit<BaseAccordion.Item.Props, 'title'> & { title?: React.ReactNode }
+
+const Item = React.forwardRef<HTMLDivElement, AccordionItemProps>(function AccordionItem(
+    { title, className, children, ...props },
+    ref
+) {
+    return (
+        <BaseAccordion.Item
+            ref={ref}
+            className={mergeClassName('border-t border-primary first:border-t-0', className)}
+            {...props}
+        >
+            {title === undefined ? (
+                children
+            ) : (
+                <>
+                    <Header>
+                        <Trigger>{title}</Trigger>
+                    </Header>
+                    <Panel>{children}</Panel>
+                </>
+            )}
+        </BaseAccordion.Item>
+    )
+})
+
+export const Accordion = Object.assign(Root, { Root, Item, Header, Trigger, Panel })

@@ -1,8 +1,8 @@
 import React, { Children, useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, FocusEvent, ReactNode } from 'react'
 import { IconArrowLeft, IconArrowRight, IconPauseFilled, IconPlayFilled } from '@posthog/icons'
-import { IconButton } from '../Button'
-import { FloatingIconButton } from '../FloatingButton'
+import { Button } from '../Button'
+import { FloatingButton } from '../FloatingButton'
 import { focusRing, scrollbarHidden } from '../styles'
 import { useId, useIsomorphicLayoutEffect, usePageVisible, usePrefersReducedMotion } from '../utils'
 import { cn } from '../../../utils'
@@ -347,7 +347,7 @@ export function Carousel({
                 />
                 {multiple && arrows && (
                     <>
-                        <FloatingIconButton
+                        <FloatingButton
                             type="button"
                             aria-label="Previous slide"
                             aria-controls={id}
@@ -355,7 +355,7 @@ export function Carousel({
                             icon={<IconArrowLeft />}
                             className={cn(sideArrow, 'left-2')}
                         />
-                        <FloatingIconButton
+                        <FloatingButton
                             type="button"
                             aria-label="Next slide"
                             aria-controls={id}
@@ -404,7 +404,7 @@ export function Carousel({
                         progress && <span className="relative size-px overflow-hidden opacity-0">{progress}</span>
                     )}
                     {canAutoplay && (
-                        <IconButton
+                        <Button
                             appearance="flat"
                             ref={rotationControl}
                             type="button"

@@ -1,37 +1,27 @@
 import React, { useState } from 'react'
 import { Choicebox } from 'components/UI/Choicebox'
 
-const productNames: Record<string, string> = {
-    analytics: 'Product analytics',
-    replay: 'Session replay',
-    flags: 'Feature flags',
-    experiments: 'Experiments',
-}
+const productOptions = [
+    { value: 'analytics', label: 'Product analytics', description: 'Understand how people use your product.' },
+    { value: 'replay', label: 'Session replay', description: 'Watch user sessions.' },
+    { value: 'flags', label: 'Feature flags', description: 'Control access to new features.' },
+    { value: 'experiments', label: 'Experiments', description: 'Test changes on real users.' },
+]
 
 export default function Products(): JSX.Element {
     const [products, setProducts] = useState(['analytics'])
+    const selected = productOptions.filter((option) => products.includes(option.value))
     return (
         <div className="w-full">
-            <Choicebox.Group multiple aria-label="Products" value={products} onValueChange={setProducts}>
-                <Choicebox.Item value="analytics">
-                    <Choicebox.Title>Product analytics</Choicebox.Title>
-                    <Choicebox.Description>Understand how people use your product.</Choicebox.Description>
-                </Choicebox.Item>
-                <Choicebox.Item value="replay">
-                    <Choicebox.Title>Session replay</Choicebox.Title>
-                    <Choicebox.Description>Watch user sessions.</Choicebox.Description>
-                </Choicebox.Item>
-                <Choicebox.Item value="flags">
-                    <Choicebox.Title>Feature flags</Choicebox.Title>
-                    <Choicebox.Description>Control access to new features.</Choicebox.Description>
-                </Choicebox.Item>
-                <Choicebox.Item value="experiments">
-                    <Choicebox.Title>Experiments</Choicebox.Title>
-                    <Choicebox.Description>Test changes on real users.</Choicebox.Description>
-                </Choicebox.Item>
-            </Choicebox.Group>
+            <Choicebox
+                multiple
+                aria-label="Products"
+                value={products}
+                onValueChange={setProducts}
+                options={productOptions}
+            />
             <p className="mb-0 mt-3 text-sm text-secondary">
-                Selected: {products.map((value) => productNames[value]).join(', ') || 'None'}
+                Selected: {selected.map((option) => option.label).join(', ') || 'None'}
             </p>
         </div>
     )

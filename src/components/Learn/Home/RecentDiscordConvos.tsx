@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { IconArrowRight, IconArrowUpRight } from '@posthog/icons'
 import { IconDiscord } from 'components/OSIcons'
-import { ButtonLink } from 'components/UI/Button'
+import { Button } from 'components/UI/Button'
 import { Card } from 'components/UI/Card'
 import { RelativeTime } from 'components/UI/RelativeTime'
 import { Skeleton } from 'components/UI/Skeleton'
@@ -130,7 +130,7 @@ export default function RecentDiscordConvos(): JSX.Element | null {
                         </ul>
                         <Card.StatusBar className="justify-between gap-3 px-5 py-2.5">
                             <span>Getting massive FOMO yet?</span>
-                            <ButtonLink
+                            <Button
                                 external
                                 to={POSTHOG_DISCORD_INVITE_URL}
                                 variant="primary"
@@ -138,7 +138,7 @@ export default function RecentDiscordConvos(): JSX.Element | null {
                                 iconEnd={<IconArrowRight />}
                             >
                                 Join the server
-                            </ButtonLink>
+                            </Button>
                         </Card.StatusBar>
                     </Card.Root>
                 </>

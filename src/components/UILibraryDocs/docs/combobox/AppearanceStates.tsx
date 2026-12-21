@@ -1,6 +1,5 @@
 import React from 'react'
 import { Combobox } from 'components/UI/Combobox'
-import { Field } from 'components/UI/Field'
 import type { FieldAppearance } from 'components/UI/styles'
 import { DemoColumn, DemoColumns } from 'components/UILibraryDocs/DemoLayout'
 
@@ -13,53 +12,38 @@ const posthogProducts = [
     'Data warehouse',
 ]
 
-function ProductCombobox({
-    appearance,
-    defaultValue,
-}: {
-    appearance: FieldAppearance
-    defaultValue?: string
-}): JSX.Element {
-    return (
-        <Combobox.Root items={posthogProducts} defaultValue={defaultValue}>
-            <Combobox.InputGroup appearance={appearance}>
-                <Combobox.Input placeholder="e.g. Feature flags" />
-                <Combobox.Clear />
-            </Combobox.InputGroup>
-            <Combobox.Popup>
-                <Combobox.Empty>No results</Combobox.Empty>
-                <Combobox.List>
-                    {(item: string) => (
-                        <Combobox.Item key={item} value={item}>
-                            {item}
-                        </Combobox.Item>
-                    )}
-                </Combobox.List>
-            </Combobox.Popup>
-        </Combobox.Root>
-    )
-}
-
 function StateColumn({ appearance }: { appearance: FieldAppearance }): JSX.Element {
     return (
         <div className="flex flex-col gap-5">
-            <Field.Root>
-                <Field.Label>Empty</Field.Label>
-                <ProductCombobox appearance={appearance} />
-            </Field.Root>
-            <Field.Root>
-                <Field.Label>Filled</Field.Label>
-                <ProductCombobox appearance={appearance} defaultValue="Session replay" />
-            </Field.Root>
-            <Field.Root invalid>
-                <Field.Label>Invalid</Field.Label>
-                <ProductCombobox appearance={appearance} defaultValue="Data warehouse" />
-                <Field.Error match>Data warehouse is not on this plan.</Field.Error>
-            </Field.Root>
-            <Field.Root disabled>
-                <Field.Label>Disabled</Field.Label>
-                <ProductCombobox appearance={appearance} defaultValue="Session replay" />
-            </Field.Root>
+            <Combobox
+                label="Empty"
+                appearance={appearance}
+                options={posthogProducts}
+                placeholder="e.g. Feature flags"
+            />
+            <Combobox
+                label="Filled"
+                appearance={appearance}
+                options={posthogProducts}
+                defaultValue="Session replay"
+                placeholder="e.g. Feature flags"
+            />
+            <Combobox
+                label="Invalid"
+                error="Data warehouse is not on this plan."
+                appearance={appearance}
+                options={posthogProducts}
+                defaultValue="Data warehouse"
+                placeholder="e.g. Feature flags"
+            />
+            <Combobox
+                label="Disabled"
+                disabled
+                appearance={appearance}
+                options={posthogProducts}
+                defaultValue="Session replay"
+                placeholder="e.g. Feature flags"
+            />
         </div>
     )
 }

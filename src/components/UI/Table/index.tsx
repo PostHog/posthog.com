@@ -3,6 +3,7 @@ import { cn } from '../../../utils'
 import { insetFocusRing, neutralHover, neutralPress, surfaceAppearances } from '../styles'
 import type { SurfaceAppearance } from '../styles'
 import { withClassName } from '../utils'
+import { Pagination } from '../Pagination'
 
 export type TableDensity = 'compact' | 'default'
 export type TableSort = 'ascending' | 'descending' | 'none'
@@ -195,7 +196,183 @@ const Cell = React.forwardRef<HTMLTableCellElement, TableCellProps>(function Tab
     )
 })
 
-export const Table = {
+export type TableSortState = { key: string; direction: Exclude<TableSort, 'none'> }
+
+export type TableSortOptions<Row> = {
+    defaultSort?: TableSortState
+    sort?: TableSortState | null
+    onSortChange?: (sort: TableSortState) => void
+    values?: Record<string, ((row: Row) => unknown) | undefined>
+}
+
+function compareValues(first: unknown, second: unknown): number {
+    if (typeof first === 'number' && typeof second === 'number') return first - second
+    return String(first ?? '').localeCompare(String(second ?? ''), undefined, { numeric: true })
+}
+
+export function useTableSort<Row>(
+    rows: readonly Row[],
+    { defaultSort, sort: controlledSort, onSortChange, values }: TableSortOptions<Row> = {}
+): {
+    rows: readonly Row[]
+    sort: TableSortState | undefined
+    headProps: (key: string) => { sort: TableSort; onSort: () => void }
+} {
+    const [ownSort, setOwnSort] = React.useState(defaultSort)
+    const controlled = controlledSort !== undefined
+    const sort = controlled ? controlledSort ?? undefined : ownSort
+    const valueOf = (row: Row, key: string): unknown => {
+        const read = values?.[key]
+        return read ? read(row) : (row as Record<string, unknown>)[key]
+    }
+    const sign = sort?.direction === 'descending' ? -1 : 1
+    const sorted =
+        sort && !controlled
+            ? [...rows].sort(
+                  (first, second) => sign * compareValues(valueOf(first, sort.key), valueOf(second, sort.key))
+              )
+            : rows
+    const nextSort = (key: string): TableSortState => {
+        if (sort?.key === key) return { key, direction: sort.direction === 'ascending' ? 'descending' : 'ascending' }
+        const numeric = rows.length > 0 && typeof valueOf(rows[0], key) === 'number'
+        return { key, direction: numeric ? 'descending' : 'ascending' }
+    }
+    const headProps = (key: string): { sort: TableSort; onSort: () => void } => ({
+        sort: sort?.key === key ? sort.direction : 'none',
+        onSort: () => {
+            const next = nextSort(key)
+            if (!controlled) setOwnSort(next)
+            onSortChange?.(next)
+        },
+    })
+    return { rows: sorted, sort, headProps }
+}
+
+export type TableColumn<Row> = {
+    key: (keyof Row & string) | (string & Record<never, never>)
+    header: React.ReactNode
+    align?: TableAlign
+    sortable?: boolean
+    rowHeader?: boolean
+    cell?: (row: Row) => React.ReactNode
+    footer?: React.ReactNode
+    sortValue?: (row: Row) => unknown
+    className?: string
+}
+
+export type TableProps<Row> = Omit<TableRootProps, 'children'> & {
+    columns: readonly TableColumn<Row>[]
+    rows: readonly Row[]
+    rowKey?: keyof Row | ((row: Row) => React.Key)
+    defaultSort?: TableSortState
+    sort?: TableSortState | null
+    onSortChange?: (sort: TableSortState) => void
+    pageSize?: number
+    caption?: React.ReactNode
+    empty?: React.ReactNode
+}
+
+function DataTable<Row>({
+    columns,
+    rows,
+    rowKey,
+    defaultSort,
+    sort,
+    onSortChange,
+    pageSize,
+    caption,
+    empty,
+    ...props
+}: TableProps<Row>): JSX.Element {
+    const sorting = useTableSort(rows, {
+        defaultSort,
+        sort,
+        onSortChange,
+        values: Object.fromEntries(columns.map((column) => [column.key, column.sortValue])),
+    })
+    const keyOf = (row: Row, index: number): React.Key => {
+        if (typeof rowKey === 'function') return rowKey(row)
+        return rowKey === undefined ? index : String(row[rowKey])
+    }
+    const sortId = sorting.sort ? `${sorting.sort.key}:${sorting.sort.direction}` : ''
+    const [paging, setPaging] = React.useState({ page: 1, sortId })
+    const pageCount = pageSize ? Math.ceil(sorting.rows.length / pageSize) : 1
+    if (paging.sortId !== sortId) setPaging({ page: 1, sortId })
+    const page = paging.sortId === sortId ? Math.min(paging.page, Math.max(pageCount, 1)) : 1
+    const visibleRows = pageSize ? sorting.rows.slice((page - 1) * pageSize, page * pageSize) : sorting.rows
+    const table = (
+        <Root {...props}>
+            {caption && <Table.Caption>{caption}</Table.Caption>}
+            <Header>
+                <Table.Row>
+                    {columns.map((column) => (
+                        <Head
+                            key={column.key}
+                            align={column.align}
+                            className={column.className}
+                            {...(column.sortable ? sorting.headProps(column.key) : undefined)}
+                        >
+                            {column.header}
+                        </Head>
+                    ))}
+                </Table.Row>
+            </Header>
+            <Table.Body>
+                {visibleRows.map((row, index) => (
+                    <Table.Row key={keyOf(row, index)}>
+                        {columns.map((column) => {
+                            const content = column.cell
+                                ? column.cell(row)
+                                : (row as Record<string, React.ReactNode>)[column.key]
+                            return column.rowHeader ? (
+                                <Head key={column.key} scope="row" align={column.align} className={column.className}>
+                                    {content}
+                                </Head>
+                            ) : (
+                                <Cell key={column.key} align={column.align} className={column.className}>
+                                    {content}
+                                </Cell>
+                            )
+                        })}
+                    </Table.Row>
+                ))}
+                {rows.length === 0 && empty && (
+                    <Table.Row>
+                        <Cell colSpan={columns.length} align="center" className="text-secondary">
+                            {empty}
+                        </Cell>
+                    </Table.Row>
+                )}
+            </Table.Body>
+            {columns.some((column) => column.footer !== undefined) && (
+                <Table.Footer>
+                    <Table.Row>
+                        {columns.map((column) => (
+                            <Cell key={column.key} align={column.align} className={column.className}>
+                                {column.footer}
+                            </Cell>
+                        ))}
+                    </Table.Row>
+                </Table.Footer>
+            )}
+        </Root>
+    )
+    if (!pageSize || pageCount <= 1) return table
+    return (
+        <div className="flex flex-col gap-2">
+            {table}
+            <Pagination
+                size="sm"
+                className="self-end"
+                page={page}
+                pageCount={pageCount}
+                onPageChange={(next) => setPaging({ page: next, sortId })}
+            />
+        </div>
+    )
+}
+
+export const Table = Object.assign(DataTable, {
     Root,
     Caption: withClassName('caption', 'caption-top px-3 py-2 text-start text-sm text-secondary'),
     Header,
@@ -204,4 +381,4 @@ export const Table = {
     Row: withClassName('tr', ''),
     Head,
     Cell,
-}
+})

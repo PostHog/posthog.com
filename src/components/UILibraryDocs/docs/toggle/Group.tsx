@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Toggle, ToggleGroup } from 'components/UI/Toggle'
+import { ToggleGroup } from 'components/UI/Toggle'
 import type { ToggleAppearance, ToggleVariant } from 'components/UI/Toggle'
 
 const looks = [
@@ -8,8 +8,14 @@ const looks = [
     { label: 'raised · default', appearance: 'raised', variant: 'secondary' },
 ] as const
 
+const views = [
+    { value: 'list', label: 'List' },
+    { value: 'grid', label: 'Grid' },
+    { value: 'table', label: 'Table', disabled: true },
+]
+
 function ViewSwitcher({ appearance, variant }: { appearance: ToggleAppearance; variant: ToggleVariant }): JSX.Element {
-    const [view, setView] = useState(['list'])
+    const [view, setView] = useState('list')
 
     return (
         <ToggleGroup
@@ -19,13 +25,8 @@ function ViewSwitcher({ appearance, variant }: { appearance: ToggleAppearance; v
             onValueChange={setView}
             required
             aria-label="View"
-        >
-            <Toggle value="list">List</Toggle>
-            <Toggle value="grid">Grid</Toggle>
-            <Toggle value="table" disabled>
-                Table
-            </Toggle>
-        </ToggleGroup>
+            options={views}
+        />
     )
 }
 
@@ -40,12 +41,10 @@ export default function ToggleGroupExample(): JSX.Element {
                         appearance={appearance}
                         variant={variant}
                         disabled
-                        defaultValue={['list']}
+                        defaultValue="list"
                         aria-label="Unavailable view"
-                    >
-                        <Toggle value="list">List</Toggle>
-                        <Toggle value="grid">Grid</Toggle>
-                    </ToggleGroup>
+                        options={views.slice(0, 2)}
+                    />
                 </div>
             ))}
         </div>

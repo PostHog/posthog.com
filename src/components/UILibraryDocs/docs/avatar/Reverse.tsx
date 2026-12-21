@@ -18,10 +18,7 @@ export default function Reverse(): JSX.Element {
                 <DemoRow key={String(reverse)} label={reverse ? 'reverse' : 'default'}>
                     <Avatar.Group reverse={reverse} size="lg" max={3} aria-label="Article authors">
                         {authors.map(({ name, initials, image }) => (
-                            <Avatar.Root key={name} title={name}>
-                                {image && <Avatar.Image src={image} alt={name} />}
-                                <Avatar.Fallback>{initials}</Avatar.Fallback>
-                            </Avatar.Root>
+                            <Avatar key={name} title={name} src={image} name={name} fallback={initials} />
                         ))}
                     </Avatar.Group>
                 </DemoRow>

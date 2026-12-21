@@ -11,7 +11,7 @@ import getAvatarURL from 'components/Squeak/util/getAvatar'
 import { Avatar } from 'components/UI/Avatar'
 import type { AvatarSize } from 'components/UI/Avatar'
 import { Badge } from 'components/UI/Badge'
-import { ButtonLink } from 'components/UI/Button'
+import { Button } from 'components/UI/Button'
 import { Card } from 'components/UI/Card'
 import { Chip } from 'components/UI/Chip'
 import type { ColorName } from 'components/UI/colors'
@@ -184,7 +184,7 @@ function PersonChip({ replier }: { replier: Replier }): JSX.Element {
             appearance="soft"
             color={personColor(replier)}
             image={avatarUrlOf(replier)}
-            href={profilePath(replier)}
+            to={profilePath(replier)}
             preview={<ProfileCard profileId={replier.id} />}
             className="relative z-[1]"
         >
@@ -259,12 +259,12 @@ function Hero({
                     long as it isn&apos;t pineapple on pizza.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <ButtonLink variant="primary" size="lg" icon={<IconPlus />} to={NEW_THREAD_PATH}>
+                    <Button variant="primary" size="lg" icon={<IconPlus />} to={NEW_THREAD_PATH}>
                         Start a thread
-                    </ButtonLink>
-                    <ButtonLink size="lg" iconEnd={<IconArrowRight />} to={FORUM_PATH}>
+                    </Button>
+                    <Button size="lg" iconEnd={<IconArrowRight />} to={FORUM_PATH}>
                         Open the forum
-                    </ButtonLink>
+                    </Button>
                 </div>
                 {!hasFailed && (
                     <div className="mt-8">
@@ -401,9 +401,9 @@ function TalkOfTheTown({
                     <EmptyState.Title>The latest replies didn&apos;t load</EmptyState.Title>
                     <EmptyState.Description>They are all still in the forum.</EmptyState.Description>
                     <EmptyState.Actions>
-                        <ButtonLink to={FORUM_PATH} iconEnd={<IconArrowRight />}>
+                        <Button to={FORUM_PATH} iconEnd={<IconArrowRight />}>
                             Open the forum
-                        </ButtonLink>
+                        </Button>
                     </EmptyState.Actions>
                 </EmptyState.Root>
             )}
@@ -415,9 +415,9 @@ function TalkOfTheTown({
                         No replies in the last 7 days. Someone has to go first.
                     </EmptyState.Description>
                     <EmptyState.Actions>
-                        <ButtonLink to={NEW_THREAD_PATH} variant="primary" icon={<IconPlus />}>
+                        <Button to={NEW_THREAD_PATH} variant="primary" icon={<IconPlus />}>
                             Start a thread
-                        </ButtonLink>
+                        </Button>
                     </EmptyState.Actions>
                 </EmptyState.Root>
             )}
@@ -519,9 +519,9 @@ function QuestionOfTheMonth({ post }: { post?: ForumPost }): JSX.Element {
                 {counterpoint}
             </div>
             <div className="mt-8 flex justify-end">
-                <ButtonLink to={threadPath} iconEnd={<IconArrowRight />}>
+                <Button to={threadPath} iconEnd={<IconArrowRight />}>
                     Pick a side
-                </ButtonLink>
+                </Button>
             </div>
         </section>
     )

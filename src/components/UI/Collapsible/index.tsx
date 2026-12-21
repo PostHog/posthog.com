@@ -32,4 +32,18 @@ const Panel = React.forwardRef<HTMLDivElement, BaseCollapsible.Panel.Props>(func
     )
 })
 
-export const Collapsible = { Root: BaseCollapsible.Root, Trigger, Panel }
+export type CollapsibleProps = Omit<BaseCollapsible.Root.Props, 'title'> & { title: React.ReactNode }
+
+const TitledCollapsible = React.forwardRef<HTMLDivElement, CollapsibleProps>(function Collapsible(
+    { title, children, ...props },
+    ref
+) {
+    return (
+        <BaseCollapsible.Root ref={ref} {...props}>
+            <Trigger>{title}</Trigger>
+            <Panel>{children}</Panel>
+        </BaseCollapsible.Root>
+    )
+})
+
+export const Collapsible = Object.assign(TitledCollapsible, { Root: BaseCollapsible.Root, Trigger, Panel })

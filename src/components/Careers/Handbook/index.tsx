@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react'
 import { IconArrowRight } from '@posthog/icons'
 import Link from 'components/Link'
-import { ButtonLink } from 'components/UI/Button'
+import { Button } from 'components/UI/Button'
 import { Emphasis } from 'components/UI/Emphasis'
 import { prefersReducedMotion } from 'components/UI/utils'
 import { handbookSidebar } from '../../../navs'
@@ -166,9 +166,9 @@ const CompanyHandbook: React.FC = () => (
                         </li>
                     ))}
                 </ol>
-                <ButtonLink to="/handbook" state={{ newWindow: true }}>
+                <Button to="/handbook" state={{ newWindow: true }}>
                     See the full handbook
-                </ButtonLink>
+                </Button>
             </div>
             <HandbookStage />
         </div>

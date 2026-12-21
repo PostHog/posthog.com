@@ -1,7 +1,7 @@
 import React from 'react'
 import { Table } from 'components/UI/Table'
 
-const events = [
+const eventNames = [
     '$pageview',
     '$pageleave',
     '$autocapture',
@@ -20,25 +20,26 @@ const events = [
     '$opt_in',
 ]
 
+const events = eventNames.map((name, index) => ({ name, count: Math.round(48210 / (index + 1)) * 7 }))
+
 export default function StickyHeader(): JSX.Element {
     return (
-        <Table.Root stickyHeader striped density="compact" containerProps={{ className: 'max-h-[14.25rem]' }}>
-            <Table.Header>
-                <Table.Row>
-                    <Table.Head>Event</Table.Head>
-                    <Table.Head align="end">Last 30 days</Table.Head>
-                </Table.Row>
-            </Table.Header>
-            <Table.Body>
-                {events.map((event, index) => (
-                    <Table.Row key={event}>
-                        <Table.Cell>{event}</Table.Cell>
-                        <Table.Cell align="end">
-                            {(Math.round(48210 / (index + 1)) * 7).toLocaleString('en-US')}
-                        </Table.Cell>
-                    </Table.Row>
-                ))}
-            </Table.Body>
-        </Table.Root>
+        <Table
+            stickyHeader
+            striped
+            density="compact"
+            containerProps={{ className: 'max-h-[14.25rem]' }}
+            rows={events}
+            rowKey="name"
+            columns={[
+                { key: 'name', header: 'Event' },
+                {
+                    key: 'count',
+                    header: 'Last 30 days',
+                    align: 'end',
+                    cell: (event) => event.count.toLocaleString('en-US'),
+                },
+            ]}
+        />
     )
 }
