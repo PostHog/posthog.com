@@ -29,6 +29,16 @@ The program is guided by a few key principles:
 
 **Comprehensive onboarding view** (<PrivateLink url="https://us.posthog.com/project/2/customer_analytics/accounts?view=01a11d0a-3430-73f3-be27-777e0b6c904b">link</PrivateLink>)
 
+You'll find three Scaled CS dashboards on the account.
+
+- **Scaled CS: main view** shows the pipeline, conversations, notes, tasks, meetings, and Sales activity.
+- **Scaled CS: product usage** shows events, libraries, and session replay settings for US accounts.
+- **Scaled CS: billing breakdown** shows spend and forecasts by product, past bills, credits, and refunds.
+
+The **Team Onboarding** sidebar includes **Onboarding Pipeline**, **Forecasted MRR**, and **Check-in status**. To restore the team's defaults, click the gear in **Properties** in the left sidebar.
+
+For EU accounts, look for **Usage dashboard** in the account properties. It opens the full breakdown for either region. Pin it in the left sidebar if you use it often. Don't click **Save filters** on the dashboard, or everyone will see that customer's filters.
+
 The view is automatically sorted by Onboarding Priority. The formula weights MRR, renewal date, when we last contacted the account, and more, so you mostly work from the top to the bottom of the queue. Since our role is focused on proactively providing users with value and setting them up for success, we’ve found it’s best to contact them ~14 days before their bill renews. This gives them enough time to see our email, schedule a call, and implement potential improvements in their setup.
 
 **Onboarding Eligibility** is calculated for you, so you never set it by hand. An account is `Eligible` when it has a next bill date, at least $500 forecasted MRR, three billed months or fewer, no CSM, AE, TAM, or Growth TAM, no active trial, and isn't canceled or deactivated. Once it reaches `2. Onboarding Initiated` it reads `In progress`, and when it's finished it reads `Done`. An account at `1. New Account` that stops qualifying drops to `Not eligible` on its own. The view only shows `Eligible` and `In progress` accounts at stage 1 or 2, so it then drops out of the view.
@@ -61,7 +71,7 @@ For day-to-day operations, these are the statuses we use to track users in the *
 
 The last four are not numbered, as they happen "outside" of the regular pipeline.
 
-You don't need to keep tags or dates in step by hand. `Onboarding:: Stage reactor` does it on every stage change: it adds `onboarding lead` on stages 1 and 2, swaps it for `onboarding completed` at the end, and stamps the date the account first reached each stage. The first teammate to email an unassigned stage 1 or 2 account, from their own inbox or as the sender of an automated email, becomes its **Onboarding specialist**, and the specialist is cleared when the account moves to `3. Onboarding Completed`, `Sales Handoff`, `Purchased Onboarding Call`, or `Not Eligible`.
+The first teammate to email an unassigned stage 1 or 2 account becomes its **Onboarding specialist**. This includes the sender of an automated email. Stage reactor clears the specialist at `3. Onboarding Completed`, `Sales Handoff`, `Purchased Onboarding Call`, or `Not Eligible`. When **Check-in status** prompts you to follow up, check whether the customer tried your suggestions and offer help.
 
 On day 14 of the journey, the email sequence sets the `Check-in` **Onboarding Status** property. It serves us as a visual helper and reminder to circle back to the account, see if our advice was followed, record a Loom video, or share some extra resources. It's a great opportunity to re-engage customers and show them some other PostHog's capabilities that they may not know about. It clears on its own once you email the account.
 
@@ -104,8 +114,7 @@ The live email templates are in the Workflows <PrivateLink url="https://us.posth
 
 #### Account analysis for outreach and meetings
 
--   Open the **Usage dashboard** link on the account in Customer Analytics. It opens the Customer usage breakdown dashboard for the organization's region, with the organization and its projects already filled in. Don't press "Save filters" there, because it saves that customer's IDs for everyone.
--   Take a look at the [Metabase primer](/handbook/onboarding/metabase-account-analysis) and follow the tips included there. It was written for the Metabase version of this dashboard, and most of its charts are on the new one under the same or similar names.
+-   Use the [Customer Analytics views](#customer-analytics-view) and the [account analysis checklist](/handbook/onboarding/metabase-account-analysis#what-to-pay-attention-to) to review billing and product usage.
 -   Check and get familiar with the [Account health check](/handbook/customer-success/health-tracking) and the [Onboarding conversations](/handbook/scaled-customer-success/conversations-playbook) pages.
 -   Use our docs, and link to relevant information.
 -   Check the [Matching PostHog to a business type](/handbook/growth/sales/utilization-by-business-type) page to understand your customers better in general.
