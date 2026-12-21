@@ -104,7 +104,7 @@ The live email templates are in the Workflows <PrivateLink url="https://us.posth
 
 #### Account analysis for outreach and meetings
 
--   Open the **Usage dashboard** link on the account in Customer Analytics. It opens the Customer usage breakdown dashboard for the organization's region (here's the <PrivateLink url="https://us.posthog.com/project/2/dashboard/2422017">US one</PrivateLink>), with the organization and its projects already filled in. Don't press "Save filters" there, because it saves that customer's IDs for everyone.
+-   Open the **Usage dashboard** link on the account in Customer Analytics. It opens the Customer usage breakdown dashboard for the organization's region, with the organization and its projects already filled in. Don't press "Save filters" there, because it saves that customer's IDs for everyone.
 -   Take a look at the [Metabase primer](/handbook/onboarding/metabase-account-analysis) and follow the tips included there. It was written for the Metabase version of this dashboard, and most of its charts are on the new one under the same or similar names.
 -   Check and get familiar with the [Account health check](/handbook/customer-success/health-tracking) and the [Onboarding conversations](/handbook/scaled-customer-success/conversations-playbook) pages.
 -   Use our docs, and link to relevant information.
@@ -142,11 +142,11 @@ Any tag containing `referral` (like `ae referral`) stops every onboarding email 
 
 ### Alerts and revenue tracking
 
-We occasionally shift our attention to help customers who may need more urgent assistance. For these, we have tasks and properties in Customer Analytics. Tasks go to the account's Onboarding specialist, or to Magda when it has none. The one exception is "Sales disqualified this referral": a handoff clears the specialist, so that task goes to whoever held the account at handoff.
+Customer Analytics assigns tasks to the account's Onboarding specialist, or to Magda if the account has none. A sales handoff clears the specialist, so "Sales disqualified this referral" goes to the specialist who held the account at handoff. It goes to Magda if there was no specialist at handoff.
 
 -   **Failed payments** - `Onboarding:: Automated Payment Failed` emails the customer (see [Failed payments](#failed-payments) below). The overdue alerts in `#sales-alerts` only cover a failed card payment when the account has an AE, CSM or TAM ([failed/late payments](/handbook/growth/sales/billing#failedlate-payments)), so on an onboarding account it raises no internal alert. The **Stripe delinquent** property on the account shows it. It's a good moment to reach out and offer help in figuring out their volume/billing.
 -   **Billing limits** - The **Billing Limits Hit** property on the account names the products where a billing limit is dropping the customer's data right now, or reads `None`. It can be up to about 6 hours behind.
--   **Consider referring to sales** - A weekly task, created once per account, for unmanaged accounts with a last invoice of $500 or more and at least $1,000 forecasted MRR that haven't been handed to sales. See [Sales handover](/handbook/scaled-customer-success/sales-handover).
+-   **Consider referring to sales** - Every Wednesday, the workflow checks which accounts might be ready for a [sales handover](/handbook/scaled-customer-success/sales-handover). An account can get this task at most once every three years.
 -   **Check in after the meeting** - A task 14 days after a meeting, unless the account has finished onboarding by then.
 -   **Negative survey response** - A task for a negative product survey response from an account at stage 1 or 2, with a summary of what the customer said.
 -   **Sales disqualified this referral** - A task 28 days after a `Sales Handoff`, if sales disqualified the account in the meantime. Check whether it should come back to onboarding.
