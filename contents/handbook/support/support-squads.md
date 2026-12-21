@@ -93,11 +93,13 @@ The squads overlap on purpose, so it helps to know who owns what:
 
 ### Owning a direction
 
-Each squad owns its direction. That means looking at its area as a whole, deciding what's best for how it works, and driving the changes. It works the same way PostHog's small teams own their products: they share concepts where they overlap and fix things all over the product, but each one drives its own direction. Sometimes that means a squad saying "no, this is how we're going to do this, because…"
+Each squad owns its direction: looking at its area as a whole, deciding what's best, and driving the changes. It works the same way that PostHog's small teams own their products. They share concepts where they overlap and fix things all over the product, but each one drives its own direction. It also stops us ending up with different versions of the same idea built in different ways.
 
-Owning a direction doesn't mean nobody else gets a say. If you have feedback, an idea, or a PR for another squad's area, bring it to them: a comment in Slack, something written up, or "here's a PR I made to do this thing." It's on you to speak up, not on the squad to ask around. The squad listens, then makes the call.
+Most of what a squad builds gets used by the rest of the support team or people we work with, so treat them like customers. Talk to them early, while their feedback can still change your direction, including people who work differently to you. You don't need everyone's sign-off to start, though. Ship something small and let people tell you what's wrong with it.
 
-Most of your time and energy outside tickets goes on your own squad. Squads take on big projects, and they only move if the people in them focus there. We put people in the squad they're most passionate about, and we trust every squad to make great decisions for the whole team.
+Owning a direction doesn't mean nobody else gets a say. Feedback, ideas, and PRs are welcome on pretty much anything, whether that's a comment in Slack, something written up, or "here's a PR I made to do this thing." For anything bigger, get the squad on board first, since it'll belong to them. If you're interested in where another squad is going, read their sprint or planning notes, or show up! The squad listens to feedback and suggestions, then makes the call. Usually that's "great, let's merge it" or "let's fit what you need into what we're already building." Sometimes it might be "no, we're going a different way, because…"
+
+Most of your time and energy outside tickets goes on your own squad. Every squad has important work to do, and big projects only move if squad members focus there. We put people in the squad they're most passionate about, and we trust every squad to make great decisions for the whole team.
 
 ### Squad time and the queue
 
