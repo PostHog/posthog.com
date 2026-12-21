@@ -11,6 +11,7 @@ The video plays from Wistia in the site's `MediaPlayer`. Its captions and the tr
 | `index.tsx` | `LearnTV`: the Learn TV window body. A visually hidden `h1` with the video title, `MediaPlayer` with captions, the details with Up next, and the transcript |
 | `Transcript.tsx` | The transcript list. Each line is a button that plays from that line |
 | `wistiaCaptions.ts` | `useWistiaCaptions` loads and parses a Wistia media's English WebVTT captions. Also `wistiaCaptionsUrl`, `parseVtt`, and `activeLineIds` |
+| `videoTracking.ts` | `addVideoPosition`: the watched seconds and the progress milestones of one watch. See [Analytics](#analytics) |
 | `LearnTVPage.tsx` | `LearnTVPage`: the page for one video, by `slug`. It sets the SEO tags and the window title ("Learn TV") |
 | `videos.ts` | `LEARN_VIDEOS`, the list of videos, and the `learnVideoUrl` and `learnVideoBySlug` helpers |
 | `VideoLibrary.tsx` | The `/learn/videos` section: "Video lessons", a product filter, and a shelf of VHS tapes for each series. See [Videos page](#videos-page) |
@@ -28,6 +29,11 @@ The video plays from Wistia in the site's `MediaPlayer`. Its captions and the tr
 - **Coming soon.** A tape with no video shows "Coming soon" in place of the poster, and has no **Play**.
 - **Play.** **Play** opens the video's Learn TV window.
 - **Analytics.** **Play** sends `learn_resource_selected` with `resource: 'video'`, the video's slug, and `surface: 'learn_home'`.
+
+## Analytics
+
+- **Watching.** `LearnTV` sends `learn_video_progress` with the video's slug and `percent`: `0` on the first second played, then `25`, `50`, and `75`, and `100` at 95% of the video. It counts the seconds played, not the position, so a seek or a transcript jump adds nothing (`addVideoPosition` in `videoTracking.ts`). Each milestone is sent once per page view. `MediaPlayer` passes the duration as the second argument of `onTimeUpdate`.
+- **Transcript.** A click on a transcript line sends `learn_video_transcript_used` with `action: 'seek'`. The captions download link sends it with `action: 'captions_download'`.
 
 To show a new video on `/learn/videos`, add it to `LEARN_VIDEOS` (see [Add a video](#add-a-video)), then in its series in `tapes.ts`, add `videoTape('<slug>', '<PRODUCT>', '<m:ss>')`, or change its coming-soon tape to one.
 

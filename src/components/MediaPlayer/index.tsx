@@ -18,8 +18,11 @@ interface MediaPlayerProps {
     borderRadius?: boolean
     /** Wistia only. Shows the captions uploaded to the Wistia media, on by default, with a CC toggle. */
     captions?: boolean
-    /** Called with the playback position in seconds, for example to follow along in a transcript. */
-    onTimeUpdate?: (seconds: number) => void
+    /**
+     * Called with the playback position and the video's duration, in seconds, for example to follow along in a
+     * transcript. The duration is 0 until the player is ready.
+     */
+    onTimeUpdate?: (seconds: number, duration: number) => void
 }
 
 /** Control the player from outside, for example to play from a transcript line. */
@@ -344,7 +347,7 @@ const MediaPlayer = React.forwardRef<MediaPlayerHandle, MediaPlayerProps>(functi
     const onTimeUpdateRef = useRef(onTimeUpdate)
     onTimeUpdateRef.current = onTimeUpdate
     useEffect(() => {
-        onTimeUpdateRef.current?.(playerState.currentTime)
+        onTimeUpdateRef.current?.(playerState.currentTime, playerState.duration)
     }, [playerState.currentTime])
 
     useImperativeHandle(ref, () => ({
