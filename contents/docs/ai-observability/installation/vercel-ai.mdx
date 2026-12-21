@@ -41,10 +41,10 @@ import LlmaNextSteps from './_snippets/llma-next-steps.mdx'
 
 <Step title="Install dependencies" badge="required">
 
-Use Node.js 22.22 or later. Install the PostHog AI package, the Vercel AI SDK, its OpenTelemetry integration, the OpenTelemetry SDK, and Zod for defining tool schemas.
+Use Node.js 22.22 or later. Install the PostHog AI package, the Vercel AI SDK, its OpenTelemetry integration, the OpenTelemetry SDK, and Zod for defining tool schemas. The command pins the Vercel AI SDK and OpenTelemetry packages to a set of versions that work together with `@posthog/ai`.
 
 ```bash
-npm install @posthog/ai@8 @ai-sdk/openai @ai-sdk/otel ai @opentelemetry/sdk-node @opentelemetry/resources zod
+npm install @posthog/ai@8 @ai-sdk/openai@4.0.24 @ai-sdk/otel@1.0.41 ai@7.0.41 @opentelemetry/sdk-node@0.218.0 @opentelemetry/resources@2.7.0 zod
 ```
 
 </Step>
