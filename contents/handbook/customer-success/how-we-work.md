@@ -87,6 +87,8 @@ An account counts toward your NRR for a quarter if **all** of these are true:
 - **Within your first month of being assigned to an account**, if you identify that they are at risk of churn or negative impact to NRR, work with your Team Lead in the first instance to review them and ensure you have a case for exclusion, who should then ask for approval from Simon (or Ben B as backup) in a public Slack thread.  If approved, any churn or contraction in that quarter won't count against you. This works the same way as the grace period above.
 - By the end of that quarter, the account either leaves your book or becomes a normal book account and counts from the next quarter.
 
+> Team Leads should review newly assigned accounts with their CSMs to ensure that we are flagging these within the first month of assignment.
+
 #### Excluded accounts
 
 These never count toward CSM NRR:
