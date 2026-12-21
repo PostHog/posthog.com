@@ -83,7 +83,7 @@ What we’ve learned about shelf space so far:
 - **Get in the catalogs.** Catalogs are where the shortlist gets made. [Stripe Projects](https://docs.stripe.com/projects) lets agents set up 60+ providers, [PostHog included](/blog/stripe-projects), and tells them: “Do NOT tell the user to sign up manually.”
 - **Go now, while the shelves are lean.** Claude had 1,903 verified connectors the last time I checked (and over 20K community ones). Hard work can still get you into a niche’s top 20, and a good spot matters most when you’re small.
 
-![Popular plugins in the Claude directory: Notion, Canva, Linear, and Carta Cap Table next to Anthropic's Claude for Financial Advisors and Sales plugins](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/TODO_popular_plugins.png)
+![Popular plugins in the Claude directory: Notion, Canva, Linear, and Carta Cap Table next to Anthropic's Claude for Financial Advisors and Sales plugins](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/claude_plugins_f8e957e54e.png)
 
 <Caption>Notice the in-store brand getting primary placement?</Caption>
 
