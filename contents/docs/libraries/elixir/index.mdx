@@ -126,9 +126,18 @@ Use these configuration options to control local evaluation:
 | Option | Default | Purpose |
 | :----- | :------ | :------ |
 | `enable_local_evaluation` | `true` | Starts local evaluation when `secret_key` is set. |
-| `feature_flags_poll_interval_ms` | `30_000` | Sets the interval between definition refreshes. |
+| `feature_flags_poll_interval_ms` | `30_000` | Sets the interval between definition refreshes. Values below `5_000`, including negative values, are raised to `5_000` with a warning. Set to `0` or `nil` to disable automatic polling. Definitions then still load once at startup. |
 | `flag_definition_request_timeout_ms` | `10_000` | Sets the timeout for each definition request. |
 | `flag_definition_cache_provider_timeout_ms` | `5_000` | Sets the timeout for each shared cache provider callback. |
+
+To fetch fresh definitions now, call `PostHog.FeatureFlags.reload_feature_flags/1`. It waits until local evaluation uses the new definitions. It returns `:ok`, or `{:error, %PostHog.Error{}}` when the refresh fails or local evaluation is not running. Use it to refresh definitions when automatic polling is disabled:
+
+```elixir
+:ok = PostHog.FeatureFlags.reload_feature_flags()
+
+# Through a named PostHog instance
+PostHog.FeatureFlags.reload_feature_flags(MyPostHog)
+```
 
 For multiple server instances, you can implement `PostHog.FeatureFlags.FlagDefinitionCacheProvider` and set `flag_definition_cache_provider: {module, state}`. This optional provider shares definitions and coordinates which instance polls PostHog. See [local evaluation in distributed environments](/docs/feature-flags/local-evaluation/distributed-environments?tab=Elixir) for the callback contract and configuration.
 

@@ -38,7 +38,7 @@ export default function TemplatesPage(): JSX.Element {
                         workflows
                     </Link>
                     . Looking for use case guides? Check out{' '}
-                    <Link to="/pocket-guides" state={{ newWindow: true }}>
+                    <Link to="/learn/pocket-guides" state={{ newWindow: true }}>
                         PostHog's Pocket Guides
                     </Link>
                     .

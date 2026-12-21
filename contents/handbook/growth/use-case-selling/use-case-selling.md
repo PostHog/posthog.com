@@ -62,7 +62,7 @@ Each use case has a full playbook with discovery questions, competitive position
 - **[Replay Vision](/docs/replay-vision) is generally available** — no waitlist, but usage is metered in credits against a monthly budget, so scope scanners narrowly. See [quota and limits](/docs/replay-vision/quota-and-limits).
 - **[self-driving](/docs/self-driving) is a capability, not a SKU.** Write it lowercase and hyphenated, and keep the customer's product as the subject: we make *their* product self-driving. Never "PostHog is a self-driving product." See [brand foundations](/handbook/brand/foundations#how-we-describe-posthog) and [how to pitch self-driving](/handbook/growth/sales/how-to-pitch-self-driving).
 
-**Products vs apps.** In brand terms, the rows above are *products*, and the five places you use them (PostHog Web, Slack, MCP, CLI, and [Desktop](/handbook/marketing/positioning/desktop)) are *apps*. That distinction doesn't change how you sell a use case, but it does change the words: don't call PostHog Desktop a product, and don't say "tools" for either. The full vocabulary is in [positioning](/handbook/marketing/positioning).
+**Products vs apps.** In brand terms, the rows above are *products*, and the four places you use them (PostHog Web, Slack, MCP, and CLI) are *apps*. That distinction doesn't change how you sell a use case, but it does change the words: don't call an app a product, and don't say "tools" for either. The full vocabulary is in [positioning](/handbook/marketing/positioning).
 
 ## Playbook structure
  

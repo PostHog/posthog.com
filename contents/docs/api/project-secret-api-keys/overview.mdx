@@ -12,6 +12,8 @@ Today, they're supported on a growing set of scopes:
 - [Offline experiment reads and corrections](/docs/ai-evals/experiments#edit-experiment-items-and-results): `evaluation:read` to read experiments and items, or `evaluation:write` to edit accepted data and tags. Reading results and scorer summaries, changing results or their payloads, and deleting an item also require `llm_analytics:read`.
 - [Scorer definitions and versions](/docs/ai-evals/scorers) and [trace review scores](/docs/ai-observability/trace-reviews#programmatic-access): `llm_analytics:read` for reads and `llm_analytics:write` for writes, labeled **AI observability** in project key settings.
 
+For feature flag local evaluation in a server SDK, you can use [workload identity](/docs/workload-identity/server-sdks) instead of a project secret API key. The SDK gets a short-lived token from your platform's identity, so you don't store a key.
+
 <CalloutBox icon="IconInfo" title="Migrating from the feature flags secure API key" type="fyi">
 
 Project secret API keys replace the legacy [feature flags secure API key](/docs/feature-flags/project-wide-settings#feature-flags-secure-api-key). If you're currently using one, we'll migrate it to a project secret API key without impacting your application.
