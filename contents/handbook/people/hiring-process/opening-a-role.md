@@ -16,11 +16,11 @@ We use Pry to plan our hiring. We use the hiring forecast as a guide, but iterat
 
 For each new role, please open a new issue on the [Ops & People project board](https://github.com/orgs/PostHog/projects/2) and add all the requested information from the <PrivateLink url="https://github.com/PostHog/company-internal/issues/new?assignees=couaphang&amp;labels=people&amp;template=new-hire-request.md&amp;title=Proposed+New+Hire+%5BROLE%5D">new hire form</PrivateLink>. Everyone will have the opportunity to give their feedback on the proposed role before we publish it.
 
-## The role of the Hiring Manager
+## The role of the hiring team lead
 
-The hiring manager is a role assigned to the person who will work most closely with the <SmallTeam slug="people">People & Ops team</SmallTeam> to make a hire. Usually this is the person who will manage the new hire or is a Small Team lead.
+The hiring team lead is a role assigned to the person who will work most closely with the <SmallTeam slug="talent">Talent team</SmallTeam> to make a hire. Usually this is the person who will manage the new hire or is a Small Team lead.
 
-If you are a hiring manager for a role, you will usually:
+If you are a hiring team lead for a role, you will usually:
 
 -   Give input into the job spec to make sure it's right
 -   Give the <SmallTeam slug="people">People & Ops team</SmallTeam> feedback on candidates
@@ -42,7 +42,7 @@ We find the following approaches work well:
 -   Run the text through a [gender decoder tool](https://gender-decoder.katmatfield.com/) to check for unconscious bias
 -   Don't use specific years of experience as a qualifier
 
-Once the hiring manager has signed off on the spec, we will publish it on Ashby – [instructions on how to do this are here](/handbook/engineering/posthog-com/jobs).
+Once the hiring team lead has signed off on the spec, we will publish it on Ashby – [instructions on how to do this are here](/handbook/engineering/posthog-com/jobs).
 
 ### Job boards
 

@@ -48,7 +48,7 @@ This stage is usually a 20 to 30 minute video chat, depending on the role.
 
 Candidates who are unsuccessful at this stage should receive a short personalized email with feedback.
 
-## 2. Technical interview with the hiring manager
+## 2. Technical interview with the hiring team lead
 
 In this round, the candidate will meet a future team member. This round is usually 45-60 minutes and will focus on a mix of experience and technical skills. Please check the specific hiring process for each team for more details.
 
@@ -94,9 +94,9 @@ If you're joining a peer team interview, use the time to test cultural fit, tech
 
 Peer team interviews should also give the candidate time to ask their own questions and explore whether the team and culture are a fit from their perspective. It's a two-way conversation, not just an assessment.
 
-Reviewing the SuperDay output itself is _not_ part of a peer team interview. That review is owned by the hiring manager and Small Team lead, who are the most calibrated on what good output looks like and who ultimately own the hire.
+Reviewing the SuperDay output itself is _not_ part of a peer team interview. That review is owned by the hiring team lead and Small Team lead, who are the most calibrated on what good output looks like and who ultimately own the hire.
 
-Peer team interviews are optional — hiring managers don't need to include them. We don't run them by default for engineering roles, for example, but we generally find them helpful for marketing, CS, and sales roles, where they're useful for catching red flags as well as testing fit.
+Peer team interviews are optional — hiring team leads don't need to include them. We don't run them by default for engineering roles, for example, but we generally find them helpful for marketing, CS, and sales roles, where they're useful for catching red flags as well as testing fit.
 
 ## Decide if we will hire
 

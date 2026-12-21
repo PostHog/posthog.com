@@ -7,7 +7,7 @@ showTitle: true
 A manager at PostHog has a short list of responsibilities:
 1. Setting the right [context](#how-do-i-set-context) for your direct reports to do their jobs
 2. Making sure your direct reports are happy and productive
-3. Acting as the [hiring manager](/handbook/people/hiring-process/opening-a-role#the-role-of-the-hiring-manager) for new roles in your team
+3. Acting as the [hiring team lead](/handbook/people/hiring-process/opening-a-role#the-role-of-the-hiring-team-lead) for new roles in your team
 4. Creating good plans for new person <PrivateLink url="https://github.com/PostHog/company-internal/issues/1517#issuecomment-2411532110">onboarding</PrivateLink> and [small team offsites](/handbook/company/offsites#small-team-offsites)
 5. Collaborating with execs on team performance concerns that need early intervention
 6. [Communicating downstream impact to other teams](#working-with-other-teams) as needed
@@ -141,7 +141,7 @@ We don't use Weave to:
 
 We have compared statistics in Weave against other (imperfect!) metrics that can be used to gauge productivity, such as number of commits, number of PRs, total github activity, etc, and see similar patterns amongst them. Weave gives us more detail and a nice UI for evaluating output across all the engineers we have, which we don't have any other good interface for. In addition, it gives engineers access to the same information we have about them, so using it increases transparency.
 
-## What does being a hiring manager entail?
+## What does being a hiring team lead entail?
 
 Two things:
 - You will conduct the technical interview by default. You'll also kick off the SuperDay with candidates, and be their main point of contact in Slack. Please help us keep hiring moving by giving feedback quickly!

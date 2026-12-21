@@ -29,7 +29,7 @@ This is our standard first round culture interview with the <SmallTeam slug="peo
 
 #### 2. Technical interview and portfolio review
 
-The [technical interview](/handbook/people/hiring-process/interview-stages#2-technical-interview-with-the-hiring-manager) round is a 2-part interview, lasting up to 90 minutes in total.
+The [technical interview](/handbook/people/hiring-process/interview-stages#2-technical-interview-with-the-hiring-team-lead) round is a 2-part interview, lasting up to 90 minutes in total.
 
 The first half of the interview will be with the team lead and 1 or 2 team members, and it will focus on your Product and Design thinking. You can expect questions around your typical design process and how you prioritize. 
 
