@@ -58,7 +58,7 @@ Available client options:
 | `flush_interval_seconds` | Numeric | `5` | Maximum seconds to wait for an async batch to fill before sending. |
 | `compress_request` | Boolean | `true` | Gzip-compress batch uploads. |
 | `is_server` | Boolean | `true` | Mark events as server-side with `$is_server`. Set to `false` for client or CLI apps so device OS attribution works normally. |
-| `test_mode` | Boolean | `false` | Keep events queued and do not send them. Useful for tests. |
+| `test_mode` | Boolean | `false` | Keep events queued and do not send them, also when the process exits. Set it in your test suite. |
 | `sync_mode` | Boolean | `false` | Send events synchronously on the calling thread. Useful in forking environments like Sidekiq and Resque. |
 | `on_error` | Proc | no-op | Callback called as `on_error.call(status, error)` for API or serialization errors. |
 | `feature_flags_polling_interval` | Numeric | `30` | Seconds between local feature flag definition polls. The minimum is 5. A lower value, including a negative one, is raised to 5 with a warning. Set to `0` or `nil` to disable automatic polling. Definitions still load once at startup, and `reload_feature_flags` refreshes them. If you leave the option out, the default is 30 seconds. |
@@ -89,7 +89,9 @@ posthog = PostHog::Client.new({
 
 ### Flushing and shutting down
 
-For short-lived scripts, call `flush` before the process exits. Call `shutdown` when your application is stopping to flush pending events and stop background resources.
+Queued events are also sent automatically when the process exits, for up to 5 seconds. This also covers `exit`, SIGTERM, and SIGINT. If PostHog can't be reached, a process with queued events can take up to 5 seconds longer to end.
+
+To wait longer, call `flush` before the process exits. Call `shutdown` when your application is stopping to flush pending events and stop background resources.
 
 ```ruby
 posthog.capture({ distinct_id: 'user_123', event: 'script_finished' })
@@ -104,7 +106,9 @@ flushed = posthog.flush(timeout: 5)
 stopped = posthog.shutdown(timeout: 5)
 ```
 
-In async mode, both return `true` when pending events are sent, or `false` on timeout. `flush` leaves the client running. `shutdown` stops it and drops events still queued at the deadline. Cleanup can take up to one extra second. Without a timeout, both wait indefinitely.
+In async mode, both return `true` when pending events are sent, or `false` on timeout. `flush` leaves the client running. `shutdown` stops it and drops events still queued at the deadline. `shutdown(timeout:)` returns within its timeout. Without a timeout, both wait indefinitely.
+
+A forked child does not send events its parent queued before the fork, so they aren't sent twice. Call `flush` before `Process.daemon`, or before a fork when the parent then exits with `exit!`.
 
 With `sync_mode: true`, both wait for in-flight event requests without honoring `timeout:`.
 
@@ -706,6 +710,8 @@ PostHog::Logging.logger = Rails.logger
 ```
 
 ## Test helpers
+
+Set `test_mode: true` in your test suite. The exit flush runs after WebMock is turned off, so queued test events would otherwise be sent to PostHog.
 
 When `test_mode: true`, events remain queued. You can inspect and clear the queue in tests:
 
