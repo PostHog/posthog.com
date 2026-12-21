@@ -83,6 +83,6 @@ If you see a recent conversation or a booked meeting, check with the sales rep b
 
 For an account at `1. New Account` or `2. Onboarding Initiated`, set **Onboarding Pipeline** to `3. Onboarding Completed`. We didn't refer the account, so skip the referral tag and `Sales Handoff`. Stage reactor removes the `onboarding lead` tag, adds `onboarding completed`, clears the Onboarding specialist, and records the completion date if it's empty. Leave the stage and dates in place. Clearing the stage can put the account back in the queue.
 
-Check that the sales owner appears on the account. If they're missing, flag it to the rep. A completed account with no owner can still get Scaled CS outreach.
+Completing onboarding stops the onboarding sequence. If the account stays unassigned, Scaled CS can still reach out when it meets the criteria for a signal.
 
 If it's a duplicate lead, ask Mine to double-check the logic.
