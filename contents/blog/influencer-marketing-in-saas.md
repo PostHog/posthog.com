@@ -89,7 +89,7 @@ In terms of the logistics, pretty much all of this gets discussed over email, an
 
 We almost always pay a flat rate per video, which is the standard anyway. Format matters more than the pricing structure. Long-form YouTube is still our strongest acquisition channel, while short-form on Instagram and TikTok does more for awareness than for signups.
 
-This works well for both parties because you can never really predict if someone is going to blow up. For example, with Theo, we were one of his first sponsors and we've been working with him for three years now. When we first sponsored him in 2023, he was nowhere as big as the 575K subscribers he has now. People who came from his videos have generated like $180K ARR from 2023 to date.
+This works well for both parties because you can never really predict if someone is going to blow up. For example, with Theo, we were one of his first sponsors and we've been working with him for three years now. When we first sponsored him in 2023, he was nowhere as big as the 575K subscribers he has now.
 
 We did try another model with ambassador programs but it didn't work. Or, at least, we haven't figured them out yet. We tried a retainer model called PostHog Ambassadors: a monthly fee in exchange for four videos a month. But I killed it recently because TODO.
 
