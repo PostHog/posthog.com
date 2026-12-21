@@ -4,7 +4,7 @@ date: 2026-12-21
 author:
   - cleo-lant
 featuredImage: >-
-  https://res.cloudinary.com/dmukukwp6/image/upload/steal_these_emails_website_12c7b0f989.png
+  https://res.cloudinary.com/dmukukwp6/image/upload/don_t_be_generic_website_d639d2cfdf.png
 featuredImageType: full
 tags:
   - Product engineers
