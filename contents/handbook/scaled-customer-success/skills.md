@@ -4,7 +4,9 @@ sidebar: Handbook
 showTitle: true
 ---
 
-These are the skills the <SmallTeam slug="scaled-customer-success">Scaled Customer Success team</SmallTeam> has built for work we do over and over, like researching an account before we write to it or following up after a call. The two you run yourself draft and never send: you read, edit, and send whatever they write. The rest are run by a workflow or a scout, and nobody runs them manually.
+The <SmallTeam slug="scaled-customer-success">Scaled Customer Success team</SmallTeam> uses two skills to research accounts and draft emails. You review, edit, and send the emails yourself. The email sequence runs two more skills to prepare audit notebooks for automated outreach.
+
+For the agents that check billing signals and survey responses on a schedule, see [Scouts in Workflows](/handbook/scaled-customer-success/workflows#scouts-that-feed-the-workflows).
 
 | Skill | Use it for | Where it lives | Owner |
 |---|---|---|---|
@@ -12,8 +14,6 @@ These are the skills the <SmallTeam slug="scaled-customer-success">Scaled Custom
 | [Customer call follow-up](#customer-call-follow-up) | The follow-up email after a customer call | The skills store on our internal PostHog project | <TeamMember name="Magda Olszewska" showOnlyFirstName /> |
 | [Onboarding setup audit](#onboarding-setup-audit-and-value-audit) | The setup and cost notebook a new account gets with the first outreach of the onboarding sequence | The skills store, run by the `Onboarding:: Email sequence` workflow | <TeamMember name="Daniel Danilov" showOnlyFirstName /> |
 | [Onboarding value audit](#onboarding-setup-audit-and-value-audit) | The notebook on getting more out of PostHog that goes with the second outreach | The skills store, run by the `Onboarding:: Email sequence` workflow | <TeamMember name="Daniel Danilov" showOnlyFirstName /> |
-| [Scaled CS signals](#scouts) | Finding unowned accounts above $20k ARR that just showed a billing moment | The skills store, run once a day by a scout | <TeamMember name="Magda Olszewska" showOnlyFirstName /> |
-| [Survey responses](#scouts) | Making sure a person sees a negative product survey response from an account nobody manages | The skills store, run every weekday by a scout | <TeamMember name="Magda Olszewska" showOnlyFirstName /> |
 
 When you build a skill the rest of the team should use, add a row and a section here.
 
@@ -198,12 +198,3 @@ Both run with read-only access inside one of the customer's projects, the organi
 Neither audit can read project settings, capture settings, ingestion warnings, or whether a feature flag is switched on, and the value audit can't read billing. Neither estimates what it can't read, and the setup audit's notebook lists what it didn't cover.
 
 [Daniel](/community/profiles/34722) owns both. They live in the skills store on our internal project (<PrivateLink url="https://us.posthog.com/project/2/skills/onboarding-setup-audit">setup audit</PrivateLink>, <PrivateLink url="https://us.posthog.com/project/2/skills/onboarding-value-audit">value audit</PrivateLink>), with a second copy on our EU project that the workflow uses for EU accounts. Publish every change to both. Keep each one a single file: the audit endpoint refuses a skill with extra files.
-
-## Scouts
-
-A scout is an agent that PostHog runs on a schedule in our internal project. Ours only record what they find, and an `Onboarding::` workflow reads each record and acts on it. Neither scout sends an email, posts to Slack, or changes an account itself.
-
-- **Scaled CS signals** (<PrivateLink url="https://us.posthog.com/project/2/skills/onboarding-scaled-cs-signals">`onboarding-scaled-cs-signals`</PrivateLink>, once a day) looks for billing moments on higher-paying accounts that nobody manages. [Scaled CS intervention](/handbook/scaled-customer-success/scaled-cs-intervention#the-billing-signals) lists the signals and who qualifies.
-- **Survey responses** (<PrivateLink url="https://us.posthog.com/project/2/skills/onboarding-survey-response-tasks">`onboarding-survey-response-tasks`</PrivateLink>, every weekday) reads negative product survey responses from accounts with no CSM, TAM, or AE. [Negative survey answers](/handbook/scaled-customer-success/scaled-cs-intervention#negative-survey-answers) covers what happens to each one.
-
-[Magda](/community/profiles/33065) owns both scouts. Ask in `#team-scaled-customer-success`.
