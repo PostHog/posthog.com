@@ -4,7 +4,9 @@ sidebar: Handbook
 showTitle: true
 ---
 
-> **Note:** This breakdown now also lives in PostHog as the Customer usage breakdown dashboard. Open it from the **Usage dashboard** property on the account in Customer Analytics, which picks the US or EU copy and fills in the organization and its projects. Don't press "Save filters" there, because that saves this customer's IDs for everyone. It has every chart under "What to pay attention to" below, plus member activity and billing limit changes, which Metabase doesn't have. The screenshots on this page still show Metabase.
+For US accounts, you can check usage directly in **Scaled CS: product usage** in Customer Analytics. For EU accounts, open **Usage dashboard** in the account properties. That link works for both regions and opens **Customer usage breakdown** with the right organization and projects selected. You can pin it in the left sidebar. Don't click **Save filters**, because that saves this customer's IDs for everyone.
+
+The screenshots below show Metabase. You can also use the [checklist](#what-to-pay-attention-to) with the PostHog dashboard, which includes member activity and billing limit changes.
 
 ### Summary
 
