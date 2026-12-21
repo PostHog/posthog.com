@@ -182,12 +182,14 @@ function UpNext(): JSX.Element {
 }
 
 function subscribeToCalendar(): void {
+    window.posthog?.capture('learn_community_action', { action: 'calendar_subscribe', calendar: 'apple_outlook' })
     window.location.href = `webcal://${window.location.host}${CALENDAR_PATH}`
 }
 
 // Google Calendar on the web ignores webcal:// links, so it gets its own "add by URL" link.
 // Google fetches the feed from its servers, so this does not work on localhost.
 function subscribeInGoogleCalendar(): void {
+    window.posthog?.capture('learn_community_action', { action: 'calendar_subscribe', calendar: 'google' })
     const feed = encodeURIComponent(`webcal://${window.location.host}${CALENDAR_PATH}`)
     window.open(`https://calendar.google.com/calendar/render?cid=${feed}`, '_blank', 'noopener,noreferrer')
 }
@@ -257,7 +259,16 @@ function Room({ hogs, channelName }: { hogs: number; channelName: string | null 
                     <Menu.Popup align="end">
                         <Menu.Item onClick={subscribeInGoogleCalendar}>Google Calendar</Menu.Item>
                         <Menu.Item onClick={subscribeToCalendar}>Apple or Outlook calendar</Menu.Item>
-                        <Menu.LinkItem href={CALENDAR_PATH} download="posthog-discord.ics">
+                        <Menu.LinkItem
+                            href={CALENDAR_PATH}
+                            download="posthog-discord.ics"
+                            onClick={() =>
+                                window.posthog?.capture('learn_community_action', {
+                                    action: 'calendar_subscribe',
+                                    calendar: 'ics_download',
+                                })
+                            }
+                        >
                             Download .ics file
                         </Menu.LinkItem>
                     </Menu.Popup>
