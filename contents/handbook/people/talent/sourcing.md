@@ -4,7 +4,7 @@ sidebar: Handbook
 showTitle: true
 ---
 
-Most of our hires still come from inbound – people who've read the handbook, tried the product, and decided they want to work here. That isn't changing. But we're hiring a lot, and as we scale we're opening more niche roles where the best people usually aren't out looking for a job. So the <SmallTeam slug="talent">Talent team</SmallTeam> goes out and finds them too. This section explains when to reach for it, how to do it well, and how to know if it's working.
+Most of our hires still come from inbound – people who've read the handbook, tried the product, and decided they want to work here. That isn't changing. But we're hiring a lot, and as we scale we're opening more niche roles where the best people usually aren't out looking for a job. So the <SmallTeam slug="talent">Talent team</SmallTeam> goes out and finds them too. This section explains when to source, how to do it well, and how to know if it's working.
 
 ## When To Source
 
