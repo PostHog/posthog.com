@@ -42,7 +42,7 @@ This week is about getting set up and learning how we talk about PostHog. You'll
 ## Week 2
 
 - Shadow more live calls and listen to more <PrivateLink url="https://us-26000.app.gong.io/home?workspace-id=8823646477612786274">Gong</PrivateLink> recordings. Check out our <PrivateLink url="https://app.buildbetter.app/folders/14521">Onboarding folder</PrivateLink> in BuildBetter for older calls, where you can also find sessions on productivity and workflows.
-- Explore Customer Analytics and the usage dashboard, which you open from the `Usage dashboard` property on an account. It replaced the Metabase dashboard. The [Metabase account analysis playbook](/handbook/onboarding/metabase-account-analysis#what-to-pay-attention-to) was written for Metabase, but its list of what to look for still applies. Take note of any questions you have to go through during in-person onboarding.
+- Open an account in Customer Analytics and use the [account analysis playbook](/handbook/onboarding/metabase-account-analysis) to review its usage. Bring any questions to in-person onboarding.
 - Try running through the [onboarding exercise](/handbook/customer-success/new-hire-onboarding-exercise) that <TeamMember name="Kaya Thomas" showOnlyFirstName /> designed to test your skills for working with customer accounts.
 - Towards the end of the week, schedule a demo and feedback session with Magda. We might need to do a couple of iterations over the next few weeks as you take on board feedback, don't worry if that's the case!
 - Get comfortable with the PostHog [Docs](/docs) around our main products.
@@ -66,7 +66,7 @@ Ideally, this will happen in Week 2-3, with the company of a few colleagues (dep
 
 Detailed training plan available in the <PrivateLink url="https://docs.google.com/document/d/1DvZm6o3mBeSxwgMh2X8JAuXCLrOCS8sJAVLjC0K9VT8/edit?tab=t.0">new hire onboarding checklist</PrivateLink>. This is a checklist for the Manager, you don't have to read it beforehand.
 
-- We'll start routing new leads to you at the end of week 2. Start to review these and reach out, using a shared booking link with someone else from your region so they can back you up in the first few weeks. This is a great option to practice and fail.
+- At the end of week 2, pick up accounts from the shared [onboarding queue](/handbook/scaled-customer-success/operations-and-processes#customer-analytics-view) in Customer Analytics. We write the first email ourselves for accounts with forecasted MRR of $600 or more. Share a booking link with someone in your region so they can join your first calls.
 
 ## Weeks 3-4
 
@@ -87,7 +87,7 @@ This is when you start working with your customers. Reach out, take the first ca
  - You lead customer calls on your own.
  - You should consistently craft a minimum of 10 outreach messages per day, without compromising on quality, style, or accuracy.
  - You don't let accounts fall through the cracks before their renewal.
- - To pass a qualified opportunity to Sales, [follow the referral instructions in Sales handover](/handbook/scaled-customer-success/sales-handover#lead-creation).
+ - To pass a qualified opportunity to Sales, use only the `ae referral` tag in Customer Analytics. [Sales handover](/handbook/scaled-customer-success/sales-handover#lead-creation) explains what to put in your note.
  - You shipped your first handbook PR. The point isn't the PR itself; it's that the handbook only stays useful if everyone adds to it. Not knowing something isn't a failing, but leaving it undocumented for the next person is.
  - You're sharing with the team. You're posting wins, learnings, opportunities for feedback, and anything else valuable in our shared channels. You were hired because we think you can improve our team, so don't be afraid to share opinions and approaches.
  - You've embraced PostHog's culture: You're the driver, you take initiative, prioritize your time well, and work independently.
