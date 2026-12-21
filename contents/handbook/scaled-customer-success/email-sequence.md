@@ -4,18 +4,18 @@ sidebar: Handbook
 showTitle: true
 ---
 
-Every automated onboarding email comes from one workflow, <PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c9f0-60a6-0000-af22-9cd658e27d6c/workflow">`Onboarding:: Email sequence`</PrivateLink>. It sends up to four emails (first outreach, second outreach, last chance, and graduation) in one run per account, and it moves the account through the **Onboarding Pipeline** stages as it goes. The days below count from the moment the account reaches `2. Onboarding Initiated`.
+We send up to four emails per account through <PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c9f0-60a6-0000-af22-9cd658e27d6c/workflow">`Onboarding:: Email sequence`</PrivateLink>. The workflow also updates the **Onboarding Pipeline**. Count the days below from the moment the account reaches `2. Onboarding Initiated`.
 
-Eligible, owner, booked call, and the other terms have exact meanings, listed in [Definitions](#definitions).
+To check why an email didn't go out, start with the [skip rules](#what-makes-an-email-skip) and [definitions](#definitions). If you're already talking to the customer, see [how to stop automation](#how-to-stop-automation).
 
 ## The journey at a glance
 
 | When | What happens |
 | -------- | -------- |
 | Entry at `1. New Account`, under $600 forecasted MRR | The first outreach (billing and setup) goes out about 30 minutes later, and the account moves to `2. Onboarding Initiated` |
-| Entry at `1. New Account`, $600 to $1,000 | The first outreach waits until 7 days before the next bill (30 days at most), then goes out the same way, and the account moves to `2. Onboarding Initiated` |
+| Entry at `1. New Account`, $600 to under $1,000 | The first outreach waits until 7 days before the next bill (30 days at most), then goes out the same way, and the account moves to `2. Onboarding Initiated` |
 | Entry at `1. New Account`, $1,000 and up | No automated email. A person writes the first outreach, and the account moves to `2. Onboarding Initiated` once that email syncs |
-| Day 14 | **Check-in status** is set on every account. Accounts between $500 and $600 also get the second outreach (getting more out of PostHog) |
+| Day 14 | **Check-in status** is set on every account. Accounts with forecasted MRR of $500 to under $600 can also get the second outreach (getting more out of PostHog) |
 | Day 28 | Last chance: a nudge to book a call, plus PostHog AI |
 | Day 49 | Graduation, only for accounts that had a call with us or replied. Most other accounts move to `3. Onboarding Completed` with no email |
 | Day 60 | `Onboarding:: Close out finished sequences` moves anything still at stage 2, with no email from the team in 14 days, to `3. Onboarding Completed` |
@@ -29,7 +29,7 @@ Every email skips an account that has an owner, has a referral tag, is opted out
 ### First outreach
 
 - **Who gets it:** an account that just reached `1. New Account`, is Eligible, is forecast under $1,000, and that the team has never emailed.
-- **When:** under $600, straight away. From $600 to $1,000, 7 days before the next bill, when the bill starts to matter to the customer. If that wait runs out at 30 days, the run carries on. Either way, the sequence then waits 30 minutes for the [audit notebook](#the-posthog-ai-audit-notebooks) and checks every rule again before it sends.
+- **When:** if the forecast is under $600, we start the audit right away. From $600 to under $1,000, we wait until 7 days before the next bill or 30 days after entry, whichever comes first. In both cases, we give the [audit notebook](#the-posthog-ai-audit-notebooks) 30 minutes to finish and check the rules again before sending.
 - **What it says:** who we are, the projected bill and its date, a link to book a call, and an audit of their cost and setup.
 - **Afterward:** the account moves to `2. Onboarding Initiated`, and the 14-day wait starts.
 - **If it's skipped:** the run ends and the account stays at `1. New Account` until a person emails it. An account is queued for the first outreach only once. If it changes during the wait (gets an owner, gets an email from the team, opts out, or stops being Eligible), it doesn't get the first outreach later.
@@ -38,7 +38,7 @@ An email from someone else at PostHog doesn't block the first outreach. Only an 
 
 ### Second outreach
 
-- **Who gets it:** an account still at stage 2 on day 14, forecast between $500 and $600, with no email from the team in the last 7 days.
+- **Who gets it:** an account still at stage 2 on day 14 with forecasted MRR of $500 to under $600. We must have emailed the account at least once, and our last email must have been at least 7 days ago.
 - **When:** day 14, after the same 30-minute notebook step and a second check of the rules.
 - **What it says:** what else their data could tell them, with an adoption audit and a link to book a call.
 - **Afterward:** nothing changes on the account. The run waits for day 28.
@@ -48,7 +48,7 @@ An email from someone else at PostHog doesn't block the first outreach. Only an 
 
 ### Last chance
 
-- **Who gets it:** an account still at stage 2 on day 28 with no email from the team in the last 7 days, no booked call, no canceled Stripe subscription, and that was never handed to sales.
+- **Who gets it:** an account still at stage 2 on day 28 that we last emailed at least 7 days ago. Skip it if there's a booked call, a canceled Stripe subscription, or a previous sales handoff.
 - **What it says:** the 8 weeks are nearly over, book a session now, and here's PostHog AI, MCP, and the Slack app for everyday questions.
 - **Afterward, sent or skipped:** the run waits for day 49.
 
@@ -58,7 +58,7 @@ On day 49 an account still at stage 2 goes one of three ways:
 
 | The account | What happens |
 | -------- | -------- |
-| Is engaged, has no booked call, and no email from the team in the last 7 days | Graduation email, then `3. Onboarding Completed` |
+| Is engaged, has no booked call, and last got an email from the team at least 7 days ago | Graduation email, then `3. Onboarding Completed` |
 | Doesn't qualify for the graduation email, and has no booked call, no referral tag, and no email from the team in the last 7 days | `3. Onboarding Completed` with no email |
 | Has a booked call, a referral tag, or an email from the team in the last 7 days | Stays at stage 2. The day 60 close-out or a person finishes it |
 
@@ -133,7 +133,7 @@ If the account has no Onboarding specialist, the teammate in From becomes it, th
 | Nobody to email | Skips | Skips | Skips | Skips |
 | Isn't Eligible | Skips | Not checked | Not checked | Not checked |
 | The team emailed it before | Skips if ever | Skips if in the last 7 days, or never | Skips if in the last 7 days, or never | Skips if in the last 7 days, or never |
-| Forecasted MRR | Needs under $1,000 | Needs $500 to $600 | Any | Any |
+| Forecasted MRR | Needs under $1,000 | Needs $500 to under $600 | Any | Any |
 | Has a booked call | Still sends | Still sends | Skips | Skips |
 | Was ever handed to sales | Not checked | Not checked | Skips | Not checked |
 | Stripe subscription is canceled | Skips (not Eligible) | Not checked | Skips | Not checked |
@@ -150,7 +150,7 @@ The second outreach, last chance, and graduation only go to an account the team 
 
 | Term | What it means |
 | -------- | -------- |
-| Eligible | **Onboarding Eligibility** reads `Eligible`. [Operations and processes](/handbook/scaled-customer-success/operations-and-processes#customer-analytics-view) lists what that takes. Because of the $500 floor, "under $600" in practice means $500 to $600. Once the account reaches stage 2 it reads `In progress`. |
+| Eligible | **Onboarding Eligibility** reads `Eligible`. [Operations and processes](/handbook/scaled-customer-success/operations-and-processes#customer-analytics-view) lists what that takes. Because of the $500 floor, "under $600" in practice means $500 to under $600. Once the account reaches stage 2 it reads `In progress`. |
 | Forecasted MRR | The billing forecast of this month's bill in dollars, in the **Forecasted MRR** property. The first outreach shows it to the customer. |
 | Owner | A CSM, Account executive, TAM, or Growth TAM relationship on the account. An Onboarding specialist isn't an owner. |
 | Referral tag | Any tag with `referral` in it, like `ae referral`. `Onboarding:: Stage reactor` also moves these accounts to `Sales Handoff`. |
