@@ -44,7 +44,7 @@ In advance of the SuperDay, we will need to do some additional prep to ensure th
 
 Once we've decided to hire, the talent partner prompts the offer:
 
--   Get final sign off from Tim. You can't prompt the offer until Tim has signed off.
+-   Get final sign off from Tim in the role's hiring team channel in Slack. You can't prompt the offer until Tim has signed off.
 -   Open the <PrivateLink url="https://ops.posthog.dev/proposed-hires">Ops platform</PrivateLink>, find the right requisition, and select **Create offer** on the right-hand side of the open role.
 -   Fill in all the required details for the offer and hit **Request review**.
 -   The rest of the <SmallTeam slug="talent">Talent team</SmallTeam> will get a Slack notification to be a second set of eyes on the offer details before it can be extended.
