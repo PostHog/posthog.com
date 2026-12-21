@@ -625,10 +625,21 @@ export function AppValue({ name }: { name: string }): JSX.Element {
     )
 }
 
-/** A link to a page for the reader's app, such as `to="environmentsUrl"`. */
-export function AppLink({ to, hash, children }: { to: string; hash?: string; children: React.ReactNode }): JSX.Element {
+/**
+ * A link to a page for the reader's app, such as `name="environmentsUrl"`. The prop isn't called `to`, because
+ * the link checker reads every `to="..."` in MDX as a URL.
+ */
+export function AppLink({
+    name,
+    hash,
+    children,
+}: {
+    name: string
+    hash?: string
+    children: React.ReactNode
+}): JSX.Element {
     const { values } = useValues()
-    const url = `${values[to]}${hash ? `#${hash}` : ''}`
+    const url = `${values[name]}${hash ? `#${hash}` : ''}`
     return url.startsWith('/') ? (
         <Link to={url}>{children}</Link>
     ) : (

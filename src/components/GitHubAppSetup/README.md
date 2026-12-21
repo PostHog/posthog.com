@@ -26,7 +26,7 @@ import { AppDetailsInput, AppClientIdInput, AppEnvironmentInput, AppWorkflowInpu
 | `<AppEnvironmentInput />` | The environment field. Empty means no environment. |
 | `<AppWorkflowInput />` | The workflow file and its trigger events. |
 | `<AppValue name="appName" />` | An inline value that the reader can click to copy. A placeholder, such as `<repo>`, is gray. A value for the reader's app is blue. |
-| `<AppLink to="environmentsUrl" hash="section">text</AppLink>` | A link for the reader's app. |
+| `<AppLink name="environmentsUrl" hash="section">text</AppLink>` | A link for the reader's app. |
 | `<AppWorkflowSnippet />` | The workflow job that gets a token for the app. |
 | `<AppPolicyValues />` | The values for the workload federation policy form. |
 | `<AppEnvironmentCheck />` | Live checks of the environment settings, with a **Check again** button. |

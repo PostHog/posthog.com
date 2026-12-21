@@ -48,7 +48,7 @@ Most of these steps require super administrator privileges on GitHub. Organizati
 
 ### 1. Create the app
 
-1. Open the <AppLink to="createAppUrl">form to create a GitHub App</AppLink>. This link fills in the name, the description, and the webhook, permission, and visibility settings that the page knows
+1. Open the <AppLink name="createAppUrl">form to create a GitHub App</AppLink>. This link fills in the name, the description, and the webhook, permission, and visibility settings that the page knows
 2. Make sure that these fields have the correct values:
    - **GitHub App name:** <AppValue name="appName" />
    - **Description:** <AppValue name="appDescription" />
@@ -66,14 +66,14 @@ After you create the app:
 
    <img src="https://brand.posthog.com/hoggies/star.png" alt="Star hoggie, the logo of the release apps" width="160" />
 
-2. On the app's <AppLink to="appUrl">**General** page</AppLink>, copy the **Client ID** and paste it in the card below. The next steps use it
+2. On the app's <AppLink name="appUrl">**General** page</AppLink>, copy the **Client ID** and paste it in the card below. The next steps use it
 
    <AppClientIdInput />
 
-3. Go to <AppLink to="appInstallUrl">**Install App**</AppLink> in the sidebar
+3. Go to <AppLink name="appInstallUrl">**Install App**</AppLink> in the sidebar
 4. Install the app in the PostHog organization, and select **Only select repositories** with only <AppValue name="fullRepo" />
 5. Add the client ID as an organization variable, so that the workflow can read it:
-   1. Open the <AppLink to="orgVariableUrl">form for a new organization variable</AppLink>. The link fills in the name
+   1. Open the <AppLink name="orgVariableUrl">form for a new organization variable</AppLink>. The link fills in the name
    2. Make sure that **Name** is <AppValue name="clientIdVariable" />
    3. Paste <AppValue name="clientId" /> in **Value**
    4. Under **Repository access**, select **Selected repositories**, and add only <AppValue name="fullRepo" />
@@ -87,7 +87,7 @@ An environment makes a person approve each run before the job gets a token. Use 
 
 In the settings of the repository:
 
-1. Go to <AppLink to="environmentsUrl">**Environments**</AppLink> and create a new environment named <AppValue name="environment" />
+1. Go to <AppLink name="environmentsUrl">**Environments**</AppLink> and create a new environment named <AppValue name="environment" />
 2. Configure protection rules:
    - **Required reviewers:** Add only <AppValue name="approverTeams" />. Each team needs at least read access to the repository to approve a run
    - **Prevent self-review:** **Check** this box
@@ -115,7 +115,7 @@ These are the values for the policy. The page fills in the environment ID after 
 
 <AppPolicyValues />
 
-1. Open the <AppLink to="appUrl">settings of your app</AppLink>. If the link shows a 404 error, open the [GitHub Apps page](https://github.com/organizations/PostHog/settings/apps) of the organization and click **Edit** next to your app
+1. Open the <AppLink name="appUrl">settings of your app</AppLink>. If the link shows a 404 error, open the [GitHub Apps page](https://github.com/organizations/PostHog/settings/apps) of the organization and click **Edit** next to your app
 2. In the sidebar, click **Credentials**, then click the **Workload federation** tab
 
    ![The Workload federation tab of an app, with the New policy button](https://res.cloudinary.com/dmukukwp6/image/upload/w_1100,c_limit,q_auto,f_auto/pasted_image_2026_12_19_T05_22_36_902_Z_c5bedab6be.png)
@@ -174,7 +174,7 @@ The org-wide Security Audit ruleset requires the Semgrep workflow on the default
 
 #### Repository PR bypass
 
-1. In the settings of the repository, go to <AppLink to="rulesetsUrl">**Rules** → **Rulesets**</AppLink>
+1. In the settings of the repository, go to <AppLink name="rulesetsUrl">**Rules** → **Rulesets**</AppLink>
 2. Open the ruleset that requires PRs (may have various names)
    1. If this ruleset doesn't exist, create one that requires PRs and reviews from the code owners
 3. Under **Bypass list**, click **Add bypass**
@@ -186,13 +186,13 @@ The org-wide Security Audit ruleset requires the Semgrep workflow on the default
 
 > **Don't add a Require signed commits rule at the repo level.** The [org-wide ruleset](/handbook/engineering/security/best-practices#commit-signing) already requires signed commits in every repo, and a duplicate repo rule only adds another bypass list to maintain. Note that this bypass exempts the app from the *pull request* requirement, not from signing: the org signing ruleset has no bypass actors, and workflows that create their commits through the GitHub API get them signed like any other.
 
-> **Check for classic branch protection too.** The steps above exempt the app in a ruleset, but a repository can also have classic branch protection under <AppLink to="branchesUrl">**Settings** → **Branches**</AppLink> → **Branch protection rules**, which GitHub enforces alongside rulesets and which has its own separate bypass list. If a classic rule requires pull requests, the push still fails with `protected branch 'main' check failed: Changes must be made through a pull request` even after the ruleset exemption. Remove the classic rule, since the ruleset already covers it, or add the app to its bypass settings as well.
+> **Check for classic branch protection too.** The steps above exempt the app in a ruleset, but a repository can also have classic branch protection under <AppLink name="branchesUrl">**Settings** → **Branches**</AppLink> → **Branch protection rules**, which GitHub enforces alongside rulesets and which has its own separate bypass list. If a classic rule requires pull requests, the push still fails with `protected branch 'main' check failed: Changes must be made through a pull request` even after the ruleset exemption. Remove the classic rule, since the ruleset already covers it, or add the app to its bypass settings as well.
 
 #### Tag protection ruleset
 
 Do this part only if users install or download the project from Git tags, such as the Go SDK, which Go modules resolve from tags. A changed or deleted tag changes what users install, so only the app can create, update, or delete release tags.
 
-1. In the settings of the repository, go to <AppLink to="rulesetsUrl">**Rules** → **Rulesets**</AppLink>
+1. In the settings of the repository, go to <AppLink name="rulesetsUrl">**Rules** → **Rulesets**</AppLink>
 2. Click **New ruleset** → **New tag ruleset** (see the [posthog-go tags ruleset](https://github.com/PostHog/posthog-go/settings/rules/29483491) as an example)
 3. Set **Ruleset name** to `tags` and **Enforcement status** to **Active**
 4. Under **Bypass list**, click **Add bypass** and add:
@@ -210,8 +210,8 @@ Do this part only if users install or download the project from Git tags, such a
 
 If a workflow gets the token for an app with a private key, such as the <AppValue name="privateKeySecret" /> secret, follow these steps to move it to a workload federation policy. Fill in the details of the app at the top of [Setting up an app](#setting-up-an-app) first.
 
-1. <AppLink to="privateKeySearchUrl">Search the repository's workflows</AppLink> for `PRIVATE_KEY` to find all the workflows that use the private key
-2. Copy the app's **Client ID** from its <AppLink to="appUrl">**General** page</AppLink> and paste it in the card below:
+1. <AppLink name="privateKeySearchUrl">Search the repository's workflows</AppLink> for `PRIVATE_KEY` to find all the workflows that use the private key
+2. Copy the app's **Client ID** from its <AppLink name="appUrl">**General** page</AppLink> and paste it in the card below:
 
    <AppClientIdInput />
 
@@ -220,10 +220,10 @@ If a workflow gets the token for an app with a private key, such as the <AppValu
 4. Change the token steps in the workflows, as in [step 4](#4-get-the-token-in-the-workflow), and merge the change
 5. Run each workflow and make sure that every token step passes
 6. Delete the <AppValue name="appIdSecret" /> and <AppValue name="privateKeySecret" /> secrets. They can be in the environment or in the repository, so look in both:
-   - In <AppLink to="environmentsUrl">**Environments**</AppLink>, click the environment, then look under **Environment secrets**
-   - In <AppLink to="secretsUrl">**Secrets and variables** → **Actions**</AppLink>, look under **Repository secrets**
+   - In <AppLink name="environmentsUrl">**Environments**</AppLink>, click the environment, then look under **Environment secrets**
+   - In <AppLink name="secretsUrl">**Secrets and variables** → **Actions**</AppLink>, look under **Repository secrets**
 7. Remove the private key from the app. GitHub doesn't let you delete the last private key of an app, so replace it with a key that nobody keeps:
-   1. In the <AppLink to="appUrl">settings of the app</AppLink>, click **Credentials** in the sidebar, then click the **Key pairs** tab
+   1. In the <AppLink name="appUrl">settings of the app</AppLink>, click **Credentials** in the sidebar, then click the **Key pairs** tab
    2. Generate a new key. Your browser downloads it
    3. Delete all the other keys in the list
    4. Delete the downloaded key file without opening or copying it
