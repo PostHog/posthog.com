@@ -2048,6 +2048,10 @@ export const handbookSidebar = [
                         url: '/handbook/support/support-smes',
                     },
                     {
+                        name: 'Support squads',
+                        url: '/handbook/support/support-squads',
+                    },
+                    {
                         name: 'Support zero time',
                         url: '/handbook/support/support-zero',
                     },
