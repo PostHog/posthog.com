@@ -38,6 +38,7 @@ import {
     TrendChart,
 } from 'components/Products/AskPostHog/ProductAnalytics'
 import { getTool } from '../../data/tools'
+import { StepLink } from 'components/Products/HowItWorks'
 import { PRODUCT_COLORS } from 'constants/productColors'
 import hedgehogChartPng from 'hoggies/chart.png'
 import hedgehogIpadPng from 'hoggies/ipad.png'
@@ -149,6 +150,41 @@ export const productAnalytics = {
         prompt: 'How many people used the new search this week, by plan?',
         reply: <ProductAnalyticsMCPReply />,
     },
+    howItWorks: [
+        {
+            title: 'Collect the context',
+            description: (
+                <>
+                    You add PostHog to your website or app. Everything a user does, like clicking a button or submitting
+                    a form, is logged as an event. Events include properties you can define, like{' '}
+                    <code>free_plan_user</code>.
+                </>
+            ),
+            image: 'https://res.cloudinary.com/dmukukwp6/image/upload/step_1_ec91c0d70b.png',
+        },
+        {
+            title: 'Track your key metrics',
+            description: (
+                <>
+                    We build a profile of every user and team that you can query. Ask{' '}
+                    <StepLink to="/ai">PostHog AI</StepLink> to build insights and dashboards to track your key metrics,
+                    or connect our <StepLink to="/docs/model-context-protocol">MCP</StepLink> to use your agent.
+                </>
+            ),
+            image: 'https://res.cloudinary.com/dmukukwp6/image/upload/step_2_a2507be9c6.png',
+        },
+        {
+            title: 'Give context to your agent',
+            description: (
+                <>
+                    Every insight is context your agent can use. Enable{' '}
+                    <StepLink to="/self-driving">Self-driving</StepLink> and PostHog automatically identifies problems
+                    and opportunities for you, which you can pass to your agent.
+                </>
+            ),
+            image: 'https://res.cloudinary.com/dmukukwp6/image/upload/step_3_5e1bd9bc02.png',
+        },
+    ],
     opinions: [
         'Insights should help your agents ship',
         "Product data alone isn't enough",

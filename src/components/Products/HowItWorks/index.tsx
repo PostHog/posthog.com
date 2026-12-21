@@ -5,8 +5,9 @@ import { Card } from 'components/UI/Card'
 import { Carousel } from 'components/UI/Carousel'
 import { SectionHeading } from 'components/Products/ReaderViewProduct/helpers'
 import { SOURCES_URL, useSourceCountLabel } from 'components/Home/DataStory/sourceCount'
+import { useCurrentProduct } from 'components/Products/ProductRedesign/context'
 
-const StepLink = ({ to, children }: { to: string; children: React.ReactNode }): JSX.Element => (
+export const StepLink = ({ to, children }: { to: string; children: React.ReactNode }): JSX.Element => (
     <Link to={to} state={{ newWindow: true }} className="font-semibold text-primary underline underline-offset-2">
         {children}
     </Link>
@@ -14,7 +15,13 @@ const StepLink = ({ to, children }: { to: string; children: React.ReactNode }): 
 
 const SourceCountLink = (): JSX.Element => <StepLink to={SOURCES_URL}>{useSourceCountLabel()} other tools</StepLink>
 
-const STEPS: { title: string; description: React.ReactNode; image: `https://res.cloudinary.com/${string}` }[] = [
+export type HowItWorksStep = {
+    title: string
+    description: React.ReactNode
+    image: `https://res.cloudinary.com/${string}`
+}
+
+const STEPS: HowItWorksStep[] = [
     {
         title: 'Get the data in',
         description: (
@@ -55,6 +62,7 @@ const STEPS: { title: string; description: React.ReactNode; image: `https://res.
 ]
 
 export default function HowItWorks(): JSX.Element {
+    const steps: HowItWorksStep[] = useCurrentProduct()?.howItWorks ?? STEPS
     return (
         <>
             <SectionHeading>How it works</SectionHeading>
@@ -67,7 +75,7 @@ export default function HowItWorks(): JSX.Element {
                 dots={false}
                 slideClassName="!basis-80 max-w-full"
             >
-                {STEPS.map(({ title, description, image }, index) => (
+                {steps.map(({ title, description, image }, index) => (
                     <Card.Root key={title} className="h-full overflow-hidden">
                         <Card.Header className="gap-2">
                             <Card.Title>
