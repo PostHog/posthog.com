@@ -139,6 +139,8 @@ Enterprise customers will also receive 1-2 hours of bespoke training per quarter
 
 Customer lifecycle handoff/ownership is described in the [sales and customer success overview](/handbook/growth/sales/overview#who-the-sales--cs-team-are).
 
+When a sales-assisted deal closes, request the complimentary [FDE implementation audit](/handbook/forward-deployed-engineering/working-with-sales-and-cs#fde-implementation-audit-for-sales-assisted-deals), so the CSM inherits a setup that is production-ready. If the customer needs more hands-on help after that, see [how to get an FDE involved](/handbook/forward-deployed-engineering/how-to-get-fde-involved).
+
 
 
 

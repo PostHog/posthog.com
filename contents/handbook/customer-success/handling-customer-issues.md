@@ -82,6 +82,8 @@ Escalate to support or the [relevant engineering team](/handbook/engineering/fea
 
 Our <SmallTeam slug="support">support team</SmallTeam> are technical engineers and handle most tickets. When in doubt, escalate to support.
 
+Some issues aren't a PostHog bug, but a problem with how the customer implemented PostHog. If fixing it needs more hands-on work than you or support can give, see [how to get an FDE involved](/handbook/forward-deployed-engineering/how-to-get-fde-involved).
+
 If you're escalating to support, assign the ticket to the <SmallTeam slug="support">support team</SmallTeam>.
 
 If you're escalating to engineering, [assign the ticket to that team](/handbook/support/posthog-support#escalating-a-ticket) and check the team tag makes sense.
