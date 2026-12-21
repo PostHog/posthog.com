@@ -97,7 +97,7 @@ We did try another model with ambassador programs but it didn't work. Or, at lea
 
 Generally, the longer term we work with someone, the more value we get on that partnership.
 
-Our best-value partners in 2026 were two mid-sized technical creators who started as small tests in 2025. They got bigger deals this year and kept their quality. Each customer still active after two to three months cost us $60–90 with them, against roughly $500 across the whole program.
+Our best-value partners in 2026 were two mid-sized technical creators who started as small tests in 2025. They got bigger deals this year and kept their quality.
 
 Revenue also arrives late. Creator signups from the first half of 2025 brought in $8k in their first 90 days and $248k to date, so a partnership judged at 90 days looks like a failure.
 
