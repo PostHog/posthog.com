@@ -79,11 +79,11 @@ Interestingly, across people who use both, Claude calls `execute-sql` a lot more
 If you compare MCP tool calls with UI pageviews, you get a sense of what products are more used by one or the other. 
 
 - UI-dominant products include: replay (0.04 MCP tool calls per UI pageview), dashboards (0.06), web analytics (0.07), and surveys (0.07).
-- Agent-heavy products include [logs](/logs) (1.10), [error tracking](/error-tracking) (0.61), insights (0.50), and [warehouse](/context-warehouse)/[CDP](/cdp) (0.50).
+- Agent-heavy products include [logs](/logs) (1.10), [error tracking](/error-tracking) (0.61), insights (0.50), and [warehouse](/context-warehouse)/[CDP](/cdp) (0.49).
 
 Although this undercounts unassignable SQL tool calls, the split is clear: watching and browsing happens in the UI; investigating and debugging happen with AI.
 
-<iframe title="MCP tool calls per UI pageview, by product" allowfullscreen width="100%" height="450" frameborder="0" loading="lazy" src="https://us.posthog.com/embedded/skk_vfnHHzRkJzo62kMqZvZADWCJ5g"></iframe>
+![Humans watch, agents dig](https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/humans_watch_agents_dig_7e1a278eb5.png)
 
 ## The surface shapes the work
 
