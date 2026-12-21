@@ -7,13 +7,13 @@ const hogImage = (file: string): string => `https://res.cloudinary.com/dmukukwp6
 export default function ChipLinks(): JSX.Element {
     return (
         <div className="flex flex-wrap items-center gap-2">
-            <Chip href="/community/profiles/30200" image={hogImage('night_hog_219fff00f3.png')}>
+            <Chip to="/community/profiles/30200" image={hogImage('night_hog_219fff00f3.png')}>
                 Night hog
             </Chip>
-            <Chip href="/docs" icon={<IconBook />}>
+            <Chip to="/docs" icon={<IconBook />}>
                 Docs
             </Chip>
-            <Chip href="https://github.com/PostHog/posthog" icon={<IconGithub />}>
+            <Chip to="https://github.com/PostHog/posthog" external icon={<IconGithub />}>
                 GitHub
             </Chip>
         </div>

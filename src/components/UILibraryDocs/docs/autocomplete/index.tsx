@@ -7,11 +7,14 @@ import Basic from './Basic'
 import basicSource from '!!../../rawSourceLoader!./Basic.tsx?raw'
 import Groups from './Groups'
 import groupsSource from '!!../../rawSourceLoader!./Groups.tsx?raw'
-
-const containerType = 'HTMLElement | ShadowRoot | RefObject | null'
-
 import Sizes from './Sizes'
 import sizesSource from '!!../../rawSourceLoader!./Sizes.tsx?raw'
+
+const sizeType = "'sm' | 'md' | 'lg'"
+const sizeDescription = 'Sets the text size, padding, and control height.'
+const appearanceType = "'inset' | 'line'"
+const appearanceDescription =
+    'Sets the field shape. Keep inset for forms. Use line for light or inline editing, such as renaming in place, filters, and quick settings.'
 
 export const doc: ComponentDoc = {
     slug: 'autocomplete',
@@ -24,14 +27,15 @@ export const doc: ComponentDoc = {
             id: 'basic',
             title: 'Basic',
             description:
-                'The user can type any text. The list shows the items that match. The value does not have to be one of the items.',
+                'Autocomplete takes options, a label, and an icon. The user can type any text. The list shows the options that match. The value does not have to be one of the options.',
             Component: Basic,
             source: basicSource,
         },
         {
             id: 'groups',
             title: 'Groups',
-            description: 'Pass grouped items to Root. Each group shows a heading above its items.',
+            description:
+                'Use groups when the suggestions come from different sections. Give each entry a label and its own options. The label shows above its options.',
             Component: Groups,
             source: groupsSource,
         },
@@ -58,59 +62,50 @@ export const doc: ComponentDoc = {
     ],
     props: [
         {
-            component: 'Autocomplete.InputGroup',
+            component: 'Autocomplete',
             rows: [
                 {
-                    name: 'size',
-                    type: "'sm' | 'md' | 'lg'",
-                    defaultValue: "'md'",
-                    description: 'Sets the text size, padding, and control height.',
+                    name: 'options',
+                    type: 'readonly string[] | readonly { label: string; options: readonly string[] }[]',
+                    description:
+                        'The items in the list. Required. An entry with a label and options is a group. Make all entries groups, or none.',
                 },
+                { name: 'label', type: 'ReactNode', description: 'The label above the input.' },
+                { name: 'description', type: 'ReactNode', description: 'Help text below the input.' },
+                { name: 'error', type: 'ReactNode', description: 'An error message. Also marks the input as invalid.' },
+                {
+                    name: 'validate',
+                    type: '(value, formValues) => string | string[] | null',
+                    description:
+                        'Returns an error message, or null when the text is valid. It can be async, but an async check does not stop a submit.',
+                },
+                { name: 'placeholder', type: 'string', description: 'Text in the empty input.' },
+                {
+                    name: 'emptyText',
+                    type: 'ReactNode',
+                    defaultValue: "'No results'",
+                    description: 'Text in the list when no item matches.',
+                },
+                { name: 'icon', type: 'ReactNode', description: 'An icon before the input.' },
+                { name: 'size', type: sizeType, defaultValue: "'md'", description: sizeDescription },
                 {
                     name: 'appearance',
-                    type: "'inset' | 'line'",
+                    type: appearanceType,
                     defaultValue: "'inset'",
-                    description:
-                        'Sets the field shape. Keep inset for forms. Use line for light or inline editing, such as renaming in place, filters, and quick settings.',
+                    description: appearanceDescription,
                 },
-            ],
-        },
-        {
-            component: 'Autocomplete.Clear',
-            rows: [
+                { name: 'value', type: 'string', description: 'Controls the text in the input.' },
+                { name: 'defaultValue', type: 'string', description: 'Sets the initial text in the input.' },
+                { name: 'onValueChange', type: '(value: string) => void', description: 'Receives the new text.' },
+                { name: 'disabled', type: 'boolean', description: 'Blocks the input.' },
+                { name: 'required', type: 'boolean', description: 'Makes the user fill in the input.' },
+                { name: 'name', type: 'string', description: 'The name of the value in a form.' },
                 {
                     name: 'aria-label',
                     type: 'string',
-                    defaultValue: "'Clear'",
-                    description: 'The accessible name of the clear button.',
+                    description: 'The accessible name of the input. Use it when there is no label.',
                 },
-            ],
-        },
-        {
-            component: 'Autocomplete.Empty',
-            rows: [
-                {
-                    name: 'children',
-                    type: 'ReactNode',
-                    defaultValue: "'No results'",
-                    description: 'The message when no item matches the input.',
-                },
-            ],
-        },
-        {
-            component: 'Autocomplete.Popup',
-            rows: [
-                {
-                    name: 'sideOffset',
-                    type: 'number',
-                    defaultValue: '4',
-                    description: 'The gap between the input and the popup, in pixels.',
-                },
-                {
-                    name: 'container',
-                    type: containerType,
-                    description: 'The element that the popup renders into. The default is the document body.',
-                },
+                { name: 'className', type: 'string', description: 'Classes for the input group.' },
             ],
         },
     ],

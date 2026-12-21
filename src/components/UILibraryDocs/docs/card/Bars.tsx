@@ -7,10 +7,7 @@ import { Snippet } from 'components/UI/Snippet'
 export default function Bars(): JSX.Element {
     return (
         <div className="grid gap-4 @2xl:grid-cols-2">
-            <Card.Root appearance="solid">
-                <Card.TitleBar icon={<IconCart className="text-red" />} meta="cart 0">
-                    Your product
-                </Card.TitleBar>
+            <Card appearance="solid" title="Your product" icon={<IconCart className="text-red" />} meta="cart 0">
                 <div className="flex flex-col gap-1">
                     <span className="text-15 font-semibold">Hogzilla sticker</span>
                     <span className="text-sm text-secondary">Matte, glossy, or holographic.</span>
@@ -24,11 +21,8 @@ export default function Bars(): JSX.Element {
                     <Snippet.Inline>posthog.capture()</Snippet.Inline>
                     <span>8 events</span>
                 </Card.StatusBar>
-            </Card.Root>
-            <Card.Root>
-                <Card.TitleBar icon={<IconGraph className="text-blue" />} meta="8 events by type">
-                    Ingestion
-                </Card.TitleBar>
+            </Card>
+            <Card title="Ingestion" icon={<IconGraph className="text-blue" />} meta="8 events by type">
                 <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-sm">
                     {[
                         ['click', 5],
@@ -41,7 +35,7 @@ export default function Bars(): JSX.Element {
                         </li>
                     ))}
                 </ul>
-            </Card.Root>
+            </Card>
         </div>
     )
 }

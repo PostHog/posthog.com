@@ -6,19 +6,17 @@ import { Button } from 'components/UI/Button'
 export default function NoResults(): JSX.Element {
     const [reset, setReset] = useState(false)
     return (
-        <EmptyState.Root outlined>
-            <EmptyState.Icon>
-                <IconSearch />
-            </EmptyState.Icon>
-            <EmptyState.Title>{reset ? 'Search cleared' : 'No results found'}</EmptyState.Title>
-            <EmptyState.Description>
-                {reset ? 'Enter a new search to find a team member.' : 'Try a different search or clear the filters.'}
-            </EmptyState.Description>
-            <EmptyState.Actions>
-                <Button appearance="raised" onClick={() => setReset(true)}>
-                    Reset filters
-                </Button>
-            </EmptyState.Actions>
-        </EmptyState.Root>
+        <EmptyState
+            outlined
+            icon={<IconSearch />}
+            title={reset ? 'Search cleared' : 'No results found'}
+            description={
+                reset ? 'Enter a new search to find a team member.' : 'Try a different search or clear the filters.'
+            }
+        >
+            <Button appearance="raised" onClick={() => setReset(true)}>
+                Reset filters
+            </Button>
+        </EmptyState>
     )
 }

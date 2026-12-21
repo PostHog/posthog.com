@@ -9,6 +9,7 @@ import {
     DOCS_SILHOUETTE,
     TALK_TO_A_HUMAN_SILHOUETTE,
     WHY_POSTHOG_SILHOUETTE,
+    LEARN_SILHOUETTE,
     HANDBOOK_SILHOUETTE,
     NEWSLETTER_SILHOUETTE,
     STORE_SILHOUETTE,
@@ -79,6 +80,12 @@ export const useProductLinks = () => {
                 label: 'Docs',
                 Icon: <GlassIcon path={DOCS_SILHOUETTE} fillRule="evenodd" />,
                 url: '/docs',
+                source: 'desktop',
+            },
+            {
+                label: 'Learn',
+                Icon: <GlassIcon path={LEARN_SILHOUETTE} />,
+                url: '/learn',
                 source: 'desktop',
             },
             {

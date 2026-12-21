@@ -61,7 +61,7 @@ Available client options:
 | `test_mode` | Boolean | `false` | Keep events queued and do not send them. Useful for tests. |
 | `sync_mode` | Boolean | `false` | Send events synchronously on the calling thread. Useful in forking environments like Sidekiq and Resque. |
 | `on_error` | Proc | no-op | Callback called as `on_error.call(status, error)` for API or serialization errors. |
-| `feature_flags_polling_interval` | Integer | `30` | Seconds between local feature flag definition polls. |
+| `feature_flags_polling_interval` | Numeric | `30` | Seconds between local feature flag definition polls. The minimum is 5. A lower value, including a negative one, is raised to 5 with a warning. Set to `0` or `nil` to disable automatic polling. Definitions still load once at startup, and `reload_feature_flags` refreshes them. If you leave the option out, the default is 30 seconds. |
 | `feature_flag_request_timeout_seconds` | Integer | `3` | Timeout, in seconds, for feature flag requests. |
 | `feature_flag_request_max_retries` | Integer | `1` | Retries after transient flag request failures. Set to `0` to disable. Retry waits add to calling-thread latency. |
 | `feature_flags_async_load` | Boolean | `false` | Load local flag definitions on the background polling thread instead of blocking client initialization. |

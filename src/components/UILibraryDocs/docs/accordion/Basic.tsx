@@ -17,15 +17,12 @@ const faqs = [
 
 export default function AccordionBasic(): JSX.Element {
     return (
-        <Accordion.Root className="max-w-xl" defaultValue={['what']}>
+        <Accordion className="max-w-xl" defaultValue={['what']}>
             {faqs.map((item) => (
-                <Accordion.Item key={item.value} value={item.value}>
-                    <Accordion.Header>
-                        <Accordion.Trigger>{item.question}</Accordion.Trigger>
-                    </Accordion.Header>
-                    <Accordion.Panel>{item.answer}</Accordion.Panel>
+                <Accordion.Item key={item.value} value={item.value} title={item.question}>
+                    {item.answer}
                 </Accordion.Item>
             ))}
-        </Accordion.Root>
+        </Accordion>
     )
 }

@@ -6,23 +6,18 @@ import { DemoColumn, DemoColumns } from 'components/UILibraryDocs/DemoLayout'
 function StateColumn({ appearance }: { appearance: FieldAppearance }): JSX.Element {
     return (
         <div className="flex flex-col gap-5">
-            <Field.Root>
-                <Field.Label>Empty</Field.Label>
+            <Field label="Empty">
                 <Field.Control appearance={appearance} placeholder="Project name" />
-            </Field.Root>
-            <Field.Root>
-                <Field.Label>Filled</Field.Label>
+            </Field>
+            <Field label="Filled">
                 <Field.Control appearance={appearance} defaultValue="Hedgebox" />
-            </Field.Root>
-            <Field.Root invalid>
-                <Field.Label>Invalid</Field.Label>
+            </Field>
+            <Field label="Invalid" error="A project with this name already exists.">
                 <Field.Control appearance={appearance} defaultValue="Hogflix" />
-                <Field.Error match>A project with this name already exists.</Field.Error>
-            </Field.Root>
-            <Field.Root disabled>
-                <Field.Label>Disabled</Field.Label>
+            </Field>
+            <Field label="Disabled" disabled>
                 <Field.Control appearance={appearance} defaultValue="Hogflix" />
-            </Field.Root>
+            </Field>
         </div>
     )
 }

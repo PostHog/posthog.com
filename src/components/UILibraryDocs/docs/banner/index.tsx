@@ -11,12 +11,14 @@ import withActionSource from '!!../../rawSourceLoader!./WithAction.tsx?raw'
 import Dismissible from './Dismissible'
 import dismissibleSource from '!!../../rawSourceLoader!./Dismissible.tsx?raw'
 
+const colorType = "ColorName | 'neutral' | 'info' | 'success' | 'warning' | 'error' | 'brand'"
+
 export const doc: ComponentDoc = {
     slug: 'banner',
     importPath: 'components/UI/Banner',
     importNames: ['Banner'],
     sourcePath: 'src/components/UI/Banner',
-    apiNote: <>Banner is a site component. Its parts accept standard HTML props unless listed below.</>,
+    apiNote: 'Banner is a site component.',
     examples: [
         {
             id: 'tones',
@@ -37,7 +39,7 @@ export const doc: ComponentDoc = {
             id: 'withaction',
             title: 'With an action',
             description:
-                'Use a small button for the action, and ButtonLink for navigation. The action moves below the body in narrow containers.',
+                'Use a small button for the action, and give it to for navigation. The action moves below the body in narrow containers.',
             Component: WithAction,
             source: withActionSource,
         },
@@ -45,7 +47,7 @@ export const doc: ComponentDoc = {
             id: 'dismissible',
             title: 'Dismissible notice',
             description:
-                'Use a close button when the user does not need the notice again, such as an announcement. The caller controls the dismissed state.',
+                'Use a close button when the user does not need the notice again, such as an announcement. The banner hides itself. Set dismissKey to keep it hidden on later visits.',
             Component: Dismissible,
             source: dismissibleSource,
         },
@@ -54,70 +56,43 @@ export const doc: ComponentDoc = {
         <StatusChoiceGuide key="guide" />,
         'Say the meaning in words, because the icon and the color are decorative.',
         <>
-            <Snippet.Inline>{'Close'}</Snippet.Inline> only calls <Snippet.Inline>{'onDismiss'}</Snippet.Inline>. Remove
-            the banner and remember the dismissal yourself.
+            A banner with <Snippet.Inline>{'onDismiss'}</Snippet.Inline> or{' '}
+            <Snippet.Inline>{'dismissKey'}</Snippet.Inline> has a close button and hides itself.{' '}
+            <Snippet.Inline>{'dismissKey'}</Snippet.Inline> also saves the dismissal in the browser, so use a new key
+            for each new notice.
         </>,
         'A banner is not announced to screen readers. If it appears after a user action, also announce it in a live region.',
     ],
     props: [
         {
-            component: 'Banner.Root',
+            component: 'Banner',
             rows: [
                 {
                     name: 'color',
-                    type: "ColorName | 'neutral' | 'info' | 'success' | 'warning' | 'error' | 'brand'",
+                    type: colorType,
                     defaultValue: "'neutral'",
                     description:
                         'A brand color, or a status alias for one. Sets the title strip tint, title color, and icon.',
                 },
-            ],
-        },
-        {
-            component: 'Banner.Icon',
-            rows: [
+                { name: 'title', type: 'ReactNode', description: 'The title, in a tinted header.' },
                 {
-                    name: 'children',
-                    type: 'ReactNode',
-                    defaultValue: 'Tone icon',
-                    description: 'Replaces the default status icon. Omit this part to remove the icon.',
+                    name: 'icon',
+                    type: 'ReactNode | false',
+                    defaultValue: 'status icon',
+                    description: 'Replaces the status icon. Set false to show no icon.',
                 },
-            ],
-        },
-        {
-            component: 'Banner.Title',
-            rows: [
+                { name: 'action', type: 'ReactNode', description: 'Buttons or links for the next step.' },
                 {
-                    name: 'children',
-                    type: 'ReactNode',
-                    description: 'The optional title in the tinted strip. Accepts div element props.',
+                    name: 'onDismiss',
+                    type: '() => void',
+                    description: 'Adds a close button. Called after the banner collapses and hides.',
                 },
-            ],
-        },
-        {
-            component: 'Banner.Content',
-            rows: [{ name: 'children', type: 'ReactNode', description: 'The notice body. Accepts div element props.' }],
-        },
-        {
-            component: 'Banner.Action',
-            rows: [
                 {
-                    name: 'children',
-                    type: 'ReactNode',
-                    description:
-                        'An action beside the body in wide containers. Use a small button. Accepts span element props.',
-                },
-            ],
-        },
-        {
-            component: 'Banner.Close',
-            rows: [
-                { name: 'onDismiss', type: '() => void', description: 'Called when the user presses Close.' },
-                {
-                    name: 'aria-label',
+                    name: 'dismissKey',
                     type: 'string',
-                    defaultValue: "'Dismiss notice'",
-                    description: 'Sets the accessible name.',
+                    description: 'Adds a close button and saves the dismissal in the browser under this key.',
                 },
+                { name: 'children', type: 'ReactNode', description: 'The message.' },
             ],
         },
     ],

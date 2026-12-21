@@ -169,12 +169,13 @@ export default function SourcePage({
                     <Section id="what-syncs" title={whatSyncs.title} intro={whatSyncs.intro}>
                         <div className="grid grid-cols-1 gap-4 @md:grid-cols-2 @5xl:grid-cols-4">
                             {whatSyncs.features.map((feature) => (
-                                <Card.Root key={feature.title} className="h-full">
-                                    <Card.TitleBar icon={<feature.Icon className="text-muted" />}>
-                                        {feature.title}
-                                    </Card.TitleBar>
-                                    <Card.Description>{feature.description}</Card.Description>
-                                </Card.Root>
+                                <Card
+                                    key={feature.title}
+                                    className="h-full"
+                                    title={feature.title}
+                                    icon={<feature.Icon className="text-muted" />}
+                                    description={feature.description}
+                                />
                             ))}
                         </div>
 
@@ -186,12 +187,13 @@ export default function SourcePage({
                                 }`}
                             >
                                 {whatSyncs.modes.map((mode) => (
-                                    <Card.Root key={mode.mode} className="h-full">
-                                        <Card.TitleBar icon={<mode.Icon className="text-muted" />}>
-                                            {mode.mode}
-                                        </Card.TitleBar>
-                                        <Card.Description>{mode.description}</Card.Description>
-                                    </Card.Root>
+                                    <Card
+                                        key={mode.mode}
+                                        className="h-full"
+                                        title={mode.mode}
+                                        icon={<mode.Icon className="text-muted" />}
+                                        description={mode.description}
+                                    />
                                 ))}
                             </div>
                         </div>
