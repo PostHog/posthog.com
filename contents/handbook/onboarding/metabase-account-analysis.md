@@ -132,7 +132,7 @@ After adding the credits, return to Stripe to ensure the changes were applied co
 
 
 #### Rectifying a failed invoice
-Watch this video <PrivateLink url="https://www.loom.com/share/9b79a7d8af5c4ef8b9dc6868a8d61837?sid=02debdf4-bdf3-4eb6-b3ef-f92fd1a6c707">Issuing a credit note (Loom)</PrivateLink>
+Watch this video: <PrivateLink url="https://www.loom.com/share/9b79a7d8af5c4ef8b9dc6868a8d61837?sid=02debdf4-bdf3-4eb6-b3ef-f92fd1a6c707">Issuing a credit note (Loom)</PrivateLink>
 
 Sometimes, you may notice that a customer has deliberately not paid their invoice due to an unexpected spike in product usage or because the bill exceeded their planned budget. In some cases, they haven’t reached out to us for help before the bill was renewed.
 

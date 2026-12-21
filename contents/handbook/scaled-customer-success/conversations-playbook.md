@@ -181,7 +181,7 @@ GROUP BY type ORDER BY interactions DESC
 
 </details>
 
-Lastly, if the customer is trending toward growth (usage, team expansion, increasing volume), it’s okay to mention pre-paid credits and the option of dedicated human support early. Framing it as “when you’re ready” gives them time to consider it and makes a future Sales handoff smoother.
+Lastly, if the customer is trending toward growth (usage, team expansion, increasing volume), it’s okay to mention prepaid credits and the option of dedicated human support early. Framing it as “when you’re ready” gives them time to consider it and makes a future Sales handoff smoother.
 
 ### No response?
 

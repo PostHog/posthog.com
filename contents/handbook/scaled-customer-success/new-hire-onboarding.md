@@ -132,16 +132,16 @@ Our customers are always central to our work. There’s time and space to work o
 
 **Staying up to date**
 
-Everything at PostHog changes really fast. That's how to keep up as a start:
+Everything at PostHog changes really fast. Here's how to keep up, for a start:
 
 - Follow `#team-scaled-customer-success`, our team channel, daily.
-- Follow #tell-posthog-anything and #demo-posthog-anything daily for general announcements.
-- Follow #group-cs-sales-support channel daily - it's crucial for all folks in customer-facing roles.
-- Stay on top of the #incidents channel to know what’s going on and be able to inform customers.
+- Follow `#tell-posthog-anything` and `#demo-posthog-anything` daily for general announcements.
+- Follow the `#group-cs-sales-support` channel daily - it's crucial for all folks in customer-facing roles.
+- Stay on top of the `#incidents` channel to know what’s going on and be able to inform customers.
 - From time to time, it’s worth taking a look at `#team-customer-success`, `#team-new-business-sales`, and `#team-product-led-sales` to get inspired by new ideas that other customer-facing folks implement, and what’s going on in general.
 - Read the [changelog](/changelog) to stay up to date with newly released products and features.
 - `#today-i-learned` set up by Daniel, great for sharing and learning new things.
-- Attend All-hands calls, and if you skip them for any reason, catch up with the recording. It lets you stay on top of the new features we release and our direction.
+- Attend All Hands calls, and if you skip them for any reason, catch up with the recording. It lets you stay on top of the new features we release and our direction.
 - Join `#sales-leads` and set a Slack keyword notification for "Referral from onboarding team" to see the leads we pass to Sales.
 - Slack also has a cool AI Recap feature - it might be helpful, same as using Slackbot to find relevant conversations.
 - Don’t let your product knowledge get stale - check docs, use the product.

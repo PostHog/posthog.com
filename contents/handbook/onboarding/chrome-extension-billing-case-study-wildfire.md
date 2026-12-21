@@ -46,7 +46,7 @@ If a customer is using a Chrome Extension without proper initialization, you wil
 
 #### 1. Extremely high `identify` event counts
 - `identify` makes up more than 70 to 90 percent of all events
-- Often accompanied by minimal actual user activity events (clicks, views, etc)
+- Often accompanied by minimal actual user activity events (clicks, views, etc.)
 
 #### 2. `/flags` usage is abnormally high
 - Feature flags represent a significant portion of the total volume or cost
