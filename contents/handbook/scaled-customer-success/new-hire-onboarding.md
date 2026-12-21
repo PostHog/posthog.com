@@ -18,7 +18,7 @@ Below is a rough plan for your first month - use it as a guide, not a contract. 
 
 - Familiarize yourself with [how we work at PostHog](/handbook/company/culture).
 - Meet with <TeamMember name="Magda Olszewska" showOnlyFirstName />, who will run through this plan and answer any questions you may have. In addition, come equipped to talk about any nuances around how you prefer to work (e.g., schedules, family time, etc.).
-- Set up relevant [tools](/handbook/growth/sales/sales-and-cs-tools) and check out [tools](/handbook/scaled-customer-success/scaled-customer-success-team#tooling) specific for the <SmallTeam slug="scaled-customer-success">Scaled Customer Success team</SmallTeam>.
+- Set up relevant [tools](/handbook/growth/sales/sales-and-cs-tools) and check out [tools](/handbook/scaled-customer-success/scaled-customer-success-team#tooling) specific to the <SmallTeam slug="scaled-customer-success">Scaled Customer Success team</SmallTeam>.
 - If you start on a Monday, join your first PostHog All Hands (at 4.30 pm UK/8.30 am PT) and be prepared to have a strong opinion on whether pineapple belongs on pizza.
 - If you start on a Monday, join your first sprint planning.
   - Before the meeting, we each post our update as a comment on the weekly <PrivateLink url="https://github.com/PostHog/company-internal/issues?q=is%3Aissue+%22%5BSPRINT%5D+Scaled+CS%22">`[SPRINT] Scaled CS` GitHub issue</PrivateLink>, so we are prepared for the discussion topics. Magda will assign you to it.
@@ -138,7 +138,7 @@ Everything at PostHog changes really fast. That's how to keep up as a start:
 - Follow #tell-posthog-anything and #demo-posthog-anything daily for general announcements.
 - Follow #group-cs-sales-support channel daily - it's crucial for all folks in customer-facing roles.
 - Stay on top of the #incidents channel to know what’s going on and be able to inform customers.
-- From time to time, it’s worth taking a look at `#team-customer-success`, `#team-new-business-sales`, and `#team-product-led-sales` to get inspired by new ideas that other customer-facing folks implement, and what’s going on in general
+- From time to time, it’s worth taking a look at `#team-customer-success`, `#team-new-business-sales`, and `#team-product-led-sales` to get inspired by new ideas that other customer-facing folks implement, and what’s going on in general.
 - Read the [changelog](/changelog) to stay up to date with newly released products and features.
 - `#today-i-learned` set up by Daniel, great for sharing and learning new things.
 - Attend All-hands calls, and if you skip them for any reason, catch up with the recording. It lets you stay on top of the new features we release and our direction.

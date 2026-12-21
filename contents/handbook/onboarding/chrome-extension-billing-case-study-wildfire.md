@@ -40,7 +40,7 @@ The Wildfire team applied the correct approach:
 5. **Used PostHog dashboard to monitor**
    The "My PostHog Billable Usage" dashboard showed real-time data to verify that fixes worked.
 
-### How to spot this in metabase
+### How to spot this in Metabase
 
 If a customer is using a Chrome Extension without proper initialization, you will often see the following patterns in the usage dashboard:
 

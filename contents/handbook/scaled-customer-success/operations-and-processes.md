@@ -57,7 +57,7 @@ Remember to add a short summary from meetings in a Note, and if you need to foll
 
 There are two paths for customers to progress through the onboarding process: those who engage with us in some way, and those who show little or no engagement.
 
-User engagement is tracked behind the scenes with the time stamp in Customer Analytics, thanks to which we can query relevant data. 
+User engagement is tracked behind the scenes with the timestamp in Customer Analytics, thanks to which we can query relevant data.
 
 For day-to-day operations, these are the statuses we use to track users in the **Onboarding Pipeline** property:
 
@@ -81,7 +81,7 @@ See [Email sequence](/handbook/scaled-customer-success/email-sequence) for who w
 -   Check and get familiar with the [Account health check](/handbook/customer-success/health-tracking) and the [Onboarding conversations](/handbook/scaled-customer-success/conversations-playbook) pages.
 -   Use our docs, and link to relevant information.
 -   Check the [Matching PostHog to a business type](/handbook/growth/sales/utilization-by-business-type) page to understand your customers better in general.
--   Check the **Tech Stack Signals** property on the account. It lists the competing tools the customer uses, each next to the matching PostHog product. For anything it misses, use Wappalyzer (browser or extension). Credentials available in 1password.
+-   Check the **Tech Stack Signals** property on the account. It lists the competing tools the customer uses, each next to the matching PostHog product. For anything it misses, use Wappalyzer (browser or extension). Credentials available in 1Password.
 
 ### How this is organized in Workflows
 
