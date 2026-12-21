@@ -7,19 +7,6 @@
     src: url('./art/PermanentMarker-latin.woff2') format('woff2');
 }
 
-/* Home sections ease in as they scroll into view. With reduced motion they are simply there. */
-@media (prefers-reduced-motion: no-preference) {
-    .learn-reveal {
-        opacity: 0;
-        transform: translateY(24px);
-        transition: opacity 0.5s ease-out, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-    .learn-reveal.is-revealed {
-        opacity: 1;
-        transform: none;
-    }
-}
-
 .learn-board-piece {
     transition: filter 150ms ease-out;
 }
