@@ -49,7 +49,7 @@ Here you can:
 
 ## Searching the schema sidebar
 
-The schema sidebar supports searching by name and filtering by materialization status. Type in the search field to filter tables and views by name.
+The schema sidebar supports searching by name and filtering by materialization status and certification. Type in the search field to filter tables and views by name.
 
 For [materialized views](/docs/data-warehouse/views/materialize), you can also filter by run status using search tokens:
 
@@ -57,9 +57,14 @@ For [materialized views](/docs/data-warehouse/views/materialize), you can also f
 - `status:running` — show only views currently running
 - `status:completed` — show only views whose last run succeeded
 
-Combine status filters with name searches. For example, `orders status:failed` shows failed views with "orders" in their name. You can also use the funnel icon next to the search field to toggle status filters.
+To filter tables and views by [certification](/docs/semantic-layer/certifications-and-relationships#table-certifications), use these search tokens:
 
-Status filters apply to the PostHog Warehouse sidebar and the **Models** tab but not to direct connections.
+- `certification:certified` — show only certified tables and views
+- `certification:deprecated` — show only deprecated tables and views
+
+Combine filters with each other and with name searches. For example, `orders status:failed` shows failed views with "orders" in their name. You can also use the funnel icon next to the search field to toggle filters. If you select more than one value in a filter, the sidebar shows items that match any of them.
+
+Status filters apply to the PostHog Warehouse sidebar and the **Models** tab. Certification filters apply to the PostHog Warehouse sidebar. Neither filter applies to direct connections.
 
 ## Working with multiple queries
 
