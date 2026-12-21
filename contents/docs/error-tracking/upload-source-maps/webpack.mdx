@@ -16,6 +16,8 @@ import WizardSection from './_snippets/wizard-section.mdx'
   npm install @posthog/webpack-plugin
   ```
 
+  `webpack` is an optional peer dependency of `@posthog/webpack-plugin`, so your package manager doesn't warn when `webpack` isn't installed.
+
 </Step>
 <Step title="Add PostHog plugin to your Webpack config" badge="required">
 
@@ -43,7 +45,7 @@ import WizardSection from './_snippets/wizard-section.mdx'
   }
   ```
 
-  If the source map upload fails, the plugin fails the build. When `deleteAfterUpload` is enabled, the plugin first deletes the source maps so they don't ship. To log the error and continue the build instead, set `sourcemaps.failOnError` to `false`. Watch builds always log the error and keep running.
+  If the source map upload fails, the plugin fails the build. When `deleteAfterUpload` is enabled, the plugin first deletes the source maps so they don't ship. To log the error and continue the build instead, set `sourcemaps.failOnError` to `false`. If the plugin can't delete the source maps, it fails the build even when `failOnError` is `false`, so the source maps don't ship. Watch builds always log the error and keep running.
 
   Where you should set the following environment variables:
 
