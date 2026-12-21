@@ -1,5 +1,6 @@
 ---
-title: Marketing Analytics
+title: Marketing analytics
+description: Connect Google Ads, Meta Ads, LinkedIn Ads, and other ad platforms to PostHog to see cost, clicks, and conversions for each campaign next to your product data.
 sidebar: Docs
 showTitle: true
 availability:
@@ -10,31 +11,32 @@ availability:
 
 import { ProductScreenshot } from "components/ProductScreenshot";
 
+Marketing analytics shows what you spend on ads and what that spend brings in. You connect your ad platforms to PostHog, and the [marketing analytics dashboard](https://app.posthog.com/marketing) combines their campaign, cost, and click data with the conversions PostHog tracks from your events.
+
+An ad platform is a third-party service where you run your ads, such as Google Ads, Meta Ads, or LinkedIn Ads. PostHog is not an ad platform. See the [supported ad platforms](#native-sources).
+
+On this page:
+
+- [Getting started](#getting-started) – Connect your first ad platform
+- [Marketing dashboard](#marketing-dashboard) – Read the chart, the campaign table, and the top-line metrics
+- [Conversion goals](#conversion-goals) and [attribution](#attribution) – Choose what counts as a conversion and which campaign gets the credit
+- [Column definitions](/docs/web-analytics/marketing-analytics-schema) – Formulas and the ad platform fields behind each column
+
 <CalloutBox icon="IconFlask" title="Beta feature" type="action">
 
-This feature is currently an opt-in beta. You can enable it on the [feature previews settings page](https://app.posthog.com/settings/user-feature-previews#marketing-analytics). Please leave a comment on this page if you have feedback or questions, or leave feedback via the in-app support modal.
-
-</CalloutBox>
-
-**Marketing Analytics** enables you to track marketing campaigns, costs, and performance from multiple advertising platforms in your [Marketing Analytics dashboard](https://app.posthog.com/web/marketing).
-
-On this page, an advertising platform (or ad platform) is a third-party service where you run your ads, such as Google Ads, Meta Ads, or LinkedIn Ads. PostHog is not an ad platform. You connect your ad platforms to PostHog, and PostHog combines their campaign and cost data with your PostHog event data.
-
-<CalloutBox icon="IconInfo" title="Column definitions" type="fyi">
-
-For detailed column definitions, formulas, and platform field mappings, see [Column definitions](/docs/web-analytics/marketing-analytics-schema).
+Marketing analytics is in beta. If you don't see it in your project, turn it on in the [feature previews settings](https://app.posthog.com/settings/user-feature-previews#marketing-analytics). To send feedback or ask a question, leave a comment on this page or use the in-app support modal.
 
 </CalloutBox>
 
 ## Getting started
 
-When you first visit the [Marketing Analytics dashboard](https://app.posthog.com/web/marketing), you'll see a guided onboarding wizard that walks you through setup:
+The first time you open the [marketing analytics dashboard](https://app.posthog.com/marketing) without data sources, PostHog checks the campaign tracking in your events from the last 7 days and suggests the ad platforms it finds. For the check to find a platform, your ad links must include UTM parameters, such as `utm_source` and `utm_medium`, and PostHog must capture them.
 
-1. **Welcome** – Introduction to Marketing Analytics and its capabilities
-2. **Add source** – Connect your marketing data sources (native integrations, Data Warehouse, or file sources)
-3. **Conversion goals** – Define what actions count as conversions (optional)
+1. Connect a suggested ad platform. If PostHog suggests none, or you want a different source, click **Skip and add manually** to choose from all [data sources](#data-source-configuration).
+2. Wait for the first sync to finish. Spend and ad performance appear after that. You can leave the page while the import runs.
+3. Add [conversion goals](#conversion-goals) so the dashboard compares ad spend with the events that matter to you. This step is optional, and you can do it later in [settings](https://app.posthog.com/settings/environment-marketing-analytics).
 
-You can skip the conversion goals step and configure them later in [settings](https://app.posthog.com/settings/environment-marketing-analytics). Once you complete onboarding, you'll see the full marketing dashboard with your campaign data.
+To open the dashboard before you connect a source, click **Continue to dashboard**. The setup screen doesn't appear again in that browser.
 
 ## Marketing dashboard
 
@@ -51,7 +53,7 @@ The marketing dashboard contains multiple pre-built insights that help you under
 
 The marketing costs chart displays your total advertising spend across all configured data sources:
 
-- **Stacked area visualization** shows the contribution of each platform to your total marketing spend
+- **Line chart by default** shows one series for each ad platform. You can switch the chart type, change the interval, and choose which metric to chart
 - **Time-based trends** help identify spending patterns and budget allocation over the selected date range
 - **Date range filtering** allows you to analyze costs for specific periods using the date picker
 - **Real-time updates** reflect new cost data as it syncs from your configured marketing sources (based on your source sync configuration)
@@ -70,14 +72,45 @@ The campaign breakdown table provides detailed performance metrics by individual
 
 - **Campaign**: Campaign identifier from your advertising platform (must match the `utm_campaign` value in your conversion events)
 - **Source**: Ad platform name (e.g., `google`, must match the `utm_source` value in your conversion events)
-- **Total cost**: Total spend for the campaign in your base currency
-- **Total clicks**: Number of clicks received during the selected period
-- **Total impressions**: Number of impressions served
-- **Cost per click**: Average cost per click (total cost ÷ total clicks)
-- **CTR**: Click-through rate percentage (total clicks ÷ total impressions × 100)
-- **Cost per reported conversion**: Average cost for each conversion reported by the ad platform (total cost ÷ reported conversions)
+- **Cost**: Total spend for the campaign in your base currency
+- **Clicks**: Number of clicks received during the selected period
+- **Impressions**: Number of impressions served
+- **CPC**: Average cost per click (cost ÷ clicks)
+- **CTR**: Click-through rate percentage (clicks ÷ impressions × 100)
+- **Reported Conversions**: Conversions that the ad platform reports
+- **Cost per Reported Conversions**: Average cost for each conversion reported by the ad platform (cost ÷ reported conversions)
+- **Reported Conversion Value**: Value of the conversions that the ad platform reports
+- **Reported ROAS**: Return on ad spend from the ad platform's numbers (reported conversion value ÷ cost)
 - **Conversion goals**: Performance against your defined conversion goals
-- **Cost per conversion**: Cost efficiency for conversions (total cost ÷ conversions)
+- **Cost per conversion**: Cost efficiency for conversions (cost ÷ conversions)
+
+See [column definitions](/docs/web-analytics/marketing-analytics-schema) for the formulas and the ad platform fields behind each column.
+
+#### Choose which columns to show
+
+The table has three column views, and each view shows a different set of ad platform metrics:
+
+| View          | Columns                                                                                             |
+| ------------- | --------------------------------------------------------------------------------------------------- |
+| Default       | Cost, Clicks, CTR, Reported Conversions                                                             |
+| Click-through | Cost, Impressions, Clicks, CTR, CPC                                                                 |
+| Conversions   | Cost, Reported Conversions, Cost per Reported Conversions, Reported Conversion Value, Reported ROAS |
+
+Conversion goal columns appear in the **Default** and **Conversions** views. Cost per conversion goal appears only in **Conversions**.
+
+To pick your own columns, select **Custom** and click **Configure columns**. The view also shows as **Custom** when the columns don't match one of the three views.
+
+#### Break down the table
+
+By default, the table has one row for each campaign. To change this, click the dropdown in the table title (**Performance metrics by**) and choose a breakdown:
+
+| Type     | Breakdowns                                  | What the table shows                                                                               |
+| -------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Platform | Channel, Channel + Source, Source, Campaign | Ad platform columns and conversion goal columns                                                    |
+| UTM      | Medium, Content, Term                       | Conversion goal columns only, because ad platforms don't report spend by UTM parameter             |
+| Ad level | Ad group, Ad                                | Ad platform columns only, because PostHog can't match an event to a specific ad group or ad        |
+
+The **Ad group** and **Ad** breakdowns work only with [native sources](#native-sources).
 
 ### Ad performance overview
 
@@ -92,7 +125,7 @@ By default, the overview shows up to two PostHog metrics and fills the remaining
 
 To choose which metrics appear in the overview:
 
-1. Click **Options** in the top right of the dashboard. This option isn't available on the **Search performance** tab.
+1. Click **Options** in the top right of the dashboard. This option isn't available on the **Search** tab.
 2. Click **Edit top-line metrics**.
 3. In the **Shown** list, use the up and down arrows to reorder the metrics.
 4. Under **Ad platforms** and **PostHog**, use the checkboxes to add or remove metrics. You can show up to five metrics. When five are selected, the other checkboxes are disabled until you clear one.
@@ -113,7 +146,7 @@ Your selection and its order are saved per project in your browser and persist a
   classes="rounded"
 />
 
-PostHog supports three types of data sources for Marketing Analytics. All sources are configured through a unified interface that shows the connection status, required table syncing, and column mapping for each source type.
+PostHog supports three types of data sources for marketing analytics. All sources are configured through a unified interface that shows the connection status, required table syncing, and column mapping for each source type.
 
 <CalloutBox icon="IconInfo" title="No data sources configured" type="fyi">
 
@@ -142,7 +175,7 @@ PostHog can automatically sync marketing data from supported advertising platfor
 | Apple Ads     | [Setup guide](/docs/data-pipelines/sources/apple-search-ads) | `campaigns` and `campaign_report`             |
 | OpenAI Ads    | [Setup guide](/docs/data-pipelines/sources/openai-ads)       | `campaigns` and `campaign_insights`           |
 
-For Amazon Ads, Marketing Analytics includes Sponsored Products campaigns only.
+For Amazon Ads, marketing analytics includes Sponsored Products campaigns only.
 
 For Apple Ads, also sync `ad_groups` and `ad_group_report` to break down performance by ad group. OpenAI Ads data is available at the campaign level only.
 
@@ -150,13 +183,14 @@ Each native source automatically handles data formatting and provides the requir
 
 #### Data Warehouse sources
 
-You can _optionally_ connect external Data Warehouse sources (currently BigQuery) to display Marketing Analytics. You'll need to map the required columns for each table to enable the functionality.
+You can _optionally_ connect external Data Warehouse sources (currently BigQuery) to use in marketing analytics. You'll need to map the required columns for each table to enable the functionality.
 
 **Required field mappings:**
 
 - **Campaign**: Campaign identifier or name (mapped to `utm_campaign` query param)
 - **Cost**: Cost amount for the period
 - **Date**: Date of the data record
+- **ID**: Campaign ID
 - **Source**: Platform name (mapped to `utm_source` query param)
 
 **Optional field mappings:**
@@ -164,6 +198,8 @@ You can _optionally_ connect external Data Warehouse sources (currently BigQuery
 - **Clicks**: Number of clicks received
 - **Currency**: Currency code for cost values
 - **Impressions**: Number of impressions served
+- **Reported conversion**: Number of conversions that the ad platform reports
+- **Reported conversion value**: Value of the conversions that the ad platform reports
 
 #### File sources
 
@@ -188,7 +224,7 @@ Please refer to the [data pipeline docs](/docs/data-pipelines/sources) for more 
   classes="rounded"
 />
 
-Define conversion goals by selecting events, actions, or Data Warehouse tables. These goals are used to track and analyze user conversions in your Marketing Analytics.
+Define conversion goals by selecting events, actions, or Data Warehouse tables. These goals are used to track and analyze user conversions in marketing analytics.
 
 A conversion goal can also count as revenue. For a revenue goal, you can choose the currency of its amounts. See [revenue goal currency](#revenue-goal-currency).
 
@@ -228,6 +264,24 @@ When you select **Revenue** for a conversion goal, choose the currency of the go
 | Currency from an event property, or from a column for Data Warehouse tables | You select the property or column that holds a 3-letter currency code, such as `EUR`. PostHog converts each amount to your base currency at the exchange rate of the day of the conversion. If a row has no code, PostHog reads the amount as your base currency. |
 
 If you select **Currency from an event property** or **Currency from a column**, you must select the property or column before you can save the goal.
+
+### Attribution
+
+Attribution settings control which campaign gets the credit for a conversion. You configure them in [settings](https://app.posthog.com/settings/environment-marketing-analytics).
+
+The **attribution window** is how far back PostHog looks for marketing touchpoints before a conversion. You can set it from 1 to 90 days. The default is 90 days. For example, with a 30-day window, PostHog looks at the UTM campaigns a person interacted with in the 30 days before they converted.
+
+The **attribution mode** is how PostHog splits the credit between the touchpoints in that window:
+
+| Mode           | How credit is assigned                                                                            |
+| -------------- | ------------------------------------------------------------------------------------------------- |
+| First touch    | All credit goes to the first touchpoint                                                           |
+| Last touch     | All credit goes to the last touchpoint before the conversion. This is the default                 |
+| Linear         | Credit is split equally between all touchpoints                                                   |
+| Time decay     | Touchpoints closer to the conversion get more credit                                              |
+| Position based | The first and last touchpoints get 40% each. The touchpoints between them share the remaining 20% |
+
+If conversions don't match the campaigns you expect, see [campaign attribution troubleshooting](/docs/web-analytics/campaign-attribution-troubleshooting).
 
 ### Advanced settings
 
@@ -312,3 +366,10 @@ This is particularly useful when:
 PostHog converts currency values for the entire team to the base currency you set in [your project settings](https://app.posthog.com/settings/project#base-currency) before displaying them. If we can't properly detect your currency from the source data, we'll assume it's in the base currency as well.
 
 For revenue conversion goals, you can set the currency of the amounts. See [revenue goal currency](#revenue-goal-currency).
+
+## Next steps
+
+- Connect an ad platform, such as [Google Ads](/docs/data-pipelines/sources/google-ads), [Meta Ads](/docs/data-pipelines/sources/meta-ads), or [LinkedIn Ads](/docs/data-pipelines/sources/linkedin-ads)
+- Read the [column definitions](/docs/web-analytics/marketing-analytics-schema) to see how each metric is calculated
+- Fix campaigns that don't match with [campaign attribution troubleshooting](/docs/web-analytics/campaign-attribution-troubleshooting)
+- Learn how PostHog reads [UTM parameters](/docs/data/utm-segmentation) and assigns [channel types](/docs/data/channel-type)
