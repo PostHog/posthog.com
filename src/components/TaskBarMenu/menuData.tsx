@@ -306,7 +306,7 @@ export function useMenuData(): MenuType[] {
                 {
                     type: 'item' as const,
                     label: 'Forums',
-                    link: '/learn/forum',
+                    link: '/forum',
                     icon: <Icons.IconMessage className="size-4 text-green" />,
                 },
                 {
