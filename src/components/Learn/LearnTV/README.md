@@ -1,6 +1,6 @@
 # Learn TV
 
-The Learn video window. Each video opens in its own Learn TV modal window, the same as the `/demo` video. A product hub's Videos page and the hub overview link to it with `VideoCard`. On `/learn/videos`, its tape on the shelf links to it.
+The Learn video window. Each video opens in its own Learn TV modal window, the same as the `/demo` video. A product hub's Videos page and the hub overview link to it with `VideoCard`. On `/learn/videos`, its card's **Play** links to it.
 
 The video plays from Wistia in the site's `MediaPlayer`. Its captions and the transcript come from the captions uploaded to the same Wistia media, so the repo has no video or caption files.
 
@@ -14,19 +14,16 @@ The video plays from Wistia in the site's `MediaPlayer`. Its captions and the tr
 | `videoTracking.ts` | `addVideoPosition`: the watched seconds and the progress milestones of one watch. See [Analytics](#analytics) |
 | `LearnTVPage.tsx` | `LearnTVPage`: the page for one video, by `slug`. It sets the SEO tags and the window title ("Learn TV") |
 | `videos.ts` | `LEARN_VIDEOS`, the list of videos, and the `learnVideoUrl` and `learnVideoBySlug` helpers |
-| `VideoLibrary.tsx` | The `/learn/videos` section: "Video lessons", a product filter, and a shelf of VHS tapes for each series. See [Videos page](#videos-page) |
-| `tapes.ts` | `TAPE_SERIES`, the series and their tapes on `/learn/videos`, and `TAPE_COLORS`, the label colours |
-| `VhsTape.tsx` | `VhsSpine`, a tape standing spine out, in the Hoglitos style. It matches "Learn / VHS tape spine" in the Learn platform Figma file |
-| `tapeShelf.css` | The shelf motion: a spine lifts 14 px when you point at it, a card slides open in 200 ms, and the last spine leans 1.5°. Off with reduced motion |
+| `VideoLibrary.tsx` | The `/learn/videos` section: "Video lessons", a product filter, and a grid of video cards for each group. See [Videos page](#videos-page) |
+| `tapes.ts` | `TAPE_SERIES`, the series and their videos on `/learn/videos`, with each video's product and length |
 | `VideoCard.tsx` | A poster card that opens the Learn TV window. Product hub pages and hub overviews use it. Pass `to` to link somewhere else |
 
 ## Videos page
 
-`/learn/videos` shows "Video lessons", the product filter, and the video count. Under them is a shelf for each series in `TAPE_SERIES`: the series heading (e.g. "Build with AI"), then its tapes in order. The filter shows the series that have a tape for that product.
+`/learn/videos` shows "Video lessons", the product filter, and the video count. Under them is a grid for each series in `TAPE_SERIES`: the series heading (e.g. "Build with AI"), then a card for each video, in order. The filter shows the videos for that product. A tape with no video has no card.
 
-- **Shelf.** The tapes stand spine out in a row, and the last one leans a little, like a stack on a shelf. No tape is open when the page loads.
-- **Preview a tape.** Pointing at a spine (or focusing it, or tapping it) lifts it, and its preview card slides open right next to it: the poster, the length, the title, the description, **Play**, and **Copy link**. The tapes after it move along to make room. When the shelf is too narrow for the tapes and a card side by side, the card opens under the tapes instead. There, the first tape's card shows from the start, and that tape stands lifted, until you pick another. The tapes and the card also shrink with the window (CSS `zoom`): the tapes down to 60%, and the card down to 80%, so its text stays easy to read. Closed cards stay in the page with no width, and are `inert`, so the opening and closing cards can slide at the same time.
-- **Coming soon.** A tape with no video shows "Coming soon" in place of the poster, and has no **Play**.
+- **Card.** The poster with the video's length, the title, the description, **Play**, and **Copy link**.
+- **Grid.** One card in a row in a narrow window, two from a 28rem section (`@md`), and three from 48rem (`@3xl`). The section is the `@container`, so the grid follows the Learn window's width, not the browser's.
 - **Play.** **Play** opens the video's Learn TV window.
 - **Analytics.** **Play** sends `learn_resource_selected` with `resource: 'video'`, the video's slug, and `surface: 'learn_home'`.
 
@@ -36,7 +33,7 @@ The video plays from Wistia in the site's `MediaPlayer`. Its captions and the tr
 - **Autoplay.** `MediaPlayer` starts the video when the player is ready, and the browser often allows it. So `percent: 0` means "playback started", not "the reader chose to watch". Use `25` or later as the signal that someone watched.
 - **Transcript.** A click on a transcript line sends `learn_video_transcript_used` with `resource: 'video'`, the slug as `option`, and `action: 'seek'`. The captions download link sends it with `action: 'captions_download'`.
 
-To show a new video on `/learn/videos`, add it to `LEARN_VIDEOS` (see [Add a video](#add-a-video)), then in its series in `tapes.ts`, add `videoTape('<slug>', '<PRODUCT>', '<m:ss>')`, or change its coming-soon tape to one.
+To show a new video on `/learn/videos`, add it to `LEARN_VIDEOS` (see [Add a video](#add-a-video)), then in its series in `tapes.ts`, add `videoTape('<slug>', '<PRODUCT>', '<m:ss>')`.
 
 ## Add a video
 

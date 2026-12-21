@@ -1,21 +1,9 @@
 import { LEARN_VIDEOS, type LearnVideo } from './videos'
 
 /**
- * The VHS tapes on `/learn/videos`: one shelf for each series. A tape without a video is "coming soon": it sits on the
- * shelf so the series reads as one set. Add one with `{ slug, title, product, description, duration: '' }`.
+ * The videos on `/learn/videos`, in series. A tape without a video has no card. Add a video's tape with `videoTape()`
+ * when the video is in `LEARN_VIDEOS`.
  */
-
-/** The label colours, from the Hoglitos VHS tape. */
-export const TAPE_COLORS = {
-    cobalt: '#0457FF',
-    yellow: '#FFA81C',
-    cornBlue: '#2BB3DF',
-    tangerine: '#FF5C1C',
-    lime: '#A0CA21',
-    purple: '#A737D2',
-} as const
-
-export type TapeColor = keyof typeof TAPE_COLORS
 
 export interface VhsTape {
     /** The key. */
@@ -24,15 +12,14 @@ export interface VhsTape {
     /** The product, in capitals, e.g. "AI OBSERVABILITY". The product filter uses it. */
     product: string
     description: string
-    /** "m:ss". Empty for a tape that is coming soon. */
+    /** "m:ss" */
     duration: string
-    /** The Learn TV video. Without it, the tape is coming soon. */
+    /** The Learn TV video. Without it, the tape has no card. */
     video?: LearnVideo
 }
 
 export interface TapeSeries {
     title: string
-    color: TapeColor
     tapes: VhsTape[]
 }
 
@@ -46,7 +33,6 @@ const videoTape = (videoSlug: string, product: string, duration: string): VhsTap
 export const TAPE_SERIES: TapeSeries[] = [
     {
         title: 'Build with AI',
-        color: 'purple',
         tapes: [
             videoTape('aio-traces', 'AI OBSERVABILITY', '4:24'),
             videoTape('aio-evals', 'AI OBSERVABILITY', '4:58'),
