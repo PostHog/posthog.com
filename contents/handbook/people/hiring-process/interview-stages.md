@@ -104,7 +104,7 @@ Peer team interviews are optional — hiring managers don't need to include them
 
 After a SuperDay, everyone involved in the day leaves their feedback on Ashby. This is hugely important to us in making a final decision so team members should make an effort in completing their feedback as soon as possible. If there are wildly different opinions, you should open an issue in `company-internal` to discuss.
 
-If a decision is made to hire, the <SmallTeam slug="people">People & Ops team</SmallTeam> will open an onboarding issue once the candidate has accepted and James/Tim will share in our Monday All Hands Meeting a brief overview of the following:
+If a decision is made to hire, the <SmallTeam slug="people">People & Ops team</SmallTeam> will open an onboarding issue once the candidate has accepted and Tim will share in our Monday All Hands Meeting a brief overview of the following:
 
 -   Who we ended up hiring and their background: what they will be doing, and a summary of the recruitment process (how long open for, no. of applicants etc.)
 -   Why we are hiring them: feedback from the interview process, both positive and areas to improve
@@ -117,7 +117,7 @@ If we don't make an offer, it's important to clearly outline to the candidate wh
 
 Hooray!
 
-The <SmallTeam slug="talent">Talent team</SmallTeam> runs the full cycle recruitment, from the kick-off call with the hiring team lead to the extending the offer. The talent partner prepares the offer details, and the assigned blitzscale team member will sign off. The talent partner then schedules an offer call with the candidate.
+The <SmallTeam slug="talent">Talent team</SmallTeam> runs full-cycle recruitment, from the kick-off call with the hiring team lead to extending the offer. The talent partner prepares the offer details, and the assigned Blitzscale team member signs off. The talent partner then schedules an offer call with the candidate.
 
 During the offer call, we'll share feedback from the interview process, and sell the opportunity here at PostHog. We will also briefly cover the offer details (salary, equity, benefits), and answer any open questions. Afterwards the person who made the offer will follow up with an offer email, outlining all the details. If a candidate is proving tricky to close, the team may escalate to James or Tim to help.
 
