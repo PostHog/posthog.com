@@ -117,7 +117,7 @@ If we don't make an offer, it's important to clearly outline to the candidate wh
 
 Hooray!
 
-The <SmallTeam slug="talent">Talent team</SmallTeam> runs full-cycle recruitment, from the kick-off call with the hiring team lead to extending the offer. The talent partner prepares the offer details in the Ops platform, and Tim gives final sign off before the talent partner extends the offer. The talent partner then schedules an offer call with the candidate.
+The <SmallTeam slug="talent">Talent team</SmallTeam> runs full-cycle recruitment, from the kick-off call with the hiring team lead to extending the offer. Once Tim gives final sign off, the talent partner prepares the offer details in the Ops platform and extends the offer. The talent partner then schedules an offer call with the candidate.
 
 During the offer call, we'll share feedback from the interview process, and sell the opportunity here at PostHog. We will also briefly cover the offer details (salary, equity, benefits), and answer any open questions. Afterwards, the talent partner can copy the offer details and send them to the candidate to review. If a candidate is proving tricky to close, the team can ask the assigned <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam> member to follow up with a post-offer call.
 
