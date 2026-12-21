@@ -66,7 +66,7 @@ People who start using agents kept the same number of days with a UI pageview (m
 
 74% of MCP queries are SQL (as opposed to trend, funnel, or schema queries), while in the UI only 43% are. Overall, `execute-sql` is our most popular MCP tool at 52.3% of all tool calls. It's used 4x more than any other tool.
 
-<iframe title="Share of queries by type, MCP vs web UI" allowfullscreen width="100%" height="450" frameborder="0" loading="lazy" src="https://us.posthog.com/embedded/kBQ1CEybUy8co4mxnkeGm3AULOyO1g"></iframe>
+<iframe title="Share of queries by type, MCP vs web UI" allowfullscreen width="100%" height="620" frameborder="0" loading="lazy" src="https://us.posthog.com/embedded/kBQ1CEybUy8co4mxnkeGm3AULOyO1g"></iframe>
 
 Interestingly, across people who use both, Claude calls `execute-sql` a lot more than Codex (66% to 38%). Codex relies more on schema lookups (21% to 8%), while Claude is willing to fail and try again. 
 
@@ -90,7 +90,7 @@ Although this undercounts unassignable SQL tool calls, the split is clear: watch
 - Cursor is a leader for error tracking usage. 5.8% of its calls are related to error tracking, compared to 2.9% of Codex's and 2.1% of Claude's.
 - OpenAI reads the docs. `docs-search` is 3.4% of Codex's calls, but only 0.7% of Claude Code's.
 
-<iframe title="Error tracking and docs search share of tool calls, by MCP client" allowfullscreen width="100%" height="450" frameborder="0" loading="lazy" src="https://us.posthog.com/embedded/s9z4YV63yidxtYpKJcYLCDD2C7eyfA"></iframe>
+<iframe title="Error tracking and docs search share of tool calls, by MCP client" allowfullscreen width="100%" height="550" frameborder="0" loading="lazy" src="https://us.posthog.com/embedded/s9z4YV63yidxtYpKJcYLCDD2C7eyfA"></iframe>
 
 - The wizard is for setup. 64% of its tool calls are for writing (creating or updating objects), much higher than the next largest write source (WebMCP at 22%).
 - Slack is almost the opposite: 78% is SQL and schema lookups, only 5% writes.
