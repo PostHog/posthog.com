@@ -6,7 +6,7 @@ showTitle: true
 
 ## Your first few weeks
 
-Welcome to PostHog's <SmallTeam slug="scaled-customer-success">Scaled Customer Success team</SmallTeam>! We only hire about 1 in 400 applicants, so you've done well to make it here! Unlike a lot of companies, we don't have a super-long onboarding process and would prefer you to be up and running with your customer base as quickly as possible. 
+Welcome to PostHog's <SmallTeam slug="scaled-customer-success">Scaled Customer Success team</SmallTeam>! We only hire about 1 in 400 applicants, so you've done well to make it here! Unlike a lot of companies, we don't have a super-long onboarding process and would prefer you to be up and running with your customer base as quickly as possible.
 
 Here are the things you should focus on in your first few weeks at PostHog to help you achieve that. 
 
@@ -87,7 +87,7 @@ This is when you start working with your customers. Reach out, take the first ca
  - You lead customer calls on your own.
  - You should consistently craft a minimum of 10 outreach messages per day, without compromising on quality, style, or accuracy.
  - You don't let accounts fall through the cracks before their renewal.
- - You pass well-qualified opportunities to Sales by adding the `ae referral` or `am referral` tag (see [lead creation](/handbook/scaled-customer-success/sales-handover#lead-creation)).
+ - To pass a qualified opportunity to Sales, [follow the referral instructions in Sales handover](/handbook/scaled-customer-success/sales-handover#lead-creation).
  - You shipped your first handbook PR. The point isn't the PR itself; it's that the handbook only stays useful if everyone adds to it. Not knowing something isn't a failing, but leaving it undocumented for the next person is.
  - You're sharing with the team. You're posting wins, learnings, opportunities for feedback, and anything else valuable in our shared channels. You were hired because we think you can improve our team, so don't be afraid to share opinions and approaches.
  - You've embraced PostHog's culture: You're the driver, you take initiative, prioritize your time well, and work independently.
@@ -138,7 +138,7 @@ Everything at PostHog changes really fast. That's how to keep up as a start:
 - Follow #tell-posthog-anything and #demo-posthog-anything daily for general announcements.
 - Follow #group-cs-sales-support channel daily - it's crucial for all folks in customer-facing roles.
 - Stay on top of the #incidents channel to know what’s going on and be able to inform customers.
-- From time to time, it’s worth taking a look at `#team-customer-success`, `#team-new-business-sales`, and `#team-product-led-sales` to get inspired by new ideas that other customer-facing folks implement, and what’s going on in general 
+- From time to time, it’s worth taking a look at `#team-customer-success`, `#team-new-business-sales`, and `#team-product-led-sales` to get inspired by new ideas that other customer-facing folks implement, and what’s going on in general
 - Read the [changelog](/changelog) to stay up to date with newly released products and features.
 - `#today-i-learned` set up by Daniel, great for sharing and learning new things.
 - Attend All-hands calls, and if you skip them for any reason, catch up with the recording. It lets you stay on top of the new features we release and our direction.
