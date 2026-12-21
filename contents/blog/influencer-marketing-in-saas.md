@@ -83,7 +83,7 @@ The goal, just like with any other negotiation, is to reach a number that we bot
 
 Before the first deal, and again before every renewal, read through the creator's public accounts, including their replies, reposts, and older posts. They represent your brand in everything they post, not only in the content you pay for.
 
-In terms of the logistics, pretty much all of this gets discussed over email, and that email thread basically works as our agreement. The creator will then issue an invoice that we pay via Brex.
+In terms of the logistics, most deals get discussed and agreed over email, though bigger ones sometimes have to go through additional processes. The creator will then issue an invoice that we pay via Brex.
 
 ### 2. Flat rates per video are the standard
 
