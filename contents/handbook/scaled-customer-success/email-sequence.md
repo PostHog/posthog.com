@@ -4,7 +4,7 @@ sidebar: Handbook
 showTitle: true
 ---
 
-We send up to four automated emails per account. At $500 to under $600 in forecasted MRR, the first two emails are automated. At $600 and up, start with a manual email. If nobody reaches out, the sequence can send the first email for accounts below $1,000.
+We send up to four automated emails per account. Onboarding starts at $500 in forecasted MRR. Below $600, the sequence handles the first two emails. At $600 or more, write to the customer yourself. If nobody reaches out, the sequence can still send the first email when the forecast is below $1,000.
 
 <PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c9f0-60a6-0000-af22-9cd658e27d6c/workflow">`Onboarding:: Email sequence`</PrivateLink> sends the emails, sets **Onboarding Pipeline** to `2. Onboarding Initiated` after an automated first email, and can mark onboarding complete on day 49. <PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c9ee-f490-0000-4f72-e7640fd225e1/workflow">`Onboarding:: Stage reactor`</PrivateLink> updates the tags and dates when the stage changes, assigns the first sender as Onboarding specialist if there's none, and moves referrals to `Sales Handoff`.
 
@@ -34,8 +34,9 @@ Every email skips an account that has an owner, has a referral tag, is opted out
 
 For an `Eligible` account at `1. New Account`, check **Forecasted MRR** before you write.
 
-- **$500 to under $600.** The sequence starts the [audit notebook](#the-posthog-ai-audit-notebooks) right away.
-- **$600 and up.** Send the first email from your own inbox. From $600 to under $1,000, there's an automated fallback if nobody on the team has emailed the account. The sequence waits until 7 days before the next bill or 30 days after entry, whichever comes first, then starts the audit. At $1,000 and up there's no fallback.
+- **At least $500 but less than $600.** The sequence starts the [audit notebook](#the-posthog-ai-audit-notebooks) right away.
+- **At least $600 but less than $1,000.** Send the first email from your own inbox. If nobody on the team has emailed the account, the sequence starts the audit 7 days before the next bill or 30 days after entry, whichever comes first.
+- **$1,000 or more.** Send the first email yourself. There's no automated fallback.
 
 Before any automated first email, the sequence waits 30 minutes for the audit. It checks the rules again and skips the email if [yours has synced](#when-you-email-the-account-yourself) by then.
 
@@ -49,8 +50,8 @@ An email from someone else at PostHog doesn't block the first outreach. Only an 
 
 On day 14 the sequence sets **Check-in status** for every account still at stage 2. Use the current forecast to decide who follows up, even if the first email was automated.
 
-- **$500 to under $600.** The sequence can send the second email if we've emailed the account at least once and our last email was at least 7 days ago. It waits 30 minutes for the notebook and checks the rules again.
-- **$600 and up.** Follow up from your own inbox. There's no fallback for this email.
+- **At least $500 but less than $600.** The sequence can send the second email if we've emailed the account at least once and our last email was at least 7 days ago. It waits 30 minutes for the notebook and checks the rules again.
+- **$600 or more.** Follow up from your own inbox. There's no fallback for this email.
 
 The automated email shows what else the customer could learn from their data, with an adoption audit and a link to book a call. Whether it goes out or not, the sequence waits for day 28.
 
