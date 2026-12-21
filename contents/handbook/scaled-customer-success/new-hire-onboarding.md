@@ -42,7 +42,7 @@ This week is about getting set up and learning how we talk about PostHog. You'll
 ## Week 2
 
 - Shadow more live calls and listen to more <PrivateLink url="https://us-26000.app.gong.io/home?workspace-id=8823646477612786274">Gong</PrivateLink> recordings. Check out our <PrivateLink url="https://app.buildbetter.app/folders/14521">Onboarding folder</PrivateLink> in BuildBetter for older calls, where you can also find sessions on productivity and workflows.
-- Open an account in Customer Analytics and use the [account analysis playbook](/handbook/onboarding/metabase-account-analysis) to review its usage. Bring any questions to in-person onboarding.
+- Explore Customer Analytics and the usage dashboard, which you open from the `Usage dashboard` property on an account. It replaced the Metabase dashboard. The [Metabase account analysis playbook](/handbook/onboarding/metabase-account-analysis#what-to-pay-attention-to) was written for Metabase, but its list of what to look for still applies. Take note of any questions you have to go through during in-person onboarding.
 - Try running through the [onboarding exercise](/handbook/customer-success/new-hire-onboarding-exercise) that <TeamMember name="Kaya Thomas" showOnlyFirstName /> designed to test your skills for working with customer accounts.
 - Towards the end of the week, schedule a demo and feedback session with Magda. We might need to do a couple of iterations over the next few weeks as you take on board feedback, don't worry if that's the case!
 - Get comfortable with the PostHog [Docs](/docs) around our main products.
@@ -87,7 +87,7 @@ This is when you start working with your customers. Reach out, take the first ca
  - You lead customer calls on your own.
  - You should consistently craft a minimum of 10 outreach messages per day, without compromising on quality, style, or accuracy.
  - You don't let accounts fall through the cracks before their renewal.
- - To pass a qualified opportunity to Sales, use only the `ae referral` tag in Customer Analytics. [Sales handover](/handbook/scaled-customer-success/sales-handover#lead-creation) explains what to put in your note.
+ - To pass a qualified opportunity to Sales, use the `ae referral` tag in Customer Analytics. [Sales handover](/handbook/scaled-customer-success/sales-handover#lead-creation) explains what to put in your note.
  - You shipped your first handbook PR. The point isn't the PR itself; it's that the handbook only stays useful if everyone adds to it. Not knowing something isn't a failing, but leaving it undocumented for the next person is.
  - You're sharing with the team. You're posting wins, learnings, opportunities for feedback, and anything else valuable in our shared channels. You were hired because we think you can improve our team, so don't be afraid to share opinions and approaches.
  - You've embraced PostHog's culture: You're the driver, you take initiative, prioritize your time well, and work independently.
