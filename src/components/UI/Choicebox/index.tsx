@@ -5,13 +5,17 @@ import { cn } from '../../../utils'
 import { Radio } from '../Radio'
 import { Checkbox } from '../Checkbox'
 import { cardLevels, fieldState } from '../styles'
-import { mergeClassName, withClassName } from '../utils'
+import { mergeClassName, toOption, withClassName } from '../utils'
+import type { Option } from '../utils'
 
 const MultipleContext = React.createContext<boolean | null>(null)
 
-export type ChoiceboxGroupProps =
+export type ChoiceboxOption = string | Option<string>
+
+export type ChoiceboxGroupProps = { options?: readonly ChoiceboxOption[] } & (
     | ({ multiple?: false } & BaseRadioGroup.Props<string>)
     | ({ multiple: true } & BaseCheckboxGroup.Props)
+)
 
 const groupClasses = 'grid grid-cols-1 gap-3 @sm:grid-cols-2 @2xl:grid-cols-3'
 
@@ -33,19 +37,36 @@ function splitLayout<State>({ className, style }: LayoutProps<State>) {
     }
 }
 
+function optionItems(options: readonly ChoiceboxOption[] | undefined): React.ReactNode {
+    return options?.map((option) => {
+        const { value, label, description, disabled } = toOption(option)
+        return <Item key={value} value={value} title={label} description={description} disabled={disabled} />
+    })
+}
+
 const Group = React.forwardRef<HTMLDivElement, ChoiceboxGroupProps>(function ChoiceboxGroup(props, ref) {
     let wrapper: { className?: string; style?: React.CSSProperties }
     let group: React.ReactNode
     if (props.multiple) {
-        const { multiple, className, style, ...rest } = props
+        const { multiple, className, style, options, children, ...rest } = props
         const layout = splitLayout({ className, style })
         wrapper = layout.wrapper
-        group = <BaseCheckboxGroup ref={ref} data-multiple={multiple} {...rest} {...layout.grid} />
+        group = (
+            <BaseCheckboxGroup ref={ref} data-multiple={multiple} {...rest} {...layout.grid}>
+                {optionItems(options)}
+                {children}
+            </BaseCheckboxGroup>
+        )
     } else {
-        const { multiple, className, style, ...rest } = props
+        const { multiple, className, style, options, children, ...rest } = props
         const layout = splitLayout({ className, style })
         wrapper = layout.wrapper
-        group = <BaseRadioGroup ref={ref} data-multiple={multiple || undefined} {...rest} {...layout.grid} />
+        group = (
+            <BaseRadioGroup ref={ref} data-multiple={multiple || undefined} {...rest} {...layout.grid}>
+                {optionItems(options)}
+                {children}
+            </BaseRadioGroup>
+        )
     }
     return (
         <MultipleContext.Provider value={Boolean(props.multiple)}>
@@ -56,10 +77,19 @@ const Group = React.forwardRef<HTMLDivElement, ChoiceboxGroupProps>(function Cho
     )
 })
 
-export type ChoiceboxItemProps = React.LabelHTMLAttributes<HTMLLabelElement> & { value: string; disabled?: boolean }
+const Title = withClassName('span', 'text-sm font-semibold')
+
+const Description = withClassName('span', 'text-sm text-secondary')
+
+export type ChoiceboxItemProps = Omit<React.LabelHTMLAttributes<HTMLLabelElement>, 'title'> & {
+    value: string
+    disabled?: boolean
+    title?: React.ReactNode
+    description?: React.ReactNode
+}
 
 const Item = React.forwardRef<HTMLLabelElement, ChoiceboxItemProps>(function ChoiceboxItem(
-    { value, disabled, className, children, onClick, ...props },
+    { value, disabled, title, description, className, children, onClick, ...props },
     ref
 ) {
     const controlRef = React.useRef<HTMLElement>(null)
@@ -96,13 +126,11 @@ const Item = React.forwardRef<HTMLLabelElement, ChoiceboxItemProps>(function Cho
             >
                 <Indicator />
             </Control>
+            {title && <Title>{title}</Title>}
+            {description && <Description>{description}</Description>}
             {children}
         </label>
     )
 })
 
-const Title = withClassName('span', 'text-sm font-semibold')
-
-const Description = withClassName('span', 'text-sm text-secondary')
-
-export const Choicebox = { Group, Item, Title, Description }
+export const Choicebox = Object.assign(Group, { Group, Item, Title, Description })

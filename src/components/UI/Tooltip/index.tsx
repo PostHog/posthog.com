@@ -91,9 +91,52 @@ const Popup = React.forwardRef<HTMLDivElement, TooltipPopupProps>(function Toolt
     )
 })
 
-export const Tooltip = {
+export type TooltipProps = Omit<TooltipPopupProps, 'children' | 'content'> &
+    Pick<TooltipRootProps, 'open' | 'defaultOpen' | 'onOpenChange' | 'disabled'> & {
+        content: React.ReactNode
+        children: React.ReactNode
+        delay?: number
+    }
+
+const FORWARD_REF = Symbol.for('react.forward_ref')
+const MEMO = Symbol.for('react.memo')
+
+type ElementType = string | { $$typeof?: symbol; type?: ElementType }
+
+function forwardsRefToDom(type: ElementType): boolean {
+    if (typeof type === 'string') return true
+    if (type.$$typeof === MEMO && type.type) return forwardsRefToDom(type.type)
+    return type.$$typeof === FORWARD_REF
+}
+
+function triggerElement(children: React.ReactNode): React.ReactElement {
+    if (React.isValidElement(children) && forwardsRefToDom(children.type as ElementType)) return children
+    return <span className="inline-flex">{children}</span>
+}
+
+function ContentTooltip({
+    content,
+    children,
+    delay,
+    open,
+    defaultOpen,
+    onOpenChange,
+    disabled,
+    ...popupProps
+}: TooltipProps): JSX.Element {
+    const hasContent = content !== null && content !== undefined && content !== false && content !== ''
+    if (!hasContent) return <>{children}</>
+    return (
+        <Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange} disabled={disabled}>
+            <Trigger delay={delay} render={triggerElement(children)} />
+            <Popup {...popupProps}>{content}</Popup>
+        </Root>
+    )
+}
+
+export const Tooltip = Object.assign(ContentTooltip, {
     Provider: BaseTooltip.Provider,
     Root,
     Trigger,
     Popup,
-}
+})

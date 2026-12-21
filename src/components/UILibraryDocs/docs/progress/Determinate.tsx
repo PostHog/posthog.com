@@ -32,13 +32,7 @@ export default function ProgressDeterminate(): JSX.Element {
 
     return (
         <div className="flex max-w-sm flex-col items-start gap-3">
-            <Progress.Root value={exported}>
-                <Progress.Label>Export events</Progress.Label>
-                <Progress.Value />
-                <Progress.Track>
-                    <Progress.Indicator />
-                </Progress.Track>
-            </Progress.Root>
+            <Progress label="Export events" value={exported} />
             <Button size="sm" onClick={runExport} disabled={running}>
                 Run export
             </Button>

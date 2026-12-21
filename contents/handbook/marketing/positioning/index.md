@@ -16,7 +16,7 @@ We've repositioned around self-driving. That only works if we all use the same w
 
 ### Use these words
 
-- **"Apps"** for Web / Slack / MCP / CLI / Desktop (and Mobile in future)
+- **"Apps"** for Web / Slack / MCP / CLI (and Mobile in future)
 - **"Products"** for analytics / replay / flags / error tracking, etc.
 - **"Context"** for events / recordings / logs / business data, etc.
 - **"Context warehouse"** for the data warehouse plus ingestion pipeline
@@ -50,7 +50,6 @@ A reference index to the per-product pages. Each follows the same shape – uniq
 - [**Endpoints**](/handbook/marketing/positioning/endpoints) – Turn any saved insight or SQL query into a stable, authenticated HTTP endpoint
 - [**AI Observability**](/handbook/marketing/positioning/llm-analytics) – Knowing why your LLM-powered feature is bleeding money or shipping nonsense
 - [**PostHog AI**](/handbook/marketing/positioning/posthog-ai) – A query interface that already knows your schema (and your users)
-- [**PostHog Desktop**](/handbook/marketing/positioning/desktop) – The product editor: where you, your team, and a fleet of agents build together
 
 The **context warehouse** has its own page too, but treat it as the platform everything above is built on – the data warehouse plus modelling, pipelines, and exports – not as a co-equal product in this list:
 

@@ -152,4 +152,27 @@ const StatusBar = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>
     )
 }
 
-export const Card = { Root, Header, Title, Description, Footer, TitleBar, StatusBar }
+export type CardProps = Omit<CardRootProps, 'title'> &
+    Pick<CardTitleBarProps, 'icon' | 'meta' | 'actions'> & {
+        title?: React.ReactNode
+        description?: React.ReactNode
+    }
+
+const TitledCard = React.forwardRef<HTMLDivElement, CardProps>(function Card(
+    { title, icon, meta, actions, description, children, ...props },
+    ref
+) {
+    return (
+        <Root ref={ref} {...props}>
+            {title && (
+                <TitleBar icon={icon} meta={meta} actions={actions}>
+                    {title}
+                </TitleBar>
+            )}
+            {description && <Description>{description}</Description>}
+            {children}
+        </Root>
+    )
+})
+
+export const Card = Object.assign(TitledCard, { Root, Header, Title, Description, Footer, TitleBar, StatusBar })

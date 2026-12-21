@@ -27,7 +27,7 @@ Hiring here is also time-consuming. I've spent more than 350 hours in interviews
 
 For both these reasons I wanted to explain what makes good candidates stand out, and also because the usual signals stop working at these volumes. "Six years of B2B SaaS experience" describes several hundred people in the pile and isn't much of a differentiator. So here's what actually makes candidates stand out in a good way, and what to do about it if you're a non-traditional candidate.
 
-> If you're interested in a role, apply directly. Every job post says [where we hire](/handbook/people/hiring-process#countries-where-we-employ-people) and [what the process looks like](/handbook/people/hiring-process#hiring-process).
+> If you're interested in a role, apply directly. Every job post says [where we hire](/handbook/people/hiring-process/where-we-hire#countries-where-we-employ-people) and [what the process looks like](/handbook/people/hiring-process/interview-stages).
 
 ## What do we look for in marketing roles?
 
@@ -58,7 +58,7 @@ This is my favorite question to get asked. It changes by role, but a few things 
 </figure>
 
 **A high ceiling beats a high floor.** Tech moves fast, but PostHog moves faster. It's better for us to get many things done to a 7/10 standard than one thing to a 10/10. We ship more in a quarter than most teams ship in a year and the strategy changes under us while we work. It's important to be adaptable and to understand how iteration beats polish. 
-> **What good looks like:** <TeamMember name="Lizzie Epton" showOnlyFirstName photo /> had never worked on data infrastructure when we hired her to market our data stack products, which on paper made her a weaker candidate. But her ability to learn quickly meant that she turned up to her [superday](/handbook/people/hiring-process#4-posthog-superday) better prepared than others with 10 years' experience behind them – and without the limitation of a tired, familiar playbook to hold her back.
+> **What good looks like:** <TeamMember name="Lizzie Epton" showOnlyFirstName photo /> had never worked on data infrastructure when we hired her to market our data stack products, which on paper made her a weaker candidate. But her ability to learn quickly meant that she turned up to her [superday](/handbook/people/hiring-process/interview-stages#4-posthog-superday) better prepared than others with 10 years' experience behind them – and without the limitation of a tired, familiar playbook to hold her back.
 
 <figure>
   <img src="https://res.cloudinary.com/dmukukwp6/image/upload/Screenshot_2026_07_31_at_12_12_53_547d3bcb68.png" alt="Hiring funnel showing pass rates from application through to hire" />

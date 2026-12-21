@@ -13,7 +13,7 @@ export const doc: ComponentDoc = {
     importPath: 'components/UI/Pagination',
     importNames: ['Pagination'],
     sourcePath: 'src/components/UI/Pagination',
-    apiNote: 'Pagination is a site component. It uses the library Button, IconButton, and ButtonLink components.',
+    apiNote: 'Pagination is a site component. It uses the library Button component.',
     examples: [
         {
             id: 'basic',
@@ -34,7 +34,7 @@ export const doc: ComponentDoc = {
             id: 'links',
             title: 'Links to pages',
             description:
-                'Use getPageHref when each page has a URL, and onPageChange for local state. These links open blog pages.',
+                'Use to when each page has a URL, and onPageChange for local state. These links open blog pages.',
             Component: Links,
             source: linksSource,
         },
@@ -60,7 +60,7 @@ export const doc: ComponentDoc = {
                     description: 'Receives a page number when a button activates.',
                 },
                 {
-                    name: 'getPageHref',
+                    name: 'to',
                     type: '(page: number) => string',
                     description: 'Returns a URL for each page. Enables link mode.',
                 },

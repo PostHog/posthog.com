@@ -11,7 +11,11 @@ The [JavaScript SDK](/docs/libraries/js) runs with the same access to your page 
 
 If you need to review SDK changes before deployment, follow [snippet versioning](/docs/libraries/js/config#html-snippet-and-script-versioning) for CDN installations or the [package-manager lockfile guidance](/docs/health-checks/keeping-sdks-current#npm-and-package-manager-lockfiles) for npm installations. Use an exact dependency version, commit the lockfile, and enforce frozen installs in CI.
 
+From 1.298.1, `posthog-js` releases are published to npm with [provenance](https://docs.npmjs.com/generating-provenance-statements), which links each release to the PostHog CI workflow that built it. With the npm CLI, `npm audit signatures` checks registry signatures and verifies provenance when a package has it. It doesn't fail when provenance is missing, and it doesn't check which repository or workflow built the package.
+
 Version pins and [versioned feature scripts](/docs/libraries/js/config#html-snippet-and-script-versioning) select releases; they don't verify the bytes returned by a CDN or proxy. The token-specific `/array/<token>/config.js` script isn't pinned by `strict_script_versioning`. From `posthog-js` 1.451.0, the SDK only loads it when [JS snippets](/docs/js-snippets) are enabled with `opt_in_site_apps: true`.
+
+JS snippets run JavaScript that's configured in your PostHog project rather than in your code. A change in PostHog reaches your pages without a deploy, and you can't pin it with SRI. Leave `opt_in_site_apps` off on pages that handle payment details or other sensitive input. To keep JS snippets off for an SDK instance even if `opt_in_site_apps` is set, use [`require_subresource_integrity: true`](#require-integrity-for-extension-scripts).
 
 Review and deploy updates regularly so pins don't prevent security fixes from reaching your users. See [keeping SDKs current](/docs/health-checks/keeping-sdks-current).
 
@@ -89,7 +93,9 @@ CSP limits which resources the browser can load and which scripts it can execute
 
 Keep `script-src` and `connect-src` separate in your review: permitting event ingestion doesn't require permitting remote JavaScript. From `posthog-js` 1.451.0, the SDK fetches project configuration from the assets host as JSON, so `connect-src` must allow the assets host. The SDK loads executable `config.js` through `script-src` only when `opt_in_site_apps` is `true`. Bundling the SDK doesn't remove the need to permit its API requests. Test the features you enable before enforcing your policy, and use browser console reports to find blocked resources rather than broadly adding `unsafe-inline` or `unsafe-eval`.
 
-CSP limits where code can load from and send data to. It doesn't stop code that already runs on your page from changing the page, for example by swapping a payment detail or a wallet address. `connect-src` also doesn't cover every way data can leave the page, such as navigation or image requests. Treat CSP as one layer, alongside SRI and pinned versions.
+CSP limits where code can load from and send data to. It doesn't stop code that already runs on your page from changing the page, for example by swapping a payment detail or a wallet address. `connect-src` also doesn't cover every way data can leave the page, such as navigation, image requests, or WebRTC data channels. Treat CSP as one layer, alongside SRI and pinned versions.
+
+For example, injected code can download a payload, run it with `eval`, and send stolen data over a WebRTC connection that it sets up through the attacker's server. A `script-src` without `unsafe-eval` blocks the payload from running, and a narrow `connect-src` can block the requests that set up the connection. Chrome 152 and later support [Connection Allowlists](https://chromestatus.com/feature/5175745573945344), which block WebRTC unless you allow it. The allowlist covers every connection the page makes, so include your PostHog API and asset hosts. Firefox and Safari don't support them yet, and the CSP [`webrtc` directive](https://w3c.github.io/webappsec-csp/#directive-webrtc) isn't widely supported either. The SDK doesn't use WebRTC, and only the optional [toolbar hedgehog mode](/docs/advanced/content-security-policy#hedgehog-mode) needs `unsafe-eval`.
 
 Use [CSP tracking](/docs/csp-tracking) to test your policy in report-only mode before enforcement and monitor violations after deployment.
 
@@ -110,6 +116,8 @@ Set `disable_external_dependency_loading: true` at the first initialization of e
 Don't combine this setup with the snippet, tag-manager installations, or another permissively configured SDK copy. No-external builds don't remove a shared loader or renderer already registered by another bundle.
 
 Preventing script downloads doesn't sanitize remote HTML or disable bundled renderers. Review remotely configured UI separately. This setup doesn't isolate the SDK from your page or protect against a compromised package or build pipeline.
+
+Once bundled, the SDK is part of your own static files, so protect them the same way. Serve them from versioned URLs and add `integrity` and `crossorigin` to their `<script>` tags. Most bundlers can generate these hashes with an SRI plugin. This blocks files that are changed on your CDN or host after deployment, but not code that was compromised before or during your build. If your bundler splits code into chunks that load at runtime, make sure those requests carry integrity hashes too, not only the entry `<script>` tags. A cross-origin CDN must return CORS headers, and SRI only helps if an attacker can't also change the HTML that contains the hashes.
 
 ## Review data access and verify your installation
 

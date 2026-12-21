@@ -3,10 +3,8 @@ import { Field } from 'components/UI/Field'
 
 export default function BasicField(): JSX.Element {
     return (
-        <Field.Root className="max-w-xs">
-            <Field.Label>Project name</Field.Label>
+        <Field label="Project name" description="Visible to everyone in your organization." className="max-w-xs">
             <Field.Control placeholder="Hogflix" />
-            <Field.Description>Visible to everyone in your organization.</Field.Description>
-        </Field.Root>
+        </Field>
     )
 }

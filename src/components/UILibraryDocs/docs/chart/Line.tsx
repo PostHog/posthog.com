@@ -9,5 +9,5 @@ const series = [
 ]
 
 export default function ChartLine(): JSX.Element {
-    return <LineChart className="h-64" labels={weeks} series={series} />
+    return <LineChart labels={weeks} series={series} />
 }

@@ -7,7 +7,9 @@ showTitle: true
 
 import { CalloutBox } from 'components/Docs/CalloutBox'
 
-ChatGPT supports [enterprise-managed authorization](/docs/model-context-protocol/enterprise-managed-authorization) for the PostHog app. ChatGPT calls it **managed authentication**. An admin connects PostHog once, and members can use the PostHog MCP server in ChatGPT without signing in to PostHog themselves.
+ChatGPT supports [enterprise-managed authorization](/docs/model-context-protocol/enterprise-managed-authorization) for the PostHog plugin. ChatGPT calls it **managed authorization**. An admin connects PostHog once, and members can use the PostHog MCP server in ChatGPT without signing in to PostHog themselves.
+
+This page covers the PostHog side, step by step. For the ChatGPT side, see OpenAI's [managed authorization overview](https://help.openai.com/articles/20001751).
 
 <CalloutBox icon="IconStar" title="Scale and Enterprise add-ons" type="action">
 
@@ -17,7 +19,7 @@ Enterprise-managed authorization is available to organizations on the Scale or E
 
 ## Before you start
 
-- **In ChatGPT:** a workspace plan with apps, such as Business or Enterprise, and admin access to the workspace.
+- **In ChatGPT:** a Business or Enterprise workspace, and the owner or admin role. Managed authorization is in beta. On Business, it applies to everyone with access to the plugin. On Enterprise, you can also limit it to specific roles.
 - **In PostHog:** the Scale or Enterprise platform add-on, and admin access to your PostHog organization.
 - **Matching email addresses.** PostHog connects each ChatGPT member to the PostHog user with the same email address. A member works only if they already have a PostHog account in your organization under the email they use in ChatGPT. PostHog does not create accounts, so [invite members](/docs/settings/organizations#adding-new-members) or provision them with SSO or [SCIM](/docs/settings/authentication/scim) first.
 
@@ -28,20 +30,28 @@ ChatGPT offers two identity sources. If your organization signs in to ChatGPT th
 | | [OpenAI-issued](#openai-issued-identity) | [IdP-issued through Okta](#idp-issued-identity-through-okta) |
 | --- | --- | --- |
 | **Who vouches for the user** | OpenAI, under an issuer URL unique to your ChatGPT workspace | Your Okta org |
-| **What you need** | No identity provider or SSO | Okta with Cross App Access, and ChatGPT sign-in through Okta |
+| **What you need** | No identity provider or SSO | Okta with Cross App Access, and ChatGPT sign-in through Okta SAML SSO |
 | **Where access is controlled** | ChatGPT roles, and PostHog membership | Okta assignments and scopes, and PostHog membership |
 | **Setup effort** | A few minutes: copy one URL from ChatGPT into PostHog | Longer, in Okta, ChatGPT, and PostHog |
 
 ## OpenAI-issued identity
 
-With OpenAI-issued identity, OpenAI tells PostHog which member of your ChatGPT workspace is signed in. PostHog must trust your workspace's issuer URL. ChatGPT doesn't offer [automatic setup](/docs/model-context-protocol/enterprise-managed-authorization#automatic-setup), so you copy the issuer URL from ChatGPT into PostHog yourself.
+With OpenAI-issued identity, OpenAI tells PostHog which member of your ChatGPT workspace is signed in. PostHog must trust your workspace's issuer URL. You copy the issuer URL from ChatGPT into PostHog yourself, with [manual setup](#manual-setup).
 
-### 1. Copy the issuer URL from ChatGPT
+### Automatic setup
 
-1. In ChatGPT, open your workspace settings and select the **PostHog** app.
-2. Next to **Managed authentication**, click **Manage**.
-3. Under **Choose identity source**, choose **OpenAI**.
-4. On the **Configure authentication** step, copy the **Issuer URL**. It looks like `https://auth.openai.com/issuers/<id>` and is unique to your ChatGPT workspace.
+Automatic setup isn't available for ChatGPT yet.
+
+With [Claude](/docs/model-context-protocol/claude-managed-authorization#automatic-setup), you can click **Connect PostHog** and approve Claude on a PostHog consent screen. Claude then registers its issuer URL in PostHog for you, so there is nothing to copy. ChatGPT doesn't offer this step yet. When it does, we will update this page. Until then, use manual setup. It takes a few minutes.
+
+### Manual setup
+
+#### 1. Copy the issuer URL from ChatGPT
+
+1. In ChatGPT, open your profile menu and go to **Workspace settings → Plugins**.
+2. Select the **PostHog** plugin. Under **Managed authorization**, click **Set up**.
+3. On **Choose an identity source**, choose **OpenAI**, then click **Continue**.
+4. On the **Configure authentication** step, copy the **Issuer URL**. It looks like `https://auth.openai.com/issuers/<workspace_id>` and is unique to your ChatGPT workspace.
 
 Leave this screen open. You come back to it in step 3.
 
@@ -51,7 +61,7 @@ Leave this screen open. You come back to it in step 3.
     classes="rounded"
 />
 
-### 2. Trust the issuer in PostHog
+#### 2. Trust the issuer in PostHog
 
 1. In PostHog, go to [**Organization settings → Authentication**](https://app.posthog.com/settings/organization-authentication).
 2. Under **Authentication domains**, add and verify your email domain if it isn't verified yet. See the [SSO docs](/docs/settings/authentication/sso) for the steps.
@@ -70,11 +80,13 @@ You only need to fill in the issuer URL and the domains. PostHog finds OpenAI's 
     classes="rounded"
 />
 
-### 3. Test and enable in ChatGPT
+#### 3. Test and enable in ChatGPT
 
-1. Back in ChatGPT, leave **Tenant ID** empty. PostHog picks your organization from the issuer URL and the member's email domain.
+1. Back in ChatGPT, leave **Tenant ID** empty. PostHog doesn't need it. See [Tenant ID](#tenant-id).
 2. Click **Run test**. ChatGPT runs four checks and shows which one failed, if any, with what PostHog returned.
-3. Click **Continue**, and choose which roles get the PostHog app.
+3. When the test passes, click **Continue**. On Enterprise, choose **Everyone with plugin access**, or choose **Specific roles** and turn on the roles you want.
+4. If you see **Installation**, choose **Available to install** to let members install the PostHog plugin themselves, or **Installed by default** to install it for them.
+5. Click **Enable**, or **Enable and install**.
 
 <ProductScreenshot
     imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/chatgpt_ema_test_connection_fdf0336578.png"
@@ -82,7 +94,7 @@ You only need to fill in the issuer URL and the domains. PostHog finds OpenAI's 
     classes="rounded"
 />
 
-When setup is done, the PostHog app shows **Managed authentication** as **Enabled**.
+When setup is done, the PostHog plugin shows **Managed authorization** as **Enabled**.
 
 <ProductScreenshot
     imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/chatgpt_ema_enabled_cb50a7c943.png"
@@ -92,7 +104,7 @@ When setup is done, the PostHog app shows **Managed authentication** as **Enable
 
 ## IdP-issued identity through Okta
 
-With IdP-issued identity, your Okta org decides which members can use the PostHog MCP server in ChatGPT, and with which scopes. Okta uses Cross App Access (XAA) for this. Your members must sign in to ChatGPT through Okta.
+With IdP-issued identity, your Okta org decides which members can use the PostHog MCP server in ChatGPT, and with which scopes. Okta uses Cross App Access (XAA) for this. Your members must sign in to ChatGPT through Okta SAML SSO. OpenAI's [Okta setup guide](https://help.openai.com/articles/20001752) covers the ChatGPT and Okta side. This section adds the values that PostHog needs.
 
 PostHog isn't in the Okta Integration Network yet, so you use the PostHog app you created in Okta for SSO. Before you start, you need:
 
@@ -111,8 +123,8 @@ PostHog isn't in the Okta Integration Network yet, so you use the PostHog app yo
 
 ### 2. Register ChatGPT as an AI agent in Okta
 
-1. In ChatGPT, open the **PostHog** app in your workspace settings and click **Manage** next to **Managed authentication**.
-2. Under **Choose identity source**, choose Okta, and follow ChatGPT's setup guide. It shows the values that Okta needs.
+1. In ChatGPT, go to **Workspace settings → Plugins**, select the **PostHog** plugin, and click **Set up** under **Managed authorization**.
+2. On **Choose an identity source**, choose **Okta**, and follow OpenAI's [Okta setup guide](https://help.openai.com/articles/20001752). It shows the values that Okta needs.
 3. In Okta, go to **Directory → AI agents**, click **Register AI agent**, and link it to the app your members use to sign in to ChatGPT. Activate the agent when you're done.
 
 ### 3. Connect ChatGPT to PostHog in Okta
@@ -140,13 +152,21 @@ If you already trust your Okta org for Claude, you don't need a second configura
 
 ### 5. Test and enable in ChatGPT
 
-1. Back in ChatGPT's setup, leave **Tenant ID** empty.
+1. Back in ChatGPT's setup, leave **Tenant ID** empty. See [Tenant ID](#tenant-id).
 2. Click **Run test**. ChatGPT shows which check failed, if any, with what Okta and PostHog returned.
-3. Click **Continue**, and choose which roles get the PostHog app.
+3. When the test passes, choose who signs in automatically and click **Enable**, as in [step 3 for OpenAI-issued identity](#3-test-and-enable-in-chatgpt).
 
 ### Okta limits
 
 Okta limits SSO-based Cross App Access to 250 ID-JAGs per user, per resource app, per month. ChatGPT requests a new ID-JAG each time its PostHog access token expires, which is every 2 hours, so heavy daily use can reach that limit. Okta for AI Agents raises it.
+
+## Tenant ID
+
+ChatGPT's setup has an optional **Tenant ID** field. OpenAI tells you to fill it in only if the provider's setup guide asks for one. PostHog doesn't, so leave it empty, for both identity sources.
+
+PostHog doesn't need a tenant ID because it already knows which organization to use. The member's email domain is verified in only one PostHog organization, and that organization's XAA configuration must trust the issuer URL. PostHog then matches the member by email address.
+
+If you enter a value anyway, ChatGPT sends it as the `aud_tenant` claim, and PostHog ignores it. PostHog checks `aud_tenant` only for a configuration that a client created with [automatic setup](/docs/model-context-protocol/enterprise-managed-authorization#automatic-setup), which ChatGPT doesn't offer yet.
 
 ## Choosing scopes
 
@@ -169,7 +189,7 @@ The next time a member uses PostHog in ChatGPT, ChatGPT connects for them. They 
 - **In ChatGPT:** removing a member from your workspace stops new tokens.
 - **In Okta:** unassign a user from the agent, or remove the resource connection. ChatGPT can't get new tokens for them.
 - **In PostHog:** removing a member from your PostHog organization, or deactivating them, stops their access on the next request.
-- **For everyone:** turn off managed authentication for the PostHog app in ChatGPT, or delete the XAA configuration in PostHog.
+- **For everyone:** in ChatGPT, go to **Workspace settings → Plugins**, select the **PostHog** plugin, click **Manage** under **Managed authorization**, then click **Turn off**. Or delete the XAA configuration in PostHog.
 
 A token that ChatGPT already has stays valid for up to 2 hours, unless you remove the member in PostHog.
 
@@ -195,4 +215,6 @@ For every PostHog error code and what PostHog checks, see the [ID-JAG reference]
 - [Enterprise-managed authorization overview](/docs/model-context-protocol/enterprise-managed-authorization)
 - [Connect Claude with enterprise-managed authorization](/docs/model-context-protocol/claude-managed-authorization)
 - [ID-JAG (XAA) reference](/docs/settings/authentication/id-jag)
+- [OpenAI: Managed authorization overview](https://help.openai.com/articles/20001751)
+- [OpenAI: Okta setup guide](https://help.openai.com/articles/20001752)
 - [Okta: Cross App Access for AI agents](https://developer.okta.com/docs/guides/xaa-agent-to-app/main/)

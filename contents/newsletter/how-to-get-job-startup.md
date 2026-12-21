@@ -18,7 +18,7 @@ In the last two months, we’ve had 900 people apply for engineering roles:
 
 * 86 got a first interview
 * 55 got a technical interview
-* 10 did a [SuperDay](/handbook/people/hiring-process#4-posthog-superday)
+* 10 did a [SuperDay](/handbook/people/hiring-process/interview-stages#4-posthog-superday)
 * 4 were hired
 
 ![From 900 to 4](https://res.cloudinary.com/dmukukwp6/image/upload/hogs_c30d4b024d.png)

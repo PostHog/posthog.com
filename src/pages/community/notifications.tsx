@@ -86,10 +86,10 @@ export default function Notifications() {
         fetchUser()
             .then((user) => {
                 if (!user) {
-                    navigate('/community')
+                    navigate('/learn')
                 }
             })
-            .catch(() => navigate('/community'))
+            .catch(() => navigate('/learn'))
     }, [])
 
     return (
