@@ -31,7 +31,7 @@ If there are any pending config issues that you raised before but the customer d
 
 ### Lead creation
 
-When an account looks ready for an annual plan or a conversation with Sales, add only the `ae referral` tag in Customer Analytics. Within a few minutes, the lead appears in Salesforce and in `#sales-leads` as a "Referral from onboarding team". See [lead routing](/handbook/growth/sales/lead-scoring#lead-routing) for how Sales assigns it.
+When an account looks ready for an annual plan or a conversation with Sales, add only the `ae referral` tag in Customer Analytics. After a few minutes, check Salesforce and look for "Referral from onboarding team" in `#sales-leads`. See [lead routing](/handbook/growth/sales/lead-scoring#lead-routing) for how Sales assigns it.
 
 Leave a note for the AE with what the customer wants and why you're referring them. The lead uses the first address in **Admin emails**, so include your contact's name and email if you've been talking to someone else.
 
@@ -39,7 +39,7 @@ Check the spelling of the tag. Any tag containing `referral` can stop the emails
 
 Two things to know about the stage change:
 
-- It only happens when the account is at `1. New Account`, `2. Onboarding Initiated`, `3. Onboarding Completed`, `Onboarding Intervention`, or `Purchased Onboarding Call`. At any other stage, or with no stage, the stage stays as it is, but the lead is still created.
+- It only happens when the account is at `1. New Account`, `2. Onboarding Initiated`, `3. Onboarding Completed`, `Onboarding Intervention`, or `Purchased Onboarding Call`. At any other stage, or with no stage, the stage stays as it is. The referral workflow still runs.
 - A handoff from `Onboarding Intervention` or `Purchased Onboarding Call` doesn't add the `onboarding completed` tag. An account that already had it keeps it.
 
 Stage reactor checks the account again 28 days after the handoff. It creates a "Sales disqualified this referral" task, due in 7 days, when all of these are true:
@@ -53,7 +53,7 @@ The task goes to whoever was the Onboarding specialist at handoff, or to Magda i
 
 ### Proactively looking out for opportunities
 
-If an account is growing but isn't ready for Sales yet, set yourself a task in Customer Analytics to check back after the next invoice. Check for an existing "Consider referring to sales" task first.
+If an account is growing but isn't ready for Sales yet, look for a "Consider referring to sales" task in Customer Analytics. If one already exists, move its due date 1 to 3 months out. Otherwise, create a task to check back after the next invoice.
 
 ### Confusion about previous Sales engagement
 
