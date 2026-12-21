@@ -29,7 +29,7 @@ The `Onboarding:: Scaled CS signals` scout runs once a day and looks for four si
 
 | Signal | What counts | The email |
 |---|---|---|
-| Billing limit hit | A billing limit started dropping a product's data in the last 32 hours. A default limit counts the same as one the customer set. A product that's over its limit but still in its grace period doesn't count yet. Only products on the billing page count. | Names the products, says data sent after the limit is lost for good, and offers to review limits and setup. |
+| Billing limit hit | A billing limit started dropping a product's data in the last 56 hours. A default limit counts the same as one the customer set. A product that's over its limit but still in its grace period doesn't count yet. Only products on the billing page count. | Names the products, says data sent after the limit is lost for good, and offers to review limits and setup. |
 | More visits to the billing page | In the last 26 hours, someone had trouble on a billing page or changed a billing setting. Or people checked a billing limit at least twice in 7 days, with one of those in the last 26 hours. A Replay Vision scanner reads the billing page sessions and tags them. | Asks whether the bill is clear and offers a second pair of eyes on it. |
 | Billing limit set | Someone saved a billing limit on a product in the last 26 hours. | Reminds them that a limit stops data capture once it's reached, and offers to review limits and setup. |
 | Billing spike | A product's usage spiked and the forecasted bill is at least 1.5 times the last bill. Or, in the last 26 hours, someone was on a billing page looking for the cause of a change in usage or cost. | Says we noticed the increase and offers to look at what's driving it. |
@@ -40,17 +40,18 @@ An account gets one signal per run. When more than one fires, the order is limit
 
 ## What the customer gets
 
-The customer gets a short plain-text check-in from a named teammate, sent by <PrivateLink url="https://us.posthog.com/project/2/workflows/01a158f0-d5c4-0000-f2bb-2373069d6ba1/workflow">`Onboarding:: Scaled CS intervention`</PrivateLink>. It offers a booking link or a reply to the email.
+<PrivateLink url="https://us.posthog.com/project/2/workflows/01a158f0-d5c4-0000-f2bb-2373069d6ba1/workflow">`Onboarding:: Scaled CS intervention`</PrivateLink> sends a short plain-text email about the billing issue. The customer can reply directly or book a call. The sender rotates between <TeamMember name="Magda Olszewska" showOnlyFirstName />, <TeamMember name="Daniel Danilov" showOnlyFirstName />, <TeamMember name="Mark Goings" showOnlyFirstName />, and <TeamMember name="Jordan Terry" showOnlyFirstName />. Each email comes from that teammate's own address.
 
-- **Who it goes to:** the first address in the account's **Admin emails**, with the other admins in cc. <TeamMember name="Magda Olszewska" showOnlyFirstName /> gets a blind copy.
-- **Who it comes from:** the sender rotates between <TeamMember name="Magda Olszewska" showOnlyFirstName />, <TeamMember name="Daniel Danilov" showOnlyFirstName />, <TeamMember name="Mark Goings" showOnlyFirstName />, and <TeamMember name="Jordan Terry" showOnlyFirstName />. It comes from that person's own address.
+The first person in **Admin emails** gets the email, with the other admins in cc. <TeamMember name="Magda Olszewska" showOnlyFirstName /> gets a blind copy.
 
-## How often
+<span id="how-often" />
 
-- One email per account per signal every 30 days. An account can still get a different signal's email inside those 30 days.
-- Visits, limit set, and spike only go out when the account's last onboarding email was more than 7 days ago. Intervention emails count as onboarding emails here, and so does an email one of us sent from our own inbox. So none of these three goes out within a week of another email from us.
-- Limit hit only needs the last onboarding email to be on an earlier day, because the customer is losing data.
-- An account we've never emailed passes both rules.
+An account can get one email per signal every 30 days. A different signal can trigger another email sooner. We count both intervention emails and emails from our own inboxes when checking how recently we reached out.
+
+- **Billing limit hit.** The customer is losing data, so we can email again as early as the next day.
+- **Visits, limit set, or spike.** We wait until our last onboarding email was more than 7 days ago.
+
+If we've never emailed the account, any of the four signals can trigger an email right away.
 
 ## What skips an account
 
@@ -86,7 +87,12 @@ Nobody becomes the account's Onboarding specialist. The stage and the tag alread
 
 The second path has no automated email. The `Onboarding:: Survey responses` scout runs every weekday and reads the last 14 days of answers to our in-app product surveys (NPS, satisfaction, and feedback surveys). An answer needs a person when it has a low score (1 or 2 out of 5, 0 to 6 out of 10), when the text reports a bug, a blocker, a missing feature they need, confusion about cost, a plan to leave, or a strong negative feeling, or when they ask for contact.
 
-This path covers the same accounts as the billing signals. For each answer that needs a person:
+The same scout handles two groups of accounts.
+
+- **In onboarding.** For an unowned account at `1. New Account` or `2. Onboarding Initiated`, at any ARR, the scout triggers <PrivateLink url="https://us.posthog.com/project/2/workflows/01a23b66-e43a-0000-bb66-14538c3976d2/workflow">`Onboarding:: Survey response tasks`</PrivateLink>. It creates a "Negative survey response" task in Customer Analytics for the Onboarding specialist, or for <TeamMember name="Magda Olszewska" showOnlyFirstName /> if there's no specialist. There's no Slack ping.
+- **Outside onboarding.** For an account in the [billing signals audience](#who-it-reaches), the scout triggers a Slack ping.
+
+Here’s how the Slack ping works.
 
 1. The scout writes a summary and a draft reply.
 2. The <PrivateLink url="https://us.posthog.com/project/2/workflows/01a2408a-b596-0000-b85c-94aab7624992/workflow">survey pings workflow</PrivateLink> reads the account again and posts a ping to `#team-scaled-customer-success`: what they said, who they are, what they were doing before they answered, why it matters, and a link to the account. The draft reply goes in the ping's thread.
@@ -100,8 +106,6 @@ A few things to know:
 - Each response is posted once. A new response from the same account is posted again, with the earlier one for context.
 - When the response has no email on it, the ping lists the account's most active admins instead, and the draft doesn't reveal anything about the answer, because the person reading it may not be the one who answered.
 - If the ping can't be posted, or the stage can't be set, <TeamMember name="Magda Olszewska" showOnlyFirstName /> gets a task in Customer Analytics instead.
-
-For an account in onboarding (stage 1 or 2) there is no Slack ping. `Onboarding:: Survey response tasks` creates a "Negative survey response" task for the Onboarding specialist, or for <TeamMember name="Magda Olszewska" showOnlyFirstName /> when there is none.
 
 ## What you do
 
