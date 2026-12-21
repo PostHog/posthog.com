@@ -561,7 +561,11 @@ export const handbookSidebar = [
         name: 'Hiring',
         url: '',
         children: [
-            { name: 'Hiring process', url: '/handbook/people/hiring-process' },
+            { name: 'How we hire', url: '/handbook/people/hiring-process' },
+            { name: 'Interview stages', url: '/handbook/people/hiring-process/interview-stages' },
+            { name: 'Where we hire', url: '/handbook/people/hiring-process/where-we-hire' },
+            { name: 'Referrals', url: '/handbook/people/hiring-process/referrals' },
+            { name: 'Opening a role', url: '/handbook/people/hiring-process/opening-a-role' },
             { name: 'How to interview', url: '/handbook/people/hiring-process/how-to-interview' },
             { name: 'Engineering hiring', url: '/handbook/people/hiring-process/engineering-hiring' },
             { name: 'Marketing hiring', url: '/handbook/people/hiring-process/marketing-hiring' },
@@ -1154,10 +1158,6 @@ export const handbookSidebar = [
                         name: 'PostHog AI',
                         url: '/handbook/marketing/positioning/posthog-ai',
                     },
-                    {
-                        name: 'PostHog Desktop',
-                        url: '/handbook/marketing/positioning/desktop',
-                    },
                 ],
             },
             {
@@ -1209,10 +1209,6 @@ export const handbookSidebar = [
                 url: '/handbook/people/finance',
             },
             {
-                name: 'Talent',
-                url: '/handbook/people/talent',
-            },
-            {
                 name: 'Hogpatch',
                 url: '/handbook/people/hogpatch',
             },
@@ -1223,6 +1219,32 @@ export const handbookSidebar = [
             {
                 name: 'Merch store',
                 url: '/handbook/company/merch-store',
+            },
+        ],
+    },
+    {
+        name: 'Talent',
+        url: '',
+        children: [
+            {
+                name: 'Overview',
+                url: '/handbook/people/talent',
+            },
+            {
+                name: 'Sourcing',
+                url: '/handbook/people/talent/sourcing',
+            },
+            {
+                name: 'Running the pipeline',
+                url: '/handbook/people/talent/running-the-pipeline',
+            },
+            {
+                name: 'Using Ashby',
+                url: '/handbook/people/talent/using-ashby',
+            },
+            {
+                name: 'Hiring post-mortems',
+                url: '/handbook/people/talent/hiring-post-mortems',
             },
         ],
     },
@@ -2265,14 +2287,14 @@ export const productEngineerHandbookSidebar = [
 
 export const communityMenu = {
     name: 'Community',
-    url: '/community',
+    url: '/learn',
     icon: 'IconChat',
     children: [
         {
             name: 'News',
             icon: 'IconNewspaper',
             color: 'blue',
-            url: '/community',
+            url: '/learn',
         },
         {
             name: 'Posts',
@@ -2531,6 +2553,10 @@ const posthogMcpNav = [
         url: '/docs/model-context-protocol/faq',
     },
     {
+        name: 'Gateway tool policies',
+        url: '/docs/model-context-protocol/gateway-tool-policies',
+    },
+    {
         name: 'Enterprise-managed authorization',
         url: '/docs/model-context-protocol/enterprise-managed-authorization',
         children: [
@@ -2541,6 +2567,10 @@ const posthogMcpNav = [
             {
                 name: 'Claude',
                 url: '/docs/model-context-protocol/claude-managed-authorization',
+            },
+            {
+                name: 'ChatGPT',
+                url: '/docs/model-context-protocol/chatgpt-managed-authorization',
             },
             {
                 name: 'For client developers',
@@ -2691,16 +2721,30 @@ export const docsMenu = {
                             url: '/docs/self-driving/scouts',
                         },
                         {
-                            name: 'Why run a scout?',
-                            url: '/docs/self-driving/why-run-a-scout',
-                        },
-                        {
                             name: 'Examples',
                             url: '/docs/self-driving/scout-examples',
                         },
                         {
-                            name: "What's in a scout",
+                            name: 'Why run a scout?',
+                            url: '/docs/self-driving/why-run-a-scout',
+                        },
+                        {
+                            name: "What's in a scout?",
                             url: '/docs/self-driving/whats-in-a-scout',
+                        },
+                        {
+                            name: 'Recipes',
+                            url: '/docs/self-driving/scout-recipes',
+                            children: [
+                                {
+                                    name: 'Overview',
+                                    url: '/docs/self-driving/scout-recipes',
+                                },
+                                {
+                                    name: 'Create a Jira issue',
+                                    url: '/docs/self-driving/scout-recipes/create-jira-issue',
+                                },
+                            ],
                         },
                     ],
                 },
@@ -3563,36 +3607,6 @@ export const docsMenu = {
                             url: '/docs/api/oauth',
                         },
                         {
-                            name: 'CI authentication with OIDC',
-                            url: '/docs/api/oidc',
-                            children: [
-                                {
-                                    name: 'Overview',
-                                    url: '/docs/api/oidc',
-                                },
-                                {
-                                    name: 'GitHub Actions',
-                                    url: '/docs/api/oidc/github-actions',
-                                },
-                                {
-                                    name: 'GitLab.com',
-                                    url: '/docs/api/oidc/gitlab',
-                                },
-                                {
-                                    name: 'Depot CI',
-                                    url: '/docs/api/oidc/depot',
-                                },
-                                {
-                                    name: 'Claude Managed Agents',
-                                    url: '/docs/api/oidc/claude-managed-agents',
-                                },
-                                {
-                                    name: 'Custom OIDC issuer',
-                                    url: '/docs/api/oidc/custom-issuer',
-                                },
-                            ],
-                        },
-                        {
                             name: 'API scopes',
                             url: '/docs/api/scopes',
                         },
@@ -3818,6 +3832,87 @@ export const docsMenu = {
                             name: 'Data model',
                             url: 'https://posthog.com/docs/how-posthog-works/data-model',
                             external: true,
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            name: 'Workload identity',
+            icon: 'IconShieldLock',
+            color: 'green',
+            url: '/docs/workload-identity',
+            description: 'Call PostHog from CI, servers and agents without a stored key',
+            children: [
+                {
+                    name: 'Workload identity',
+                    url: '/docs/workload-identity',
+                    icon: 'IconShieldLock',
+                    children: [
+                        {
+                            name: 'Overview',
+                            url: '/docs/workload-identity',
+                        },
+                        {
+                            name: 'Trusted workloads',
+                            url: '/docs/workload-identity/trusted-workloads',
+                        },
+                        {
+                            name: 'Token exchange',
+                            url: '/docs/workload-identity/token-exchange',
+                        },
+                    ],
+                },
+                {
+                    name: 'CI',
+                    url: '/docs/workload-identity/github-actions',
+                    icon: 'IconShieldLock',
+                    children: [
+                        {
+                            name: 'GitHub Actions',
+                            url: '/docs/workload-identity/github-actions',
+                        },
+                        {
+                            name: 'GitLab.com',
+                            url: '/docs/workload-identity/gitlab',
+                        },
+                        {
+                            name: 'Depot CI',
+                            url: '/docs/workload-identity/depot',
+                        },
+                    ],
+                },
+                {
+                    name: 'Servers and SDKs',
+                    url: '/docs/workload-identity/server-sdks',
+                    icon: 'IconShieldLock',
+                    children: [
+                        {
+                            name: 'Server SDKs',
+                            url: '/docs/workload-identity/server-sdks',
+                        },
+                        {
+                            name: 'Kubernetes',
+                            url: '/docs/workload-identity/kubernetes',
+                        },
+                        {
+                            name: 'Google Cloud',
+                            url: '/docs/workload-identity/google-cloud',
+                        },
+                    ],
+                },
+                {
+                    name: 'Agents and other issuers',
+                    url: '/docs/workload-identity/claude-managed-agents',
+                    icon: 'IconShieldLock',
+                    children: [
+                        {
+                            name: 'Claude Managed Agents',
+                            url: '/docs/workload-identity/claude-managed-agents',
+                        },
+                        {
+                            name: 'Custom OIDC issuer',
+                            url: '/docs/workload-identity/custom-issuer',
                         },
                     ],
                 },
@@ -5263,10 +5358,24 @@ export const docsMenu = {
                     color: 'salmon',
                 },
                 {
-                    name: 'Mobile recording modes',
+                    name: 'Mobile recording',
                     url: '/docs/session-replay/mobile',
                     icon: 'IconPhone',
                     color: 'blue',
+                    children: [
+                        {
+                            name: 'Overview',
+                            url: '/docs/session-replay/mobile',
+                        },
+                        {
+                            name: 'Store privacy details',
+                            url: '/docs/session-replay/store-privacy-details',
+                        },
+                        {
+                            name: 'Wireframe mode (deprecated)',
+                            url: '/docs/session-replay/wireframe-mode',
+                        },
+                    ],
                 },
                 {
                     name: 'Privacy and retention',
@@ -6138,6 +6247,10 @@ export const docsMenu = {
                             url: '/docs/error-tracking/installation/node',
                         },
                         {
+                            name: 'Bun',
+                            url: '/docs/error-tracking/installation/bun',
+                        },
+                        {
                             name: '.NET',
                             url: '/docs/error-tracking/installation/dotnet',
                         },
@@ -6275,6 +6388,10 @@ export const docsMenu = {
                         {
                             name: 'Node.js',
                             url: '/docs/error-tracking/upload-source-maps/node',
+                        },
+                        {
+                            name: 'Bun',
+                            url: '/docs/error-tracking/upload-source-maps/bun',
                         },
                         {
                             name: 'React Native',
@@ -7793,11 +7910,11 @@ export const docsMenu = {
                     color: 'purple',
                 },
                 {
-                    name: 'Clusters',
+                    name: 'Patterns',
                 },
                 {
-                    name: 'Clusters overview',
-                    url: '/docs/ai-observability/clusters',
+                    name: 'Patterns overview',
+                    url: '/docs/ai-observability/patterns',
                     icon: 'IconCompass',
                     color: 'salmon',
                 },

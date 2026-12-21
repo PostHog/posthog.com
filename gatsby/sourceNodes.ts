@@ -11,6 +11,7 @@ import { tools } from '../src/data/tools'
 import dayjs from 'dayjs'
 import { fetchMCPToolDefinitions } from './utils/fetchMCPTools'
 import { fetchScaleData } from './utils/scaleData'
+import { generateOpenApiSpec, generateApiSpecMarkdown } from './rawMarkdownUtils'
 import { QUESTIONS_TOPIC_SLUG } from '../src/components/Forum/questionTags'
 
 const DEFAULT_CHANGELOG_PLAYLIST_ID = 'PLnOY1RYHjDfxcuWI_L1xwuhoXAsxR59VL'
@@ -160,7 +161,7 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
     // Canonical MCP tool definitions from the PostHog monorepo, rendered on docs pages
     // (e.g. /docs/ai-observability/surfaces/mcp). Failure degrades to an empty list, never a broken build.
     try {
-        const mcpTools = await fetchMCPToolDefinitions(process.env.GATSBY_POSTHOG_BRANCH || 'master')
+        const mcpTools = await fetchMCPToolDefinitions()
         Object.entries(mcpTools).forEach(([name, tool]) => {
             createNode({
                 id: createNodeId(`mcp-tool-${name}`),
@@ -179,63 +180,80 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
         console.warn('Failed to source MCP tool definitions:', err)
     }
 
-    const openApiSpecUrl = process.env.POSTHOG_OPEN_API_SPEC_URL || 'https://app.posthog.com/api/schema/'
-    const spec = await fetch(openApiSpecUrl, {
-        headers: {
-            Accept: 'application/json',
-        },
-    }).then((res) => res.json())
+    const sourceApiEndpoints = async () => {
+        const openApiSpecUrl = process.env.POSTHOG_OPEN_API_SPEC_URL || 'https://app.posthog.com/api/schema/'
+        const response = await fetch(openApiSpecUrl, { headers: { Accept: 'application/json' } })
+        if (!response.ok) throw new Error(`Failed to fetch the OpenAPI spec (${response.status})`)
+        const spec = await response.json()
+        const paths = spec?.paths === undefined && spec?.webhooks ? {} : spec?.paths
+        if (!paths || typeof paths !== 'object' || Array.isArray(paths)) {
+            throw new Error('The OpenAPI spec must contain paths or webhooks')
+        }
+        const endpoints = {
+            ...spec,
+            paths: Object.fromEntries(Object.entries(paths).filter(([name]) => name.startsWith('/'))),
+        }
 
-    const parser = new OpenAPIParser(spec)
-    const menu = MenuBuilder.buildStructure(parser, {} as any)
-
-    const allSchemas = spec.components?.schemas || {}
-
-    let all_endpoints = menu[menu.length - 1]['items'] // all grouped endpoints
-    const maxEndpointItems = 20
-    all_endpoints = all_endpoints.flatMap((endpoint) => {
-        if (endpoint.items.length > maxEndpointItems) {
-            const chunks = []
-            for (let i = 0; i < endpoint.items.length; i += maxEndpointItems) {
-                const pos = Math.floor(i / maxEndpointItems)
-                const next = i + maxEndpointItems < endpoint.items.length && `${endpoint.name}-${pos + 2}`
-                const name = pos === 0 ? endpoint.name : `${endpoint.name}-${pos + 1}`
-                const previous = pos === 0 ? null : pos === 1 ? endpoint.name : `${endpoint.name}-${pos}`
-                const chunk = {
-                    ...endpoint,
-                    name,
-                    items: endpoint.items.slice(i, i + maxEndpointItems),
-                    next,
-                    previous,
-                }
-                chunks.push(chunk)
+        if (process.env.NODE_ENV === 'production' && process.env.GATSBY_MINIMAL !== 'true') {
+            try {
+                generateOpenApiSpec(spec)
+                generateApiSpecMarkdown(endpoints)
+            } catch (error) {
+                console.error('Failed to export the OpenAPI specification:', error)
             }
-            return chunks
         }
-        return endpoint
-    })
-    all_endpoints.forEach((endpoint) => {
-        const components = findAllReferencedSchemas(endpoint.items, allSchemas)
 
-        const node = {
-            id: createNodeId(`api_endpoint-${endpoint.name}`),
-            internal: {
-                type: `api_endpoint`,
-                contentDigest: createContentDigest({
-                    items: endpoint.items,
-                }),
-            },
-            items: JSON.stringify(endpoint.items.map((item) => item.operationSpec)),
-            components: JSON.stringify(components),
-            url: '/docs/api/' + endpoint.name.replace(/_/g, '-'),
-            name: endpoint.name,
-            nextURL: endpoint.next ? '/docs/api/' + endpoint.next.replace(/_/g, '-') : null,
-            previousURL: (endpoint as any).previous
-                ? '/docs/api/' + (endpoint as any).previous.replace(/_/g, '-')
-                : null,
-        }
-        createNode(node)
-    })
+        const parser = new OpenAPIParser(endpoints)
+        const menu = MenuBuilder.buildStructure(parser, {} as any)
+
+        const allSchemas = spec.components?.schemas || {}
+
+        let all_endpoints = menu[menu.length - 1]['items'] // all grouped endpoints
+        const maxEndpointItems = 20
+        all_endpoints = all_endpoints.flatMap((endpoint) => {
+            if (endpoint.items.length > maxEndpointItems) {
+                const chunks = []
+                for (let i = 0; i < endpoint.items.length; i += maxEndpointItems) {
+                    const pos = Math.floor(i / maxEndpointItems)
+                    const next = i + maxEndpointItems < endpoint.items.length && `${endpoint.name}-${pos + 2}`
+                    const name = pos === 0 ? endpoint.name : `${endpoint.name}-${pos + 1}`
+                    const previous = pos === 0 ? null : pos === 1 ? endpoint.name : `${endpoint.name}-${pos}`
+                    const chunk = {
+                        ...endpoint,
+                        name,
+                        items: endpoint.items.slice(i, i + maxEndpointItems),
+                        next,
+                        previous,
+                    }
+                    chunks.push(chunk)
+                }
+                return chunks
+            }
+            return endpoint
+        })
+        all_endpoints.forEach((endpoint) => {
+            const components = findAllReferencedSchemas(endpoint.items, allSchemas)
+
+            const node = {
+                id: createNodeId(`api_endpoint-${endpoint.name}`),
+                internal: {
+                    type: `api_endpoint`,
+                    contentDigest: createContentDigest({
+                        items: endpoint.items,
+                    }),
+                },
+                items: JSON.stringify(endpoint.items.map((item) => item.operationSpec)),
+                components: JSON.stringify(components),
+                url: '/docs/api/' + endpoint.name.replace(/_/g, '-'),
+                name: endpoint.name,
+                nextURL: endpoint.next ? '/docs/api/' + endpoint.next.replace(/_/g, '-') : null,
+                previousURL: (endpoint as any).previous
+                    ? '/docs/api/' + (endpoint as any).previous.replace(/_/g, '-')
+                    : null,
+            }
+            createNode(node)
+        })
+    }
 
     // --- Begin parallel sourcing of independent data ---
     const sourceProductUsageStats = async () => {
@@ -673,134 +691,6 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
         )
     }
 
-    const sourceForumContributors = async () => {
-        const host = process.env.GATSBY_SQUEAK_API_HOST
-        if (!host) {
-            console.warn('GATSBY_SQUEAK_API_HOST not set. Skipping forum contributors.')
-            return
-        }
-
-        const maxContributorsShown = 8
-        const aiProfileId = Number(process.env.GATSBY_AI_PROFILE_ID)
-        const now = new Date()
-        const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1))
-        const nextMonthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1))
-
-        type ContributorTopic = { label: string; slug: string; icon: string | null; sortOrder: number | null }
-        type ContributorTally = {
-            profileId: number
-            profile: any
-            replyCount: number
-            replyCountByTopicSlug: Map<string, { topic: ContributorTopic; replyCount: number }>
-        }
-        const tallyByProfileId = new Map<number, ContributorTally>()
-
-        const isCountedReply = (reply: any) => {
-            const profile = reply.attributes?.profile?.data
-            const question = reply.attributes?.question?.data
-            if (!profile || !question) return false
-            if (question.attributes.archived) return false
-            if (question.attributes.profile?.data?.id === profile.id) return false
-            if (question.attributes.forumTopic?.data?.attributes?.slug === 'introductions') return false
-            if (profile.attributes.startDate || profile.attributes.teams?.data?.length) return false
-            return profile.id !== aiProfileId
-        }
-
-        const tallyReply = (reply: any) => {
-            const profile = reply.attributes.profile.data
-            const topic: ContributorTopic | undefined =
-                reply.attributes.question.data.attributes.forumTopic?.data?.attributes
-            const tally = tallyByProfileId.get(profile.id) ?? {
-                profileId: profile.id,
-                profile: profile.attributes,
-                replyCount: 0,
-                replyCountByTopicSlug: new Map(),
-            }
-            tally.replyCount += 1
-            if (topic) {
-                const topicTally = tally.replyCountByTopicSlug.get(topic.slug) ?? { topic, replyCount: 0 }
-                topicTally.replyCount += 1
-                tally.replyCountByTopicSlug.set(topic.slug, topicTally)
-            }
-            tallyByProfileId.set(profile.id, tally)
-        }
-
-        const tallyRepliesFromPage = async (page: number): Promise<void> => {
-            const query = qs.stringify(
-                {
-                    filters: { createdAt: { $gte: monthStart.toISOString(), $lt: nextMonthStart.toISOString() } },
-                    sort: ['id:asc'],
-                    fields: ['id'],
-                    populate: {
-                        profile: {
-                            fields: ['firstName', 'lastName', 'color', 'gravatarURL', 'startDate'],
-                            populate: { teams: { fields: ['id'] }, avatar: { fields: ['url'] } },
-                        },
-                        question: {
-                            fields: ['archived'],
-                            populate: {
-                                profile: { fields: ['id'] },
-                                forumTopic: { fields: ['label', 'slug', 'icon', 'sortOrder'] },
-                            },
-                        },
-                    },
-                    pagination: { page, pageSize: 100 },
-                },
-                { encodeValuesOnly: true }
-            )
-            const response = await fetch(`${host}/api/replies?${query}`)
-            if (!response.ok) throw new Error(`replies page ${page} returned ${response.status}`)
-            const { data: replies, meta } = (await response.json()) as any
-            replies.filter(isCountedReply).forEach(tallyReply)
-            if (meta?.pagination?.pageCount > page) await tallyRepliesFromPage(page + 1)
-        }
-
-        try {
-            await tallyRepliesFromPage(1)
-        } catch (error) {
-            console.warn('Failed to fetch forum contributors:', error)
-            return
-        }
-
-        const topTopicOf = ({ replyCountByTopicSlug }: ContributorTally) => {
-            const [topTopicTally] = [...replyCountByTopicSlug.values()].sort(
-                (first, second) =>
-                    second.replyCount - first.replyCount ||
-                    (first.topic.sortOrder ?? Infinity) - (second.topic.sortOrder ?? Infinity)
-            )
-            if (!topTopicTally) return null
-            const { label, slug, icon } = topTopicTally.topic
-            return { label, slug, icon: icon ?? null }
-        }
-
-        const topContributors = [...tallyByProfileId.values()]
-            .sort((first, second) => second.replyCount - first.replyCount || first.profileId - second.profileId)
-            .slice(0, maxContributorsShown)
-
-        topContributors.forEach((tally) => {
-            const { firstName, lastName, color, gravatarURL, avatar } = tally.profile
-            const contributor = {
-                profileId: tally.profileId,
-                firstName: firstName ?? null,
-                lastName: lastName ?? null,
-                color: color ?? null,
-                gravatarURL: gravatarURL || null,
-                avatarUrl: avatar?.data?.attributes?.url ?? null,
-                topTopic: topTopicOf(tally),
-            }
-            createNode({
-                id: createNodeId(`forum-contributor-${tally.profileId}`),
-                parent: null,
-                children: [],
-                internal: {
-                    type: 'ForumContributor',
-                    contentDigest: createContentDigest(contributor),
-                },
-                ...contributor,
-            })
-        })
-    }
-
     const sourceShopifyNodes = async () => {
         const shopifyURL = process.env.GATSBY_MYSHOPIFY_URL
         const shopifyAdminAPIVersion = process.env.GATSBY_SHOPIFY_ADMIN_API_VERSION
@@ -1109,40 +999,6 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
     const sourceSlackEmojis = async () => {
         if (!process.env.SLACK_API_KEY) return
         await fetchSlackEmojis()
-    }
-
-    const fetchG2Reviews = async (url) => {
-        const g2Token = process.env.G2_API_KEY
-        const { data, links } = await fetch(url, {
-            headers: {
-                Authorization: `Token ${g2Token}`,
-            },
-        }).then((res) => res.json())
-        if (data?.length > 0) {
-            data.forEach((review) => {
-                const node = {
-                    id: createNodeId(`g2-review-${review.id}`),
-                    internal: {
-                        type: 'G2Review',
-                        contentDigest: createContentDigest(review),
-                    },
-                    ...review,
-                }
-                createNode(node)
-            })
-        }
-        if (links?.next) {
-            await fetchG2Reviews(links.next)
-        }
-    }
-
-    const sourceG2Reviews = async () => {
-        if (!process.env.G2_API_KEY) return
-        try {
-            await fetchG2Reviews('https://data.g2.com/api/v1/survey-responses?page[size]=100')
-        } catch (err) {
-            console.warn('Failed to source G2 reviews:', err)
-        }
     }
 
     const sourceCloudinaryImages = async () => {
@@ -1749,19 +1605,18 @@ export const sourceNodes: GatsbyNode['sourceNodes'] = async ({ actions, createCo
     }
 
     await Promise.all([
+        sourceApiEndpoints(),
         createProductDataNode(),
         createRoadmapItems(),
         sourceEarlyAccessFeatures(),
         sourceChangelogVideos(),
         sourcePostCategories(),
         sourceCommunityStats(),
-        sourceForumContributors(),
         sourceMCPLeaderboard(),
         sourceScaleData(),
         sourceAIAdoption(),
         sourceShopifyNodes(),
         sourceSlackEmojis(),
-        sourceG2Reviews(),
         sourceCloudinaryImages(),
         sourceGithubNodes(),
         sourceResearchMergedPRs(),

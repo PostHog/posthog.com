@@ -4,13 +4,14 @@ import { useAppActions, useAppSettings, useAppUIState } from '../../context/App'
 import { GlassIcon, PricingIcon, DemoIcon } from 'components/OSIcons'
 import {
     HOME_SILHOUETTE,
-    SELF_DRIVING_SILHOUETTE,
+    SCALE_SILHOUETTE,
     DOWNLOAD_SILHOUETTE,
     DOCS_SILHOUETTE,
     TALK_TO_A_HUMAN_SILHOUETTE,
     WHY_POSTHOG_SILHOUETTE,
-    CHANGELOG_SILHOUETTE,
+    LEARN_SILHOUETTE,
     HANDBOOK_SILHOUETTE,
+    NEWSLETTER_SILHOUETTE,
     STORE_SILHOUETTE,
     WORK_HERE_SILHOUETTE,
     TRASH_SILHOUETTE,
@@ -64,9 +65,9 @@ export const useProductLinks = () => {
                 source: 'desktop',
             },
             {
-                label: 'Self-driving',
-                Icon: <GlassIcon path={SELF_DRIVING_SILHOUETTE} />,
-                url: '/self-driving',
+                label: 'Scalability',
+                Icon: <GlassIcon path={SCALE_SILHOUETTE} />,
+                url: '/scale',
                 source: 'desktop',
             },
             {
@@ -82,16 +83,16 @@ export const useProductLinks = () => {
                 source: 'desktop',
             },
             {
+                label: 'Learn',
+                Icon: <GlassIcon path={LEARN_SILHOUETTE} />,
+                url: '/learn',
+                source: 'desktop',
+            },
+            {
                 // Not a glass glyph — a baked light/dark isometric image (see DemoIcon).
                 label: 'Demo',
                 Icon: <DemoIcon />,
                 url: '/demo',
-                source: 'desktop',
-            },
-            {
-                label: 'Talk to a human',
-                Icon: <GlassIcon path={TALK_TO_A_HUMAN_SILHOUETTE} />,
-                url: '/talk-to-a-human',
                 source: 'desktop',
             },
         ],
@@ -101,15 +102,15 @@ export const useProductLinks = () => {
 
 export const apps: AppItem[] = [
     {
-        label: 'About us',
-        Icon: <GlassIcon path={WHY_POSTHOG_SILHOUETTE} />,
-        url: '/about',
+        label: 'Talk to a human',
+        Icon: <GlassIcon path={TALK_TO_A_HUMAN_SILHOUETTE} />,
+        url: '/talk-to-a-human',
         source: 'desktop',
     },
     {
-        label: 'Changelog',
-        Icon: <GlassIcon path={CHANGELOG_SILHOUETTE} />,
-        url: '/changelog',
+        label: 'About us',
+        Icon: <GlassIcon path={WHY_POSTHOG_SILHOUETTE} />,
+        url: '/about',
         source: 'desktop',
     },
     // {
@@ -125,15 +126,21 @@ export const apps: AppItem[] = [
         source: 'desktop',
     },
     {
-        label: 'Store',
-        Icon: <GlassIcon path={STORE_SILHOUETTE} />,
-        url: '/merch',
+        label: 'Newsletter',
+        Icon: <GlassIcon path={NEWSLETTER_SILHOUETTE} />,
+        url: '/newsletter',
         source: 'desktop',
     },
     {
         label: 'Careers',
         Icon: <GlassIcon path={WORK_HERE_SILHOUETTE} />,
         url: '/careers',
+        source: 'desktop',
+    },
+    {
+        label: 'Store',
+        Icon: <GlassIcon path={STORE_SILHOUETTE} />,
+        url: '/merch',
         source: 'desktop',
     },
     {

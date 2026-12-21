@@ -1,0 +1,12 @@
+<CalloutBox icon="IconWarning" title="Setting person properties on anonymous users" type="caution">
+
+In client-side SDKs, with the default `identified_only` setting, if you set person properties (for example with `setPersonProperties()`) before you call `identify()`, the SDK creates a person profile for the anonymous user. The SDK saves this choice on the device until you call `reset()`. This means the `$set` event and all later events from that user are identified events, and are billed as identified events, even if the user never logs in.
+
+This is intentional. It makes sure that PostHog does not lose the person properties that you set.
+
+To keep anonymous users anonymous:
+
+- Wait until you know who the user is, then pass the person properties to [`identify()`](/docs/product-analytics/identify), or call `setPersonProperties()` after `identify()`.
+- If you only need the properties to target [feature flags](/docs/feature-flags), use [`setPersonPropertiesForFlags()`](/docs/feature-flags/property-overrides#manual-overrides-with-setpersonpropertiesforflags). It does not create a person profile.
+
+</CalloutBox>

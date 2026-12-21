@@ -17,7 +17,13 @@ const StepLink = ({ to, children }: { to: string; children: React.ReactNode }): 
 
 const SourceCountLink = (): JSX.Element => <StepLink to={SOURCES_URL}>{useSourceCountLabel()} sources</StepLink>
 
-const STEPS = [
+type Step = {
+    title: string
+    description: React.ReactNode
+    Scene: () => JSX.Element
+}
+
+const STEPS: Step[] = [
     {
         title: 'Get the data in',
         description: (
@@ -49,31 +55,98 @@ const STEPS = [
         title: 'Let PostHog drive',
         description: (
             <>
-                Enable <StepLink to="/self-driving">Self-Driving</StepLink> and PostHog writes
-                the pull request for you. You review and merge. After the change ships, PostHog checks whether it
-                worked. Any new problem starts the loop again.
+                Enable <StepLink to="/self-driving">Self-Driving</StepLink> and PostHog writes the pull request for you.
+                You review and merge. After the change ships, PostHog checks whether it worked. Any new problem starts
+                the loop again.
             </>
         ),
         Scene: SelfDriveScene,
     },
 ]
 
-export const StepsSection = (): JSX.Element => {
+// Copy for the `homepage-data-story-hero` experiment variants (issue #23512). The `three-step`
+// variant drops the last step. The scenes are the same as in STEPS. Remove STEPS or this list
+// when the experiment ends.
+export const HERO_EXPERIMENT_STEPS: Step[] = [
+    {
+        title: "We collect and organize your product's context",
+        description: (
+            <>
+                PostHog ingests product signals from users and agents, and combines them with revenue and customer data
+                from <SourceCountLink />. All your context is stored in our{' '}
+                <StepLink to="/warehouse">fully-managed warehouse</StepLink>.
+            </>
+        ),
+        Scene: EventBoard,
+    },
+    {
+        title: 'You ask PostHog anything (anywhere)',
+        description: (
+            <>
+                Use PostHog headless with our <StepLink to="/mcp">MCP</StepLink>, ask{' '}
+                <StepLink to="/ai">PostHog AI</StepLink>, or tag <StepLink to="/slack">PostHog in Slack</StepLink>. We
+                build a complete profile of your product and customers, so you always get the answers you need.
+            </>
+        ),
+        Scene: QueryScene,
+    },
+    {
+        title: 'Your coding agent acts on the context',
+        description: (
+            <>
+                PostHog monitors product signals 24/7 for problems and opportunities, and files them as reports to your{' '}
+                <StepLink to="/docs/self-driving/inbox">Inbox</StepLink>. Each report gives your agents the context they
+                need.
+            </>
+        ),
+        Scene: ActScene,
+    },
+    {
+        title: 'We ship the fix for you',
+        description: (
+            <>
+                Enable <StepLink to="/self-driving">Self-Driving</StepLink> and PostHog writes the pull request for you.
+                You review and merge. After the change ships, PostHog checks whether it worked. Any new problem starts
+                the loop again.
+            </>
+        ),
+        Scene: SelfDriveScene,
+    },
+]
+
+export const ScaleSection = ({ className, title }: { className?: string; title?: string }): JSX.Element | null => {
     const scaleData = useStaticScaleData()
+    if (!scaleData) return null
+    return <Highlights data={scaleData} headingLevel="h2" title={title} className={className} />
+}
+
+export const StepsSection = ({
+    steps = STEPS,
+    heading,
+    showScale = true,
+}: {
+    steps?: Step[]
+    heading?: string
+    showScale?: boolean
+}): JSX.Element => {
     return (
         <section>
-            <h2 className="mb-3">
-                How PostHog helps you{' '}
-                <Emphasis className="bg-red/10 dark:bg-yellow/20 text-red dark:text-yellow">
-                    build better products
-                </Emphasis>{' '}
-            </h2>
-            {STEPS.map(({ title, description, Scene }, index) => (
+            {heading ? (
+                <h2 className="mb-3">{heading}</h2>
+            ) : (
+                <h2 className="mb-3">
+                    How PostHog helps you{' '}
+                    <Emphasis className="bg-red/10 dark:bg-yellow/20 text-red dark:text-yellow">
+                        build better products
+                    </Emphasis>{' '}
+                </h2>
+            )}
+            {steps.map(({ title, description, Scene }, index) => (
                 <StepFrame key={title} number={index + 1} title={title} description={description}>
                     <Scene />
                 </StepFrame>
             ))}
-            {scaleData && <Highlights data={scaleData} headingLevel="h2" className="mt-24" />}
+            {showScale && <ScaleSection className="mt-24" />}
         </section>
     )
 }
