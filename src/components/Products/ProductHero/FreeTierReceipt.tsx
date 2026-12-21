@@ -54,7 +54,7 @@ export default function FreeTierReceipt(): JSX.Element | null {
             <motion.div
                 initial={reduceMotion ? false : { y: '110%' }}
                 animate={{ y: 0 }}
-                transition={{ type: 'spring', stiffness: 500, damping: 28, delay }}
+                transition={{ type: 'spring', stiffness: 260, damping: 24, delay }}
             >
                 <div className="scale-receipt w-72 rotate-3">
                     <Card.Root
